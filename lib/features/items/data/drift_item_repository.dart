@@ -1,0 +1,251 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+
+import '../../../core/crypto/crypto_service.dart';
+import '../../../core/db/app_database.dart';
+import '../../../core/utils/clock.dart';
+import '../../../core/utils/result.dart';
+import '../domain/dates.dart';
+import '../domain/item.dart';
+import '../domain/item_repository.dart';
+import '../domain/money.dart';
+import '../domain/warranty_period.dart';
+
+class DriftItemRepository implements ItemRepository {
+  DriftItemRepository(this._db, this._crypto, this._clock);
+
+  final AppDatabase _db;
+  final Result<CryptoService> _crypto;
+  final Clock _clock;
+
+  static const _table = 'items';
+
+  @override
+  Future<Result<Item>> create(Item item) async {
+    final crypto = _crypto;
+    if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    final now = _clock();
+    final stored = item.copyWith(createdAt: now, updatedAt: now, rev: 0);
+    await _db
+        .into(_db.items)
+        .insert(
+          await _toCompanion(stored, (crypto as Ok<CryptoService>).value),
+        );
+    return Ok(stored);
+  }
+
+  @override
+  Future<Result<Item>> update(Item item) async {
+    final crypto = _crypto;
+    if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    final existing = await _row(item.id);
+    if (existing == null || existing.deletedAt != null) {
+      return const Err(NotFoundFailure('item not found'));
+    }
+    final stored = item.copyWith(
+      createdAt: DateTime.fromMillisecondsSinceEpoch(
+        existing.createdAt,
+        isUtc: true,
+      ),
+      updatedAt: _clock(),
+      rev: existing.rev + 1,
+    );
+    await (_db.update(_db.items)..where((t) => t.id.equals(item.id))).write(
+      await _toCompanion(stored, (crypto as Ok<CryptoService>).value),
+    );
+    return Ok(stored);
+  }
+
+  @override
+  Future<Result<Item>> get(String id) async {
+    final row = await _row(id);
+    if (row == null) return const Err(NotFoundFailure('item not found'));
+    final crypto = _crypto;
+    if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    return _toItem(row, (crypto as Ok<CryptoService>).value);
+  }
+
+  @override
+  Stream<List<Item>> watchAll() {
+    final query = _db.select(_db.items)
+      ..where((t) => t.deletedAt.isNull())
+      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
+    return query.watch().asyncMap((rows) async {
+      final crypto = _crypto;
+      final service = crypto is Ok<CryptoService> ? crypto.value : null;
+      return [for (final row in rows) await _toItemLenient(row, service)];
+    });
+  }
+
+  @override
+  Future<Result<void>> softDelete(String id) => _setDeleted(id, deleted: true);
+
+  @override
+  Future<Result<void>> restore(String id) => _setDeleted(id, deleted: false);
+
+  @override
+  Future<int> purgeDeletedBefore(DateTime cutoff) {
+    final ms = cutoff.millisecondsSinceEpoch;
+    return (_db.delete(_db.items)..where(
+          (t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(ms),
+        ))
+        .go();
+  }
+
+  Future<Result<void>> _setDeleted(String id, {required bool deleted}) async {
+    final existing = await _row(id);
+    if (existing == null) return const Err(NotFoundFailure('item not found'));
+    final now = _clock();
+    await (_db.update(_db.items)..where((t) => t.id.equals(id))).write(
+      ItemsCompanion(
+        deletedAt: Value(deleted ? now.millisecondsSinceEpoch : null),
+        updatedAt: Value(now.millisecondsSinceEpoch),
+        rev: Value(existing.rev + 1),
+      ),
+    );
+    return const Ok(null);
+  }
+
+  Future<ItemRow?> _row(String id) =>
+      (_db.select(_db.items)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<Uint8List?> _enc(
+    CryptoService crypto,
+    String? plain,
+    String column,
+    String id,
+  ) async => plain == null || plain.isEmpty
+      ? null
+      : crypto.encryptField(plain, _table, column, id);
+
+  Future<ItemsCompanion> _toCompanion(Item i, CryptoService crypto) async {
+    final serial = i.serial == null || i.serial!.isEmpty ? null : i.serial;
+    final end = i.warrantyEnd;
+    return ItemsCompanion(
+      id: Value(i.id),
+      name: Value(i.name),
+      categoryId: Value(i.categoryId),
+      roomId: Value(i.roomId),
+      brand: Value(i.brand),
+      model: Value(i.model),
+      serialEnc: Value(await _enc(crypto, serial, 'serial_enc', i.id)),
+      serialHash: Value(
+        serial == null ? null : await crypto.serialHash(serial),
+      ),
+      barcode: Value(i.barcode),
+      purchaseDate: Value(
+        i.purchaseDate == null ? null : toEpochDay(i.purchaseDate!),
+      ),
+      priceMinor: Value(i.price?.minor),
+      currency: Value(i.price?.currency),
+      retailer: Value(i.retailer),
+      invoiceNoEnc: Value(
+        await _enc(crypto, i.invoiceNo, 'invoice_no_enc', i.id),
+      ),
+      warrantyMonths: Value(switch (i.warranty) {
+        WarrantyMonths(:final months) => months,
+        _ => null,
+      }),
+      warrantyEnd: Value(end == null ? null : toEpochDay(end)),
+      notesEnc: Value(await _enc(crypto, i.notes, 'notes_enc', i.id)),
+      remindersEnabled: Value(i.remindersEnabled),
+      reminderOffsetsOverride: Value(
+        i.reminderOffsetsOverride == null
+            ? null
+            : jsonEncode(i.reminderOffsetsOverride),
+      ),
+      createdAt: Value(i.createdAt!.millisecondsSinceEpoch),
+      updatedAt: Value(i.updatedAt!.millisecondsSinceEpoch),
+      deletedAt: Value(i.deletedAt?.millisecondsSinceEpoch),
+      rev: Value(i.rev),
+    );
+  }
+
+  Future<Result<Item>> _toItem(ItemRow row, CryptoService crypto) async {
+    final serial = await _dec(crypto, row.serialEnc, 'serial_enc', row.id);
+    final invoice = await _dec(
+      crypto,
+      row.invoiceNoEnc,
+      'invoice_no_enc',
+      row.id,
+    );
+    final notes = await _dec(crypto, row.notesEnc, 'notes_enc', row.id);
+    for (final r in [serial, invoice, notes]) {
+      if (r is Err<String?>) return Err(r.failure);
+    }
+    return Ok(
+      _build(
+        row,
+        (serial as Ok<String?>).value,
+        (invoice as Ok<String?>).value,
+        (notes as Ok<String?>).value,
+      ),
+    );
+  }
+
+  Future<Item> _toItemLenient(ItemRow row, CryptoService? crypto) async {
+    Future<String?> lenient(Uint8List? blob, String column) async {
+      if (crypto == null) return null;
+      final r = await _dec(crypto, blob, column, row.id);
+      return r is Ok<String?> ? r.value : null;
+    }
+
+    return _build(
+      row,
+      await lenient(row.serialEnc, 'serial_enc'),
+      await lenient(row.invoiceNoEnc, 'invoice_no_enc'),
+      await lenient(row.notesEnc, 'notes_enc'),
+    );
+  }
+
+  Future<Result<String?>> _dec(
+    CryptoService crypto,
+    Uint8List? blob,
+    String column,
+    String id,
+  ) async {
+    if (blob == null) return const Ok(null);
+    return switch (await crypto.decryptField(blob, _table, column, id)) {
+      Ok(:final value) => Ok(value),
+      Err(:final failure) => Err(failure),
+    };
+  }
+
+  Item _build(ItemRow row, String? serial, String? invoice, String? notes) {
+    DateTime ms(int v) => DateTime.fromMillisecondsSinceEpoch(v, isUtc: true);
+    final WarrantyPeriod? warranty = row.warrantyMonths != null
+        ? WarrantyMonths(row.warrantyMonths!)
+        : row.warrantyEnd != null
+        ? WarrantyUntil(fromEpochDay(row.warrantyEnd!))
+        : null;
+    return Item(
+      id: row.id,
+      name: row.name,
+      categoryId: row.categoryId,
+      roomId: row.roomId,
+      brand: row.brand,
+      model: row.model,
+      serial: serial,
+      barcode: row.barcode,
+      purchaseDate: row.purchaseDate == null
+          ? null
+          : fromEpochDay(row.purchaseDate!),
+      price: row.priceMinor == null || row.currency == null
+          ? null
+          : Money(row.priceMinor!, row.currency!),
+      retailer: row.retailer,
+      invoiceNo: invoice,
+      warranty: warranty,
+      notes: notes,
+      remindersEnabled: row.remindersEnabled,
+      reminderOffsetsOverride: row.reminderOffsetsOverride == null
+          ? null
+          : (jsonDecode(row.reminderOffsetsOverride!) as List).cast<int>(),
+      createdAt: ms(row.createdAt),
+      updatedAt: ms(row.updatedAt),
+      deletedAt: row.deletedAt == null ? null : ms(row.deletedAt!),
+      rev: row.rev,
+    );
+  }
+}

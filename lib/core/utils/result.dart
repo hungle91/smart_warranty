@@ -4,7 +4,8 @@ sealed class AppFailure {
 }
 
 class ValidationFailure extends AppFailure {
-  const ValidationFailure([super.message]);
+  const ValidationFailure([super.message, this.errors = const []]);
+  final List<Enum> errors;
 }
 
 class StorageFullFailure extends AppFailure {
