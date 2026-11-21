@@ -1,0 +1,46 @@
+sealed class AppFailure {
+  const AppFailure([this.message]);
+  final String? message;
+}
+
+class ValidationFailure extends AppFailure {
+  const ValidationFailure([super.message]);
+}
+
+class StorageFullFailure extends AppFailure {
+  const StorageFullFailure([super.message]);
+}
+
+class NotFoundFailure extends AppFailure {
+  const NotFoundFailure([super.message]);
+}
+
+class CryptoFailure extends AppFailure {
+  const CryptoFailure([super.message]);
+}
+
+class PermissionDeniedFailure extends AppFailure {
+  const PermissionDeniedFailure([super.message]);
+}
+
+class CancelledFailure extends AppFailure {
+  const CancelledFailure([super.message]);
+}
+
+class UnknownFailure extends AppFailure {
+  const UnknownFailure([super.message]);
+}
+
+sealed class Result<T> {
+  const Result();
+}
+
+class Ok<T> extends Result<T> {
+  const Ok(this.value);
+  final T value;
+}
+
+class Err<T> extends Result<T> {
+  const Err(this.failure);
+  final AppFailure failure;
+}

@@ -59,16 +59,15 @@ class StatusColors extends ThemeExtension<StatusColors> {
     Color? ringActive,
     Color? ringExpiring,
     Color? ringExpired,
-  }) =>
-      StatusColors(
-        active: active ?? this.active,
-        expiringSoon: expiringSoon ?? this.expiringSoon,
-        expired: expired ?? this.expired,
-        none: none ?? this.none,
-        ringActive: ringActive ?? this.ringActive,
-        ringExpiring: ringExpiring ?? this.ringExpiring,
-        ringExpired: ringExpired ?? this.ringExpired,
-      );
+  }) => StatusColors(
+    active: active ?? this.active,
+    expiringSoon: expiringSoon ?? this.expiringSoon,
+    expired: expired ?? this.expired,
+    none: none ?? this.none,
+    ringActive: ringActive ?? this.ringActive,
+    ringExpiring: ringExpiring ?? this.ringExpiring,
+    ringExpired: ringExpired ?? this.ringExpired,
+  );
 
   @override
   StatusColors lerp(ThemeExtension<StatusColors>? other, double t) {

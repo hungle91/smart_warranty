@@ -1,0 +1,84 @@
+import 'package:drift/drift.dart';
+
+@DataClassName('CategoryRow')
+class Categories extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get iconKey => text()();
+  BoolColumn get isSystem => boolean().withDefault(const Constant(false))();
+  BoolColumn get isHidden => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  IntColumn get maintenanceDefaultDays => integer().nullable()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('RoomRow')
+class Rooms extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get iconKey => text()();
+  BoolColumn get isSystem => boolean().withDefault(const Constant(false))();
+  BoolColumn get isHidden => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ItemRow')
+@TableIndex(name: 'idx_items_name', columns: {#name}, unique: false)
+@TableIndex(name: 'idx_items_warranty_end', columns: {#warrantyEnd})
+@TableIndex(name: 'idx_items_category_id', columns: {#categoryId})
+@TableIndex(name: 'idx_items_room_id', columns: {#roomId})
+@TableIndex(name: 'idx_items_barcode', columns: {#barcode})
+@TableIndex(name: 'idx_items_serial_hash', columns: {#serialHash})
+@TableIndex(name: 'idx_items_deleted_at', columns: {#deletedAt})
+class Items extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()
+      .withLength(min: 1, max: 160)
+      .customConstraint('NOT NULL COLLATE NOCASE')();
+  TextColumn get categoryId => text().nullable().customConstraint(
+    'REFERENCES categories(id) ON DELETE SET NULL',
+  )();
+  TextColumn get roomId => text().nullable().customConstraint(
+    'REFERENCES rooms(id) ON DELETE SET NULL',
+  )();
+  TextColumn get brand => text().nullable()();
+  TextColumn get model => text().nullable()();
+  BlobColumn get serialEnc => blob().nullable()();
+  TextColumn get serialHash => text().nullable()();
+  TextColumn get barcode => text().nullable()();
+  IntColumn get purchaseDate => integer().nullable()();
+  IntColumn get priceMinor => integer().nullable()();
+  TextColumn get currency => text().nullable()();
+  TextColumn get retailer => text().nullable()();
+  BlobColumn get invoiceNoEnc => blob().nullable()();
+  IntColumn get warrantyMonths => integer().nullable()();
+  IntColumn get warrantyEnd => integer().nullable()();
+  BlobColumn get notesEnc => blob().nullable()();
+  TextColumn get responsibleMemberId => text().nullable()();
+  BoolColumn get remindersEnabled =>
+      boolean().withDefault(const Constant(true))();
+  TextColumn get reminderOffsetsOverride => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('SettingRow')
+class Settings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}

@@ -1,0 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'crypto/crypto_service.dart';
+import 'db/app_database.dart';
+import 'utils/result.dart';
+
+final appDatabaseProvider = Provider<AppDatabase>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);
+
+final cryptoServiceProvider = Provider<Result<CryptoService>>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);
+
+final initialSettingsProvider = Provider<Map<String, String>>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);

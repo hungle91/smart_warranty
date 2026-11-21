@@ -16,9 +16,8 @@ ThemeData buildTheme(Brightness brightness) {
     extensions: [dark ? StatusColors.dark : StatusColors.light],
   );
   return base.copyWith(
-    textTheme: base.textTheme.merge(textTheme).apply(
-          bodyColor: scheme.onSurface,
-          displayColor: scheme.onSurface,
-        ),
+    textTheme: base.textTheme
+        .merge(textTheme)
+        .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
   );
 }
