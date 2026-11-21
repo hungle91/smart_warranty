@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,13 +25,29 @@ Future<void> bootstrap() async {
 
   final key = await KeyManager(const FlutterSecureStorage())
       .loadOrCreate(dbExists: dbExists);
-  final db = AppDatabase(NativeDatabase.createInBackground(dbFile));
-  final settings = await db.readSettings();
+  // In-memory fallback keeps the app alive without creating a db.sqlite that a
+  // later launch would mistake for "DB exists, DEK lost".
+  AppFailure? dbFailure;
+  var db = AppDatabase(
+    key is Err<Uint8List> && !dbExists
+        ? NativeDatabase.memory()
+        : NativeDatabase.createInBackground(dbFile),
+  );
+  Map<String, String> settings;
+  try {
+    settings = await db.readSettings();
+  } catch (e) {
+    dbFailure = UnknownFailure('db open failed: $e');
+    await db.close().catchError((_) {});
+    db = AppDatabase(NativeDatabase.memory());
+    settings = {};
+  }
 
   runApp(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
+        dbFailureProvider.overrideWithValue(dbFailure),
         initialSettingsProvider.overrideWithValue(settings),
         cryptoServiceProvider.overrideWithValue(switch (key) {
           Ok(:final value) => Ok(CryptoService(value)),

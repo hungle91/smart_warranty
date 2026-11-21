@@ -15,3 +15,7 @@ final cryptoServiceProvider = Provider<Result<CryptoService>>(
 final initialSettingsProvider = Provider<Map<String, String>>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
+
+final dbFailureProvider = Provider<AppFailure?>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);
