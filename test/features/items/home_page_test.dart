@@ -41,11 +41,19 @@ void main() {
     WidgetTester tester, {
     List<Item> items = const [],
     String locale = 'vi',
+    Size size = const Size(800, 1600),
+    double textScale = 1,
+    bool failSoftDelete = false,
+    bool failRestore = false,
   }) async {
-    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    repo = FakeItemRepo(items: items);
+    repo = FakeItemRepo(
+      items: items,
+      failSoftDelete: failSoftDelete,
+      failRestore: failRestore,
+    );
     final overrides = <Override>[
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),
@@ -68,6 +76,11 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: createRouter(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
         ),
       ),
     );
@@ -243,6 +256,52 @@ void main() {
     expect(last.dy, lessThan(fabTop));
   });
 
+  testWidgets('a failed delete keeps the item and shows an error', (
+    tester,
+  ) async {
+    await pumpHome(tester, items: [fridge], failSoftDelete: true);
+    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xóa'));
+    await tester.pumpAndSettle();
+    expect(find.text('Có lỗi xảy ra. Hãy thử lại.'), findsOneWidget);
+    expect(find.text('Hoàn tác'), findsNothing);
+    expect(find.text('Tủ lạnh LG Inverter'), findsOneWidget);
+  });
+
+  testWidgets('a failed undo shows an error', (tester) async {
+    await pumpHome(tester, items: [fridge], failRestore: true);
+    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xóa'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hoàn tác'));
+    await tester.pumpAndSettle();
+    expect(find.text('Có lỗi xảy ra. Hãy thử lại.'), findsOneWidget);
+    expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
+  });
+
+  testWidgets('at 200% text on a narrow phone the card does not overflow', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      items: [
+        Item(
+          id: 'big',
+          name: 'Tủ lạnh LG Inverter 635 lít',
+          brand: 'LG',
+          roomId: 'sys_room_kitchen',
+          price: const Money(1499000000, 'VND'),
+        ),
+      ],
+      size: const Size(360, 800),
+      textScale: 2,
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('1.499.000.000'), findsOneWidget);
+  });
+
   group('bottom navigation', () {
     testWidgets('has four tabs and switches between them', (tester) async {
       await pumpHome(tester);
@@ -287,6 +346,45 @@ void main() {
       expect(find.widgetWithText(AppBar, 'Danh mục & phòng'), findsOneWidget);
       expect(bar, findsOneWidget);
     });
+
+    testWidgets('system back from another tab returns to Home first', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      final bar = find.byType(NavigationBar);
+      await tester.tap(
+        find.descendant(of: bar, matching: find.text('Báo cáo')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppBar, 'Báo cáo'), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
+    });
+
+    testWidgets(
+      'back inside Settings pops the sub page before leaving the tab',
+      (tester) async {
+        await pumpHome(tester);
+        final bar = find.byType(NavigationBar);
+        await tester.tap(
+          find.descendant(of: bar, matching: find.text('Cài đặt')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Danh mục & phòng'));
+        await tester.pumpAndSettle();
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.widgetWithText(AppBar, 'Cài đặt'), findsOneWidget);
+        expect(find.text('Bắt đầu với món đồ đắt nhất'), findsNothing);
+
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
+      },
+    );
 
     testWidgets('the form hides the bottom bar', (tester) async {
       await pumpHome(tester, items: [fridge]);

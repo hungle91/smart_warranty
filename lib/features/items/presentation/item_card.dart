@@ -34,6 +34,10 @@ class ItemCard extends StatelessWidget {
     final brand = item.brand;
     final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
     final price = item.price;
+    final priceText = price == null
+        ? null
+        : formatPrice(price.minor, price.currency, locale);
+    final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     final label = [item.name, ...parts].join(', ');
 
     return Card(
@@ -85,14 +89,23 @@ class ItemCard extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.bodyMedium,
                               ),
+                            if (stacked && priceText != null)
+                              Text(
+                                priceText,
+                                style: theme.textTheme.labelLarge,
+                              ),
                           ],
                         ),
                       ),
-                      if (price != null) ...[
+                      if (!stacked && priceText != null) ...[
                         const SizedBox(width: 8),
-                        Text(
-                          formatPrice(price.minor, price.currency, locale),
-                          style: theme.textTheme.labelLarge,
+                        Flexible(
+                          child: Text(
+                            priceText,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge,
+                          ),
                         ),
                       ],
                       const Icon(AppIcons.caretRight),

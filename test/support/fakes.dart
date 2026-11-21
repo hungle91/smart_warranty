@@ -9,8 +9,15 @@ import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
 
 class FakeItemRepo implements ItemRepository {
-  FakeItemRepo({this.existing, List<Item> items = const []})
-    : _items = [...items];
+  FakeItemRepo({
+    this.existing,
+    List<Item> items = const [],
+    this.failSoftDelete = false,
+    this.failRestore = false,
+  }) : _items = [...items];
+
+  bool failSoftDelete;
+  bool failRestore;
 
   final Item? existing;
   final List<Item> _items;
@@ -63,11 +70,13 @@ class FakeItemRepo implements ItemRepository {
   }
 
   @override
-  Future<Result<void>> softDelete(String id) async =>
-      _mark(id, DateTime.utc(2026, 6, 15));
+  Future<Result<void>> softDelete(String id) async => failSoftDelete
+      ? const Err(UnknownFailure())
+      : _mark(id, DateTime.utc(2026, 6, 15));
 
   @override
-  Future<Result<void>> restore(String id) async => _mark(id, null);
+  Future<Result<void>> restore(String id) async =>
+      failRestore ? const Err(UnknownFailure()) : _mark(id, null);
 
   @override
   Future<int> purgeDeletedBefore(DateTime cutoff) => throw UnimplementedError();

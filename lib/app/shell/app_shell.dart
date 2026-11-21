@@ -12,30 +12,36 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(AppIcons.house),
-            label: l.homeTitle,
-          ),
-          NavigationDestination(
-            icon: const Icon(AppIcons.bell),
-            label: l.navReminders,
-          ),
-          NavigationDestination(
-            icon: const Icon(AppIcons.chartBar),
-            label: l.navReports,
-          ),
-          NavigationDestination(
-            icon: const Icon(AppIcons.gear),
-            label: l.settingsTitle,
-          ),
-        ],
+    return PopScope(
+      canPop: shell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) shell.goBranch(0);
+      },
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          onDestinationSelected: (i) =>
+              shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(AppIcons.house),
+              label: l.homeTitle,
+            ),
+            NavigationDestination(
+              icon: const Icon(AppIcons.bell),
+              label: l.navReminders,
+            ),
+            NavigationDestination(
+              icon: const Icon(AppIcons.chartBar),
+              label: l.navReports,
+            ),
+            NavigationDestination(
+              icon: const Icon(AppIcons.gear),
+              label: l.settingsTitle,
+            ),
+          ],
+        ),
       ),
     );
   }
