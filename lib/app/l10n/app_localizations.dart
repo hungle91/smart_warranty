@@ -115,6 +115,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No items yet'**
   String get homeEmpty;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @categoriesAndRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories & rooms'**
+  String get categoriesAndRooms;
+
+  /// No description provided for @categoriesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTab;
+
+  /// No description provided for @roomsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get roomsTab;
+
+  /// No description provided for @uncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get uncategorized;
+
+  /// No description provided for @createNew.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Create new'**
+  String get createNew;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchHint;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get noResults;
+
+  /// No description provided for @actionRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get actionRename;
+
+  /// No description provided for @actionHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get actionHide;
+
+  /// No description provided for @actionUnhide.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get actionUnhide;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @hiddenBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get hiddenBadge;
+
+  /// No description provided for @newCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New category'**
+  String get newCategoryTitle;
+
+  /// No description provided for @newRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get newRoomTitle;
+
+  /// No description provided for @renameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get renameTitle;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @errNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get errNameRequired;
+
+  /// No description provided for @errNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 40 characters or fewer'**
+  String get errNameTooLong;
+
+  /// No description provided for @errNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is already used'**
+  String get errNameDuplicate;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errGeneric;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String deleteTitle(String name);
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items are affected.} =1{1 item will move to Uncategorized.} other{{count} items will move to Uncategorized.}}'**
+  String deleteConfirmBody(int count);
+
+  /// No description provided for @catTelevision.
+  ///
+  /// In en, this message translates to:
+  /// **'TV'**
+  String get catTelevision;
+
+  /// No description provided for @catMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get catMobile;
+
+  /// No description provided for @catLaptop.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer'**
+  String get catLaptop;
+
+  /// No description provided for @catAirConditioner.
+  ///
+  /// In en, this message translates to:
+  /// **'Air conditioner'**
+  String get catAirConditioner;
+
+  /// No description provided for @catWashingMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Washing machine'**
+  String get catWashingMachine;
+
+  /// No description provided for @catRefrigerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Refrigerator'**
+  String get catRefrigerator;
+
+  /// No description provided for @catWaterPurifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Water purifier'**
+  String get catWaterPurifier;
+
+  /// No description provided for @catVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get catVehicle;
+
+  /// No description provided for @catElectrical.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical / inverter'**
+  String get catElectrical;
+
+  /// No description provided for @catFurniture.
+  ///
+  /// In en, this message translates to:
+  /// **'Furniture'**
+  String get catFurniture;
+
+  /// No description provided for @catTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get catTools;
+
+  /// No description provided for @catJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry'**
+  String get catJewelry;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
+
+  /// No description provided for @roomLiving.
+  ///
+  /// In en, this message translates to:
+  /// **'Living room'**
+  String get roomLiving;
+
+  /// No description provided for @roomBedroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedroom'**
+  String get roomBedroom;
+
+  /// No description provided for @roomKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get roomKitchen;
+
+  /// No description provided for @roomBathroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bathroom'**
+  String get roomBathroom;
+
+  /// No description provided for @roomOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Home office'**
+  String get roomOffice;
+
+  /// No description provided for @roomGarage.
+  ///
+  /// In en, this message translates to:
+  /// **'Garage'**
+  String get roomGarage;
+
+  /// No description provided for @roomBalcony.
+  ///
+  /// In en, this message translates to:
+  /// **'Balcony'**
+  String get roomBalcony;
 }
 
 class _AppLocalizationsDelegate

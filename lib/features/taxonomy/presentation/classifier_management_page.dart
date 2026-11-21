@@ -1,0 +1,145 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/theme/phosphor_icons.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../domain/classifier.dart';
+import '../providers.dart';
+import 'classifier_dialogs.dart';
+import 'classifier_display.dart';
+
+class ClassifierManagementPage extends StatelessWidget {
+  const ClassifierManagementPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l.categoriesAndRooms),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l.categoriesTab),
+              Tab(text: l.roomsTab),
+            ],
+          ),
+        ),
+        body: const TabBarView(
+          children: [
+            ClassifierTab(kind: ClassifierKind.category),
+            ClassifierTab(kind: ClassifierKind.room),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum _Action { rename, toggleHidden, delete }
+
+class ClassifierTab extends ConsumerWidget {
+  const ClassifierTab({super.key, required this.kind});
+
+  final ClassifierKind kind;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final items = ref.watch(classifiersProvider((kind, true)));
+    return Scaffold(
+      body: items.when(
+        data: (list) => ListView(
+          children: [
+            for (final c in list)
+              ListTile(
+                leading: Icon(classifierIcon(c.iconKey)),
+                title: Text(classifierDisplayName(l, c)),
+                subtitle: c.isHidden ? Text(l.hiddenBadge) : null,
+                trailing: PopupMenuButton<_Action>(
+                  icon: const Icon(AppIcons.dotsThreeVertical),
+                  onSelected: (a) => _onAction(context, ref, c, a),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _Action.rename,
+                      child: Text(l.actionRename),
+                    ),
+                    PopupMenuItem(
+                      value: _Action.toggleHidden,
+                      child: Text(c.isHidden ? l.actionUnhide : l.actionHide),
+                    ),
+                    if (!c.isSystem)
+                      PopupMenuItem(
+                        value: _Action.delete,
+                        child: Text(l.actionDelete),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text(l.errGeneric)),
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: l.createNew,
+        onPressed: () => _create(context, ref),
+        child: const Icon(AppIcons.plus),
+      ),
+    );
+  }
+
+  Future<void> _create(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final manage = ref.read(manageClassifierProvider(kind));
+    await showDialog<bool>(
+      context: context,
+      builder: (_) => ClassifierNameDialog(
+        title: kind == ClassifierKind.category
+            ? l.newCategoryTitle
+            : l.newRoomTitle,
+        submit: (name) async => classifierErrorOf(
+          l,
+          await manage.create(name, (c) => classifierDisplayName(l, c)),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onAction(
+    BuildContext context,
+    WidgetRef ref,
+    Classifier c,
+    _Action action,
+  ) async {
+    final l = AppLocalizations.of(context);
+    final manage = ref.read(manageClassifierProvider(kind));
+    final name = classifierDisplayName(l, c);
+    switch (action) {
+      case _Action.rename:
+        await showDialog<bool>(
+          context: context,
+          builder: (_) => ClassifierNameDialog(
+            title: l.renameTitle,
+            initial: name,
+            submit: (n) async => classifierErrorOf(
+              l,
+              await manage.rename(c.id, n, (x) => classifierDisplayName(l, x)),
+            ),
+          ),
+        );
+      case _Action.toggleHidden:
+        await manage.setHidden(c.id, hidden: !c.isHidden);
+      case _Action.delete:
+        final count = await manage.countAffectedItems(c.id);
+        if (!context.mounted) return;
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (_) => DeleteClassifierDialog(name: name, count: count),
+        );
+        if (confirmed == true) await manage.delete(c.id);
+    }
+  }
+}

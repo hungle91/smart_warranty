@@ -2,5 +2,60 @@
   "@@locale": "vi",
   "appTitle": "Smart Warranty",
   "homeTitle": "Trang chủ",
-  "homeEmpty": "Chưa có đồ dùng nào"
+  "homeEmpty": "Chưa có đồ dùng nào",
+  "settingsTitle": "Cài đặt",
+  "categoriesAndRooms": "Danh mục & phòng",
+  "categoriesTab": "Danh mục",
+  "roomsTab": "Phòng",
+  "uncategorized": "Chưa phân loại",
+  "createNew": "+ Tạo mới",
+  "searchHint": "Tìm kiếm",
+  "noResults": "Không có kết quả",
+  "actionRename": "Đổi tên",
+  "actionHide": "Ẩn",
+  "actionUnhide": "Hiện",
+  "actionDelete": "Xóa",
+  "actionCancel": "Hủy",
+  "actionSave": "Lưu",
+  "hiddenBadge": "Đã ẩn",
+  "newCategoryTitle": "Danh mục mới",
+  "newRoomTitle": "Phòng mới",
+  "renameTitle": "Đổi tên",
+  "nameLabel": "Tên",
+  "errNameRequired": "Cần nhập tên",
+  "errNameTooLong": "Tên tối đa 40 ký tự",
+  "errNameDuplicate": "Tên này đã được dùng",
+  "errGeneric": "Có lỗi xảy ra. Hãy thử lại.",
+  "deleteTitle": "Xóa \"{name}\"?",
+  "@deleteTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "deleteConfirmBody": "{count, plural, =0{Không có đồ nào bị ảnh hưởng.} other{{count} đồ sẽ chuyển về Chưa phân loại.}}",
+  "@deleteConfirmBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "catTelevision": "Tivi",
+  "catMobile": "Điện thoại",
+  "catLaptop": "Máy tính",
+  "catAirConditioner": "Máy lạnh",
+  "catWashingMachine": "Máy giặt",
+  "catRefrigerator": "Tủ lạnh",
+  "catWaterPurifier": "Máy lọc nước",
+  "catVehicle": "Xe",
+  "catElectrical": "Điện / inverter",
+  "catFurniture": "Nội thất",
+  "catTools": "Dụng cụ",
+  "catJewelry": "Trang sức",
+  "catOther": "Khác",
+  "roomLiving": "Phòng khách",
+  "roomBedroom": "Phòng ngủ",
+  "roomKitchen": "Bếp",
+  "roomBathroom": "Phòng tắm",
+  "roomOffice": "Phòng làm việc",
+  "roomGarage": "Gara",
+  "roomBalcony": "Ban công"
 }

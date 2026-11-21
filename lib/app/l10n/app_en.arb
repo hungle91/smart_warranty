@@ -2,5 +2,60 @@
   "@@locale": "en",
   "appTitle": "Smart Warranty",
   "homeTitle": "Home",
-  "homeEmpty": "No items yet"
+  "homeEmpty": "No items yet",
+  "settingsTitle": "Settings",
+  "categoriesAndRooms": "Categories & rooms",
+  "categoriesTab": "Categories",
+  "roomsTab": "Rooms",
+  "uncategorized": "Uncategorized",
+  "createNew": "+ Create new",
+  "searchHint": "Search",
+  "noResults": "No matches",
+  "actionRename": "Rename",
+  "actionHide": "Hide",
+  "actionUnhide": "Show",
+  "actionDelete": "Delete",
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+  "hiddenBadge": "Hidden",
+  "newCategoryTitle": "New category",
+  "newRoomTitle": "New room",
+  "renameTitle": "Rename",
+  "nameLabel": "Name",
+  "errNameRequired": "Name is required",
+  "errNameTooLong": "Name must be 40 characters or fewer",
+  "errNameDuplicate": "This name is already used",
+  "errGeneric": "Something went wrong. Try again.",
+  "deleteTitle": "Delete \"{name}\"?",
+  "@deleteTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "deleteConfirmBody": "{count, plural, =0{No items are affected.} =1{1 item will move to Uncategorized.} other{{count} items will move to Uncategorized.}}",
+  "@deleteConfirmBody": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "catTelevision": "TV",
+  "catMobile": "Phone",
+  "catLaptop": "Computer",
+  "catAirConditioner": "Air conditioner",
+  "catWashingMachine": "Washing machine",
+  "catRefrigerator": "Refrigerator",
+  "catWaterPurifier": "Water purifier",
+  "catVehicle": "Vehicle",
+  "catElectrical": "Electrical / inverter",
+  "catFurniture": "Furniture",
+  "catTools": "Tools",
+  "catJewelry": "Jewelry",
+  "catOther": "Other",
+  "roomLiving": "Living room",
+  "roomBedroom": "Bedroom",
+  "roomKitchen": "Kitchen",
+  "roomBathroom": "Bathroom",
+  "roomOffice": "Home office",
+  "roomGarage": "Garage",
+  "roomBalcony": "Balcony"
 }

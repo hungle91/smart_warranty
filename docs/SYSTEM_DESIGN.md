@@ -263,7 +263,7 @@ erDiagram
 
 Index: `name COLLATE NOCASE`, `warranty_end`, `category_id`, `room_id`, `barcode`, `serial_hash`, `deleted_at`.
 
-**`categories`** / **`rooms`**: `id`, `name`, `icon_key`, `is_system`, `is_hidden`, `sort_order`, `maintenance_default_days` (chỉ categories, cho gợi ý bảo dưỡng), `created_at`.
+**`categories`** / **`rooms`**: `id`, `name`, `icon_key`, `is_system`, `is_hidden`, `sort_order`, `maintenance_default_days` (chỉ categories, cho gợi ý bảo dưỡng), `created_at`. `name` nullable: mục hệ thống có id cố định (`sys_cat_*`, `sys_room_*`) và `name` NULL nghĩa là dùng tên mặc định theo ngôn ngữ từ ARB; đổi tên thì lưu `name`.
 
 - Mục mặc định (`is_system = 1`) được đổi tên và ẩn (`is_hidden`), không xóa cứng.
 - Mục tùy chỉnh xóa được. Đồ bên trong chuyển về "Chưa phân loại" (`ON DELETE SET NULL`). UI hỏi lại trước khi xóa: "3 đồ sẽ chuyển về Chưa phân loại".
@@ -312,7 +312,7 @@ Index: `name COLLATE NOCASE`, `warranty_end`, `category_id`, `room_id`, `barcode
 
 **`household_members`** (v1.2): `id`, `name`, `role`, `created_at`.
 
-**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec`, `analytics_opt_in` (false), `sort_mode`, `onboarding_done`, `ocr_free_uses`.
+**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec`, `analytics_opt_in` (false), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `defaults_seeded` (đã seed danh mục/phòng mặc định).
 
 **`entitlement_cache`** (singleton): `is_premium`, `product_id`, `expires_at`, `will_renew`, `updated_at`. Cách làm theo app_02/M21: app đọc được trạng thái Premium khi offline.
 

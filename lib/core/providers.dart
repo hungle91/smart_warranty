@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'crypto/crypto_service.dart';
 import 'db/app_database.dart';
+import 'utils/clock.dart';
 import 'utils/result.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>(
@@ -15,6 +16,8 @@ final cryptoServiceProvider = Provider<Result<CryptoService>>(
 final initialSettingsProvider = Provider<Map<String, String>>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
+
+final clockProvider = Provider<Clock>((ref) => DateTime.now);
 
 final dbFailureProvider = Provider<AppFailure?>(
   (ref) => throw UnimplementedError('override in bootstrap'),

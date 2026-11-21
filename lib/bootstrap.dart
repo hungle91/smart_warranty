@@ -14,6 +14,7 @@ import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
 import 'core/providers.dart';
 import 'core/utils/result.dart';
+import 'features/taxonomy/data/seed_defaults.dart';
 
 /// Init order (design section 10): DB/settings first; RevenueCat, Firebase, scheduler after first frame.
 Future<void> bootstrap() async {
@@ -35,11 +36,13 @@ Future<void> bootstrap() async {
   );
   Map<String, String> settings;
   try {
+    await seedDefaults(db, DateTime.now);
     settings = await db.readSettings();
   } catch (e) {
     dbFailure = UnknownFailure('db open failed: $e');
     await db.close().catchError((_) {});
     db = AppDatabase(NativeDatabase.memory());
+    await seedDefaults(db, DateTime.now);
     settings = {};
   }
 

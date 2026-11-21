@@ -23,9 +23,9 @@ class $CategoriesTable extends Categories
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
     'name',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _iconKeyMeta = const VerificationMeta(
     'iconKey',
@@ -134,8 +134,6 @@ class $CategoriesTable extends Categories
         _nameMeta,
         name.isAcceptableOrUnknown(data['name']!, _nameMeta),
       );
-    } else if (isInserting) {
-      context.missing(_nameMeta);
     }
     if (data.containsKey('icon_key')) {
       context.handle(
@@ -196,7 +194,7 @@ class $CategoriesTable extends Categories
       name: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}name'],
-      )!,
+      ),
       iconKey: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}icon_key'],
@@ -232,7 +230,7 @@ class $CategoriesTable extends Categories
 
 class CategoryRow extends DataClass implements Insertable<CategoryRow> {
   final String id;
-  final String name;
+  final String? name;
   final String iconKey;
   final bool isSystem;
   final bool isHidden;
@@ -241,7 +239,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
   final int createdAt;
   const CategoryRow({
     required this.id,
-    required this.name,
+    this.name,
     required this.iconKey,
     required this.isSystem,
     required this.isHidden,
@@ -253,7 +251,9 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
-    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
     map['icon_key'] = Variable<String>(iconKey);
     map['is_system'] = Variable<bool>(isSystem);
     map['is_hidden'] = Variable<bool>(isHidden);
@@ -268,7 +268,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
   CategoriesCompanion toCompanion(bool nullToAbsent) {
     return CategoriesCompanion(
       id: Value(id),
-      name: Value(name),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
       iconKey: Value(iconKey),
       isSystem: Value(isSystem),
       isHidden: Value(isHidden),
@@ -287,7 +287,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CategoryRow(
       id: serializer.fromJson<String>(json['id']),
-      name: serializer.fromJson<String>(json['name']),
+      name: serializer.fromJson<String?>(json['name']),
       iconKey: serializer.fromJson<String>(json['iconKey']),
       isSystem: serializer.fromJson<bool>(json['isSystem']),
       isHidden: serializer.fromJson<bool>(json['isHidden']),
@@ -303,7 +303,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'name': serializer.toJson<String>(name),
+      'name': serializer.toJson<String?>(name),
       'iconKey': serializer.toJson<String>(iconKey),
       'isSystem': serializer.toJson<bool>(isSystem),
       'isHidden': serializer.toJson<bool>(isHidden),
@@ -315,7 +315,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
 
   CategoryRow copyWith({
     String? id,
-    String? name,
+    Value<String?> name = const Value.absent(),
     String? iconKey,
     bool? isSystem,
     bool? isHidden,
@@ -324,7 +324,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
     int? createdAt,
   }) => CategoryRow(
     id: id ?? this.id,
-    name: name ?? this.name,
+    name: name.present ? name.value : this.name,
     iconKey: iconKey ?? this.iconKey,
     isSystem: isSystem ?? this.isSystem,
     isHidden: isHidden ?? this.isHidden,
@@ -391,7 +391,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
 
 class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
   final Value<String> id;
-  final Value<String> name;
+  final Value<String?> name;
   final Value<String> iconKey;
   final Value<bool> isSystem;
   final Value<bool> isHidden;
@@ -412,7 +412,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
   });
   CategoriesCompanion.insert({
     required String id,
-    required String name,
+    this.name = const Value.absent(),
     required String iconKey,
     this.isSystem = const Value.absent(),
     this.isHidden = const Value.absent(),
@@ -421,7 +421,6 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
     required int createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
-       name = Value(name),
        iconKey = Value(iconKey),
        createdAt = Value(createdAt);
   static Insertable<CategoryRow> custom({
@@ -451,7 +450,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
 
   CategoriesCompanion copyWith({
     Value<String>? id,
-    Value<String>? name,
+    Value<String?>? name,
     Value<String>? iconKey,
     Value<bool>? isSystem,
     Value<bool>? isHidden,
@@ -545,9 +544,9 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, RoomRow> {
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
     'name',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _iconKeyMeta = const VerificationMeta(
     'iconKey',
@@ -645,8 +644,6 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, RoomRow> {
         _nameMeta,
         name.isAcceptableOrUnknown(data['name']!, _nameMeta),
       );
-    } else if (isInserting) {
-      context.missing(_nameMeta);
     }
     if (data.containsKey('icon_key')) {
       context.handle(
@@ -698,7 +695,7 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, RoomRow> {
       name: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}name'],
-      )!,
+      ),
       iconKey: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}icon_key'],
@@ -730,7 +727,7 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, RoomRow> {
 
 class RoomRow extends DataClass implements Insertable<RoomRow> {
   final String id;
-  final String name;
+  final String? name;
   final String iconKey;
   final bool isSystem;
   final bool isHidden;
@@ -738,7 +735,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
   final int createdAt;
   const RoomRow({
     required this.id,
-    required this.name,
+    this.name,
     required this.iconKey,
     required this.isSystem,
     required this.isHidden,
@@ -749,7 +746,9 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
-    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
     map['icon_key'] = Variable<String>(iconKey);
     map['is_system'] = Variable<bool>(isSystem);
     map['is_hidden'] = Variable<bool>(isHidden);
@@ -761,7 +760,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
   RoomsCompanion toCompanion(bool nullToAbsent) {
     return RoomsCompanion(
       id: Value(id),
-      name: Value(name),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
       iconKey: Value(iconKey),
       isSystem: Value(isSystem),
       isHidden: Value(isHidden),
@@ -777,7 +776,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return RoomRow(
       id: serializer.fromJson<String>(json['id']),
-      name: serializer.fromJson<String>(json['name']),
+      name: serializer.fromJson<String?>(json['name']),
       iconKey: serializer.fromJson<String>(json['iconKey']),
       isSystem: serializer.fromJson<bool>(json['isSystem']),
       isHidden: serializer.fromJson<bool>(json['isHidden']),
@@ -790,7 +789,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'name': serializer.toJson<String>(name),
+      'name': serializer.toJson<String?>(name),
       'iconKey': serializer.toJson<String>(iconKey),
       'isSystem': serializer.toJson<bool>(isSystem),
       'isHidden': serializer.toJson<bool>(isHidden),
@@ -801,7 +800,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
 
   RoomRow copyWith({
     String? id,
-    String? name,
+    Value<String?> name = const Value.absent(),
     String? iconKey,
     bool? isSystem,
     bool? isHidden,
@@ -809,7 +808,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
     int? createdAt,
   }) => RoomRow(
     id: id ?? this.id,
-    name: name ?? this.name,
+    name: name.present ? name.value : this.name,
     iconKey: iconKey ?? this.iconKey,
     isSystem: isSystem ?? this.isSystem,
     isHidden: isHidden ?? this.isHidden,
@@ -860,7 +859,7 @@ class RoomRow extends DataClass implements Insertable<RoomRow> {
 
 class RoomsCompanion extends UpdateCompanion<RoomRow> {
   final Value<String> id;
-  final Value<String> name;
+  final Value<String?> name;
   final Value<String> iconKey;
   final Value<bool> isSystem;
   final Value<bool> isHidden;
@@ -879,7 +878,7 @@ class RoomsCompanion extends UpdateCompanion<RoomRow> {
   });
   RoomsCompanion.insert({
     required String id,
-    required String name,
+    this.name = const Value.absent(),
     required String iconKey,
     this.isSystem = const Value.absent(),
     this.isHidden = const Value.absent(),
@@ -887,7 +886,6 @@ class RoomsCompanion extends UpdateCompanion<RoomRow> {
     required int createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
-       name = Value(name),
        iconKey = Value(iconKey),
        createdAt = Value(createdAt);
   static Insertable<RoomRow> custom({
@@ -914,7 +912,7 @@ class RoomsCompanion extends UpdateCompanion<RoomRow> {
 
   RoomsCompanion copyWith({
     Value<String>? id,
-    Value<String>? name,
+    Value<String?>? name,
     Value<String>? iconKey,
     Value<bool>? isSystem,
     Value<bool>? isHidden,
@@ -2618,7 +2616,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 
 typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   required String id,
-  required String name,
+  Value<String?> name,
   required String iconKey,
   Value<bool> isSystem,
   Value<bool> isHidden,
@@ -2629,7 +2627,7 @@ typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
 });
 typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
   Value<String> id,
-  Value<String> name,
+  Value<String?> name,
   Value<String> iconKey,
   Value<bool> isSystem,
   Value<bool> isHidden,
@@ -2878,7 +2876,7 @@ class $$CategoriesTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
-                Value<String> name = const Value.absent(),
+                Value<String?> name = const Value.absent(),
                 Value<String> iconKey = const Value.absent(),
                 Value<bool> isSystem = const Value.absent(),
                 Value<bool> isHidden = const Value.absent(),
@@ -2900,7 +2898,7 @@ class $$CategoriesTableTableManager
           createCompanionCallback:
               ({
                 required String id,
-                required String name,
+                Value<String?> name = const Value.absent(),
                 required String iconKey,
                 Value<bool> isSystem = const Value.absent(),
                 Value<bool> isHidden = const Value.absent(),
@@ -2974,7 +2972,7 @@ typedef $$CategoriesTableProcessedTableManager =
     >;
 typedef $$RoomsTableCreateCompanionBuilder = RoomsCompanion Function({
   required String id,
-  required String name,
+  Value<String?> name,
   required String iconKey,
   Value<bool> isSystem,
   Value<bool> isHidden,
@@ -2984,7 +2982,7 @@ typedef $$RoomsTableCreateCompanionBuilder = RoomsCompanion Function({
 });
 typedef $$RoomsTableUpdateCompanionBuilder = RoomsCompanion Function({
   Value<String> id,
-  Value<String> name,
+  Value<String?> name,
   Value<String> iconKey,
   Value<bool> isSystem,
   Value<bool> isHidden,
@@ -3216,7 +3214,7 @@ class $$RoomsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
-                Value<String> name = const Value.absent(),
+                Value<String?> name = const Value.absent(),
                 Value<String> iconKey = const Value.absent(),
                 Value<bool> isSystem = const Value.absent(),
                 Value<bool> isHidden = const Value.absent(),
@@ -3236,7 +3234,7 @@ class $$RoomsTableTableManager
           createCompanionCallback:
               ({
                 required String id,
-                required String name,
+                Value<String?> name = const Value.absent(),
                 required String iconKey,
                 Value<bool> isSystem = const Value.absent(),
                 Value<bool> isHidden = const Value.absent(),
