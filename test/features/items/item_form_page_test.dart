@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -58,12 +60,16 @@ class FakeItemRepo implements ItemRepository {
 
 class FakeDraftStore implements ItemDraftStore {
   final drafts = <String, ItemFormValues>{};
+  Completer<void>? gate;
 
   @override
-  Future<ItemFormValues?> load(String key) async => drafts[key];
+  Future<ItemFormValues?> load(String key, String locale) async {
+    await gate?.future;
+    return drafts[key];
+  }
 
   @override
-  Future<void> save(String key, ItemFormValues values) async =>
+  Future<void> save(String key, ItemFormValues values, String locale) async =>
       drafts[key] = values;
 
   @override
@@ -71,12 +77,16 @@ class FakeDraftStore implements ItemDraftStore {
 }
 
 class FakeClassifierRepo implements ClassifierRepository {
-  @override
-  Stream<List<Classifier>> watchAll({bool includeHidden = false}) =>
-      Stream.value(const []);
+  FakeClassifierRepo([this.items = const []]);
+
+  final List<Classifier> items;
 
   @override
-  Future<List<Classifier>> list({bool includeHidden = false}) async => const [];
+  Stream<List<Classifier>> watchAll({bool includeHidden = false}) =>
+      Stream.value(items);
+
+  @override
+  Future<List<Classifier>> list({bool includeHidden = false}) async => items;
 
   @override
   Future<int> countItems(String id) async => 0;
@@ -110,6 +120,7 @@ void main() {
     String? itemId,
     Item? existing,
     String locale = 'vi',
+    Map<ClassifierKind, List<Classifier>> classifiers = const {},
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -119,7 +130,7 @@ void main() {
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(drafts),
       classifierRepositoryProvider.overrideWith(
-        (ref, kind) => FakeClassifierRepo(),
+        (ref, kind) => FakeClassifierRepo(classifiers[kind] ?? const []),
       ),
       initialSettingsProvider.overrideWithValue(const {}),
       clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
@@ -345,5 +356,116 @@ void main() {
   testWidgets('missing item shows a not-found message', (tester) async {
     await openForm(tester, itemId: 'nope');
     expect(find.text('Không tìm thấy đồ.'), findsOneWidget);
+  });
+
+  testWidgets('category and room are chosen through the picker and saved', (
+    tester,
+  ) async {
+    await openForm(
+      tester,
+      classifiers: {
+        ClassifierKind.category: [
+          const Classifier(
+            id: 'sys_cat_television',
+            name: null,
+            iconKey: 'television',
+            isSystem: true,
+            isHidden: false,
+            sortOrder: 0,
+          ),
+        ],
+        ClassifierKind.room: [
+          const Classifier(
+            id: 'sys_room_living',
+            name: null,
+            iconKey: 'couch',
+            isSystem: true,
+            isHidden: false,
+            sortOrder: 0,
+          ),
+        ],
+      },
+    );
+    await type(tester, 'Tên đồ *', 'Tivi phòng khách');
+    expect(find.text('Chưa phân loại'), findsNWidgets(2));
+
+    await tester.tap(find.text('Danh mục'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tivi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Phòng'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Phòng khách'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chưa phân loại'), findsNothing);
+
+    await tapSave(tester);
+    expect(repo.created.single.categoryId, 'sys_cat_television');
+    expect(repo.created.single.roomId, 'sys_room_living');
+  });
+
+  String priceText(WidgetTester tester, String label) =>
+      tester.widget<TextField>(field(label)).controller!.text;
+
+  testWidgets(
+    'price is reformatted on blur and when the currency changes (vi)',
+    (tester) async {
+      await openForm(tester);
+      await type(tester, 'Tên đồ *', 'Tủ');
+      await type(tester, 'Giá', '1250000');
+      await tester.tap(field('Nơi mua'));
+      await tester.pump();
+      expect(priceText(tester, 'Giá'), '1.250.000');
+
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('USD').last);
+      await tester.pumpAndSettle();
+      expect(priceText(tester, 'Giá'), '1.250.000,00');
+
+      await tapSave(tester);
+      expect(repo.created.single.price, const Money(125000000, 'USD'));
+    },
+  );
+
+  testWidgets('price uses English separators and USD by default (en)', (
+    tester,
+  ) async {
+    await openForm(tester, locale: 'en');
+    await type(tester, 'Item name *', 'Fridge');
+    await type(tester, 'Price', '1250.5');
+    await tester.tap(field('Retailer'));
+    await tester.pump();
+    expect(priceText(tester, 'Price'), '1,250.50');
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(repo.created.single.price, const Money(125050, 'USD'));
+  });
+
+  testWidgets('an invalid price shows an error and blocks saving', (
+    tester,
+  ) async {
+    await openForm(tester);
+    await type(tester, 'Tên đồ *', 'Tủ');
+    await type(tester, 'Giá', '-');
+    await tapSave(tester);
+    expect(find.text('Nhập số tiền hợp lệ'), findsOneWidget);
+    expect(repo.created, isEmpty);
+    await flushDraftTimer(tester);
+  });
+
+  testWidgets('a late draft offer is skipped once the user has typed', (
+    tester,
+  ) async {
+    drafts.drafts['new'] = const ItemFormValues(name: 'Bản nháp');
+    drafts.gate = Completer<void>();
+    await openForm(tester);
+    await type(tester, 'Tên đồ *', 'Đang gõ');
+    drafts.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Bạn có bản nháp chưa lưu'), findsNothing);
+    expect(find.text('Đang gõ'), findsOneWidget);
+    await flushDraftTimer(tester);
   });
 }

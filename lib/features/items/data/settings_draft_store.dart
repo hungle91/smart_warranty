@@ -20,7 +20,7 @@ class SettingsDraftStore implements ItemDraftStore {
   String _settingKey(String key) => 'draft_item_$key';
 
   @override
-  Future<ItemFormValues?> load(String key) async {
+  Future<ItemFormValues?> load(String key, String locale) async {
     final crypto = _crypto;
     if (crypto is! Ok<CryptoService>) return null;
     final row = await (_db.select(
@@ -34,21 +34,25 @@ class SettingsDraftStore implements ItemDraftStore {
         'value',
         _settingKey(key),
       );
-      if (r is! Ok<String>) return null;
-      return ItemFormValues.fromJson(
-        jsonDecode(r.value) as Map<String, Object?>,
-      );
+      if (r is Ok<String>) {
+        return ItemFormValues.fromJson(
+          jsonDecode(r.value) as Map<String, Object?>,
+          locale,
+        );
+      }
     } on Object {
-      return null;
+      // fall through to cleanup
     }
+    await clear(key);
+    return null;
   }
 
   @override
-  Future<void> save(String key, ItemFormValues values) async {
+  Future<void> save(String key, ItemFormValues values, String locale) async {
     final crypto = _crypto;
     if (crypto is! Ok<CryptoService>) return;
     final Uint8List blob = await crypto.value.encryptField(
-      jsonEncode(values.toJson()),
+      jsonEncode(values.toJson(locale)),
       'settings',
       'value',
       _settingKey(key),

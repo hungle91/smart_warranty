@@ -82,7 +82,7 @@ class ItemFormController extends Notifier<ItemFormView> {
   Future<void> _writeDraft() async {
     final store = ref.read(draftStoreProvider);
     if (state.dirty && !state.saved) {
-      await store.save(draftKey, state.values);
+      await store.save(draftKey, state.values, args.locale);
     } else if (!state.dirty) {
       await store.clear(draftKey);
     }

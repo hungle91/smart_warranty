@@ -103,15 +103,19 @@ abstract class ItemFormValues with _$ItemFormValues {
     );
   }
 
-  factory ItemFormValues.fromJson(Map<String, Object?> j) {
+  factory ItemFormValues.fromJson(Map<String, Object?> j, String locale) {
     DateTime? day(Object? v) => v == null ? null : fromEpochDay(v as int);
+    final currency = j['currency'] as String? ?? 'VND';
+    final minor = j['priceMinor'] as int?;
     return ItemFormValues(
       name: j['name'] as String? ?? '',
       categoryId: j['categoryId'] as String?,
       roomId: j['roomId'] as String?,
       purchaseDate: day(j['purchaseDate']),
-      priceText: j['priceText'] as String? ?? '',
-      currency: j['currency'] as String? ?? 'VND',
+      priceText: minor == null
+          ? j['priceRaw'] as String? ?? ''
+          : formatMinor(minor, currency, locale),
+      currency: currency,
       retailer: j['retailer'] as String? ?? '',
       mode: j['mode'] == 'until' ? WarrantyMode.until : WarrantyMode.months,
       monthsText: j['monthsText'] as String? ?? '',
@@ -125,24 +129,29 @@ abstract class ItemFormValues with _$ItemFormValues {
     );
   }
 
-  Map<String, Object?> toJson() => {
-    'name': name,
-    'categoryId': categoryId,
-    'roomId': roomId,
-    'purchaseDate': purchaseDate == null ? null : toEpochDay(purchaseDate!),
-    'priceText': priceText,
-    'currency': currency,
-    'retailer': retailer,
-    'mode': mode.name,
-    'monthsText': monthsText,
-    'untilDate': untilDate == null ? null : toEpochDay(untilDate!),
-    'brand': brand,
-    'model': model,
-    'serial': serial,
-    'barcode': barcode,
-    'invoiceNo': invoiceNo,
-    'notes': notes,
-  };
+  /// The price is stored as minor units so a draft survives a locale change.
+  Map<String, Object?> toJson(String locale) {
+    final minor = parseMinor(priceText, currency, locale);
+    return {
+      'name': name,
+      'categoryId': categoryId,
+      'roomId': roomId,
+      'purchaseDate': purchaseDate == null ? null : toEpochDay(purchaseDate!),
+      'priceMinor': minor,
+      if (minor == null && priceText.trim().isNotEmpty) 'priceRaw': priceText,
+      'currency': currency,
+      'retailer': retailer,
+      'mode': mode.name,
+      'monthsText': monthsText,
+      'untilDate': untilDate == null ? null : toEpochDay(untilDate!),
+      'brand': brand,
+      'model': model,
+      'serial': serial,
+      'barcode': barcode,
+      'invoiceNo': invoiceNo,
+      'notes': notes,
+    };
+  }
 }
 
 @freezed

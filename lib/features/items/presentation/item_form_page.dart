@@ -153,8 +153,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   }
 
   Future<void> _offerDraft() async {
-    final draft = await ref.read(draftStoreProvider).load(_ctrl.draftKey);
+    final draft = await ref
+        .read(draftStoreProvider)
+        .load(_ctrl.draftKey, _locale);
     if (!mounted || draft == null || draft == _args.initial) return;
+    if (ref.read(itemFormProvider(_args)).dirty) return;
     final l = AppLocalizations.of(context);
     final restore = await showDialog<bool>(
       context: context,
@@ -529,7 +532,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                   l.fieldBarcode,
                   (x, t) => x.copyWith(barcode: t),
                   error: err(ItemField.barcode),
-                  keyboardType: TextInputType.number,
                 ),
               ],
             ),

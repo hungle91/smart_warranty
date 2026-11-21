@@ -9,6 +9,7 @@ import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_form_controller.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
+import 'package:smart_warranty/features/items/data/settings_draft_store.dart';
 import 'package:smart_warranty/features/items/domain/item_validation.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -137,7 +138,10 @@ void main() {
         ),
       );
       await ctrl.flushDraft();
-      expect(await container.read(draftStoreProvider).load('new'), isNotNull);
+      expect(
+        await container.read(draftStoreProvider).load('new', 'vi'),
+        isNotNull,
+      );
 
       final out = await ctrl.submit();
       final saved = (out as SubmitDone).item;
@@ -147,7 +151,10 @@ void main() {
       expect(saved.warrantyEnd, DateTime.utc(2027, 3, 1));
       expect(saved.serial, 'SN-9');
       expect(view().saved, isTrue);
-      expect(await container.read(draftStoreProvider).load('new'), isNull);
+      expect(
+        await container.read(draftStoreProvider).load('new', 'vi'),
+        isNull,
+      );
     },
   );
 
@@ -171,10 +178,10 @@ void main() {
         notes: 'ghi chú',
       );
       final store = container.read(draftStoreProvider);
-      await store.save('abc', values);
-      expect(await store.load('abc'), values);
+      await store.save('abc', values, 'vi');
+      expect(await store.load('abc', 'vi'), values);
       await store.clear('abc');
-      expect(await store.load('abc'), isNull);
+      expect(await store.load('abc', 'vi'), isNull);
     });
 
     test('is stored encrypted, not as plaintext', () async {
@@ -182,6 +189,7 @@ void main() {
       await store.save(
         'new',
         const ItemFormValues(name: 'BÍ-MẬT', serial: 'SN-SECRET'),
+        'vi',
       );
       final row = await db.select(db.settings).getSingle();
       expect(row.key, 'draft_item_new');
@@ -193,9 +201,58 @@ void main() {
       container.dispose();
       ctrl = make(crypto: const Err(CryptoFailure('DEK missing')));
       final store = container.read(draftStoreProvider);
-      await store.save('new', const ItemFormValues(name: 'A'));
+      await store.save('new', const ItemFormValues(name: 'A'), 'vi');
       expect(await db.select(db.settings).get(), isEmpty);
-      expect(await store.load('new'), isNull);
+      expect(await store.load('new', 'vi'), isNull);
+    });
+
+    test('price survives a locale change between save and restore', () async {
+      final store = container.read(draftStoreProvider);
+      await store.save(
+        'new',
+        const ItemFormValues(name: 'A', priceText: '1.250.000'),
+        'vi',
+      );
+      final restored = await store.load('new', 'en');
+      expect(restored?.priceText, '1,250,000');
+
+      await store.save(
+        'usd',
+        const ItemFormValues(priceText: '1,250.50', currency: 'USD'),
+        'en',
+      );
+      expect((await store.load('usd', 'vi'))?.priceText, '1.250,50');
+    });
+
+    test('an unparsable price is kept verbatim', () async {
+      final store = container.read(draftStoreProvider);
+      await store.save('new', const ItemFormValues(priceText: 'abc'), 'vi');
+      expect((await store.load('new', 'en'))?.priceText, 'abc');
+    });
+
+    test('an unreadable draft row is removed on load', () async {
+      await db
+          .into(db.settings)
+          .insert(
+            SettingsCompanion.insert(
+              key: 'draft_item_new',
+              value: '%%not-base64%%',
+            ),
+          );
+      final store = container.read(draftStoreProvider);
+      expect(await store.load('new', 'vi'), isNull);
+      expect(await db.select(db.settings).get(), isEmpty);
+    });
+
+    test('a draft encrypted with another key is removed on load', () async {
+      final other = SettingsDraftStore(
+        db,
+        Ok(CryptoService(Uint8List.fromList(List.filled(32, 9)))),
+      );
+      await other.save('new', const ItemFormValues(name: 'A'), 'vi');
+      final store = container.read(draftStoreProvider);
+      expect(await store.load('new', 'vi'), isNull);
+      expect(await db.select(db.settings).get(), isEmpty);
     });
   });
 }
