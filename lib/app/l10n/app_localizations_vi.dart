@@ -31,6 +31,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get roomsTab => 'Phòng';
 
   @override
+  String get unnamedItem => 'Chưa đặt tên';
+
+  @override
   String get uncategorized => 'Chưa phân loại';
 
   @override

@@ -8,6 +8,7 @@ import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_dialogs.dart';
+import 'package:smart_warranty/features/taxonomy/presentation/classifier_picker.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_management_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -139,6 +140,105 @@ void main() {
     expect(find.text('Đổi tên'), findsOneWidget);
     expect(find.text('Xóa'), findsNothing);
   });
+  group('picker sheet', () {
+    final repo = _FakeRepo(const [
+      Classifier(
+        id: 'sys_cat_television',
+        name: null,
+        iconKey: 'television',
+        isSystem: true,
+        isHidden: false,
+        sortOrder: 0,
+      ),
+      Classifier(
+        id: 'c1',
+        name: 'Đồ cổ',
+        iconKey: 'package',
+        isSystem: false,
+        isHidden: false,
+        sortOrder: 10,
+      ),
+    ]);
+
+    Future<ClassifierPick? Function()> open(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(800, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      ClassifierPick? result;
+      await tester.pumpWidget(
+        host(
+          Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () async => result = await showClassifierPicker(
+                  context,
+                  kind: ClassifierKind.category,
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+          overrides: [
+            classifierRepositoryProvider.overrideWith((ref, kind) => repo),
+          ],
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      return () => result;
+    }
+
+    testWidgets('lists items, uncategorized and create-new; search filters', (
+      tester,
+    ) async {
+      await open(tester);
+      expect(find.text('Chưa phân loại'), findsOneWidget);
+      expect(find.text('Tivi'), findsOneWidget);
+      expect(find.text('Đồ cổ'), findsOneWidget);
+      expect(find.text('+ Tạo mới'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'cổ');
+      await tester.pumpAndSettle();
+      expect(find.text('Tivi'), findsNothing);
+      expect(find.text('Đồ cổ'), findsOneWidget);
+      expect(find.text('Chưa phân loại'), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'zzz');
+      await tester.pumpAndSettle();
+      expect(find.text('Không có kết quả'), findsOneWidget);
+    });
+
+    testWidgets('selecting an item returns its id', (tester) async {
+      final result = await open(tester);
+      await tester.tap(find.text('Đồ cổ'));
+      await tester.pumpAndSettle();
+      expect(result()?.id, 'c1');
+    });
+
+    testWidgets('uncategorized returns a pick with null id', (tester) async {
+      final result = await open(tester);
+      await tester.tap(find.text('Chưa phân loại'));
+      await tester.pumpAndSettle();
+      expect(result(), isNotNull);
+      expect(result()!.id, isNull);
+    });
+
+    testWidgets('create-new creates and returns the new id', (tester) async {
+      final result = await open(tester);
+      await tester.tap(find.text('+ Tạo mới'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        ),
+        'Mới',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
+      await tester.pumpAndSettle();
+      expect(result()?.id, 'new-id');
+    });
+  });
 }
 
 class _FakeRepo implements ClassifierRepository {
@@ -168,7 +268,16 @@ class _FakeRepo implements ClassifierRepository {
   Future<Result<Classifier>> get(String id) => throw UnimplementedError();
 
   @override
-  Future<Result<Classifier>> create(String name) => throw UnimplementedError();
+  Future<Result<Classifier>> create(String name) async => Ok(
+    Classifier(
+      id: 'new-id',
+      name: name,
+      iconKey: 'package',
+      isSystem: false,
+      isHidden: false,
+      sortOrder: 99,
+    ),
+  );
 
   @override
   Future<Result<void>> rename(String id, String name) =>

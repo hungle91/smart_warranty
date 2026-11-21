@@ -30,7 +30,7 @@
             "getter_name": "name",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": null,
+            "customConstraints": "COLLATE NOCASE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
@@ -135,7 +135,7 @@
             "getter_name": "name",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": null,
+            "customConstraints": "COLLATE NOCASE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
@@ -671,6 +671,44 @@
           }
         ]
       }
+    },
+    {
+      "id": 11,
+      "references": [
+        0
+      ],
+      "type": "index",
+      "data": {
+        "on": 0,
+        "name": "idx_categories_name",
+        "sql": null,
+        "unique": true,
+        "columns": [
+          {
+            "column": "name",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "references": [
+        1
+      ],
+      "type": "index",
+      "data": {
+        "on": 1,
+        "name": "idx_rooms_name",
+        "sql": null,
+        "unique": true,
+        "columns": [
+          {
+            "column": "name",
+            "order_by": null
+          }
+        ]
+      }
     }
   ],
   "fixed_sql": [
@@ -679,7 +717,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"categories\" (\"id\" TEXT NOT NULL, \"name\" TEXT NULL, \"icon_key\" TEXT NOT NULL, \"is_system\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_system\" IN (0, 1)), \"is_hidden\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_hidden\" IN (0, 1)), \"sort_order\" INTEGER NOT NULL DEFAULT 0, \"maintenance_default_days\" INTEGER NULL, \"created_at\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"categories\" (\"id\" TEXT NOT NULL, \"name\" TEXT COLLATE NOCASE, \"icon_key\" TEXT NOT NULL, \"is_system\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_system\" IN (0, 1)), \"is_hidden\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_hidden\" IN (0, 1)), \"sort_order\" INTEGER NOT NULL DEFAULT 0, \"maintenance_default_days\" INTEGER NULL, \"created_at\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
         }
       ]
     },
@@ -688,7 +726,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"rooms\" (\"id\" TEXT NOT NULL, \"name\" TEXT NULL, \"icon_key\" TEXT NOT NULL, \"is_system\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_system\" IN (0, 1)), \"is_hidden\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_hidden\" IN (0, 1)), \"sort_order\" INTEGER NOT NULL DEFAULT 0, \"created_at\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"rooms\" (\"id\" TEXT NOT NULL, \"name\" TEXT COLLATE NOCASE, \"icon_key\" TEXT NOT NULL, \"is_system\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_system\" IN (0, 1)), \"is_hidden\" INTEGER NOT NULL DEFAULT 0 CHECK (\"is_hidden\" IN (0, 1)), \"sort_order\" INTEGER NOT NULL DEFAULT 0, \"created_at\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
         }
       ]
     },
@@ -770,6 +808,24 @@
         {
           "dialect": "sqlite",
           "sql": "CREATE INDEX idx_items_deleted_at ON items (deleted_at)"
+        }
+      ]
+    },
+    {
+      "name": "idx_categories_name",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE UNIQUE INDEX idx_categories_name ON categories (name)"
+        }
+      ]
+    },
+    {
+      "name": "idx_rooms_name",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE UNIQUE INDEX idx_rooms_name ON rooms (name)"
         }
       ]
     }

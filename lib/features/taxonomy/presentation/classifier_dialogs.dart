@@ -62,7 +62,13 @@ class _ClassifierNameDialogState extends State<ClassifierNameDialog> {
 
   Future<void> _save() async {
     setState(() => _busy = true);
-    final error = await widget.submit(_controller.text);
+    String? error;
+    try {
+      error = await widget.submit(_controller.text);
+    } catch (_) {
+      if (!mounted) return;
+      error = AppLocalizations.of(context).errGeneric;
+    }
     if (!mounted) return;
     if (error == null) {
       Navigator.pop(context, true);

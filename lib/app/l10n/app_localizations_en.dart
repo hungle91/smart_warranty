@@ -31,6 +31,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roomsTab => 'Rooms';
 
   @override
+  String get unnamedItem => 'Unnamed';
+
+  @override
   String get uncategorized => 'Uncategorized';
 
   @override

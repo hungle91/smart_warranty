@@ -30,7 +30,7 @@ String classifierDisplayName(AppLocalizations l, Classifier c) {
     'sys_room_office' => l.roomOffice,
     'sys_room_garage' => l.roomGarage,
     'sys_room_balcony' => l.roomBalcony,
-    _ => c.id,
+    _ => l.unnamedItem,
   };
 }
 

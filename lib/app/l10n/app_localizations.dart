@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Rooms'**
   String get roomsTab;
 
+  /// No description provided for @unnamedItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed'**
+  String get unnamedItem;
+
   /// No description provided for @uncategorized.
   ///
   /// In en, this message translates to:

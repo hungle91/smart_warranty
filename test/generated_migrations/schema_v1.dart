@@ -25,7 +25,7 @@ class Categories extends Table with TableInfo {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'NULL',
+    $customConstraints: 'COLLATE NOCASE',
   );
   late final GeneratedColumn<String> iconKey = GeneratedColumn<String>(
     'icon_key',
@@ -131,7 +131,7 @@ class Rooms extends Table with TableInfo {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'NULL',
+    $customConstraints: 'COLLATE NOCASE',
   );
   late final GeneratedColumn<String> iconKey = GeneratedColumn<String>(
     'icon_key',
@@ -545,6 +545,14 @@ class DatabaseAtV1 extends GeneratedDatabase {
     'idx_items_deleted_at',
     'CREATE INDEX idx_items_deleted_at ON items (deleted_at)',
   );
+  late final Index idxCategoriesName = Index(
+    'idx_categories_name',
+    'CREATE UNIQUE INDEX idx_categories_name ON categories (name)',
+  );
+  late final Index idxRoomsName = Index(
+    'idx_rooms_name',
+    'CREATE UNIQUE INDEX idx_rooms_name ON rooms (name)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -561,6 +569,8 @@ class DatabaseAtV1 extends GeneratedDatabase {
     idxItemsBarcode,
     idxItemsSerialHash,
     idxItemsDeletedAt,
+    idxCategoriesName,
+    idxRoomsName,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([

@@ -79,6 +79,11 @@ class DriftClassifierRepository implements ClassifierRepository {
     try {
       return await body();
     } on SqliteException catch (e) {
+      if (e.extendedResultCode == 2067) {
+        return const Err(
+          ValidationFailure(null, [ClassifierError.nameDuplicate]),
+        );
+      }
       return Err(
         e.resultCode == 13
             ? StorageFullFailure(e.message)

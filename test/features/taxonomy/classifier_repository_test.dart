@@ -203,4 +203,19 @@ void main() {
       isA<NotFoundFailure>(),
     );
   });
+
+  test(
+    'database rejects duplicate names even when the use case is bypassed',
+    () async {
+      ok(await categories.create('Trùng'));
+      final r = await categories.create('trùng');
+      final failure = (r as Err).failure as ValidationFailure;
+      expect(failure.errors, [ClassifierError.nameDuplicate]);
+      expect(
+        (await categories.list()).where((c) => c.name != null),
+        hasLength(1),
+      );
+      ok(await rooms.create('Trùng'));
+    },
+  );
 }

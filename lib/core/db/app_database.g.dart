@@ -26,6 +26,7 @@ class $CategoriesTable extends Categories
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
+    $customConstraints: 'COLLATE NOCASE',
   );
   static const VerificationMeta _iconKeyMeta = const VerificationMeta(
     'iconKey',
@@ -547,6 +548,7 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, RoomRow> {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
+    $customConstraints: 'COLLATE NOCASE',
   );
   static const VerificationMeta _iconKeyMeta = const VerificationMeta(
     'iconKey',
@@ -2578,6 +2580,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_items_deleted_at',
     'CREATE INDEX idx_items_deleted_at ON items (deleted_at)',
   );
+  late final Index idxCategoriesName = Index(
+    'idx_categories_name',
+    'CREATE UNIQUE INDEX idx_categories_name ON categories (name)',
+  );
+  late final Index idxRoomsName = Index(
+    'idx_rooms_name',
+    'CREATE UNIQUE INDEX idx_rooms_name ON rooms (name)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2594,6 +2604,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxItemsBarcode,
     idxItemsSerialHash,
     idxItemsDeletedAt,
+    idxCategoriesName,
+    idxRoomsName,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
