@@ -391,6 +391,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Balcony'**
   String get roomBalcony;
+
+  /// No description provided for @itemFormNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get itemFormNewTitle;
+
+  /// No description provided for @itemFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get itemFormEditTitle;
+
+  /// No description provided for @closeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeTooltip;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get fieldName;
+
+  /// No description provided for @requiredMark.
+  ///
+  /// In en, this message translates to:
+  /// **'required'**
+  String get requiredMark;
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get fieldRoom;
+
+  /// No description provided for @sectionPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get sectionPurchase;
+
+  /// No description provided for @fieldPurchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date'**
+  String get fieldPurchaseDate;
+
+  /// No description provided for @fieldPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get fieldPrice;
+
+  /// No description provided for @fieldRetailer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retailer'**
+  String get fieldRetailer;
+
+  /// No description provided for @sectionWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get sectionWarranty;
+
+  /// No description provided for @modeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get modeMonths;
+
+  /// No description provided for @modeUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get modeUntil;
+
+  /// No description provided for @fieldMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get fieldMonths;
+
+  /// No description provided for @monthsSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'months'**
+  String get monthsSuffix;
+
+  /// No description provided for @fieldExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty expires on'**
+  String get fieldExpiryDate;
+
+  /// No description provided for @warrantyExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {date}'**
+  String warrantyExpires(String date);
+
+  /// No description provided for @sectionProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product details'**
+  String get sectionProduct;
+
+  /// No description provided for @fieldBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get fieldBrand;
+
+  /// No description provided for @fieldModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get fieldModel;
+
+  /// No description provided for @fieldSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number'**
+  String get fieldSerial;
+
+  /// No description provided for @fieldBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get fieldBarcode;
+
+  /// No description provided for @sectionInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt & notes'**
+  String get sectionInvoice;
+
+  /// No description provided for @fieldInvoiceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice number'**
+  String get fieldInvoiceNo;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
+
+  /// No description provided for @errItemNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 160 characters or fewer'**
+  String get errItemNameTooLong;
+
+  /// No description provided for @errPurchaseInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date can\'t be in the future'**
+  String get errPurchaseInFuture;
+
+  /// No description provided for @errNeedPurchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date is needed to calculate expiry'**
+  String get errNeedPurchaseDate;
+
+  /// No description provided for @errEndBeforePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry can\'t be before the purchase date'**
+  String get errEndBeforePurchase;
+
+  /// No description provided for @errPriceNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Price can\'t be negative'**
+  String get errPriceNegative;
+
+  /// No description provided for @errPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get errPriceInvalid;
+
+  /// No description provided for @errMonthsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to 600 months'**
+  String get errMonthsRange;
+
+  /// No description provided for @errFieldTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long (max {max} characters)'**
+  String errFieldTooLong(int max);
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// No description provided for @discardKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get discardKeepEditing;
+
+  /// No description provided for @discardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discardConfirm;
+
+  /// No description provided for @draftFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unsaved draft'**
+  String get draftFoundTitle;
+
+  /// No description provided for @draftRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get draftRestore;
+
+  /// No description provided for @saveErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This item no longer exists.'**
+  String get saveErrNotFound;
+
+  /// No description provided for @saveErrStale.
+  ///
+  /// In en, this message translates to:
+  /// **'This item was changed elsewhere. Go back and open it again.'**
+  String get saveErrStale;
+
+  /// No description provided for @saveErrCrypto.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t protect or read the encrypted data.'**
+  String get saveErrCrypto;
+
+  /// No description provided for @saveErrStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage space.'**
+  String get saveErrStorage;
+
+  /// No description provided for @loadErrCrypto.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read the encrypted data. Restore from a backup.'**
+  String get loadErrCrypto;
+
+  /// No description provided for @loadErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found.'**
+  String get loadErrNotFound;
 }
 
 class _AppLocalizationsDelegate

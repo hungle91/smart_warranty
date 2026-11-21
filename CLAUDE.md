@@ -50,7 +50,7 @@ Current wiring:
 
 - `lib/main.dart` → `bootstrap()` (`lib/bootstrap.dart`) → `ProviderScope(SmartWarrantyApp)`. Init order per design §10: DB/settings before first frame; RevenueCat, Firebase, scheduler after first frame.
 - `lib/app/app.dart`: `MaterialApp.router` with light/dark themes, `ThemeMode.system`, `AppLocalizations` delegates.
-- `lib/app/router.dart`: global `appRouter` (GoRouter); `/` → `HomePage`, `/settings` → `SettingsPage`, `/settings/categories-rooms` → `ClassifierManagementPage`. Planned deep links: `/item/:id`, `/reminders` (from notifications).
+- `lib/app/router.dart`: global `appRouter` (GoRouter); `/` → `HomePage`, `/item/new` and `/item/:id/edit` → `ItemFormPage`, `/settings` → `SettingsPage`, `/settings/categories-rooms` → `ClassifierManagementPage`. Planned deep links: `/item/:id`, `/reminders` (from notifications).
 - `lib/app/theme/`: `app_theme.dart` (`buildTheme(Brightness)`), `color_schemes.dart`, `spacing.dart`, `typography.dart` (bundled BeVietnamPro font), `status_colors.dart` (`StatusColors` `ThemeExtension` for warranty status chips/rings; status is always shown as icon + text, never color alone).
 
 ## Gotchas

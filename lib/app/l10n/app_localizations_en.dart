@@ -166,4 +166,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roomBalcony => 'Balcony';
+
+  @override
+  String get itemFormNewTitle => 'Add item';
+
+  @override
+  String get itemFormEditTitle => 'Edit item';
+
+  @override
+  String get closeTooltip => 'Close';
+
+  @override
+  String get fieldName => 'Item name';
+
+  @override
+  String get requiredMark => 'required';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldRoom => 'Room';
+
+  @override
+  String get sectionPurchase => 'Purchase';
+
+  @override
+  String get fieldPurchaseDate => 'Purchase date';
+
+  @override
+  String get fieldPrice => 'Price';
+
+  @override
+  String get fieldRetailer => 'Retailer';
+
+  @override
+  String get sectionWarranty => 'Warranty';
+
+  @override
+  String get modeMonths => 'Months';
+
+  @override
+  String get modeUntil => 'Expiry date';
+
+  @override
+  String get fieldMonths => 'Months';
+
+  @override
+  String get monthsSuffix => 'months';
+
+  @override
+  String get fieldExpiryDate => 'Warranty expires on';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'Expires: $date';
+  }
+
+  @override
+  String get sectionProduct => 'Product details';
+
+  @override
+  String get fieldBrand => 'Brand';
+
+  @override
+  String get fieldModel => 'Model';
+
+  @override
+  String get fieldSerial => 'Serial number';
+
+  @override
+  String get fieldBarcode => 'Barcode';
+
+  @override
+  String get sectionInvoice => 'Receipt & notes';
+
+  @override
+  String get fieldInvoiceNo => 'Invoice number';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get clearDate => 'Clear date';
+
+  @override
+  String get errItemNameTooLong => 'Name must be 160 characters or fewer';
+
+  @override
+  String get errPurchaseInFuture => 'Purchase date can\'t be in the future';
+
+  @override
+  String get errNeedPurchaseDate =>
+      'Purchase date is needed to calculate expiry';
+
+  @override
+  String get errEndBeforePurchase =>
+      'Expiry can\'t be before the purchase date';
+
+  @override
+  String get errPriceNegative => 'Price can\'t be negative';
+
+  @override
+  String get errPriceInvalid => 'Enter a valid amount';
+
+  @override
+  String get errMonthsRange => 'Enter 0 to 600 months';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'Too long (max $max characters)';
+  }
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardKeepEditing => 'Keep editing';
+
+  @override
+  String get discardConfirm => 'Discard';
+
+  @override
+  String get draftFoundTitle => 'You have an unsaved draft';
+
+  @override
+  String get draftRestore => 'Restore';
+
+  @override
+  String get saveErrNotFound => 'This item no longer exists.';
+
+  @override
+  String get saveErrStale =>
+      'This item was changed elsewhere. Go back and open it again.';
+
+  @override
+  String get saveErrCrypto => 'Couldn\'t protect or read the encrypted data.';
+
+  @override
+  String get saveErrStorage => 'Not enough storage space.';
+
+  @override
+  String get loadErrCrypto =>
+      'Can\'t read the encrypted data. Restore from a backup.';
+
+  @override
+  String get loadErrNotFound => 'Item not found.';
 }

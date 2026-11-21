@@ -61,7 +61,7 @@ class DriftItemRepository implements ItemRepository {
       return const Err(NotFoundFailure('item not found'));
     }
     if (item.rev != existing.rev) {
-      return const Err(ValidationFailure('stale item revision'));
+      return const Err(ValidationFailure(staleRevisionMessage));
     }
     final stored = item.copyWith(
       createdAt: DateTime.fromMillisecondsSinceEpoch(

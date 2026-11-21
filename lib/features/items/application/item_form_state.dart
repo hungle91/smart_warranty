@@ -1,0 +1,162 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../../core/utils/money_format.dart';
+import '../domain/dates.dart';
+import '../domain/item.dart';
+import '../domain/item_validation.dart';
+import '../domain/warranty_period.dart';
+
+part 'item_form_state.freezed.dart';
+
+enum WarrantyMode { months, until }
+
+/// Declaration order is the on-screen order; the first failing field wins.
+enum ItemField {
+  name,
+  category,
+  room,
+  purchaseDate,
+  price,
+  retailer,
+  warrantyMonths,
+  warrantyEnd,
+  brand,
+  model,
+  serial,
+  barcode,
+  invoiceNo,
+  notes,
+}
+
+const detailsFields = {
+  ItemField.brand,
+  ItemField.model,
+  ItemField.serial,
+  ItemField.barcode,
+};
+
+const invoiceFields = {ItemField.invoiceNo, ItemField.notes};
+
+ItemField fieldOf(ItemError e) => switch (e) {
+  ItemError.nameRequired || ItemError.nameTooLong => ItemField.name,
+  ItemError.purchaseInFuture ||
+  ItemError.purchaseDateRequiredForMonths => ItemField.purchaseDate,
+  ItemError.priceNegative ||
+  ItemError.currencyInvalid ||
+  ItemError.priceInvalid => ItemField.price,
+  ItemError.retailerTooLong => ItemField.retailer,
+  ItemError.monthsOutOfRange => ItemField.warrantyMonths,
+  ItemError.endBeforePurchase => ItemField.warrantyEnd,
+  ItemError.brandTooLong => ItemField.brand,
+  ItemError.modelTooLong => ItemField.model,
+  ItemError.serialTooLong => ItemField.serial,
+  ItemError.barcodeTooLong => ItemField.barcode,
+  ItemError.invoiceNoTooLong => ItemField.invoiceNo,
+  ItemError.notesTooLong => ItemField.notes,
+};
+
+@freezed
+abstract class ItemFormValues with _$ItemFormValues {
+  const ItemFormValues._();
+
+  const factory ItemFormValues({
+    @Default('') String name,
+    String? categoryId,
+    String? roomId,
+    DateTime? purchaseDate,
+    @Default('') String priceText,
+    @Default('VND') String currency,
+    @Default('') String retailer,
+    @Default(WarrantyMode.months) WarrantyMode mode,
+    @Default('') String monthsText,
+    DateTime? untilDate,
+    @Default('') String brand,
+    @Default('') String model,
+    @Default('') String serial,
+    @Default('') String barcode,
+    @Default('') String invoiceNo,
+    @Default('') String notes,
+  }) = _ItemFormValues;
+
+  factory ItemFormValues.fromItem(Item i, String locale, String defaultCur) {
+    final price = i.price;
+    final w = i.warranty;
+    return ItemFormValues(
+      name: i.name,
+      categoryId: i.categoryId,
+      roomId: i.roomId,
+      purchaseDate: i.purchaseDate,
+      priceText: price == null
+          ? ''
+          : formatMinor(price.minor, price.currency, locale),
+      currency: price?.currency ?? defaultCur,
+      retailer: i.retailer ?? '',
+      mode: w is WarrantyUntil ? WarrantyMode.until : WarrantyMode.months,
+      monthsText: w is WarrantyMonths ? '${w.months}' : '',
+      untilDate: w is WarrantyUntil ? w.end : null,
+      brand: i.brand ?? '',
+      model: i.model ?? '',
+      serial: i.serial ?? '',
+      barcode: i.barcode ?? '',
+      invoiceNo: i.invoiceNo ?? '',
+      notes: i.notes ?? '',
+    );
+  }
+
+  factory ItemFormValues.fromJson(Map<String, Object?> j) {
+    DateTime? day(Object? v) => v == null ? null : fromEpochDay(v as int);
+    return ItemFormValues(
+      name: j['name'] as String? ?? '',
+      categoryId: j['categoryId'] as String?,
+      roomId: j['roomId'] as String?,
+      purchaseDate: day(j['purchaseDate']),
+      priceText: j['priceText'] as String? ?? '',
+      currency: j['currency'] as String? ?? 'VND',
+      retailer: j['retailer'] as String? ?? '',
+      mode: j['mode'] == 'until' ? WarrantyMode.until : WarrantyMode.months,
+      monthsText: j['monthsText'] as String? ?? '',
+      untilDate: day(j['untilDate']),
+      brand: j['brand'] as String? ?? '',
+      model: j['model'] as String? ?? '',
+      serial: j['serial'] as String? ?? '',
+      barcode: j['barcode'] as String? ?? '',
+      invoiceNo: j['invoiceNo'] as String? ?? '',
+      notes: j['notes'] as String? ?? '',
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'name': name,
+    'categoryId': categoryId,
+    'roomId': roomId,
+    'purchaseDate': purchaseDate == null ? null : toEpochDay(purchaseDate!),
+    'priceText': priceText,
+    'currency': currency,
+    'retailer': retailer,
+    'mode': mode.name,
+    'monthsText': monthsText,
+    'untilDate': untilDate == null ? null : toEpochDay(untilDate!),
+    'brand': brand,
+    'model': model,
+    'serial': serial,
+    'barcode': barcode,
+    'invoiceNo': invoiceNo,
+    'notes': notes,
+  };
+}
+
+@freezed
+abstract class ItemFormView with _$ItemFormView {
+  const ItemFormView._();
+
+  const factory ItemFormView({
+    required ItemFormValues values,
+    required ItemFormValues initial,
+    @Default(<ItemField>{}) Set<ItemField> touched,
+    @Default(false) bool submitted,
+    @Default(false) bool saving,
+    @Default(false) bool saved,
+  }) = _ItemFormView;
+
+  bool get dirty => values != initial;
+}

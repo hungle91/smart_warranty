@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -19,6 +20,7 @@ import 'features/taxonomy/data/seed_defaults.dart';
 /// Init order (design section 10): DB/settings first; RevenueCat, Firebase, scheduler after first frame.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting();
 
   final dir = await getApplicationDocumentsDirectory();
   final dbFile = File(p.join(dir.path, 'db.sqlite'));

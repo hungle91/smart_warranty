@@ -165,4 +165,148 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get roomBalcony => 'Ban công';
+
+  @override
+  String get itemFormNewTitle => 'Thêm đồ';
+
+  @override
+  String get itemFormEditTitle => 'Sửa đồ';
+
+  @override
+  String get closeTooltip => 'Đóng';
+
+  @override
+  String get fieldName => 'Tên đồ';
+
+  @override
+  String get requiredMark => 'bắt buộc';
+
+  @override
+  String get fieldCategory => 'Danh mục';
+
+  @override
+  String get fieldRoom => 'Phòng';
+
+  @override
+  String get sectionPurchase => 'Mua hàng';
+
+  @override
+  String get fieldPurchaseDate => 'Ngày mua';
+
+  @override
+  String get fieldPrice => 'Giá';
+
+  @override
+  String get fieldRetailer => 'Nơi mua';
+
+  @override
+  String get sectionWarranty => 'Bảo hành';
+
+  @override
+  String get modeMonths => 'Số tháng';
+
+  @override
+  String get modeUntil => 'Ngày hết hạn';
+
+  @override
+  String get fieldMonths => 'Số tháng';
+
+  @override
+  String get monthsSuffix => 'tháng';
+
+  @override
+  String get fieldExpiryDate => 'Hết hạn vào ngày';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'Hết hạn: $date';
+  }
+
+  @override
+  String get sectionProduct => 'Chi tiết sản phẩm';
+
+  @override
+  String get fieldBrand => 'Hãng';
+
+  @override
+  String get fieldModel => 'Model';
+
+  @override
+  String get fieldSerial => 'Số serial';
+
+  @override
+  String get fieldBarcode => 'Mã vạch';
+
+  @override
+  String get sectionInvoice => 'Hóa đơn & ghi chú';
+
+  @override
+  String get fieldInvoiceNo => 'Số hóa đơn';
+
+  @override
+  String get fieldNotes => 'Ghi chú';
+
+  @override
+  String get clearDate => 'Xóa ngày';
+
+  @override
+  String get errItemNameTooLong => 'Tên tối đa 160 ký tự';
+
+  @override
+  String get errPurchaseInFuture => 'Ngày mua không được ở tương lai';
+
+  @override
+  String get errNeedPurchaseDate => 'Cần ngày mua để tính hạn';
+
+  @override
+  String get errEndBeforePurchase => 'Hạn bảo hành phải sau ngày mua';
+
+  @override
+  String get errPriceNegative => 'Giá không được âm';
+
+  @override
+  String get errPriceInvalid => 'Nhập số tiền hợp lệ';
+
+  @override
+  String get errMonthsRange => 'Nhập từ 0 đến 600 tháng';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'Quá dài (tối đa $max ký tự)';
+  }
+
+  @override
+  String get discardTitle => 'Bỏ thay đổi?';
+
+  @override
+  String get discardKeepEditing => 'Tiếp tục sửa';
+
+  @override
+  String get discardConfirm => 'Bỏ';
+
+  @override
+  String get draftFoundTitle => 'Bạn có bản nháp chưa lưu';
+
+  @override
+  String get draftRestore => 'Khôi phục';
+
+  @override
+  String get saveErrNotFound => 'Đồ này không còn tồn tại.';
+
+  @override
+  String get saveErrStale =>
+      'Đồ này đã được sửa ở nơi khác. Hãy quay lại và mở lại.';
+
+  @override
+  String get saveErrCrypto => 'Không thể bảo vệ hoặc đọc dữ liệu đã mã hóa.';
+
+  @override
+  String get saveErrStorage => 'Không đủ dung lượng lưu trữ.';
+
+  @override
+  String get loadErrCrypto =>
+      'Không đọc được dữ liệu đã mã hóa. Hãy khôi phục từ bản sao lưu.';
+
+  @override
+  String get loadErrNotFound => 'Không tìm thấy đồ.';
 }

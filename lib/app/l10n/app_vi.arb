@@ -30,13 +30,17 @@
   "deleteTitle": "Xóa \"{name}\"?",
   "@deleteTitle": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "deleteConfirmBody": "{count, plural, =0{Không có đồ nào bị ảnh hưởng.} other{{count} đồ sẽ chuyển về Chưa phân loại.}}",
   "@deleteConfirmBody": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "catTelevision": "Tivi",
@@ -58,5 +62,65 @@
   "roomBathroom": "Phòng tắm",
   "roomOffice": "Phòng làm việc",
   "roomGarage": "Gara",
-  "roomBalcony": "Ban công"
+  "roomBalcony": "Ban công",
+  "itemFormNewTitle": "Thêm đồ",
+  "itemFormEditTitle": "Sửa đồ",
+  "closeTooltip": "Đóng",
+  "fieldName": "Tên đồ",
+  "requiredMark": "bắt buộc",
+  "fieldCategory": "Danh mục",
+  "fieldRoom": "Phòng",
+  "sectionPurchase": "Mua hàng",
+  "fieldPurchaseDate": "Ngày mua",
+  "fieldPrice": "Giá",
+  "fieldRetailer": "Nơi mua",
+  "sectionWarranty": "Bảo hành",
+  "modeMonths": "Số tháng",
+  "modeUntil": "Ngày hết hạn",
+  "fieldMonths": "Số tháng",
+  "monthsSuffix": "tháng",
+  "fieldExpiryDate": "Hết hạn vào ngày",
+  "warrantyExpires": "Hết hạn: {date}",
+  "@warrantyExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionProduct": "Chi tiết sản phẩm",
+  "fieldBrand": "Hãng",
+  "fieldModel": "Model",
+  "fieldSerial": "Số serial",
+  "fieldBarcode": "Mã vạch",
+  "sectionInvoice": "Hóa đơn & ghi chú",
+  "fieldInvoiceNo": "Số hóa đơn",
+  "fieldNotes": "Ghi chú",
+  "clearDate": "Xóa ngày",
+  "errItemNameTooLong": "Tên tối đa 160 ký tự",
+  "errPurchaseInFuture": "Ngày mua không được ở tương lai",
+  "errNeedPurchaseDate": "Cần ngày mua để tính hạn",
+  "errEndBeforePurchase": "Hạn bảo hành phải sau ngày mua",
+  "errPriceNegative": "Giá không được âm",
+  "errPriceInvalid": "Nhập số tiền hợp lệ",
+  "errMonthsRange": "Nhập từ 0 đến 600 tháng",
+  "errFieldTooLong": "Quá dài (tối đa {max} ký tự)",
+  "@errFieldTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "discardTitle": "Bỏ thay đổi?",
+  "discardKeepEditing": "Tiếp tục sửa",
+  "discardConfirm": "Bỏ",
+  "draftFoundTitle": "Bạn có bản nháp chưa lưu",
+  "draftRestore": "Khôi phục",
+  "saveErrNotFound": "Đồ này không còn tồn tại.",
+  "saveErrStale": "Đồ này đã được sửa ở nơi khác. Hãy quay lại và mở lại.",
+  "saveErrCrypto": "Không thể bảo vệ hoặc đọc dữ liệu đã mã hóa.",
+  "saveErrStorage": "Không đủ dung lượng lưu trữ.",
+  "loadErrCrypto": "Không đọc được dữ liệu đã mã hóa. Hãy khôi phục từ bản sao lưu.",
+  "loadErrNotFound": "Không tìm thấy đồ."
 }

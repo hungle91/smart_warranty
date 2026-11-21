@@ -30,13 +30,17 @@
   "deleteTitle": "Delete \"{name}\"?",
   "@deleteTitle": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "deleteConfirmBody": "{count, plural, =0{No items are affected.} =1{1 item will move to Uncategorized.} other{{count} items will move to Uncategorized.}}",
   "@deleteConfirmBody": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "catTelevision": "TV",
@@ -58,5 +62,65 @@
   "roomBathroom": "Bathroom",
   "roomOffice": "Home office",
   "roomGarage": "Garage",
-  "roomBalcony": "Balcony"
+  "roomBalcony": "Balcony",
+  "itemFormNewTitle": "Add item",
+  "itemFormEditTitle": "Edit item",
+  "closeTooltip": "Close",
+  "fieldName": "Item name",
+  "requiredMark": "required",
+  "fieldCategory": "Category",
+  "fieldRoom": "Room",
+  "sectionPurchase": "Purchase",
+  "fieldPurchaseDate": "Purchase date",
+  "fieldPrice": "Price",
+  "fieldRetailer": "Retailer",
+  "sectionWarranty": "Warranty",
+  "modeMonths": "Months",
+  "modeUntil": "Expiry date",
+  "fieldMonths": "Months",
+  "monthsSuffix": "months",
+  "fieldExpiryDate": "Warranty expires on",
+  "warrantyExpires": "Expires: {date}",
+  "@warrantyExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionProduct": "Product details",
+  "fieldBrand": "Brand",
+  "fieldModel": "Model",
+  "fieldSerial": "Serial number",
+  "fieldBarcode": "Barcode",
+  "sectionInvoice": "Receipt & notes",
+  "fieldInvoiceNo": "Invoice number",
+  "fieldNotes": "Notes",
+  "clearDate": "Clear date",
+  "errItemNameTooLong": "Name must be 160 characters or fewer",
+  "errPurchaseInFuture": "Purchase date can't be in the future",
+  "errNeedPurchaseDate": "Purchase date is needed to calculate expiry",
+  "errEndBeforePurchase": "Expiry can't be before the purchase date",
+  "errPriceNegative": "Price can't be negative",
+  "errPriceInvalid": "Enter a valid amount",
+  "errMonthsRange": "Enter 0 to 600 months",
+  "errFieldTooLong": "Too long (max {max} characters)",
+  "@errFieldTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "discardTitle": "Discard changes?",
+  "discardKeepEditing": "Keep editing",
+  "discardConfirm": "Discard",
+  "draftFoundTitle": "You have an unsaved draft",
+  "draftRestore": "Restore",
+  "saveErrNotFound": "This item no longer exists.",
+  "saveErrStale": "This item was changed elsewhere. Go back and open it again.",
+  "saveErrCrypto": "Couldn't protect or read the encrypted data.",
+  "saveErrStorage": "Not enough storage space.",
+  "loadErrCrypto": "Can't read the encrypted data. Restore from a backup.",
+  "loadErrNotFound": "Item not found."
 }

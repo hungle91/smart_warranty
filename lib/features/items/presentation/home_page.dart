@@ -23,6 +23,11 @@ class HomePage extends StatelessWidget {
         ],
       ),
       body: Center(child: Text(l10n.homeEmpty)),
+      floatingActionButton: FloatingActionButton(
+        tooltip: l10n.itemFormNewTitle,
+        onPressed: () => context.push('/item/new'),
+        child: const Icon(AppIcons.plus),
+      ),
     );
   }
 }

@@ -82,6 +82,25 @@ void main() {
     });
   });
 
+  group('text length limits', () {
+    final cases = <ItemError, Item Function(String)>{
+      ItemError.retailerTooLong: (v) => item().copyWith(retailer: v),
+      ItemError.brandTooLong: (v) => item().copyWith(brand: v),
+      ItemError.modelTooLong: (v) => item().copyWith(model: v),
+      ItemError.serialTooLong: (v) => item().copyWith(serial: v),
+      ItemError.barcodeTooLong: (v) => item().copyWith(barcode: v),
+      ItemError.invoiceNoTooLong: (v) => item().copyWith(invoiceNo: v),
+      ItemError.notesTooLong: (v) => item().copyWith(notes: v),
+    };
+    cases.forEach((error, build) {
+      final max = itemTextLimits[error]!;
+      test('${error.name}: $max ok, ${max + 1} rejected', () {
+        expect(validateItem(build('a' * max), today), isEmpty);
+        expect(validateItem(build('a' * (max + 1)), today), [error]);
+      });
+    });
+  });
+
   group('warrantyEnd', () {
     final cases = <String, (DateTime, int, DateTime)>{
       '31/01 + 1 → 28/02/2025': (d(2025, 1, 31), 1, d(2025, 2, 28)),

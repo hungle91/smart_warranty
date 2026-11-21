@@ -1,0 +1,201 @@
+import 'dart:typed_data';
+
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/application/item_form_controller.dart';
+import 'package:smart_warranty/features/items/application/item_form_state.dart';
+import 'package:smart_warranty/features/items/domain/item_validation.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/taxonomy/data/seed_defaults.dart';
+
+void main() {
+  late AppDatabase db;
+  late ProviderContainer container;
+  late ItemFormController ctrl;
+
+  ItemFormController make({
+    Result<CryptoService>? crypto,
+    String locale = 'vi',
+  }) {
+    container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        cryptoServiceProvider.overrideWithValue(
+          crypto ?? Ok(CryptoService(Uint8List.fromList(List.filled(32, 5)))),
+        ),
+        clockProvider.overrideWithValue(() => DateTime.utc(2026, 6, 15, 9)),
+      ],
+    );
+    final args = (base: null, initial: const ItemFormValues(), locale: locale);
+    container.listen(itemFormProvider(args), (_, _) {});
+    return container.read(itemFormProvider(args).notifier);
+  }
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    ctrl = make();
+  });
+  tearDown(() async {
+    container.dispose();
+    await db.close();
+  });
+
+  ItemFormView view() => container.read(itemFormProvider(ctrl.args));
+
+  test(
+    'empty name: submit is invalid at the name field and nothing saved',
+    () async {
+      final out = await ctrl.submit();
+      expect((out as SubmitInvalid).firstField, ItemField.name);
+      expect(ctrl.visibleErrors[ItemField.name], ItemError.nameRequired);
+      expect(await db.select(db.items).get(), isEmpty);
+    },
+  );
+
+  test('errors stay hidden until the field is touched or submit is tried', () {
+    ctrl.update((v) => v.copyWith(name: ''));
+    expect(ctrl.visibleErrors, isEmpty);
+    ctrl.touch(ItemField.name);
+    expect(ctrl.visibleErrors.keys, [ItemField.name]);
+  });
+
+  test('months without purchase date points at the purchase date field', () {
+    ctrl.update((v) => v.copyWith(name: 'A', monthsText: '12'));
+    expect(
+      ctrl.errorsOf(view().values)[ItemField.purchaseDate],
+      ItemError.purchaseDateRequiredForMonths,
+    );
+  });
+
+  test('until mode needs no purchase date', () {
+    ctrl.update(
+      (v) => v.copyWith(
+        name: 'A',
+        mode: WarrantyMode.until,
+        untilDate: DateTime.utc(2027, 1, 1),
+      ),
+    );
+    expect(ctrl.errorsOf(view().values), isEmpty);
+  });
+
+  test('unparsable price is reported as priceInvalid', () {
+    ctrl.update((v) => v.copyWith(name: 'A', priceText: 'abc'));
+    expect(
+      ctrl.errorsOf(view().values)[ItemField.price],
+      ItemError.priceInvalid,
+    );
+  });
+
+  test('first failing field follows on-screen order', () async {
+    ctrl.update(
+      (v) => v.copyWith(name: 'A', brand: 'b' * 81, priceText: 'abc'),
+    );
+    expect((await ctrl.submit() as SubmitInvalid).firstField, ItemField.price);
+  });
+
+  test(
+    'buildItem maps price by locale/currency, warranty and trimmed text',
+    () {
+      final item = ctrl.buildItem(
+        ItemFormValues(
+          name: '  Tủ lạnh ',
+          purchaseDate: DateTime.utc(2026, 1, 31),
+          priceText: '14.990.000',
+          currency: 'VND',
+          monthsText: '24',
+          brand: ' LG ',
+          serial: '  ',
+        ),
+      );
+      expect(item.price, const Money(14990000, 'VND'));
+      expect(item.warranty, const WarrantyMonths(24));
+      expect(item.warrantyEnd, DateTime.utc(2028, 1, 31));
+      expect(item.brand, 'LG');
+      expect(item.serial, isNull);
+    },
+  );
+
+  test(
+    'valid submit saves the item with the entered data and clears the draft',
+    () async {
+      await seedDefaults(db, DateTime.now);
+      ctrl.update(
+        (v) => v.copyWith(
+          name: 'Máy giặt',
+          categoryId: 'sys_cat_washing_machine',
+          purchaseDate: DateTime.utc(2026, 3, 1),
+          priceText: '8.500.000',
+          monthsText: '12',
+          serial: 'SN-9',
+        ),
+      );
+      await ctrl.flushDraft();
+      expect(await container.read(draftStoreProvider).load('new'), isNotNull);
+
+      final out = await ctrl.submit();
+      final saved = (out as SubmitDone).item;
+      expect(saved.id, isNotEmpty);
+      expect(saved.name, 'Máy giặt');
+      expect(saved.price, const Money(8500000, 'VND'));
+      expect(saved.warrantyEnd, DateTime.utc(2027, 3, 1));
+      expect(saved.serial, 'SN-9');
+      expect(view().saved, isTrue);
+      expect(await container.read(draftStoreProvider).load('new'), isNull);
+    },
+  );
+
+  test('dirty tracks changes against the initial values', () {
+    expect(view().dirty, isFalse);
+    ctrl.update((v) => v.copyWith(name: 'x'));
+    expect(view().dirty, isTrue);
+    ctrl.update((v) => v.copyWith(name: ''));
+    expect(view().dirty, isFalse);
+  });
+
+  group('draft store', () {
+    test('round-trips all fields', () async {
+      final values = ItemFormValues(
+        name: 'Tivi',
+        categoryId: 'c',
+        purchaseDate: DateTime.utc(2026, 2, 3),
+        priceText: '1',
+        mode: WarrantyMode.until,
+        untilDate: DateTime.utc(2028, 2, 3),
+        notes: 'ghi chú',
+      );
+      final store = container.read(draftStoreProvider);
+      await store.save('abc', values);
+      expect(await store.load('abc'), values);
+      await store.clear('abc');
+      expect(await store.load('abc'), isNull);
+    });
+
+    test('is stored encrypted, not as plaintext', () async {
+      final store = container.read(draftStoreProvider);
+      await store.save(
+        'new',
+        const ItemFormValues(name: 'BÍ-MẬT', serial: 'SN-SECRET'),
+      );
+      final row = await db.select(db.settings).getSingle();
+      expect(row.key, 'draft_item_new');
+      expect(row.value, isNot(contains('SECRET')));
+      expect(row.value, isNot(contains('BÍ')));
+    });
+
+    test('is skipped when the crypto service is unavailable', () async {
+      container.dispose();
+      ctrl = make(crypto: const Err(CryptoFailure('DEK missing')));
+      final store = container.read(draftStoreProvider);
+      await store.save('new', const ItemFormValues(name: 'A'));
+      expect(await db.select(db.settings).get(), isEmpty);
+      expect(await store.load('new'), isNull);
+    });
+  });
+}
