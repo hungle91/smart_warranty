@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thêm đồ</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+*{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div style="--bg:#F6FAF9;--card:#FFFFFF;--cont:#EEF4F3;--on:#0F172A;--onv:#475569;--pri:#0F766E;--onpri:#FFFFFF;--pc:#E3F4F1;--onpc:#0B4F4A;--out:#6B7F7C;--ov:#CBD5D3;--err:#B91C1C;--okt:#166534; position:relative; width:390px; height:844px; overflow:hidden; background:var(--bg); color:var(--on); font-family:'Be Vietnam Pro',Roboto,sans-serif; font-size:16px">
+  <div style="display:flex; align-items:center; gap:4px; padding:8px 8px 0">
+    <a href="03-home.html" aria-label="Đóng" style="width:48px; height:48px; display:flex; align-items:center; justify-content:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </a>
+    <h1 style="margin:0; font-size:22px; line-height:28px; font-weight:600">Thêm đồ</h1>
+  </div>
+
+  <div style="padding:8px 16px 0; display:flex; flex-direction:column; gap:16px">
+    <div style="display:flex; gap:8px">
+      <div style="width:64px; height:64px; border-radius:12px; background:var(--pc); color:var(--pri); display:flex; align-items:center; justify-content:center" role="img" aria-label="Ảnh đã chọn">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v11H3zM8 21h8"/></svg>
+      </div>
+      <a href="#" style="min-height:64px; padding:0 14px; border-radius:12px; border:1px dashed var(--out); display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pri)">+ Ảnh</a>
+      <a href="#" style="min-height:64px; padding:0 14px; border-radius:12px; border:1px dashed var(--out); display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pri)">+ Hóa đơn</a>
+    </div>
+
+    <label style="display:block">
+      <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Tên đồ <span style="color:var(--err)">*</span> <span style="font-weight:400; color:var(--onv)">(bắt buộc)</span></span>
+      <input type="text" value="Máy lạnh Daikin" style="width:100%; height:56px; border-radius:12px; border:2px solid var(--pri); background:var(--cont); padding:0 16px; font:inherit; color:var(--on)">
+    </label>
+
+    <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px">
+      <label style="display:block">
+        <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Danh mục</span>
+        <span style="height:56px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 16px; display:flex; align-items:center; justify-content:space-between; font-size:16px">Điện lạnh <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </label>
+      <label style="display:block">
+        <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Phòng</span>
+        <span style="height:56px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 16px; display:flex; align-items:center; justify-content:space-between; font-size:16px">Phòng ngủ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </label>
+    </div>
+
+    <div style="background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+      <h2 style="margin:0; font-size:16px; font-weight:600">Mua hàng</h2>
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px">
+        <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Ngày mua</span>
+          <input type="text" value="12/11/2026" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label>
+        <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Giá (₫)</span>
+          <input type="text" inputmode="decimal" value="14.990.000" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on); font-variant-numeric:tabular-nums"></label>
+      </div>
+      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Nơi mua</span>
+        <input type="text" value="Điện Máy Xanh" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label>
+    </div>
+
+    <div style="background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+      <h2 style="margin:0; font-size:16px; font-weight:600">Bảo hành</h2>
+      <div style="display:flex; gap:8px">
+        
+          <span style="height:44px; padding:0 14px; display:flex; align-items:center; border-radius:12px; font-size:14px; font-weight:600;border:1px solid var(--out);">6</span>
+        
+          <span style="height:44px; padding:0 14px; display:flex; align-items:center; border-radius:12px; font-size:14px; font-weight:600;border:1px solid var(--out);">12</span>
+        
+          <span style="height:44px; padding:0 14px; display:flex; align-items:center; border-radius:12px; font-size:14px; font-weight:600;background:var(--pc); color:var(--onpc); border:1px solid var(--pri);">24</span>
+        
+          <span style="height:44px; padding:0 14px; display:flex; align-items:center; border-radius:12px; font-size:14px; font-weight:600;border:1px solid var(--out);">36</span>
+        
+          <span style="height:44px; padding:0 14px; display:flex; align-items:center; border-radius:12px; font-size:14px; font-weight:600;border:1px solid var(--out);">tháng</span>
+        
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--okt); font-weight:600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span>Hết hạn 12/11/2028<span style="display:block; font-weight:400; color:var(--onv)">Nhắc trước 30, 7, 0 ngày</span></span>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:0">
+      <a href="#" style="min-height:52px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; border-top:1px solid var(--ov)">Chi tiết sản phẩm <span style="color:var(--onv); font-weight:400">brand, model, serial</span></a>
+    </div>
+  </div>
+
+  <div style="position:absolute; left:0; right:0; bottom:0; padding:12px 16px 24px; background:var(--cont); box-shadow:0 -4px 16px rgba(15,23,42,.10)">
+    <a href="07-item-detail.html" style="height:56px; border-radius:16px; background:var(--pri); color:var(--onpri); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:600">Lưu</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập CSV</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+*{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div style="--bg:#F6FAF9;--card:#FFFFFF;--cont:#EEF4F3;--on:#0F172A;--onv:#475569;--pri:#0F766E;--onpri:#FFFFFF;--pc:#E3F4F1;--onpc:#0B4F4A;--out:#6B7F7C; position:relative; width:390px; height:844px; overflow:hidden; background:var(--bg); color:var(--on); font-family:'Be Vietnam Pro',Roboto,sans-serif; font-size:16px">
+  <div style="display:flex; align-items:center; gap:4px; padding:8px 8px 0">
+    <a href="12-settings.html" aria-label="Quay lại" style="width:48px; height:48px; display:flex; align-items:center; justify-content:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <h1 style="margin:0; font-size:22px; line-height:28px; font-weight:600">Nhập từ CSV</h1>
+  </div>
+
+  <div style="padding:8px 16px 0; display:flex; flex-direction:column; gap:14px">
+    <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:16px; background:var(--pc); color:var(--onpc)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></svg>
+      <span style="flex:1"><span style="display:block; font-size:14px; font-weight:600">do-gia-dung.csv</span><span style="display:block; font-size:12px">47 dòng · 5 cột · đã nhận dạng tự động</span></span>
+    </div>
+
+    <h2 style="margin:0; font-size:16px; font-weight:600">Ghép cột với trường của app</h2>
+
+    <div style="display:flex; flex-direction:column; gap:8px">
+      
+        <div style="display:flex; align-items:center; gap:8px; background:var(--card); border-radius:12px; padding:8px 12px; min-height:56px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+          <span style="flex:1; min-width:0">
+            <span style="display:block; font-size:12px; color:var(--onv)">Cột trong file</span>
+            <span style="display:block; font-size:14px; font-weight:600">Tên thiết bị</span>
+            <span style="display:block; font-size:12px; color:var(--onv)">Tivi Samsung 55</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--onv)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="width:150px; height:44px; border-radius:10px; border:1px solid var(--out); background:var(--cont); padding:0 10px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; flex:none">Tên đồ<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+      
+        <div style="display:flex; align-items:center; gap:8px; background:var(--card); border-radius:12px; padding:8px 12px; min-height:56px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+          <span style="flex:1; min-width:0">
+            <span style="display:block; font-size:12px; color:var(--onv)">Cột trong file</span>
+            <span style="display:block; font-size:14px; font-weight:600">Ngày mua</span>
+            <span style="display:block; font-size:12px; color:var(--onv)">12/11/2026</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--onv)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="width:150px; height:44px; border-radius:10px; border:1px solid var(--out); background:var(--cont); padding:0 10px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; flex:none">Ngày mua<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+      
+        <div style="display:flex; align-items:center; gap:8px; background:var(--card); border-radius:12px; padding:8px 12px; min-height:56px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+          <span style="flex:1; min-width:0">
+            <span style="display:block; font-size:12px; color:var(--onv)">Cột trong file</span>
+            <span style="display:block; font-size:14px; font-weight:600">Giá tiền</span>
+            <span style="display:block; font-size:12px; color:var(--onv)">14990000</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--onv)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="width:150px; height:44px; border-radius:10px; border:1px solid var(--out); background:var(--cont); padding:0 10px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; flex:none">Giá<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+      
+        <div style="display:flex; align-items:center; gap:8px; background:var(--card); border-radius:12px; padding:8px 12px; min-height:56px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+          <span style="flex:1; min-width:0">
+            <span style="display:block; font-size:12px; color:var(--onv)">Cột trong file</span>
+            <span style="display:block; font-size:14px; font-weight:600">Thời hạn BH</span>
+            <span style="display:block; font-size:12px; color:var(--onv)">24</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--onv)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="width:150px; height:44px; border-radius:10px; border:1px solid var(--out); background:var(--cont); padding:0 10px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; flex:none">Bảo hành<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+      
+        <div style="display:flex; align-items:center; gap:8px; background:var(--card); border-radius:12px; padding:8px 12px; min-height:56px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+          <span style="flex:1; min-width:0">
+            <span style="display:block; font-size:12px; color:var(--onv)">Cột trong file</span>
+            <span style="display:block; font-size:14px; font-weight:600">Ghi chú khác</span>
+            <span style="display:block; font-size:12px; color:var(--onv)">Mua trả góp</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--onv)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span style="width:150px; height:44px; border-radius:10px; border:1px solid var(--out); background:var(--cont); padding:0 10px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; flex:none">Bỏ qua<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+      
+    </div>
+  </div>
+
+  <div style="position:absolute; left:0; right:0; bottom:0; padding:12px 16px 24px; background:var(--cont); box-shadow:0 -4px 16px rgba(15,23,42,.10)">
+    <a href="03-home.html" style="height:56px; border-radius:16px; background:var(--pri); color:var(--onpri); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:600">Nhập 47 dòng</a>
+  </div>
+</div>
+</body>
+</html>

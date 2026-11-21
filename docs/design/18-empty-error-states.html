@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty và error states</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+*{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div style="--bg:#F6FAF9;--card:#FFFFFF;--on:#0F172A;--onv:#475569;--pri:#0F766E;--onpri:#FFFFFF;--pc:#E3F4F1;--onpc:#0B4F4A;--eb:#FEE2E2;--et:#991B1B;--err:#B91C1C;--onerr:#FFFFFF; width:760px; height:844px; overflow:hidden; background:var(--bg); color:var(--on); font-family:'Be Vietnam Pro',Roboto,sans-serif; padding:32px; display:flex; flex-direction:column; gap:20px">
+  <div>
+    <h1 style="margin:0; font-size:24px; line-height:32px; font-weight:700">Empty &amp; error states</h1>
+    <div style="font-size:14px; color:var(--onv)">Mỗi màn có nội dung riêng: nêu nguyên nhân, cách sửa và đúng 1 hành động chính.</div>
+  </div>
+
+  <div style="flex:1; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:repeat(2, minmax(0, 1fr)); gap:16px">
+    
+      <div style="background:var(--card); border-radius:24px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+        <div style="width:72px; height:72px; border-radius:36px; display:flex; align-items:center; justify-content:center; background:var(--pc); color:var(--onpc);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/></svg>
+        </div>
+        <div style="font-size:12px; font-weight:600; color:var(--onv)">Trang chủ · chưa có đồ</div>
+        <h2 style="margin:0; font-size:16px; line-height:24px; font-weight:600">Bắt đầu với món đồ đắt nhất</h2>
+        <p style="margin:0; font-size:14px; line-height:20px; color:var(--onv)">Chụp hóa đơn, Smart Warranty sẽ tự điền phần còn lại.</p>
+        
+          <a href="#" style="min-height:48px; padding:0 20px; border-radius:14px; display:flex; align-items:center; font-size:14px; font-weight:600; background:var(--pri); color:var(--onpri);">Quét hóa đơn</a>
+        
+      </div>
+    
+      <div style="background:var(--card); border-radius:24px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+        <div style="width:72px; height:72px; border-radius:36px; display:flex; align-items:center; justify-content:center; background:var(--pc); color:var(--onpc);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5M8.5 8.5l5 5M13.5 8.5l-5 5"/></svg>
+        </div>
+        <div style="font-size:12px; font-weight:600; color:var(--onv)">Tìm kiếm · không có kết quả</div>
+        <h2 style="margin:0; font-size:16px; line-height:24px; font-weight:600">Không tìm thấy &quot;tủ lạng&quot;</h2>
+        <p style="margin:0; font-size:14px; line-height:20px; color:var(--onv)">Thử tên khác hoặc bỏ bớt bộ lọc.</p>
+        
+          <a href="#" style="min-height:48px; padding:0 20px; border-radius:14px; display:flex; align-items:center; font-size:14px; font-weight:600; background:var(--pc); color:var(--onpc);">Xóa bộ lọc</a>
+        
+      </div>
+    
+      <div style="background:var(--card); border-radius:24px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+        <div style="width:72px; height:72px; border-radius:36px; display:flex; align-items:center; justify-content:center; background:var(--pc); color:var(--onpc);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0M9 11l2 2 4-4"/></svg>
+        </div>
+        <div style="font-size:12px; font-weight:600; color:var(--onv)">Nhắc hạn · trống</div>
+        <h2 style="margin:0; font-size:16px; line-height:24px; font-weight:600">Không có gì cần nhắc</h2>
+        <p style="margin:0; font-size:14px; line-height:20px; color:var(--onv)">Không có hạn nào trong 30 ngày tới. Bạn đang kiểm soát tốt!</p>
+        
+      </div>
+    
+      <div style="background:var(--card); border-radius:24px; padding:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
+        <div style="width:72px; height:72px; border-radius:36px; display:flex; align-items:center; justify-content:center; background:var(--eb); color:var(--et);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg>
+        </div>
+        <div style="font-size:12px; font-weight:600; color:var(--onv)">Lỗi giải mã dữ liệu</div>
+        <h2 style="margin:0; font-size:16px; line-height:24px; font-weight:600">Không đọc được dữ liệu đã mã hóa</h2>
+        <p style="margin:0; font-size:14px; line-height:20px; color:var(--onv)">Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có.</p>
+        
+          <a href="#" style="min-height:48px; padding:0 20px; border-radius:14px; display:flex; align-items:center; font-size:14px; font-weight:600; background:var(--err); color:var(--onerr);">Khôi phục</a>
+        
+      </div>
+    
+  </div>
+</div>
+</body>
+</html>
