@@ -59,3 +59,17 @@ Current wiring:
 - Icons: `phosphor_flutter`.
 - `test/widget_test.dart` asserts the app boots and shows text `Home`; update it when Home changes.
 - Android hardening lives in `android/app/src/main/AndroidManifest.xml` (last commit); review new plugins for permissions they add to the manifest (design §13). Release build still signs with the debug key (TODO in `android/app/build.gradle.kts`).
+
+## Agent skills
+
+### Issue tracker
+
+Issue nằm trong GitHub Issues của repo (dùng CLI `gh`). Xem `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Dùng 5 nhãn chuẩn: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Xem `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: một `GLOSSARY.md` + `docs/adr/` ở gốc repo. Xem `docs/agents/domain.md`.
