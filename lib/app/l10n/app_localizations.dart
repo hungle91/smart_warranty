@@ -667,6 +667,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item not found.'**
   String get loadErrNotFound;
+
+  /// No description provided for @navReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get navReminders;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @emptyHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with your most expensive item'**
+  String get emptyHomeTitle;
+
+  /// No description provided for @emptyHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item and Smart Warranty will track its warranty and remind you before it expires.'**
+  String get emptyHomeBody;
+
+  /// No description provided for @emptyHomeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add manually'**
+  String get emptyHomeAction;
+
+  /// No description provided for @fabAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get fabAddItem;
+
+  /// No description provided for @itemDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {name}'**
+  String itemDeleted(String name);
+
+  /// No description provided for @actionUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @itemMenuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get itemMenuTooltip;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,125 @@
+import 'dart:async';
+
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/application/item_draft_store.dart';
+import 'package:smart_warranty/features/items/application/item_form_state.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_repository.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
+
+class FakeItemRepo implements ItemRepository {
+  FakeItemRepo({this.existing, List<Item> items = const []})
+    : _items = [...items];
+
+  final Item? existing;
+  final List<Item> _items;
+  final created = <Item>[];
+  final updated = <Item>[];
+  final _changes = StreamController<void>.broadcast();
+
+  List<Item> get live => _items.where((i) => i.deletedAt == null).toList();
+
+  @override
+  Future<Result<Item>> create(Item item) async {
+    created.add(item);
+    _items.add(item);
+    _changes.add(null);
+    return Ok(item);
+  }
+
+  @override
+  Future<Result<Item>> update(Item item) async {
+    updated.add(item);
+    return Ok(item);
+  }
+
+  @override
+  Future<Result<Item>> get(String id) async {
+    final found = existing ?? _items.where((i) => i.id == id).firstOrNull;
+    return found == null ? const Err(NotFoundFailure()) : Ok(found);
+  }
+
+  @override
+  Stream<List<Item>> watchAll() {
+    late StreamController<List<Item>> controller;
+    StreamSubscription<void>? sub;
+    controller = StreamController<List<Item>>(
+      onListen: () {
+        controller.add(live);
+        sub = _changes.stream.listen((_) => controller.add(live));
+      },
+      onCancel: () => sub?.cancel(),
+    );
+    return controller.stream;
+  }
+
+  Result<void> _mark(String id, DateTime? deletedAt) {
+    final i = _items.indexWhere((x) => x.id == id);
+    if (i < 0) return const Err(NotFoundFailure());
+    _items[i] = _items[i].copyWith(deletedAt: deletedAt);
+    _changes.add(null);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> softDelete(String id) async =>
+      _mark(id, DateTime.utc(2026, 6, 15));
+
+  @override
+  Future<Result<void>> restore(String id) async => _mark(id, null);
+
+  @override
+  Future<int> purgeDeletedBefore(DateTime cutoff) => throw UnimplementedError();
+}
+
+class FakeDraftStore implements ItemDraftStore {
+  final drafts = <String, ItemFormValues>{};
+  Completer<void>? gate;
+
+  @override
+  Future<ItemFormValues?> load(String key, String locale) async {
+    await gate?.future;
+    return drafts[key];
+  }
+
+  @override
+  Future<void> save(String key, ItemFormValues values, String locale) async =>
+      drafts[key] = values;
+
+  @override
+  Future<void> clear(String key) async => drafts.remove(key);
+}
+
+class FakeClassifierRepo implements ClassifierRepository {
+  FakeClassifierRepo([this.items = const []]);
+
+  final List<Classifier> items;
+
+  @override
+  Stream<List<Classifier>> watchAll({bool includeHidden = false}) =>
+      Stream.value(items);
+
+  @override
+  Future<List<Classifier>> list({bool includeHidden = false}) async => items;
+
+  @override
+  Future<int> countItems(String id) async => 0;
+
+  @override
+  Future<Result<void>> delete(String id) => throw UnimplementedError();
+
+  @override
+  Future<Result<Classifier>> get(String id) => throw UnimplementedError();
+
+  @override
+  Future<Result<Classifier>> create(String name) => throw UnimplementedError();
+
+  @override
+  Future<Result<void>> rename(String id, String name) =>
+      throw UnimplementedError();
+
+  @override
+  Future<Result<void>> setHidden(String id, {required bool hidden}) =>
+      throw UnimplementedError();
+}

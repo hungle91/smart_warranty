@@ -122,5 +122,22 @@
   "saveErrCrypto": "Couldn't protect or read the encrypted data.",
   "saveErrStorage": "Not enough storage space.",
   "loadErrCrypto": "Can't read the encrypted data. Restore from a backup.",
-  "loadErrNotFound": "Item not found."
+  "loadErrNotFound": "Item not found.",
+  "navReminders": "Reminders",
+  "navReports": "Reports",
+  "emptyHomeTitle": "Start with your most expensive item",
+  "emptyHomeBody": "Add your first item and Smart Warranty will track its warranty and remind you before it expires.",
+  "emptyHomeAction": "Add manually",
+  "fabAddItem": "Add item",
+  "itemDeleted": "Deleted {name}",
+  "@itemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionUndo": "Undo",
+  "actionEdit": "Edit",
+  "itemMenuTooltip": "More actions"
 }

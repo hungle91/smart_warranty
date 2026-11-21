@@ -42,6 +42,13 @@ void main() {
     });
   });
 
+  test('formatPrice uses the locale currency symbol and digits', () {
+    final vnd = formatPrice(14990000, 'VND', 'vi');
+    expect(vnd, contains('14.990.000'));
+    expect(vnd, contains('₫'));
+    expect(formatPrice(125050, 'USD', 'en'), r'$1,250.50');
+  });
+
   test('defaultCurrency prefers a valid configured value, then locale', () {
     expect(defaultCurrency('vi', null), 'VND');
     expect(defaultCurrency('en', null), 'USD');

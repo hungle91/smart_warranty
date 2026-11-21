@@ -50,14 +50,14 @@ Current wiring:
 
 - `lib/main.dart` → `bootstrap()` (`lib/bootstrap.dart`) → `ProviderScope(SmartWarrantyApp)`. Init order per design §10: DB/settings before first frame; RevenueCat, Firebase, scheduler after first frame.
 - `lib/app/app.dart`: `MaterialApp.router` with light/dark themes, `ThemeMode.system`, `AppLocalizations` delegates.
-- `lib/app/router.dart`: global `appRouter` (GoRouter); `/` → `HomePage`, `/item/new` and `/item/:id/edit` → `ItemFormPage`, `/settings` → `SettingsPage`, `/settings/categories-rooms` → `ClassifierManagementPage`. Planned deep links: `/item/:id`, `/reminders` (from notifications).
+- `lib/app/router.dart`: `createRouter()` (global `appRouter` for the app; tests build their own). A `StatefulShellRoute` with 4 tabs (`/` Home, `/reminders`, `/reports`, `/settings` → `/settings/categories-rooms`) inside `AppShell`'s `NavigationBar`; `/item/new` and `/item/:id/edit` (`ItemFormPage`) sit outside the shell so they cover the bar. Planned deep links: `/item/:id`, `/reminders` (from notifications).
 - `lib/app/theme/`: `app_theme.dart` (`buildTheme(Brightness)`), `color_schemes.dart`, `spacing.dart`, `typography.dart` (bundled BeVietnamPro font), `status_colors.dart` (`StatusColors` `ThemeExtension` for warranty status chips/rings; status is always shown as icon + text, never color alone).
 
 ## Gotchas
 
 - UI imports come from `package:material_ui/material_ui.dart` (not `package:flutter/material.dart`). Match that in new code.
 - Icons: Phosphor glyphs via `AppIcons` (`lib/app/theme/phosphor_icons.dart`). Do not import `package:phosphor_flutter`: 2.1.0 does not compile on Flutter 3.50 (it extends the final `IconData`); the dependency stays only to bundle its font. Add icons by copying the codepoint from the package's `phosphor_icons_regular.dart`.
-- `test/widget_test.dart` asserts the app boots and shows text `Home`; update it when Home changes.
+- `test/widget_test.dart` boots the real app with fakes from `test/support/fakes.dart` (no Drift: its stream timers hang widget tests) and asserts `Home` plus the empty state; update it when Home changes.
 - Android hardening lives in `android/app/src/main/AndroidManifest.xml` (last commit); review new plugins for permissions they add to the manifest (design §13). Release build still signs with the debug key (TODO in `android/app/build.gradle.kts`).
 
 ## Agent skills

@@ -312,4 +312,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadErrNotFound => 'Item not found.';
+
+  @override
+  String get navReminders => 'Reminders';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get emptyHomeTitle => 'Start with your most expensive item';
+
+  @override
+  String get emptyHomeBody =>
+      'Add your first item and Smart Warranty will track its warranty and remind you before it expires.';
+
+  @override
+  String get emptyHomeAction => 'Add manually';
+
+  @override
+  String get fabAddItem => 'Add item';
+
+  @override
+  String itemDeleted(String name) {
+    return 'Deleted $name';
+  }
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get itemMenuTooltip => 'More actions';
 }

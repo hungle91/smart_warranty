@@ -4,10 +4,54 @@ import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_form_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
+import 'shell/app_shell.dart';
 
-final appRouter = GoRouter(
+final appRouter = createRouter();
+
+GoRouter createRouter() => GoRouter(
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const HomePage()),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => AppShell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/', builder: (context, state) => const HomePage()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/reminders',
+              builder: (context, state) =>
+                  TitledPlaceholderPage(title: (l) => l.navReminders),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/reports',
+              builder: (context, state) =>
+                  TitledPlaceholderPage(title: (l) => l.navReports),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/settings',
+              builder: (context, state) => const SettingsPage(),
+              routes: [
+                GoRoute(
+                  path: 'categories-rooms',
+                  builder: (context, state) => const ClassifierManagementPage(),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
     GoRoute(
       path: '/item/new',
       builder: (context, state) => const ItemFormPage(),
@@ -16,16 +60,6 @@ final appRouter = GoRouter(
       path: '/item/:id/edit',
       builder: (context, state) =>
           ItemFormPage(itemId: state.pathParameters['id']),
-    ),
-    GoRoute(
-      path: '/settings',
-      builder: (context, state) => const SettingsPage(),
-      routes: [
-        GoRoute(
-          path: 'categories-rooms',
-          builder: (context, state) => const ClassifierManagementPage(),
-        ),
-      ],
     ),
   ],
 );

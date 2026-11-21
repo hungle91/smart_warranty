@@ -309,4 +309,37 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get loadErrNotFound => 'Không tìm thấy đồ.';
+
+  @override
+  String get navReminders => 'Nhắc hạn';
+
+  @override
+  String get navReports => 'Báo cáo';
+
+  @override
+  String get emptyHomeTitle => 'Bắt đầu với món đồ đắt nhất';
+
+  @override
+  String get emptyHomeBody =>
+      'Thêm món đồ đầu tiên để Smart Warranty theo dõi bảo hành và nhắc bạn trước khi hết hạn.';
+
+  @override
+  String get emptyHomeAction => 'Nhập tay';
+
+  @override
+  String get fabAddItem => 'Thêm đồ';
+
+  @override
+  String itemDeleted(String name) {
+    return 'Đã xóa $name';
+  }
+
+  @override
+  String get actionUndo => 'Hoàn tác';
+
+  @override
+  String get actionEdit => 'Sửa';
+
+  @override
+  String get itemMenuTooltip => 'Thêm thao tác';
 }

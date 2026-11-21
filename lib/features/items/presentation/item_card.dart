@@ -1,0 +1,121 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../core/utils/money_format.dart';
+import '../../taxonomy/domain/default_classifiers.dart';
+import '../../taxonomy/presentation/classifier_display.dart';
+import '../domain/item.dart';
+
+enum ItemAction { edit, delete }
+
+class ItemCard extends StatelessWidget {
+  const ItemCard({
+    super.key,
+    required this.item,
+    required this.roomName,
+    required this.categoryIconKey,
+    required this.locale,
+    required this.onTap,
+    required this.onAction,
+  });
+
+  final Item item;
+  final String? roomName;
+  final String? categoryIconKey;
+  final String locale;
+  final VoidCallback onTap;
+  final ValueChanged<ItemAction> onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final brand = item.brand;
+    final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
+    final price = item.price;
+    final label = [item.name, ...parts].join(', ');
+
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              button: true,
+              label: label,
+              onTap: onTap,
+              excludeSemantics: true,
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.secondaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          classifierIcon(
+                            categoryIconKey ?? customCategoryIconKey,
+                          ),
+                          color: theme.colorScheme.onSecondaryContainer,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            if (parts.isNotEmpty)
+                              Text(
+                                parts.join(' · '),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (price != null) ...[
+                        const SizedBox(width: 8),
+                        Text(
+                          formatPrice(price.minor, price.currency, locale),
+                          style: theme.textTheme.labelLarge,
+                        ),
+                      ],
+                      const Icon(AppIcons.caretRight),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          PopupMenuButton<ItemAction>(
+            tooltip: l.itemMenuTooltip,
+            icon: const Icon(AppIcons.dotsThreeVertical),
+            onSelected: onAction,
+            itemBuilder: (_) => [
+              PopupMenuItem(value: ItemAction.edit, child: Text(l.actionEdit)),
+              PopupMenuItem(
+                value: ItemAction.delete,
+                child: Text(l.actionDelete),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

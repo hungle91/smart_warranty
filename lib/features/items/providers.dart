@@ -32,3 +32,15 @@ final draftStoreProvider = Provider<ItemDraftStore>(
 final itemProvider = FutureProvider.autoDispose.family<Result<Item>, String>(
   (ref, id) => ref.watch(itemRepositoryProvider).get(id),
 );
+
+final itemsProvider = StreamProvider.autoDispose<List<Item>>(
+  (ref) => ref.watch(itemRepositoryProvider).watchAll(),
+);
+
+final deleteItemProvider = Provider<DeleteItem>(
+  (ref) => DeleteItem(ref.watch(itemRepositoryProvider)),
+);
+
+final restoreItemProvider = Provider<RestoreItem>(
+  (ref) => RestoreItem(ref.watch(itemRepositoryProvider)),
+);

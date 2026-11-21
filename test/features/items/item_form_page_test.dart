@@ -8,106 +8,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/providers.dart';
-import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
-import 'package:smart_warranty/features/items/application/item_draft_store.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
-import 'package:smart_warranty/features/items/domain/item_repository.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
-import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
-class FakeItemRepo implements ItemRepository {
-  FakeItemRepo([this.existing]);
-
-  final Item? existing;
-  final created = <Item>[];
-  final updated = <Item>[];
-
-  @override
-  Future<Result<Item>> create(Item item) async {
-    created.add(item);
-    return Ok(item);
-  }
-
-  @override
-  Future<Result<Item>> update(Item item) async {
-    updated.add(item);
-    return Ok(item);
-  }
-
-  @override
-  Future<Result<Item>> get(String id) async =>
-      existing == null ? const Err(NotFoundFailure()) : Ok(existing!);
-
-  @override
-  Stream<List<Item>> watchAll() => const Stream.empty();
-
-  @override
-  Future<Result<void>> softDelete(String id) => throw UnimplementedError();
-
-  @override
-  Future<Result<void>> restore(String id) => throw UnimplementedError();
-
-  @override
-  Future<int> purgeDeletedBefore(DateTime cutoff) => throw UnimplementedError();
-}
-
-class FakeDraftStore implements ItemDraftStore {
-  final drafts = <String, ItemFormValues>{};
-  Completer<void>? gate;
-
-  @override
-  Future<ItemFormValues?> load(String key, String locale) async {
-    await gate?.future;
-    return drafts[key];
-  }
-
-  @override
-  Future<void> save(String key, ItemFormValues values, String locale) async =>
-      drafts[key] = values;
-
-  @override
-  Future<void> clear(String key) async => drafts.remove(key);
-}
-
-class FakeClassifierRepo implements ClassifierRepository {
-  FakeClassifierRepo([this.items = const []]);
-
-  final List<Classifier> items;
-
-  @override
-  Stream<List<Classifier>> watchAll({bool includeHidden = false}) =>
-      Stream.value(items);
-
-  @override
-  Future<List<Classifier>> list({bool includeHidden = false}) async => items;
-
-  @override
-  Future<int> countItems(String id) async => 0;
-
-  @override
-  Future<Result<void>> delete(String id) => throw UnimplementedError();
-
-  @override
-  Future<Result<Classifier>> get(String id) => throw UnimplementedError();
-
-  @override
-  Future<Result<Classifier>> create(String name) => throw UnimplementedError();
-
-  @override
-  Future<Result<void>> rename(String id, String name) =>
-      throw UnimplementedError();
-
-  @override
-  Future<Result<void>> setHidden(String id, {required bool hidden}) =>
-      throw UnimplementedError();
-}
+import '../../support/fakes.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting());
@@ -125,7 +36,7 @@ void main() {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    repo = FakeItemRepo(existing);
+    repo = FakeItemRepo(existing: existing);
     final overrides = <Override>[
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(drafts),

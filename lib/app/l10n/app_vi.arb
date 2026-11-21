@@ -122,5 +122,22 @@
   "saveErrCrypto": "Không thể bảo vệ hoặc đọc dữ liệu đã mã hóa.",
   "saveErrStorage": "Không đủ dung lượng lưu trữ.",
   "loadErrCrypto": "Không đọc được dữ liệu đã mã hóa. Hãy khôi phục từ bản sao lưu.",
-  "loadErrNotFound": "Không tìm thấy đồ."
+  "loadErrNotFound": "Không tìm thấy đồ.",
+  "navReminders": "Nhắc hạn",
+  "navReports": "Báo cáo",
+  "emptyHomeTitle": "Bắt đầu với món đồ đắt nhất",
+  "emptyHomeBody": "Thêm món đồ đầu tiên để Smart Warranty theo dõi bảo hành và nhắc bạn trước khi hết hạn.",
+  "emptyHomeAction": "Nhập tay",
+  "fabAddItem": "Thêm đồ",
+  "itemDeleted": "Đã xóa {name}",
+  "@itemDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionUndo": "Hoàn tác",
+  "actionEdit": "Sửa",
+  "itemMenuTooltip": "Thêm thao tác"
 }

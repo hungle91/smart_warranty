@@ -44,3 +44,12 @@ String formatMinor(int minor, String currency, String locale) {
 String formatDate(DateTime date, String locale) => locale == 'vi'
     ? DateFormat('dd/MM/yyyy', locale).format(date)
     : DateFormat.yMd(locale).format(date);
+
+String formatPrice(int minor, String currency, String locale) {
+  final digits = currencyDigits[currency] ?? 2;
+  return NumberFormat.simpleCurrency(
+    locale: locale,
+    name: currency,
+    decimalDigits: digits,
+  ).format(minor / pow(10, digits));
+}

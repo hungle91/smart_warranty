@@ -155,6 +155,18 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const bell = IconData(
+    0xe0ce,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const chartBar = IconData(
+    0xe150,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const warningCircle = IconData(
     0xe4e2,
     fontFamily: 'PhosphorRegular',

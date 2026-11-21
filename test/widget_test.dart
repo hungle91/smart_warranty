@@ -1,11 +1,29 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/app/app.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/taxonomy/providers.dart';
+
+import 'support/fakes.dart';
 
 void main() {
-  testWidgets('app boots to Home', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: SmartWarrantyApp()));
+  testWidgets('app boots to Home with the empty state and bottom bar', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+        ],
+        child: const SmartWarrantyApp(),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsWidgets);
+    expect(find.text('Start with your most expensive item'), findsOneWidget);
+    expect(find.text('Reminders'), findsOneWidget);
   });
 }
