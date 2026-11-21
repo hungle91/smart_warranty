@@ -233,7 +233,7 @@
             "getter_name": "name",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL COLLATE NOCASE",
+            "customConstraints": "NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 160)",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -697,7 +697,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"items\" (\"id\" TEXT NOT NULL, \"name\" TEXT NOT NULL COLLATE NOCASE, \"category_id\" TEXT REFERENCES categories(id) ON DELETE SET NULL, \"room_id\" TEXT REFERENCES rooms(id) ON DELETE SET NULL, \"brand\" TEXT NULL, \"model\" TEXT NULL, \"serial_enc\" BLOB NULL, \"serial_hash\" TEXT NULL, \"barcode\" TEXT NULL, \"purchase_date\" INTEGER NULL, \"price_minor\" INTEGER NULL, \"currency\" TEXT NULL, \"retailer\" TEXT NULL, \"invoice_no_enc\" BLOB NULL, \"warranty_months\" INTEGER NULL, \"warranty_end\" INTEGER NULL, \"notes_enc\" BLOB NULL, \"responsible_member_id\" TEXT NULL, \"reminders_enabled\" INTEGER NOT NULL DEFAULT 1 CHECK (\"reminders_enabled\" IN (0, 1)), \"reminder_offsets_override\" TEXT NULL, \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL, \"deleted_at\" INTEGER NULL, \"rev\" INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"items\" (\"id\" TEXT NOT NULL, \"name\" TEXT NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 160), \"category_id\" TEXT REFERENCES categories(id) ON DELETE SET NULL, \"room_id\" TEXT REFERENCES rooms(id) ON DELETE SET NULL, \"brand\" TEXT NULL, \"model\" TEXT NULL, \"serial_enc\" BLOB NULL, \"serial_hash\" TEXT NULL, \"barcode\" TEXT NULL, \"purchase_date\" INTEGER NULL, \"price_minor\" INTEGER NULL, \"currency\" TEXT NULL, \"retailer\" TEXT NULL, \"invoice_no_enc\" BLOB NULL, \"warranty_months\" INTEGER NULL, \"warranty_end\" INTEGER NULL, \"notes_enc\" BLOB NULL, \"responsible_member_id\" TEXT NULL, \"reminders_enabled\" INTEGER NOT NULL DEFAULT 1 CHECK (\"reminders_enabled\" IN (0, 1)), \"reminder_offsets_override\" TEXT NULL, \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL, \"deleted_at\" INTEGER NULL, \"rev\" INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (\"id\"));"
         }
       ]
     },

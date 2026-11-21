@@ -32,11 +32,35 @@ void main() {
   });
 
   test(
+    'truncated blob and wrong version byte fail with cryptoFailure',
+    () async {
+      final s = svc();
+      final blob = await s.encryptField(
+        'SN-123',
+        'items',
+        'serial_enc',
+        'row1',
+      );
+      final short = await s.decryptField(
+        Uint8List.fromList(blob.sublist(0, 10)),
+        'items',
+        'serial_enc',
+        'row1',
+      );
+      expect((short as Err<String>).failure, isA<CryptoFailure>());
+      blob[0] = 0x02;
+      final wrong = await s.decryptField(blob, 'items', 'serial_enc', 'row1');
+      expect((wrong as Err<String>).failure, isA<CryptoFailure>());
+    },
+  );
+
+  test(
     'serial_hash stable per serial, differs across serials and keys',
     () async {
       final s = svc();
       final a = await s.serialHash('ABC');
       expect(await s.serialHash('ABC'), a);
+      expect(await s.serialHash(' abc '), a);
       expect(await s.serialHash('ABD'), isNot(a));
       expect(await svc(2).serialHash('ABC'), isNot(a));
     },

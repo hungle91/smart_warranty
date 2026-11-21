@@ -71,7 +71,7 @@ class CryptoService {
           info: utf8.encode('smart_warranty:serial_hash'),
         );
     final mac = await Hmac.sha256().calculateMac(
-      utf8.encode(serial),
+      utf8.encode(serial.trim().toUpperCase()),
       secretKey: key,
     );
     return base64Url.encode(mac.bytes);

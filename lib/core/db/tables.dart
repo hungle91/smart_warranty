@@ -30,7 +30,7 @@ class Rooms extends Table {
 }
 
 @DataClassName('ItemRow')
-@TableIndex(name: 'idx_items_name', columns: {#name}, unique: false)
+@TableIndex(name: 'idx_items_name', columns: {#name})
 @TableIndex(name: 'idx_items_warranty_end', columns: {#warrantyEnd})
 @TableIndex(name: 'idx_items_category_id', columns: {#categoryId})
 @TableIndex(name: 'idx_items_room_id', columns: {#roomId})
@@ -41,7 +41,9 @@ class Items extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()
       .withLength(min: 1, max: 160)
-      .customConstraint('NOT NULL COLLATE NOCASE')();
+      .customConstraint(
+        'NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 160)',
+      )();
   TextColumn get categoryId => text().nullable().customConstraint(
     'REFERENCES categories(id) ON DELETE SET NULL',
   )();

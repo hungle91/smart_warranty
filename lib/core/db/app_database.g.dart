@@ -1006,7 +1006,8 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     ),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL COLLATE NOCASE',
+    $customConstraints:
+        'NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 160)',
   );
   static const VerificationMeta _categoryIdMeta = const VerificationMeta(
     'categoryId',
