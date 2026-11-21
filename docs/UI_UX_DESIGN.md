@@ -1,0 +1,794 @@
+# Smart Warranty – UI/UX Design
+
+Phiên bản: 1.0 (2026-11-21)
+Nền tảng: Flutter · Material 3 · Android trước, iOS sau
+Tài liệu nguồn: `SYSTEM_DESIGN.md` (kiến trúc, dữ liệu, FR), `APK_FEATURE_ANALYSIS.md` (bài học từ KeepSure, My Warranty, Inventar & Garantie)
+Công cụ: skill `ui-ux-pro-max` (tra cứu product/style/color/typography/UX/Flutter). Contrast WCAG đã được tính cho từng token (§4.1).
+
+Mục tiêu thiết kế: **dễ dùng, thân thiện, hiện đại**. Đây là app tiện ích cá nhân, người dùng mở vài lần mỗi tháng. Vì vậy mỗi lần mở phải hiểu ngay "đồ nào cần chú ý", và thêm đồ mới phải nhanh.
+
+---
+
+## 1. Nguyên tắc thiết kế
+
+| # | Nguyên tắc | Nghĩa là | Ví dụ áp dụng |
+|---|---|---|---|
+| P1 | **Một việc chính mỗi màn hình** | Mỗi màn chỉ có 1 CTA chính, hành động phụ nhẹ hơn | Home: FAB "Thêm đồ". Form: nút "Lưu" cố định ở đáy |
+| P2 | **Chụp trước, gõ sau** | Mọi luồng thêm đồ bắt đầu bằng camera/scan; chỉ bắt buộc nhập tên | Quick Add sheet: Quét hóa đơn · Quét mã · Nhập tay |
+| P3 | **Hạn bảo hành là nhân vật chính** | Trạng thái và số ngày còn lại luôn thấy được, luôn có icon + chữ, không chỉ màu | Badge "Còn 12 ngày" màu cam + icon đồng hồ |
+| P4 | **Tiết lộ dần** | Form chỉ hiện trường cơ bản; chi tiết gom vào section thu gọn | "Thêm chi tiết sản phẩm ▸" (brand, model, serial…) |
+| P5 | **Riêng tư nhìn thấy được** | Nói rõ dữ liệu nằm trên máy và được mã hóa, đúng lúc người dùng cần biết | Onboarding màn 3, màn Backup, serial ẩn `••••1234` |
+| P6 | **Không bao giờ mất dữ liệu** | Xóa có Undo; rời form chưa lưu phải xác nhận; backup có wizard | Snackbar "Đã xóa · Hoàn tác" 5 giây |
+| P7 | **Ai cũng dùng được** | Contrast AA, chữ phóng 200% không vỡ, chế độ Comfort View cho người lớn tuổi | Học từ Comfort View của KeepSure |
+
+---
+
+## 2. Người dùng & hành trình
+
+### 2.1. Persona
+
+| Persona | Bối cảnh | Nhu cầu chính | Nỗi đau |
+|---|---|---|---|
+| **Lan, 34, nội trợ / quản lý gia đình** | Nhà có nhiều đồ điện tử, gia dụng | Biết đồ nào còn bảo hành khi hỏng; tìm hóa đơn nhanh | Hóa đơn giấy phai mực, thất lạc; quên hạn |
+| **Minh, 28, dân văn phòng thích công nghệ** | Mua laptop, điện thoại, tai nghe thường xuyên | Nhập nhanh bằng scan; xuất báo cáo khi bán lại hoặc cần bảo hiểm | Ghét nhập tay, không muốn tạo tài khoản |
+| **Ông Hùng, 62, nghỉ hưu** | Dùng điện thoại chữ to | Được nhắc bảo dưỡng máy lạnh, máy lọc nước; gọi trung tâm bảo hành | Chữ nhỏ, nút nhỏ, menu nhiều tầng |
+
+### 2.2. Jobs-to-be-done → mức ưu tiên UX
+
+| Job | Tần suất | Mục tiêu UX | Màn chính |
+|---|---|---|---|
+| J1. Thêm đồ mới vừa mua | Vài lần/tháng | < 30 giây (G1) | Quick Add → Scan → Review → Lưu |
+| J2. Kiểm tra đồ có còn bảo hành không | Khi đồ hỏng | Tìm thấy trong ≤ 2 thao tác | Home search → Item detail |
+| J3. Nhận nhắc sắp hết hạn và xử lý | Theo lịch | Hành động ngay từ notification | Notification → Item detail |
+| J4. Lấy hóa đơn để đi bảo hành | Khi đồ hỏng | Mở hóa đơn toàn màn hình, chia sẻ | Item detail → Viewer |
+| J5. Backup / chuyển máy | Vài lần/năm | Wizard 3 bước, không mơ hồ | Settings → Backup |
+| J6. Xuất báo cáo cho bảo hiểm | Hiếm | 1 màn tùy chọn + preview | Báo cáo → PDF |
+
+---
+
+## 3. Định hướng phong cách
+
+### 3.1. Lựa chọn
+
+**Soft UI Evolution trên nền Material 3.** Đặc điểm:
+- Bề mặt sáng, góc bo lớn (16–24 dp).
+- Bóng đổ mềm nhưng rõ lớp.
+- Màu trạng thái kiểu "đèn giao thông" (xanh/cam/đỏ) kèm icon.
+
+Lý do chọn:
+
+| Căn cứ | Kết quả tra cứu `ui-ux-pro-max` |
+|---|---|
+| Product type gần nhất: *Inventory & Stock Management* | Flat + Minimalism; palette "functional neutral + status traffic-light + scanner accent" |
+| Style cho "friendly soft modern mobile utility" | `soft-ui-evolution`: accessibility risk thấp, radius 8–12+, animation 200–300 ms, focus rõ |
+| Color "trustworthy calm productivity" | *Productivity Tool*: teal + action orange |
+| Typography cho app tiếng Việt | *Vietnamese Friendly*: **Be Vietnam Pro** (hỗ trợ dấu tiếng Việt rất tốt) |
+
+**Phương án bị loại:** design-system tổng quát gợi ý **Glassmorphism**. Không dùng vì:
+- App chủ yếu là danh sách và dữ liệu.
+- Blur nền làm giảm contrast chữ và tốn GPU trên máy tầm trung (NFR-04).
+- Kết quả gợi ý đó dành cho landing page, không hợp app tiện ích.
+
+Chỉ dùng hiệu ứng blur cho **scrim của modal/bottom sheet**, đúng quy tắc `blur-purpose`.
+
+### 3.2. Tính cách thương hiệu
+
+- **Giọng:** bình tĩnh, đáng tin, ấm áp. Như một người bạn cẩn thận, không phải nhân viên ngân hàng.
+- **Hình ảnh:** illustration nét mảnh 2 màu (teal + cam), hình đồ gia dụng. Không dùng ảnh stock.
+- **Icon:** `phosphor_flutter`, style **Regular** (nét 1.5) cho UI thường, **Fill** cho trạng thái active (tab đang chọn). Không dùng emoji làm icon.
+
+---
+
+## 4. Design tokens
+
+### 4.1. Màu sắc
+
+Token đặt theo vai trò Material 3 (`ColorScheme`) cộng extension `StatusColors`. Không viết hex trực tiếp trong widget.
+
+**Light**
+
+| Token | Hex | Dùng cho | Contrast (đã đo) |
+|---|---|---|---|
+| `primary` | `#0F766E` (Teal 700) | Nút chính, link, tab active | Chữ trắng trên nền: **5.47:1** ✅ |
+| `onPrimary` | `#FFFFFF` | Chữ/icon trên primary | |
+| `primaryContainer` | `#E3F4F1` | Chip chọn, nền thẻ tổng quan | `primary` trên nền: **4.82:1** ✅ |
+| `onPrimaryContainer` | `#0B4F4A` | | |
+| `secondary` (accent) | `#C2410C` (Orange 700) | CTA nhấn (Premium, "Quét hóa đơn") – tối đa 1 chỗ/màn | Chữ trắng: **5.18:1** ✅ |
+| `onSecondary` | `#FFFFFF` | | |
+| `surface` / `background` | `#F6FAF9` | Nền app | |
+| `surfaceContainerLowest` | `#FFFFFF` | Card | |
+| `surfaceContainer` | `#EEF4F3` | Bottom bar, field fill | |
+| `onSurface` | `#0F172A` | Chữ chính | **16.97:1** ✅ |
+| `onSurfaceVariant` | `#475569` | Chữ phụ, label | **7.2:1** trên nền ✅ |
+| `outline` | `#6B7F7C` | Viền input, viền nút outline (non-text ≥ 3:1) | **4.24:1** ✅ |
+| `outlineVariant` | `#CBD5D3` | Divider (trang trí) | 1.5:1 – chỉ để phân cách |
+| `error` | `#B91C1C` | Lỗi, xóa | **6.47:1** ✅ |
+| `scrim` | `#0F172A` @ 40% | Nền modal | |
+
+**Dark** (giảm bão hòa, không đảo màu)
+
+| Token | Hex | Contrast (đã đo) |
+|---|---|---|
+| `primary` | `#5EEAD4` | Trên surface: **11.32:1**; chữ trên nút `#042F2E`: **9.78:1** ✅ |
+| `onPrimary` | `#042F2E` | |
+| `secondary` | `#FDBA74` | |
+| `surface` | `#0B1514` | Chữ `#E6F2F0`: **16.19:1** ✅ |
+| `surfaceContainerLowest` (card) | `#13201F` | Chữ: **14.61:1** ✅ |
+| `onSurfaceVariant` | `#9FB3B0` | **7.61:1** ✅ |
+| `outline` | `#6E8C88` | **4.6:1** ✅ |
+| `outlineVariant` | `#2A3D3B` | Divider |
+| `error` | `#FCA5A5` | |
+
+**Màu trạng thái bảo hành** (`StatusColors` extension) – luôn đi kèm icon và chữ (`color-not-only`).
+
+| Trạng thái | Icon (Phosphor) | Light: chữ / nền chip | Dark: chữ / nền chip | Contrast |
+|---|---|---|---|---|
+| `ACTIVE` – Còn bảo hành | `ShieldCheck` | `#166534` / `#DCFCE7` | `#86EFAC` / `#14352A` | 6.49 / 9.51 ✅ |
+| `EXPIRING_SOON` – Sắp hết | `Clock` / `Hourglass` | `#92400E` / `#FEF3C7` | `#FCD34D` / `#3A2E10` | 6.37 / 9.23 ✅ |
+| `EXPIRED` – Đã hết | `ShieldSlash` | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3B1A1A` | 6.8 / 8.2 ✅ |
+| `NONE` – Chưa có thông tin | `Question` | `#334155` / `#E2E8F0` | `#CBD5E1` / `#243231` | 8.4 / 8.98 ✅ |
+
+Màu xanh và đỏ cũng phân biệt được bằng icon và chữ, nên an toàn với người mù màu đỏ–lục.
+
+Dynamic color (Material You) mặc định **tắt** để màu trạng thái và thương hiệu ổn định. Settings có tùy chọn bật; khi bật, chỉ `primary` đổi theo hình nền, còn `StatusColors` giữ nguyên.
+
+### 4.2. Typography
+
+Font: **Be Vietnam Pro** (Google Fonts, đóng gói vào asset, không tải runtime). Fallback: Roboto trên Android, SF Pro trên iOS.
+- Chữ số trong giá, ngày, đếm ngược dùng tabular figures: `FontFeature.tabularFigures()`.
+- Tối thiểu 14 sp cho chữ phụ, 16 sp cho body.
+
+| Role (M3) | Size / Line height | Weight | Dùng cho |
+|---|---|---|---|
+| `displaySmall` | 36 / 44 | 700 | Số lớn trên thẻ tổng quan ("24 đồ") |
+| `headlineSmall` | 24 / 32 | 700 | Tiêu đề màn hình lớn (Home greeting) |
+| `titleLarge` | 22 / 28 | 600 | AppBar, tên item ở detail |
+| `titleMedium` | 16 / 24 | 600 | Tên item trong list, tiêu đề card |
+| `bodyLarge` | 16 / 24 | 400 | Nội dung, input |
+| `bodyMedium` | 14 / 20 | 400 | Mô tả phụ, metadata |
+| `labelLarge` | 14 / 20 | 600 | Nút |
+| `labelMedium` | 12 / 16 | 600 | Badge, chip (luôn kèm icon; không dùng cho câu dài) |
+
+Quy tắc:
+- Tôn trọng text scale của hệ thống tới 200%. Layout dùng `Wrap`/`Flexible`, không cố định chiều cao dòng chữ.
+- Ưu tiên xuống dòng hơn cắt chữ. Tên item trong list tối đa 2 dòng + ellipsis; tên đầy đủ hiện ở detail.
+
+### 4.3. Spacing, radius, elevation
+
+| Nhóm | Token |
+|---|---|
+| Spacing (4 dp grid) | `xs 4` · `sm 8` · `md 12` · `lg 16` · `xl 24` · `2xl 32` · `3xl 48` |
+| Lề màn hình | 16 dp (phone) · 24 dp (≥ 600 dp) · max content width 720 dp |
+| Khoảng giữa section | 24 dp; giữa item trong list 8 dp |
+| Radius | `sm 8` (chip, badge) · `md 12` (input, nút) · `lg 16` (card) · `xl 24` (bottom sheet, thẻ hero) · `full` (FAB, avatar) |
+| Elevation (soft) | `e0` phẳng · `e1` card: `0 1 2 rgba(15,23,42,.06), 0 2 8 rgba(15,23,42,.06)` · `e2` thanh dính, FAB: `0 4 16 rgba(15,23,42,.10)` · `e3` sheet/dialog: `0 8 32 rgba(15,23,42,.16)` |
+| Dark mode elevation | Không dùng bóng; phân lớp bằng màu `surfaceContainer*` sáng dần |
+| Touch target | ≥ 48 × 48 dp (Comfort View: 56 dp); khoảng cách giữa các target ≥ 8 dp |
+| Icon size | `16` (inline badge) · `20` (trong nút) · `24` (mặc định) · `32` (empty state nhỏ) · `96` (illustration) |
+
+### 4.4. Motion
+
+| Token | Thời lượng | Easing | Dùng cho |
+|---|---|---|---|
+| `motion.fast` | 120 ms | `easeOut` | Pressed state, toggle, checkbox |
+| `motion.base` | 220 ms | `Curves.easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip chọn, crossfade |
+| `motion.page` | 300 ms | M3 `emphasized` | Chuyển màn (shared axis), bottom sheet |
+| `motion.hero` | 350 ms | `emphasizedDecelerate` | Ảnh item: list → detail (Hero) |
+| `motion.stagger` | 40 ms/item, tối đa 8 item | `easeOutCubic` | List lần đầu hiển thị |
+
+Quy tắc:
+- Exit nhanh hơn enter (~ 65%).
+- Mọi animation phải ngắt được; không chặn thao tác.
+- Khi `MediaQuery.disableAnimations` là true (Reduce motion): bỏ stagger và Hero, chỉ giữ crossfade ≤ 100 ms.
+- Không dùng animation overshoot (`back.out`) cho list dữ liệu.
+
+**Haptic** (`HapticFeedback`):
+- `lightImpact`: chọn chip, đánh dấu Done.
+- `mediumImpact`: lưu thành công, quét được mã.
+- `heavyImpact`: chỉ dùng trước hành động xóa vĩnh viễn.
+
+### 4.5. Ánh xạ sang Flutter
+
+```dart
+// lib/app/theme/app_theme.dart
+ThemeData buildTheme(Brightness b, {bool comfort = false}) {
+  final scheme = b == Brightness.light ? lightScheme : darkScheme; // §4.1
+  final base = ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: 'BeVietnamPro');
+  return base.copyWith(
+    textTheme: appTextTheme(scheme),                       // §4.2
+    visualDensity: comfort ? const VisualDensity(horizontal: 1, vertical: 2) : VisualDensity.standard,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+    cardTheme: CardThemeData(elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+    inputDecorationTheme: appInputTheme(scheme),            // filled, radius 12, outline 4.24:1
+    extensions: [StatusColors.of(b), AppSpacing.standard, AppMotion.standard],
+  );
+}
+```
+
+- Comfort View nhân `TextScaler` thêm × 1.3 (không vượt quá giới hạn của hệ thống), tăng `visualDensity` và touch target lên 56 dp, hiện label dưới mọi icon.
+- Theme: `ThemeMode.system | light | dark` (lưu `theme_mode`).
+
+---
+
+## 5. Kiến trúc thông tin & điều hướng
+
+### 5.1. Cấu trúc
+
+```mermaid
+flowchart TB
+  subgraph Tabs["Bottom NavigationBar (4 tab) + FAB"]
+    H["Trang chủ<br/>House"]
+    R["Nhắc hạn<br/>Bell"]
+    V["Báo cáo<br/>ChartBar"]
+    S["Cài đặt<br/>Gear"]
+  end
+  FAB(("+ Thêm đồ")) --> QA["Quick Add sheet"]
+  QA --> SR["Quét hóa đơn"] --> OCR["Xem lại kết quả"] --> F["Form item"]
+  QA --> SB["Quét mã"] --> F
+  QA --> MN["Nhập tay"] --> F
+  H --> D["Chi tiết item"]
+  D --> F
+  D --> AV["Xem hóa đơn/ảnh"]
+  D --> SH["Lịch sử sửa chữa (v1.1)"]
+  D --> MP["Lịch bảo dưỡng (v1.1)"]
+  D --> SP["Hỗ trợ hãng (v1.2)"]
+  V --> PDF["Xuất PDF bảo hiểm"]
+  S --> BK["Sao lưu & khôi phục"]
+  S --> CSV["Nhập/Xuất CSV"]
+  S --> CAT["Danh mục & phòng"]
+  S --> LK["Khóa ứng dụng"]
+  S --> PW["Premium"]
+```
+
+**Điều chỉnh so với `SYSTEM_DESIGN.md` §7.1:**
+- "Add" chuyển từ tab sang **FAB**, vì Add là hành động chứ không phải nơi đến (`bottom-nav-top-level`).
+- Thêm tab **Báo cáo** để tổng giá trị và PDF dễ tìm. Đây cũng là điểm bán Premium.
+
+### 5.2. Quy tắc điều hướng
+
+- Bottom bar có 4 mục, luôn kèm icon + label (`nav-label-icon`). Tab active: icon Fill + indicator pill `primaryContainer`.
+- Badge số trên tab "Nhắc hạn" = số reminder quá hạn + đến hạn hôm nay. Badge xóa khi đã xem hết.
+- Back:
+  - Hỗ trợ Android predictive back.
+  - Quay về giữ nguyên vị trí cuộn, filter và search (`state-preservation`).
+  - Bấm lại tab đang active thì cuộn lên đầu.
+- Bottom sheet: có grabber, vuốt xuống để đóng, và nút "Đóng" rõ ràng cho TalkBack.
+- Deep link từ notification mở thẳng `Chi tiết item` với back stack `Trang chủ → Chi tiết`, không mở một trang lẻ không có đường về.
+- Màn ≥ 600 dp: dùng `NavigationRail`. Màn ≥ 840 dp: **list–detail 2 cột** ở Trang chủ (§9).
+
+---
+
+## 6. Component library
+
+| Component | Mô tả | Trạng thái & quy tắc |
+|---|---|---|
+| **ItemCard** | Thumbnail 56 dp (bo 12) · tên (titleMedium, 2 dòng) · dòng phụ "Samsung · Phòng khách" · `StatusBadge` bên phải · chevron | Toàn card là 1 vùng chạm, ripple; long-press mở menu (Sửa, Nhân bản, Xóa) – có cả nút "⋮" thay cho long-press (`gesture-alternative`) |
+| **StatusBadge** | Pill: icon 16 + chữ ("Còn 1 năm 2 tháng", "Còn 12 ngày", "Hết hạn 3 tháng trước", "Chưa có bảo hành") | Màu theo `StatusColors`; Semantics đọc đầy đủ "Bảo hành còn 12 ngày, hết hạn ngày 3 tháng 12" |
+| **WarrantyMeter** | Vòng tiến trình (detail) hiển thị % thời gian bảo hành đã qua + số ngày còn lại ở giữa | Không phải biểu đồ; luôn kèm chữ ngày hết hạn bên dưới |
+| **SummaryTile** | Ô số liệu ở Home: số lớn + label + icon | Chạm để lọc nhanh (ví dụ "Sắp hết · 3" → list đã lọc) |
+| **FilterChips** | Hàng chip cuộn ngang: Tất cả · Sắp hết · Đã hết · Danh mục ▾ · Phòng ▾ · Sắp xếp ▾ | Chip được chọn có icon check; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
+| **SearchBar** | M3 `SearchAnchor` ở đầu Home | Gợi ý tìm gần đây; tìm theo tên, brand, model, serial |
+| **AttachmentStrip** | Hàng thumbnail ảnh/hóa đơn + ô "+ Thêm" | Badge "Hóa đơn" trên ảnh loại RECEIPT; PDF hiện icon `FilePdf` + tên file |
+| **FormSection** | Card có tiêu đề; section phụ thu gọn được | Mở/đóng 220 ms; tự mở section nếu có lỗi bên trong |
+| **TextField** | M3 filled, label luôn hiển thị, helper text, counter khi có giới hạn | Validate khi rời field; lỗi hiện ngay dưới field, có icon `WarningCircle` |
+| **MoneyField** | Số dùng bàn phím `numberWithOptions(decimal: true)`, ký hiệu tiền theo `currency`, format theo locale khi rời field | `1.250.000 ₫`, `$1,250.00` |
+| **DateField** | Mở `showDatePicker` M3; có nút xóa | Không cho chọn ngày tương lai với ngày mua |
+| **WarrantyField** | Segmented button "Số tháng / Ngày hết hạn" + quick chips `6 · 12 · 24 · 36 tháng` | Hiện xem trước "Hết hạn: 15/11/2027" ngay bên dưới |
+| **PrimaryBar** | Thanh dính ở đáy form: nút "Lưu" full-width (FilledButton) | Khi đang lưu: spinner trong nút và disable; nằm trên safe area |
+| **Snackbar** | Thông báo ngắn + action (Hoàn tác, Xem) | 4–5 s; không chiếm focus; TalkBack đọc nhờ `SemanticsService.announce` |
+| **InfoBanner** | Banner trong trang: thông tin (teal), cảnh báo (cam), lỗi (đỏ), có nút hành động và nút đóng | Ví dụ: "Thông báo đang tắt · Bật lại" |
+| **EmptyState** | Illustration 96 dp + tiêu đề + 1 câu + 1 nút | Mỗi màn có nội dung riêng (§8.13) |
+| **Skeleton** | Khung xám nhấp nháy nhẹ cho list/detail khi chờ > 300 ms | Tắt nhấp nháy khi Reduce motion |
+| **ConfirmDialog** | Tiêu đề rõ hậu quả + nút hủy + nút hành động màu `error` | Chỉ dùng cho hành động không hoàn tác được (xóa vault, ghi đè khi restore) |
+| **PaywallCard** | Card nhỏ inline giải thích lợi ích + nút "Xem Premium" (secondary/cam) | Hiện ngay tại chỗ bị chặn, không hiện popup khi vừa mở app |
+| **ProBadge** | Pill nhỏ "PRO" cạnh tính năng Premium | Không dùng icon khóa gây cảm giác bị phạt |
+
+---
+
+## 7. Mẫu UX xuyên suốt
+
+| Chủ đề | Quy tắc |
+|---|---|
+| Lưu | Form có nút "Lưu" rõ ràng (không auto-save ngầm). Bản nháp được giữ khi app bị kill (khôi phục khi mở lại form "Bạn có bản nháp chưa lưu"). |
+| Xóa | Xóa item → snackbar "Đã xóa ‹tên› · Hoàn tác" (soft delete 30 ngày, §SYSTEM_DESIGN 4.1). Không hỏi xác nhận cho xóa có Undo. |
+| Rời form | Có thay đổi → dialog "Bỏ thay đổi?" với nút "Tiếp tục sửa" (mặc định) / "Bỏ". |
+| Quyền | Xin quyền theo ngữ cảnh, có màn giải thích trước (camera khi bấm Quét; thông báo khi lưu item đầu tiên có bảo hành). Bị từ chối → banner hướng dẫn, không chặn tính năng khác. |
+| Loading | < 300 ms: không hiện gì. 300 ms – 2 s: skeleton/spinner trong nút. > 2 s (PDF, backup): progress có % và nút Hủy. |
+| Lỗi | Nêu nguyên nhân + cách sửa: "Bộ nhớ gần đầy. Xóa bớt ảnh hoặc giải phóng dung lượng rồi thử lại." Luôn có hành động (Thử lại / Mở cài đặt). |
+| Offline | App không cần mạng. Chỉ màn Premium và Hỗ trợ hãng hiện "Cần kết nối mạng" kèm nút Thử lại. |
+| Premium gate | Cho người dùng thấy và bắt đầu dùng tính năng, chặn ở bước tạo kết quả (ví dụ xem preview PDF → nút "Xuất PDF" mở paywall). Không chặn xem dữ liệu đã có. |
+| Số & ngày | Theo locale: `vi` → `15/11/2027`, `1.250.000 ₫`; `en-US` → `Nov 15, 2027`, `$1,250.00`. Thời gian tương đối: "Còn 12 ngày", "Còn 1 năm 2 tháng", "Hết hạn hôm qua". |
+| Serial | Mặc định hiện `••••••1234` + nút mắt "Hiện"; sao chép bằng nút "Sao chép" (snackbar "Đã sao chép số serial"). |
+
+---
+
+## 8. Đặc tả màn hình
+
+Ký hiệu wireframe: `[ ]` nút, `( )` chip, `▸` mở rộng, `▢` ảnh.
+
+### 8.1. Onboarding (3 bước + mồi quyền)
+
+```text
+┌─────────────────────────────┐
+│                    Bỏ qua   │
+│      [illustration 200dp]    │
+│                              │
+│  Mọi hóa đơn, một chỗ        │  headlineSmall
+│  Chụp hóa đơn và phiếu bảo   │  bodyLarge
+│  hành, tìm lại trong 2 giây. │
+│                              │
+│          ● ○ ○               │
+│  [        Tiếp tục        ]  │  FilledButton
+└─────────────────────────────┘
+```
+
+| Bước | Tiêu đề | Nội dung |
+|---|---|---|
+| 1 | Mọi hóa đơn, một chỗ | Chụp hóa đơn, phiếu bảo hành, tìm lại trong 2 giây |
+| 2 | Không bỏ lỡ hạn bảo hành | Nhắc trước 30 ngày, 7 ngày và đúng ngày hết hạn |
+| 3 | Riêng tư trên máy bạn | Không cần tài khoản. Dữ liệu được mã hóa và chỉ nằm trên điện thoại này |
+
+Sau bước 3:
+- Màn "Thiết lập nhanh" chọn **tiền tệ** (đoán sẵn theo locale) và bật **Comfort View** nếu muốn (có preview).
+- Sau đó vào Trang chủ với empty state.
+
+Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item đầu tiên có bảo hành, kèm mồi: "Bật thông báo để Smart Warranty nhắc bạn trước khi hết hạn?" [Bật] [Để sau].
+
+### 8.2. Trang chủ
+
+```text
+┌─────────────────────────────┐
+│ Chào buổi sáng, Lan     (⚙) │  headlineSmall + avatar/nút settings ẩn
+│ ┌─────────────────────────┐ │
+│ │ 🔍 Tìm đồ, hãng, serial… │ │  SearchBar
+│ └─────────────────────────┘ │
+│ ┌──────────┬──────────────┐ │
+│ │ 24       │ ⏱ 3 sắp hết  │ │  SummaryTile ×3 (chạm = lọc)
+│ │ đồ vật   │ ⛔ 2 đã hết   │ │
+│ │          │ 💰 58,4 tr ₫ │ │
+│ └──────────┴──────────────┘ │
+│ Cần chú ý                    │  Section chỉ hiện khi có
+│ ▢ Máy lạnh Daikin  (⏱Còn 12 ngày)│
+│ ▢ Tai nghe Sony    (⏱Còn 20 ngày)│
+│ ─────────────────────────── │
+│ (Tất cả)(Sắp hết)(Danh mục▾)(Phòng▾)(Sắp xếp▾) │
+│ ▢ Laptop Dell XPS            │
+│   Dell · Phòng làm việc (✓Còn 1 năm)│
+│ ▢ Tủ lạnh LG …               │
+│                        ( + ) │  FAB "Thêm đồ" (extended khi cuộn lên)
+├─────────────────────────────┤
+│ Trang chủ  Nhắc hạn  Báo cáo  Cài đặt │
+└─────────────────────────────┘
+```
+*(Biểu tượng trong wireframe chỉ minh họa vị trí; bản thật dùng icon Phosphor, không dùng emoji.)*
+
+- **Cần chú ý:** tối đa 3 item sắp hết hoặc vừa hết hạn trong 30 ngày, kèm link "Xem tất cả".
+- Tổng giá trị theo tiền tệ mặc định. Item khác tiền tệ không quy đổi; tile hiện "+ 2 tiền tệ khác".
+- FAB: extended "Thêm đồ" khi ở đầu trang, thu thành tròn khi cuộn xuống.
+- Sắp xếp mặc định: **Hết hạn sớm nhất** trước, item không có bảo hành cuối cùng.
+- Banner nhắc backup (§SYSTEM_DESIGN 6.6) nằm dưới SummaryTile, đóng được, mỗi 30 ngày hiện lại tối đa 1 lần.
+
+### 8.3. Quick Add (bottom sheet từ FAB)
+
+```text
+┌─────────────────────────────┐
+│            ───               │
+│ Thêm đồ mới                  │
+│ ┌─────────────────────────┐ │
+│ │ ▣ Quét hóa đơn       PRO*│ │  Khuyên dùng (viền primary)
+│ │   Tự điền tên, ngày, giá │ │
+│ └─────────────────────────┘ │
+│ ┌───────────┐ ┌───────────┐ │
+│ │ ▦ Quét mã │ │ ✎ Nhập tay │ │
+│ └───────────┘ └───────────┘ │
+│ Chọn ảnh/PDF có sẵn ›        │  TextButton
+└─────────────────────────────┘
+```
+\* Free còn X lượt OCR/tháng, hiện "Còn 7 lượt miễn phí tháng này" thay cho badge PRO.
+
+### 8.4. Quét hóa đơn → Xem lại kết quả OCR
+
+1. Mở document scanner hoặc camera, có khung căn và gợi ý "Đặt hóa đơn trên nền tối, đủ sáng".
+2. Màn chờ: ảnh mờ + "Đang đọc hóa đơn…" (skeleton các trường).
+3. **Màn Xem lại:**
+
+```text
+┌─────────────────────────────┐
+│ ← Kiểm tra thông tin         │
+│ ▢▢ (ảnh hóa đơn, chạm phóng)  │
+│ Đã tìm thấy 4 thông tin       │  bodyMedium
+│ Hãng      Samsung        ✓   │  trường tìm thấy: nền primaryContainer,
+│ Model     QA55Q60D       ✓   │  icon Sparkle "Từ hóa đơn"
+│ Ngày mua  12/11/2026     ✓   │
+│ Giá       14.990.000 ₫   ✓   │
+│ Số HĐ     —  (chạm để nhập)  │
+│                              │
+│ Tên đồ *  [ Tivi Samsung 55" ]│  gợi ý = brand + loại
+│ Bảo hành  (12)(24)(36) tháng │
+│ [   Lưu   ]  Thêm chi tiết › │
+└─────────────────────────────┘
+```
+
+- Chỉ điền vào trường trống. Trường đã có giá trị thì hiện so sánh "Hóa đơn ghi: … [Dùng]".
+- Mỗi trường sửa trực tiếp được. Ảnh hóa đơn tự động đính kèm loại "Hóa đơn".
+- Không đọc được gì: "Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm." Kèm [Chụp lại] [Nhập tay].
+- Thời gian mục tiêu từ lúc bấm Quét đến lúc Lưu: < 30 s (G1).
+
+### 8.5. Quét mã
+
+- Camera toàn màn hình, khung ngắm bo góc, hướng dẫn "Hướng camera vào mã vạch hoặc QR". Có nút đèn flash và nút "Nhập mã thủ công" (cho người không quét được).
+- Quét được (haptic medium):
+  - Mã trùng item đã có: sheet "Bạn đã lưu ‹Laptop Dell›" [Mở] [Thêm đồ mới với mã này].
+  - Mã mới: mở form, điền mã vào `barcode`; nếu giống serial thì hỏi "Dùng làm số serial?".
+
+### 8.6. Form item (thêm / sửa)
+
+```text
+┌─────────────────────────────┐
+│ ✕  Thêm đồ                   │
+│ ▢ ▢ [+ Ảnh]  [+ Hóa đơn]     │  AttachmentStrip
+│ Tên đồ *                     │
+│ [                         ]  │
+│ Danh mục        Phòng         │
+│ [Điện tử ▾]     [Phòng khách▾]│
+│ Mua hàng                     │
+│ Ngày mua [12/11/2026]        │
+│ Giá      [14.990.000] [VND▾]  │
+│ Nơi mua  [Điện Máy Xanh   ]  │
+│ Bảo hành                     │
+│ (Số tháng | Ngày hết hạn)    │
+│ (6)(12)(24)(36) [ 24 ] tháng │
+│ → Hết hạn 12/11/2028         │
+│ Nhắc trước: 30, 7, 0 ngày  ✎ │
+│ ▸ Chi tiết sản phẩm          │  brand, model, serial, mã vạch
+│ ▸ Hóa đơn & ghi chú          │  số HĐ, ghi chú
+│ ▸ Người phụ trách (v1.2)     │
+├─────────────────────────────┤
+│ [          Lưu           ]  │  PrimaryBar
+└─────────────────────────────┘
+```
+
+- Chỉ **Tên đồ** là bắt buộc (dấu `*` + chữ "bắt buộc" đọc cho TalkBack).
+- Danh mục và Phòng: bottom sheet có tìm kiếm, icon theo danh mục, dòng cuối "+ Tạo mới" để tạo ngay tại chỗ.
+- "Nhắc trước ✎" mở sheet chọn mốc (chip 60 · 30 · 14 · 7 · 1 · 0 ngày) với toggle "Dùng mặc định".
+- Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; nếu field nằm trong section thu gọn thì tự mở section và cuộn tới field lỗi đầu tiên.
+- Bàn phím: `TextInputAction.next` chuyển field; số tiền dùng bàn phím số.
+- Item thứ 26 ở Free: ngay khi mở form hiện `PaywallCard` "Bạn đã dùng 25/25 đồ miễn phí". Không để người dùng nhập xong mới chặn.
+
+### 8.7. Chi tiết item
+
+```text
+┌─────────────────────────────┐
+│ ←                    ✎   ⋮  │
+│ [ ảnh chính 16:9, Hero ]     │
+│ Tivi Samsung 55"             │  titleLarge
+│ Samsung · QA55Q60D           │
+│ ┌─────────────────────────┐ │
+│ │ (vòng 60%)  Còn 1 năm    │ │  WarrantyMeter
+│ │   ✓        2 tháng       │ │
+│ │ Hết hạn 12/11/2028       │ │
+│ └─────────────────────────┘ │
+│ [📄 Mở hóa đơn] [☎ Gọi bảo hành]│  2 hành động nhanh (tonal)
+│ Thông tin mua                │
+│ Ngày mua · Giá · Nơi mua · Số HĐ│
+│ Sản phẩm                     │
+│ Serial ••••••1234  [Hiện][Sao chép]│
+│ Ảnh & giấy tờ (3)        +   │
+│ Nhắc hạn (2 sắp tới)     ›   │
+│ Lịch sử sửa chữa (v1.1)  ›   │
+│ Ghi chú                      │
+└─────────────────────────────┘
+```
+
+- Menu ⋮: Nhân bản · Chia sẻ thông tin (text) · Xóa (màu đỏ, tách khỏi mục khác).
+- "Gọi bảo hành" chỉ hiện khi có nhà cung cấp dịch vụ hoặc thông tin hỗ trợ của hãng (v1.1/v1.2).
+- Đã hết hạn: WarrantyMeter đổi sang trạng thái "Hết hạn 3 tháng trước". Gợi ý "Ghi lại sửa chữa" thay cho "Gọi bảo hành".
+
+### 8.8. Trình xem ảnh/hóa đơn
+
+- Toàn màn hình nền tối, pinch-zoom, vuốt ngang giữa các file. Nút: Chia sẻ · Đổi loại (Ảnh/Hóa đơn/Phiếu BH/HDSD) · Xóa.
+- PDF: trang cuộn dọc, số trang.
+- Ghi chú dưới cùng: "Tệp được mã hóa trên máy. Khi chia sẻ, một bản sao giải mã sẽ được gửi đi."
+
+### 8.9. Nhắc hạn
+
+```text
+┌─────────────────────────────┐
+│ Nhắc hạn                 +   │  + = nhắc tùy chỉnh
+│ (Sắp tới 5)(Quá hạn 1)(Đã xong)│  SegmentedButton
+│ ⚠ Thông báo đang tắt. [Bật]  │  InfoBanner nếu cần
+│ Tuần này                     │
+│ ┌─────────────────────────┐ │
+│ │ ⏱ Bảo hành Máy lạnh hết  │ │
+│ │   hạn sau 7 ngày · 9:00  │ │
+│ │ [Đã xong] [Hoãn 7 ngày]  │ │
+│ └─────────────────────────┘ │
+│ Tháng 12                     │
+│ ...                          │
+└─────────────────────────────┘
+```
+
+- Nhóm theo: Hôm nay · Tuần này · Tháng này · Sau đó.
+- Vuốt phải = Đã xong, vuốt trái = Hoãn 7 ngày. Luôn có nút tương ứng hiển thị sẵn (`swipe-clarity`, `gesture-alternative`).
+- Empty: "Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!"
+
+### 8.10. Báo cáo
+
+- Thẻ **Tổng giá trị** (số lớn, theo tiền tệ), số đồ, số đồ còn bảo hành.
+- **Phân bổ theo phòng / danh mục**: horizontal bar chart (dễ đọc label dài, không dùng pie khi > 5 nhóm). Mỗi bar có nhãn giá trị trực tiếp và bảng thay thế cho TalkBack (`data-table`).
+- **Bảo hành theo thời gian**: timeline 12 tháng tới, đếm số đồ hết hạn mỗi tháng.
+- CTA **"Xuất báo cáo PDF cho bảo hiểm"** (PRO). Màn tùy chọn:
+  - Phạm vi: tất cả / theo phòng / theo danh mục / theo trạng thái.
+  - Kèm ảnh đồ vật, kèm ảnh hóa đơn ở phụ lục.
+  - Che số serial.
+  - Tên chủ sở hữu.
+  - Preview trang 1 → [Xuất & chia sẻ]. Có progress "Đang tạo PDF… 12/24 đồ" và nút Hủy.
+
+### 8.11. Sao lưu & khôi phục (wizard)
+
+Tạo backup – 3 bước, có thanh tiến trình bước (`multi-step-progress`):
+
+1. **Nội dung:** "24 đồ · 61 tệp · ~180 MB". Có tùy chọn "Chỉ giữ ảnh thu nhỏ để file nhỏ hơn".
+2. **Mật khẩu:**
+   - Ô mật khẩu có nút hiện/ẩn, đo độ mạnh, ô xác nhận; cho phép password manager và paste.
+   - Cảnh báo nổi bật: "Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn."
+   - Checkbox "Tôi đã lưu mật khẩu" bắt buộc.
+3. **Lưu tệp:** mở trình chọn nơi lưu (Drive, Files…). Progress → màn thành công "Đã sao lưu 24 đồ" + gợi ý "Lưu file ở nơi khác điện thoại này".
+
+Khôi phục:
+1. Chọn file → nhập mật khẩu.
+2. Màn xem trước: "18 đồ mới · 6 đồ đã có (bỏ qua) · 2 ảnh bị thiếu", có tùy chọn "Cập nhật đồ đã có nếu bản sao lưu mới hơn".
+3. Bấm [Khôi phục] → progress → kết quả.
+
+Lỗi thường gặp:
+- Sai mật khẩu: lỗi dưới ô mật khẩu, không tiết lộ lý do kỹ thuật khác.
+- File hỏng: "Tệp sao lưu bị hỏng hoặc không đầy đủ. Không có dữ liệu nào bị thay đổi."
+
+### 8.12. Nhập / Xuất CSV
+
+- Import:
+  1. Chọn file → nhận dạng cột tự động.
+  2. Màn **ghép cột** dạng danh sách "Cột trong file → Trường Smart Warranty" (dropdown), preview 3 dòng đầu.
+  3. Kết quả: "Đã thêm 40 · Trùng 5 · Lỗi 2 [Xem dòng lỗi]".
+- Export (PRO): chọn dấu phân cách (`,` / `;`) → chia sẻ.
+
+### 8.13. Empty & error states
+
+| Màn | Tiêu đề | Mô tả | Nút |
+|---|---|---|---|
+| Trang chủ (chưa có đồ) | Bắt đầu với món đồ đắt nhất | Chụp hóa đơn – chúng tôi sẽ tự điền phần còn lại | [Quét hóa đơn] · Nhập tay |
+| Tìm kiếm không có kết quả | Không tìm thấy "‹từ khóa›" | Thử tên khác hoặc bỏ bớt bộ lọc | [Xóa bộ lọc] |
+| Item không có ảnh | Chưa có ảnh hay hóa đơn | Hóa đơn là bằng chứng khi đi bảo hành | [Thêm hóa đơn] |
+| Nhắc hạn trống | Không có gì cần nhắc | Không có hạn nào trong 30 ngày tới | — |
+| Báo cáo trống | Chưa có dữ liệu để báo cáo | Thêm giá mua để thấy tổng giá trị tài sản | [Thêm đồ] |
+| Lỗi giải mã | Không đọc được dữ liệu đã mã hóa | Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có | [Khôi phục] |
+
+### 8.14. Khóa ứng dụng
+
+- Màn khóa: logo + "Smart Warranty đang khóa" + [Mở khóa] (tự gọi biometric khi xuất hiện). Nội dung phía sau bị che hoàn toàn; `FLAG_SECURE` bật.
+- Bật trong Settings:
+  1. Xác thực một lần.
+  2. Giải thích: "Thông báo sẽ không hiện tên đồ vật khi khóa đang bật".
+  3. Chọn thời gian tự khóa: Ngay lập tức · 1 phút · 5 phút.
+- Thiết bị chưa có khóa màn hình: giải thích và nút [Mở cài đặt bảo mật].
+
+### 8.15. Premium (paywall)
+
+```text
+┌─────────────────────────────┐
+│ ✕                            │
+│ [illustration khiên + hóa đơn]│
+│ Smart Warranty Premium       │
+│ Bảo vệ trọn vẹn tài sản gia đình│
+│ ✓ Không giới hạn đồ vật       │
+│ ✓ Báo cáo PDF cho bảo hiểm    │
+│ ✓ Sao lưu mã hóa, đổi máy dễ  │
+│ ✓ Khóa ứng dụng               │
+│ ✓ Quét hóa đơn không giới hạn │
+│ ┌ Năm ── Tiết kiệm 40% ──────┐│  gói khuyên dùng chọn sẵn
+│ │ 299.000 ₫/năm · 7 ngày thử ││
+│ └────────────────────────────┘│
+│ ( Tháng 39.000 ₫ )  ( Trọn đời 699.000 ₫ )│
+│ [  Dùng thử miễn phí 7 ngày  ]│  secondary (cam)
+│ Khôi phục giao dịch · Điều khoản · Quyền riêng tư│
+└─────────────────────────────┘
+```
+*(Giá chỉ minh họa; giá thật lấy từ offering RevenueCat theo store.)*
+
+- Dòng đầu tiên trong danh sách lợi ích là lý do khiến paywall mở (`reason`).
+- Nói rõ điều khoản dùng thử: "Sau 7 ngày, 299.000 ₫/năm. Hủy bất cứ lúc nào trên Google Play."
+- Có nút ✕ đóng ngay, không dùng đếm ngược hay dark pattern.
+
+### 8.16. Cài đặt
+
+Nhóm (list M3, mỗi nhóm một tiêu đề):
+
+1. **Premium** – trạng thái gói / nút nâng cấp.
+2. **Nhắc hạn** – bật/tắt · mốc mặc định (30, 7, 0) · giờ nhắc (09:00) · ngưỡng "sắp hết" (30 ngày).
+3. **Bảo mật** – Khóa ứng dụng · thời gian tự khóa.
+4. **Giao diện** – Chủ đề (Hệ thống/Sáng/Tối) · Comfort View (preview) · Màu động · Ngôn ngữ · Tiền tệ.
+5. **Dữ liệu** – Sao lưu · Khôi phục · Nhập CSV · Xuất CSV · Danh mục & phòng.
+6. **Quyền riêng tư** – Chia sẻ thống kê ẩn danh (tắt mặc định, có giải thích những gì được và không được gửi).
+7. **Hỗ trợ** – Gửi phản hồi (email kèm thông tin thiết bị, cho xem trước nội dung) · Đánh giá ứng dụng · Giới thiệu bạn bè.
+8. **Pháp lý** – Chính sách quyền riêng tư · Giấy phép mã nguồn mở · Phiên bản.
+9. **Vùng nguy hiểm** (tách riêng, cuối trang, chữ đỏ) – Xóa toàn bộ dữ liệu. Dialog xác nhận yêu cầu gõ "XÓA". Nhắc rằng file sao lưu đã xuất vẫn còn.
+
+### 8.17. Màn v1.1 – v1.2 (tóm tắt)
+
+| Màn | Thiết kế |
+|---|---|
+| Lịch sử sửa chữa | Timeline dọc: ngày · chẩn đoán · chi phí (tabular) · badge "Có chứng từ"/"Tự ghi"; tổng chi phí sửa ở đầu |
+| Ghi lại sửa chữa | Form theo section: Ngày & người sửa · Công việc · Chi phí (nhân công + phụ tùng) · Bảo hành sửa chữa · Chứng từ |
+| Lịch bảo dưỡng | Thẻ "Lần tới: 15/02/2027 · mỗi 3 tháng" + [Đã bảo dưỡng hôm nay]; gợi ý theo danh mục có nhãn "Gợi ý – bạn có thể đổi" |
+| Hỗ trợ hãng | Thẻ hãng: website, hotline (nút gọi lớn), email, "Xác minh ngày …"; nguồn dữ liệu ghi rõ |
+| Thành viên gia đình | Danh sách tên + vai trò; ghi chú "Chỉ lưu trên máy này, chưa đồng bộ" |
+
+---
+
+## 9. Responsive & thích ứng
+
+| Kích thước | Bố cục |
+|---|---|
+| < 600 dp (phone) | Bottom NavigationBar, 1 cột, lề 16 |
+| 600–839 dp (phone ngang, tablet nhỏ, foldable) | NavigationRail, lề 24; Home dùng lưới ItemCard 2 cột |
+| ≥ 840 dp (tablet) | NavigationRail mở rộng; Home **list–detail 2 cột** (list 360 dp + detail); form trong dialog toàn màn hoặc pane phải |
+| Ngang trên phone | Camera scan full; form vẫn 1 cột, PrimaryBar thu gọn |
+| Text scale 200% | ItemCard chuyển badge xuống dòng dưới tên; SummaryTile chuyển thành danh sách dọc |
+
+Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom` đủ cho FAB + bottom bar để nội dung cuối không bị che.
+
+---
+
+## 10. Notification UI
+
+| Loại | Tiêu đề | Nội dung | Action |
+|---|---|---|---|
+| Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày) | Xem · Hoãn 7 ngày |
+| Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Xem · Đã xong |
+| Bảo hành, đúng ngày | Hôm nay hết bảo hành | Tivi Samsung 55" | Xem |
+| Bảo dưỡng | Đến lịch bảo dưỡng | Máy lạnh Daikin – vệ sinh định kỳ 3 tháng | Đã làm · Hoãn 7 ngày |
+| Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Xem |
+
+- Icon notification là silhouette khiên đơn sắc; accent color `primary`.
+- Nhiều nhắc trong cùng ngày được gộp: "3 bảo hành sắp hết hạn" (InboxStyle).
+- Chạm "Xem" → `Chi tiết item` (back stack có Trang chủ). Action "Đã xong"/"Hoãn" chạy nền và cập nhật badge.
+
+---
+
+## 11. Accessibility
+
+| Hạng mục | Yêu cầu cụ thể |
+|---|---|
+| Contrast | Mọi cặp token đã đo ở §4.1: chữ ≥ 4.5:1, viền control ≥ 3:1, cả light và dark |
+| Màu không là tín hiệu duy nhất | StatusBadge luôn có icon + chữ; chart có nhãn giá trị |
+| Screen reader | `Semantics` cho ItemCard ("Tivi Samsung 55 inch, phòng khách, bảo hành còn 12 ngày, nút"); icon trang trí cạnh chữ dùng `ExcludeSemantics`; icon-button có `tooltip` (làm label) |
+| Thứ tự focus | Theo thứ tự thị giác; sau khi đổi màn, focus vào tiêu đề màn |
+| Thông báo động | Snackbar, kết quả quét, lỗi lưu: `SemanticsService.announce`, không cướp focus |
+| Text scale | Hỗ trợ tới 200%; test ở 100/130/200% |
+| Touch | ≥ 48 dp (Comfort 56 dp), khoảng cách ≥ 8 dp |
+| Thao tác cử chỉ | Mọi swipe/long-press có nút thay thế |
+| Reduce motion | Tắt Hero/stagger/shimmer; giữ crossfade ngắn |
+| Form | Label luôn hiển thị, helper text, lỗi nêu cách sửa, focus vào field lỗi đầu tiên sau khi bấm Lưu |
+| Xác thực | Mật khẩu backup cho phép paste và password manager (`autofillHints: [AutofillHints.newPassword]`) |
+| Ngôn ngữ | Văn bản ngắn gọn, tránh thuật ngữ ("Serial" kèm giải thích "Số máy, thường in trên tem sau máy") |
+
+**Comfort View** (cho persona ông Hùng):
+- Chữ × 1.3, touch target 56 dp.
+- Label luôn hiện dưới icon.
+- ItemCard bỏ dòng metadata phụ, chỉ giữ tên + trạng thái.
+- Không dùng thao tác vuốt làm hành động chính.
+- Contrast tăng: `onSurfaceVariant` → `onSurface`.
+
+---
+
+## 12. Microcopy
+
+### 12.1. Giọng văn
+
+- Xưng "bạn", không xưng "quý khách". Câu ngắn, chủ động, nói lợi ích trước.
+- Nút là động từ: "Lưu", "Quét hóa đơn", "Khôi phục". Không dùng "OK" mơ hồ.
+- Lỗi không đổ lỗi cho người dùng: "Không đọc được hóa đơn" thay vì "Ảnh của bạn không hợp lệ".
+- Không dùng chữ IN HOA toàn câu, không dùng dấu chấm than liên tiếp.
+
+### 12.2. Từ vựng thống nhất
+
+| Dùng | Không dùng |
+|---|---|
+| Đồ / đồ vật | Tài sản (chỉ dùng trong báo cáo bảo hiểm), sản phẩm, item |
+| Hóa đơn | Biên lai, receipt |
+| Phiếu bảo hành | Thẻ BH, warranty card |
+| Hết hạn bảo hành | Hết BH, expired |
+| Sao lưu / Khôi phục | Backup / Restore (chỉ trong tên tệp) |
+| Nhắc hạn | Reminder, thông báo nhắc nhở |
+
+### 12.3. Định dạng thời gian còn lại
+
+| Còn lại | Hiển thị |
+|---|---|
+| > 365 ngày | "Còn 1 năm 2 tháng" |
+| 31–365 ngày | "Còn 5 tháng" |
+| 2–30 ngày | "Còn 12 ngày" |
+| 1 ngày | "Còn 1 ngày" |
+| 0 | "Hết hạn hôm nay" |
+| < 0 | "Hết hạn 3 tháng trước" |
+| Không có dữ liệu | "Chưa có thông tin bảo hành" |
+
+Tất cả chuỗi nằm trong ARB và dùng `intl` plural/select. Chuỗi cố định trong code bị chặn bằng lint.
+
+---
+
+## 13. Luồng chính (user flow)
+
+### 13.1. Thêm đồ bằng hóa đơn (J1)
+
+```mermaid
+flowchart LR
+  A["FAB Thêm đồ"] --> B["Quick Add"]
+  B --> C{"Quyền camera?"}
+  C -- chưa --> C1["Mồi quyền<br/>Cho phép / Chọn ảnh"] --> D
+  C -- có --> D["Document scanner"]
+  D --> E["Đang đọc… (≤3s)"]
+  E --> F["Xem lại OCR<br/>trường highlight"]
+  F --> G["Đặt tên + bảo hành"]
+  G --> H["Lưu"]
+  H --> I{"Item đầu tiên<br/>có bảo hành?"}
+  I -- có --> J["Mồi quyền thông báo"] --> K
+  I -- không --> K["Chi tiết item<br/>Snackbar: Đã lưu · sẽ nhắc trước 30 ngày"]
+```
+
+Số thao tác tối thiểu: FAB → Quét hóa đơn → chụp → xác nhận ảnh → nhập tên (nếu chưa có) → chip 24 tháng → Lưu = **7 chạm**.
+
+### 13.2. Từ notification tới xử lý (J3)
+
+```mermaid
+flowchart LR
+  N["Notification: Còn 7 ngày"] -->|Xem| D["Chi tiết item"]
+  N -->|Hoãn 7 ngày| S["Cập nhật nền + toast hệ thống"]
+  D --> O["Mở hóa đơn"] --> SH["Chia sẻ cho trung tâm bảo hành"]
+  D --> C["Gọi bảo hành"]
+  D --> R["Ghi lại sửa chữa (v1.1)"]
+```
+
+### 13.3. Chạm vào giới hạn Premium
+
+```mermaid
+flowchart LR
+  X["Hành động PRO<br/>(Xuất PDF / item 26 / Sao lưu)"] --> P["Paywall<br/>lợi ích tương ứng ở dòng đầu"]
+  P -->|Mua/Thử| OK["Quay lại đúng bước đang làm<br/>và tự thực hiện tiếp"]
+  P -->|Đóng| BACK["Quay lại, dữ liệu đang nhập vẫn giữ"]
+```
+
+---
+
+## 14. Asset & bàn giao
+
+| Hạng mục | Quy định |
+|---|---|
+| Icon | `phosphor_flutter` (Regular/Fill). Danh sách icon danh mục: `Television`, `DeviceMobile`, `Laptop`, `Fan` (máy lạnh), `WashingMachine`, `Snowflake` (tủ lạnh), `Drop` (máy lọc nước), `Car`, `Lightning` (điện/inverter), `Armchair`, `Wrench`, `Diamond`, `Package` (khác) |
+| Illustration | SVG (`flutter_svg`), 2 màu theo token (`primary`, `secondary`), có bản dark; tối đa 8 hình (onboarding ×3, empty ×4, paywall ×1) |
+| Font | `assets/fonts/BeVietnamPro-{Regular,Medium,SemiBold,Bold}.ttf`, kèm license OFL |
+| App icon | Khiên bo tròn + dấu check bên trong, nền teal `#0F766E`, adaptive icon + monochrome (Android 13 themed icon) |
+| Code theme | `lib/app/theme/`: `color_schemes.dart`, `status_colors.dart`, `typography.dart`, `spacing.dart`, `motion.dart`, `app_theme.dart` |
+| Widget catalog | Màn "Design gallery" chỉ có trong flavor `dev` hiển thị mọi component ở light/dark/comfort; dùng cho golden test |
+| Golden test | ItemCard × 4 trạng thái × light/dark × text scale 1.0/2.0; StatusBadge; SummaryTile; form có lỗi |
+
+---
+
+## 15. Checklist trước khi bàn giao
+
+- [ ] Không dùng emoji làm icon; một bộ icon Phosphor, nét thống nhất.
+- [ ] Màu lấy từ token (`Theme.of(context)`), không có hex trong widget.
+- [ ] Contrast chữ ≥ 4.5:1 và viền control ≥ 3:1, đã kiểm cả light và dark.
+- [ ] Trạng thái bảo hành luôn có icon + chữ.
+- [ ] Touch target ≥ 48 dp, khoảng cách ≥ 8 dp; Comfort View 56 dp.
+- [ ] Mỗi màn có đúng 1 CTA chính.
+- [ ] Mọi swipe/long-press có nút thay thế.
+- [ ] Pressed feedback ≤ 100 ms; nút async có trạng thái loading và disable.
+- [ ] Reduce motion và text scale 200% không vỡ layout.
+- [ ] TalkBack đọc đúng thứ tự, label có nghĩa, trạng thái (selected/expanded) được thông báo.
+- [ ] Form: label luôn hiển thị, lỗi dưới field kèm cách sửa, focus vào field lỗi đầu tiên.
+- [ ] Xóa có Undo; rời form chưa lưu phải xác nhận; hành động nguy hiểm tách riêng và màu đỏ.
+- [ ] SafeArea cho FAB, bottom bar, PrimaryBar; nội dung cuối list không bị che.
+- [ ] Test trên phone 360 dp, phone lớn, tablet, cả dọc và ngang.
+- [ ] Empty state và error state có nội dung riêng cho từng màn.
+- [ ] Paywall có nút đóng, Khôi phục giao dịch, điều khoản dùng thử rõ ràng.

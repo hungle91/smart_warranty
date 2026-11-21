@@ -1,0 +1,811 @@
+# Smart Warranty – System Design
+
+Phiên bản tài liệu: 1.0 (2026-11-21)
+Nền tảng: Flutter (Android trước, iOS sau)
+Nguồn yêu cầu: `APK_FEATURE_ANALYSIS.md` (phân tích KeepSure, My Warranty, Inventar & Garantie)
+
+Tài liệu mô tả kiến trúc, dữ liệu, luồng xử lý và quyết định kỹ thuật cho Smart Warranty. Phần nào là **đề xuất thiết kế** thì ghi rõ; phần nào lấy cảm hứng từ app đã phân tích thì có tham chiếu `[app_0X/Kxx|Mxx|Fxx]`.
+
+---
+
+## 1. Mục tiêu và phạm vi
+
+### 1.1. Định vị sản phẩm
+
+Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
+
+- Lưu đồ vật, hóa đơn, bảo hành, lịch sử sửa chữa và lịch bảo dưỡng.
+- Nhắc trước khi bảo hành hết hạn.
+- Xuất báo cáo cho bảo hiểm.
+- Mặc định không cần account; dữ liệu nằm trên thiết bị và được mã hóa.
+
+### 1.2. Mục tiêu
+
+| # | Mục tiêu | Đo bằng |
+|---|---|---|
+| G1 | Thêm một item trong < 30 giây nhờ OCR và scan | Thời gian từ màn Add tới Save |
+| G2 | Không bỏ lỡ hạn bảo hành | Tỉ lệ item có reminder hợp lệ |
+| G3 | Dữ liệu an toàn khi mất máy hoặc đổi máy | Backup mã hóa; restore thành công |
+| G4 | Riêng tư mặc định | Không gửi dữ liệu item ra ngoài; analytics là opt-in |
+| G5 | Kiếm tiền bền vững | Tỉ lệ chuyển đổi Premium |
+
+### 1.3. Phạm vi theo phiên bản
+
+| Phiên bản | Tính năng |
+|---|---|
+| **MVP (v1.0)** | CRUD item; category/room; ảnh và hóa đơn; trạng thái bảo hành; search/filter/sort; reminder 30/7/0 + override theo item; OCR hóa đơn; barcode; PDF bảo hiểm; backup/restore mã hóa; CSV import/export; App Lock; Premium (RevenueCat); đa ngôn ngữ; dark mode; Comfort View |
+| **v1.1** | Lịch sử sửa chữa; lịch bảo dưỡng theo chu kỳ; nhà cung cấp dịch vụ; document scanner; nhận file Share; tổng giá trị (value breakdown) |
+| **v1.2** | Danh bạ hỗ trợ chính hãng (JSON từ CDN); thành viên gia đình (local); audit log |
+| **v2.0** | Cloud sync mã hóa end-to-end, chia sẻ gia đình (subscription) |
+
+### 1.4. Ngoài phạm vi (MVP)
+
+- Account và đăng nhập.
+- Backend riêng.
+- Quảng cáo.
+- Web app.
+- Tra cứu UPC qua API bên ngoài.
+- Scraping website hãng; app_01 làm việc này, Smart Warranty thay bằng JSON quản lý tập trung.
+
+---
+
+## 2. Yêu cầu
+
+### 2.1. Functional requirements
+
+| ID | Yêu cầu | Nguồn tham chiếu | Gói |
+|---|---|---|---|
+| FR-01 | Tạo/sửa/xóa item với: name, category, room, brand, model, serial, purchase date, price, currency, retailer, invoice number, warranty (tháng hoặc ngày hết), notes, barcode | app_01/K01, app_02/M01, app_03/F01 | Free |
+| FR-02 | Category và room mặc định, cùng category/room tùy chỉnh | app_01/K03, app_02/M02 | Free |
+| FR-03 | Nhiều ảnh item, nhiều hóa đơn (ảnh/PDF) cho mỗi item; nén ≤ 1600 px; xoay theo EXIF; sinh thumbnail | app_02/M03, app_03/F13 | Free |
+| FR-04 | Trạng thái bảo hành `ACTIVE` / `EXPIRING_SOON` / `EXPIRED` / `NONE`, ngưỡng "sắp hết" cấu hình được (mặc định 30 ngày) | app_02/M07, app_03/F04 | Free |
+| FR-05 | Search (name, brand, model, serial, retailer), filter (category, room, status), sort (name, purchase date, price, warranty end); lưu lựa chọn sort | app_01/K30, app_03/F08 | Free |
+| FR-06 | Reminder bảo hành tự động ở các mốc 30/7/0 ngày (cấu hình global) và override theo item; giờ nhắc mặc định 09:00 | app_01/K09, app_02/M08 | Free |
+| FR-07 | OCR hóa đơn: trích brand, model, serial, invoice, ngày, giá; chỉ điền trường trống; người dùng xác nhận | app_01/K07, app_02/M06 | Free (giới hạn lượt) / Premium |
+| FR-08 | Quét barcode/QR: tìm item có cùng code, hoặc điền serial/name | app_02/M05, app_01/K08 | Free |
+| FR-09 | Báo cáo PDF bảo hiểm: bảng item, thumbnail, giá, trạng thái, tổng giá trị | app_02/M11 | Premium |
+| FR-10 | Backup mã hóa bằng mật khẩu (`.swbackup`) và restore kiểu merge | app_01/K20–K21, app_02/M13 | Premium |
+| FR-11 | CSV export/import, khử trùng bằng UUID hoặc khóa tổ hợp | app_03/F15–F17 | Premium (export), Free (import) |
+| FR-12 | App Lock (biometric/passcode); ẩn tên item trong notification khi khóa | app_02/M09–M10 | Premium |
+| FR-13 | Lịch sử sửa chữa: ngày, chẩn đoán, công việc, phụ tùng, chi phí, kỹ thuật viên, bảo hành sửa chữa, chứng từ đính kèm | app_01/K15 | Premium (v1.1) |
+| FR-14 | Lịch bảo dưỡng theo chu kỳ (1/3/6/12 tháng hoặc custom), tính lần kế tiếp từ lần service cuối, gợi ý theo category | app_01/K10 | Premium (v1.1) |
+| FR-15 | Reminder tùy chỉnh: lặp lại, snooze 7 ngày, mark complete | app_01/K11 | Free |
+| FR-16 | Nhà cung cấp dịch vụ theo item; gọi/email nhanh | app_01/K16 | Free (v1.1) |
+| FR-17 | Document scanner cho hóa đơn | app_01/K07 | Free (v1.1) |
+| FR-18 | Nhận ảnh/PDF qua Share intent | app_01/K06 | Free (v1.1) |
+| FR-19 | Value breakdown theo room/category | app_02/M14 | Premium (v1.1) |
+| FR-20 | Danh bạ hỗ trợ chính hãng theo quốc gia | app_01/K17 | Free (v1.2) |
+| FR-21 | Thành viên gia đình và người phụ trách item | app_01/K18 | Free (v1.2) |
+| FR-22 | Onboarding, empty state, mẹo "chụp hóa đơn" | app_01/K28, app_03/F21 | Free |
+| FR-23 | Cài đặt: ngôn ngữ, tiền tệ, theme (System/Light/Dark), Comfort View, reminder, analytics opt-in | app_01/K24–K26, app_02/M17–M18 | Free |
+| FR-24 | Feedback qua email có thông tin thiết bị; rate app; share app | app_03/F19, app_01/K32 | Free |
+| FR-25 | Xóa toàn bộ dữ liệu cục bộ | app_01/K23 | Free |
+
+### 2.2. Non-functional requirements
+
+| ID | Yêu cầu |
+|---|---|
+| NFR-01 | **Offline 100%** cho mọi tính năng lõi. Mạng chỉ dùng cho Premium (RevenueCat), danh bạ hỗ trợ và analytics opt-in. |
+| NFR-02 | **Bảo mật at-rest:** serial, invoice number, notes và file đính kèm được mã hóa AES-256-GCM; key nằm trong Android Keystore / iOS Keychain. |
+| NFR-03 | **Không mất dữ liệu:** ghi DB trong transaction; file ghi vào tạm rồi rename; migration có test; backup kiểm tra toàn vẹn trước khi restore. |
+| NFR-04 | **Hiệu năng:** danh sách 5.000 item cuộn 60 fps; mở app < 1,5 s (cold start, máy tầm trung); OCR < 3 s/ảnh. |
+| NFR-05 | **Dung lượng:** ảnh nén (JPEG/WebP, ≤ 1600 px, quality 85); thumbnail 256 px. |
+| NFR-06 | **Accessibility:** hỗ trợ text scale tới 200%, TalkBack, contrast AA, Comfort View. |
+| NFR-07 | **i18n:** en, vi, de, es, fr, pt (MVP); định dạng ngày/tiền theo locale. |
+| NFR-08 | **Quyền tối thiểu:** không xin `READ/WRITE_EXTERNAL_STORAGE`; dùng Photo Picker/SAF; camera chỉ khi scan. |
+| NFR-09 | **Android backup:** tắt Auto Backup (`allowBackup=false`) vì key Keystore không di chuyển được; dùng `.swbackup`. |
+| NFR-10 | **Min SDK** 26 (Android 8), target SDK mới nhất. |
+
+---
+
+## 3. Kiến trúc tổng thể
+
+### 3.1. Sơ đồ hệ thống
+
+```mermaid
+flowchart TB
+  subgraph Device["Thiết bị người dùng"]
+    UI["Presentation<br/>Flutter widgets + Riverpod"]
+    APP["Application<br/>use cases / services"]
+    DOM["Domain<br/>entities, rules"]
+    DATA["Data<br/>repositories"]
+    DB[("SQLite (Drift)")]
+    FS[("App files<br/>attachments/*.enc")]
+    KS[("Keystore / Keychain<br/>DEK wrapping")]
+    PLUG["Platform plugins<br/>ML Kit, notifications,<br/>local_auth, share intent"]
+  end
+  RC["RevenueCat"]
+  CDN["CDN JSON<br/>support directory"]
+  FB["Firebase<br/>(opt-in)"]
+
+  UI --> APP --> DOM
+  APP --> DATA
+  DATA --> DB
+  DATA --> FS
+  DATA --> KS
+  APP --> PLUG
+  APP -. Premium .-> RC
+  APP -. v1.2 .-> CDN
+  APP -. opt-in .-> FB
+```
+
+### 3.2. Layer
+
+Kiến trúc theo **feature-first + layered** (Presentation → Application → Domain ← Data).
+
+| Layer | Trách nhiệm | Quy tắc |
+|---|---|---|
+| Presentation | Widget, routing, state UI (`Notifier`/`AsyncNotifier`) | Không gọi DB hay plugin trực tiếp |
+| Application | Use case: `SaveItem`, `ScanReceipt`, `CreateBackup`, `RescheduleReminders`… | Điều phối repository + service; không có widget |
+| Domain | Entity bất biến (`freezed`), value object (`Money`, `WarrantyPeriod`), rule thuần (`WarrantyStatusCalculator`, `ReminderPlanner`) | Dart thuần, không có import Flutter; unit test 100% |
+| Data | Repository impl, Drift DAO, `AttachmentStore`, `CryptoService`, adapter plugin | Chuyển đổi DTO ↔ entity |
+
+### 3.3. Công nghệ
+
+| Mảng | Lựa chọn | Lý do |
+|---|---|---|
+| State / DI | `flutter_riverpod` + `riverpod_generator` | DI và state một chỗ, dễ test; tránh service locator thủ công như app_01 |
+| Routing | `go_router` | Deep link nội bộ từ notification (`/item/:id`, `/reminders`) |
+| DB | `drift` + `sqlite3_flutter_libs` | Type-safe, migration có test, stream query cho UI reactive |
+| Model | `freezed`, `json_serializable` | Entity bất biến, copyWith, JSON cho backup/CSV |
+| Mã hóa | `cryptography` (AES-GCM, PBKDF2) + `flutter_secure_storage` | Key được Keystore/Keychain bảo vệ |
+| Ảnh | `image_picker` (Photo Picker), `flutter_image_compress`, `image` (EXIF) | Không cần quyền storage |
+| OCR | `google_mlkit_text_recognition` (Latin; Devanagari/Chinese tùy chọn) | On-device |
+| Barcode | `mobile_scanner` | CameraX + ML Kit, iOS hỗ trợ |
+| Document scan | `google_mlkit_document_scanner` (Android) / VisionKit qua plugin (iOS) | v1.1 |
+| Notification | `flutter_local_notifications` + `timezone` + `flutter_timezone` | Lên lịch chính xác; tự reschedule sau boot |
+| Background | `workmanager` | Job hằng ngày: làm mới reminder, dọn file tạm |
+| PDF | `pdf` + `printing` | Tạo PDF bằng Dart thuần |
+| CSV | `csv` | |
+| Zip | `archive` | Gói backup |
+| Share/File | `share_plus`, `file_picker` (SAF), `receive_sharing_intent` | |
+| Biometric | `local_auth` | |
+| IAP | `purchases_flutter` (RevenueCat) | Paywall, trial, restore; app_02 cũng dùng RevenueCat |
+| i18n | `flutter_localizations`, `intl`, ARB | |
+| Analytics | `firebase_analytics`, `firebase_crashlytics` (opt-in) | Tắt mặc định |
+| Logging | `logging` + ring buffer cục bộ | Đính kèm vào feedback khi người dùng đồng ý |
+
+### 3.4. Cấu trúc thư mục
+
+```text
+lib/
+├── main.dart
+├── bootstrap.dart                 # init DB, crypto, notifications, purchases
+├── app/
+│   ├── router.dart                # go_router
+│   ├── theme/                     # light/dark/comfort
+│   └── l10n/                      # ARB
+├── core/
+│   ├── crypto/                    # CryptoService, KeyManager, BackupCipher
+│   ├── db/                        # Drift database, tables, migrations
+│   ├── files/                     # AttachmentStore, ImageProcessor
+│   ├── notifications/             # NotificationGateway
+│   ├── entitlements/              # EntitlementService, FeatureGate
+│   ├── analytics/                 # AnalyticsService (no-op khi tắt)
+│   └── utils/                     # Money, Clock, Uuid, Result
+└── features/
+    ├── items/                     # list, detail, form
+    ├── attachments/
+    ├── warranty/                  # status calculator
+    ├── reminders/                 # planner, scheduler, screens
+    ├── scan/                      # OCR, barcode, document scan
+    ├── service_history/           # v1.1
+    ├── maintenance/               # v1.1
+    ├── providers/                 # service providers (v1.1)
+    ├── support_directory/         # v1.2
+    ├── household/                 # v1.2
+    ├── reports/                   # PDF, value breakdown
+    ├── backup/                    # .swbackup export/restore
+    ├── csv/                       # import/export
+    ├── lock/                      # App Lock
+    ├── paywall/
+    ├── onboarding/
+    └── settings/
+       (mỗi feature: domain/ application/ data/ presentation/)
+```
+
+---
+
+## 4. Mô hình dữ liệu
+
+### 4.1. Nguyên tắc
+
+- **Primary key là UUID v4 (TEXT)** cho mọi bảng nghiệp vụ. Lý do: CSV/backup merge không đụng ID, và sẵn sàng cho sync v2.0 (bài học từ app_03/F18 và app_01).
+- **Ngày lưu dạng `epochDay` (INTEGER)**, timestamp lưu dạng `epochMillis` UTC. Tránh lệch múi giờ khi tính hạn.
+- **Tiền lưu ở minor unit (INTEGER) + `currency` ISO 4217**, không dùng REAL (app_01/app_02 dùng REAL, app_03 dùng cents).
+- **Field nhạy cảm lưu ciphertext** (`*_enc`, BLOB): serial, invoice number, notes.
+- **Soft delete** (`deleted_at`) cho item và attachment. Lý do: cho phép undo, và chuẩn bị cho sync. Job dọn dẹp xóa vĩnh viễn sau 30 ngày.
+- Mọi bảng có `created_at`, `updated_at`. Bảng có thể sync có thêm `rev` (INTEGER, tăng mỗi lần sửa).
+
+### 4.2. ERD
+
+```mermaid
+erDiagram
+  CATEGORY ||--o{ ITEM : has
+  ROOM ||--o{ ITEM : located
+  HOUSEHOLD_MEMBER ||--o{ ITEM : responsible
+  ITEM ||--o{ ATTACHMENT : has
+  ITEM ||--o{ REMINDER : has
+  ITEM ||--o{ SERVICE_EVENT : has
+  ITEM ||--o{ SERVICE_PROVIDER : has
+  ITEM ||--o| MAINTENANCE_PLAN : has
+  SERVICE_EVENT ||--o{ ATTACHMENT : evidence
+  SUPPORT_CONTACT }o--o{ ITEM : "match by brand"
+```
+
+### 4.3. Bảng
+
+**`items`**
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | TEXT PK | UUID |
+| `name` | TEXT NOT NULL | ≤ 160 ký tự |
+| `category_id` | TEXT FK → categories, `ON DELETE SET NULL` | |
+| `room_id` | TEXT FK → rooms, `ON DELETE SET NULL` | |
+| `brand` | TEXT | dùng để khớp support directory |
+| `model` | TEXT | |
+| `serial_enc` | BLOB | AES-GCM |
+| `serial_hash` | TEXT | HMAC-SHA256(serial) – để dedupe/search exact mà không giải mã |
+| `barcode` | TEXT | index |
+| `purchase_date` | INTEGER (epochDay) | |
+| `price_minor` | INTEGER | |
+| `currency` | TEXT | ISO 4217 |
+| `retailer` | TEXT | |
+| `invoice_no_enc` | BLOB | |
+| `warranty_months` | INTEGER | null nếu dùng ngày cụ thể |
+| `warranty_end` | INTEGER (epochDay) | tính sẵn = purchase + months, hoặc nhập trực tiếp |
+| `notes_enc` | BLOB | |
+| `responsible_member_id` | TEXT FK | v1.2 |
+| `reminders_enabled` | INTEGER (bool) | mặc định 1 |
+| `reminder_offsets_override` | TEXT (JSON `[30,7,0]`) | null = dùng global |
+| `created_at`, `updated_at`, `deleted_at`, `rev` | INTEGER | |
+
+Index: `name COLLATE NOCASE`, `warranty_end`, `category_id`, `room_id`, `barcode`, `serial_hash`, `deleted_at`.
+
+**`categories`** / **`rooms`**: `id`, `name`, `icon_key`, `is_system`, `sort_order`, `maintenance_default_days` (chỉ categories, cho gợi ý bảo dưỡng), `created_at`.
+
+**`attachments`**
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | TEXT PK | |
+| `item_id` | TEXT FK CASCADE | |
+| `service_event_id` | TEXT FK nullable | chứng từ sửa chữa |
+| `kind` | TEXT | `PHOTO`, `RECEIPT`, `WARRANTY_CARD`, `MANUAL`, `SERVICE_BILL`, `OTHER` |
+| `mime_type` | TEXT | `image/jpeg`, `image/webp`, `application/pdf` |
+| `file_name` | TEXT | tên hiển thị |
+| `blob_path` | TEXT UNIQUE | đường dẫn tương đối `attachments/<id>.enc` |
+| `thumb_path` | TEXT | `thumbs/<id>.enc` |
+| `size_bytes` | INTEGER | giới hạn 25 MB/file |
+| `sha256` | TEXT | của plaintext; kiểm tra toàn vẹn khi restore |
+| `source` | TEXT | `CAMERA`, `GALLERY`, `DOC_SCAN`, `SHARE_INTENT`, `FILE` |
+| `created_at`, `deleted_at` | INTEGER | |
+
+**`reminders`**
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | TEXT PK | Reminder tự sinh có ID xác định: `warranty:<itemId>:<offset>` |
+| `item_id` | TEXT FK CASCADE nullable | |
+| `type` | TEXT | `WARRANTY_AUTO`, `REPAIR_WARRANTY`, `MAINTENANCE`, `CUSTOM` |
+| `title` | TEXT | |
+| `due_date` | INTEGER (epochDay) | |
+| `time_of_day` | INTEGER (phút) | mặc định 540 = 09:00 |
+| `repeat_days` | INTEGER | 0 = không lặp |
+| `status` | TEXT | `OPEN`, `DONE`, `DISMISSED` |
+| `snoozed_until` | INTEGER nullable | |
+| `last_notified_on` | INTEGER nullable | chống thông báo trùng |
+| `notification_id` | INTEGER | int32 ổn định cho plugin |
+| `created_at`, `updated_at` | INTEGER | |
+
+**`service_events`** (v1.1): `id`, `item_id`, `service_date`, `diagnosis`, `work_performed`, `parts`, `labour_minor`, `parts_minor`, `currency`, `technician`, `provider_id`, `repair_warranty_end`, `verification` (`USER_ENTERED` / `EVIDENCE_ATTACHED`), timestamps.
+
+**`maintenance_plans`** (v1.1): `item_id` PK, `interval_days`, `last_service_date`, `next_due_date`, `source` (`SUGGESTED` / `USER`).
+
+**`service_providers`** (v1.1): `id`, `item_id`, `name`, `phone`, `email`, `website`, `address`, `notes`.
+
+**`support_contacts`** (v1.2, cache từ CDN): `id`, `brand_key`, `country`, `support_url`, `phone`, `email`, `verified_on`, `source_version`.
+
+**`household_members`** (v1.2): `id`, `name`, `role`, `created_at`.
+
+**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec`, `analytics_opt_in` (false), `sort_mode`, `onboarding_done`, `ocr_free_uses`.
+
+**`entitlement_cache`** (singleton): `is_premium`, `product_id`, `expires_at`, `will_renew`, `updated_at`. Cách làm theo app_02/M21: app đọc được trạng thái Premium khi offline.
+
+**`audit_events`** (v1.2): `id`, `entity`, `entity_id`, `action`, `at`. Không lưu giá trị nhạy cảm.
+
+### 4.4. Migration
+
+- Dùng `drift` schema versioning và `drift_dev schema dump`. Mỗi version có test `SchemaVerifier`.
+- Không bao giờ drop cột có dữ liệu trong migration tự động. Muốn bỏ cột: tạo bảng mới → copy dữ liệu → rename.
+- Chụp DB trước migration: lưu bản sao `db.sqlite.pre-v<N>` (đã mã hóa field sẵn). Bản sao bị xóa sau khi app khởi động thành công 3 lần.
+
+---
+
+## 5. Business rules (Domain)
+
+### 5.1. Warranty
+
+```dart
+// domain/warranty/warranty_calculator.dart
+WarrantyStatus statusOf(Item i, LocalDate today, int expiringSoonDays) {
+  final end = i.warrantyEnd ?? i.purchaseDate?.plusMonths(i.warrantyMonths ?? 0);
+  if (end == null || (i.warrantyMonths == null && i.warrantyEnd == null)) {
+    return WarrantyStatus.none;
+  }
+  if (end.isBefore(today)) return WarrantyStatus.expired;
+  if (end.difference(today).inDays <= expiringSoonDays) return WarrantyStatus.expiringSoon;
+  return WarrantyStatus.active;
+}
+```
+
+- `plusMonths` cắt ngày về cuối tháng nếu cần (31/01 + 1 tháng = 28 hoặc 29/02).
+- Validation:
+  - Name là bắt buộc.
+  - Ngày mua không được ở tương lai.
+  - `warranty_end` phải ≥ `purchase_date`.
+  - Price ≥ 0.
+  - `warranty_months` nằm trong khoảng 0..600.
+
+### 5.2. Reminder planner
+
+`ReminderPlanner` là hàm thuần. Đầu vào: item và settings. Đầu ra: danh sách reminder mong muốn.
+
+1. Lấy offsets: `item.reminderOffsetsOverride ?? settings.reminderOffsets` (mặc định `[30, 7, 0]`).
+2. Với mỗi offset, nếu `warrantyEnd - offset ≥ today`, sinh reminder `WARRANTY_AUTO` với ID `warranty:<itemId>:<offset>`.
+3. Thêm `REPAIR_WARRANTY` từ `service_events.repair_warranty_end`, và `MAINTENANCE` từ `maintenance_plans.next_due_date`.
+4. `ReminderSync` so sánh tập mong muốn với DB. Reminder mới thì insert. Reminder có due/title đổi thì update. Reminder tự sinh không còn hợp lệ thì xóa. `CUSTOM` không bao giờ bị xóa.
+
+Khi item được lưu, xóa, khôi phục hoặc khi settings đổi, app chạy `ReminderSync` cho các item bị ảnh hưởng, sau đó chạy `NotificationScheduler` (§6.3).
+
+### 5.3. Maintenance (v1.1)
+
+- `next_due = last_service_date + interval_days`.
+- Khi đánh dấu một reminder `MAINTENANCE` là DONE: tạo `service_event` (tùy chọn), set `last_service_date = today`, tính lại `next_due`.
+- Category có `maintenance_default_days` → gợi ý "Recommended care" (app_01/K10). Người dùng phải xác nhận thì mới tạo plan.
+
+### 5.4. Free vs Premium
+
+| Tính năng | Free | Premium |
+|---|---|---|
+| Số item | **25** (đề xuất thiết kế; app_02 cho 1 item – quá chặt) | Không giới hạn |
+| Ảnh / hóa đơn mỗi item | 3 | Không giới hạn |
+| OCR hóa đơn | 10 lần/tháng | Không giới hạn |
+| Reminder bảo hành | ✅ | ✅ |
+| PDF bảo hiểm, value breakdown | — | ✅ |
+| Backup mã hóa | — (vẫn được nhắc nên backup) | ✅ |
+| CSV export | — | ✅ |
+| CSV import | ✅ (để chuyển từ app khác sang) | ✅ |
+| App Lock | — | ✅ |
+| Lịch sử sửa chữa, bảo dưỡng | — | ✅ |
+
+`FeatureGate.check(Feature f)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `backup`, `pdf_report`…), theo cách `paywallReason_*` của app_02.
+
+Quy tắc khi hạ cấp: khi Premium hết hạn, không xóa dữ liệu; item vượt giới hạn chỉ chuyển sang chế độ chỉ đọc. Dữ liệu cũ vẫn backup được trong 30 ngày (grace period).
+
+---
+
+## 6. Thiết kế thành phần chính
+
+### 6.1. Crypto & Key management
+
+```mermaid
+flowchart LR
+  KS["Android Keystore / iOS Keychain"] -->|wrap/unwrap| DEK["DEK 256-bit<br/>(random, 1 lần)"]
+  DEK --> F["Field encryption<br/>AES-256-GCM"]
+  DEK --> B["Attachment encryption<br/>AES-256-GCM streaming"]
+  DEK --> H["HMAC key (HKDF)<br/>serial_hash"]
+```
+
+- **DEK (Data Encryption Key):** 32 byte ngẫu nhiên, tạo khi cài lần đầu. Lưu trong `flutter_secure_storage`; trên Android nó được bọc bởi key Keystore (`encryptedSharedPreferences` / AES Keystore).
+- **Định dạng field:** `0x01 | nonce(12) | ciphertext | tag(16)`. AAD = `table:column:rowId` để chặn hoán đổi ciphertext giữa các row.
+- **File đính kèm:** chunk 64 KiB, mỗi chunk AES-GCM với nonce = `prefix(8) || counter(4)`. AAD = `attachmentId || chunkIndex || isLast`. Chống cắt xén và hoán vị chunk (học theo frame design của app_01/K20).
+- **Preview:** giải mã vào `cache/preview/` và xóa khi rời màn hình hoặc khi app khởi động. Hoặc giải mã thẳng vào bộ nhớ nếu file < 10 MB.
+- **Mất DEK** (người dùng xóa dữ liệu app hoặc đổi máy): dữ liệu cục bộ không đọc được nữa. UI phải nói rõ điều này và khuyến khích backup. Đây là trade-off có chủ ý, giống app_01.
+- `CryptoService` chạy trong `Isolate` (`compute`) với file lớn.
+
+Tùy chọn cân nhắc: dùng SQLCipher để mã hóa toàn bộ DB. **Quyết định MVP:** mã hóa theo field + file. Lý do: giữ được search nhanh trên name/brand và không phụ thuộc native SQLCipher. Đánh giá lại ở v2.0.
+
+### 6.2. Attachment pipeline
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant UI as AttachmentPicker
+  participant P as ImageProcessor (isolate)
+  participant S as AttachmentStore
+  participant DB as Drift
+  U->>UI: Camera / Gallery / File / Share
+  UI->>P: bytes + mime
+  P->>P: EXIF rotate, resize ≤1600px, JPEG q85, thumbnail 256px
+  P-->>UI: processed + thumb
+  UI->>S: put(attachmentId, bytes)
+  S->>S: encrypt → write attachments/<id>.enc.tmp → fsync → rename
+  S->>DB: INSERT attachments (sha256, size, paths) in transaction
+  DB-->>UI: Stream update
+```
+
+- PDF giữ nguyên, không nén. Thumbnail của PDF lấy từ trang 1 (`printing.raster`).
+- Khi kiểm tra hạn mức Free (3 file/item), check trước khi xử lý ảnh.
+- Kiểm tra dung lượng trống trước khi ghi; báo lỗi thân thiện khi thiếu (app_02 có thông báo tương tự).
+- Job dọn dẹp xóa file mồ côi: file có trên đĩa nhưng không có row trong DB, hoặc row có `deleted_at` > 30 ngày.
+
+### 6.3. Notification scheduler
+
+Ràng buộc nền tảng:
+- Android giới hạn khoảng 500 alarm mỗi app.
+- iOS giới hạn 64 notification đang chờ.
+- Exact alarm cần quyền `SCHEDULE_EXACT_ALARM`. Smart Warranty dùng **inexact** (`AndroidScheduleMode.inexactAllowWhileIdle`) là đủ vì reminder chỉ cần đúng ngày.
+
+Thiết kế **rolling window**:
+
+1. Lấy các reminder `OPEN`, chưa snooze qua thời điểm hiện tại, sắp xếp theo `due`. Lấy **N = 50** cái gần nhất (iOS 50, chừa chỗ cho thông báo khác).
+2. Hủy notification đã lên lịch không còn nằm trong tập; lên lịch phần còn thiếu (`zonedSchedule` lúc `due_date + time_of_day` theo giờ địa phương).
+3. Chạy lại khi:
+   - app foreground;
+   - dữ liệu reminder thay đổi;
+   - job `workmanager` chạy hằng ngày;
+   - sau boot (plugin tự khôi phục alarm đã lên lịch; job hằng ngày bù phần còn lại).
+4. Nội dung notification:
+   - App Lock tắt: `"<Item name>: bảo hành hết hạn sau 7 ngày"`.
+   - App Lock bật: `"Một bảo hành sắp hết hạn"` – không lộ tên (app_02/M09).
+5. Payload: `sw://item/<id>` hoặc `sw://reminders`. Router kiểm tra ID theo regex `^[0-9a-f-]{36}$` trước khi điều hướng (app_01/K14).
+6. Action trên notification: **Snooze 7 ngày**, **Đã xong**. Xử lý trong background isolate, cập nhật DB rồi chạy lại scheduler.
+7. Android 13+: xin `POST_NOTIFICATIONS` lúc người dùng bật reminder lần đầu (không xin ngay khi mở app). Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
+
+Notification channels: `warranty` (importance default), `maintenance`, `custom`.
+
+### 6.4. Scan: OCR, barcode, document
+
+```mermaid
+flowchart LR
+  A["Ảnh hóa đơn / doc scan"] --> B["ML Kit TextRecognizer"]
+  B --> C["ReceiptParser (Dart thuần)"]
+  C --> D["ParsedReceipt {brand?, model?, serial?, invoiceNo?, date?, total?, currency?, retailer?}<br/>+ confidence mỗi field"]
+  D --> E["FormMerger: chỉ điền field trống"]
+  E --> F["UI review: highlight field được điền, user xác nhận"]
+```
+
+**`ReceiptParser`** dựa trên luật, cấu hình được theo locale (file `assets/ocr/rules_<locale>.json`):
+
+- Ngày: nhiều pattern (`dd/MM/yyyy`, `dd.MM.yyyy`, `yyyy-MM-dd`, `d MMM yyyy`). Chọn ngày hợp lệ ≤ hôm nay; ưu tiên dòng có nhãn ("Date", "Ngày", "Datum").
+- Tổng tiền: ký hiệu tiền (`₫`, `VND`, `$`, `€`, `₹`, …) và nhãn ("Total", "Tổng cộng", "Gesamt"); chọn số lớn nhất gần nhãn.
+- Model/serial/invoice: nhãn đa ngôn ngữ (`model no`, `S/N`, `serial`, `số máy`, `invoice no`, `số hóa đơn`, …) theo cách app_01/K07. Lấy token sau nhãn trên cùng dòng hoặc dòng kế tiếp.
+- Brand: so khớp với `assets/brands.json` (tên + alias), không phân biệt hoa thường.
+- Ảnh gốc luôn được lưu thành attachment `RECEIPT`.
+
+**Barcode** (`mobile_scanner`):
+1. Tìm item có `barcode = code` (bỏ item đã xóa). Nếu có, đề nghị mở item đó hoặc copy thông tin từ nó (app_02/M05).
+2. Nếu chưa có: đặt code vào `barcode`. Nếu code là QR có dạng `S/N:` hoặc giống serial, đề nghị điền serial.
+3. Không gọi API UPC ở MVP. Có thể thêm provider sau qua interface `ProductLookup`.
+
+**Document scanner** (v1.1): `google_mlkit_document_scanner` trên Android. Trên iOS dùng `VNDocumentCameraViewController` qua plugin hoặc Platform Channel. Output là PDF hoặc JPEG, đưa vào attachment pipeline.
+
+### 6.5. Báo cáo PDF bảo hiểm
+
+- Input: danh sách item theo filter hiện tại (mặc định tất cả), có tùy chọn kèm ảnh.
+- Layout:
+  - Header: tên báo cáo, ngày tạo, tên chủ sở hữu (nhập tùy chọn).
+  - Summary: số item, tổng giá trị theo currency, số item còn bảo hành.
+  - Bảng: thumbnail, name, brand/model, serial (tùy chọn che `••••1234`), ngày mua, giá, trạng thái bảo hành có màu.
+  - Phụ lục: ảnh hóa đơn mỗi item (tùy chọn).
+- Footer: "Prices as recorded by the owner" (app_02/M11). Không hứa hẹn giá trị pháp lý.
+- Tạo PDF trong isolate bằng package `pdf`. Ảnh được giải mã, resize còn 512 px rồi mới nhúng. Lưu tạm vào `cache/exports/`, chia sẻ bằng `share_plus`, xóa sau khi chia sẻ xong hoặc khi app khởi động lần sau.
+- Lỗi thiếu dung lượng hoặc ảnh hỏng: bỏ ảnh lỗi, ghi chú trong PDF, báo số ảnh bị bỏ.
+
+### 6.6. Backup & Restore (`.swbackup`)
+
+**Nội dung (plaintext trước khi mã hóa)** – file ZIP:
+
+```text
+manifest.json      { format: "smart-warranty-backup", formatVersion: 1, schemaVersion: N,
+                     appVersion, createdAt, counts: {items, attachments, ...},
+                     files: [{ id, path, sha256, size }] }
+data/items.jsonl   (mỗi dòng 1 entity, field đã GIẢI MÃ)
+data/categories.jsonl ... data/reminders.jsonl ...
+files/<attachmentId>   (bytes plaintext)
+```
+
+**Mã hóa file** (thiết kế học từ app_01/K20):
+
+```text
+magic  "SWBK" 0x01          (5 B)
+kdf    0x01 = PBKDF2-HMAC-SHA256
+iter   u32 (mặc định 310000)
+salt   16 B
+nonceP 8 B
+frames: [len u32][ciphertext len + tag 16]   len ≤ 1 MiB
+        nonce = nonceP || counter(u32)
+        AAD   = header || counter || len
+end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
+```
+
+- Mật khẩu ≥ 12 ký tự, có thanh đo độ mạnh. **Không có cách khôi phục** nếu quên mật khẩu; UI phải nói rõ điều này.
+- **Không dùng DEK cục bộ** cho backup. Backup chỉ phụ thuộc mật khẩu, nên restore được trên máy mới.
+- Ghi theo stream (ZIP → cipher → SAF `file_picker.saveFile`), không giữ toàn bộ trong RAM. Chạy trong isolate.
+- Giới hạn mềm 2 GB. Nếu lớn hơn, cảnh báo và cho chọn bỏ ảnh gốc, chỉ giữ thumbnail.
+
+**Restore (merge):**
+
+1. Đọc header; sai magic hoặc version → báo "không phải backup Smart Warranty" hoặc "tạo bởi phiên bản mới hơn" (app_02/M13).
+2. Giải mã stream vào `cache/restore/<uuid>.zip`. Tag sai ở bất kỳ frame nào → dừng, xóa file tạm, báo backup hỏng.
+3. Kiểm tra `manifest.files[].sha256`. Liệt kê file thiếu hoặc hỏng.
+4. Màn xem trước: "X item mới, Y item đã có (bỏ qua), Z ảnh thiếu".
+5. Import trong **một transaction**. Gặp ID đã tồn tại: mặc định bỏ qua; tùy chọn "Thay bằng bản trong backup nếu mới hơn" (so `updated_at`). Không bao giờ xóa dữ liệu hiện có.
+6. Mã hóa lại field và file bằng DEK cục bộ, rồi chạy `ReminderSync` + scheduler.
+7. Xóa file tạm trong `finally`.
+
+Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Người dùng Free chỉ thấy banner hướng tới Premium; không chặn xem dữ liệu.
+
+### 6.7. CSV import/export
+
+- **Export** (Premium): UTF-8 có BOM, phân cách `,` (có tùy chọn `;` cho locale châu Âu). Cột cố định:
+  `id, name, category, room, brand, model, serial, barcode, purchase_date (ISO), price, currency, retailer, invoice_no, warranty_months, warranty_end (ISO), status, notes`.
+  Escape theo RFC 4180. Thêm biện pháp chống **CSV injection**: giá trị bắt đầu bằng `= + - @` thì thêm tiền tố `'`.
+- **Import** (Free):
+  1. Tự nhận dạng delimiter và BOM.
+  2. Ánh xạ header bằng từ điển đa ngôn ngữ, gồm header của app_03 (`Name/Kategorie/Kaufdatum/Preis EUR/Seriennummer…`) để chuyển dữ liệu từ app khác.
+  3. Màn mapping thủ công khi không nhận ra cột.
+- **Dedupe:** trùng `id` → bỏ qua. Nếu không có `id`, dùng khóa tổ hợp `lower(name) | serial_hash | purchase_date | price_minor` (app_03/F17).
+- Kết quả: `imported / duplicates / invalid rows`. Có thể tải báo cáo các dòng lỗi.
+- Giới hạn Free vẫn áp dụng: import vượt 25 item thì chỉ import 25 và đề nghị Premium.
+
+### 6.8. App Lock
+
+- `local_auth` với `biometricOnly: false` để cho phép passcode thiết bị. Nếu thiết bị không có khóa màn hình thì không cho bật.
+- Khóa khi cold start và khi resume sau `lock_timeout_sec` (mặc định 60 s).
+- Khi khóa: overlay che toàn bộ UI. Bật `FLAG_SECURE` (qua Platform Channel hoặc `flutter_windowmanager_plus`) để chặn screenshot và ẩn nội dung trong recent apps.
+- Notification ẩn tên item (§6.3).
+- App Lock chỉ chặn mở UI, không thêm lớp mã hóa riêng (DEK đã được Keystore bảo vệ). Tài liệu UI phải mô tả đúng như vậy.
+
+### 6.9. Entitlements (RevenueCat)
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant ES as EntitlementService
+  participant RC as RevenueCat SDK
+  participant DB as entitlement_cache
+  App->>ES: init()
+  ES->>DB: read cache → emit state ngay (offline OK)
+  ES->>RC: configure(apiKey, appUserId = anonymous)
+  RC-->>ES: CustomerInfo listener
+  ES->>DB: upsert cache
+  ES-->>App: Stream<Entitlement>
+```
+
+- Một entitlement: `premium`. Gói: monthly, yearly (có trial 7 ngày), lifetime. Offering cấu hình trên dashboard RevenueCat.
+- `appUserId` ẩn danh, không gắn email.
+- Paywall tự xây bằng Flutter (đồng bộ design system). Có nút **Restore purchases** và link Terms/Privacy.
+- Offline: tin `entitlement_cache` tới `expires_at` + 3 ngày grace.
+- Server-side receipt validation do RevenueCat đảm nhiệm. App không có backend.
+
+### 6.10. Support directory (v1.2)
+
+- Nguồn: file JSON tĩnh trên CDN (`/support/v1/<country>.json`), được ký **Ed25519**. App kiểm tra chữ ký bằng public key nhúng sẵn trước khi dùng.
+- Nội dung mỗi entry: `brand_key`, `aliases[]`, `support_url` (bắt buộc `https`), `phone[]`, `email`, `verified_on`.
+- Tải khi người dùng mở màn Support (không tải ngầm); cache 30 ngày; có ETag.
+- Thay thế cách scrape HTML của app_01/K17. Lý do: dữ liệu ổn định, kiểm duyệt được, không phụ thuộc cấu trúc website hãng.
+- Các action `tel:`, `mailto:`, mở website (`url_launcher`) phải kiểm tra định dạng trước, theo các regex của app_01/K16.
+
+### 6.11. Share intent (v1.1)
+
+- Android intent-filter `ACTION_SEND` / `ACTION_SEND_MULTIPLE` với `image/*` và `application/pdf`.
+- Chỉ nhận URI `content://`. Kiểm tra MIME bằng `ContentResolver` và giới hạn kích thước 25 MB (app_01/K06).
+- Luồng: chọn "Item mới" (mở form với hóa đơn đã đính kèm và đề nghị OCR) hoặc "Thêm vào item có sẵn".
+- Nếu App Lock bật: xác thực trước, giữ payload trong bộ nhớ đến khi mở khóa.
+
+---
+
+## 7. Presentation
+
+### 7.1. Điều hướng
+
+```mermaid
+flowchart TB
+  Splash --> Lock{App Lock?}
+  Lock -->|ok| Onboarding{Lần đầu?}
+  Onboarding -->|có| OB[Onboarding 3 bước] --> Home
+  Onboarding -->|không| Home
+  subgraph Shell["Bottom navigation"]
+    Home["Home<br/>dashboard + danh sách"]
+    Add["Add (FAB/tab)"]
+    Rem["Reminders"]
+    Set["Settings"]
+  end
+  Home --> Detail["Item detail"]
+  Add --> Form["Item form"]
+  Form --> Scan["Scan: receipt / barcode / doc"]
+  Detail --> Form
+  Detail --> Att["Attachment viewer"]
+  Detail --> Svc["Service history (v1.1)"]
+  Detail --> Maint["Maintenance plan (v1.1)"]
+  Detail --> Sup["Brand support (v1.2)"]
+  Set --> Backup["Backup & Restore"]
+  Set --> CSV["Import/Export CSV"]
+  Set --> Report["PDF / Value breakdown"]
+  Set --> Paywall
+  Set --> Cats["Categories & Rooms"]
+  Set --> Legal["Privacy / Licenses"]
+```
+
+Route `go_router`:
+- `/`, `/item/:id`, `/item/:id/edit`, `/item/new?source=scan|share`
+- `/reminders`, `/settings/...`, `/paywall?reason=`, `/lock`
+
+### 7.2. Màn hình chính
+
+| Màn hình | Thành phần |
+|---|---|
+| Home | Thẻ tổng quan (số item, tổng giá trị, "Cần chú ý": sắp hết/đã hết), search bar, chip filter, danh sách (thumbnail, name, badge trạng thái, ngày hết), empty state + mẹo |
+| Item form | Section: Cơ bản (name, category, room), Sản phẩm (brand, model, serial, barcode), Mua hàng (date, price, retailer, invoice), Bảo hành (tháng hoặc ngày; reminder override), Ảnh & hóa đơn, Notes. Nút "Scan hóa đơn" ở đầu. Guard "Discard changes?" |
+| Item detail | Header ảnh, trạng thái, countdown ngày còn lại, các section ở trên, timeline sửa chữa/bảo dưỡng, nhà cung cấp |
+| Reminders | Tab: Sắp tới / Quá hạn / Đã xong; action Snooze/Done; banner khi notification bị chặn |
+| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, restore, CSV, PDF, xóa toàn bộ), Quyền riêng tư (analytics opt-in), Feedback / Rate / Share, Pháp lý |
+
+### 7.3. Design system
+
+- Material 3, seed color + dynamic color (Android 12+) có thể tắt.
+- Comfort View: `textScaler × 1.3`, chiều cao touch target tối thiểu 56 dp, icon kèm label, tăng tương phản.
+- Màu trạng thái giống nhau trong app và PDF: Active = xanh lá, Expiring = cam, Expired = đỏ, None = xám. Luôn kèm text/icon, không chỉ dựa vào màu.
+
+---
+
+## 8. Bảo mật & quyền riêng tư
+
+| Mối đe dọa | Biện pháp |
+|---|---|
+| Đọc DB/file khi máy bị root hoặc bị trích xuất | Field + file mã hóa AES-GCM; DEK bọc Keystore |
+| Người khác cầm máy đang mở khóa | App Lock + `FLAG_SECURE` + ẩn tên trong notification |
+| Backup bị đánh cắp | PBKDF2 310k + AES-GCM; mật khẩu ≥ 12 ký tự |
+| Backup bị sửa hoặc cắt | AEAD theo frame + end frame + sha256 từng file |
+| CSV injection khi mở bằng Excel | Tiền tố `'` cho giá trị nguy hiểm |
+| Deep link độc hại | Chỉ scheme nội bộ; validate ID; không thực thi action ghi từ link |
+| Share intent độc hại (file lớn, MIME giả) | Kiểm tra MIME bằng ContentResolver, giới hạn 25 MB, decode ảnh trong isolate có try/catch |
+| Dữ liệu support directory giả mạo | Chữ ký Ed25519 + chỉ chấp nhận `https` |
+| Rò rỉ qua analytics | Opt-in mặc định tắt; chỉ gửi tên event + tham số không định danh (không gửi name/serial/price/notes); có danh sách event cố định |
+| Log lộ dữ liệu | Logger tự che serial/invoice/notes; ring buffer chỉ nằm cục bộ |
+
+Manifest Android:
+- `allowBackup="false"`; `dataExtractionRules` loại trừ mọi domain (học từ app_01).
+- `usesCleartextTraffic="false"`; `networkSecurityConfig` cấm cleartext.
+- Quyền:
+  - `INTERNET`, `ACCESS_NETWORK_STATE`
+  - `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`
+  - `USE_BIOMETRIC`
+  - `CAMERA` – chỉ cần cho scan trực tiếp; chụp ảnh thường đi qua intent camera hệ thống như app_03
+  - `com.android.vending.BILLING`
+- **Không** xin storage, location hay `SYSTEM_ALERT_WINDOW`.
+
+---
+
+## 9. Analytics & observability
+
+- `AnalyticsService` là interface. Khi `analytics_opt_in = false`, dùng `NoopAnalytics` và không khởi tạo Firebase collection (`setAnalyticsCollectionEnabled(false)`, Crashlytics tắt).
+- Event (cố định):
+  - `app_open`, `onboarding_completed`
+  - `item_added{source: manual|ocr|barcode|share|csv}`, `item_deleted`
+  - `ocr_used{fields_filled: n}`, `barcode_scanned{match: bool}`
+  - `reminder_created{type}`, `reminder_done`, `reminder_snoozed`
+  - `pdf_exported{items_bucket}`
+  - `backup_created`, `backup_restored{result}`
+  - `csv_imported{result}`
+  - `paywall_shown{reason}`, `purchase_completed{product}`
+  - `app_lock_toggled`, `theme_changed`, `comfort_view_toggled`
+- Crash: Crashlytics (opt-in), custom key `schemaVersion`, `isPremium`. Không gửi log có dữ liệu người dùng.
+- Không dùng analytics thì vẫn có health check cục bộ: màn "Diagnostics" (ẩn) hiển thị số reminder đã lên lịch, lỗi scheduler gần nhất, kích thước dữ liệu.
+
+---
+
+## 10. Hiệu năng & tài nguyên
+
+- Danh sách dùng `ListView.builder` + `SliverList`. Query Drift có phân trang/stream theo filter. Thumbnail giải mã vào `ImageCache` giới hạn 50 MB, có LRU riêng cho bytes đã giải mã.
+- Search: `LIKE` trên `name/brand/model/retailer` (đã index NOCASE). Serial tìm exact qua `serial_hash`. Khi > 10.000 item thì cân nhắc FTS5.
+- Việc nặng (resize ảnh, OCR post-processing, PDF, backup, CSV lớn) chạy trong `Isolate.run`, có progress và cho hủy.
+- Startup:
+  - Mở DB và đọc settings + entitlement cache đồng bộ.
+  - Khởi tạo RevenueCat, Firebase, scheduler sau frame đầu tiên.
+
+---
+
+## 11. Xử lý lỗi
+
+- Repository trả về `Result<T, AppFailure>`. `AppFailure` gồm: `validation`, `storageFull`, `notFound`, `cryptoFailure`, `permissionDenied`, `cancelled`, `unknown`.
+- UI ánh xạ mỗi failure sang thông báo đã bản địa hóa và hành động gợi ý (thử lại, mở Settings, giải phóng dung lượng).
+- Ghi thất bại giữa chừng: transaction rollback, file `.tmp` bị xóa. Không bao giờ để row DB trỏ tới file chưa ghi xong.
+- `cryptoFailure` khi giải mã field (ví dụ DEK mất sau khi xóa dữ liệu app): hiển thị "Không đọc được dữ liệu đã mã hóa" kèm hướng dẫn restore từ backup. Không crash.
+
+---
+
+## 12. Kiểm thử
+
+| Loại | Phạm vi | Công cụ |
+|---|---|---|
+| Unit | Domain: warranty calculator (edge cases cuối tháng, năm nhuận), reminder planner, receipt parser (bộ ảnh mẫu → text fixture), CSV mapper/dedupe, money formatting | `package:test`, `checks` |
+| Crypto | Round-trip field/file/backup; sửa 1 byte → phải fail; cắt mất frame cuối → phải fail; hoán vị frame → phải fail | `test` |
+| DB | Migration từng version (`SchemaVerifier`), DAO query, constraint | `drift_dev` |
+| Widget | Form validation, list filter, paywall gate, lock overlay | `flutter_test` |
+| Integration | Thêm item bằng OCR mock → reminder được lên lịch; backup → xóa dữ liệu → restore → so sánh | `integration_test` |
+| Golden | PDF report (raster trang 1), theme light/dark/comfort | `golden_toolkit`/`alchemist` |
+| Manual | Notification trên Android 8/13/14, Doze, reboot; Photo Picker; share intent từ Gmail/Files | Device lab |
+
+Fixture OCR: thư mục `test/fixtures/receipts/<locale>/*.txt` chứa output thô của ML Kit, dùng để test parser không cần thiết bị.
+
+---
+
+## 13. Build, release & cấu hình
+
+- Flavors: `dev` (RevenueCat sandbox, analytics bật cho tester), `prod`.
+- Cấu hình bằng `--dart-define-from-file=env/<flavor>.json`: `REVENUECAT_API_KEY`, `SUPPORT_CDN_BASE`, `SUPPORT_PUBKEY`. Đây là public key/SDK key, không phải secret server.
+- R8/obfuscation: `--obfuscate --split-debug-info`. Upload symbol lên Crashlytics.
+- CI:
+  1. `dart format --set-exit-if-changed`
+  2. `dart analyze`
+  3. `flutter test --coverage` (domain ≥ 90%)
+  4. Build appbundle
+  5. Ký bằng Play App Signing
+- Kiểm soát dependency: pin version, `dart pub outdated` hằng tháng; plugin native mới phải review quyền nó thêm vào manifest.
+
+---
+
+## 14. Lộ trình phát triển
+
+| Sprint (2 tuần) | Nội dung | Phụ thuộc |
+|---|---|---|
+| S1 | Bootstrap, Drift schema v1, crypto (DEK, field), CRUD item, category/room seed, list + form | — |
+| S2 | Attachment pipeline + mã hóa file, item detail, warranty status, search/filter/sort | S1 |
+| S3 | Reminder planner + scheduler + notification actions, settings reminder | S1 |
+| S4 | OCR receipt parser (en, vi) + barcode, form merger | S2 |
+| S5 | RevenueCat + FeatureGate + paywall, App Lock | S1 |
+| S6 | PDF report, backup/restore `.swbackup`, CSV import/export | S2, S5 |
+| S7 | i18n đủ 6 ngôn ngữ, Comfort View, onboarding, analytics opt-in, QA, release MVP | Tất cả |
+| v1.1 | Service history, maintenance, providers, doc scanner, share intent, value breakdown | MVP |
+| v1.2 | Support directory CDN, household members, audit log | v1.1 |
+| v2.0 | E2E sync: thiết kế riêng (bên dưới) | v1.2 |
+
+Hướng v2.0 (chưa chốt):
+- Mỗi row đã có UUID + `rev` + `deleted_at`.
+- Sync theo log thay đổi; payload mã hóa bằng key gia đình (X25519 key exchange giữa thiết bị).
+- Server chỉ lưu blob mã hóa (Supabase Storage hoặc Firebase).
+- Conflict giải quyết bằng last-writer-wins theo field.
+- Cần ADR riêng.
+
+---
+
+## 15. Quyết định thiết kế (ADR tóm tắt)
+
+| # | Quyết định | Phương án bị loại | Lý do |
+|---|---|---|---|
+| ADR-01 | Flutter + Riverpod + Drift | React Native (app_02), Kotlin native (app_01/03) | Một codebase cho Android/iOS; Drift cho migration an toàn |
+| ADR-02 | UUID TEXT làm PK | INTEGER autoincrement (app_02/app_03) | Merge backup/CSV và sync không xung đột |
+| ADR-03 | Tiền ở minor unit INTEGER | REAL (app_01/app_02) | Không sai số làm tròn |
+| ADR-04 | Mã hóa theo field + file, DEK bọc Keystore | SQLCipher; không mã hóa (app_02/app_03) | Search vẫn nhanh; ít phụ thuộc native; bảo vệ phần nhạy cảm |
+| ADR-05 | Backup mật khẩu PBKDF2 + AES-GCM theo frame | Android Auto Backup (app_03); ZIP không mã hóa | Khôi phục trên máy mới, an toàn, phát hiện cắt xén |
+| ADR-06 | Notification rolling window 50 | Lên lịch toàn bộ | Giới hạn 500 (Android) / 64 (iOS) |
+| ADR-07 | Support directory JSON ký số | Scrape HTML (app_01) | Ổn định, kiểm duyệt được, an toàn hơn |
+| ADR-08 | Free 25 item | 1 item (app_02) | Cho người dùng trải nghiệm đủ giá trị trước paywall (đề xuất, cần A/B test) |
+| ADR-09 | Analytics opt-in | Bật mặc định (app_01) | Nhất quán với định vị privacy-first |
+| ADR-10 | Camera hệ thống cho ảnh thường; `CAMERA` chỉ khi scan | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
+
+---
+
+## 16. Truy vết yêu cầu → thành phần
+
+| FR | Module chính | Mục |
+|---|---|---|
+| FR-01, 02, 05 | `features/items`, `core/db` | §4, §7 |
+| FR-03 | `features/attachments`, `core/files`, `core/crypto` | §6.2, §6.1 |
+| FR-04 | `features/warranty` | §5.1 |
+| FR-06, 15 | `features/reminders`, `core/notifications` | §5.2, §6.3 |
+| FR-07, 08, 17 | `features/scan` | §6.4 |
+| FR-09, 19 | `features/reports` | §6.5 |
+| FR-10 | `features/backup` | §6.6 |
+| FR-11 | `features/csv` | §6.7 |
+| FR-12 | `features/lock` | §6.8 |
+| FR-13, 14, 16 | `features/service_history`, `maintenance`, `providers` | §5.3, §4.3 |
+| FR-18 | `features/attachments` (share) | §6.11 |
+| FR-20 | `features/support_directory` | §6.10 |
+| FR-21 | `features/household` | §4.3 |
+| FR-22–25 | `features/onboarding`, `settings` | §7.2 |
+| Premium | `core/entitlements`, `features/paywall` | §5.4, §6.9 |
