@@ -166,6 +166,57 @@ void main() {
     expect((await other.watchAll().first).single.serial, isNull);
   });
 
+  test('saving an item with unreadable fields is refused', () async {
+    final saved = ok(await save(draft()));
+    final other = DriftItemRepository(
+      db,
+      Ok(CryptoService(Uint8List.fromList(List.filled(32, 9)))),
+      clock,
+    );
+    final listed = (await other.watchAll().first).single;
+    expect(listed.fieldsReadable, isFalse);
+    expect(((await other.update(listed)) as Err).failure, isA<CryptoFailure>());
+    expect(ok(await repo.get(saved.id)).serial, 'SN-001');
+  });
+
+  test('repeated softDelete keeps the first deleted_at and rev', () async {
+    final saved = ok(await save(draft()));
+    now = DateTime.utc(2026, 6, 20);
+    ok(await repo.softDelete(saved.id));
+    now = DateTime.utc(2026, 7, 1);
+    ok(await repo.softDelete(saved.id));
+    final got = ok(await repo.get(saved.id));
+    expect(got.deletedAt, DateTime.utc(2026, 6, 20));
+    expect(got.rev, 1);
+  });
+
+  test('stale rev is rejected', () async {
+    final saved = ok(await save(draft()));
+    ok(await save(saved.copyWith(name: 'A')));
+    expect(
+      ((await save(saved.copyWith(name: 'B'))) as Err).failure,
+      isA<ValidationFailure>(),
+    );
+    expect(ok(await repo.get(saved.id)).name, 'A');
+  });
+
+  test('create rejects empty id and duplicate id without throwing', () async {
+    expect(
+      ((await repo.create(draft())) as Err).failure,
+      isA<ValidationFailure>(),
+    );
+    final saved = ok(await save(draft()));
+    expect(((await repo.create(saved)) as Err).failure, isA<UnknownFailure>());
+  });
+
+  test('create returns dates normalised like get', () async {
+    final saved = ok(
+      await save(draft().copyWith(purchaseDate: DateTime.utc(2026, 1, 31, 15))),
+    );
+    expect(saved.purchaseDate, DateTime.utc(2026, 1, 31));
+    expect(saved, ok(await repo.get(saved.id)));
+  });
+
   test('nullable columns can be cleared on update', () async {
     final saved = ok(await save(draft()));
     final cleared = ok(

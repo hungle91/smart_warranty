@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
@@ -21,10 +22,23 @@ class DriftItemRepository implements ItemRepository {
 
   static const _table = 'items';
 
+  Future<Result<T>> _guard<T>(Future<Result<T>> Function() body) async {
+    try {
+      return await body();
+    } on SqliteException catch (e) {
+      return Err(
+        e.resultCode == 13
+            ? StorageFullFailure(e.message)
+            : UnknownFailure(e.message),
+      );
+    }
+  }
+
   @override
-  Future<Result<Item>> create(Item item) async {
+  Future<Result<Item>> create(Item item) => _guard(() async {
     final crypto = _crypto;
     if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    if (item.isNew) return const Err(ValidationFailure('item id required'));
     final now = _clock();
     final stored = item.copyWith(createdAt: now, updatedAt: now, rev: 0);
     await _db
@@ -32,16 +46,22 @@ class DriftItemRepository implements ItemRepository {
         .insert(
           await _toCompanion(stored, (crypto as Ok<CryptoService>).value),
         );
-    return Ok(stored);
-  }
+    return get(item.id);
+  });
 
   @override
-  Future<Result<Item>> update(Item item) async {
+  Future<Result<Item>> update(Item item) => _guard(() async {
     final crypto = _crypto;
     if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    if (!item.fieldsReadable) {
+      return const Err(CryptoFailure('item has unreadable encrypted fields'));
+    }
     final existing = await _row(item.id);
     if (existing == null || existing.deletedAt != null) {
       return const Err(NotFoundFailure('item not found'));
+    }
+    if (item.rev != existing.rev) {
+      return const Err(ValidationFailure('stale item revision'));
     }
     final stored = item.copyWith(
       createdAt: DateTime.fromMillisecondsSinceEpoch(
@@ -54,8 +74,8 @@ class DriftItemRepository implements ItemRepository {
     await (_db.update(_db.items)..where((t) => t.id.equals(item.id))).write(
       await _toCompanion(stored, (crypto as Ok<CryptoService>).value),
     );
-    return Ok(stored);
-  }
+    return get(item.id);
+  });
 
   @override
   Future<Result<Item>> get(String id) async {
@@ -93,19 +113,23 @@ class DriftItemRepository implements ItemRepository {
         .go();
   }
 
-  Future<Result<void>> _setDeleted(String id, {required bool deleted}) async {
-    final existing = await _row(id);
-    if (existing == null) return const Err(NotFoundFailure('item not found'));
-    final now = _clock();
-    await (_db.update(_db.items)..where((t) => t.id.equals(id))).write(
-      ItemsCompanion(
-        deletedAt: Value(deleted ? now.millisecondsSinceEpoch : null),
-        updatedAt: Value(now.millisecondsSinceEpoch),
-        rev: Value(existing.rev + 1),
-      ),
-    );
-    return const Ok(null);
-  }
+  Future<Result<void>> _setDeleted(String id, {required bool deleted}) =>
+      _guard(() async {
+        final existing = await _row(id);
+        if (existing == null) {
+          return const Err(NotFoundFailure('item not found'));
+        }
+        if ((existing.deletedAt != null) == deleted) return const Ok(null);
+        final now = _clock();
+        await (_db.update(_db.items)..where((t) => t.id.equals(id))).write(
+          ItemsCompanion(
+            deletedAt: Value(deleted ? now.millisecondsSinceEpoch : null),
+            updatedAt: Value(now.millisecondsSinceEpoch),
+            rev: Value(existing.rev + 1),
+          ),
+        );
+        return const Ok(null);
+      });
 
   Future<ItemRow?> _row(String id) =>
       (_db.select(_db.items)..where((t) => t.id.equals(id))).getSingleOrNull();
@@ -185,18 +209,26 @@ class DriftItemRepository implements ItemRepository {
   }
 
   Future<Item> _toItemLenient(ItemRow row, CryptoService? crypto) async {
+    var readable = true;
     Future<String?> lenient(Uint8List? blob, String column) async {
-      if (crypto == null) return null;
-      final r = await _dec(crypto, blob, column, row.id);
-      return r is Ok<String?> ? r.value : null;
+      if (blob == null) return null;
+      final r = crypto == null
+          ? null
+          : await _dec(crypto, blob, column, row.id);
+      if (r is Ok<String?>) return r.value;
+      readable = false;
+      return null;
     }
 
+    final serial = await lenient(row.serialEnc, 'serial_enc');
+    final invoice = await lenient(row.invoiceNoEnc, 'invoice_no_enc');
+    final notes = await lenient(row.notesEnc, 'notes_enc');
     return _build(
       row,
-      await lenient(row.serialEnc, 'serial_enc'),
-      await lenient(row.invoiceNoEnc, 'invoice_no_enc'),
-      await lenient(row.notesEnc, 'notes_enc'),
-    );
+      serial,
+      invoice,
+      notes,
+    ).copyWith(fieldsReadable: readable);
   }
 
   Future<Result<String?>> _dec(
