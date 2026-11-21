@@ -326,7 +326,7 @@ Ký hiệu wireframe: `[ ]` nút, `( )` chip, `▸` mở rộng, `▢` ảnh.
 |---|---|---|
 | 1 | Mọi hóa đơn, một chỗ | Chụp hóa đơn, phiếu bảo hành, tìm lại trong 2 giây |
 | 2 | Không bỏ lỡ hạn bảo hành | Nhắc trước 30 ngày, 7 ngày và đúng ngày hết hạn |
-| 3 | Riêng tư trên máy bạn | Không cần tài khoản. Dữ liệu được mã hóa và chỉ nằm trên điện thoại này |
+| 3 | Riêng tư trên máy bạn | Không cần tài khoản. Hóa đơn, số serial và ghi chú được mã hóa, chỉ nằm trên điện thoại này |
 
 Sau bước 3:
 - Màn "Thiết lập nhanh" chọn **tiền tệ** (đoán sẵn theo locale) và bật **Comfort View** nếu muốn (có preview).
@@ -388,7 +388,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 
 ### 8.4. Quét hóa đơn → Xem lại kết quả OCR
 
-1. Mở document scanner hoặc camera, có khung căn và gợi ý "Đặt hóa đơn trên nền tối, đủ sáng".
+1. MVP: mở camera (hoặc chọn ảnh có sẵn), có khung căn và gợi ý "Đặt hóa đơn trên nền tối, đủ sáng". Từ v1.1, document scanner (FR-17) thay cho camera.
 2. Màn chờ: ảnh mờ + "Đang đọc hóa đơn…" (skeleton các trường).
 3. **Màn Xem lại:**
 
@@ -413,6 +413,8 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Mỗi trường sửa trực tiếp được. Ảnh hóa đơn tự động đính kèm loại "Hóa đơn".
 - Không đọc được gì: "Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm." Kèm [Chụp lại] [Nhập tay].
 - Thời gian mục tiêu từ lúc bấm Quét đến lúc Lưu: < 30 s (G1).
+- Free: chỉ trừ Lượt quét hóa đơn khi điền được ≥ 1 trường. Đọc thất bại thì không mất lượt. Lượt đặt lại ngày 1 mỗi tháng.
+- Hóa đơn đầu tiên của mỗi đồ không tính vào giới hạn 3 tệp của Free, nên ảnh hóa đơn tự đính kèm không bao giờ bị chặn.
 
 ### 8.5. Quét mã
 
@@ -451,6 +453,8 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Chỉ **Tên đồ** là bắt buộc (dấu `*` + chữ "bắt buộc" đọc cho TalkBack).
 - Danh mục và Phòng: bottom sheet có tìm kiếm, icon theo danh mục, dòng cuối "+ Tạo mới" để tạo ngay tại chỗ.
 - "Nhắc trước ✎" mở sheet chọn mốc (chip 60 · 30 · 14 · 7 · 1 · 0 ngày) với toggle "Dùng mặc định".
+- Bảo hành chế độ "Số tháng" cần ngày mua. Thiếu ngày mua: lỗi dưới field Ngày mua "Cần ngày mua để tính hạn". Chế độ "Ngày hết hạn" không cần ngày mua.
+- Mỗi đồ có một hạn bảo hành. Gia hạn (mua thêm bảo hành mở rộng) thì sửa hạn; chi tiết ghi vào Ghi chú.
 - Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; nếu field nằm trong section thu gọn thì tự mở section và cuộn tới field lỗi đầu tiên.
 - Bàn phím: `TextInputAction.next` chuyển field; số tiền dùng bàn phím số.
 - Item thứ 26 ở Free: ngay khi mở form hiện `PaywallCard` "Bạn đã dùng 25/25 đồ miễn phí". Không để người dùng nhập xong mới chặn.
@@ -510,12 +514,18 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 
 - Nhóm theo: Hôm nay · Tuần này · Tháng này · Sau đó.
 - Vuốt phải = Đã xong, vuốt trái = Hoãn 7 ngày. Luôn có nút tương ứng hiển thị sẵn (`swipe-clarity`, `gesture-alternative`).
+- Hoãn không vượt hạn bảo hành. Còn ≤ 7 ngày: nút đổi thành "Hoãn đến ngày cuối". Mốc ngày cuối không có nút Hoãn.
+- Mỗi đồ chỉ có 1 nhắc hạn bảo hành đang mở. Mốc sau đến thì mốc trước tự đóng (không vào "Đã xong"), nên "Quá hạn" không chồng nhiều nhắc của cùng một đồ.
+- "Đã xong" chỉ đóng nhắc đó; các mốc sau vẫn nhắc. Muốn dừng hẳn: toggle "Nhắc hạn" trong đồ.
+- Sửa hạn bảo hành thì các mốc nhắc được mở lại theo hạn mới.
 - Empty: "Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!"
 
 ### 8.10. Báo cáo
 
+MVP gồm: Tổng giá trị, Bảo hành theo thời gian, CTA xuất PDF. Phân bổ theo phòng/danh mục thêm ở v1.1 (FR-19, Premium).
+
 - Thẻ **Tổng giá trị** (số lớn, theo tiền tệ), số đồ, số đồ còn bảo hành.
-- **Phân bổ theo phòng / danh mục**: horizontal bar chart (dễ đọc label dài, không dùng pie khi > 5 nhóm). Mỗi bar có nhãn giá trị trực tiếp và bảng thay thế cho TalkBack (`data-table`).
+- **Phân bổ theo phòng / danh mục** (v1.1): horizontal bar chart (dễ đọc label dài, không dùng pie khi > 5 nhóm). Mỗi bar có nhãn giá trị trực tiếp và bảng thay thế cho TalkBack (`data-table`).
 - **Bảo hành theo thời gian**: timeline 12 tháng tới, đếm số đồ hết hạn mỗi tháng.
 - CTA **"Xuất báo cáo PDF cho bảo hiểm"** (PRO). Màn tùy chọn:
   - Phạm vi: tất cả / theo phòng / theo danh mục / theo trạng thái.
@@ -529,6 +539,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 Tạo backup – 3 bước, có thanh tiến trình bước (`multi-step-progress`):
 
 1. **Nội dung:** "24 đồ · 61 tệp · ~180 MB". Có tùy chọn "Chỉ giữ ảnh thu nhỏ để file nhỏ hơn".
+   - Free: sao lưu không gồm tệp đính kèm. Cảnh báo nổi bật: "Bản sao lưu này không gồm 61 ảnh và hóa đơn. Hóa đơn là bằng chứng khi đi bảo hành – Premium sao lưu đầy đủ." Kèm `PaywallCard`; vẫn tiếp tục được với bản không kèm tệp.
 2. **Mật khẩu:**
    - Ô mật khẩu có nút hiện/ẩn, đo độ mạnh, ô xác nhận; cho phép password manager và paste.
    - Cảnh báo nổi bật: "Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn."
@@ -537,7 +548,8 @@ Tạo backup – 3 bước, có thanh tiến trình bước (`multi-step-progres
 
 Khôi phục:
 1. Chọn file → nhập mật khẩu.
-2. Màn xem trước: "18 đồ mới · 6 đồ đã có (bỏ qua) · 2 ảnh bị thiếu", có tùy chọn "Cập nhật đồ đã có nếu bản sao lưu mới hơn".
+2. Màn xem trước: "18 đồ mới · 6 đồ đã có (bỏ qua) · 2 ảnh bị thiếu", có tùy chọn "Cập nhật đồ đã có nếu bản sao lưu mới hơn". Bản sao lưu Free ghi rõ "Bản sao lưu không gồm ảnh và hóa đơn".
+   - Khôi phục luôn đủ mọi đồ, kể cả khi vượt 25 đồ của Free. Khi đó chỉ chặn thêm đồ mới.
 3. Bấm [Khôi phục] → progress → kết quả.
 
 Lỗi thường gặp:
@@ -582,7 +594,7 @@ Lỗi thường gặp:
 │ Bảo vệ trọn vẹn tài sản gia đình│
 │ ✓ Không giới hạn đồ vật       │
 │ ✓ Báo cáo PDF cho bảo hiểm    │
-│ ✓ Sao lưu mã hóa, đổi máy dễ  │
+│ ✓ Sao lưu kèm ảnh và hóa đơn  │
 │ ✓ Khóa ứng dụng               │
 │ ✓ Quét hóa đơn không giới hạn │
 │ ┌ Năm ── Tiết kiệm 40% ──────┐│  gói khuyên dùng chọn sẵn
@@ -643,14 +655,15 @@ Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom`
 
 | Loại | Tiêu đề | Nội dung | Action |
 |---|---|---|---|
-| Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày) | Xem · Hoãn 7 ngày |
+| Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày) | Xem · Hoãn 7 ngày · Không cần nhắc nữa |
 | Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Xem · Đã xong |
-| Bảo hành, đúng ngày | Hôm nay hết bảo hành | Tivi Samsung 55" | Xem |
+| Bảo hành, đúng ngày | Hôm nay là ngày cuối bảo hành | Tivi Samsung 55" | Xem |
 | Bảo dưỡng | Đến lịch bảo dưỡng | Máy lạnh Daikin – vệ sinh định kỳ 3 tháng | Đã làm · Hoãn 7 ngày |
 | Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Xem |
 
 - Icon notification là silhouette khiên đơn sắc; accent color `primary`.
 - Nhiều nhắc trong cùng ngày được gộp: "3 bảo hành sắp hết hạn" (InboxStyle).
+- "Không cần nhắc nữa" tắt nhắc hạn của đồ đó (`reminders_enabled = 0`). "Hoãn" không vượt hạn bảo hành (§8.9).
 - Chạm "Xem" → `Chi tiết item` (back stack có Trang chủ). Action "Đã xong"/"Hoãn" chạy nền và cập nhật badge.
 
 ---
@@ -699,7 +712,8 @@ Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom`
 | Phiếu bảo hành | Thẻ BH, warranty card |
 | Hết hạn bảo hành | Hết BH, expired |
 | Sao lưu / Khôi phục | Backup / Restore (chỉ trong tên tệp) |
-| Nhắc hạn | Reminder, thông báo nhắc nhở |
+| Nhắc hạn (mốc hẹn lưu trong app) | Reminder, thông báo nhắc nhở |
+| Thông báo (thứ hệ điều hành hiện ra từ một nhắc hạn) | Dùng "thông báo" để chỉ nhắc hạn |
 
 ### 12.3. Định dạng thời gian còn lại
 
@@ -709,8 +723,10 @@ Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom`
 | 31–365 ngày | "Còn 5 tháng" |
 | 2–30 ngày | "Còn 12 ngày" |
 | 1 ngày | "Còn 1 ngày" |
-| 0 | "Hết hạn hôm nay" |
-| < 0 | "Hết hạn 3 tháng trước" |
+| 0 (ngày cuối, vẫn còn bảo hành) | "Hôm nay là ngày cuối bảo hành" |
+| < 0 | "Hết hạn 3 tháng trước" ("Hết hạn hôm qua" khi -1) |
+
+Hạn bảo hành tính cả ngày cuối: ngày đó trạng thái vẫn là Sắp hết, từ hôm sau mới là Đã hết.
 | Không có dữ liệu | "Chưa có thông tin bảo hành" |
 
 Tất cả chuỗi nằm trong ARB và dùng `intl` plural/select. Chuỗi cố định trong code bị chặn bằng lint.
@@ -726,7 +742,7 @@ flowchart LR
   A["FAB Thêm đồ"] --> B["Quick Add"]
   B --> C{"Quyền camera?"}
   C -- chưa --> C1["Mồi quyền<br/>Cho phép / Chọn ảnh"] --> D
-  C -- có --> D["Document scanner"]
+  C -- có --> D["Camera (MVP)<br/>Document scanner (v1.1)"]
   D --> E["Đang đọc… (≤3s)"]
   E --> F["Xem lại OCR<br/>trường highlight"]
   F --> G["Đặt tên + bảo hành"]
@@ -753,7 +769,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  X["Hành động PRO<br/>(Xuất PDF / item 26 / Sao lưu)"] --> P["Paywall<br/>lợi ích tương ứng ở dòng đầu"]
+  X["Hành động PRO<br/>(Xuất PDF / item 26 / Sao lưu kèm tệp)"] --> P["Paywall<br/>lợi ích tương ứng ở dòng đầu"]
   P -->|Mua/Thử| OK["Quay lại đúng bước đang làm<br/>và tự thực hiện tiếp"]
   P -->|Đóng| BACK["Quay lại, dữ liệu đang nhập vẫn giữ"]
 ```

@@ -64,7 +64,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | FR-07 | OCR hóa đơn: trích brand, model, serial, invoice, ngày, giá; chỉ điền trường trống; người dùng xác nhận | app_01/K07, app_02/M06 | Free (giới hạn lượt) / Premium |
 | FR-08 | Quét barcode/QR: tìm item có cùng code, hoặc điền serial/name | app_02/M05, app_01/K08 | Free |
 | FR-09 | Báo cáo PDF bảo hiểm: bảng item, thumbnail, giá, trạng thái, tổng giá trị | app_02/M11 | Premium |
-| FR-10 | Backup mã hóa bằng mật khẩu (`.swbackup`) và restore kiểu merge | app_01/K20–K21, app_02/M13 | Premium |
+| FR-10 | Backup mã hóa bằng mật khẩu (`.swbackup`) và restore kiểu merge | app_01/K20–K21, app_02/M13 | Free (không kèm tệp đính kèm) / Premium (đầy đủ) |
 | FR-11 | CSV export/import, khử trùng bằng UUID hoặc khóa tổ hợp | app_03/F15–F17 | Premium (export), Free (import) |
 | FR-12 | App Lock (biometric/passcode); ẩn tên item trong notification khi khóa | app_02/M09–M10 | Premium |
 | FR-13 | Lịch sử sửa chữa: ngày, chẩn đoán, công việc, phụ tùng, chi phí, kỹ thuật viên, bảo hành sửa chữa, chứng từ đính kèm | app_01/K15 | Premium (v1.1) |
@@ -263,7 +263,10 @@ erDiagram
 
 Index: `name COLLATE NOCASE`, `warranty_end`, `category_id`, `room_id`, `barcode`, `serial_hash`, `deleted_at`.
 
-**`categories`** / **`rooms`**: `id`, `name`, `icon_key`, `is_system`, `sort_order`, `maintenance_default_days` (chỉ categories, cho gợi ý bảo dưỡng), `created_at`.
+**`categories`** / **`rooms`**: `id`, `name`, `icon_key`, `is_system`, `is_hidden`, `sort_order`, `maintenance_default_days` (chỉ categories, cho gợi ý bảo dưỡng), `created_at`.
+
+- Mục mặc định (`is_system = 1`) được đổi tên và ẩn (`is_hidden`), không xóa cứng.
+- Mục tùy chỉnh xóa được. Đồ bên trong chuyển về "Chưa phân loại" (`ON DELETE SET NULL`). UI hỏi lại trước khi xóa: "3 đồ sẽ chuyển về Chưa phân loại".
 
 **`attachments`**
 
@@ -341,8 +344,11 @@ WarrantyStatus statusOf(Item i, LocalDate today, int expiringSoonDays) {
 ```
 
 - `plusMonths` cắt ngày về cuối tháng nếu cần (31/01 + 1 tháng = 28 hoặc 29/02).
+- **Hạn bảo hành tính cả ngày cuối:** ngày `end` vẫn còn bảo hành (trạng thái `EXPIRING_SOON`). Từ `end + 1` mới là `EXPIRED`.
+- **Mỗi Đồ có tối đa một Hạn bảo hành.** Gia hạn (ví dụ mua bảo hành mở rộng) nghĩa là sửa `warranty_end`; chi tiết ghi vào Ghi chú. Bảo hành sửa chữa (v1.1) là khái niệm riêng, gắn với `service_event`.
 - Validation:
   - Name là bắt buộc.
+  - Chế độ "Số tháng" (`warranty_months` có giá trị) bắt buộc có `purchase_date`. Chế độ "Ngày hết hạn" không cần ngày mua.
   - Ngày mua không được ở tương lai.
   - `warranty_end` phải ≥ `purchase_date`.
   - Price ≥ 0.
@@ -356,6 +362,10 @@ WarrantyStatus statusOf(Item i, LocalDate today, int expiringSoonDays) {
 2. Với mỗi offset, nếu `warrantyEnd - offset ≥ today`, sinh reminder `WARRANTY_AUTO` với ID `warranty:<itemId>:<offset>`.
 3. Thêm `REPAIR_WARRANTY` từ `service_events.repair_warranty_end`, và `MAINTENANCE` từ `maintenance_plans.next_due_date`.
 4. `ReminderSync` so sánh tập mong muốn với DB. Reminder mới thì insert. Reminder có due/title đổi thì update. Reminder tự sinh không còn hợp lệ thì xóa. `CUSTOM` không bao giờ bị xóa.
+5. Khi `due_date` của một `WARRANTY_AUTO` thay đổi (người dùng sửa Hạn bảo hành), đặt lại `status = OPEN` và xóa `snoozed_until`. Hạn mới thì nhắc lại từ đầu.
+6. **Mỗi Đồ có tối đa một `WARRANTY_AUTO` đang mở.** Khi mốc sau đến hạn, mốc trước đang `OPEN` chuyển sang `DISMISSED` (tự đóng). Qua Hạn bảo hành (`today > warrantyEnd`), mốc cuối cũng tự đóng. Tự đóng không tính là `DONE`.
+7. `DONE` chỉ đóng đúng reminder đó; các mốc sau vẫn nhắc. Muốn tắt hẳn thì dùng `reminders_enabled = 0` trên item.
+8. Snooze không bao giờ vượt Hạn bảo hành: `snoozed_until = min(today + 7, warrantyEnd)`. Mốc 0 ngày không có snooze.
 
 Khi item được lưu, xóa, khôi phục hoặc khi settings đổi, app chạy `ReminderSync` cho các item bị ảnh hưởng, sau đó chạy `NotificationScheduler` (§6.3).
 
@@ -369,12 +379,12 @@ Khi item được lưu, xóa, khôi phục hoặc khi settings đổi, app chạ
 
 | Tính năng | Free | Premium |
 |---|---|---|
-| Số item | **25** (đề xuất thiết kế; app_02 cho 1 item – quá chặt) | Không giới hạn |
-| Ảnh / hóa đơn mỗi item | 3 | Không giới hạn |
-| OCR hóa đơn | 10 lần/tháng | Không giới hạn |
+| Số item | **25** (đề xuất thiết kế; app_02 cho 1 item – quá chặt). Item đã soft delete không tính | Không giới hạn |
+| Ảnh / hóa đơn mỗi item | 3 (hóa đơn đầu tiên của mỗi item không tính) | Không giới hạn |
+| OCR hóa đơn | 10 lượt/tháng lịch (giờ địa phương, đặt lại ngày 1). Chỉ trừ lượt khi điền được ≥ 1 trường | Không giới hạn |
 | Reminder bảo hành | ✅ | ✅ |
 | PDF bảo hiểm, value breakdown | — | ✅ |
-| Backup mã hóa | — (vẫn được nhắc nên backup) | ✅ |
+| Backup mã hóa | ✅ không kèm tệp đính kèm | ✅ đầy đủ |
 | CSV export | — | ✅ |
 | CSV import | ✅ (để chuyển từ app khác sang) | ✅ |
 | App Lock | — | ✅ |
@@ -382,7 +392,12 @@ Khi item được lưu, xóa, khôi phục hoặc khi settings đổi, app chạ
 
 `FeatureGate.check(Feature f)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `backup`, `pdf_report`…), theo cách `paywallReason_*` của app_02.
 
-Quy tắc khi hạ cấp: khi Premium hết hạn, không xóa dữ liệu; item vượt giới hạn chỉ chuyển sang chế độ chỉ đọc. Dữ liệu cũ vẫn backup được trong 30 ngày (grace period).
+Quy tắc khi vượt giới hạn (hạ cấp, khôi phục backup, Hoàn tác xóa): **chỉ chặn hành động mới, không khóa dữ liệu đã có.**
+- Không xóa dữ liệu, không khóa item nào. Chỉ chặn thêm item mới khi số item ≥ 25.
+- Tệp đính kèm đã có được giữ nguyên; chỉ chặn thêm tệp mới.
+- Khôi phục `.swbackup` luôn khôi phục đủ, kể cả khi vượt 25 item. CSV import vẫn giới hạn 25 (§6.7).
+- App Lock đang bật vẫn tiếp tục hoạt động. Người dùng tự tắt được, nhưng bật lại cần Premium.
+- Backup đầy đủ (kèm tệp) vẫn dùng được trong 30 ngày sau khi hết Premium (grace period).
 
 ---
 
@@ -451,7 +466,7 @@ Thiết kế **rolling window**:
    - App Lock tắt: `"<Item name>: bảo hành hết hạn sau 7 ngày"`.
    - App Lock bật: `"Một bảo hành sắp hết hạn"` – không lộ tên (app_02/M09).
 5. Payload: `sw://item/<id>` hoặc `sw://reminders`. Router kiểm tra ID theo regex `^[0-9a-f-]{36}$` trước khi điều hướng (app_01/K14).
-6. Action trên notification: **Snooze 7 ngày**, **Đã xong**. Xử lý trong background isolate, cập nhật DB rồi chạy lại scheduler.
+6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate, cập nhật DB rồi chạy lại scheduler.
 7. Android 13+: xin `POST_NOTIFICATIONS` lúc người dùng bật reminder lần đầu (không xin ngay khi mở app). Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
 
 Notification channels: `warranty` (importance default), `maintenance`, `custom`.
@@ -536,7 +551,9 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 6. Mã hóa lại field và file bằng DEK cục bộ, rồi chạy `ReminderSync` + scheduler.
 7. Xóa file tạm trong `finally`.
 
-Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Người dùng Free chỉ thấy banner hướng tới Premium; không chặn xem dữ liệu.
+**Gói Free:** backup chỉ gồm `manifest.json` và `data/*.jsonl`, không có `files/`. `manifest` ghi `attachmentsIncluded: false`. Restore bản này thì attachment có row nhưng thiếu file được bỏ qua và liệt kê ở màn xem trước.
+
+Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Banner dẫn tới wizard backup cho cả Free và Premium; không chặn xem dữ liệu.
 
 ### 6.7. CSV import/export
 
@@ -608,14 +625,14 @@ flowchart TB
   Lock -->|ok| Onboarding{Lần đầu?}
   Onboarding -->|có| OB[Onboarding 3 bước] --> Home
   Onboarding -->|không| Home
-  subgraph Shell["Bottom navigation"]
+  subgraph Shell["Bottom navigation (4 tab) + FAB"]
     Home["Home<br/>dashboard + danh sách"]
-    Add["Add (FAB/tab)"]
     Rem["Reminders"]
+    Report["Reports"]
     Set["Settings"]
   end
+  FAB(("FAB Thêm đồ")) --> Form["Item form"]
   Home --> Detail["Item detail"]
-  Add --> Form["Item form"]
   Form --> Scan["Scan: receipt / barcode / doc"]
   Detail --> Form
   Detail --> Att["Attachment viewer"]
@@ -624,7 +641,7 @@ flowchart TB
   Detail --> Sup["Brand support (v1.2)"]
   Set --> Backup["Backup & Restore"]
   Set --> CSV["Import/Export CSV"]
-  Set --> Report["PDF / Value breakdown"]
+  Report --> PDF["PDF / Value breakdown"]
   Set --> Paywall
   Set --> Cats["Categories & Rooms"]
   Set --> Legal["Privacy / Licenses"]
@@ -632,7 +649,7 @@ flowchart TB
 
 Route `go_router`:
 - `/`, `/item/:id`, `/item/:id/edit`, `/item/new?source=scan|share`
-- `/reminders`, `/settings/...`, `/paywall?reason=`, `/lock`
+- `/reminders`, `/reports`, `/settings/...`, `/paywall?reason=`, `/lock`
 
 ### 7.2. Màn hình chính
 
@@ -642,7 +659,8 @@ Route `go_router`:
 | Item form | Section: Cơ bản (name, category, room), Sản phẩm (brand, model, serial, barcode), Mua hàng (date, price, retailer, invoice), Bảo hành (tháng hoặc ngày; reminder override), Ảnh & hóa đơn, Notes. Nút "Scan hóa đơn" ở đầu. Guard "Discard changes?" |
 | Item detail | Header ảnh, trạng thái, countdown ngày còn lại, các section ở trên, timeline sửa chữa/bảo dưỡng, nhà cung cấp |
 | Reminders | Tab: Sắp tới / Quá hạn / Đã xong; action Snooze/Done; banner khi notification bị chặn |
-| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, restore, CSV, PDF, xóa toàn bộ), Quyền riêng tư (analytics opt-in), Feedback / Rate / Share, Pháp lý |
+| Reports | MVP: tổng giá trị, số đồ, số đồ còn bảo hành, timeline hết hạn 12 tháng, CTA xuất PDF (Premium). v1.1: phân bổ theo phòng/danh mục (FR-19) |
+| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, restore, CSV, xóa toàn bộ), Quyền riêng tư (analytics opt-in), Feedback / Rate / Share, Pháp lý |
 
 ### 7.3. Design system
 
