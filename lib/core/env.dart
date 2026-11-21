@@ -1,0 +1,6 @@
+/// Compile-time config, set via `--dart-define-from-file=env/<flavor>.json`.
+abstract final class Env {
+  static const revenueCatApiKey = String.fromEnvironment('REVENUECAT_API_KEY');
+  static const supportCdnBase = String.fromEnvironment('SUPPORT_CDN_BASE');
+  static const supportPubKey = String.fromEnvironment('SUPPORT_PUBKEY');
+}
