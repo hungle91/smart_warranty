@@ -18,6 +18,8 @@ import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
 import 'core/providers.dart';
 import 'core/utils/result.dart';
+import 'features/attachments/application/attachment_use_cases.dart';
+import 'features/attachments/data/drift_attachment_repository.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
 /// Init order (design section 10): DB/settings first; RevenueCat, Firebase, scheduler after first frame.
@@ -72,7 +74,14 @@ Future<void> bootstrap() async {
     Err(:final failure) => Err(failure),
   };
   if (attachmentStore case Ok(:final value)) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => value.cleanupOnStart());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await value.cleanupOnStart();
+      await SweepOrphanAttachments(
+        DriftAttachmentRepository(db, DateTime.now),
+        attachmentStore,
+        DateTime.now,
+      )();
+    });
   }
 
   runApp(

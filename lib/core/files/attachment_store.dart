@@ -121,6 +121,31 @@ class AttachmentStore {
     }
   }
 
+  /// Removes encrypted files no row points to, e.g. after a crash between
+  /// the commit rename and the row insert. Files younger than [grace] are kept
+  /// because a commit may be in flight.
+  Future<int> sweepOrphans(
+    Set<String> knownPaths, {
+    required DateTime now,
+    Duration grace = const Duration(hours: 1),
+  }) async {
+    var removed = 0;
+    for (final dir in ['attachments', 'thumbs']) {
+      final d = Directory(p.join(root.path, dir));
+      if (!await d.exists()) continue;
+      await for (final e in d.list()) {
+        if (e is! File || !e.path.endsWith('.enc')) continue;
+        final relative = '$dir/${p.basename(e.path)}';
+        if (knownPaths.contains(relative)) continue;
+        final modified = (await e.stat()).modified;
+        if (now.difference(modified) < grace) continue;
+        await _deleteQuietly(e);
+        removed++;
+      }
+    }
+    return removed;
+  }
+
   Future<void> cleanupOnStart() async {
     if (await root.exists()) {
       await for (final e in root.list(recursive: true)) {

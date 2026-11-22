@@ -5,6 +5,7 @@ import '../domain/attachment.dart';
 import '../domain/attachment_picker.dart';
 import '../providers.dart';
 import 'attachment_use_cases.dart';
+import 'pending_capture_store.dart';
 
 class AttachmentStripState {
   const AttachmentStripState({
@@ -37,14 +38,22 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
   AttachmentStripState build() {
     final discard = ref.read(discardStagedProvider);
     ref.onDispose(() => discard(List.of(_staged)));
+    Future.microtask(_recoverLostCapture);
     return const AttachmentStripState();
   }
 
+  String get _formKey => itemId ?? 'new';
+
   Future<AppFailure?> add(PickSource source, AttachmentKind kind) async {
     final discard = ref.read(discardStagedProvider);
+    final captures = ref.read(pendingCaptureStoreProvider);
     state = _with(pending: state.pending + 1);
     try {
+      if (source == PickSource.camera) {
+        await captures.save(PendingCapture(formKey: _formKey, kind: kind));
+      }
       final picked = await ref.read(attachmentPickerProvider).pick(source);
+      if (source == PickSource.camera) await captures.clear();
       if (!ref.mounted) return null;
       final PickedInput input;
       switch (picked) {
@@ -73,6 +82,38 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
           state = _with(staged: List.of(_staged));
           return null;
       }
+    } finally {
+      if (ref.mounted) state = _with(pending: state.pending - 1);
+    }
+  }
+
+  Future<void> _recoverLostCapture() async {
+    if (!ref.mounted) return;
+    final captures = ref.read(pendingCaptureStoreProvider);
+    final stageUseCase = ref.read(stageAttachmentProvider);
+    final discard = ref.read(discardStagedProvider);
+    final capture = await captures.load();
+    if (capture == null || capture.formKey != _formKey || !ref.mounted) return;
+    await captures.clear();
+    final lost = await ref.read(attachmentPickerProvider).retrieveLost();
+    if (!ref.mounted || lost is! Ok<PickedInput?>) return;
+    final input = lost.value;
+    if (input == null) return;
+    state = _with(pending: state.pending + 1);
+    try {
+      final staged = await stageUseCase(
+        bytes: input.bytes,
+        fileName: input.name,
+        kind: capture.kind,
+        source: AttachmentSource.camera,
+      );
+      if (staged is! Ok<StagedAttachment>) return;
+      if (!ref.mounted) {
+        await discard([staged.value]);
+        return;
+      }
+      _staged.add(staged.value);
+      state = _with(staged: List.of(_staged));
     } finally {
       if (ref.mounted) state = _with(pending: state.pending - 1);
     }

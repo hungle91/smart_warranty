@@ -454,4 +454,22 @@ void main() {
       expect(failed, 1);
     });
   });
+  test('sweeping removes files whose row is gone, keeps live ones', () async {
+    final live = await addJpg();
+    final gone = await addJpg(name: 'gone.jpg');
+    await (db.delete(db.attachments)..where((t) => t.id.equals(gone.id))).go();
+    for (final f in filesUnder(root)) {
+      File(p.join(root.path, f))
+          .setLastModifiedSync(now.subtract(const Duration(days: 1)));
+    }
+    final removed = await SweepOrphanAttachments(repo, Ok(store), clock)();
+    expect(removed, 2);
+    expect(
+      filesUnder(root),
+      unorderedEquals([
+        p.join('attachments', '${live.id}.enc'),
+        p.join('thumbs', '${live.id}.enc'),
+      ]),
+    );
+  });
 }

@@ -233,4 +233,51 @@ void main() {
       expect(filesUnder(root), [p.join('attachments', 'keep.enc')]);
     });
   });
+  group('orphan sweep', () {
+    final now = DateTime.utc(2026, 6, 15, 12);
+
+    void age(String relative, Duration by) {
+      File(p.join(root.path, relative)).setLastModifiedSync(now.subtract(by));
+    }
+
+    test('removes old files that no row points to, keeps known ones', () async {
+      final s = store();
+      await s.put('orphan', bytes(10), bytes(5));
+      await s.put('known', bytes(10), bytes(5));
+      for (final f in [
+        'attachments/orphan.enc',
+        'thumbs/orphan.enc',
+        'attachments/known.enc',
+        'thumbs/known.enc',
+      ]) {
+        age(f, const Duration(days: 1));
+      }
+      final removed = await s.sweepOrphans({
+        'attachments/known.enc',
+        'thumbs/known.enc',
+      }, now: now);
+      expect(removed, 2);
+      expect(
+        filesUnder(root),
+        unorderedEquals([
+          p.join('attachments', 'known.enc'),
+          p.join('thumbs', 'known.enc'),
+        ]),
+      );
+    });
+
+    test('leaves recent files alone: a commit may be in flight', () async {
+      await store().put('fresh', bytes(10), null);
+      age('attachments/fresh.enc', const Duration(minutes: 5));
+      expect(await store().sweepOrphans({}, now: now), 0);
+      expect(filesUnder(root), hasLength(1));
+    });
+
+    test('does not touch staging/', () async {
+      await store().put('s', bytes(10), null, staged: true);
+      age('staging/s.enc', const Duration(days: 2));
+      expect(await store().sweepOrphans({}, now: now), 0);
+      expect(filesUnder(root), hasLength(1));
+    });
+  });
 }

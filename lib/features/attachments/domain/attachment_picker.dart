@@ -19,4 +19,8 @@ class PickedInput {
 
 abstract interface class AttachmentPicker {
   Future<Result<PickedInput?>> pick(PickSource source);
+
+  /// Android may kill the app while the camera is open; this returns the
+  /// photo that was taken, if any.
+  Future<Result<PickedInput?>> retrieveLost();
 }

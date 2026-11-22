@@ -6,6 +6,7 @@ import 'package:image/image.dart' as img;
 import 'package:smart_warranty/core/files/attachment_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_use_cases.dart';
+import 'package:smart_warranty/features/attachments/application/pending_capture_store.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
@@ -18,6 +19,11 @@ Uint8List sampleJpg({int w = 64, int h = 48}) {
 
 class FakePicker implements AttachmentPicker {
   FakePicker();
+
+  Result<PickedInput?> lost = const Ok(null);
+
+  @override
+  Future<Result<PickedInput?>> retrieveLost() async => lost;
 
   final requested = <PickSource>[];
   Result<PickedInput?> Function(PickSource source) next = (source) => Ok(
@@ -111,9 +117,23 @@ class _FakeApply implements ApplyAttachmentChanges {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class FakePendingCaptureStore implements PendingCaptureStore {
+  PendingCapture? value;
+
+  @override
+  Future<PendingCapture?> load() async => value;
+
+  @override
+  Future<void> save(PendingCapture capture) async => value = capture;
+
+  @override
+  Future<void> clear() async => value = null;
+}
+
 /// Replaces the attachment pipeline with in-memory fakes for widget tests.
 class FakeAttachmentBackend {
   final picker = FakePicker();
+  final captures = FakePendingCaptureStore();
   final staged = <StagedAttachment>[];
   final discarded = <String>[];
   final applied =
@@ -124,6 +144,7 @@ class FakeAttachmentBackend {
 
   List<Override> get overrides => [
     attachmentPickerProvider.overrideWithValue(picker),
+    pendingCaptureStoreProvider.overrideWithValue(captures),
     stageAttachmentProvider.overrideWithValue(_FakeStage(this)),
     discardStagedProvider.overrideWithValue(_FakeDiscard(this)),
     applyAttachmentChangesProvider.overrideWithValue(_FakeApply(this)),

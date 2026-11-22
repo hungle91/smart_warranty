@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:smart_warranty/core/crypto/crypto_service.dart';
@@ -15,6 +16,7 @@ import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_strip_controller.dart';
+import 'package:smart_warranty/features/attachments/application/pending_capture_store.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
@@ -42,6 +44,8 @@ void main() {
   late Directory root;
   late AppDatabase db;
   late FakePicker picker;
+  late FakePendingCaptureStore captures;
+  late List<Override> overrides;
   late ProviderContainer container;
   late String itemId;
   final now = DateTime.utc(2026, 6, 15);
@@ -64,20 +68,21 @@ void main() {
     db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     picker = FakePicker();
+    captures = FakePendingCaptureStore();
     final items = DriftItemRepository(db, Ok(crypto), () => now);
     final saved = await SaveItem(items, () => now)(
       const Item(id: '', name: 'Tủ lạnh'),
     );
     itemId = (saved as Ok<Item>).value.id;
-    container = ProviderContainer(
-      overrides: [
-        appDatabaseProvider.overrideWithValue(db),
-        attachmentStoreProvider.overrideWithValue(Ok(store)),
-        attachmentPickerProvider.overrideWithValue(picker),
-        clockProvider.overrideWithValue(() => now),
-      ],
-    );
-    addTearDown(container.dispose);
+    overrides = [
+      appDatabaseProvider.overrideWithValue(db),
+      attachmentStoreProvider.overrideWithValue(Ok(store)),
+      attachmentPickerProvider.overrideWithValue(picker),
+      pendingCaptureStoreProvider.overrideWithValue(captures),
+      clockProvider.overrideWithValue(() => now),
+    ];
+    container = ProviderContainer(overrides: overrides);
+    addTearDown(() => container.dispose());
     container.listen(attachmentStripProvider(null), (_, _) {});
   });
 
@@ -192,5 +197,91 @@ void main() {
     expect(await ctrl().apply(itemId), 0);
     final after = await db.select(db.attachments).get();
     expect(after.single.deletedAt, isNotNull);
+  });
+  group('camera lost-data recovery', () {
+    PickedInput lostPhoto() => PickedInput(
+      name: 'lost.jpg',
+      bytes: sampleJpg(),
+      source: AttachmentSource.camera,
+    );
+
+    Future<void> until(bool Function() done) async {
+      for (var i = 0; i < 150 && !done(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    }
+
+    Future<void> reopenForm() async {
+      container.dispose();
+      container = ProviderContainer(overrides: overrides);
+      container.listen(attachmentStripProvider(null), (_, _) {});
+      await pumpEventQueue();
+    }
+
+    test('the camera marks the form while open and clears it after', () async {
+      picker.gate = Completer<void>();
+      final pending = ctrl().add(PickSource.camera, AttachmentKind.receipt);
+      await pumpEventQueue();
+      expect(captures.value?.formKey, 'new');
+      expect(captures.value?.kind, AttachmentKind.receipt);
+      picker.gate!.complete();
+      await pending;
+      expect(captures.value, isNull);
+    });
+
+    test('a gallery pick leaves no marker', () async {
+      picker.gate = Completer<void>();
+      final pending = ctrl().add(PickSource.gallery, AttachmentKind.photo);
+      await pumpEventQueue();
+      expect(captures.value, isNull);
+      picker.gate!.complete();
+      await pending;
+    });
+
+    test('a photo taken before the process died is staged again', () async {
+      captures.value = const PendingCapture(
+        formKey: 'new',
+        kind: AttachmentKind.warrantyCard,
+      );
+      picker.lost = Ok(lostPhoto());
+      await reopenForm();
+      await until(() => view().staged.isNotEmpty && !view().busy);
+      expect(view().staged.single.kind, AttachmentKind.warrantyCard);
+      expect(view().staged.single.source, AttachmentSource.camera);
+      expect(captures.value, isNull);
+      expect(view().busy, isFalse);
+    });
+
+    test('a marker for another form is left alone', () async {
+      captures.value = const PendingCapture(
+        formKey: 'item-1',
+        kind: AttachmentKind.photo,
+      );
+      picker.lost = Ok(lostPhoto());
+      await reopenForm();
+      expect(view().staged, isEmpty);
+      expect(captures.value?.formKey, 'item-1');
+    });
+
+    test('a marker without lost data is cleared', () async {
+      captures.value = const PendingCapture(
+        formKey: 'new',
+        kind: AttachmentKind.photo,
+      );
+      await reopenForm();
+      expect(view().staged, isEmpty);
+      expect(captures.value, isNull);
+    });
+
+    test('a lost photo that cannot be read is dropped quietly', () async {
+      captures.value = const PendingCapture(
+        formKey: 'new',
+        kind: AttachmentKind.photo,
+      );
+      picker.lost = const Err(UnknownFailure('gone'));
+      await reopenForm();
+      expect(view().staged, isEmpty);
+      expect(view().busy, isFalse);
+    });
   });
 }

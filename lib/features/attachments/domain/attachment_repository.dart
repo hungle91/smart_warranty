@@ -12,4 +12,7 @@ abstract interface class AttachmentRepository {
 
   Future<Result<Attachment>> changeKind(String id, AttachmentKind kind);
   Future<Result<void>> softDelete(String id);
+
+  /// Blob and thumbnail paths of every row, soft-deleted ones included.
+  Future<Set<String>> knownFilePaths();
 }

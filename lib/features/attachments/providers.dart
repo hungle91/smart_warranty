@@ -10,6 +10,8 @@ import '../../core/utils/result.dart';
 import '../items/providers.dart';
 import 'application/attachment_use_cases.dart';
 import 'data/drift_attachment_repository.dart';
+import 'application/pending_capture_store.dart';
+import 'data/settings_pending_capture_store.dart';
 import 'data/system_attachment_picker.dart';
 import 'domain/attachment.dart';
 import 'domain/attachment_picker.dart';
@@ -66,6 +68,14 @@ final applyAttachmentChangesProvider = Provider<ApplyAttachmentChanges>(
   ),
 );
 
+final sweepOrphanAttachmentsProvider = Provider<SweepOrphanAttachments>(
+  (ref) => SweepOrphanAttachments(
+    ref.watch(attachmentRepositoryProvider),
+    ref.watch(attachmentStoreProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
 final changeAttachmentKindProvider = Provider<ChangeAttachmentKind>(
   (ref) => ChangeAttachmentKind(ref.watch(attachmentRepositoryProvider)),
 );
@@ -90,6 +100,10 @@ final openAttachmentProvider = Provider<OpenAttachment>(
     ref.watch(attachmentRepositoryProvider),
     ref.watch(attachmentStoreProvider),
   ),
+);
+
+final pendingCaptureStoreProvider = Provider<PendingCaptureStore>(
+  (ref) => SettingsPendingCaptureStore(ref.watch(appDatabaseProvider)),
 );
 
 final attachmentPickerProvider = Provider<AttachmentPicker>(

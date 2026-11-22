@@ -223,6 +223,24 @@ class ApplyAttachmentChanges {
   }
 }
 
+class SweepOrphanAttachments {
+  SweepOrphanAttachments(this._repo, this._store, this._clock);
+
+  final AttachmentRepository _repo;
+  final Result<AttachmentStore> _store;
+  final Clock _clock;
+
+  /// Returns how many orphan files were removed.
+  Future<int> call() async {
+    final store = _store;
+    if (store is! Ok<AttachmentStore>) return 0;
+    return store.value.sweepOrphans(
+      await _repo.knownFilePaths(),
+      now: _clock(),
+    );
+  }
+}
+
 class ChangeAttachmentKind {
   ChangeAttachmentKind(this._repo);
 

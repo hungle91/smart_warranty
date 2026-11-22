@@ -94,6 +94,14 @@ class DriftAttachmentRepository implements AttachmentRepository {
     return const Ok(null);
   }
 
+  @override
+  Future<Set<String>> knownFilePaths() async {
+    final rows = await _db.select(_db.attachments).get();
+    return {
+      for (final r in rows) ...[r.blobPath, ?r.thumbPath],
+    };
+  }
+
   Future<AttachmentRow?> _row(String id) => (_db.select(
     _db.attachments,
   )..where((t) => t.id.equals(id))).getSingleOrNull();

@@ -50,6 +50,23 @@ class SystemAttachmentPicker implements AttachmentPicker {
     }
   }
 
+  @override
+  Future<Result<PickedInput?>> retrieveLost() async {
+    try {
+      final lost = await _images.retrieveLostData();
+      final file = lost.file;
+      if (lost.isEmpty || file == null) return const Ok(null);
+      return await _read(
+        file.name,
+        await file.length(),
+        file.readAsBytes,
+        AttachmentSource.camera,
+      );
+    } on Exception catch (e) {
+      return Err(UnknownFailure('$e'));
+    }
+  }
+
   Future<Result<PickedInput?>> _read(
     String name,
     int? size,
