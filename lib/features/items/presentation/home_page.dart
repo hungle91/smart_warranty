@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -14,6 +15,7 @@ import '../application/home_query.dart';
 import '../domain/item.dart';
 import '../providers.dart';
 import 'home_filter_bar.dart';
+import 'home_overview.dart';
 import 'item_card.dart';
 import 'item_delete_flow.dart';
 
@@ -62,6 +64,31 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
     final list = items.value;
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
+    final summary = ref.watch(summaryProvider).value;
+    final attention = ref.watch(attentionItemsProvider).value ?? const [];
+    final showOverview =
+        !query.isFiltered && list != null && list.isNotEmpty && summary != null;
+
+    Widget card(Item item, [Key? key]) {
+      final room = rooms[item.roomId];
+      return ItemCard(
+        key: key ?? ValueKey(item.id),
+        item: item,
+        roomName: room == null ? null : classifierDisplayName(l, room),
+        categoryIconKey: categories[item.categoryId]?.iconKey,
+        info: warrantyInfoOf(
+          item.warrantyEnd,
+          query.today,
+          expiringSoonDays: soonDays,
+        ),
+        locale: locale,
+        onTap: () => context.push('/item/${item.id}'),
+        onAction: (a) => switch (a) {
+          ItemAction.edit => context.push('/item/${item.id}/edit'),
+          ItemAction.delete => _delete(item),
+        },
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(title: Text(l.homeTitle)),
@@ -79,31 +106,24 @@ class _HomePageState extends ConsumerState<HomePage> {
                       child: ListView.builder(
                         key: const PageStorageKey('home-list'),
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                        itemCount: list.length,
+                        itemCount: list.length + (showOverview ? 1 : 0),
                         itemBuilder: (context, i) {
-                          final item = list[i];
-                          final room = rooms[item.roomId];
-                          return ItemCard(
-                            key: ValueKey(item.id),
-                            item: item,
-                            roomName: room == null
-                                ? null
-                                : classifierDisplayName(l, room),
-                            categoryIconKey:
-                                categories[item.categoryId]?.iconKey,
-                            info: warrantyInfoOf(
-                              item.warrantyEnd,
-                              query.today,
-                              expiringSoonDays: soonDays,
-                            ),
-                            locale: locale,
-                            onTap: () => context.push('/item/${item.id}'),
-                            onAction: (a) => switch (a) {
-                              ItemAction.edit => context.push(
-                                '/item/${item.id}/edit',
+                          if (!showOverview) return card(list[i]);
+                          if (i > 0) return card(list[i - 1]);
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              OverviewTiles(summary: summary),
+                              const SizedBox(height: Space.sm),
+                              AttentionSection(
+                                items: attention,
+                                card: (item) => card(
+                                  item,
+                                  ValueKey('attention-${item.id}'),
+                                ),
                               ),
-                              ItemAction.delete => _delete(item),
-                            },
+                              const SizedBox(height: Space.sm),
+                            ],
                           );
                         },
                       ),

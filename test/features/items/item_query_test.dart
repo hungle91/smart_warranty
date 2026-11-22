@@ -79,10 +79,12 @@ void main() {
     SortMode sort = SortMode.name,
     int soonDays = 30,
     String primary = 'VND',
+    int? limit,
   }) => ItemQuery(
     today: today,
     expiringSoonDays: soonDays,
     primaryCurrency: primary,
+    limit: limit,
     text: text,
     status: status,
     category: category,
@@ -187,6 +189,46 @@ void main() {
 
     test('all keeps items without a warranty', () async {
       expect(await names(q()), hasLength(5));
+    });
+  });
+
+  group('needs attention', () {
+    setUp(() async {
+      await add('soon', warrantyEnd: d(2026, 6, 20));
+      await add('threshold', warrantyEnd: d(2026, 7, 15));
+      await add('beyond', warrantyEnd: d(2026, 7, 16));
+      await add('just expired', warrantyEnd: d(2026, 6, 1));
+      await add('grace edge', warrantyEnd: d(2026, 5, 16));
+      await add('long expired', warrantyEnd: d(2026, 5, 15));
+      await add('no warranty');
+    });
+
+    test('covers items expiring soon and expired within 30 days', () async {
+      expect(
+        await names(q(status: StatusFilter.attention, sort: SortMode.expiry)),
+        ['grace edge', 'just expired', 'soon', 'threshold'],
+      );
+    });
+
+    test('follows the threshold', () async {
+      expect(
+        await names(
+          q(status: StatusFilter.attention, sort: SortMode.expiry, soonDays: 7),
+        ),
+        ['grace edge', 'just expired', 'soon'],
+      );
+    });
+
+    test('a limit keeps the first few in order', () async {
+      final three = await repo
+          .watchList(
+            q(status: StatusFilter.attention, sort: SortMode.expiry, limit: 3),
+          )
+          .first;
+      expect(
+        [for (final i in three) i.name],
+        ['grace edge', 'just expired', 'soon'],
+      );
     });
   });
 
@@ -336,5 +378,93 @@ void main() {
     await save(item.copyWith(name: 'Brand new'));
     expect(await names(q(text: 'old')), isEmpty);
     expect(await names(q(text: 'brand')), ['Brand new']);
+  });
+  group('summary', () {
+    Future<ItemSummary> summary({String primary = 'VND', int soonDays = 30}) =>
+        repo
+            .watchSummary(
+              today: today,
+              expiringSoonDays: soonDays,
+              primaryCurrency: primary,
+            )
+            .first;
+
+    test('is all zero without items', () async {
+      final s = await summary();
+      expect(
+        (s.total, s.expiringSoon, s.expired, s.valueMinor, s.otherCurrencies),
+        (0, 0, 0, 0, 0),
+      );
+    });
+
+    test('counts items by warranty status', () async {
+      await add('ends today', warrantyEnd: d(2026, 6, 15));
+      await add('day 30', warrantyEnd: d(2026, 7, 15));
+      await add('day 31', warrantyEnd: d(2026, 7, 16));
+      await add('yesterday', warrantyEnd: d(2026, 6, 14));
+      await add('old', warrantyEnd: d(2024, 1, 1));
+      await add('none');
+      final s = await summary();
+      expect(s.total, 6);
+      expect(s.expiringSoon, 2);
+      expect(s.expired, 2);
+    });
+
+    test('the threshold moves the soon count', () async {
+      await add('a', warrantyEnd: d(2026, 6, 20));
+      await add('b', warrantyEnd: d(2026, 7, 10));
+      expect((await summary(soonDays: 7)).expiringSoon, 1);
+      expect((await summary(soonDays: 30)).expiringSoon, 2);
+    });
+
+    test('sums only the primary currency and counts the other ones', () async {
+      await add('v1', price: 5000000);
+      await add('v2', price: 2500000, warrantyEnd: d(2020, 1, 1));
+      await add('u1', price: 1000, currency: 'USD');
+      await add('u2', price: 2000, currency: 'USD');
+      await add('e1', price: 3000, currency: 'EUR');
+      await add('free');
+      final s = await summary();
+      expect(s.valueMinor, 7500000);
+      expect(s.otherCurrencies, 2);
+      final usd = await summary(primary: 'USD');
+      expect(usd.valueMinor, 3000);
+      expect(usd.otherCurrencies, 2);
+    });
+
+    test('items without a price add nothing', () async {
+      await add('free');
+      final s = await summary();
+      expect((s.valueMinor, s.otherCurrencies), (0, 0));
+    });
+
+    test('deleted items are not counted', () async {
+      final gone = await add(
+        'gone',
+        price: 1000000,
+        warrantyEnd: d(2026, 6, 20),
+      );
+      await add('kept', price: 500000);
+      await repo.softDelete(gone.id);
+      final s = await summary();
+      expect((s.total, s.expiringSoon, s.valueMinor), (1, 0, 500000));
+    });
+
+    test('follows changes', () async {
+      final seen = <int>[];
+      final sub = repo
+          .watchSummary(
+            today: today,
+            expiringSoonDays: 30,
+            primaryCurrency: 'VND',
+          )
+          .listen((s) => seen.add(s.total));
+      await pumpEventQueue();
+      await add('first');
+      await pumpEventQueue();
+      await sub.cancel();
+      expect(seen.first, 0);
+      expect(seen.last, 1);
+    });
   });
 }

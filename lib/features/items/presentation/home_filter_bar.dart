@@ -114,6 +114,11 @@ class _HomeFilterBarState extends ConsumerState<HomeFilterBar> {
                         value: StatusFilter.expired,
                         current: filters.status,
                       ),
+                      _StatusChip(
+                        label: l.attentionTitle,
+                        value: StatusFilter.attention,
+                        current: filters.status,
+                      ),
                       _ClassifierChip(
                         kind: ClassifierKind.category,
                         label: l.fieldCategory,

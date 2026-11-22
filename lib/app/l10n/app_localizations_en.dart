@@ -595,4 +595,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearFilters => 'Clear filters';
+
+  @override
+  String get settingsExpiringTitle => 'Threshold for \"Expiring soon\"';
+
+  @override
+  String get settingsExpiringHint =>
+      'Items whose warranty ends within this many days count as expiring soon.';
+
+  @override
+  String get attentionTitle => 'Needs attention';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get tileValueLabel => 'Total value';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return '$count expiring soon';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return '$count expired';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other currencies',
+      one: '1 other currency',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 expiring soon, tap to filter';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 expired, tap to filter';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'Total value $amount';
+  }
 }

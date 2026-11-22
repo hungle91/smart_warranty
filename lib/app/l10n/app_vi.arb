@@ -323,5 +323,74 @@
   "sortPurchaseDate": "Ngày mua",
   "sortPrice": "Giá",
   "noMatchesTitle": "Không tìm thấy đồ nào",
-  "clearFilters": "Xóa bộ lọc"
+  "clearFilters": "Xóa bộ lọc",
+  "settingsExpiringTitle": "Ngưỡng \"Sắp hết\"",
+  "settingsExpiringHint": "Đồ có bảo hành kết thúc trong số ngày này được tính là sắp hết.",
+  "attentionTitle": "Cần chú ý",
+  "seeAll": "Xem tất cả",
+  "tileValueLabel": "Tổng giá trị",
+  "daysCount": "{count, plural, other{{count} ngày}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileItems": "{count, plural, other{{count} đồ vật}}",
+  "@tileItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpiringSoon": "{count} sắp hết",
+  "@tileExpiringSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpired": "{count} đã hết",
+  "@tileExpired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileOtherCurrencies": "+ {count, plural, other{{count} tiền tệ khác}}",
+  "@tileOtherCurrencies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpiringSoonSemantics": "{count, plural, other{{count} đồ}} sắp hết, nhấn để lọc",
+  "@tileExpiringSoonSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpiredSemantics": "{count, plural, other{{count} đồ}} đã hết, nhấn để lọc",
+  "@tileExpiredSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileValueSemantics": "Tổng giá trị {amount}",
+  "@tileValueSemantics": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

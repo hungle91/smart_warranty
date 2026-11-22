@@ -323,5 +323,74 @@
   "sortPurchaseDate": "Purchase date",
   "sortPrice": "Price",
   "noMatchesTitle": "No items found",
-  "clearFilters": "Clear filters"
+  "clearFilters": "Clear filters",
+  "settingsExpiringTitle": "Threshold for \"Expiring soon\"",
+  "settingsExpiringHint": "Items whose warranty ends within this many days count as expiring soon.",
+  "attentionTitle": "Needs attention",
+  "seeAll": "See all",
+  "tileValueLabel": "Total value",
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileItems": "{count, plural, =1{1 item} other{{count} items}}",
+  "@tileItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpiringSoon": "{count} expiring soon",
+  "@tileExpiringSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpired": "{count} expired",
+  "@tileExpired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileOtherCurrencies": "+ {count, plural, =1{1 other currency} other{{count} other currencies}}",
+  "@tileOtherCurrencies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpiringSoonSemantics": "{count, plural, =1{1 item} other{{count} items}} expiring soon, tap to filter",
+  "@tileExpiringSoonSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileExpiredSemantics": "{count, plural, =1{1 item} other{{count} items}} expired, tap to filter",
+  "@tileExpiredSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tileValueSemantics": "Total value {amount}",
+  "@tileValueSemantics": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,6 +1,36 @@
 import '../../taxonomy/domain/classifier_choice.dart';
 
-enum StatusFilter { all, expiringSoon, expired }
+enum StatusFilter {
+  all,
+  expiringSoon,
+  expired,
+
+  /// Expiring soon, or expired within the last [attentionGraceDays] days.
+  attention,
+}
+
+const attentionGraceDays = 30;
+
+/// Counts for the home overview, computed over every item that is not deleted.
+class ItemSummary {
+  const ItemSummary({
+    this.total = 0,
+    this.expiringSoon = 0,
+    this.expired = 0,
+    this.valueMinor = 0,
+    this.otherCurrencies = 0,
+  });
+
+  final int total;
+  final int expiringSoon;
+  final int expired;
+
+  /// Sum of the prices in the primary currency only.
+  final int valueMinor;
+
+  /// How many other currencies have priced items (their sums are not added).
+  final int otherCurrencies;
+}
 
 enum SortMode {
   expiry('expiry'),
@@ -25,6 +55,7 @@ class ItemQuery {
     this.category = ClassifierChoice.any,
     this.room = ClassifierChoice.any,
     this.sort = SortMode.expiry,
+    this.limit,
   });
 
   final DateTime today;
@@ -35,6 +66,7 @@ class ItemQuery {
   final ClassifierChoice category;
   final ClassifierChoice room;
   final SortMode sort;
+  final int? limit;
 
   bool get isFiltered =>
       text.trim().isNotEmpty ||
@@ -52,7 +84,8 @@ class ItemQuery {
       other.status == status &&
       other.category == category &&
       other.room == room &&
-      other.sort == sort;
+      other.sort == sort &&
+      other.limit == limit;
 
   @override
   int get hashCode => Object.hash(
@@ -64,5 +97,6 @@ class ItemQuery {
     category,
     room,
     sort,
+    limit,
   );
 }

@@ -83,6 +83,13 @@ class HomeFiltersController extends Notifier<HomeFilters> {
     }
   }
 
+  /// Shows exactly what a summary tile counts: that status, nothing else.
+  void showStatus(StatusFilter status) => state = HomeFilters(
+    sort: state.sort,
+    status: status,
+    clears: state.clears + 1,
+  );
+
   void clearFilters() =>
       state = HomeFilters(sort: state.sort, clears: state.clears + 1);
 }
@@ -157,4 +164,30 @@ final itemQueryProvider = Provider<ItemQuery>((ref) {
 final homeItemsProvider = StreamProvider.autoDispose<List<Item>>(
   (ref) =>
       ref.watch(itemRepositoryProvider).watchList(ref.watch(itemQueryProvider)),
+);
+
+final summaryProvider = StreamProvider.autoDispose<ItemSummary>(
+  (ref) => ref
+      .watch(itemRepositoryProvider)
+      .watchSummary(
+        today: ref.watch(todayProvider),
+        expiringSoonDays: ref.watch(expiringSoonDaysProvider),
+        primaryCurrency: ref.watch(primaryCurrencyProvider),
+      ),
+);
+
+const attentionPreviewCount = 3;
+
+final attentionItemsProvider = StreamProvider.autoDispose<List<Item>>(
+  (ref) => ref
+      .watch(itemRepositoryProvider)
+      .watchList(
+        ItemQuery(
+          today: ref.watch(todayProvider),
+          expiringSoonDays: ref.watch(expiringSoonDaysProvider),
+          primaryCurrency: ref.watch(primaryCurrencyProvider),
+          status: StatusFilter.attention,
+          limit: attentionPreviewCount,
+        ),
+      ),
 );

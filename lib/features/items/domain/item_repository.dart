@@ -19,6 +19,11 @@ abstract interface class ItemRepository {
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
   Stream<List<Item>> watchList(ItemQuery query);
+  Stream<ItemSummary> watchSummary({
+    required DateTime today,
+    required int expiringSoonDays,
+    required String primaryCurrency,
+  });
   Future<Result<void>> softDelete(String id);
   Future<Result<void>> restore(String id);
   Future<PurgedItems> purgeDeletedBefore(DateTime cutoff);

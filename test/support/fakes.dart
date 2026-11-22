@@ -85,6 +85,10 @@ class FakeItemRepo implements ItemRepository {
         StatusFilter.all => true,
         StatusFilter.expiringSoon => info.status == WarrantyStatus.expiringSoon,
         StatusFilter.expired => info.status == WarrantyStatus.expired,
+        StatusFilter.attention =>
+          info.status == WarrantyStatus.expiringSoon ||
+              (info.status == WarrantyStatus.expired &&
+                  info.daysLeft! >= -attentionGraceDays),
       };
       bool classifierOk(ClassifierChoice f, String? id) =>
           !f.narrows || f.id == id;
@@ -93,8 +97,62 @@ class FakeItemRepo implements ItemRepository {
           classifierOk(q.room, i.roomId);
     }
 
-    return watchAll().map((items) => items.where(matches).toList());
+    return watchAll().map((items) {
+      final found = items.where(matches).toList();
+      if (q.sort == SortMode.expiry) {
+        found.sort((a, b) {
+          final x = a.warrantyEnd;
+          final y = b.warrantyEnd;
+          if (x == null || y == null) {
+            return x == null ? (y == null ? 0 : 1) : -1;
+          }
+          return x.compareTo(y);
+        });
+      }
+      final limit = q.limit;
+      return limit == null ? found : found.take(limit).toList();
+    });
   }
+
+  @override
+  Stream<ItemSummary> watchSummary({
+    required DateTime today,
+    required int expiringSoonDays,
+    required String primaryCurrency,
+  }) => watchAll().map((items) {
+    var soon = 0;
+    var expired = 0;
+    var value = 0;
+    final others = <String>{};
+    for (final i in items) {
+      switch (warrantyInfoOf(
+        i.warrantyEnd,
+        today,
+        expiringSoonDays: expiringSoonDays,
+      ).status) {
+        case WarrantyStatus.expiringSoon:
+          soon++;
+        case WarrantyStatus.expired:
+          expired++;
+        case WarrantyStatus.active || WarrantyStatus.none:
+          break;
+      }
+      final price = i.price;
+      if (price == null) continue;
+      if (price.currency == primaryCurrency) {
+        value += price.minor;
+      } else {
+        others.add(price.currency);
+      }
+    }
+    return ItemSummary(
+      total: items.length,
+      expiringSoon: soon,
+      expired: expired,
+      valueMinor: value,
+      otherCurrencies: others.length,
+    );
+  });
 
   Result<void> _mark(String id, DateTime? deletedAt) {
     final i = _items.indexWhere((x) => x.id == id);

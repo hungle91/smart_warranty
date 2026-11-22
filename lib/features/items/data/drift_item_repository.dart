@@ -128,7 +128,42 @@ class DriftItemRepository implements ItemRepository {
             _classifierClause(t.roomId, q.room);
       })
       ..orderBy(_ordering(q.sort, q.primaryCurrency));
+    final limit = q.limit;
+    if (limit != null) query.limit(limit);
     yield* query.watch().asyncMap(_toItems);
+  }
+
+  @override
+  Stream<ItemSummary> watchSummary({
+    required DateTime today,
+    required int expiringSoonDays,
+    required String primaryCurrency,
+  }) {
+    final i = _db.items;
+    final day = toEpochDay(today);
+    final total = i.id.count();
+    final soon = i.id.count(
+      filter: i.warrantyEnd.isBetweenValues(day, day + expiringSoonDays),
+    );
+    final expired = i.id.count(filter: i.warrantyEnd.isSmallerThanValue(day));
+    final value = i.priceMinor.sum(filter: i.currency.equals(primaryCurrency));
+    final others = i.currency.count(
+      distinct: true,
+      filter:
+          i.priceMinor.isNotNull() & i.currency.equals(primaryCurrency).not(),
+    );
+    final query = _db.selectOnly(i)
+      ..addColumns([total, soon, expired, value, others])
+      ..where(i.deletedAt.isNull());
+    return query.watchSingle().map(
+      (row) => ItemSummary(
+        total: row.read(total) ?? 0,
+        expiringSoon: row.read(soon) ?? 0,
+        expired: row.read(expired) ?? 0,
+        valueMinor: row.read(value) ?? 0,
+        otherCurrencies: row.read(others) ?? 0,
+      ),
+    );
   }
 
   static String _escapeLike(String s) =>
@@ -144,6 +179,10 @@ class DriftItemRepository implements ItemRepository {
     StatusFilter.expired => t.warrantyEnd.isSmallerThanValue(today),
     StatusFilter.expiringSoon => t.warrantyEnd.isBetweenValues(
       today,
+      today + soonDays,
+    ),
+    StatusFilter.attention => t.warrantyEnd.isBetweenValues(
+      today - attentionGraceDays,
       today + soonDays,
     ),
   };

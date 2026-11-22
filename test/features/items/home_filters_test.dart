@@ -130,6 +130,10 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  ItemQuery lastQuery() => repo.queries.lastWhere((q) => q.limit == null);
+
+  Finder row(String id) => find.byKey(ValueKey(id));
+
   Finder chip(String label) => find.widgetWithText(ChoiceChip, label);
 
   group('search', () {
@@ -137,21 +141,21 @@ void main() {
       await pumpHome(tester);
       await tester.enterText(find.byType(SearchBar), 'quạt');
       await tester.pump(const Duration(milliseconds: 100));
-      expect(repo.queries.last.text, '');
-      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(lastQuery().text, '');
+      expect(row('a'), findsOneWidget);
 
       await tester.pump(searchDebounce);
       await tester.pumpAndSettle();
-      expect(repo.queries.last.text, 'quạt');
-      expect(find.text('Quạt'), findsOneWidget);
-      expect(find.text('Tủ lạnh'), findsNothing);
+      expect(lastQuery().text, 'quạt');
+      expect(row('c'), findsOneWidget);
+      expect(row('a'), findsNothing);
     });
 
     testWidgets('finds by brand without accents', (tester) async {
       await pumpHome(tester);
       await search(tester, 'samsung');
-      expect(find.text('Máy giặt'), findsOneWidget);
-      expect(find.text('Quạt'), findsNothing);
+      expect(row('b'), findsOneWidget);
+      expect(row('c'), findsNothing);
     });
 
     testWidgets('the clear button empties the search', (tester) async {
@@ -159,8 +163,8 @@ void main() {
       await search(tester, 'quạt');
       await tester.tap(find.byTooltip('Xóa tìm kiếm'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.text, '');
-      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(lastQuery().text, '');
+      expect(row('a'), findsOneWidget);
       expect(find.byTooltip('Xóa tìm kiếm'), findsNothing);
     });
   });
@@ -170,23 +174,23 @@ void main() {
       await pumpHome(tester);
       await tester.tap(chip('Sắp hết'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.status, StatusFilter.expiringSoon);
-      expect(find.text('Tủ lạnh'), findsOneWidget);
-      expect(find.text('Máy giặt'), findsNothing);
+      expect(lastQuery().status, StatusFilter.expiringSoon);
+      expect(row('a'), findsOneWidget);
+      expect(row('b'), findsNothing);
 
       await tester.tap(chip('Đã hết'));
       await tester.pumpAndSettle();
-      expect(find.text('Máy giặt'), findsOneWidget);
-      expect(find.text('Tủ lạnh'), findsNothing);
+      expect(row('b'), findsOneWidget);
+      expect(row('a'), findsNothing);
 
       await tester.tap(chip('Tất cả'));
       await tester.pumpAndSettle();
-      expect(find.text('Quạt'), findsOneWidget);
+      expect(row('c'), findsOneWidget);
     });
 
     testWidgets('the status uses the saved threshold', (tester) async {
       await pumpHome(tester, saved: {'expiring_soon_days': '5'});
-      expect(repo.queries.last.expiringSoonDays, 5);
+      expect(lastQuery().expiringSoonDays, 5);
     });
 
     testWidgets('a room can be chosen from the sheet and cleared again', (
@@ -201,9 +205,9 @@ void main() {
 
       await tester.tap(find.text('Bếp'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.room, ClassifierChoice.only('sys_room_kitchen'));
+      expect(lastQuery().room, ClassifierChoice.only('sys_room_kitchen'));
       expect(find.widgetWithText(FilterChip, 'Bếp'), findsOneWidget);
-      expect(find.text('Máy giặt'), findsNothing);
+      expect(row('b'), findsNothing);
 
       await tester.ensureVisible(find.widgetWithText(FilterChip, 'Bếp'));
       await tester.tap(find.widgetWithText(FilterChip, 'Bếp'));
@@ -215,8 +219,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(repo.queries.last.room.narrows, isFalse);
-      expect(find.text('Máy giặt'), findsOneWidget);
+      expect(lastQuery().room.narrows, isFalse);
+      expect(row('b'), findsOneWidget);
     });
 
     testWidgets('"not classified" filters items without a room', (
@@ -228,17 +232,17 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chưa phân loại'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.room, ClassifierChoice.unassigned);
+      expect(lastQuery().room, ClassifierChoice.unassigned);
       expect(find.widgetWithText(FilterChip, 'Chưa phân loại'), findsOneWidget);
-      expect(find.text('Quạt'), findsOneWidget);
-      expect(find.text('Tủ lạnh'), findsNothing);
+      expect(row('c'), findsOneWidget);
+      expect(row('a'), findsNothing);
     });
   });
 
   group('sorting', () {
     testWidgets('starts by expiry', (tester) async {
       await pumpHome(tester);
-      expect(repo.queries.last.sort, SortMode.expiry);
+      expect(lastQuery().sort, SortMode.expiry);
     });
 
     testWidgets('picking a sort saves it', (tester) async {
@@ -247,7 +251,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Giá'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.sort, SortMode.price);
+      expect(lastQuery().sort, SortMode.price);
       expect(settings.written, {'sort_mode': 'price'});
     });
 
@@ -255,7 +259,7 @@ void main() {
       tester,
     ) async {
       await pumpHome(tester, saved: {'sort_mode': 'name'});
-      expect(repo.queries.last.sort, SortMode.name);
+      expect(lastQuery().sort, SortMode.name);
       await tester.tap(find.byTooltip('Sắp xếp'));
       await tester.pumpAndSettle();
       final checked = tester
@@ -280,8 +284,8 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, 'Xóa bộ lọc'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.isFiltered, isFalse);
-      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(lastQuery().isFiltered, isFalse);
+      expect(row('a'), findsOneWidget);
       expect(
         tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
         '',
@@ -296,12 +300,12 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Xóa bộ lọc'));
       await tester.pump(searchDebounce * 2);
       await tester.pumpAndSettle();
-      expect(repo.queries.last.text, '');
+      expect(lastQuery().text, '');
       expect(
         tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
         '',
       );
-      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(row('a'), findsOneWidget);
     });
 
     testWidgets('clearing keeps the sort order', (tester) async {
@@ -309,7 +313,7 @@ void main() {
       await search(tester, 'zzz');
       await tester.tap(find.widgetWithText(FilledButton, 'Xóa bộ lọc'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.sort, SortMode.price);
+      expect(lastQuery().sort, SortMode.price);
     });
 
     testWidgets(
@@ -330,9 +334,9 @@ void main() {
       await tester.tap(chip('Sắp hết'));
       await tester.pumpAndSettle();
       await search(tester, 'tủ');
-      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(row('a'), findsOneWidget);
 
-      await tester.tap(find.text('Tủ lạnh'));
+      await tester.tap(row('a'));
       await tester.pumpAndSettle();
       expect(find.byType(SearchBar), findsNothing);
 
@@ -343,8 +347,8 @@ void main() {
         'tủ',
       );
       expect(tester.widget<ChoiceChip>(chip('Sắp hết')).selected, isTrue);
-      expect(find.text('Tủ lạnh'), findsOneWidget);
-      expect(find.text('Máy giặt'), findsNothing);
+      expect(row('a'), findsOneWidget);
+      expect(row('b'), findsNothing);
     });
 
     testWidgets('keeps typing that was still waiting for its debounce', (
@@ -353,7 +357,7 @@ void main() {
       await pumpHome(tester);
       await tester.enterText(find.byType(SearchBar), 'tủ');
       await tester.pump(const Duration(milliseconds: 50));
-      await tester.tap(find.text('Tủ lạnh'));
+      await tester.tap(row('a'));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
@@ -361,7 +365,7 @@ void main() {
         tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
         'tủ',
       );
-      expect(repo.queries.last.text, 'tủ');
+      expect(lastQuery().text, 'tủ');
     });
 
     testWidgets('keeps the search after visiting another tab', (tester) async {
@@ -375,7 +379,7 @@ void main() {
         tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
         'quạt',
       );
-      expect(find.text('Máy giặt'), findsNothing);
+      expect(row('b'), findsNothing);
     });
 
     testWidgets('keeps the scroll position', (tester) async {
