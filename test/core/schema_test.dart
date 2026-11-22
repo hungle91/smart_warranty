@@ -1,3 +1,4 @@
+import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
@@ -52,5 +53,21 @@ void main() {
     final db = AppDatabase(connection);
     addTearDown(db.close);
     await verifier.migrateAndValidate(db, 3);
+  });
+
+  test('reindexing repairs items written without search keys', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await db.customStatement(
+      "INSERT INTO items (id, name, brand, created_at, updated_at) "
+      "VALUES ('a', 'Tủ Lạnh', 'LG', 1, 1), ('b', 'Quạt', NULL, 1, 1)",
+    );
+    expect(await db.reindexSearchKeys(), 2);
+    final rows = {
+      for (final r in await db.select(db.items).get())
+        r.id: (r.searchKey, r.nameKey),
+    };
+    expect(rows, {'a': ('tu lanh lg', 'tu lanh'), 'b': ('quat', 'quat')});
+    expect(await db.reindexSearchKeys(), 0);
   });
 }

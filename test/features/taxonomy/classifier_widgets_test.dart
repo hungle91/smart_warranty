@@ -6,6 +6,7 @@ import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_dialogs.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_picker.dart';
@@ -160,11 +161,11 @@ void main() {
       ),
     ]);
 
-    Future<ClassifierPick? Function()> open(WidgetTester tester) async {
+    Future<ClassifierChoice? Function()> open(WidgetTester tester) async {
       tester.view.physicalSize = const Size(800, 1800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      ClassifierPick? result;
+      ClassifierChoice? result;
       await tester.pumpWidget(
         host(
           Builder(

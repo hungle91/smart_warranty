@@ -73,6 +73,7 @@ Future<void> bootstrap() async {
     ),
     Err(:final failure) => Err(failure),
   };
+  WidgetsBinding.instance.addPostFrameCallback((_) => db.reindexSearchKeys());
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await value.cleanupOnStart();

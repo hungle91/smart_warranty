@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
@@ -171,11 +172,11 @@ class _ClassifierChip extends ConsumerWidget {
 
   final ClassifierKind kind;
   final String label;
-  final ClassifierFilter filter;
-  final ValueChanged<ClassifierFilter> onPicked;
+  final ClassifierChoice filter;
+  final ValueChanged<ClassifierChoice> onPicked;
 
   String? _selectedName(AppLocalizations l, List<Classifier>? all) {
-    if (!filter.isActive) return null;
+    if (!filter.narrows) return null;
     if (filter.id == null) return l.uncategorized;
     final match = all?.where((c) => c.id == filter.id).firstOrNull;
     return match == null ? label : classifierDisplayName(l, match);
@@ -197,24 +198,16 @@ class _ClassifierChip extends ConsumerWidget {
             const Icon(AppIcons.caretDown, size: 16),
           ],
         ),
-        selected: filter.isActive,
+        selected: filter.narrows,
         showCheckmark: false,
         onSelected: (_) async {
           final pick = await showClassifierPicker(
             context,
             kind: kind,
-            selectedId: filter.id,
+            selected: filter,
             forFilter: true,
-            anySelected: !filter.isActive,
           );
-          if (pick == null) return;
-          onPicked(
-            pick.any
-                ? ClassifierFilter.any
-                : pick.id == null
-                ? ClassifierFilter.unassigned
-                : ClassifierFilter.only(pick.id!),
-          );
+          if (pick != null) onPicked(pick);
         },
       ),
     );

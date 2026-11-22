@@ -7,6 +7,7 @@ import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/core/utils/text_fold.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/item_repository.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
@@ -85,8 +86,8 @@ class FakeItemRepo implements ItemRepository {
         StatusFilter.expiringSoon => info.status == WarrantyStatus.expiringSoon,
         StatusFilter.expired => info.status == WarrantyStatus.expired,
       };
-      bool classifierOk(ClassifierFilter f, String? id) =>
-          !f.isActive || f.id == id;
+      bool classifierOk(ClassifierChoice f, String? id) =>
+          !f.narrows || f.id == id;
       return statusOk &&
           classifierOk(q.category, i.categoryId) &&
           classifierOk(q.room, i.roomId);

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
+import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
@@ -126,7 +127,7 @@ class DriftItemRepository implements ItemRepository {
             _classifierClause(t.categoryId, q.category) &
             _classifierClause(t.roomId, q.room);
       })
-      ..orderBy(_ordering(q.sort));
+      ..orderBy(_ordering(q.sort, q.primaryCurrency));
     yield* query.watch().asyncMap(_toItems);
   }
 
@@ -149,29 +150,42 @@ class DriftItemRepository implements ItemRepository {
 
   Expression<bool> _classifierClause(
     GeneratedColumn<String> column,
-    ClassifierFilter filter,
+    ClassifierChoice filter,
   ) {
-    if (!filter.isActive) return const Constant(true);
+    if (!filter.narrows) return const Constant(true);
     final id = filter.id;
     return id == null ? column.isNull() : column.equals(id);
   }
 
-  List<OrderingTerm Function($ItemsTable)> _ordering(SortMode sort) {
+  /// Prices in different currencies cannot be compared, so the price order
+  /// lists the user's own currency first and keeps each currency together.
+  List<OrderingTerm Function($ItemsTable)> _ordering(
+    SortMode sort,
+    String primaryCurrency,
+  ) {
     OrderingTerm nullsLast(Expression<Object> column) =>
         OrderingTerm.asc(column.isNull());
+    final lead = <OrderingTerm Function($ItemsTable)>[
+      ...switch (sort) {
+        SortMode.expiry => [
+          (t) => nullsLast(t.warrantyEnd),
+          (t) => OrderingTerm.asc(t.warrantyEnd),
+        ],
+        SortMode.name => [(t) => OrderingTerm.asc(t.nameKey)],
+        SortMode.purchaseDate => [
+          (t) => nullsLast(t.purchaseDate),
+          (t) => OrderingTerm.desc(t.purchaseDate),
+        ],
+        SortMode.price => [
+          (t) => nullsLast(t.priceMinor),
+          (t) => OrderingTerm.asc(t.currency.equals(primaryCurrency).not()),
+          (t) => OrderingTerm.asc(t.currency),
+          (t) => OrderingTerm.desc(t.priceMinor),
+        ],
+      },
+    ];
     return [
-      switch (sort) {
-        SortMode.expiry => (t) => nullsLast(t.warrantyEnd),
-        SortMode.name => (t) => OrderingTerm.asc(t.nameKey),
-        SortMode.purchaseDate => (t) => nullsLast(t.purchaseDate),
-        SortMode.price => (t) => nullsLast(t.priceMinor),
-      },
-      switch (sort) {
-        SortMode.expiry => (t) => OrderingTerm.asc(t.warrantyEnd),
-        SortMode.name => (t) => OrderingTerm.asc(t.id),
-        SortMode.purchaseDate => (t) => OrderingTerm.desc(t.purchaseDate),
-        SortMode.price => (t) => OrderingTerm.desc(t.priceMinor),
-      },
+      ...lead,
       (t) => OrderingTerm.asc(t.searchKey),
       (t) => OrderingTerm.asc(t.id),
     ];

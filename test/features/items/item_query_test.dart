@@ -9,6 +9,7 @@ import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 
@@ -48,6 +49,7 @@ void main() {
     DateTime? warrantyEnd,
     DateTime? purchase,
     int? price,
+    String currency = 'VND',
     String? category,
     String? room,
   }) async {
@@ -60,7 +62,7 @@ void main() {
         retailer: retailer,
         serial: serial,
         purchaseDate: purchase,
-        price: price == null ? null : Money(price, 'VND'),
+        price: price == null ? null : Money(price, currency),
         warranty: warrantyEnd == null ? null : WarrantyUntil(warrantyEnd),
         categoryId: category,
         roomId: room,
@@ -72,13 +74,15 @@ void main() {
   ItemQuery q({
     String text = '',
     StatusFilter status = StatusFilter.all,
-    ClassifierFilter category = ClassifierFilter.any,
-    ClassifierFilter room = ClassifierFilter.any,
+    ClassifierChoice category = ClassifierChoice.any,
+    ClassifierChoice room = ClassifierChoice.any,
     SortMode sort = SortMode.name,
     int soonDays = 30,
+    String primary = 'VND',
   }) => ItemQuery(
     today: today,
     expiringSoonDays: soonDays,
+    primaryCurrency: primary,
     text: text,
     status: status,
     category: category,
@@ -195,22 +199,22 @@ void main() {
     });
 
     test('one category', () async {
-      expect(await names(q(category: ClassifierFilter.only('cat1'))), [
+      expect(await names(q(category: ClassifierChoice.only('cat1'))), [
         'a1',
         'a2',
       ]);
     });
 
     test('unassigned category', () async {
-      expect(await names(q(category: ClassifierFilter.unassigned)), ['none']);
+      expect(await names(q(category: ClassifierChoice.unassigned)), ['none']);
     });
 
     test('room and category together', () async {
       expect(
         await names(
           q(
-            category: ClassifierFilter.only('cat1'),
-            room: ClassifierFilter.only('room2'),
+            category: ClassifierChoice.only('cat1'),
+            room: ClassifierChoice.only('room2'),
           ),
         ),
         ['a2'],
@@ -218,7 +222,7 @@ void main() {
     });
 
     test('unassigned room', () async {
-      expect(await names(q(room: ClassifierFilter.unassigned)), ['b1', 'none']);
+      expect(await names(q(room: ClassifierChoice.unassigned)), ['b1', 'none']);
     });
   });
 
@@ -273,6 +277,27 @@ void main() {
         'Bravo',
       ]);
     });
+
+    test(
+      'by price keeps each currency together, the user\'s own first',
+      () async {
+        await add('v500', price: 500);
+        await add('u900', price: 900, currency: 'USD');
+        await add('v100', price: 100);
+        await add('u50', price: 50, currency: 'USD');
+        final vnd = await names(q(sort: SortMode.price));
+        expect(vnd.take(6), [
+          'Alpha',
+          'Charlie',
+          'v500',
+          'Bravo',
+          'v100',
+          'u900',
+        ]);
+        final usd = await names(q(sort: SortMode.price, primary: 'USD'));
+        expect(usd.take(2), ['u900', 'u50']);
+      },
+    );
 
     test('by price, highest first, missing last', () async {
       expect(await names(q(sort: SortMode.price)), [

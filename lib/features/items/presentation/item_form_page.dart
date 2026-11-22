@@ -11,6 +11,7 @@ import '../../../core/widgets/form_widgets.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/presentation/attachment_strip.dart';
 import '../../taxonomy/domain/classifier.dart';
+import '../../taxonomy/domain/classifier_choice.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/presentation/classifier_picker.dart';
 import '../../taxonomy/providers.dart';
@@ -626,7 +627,9 @@ class _ClassifierField extends ConsumerWidget {
         final pick = await showClassifierPicker(
           context,
           kind: kind,
-          selectedId: selectedId,
+          selected: selectedId == null
+              ? ClassifierChoice.unassigned
+              : ClassifierChoice.only(selectedId!),
         );
         if (pick != null) onPicked(pick.id);
       },

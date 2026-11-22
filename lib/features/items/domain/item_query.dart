@@ -1,3 +1,5 @@
+import '../../taxonomy/domain/classifier_choice.dart';
+
 enum StatusFilter { all, expiringSoon, expired }
 
 enum SortMode {
@@ -13,55 +15,39 @@ enum SortMode {
       values.firstWhere((m) => m.code == code, orElse: () => SortMode.expiry);
 }
 
-/// Category or room filter: anything, nothing assigned, or one specific id.
-class ClassifierFilter {
-  const ClassifierFilter._(this.isActive, this.id);
-
-  static const any = ClassifierFilter._(false, null);
-  static const unassigned = ClassifierFilter._(true, null);
-  factory ClassifierFilter.only(String id) => ClassifierFilter._(true, id);
-
-  final bool isActive;
-  final String? id;
-
-  @override
-  bool operator ==(Object other) =>
-      other is ClassifierFilter && other.isActive == isActive && other.id == id;
-
-  @override
-  int get hashCode => Object.hash(isActive, id);
-}
-
 class ItemQuery {
   const ItemQuery({
     required this.today,
     required this.expiringSoonDays,
+    required this.primaryCurrency,
     this.text = '',
     this.status = StatusFilter.all,
-    this.category = ClassifierFilter.any,
-    this.room = ClassifierFilter.any,
+    this.category = ClassifierChoice.any,
+    this.room = ClassifierChoice.any,
     this.sort = SortMode.expiry,
   });
 
   final DateTime today;
   final int expiringSoonDays;
+  final String primaryCurrency;
   final String text;
   final StatusFilter status;
-  final ClassifierFilter category;
-  final ClassifierFilter room;
+  final ClassifierChoice category;
+  final ClassifierChoice room;
   final SortMode sort;
 
   bool get isFiltered =>
       text.trim().isNotEmpty ||
       status != StatusFilter.all ||
-      category.isActive ||
-      room.isActive;
+      category.narrows ||
+      room.narrows;
 
   @override
   bool operator ==(Object other) =>
       other is ItemQuery &&
       other.today == today &&
       other.expiringSoonDays == expiringSoonDays &&
+      other.primaryCurrency == primaryCurrency &&
       other.text == text &&
       other.status == status &&
       other.category == category &&
@@ -69,6 +55,14 @@ class ItemQuery {
       other.sort == sort;
 
   @override
-  int get hashCode =>
-      Object.hash(today, expiringSoonDays, text, status, category, room, sort);
+  int get hashCode => Object.hash(
+    today,
+    expiringSoonDays,
+    primaryCurrency,
+    text,
+    status,
+    category,
+    room,
+    sort,
+  );
 }

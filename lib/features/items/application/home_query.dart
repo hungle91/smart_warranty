@@ -1,7 +1,12 @@
+import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/providers.dart';
+import '../../../core/utils/money_format.dart';
 import '../../warranty/providers.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
@@ -12,16 +17,16 @@ class HomeFilters {
   const HomeFilters({
     this.text = '',
     this.status = StatusFilter.all,
-    this.category = ClassifierFilter.any,
-    this.room = ClassifierFilter.any,
+    this.category = ClassifierChoice.any,
+    this.room = ClassifierChoice.any,
     this.sort = SortMode.expiry,
     this.clears = 0,
   });
 
   final String text;
   final StatusFilter status;
-  final ClassifierFilter category;
-  final ClassifierFilter room;
+  final ClassifierChoice category;
+  final ClassifierChoice room;
   final SortMode sort;
 
   /// Counts "clear filters" taps so the search box can drop typing that is
@@ -31,8 +36,8 @@ class HomeFilters {
   HomeFilters copyWith({
     String? text,
     StatusFilter? status,
-    ClassifierFilter? category,
-    ClassifierFilter? room,
+    ClassifierChoice? category,
+    ClassifierChoice? room,
     SortMode? sort,
     int? clears,
   }) => HomeFilters(
@@ -45,9 +50,8 @@ class HomeFilters {
   );
 }
 
-/// Search, filters and sort of the home list. Only the sort order survives a
-/// restart; the rest lives as long as the app does, so leaving the home page
-/// and coming back keeps it.
+/// Only the sort order is saved. The rest lives as long as the app does, so
+/// leaving the home page and coming back keeps it.
 final homeFiltersProvider =
     NotifierProvider<HomeFiltersController, HomeFilters>(
       HomeFiltersController.new,
@@ -65,10 +69,10 @@ class HomeFiltersController extends Notifier<HomeFilters> {
 
   void setStatus(StatusFilter status) => state = state.copyWith(status: status);
 
-  void setCategory(ClassifierFilter filter) =>
+  void setCategory(ClassifierChoice filter) =>
       state = state.copyWith(category: filter);
 
-  void setRoom(ClassifierFilter filter) => state = state.copyWith(room: filter);
+  void setRoom(ClassifierChoice filter) => state = state.copyWith(room: filter);
 
   Future<void> setSort(SortMode sort) async {
     state = state.copyWith(sort: sort);
@@ -83,35 +87,65 @@ class HomeFiltersController extends Notifier<HomeFilters> {
       state = HomeFilters(sort: state.sort, clears: state.clears + 1);
 }
 
-/// The current date, refreshed when the app comes back to the foreground so
-/// "expiring soon" stays right across midnight.
+/// Today's date. It moves on at midnight while the app is open and when the
+/// app returns to the foreground (timers do not run while it is suspended),
+/// so "expiring soon" never goes stale.
 final todayProvider = NotifierProvider<TodayController, DateTime>(
   TodayController.new,
 );
 
 class TodayController extends Notifier<DateTime> with WidgetsBindingObserver {
+  Timer? _midnight;
+
   @override
   DateTime build() {
     WidgetsBinding.instance.addObserver(this);
-    ref.onDispose(() => WidgetsBinding.instance.removeObserver(this));
-    return _now();
+    ref.onDispose(() {
+      WidgetsBinding.instance.removeObserver(this);
+      _midnight?.cancel();
+    });
+    _scheduleMidnight();
+    return _today();
   }
 
-  DateTime _now() => dateOnly(ref.read(clockProvider)());
+  DateTime _today() => dateOnly(ref.read(clockProvider)());
+
+  void _scheduleMidnight() {
+    _midnight?.cancel();
+    final now = ref.read(clockProvider)();
+    final nextMidnight = DateTime(now.year, now.month, now.day + 1);
+    _midnight = Timer(
+      nextMidnight.difference(now) + const Duration(seconds: 1),
+      _refresh,
+    );
+  }
+
+  void _refresh() {
+    final now = _today();
+    if (now != state) state = now;
+    _scheduleMidnight();
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) return;
-    final now = _now();
-    if (now != this.state) this.state = now;
+    if (state == AppLifecycleState.resumed) _refresh();
   }
 }
+
+/// The currency whose prices come first when sorting by price.
+final primaryCurrencyProvider = Provider<String>(
+  (ref) => defaultCurrency(
+    PlatformDispatcher.instance.locale.languageCode,
+    ref.watch(initialSettingsProvider)['currency'],
+  ),
+);
 
 final itemQueryProvider = Provider<ItemQuery>((ref) {
   final f = ref.watch(homeFiltersProvider);
   return ItemQuery(
     today: ref.watch(todayProvider),
     expiringSoonDays: ref.watch(expiringSoonDaysProvider),
+    primaryCurrency: ref.watch(primaryCurrencyProvider),
     text: f.text,
     status: f.status,
     category: f.category,

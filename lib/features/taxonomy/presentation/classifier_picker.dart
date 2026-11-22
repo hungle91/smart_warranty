@@ -6,36 +6,24 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
 import '../domain/classifier.dart';
+import '../domain/classifier_choice.dart';
 import '../providers.dart';
 import 'classifier_dialogs.dart';
 import 'classifier_display.dart';
 
-/// [id] null means "uncategorized"; [any] (filter sheets only) means no
-/// filter. A dismissed sheet returns null instead.
-class ClassifierPick {
-  const ClassifierPick(this.id, {this.any = false});
-
-  static const everything = ClassifierPick(null, any: true);
-
-  final String? id;
-  final bool any;
-}
-
-Future<ClassifierPick?> showClassifierPicker(
+Future<ClassifierChoice?> showClassifierPicker(
   BuildContext context, {
   required ClassifierKind kind,
-  String? selectedId,
+  ClassifierChoice selected = ClassifierChoice.unassigned,
   bool forFilter = false,
-  bool anySelected = false,
-}) => showModalBottomSheet<ClassifierPick>(
+}) => showModalBottomSheet<ClassifierChoice>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
   builder: (_) => ClassifierPickerSheet(
     kind: kind,
-    selectedId: selectedId,
+    selected: selected,
     forFilter: forFilter,
-    anySelected: anySelected,
   ),
 );
 
@@ -43,17 +31,13 @@ class ClassifierPickerSheet extends ConsumerStatefulWidget {
   const ClassifierPickerSheet({
     super.key,
     required this.kind,
-    this.selectedId,
+    this.selected = ClassifierChoice.unassigned,
     this.forFilter = false,
-    this.anySelected = false,
   });
 
   final ClassifierKind kind;
-  final String? selectedId;
-
-  /// Filter use: no "create" row, and an "All" row on top.
+  final ClassifierChoice selected;
   final bool forFilter;
-  final bool anySelected;
 
   @override
   ConsumerState<ClassifierPickerSheet> createState() => _PickerState();
@@ -88,7 +72,7 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
       ),
     );
     if (saved == true && createdId != null && mounted) {
-      Navigator.pop(context, ClassifierPick(createdId));
+      Navigator.pop(context, ClassifierChoice.only(createdId!));
     }
   }
 
@@ -122,23 +106,23 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
                 if (q.isEmpty && widget.forFilter)
                   ListTile(
                     title: Text(l.filterAll),
-                    selected: widget.anySelected,
-                    onTap: () =>
-                        Navigator.pop(context, ClassifierPick.everything),
+                    selected: widget.selected == ClassifierChoice.any,
+                    onTap: () => Navigator.pop(context, ClassifierChoice.any),
                   ),
                 if (q.isEmpty)
                   ListTile(
                     title: Text(l.uncategorized),
-                    selected: !widget.anySelected && widget.selectedId == null,
+                    selected: widget.selected == ClassifierChoice.unassigned,
                     onTap: () =>
-                        Navigator.pop(context, const ClassifierPick(null)),
+                        Navigator.pop(context, ClassifierChoice.unassigned),
                   ),
                 for (final c in list)
                   ListTile(
                     leading: Icon(classifierIcon(c.iconKey)),
                     title: Text(classifierDisplayName(l, c)),
-                    selected: c.id == widget.selectedId,
-                    onTap: () => Navigator.pop(context, ClassifierPick(c.id)),
+                    selected: widget.selected == ClassifierChoice.only(c.id),
+                    onTap: () =>
+                        Navigator.pop(context, ClassifierChoice.only(c.id)),
                   ),
                 if (q.isNotEmpty && list.isEmpty)
                   ListTile(title: Text(l.noResults)),

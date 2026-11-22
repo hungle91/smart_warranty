@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 
 import '../../support/fakes.dart';
 
@@ -54,24 +55,45 @@ void main() {
       await f.setSort(SortMode.name);
       f.setText('tủ');
       f.setStatus(StatusFilter.expired);
-      f.setCategory(ClassifierFilter.only('cat'));
-      f.setRoom(ClassifierFilter.unassigned);
+      f.setCategory(ClassifierChoice.only('cat'));
+      f.setRoom(ClassifierChoice.unassigned);
 
       final state = c.read(homeFiltersProvider);
       expect(state.text, 'tủ');
       expect(state.status, StatusFilter.expired);
-      expect(state.category, ClassifierFilter.only('cat'));
-      expect(state.room, ClassifierFilter.unassigned);
+      expect(state.category, ClassifierChoice.only('cat'));
+      expect(state.room, ClassifierChoice.unassigned);
 
       f.clearFilters();
       final cleared = c.read(homeFiltersProvider);
       expect(cleared.text, '');
       expect(cleared.status, StatusFilter.all);
-      expect(cleared.category.isActive, isFalse);
-      expect(cleared.room.isActive, isFalse);
+      expect(cleared.category.narrows, isFalse);
+      expect(cleared.room.narrows, isFalse);
       expect(cleared.sort, SortMode.name);
     },
   );
+
+  testWidgets('today moves on at midnight without leaving the app', (
+    tester,
+  ) async {
+    final c = open();
+    c.listen(todayProvider, (_, _) {});
+    expect(c.read(todayProvider), DateTime.utc(2026, 6, 15));
+
+    now = DateTime(2026, 6, 16, 0, 0, 5);
+    await tester.pump(const Duration(minutes: 31));
+    expect(c.read(todayProvider), DateTime.utc(2026, 6, 16));
+
+    now = DateTime(2026, 6, 17, 0, 0, 5);
+    await tester.pump(const Duration(hours: 24));
+    expect(c.read(todayProvider), DateTime.utc(2026, 6, 17));
+  });
+
+  test('the primary currency follows the saved setting', () {
+    expect(open({'currency': 'EUR'}).read(primaryCurrencyProvider), 'EUR');
+    expect(open().read(primaryCurrencyProvider), isIn(['VND', 'USD']));
+  });
 
   test('the query carries the threshold from the settings', () {
     final c = open({'expiring_soon_days': '14'});

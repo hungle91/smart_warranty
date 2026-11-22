@@ -23,7 +23,7 @@ class AppDatabase extends _$AppDatabase {
       if (from < 3) {
         await m.addColumn(items, items.searchKey);
         await m.addColumn(items, items.nameKey);
-        await _backfillSearchKeys();
+        await reindexSearchKeys();
       }
     },
     beforeOpen: (details) async {
@@ -31,17 +31,27 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  Future<void> _backfillSearchKeys() async {
+  /// Items are searched and sorted by keys derived from their text. The item
+  /// repository keeps them up to date; anything that writes items some other
+  /// way (an import, a restore, a sync) has to call this afterwards. It also
+  /// runs at startup as a safety net. Returns how many rows it had to fix.
+  Future<int> reindexSearchKeys() async {
+    var fixed = 0;
     for (final row in await select(items).get()) {
-      await (update(items)..where((t) => t.id.equals(row.id))).write(
-        ItemsCompanion(
-          searchKey: Value(
-            buildSearchKey(row.name, row.brand, row.model, row.retailer),
-          ),
-          nameKey: Value(foldForSearch(row.name)),
-        ),
+      final searchKey = buildSearchKey(
+        row.name,
+        row.brand,
+        row.model,
+        row.retailer,
       );
+      final nameKey = foldForSearch(row.name);
+      if (row.searchKey == searchKey && row.nameKey == nameKey) continue;
+      await (update(items)..where((t) => t.id.equals(row.id))).write(
+        ItemsCompanion(searchKey: Value(searchKey), nameKey: Value(nameKey)),
+      );
+      fixed++;
     }
+    return fixed;
   }
 
   Future<Map<String, String>> readSettings() async {

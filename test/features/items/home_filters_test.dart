@@ -9,6 +9,7 @@ import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/home_filter_bar.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
@@ -200,7 +201,7 @@ void main() {
 
       await tester.tap(find.text('Bếp'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.room, ClassifierFilter.only('sys_room_kitchen'));
+      expect(repo.queries.last.room, ClassifierChoice.only('sys_room_kitchen'));
       expect(find.widgetWithText(FilterChip, 'Bếp'), findsOneWidget);
       expect(find.text('Máy giặt'), findsNothing);
 
@@ -214,7 +215,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(repo.queries.last.room.isActive, isFalse);
+      expect(repo.queries.last.room.narrows, isFalse);
       expect(find.text('Máy giặt'), findsOneWidget);
     });
 
@@ -227,7 +228,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chưa phân loại'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.room, ClassifierFilter.unassigned);
+      expect(repo.queries.last.room, ClassifierChoice.unassigned);
       expect(find.widgetWithText(FilterChip, 'Chưa phân loại'), findsOneWidget);
       expect(find.text('Quạt'), findsOneWidget);
       expect(find.text('Tủ lạnh'), findsNothing);
