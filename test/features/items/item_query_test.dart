@@ -206,6 +206,45 @@ void main() {
     test('covers items expiring soon and expired within 30 days', () async {
       expect(
         await names(q(status: StatusFilter.attention, sort: SortMode.expiry)),
+        ['soon', 'threshold', 'just expired', 'grace edge'],
+      );
+    });
+
+    test(
+      'lists items about to expire first, then the latest expired',
+      () async {
+        await add('ends tomorrow', warrantyEnd: d(2026, 6, 16));
+        await add('expired yesterday', warrantyEnd: d(2026, 6, 14));
+        final order = await names(
+          q(status: StatusFilter.attention, sort: SortMode.expiry),
+        );
+        expect(order, [
+          'ends tomorrow',
+          'soon',
+          'threshold',
+          'expired yesterday',
+          'just expired',
+          'grace edge',
+        ]);
+      },
+    );
+
+    test('three expired items do not push out one expiring tomorrow', () async {
+      await add('ends tomorrow', warrantyEnd: d(2026, 6, 16));
+      await add('e1', warrantyEnd: d(2026, 6, 14));
+      await add('e2', warrantyEnd: d(2026, 6, 13));
+      await add('e3', warrantyEnd: d(2026, 6, 12));
+      final first = await repo
+          .watchList(
+            q(status: StatusFilter.attention, sort: SortMode.expiry, limit: 3),
+          )
+          .first;
+      expect(first.map((i) => i.name), contains('ends tomorrow'));
+    });
+
+    test('another sort order still applies to the attention list', () async {
+      expect(
+        await names(q(status: StatusFilter.attention, sort: SortMode.name)),
         ['grace edge', 'just expired', 'soon', 'threshold'],
       );
     });
@@ -215,7 +254,7 @@ void main() {
         await names(
           q(status: StatusFilter.attention, sort: SortMode.expiry, soonDays: 7),
         ),
-        ['grace edge', 'just expired', 'soon'],
+        ['soon', 'just expired', 'grace edge'],
       );
     });
 
@@ -227,7 +266,7 @@ void main() {
           .first;
       expect(
         [for (final i in three) i.name],
-        ['grace edge', 'just expired', 'soon'],
+        ['soon', 'threshold', 'just expired'],
       );
     });
   });

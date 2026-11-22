@@ -12,9 +12,21 @@ import '../domain/item.dart';
 import '../domain/item_query.dart';
 
 class OverviewTiles extends ConsumerWidget {
-  const OverviewTiles({super.key, required this.summary});
+  const OverviewTiles({
+    super.key,
+    required this.summary,
+    this.activeStatus = StatusFilter.all,
+  });
 
   final ItemSummary summary;
+
+  /// The status filter in force, so its tile row can show it is on.
+  final StatusFilter activeStatus;
+
+  void _toggle(HomeFiltersController filters, StatusFilter status) =>
+      activeStatus == status
+      ? filters.setStatus(StatusFilter.all)
+      : filters.showStatus(status);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,21 +53,30 @@ class OverviewTiles extends ConsumerWidget {
             color: colors.expiringSoon.fg,
             text: l.tileExpiringSoon(summary.expiringSoon),
             semanticsLabel: l.tileExpiringSoonSemantics(summary.expiringSoon),
-            onTap: () => filters.showStatus(StatusFilter.expiringSoon),
+            selected: activeStatus == StatusFilter.expiringSoon,
+            selectedColor: colors.expiringSoon.bg,
+            onTap: () => _toggle(filters, StatusFilter.expiringSoon),
           ),
           _CountRow(
             icon: AppIcons.xCircle,
             color: colors.expired.fg,
             text: l.tileExpired(summary.expired),
             semanticsLabel: l.tileExpiredSemantics(summary.expired),
-            onTap: () => filters.showStatus(StatusFilter.expired),
+            selected: activeStatus == StatusFilter.expired,
+            selectedColor: colors.expired.bg,
+            onTap: () => _toggle(filters, StatusFilter.expired),
           ),
         ],
       ),
     );
+    final hasValue = summary.valueMinor > 0;
     final value = _Tile(
       semanticsLabel: [
-        l.tileValueSemantics(formatPrice(summary.valueMinor, currency, locale)),
+        l.tileValueSemantics(
+          hasValue
+              ? formatPrice(summary.valueMinor, currency, locale)
+              : l.tileValueNone,
+        ),
         if (summary.otherCurrencies > 0)
           l.tileOtherCurrencies(summary.otherCurrencies),
       ].join(', '),
@@ -64,8 +85,12 @@ class OverviewTiles extends ConsumerWidget {
         children: [
           Text(l.tileValueLabel, style: theme.textTheme.bodySmall),
           Text(
-            formatCompactPrice(summary.valueMinor, currency, locale),
-            style: theme.textTheme.titleMedium,
+            hasValue
+                ? formatCompactPrice(summary.valueMinor, currency, locale)
+                : l.tileValueNone,
+            style: hasValue
+                ? theme.textTheme.titleMedium
+                : theme.textTheme.bodyMedium,
           ),
           if (summary.otherCurrencies > 0)
             Text(
@@ -134,6 +159,8 @@ class _CountRow extends StatelessWidget {
     required this.text,
     required this.semanticsLabel,
     required this.onTap,
+    required this.selected,
+    required this.selectedColor,
   });
 
   final IconData icon;
@@ -141,30 +168,40 @@ class _CountRow extends StatelessWidget {
   final String text;
   final String semanticsLabel;
   final VoidCallback onTap;
+  final bool selected;
+  final Color selectedColor;
 
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
+    selected: selected,
     label: semanticsLabel,
     excludeSemantics: true,
     onTap: onTap,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: Space.xs),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48 - 2 * Space.xs),
-          child: Row(
-            children: [
-              Icon(icon, size: 18, color: color),
-              const SizedBox(width: Space.xs),
-              Flexible(
-                child: Text(
-                  text,
-                  style: Theme.of(context).textTheme.titleSmall,
+    child: Ink(
+      decoration: BoxDecoration(
+        color: selected ? selectedColor : null,
+        borderRadius: BorderRadius.circular(Radii.sm),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.sm),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: Space.xs),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48 - 2 * Space.xs),
+            child: Row(
+              children: [
+                Icon(icon, size: 18, color: color),
+                const SizedBox(width: Space.xs),
+                Flexible(
+                  child: Text(
+                    text,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

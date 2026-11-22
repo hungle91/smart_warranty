@@ -127,7 +127,7 @@ class DriftItemRepository implements ItemRepository {
             _classifierClause(t.categoryId, q.category) &
             _classifierClause(t.roomId, q.room);
       })
-      ..orderBy(_ordering(q.sort, q.primaryCurrency));
+      ..orderBy(_ordering(q.sort, q.primaryCurrency, q.status, today));
     final limit = q.limit;
     if (limit != null) query.limit(limit);
     yield* query.watch().asyncMap(_toItems);
@@ -201,11 +201,24 @@ class DriftItemRepository implements ItemRepository {
   List<OrderingTerm Function($ItemsTable)> _ordering(
     SortMode sort,
     String primaryCurrency,
+    StatusFilter status,
+    int today,
   ) {
     OrderingTerm nullsLast(Expression<Object> column) =>
         OrderingTerm.asc(column.isNull());
     final lead = <OrderingTerm Function($ItemsTable)>[
       ...switch (sort) {
+        SortMode.expiry when status == StatusFilter.attention => [
+          // Items still under warranty first, soonest end first; then the
+          // expired ones, the most recently expired first.
+          (t) => OrderingTerm.asc(t.warrantyEnd.isSmallerThanValue(today)),
+          (t) => OrderingTerm.asc(
+            CustomExpression<int>(
+              'CASE WHEN warranty_end >= $today THEN warranty_end '
+              'ELSE -warranty_end END',
+            ),
+          ),
+        ],
         SortMode.expiry => [
           (t) => nullsLast(t.warrantyEnd),
           (t) => OrderingTerm.asc(t.warrantyEnd),

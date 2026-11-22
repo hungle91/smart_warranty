@@ -66,8 +66,16 @@ class _HomePageState extends ConsumerState<HomePage> {
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
     final summary = ref.watch(summaryProvider).value;
     final attention = ref.watch(attentionItemsProvider).value ?? const [];
+    final filters = ref.watch(homeFiltersProvider);
+    final narrowedBeyondStatus =
+        filters.text.trim().isNotEmpty ||
+        filters.category.narrows ||
+        filters.room.narrows;
     final showOverview =
-        !query.isFiltered && list != null && list.isNotEmpty && summary != null;
+        !narrowedBeyondStatus &&
+        list != null &&
+        list.isNotEmpty &&
+        summary != null;
 
     Widget card(Item item, [Key? key]) {
       final room = rooms[item.roomId];
@@ -113,10 +121,13 @@ class _HomePageState extends ConsumerState<HomePage> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              OverviewTiles(summary: summary),
+                              OverviewTiles(
+                                summary: summary,
+                                activeStatus: query.status,
+                              ),
                               const SizedBox(height: Space.sm),
                               AttentionSection(
-                                items: attention,
+                                items: query.isFiltered ? const [] : attention,
                                 card: (item) => card(
                                   item,
                                   ValueKey('attention-${item.id}'),

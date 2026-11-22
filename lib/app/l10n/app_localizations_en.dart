@@ -681,4 +681,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String tileValueSemantics(String amount) {
     return 'Total value $amount';
   }
+
+  @override
+  String get tileValueNone => 'No prices yet';
 }

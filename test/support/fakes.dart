@@ -106,6 +106,12 @@ class FakeItemRepo implements ItemRepository {
           if (x == null || y == null) {
             return x == null ? (y == null ? 0 : 1) : -1;
           }
+          if (q.status == StatusFilter.attention) {
+            final xDone = x.isBefore(q.today);
+            final yDone = y.isBefore(q.today);
+            if (xDone != yDone) return xDone ? 1 : -1;
+            return xDone ? y.compareTo(x) : x.compareTo(y);
+          }
           return x.compareTo(y);
         });
       }

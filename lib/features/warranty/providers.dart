@@ -11,13 +11,17 @@ final expiringSoonDaysProvider =
 class ExpiringSoonDaysController extends Notifier<int> {
   static const settingKey = 'expiring_soon_days';
   static const options = [7, 14, 30, 60, 90];
+  static const minDays = 1;
+  static const maxDays = 365;
 
   @override
   int build() {
     final days = int.tryParse(
       ref.read(initialSettingsProvider)[settingKey] ?? '',
     );
-    return days != null && days >= 0 ? days : defaultExpiringSoonDays;
+    return days != null && days >= minDays && days <= maxDays
+        ? days
+        : defaultExpiringSoonDays;
   }
 
   Future<void> set(int days) async {

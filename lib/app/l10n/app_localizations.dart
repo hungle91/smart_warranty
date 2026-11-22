@@ -1195,6 +1195,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total value {amount}'**
   String tileValueSemantics(String amount);
+
+  /// No description provided for @tileValueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices yet'**
+  String get tileValueNone;
 }
 
 class _AppLocalizationsDelegate

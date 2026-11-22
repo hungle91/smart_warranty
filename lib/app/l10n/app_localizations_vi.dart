@@ -668,4 +668,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String tileValueSemantics(String amount) {
     return 'Tổng giá trị $amount';
   }
+
+  @override
+  String get tileValueNone => 'Chưa có giá';
 }

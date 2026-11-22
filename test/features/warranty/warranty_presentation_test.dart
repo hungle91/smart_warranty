@@ -160,6 +160,15 @@ void main() {
       'negative falls back',
       () => expect(read({'expiring_soon_days': '-5'}), 30),
     );
+    test('zero and huge values fall back', () {
+      expect(read({'expiring_soon_days': '0'}), 30);
+      expect(read({'expiring_soon_days': '366'}), 30);
+      expect(read({'expiring_soon_days': '99999'}), 30);
+    });
+    test('the ends of the allowed range are accepted', () {
+      expect(read({'expiring_soon_days': '1'}), 1);
+      expect(read({'expiring_soon_days': '365'}), 365);
+    });
     test('reads setting', () => expect(read({'expiring_soon_days': '14'}), 14));
     test(
       'invalid falls back',

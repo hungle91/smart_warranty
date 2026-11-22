@@ -90,6 +90,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  ItemQuery lastQuery() => repo.queries.lastWhere((q) => q.limit == null);
+
   Finder row(String id) => find.byKey(ValueKey(id));
   Finder sectionTitle() => find.descendant(
     of: find.byType(AttentionSection),
@@ -141,30 +143,93 @@ void main() {
       expect(row('a'), findsNothing);
     });
 
-    testWidgets('a tile clears typed search and other filters first', (
+    testWidgets('stay visible with a status filter, the tapped row marked', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpHome(tester);
+      await tester.tap(find.text('1 đã hết'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tổng giá trị'), findsOneWidget);
+      expect(find.text('1 sắp hết'), findsOneWidget);
+      final selected = tester.getSemantics(
+        find.bySemanticsLabel('1 đồ đã hết, nhấn để lọc'),
+      );
+      expect(selected.flagsCollection.isSelected.name, "isTrue");
+      final other = tester.getSemantics(
+        find.bySemanticsLabel('1 đồ sắp hết, nhấn để lọc'),
+      );
+      expect(other.flagsCollection.isSelected.name, isNot("isTrue"));
+      handle.dispose();
+    });
+
+    testWidgets('tapping the marked row again shows everything', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tester.tap(find.text('1 sắp hết'));
+      await tester.pumpAndSettle();
+      expect(row('c'), findsNothing);
+
+      await tester.tap(find.text('1 sắp hết'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.status, StatusFilter.all);
+      expect(row('c'), findsOneWidget);
+    });
+
+    testWidgets('switching rows replaces the status', (tester) async {
+      await pumpHome(tester);
+      await tester.tap(find.text('1 sắp hết'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('1 đã hết'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.status, StatusFilter.expired);
+      expect(row('b'), findsOneWidget);
+      expect(row('a'), findsNothing);
+    });
+
+    testWidgets('are hidden while searching or filtering by room', (
       tester,
     ) async {
       await pumpHome(tester);
       await tester.enterText(find.byType(SearchBar), 'quạt');
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
-      expect(find.text('1 sắp hết'), findsNothing);
-
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Tất cả'));
-      await tester.pumpAndSettle();
-      expect(find.text('1 sắp hết'), findsNothing);
-    });
-
-    testWidgets('are hidden while a search or filter is on', (tester) async {
-      await pumpHome(tester);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Đã hết'));
-      await tester.pumpAndSettle();
       expect(find.text('Tổng giá trị'), findsNothing);
-      expect(find.text('Cần chú ý'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Tất cả'));
+      await tester.tap(find.byTooltip('Xóa tìm kiếm'));
       await tester.pumpAndSettle();
       expect(find.text('Tổng giá trị'), findsOneWidget);
+    });
+
+    testWidgets('the attention section gives way to a status filter', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      expect(sectionTitle(), findsOneWidget);
+      await tester.tap(find.text('1 đã hết'));
+      await tester.pumpAndSettle();
+      expect(sectionTitle(), findsNothing);
+    });
+
+    testWidgets('say so when no item has a price', (tester) async {
+      await pumpHome(
+        tester,
+        list: [item('c', 'Quạt', end: DateTime.utc(2028, 1, 1))],
+      );
+      expect(find.text('Chưa có giá'), findsOneWidget);
+      expect(find.text('0 ₫'), findsNothing);
+    });
+
+    testWidgets('say so too when only other currencies have prices', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        list: [item('d', 'Điện thoại', price: 1000, currency: 'USD')],
+      );
+      expect(find.text('Chưa có giá'), findsOneWidget);
+      expect(find.text('+ 1 tiền tệ khác'), findsOneWidget);
     });
 
     testWidgets('are not shown without any item', (tester) async {
@@ -217,8 +282,8 @@ void main() {
       expect(attentionRow('o'), findsNothing);
       expect(attentionRow('c'), findsNothing);
       expect(
-        tester.getTopLeft(attentionRow('r')).dy,
-        lessThan(tester.getTopLeft(attentionRow('a')).dy),
+        tester.getTopLeft(attentionRow('a')).dy,
+        lessThan(tester.getTopLeft(attentionRow('r')).dy),
       );
     });
 
@@ -245,6 +310,36 @@ void main() {
       );
       expect(sectionTitle(), findsNothing);
       expect(find.text('Xem tất cả'), findsNothing);
+    });
+
+    testWidgets('"Xem tất cả" lists them in the order of the preview', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        saved: {'sort_mode': 'name'},
+        list: [
+          item('a', 'Zeta', end: DateTime.utc(2026, 6, 25)),
+          item('r', 'Alpha', end: DateTime.utc(2026, 6, 1)),
+          item('s', 'Mid', end: DateTime.utc(2026, 6, 18)),
+        ],
+      );
+      await tester.tap(find.text('Xem tất cả'));
+      await tester.pumpAndSettle();
+      expect(lastQuery().sort, SortMode.expiry);
+      expect(
+        tester.getTopLeft(row('s')).dy,
+        lessThan(tester.getTopLeft(row('a')).dy),
+      );
+      expect(
+        tester.getTopLeft(row('a')).dy,
+        lessThan(tester.getTopLeft(row('r')).dy),
+      );
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Tất cả'));
+      await tester.pumpAndSettle();
+      expect(lastQuery().sort, SortMode.name);
+      expect(settings.written, isEmpty);
     });
 
     testWidgets('"Xem tất cả" filters to the same items', (tester) async {

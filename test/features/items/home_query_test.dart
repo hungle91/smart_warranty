@@ -95,6 +95,58 @@ void main() {
     expect(open().read(primaryCurrencyProvider), isIn(['VND', 'USD']));
   });
 
+  group('"needs attention" and the sort order', () {
+    test('shows the urgency order, whatever the user sorted by', () async {
+      final c = open({'sort_mode': 'price'});
+      final f = c.read(homeFiltersProvider.notifier);
+      f.showStatus(StatusFilter.attention);
+      expect(c.read(homeFiltersProvider).status, StatusFilter.attention);
+      expect(c.read(homeFiltersProvider).sort, SortMode.expiry);
+      expect(store.written, isEmpty);
+    });
+
+    test('gives the user\'s sort back when the filter ends', () async {
+      final c = open({'sort_mode': 'price'});
+      final f = c.read(homeFiltersProvider.notifier);
+      f.showStatus(StatusFilter.attention);
+      f.setStatus(StatusFilter.all);
+      expect(c.read(homeFiltersProvider).sort, SortMode.price);
+    });
+
+    test('and when everything is cleared', () async {
+      final c = open({'sort_mode': 'name'});
+      final f = c.read(homeFiltersProvider.notifier);
+      f.setStatus(StatusFilter.attention);
+      f.clearFilters();
+      expect(c.read(homeFiltersProvider).sort, SortMode.name);
+      expect(c.read(homeFiltersProvider).status, StatusFilter.all);
+    });
+
+    test('a sort picked meanwhile is kept', () async {
+      final c = open({'sort_mode': 'name'});
+      final f = c.read(homeFiltersProvider.notifier);
+      f.setStatus(StatusFilter.attention);
+      await f.setSort(SortMode.price);
+      f.setStatus(StatusFilter.all);
+      expect(c.read(homeFiltersProvider).sort, SortMode.price);
+      expect(store.written, {'sort_mode': 'price'});
+    });
+
+    test('with the default sort nothing changes', () async {
+      final c = open();
+      final f = c.read(homeFiltersProvider.notifier);
+      f.setStatus(StatusFilter.attention);
+      f.setStatus(StatusFilter.expired);
+      expect(c.read(homeFiltersProvider).sort, SortMode.expiry);
+    });
+
+    test('other status filters leave the sort alone', () async {
+      final c = open({'sort_mode': 'price'});
+      c.read(homeFiltersProvider.notifier).showStatus(StatusFilter.expired);
+      expect(c.read(homeFiltersProvider).sort, SortMode.price);
+    });
+  });
+
   test('the query carries the threshold from the settings', () {
     final c = open({'expiring_soon_days': '14'});
     expect(c.read(itemQueryProvider).expiringSoonDays, 14);
