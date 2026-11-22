@@ -5,6 +5,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/router.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
@@ -71,6 +72,7 @@ void main() {
       ProviderScope(
         overrides: overrides,
         child: MaterialApp.router(
+          theme: buildTheme(Brightness.light),
           locale: Locale(locale),
           localizationsDelegates: [
             AppLocalizations.delegate,
@@ -207,15 +209,16 @@ void main() {
     expect(find.text('Thêm đồ'), findsWidgets);
   });
 
-  testWidgets('tapping a card or the Edit menu opens the edit form', (
+  testWidgets('tapping a card opens the detail, the Edit menu opens the form', (
     tester,
   ) async {
     await pumpHome(tester, items: [fridge]);
     await tester.tap(find.text('Tủ lạnh LG Inverter'));
     await tester.pumpAndSettle();
-    expect(find.text('Sửa đồ'), findsOneWidget);
+    expect(find.text('Sửa đồ'), findsNothing);
+    expect(find.byIcon(AppIcons.pencilSimple), findsOneWidget);
 
-    await tester.tap(find.byIcon(AppIcons.x));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Thêm thao tác'));
     await tester.pumpAndSettle();

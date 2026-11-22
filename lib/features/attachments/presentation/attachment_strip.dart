@@ -44,7 +44,7 @@ class AttachmentStrip extends ConsumerWidget {
                   kind: a.kind,
                   fileName: a.fileName,
                   onRemove: () => controller.removeExisting(a.id),
-                  child: _ExistingThumb(attachment: a),
+                  child: ExistingAttachmentThumb(attachment: a),
                 ),
             for (final s in state.staged)
               _Tile(
@@ -74,11 +74,7 @@ class AttachmentStrip extends ConsumerWidget {
     WidgetRef ref,
     AttachmentKind initial,
   ) async {
-    final choice = await showModalBottomSheet<(AttachmentKind, PickSource)>(
-      context: context,
-      showDragHandle: true,
-      builder: (_) => _AddSheet(initial: initial),
-    );
+    final choice = await showAddAttachmentSheet(context, initial);
     if (choice == null || !context.mounted) return;
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -92,6 +88,15 @@ class AttachmentStrip extends ConsumerWidget {
     }
   }
 }
+
+Future<(AttachmentKind, PickSource)?> showAddAttachmentSheet(
+  BuildContext context,
+  AttachmentKind initial,
+) => showModalBottomSheet<(AttachmentKind, PickSource)>(
+  context: context,
+  showDragHandle: true,
+  builder: (_) => _AddSheet(initial: initial),
+);
 
 class _Tile extends StatelessWidget {
   const _Tile({
@@ -175,8 +180,8 @@ class _Tile extends StatelessWidget {
   }
 }
 
-class _ExistingThumb extends ConsumerWidget {
-  const _ExistingThumb({required this.attachment});
+class ExistingAttachmentThumb extends ConsumerWidget {
+  const ExistingAttachmentThumb({super.key, required this.attachment});
 
   final Attachment attachment;
 

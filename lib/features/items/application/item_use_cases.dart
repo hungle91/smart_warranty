@@ -5,6 +5,7 @@ import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
+import '../domain/item_clone.dart';
 import '../domain/item_repository.dart';
 import '../domain/item_validation.dart';
 
@@ -24,6 +25,15 @@ class SaveItem {
         ? _repo.create(trimmed.copyWith(id: _uuid.v4()))
         : _repo.update(trimmed);
   }
+}
+
+class DuplicateItem {
+  DuplicateItem(this._save);
+
+  final SaveItem _save;
+
+  Future<Result<Item>> call(Item item, String name) =>
+      _save(cloneItem(item, name));
 }
 
 class DeleteItem {

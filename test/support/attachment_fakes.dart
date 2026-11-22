@@ -81,6 +81,41 @@ class _FakeStage implements StageAttachment {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _FakeAdd implements AddAttachment {
+  _FakeAdd(this.backend);
+  final FakeAttachmentBackend backend;
+
+  @override
+  Future<Result<Attachment>> call({
+    required String itemId,
+    required Uint8List bytes,
+    required String fileName,
+    required AttachmentKind kind,
+    required AttachmentSource source,
+  }) async {
+    final failure = backend.addFailure;
+    if (failure != null) return Err(failure);
+    backend.added.add((itemId, kind, fileName));
+    return Ok(
+      Attachment(
+        id: 'added-${backend.added.length}',
+        itemId: itemId,
+        kind: kind,
+        mimeType: 'image/jpeg',
+        fileName: fileName,
+        blobPath: 'attachments/x.enc',
+        sizeBytes: bytes.length,
+        sha256: 'x',
+        source: source,
+        createdAt: DateTime.utc(2026, 6, 15),
+      ),
+    );
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class _FakeDiscard implements DiscardStaged {
   _FakeDiscard(this.backend);
   final FakeAttachmentBackend backend;
@@ -139,7 +174,10 @@ class FakeAttachmentBackend {
   final applied =
       <(String, List<String>, List<String>, List<AttachmentKind>)>[];
   final existing = <String, List<Attachment>>{};
+  final added = <(String, AttachmentKind, String)>[];
+  final images = <String, Uint8List>{};
   AppFailure? stageFailure;
+  AppFailure? addFailure;
   int applyFailures = 0;
 
   List<Override> get overrides => [
@@ -147,10 +185,12 @@ class FakeAttachmentBackend {
     pendingCaptureStoreProvider.overrideWithValue(captures),
     stageAttachmentProvider.overrideWithValue(_FakeStage(this)),
     discardStagedProvider.overrideWithValue(_FakeDiscard(this)),
+    addAttachmentProvider.overrideWithValue(_FakeAdd(this)),
     applyAttachmentChangesProvider.overrideWithValue(_FakeApply(this)),
     itemAttachmentsProvider.overrideWith(
       (ref, id) => Stream.value(existing[id] ?? const []),
     ),
     attachmentThumbnailProvider.overrideWith((ref, id) async => null),
+    attachmentImageProvider.overrideWith((ref, id) async => images[id]),
   ];
 }

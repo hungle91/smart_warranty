@@ -482,4 +482,44 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get actionDuplicate => 'Duplicate';
+
+  @override
+  String get actionShareInfo => 'Share info';
+
+  @override
+  String get itemDuplicated => 'Item duplicated';
+
+  @override
+  String get openInvoice => 'Open receipt';
+
+  @override
+  String get addWarrantyInfo => 'Add warranty';
+
+  @override
+  String get detailSectionProduct => 'Product';
+
+  @override
+  String get serialShow => 'Show';
+
+  @override
+  String get serialHide => 'Hide';
+
+  @override
+  String get serialCopy => 'Copy';
+
+  @override
+  String get serialCopied => 'Serial number copied';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'Photos & documents ($count)';
+  }
 }

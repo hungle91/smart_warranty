@@ -1,12 +1,10 @@
 import 'package:flutter/rendering.dart' show ScrollDirection;
-import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
-import '../../../core/utils/result.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -14,6 +12,7 @@ import '../../taxonomy/providers.dart';
 import '../domain/item.dart';
 import '../providers.dart';
 import 'item_card.dart';
+import 'item_delete_flow.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -38,47 +37,12 @@ class _HomePageState extends ConsumerState<HomePage> {
     return false;
   }
 
-  Future<void> _delete(Item item) async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final view = View.of(context);
-    final direction = Directionality.of(context);
-    final result = await ref.read(deleteItemProvider)(item.id);
-    if (!mounted) return;
-    if (result is Err) {
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l.errGeneric)));
-      return;
-    }
-    final message = l.itemDeleted(item.name);
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          duration: const Duration(seconds: 5),
-          persist: false,
-          action: SnackBarAction(
-            label: l.actionUndo,
-            onPressed: () => _undo(item),
-          ),
-        ),
-      );
-    SemanticsService.sendAnnouncement(
-      view,
-      '$message. ${l.actionUndo}',
-      direction,
-    );
-  }
-
-  Future<void> _undo(Item item) async {
-    final result = await ref.read(restoreItemProvider)(item.id);
-    if (!mounted || result is! Err) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).errGeneric)),
-    );
-  }
+  Future<void> _delete(Item item) => deleteItemWithUndo(
+    context,
+    item,
+    delete: ref.read(deleteItemProvider),
+    restore: ref.read(restoreItemProvider),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +88,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                           : classifierDisplayName(l, room),
                       categoryIconKey: categories[item.categoryId]?.iconKey,
                       locale: locale,
-                      onTap: () => context.push('/item/${item.id}/edit'),
+                      onTap: () => context.push('/item/${item.id}'),
                       onAction: (a) => switch (a) {
                         ItemAction.edit => context.push(
                           '/item/${item.id}/edit',

@@ -474,4 +474,44 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get actionDuplicate => 'Nhân bản';
+
+  @override
+  String get actionShareInfo => 'Chia sẻ thông tin';
+
+  @override
+  String get itemDuplicated => 'Đã nhân bản';
+
+  @override
+  String get openInvoice => 'Mở hóa đơn';
+
+  @override
+  String get addWarrantyInfo => 'Thêm bảo hành';
+
+  @override
+  String get detailSectionProduct => 'Sản phẩm';
+
+  @override
+  String get serialShow => 'Hiện';
+
+  @override
+  String get serialHide => 'Ẩn';
+
+  @override
+  String get serialCopy => 'Sao chép';
+
+  @override
+  String get serialCopied => 'Đã sao chép số serial';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (bản sao)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'Ảnh & giấy tờ ($count)';
+  }
 }

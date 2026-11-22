@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/items/presentation/home_page.dart';
+import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
@@ -57,9 +59,19 @@ GoRouter createRouter() => GoRouter(
       builder: (context, state) => const ItemFormPage(),
     ),
     GoRoute(
+      path: '/item/:id',
+      builder: (context, state) =>
+          ItemDetailPage(itemId: state.pathParameters['id']!),
+    ),
+    GoRoute(
       path: '/item/:id/edit',
       builder: (context, state) =>
           ItemFormPage(itemId: state.pathParameters['id']),
+    ),
+    GoRoute(
+      path: '/attachment/:id',
+      builder: (context, state) =>
+          AttachmentViewerPage(attachmentId: state.pathParameters['id']!),
     ),
   ],
 );

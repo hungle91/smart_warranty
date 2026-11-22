@@ -1,0 +1,511 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
+import 'package:smart_warranty/core/files/attachment_processor.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/taxonomy/presentation/classifier_display.dart';
+import 'package:smart_warranty/features/taxonomy/domain/default_classifiers.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/taxonomy/providers.dart';
+
+import '../../support/attachment_fakes.dart';
+import '../../support/fakes.dart';
+
+final today = DateTime(2026, 6, 15, 9);
+
+Item item({
+  String id = 'i1',
+  String name = 'Tủ lạnh LG',
+  WarrantyPeriod? warranty,
+  DateTime? purchase,
+  String? serial,
+}) => Item(
+  id: id,
+  name: name,
+  brand: 'LG',
+  model: 'GN-D',
+  serial: serial,
+  barcode: '893123',
+  purchaseDate: purchase,
+  price: const Money(14990000, 'VND'),
+  retailer: 'Điện Máy Xanh',
+  invoiceNo: 'HD-0098214',
+  warranty: warranty,
+  notes: 'Mua cùng bếp từ',
+);
+
+Attachment att(
+  String id,
+  AttachmentKind kind, {
+  bool pdf = false,
+  String itemId = 'i1',
+}) => Attachment(
+  id: id,
+  itemId: itemId,
+  kind: kind,
+  mimeType: pdf ? 'application/pdf' : 'image/jpeg',
+  fileName: '$id.${pdf ? 'pdf' : 'jpg'}',
+  blobPath: 'attachments/$id.enc',
+  sizeBytes: 10,
+  sha256: 'x',
+  source: AttachmentSource.gallery,
+  createdAt: DateTime.utc(2026, 1, 1),
+);
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+
+  late FakeItemRepo repo;
+  late FakeAttachmentBackend attachments;
+  late List<String> shared;
+  late List<String> clipboard;
+
+  Future<void> pumpDetail(
+    WidgetTester tester,
+    List<Item> items, {
+    String id = 'i1',
+    String locale = 'vi',
+    Map<String, List<Attachment>> files = const {},
+    bool staleList = false,
+    Map<String, Uint8List> images = const {},
+  }) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    repo = FakeItemRepo(items: items);
+    attachments = FakeAttachmentBackend()
+      ..existing.addAll(files)
+      ..images.addAll(images);
+    shared = [];
+    clipboard = [];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          clipboard.add((call.arguments as Map)['text'] as String);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, _) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => context.push('/item/$id'),
+                child: const Text('home'),
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/item/:id',
+          builder: (context, state) =>
+              ItemDetailPage(itemId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/item/:id/edit',
+          builder: (context, state) =>
+              Scaffold(body: Text('edit ${state.pathParameters['id']}')),
+        ),
+        GoRoute(
+          path: '/attachment/:id',
+          builder: (context, state) =>
+              Scaffold(body: Text('viewer ${state.pathParameters['id']}')),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...attachments.overrides,
+          itemRepositoryProvider.overrideWithValue(repo),
+          if (staleList)
+            itemsProvider.overrideWith((ref) => Stream.value(const <Item>[])),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+          initialSettingsProvider.overrideWithValue(const {}),
+          clockProvider.overrideWithValue(() => today),
+          textSharerProvider.overrideWithValue(
+            (text) async => shared.add(text),
+          ),
+        ],
+        child: MaterialApp.router(
+          locale: Locale(locale),
+          theme: buildTheme(Brightness.light),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.tap(find.text('home'));
+    await tester.pumpAndSettle();
+  }
+
+  group('receipt button', () {
+    testWidgets('shows when the item has a receipt and opens it', (
+      tester,
+    ) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [
+            att('p1', AttachmentKind.photo),
+            att('r1', AttachmentKind.receipt, pdf: true),
+          ],
+        },
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Mở hóa đơn'));
+      await tester.pumpAndSettle();
+      expect(find.text('viewer r1'), findsOneWidget);
+    });
+
+    testWidgets('is hidden without a receipt', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+      );
+      expect(find.text('Mở hóa đơn'), findsNothing);
+    });
+  });
+
+  group('serial', () {
+    testWidgets('is masked by default and revealed on demand', (tester) async {
+      await pumpDetail(tester, [item(serial: 'SN-ABC-1234')]);
+      expect(find.textContaining('••••••1234', findRichText: true), findsOne);
+      expect(find.textContaining('SN-ABC', findRichText: true), findsNothing);
+
+      await tester.tap(find.text('Hiện'));
+      await tester.pump();
+      expect(
+        find.textContaining('SN-ABC-1234', findRichText: true),
+        findsOneWidget,
+      );
+      expect(find.text('Ẩn'), findsOneWidget);
+
+      await tester.tap(find.text('Ẩn'));
+      await tester.pump();
+      expect(find.textContaining('SN-ABC', findRichText: true), findsNothing);
+    });
+
+    testWidgets('copy puts the full serial on the clipboard', (tester) async {
+      await pumpDetail(tester, [item(serial: 'SN-ABC-1234')]);
+      await tester.tap(find.text('Sao chép'));
+      await tester.pump();
+      expect(clipboard, ['SN-ABC-1234']);
+      expect(find.text('Đã sao chép số serial'), findsOneWidget);
+    });
+
+    testWidgets('no serial, no row', (tester) async {
+      await pumpDetail(tester, [item()]);
+      expect(find.text('Sao chép'), findsNothing);
+    });
+  });
+
+  group('warranty meter', () {
+    Future<void> expectMeter(
+      WidgetTester tester, {
+      required Item subject,
+      required String remaining,
+      required String status,
+      String? expires,
+    }) async {
+      final handle = tester.ensureSemantics();
+      await pumpDetail(tester, [subject]);
+      expect(find.text(remaining), findsOneWidget);
+      expect(find.text(status), findsOneWidget);
+      final label = [status, remaining, ?expires].join('. ');
+      expect(find.bySemanticsLabel(label), findsOneWidget);
+      handle.dispose();
+    }
+
+    testWidgets('ACTIVE', (tester) async {
+      await expectMeter(
+        tester,
+        subject: item(
+          purchase: DateTime.utc(2026, 6, 15),
+          warranty: const WarrantyMonths(24),
+        ),
+        remaining: 'Còn 2 năm',
+        status: 'Còn bảo hành',
+        expires: 'Hết hạn: 15/06/2028',
+      );
+    });
+
+    testWidgets('EXPIRING_SOON', (tester) async {
+      await expectMeter(
+        tester,
+        subject: item(warranty: WarrantyUntil(DateTime.utc(2026, 6, 25))),
+        remaining: 'Còn 10 ngày',
+        status: 'Sắp hết',
+        expires: 'Hết hạn: 25/06/2026',
+      );
+    });
+
+    testWidgets('EXPIRED', (tester) async {
+      await expectMeter(
+        tester,
+        subject: item(warranty: WarrantyUntil(DateTime.utc(2026, 3, 10))),
+        remaining: 'Hết hạn 3 tháng trước',
+        status: 'Đã hết',
+        expires: 'Hết hạn: 10/03/2026',
+      );
+    });
+
+    testWidgets('NONE offers to add a warranty', (tester) async {
+      await expectMeter(
+        tester,
+        subject: item(),
+        remaining: 'Chưa có thông tin bảo hành',
+        status: 'Chưa có thông tin',
+      );
+      await tester.tap(find.text('Thêm bảo hành'));
+      await tester.pumpAndSettle();
+      expect(find.text('edit i1'), findsOneWidget);
+    });
+
+    testWidgets('english', (tester) async {
+      await pumpDetail(tester, [
+        item(warranty: WarrantyUntil(DateTime.utc(2026, 6, 25))),
+      ], locale: 'en');
+      expect(find.text('10 days left'), findsOneWidget);
+      expect(find.text('Expiring soon'), findsOneWidget);
+    });
+  });
+
+  group('content', () {
+    testWidgets('shows purchase info, product info and notes', (tester) async {
+      await pumpDetail(
+        tester,
+        [item(purchase: DateTime.utc(2026, 1, 31))],
+        files: {
+          'i1': [
+            att('p1', AttachmentKind.photo),
+            att('r1', AttachmentKind.receipt),
+          ],
+        },
+      );
+      expect(find.text('LG · GN-D'), findsOneWidget);
+      expect(find.text('31/01/2026'), findsOneWidget);
+      expect(find.text('Điện Máy Xanh'), findsOneWidget);
+      expect(find.text('HD-0098214'), findsOneWidget);
+      expect(find.text('893123'), findsOneWidget);
+      expect(find.text('Mua cùng bếp từ'), findsOneWidget);
+      expect(find.text('Ảnh & giấy tờ (2)'), findsOneWidget);
+    });
+
+    testWidgets('empty sections are not drawn', (tester) async {
+      await pumpDetail(tester, [const Item(id: 'i1', name: 'Quạt')]);
+      expect(find.text('Mua hàng'), findsNothing);
+      expect(find.text('Sản phẩm'), findsNothing);
+      expect(find.text('Ghi chú'), findsNothing);
+      expect(find.text('Ảnh & giấy tờ (0)'), findsOneWidget);
+    });
+
+    testWidgets('a file in the grid opens the viewer', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+      );
+      await tester.ensureVisible(find.text('Ảnh'));
+      await tester.tap(find.text('Ảnh'));
+      await tester.pumpAndSettle();
+      expect(find.text('viewer p1'), findsOneWidget);
+    });
+
+    testWidgets('an item the list has not emitted yet is still shown', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [item()], staleList: true);
+      expect(find.text('Tủ lạnh LG'), findsOneWidget);
+      expect(find.text('Không tìm thấy đồ.'), findsNothing);
+    });
+
+    testWidgets('a photo that cannot be shown falls back to the icon', (
+      tester,
+    ) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+      );
+      expect(
+        find.byIcon(classifierIcon(customCategoryIconKey)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the main photo is shown when it can be read', (tester) async {
+      final backendImage = sampleJpg(w: 160, h: 90);
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+        images: {'p1': backendImage},
+      );
+      expect(find.byType(Image), findsWidgets);
+      expect(find.byIcon(classifierIcon(customCategoryIconKey)), findsNothing);
+    });
+
+    testWidgets('an unknown item shows the not found message', (tester) async {
+      await pumpDetail(tester, [item()], id: 'zzz');
+      expect(find.text('Không tìm thấy đồ.'), findsOneWidget);
+    });
+  });
+
+  group('menu', () {
+    Future<void> openMenu(WidgetTester tester, String entry) async {
+      await tester.tap(find.byTooltip('Thêm thao tác'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(entry));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Duplicate copies the data without serial or files', (
+      tester,
+    ) async {
+      await pumpDetail(
+        tester,
+        [item(serial: 'SECRET-1', purchase: DateTime.utc(2026, 1, 31))],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+      );
+      await openMenu(tester, 'Nhân bản');
+      final copy = repo.created.single;
+      expect(copy.name, 'Tủ lạnh LG (bản sao)');
+      expect(copy.serial, isNull);
+      expect(copy.brand, 'LG');
+      expect(copy.price, const Money(14990000, 'VND'));
+      expect(copy.purchaseDate, DateTime.utc(2026, 1, 31));
+      expect(attachments.applied, isEmpty);
+      expect(attachments.added, isEmpty);
+      expect(find.text('Đã nhân bản'), findsOneWidget);
+      expect(find.text('Tủ lạnh LG (bản sao)'), findsOneWidget);
+    });
+
+    testWidgets('Share sends text without serial, invoice or notes', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [
+        item(
+          serial: 'SECRET-1',
+          purchase: DateTime.utc(2026, 1, 31),
+          warranty: WarrantyUntil(DateTime.utc(2026, 6, 25)),
+        ),
+      ]);
+      await openMenu(tester, 'Chia sẻ thông tin');
+      final text = shared.single;
+      expect(text, contains('Tủ lạnh LG'));
+      expect(text, contains('LG · GN-D'));
+      expect(text, contains('31/01/2026'));
+      expect(text, contains('Điện Máy Xanh'));
+      expect(text, contains('Hết hạn: 25/06/2026'));
+      expect(text, contains('Còn 10 ngày'));
+      expect(text, isNot(contains('SECRET')));
+      expect(text, isNot(contains('HD-0098214')));
+      expect(text, isNot(contains('bếp từ')));
+    });
+
+    testWidgets('Delete goes back with an undo that restores the item', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [item()]);
+      await openMenu(tester, 'Xóa');
+      expect(find.text('home'), findsOneWidget);
+      expect(find.textContaining('Đã xóa'), findsOneWidget);
+      expect(repo.live, isEmpty);
+
+      await tester.tap(find.text('Hoàn tác'));
+      await tester.pumpAndSettle();
+      expect(repo.live, hasLength(1));
+    });
+
+    testWidgets('the pencil opens the edit form', (tester) async {
+      await pumpDetail(tester, [item()]);
+      await tester.tap(find.byIcon(AppIcons.pencilSimple));
+      await tester.pumpAndSettle();
+      expect(find.text('edit i1'), findsOneWidget);
+    });
+  });
+
+  group('adding files', () {
+    testWidgets('the plus adds a file straight away with the chosen kind', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [item()]);
+      await tester.ensureVisible(find.byTooltip('Thêm tệp'));
+      await tester.tap(find.byTooltip('Thêm tệp'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Hóa đơn'));
+      await tester.pump();
+      await tester.tap(find.text('Chọn ảnh từ thư viện'));
+      await tester.pumpAndSettle();
+      expect(attachments.added, [('i1', AttachmentKind.receipt, 'photo.jpg')]);
+    });
+
+    testWidgets('a failure shows a friendly message', (tester) async {
+      await pumpDetail(tester, [item()]);
+      attachments.addFailure = const StorageFullFailure();
+      await tester.ensureVisible(find.byTooltip('Thêm tệp'));
+      await tester.tap(find.byTooltip('Thêm tệp'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Chọn ảnh từ thư viện'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Bộ nhớ đầy. Hãy giải phóng dung lượng rồi thử lại.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('an oversized pick is reported', (tester) async {
+      await pumpDetail(tester, [item()]);
+      attachments.picker.next = (_) =>
+          const Err(ValidationFailure('x', [AttachmentError.tooLarge]));
+      await tester.ensureVisible(find.byTooltip('Thêm tệp'));
+      await tester.tap(find.byTooltip('Thêm tệp'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Chọn ảnh từ thư viện'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tệp quá lớn (tối đa 25 MB).'), findsOneWidget);
+      expect(attachments.added, isEmpty);
+    });
+  });
+}

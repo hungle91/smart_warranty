@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
@@ -39,6 +40,15 @@ final itemsProvider = StreamProvider.autoDispose<List<Item>>(
 
 final deleteItemProvider = Provider<DeleteItem>(
   (ref) => DeleteItem(ref.watch(itemRepositoryProvider)),
+);
+
+final duplicateItemProvider = Provider<DuplicateItem>(
+  (ref) => DuplicateItem(ref.watch(saveItemProvider)),
+);
+
+final textSharerProvider = Provider<Future<void> Function(String text)>(
+  (ref) =>
+      (text) => SharePlus.instance.share(ShareParams(text: text)),
 );
 
 final purgeDeletedItemsProvider = Provider<PurgeDeletedItems>(

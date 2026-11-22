@@ -214,5 +214,31 @@
         "type": "int"
       }
     }
+  },
+  "actionDuplicate": "Nhân bản",
+  "actionShareInfo": "Chia sẻ thông tin",
+  "itemDuplicated": "Đã nhân bản",
+  "openInvoice": "Mở hóa đơn",
+  "addWarrantyInfo": "Thêm bảo hành",
+  "detailSectionProduct": "Sản phẩm",
+  "serialShow": "Hiện",
+  "serialHide": "Ẩn",
+  "serialCopy": "Sao chép",
+  "serialCopied": "Đã sao chép số serial",
+  "itemCopyName": "{name} (bản sao)",
+  "@itemCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachGridTitle": "Ảnh & giấy tờ ({count})",
+  "@attachGridTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

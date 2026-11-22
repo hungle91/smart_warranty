@@ -123,3 +123,17 @@ final attachmentThumbnailProvider = FutureProvider.autoDispose
         Err() => null,
       };
     });
+
+final attachmentImageProvider = FutureProvider.autoDispose
+    .family<Uint8List?, String>((ref, id) async {
+      final r = await ref.watch(openAttachmentProvider)(id);
+      return switch (r) {
+        Ok(value: InMemoryContent(:final bytes)) => bytes,
+        _ => null,
+      };
+    });
+
+final attachmentByIdProvider = FutureProvider.autoDispose
+    .family<Result<Attachment>, String>(
+      (ref, id) => ref.watch(attachmentRepositoryProvider).get(id),
+    );

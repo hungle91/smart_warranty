@@ -214,5 +214,31 @@
         "type": "int"
       }
     }
+  },
+  "actionDuplicate": "Duplicate",
+  "actionShareInfo": "Share info",
+  "itemDuplicated": "Item duplicated",
+  "openInvoice": "Open receipt",
+  "addWarrantyInfo": "Add warranty",
+  "detailSectionProduct": "Product",
+  "serialShow": "Show",
+  "serialHide": "Hide",
+  "serialCopy": "Copy",
+  "serialCopied": "Serial number copied",
+  "itemCopyName": "{name} (copy)",
+  "@itemCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachGridTitle": "Photos & documents ({count})",
+  "@attachGridTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -925,6 +925,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Item saved, but 1 file could not be attached.} other{Item saved, but {count} files could not be attached.}}'**
   String attachPartialFail(int count);
+
+  /// No description provided for @actionDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get actionDuplicate;
+
+  /// No description provided for @actionShareInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Share info'**
+  String get actionShareInfo;
+
+  /// No description provided for @itemDuplicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Item duplicated'**
+  String get itemDuplicated;
+
+  /// No description provided for @openInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open receipt'**
+  String get openInvoice;
+
+  /// No description provided for @addWarrantyInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add warranty'**
+  String get addWarrantyInfo;
+
+  /// No description provided for @detailSectionProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get detailSectionProduct;
+
+  /// No description provided for @serialShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get serialShow;
+
+  /// No description provided for @serialHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get serialHide;
+
+  /// No description provided for @serialCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get serialCopy;
+
+  /// No description provided for @serialCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number copied'**
+  String get serialCopied;
+
+  /// No description provided for @itemCopyName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String itemCopyName(String name);
+
+  /// No description provided for @attachGridTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos & documents ({count})'**
+  String attachGridTitle(int count);
 }
 
 class _AppLocalizationsDelegate
