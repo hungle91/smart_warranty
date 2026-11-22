@@ -1,12 +1,28 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/undo_delete.dart';
+import '../application/attachment_share_controller.dart';
+import '../domain/attachment.dart';
 import '../providers.dart';
 import 'attachment_labels.dart';
+import 'attachment_pages.dart';
 
-/// Stand-in until the full-screen viewer (slice 5) replaces it.
+const _black = Color(0xFF000000);
+const _lightText = Color(0xFFFFFFFF);
+const _kinds = [
+  AttachmentKind.photo,
+  AttachmentKind.receipt,
+  AttachmentKind.warrantyCard,
+  AttachmentKind.manual,
+];
+
 class AttachmentViewerPage extends ConsumerWidget {
   const AttachmentViewerPage({super.key, required this.attachmentId});
 
@@ -16,27 +32,291 @@ class AttachmentViewerPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final found = ref.watch(attachmentByIdProvider(attachmentId));
-    return Scaffold(
-      appBar: AppBar(title: Text(l.attachStripLabel)),
-      body: found.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(child: Text(l.errGeneric)),
-        data: (result) => switch (result) {
-          Ok(:final value) => Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+    return found.when(
+      loading: () => const _Frame(child: CircularProgressIndicator()),
+      error: (_, _) => _Frame(child: Text(l.errGeneric)),
+      data: (result) => switch (result) {
+        Ok(:final value) => _Viewer(initial: value),
+        Err() => _Frame(child: Text(l.loadErrNotFound)),
+      },
+    );
+  }
+}
+
+class _Frame extends StatelessWidget {
+  const _Frame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: _black,
+    appBar: AppBar(
+      backgroundColor: _black,
+      foregroundColor: _lightText,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+    ),
+    body: Center(
+      child: DefaultTextStyle.merge(
+        style: const TextStyle(color: _lightText),
+        child: child,
+      ),
+    ),
+  );
+}
+
+class _Viewer extends ConsumerStatefulWidget {
+  const _Viewer({required this.initial});
+
+  final Attachment initial;
+
+  @override
+  ConsumerState<_Viewer> createState() => _ViewerState();
+}
+
+class _ViewerState extends ConsumerState<_Viewer> {
+  PageController? _controller;
+  late String _currentId = widget.initial.id;
+  var _index = 0;
+  var _zoomed = false;
+  var _closing = false;
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  void _close() {
+    if (!mounted || _closing) return;
+    _closing = true;
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/');
+    }
+  }
+
+  /// Keeps the page on the file being viewed when the list changes, and moves
+  /// to the neighbour when that file is deleted.
+  void _sync(List<Attachment> list) {
+    if (list.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _close());
+      return;
+    }
+    final at = list.indexWhere((a) => a.id == _currentId);
+    final target = at >= 0 ? at : _index.clamp(0, list.length - 1);
+    final controller = _controller;
+    if (controller == null) {
+      if (at < 0 && _currentId == widget.initial.id) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _close());
+        return;
+      }
+      _controller = PageController(initialPage: target);
+      _index = target;
+      _currentId = list[target].id;
+      return;
+    }
+    if (list[target].id != _currentId) _zoomed = false;
+    _index = target;
+    _currentId = list[target].id;
+    if (controller.hasClients && controller.page?.round() != target) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && controller.hasClients) controller.jumpToPage(target);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    ref.watch(attachmentShareProvider);
+    final list = ref.watch(itemAttachmentsProvider(widget.initial.itemId));
+    return list.when(
+      loading: () => const _Frame(child: CircularProgressIndicator()),
+      error: (_, _) => _Frame(child: Text(l.errGeneric)),
+      data: (attachments) {
+        _sync(attachments);
+        final controller = _controller;
+        if (controller == null || attachments.isEmpty) {
+          return const _Frame(child: SizedBox.shrink());
+        }
+        final current = attachments[_index];
+        return Scaffold(
+          backgroundColor: _black,
+          appBar: AppBar(
+            backgroundColor: _black,
+            foregroundColor: _lightText,
+            systemOverlayStyle: SystemUiOverlayStyle.light,
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(current.fileName, overflow: TextOverflow.ellipsis),
                 Text(
-                  attachmentKindLabel(l, value.kind),
-                  style: Theme.of(context).textTheme.titleMedium,
+                  l.viewerCounter(
+                    _index + 1,
+                    attachments.length,
+                    attachmentKindLabel(l, current.kind),
+                  ),
+                  style: Theme.of(context).textTheme.labelMedium
+                      ?.copyWith(color: _lightText.withValues(alpha: 0.8)),
                 ),
-                Text(value.fileName),
               ],
             ),
           ),
-          Err() => Center(child: Text(l.loadErrNotFound)),
-        },
+          body: Column(
+            children: [
+              Expanded(
+                child: PageView.builder(
+                  controller: controller,
+                  physics: _zoomed
+                      ? const NeverScrollableScrollPhysics()
+                      : null,
+                  itemCount: attachments.length,
+                  onPageChanged: (i) => setState(() {
+                    _index = i;
+                    _currentId = attachments[i].id;
+                    _zoomed = false;
+                  }),
+                  itemBuilder: (context, i) => AttachmentPage(
+                    key: ValueKey(attachments[i].id),
+                    attachment: attachments[i],
+                    index: i,
+                    total: attachments.length,
+                    onZoomChanged: (z) {
+                      if (i == _index && z != _zoomed) {
+                        setState(() => _zoomed = z);
+                      }
+                    },
+                  ),
+                ),
+              ),
+              _Actions(attachment: current),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.lg,
+                  0,
+                  Space.lg,
+                  Space.md,
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: Text(
+                    l.viewerEncryptedNote,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: _lightText.withValues(alpha: 0.7)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Actions extends ConsumerWidget {
+  const _Actions({required this.attachment});
+
+  final Attachment attachment;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final readable =
+        ref.watch(attachmentContentProvider(attachment.id)).value is Ok;
+    final style = TextButton.styleFrom(
+      foregroundColor: _lightText,
+      disabledForegroundColor: _lightText.withValues(alpha: 0.38),
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        TextButton.icon(
+          style: style,
+          onPressed: readable ? () => _share(context, ref) : null,
+          icon: const Icon(AppIcons.shareNetwork),
+          label: Text(l.viewerActionShare),
+        ),
+        TextButton.icon(
+          style: style,
+          onPressed: () => _changeKind(context, ref),
+          icon: const Icon(AppIcons.tag),
+          label: Text(l.viewerActionChangeKind),
+        ),
+        TextButton.icon(
+          style: style,
+          onPressed: () => _delete(context, ref),
+          icon: const Icon(AppIcons.trash),
+          label: Text(l.actionDelete),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _share(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final failure = await ref
+        .read(attachmentShareProvider.notifier)
+        .share(attachment);
+    if (failure != null) {
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(attachmentErrorText(l, failure))),
+        );
+    }
+  }
+
+  Future<void> _changeKind(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final change = ref.read(changeAttachmentKindProvider);
+    final kind = await showModalBottomSheet<AttachmentKind>(
+      context: context,
+      showDragHandle: true,
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+              child: Text(
+                l.viewerChangeKindTitle,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            for (final k in _kinds)
+              ListTile(
+                title: Text(attachmentKindLabel(l, k)),
+                selected: k == attachment.kind,
+                trailing: k == attachment.kind
+                    ? const Icon(AppIcons.checkCircle)
+                    : null,
+                onTap: () => Navigator.pop(context, k),
+              ),
+          ],
+        ),
       ),
+    );
+    if (kind == null || kind == attachment.kind) return;
+    if (await change(attachment.id, kind) is Err) {
+      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+    }
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) {
+    final delete = ref.read(deleteAttachmentProvider);
+    final restore = ref.read(restoreAttachmentProvider);
+    return deleteWithUndo(
+      context,
+      name: attachment.fileName,
+      delete: () => delete(attachment.id),
+      restore: () => restore(attachment.id),
     );
   }
 }

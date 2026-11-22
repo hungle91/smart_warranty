@@ -95,6 +95,20 @@ class DriftAttachmentRepository implements AttachmentRepository {
   }
 
   @override
+  Future<Result<void>> restore(String id) async {
+    final row = await _row(id);
+    if (row == null) return const Err(NotFoundFailure('attachment not found'));
+    if (row.deletedAt == null) return const Ok(null);
+    await (_db.update(_db.attachments)..where((t) => t.id.equals(id))).write(
+      AttachmentsCompanion(
+        deletedAt: const Value(null),
+        rev: Value(row.rev + 1),
+      ),
+    );
+    return const Ok(null);
+  }
+
+  @override
   Future<Set<String>> knownFilePaths() async {
     final rows = await _db.select(_db.attachments).get();
     return {

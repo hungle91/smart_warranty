@@ -25,7 +25,7 @@ class DetailHero extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final a = photo;
-    final image = a == null ? null : ref.watch(attachmentImageProvider(a.id));
+    final image = a == null ? null : ref.watch(attachmentBytesProvider(a.id));
     final bytes = image?.value;
     final showIcon = a == null || (image != null && !image.isLoading);
     return AspectRatio(

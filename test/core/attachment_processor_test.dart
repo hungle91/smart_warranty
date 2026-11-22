@@ -11,11 +11,17 @@ class _FakeRasterizer implements PdfRasterizer {
   final Uint8List? png;
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) async => png;
+  @override
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
+      const Stream.empty();
 }
 
 class _ThrowingRasterizer implements PdfRasterizer {
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) => throw StateError('boom');
+  @override
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
+      const Stream.empty();
 }
 
 Uint8List jpg(int w, int h, {int? orientation}) {

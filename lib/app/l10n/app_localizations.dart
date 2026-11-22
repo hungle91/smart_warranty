@@ -997,6 +997,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photos & documents ({count})'**
   String attachGridTitle(int count);
+
+  /// No description provided for @viewerActionShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get viewerActionShare;
+
+  /// No description provided for @viewerActionChangeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Change type'**
+  String get viewerActionChangeKind;
+
+  /// No description provided for @viewerChangeKindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change file type'**
+  String get viewerChangeKindTitle;
+
+  /// No description provided for @viewerEncryptedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Files are encrypted on this device. When you share, a decrypted copy is sent.'**
+  String get viewerEncryptedNote;
+
+  /// No description provided for @viewerCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{index}/{total} · {kind}'**
+  String viewerCounter(int index, int total, String kind);
+
+  /// No description provided for @viewerPdfPageOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String viewerPdfPageOpen(int page);
+
+  /// No description provided for @viewerPdfPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}/{total}'**
+  String viewerPdfPageOf(int page, int total);
+
+  /// No description provided for @viewerPdfPageSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String viewerPdfPageSemantics(int page, int total);
+
+  /// No description provided for @viewerPdfTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the first {count} pages only'**
+  String viewerPdfTruncated(int count);
+
+  /// No description provided for @viewerPageSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, {name}, file {index} of {total}'**
+  String viewerPageSemantics(String kind, String name, int index, int total);
 }
 
 class _AppLocalizationsDelegate

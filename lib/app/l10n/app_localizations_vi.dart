@@ -514,4 +514,47 @@ class AppLocalizationsVi extends AppLocalizations {
   String attachGridTitle(int count) {
     return 'Ảnh & giấy tờ ($count)';
   }
+
+  @override
+  String get viewerActionShare => 'Chia sẻ';
+
+  @override
+  String get viewerActionChangeKind => 'Đổi loại';
+
+  @override
+  String get viewerChangeKindTitle => 'Đổi loại tệp';
+
+  @override
+  String get viewerEncryptedNote =>
+      'Tệp được mã hóa trên máy. Khi chia sẻ, một bản sao giải mã sẽ được gửi đi.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'Trang $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'Trang $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'Trang $page trên $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'Chỉ hiển thị $count trang đầu';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, tệp $index trên $total';
+  }
 }

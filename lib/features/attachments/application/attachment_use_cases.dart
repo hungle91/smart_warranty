@@ -258,6 +258,14 @@ class DeleteAttachment {
   Future<Result<void>> call(String id) => _repo.softDelete(id);
 }
 
+class RestoreAttachment {
+  RestoreAttachment(this._repo);
+
+  final AttachmentRepository _repo;
+
+  Future<Result<void>> call(String id) => _repo.restore(id);
+}
+
 class WatchAttachments {
   WatchAttachments(this._repo);
 

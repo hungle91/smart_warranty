@@ -1,6 +1,22 @@
 import 'dart:typed_data';
 
+class PdfPageImage {
+  const PdfPageImage({
+    required this.png,
+    required this.width,
+    required this.height,
+  });
+
+  final Uint8List png;
+  final int width;
+  final int height;
+}
+
 abstract interface class PdfRasterizer {
   /// PNG of page 1, or null when the PDF cannot be rendered.
   Future<Uint8List?> firstPage(Uint8List pdf);
+
+  /// Pages in order, produced one at a time. Yields at most [limit] + 1
+  /// pages, so a caller can tell that the document was cut short.
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit});
 }

@@ -522,4 +522,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String attachGridTitle(int count) {
     return 'Photos & documents ($count)';
   }
+
+  @override
+  String get viewerActionShare => 'Share';
+
+  @override
+  String get viewerActionChangeKind => 'Change type';
+
+  @override
+  String get viewerChangeKindTitle => 'Change file type';
+
+  @override
+  String get viewerEncryptedNote =>
+      'Files are encrypted on this device. When you share, a decrypted copy is sent.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'Page $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'Showing the first $count pages only';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, file $index of $total';
+  }
 }

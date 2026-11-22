@@ -240,5 +240,78 @@
         "type": "int"
       }
     }
+  },
+  "viewerActionShare": "Chia sẻ",
+  "viewerActionChangeKind": "Đổi loại",
+  "viewerChangeKindTitle": "Đổi loại tệp",
+  "viewerEncryptedNote": "Tệp được mã hóa trên máy. Khi chia sẻ, một bản sao giải mã sẽ được gửi đi.",
+  "viewerCounter": "{index}/{total} · {kind}",
+  "@viewerCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPdfPageOpen": "Trang {page}",
+  "@viewerPdfPageOpen": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPdfPageOf": "Trang {page}/{total}",
+  "@viewerPdfPageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPdfPageSemantics": "Trang {page} trên {total}",
+  "@viewerPdfPageSemantics": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPdfTruncated": "Chỉ hiển thị {count} trang đầu",
+  "@viewerPdfTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPageSemantics": "{kind}, {name}, tệp {index} trên {total}",
+  "@viewerPageSemantics": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -9,6 +9,7 @@ import 'package:smart_warranty/features/attachments/application/attachment_use_c
 import 'package:smart_warranty/features/attachments/application/pending_capture_store.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment_repository.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 
 Uint8List sampleJpg({int w = 64, int h = 48}) {
@@ -191,6 +192,93 @@ class FakeAttachmentBackend {
       (ref, id) => Stream.value(existing[id] ?? const []),
     ),
     attachmentThumbnailProvider.overrideWith((ref, id) async => null),
-    attachmentImageProvider.overrideWith((ref, id) async => images[id]),
+    attachmentBytesProvider.overrideWith((ref, id) async => images[id]),
   ];
+}
+
+class FakeAttachmentRepository implements AttachmentRepository {
+  FakeAttachmentRepository(Iterable<Attachment> initial) : all = [...initial];
+
+  final List<Attachment> all;
+  final _changes = StreamController<void>.broadcast();
+
+  List<Attachment> live(String itemId) => [
+    for (final a in all)
+      if (a.itemId == itemId && a.deletedAt == null) a,
+  ];
+
+  Attachment _replace(
+    Attachment a, {
+    AttachmentKind? kind,
+    DateTime? deletedAt,
+    bool undelete = false,
+  }) => Attachment(
+    id: a.id,
+    itemId: a.itemId,
+    kind: kind ?? a.kind,
+    mimeType: a.mimeType,
+    fileName: a.fileName,
+    blobPath: a.blobPath,
+    thumbPath: a.thumbPath,
+    sizeBytes: a.sizeBytes,
+    sha256: a.sha256,
+    source: a.source,
+    createdAt: a.createdAt,
+    deletedAt: undelete ? null : deletedAt ?? a.deletedAt,
+    rev: a.rev + 1,
+  );
+
+  Result<void> _update(String id, Attachment Function(Attachment) change) {
+    final i = all.indexWhere((a) => a.id == id);
+    if (i < 0) return const Err(NotFoundFailure());
+    all[i] = change(all[i]);
+    _changes.add(null);
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<Attachment>> insert(Attachment attachment) async {
+    all.add(attachment);
+    _changes.add(null);
+    return Ok(attachment);
+  }
+
+  @override
+  Future<Result<Attachment>> get(String id) async {
+    final found = all.where((a) => a.id == id).firstOrNull;
+    return found == null ? const Err(NotFoundFailure()) : Ok(found);
+  }
+
+  @override
+  Stream<List<Attachment>> watchByItem(String itemId) {
+    late StreamController<List<Attachment>> controller;
+    StreamSubscription<void>? sub;
+    controller = StreamController<List<Attachment>>(
+      onListen: () {
+        controller.add(live(itemId));
+        sub = _changes.stream.listen((_) => controller.add(live(itemId)));
+      },
+      onCancel: () => sub?.cancel(),
+    );
+    return controller.stream;
+  }
+
+  @override
+  Future<Result<Attachment>> changeKind(String id, AttachmentKind kind) async {
+    final r = _update(id, (a) => _replace(a, kind: kind));
+    return r is Err<void> ? Err(r.failure) : get(id);
+  }
+
+  @override
+  Future<Result<void>> softDelete(String id) async =>
+      _update(id, (a) => _replace(a, deletedAt: DateTime.utc(2026, 6, 15)));
+
+  @override
+  Future<Result<void>> restore(String id) async =>
+      _update(id, (a) => _replace(a, undelete: true));
+
+  @override
+  Future<Set<String>> knownFilePaths() async => {
+    for (final a in all) a.blobPath,
+  };
 }

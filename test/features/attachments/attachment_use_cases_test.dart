@@ -25,6 +25,9 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 class _NoPdfThumbs implements PdfRasterizer {
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) async => null;
+  @override
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
+      const Stream.empty();
 }
 
 class _Storage implements DeviceStorage {
@@ -326,6 +329,21 @@ void main() {
       expect(ok(await open(pdfOnly.id)), isNull);
       ok(await DeleteAttachment(repo)(withThumb.id));
       expect(fail(await open(withThumb.id)), isA<NotFoundFailure>());
+    });
+
+    test('RestoreAttachment brings a deleted attachment back', () async {
+      final a = await addJpg();
+      ok(await DeleteAttachment(repo)(a.id));
+      expect(await WatchAttachments(repo)(itemId).first, isEmpty);
+      ok(await RestoreAttachment(repo)(a.id));
+      final live = await WatchAttachments(repo)(itemId).first;
+      expect(live.single.id, a.id);
+      expect(live.single.deletedAt, isNull);
+      expect(live.single.rev, a.rev + 2);
+      expect(
+        fail(await RestoreAttachment(repo)('missing')),
+        isA<NotFoundFailure>(),
+      );
     });
 
     test('files of 10 MB or more are opened through the cache', () async {

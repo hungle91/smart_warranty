@@ -1,0 +1,366 @@
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image/image.dart' as img;
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/attachments/application/attachment_share_controller.dart';
+import 'package:smart_warranty/features/attachments/application/attachment_use_cases.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/attachments/presentation/attachment_viewer_page.dart';
+import 'package:smart_warranty/features/attachments/providers.dart';
+
+import '../../support/attachment_fakes.dart';
+
+class _FakePdf implements PdfRasterizer {
+  _FakePdf(this.count);
+  final int count;
+
+  @override
+  Future<Uint8List?> firstPage(Uint8List pdf) async => null;
+
+  @override
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) async* {
+    final png = img.encodePng(img.Image(width: 100, height: 140));
+    for (var i = 0; i < count && i <= limit; i++) {
+      yield PdfPageImage(png: png, width: 100, height: 140);
+    }
+  }
+}
+
+class _FakeShare extends AttachmentShareController {
+  static final shared = <String>[];
+
+  @override
+  Future<AppFailure?> share(Attachment a) async {
+    shared.add(a.id);
+    return null;
+  }
+}
+
+Attachment att(
+  String id,
+  AttachmentKind kind, {
+  bool pdf = false,
+  int minute = 0,
+}) => Attachment(
+  id: id,
+  itemId: 'i1',
+  kind: kind,
+  mimeType: pdf ? 'application/pdf' : 'image/jpeg',
+  fileName: '$id.${pdf ? 'pdf' : 'jpg'}',
+  blobPath: 'attachments/$id.enc',
+  sizeBytes: 10,
+  sha256: 'x',
+  source: AttachmentSource.gallery,
+  createdAt: DateTime.utc(2026, 1, 1, 0, minute),
+);
+
+void main() {
+  late FakeAttachmentRepository repo;
+  late Set<String> unreadable;
+
+  final three = [
+    att('a1', AttachmentKind.photo, minute: 1),
+    att('a2', AttachmentKind.receipt, minute: 2),
+    att('a3', AttachmentKind.manual, minute: 3, pdf: true),
+  ];
+
+  Future<void> open(
+    WidgetTester tester, {
+    String startAt = 'a2',
+    List<Attachment>? files,
+    int pdfPages = 3,
+    Set<String> broken = const {},
+  }) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    repo = FakeAttachmentRepository(files ?? three);
+    unreadable = {...broken};
+    _FakeShare.shared.clear();
+    final bytes = sampleJpg(w: 80, h: 60);
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, _) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => context.push('/attachment/$startAt'),
+                child: const Text('home'),
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/attachment/:id',
+          builder: (context, state) =>
+              AttachmentViewerPage(attachmentId: state.pathParameters['id']!),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          attachmentRepositoryProvider.overrideWithValue(repo),
+          attachmentBytesProvider.overrideWith(
+            (ref, id) async => unreadable.contains(id) ? null : bytes,
+          ),
+          attachmentContentProvider.overrideWith(
+            (ref, id) async => unreadable.contains(id)
+                ? const Err(CryptoFailure('bad'))
+                : Ok(InMemoryContent(bytes, 'image/jpeg')),
+          ),
+          pdfRasterizerProvider.overrideWithValue(_FakePdf(pdfPages)),
+          attachmentShareProvider.overrideWith(_FakeShare.new),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('vi'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.tap(find.text('home'));
+    await tester.pumpAndSettle();
+  }
+
+  group('paging', () {
+    testWidgets('opens on the tapped file, not the first', (tester) async {
+      await open(tester);
+      expect(find.text('a2.jpg'), findsOneWidget);
+      expect(find.text('2/3 · Hóa đơn'), findsOneWidget);
+    });
+
+    testWidgets('swiping moves to the next file', (tester) async {
+      await open(tester);
+      await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('a3.pdf'), findsOneWidget);
+      expect(find.text('3/3 · HDSD'), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
+      await tester.pumpAndSettle();
+      await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('1/3 · Ảnh'), findsOneWidget);
+    });
+
+    testWidgets('a zoomed image does not page away', (tester) async {
+      await open(tester);
+      final viewer = tester.widget<InteractiveViewer>(
+        find.byType(InteractiveViewer),
+      );
+      viewer.transformationController!.value = Matrix4.diagonal3Values(2, 2, 1);
+      viewer.onInteractionEnd!(ScaleEndDetails());
+      await tester.pump();
+      await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('2/3 · Hóa đơn'), findsOneWidget);
+
+      viewer.transformationController!.value = Matrix4.identity();
+      viewer.onInteractionEnd!(ScaleEndDetails());
+      await tester.pump();
+      await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('3/3 · HDSD'), findsOneWidget);
+    });
+
+    testWidgets('deleting a zoomed file does not lock the next one', (
+      tester,
+    ) async {
+      await open(tester);
+      final viewer = tester.widget<InteractiveViewer>(
+        find.byType(InteractiveViewer),
+      );
+      viewer.transformationController!.value = Matrix4.diagonal3Values(2, 2, 1);
+      viewer.onInteractionEnd!(ScaleEndDetails());
+      await tester.pump();
+
+      await tester.tap(find.text('Xóa'));
+      await tester.pumpAndSettle();
+      expect(find.text('2/2 · HDSD'), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('1/2 · Ảnh'), findsOneWidget);
+    });
+
+    testWidgets('shows the encryption note', (tester) async {
+      await open(tester);
+      expect(
+        find.text(
+          'Tệp được mã hóa trên máy. Khi chia sẻ, một bản sao giải mã sẽ được gửi đi.',
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('change kind', () {
+    testWidgets('saves the new kind', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Đổi loại'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Phiếu bảo hành'));
+      await tester.pumpAndSettle();
+      expect(
+        repo.all.firstWhere((a) => a.id == 'a2').kind,
+        AttachmentKind.warrantyCard,
+      );
+      expect(find.text('2/3 · Phiếu bảo hành'), findsOneWidget);
+    });
+
+    testWidgets('picking the current kind changes nothing', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Đổi loại'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ListTile),
+          matching: find.text('Hóa đơn'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(repo.all.firstWhere((a) => a.id == 'a2').rev, 0);
+    });
+  });
+
+  group('delete', () {
+    testWidgets('moves to the neighbour and Undo brings the file back', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.tap(find.text('Xóa'));
+      await tester.pumpAndSettle();
+      expect(repo.live('i1').map((a) => a.id), ['a1', 'a3']);
+      expect(find.text('a3.pdf'), findsOneWidget);
+      expect(find.text('2/2 · HDSD'), findsOneWidget);
+
+      await tester.tap(find.text('Hoàn tác'));
+      await tester.pumpAndSettle();
+      expect(repo.live('i1').map((a) => a.id), ['a1', 'a2', 'a3']);
+      expect(find.text('3/3 · HDSD'), findsOneWidget);
+    });
+
+    testWidgets('deleting the only file closes the viewer', (tester) async {
+      await open(
+        tester,
+        files: [att('a1', AttachmentKind.photo)],
+        startAt: 'a1',
+      );
+      await tester.tap(find.text('Xóa'));
+      await tester.pumpAndSettle();
+      expect(find.text('home'), findsOneWidget);
+      expect(find.textContaining('Đã xóa'), findsOneWidget);
+
+      await tester.tap(find.text('Hoàn tác'));
+      await tester.pumpAndSettle();
+      expect(repo.live('i1'), hasLength(1));
+    });
+  });
+
+  group('share', () {
+    testWidgets('shares the file being viewed', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Chia sẻ'));
+      await tester.pumpAndSettle();
+      expect(_FakeShare.shared, ['a2']);
+    });
+  });
+
+  group('unreadable file', () {
+    testWidgets('says so, blocks Share but not Change type or Delete', (
+      tester,
+    ) async {
+      await open(tester, broken: {'a2'});
+      expect(find.text('Không đọc được tệp này.'), findsOneWidget);
+      expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Chia sẻ'))
+            .onPressed,
+        isNull,
+      );
+      expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Đổi loại'))
+            .onPressed,
+        isNotNull,
+      );
+      expect(
+        tester
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Xóa'))
+            .onPressed,
+        isNotNull,
+      );
+    });
+  });
+
+  group('PDF', () {
+    testWidgets('shows pages with a page counter', (tester) async {
+      await open(tester, startAt: 'a3');
+      expect(find.text('Trang 1/3'), findsOneWidget);
+      expect(find.byType(Image), findsWidgets);
+    });
+
+    testWidgets('long documents are cut with a note', (tester) async {
+      await open(
+        tester,
+        files: [att('p1', AttachmentKind.manual, pdf: true)],
+        startAt: 'p1',
+        pdfPages: 150,
+      );
+      await tester.dragUntilVisible(
+        find.text('Chỉ hiển thị 100 trang đầu'),
+        find.byType(ListView),
+        const Offset(0, -3000),
+        maxIteration: 200,
+      );
+      expect(find.text('Chỉ hiển thị 100 trang đầu'), findsOneWidget);
+    });
+
+    testWidgets('the counter follows the scroll position', (tester) async {
+      await open(tester, startAt: 'a3', pdfPages: 6);
+      await tester.drag(find.byType(ListView), const Offset(0, -1500));
+      await tester.pumpAndSettle();
+      expect(find.text('Trang 1/6'), findsNothing);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Text && RegExp(r'^Trang [2-6]/6$').hasMatch(w.data ?? ''),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('accessibility', () {
+    testWidgets('actions are labelled and the image describes the file', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await open(tester);
+      expect(find.bySemanticsLabel('Chia sẻ'), findsOneWidget);
+      expect(find.bySemanticsLabel('Đổi loại'), findsOneWidget);
+      expect(find.bySemanticsLabel('Xóa'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Hóa đơn, a2.jpg, tệp 2 trên 3'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('PDF pages are numbered for TalkBack', (tester) async {
+      final handle = tester.ensureSemantics();
+      await open(tester, startAt: 'a3');
+      expect(find.bySemanticsLabel('Trang 1 trên 3'), findsOneWidget);
+      handle.dispose();
+    });
+  });
+}

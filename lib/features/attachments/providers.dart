@@ -2,12 +2,15 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:share_plus/share_plus.dart';
+
 import '../../core/files/attachment_processor.dart';
 import '../../core/files/pdf_rasterizer.dart';
 import '../../core/files/printing_pdf_rasterizer.dart';
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
 import '../items/providers.dart';
+import 'application/attachment_share_controller.dart';
 import 'application/attachment_use_cases.dart';
 import 'data/drift_attachment_repository.dart';
 import 'application/pending_capture_store.dart';
@@ -84,6 +87,10 @@ final deleteAttachmentProvider = Provider<DeleteAttachment>(
   (ref) => DeleteAttachment(ref.watch(attachmentRepositoryProvider)),
 );
 
+final restoreAttachmentProvider = Provider<RestoreAttachment>(
+  (ref) => RestoreAttachment(ref.watch(attachmentRepositoryProvider)),
+);
+
 final watchAttachmentsProvider = Provider<WatchAttachments>(
   (ref) => WatchAttachments(ref.watch(attachmentRepositoryProvider)),
 );
@@ -124,12 +131,37 @@ final attachmentThumbnailProvider = FutureProvider.autoDispose
       };
     });
 
-final attachmentImageProvider = FutureProvider.autoDispose
-    .family<Uint8List?, String>((ref, id) async {
+final fileSharerProvider = Provider<FileSharer>(
+  (ref) =>
+      (file, {required name, required mimeType}) => SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, name: name, mimeType: mimeType)],
+          fileNameOverrides: [name],
+        ),
+      ),
+);
+
+final attachmentContentProvider = FutureProvider.autoDispose
+    .family<Result<AttachmentContent>, String>((ref, id) async {
       final r = await ref.watch(openAttachmentProvider)(id);
+      if (r is Ok<AttachmentContent>) {
+        if (ref.mounted) {
+          ref.onDispose(r.value.release);
+        } else {
+          await r.value.release();
+        }
+      }
+      return r;
+    });
+
+/// Decrypted bytes of an attachment, or null when it cannot be read.
+final attachmentBytesProvider = FutureProvider.autoDispose
+    .family<Uint8List?, String>((ref, id) async {
+      final r = await ref.watch(attachmentContentProvider(id).future);
       return switch (r) {
         Ok(value: InMemoryContent(:final bytes)) => bytes,
-        _ => null,
+        Ok(value: CachedFileContent(:final file)) => await file.readAsBytes(),
+        Err() => null,
       };
     });
 

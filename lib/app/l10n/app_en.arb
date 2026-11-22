@@ -240,5 +240,78 @@
         "type": "int"
       }
     }
+  },
+  "viewerActionShare": "Share",
+  "viewerActionChangeKind": "Change type",
+  "viewerChangeKindTitle": "Change file type",
+  "viewerEncryptedNote": "Files are encrypted on this device. When you share, a decrypted copy is sent.",
+  "viewerCounter": "{index}/{total} · {kind}",
+  "@viewerCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerPdfPageOpen": "Page {page}",
+  "@viewerPdfPageOpen": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPdfPageOf": "Page {page}/{total}",
+  "@viewerPdfPageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPdfPageSemantics": "Page {page} of {total}",
+  "@viewerPdfPageSemantics": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPdfTruncated": "Showing the first {count} pages only",
+  "@viewerPdfTruncated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerPageSemantics": "{kind}, {name}, file {index} of {total}",
+  "@viewerPageSemantics": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }
