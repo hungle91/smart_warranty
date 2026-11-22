@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'crypto/crypto_service.dart';
 import 'db/app_database.dart';
+import 'files/attachment_store.dart';
 import 'utils/clock.dart';
 import 'utils/result.dart';
 
@@ -14,6 +15,10 @@ final cryptoServiceProvider = Provider<Result<CryptoService>>(
 );
 
 final initialSettingsProvider = Provider<Map<String, String>>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);
+
+final attachmentStoreProvider = Provider<Result<AttachmentStore>>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
 

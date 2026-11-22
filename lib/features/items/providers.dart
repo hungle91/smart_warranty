@@ -41,6 +41,13 @@ final deleteItemProvider = Provider<DeleteItem>(
   (ref) => DeleteItem(ref.watch(itemRepositoryProvider)),
 );
 
+final purgeDeletedItemsProvider = Provider<PurgeDeletedItems>(
+  (ref) => PurgeDeletedItems(
+    ref.watch(itemRepositoryProvider),
+    ref.watch(attachmentStoreProvider),
+  ),
+);
+
 final restoreItemProvider = Provider<RestoreItem>(
   (ref) => RestoreItem(ref.watch(itemRepositoryProvider)),
 );

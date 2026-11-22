@@ -1,5 +1,6 @@
 import 'package:uuid/uuid.dart';
 
+import '../../../core/files/attachment_store.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../domain/dates.dart';
@@ -31,6 +32,21 @@ class DeleteItem {
   final ItemRepository _repo;
 
   Future<Result<void>> call(String id) => _repo.softDelete(id);
+}
+
+class PurgeDeletedItems {
+  PurgeDeletedItems(this._repo, this._store);
+
+  final ItemRepository _repo;
+  final Result<AttachmentStore> _store;
+
+  Future<int> call(DateTime cutoff) async {
+    final purged = await _repo.purgeDeletedBefore(cutoff);
+    if (_store case Ok(:final value)) {
+      await value.delete(purged.attachmentPaths);
+    }
+    return purged.count;
+  }
 }
 
 class RestoreItem {

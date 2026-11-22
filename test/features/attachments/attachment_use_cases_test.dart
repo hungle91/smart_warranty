@@ -1,0 +1,333 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
+import 'package:path/path.dart' as p;
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/crypto/file_cipher.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/files/attachment_processor.dart';
+import 'package:smart_warranty/core/files/attachment_store.dart';
+import 'package:smart_warranty/core/files/free_space.dart';
+import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/attachments/application/attachment_use_cases.dart';
+import 'package:smart_warranty/features/attachments/data/drift_attachment_repository.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment_repository.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+
+class _NoPdfThumbs implements PdfRasterizer {
+  @override
+  Future<Uint8List?> firstPage(Uint8List pdf) async => null;
+}
+
+class _FreeSpace implements FreeSpace {
+  int? free;
+  @override
+  Future<int?> freeBytes(String path) async => free;
+}
+
+class _FailingInsertRepo extends DriftAttachmentRepository {
+  _FailingInsertRepo(super.db, super.clock);
+  @override
+  Future<Result<Attachment>> insert(Attachment a) async =>
+      const Err(UnknownFailure('insert failed'));
+}
+
+T ok<T>(Result<T> r) {
+  expect(r, isA<Ok<T>>(), reason: r is Err<T> ? '${r.failure}' : null);
+  return (r as Ok<T>).value;
+}
+
+AppFailure fail(Result<Object?> r) {
+  expect(r, isA<Err<Object?>>());
+  return (r as Err<Object?>).failure;
+}
+
+Uint8List jpg() {
+  final image = img.Image(width: 64, height: 48);
+  img.fill(image, color: img.ColorRgb8(10, 120, 200));
+  return img.encodeJpg(image);
+}
+
+Uint8List pdf(int size) => Uint8List(size)..setAll(0, '%PDF-1.4\n'.codeUnits);
+
+List<String> filesUnder(Directory d) => d.existsSync()
+    ? [
+        for (final f in d.listSync(recursive: true).whereType<File>())
+          p.relative(f.path, from: d.path),
+      ]
+    : [];
+
+void main() {
+  late Directory tmp;
+  late Directory root;
+  late AppDatabase db;
+  late DateTime now;
+  late _FreeSpace space;
+  late AttachmentStore store;
+  late DriftItemRepository items;
+  late DriftAttachmentRepository repo;
+  late String itemId;
+  late AppFailure? limit;
+
+  DateTime clock() => now;
+
+  AddAttachment adder({AttachmentRepository? repository}) => AddAttachment(
+    repo: repository ?? repo,
+    items: items,
+    store: Ok(store),
+    processor: AttachmentProcessor(_NoPdfThumbs()),
+    clock: clock,
+    limitCheck: (_) async => limit,
+  );
+
+  Future<Attachment> addJpg({String name = 'bill.jpg'}) async => ok(
+    await adder()(
+      itemId: itemId,
+      bytes: jpg(),
+      fileName: name,
+      kind: AttachmentKind.receipt,
+      source: AttachmentSource.gallery,
+    ),
+  );
+
+  setUp(() async {
+    tmp = await Directory.systemTemp.createTemp('att_test');
+    addTearDown(() => tmp.delete(recursive: true));
+    root = Directory(p.join(tmp.path, 'docs'))..createSync();
+    now = DateTime.utc(2026, 6, 15, 10);
+    limit = null;
+    space = _FreeSpace();
+    final crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
+    store = AttachmentStore(
+      root: root,
+      cache: Directory(p.join(tmp.path, 'cache')),
+      cipher: FileCipher(await crypto.fileKey()),
+      freeSpace: space,
+    );
+    db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    items = DriftItemRepository(db, Ok(crypto), clock);
+    repo = DriftAttachmentRepository(db, clock);
+    itemId = ok(
+      await SaveItem(items, clock)(const Item(id: '', name: 'Tủ lạnh')),
+    ).id;
+  });
+
+  group('AddAttachment', () {
+    test('stores encrypted files and a row, readable back', () async {
+      final a = await addJpg();
+      expect(a.itemId, itemId);
+      expect(a.mimeType, 'image/jpeg');
+      expect(a.kind, AttachmentKind.receipt);
+      expect(a.thumbPath, isNotNull);
+      expect(
+        filesUnder(root),
+        unorderedEquals([
+          p.join('attachments', '${a.id}.enc'),
+          p.join('thumbs', '${a.id}.enc'),
+        ]),
+      );
+      final content = ok(await OpenAttachment(repo, Ok(store))(a.id));
+      final bytes = (content as InMemoryContent).bytes;
+      expect(bytes.length, a.sizeBytes);
+      expect(
+        a.sha256,
+        (await Sha256().hash(bytes)).bytes
+            .map((b) => b.toRadixString(16).padLeft(2, '0'))
+            .join(),
+      );
+      expect(img.decodeJpg(bytes), isNotNull);
+    });
+
+    test('unknown item leaves nothing behind', () async {
+      final r = await adder()(
+        itemId: 'nope',
+        bytes: jpg(),
+        fileName: 'a.jpg',
+        kind: AttachmentKind.photo,
+        source: AttachmentSource.camera,
+      );
+      expect(fail(r), isA<NotFoundFailure>());
+      expect(filesUnder(root), isEmpty);
+    });
+
+    test('a soft-deleted item cannot receive attachments', () async {
+      ok(await items.softDelete(itemId));
+      final r = await adder()(
+        itemId: itemId,
+        bytes: jpg(),
+        fileName: 'a.jpg',
+        kind: AttachmentKind.photo,
+        source: AttachmentSource.camera,
+      );
+      expect(fail(r), isA<NotFoundFailure>());
+      expect(filesUnder(root), isEmpty);
+    });
+
+    test('limit check can refuse before any work', () async {
+      limit = const ValidationFailure('free limit');
+      final r = await adder()(
+        itemId: itemId,
+        bytes: jpg(),
+        fileName: 'a.jpg',
+        kind: AttachmentKind.photo,
+        source: AttachmentSource.camera,
+      );
+      expect(fail(r).message, 'free limit');
+      expect(filesUnder(root), isEmpty);
+      expect(await db.select(db.attachments).get(), isEmpty);
+    });
+
+    test('invalid file gives no row and no files', () async {
+      final r = await adder()(
+        itemId: itemId,
+        bytes: Uint8List.fromList(List.filled(100, 1)),
+        fileName: 'a.bin',
+        kind: AttachmentKind.other,
+        source: AttachmentSource.file,
+      );
+      expect((fail(r) as ValidationFailure).errors, [
+        AttachmentError.unsupportedType,
+      ]);
+      expect(filesUnder(root), isEmpty);
+      expect(await db.select(db.attachments).get(), isEmpty);
+    });
+
+    test('no free space gives StorageFull, no row, no files', () async {
+      space.free = 10;
+      final r = await adder()(
+        itemId: itemId,
+        bytes: jpg(),
+        fileName: 'a.jpg',
+        kind: AttachmentKind.photo,
+        source: AttachmentSource.camera,
+      );
+      expect(fail(r), isA<StorageFullFailure>());
+      expect(filesUnder(root), isEmpty);
+      expect(await db.select(db.attachments).get(), isEmpty);
+    });
+
+    test('failed row insert removes the written files', () async {
+      final r = await adder(repository: _FailingInsertRepo(db, clock))(
+        itemId: itemId,
+        bytes: jpg(),
+        fileName: 'a.jpg',
+        kind: AttachmentKind.photo,
+        source: AttachmentSource.camera,
+      );
+      expect(r, isA<Err<Attachment>>());
+      expect(filesUnder(root), isEmpty);
+    });
+
+    test('blank file name falls back to a default', () async {
+      expect((await addJpg(name: '   ')).fileName, 'attachment');
+    });
+  });
+
+  group('other use cases', () {
+    test('ChangeAttachmentKind updates kind and bumps rev', () async {
+      final a = await addJpg();
+      final changed = ok(
+        await ChangeAttachmentKind(repo)(a.id, AttachmentKind.warrantyCard),
+      );
+      expect(changed.kind, AttachmentKind.warrantyCard);
+      expect(changed.rev, a.rev + 1);
+    });
+
+    test('DeleteAttachment is soft: hidden, unreadable, files kept', () async {
+      final a = await addJpg();
+      final watch = WatchAttachments(repo);
+      expect((await watch(itemId).first).map((e) => e.id), [a.id]);
+      ok(await DeleteAttachment(repo)(a.id));
+      expect(await watch(itemId).first, isEmpty);
+      expect(
+        fail(await OpenAttachment(repo, Ok(store))(a.id)),
+        isA<NotFoundFailure>(),
+      );
+      expect(
+        fail(await ChangeAttachmentKind(repo)(a.id, AttachmentKind.other)),
+        isA<NotFoundFailure>(),
+      );
+      expect(filesUnder(root), hasLength(2));
+      expect((await repo.get(a.id) as Ok<Attachment>).value.deletedAt, now);
+    });
+
+    test(
+      'two opens of the same large file do not share a cache file',
+      () async {
+        final a = ok(
+          await adder()(
+            itemId: itemId,
+            bytes: pdf(11 * 1024 * 1024),
+            fileName: 'm.pdf',
+            kind: AttachmentKind.manual,
+            source: AttachmentSource.file,
+          ),
+        );
+        final open = OpenAttachment(repo, Ok(store));
+        final one = (ok(await open(a.id)) as CachedFileContent).file;
+        final two = (ok(await open(a.id)) as CachedFileContent).file;
+        expect(one.path, isNot(two.path));
+      },
+    );
+
+    test('files of 10 MB or more are opened through the cache', () async {
+      final a = ok(
+        await adder()(
+          itemId: itemId,
+          bytes: pdf(11 * 1024 * 1024),
+          fileName: 'manual.pdf',
+          kind: AttachmentKind.manual,
+          source: AttachmentSource.file,
+        ),
+      );
+      expect(a.thumbPath, isNull);
+      final content = ok(await OpenAttachment(repo, Ok(store))(a.id));
+      final file = (content as CachedFileContent).file;
+      expect(file.lengthSync(), 11 * 1024 * 1024);
+      expect(file.path, endsWith('.pdf'));
+    });
+  });
+
+  test('purging an item deletes its encrypted files, keeps others', () async {
+    final doomed = await addJpg();
+    final other = ok(
+      await SaveItem(items, clock)(const Item(id: '', name: 'Máy giặt')),
+    );
+    final kept = ok(
+      await adder()(
+        itemId: other.id,
+        bytes: jpg(),
+        fileName: 'k.jpg',
+        kind: AttachmentKind.photo,
+        source: AttachmentSource.camera,
+      ),
+    );
+    ok(await DeleteAttachment(repo)(doomed.id));
+    now = DateTime.utc(2026, 6, 1);
+    ok(await items.softDelete(itemId));
+    now = DateTime.utc(2026, 7, 5);
+
+    final count = await PurgeDeletedItems(items, Ok(store))(
+      now.subtract(const Duration(days: 30)),
+    );
+
+    expect(count, 1);
+    expect(
+      filesUnder(root),
+      unorderedEquals([
+        p.join('attachments', '${kept.id}.enc'),
+        p.join('thumbs', '${kept.id}.enc'),
+      ]),
+    );
+    expect((await db.select(db.attachments).get()).map((r) => r.id), [kept.id]);
+  });
+}

@@ -11,8 +11,11 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app/app.dart';
 import 'core/crypto/crypto_service.dart';
+import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
+import 'core/files/attachment_store.dart';
+import 'core/files/free_space.dart';
 import 'core/providers.dart';
 import 'core/utils/result.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
@@ -51,16 +54,35 @@ Future<void> bootstrap() async {
     settings = {};
   }
 
+  final Result<CryptoService> crypto = switch (key) {
+    Ok(:final value) => Ok(CryptoService(value)),
+    Err(:final failure) => Err(failure),
+  };
+  final Result<AttachmentStore> attachmentStore = switch (crypto) {
+    Ok(:final value) => Ok(
+      AttachmentStore(
+        root: dir,
+        cache: Directory(
+          p.join((await getTemporaryDirectory()).path, 'attachment_cache'),
+        ),
+        cipher: FileCipher(await value.fileKey()),
+        freeSpace: const PlatformFreeSpace(),
+      ),
+    ),
+    Err(:final failure) => Err(failure),
+  };
+  if (attachmentStore case Ok(:final value)) {
+    await value.cleanupOnStart();
+  }
+
   runApp(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         dbFailureProvider.overrideWithValue(dbFailure),
         initialSettingsProvider.overrideWithValue(settings),
-        cryptoServiceProvider.overrideWithValue(switch (key) {
-          Ok(:final value) => Ok(CryptoService(value)),
-          Err(:final failure) => Err(failure),
-        }),
+        cryptoServiceProvider.overrideWithValue(crypto),
+        attachmentStoreProvider.overrideWithValue(attachmentStore),
       ],
       child: const SmartWarrantyApp(),
     ),

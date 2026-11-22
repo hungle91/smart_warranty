@@ -1,0 +1,154 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:path/path.dart' as p;
+
+import '../crypto/file_cipher.dart';
+import '../utils/result.dart';
+import 'free_space.dart';
+
+class StoredFiles {
+  const StoredFiles({required this.blobPath, this.thumbPath});
+
+  final String blobPath;
+  final String? thumbPath;
+}
+
+/// Encrypted attachment files under [root]; paths handed out are relative to it.
+class AttachmentStore {
+  AttachmentStore({
+    required this.root,
+    required this.cache,
+    required this.cipher,
+    required this.freeSpace,
+  });
+
+  final Directory root;
+  final Directory cache;
+  final FileCipher cipher;
+  final FreeSpace freeSpace;
+
+  static const _enospc = 28;
+  static const _spaceMargin = 1024 * 1024;
+
+  static String thumbId(String id) => 'thumb:$id';
+
+  Future<Result<StoredFiles>> put(
+    String id,
+    Uint8List blob,
+    Uint8List? thumb,
+  ) async {
+    final needed =
+        ((blob.length + (thumb?.length ?? 0)) * 1.2).ceil() + _spaceMargin;
+    final free = await freeSpace.freeBytes(root.path);
+    if (free != null && free < needed) {
+      return const Err(StorageFullFailure('not enough free space'));
+    }
+    final blobPath = 'attachments/$id.enc';
+    final thumbPath = thumb == null ? null : 'thumbs/$id.enc';
+    try {
+      await _write(blobPath, id, blob);
+      if (thumb != null) await _write(thumbPath!, thumbId(id), thumb);
+      return Ok(StoredFiles(blobPath: blobPath, thumbPath: thumbPath));
+    } catch (e) {
+      await delete([blobPath, ?thumbPath]);
+      return Err(_failure(e));
+    }
+  }
+
+  Future<Result<Uint8List>> readBytes(String cipherId, String path) async {
+    try {
+      final out = BytesBuilder(copy: false);
+      await for (final c in cipher.decrypt(cipherId, _file(path).openRead())) {
+        out.add(c);
+      }
+      return Ok(out.takeBytes());
+    } catch (e) {
+      return Err(_failure(e));
+    }
+  }
+
+  Future<Result<File>> readToCache(
+    String cipherId,
+    String path,
+    String extension,
+  ) async {
+    final target = File(
+      p.join(
+        cache.path,
+        '$cipherId-${DateTime.now().microsecondsSinceEpoch}.$extension',
+      ),
+    );
+    try {
+      await cache.create(recursive: true);
+      final sink = target.openWrite();
+      try {
+        await sink.addStream(cipher.decrypt(cipherId, _file(path).openRead()));
+      } finally {
+        await sink.close();
+      }
+      return Ok(target);
+    } catch (e) {
+      await _deleteQuietly(target);
+      return Err(_failure(e));
+    }
+  }
+
+  Future<void> delete(Iterable<String> paths) async {
+    for (final path in paths) {
+      await _deleteQuietly(_file(path));
+    }
+  }
+
+  Future<void> cleanupOnStart() async {
+    if (await root.exists()) {
+      await for (final e in root.list(recursive: true)) {
+        if (e is File && e.path.endsWith('.tmp')) await _deleteQuietly(e);
+      }
+    }
+    if (await cache.exists()) {
+      await for (final e in cache.list()) {
+        await e.delete(recursive: true).catchError((_) => e);
+      }
+    }
+  }
+
+  File _file(String relative) => File(p.join(root.path, relative));
+
+  Future<void> _write(String relative, String cipherId, Uint8List plain) async {
+    final target = _file(relative);
+    final tmp = File('${target.path}.tmp');
+    await target.parent.create(recursive: true);
+    try {
+      final out = await tmp.open(mode: FileMode.write);
+      try {
+        await for (final chunk in cipher.encrypt(cipherId, plain)) {
+          await out.writeFrom(chunk);
+        }
+        await out.flush();
+      } finally {
+        await out.close();
+      }
+      await tmp.rename(target.path);
+    } catch (_) {
+      await _deleteQuietly(tmp);
+      rethrow;
+    }
+  }
+
+  Future<void> _deleteQuietly(File f) async {
+    try {
+      if (await f.exists()) await f.delete();
+    } on FileSystemException {
+      return;
+    }
+  }
+
+  AppFailure _failure(Object e) => switch (e) {
+    FileCipherException() => CryptoFailure(e.message),
+    FileSystemException(osError: OSError(errorCode: _enospc)) =>
+      const StorageFullFailure('disk full'),
+    PathNotFoundException() => NotFoundFailure(e.message),
+    _ => UnknownFailure('$e'),
+  };
+}

@@ -79,7 +79,8 @@ class FakeItemRepo implements ItemRepository {
       failRestore ? const Err(UnknownFailure()) : _mark(id, null);
 
   @override
-  Future<int> purgeDeletedBefore(DateTime cutoff) => throw UnimplementedError();
+  Future<PurgedItems> purgeDeletedBefore(DateTime cutoff) =>
+      throw UnimplementedError();
 }
 
 class FakeDraftStore implements ItemDraftStore {

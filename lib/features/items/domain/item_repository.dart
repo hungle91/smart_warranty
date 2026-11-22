@@ -3,6 +3,15 @@ import 'item.dart';
 
 const staleRevisionMessage = 'stale item revision';
 
+class PurgedItems {
+  const PurgedItems(this.count, this.attachmentPaths);
+
+  final int count;
+
+  /// Encrypted files of the purged items, to be removed after the DB commit.
+  final List<String> attachmentPaths;
+}
+
 abstract interface class ItemRepository {
   Future<Result<Item>> create(Item item);
   Future<Result<Item>> update(Item item);
@@ -10,5 +19,5 @@ abstract interface class ItemRepository {
   Stream<List<Item>> watchAll();
   Future<Result<void>> softDelete(String id);
   Future<Result<void>> restore(String id);
-  Future<int> purgeDeletedBefore(DateTime cutoff);
+  Future<PurgedItems> purgeDeletedBefore(DateTime cutoff);
 }

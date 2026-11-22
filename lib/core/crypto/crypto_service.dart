@@ -63,6 +63,15 @@ class CryptoService {
     }
   }
 
+  SecretKey? _fileKey;
+
+  Future<SecretKey> fileKey() async =>
+      _fileKey ??= await Hkdf(hmac: Hmac.sha256(), outputLength: 32).deriveKey(
+        secretKey: _dek,
+        nonce: const [],
+        info: utf8.encode('smart_warranty:file'),
+      );
+
   Future<String> serialHash(String serial) async {
     final key = _hmacKey ??= await Hkdf(hmac: Hmac.sha256(), outputLength: 32)
         .deriveKey(

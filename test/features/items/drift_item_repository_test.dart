@@ -125,7 +125,7 @@ void main() {
     final removed = await repo.purgeDeletedBefore(
       now.subtract(const Duration(days: 30)),
     );
-    expect(removed, 1);
+    expect(removed.count, 1);
     final ids = (await db.select(db.items).get()).map((r) => r.id).toSet();
     expect(ids, {recent.id, live.id});
   });

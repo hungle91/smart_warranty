@@ -52,6 +52,8 @@ dependencies:
   sqlite3: ^3.9.1
   flutter_secure_storage: ^11.2.0
   cryptography: ^2.9.0
+  image: ^4.13.1
+  printing: ^5.15.1
 
 dev_dependencies:
   flutter_test:

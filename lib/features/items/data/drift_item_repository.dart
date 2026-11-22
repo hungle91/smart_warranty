@@ -105,12 +105,30 @@ class DriftItemRepository implements ItemRepository {
   Future<Result<void>> restore(String id) => _setDeleted(id, deleted: false);
 
   @override
-  Future<int> purgeDeletedBefore(DateTime cutoff) {
+  Future<PurgedItems> purgeDeletedBefore(DateTime cutoff) {
     final ms = cutoff.millisecondsSinceEpoch;
-    return (_db.delete(_db.items)..where(
-          (t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(ms),
-        ))
-        .go();
+    return _db.transaction(() async {
+      final expired = _db.selectOnly(_db.items)
+        ..addColumns([_db.items.id])
+        ..where(
+          _db.items.deletedAt.isNotNull() &
+              _db.items.deletedAt.isSmallerThanValue(ms),
+        );
+      final rows = await (_db.select(
+        _db.attachments,
+      )..where((t) => t.itemId.isInQuery(expired))).get();
+      final paths = [
+        for (final r in rows) ...[r.blobPath, ?r.thumbPath],
+      ];
+      final count =
+          await (_db.delete(_db.items)..where(
+                (t) =>
+                    t.deletedAt.isNotNull() &
+                    t.deletedAt.isSmallerThanValue(ms),
+              ))
+              .go();
+      return PurgedItems(count, paths);
+    });
   }
 
   Future<Result<void>> _setDeleted(String id, {required bool deleted}) =>

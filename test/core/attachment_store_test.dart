@@ -1,0 +1,167 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/crypto/file_cipher.dart';
+import 'package:smart_warranty/core/files/attachment_store.dart';
+import 'package:smart_warranty/core/files/free_space.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+
+class FakeFreeSpace implements FreeSpace {
+  FakeFreeSpace(this.free);
+  int? free;
+  @override
+  Future<int?> freeBytes(String path) async => free;
+}
+
+class FailingCipher extends FileCipher {
+  FailingCipher(super.key, {required this.failOn});
+  final bool Function(String id) failOn;
+
+  @override
+  Stream<Uint8List> encrypt(String id, Uint8List plain) async* {
+    yield Uint8List.fromList([1, 2, 3]);
+    if (failOn(id)) throw const FileSystemException('disk gone');
+    yield* super.encrypt(id, plain);
+  }
+}
+
+Uint8List bytes(int n) => Uint8List.fromList(List.generate(n, (i) => i & 0xff));
+
+List<String> filesUnder(Directory d) => d.existsSync()
+    ? [
+        for (final f in d.listSync(recursive: true).whereType<File>())
+          p.relative(f.path, from: d.path),
+      ]
+    : [];
+
+void main() {
+  late Directory root;
+  late Directory cache;
+  late SecretKey key;
+  late FileCipher cipher;
+  late FakeFreeSpace space;
+
+  setUp(() async {
+    final tmp = await Directory.systemTemp.createTemp('store_test');
+    addTearDown(() => tmp.delete(recursive: true));
+    root = Directory(p.join(tmp.path, 'docs'))..createSync();
+    cache = Directory(p.join(tmp.path, 'cache'))..createSync();
+    key = await CryptoService(Uint8List.fromList(List.filled(32, 5))).fileKey();
+    cipher = FileCipher(key);
+    space = FakeFreeSpace(null);
+  });
+
+  AttachmentStore store([FileCipher? c]) => AttachmentStore(
+    root: root,
+    cache: cache,
+    cipher: c ?? cipher,
+    freeSpace: space,
+  );
+
+  test('put then read round-trips blob and thumbnail', () async {
+    final blob = bytes(100000);
+    final thumb = bytes(500);
+    final r = await store().put('abc', blob, thumb);
+    final stored = (r as Ok<StoredFiles>).value;
+    expect(stored.blobPath, 'attachments/abc.enc');
+    expect(stored.thumbPath, 'thumbs/abc.enc');
+    expect(
+      filesUnder(root),
+      unorderedEquals([
+        'attachments${p.separator}abc.enc',
+        'thumbs${p.separator}abc.enc',
+      ]),
+    );
+    final back = await store().readBytes('abc', stored.blobPath);
+    expect((back as Ok<Uint8List>).value, blob);
+    final th = await store().readBytes('thumb:abc', stored.thumbPath!);
+    expect((th as Ok<Uint8List>).value, thumb);
+  });
+
+  test('put without thumbnail has no thumb path', () async {
+    final r = await store().put('abc', bytes(10), null);
+    expect((r as Ok<StoredFiles>).value.thumbPath, isNull);
+  });
+
+  test('failing blob write leaves no files and no .tmp', () async {
+    final s = store(FailingCipher(key, failOn: (id) => id == 'abc'));
+    final r = await s.put('abc', bytes(10), bytes(5));
+    expect(r, isA<Err<StoredFiles>>());
+    expect(filesUnder(root), isEmpty);
+  });
+
+  test('failing thumbnail write removes the already written blob', () async {
+    final s = store(
+      FailingCipher(key, failOn: (id) => id.startsWith('thumb:')),
+    );
+    final r = await s.put('abc', bytes(10), bytes(5));
+    expect(r, isA<Err<StoredFiles>>());
+    expect(filesUnder(root), isEmpty);
+  });
+
+  test('not enough free space writes nothing', () async {
+    space.free = 1000;
+    final r = await store().put('abc', bytes(5000), null);
+    expect((r as Err<StoredFiles>).failure, isA<StorageFullFailure>());
+    expect(filesUnder(root), isEmpty);
+  });
+
+  test('unknown free space is allowed', () async {
+    space.free = null;
+    expect(await store().put('abc', bytes(5000), null), isA<Ok<StoredFiles>>());
+  });
+
+  test('read of a missing file is NotFound', () async {
+    final r = await store().readBytes('abc', 'attachments/abc.enc');
+    expect((r as Err<Uint8List>).failure, isA<NotFoundFailure>());
+  });
+
+  test('read of a tampered file is a CryptoFailure', () async {
+    await store().put('abc', bytes(100), null);
+    final f = File(p.join(root.path, 'attachments', 'abc.enc'));
+    final data = f.readAsBytesSync()..[20] ^= 1;
+    f.writeAsBytesSync(data);
+    final r = await store().readBytes('abc', 'attachments/abc.enc');
+    expect((r as Err<Uint8List>).failure, isA<CryptoFailure>());
+  });
+
+  test('readToCache decrypts into the cache directory', () async {
+    final blob = bytes(300000);
+    await store().put('abc', blob, null);
+    final r = await store().readToCache('abc', 'attachments/abc.enc', 'pdf');
+    final file = (r as Ok<File>).value;
+    expect(p.isWithin(cache.path, file.path), isTrue);
+    expect(file.readAsBytesSync(), blob);
+  });
+
+  test('readToCache of a tampered file leaves nothing in the cache', () async {
+    await store().put('abc', bytes(300000), null);
+    final f = File(p.join(root.path, 'attachments', 'abc.enc'));
+    final data = f.readAsBytesSync()..[f.lengthSync() - 1] ^= 1;
+    f.writeAsBytesSync(data);
+    final r = await store().readToCache('abc', 'attachments/abc.enc', 'pdf');
+    expect(r, isA<Err<File>>());
+    expect(filesUnder(cache), isEmpty);
+  });
+
+  test('delete removes files and ignores missing ones', () async {
+    final s = store();
+    await s.put('abc', bytes(10), bytes(5));
+    await s.delete(['attachments/abc.enc', 'thumbs/abc.enc', 'nope.enc']);
+    expect(filesUnder(root), isEmpty);
+  });
+
+  test('cleanup removes stale .tmp files and empties the cache', () async {
+    final s = store();
+    await s.put('abc', bytes(10), null);
+    File(p.join(root.path, 'attachments', 'x.enc.tmp')).writeAsBytesSync([1]);
+    File(p.join(cache.path, 'old.pdf')).writeAsBytesSync([1]);
+    await s.cleanupOnStart();
+    expect(filesUnder(root), ['attachments${p.separator}abc.enc']);
+    expect(filesUnder(cache), isEmpty);
+  });
+}

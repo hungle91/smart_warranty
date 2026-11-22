@@ -86,3 +86,28 @@ class Settings extends Table {
   @override
   Set<Column> get primaryKey => {key};
 }
+
+@DataClassName('AttachmentRow')
+@TableIndex(name: 'idx_attachments_item_id', columns: {#itemId})
+@TableIndex(name: 'idx_attachments_deleted_at', columns: {#deletedAt})
+class Attachments extends Table {
+  TextColumn get id => text()();
+  TextColumn get itemId => text().customConstraint(
+    'NOT NULL REFERENCES items(id) ON DELETE CASCADE',
+  )();
+  TextColumn get serviceEventId => text().nullable()();
+  TextColumn get kind => text()();
+  TextColumn get mimeType => text()();
+  TextColumn get fileName => text()();
+  TextColumn get blobPath => text().unique()();
+  TextColumn get thumbPath => text().nullable()();
+  IntColumn get sizeBytes => integer()();
+  TextColumn get sha256 => text()();
+  TextColumn get source => text()();
+  IntColumn get createdAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
