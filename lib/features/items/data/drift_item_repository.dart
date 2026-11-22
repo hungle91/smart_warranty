@@ -7,8 +7,10 @@ import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/utils/text_fold.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
+import '../domain/item_query.dart';
 import '../domain/item_repository.dart';
 import '../domain/money.dart';
 import '../domain/warranty_period.dart';
@@ -91,11 +93,94 @@ class DriftItemRepository implements ItemRepository {
     final query = _db.select(_db.items)
       ..where((t) => t.deletedAt.isNull())
       ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
-    return query.watch().asyncMap((rows) async {
-      final crypto = _crypto;
-      final service = crypto is Ok<CryptoService> ? crypto.value : null;
-      return [for (final row in rows) await _toItemLenient(row, service)];
-    });
+    return query.watch().asyncMap(_toItems);
+  }
+
+  @override
+  Stream<List<Item>> watchList(ItemQuery q) async* {
+    final crypto = _crypto;
+    final text = q.text.trim();
+    final serialHash = text.isEmpty || crypto is! Ok<CryptoService>
+        ? null
+        : await crypto.value.serialHash(text);
+    final tokens = searchTokens(text);
+    final today = toEpochDay(q.today);
+
+    final query = _db.select(_db.items)
+      ..where((t) {
+        Expression<bool> match = const Constant(true);
+        if (tokens.isNotEmpty) {
+          Expression<bool> words = const Constant(true);
+          for (final token in tokens) {
+            words =
+                words &
+                t.searchKey.like('%${_escapeLike(token)}%', escapeChar: r'\');
+          }
+          match = serialHash == null
+              ? words
+              : words | t.serialHash.equals(serialHash);
+        }
+        return t.deletedAt.isNull() &
+            match &
+            _statusClause(t, q.status, today, q.expiringSoonDays) &
+            _classifierClause(t.categoryId, q.category) &
+            _classifierClause(t.roomId, q.room);
+      })
+      ..orderBy(_ordering(q.sort));
+    yield* query.watch().asyncMap(_toItems);
+  }
+
+  static String _escapeLike(String s) =>
+      s.replaceAllMapped(RegExp(r'[\\%_]'), (m) => '\\${m[0]}');
+
+  Expression<bool> _statusClause(
+    $ItemsTable t,
+    StatusFilter status,
+    int today,
+    int soonDays,
+  ) => switch (status) {
+    StatusFilter.all => const Constant(true),
+    StatusFilter.expired => t.warrantyEnd.isSmallerThanValue(today),
+    StatusFilter.expiringSoon => t.warrantyEnd.isBetweenValues(
+      today,
+      today + soonDays,
+    ),
+  };
+
+  Expression<bool> _classifierClause(
+    GeneratedColumn<String> column,
+    ClassifierFilter filter,
+  ) {
+    if (!filter.isActive) return const Constant(true);
+    final id = filter.id;
+    return id == null ? column.isNull() : column.equals(id);
+  }
+
+  List<OrderingTerm Function($ItemsTable)> _ordering(SortMode sort) {
+    OrderingTerm nullsLast(Expression<Object> column) =>
+        OrderingTerm.asc(column.isNull());
+    return [
+      switch (sort) {
+        SortMode.expiry => (t) => nullsLast(t.warrantyEnd),
+        SortMode.name => (t) => OrderingTerm.asc(t.nameKey),
+        SortMode.purchaseDate => (t) => nullsLast(t.purchaseDate),
+        SortMode.price => (t) => nullsLast(t.priceMinor),
+      },
+      switch (sort) {
+        SortMode.expiry => (t) => OrderingTerm.asc(t.warrantyEnd),
+        SortMode.name => (t) => OrderingTerm.asc(t.id),
+        SortMode.purchaseDate => (t) => OrderingTerm.desc(t.purchaseDate),
+        SortMode.price => (t) => OrderingTerm.desc(t.priceMinor),
+      },
+      (t) => OrderingTerm.asc(t.searchKey),
+      (t) => OrderingTerm.asc(t.id),
+    ];
+  }
+
+  Future<List<Item>> _toItems(List<ItemRow> rows) async {
+    final crypto = _crypto;
+    final service = crypto is Ok<CryptoService> ? crypto.value : null;
+    return [for (final row in rows) await _toItemLenient(row, service)];
   }
 
   @override
@@ -201,6 +286,8 @@ class DriftItemRepository implements ItemRepository {
       updatedAt: Value(i.updatedAt!.millisecondsSinceEpoch),
       deletedAt: Value(i.deletedAt?.millisecondsSinceEpoch),
       rev: Value(i.rev),
+      searchKey: Value(buildSearchKey(i.name, i.brand, i.model, i.retailer)),
+      nameKey: Value(foldForSearch(i.name)),
     );
   }
 

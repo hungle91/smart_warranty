@@ -1,0 +1,402 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/router.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/presentation/home_filter_bar.dart';
+import 'package:smart_warranty/features/items/presentation/item_card.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
+import 'package:smart_warranty/features/taxonomy/providers.dart';
+
+import '../../support/attachment_fakes.dart';
+import '../../support/fakes.dart';
+
+const kitchen = Classifier(
+  id: 'sys_room_kitchen',
+  name: null,
+  iconKey: 'cookingPot',
+  isSystem: true,
+  isHidden: false,
+  sortOrder: 0,
+);
+const living = Classifier(
+  id: 'sys_room_living',
+  name: null,
+  iconKey: 'couch',
+  isSystem: true,
+  isHidden: false,
+  sortOrder: 1,
+);
+
+Item item(
+  String id,
+  String name, {
+  String? room,
+  String? brand,
+  DateTime? end,
+}) => Item(
+  id: id,
+  name: name,
+  roomId: room,
+  brand: brand,
+  warranty: end == null ? null : WarrantyUntil(end),
+);
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+
+  late FakeItemRepo repo;
+  late FakeSettingsStore settings;
+
+  final items = [
+    item(
+      'a',
+      'Tủ lạnh',
+      room: 'sys_room_kitchen',
+      brand: 'LG',
+      end: DateTime.utc(2026, 6, 25),
+    ),
+    item(
+      'b',
+      'Máy giặt',
+      room: 'sys_room_living',
+      brand: 'Samsung',
+      end: DateTime.utc(2026, 3, 1),
+    ),
+    item('c', 'Quạt', end: DateTime.utc(2028, 1, 1)),
+  ];
+
+  Future<void> pumpHome(
+    WidgetTester tester, {
+    List<Item>? list,
+    Map<String, String> saved = const {},
+    String locale = 'vi',
+    Brightness brightness = Brightness.light,
+    double textScale = 1,
+  }) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    repo = FakeItemRepo(items: list ?? items);
+    settings = FakeSettingsStore();
+    final overrides = <Override>[
+      settingsStoreProvider.overrideWithValue(settings),
+      ...FakeAttachmentBackend().overrides,
+      itemRepositoryProvider.overrideWithValue(repo),
+      draftStoreProvider.overrideWithValue(FakeDraftStore()),
+      classifierRepositoryProvider.overrideWith(
+        (ref, kind) => FakeClassifierRepo(
+          kind == ClassifierKind.room ? const [kitchen, living] : const [],
+        ),
+      ),
+      initialSettingsProvider.overrideWithValue(saved),
+      clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
+    ];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: overrides,
+        child: MaterialApp.router(
+          theme: buildTheme(brightness),
+          locale: Locale(locale),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: createRouter(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> search(WidgetTester tester, String text) async {
+    await tester.enterText(find.byType(SearchBar), text);
+    await tester.pump(searchDebounce + const Duration(milliseconds: 50));
+    await tester.pumpAndSettle();
+  }
+
+  Finder chip(String label) => find.widgetWithText(ChoiceChip, label);
+
+  group('search', () {
+    testWidgets('is debounced, then filters the list', (tester) async {
+      await pumpHome(tester);
+      await tester.enterText(find.byType(SearchBar), 'quạt');
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(repo.queries.last.text, '');
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+
+      await tester.pump(searchDebounce);
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.text, 'quạt');
+      expect(find.text('Quạt'), findsOneWidget);
+      expect(find.text('Tủ lạnh'), findsNothing);
+    });
+
+    testWidgets('finds by brand without accents', (tester) async {
+      await pumpHome(tester);
+      await search(tester, 'samsung');
+      expect(find.text('Máy giặt'), findsOneWidget);
+      expect(find.text('Quạt'), findsNothing);
+    });
+
+    testWidgets('the clear button empties the search', (tester) async {
+      await pumpHome(tester);
+      await search(tester, 'quạt');
+      await tester.tap(find.byTooltip('Xóa tìm kiếm'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.text, '');
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(find.byTooltip('Xóa tìm kiếm'), findsNothing);
+    });
+  });
+
+  group('filters', () {
+    testWidgets('status chips narrow the list', (tester) async {
+      await pumpHome(tester);
+      await tester.tap(chip('Sắp hết'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.status, StatusFilter.expiringSoon);
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(find.text('Máy giặt'), findsNothing);
+
+      await tester.tap(chip('Đã hết'));
+      await tester.pumpAndSettle();
+      expect(find.text('Máy giặt'), findsOneWidget);
+      expect(find.text('Tủ lạnh'), findsNothing);
+
+      await tester.tap(chip('Tất cả'));
+      await tester.pumpAndSettle();
+      expect(find.text('Quạt'), findsOneWidget);
+    });
+
+    testWidgets('the status uses the saved threshold', (tester) async {
+      await pumpHome(tester, saved: {'expiring_soon_days': '5'});
+      expect(repo.queries.last.expiringSoonDays, 5);
+    });
+
+    testWidgets('a room can be chosen from the sheet and cleared again', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tester.ensureVisible(find.widgetWithText(FilterChip, 'Phòng'));
+      await tester.tap(find.widgetWithText(FilterChip, 'Phòng'));
+      await tester.pumpAndSettle();
+      expect(find.text('+ Tạo mới'), findsNothing);
+      expect(find.text('Tất cả'), findsWidgets);
+
+      await tester.tap(find.text('Bếp'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.room, ClassifierFilter.only('sys_room_kitchen'));
+      expect(find.widgetWithText(FilterChip, 'Bếp'), findsOneWidget);
+      expect(find.text('Máy giặt'), findsNothing);
+
+      await tester.ensureVisible(find.widgetWithText(FilterChip, 'Bếp'));
+      await tester.tap(find.widgetWithText(FilterChip, 'Bếp'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ListTile),
+          matching: find.text('Tất cả'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.room.isActive, isFalse);
+      expect(find.text('Máy giặt'), findsOneWidget);
+    });
+
+    testWidgets('"not classified" filters items without a room', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tester.ensureVisible(find.widgetWithText(FilterChip, 'Phòng'));
+      await tester.tap(find.widgetWithText(FilterChip, 'Phòng'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Chưa phân loại'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.room, ClassifierFilter.unassigned);
+      expect(find.widgetWithText(FilterChip, 'Chưa phân loại'), findsOneWidget);
+      expect(find.text('Quạt'), findsOneWidget);
+      expect(find.text('Tủ lạnh'), findsNothing);
+    });
+  });
+
+  group('sorting', () {
+    testWidgets('starts by expiry', (tester) async {
+      await pumpHome(tester);
+      expect(repo.queries.last.sort, SortMode.expiry);
+    });
+
+    testWidgets('picking a sort saves it', (tester) async {
+      await pumpHome(tester);
+      await tester.tap(find.byTooltip('Sắp xếp'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Giá'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.sort, SortMode.price);
+      expect(settings.written, {'sort_mode': 'price'});
+    });
+
+    testWidgets('the saved sort is used when the app opens again', (
+      tester,
+    ) async {
+      await pumpHome(tester, saved: {'sort_mode': 'name'});
+      expect(repo.queries.last.sort, SortMode.name);
+      await tester.tap(find.byTooltip('Sắp xếp'));
+      await tester.pumpAndSettle();
+      final checked = tester
+          .widgetList<CheckedPopupMenuItem<SortMode>>(
+            find.byType(CheckedPopupMenuItem<SortMode>),
+          )
+          .where((i) => i.checked)
+          .single;
+      expect(checked.value, SortMode.name);
+    });
+  });
+
+  group('empty results', () {
+    testWidgets('say so and offer to clear the filters', (tester) async {
+      await pumpHome(tester);
+      await tester.tap(chip('Đã hết'));
+      await tester.pumpAndSettle();
+      await search(tester, 'zzz');
+      expect(find.text('Không tìm thấy đồ nào'), findsOneWidget);
+      expect(find.text('Bắt đầu với món đồ đắt nhất'), findsNothing);
+      expect(find.byType(SearchBar), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Xóa bộ lọc'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.isFiltered, isFalse);
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(
+        tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
+        '',
+      );
+    });
+
+    testWidgets('clearing drops typing that was still waiting', (tester) async {
+      await pumpHome(tester);
+      await search(tester, 'zzz');
+      await tester.enterText(find.byType(SearchBar), 'quạt');
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tap(find.widgetWithText(FilledButton, 'Xóa bộ lọc'));
+      await tester.pump(searchDebounce * 2);
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.text, '');
+      expect(
+        tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
+        '',
+      );
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+    });
+
+    testWidgets('clearing keeps the sort order', (tester) async {
+      await pumpHome(tester, saved: {'sort_mode': 'price'});
+      await search(tester, 'zzz');
+      await tester.tap(find.widgetWithText(FilledButton, 'Xóa bộ lọc'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.sort, SortMode.price);
+    });
+
+    testWidgets(
+      'no items at all keeps the first-use screen without a search bar',
+      (tester) async {
+        await pumpHome(tester, list: const []);
+        expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
+        expect(find.byType(SearchBar), findsNothing);
+      },
+    );
+  });
+
+  group('coming back to the home page', () {
+    testWidgets('keeps the search and the filters after opening an item', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tester.tap(chip('Sắp hết'));
+      await tester.pumpAndSettle();
+      await search(tester, 'tủ');
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+
+      await tester.tap(find.text('Tủ lạnh'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SearchBar), findsNothing);
+
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
+        'tủ',
+      );
+      expect(tester.widget<ChoiceChip>(chip('Sắp hết')).selected, isTrue);
+      expect(find.text('Tủ lạnh'), findsOneWidget);
+      expect(find.text('Máy giặt'), findsNothing);
+    });
+
+    testWidgets('keeps typing that was still waiting for its debounce', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tester.enterText(find.byType(SearchBar), 'tủ');
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tap(find.text('Tủ lạnh'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
+        'tủ',
+      );
+      expect(repo.queries.last.text, 'tủ');
+    });
+
+    testWidgets('keeps the search after visiting another tab', (tester) async {
+      await pumpHome(tester);
+      await search(tester, 'quạt');
+      await tester.tap(find.text('Cài đặt'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Trang chủ'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SearchBar>(find.byType(SearchBar)).controller!.text,
+        'quạt',
+      );
+      expect(find.text('Máy giặt'), findsNothing);
+    });
+
+    testWidgets('keeps the scroll position', (tester) async {
+      final many = [
+        for (var i = 0; i < 40; i++)
+          item('i$i', 'Đồ số ${i.toString().padLeft(2, '0')}'),
+      ];
+      await pumpHome(tester, list: many);
+      await tester.drag(find.byType(ListView), const Offset(0, -1500));
+      await tester.pumpAndSettle();
+      double offset() => tester
+          .state<ScrollableState>(find.byType(Scrollable).last)
+          .position
+          .pixels;
+      final before = offset();
+      expect(before, greaterThan(500));
+
+      await tester.tap(find.byType(ItemCard).at(2));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(offset(), before);
+    });
+  });
+}

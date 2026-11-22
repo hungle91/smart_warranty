@@ -1251,6 +1251,30 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _searchKeyMeta = const VerificationMeta(
+    'searchKey',
+  );
+  @override
+  late final GeneratedColumn<String> searchKey = GeneratedColumn<String>(
+    'search_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _nameKeyMeta = const VerificationMeta(
+    'nameKey',
+  );
+  @override
+  late final GeneratedColumn<String> nameKey = GeneratedColumn<String>(
+    'name_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1277,6 +1301,8 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
     updatedAt,
     deletedAt,
     rev,
+    searchKey,
+    nameKey,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1460,6 +1486,18 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
         rev.isAcceptableOrUnknown(data['rev']!, _revMeta),
       );
     }
+    if (data.containsKey('search_key')) {
+      context.handle(
+        _searchKeyMeta,
+        searchKey.isAcceptableOrUnknown(data['search_key']!, _searchKeyMeta),
+      );
+    }
+    if (data.containsKey('name_key')) {
+      context.handle(
+        _nameKeyMeta,
+        nameKey.isAcceptableOrUnknown(data['name_key']!, _nameKeyMeta),
+      );
+    }
     return context;
   }
 
@@ -1565,6 +1603,14 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
         DriftSqlType.int,
         data['${effectivePrefix}rev'],
       )!,
+      searchKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_key'],
+      )!,
+      nameKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_key'],
+      )!,
     );
   }
 
@@ -1599,6 +1645,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
   final int updatedAt;
   final int? deletedAt;
   final int rev;
+  final String searchKey;
+  final String nameKey;
   const ItemRow({
     required this.id,
     required this.name,
@@ -1624,6 +1672,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     required this.updatedAt,
     this.deletedAt,
     required this.rev,
+    required this.searchKey,
+    required this.nameKey,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1690,6 +1740,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       map['deleted_at'] = Variable<int>(deletedAt);
     }
     map['rev'] = Variable<int>(rev);
+    map['search_key'] = Variable<String>(searchKey);
+    map['name_key'] = Variable<String>(nameKey);
     return map;
   }
 
@@ -1755,6 +1807,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           ? const Value.absent()
           : Value(deletedAt),
       rev: Value(rev),
+      searchKey: Value(searchKey),
+      nameKey: Value(nameKey),
     );
   }
 
@@ -1792,6 +1846,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       deletedAt: serializer.fromJson<int?>(json['deletedAt']),
       rev: serializer.fromJson<int>(json['rev']),
+      searchKey: serializer.fromJson<String>(json['searchKey']),
+      nameKey: serializer.fromJson<String>(json['nameKey']),
     );
   }
   @override
@@ -1824,6 +1880,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       'updatedAt': serializer.toJson<int>(updatedAt),
       'deletedAt': serializer.toJson<int?>(deletedAt),
       'rev': serializer.toJson<int>(rev),
+      'searchKey': serializer.toJson<String>(searchKey),
+      'nameKey': serializer.toJson<String>(nameKey),
     };
   }
 
@@ -1852,6 +1910,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     int? updatedAt,
     Value<int?> deletedAt = const Value.absent(),
     int? rev,
+    String? searchKey,
+    String? nameKey,
   }) => ItemRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1883,6 +1943,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     rev: rev ?? this.rev,
+    searchKey: searchKey ?? this.searchKey,
+    nameKey: nameKey ?? this.nameKey,
   );
   ItemRow copyWithCompanion(ItemsCompanion data) {
     return ItemRow(
@@ -1930,6 +1992,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       rev: data.rev.present ? data.rev.value : this.rev,
+      searchKey: data.searchKey.present ? data.searchKey.value : this.searchKey,
+      nameKey: data.nameKey.present ? data.nameKey.value : this.nameKey,
     );
   }
 
@@ -1959,7 +2023,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
-          ..write('rev: $rev')
+          ..write('rev: $rev, ')
+          ..write('searchKey: $searchKey, ')
+          ..write('nameKey: $nameKey')
           ..write(')'))
         .toString();
   }
@@ -1990,6 +2056,8 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     updatedAt,
     deletedAt,
     rev,
+    searchKey,
+    nameKey,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -2018,7 +2086,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.deletedAt == this.deletedAt &&
-          other.rev == this.rev);
+          other.rev == this.rev &&
+          other.searchKey == this.searchKey &&
+          other.nameKey == this.nameKey);
 }
 
 class ItemsCompanion extends UpdateCompanion<ItemRow> {
@@ -2046,6 +2116,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
   final Value<int> updatedAt;
   final Value<int?> deletedAt;
   final Value<int> rev;
+  final Value<String> searchKey;
+  final Value<String> nameKey;
   final Value<int> rowid;
   const ItemsCompanion({
     this.id = const Value.absent(),
@@ -2072,6 +2144,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.rev = const Value.absent(),
+    this.searchKey = const Value.absent(),
+    this.nameKey = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ItemsCompanion.insert({
@@ -2099,6 +2173,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     required int updatedAt,
     this.deletedAt = const Value.absent(),
     this.rev = const Value.absent(),
+    this.searchKey = const Value.absent(),
+    this.nameKey = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -2129,6 +2205,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     Expression<int>? updatedAt,
     Expression<int>? deletedAt,
     Expression<int>? rev,
+    Expression<String>? searchKey,
+    Expression<String>? nameKey,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2158,6 +2236,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
       if (updatedAt != null) 'updated_at': updatedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (rev != null) 'rev': rev,
+      if (searchKey != null) 'search_key': searchKey,
+      if (nameKey != null) 'name_key': nameKey,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2187,6 +2267,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     Value<int>? updatedAt,
     Value<int?>? deletedAt,
     Value<int>? rev,
+    Value<String>? searchKey,
+    Value<String>? nameKey,
     Value<int>? rowid,
   }) {
     return ItemsCompanion(
@@ -2215,6 +2297,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
       updatedAt: updatedAt ?? this.updatedAt,
       deletedAt: deletedAt ?? this.deletedAt,
       rev: rev ?? this.rev,
+      searchKey: searchKey ?? this.searchKey,
+      nameKey: nameKey ?? this.nameKey,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2298,6 +2382,12 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
     if (rev.present) {
       map['rev'] = Variable<int>(rev.value);
     }
+    if (searchKey.present) {
+      map['search_key'] = Variable<String>(searchKey.value);
+    }
+    if (nameKey.present) {
+      map['name_key'] = Variable<String>(nameKey.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2331,6 +2421,8 @@ class ItemsCompanion extends UpdateCompanion<ItemRow> {
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('rev: $rev, ')
+          ..write('searchKey: $searchKey, ')
+          ..write('nameKey: $nameKey, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4161,6 +4253,8 @@ typedef $$ItemsTableCreateCompanionBuilder = ItemsCompanion Function({
   required int updatedAt,
   Value<int?> deletedAt,
   Value<int> rev,
+  Value<String> searchKey,
+  Value<String> nameKey,
   Value<int> rowid,
 });
 typedef $$ItemsTableUpdateCompanionBuilder = ItemsCompanion Function({
@@ -4188,6 +4282,8 @@ typedef $$ItemsTableUpdateCompanionBuilder = ItemsCompanion Function({
   Value<int> updatedAt,
   Value<int?> deletedAt,
   Value<int> rev,
+  Value<String> searchKey,
+  Value<String> nameKey,
   Value<int> rowid,
 });
 
@@ -4363,6 +4459,16 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
 
   ColumnFilters<int> get rev => $composableBuilder(
     column: $table.rev,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchKey => $composableBuilder(
+    column: $table.searchKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameKey => $composableBuilder(
+    column: $table.nameKey,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4557,6 +4663,16 @@ class $$ItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get searchKey => $composableBuilder(
+    column: $table.searchKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameKey => $composableBuilder(
+    column: $table.nameKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CategoriesTableOrderingComposer get categoryId {
     final $$CategoriesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -4697,6 +4813,12 @@ class $$ItemsTableAnnotationComposer
   GeneratedColumn<int> get rev =>
       $composableBuilder(column: $table.rev, builder: (column) => column);
 
+  GeneratedColumn<String> get searchKey =>
+      $composableBuilder(column: $table.searchKey, builder: (column) => column);
+
+  GeneratedColumn<String> get nameKey =>
+      $composableBuilder(column: $table.nameKey, builder: (column) => column);
+
   $$CategoriesTableAnnotationComposer get categoryId {
     final $$CategoriesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -4825,6 +4947,8 @@ class $$ItemsTableTableManager
                 Value<int> updatedAt = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
                 Value<int> rev = const Value.absent(),
+                Value<String> searchKey = const Value.absent(),
+                Value<String> nameKey = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ItemsCompanion(
                 id: id,
@@ -4851,6 +4975,8 @@ class $$ItemsTableTableManager
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
                 rev: rev,
+                searchKey: searchKey,
+                nameKey: nameKey,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4879,6 +5005,8 @@ class $$ItemsTableTableManager
                 required int updatedAt,
                 Value<int?> deletedAt = const Value.absent(),
                 Value<int> rev = const Value.absent(),
+                Value<String> searchKey = const Value.absent(),
+                Value<String> nameKey = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ItemsCompanion.insert(
                 id: id,
@@ -4905,6 +5033,8 @@ class $$ItemsTableTableManager
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
                 rev: rev,
+                searchKey: searchKey,
+                nameKey: nameKey,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

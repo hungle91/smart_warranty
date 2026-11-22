@@ -9,8 +9,11 @@ import '../../../core/widgets/empty_state.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
+import '../../warranty/domain/warranty_status.dart';
+import '../application/home_query.dart';
 import '../domain/item.dart';
 import '../providers.dart';
+import 'home_filter_bar.dart';
 import 'item_card.dart';
 import 'item_delete_flow.dart';
 
@@ -48,59 +51,68 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final items = ref.watch(itemsProvider);
+    final items = ref.watch(homeItemsProvider);
+    final query = ref.watch(itemQueryProvider);
+    final soonDays = query.expiringSoonDays;
     final rooms = _byId(
       ref.watch(classifiersProvider((ClassifierKind.room, true))),
     );
     final categories = _byId(
       ref.watch(classifiersProvider((ClassifierKind.category, true))),
     );
-    final hasItems = items.value?.isNotEmpty ?? false;
+    final list = items.value;
+    final showBar = list != null && (list.isNotEmpty || query.isFiltered);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.homeTitle)),
-      body: items.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(child: Text(l.errGeneric)),
-        data: (list) => list.isEmpty
-            ? EmptyState(
-                icon: AppIcons.package,
-                title: l.emptyHomeTitle,
-                description: l.emptyHomeBody,
-                action: FilledButton(
-                  onPressed: () => context.push('/item/new'),
-                  child: Text(l.emptyHomeAction),
-                ),
-              )
-            : NotificationListener<ScrollNotification>(
-                onNotification: _onScroll,
-                child: ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-                  itemCount: list.length,
-                  itemBuilder: (context, i) {
-                    final item = list[i];
-                    final room = rooms[item.roomId];
-                    return ItemCard(
-                      key: ValueKey(item.id),
-                      item: item,
-                      roomName: room == null
-                          ? null
-                          : classifierDisplayName(l, room),
-                      categoryIconKey: categories[item.categoryId]?.iconKey,
-                      locale: locale,
-                      onTap: () => context.push('/item/${item.id}'),
-                      onAction: (a) => switch (a) {
-                        ItemAction.edit => context.push(
-                          '/item/${item.id}/edit',
-                        ),
-                        ItemAction.delete => _delete(item),
-                      },
-                    );
-                  },
-                ),
-              ),
-      ),
-      floatingActionButton: hasItems
+      body: switch (list) {
+        null when items.hasError => Center(child: Text(l.errGeneric)),
+        null => const Center(child: CircularProgressIndicator()),
+        _ => Column(
+          children: [
+            if (showBar) const HomeFilterBar(),
+            Expanded(
+              child: list.isEmpty
+                  ? _empty(l, query.isFiltered)
+                  : NotificationListener<ScrollNotification>(
+                      onNotification: _onScroll,
+                      child: ListView.builder(
+                        key: const PageStorageKey('home-list'),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                        itemCount: list.length,
+                        itemBuilder: (context, i) {
+                          final item = list[i];
+                          final room = rooms[item.roomId];
+                          return ItemCard(
+                            key: ValueKey(item.id),
+                            item: item,
+                            roomName: room == null
+                                ? null
+                                : classifierDisplayName(l, room),
+                            categoryIconKey:
+                                categories[item.categoryId]?.iconKey,
+                            info: warrantyInfoOf(
+                              item.warrantyEnd,
+                              query.today,
+                              expiringSoonDays: soonDays,
+                            ),
+                            locale: locale,
+                            onTap: () => context.push('/item/${item.id}'),
+                            onAction: (a) => switch (a) {
+                              ItemAction.edit => context.push(
+                                '/item/${item.id}/edit',
+                              ),
+                              ItemAction.delete => _delete(item),
+                            },
+                          );
+                        },
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      },
+      floatingActionButton: showBar
           ? FloatingActionButton.extended(
               isExtended: _fabExtended,
               tooltip: l.fabAddItem,
@@ -111,6 +123,25 @@ class _HomePageState extends ConsumerState<HomePage> {
           : null,
     );
   }
+
+  Widget _empty(AppLocalizations l, bool filtered) => filtered
+      ? EmptyState(
+          icon: AppIcons.magnifyingGlass,
+          title: l.noMatchesTitle,
+          action: FilledButton.tonal(
+            onPressed: ref.read(homeFiltersProvider.notifier).clearFilters,
+            child: Text(l.clearFilters),
+          ),
+        )
+      : EmptyState(
+          icon: AppIcons.package,
+          title: l.emptyHomeTitle,
+          description: l.emptyHomeBody,
+          action: FilledButton(
+            onPressed: () => context.push('/item/new'),
+            child: Text(l.emptyHomeAction),
+          ),
+        );
 
   Map<String, Classifier> _byId(AsyncValue<List<Classifier>> value) => {
     for (final c in value.value ?? const <Classifier>[]) c.id: c,

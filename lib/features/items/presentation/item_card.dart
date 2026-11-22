@@ -5,6 +5,11 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../core/utils/money_format.dart';
 import '../../taxonomy/domain/default_classifiers.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
+import '../../warranty/domain/remaining_time.dart';
+import '../../warranty/domain/warranty_status.dart';
+import '../../warranty/presentation/remaining_text.dart';
+import '../../warranty/presentation/status_badge.dart';
+import '../../warranty/presentation/status_presentation.dart';
 import '../domain/item.dart';
 
 enum ItemAction { edit, delete }
@@ -15,6 +20,7 @@ class ItemCard extends StatelessWidget {
     required this.item,
     required this.roomName,
     required this.categoryIconKey,
+    required this.info,
     required this.locale,
     required this.onTap,
     required this.onAction,
@@ -23,6 +29,7 @@ class ItemCard extends StatelessWidget {
   final Item item;
   final String? roomName;
   final String? categoryIconKey;
+  final WarrantyInfo info;
   final String locale;
   final VoidCallback onTap;
   final ValueChanged<ItemAction> onAction;
@@ -38,7 +45,9 @@ class ItemCard extends StatelessWidget {
         ? null
         : formatPrice(price.minor, price.currency, locale);
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
-    final label = [item.name, ...parts].join(', ');
+    final remaining = remainingText(l, remainingTimeOf(info));
+    final statusLabel = statusPresentation(l, info.status).label;
+    final label = [item.name, ...parts, statusLabel, remaining].join(', ');
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -89,6 +98,19 @@ class ItemCard extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.bodyMedium,
                               ),
+                            const SizedBox(height: 4),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                StatusBadge(status: info.status),
+                                Text(
+                                  remaining,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
                             if (stacked && priceText != null)
                               Text(
                                 priceText,

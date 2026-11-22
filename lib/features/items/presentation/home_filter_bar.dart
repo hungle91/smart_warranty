@@ -1,0 +1,262 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../../taxonomy/domain/classifier.dart';
+import '../../taxonomy/presentation/classifier_display.dart';
+import '../../taxonomy/presentation/classifier_picker.dart';
+import '../../taxonomy/providers.dart';
+import '../application/home_query.dart';
+import '../domain/item_query.dart';
+
+const searchDebounce = Duration(milliseconds: 300);
+
+class HomeFilterBar extends ConsumerStatefulWidget {
+  const HomeFilterBar({super.key});
+
+  @override
+  ConsumerState<HomeFilterBar> createState() => _HomeFilterBarState();
+}
+
+class _HomeFilterBarState extends ConsumerState<HomeFilterBar> {
+  late final _text = TextEditingController(
+    text: ref.read(homeFiltersProvider).text,
+  );
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    if (_debounce?.isActive ?? false) {
+      final filters = _filters;
+      final text = _text.text;
+      Future.microtask(() => filters.setText(text));
+    }
+    _debounce?.cancel();
+    _text.dispose();
+    super.dispose();
+  }
+
+  HomeFiltersController get _filters => ref.read(homeFiltersProvider.notifier);
+
+  void _typed(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(searchDebounce, () => _filters.setText(value));
+    setState(() {});
+  }
+
+  void _clearText() {
+    _debounce?.cancel();
+    _text.clear();
+    _filters.setText('');
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final filters = ref.watch(homeFiltersProvider);
+    ref.listen(homeFiltersProvider.select((f) => f.clears), (_, _) {
+      _debounce?.cancel();
+      _text.clear();
+    });
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.lg,
+            Space.sm,
+            Space.lg,
+            Space.xs,
+          ),
+          child: SearchBar(
+            controller: _text,
+            hintText: l.homeSearchHint,
+            leading: const Icon(AppIcons.magnifyingGlass),
+            textInputAction: TextInputAction.search,
+            onChanged: _typed,
+            trailing: [
+              if (_text.text.isNotEmpty)
+                IconButton(
+                  tooltip: l.clearSearch,
+                  icon: const Icon(AppIcons.x),
+                  onPressed: _clearText,
+                ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: Space.lg, right: Space.sm),
+          child: Row(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _StatusChip(
+                        label: l.filterAll,
+                        value: StatusFilter.all,
+                        current: filters.status,
+                      ),
+                      _StatusChip(
+                        label: l.statusExpiringSoon,
+                        value: StatusFilter.expiringSoon,
+                        current: filters.status,
+                      ),
+                      _StatusChip(
+                        label: l.statusExpired,
+                        value: StatusFilter.expired,
+                        current: filters.status,
+                      ),
+                      _ClassifierChip(
+                        kind: ClassifierKind.category,
+                        label: l.fieldCategory,
+                        filter: filters.category,
+                        onPicked: _filters.setCategory,
+                      ),
+                      _ClassifierChip(
+                        kind: ClassifierKind.room,
+                        label: l.fieldRoom,
+                        filter: filters.room,
+                        onPicked: _filters.setRoom,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              _SortMenu(current: filters.sort, onSelected: _filters.setSort),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StatusChip extends ConsumerWidget {
+  const _StatusChip({
+    required this.label,
+    required this.value,
+    required this.current,
+  });
+
+  final String label;
+  final StatusFilter value;
+  final StatusFilter current;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
+    padding: const EdgeInsets.only(right: Space.sm),
+    child: ChoiceChip(
+      label: Text(label),
+      selected: current == value,
+      onSelected: (_) =>
+          ref.read(homeFiltersProvider.notifier).setStatus(value),
+    ),
+  );
+}
+
+class _ClassifierChip extends ConsumerWidget {
+  const _ClassifierChip({
+    required this.kind,
+    required this.label,
+    required this.filter,
+    required this.onPicked,
+  });
+
+  final ClassifierKind kind;
+  final String label;
+  final ClassifierFilter filter;
+  final ValueChanged<ClassifierFilter> onPicked;
+
+  String? _selectedName(AppLocalizations l, List<Classifier>? all) {
+    if (!filter.isActive) return null;
+    if (filter.id == null) return l.uncategorized;
+    final match = all?.where((c) => c.id == filter.id).firstOrNull;
+    return match == null ? label : classifierDisplayName(l, match);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final all = ref.watch(classifiersProvider((kind, true))).value;
+    final selectedName = _selectedName(l, all);
+    return Padding(
+      padding: const EdgeInsets.only(right: Space.sm),
+      child: FilterChip(
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(selectedName ?? label),
+            const SizedBox(width: Space.xs),
+            const Icon(AppIcons.caretDown, size: 16),
+          ],
+        ),
+        selected: filter.isActive,
+        showCheckmark: false,
+        onSelected: (_) async {
+          final pick = await showClassifierPicker(
+            context,
+            kind: kind,
+            selectedId: filter.id,
+            forFilter: true,
+            anySelected: !filter.isActive,
+          );
+          if (pick == null) return;
+          onPicked(
+            pick.any
+                ? ClassifierFilter.any
+                : pick.id == null
+                ? ClassifierFilter.unassigned
+                : ClassifierFilter.only(pick.id!),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SortMenu extends StatelessWidget {
+  const _SortMenu({required this.current, required this.onSelected});
+
+  final SortMode current;
+  final ValueChanged<SortMode> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    String name(SortMode m) => switch (m) {
+      SortMode.expiry => l.sortExpiry,
+      SortMode.name => l.sortName,
+      SortMode.purchaseDate => l.sortPurchaseDate,
+      SortMode.price => l.sortPrice,
+    };
+    return PopupMenuButton<SortMode>(
+      tooltip: l.sortLabel,
+      onSelected: onSelected,
+      itemBuilder: (_) => [
+        for (final m in SortMode.values)
+          CheckedPopupMenuItem(
+            value: m,
+            checked: m == current,
+            child: Text(name(m)),
+          ),
+      ],
+      child: Chip(
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l.sortLabel),
+            const SizedBox(width: Space.xs),
+            const Icon(AppIcons.caretDown, size: 16),
+          ],
+        ),
+      ),
+    );
+  }
+}

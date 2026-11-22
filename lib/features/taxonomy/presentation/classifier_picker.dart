@@ -10,29 +10,50 @@ import '../providers.dart';
 import 'classifier_dialogs.dart';
 import 'classifier_display.dart';
 
-/// [id] null means "uncategorized"; a dismissed sheet returns null instead.
+/// [id] null means "uncategorized"; [any] (filter sheets only) means no
+/// filter. A dismissed sheet returns null instead.
 class ClassifierPick {
-  const ClassifierPick(this.id);
+  const ClassifierPick(this.id, {this.any = false});
+
+  static const everything = ClassifierPick(null, any: true);
 
   final String? id;
+  final bool any;
 }
 
 Future<ClassifierPick?> showClassifierPicker(
   BuildContext context, {
   required ClassifierKind kind,
   String? selectedId,
+  bool forFilter = false,
+  bool anySelected = false,
 }) => showModalBottomSheet<ClassifierPick>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  builder: (_) => ClassifierPickerSheet(kind: kind, selectedId: selectedId),
+  builder: (_) => ClassifierPickerSheet(
+    kind: kind,
+    selectedId: selectedId,
+    forFilter: forFilter,
+    anySelected: anySelected,
+  ),
 );
 
 class ClassifierPickerSheet extends ConsumerStatefulWidget {
-  const ClassifierPickerSheet({super.key, required this.kind, this.selectedId});
+  const ClassifierPickerSheet({
+    super.key,
+    required this.kind,
+    this.selectedId,
+    this.forFilter = false,
+    this.anySelected = false,
+  });
 
   final ClassifierKind kind;
   final String? selectedId;
+
+  /// Filter use: no "create" row, and an "All" row on top.
+  final bool forFilter;
+  final bool anySelected;
 
   @override
   ConsumerState<ClassifierPickerSheet> createState() => _PickerState();
@@ -98,10 +119,17 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
             child: ListView(
               shrinkWrap: true,
               children: [
+                if (q.isEmpty && widget.forFilter)
+                  ListTile(
+                    title: Text(l.filterAll),
+                    selected: widget.anySelected,
+                    onTap: () =>
+                        Navigator.pop(context, ClassifierPick.everything),
+                  ),
                 if (q.isEmpty)
                   ListTile(
                     title: Text(l.uncategorized),
-                    selected: widget.selectedId == null,
+                    selected: !widget.anySelected && widget.selectedId == null,
                     onTap: () =>
                         Navigator.pop(context, const ClassifierPick(null)),
                   ),
@@ -117,11 +145,12 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
               ],
             ),
           ),
-          ListTile(
-            leading: const Icon(AppIcons.plus),
-            title: Text(l.createNew),
-            onTap: _create,
-          ),
+          if (!widget.forFilter)
+            ListTile(
+              leading: const Icon(AppIcons.plus),
+              title: Text(l.createNew),
+              onTap: _create,
+            ),
         ],
       ),
     );

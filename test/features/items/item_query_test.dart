@@ -1,0 +1,315 @@
+import 'dart:typed_data';
+
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+
+DateTime d(int y, int m, int day) => DateTime.utc(y, m, day);
+
+final today = d(2026, 6, 15);
+
+void main() {
+  late AppDatabase db;
+  late DriftItemRepository repo;
+  late SaveItem save;
+
+  setUp(() async {
+    db = AppDatabase(NativeDatabase.memory());
+    final crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
+    repo = DriftItemRepository(
+      db,
+      Ok(crypto),
+      () => DateTime.utc(2026, 6, 15, 9),
+    );
+    save = SaveItem(repo, () => DateTime.utc(2026, 6, 15, 9));
+    await db.customStatement(
+      "INSERT INTO categories (id, name, icon_key, created_at) VALUES ('cat1','A','x',1),('cat2','B','x',1)",
+    );
+    await db.customStatement(
+      "INSERT INTO rooms (id, name, icon_key, created_at) VALUES ('room1','R1','x',1),('room2','R2','x',1)",
+    );
+  });
+  tearDown(() => db.close());
+
+  Future<Item> add(
+    String name, {
+    String? brand,
+    String? model,
+    String? retailer,
+    String? serial,
+    DateTime? warrantyEnd,
+    DateTime? purchase,
+    int? price,
+    String? category,
+    String? room,
+  }) async {
+    final r = await save(
+      Item(
+        id: '',
+        name: name,
+        brand: brand,
+        model: model,
+        retailer: retailer,
+        serial: serial,
+        purchaseDate: purchase,
+        price: price == null ? null : Money(price, 'VND'),
+        warranty: warrantyEnd == null ? null : WarrantyUntil(warrantyEnd),
+        categoryId: category,
+        roomId: room,
+      ),
+    );
+    return (r as Ok<Item>).value;
+  }
+
+  ItemQuery q({
+    String text = '',
+    StatusFilter status = StatusFilter.all,
+    ClassifierFilter category = ClassifierFilter.any,
+    ClassifierFilter room = ClassifierFilter.any,
+    SortMode sort = SortMode.name,
+    int soonDays = 30,
+  }) => ItemQuery(
+    today: today,
+    expiringSoonDays: soonDays,
+    text: text,
+    status: status,
+    category: category,
+    room: room,
+    sort: sort,
+  );
+
+  Future<List<String>> names(ItemQuery query) async => [
+    for (final i in await repo.watchList(query).first) i.name,
+  ];
+
+  group('search', () {
+    setUp(() async {
+      await add(
+        'Tủ lạnh',
+        brand: 'LG',
+        model: 'GN-D315',
+        retailer: 'Điện Máy Xanh',
+        serial: 'SN-ABC-1234',
+      );
+      await add(
+        'Máy giặt',
+        brand: 'Samsung',
+        model: 'WW90',
+        retailer: 'Nguyễn Kim',
+      );
+      await add('Quạt');
+    });
+
+    test('empty text lists everything', () async {
+      expect(await names(q()), hasLength(3));
+    });
+
+    test('matches the name regardless of case and accents', () async {
+      expect(await names(q(text: 'tu lanh')), ['Tủ lạnh']);
+      expect(await names(q(text: 'TỦ LẠNH')), ['Tủ lạnh']);
+      expect(await names(q(text: 'lạnh')), ['Tủ lạnh']);
+    });
+
+    test('matches brand, model and retailer', () async {
+      expect(await names(q(text: 'samsung')), ['Máy giặt']);
+      expect(await names(q(text: 'gn-d315')), ['Tủ lạnh']);
+      expect(await names(q(text: 'nguyen kim')), ['Máy giặt']);
+      expect(await names(q(text: 'dien may')), ['Tủ lạnh']);
+    });
+
+    test('every word has to match somewhere', () async {
+      expect(await names(q(text: 'tu lg')), ['Tủ lạnh']);
+      expect(await names(q(text: 'tu samsung')), isEmpty);
+    });
+
+    test('finds nothing for unrelated text', () async {
+      expect(await names(q(text: 'xyz')), isEmpty);
+    });
+
+    test('percent and underscore are plain characters', () async {
+      expect(await names(q(text: '%')), isEmpty);
+      expect(await names(q(text: '_')), isEmpty);
+    });
+
+    test('an exact serial matches, whatever its case or spacing', () async {
+      expect(await names(q(text: 'SN-ABC-1234')), ['Tủ lạnh']);
+      expect(await names(q(text: ' sn-abc-1234 ')), ['Tủ lạnh']);
+    });
+
+    test('part of a serial does not match', () async {
+      expect(await names(q(text: 'SN-ABC')), isEmpty);
+      expect(await names(q(text: '1234')), isEmpty);
+    });
+
+    test('the notes are not searched', () async {
+      await save(const Item(id: '', name: 'Bếp', notes: 'bí mật'));
+      expect(await names(q(text: 'bi mat')), isEmpty);
+    });
+  });
+
+  group('status filter', () {
+    setUp(() async {
+      await add('end today', warrantyEnd: d(2026, 6, 15));
+      await add('day 30', warrantyEnd: d(2026, 7, 15));
+      await add('day 31', warrantyEnd: d(2026, 7, 16));
+      await add('yesterday', warrantyEnd: d(2026, 6, 14));
+      await add('no warranty');
+    });
+
+    test('expiring soon includes the last day and the threshold day', () async {
+      expect(await names(q(status: StatusFilter.expiringSoon)), [
+        'day 30',
+        'end today',
+      ]);
+    });
+
+    test('expired starts the day after the end', () async {
+      expect(await names(q(status: StatusFilter.expired)), ['yesterday']);
+    });
+
+    test('the threshold is a parameter', () async {
+      expect(await names(q(status: StatusFilter.expiringSoon, soonDays: 7)), [
+        'end today',
+      ]);
+    });
+
+    test('all keeps items without a warranty', () async {
+      expect(await names(q()), hasLength(5));
+    });
+  });
+
+  group('category and room', () {
+    setUp(() async {
+      await add('a1', category: 'cat1', room: 'room1');
+      await add('a2', category: 'cat1', room: 'room2');
+      await add('b1', category: 'cat2');
+      await add('none');
+    });
+
+    test('one category', () async {
+      expect(await names(q(category: ClassifierFilter.only('cat1'))), [
+        'a1',
+        'a2',
+      ]);
+    });
+
+    test('unassigned category', () async {
+      expect(await names(q(category: ClassifierFilter.unassigned)), ['none']);
+    });
+
+    test('room and category together', () async {
+      expect(
+        await names(
+          q(
+            category: ClassifierFilter.only('cat1'),
+            room: ClassifierFilter.only('room2'),
+          ),
+        ),
+        ['a2'],
+      );
+    });
+
+    test('unassigned room', () async {
+      expect(await names(q(room: ClassifierFilter.unassigned)), ['b1', 'none']);
+    });
+  });
+
+  group('sorting', () {
+    setUp(() async {
+      await add(
+        'Charlie',
+        warrantyEnd: d(2027, 1, 1),
+        purchase: d(2025, 1, 1),
+        price: 500,
+      );
+      await add(
+        'Alpha',
+        warrantyEnd: d(2026, 7, 1),
+        purchase: d(2026, 3, 1),
+        price: 900,
+      );
+      await add('Đèn', purchase: d(2026, 5, 1));
+      await add('Bravo', warrantyEnd: d(2026, 7, 1), price: 100);
+    });
+
+    test('by expiry, soonest first, no warranty last', () async {
+      expect(await names(q(sort: SortMode.expiry)), [
+        'Alpha',
+        'Bravo',
+        'Charlie',
+        'Đèn',
+      ]);
+    });
+
+    test('by name ignores accents', () async {
+      expect(await names(q(sort: SortMode.name)), [
+        'Alpha',
+        'Bravo',
+        'Charlie',
+        'Đèn',
+      ]);
+    });
+
+    test('by name only: brand, model and shop do not reorder names', () async {
+      await add('Tủ', brand: 'Zebra');
+      await add('Tủ lạnh', brand: 'Acme');
+      final sorted = await names(q(sort: SortMode.name));
+      expect(sorted.indexOf('Tủ'), lessThan(sorted.indexOf('Tủ lạnh')));
+    });
+
+    test('by purchase date, newest first, missing last', () async {
+      expect(await names(q(sort: SortMode.purchaseDate)), [
+        'Đèn',
+        'Alpha',
+        'Charlie',
+        'Bravo',
+      ]);
+    });
+
+    test('by price, highest first, missing last', () async {
+      expect(await names(q(sort: SortMode.price)), [
+        'Alpha',
+        'Charlie',
+        'Bravo',
+        'Đèn',
+      ]);
+    });
+  });
+
+  test('deleted items never show up', () async {
+    final gone = await add('Gone');
+    await add('Kept');
+    await repo.softDelete(gone.id);
+    expect(await names(q()), ['Kept']);
+    expect(await names(q(text: 'gone')), isEmpty);
+  });
+
+  test('the stream follows changes', () async {
+    await add('First');
+    final seen = <List<String>>[];
+    final sub = repo
+        .watchList(q())
+        .listen((items) => seen.add([for (final i in items) i.name]));
+    await pumpEventQueue();
+    await add('Second');
+    await pumpEventQueue();
+    await sub.cancel();
+    expect(seen.first, ['First']);
+    expect(seen.last, ['First', 'Second']);
+  });
+
+  test('renaming an item updates what the search finds', () async {
+    final item = await add('Old name');
+    await save(item.copyWith(name: 'Brand new'));
+    expect(await names(q(text: 'old')), isEmpty);
+    expect(await names(q(text: 'brand')), ['Brand new']);
+  });
+}

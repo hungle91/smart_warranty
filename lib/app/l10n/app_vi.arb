@@ -313,5 +313,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeSearchHint": "Tìm đồ, hãng, serial…",
+  "clearSearch": "Xóa tìm kiếm",
+  "filterAll": "Tất cả",
+  "sortLabel": "Sắp xếp",
+  "sortExpiry": "Hết hạn sớm nhất",
+  "sortName": "Tên",
+  "sortPurchaseDate": "Ngày mua",
+  "sortPrice": "Giá",
+  "noMatchesTitle": "Không tìm thấy đồ nào",
+  "clearFilters": "Xóa bộ lọc"
 }

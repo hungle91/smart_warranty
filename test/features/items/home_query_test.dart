@@ -1,0 +1,105 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/application/home_query.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
+
+import '../../support/fakes.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late FakeSettingsStore store;
+  late DateTime now;
+
+  ProviderContainer open([Map<String, String> settings = const {}]) {
+    store = FakeSettingsStore();
+    now = DateTime(2026, 6, 15, 23, 30);
+    final c = ProviderContainer(
+      overrides: [
+        initialSettingsProvider.overrideWithValue(settings),
+        settingsStoreProvider.overrideWithValue(store),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
+    addTearDown(c.dispose);
+    return c;
+  }
+
+  test('sorts by expiry unless the saved setting says otherwise', () {
+    expect(open().read(homeFiltersProvider).sort, SortMode.expiry);
+    expect(
+      open({'sort_mode': 'price'}).read(homeFiltersProvider).sort,
+      SortMode.price,
+    );
+    expect(
+      open({'sort_mode': 'nonsense'}).read(homeFiltersProvider).sort,
+      SortMode.expiry,
+    );
+  });
+
+  test('choosing a sort order saves it', () async {
+    final c = open();
+    await c.read(homeFiltersProvider.notifier).setSort(SortMode.purchaseDate);
+    expect(c.read(homeFiltersProvider).sort, SortMode.purchaseDate);
+    expect(store.written, {'sort_mode': 'purchase_date'});
+  });
+
+  test(
+    'search and filters are kept, and cleared without touching the sort',
+    () async {
+      final c = open();
+      final f = c.read(homeFiltersProvider.notifier);
+      await f.setSort(SortMode.name);
+      f.setText('tủ');
+      f.setStatus(StatusFilter.expired);
+      f.setCategory(ClassifierFilter.only('cat'));
+      f.setRoom(ClassifierFilter.unassigned);
+
+      final state = c.read(homeFiltersProvider);
+      expect(state.text, 'tủ');
+      expect(state.status, StatusFilter.expired);
+      expect(state.category, ClassifierFilter.only('cat'));
+      expect(state.room, ClassifierFilter.unassigned);
+
+      f.clearFilters();
+      final cleared = c.read(homeFiltersProvider);
+      expect(cleared.text, '');
+      expect(cleared.status, StatusFilter.all);
+      expect(cleared.category.isActive, isFalse);
+      expect(cleared.room.isActive, isFalse);
+      expect(cleared.sort, SortMode.name);
+    },
+  );
+
+  test('the query carries the threshold from the settings', () {
+    final c = open({'expiring_soon_days': '14'});
+    expect(c.read(itemQueryProvider).expiringSoonDays, 14);
+    expect(open().read(itemQueryProvider).expiringSoonDays, 30);
+  });
+
+  test('the query reports whether anything narrows the list', () {
+    final c = open();
+    expect(c.read(itemQueryProvider).isFiltered, isFalse);
+    c.read(homeFiltersProvider.notifier).setText('  ');
+    expect(c.read(itemQueryProvider).isFiltered, isFalse);
+    c.read(homeFiltersProvider.notifier).setText('a');
+    expect(c.read(itemQueryProvider).isFiltered, isTrue);
+  });
+
+  test('today moves on when the app returns after midnight', () {
+    final c = open();
+    expect(c.read(todayProvider), DateTime.utc(2026, 6, 15));
+    now = DateTime(2026, 6, 16, 0, 5);
+    c
+        .read(todayProvider.notifier)
+        .didChangeAppLifecycleState(AppLifecycleState.paused);
+    expect(c.read(todayProvider), DateTime.utc(2026, 6, 15));
+    c
+        .read(todayProvider.notifier)
+        .didChangeAppLifecycleState(AppLifecycleState.resumed);
+    expect(c.read(todayProvider), DateTime.utc(2026, 6, 16));
+    expect(c.read(itemQueryProvider).today, DateTime.utc(2026, 6, 16));
+  });
+}

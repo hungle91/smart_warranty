@@ -313,5 +313,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeSearchHint": "Search items, brand, serial…",
+  "clearSearch": "Clear search",
+  "filterAll": "All",
+  "sortLabel": "Sort",
+  "sortExpiry": "Expiring first",
+  "sortName": "Name",
+  "sortPurchaseDate": "Purchase date",
+  "sortPrice": "Price",
+  "noMatchesTitle": "No items found",
+  "clearFilters": "Clear filters"
 }

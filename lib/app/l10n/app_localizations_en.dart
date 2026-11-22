@@ -565,4 +565,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String viewerPageSemantics(String kind, String name, int index, int total) {
     return '$kind, $name, file $index of $total';
   }
+
+  @override
+  String get homeSearchHint => 'Search items, brand, serial…';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get sortLabel => 'Sort';
+
+  @override
+  String get sortExpiry => 'Expiring first';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortPurchaseDate => 'Purchase date';
+
+  @override
+  String get sortPrice => 'Price';
+
+  @override
+  String get noMatchesTitle => 'No items found';
+
+  @override
+  String get clearFilters => 'Clear filters';
 }

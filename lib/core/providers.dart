@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'crypto/crypto_service.dart';
 import 'db/app_database.dart';
 import 'files/attachment_store.dart';
+import 'settings_store.dart';
 import 'utils/clock.dart';
 import 'utils/result.dart';
 
@@ -20,6 +21,10 @@ final initialSettingsProvider = Provider<Map<String, String>>(
 
 final attachmentStoreProvider = Provider<Result<AttachmentStore>>(
   (ref) => throw UnimplementedError('override in bootstrap'),
+);
+
+final settingsStoreProvider = Provider<SettingsStore>(
+  (ref) => SettingsStore(ref.watch(appDatabaseProvider)),
 );
 
 final clockProvider = Provider<Clock>((ref) => DateTime.now);

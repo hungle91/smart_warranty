@@ -3,30 +3,54 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 
 import '../generated_migrations/schema.dart';
+import '../generated_migrations/schema_v2.dart' as v2;
 
 void main() {
   late SchemaVerifier verifier;
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('schema v2 matches dump', () async {
+  test('schema v3 matches dump', () async {
+    final connection = await verifier.startAt(3);
+    final db = AppDatabase(connection);
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+  });
+
+  test('migrates v1 to v3', () async {
+    final connection = await verifier.startAt(1);
+    final db = AppDatabase(connection);
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+  });
+
+  test('v2 to v3 gives existing items a search key', () async {
+    final schema = await verifier.schemaAt(2);
+    final old = v2.DatabaseAtV2(schema.newConnection());
+    await old.customStatement(
+      "INSERT INTO items (id, name, brand, retailer, created_at, updated_at) "
+      "VALUES ('a', 'Tủ Lạnh', 'LG', 'Điện Máy Xanh', 1, 1), "
+      "('b', 'Quạt', NULL, NULL, 1, 1)",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+    final keys = {
+      for (final r in await db.select(db.items).get()) r.id: r.searchKey,
+    };
+    expect(keys, {'a': 'tu lanh lg dien may xanh', 'b': 'quat'});
+    final names = {
+      for (final r in await db.select(db.items).get()) r.id: r.nameKey,
+    };
+    expect(names, {'a': 'tu lanh', 'b': 'quat'});
+  });
+
+  test('migrates v2 to v3', () async {
     final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 2);
-  });
-
-  test('migrates v1 to v2', () async {
-    final connection = await verifier.startAt(1);
-    final db = AppDatabase(connection);
-    addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 2);
-  });
-
-  test('schema v1 matches dump', () async {
-    final connection = await verifier.startAt(1);
-    final db = AppDatabase(connection);
-    addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 1);
+    await verifier.migrateAndValidate(db, 3);
   });
 }

@@ -557,4 +557,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String viewerPageSemantics(String kind, String name, int index, int total) {
     return '$kind, $name, tệp $index trên $total';
   }
+
+  @override
+  String get homeSearchHint => 'Tìm đồ, hãng, serial…';
+
+  @override
+  String get clearSearch => 'Xóa tìm kiếm';
+
+  @override
+  String get filterAll => 'Tất cả';
+
+  @override
+  String get sortLabel => 'Sắp xếp';
+
+  @override
+  String get sortExpiry => 'Hết hạn sớm nhất';
+
+  @override
+  String get sortName => 'Tên';
+
+  @override
+  String get sortPurchaseDate => 'Ngày mua';
+
+  @override
+  String get sortPrice => 'Giá';
+
+  @override
+  String get noMatchesTitle => 'Không tìm thấy đồ nào';
+
+  @override
+  String get clearFilters => 'Xóa bộ lọc';
 }

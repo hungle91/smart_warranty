@@ -1,5 +1,6 @@
 import '../../../core/utils/result.dart';
 import 'item.dart';
+import 'item_query.dart';
 
 const staleRevisionMessage = 'stale item revision';
 
@@ -17,6 +18,7 @@ abstract interface class ItemRepository {
   Future<Result<Item>> update(Item item);
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
+  Stream<List<Item>> watchList(ItemQuery query);
   Future<Result<void>> softDelete(String id);
   Future<Result<void>> restore(String id);
   Future<PurgedItems> purgeDeletedBefore(DateTime cutoff);

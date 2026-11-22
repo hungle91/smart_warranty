@@ -73,6 +73,8 @@ class Items extends Table {
   IntColumn get updatedAt => integer()();
   IntColumn get deletedAt => integer().nullable()();
   IntColumn get rev => integer().withDefault(const Constant(0))();
+  TextColumn get searchKey => text().withDefault(const Constant(''))();
+  TextColumn get nameKey => text().withDefault(const Constant(''))();
 
   @override
   Set<Column> get primaryKey => {id};

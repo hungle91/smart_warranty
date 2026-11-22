@@ -1,10 +1,14 @@
 import 'dart:async';
 
+import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_draft_store.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/core/utils/text_fold.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/item_repository.dart';
+import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
 
@@ -61,6 +65,36 @@ class FakeItemRepo implements ItemRepository {
     return controller.stream;
   }
 
+  final queries = <ItemQuery>[];
+
+  /// A simplified stand-in for the SQL query, enough for widget tests.
+  @override
+  Stream<List<Item>> watchList(ItemQuery q) {
+    queries.add(q);
+    final tokens = searchTokens(q.text);
+    bool matches(Item i) {
+      final key = buildSearchKey(i.name, i.brand, i.model, i.retailer);
+      if (!tokens.every(key.contains)) return false;
+      final info = warrantyInfoOf(
+        i.warrantyEnd,
+        q.today,
+        expiringSoonDays: q.expiringSoonDays,
+      );
+      final statusOk = switch (q.status) {
+        StatusFilter.all => true,
+        StatusFilter.expiringSoon => info.status == WarrantyStatus.expiringSoon,
+        StatusFilter.expired => info.status == WarrantyStatus.expired,
+      };
+      bool classifierOk(ClassifierFilter f, String? id) =>
+          !f.isActive || f.id == id;
+      return statusOk &&
+          classifierOk(q.category, i.categoryId) &&
+          classifierOk(q.room, i.roomId);
+    }
+
+    return watchAll().map((items) => items.where(matches).toList());
+  }
+
   Result<void> _mark(String id, DateTime? deletedAt) {
     final i = _items.indexWhere((x) => x.id == id);
     if (i < 0) return const Err(NotFoundFailure());
@@ -81,6 +115,13 @@ class FakeItemRepo implements ItemRepository {
   @override
   Future<PurgedItems> purgeDeletedBefore(DateTime cutoff) =>
       throw UnimplementedError();
+}
+
+class FakeSettingsStore implements SettingsStore {
+  final written = <String, String>{};
+
+  @override
+  Future<void> write(String key, String value) async => written[key] = value;
 }
 
 class FakeDraftStore implements ItemDraftStore {

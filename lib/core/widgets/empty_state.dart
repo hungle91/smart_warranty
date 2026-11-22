@@ -5,13 +5,13 @@ class EmptyState extends StatelessWidget {
     super.key,
     required this.icon,
     required this.title,
-    required this.description,
+    this.description,
     this.action,
   });
 
   final IconData icon;
   final String title;
-  final String description;
+  final String? description;
   final Widget? action;
 
   @override
@@ -44,12 +44,14 @@ class EmptyState extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge,
             ),
-            const SizedBox(height: 8),
-            Text(
-              description,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium,
-            ),
+            if (description != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                description!,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium,
+              ),
+            ],
             if (action != null) ...[const SizedBox(height: 24), action!],
           ],
         ),

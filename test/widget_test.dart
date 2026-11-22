@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/app/app.dart';
+import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -14,6 +15,8 @@ void main() {
       ProviderScope(
         overrides: [
           itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          initialSettingsProvider.overrideWithValue(const {}),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),
           ),

@@ -38,6 +38,7 @@ void main() {
   setUpAll(() => initializeDateFormatting());
 
   late FakeItemRepo repo;
+  late FakeSettingsStore settings;
 
   Future<void> pumpHome(
     WidgetTester tester, {
@@ -47,6 +48,7 @@ void main() {
     double textScale = 1,
     bool failSoftDelete = false,
     bool failRestore = false,
+    Map<String, String> savedSettings = const {},
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -56,7 +58,9 @@ void main() {
       failSoftDelete: failSoftDelete,
       failRestore: failRestore,
     );
+    settings = FakeSettingsStore();
     final overrides = <Override>[
+      settingsStoreProvider.overrideWithValue(settings),
       ...FakeAttachmentBackend().overrides,
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),
@@ -65,7 +69,7 @@ void main() {
           kind == ClassifierKind.room ? const [kitchen] : const [],
         ),
       ),
-      initialSettingsProvider.overrideWithValue(const {}),
+      initialSettingsProvider.overrideWithValue(savedSettings),
       clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
     ];
     await tester.pumpWidget(
@@ -140,7 +144,9 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpHome(tester, items: [fridge]);
     expect(
-      find.bySemanticsLabel('Tủ lạnh LG Inverter, LG, Bếp'),
+      find.bySemanticsLabel(
+        'Tủ lạnh LG Inverter, LG, Bếp, Chưa có thông tin, Chưa có thông tin bảo hành',
+      ),
       findsOneWidget,
     );
     handle.dispose();
