@@ -23,6 +23,14 @@ class _Storage implements DeviceStorage {
 
 typedef Shared = ({File file, String name, String mime, bool existed});
 
+Future<void> removeDir(Directory dir) async {
+  try {
+    await dir.delete(recursive: true);
+  } on FileSystemException {
+    // A background delete of the same files may win the race.
+  }
+}
+
 void main() {
   late Directory tmp;
   late Directory cache;
@@ -58,7 +66,7 @@ void main() {
 
   setUp(() async {
     tmp = Directory.systemTemp.createTempSync('share_test');
-    addTearDown(() => tmp.deleteSync(recursive: true));
+    addTearDown(() => removeDir(tmp));
     cache = Directory(p.join(tmp.path, 'cache'));
     store = AttachmentStore(
       root: Directory(p.join(tmp.path, 'docs'))..createSync(),

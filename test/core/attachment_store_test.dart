@@ -41,6 +41,14 @@ List<String> filesUnder(Directory d) => d.existsSync()
       ]
     : [];
 
+Future<void> removeDir(Directory dir) async {
+  try {
+    await dir.delete(recursive: true);
+  } on FileSystemException {
+    // A background delete of the same files may win the race.
+  }
+}
+
 void main() {
   late Directory root;
   late Directory cache;
@@ -50,7 +58,7 @@ void main() {
 
   setUp(() async {
     final tmp = await Directory.systemTemp.createTemp('store_test');
-    addTearDown(() => tmp.delete(recursive: true));
+    addTearDown(() => removeDir(tmp));
     root = Directory(p.join(tmp.path, 'docs'))..createSync();
     cache = Directory(p.join(tmp.path, 'cache'))..createSync();
     key = CryptoService(Uint8List.fromList(List.filled(32, 5))).fileKey;

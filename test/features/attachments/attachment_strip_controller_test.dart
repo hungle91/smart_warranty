@@ -40,6 +40,14 @@ List<String> filesUnder(Directory d) => d.existsSync()
       ]
     : [];
 
+Future<void> removeDir(Directory dir) async {
+  try {
+    await dir.delete(recursive: true);
+  } on FileSystemException {
+    // A background delete of the same files may win the race.
+  }
+}
+
 void main() {
   late Directory root;
   late AppDatabase db;
@@ -56,7 +64,7 @@ void main() {
 
   setUp(() async {
     final tmp = await Directory.systemTemp.createTemp('strip_test');
-    addTearDown(() => tmp.delete(recursive: true));
+    addTearDown(() => removeDir(tmp));
     root = Directory(p.join(tmp.path, 'docs'))..createSync();
     final crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
     final store = AttachmentStore(
@@ -228,6 +236,21 @@ void main() {
       await pending;
       expect(captures.value, isNull);
     });
+
+    test(
+      'a marker written by a camera that is open now is not recovered',
+      () async {
+        picker.gate = Completer<void>();
+        final pending = ctrl().add(PickSource.camera, AttachmentKind.photo);
+        await pumpEventQueue();
+        await container
+            .read(attachmentStripProvider(null).notifier)
+            .recoverLostCapture();
+        expect(captures.value?.formKey, 'new');
+        picker.gate!.complete();
+        await pending;
+      },
+    );
 
     test('a gallery pick leaves no marker', () async {
       picker.gate = Completer<void>();

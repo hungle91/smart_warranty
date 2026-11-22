@@ -33,6 +33,14 @@ List<File> filesUnder(Directory d) => d.existsSync()
     ? d.listSync(recursive: true).whereType<File>().toList()
     : <File>[];
 
+Future<void> removeDir(Directory dir) async {
+  try {
+    await dir.delete(recursive: true);
+  } on FileSystemException {
+    // A background delete of the same files may win the race.
+  }
+}
+
 void main() {
   late Directory root;
   late Directory tmp;
@@ -50,7 +58,7 @@ void main() {
       storage: _Storage(),
     );
   });
-  tearDown(() => tmp.deleteSync(recursive: true));
+  tearDown(() => removeDir(tmp));
 
   /// Staging runs on real I/O and an isolate, but its continuations live in
   /// the test's fake-async zone, so real waits are interleaved with pumps.

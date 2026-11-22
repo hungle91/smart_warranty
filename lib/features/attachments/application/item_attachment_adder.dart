@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/result.dart';
@@ -20,7 +21,7 @@ class ItemAttachmentAdder extends Notifier<int> {
 
   @override
   int build() {
-    Future.microtask(_recoverLostCapture);
+    Future.microtask(recoverLostCapture);
     return 0;
   }
 
@@ -56,13 +57,16 @@ class ItemAttachmentAdder extends Notifier<int> {
     }
   }
 
-  Future<void> _recoverLostCapture() async {
+  @visibleForTesting
+  Future<void> recoverLostCapture() async {
     if (!ref.mounted) return;
     final captures = ref.read(pendingCaptureStoreProvider);
     final picker = ref.read(attachmentPickerProvider);
     final addAttachment = ref.read(addAttachmentProvider);
     final capture = await captures.load();
-    if (capture == null || capture.formKey != _formKey) return;
+    if (capture == null || capture.formKey != _formKey || !ref.mounted) return;
+    // A camera launched from this screen just now wrote that marker itself.
+    if (state > 0) return;
     await captures.clear();
     final lost = await picker.retrieveLost();
     if (lost is! Ok<PickedInput?> || lost.value == null) return;

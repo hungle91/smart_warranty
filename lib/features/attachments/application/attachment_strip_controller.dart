@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/utils/result.dart';
@@ -38,7 +39,7 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
   AttachmentStripState build() {
     final discard = ref.read(discardStagedProvider);
     ref.onDispose(() => discard(List.of(_staged)));
-    Future.microtask(_recoverLostCapture);
+    Future.microtask(recoverLostCapture);
     return const AttachmentStripState();
   }
 
@@ -87,13 +88,16 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
     }
   }
 
-  Future<void> _recoverLostCapture() async {
+  @visibleForTesting
+  Future<void> recoverLostCapture() async {
     if (!ref.mounted) return;
     final captures = ref.read(pendingCaptureStoreProvider);
     final stageUseCase = ref.read(stageAttachmentProvider);
     final discard = ref.read(discardStagedProvider);
     final capture = await captures.load();
     if (capture == null || capture.formKey != _formKey || !ref.mounted) return;
+    // A camera launched from this form just now wrote that marker itself.
+    if (state.busy) return;
     await captures.clear();
     final lost = await ref.read(attachmentPickerProvider).retrieveLost();
     if (!ref.mounted || lost is! Ok<PickedInput?>) return;
