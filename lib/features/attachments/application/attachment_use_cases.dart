@@ -18,27 +18,41 @@ Future<AppFailure?> allowAnyAttachmentCount(String itemId) async => null;
 
 const _maxFileNameLength = 255;
 
-class AddAttachment {
-  AddAttachment({
-    required this.repo,
-    required this.items,
-    required this.store,
-    required this.processor,
-    required this.clock,
-    required this.limitCheck,
-    Uuid? uuid,
-  }) : _uuid = uuid ?? const Uuid();
+class StagedAttachment {
+  const StagedAttachment({
+    required this.id,
+    required this.kind,
+    required this.source,
+    required this.fileName,
+    required this.mimeType,
+    required this.sizeBytes,
+    required this.sha256,
+    required this.files,
+    this.thumbnail,
+  });
 
-  final AttachmentRepository repo;
-  final ItemRepository items;
+  final String id;
+  final AttachmentKind kind;
+  final AttachmentSource source;
+  final String fileName;
+  final String mimeType;
+  final int sizeBytes;
+  final String sha256;
+  final StoredFiles files;
+  final Uint8List? thumbnail;
+
+  bool get isPdf => mimeType == 'application/pdf';
+}
+
+class StageAttachment {
+  StageAttachment({required this.store, required this.processor, Uuid? uuid})
+    : _uuid = uuid ?? const Uuid();
+
   final Result<AttachmentStore> store;
   final AttachmentProcessor processor;
-  final Clock clock;
-  final AttachmentLimitCheck limitCheck;
   final Uuid _uuid;
 
-  Future<Result<Attachment>> call({
-    required String itemId,
+  Future<Result<StagedAttachment>> call({
     required Uint8List bytes,
     required String fileName,
     required AttachmentKind kind,
@@ -46,18 +60,6 @@ class AddAttachment {
   }) async {
     final s = store;
     if (s is Err<AttachmentStore>) return Err(s.failure);
-    final denied = await limitCheck(itemId);
-    if (denied != null) return Err(denied);
-    final item = await items.get(itemId);
-    switch (item) {
-      case Err(:final failure):
-        return Err(failure);
-      case Ok(:final value) when value.deletedAt != null:
-        return const Err(NotFoundFailure('item deleted'));
-      case Ok():
-        break;
-    }
-
     final processed = await processor.process(bytes);
     if (processed is Err<ProcessedAttachment>) return Err(processed.failure);
     final p = (processed as Ok<ProcessedAttachment>).value;
@@ -67,32 +69,26 @@ class AddAttachment {
       id,
       p.bytes,
       p.thumbnail,
+      staged: true,
     );
     if (stored is Err<StoredFiles>) return Err(stored.failure);
-    final files = (stored as Ok<StoredFiles>).value;
 
     final hash = await Sha256().hash(p.bytes);
-    final inserted = await repo.insert(
-      Attachment(
+    return Ok(
+      StagedAttachment(
         id: id,
-        itemId: itemId,
         kind: kind,
-        mimeType: p.mimeType,
+        source: source,
         fileName: _cleanName(fileName),
-        blobPath: files.blobPath,
-        thumbPath: files.thumbPath,
+        mimeType: p.mimeType,
         sizeBytes: p.bytes.length,
         sha256: hash.bytes
             .map((b) => b.toRadixString(16).padLeft(2, '0'))
             .join(),
-        source: source,
-        createdAt: clock(),
+        files: (stored as Ok<StoredFiles>).value,
+        thumbnail: p.thumbnail,
       ),
     );
-    if (inserted is Err<Attachment>) {
-      await s.value.delete([files.blobPath, ?files.thumbPath]);
-    }
-    return inserted;
   }
 
   String _cleanName(String name) {
@@ -101,6 +97,129 @@ class AddAttachment {
     return trimmed.length > _maxFileNameLength
         ? trimmed.substring(0, _maxFileNameLength)
         : trimmed;
+  }
+}
+
+/// Moves a staged file into place and inserts its row. Staged files are
+/// removed on every failure path.
+class CommitStagedAttachment {
+  CommitStagedAttachment({
+    required this.repo,
+    required this.store,
+    required this.clock,
+    required this.limitCheck,
+  });
+
+  final AttachmentRepository repo;
+  final Result<AttachmentStore> store;
+  final Clock clock;
+  final AttachmentLimitCheck limitCheck;
+
+  Future<Result<Attachment>> call(String itemId, StagedAttachment s) async {
+    final st = store;
+    if (st is Err<AttachmentStore>) return Err(st.failure);
+    final files = (st as Ok<AttachmentStore>).value;
+    final denied = await limitCheck(itemId);
+    if (denied != null) {
+      await files.delete([s.files.blobPath, ?s.files.thumbPath]);
+      return Err(denied);
+    }
+    final moved = await files.commit(s.id, s.files);
+    if (moved is Err<StoredFiles>) return Err(moved.failure);
+    final finalFiles = (moved as Ok<StoredFiles>).value;
+    final inserted = await repo.insert(
+      Attachment(
+        id: s.id,
+        itemId: itemId,
+        kind: s.kind,
+        mimeType: s.mimeType,
+        fileName: s.fileName,
+        blobPath: finalFiles.blobPath,
+        thumbPath: finalFiles.thumbPath,
+        sizeBytes: s.sizeBytes,
+        sha256: s.sha256,
+        source: s.source,
+        createdAt: clock(),
+      ),
+    );
+    if (inserted is Err<Attachment>) {
+      await files.delete([finalFiles.blobPath, ?finalFiles.thumbPath]);
+    }
+    return inserted;
+  }
+}
+
+class DiscardStaged {
+  DiscardStaged(this._store);
+
+  final Result<AttachmentStore> _store;
+
+  Future<void> call(Iterable<StagedAttachment> staged) async {
+    if (_store case Ok(:final value)) {
+      await value.delete([
+        for (final s in staged) ...[s.files.blobPath, ?s.files.thumbPath],
+      ]);
+    }
+  }
+}
+
+class AddAttachment {
+  AddAttachment({
+    required this.items,
+    required this.stage,
+    required this.commit,
+  });
+
+  final ItemRepository items;
+  final StageAttachment stage;
+  final CommitStagedAttachment commit;
+
+  Future<Result<Attachment>> call({
+    required String itemId,
+    required Uint8List bytes,
+    required String fileName,
+    required AttachmentKind kind,
+    required AttachmentSource source,
+  }) async {
+    switch (await items.get(itemId)) {
+      case Err(:final failure):
+        return Err(failure);
+      case Ok(:final value) when value.deletedAt != null:
+        return const Err(NotFoundFailure('item deleted'));
+      case Ok():
+        break;
+    }
+    final staged = await stage(
+      bytes: bytes,
+      fileName: fileName,
+      kind: kind,
+      source: source,
+    );
+    if (staged is Err<StagedAttachment>) return Err(staged.failure);
+    return commit(itemId, (staged as Ok<StagedAttachment>).value);
+  }
+}
+
+/// Applies a form's attachment edits once the item itself is saved.
+class ApplyAttachmentChanges {
+  ApplyAttachmentChanges(this._commit, this._delete);
+
+  final CommitStagedAttachment _commit;
+  final DeleteAttachment _delete;
+
+  Future<int> call(
+    String itemId, {
+    required List<StagedAttachment> add,
+    required Iterable<String> removeIds,
+  }) async {
+    var failed = 0;
+    for (final s in add) {
+      if (await _commit(itemId, s) is Err) failed++;
+    }
+    for (final id in removeIds) {
+      if (await _delete(id) is Err) failed++;
+    }
+    return failed;
   }
 }
 

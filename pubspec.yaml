@@ -54,6 +54,8 @@ dependencies:
   cryptography: ^2.9.0
   image: ^4.13.1
   printing: ^5.15.1
+  image_picker: ^1.2.4
+  file_picker: ^13.4.1
 
 dev_dependencies:
   flutter_test:

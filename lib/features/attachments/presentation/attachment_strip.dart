@@ -1,0 +1,321 @@
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../application/attachment_strip_controller.dart';
+import '../domain/attachment.dart';
+import '../domain/attachment_picker.dart';
+import '../providers.dart';
+import 'attachment_labels.dart';
+
+const _tileSize = 88.0;
+
+class AttachmentStrip extends ConsumerWidget {
+  const AttachmentStrip({super.key, required this.itemId});
+
+  final String? itemId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final state = ref.watch(attachmentStripProvider(itemId));
+    final id = itemId;
+    final existing = id == null
+        ? const <Attachment>[]
+        : ref.watch(itemAttachmentsProvider(id)).value ?? const <Attachment>[];
+    final controller = ref.read(attachmentStripProvider(itemId).notifier);
+
+    return Semantics(
+      container: true,
+      label: l.attachStripLabel,
+      child: SizedBox(
+        height: _tileSize + Space.sm,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          children: [
+            for (final a in existing)
+              if (!state.removedIds.contains(a.id))
+                _Tile(
+                  key: ValueKey('existing-${a.id}'),
+                  kind: a.kind,
+                  fileName: a.fileName,
+                  onRemove: () => controller.removeExisting(a.id),
+                  child: _ExistingThumb(attachment: a),
+                ),
+            for (final s in state.staged)
+              _Tile(
+                key: ValueKey('staged-${s.id}'),
+                kind: s.kind,
+                fileName: s.fileName,
+                onRemove: () => controller.removeStaged(s.id),
+                child: _Thumb(bytes: s.thumbnail, isPdf: s.isPdf),
+              ),
+            for (var i = 0; i < state.pending; i++) const _Skeleton(),
+            _AddButton(
+              label: l.attachAddPhoto,
+              onPressed: () => _add(context, ref, AttachmentKind.photo),
+            ),
+            _AddButton(
+              label: l.attachAddReceipt,
+              onPressed: () => _add(context, ref, AttachmentKind.receipt),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _add(
+    BuildContext context,
+    WidgetRef ref,
+    AttachmentKind initial,
+  ) async {
+    final choice = await showModalBottomSheet<(AttachmentKind, PickSource)>(
+      context: context,
+      showDragHandle: true,
+      builder: (_) => _AddSheet(initial: initial),
+    );
+    if (choice == null || !context.mounted) return;
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final failure = await ref
+        .read(attachmentStripProvider(itemId).notifier)
+        .add(choice.$2, choice.$1);
+    if (failure != null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(attachmentErrorText(l, failure))),
+      );
+    }
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({
+    super.key,
+    required this.kind,
+    required this.fileName,
+    required this.onRemove,
+    required this.child,
+  });
+
+  final AttachmentKind kind;
+  final String fileName;
+  final VoidCallback onRemove;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final label = attachmentKindLabel(l, kind);
+    return Padding(
+      padding: const EdgeInsets.only(right: Space.sm),
+      child: Semantics(
+        label: '$label, $fileName',
+        child: SizedBox(
+          width: _tileSize,
+          height: _tileSize,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(Radii.md),
+                child: ExcludeSemantics(child: child),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface.withValues(alpha: 0.85),
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(Radii.md),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.xs,
+                      vertical: 2,
+                    ),
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 0,
+                right: 0,
+                child: PopupMenuButton<void>(
+                  tooltip: l.attachRemove,
+                  padding: EdgeInsets.zero,
+                  iconSize: 20,
+                  icon: const Icon(AppIcons.dotsThreeVertical),
+                  itemBuilder: (_) => [
+                    PopupMenuItem<void>(
+                      onTap: onRemove,
+                      child: Text(l.attachRemove),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ExistingThumb extends ConsumerWidget {
+  const _ExistingThumb({required this.attachment});
+
+  final Attachment attachment;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bytes = ref.watch(attachmentThumbnailProvider(attachment.id)).value;
+    return _Thumb(bytes: bytes, isPdf: attachment.isPdf);
+  }
+}
+
+class _Thumb extends StatelessWidget {
+  const _Thumb({required this.bytes, required this.isPdf});
+
+  final Uint8List? bytes;
+  final bool isPdf;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = bytes;
+    if (b != null) {
+      return Image.memory(b, fit: BoxFit.cover, gaplessPlayback: true);
+    }
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: Center(child: Icon(isPdf ? AppIcons.filePdf : AppIcons.image)),
+    );
+  }
+}
+
+class _Skeleton extends StatelessWidget {
+  const _Skeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(right: Space.sm),
+      child: Semantics(
+        label: l.attachProcessing,
+        child: SizedBox(
+          width: _tileSize,
+          height: _tileSize,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(Radii.md),
+            ),
+            child: const Center(
+              child: SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AddButton extends StatelessWidget {
+  const _AddButton({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(right: Space.sm),
+      child: SizedBox(
+        height: _tileSize,
+        child: OutlinedButton(onPressed: onPressed, child: Text(label)),
+      ),
+    );
+  }
+}
+
+class _AddSheet extends StatefulWidget {
+  const _AddSheet({required this.initial});
+
+  final AttachmentKind initial;
+
+  @override
+  State<_AddSheet> createState() => _AddSheetState();
+}
+
+class _AddSheetState extends State<_AddSheet> {
+  static const _kinds = [
+    AttachmentKind.photo,
+    AttachmentKind.receipt,
+    AttachmentKind.warrantyCard,
+    AttachmentKind.manual,
+  ];
+
+  late AttachmentKind _kind = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+            child: Text(
+              l.attachKindHeading,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(Space.lg),
+            child: Wrap(
+              spacing: Space.sm,
+              children: [
+                for (final k in _kinds)
+                  ChoiceChip(
+                    label: Text(attachmentKindLabel(l, k)),
+                    selected: _kind == k,
+                    onSelected: (_) => setState(() => _kind = k),
+                  ),
+              ],
+            ),
+          ),
+          for (final (icon, text, source) in [
+            (AppIcons.camera, l.attachSourceCamera, PickSource.camera),
+            (AppIcons.image, l.attachSourceGallery, PickSource.gallery),
+            (AppIcons.filePdf, l.attachSourcePdf, PickSource.pdf),
+          ])
+            ListTile(
+              leading: Icon(icon),
+              title: Text(text),
+              onTap: () => Navigator.pop(context, (_kind, source)),
+            ),
+        ],
+      ),
+    );
+  }
+}

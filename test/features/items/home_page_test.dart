@@ -13,6 +13,7 @@ import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
+import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
 
 const kitchen = Classifier(
@@ -55,6 +56,7 @@ void main() {
       failRestore: failRestore,
     );
     final overrides = <Override>[
+      ...FakeAttachmentBackend().overrides,
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),
       classifierRepositoryProvider.overrideWith(

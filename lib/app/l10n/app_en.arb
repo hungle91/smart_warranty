@@ -186,5 +186,33 @@
         "type": "String"
       }
     }
+  },
+  "attachStripLabel": "Attachments",
+  "attachAddPhoto": "+ Photo",
+  "attachAddReceipt": "+ Receipt",
+  "attachSheetTitle": "Add a file",
+  "attachKindHeading": "File type",
+  "kindPhoto": "Photo",
+  "kindReceipt": "Receipt",
+  "kindWarrantyCard": "Warranty card",
+  "kindManual": "Manual",
+  "kindServiceBill": "Service bill",
+  "kindOther": "Other",
+  "attachSourceCamera": "Take a photo",
+  "attachSourceGallery": "Choose a photo",
+  "attachSourcePdf": "Choose a PDF",
+  "attachRemove": "Remove file",
+  "attachProcessing": "Processing file",
+  "attachErrStorageFull": "Storage is full. Free up some space and try again.",
+  "attachErrTooLarge": "This file is too large (25 MB maximum).",
+  "attachErrUnsupported": "Only JPEG, PNG, WebP and PDF files are supported.",
+  "attachErrCorrupt": "This file could not be read.",
+  "attachPartialFail": "{count, plural, =1{Item saved, but 1 file could not be attached.} other{Item saved, but {count} files could not be attached.}}",
+  "@attachPartialFail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -181,4 +181,56 @@ void main() {
     expect(filesUnder(root), ['attachments${p.separator}abc.enc']);
     expect(filesUnder(cache), isEmpty);
   });
+  group('staging', () {
+    test('putStaged writes only under staging/', () async {
+      final r = await store().put('abc', bytes(50), bytes(5), staged: true);
+      final files = (r as Ok<StoredFiles>).value;
+      expect(files.blobPath, 'staging/abc.enc');
+      expect(files.thumbPath, 'staging/abc.thumb.enc');
+      expect(
+        filesUnder(root),
+        unorderedEquals([
+          p.join('staging', 'abc.enc'),
+          p.join('staging', 'abc.thumb.enc'),
+        ]),
+      );
+    });
+
+    test('commit moves staged files to their final place', () async {
+      final blob = bytes(70000);
+      final staged = await store().put('abc', blob, bytes(5), staged: true);
+      final r = await store().commit('abc', (staged as Ok<StoredFiles>).value);
+      final files = (r as Ok<StoredFiles>).value;
+      expect(files.blobPath, 'attachments/abc.enc');
+      expect(files.thumbPath, 'thumbs/abc.enc');
+      expect(
+        filesUnder(root),
+        unorderedEquals([
+          p.join('attachments', 'abc.enc'),
+          p.join('thumbs', 'abc.enc'),
+        ]),
+      );
+      final back = await store().readBytes('abc', files.blobPath);
+      expect((back as Ok<Uint8List>).value, blob);
+      final th = await store().readThumbnail('abc', files.thumbPath!);
+      expect((th as Ok<Uint8List>).value, bytes(5));
+    });
+
+    test('commit of a missing staged file fails and leaves nothing', () async {
+      final r = await store().commit(
+        'abc',
+        const StoredFiles(blobPath: 'staging/abc.enc'),
+      );
+      expect(r, isA<Err<StoredFiles>>());
+      expect(filesUnder(root), isEmpty);
+    });
+
+    test('cleanup wipes staging but keeps committed files', () async {
+      final s = store();
+      await s.put('keep', bytes(10), null);
+      await s.put('gone', bytes(10), bytes(5), staged: true);
+      await s.cleanupOnStart();
+      expect(filesUnder(root), [p.join('attachments', 'keep.enc')]);
+    });
+  });
 }

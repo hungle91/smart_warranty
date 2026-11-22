@@ -7,8 +7,12 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
+import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -18,6 +22,7 @@ import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
+import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
 
 void main() {
@@ -25,6 +30,7 @@ void main() {
 
   late FakeItemRepo repo;
   late FakeDraftStore drafts;
+  late FakeAttachmentBackend attachments;
 
   Future<void> openForm(
     WidgetTester tester, {
@@ -32,12 +38,15 @@ void main() {
     Item? existing,
     String locale = 'vi',
     Map<ClassifierKind, List<Classifier>> classifiers = const {},
+    FakeAttachmentBackend? backend,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repo = FakeItemRepo(existing: existing);
+    attachments = backend ?? FakeAttachmentBackend();
     final overrides = <Override>[
+      ...attachments.overrides,
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(drafts),
       classifierRepositoryProvider.overrideWith(
@@ -378,5 +387,204 @@ void main() {
     expect(find.text('Bạn có bản nháp chưa lưu'), findsNothing);
     expect(find.text('Đang gõ'), findsOneWidget);
     await flushDraftTimer(tester);
+  });
+  group('attachments', () {
+    Future<void> addFile(
+      WidgetTester tester,
+      String button,
+      String source,
+    ) async {
+      await tester.tap(find.widgetWithText(OutlinedButton, button));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(source));
+      await tester.pumpAndSettle();
+    }
+
+    Finder stagedTile(int n) => find.byKey(ValueKey('staged-staged-$n'));
+
+    testWidgets('adding a photo shows its thumbnail', (tester) async {
+      await openForm(tester);
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      expect(stagedTile(1), findsOneWidget);
+      expect(
+        find.descendant(of: stagedTile(1), matching: find.byType(Image)),
+        findsOneWidget,
+      );
+      expect(attachments.staged.single.kind, AttachmentKind.photo);
+      expect(attachments.picker.requested, [PickSource.gallery]);
+    });
+
+    testWidgets('+ Hóa đơn presets the receipt kind and saves it', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await tester.tap(find.widgetWithText(OutlinedButton, '+ Hóa đơn'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Hóa đơn'))
+            .selected,
+        isTrue,
+      );
+      await tester.tap(find.text('Chụp ảnh'));
+      await tester.pumpAndSettle();
+      expect(attachments.staged.single.kind, AttachmentKind.receipt);
+
+      await type(tester, 'Tên đồ *', 'Tủ lạnh');
+      await tapSave(tester);
+      final saved = attachments.applied.single;
+      expect(saved.$1, repo.created.single.id);
+      expect(saved.$2, ['staged-1']);
+      expect(saved.$4, [AttachmentKind.receipt]);
+    });
+
+    testWidgets('the kind can be changed in the sheet before picking', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await tester.tap(find.widgetWithText(OutlinedButton, '+ Ảnh'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Phiếu bảo hành'));
+      await tester.pump();
+      await tester.tap(find.text('Chọn tệp PDF'));
+      await tester.pumpAndSettle();
+      expect(attachments.staged.single.kind, AttachmentKind.warrantyCard);
+      expect(attachments.picker.requested, [PickSource.pdf]);
+    });
+
+    testWidgets('storage full shows a message and keeps the form', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await type(tester, 'Tên đồ *', 'Tủ lạnh');
+      attachments.stageFailure = const StorageFullFailure();
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      expect(
+        find.text('Bộ nhớ đầy. Hãy giải phóng dung lượng rồi thử lại.'),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<TextField>(field('Tên đồ *')).controller!.text,
+        'Tủ lạnh',
+      );
+      expect(find.byType(Image), findsNothing);
+      await flushDraftTimer(tester);
+    });
+
+    testWidgets('a file over 25 MB shows a friendly message', (tester) async {
+      await openForm(tester);
+      attachments.picker.next = (_) =>
+          const Err(ValidationFailure('too large', [AttachmentError.tooLarge]));
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      expect(find.text('Tệp quá lớn (tối đa 25 MB).'), findsOneWidget);
+    });
+
+    testWidgets('an unsupported file gets its own message', (tester) async {
+      await openForm(tester);
+      attachments.picker.next = (_) =>
+          const Err(ValidationFailure('x', [AttachmentError.unsupportedType]));
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      expect(
+        find.text('Chỉ nhận ảnh JPEG, PNG, WebP hoặc PDF.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('an unreadable file gets its own message', (tester) async {
+      await openForm(tester);
+      attachments.picker.next = (_) =>
+          const Err(ValidationFailure('x', [AttachmentError.corrupt]));
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      expect(find.text('Không đọc được tệp này.'), findsOneWidget);
+    });
+
+    testWidgets('discarding a new item deletes its staged files', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await tester.tap(find.byIcon(AppIcons.x));
+      await tester.pumpAndSettle();
+      expect(find.text('Bỏ thay đổi?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Bỏ'));
+      await tester.pumpAndSettle();
+      expect(attachments.discarded, ['staged-1']);
+      expect(attachments.applied, isEmpty);
+    });
+
+    testWidgets('removing a staged file from the menu deletes it', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await tester.tap(
+        find.descendant(
+          of: stagedTile(1),
+          matching: find.byType(PopupMenuButton<void>),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Xóa tệp'));
+      await tester.pumpAndSettle();
+      expect(stagedTile(1), findsNothing);
+      expect(attachments.discarded, ['staged-1']);
+    });
+
+    testWidgets('an existing attachment can be removed on save', (
+      tester,
+    ) async {
+      final backend = FakeAttachmentBackend();
+      backend.existing['i1'] = [
+        Attachment(
+          id: 'a1',
+          itemId: 'i1',
+          kind: AttachmentKind.receipt,
+          mimeType: 'application/pdf',
+          fileName: 'bill.pdf',
+          blobPath: 'attachments/a1.enc',
+          sizeBytes: 10,
+          sha256: 'x',
+          source: AttachmentSource.file,
+          createdAt: DateTime.utc(2026, 1, 1),
+        ),
+      ];
+      await openForm(
+        tester,
+        itemId: 'i1',
+        existing: const Item(id: 'i1', name: 'Tủ lạnh'),
+        backend: backend,
+      );
+      final tile = find.byKey(const ValueKey('existing-a1'));
+      expect(tile, findsOneWidget);
+      expect(find.byIcon(AppIcons.filePdf), findsOneWidget);
+
+      await tester.tap(
+        find.descendant(of: tile, matching: find.byType(PopupMenuButton<void>)),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Xóa tệp'));
+      await tester.pumpAndSettle();
+      expect(tile, findsNothing);
+      expect(backend.applied, isEmpty);
+
+      await tapSave(tester);
+      expect(backend.applied.single.$1, 'i1');
+      expect(backend.applied.single.$3, ['a1']);
+    });
+
+    testWidgets('failed attachments are reported after the item is saved', (
+      tester,
+    ) async {
+      await openForm(tester);
+      attachments.applyFailures = 2;
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await type(tester, 'Tên đồ *', 'Tủ lạnh');
+      await tapSave(tester);
+      expect(repo.created, hasLength(1));
+      expect(
+        find.text('Đã lưu đồ, nhưng 2 tệp chưa gắn được.'),
+        findsOneWidget,
+      );
+    });
   });
 }

@@ -36,22 +36,40 @@ class AttachmentStore {
   Future<Result<StoredFiles>> put(
     String id,
     Uint8List blob,
-    Uint8List? thumb,
-  ) async {
+    Uint8List? thumb, {
+    bool staged = false,
+  }) async {
     final needed =
         ((blob.length + (thumb?.length ?? 0)) * 1.2).ceil() + _spaceMargin;
     final free = await storage.freeBytes(root.path);
     if (free != null && free < needed) {
       return const Err(StorageFullFailure('not enough free space'));
     }
-    final blobPath = 'attachments/$id.enc';
-    final thumbPath = thumb == null ? null : 'thumbs/$id.enc';
+    final blobPath = staged ? 'staging/$id.enc' : 'attachments/$id.enc';
+    final thumbPath = thumb == null
+        ? null
+        : staged
+        ? 'staging/$id.thumb.enc'
+        : 'thumbs/$id.enc';
     try {
       await _write(blobPath, id, blob);
       if (thumb != null) await _write(thumbPath!, _thumbId(id), thumb);
       return Ok(StoredFiles(blobPath: blobPath, thumbPath: thumbPath));
     } catch (e) {
       await delete([blobPath, ?thumbPath]);
+      return Err(_failure(e));
+    }
+  }
+
+  Future<Result<StoredFiles>> commit(String id, StoredFiles staged) async {
+    final blobPath = 'attachments/$id.enc';
+    final thumbPath = staged.thumbPath == null ? null : 'thumbs/$id.enc';
+    try {
+      await _move(staged.blobPath, blobPath);
+      if (thumbPath != null) await _move(staged.thumbPath!, thumbPath);
+      return Ok(StoredFiles(blobPath: blobPath, thumbPath: thumbPath));
+    } catch (e) {
+      await delete([blobPath, ?thumbPath, staged.blobPath, ?staged.thumbPath]);
       return Err(_failure(e));
     }
   }
@@ -109,6 +127,10 @@ class AttachmentStore {
         if (e is File && e.path.endsWith('.tmp')) await _deleteQuietly(e);
       }
     }
+    final staging = Directory(p.join(root.path, 'staging'));
+    if (await staging.exists()) {
+      await staging.delete(recursive: true).catchError((_) => staging);
+    }
     if (await cache.exists()) {
       await for (final e in cache.list()) {
         await e.delete(recursive: true).catchError((_) => e);
@@ -117,6 +139,13 @@ class AttachmentStore {
   }
 
   File _file(String relative) => File(p.join(root.path, relative));
+
+  Future<void> _move(String from, String to) async {
+    final target = _file(to);
+    await target.parent.create(recursive: true);
+    await _file(from).rename(target.path);
+    await storage.syncDirectory(target.parent.path);
+  }
 
   Future<void> _write(String relative, String cipherId, Uint8List plain) async {
     final target = _file(relative);

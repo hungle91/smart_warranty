@@ -403,4 +403,75 @@ class AppLocalizationsVi extends AppLocalizations {
   String expiredAgo(String text) {
     return 'Hết hạn $text trước';
   }
+
+  @override
+  String get attachStripLabel => 'Tệp đính kèm';
+
+  @override
+  String get attachAddPhoto => '+ Ảnh';
+
+  @override
+  String get attachAddReceipt => '+ Hóa đơn';
+
+  @override
+  String get attachSheetTitle => 'Thêm tệp';
+
+  @override
+  String get attachKindHeading => 'Loại tệp';
+
+  @override
+  String get kindPhoto => 'Ảnh';
+
+  @override
+  String get kindReceipt => 'Hóa đơn';
+
+  @override
+  String get kindWarrantyCard => 'Phiếu bảo hành';
+
+  @override
+  String get kindManual => 'HDSD';
+
+  @override
+  String get kindServiceBill => 'Phiếu sửa chữa';
+
+  @override
+  String get kindOther => 'Khác';
+
+  @override
+  String get attachSourceCamera => 'Chụp ảnh';
+
+  @override
+  String get attachSourceGallery => 'Chọn ảnh từ thư viện';
+
+  @override
+  String get attachSourcePdf => 'Chọn tệp PDF';
+
+  @override
+  String get attachRemove => 'Xóa tệp';
+
+  @override
+  String get attachProcessing => 'Đang xử lý tệp';
+
+  @override
+  String get attachErrStorageFull =>
+      'Bộ nhớ đầy. Hãy giải phóng dung lượng rồi thử lại.';
+
+  @override
+  String get attachErrTooLarge => 'Tệp quá lớn (tối đa 25 MB).';
+
+  @override
+  String get attachErrUnsupported => 'Chỉ nhận ảnh JPEG, PNG, WebP hoặc PDF.';
+
+  @override
+  String get attachErrCorrupt => 'Không đọc được tệp này.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã lưu đồ, nhưng $count tệp chưa gắn được.',
+    );
+    return '$_temp0';
+  }
 }

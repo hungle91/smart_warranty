@@ -409,4 +409,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String expiredAgo(String text) {
     return 'Expired $text ago';
   }
+
+  @override
+  String get attachStripLabel => 'Attachments';
+
+  @override
+  String get attachAddPhoto => '+ Photo';
+
+  @override
+  String get attachAddReceipt => '+ Receipt';
+
+  @override
+  String get attachSheetTitle => 'Add a file';
+
+  @override
+  String get attachKindHeading => 'File type';
+
+  @override
+  String get kindPhoto => 'Photo';
+
+  @override
+  String get kindReceipt => 'Receipt';
+
+  @override
+  String get kindWarrantyCard => 'Warranty card';
+
+  @override
+  String get kindManual => 'Manual';
+
+  @override
+  String get kindServiceBill => 'Service bill';
+
+  @override
+  String get kindOther => 'Other';
+
+  @override
+  String get attachSourceCamera => 'Take a photo';
+
+  @override
+  String get attachSourceGallery => 'Choose a photo';
+
+  @override
+  String get attachSourcePdf => 'Choose a PDF';
+
+  @override
+  String get attachRemove => 'Remove file';
+
+  @override
+  String get attachProcessing => 'Processing file';
+
+  @override
+  String get attachErrStorageFull =>
+      'Storage is full. Free up some space and try again.';
+
+  @override
+  String get attachErrTooLarge => 'This file is too large (25 MB maximum).';
+
+  @override
+  String get attachErrUnsupported =>
+      'Only JPEG, PNG, WebP and PDF files are supported.';
+
+  @override
+  String get attachErrCorrupt => 'This file could not be read.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Item saved, but $count files could not be attached.',
+      one: 'Item saved, but 1 file could not be attached.',
+    );
+    return '$_temp0';
+  }
 }

@@ -81,13 +81,23 @@ void main() {
 
   DateTime clock() => now;
 
-  AddAttachment adder({AttachmentRepository? repository}) => AddAttachment(
-    repo: repository ?? repo,
-    items: items,
+  CommitStagedAttachment committer({AttachmentRepository? repository}) =>
+      CommitStagedAttachment(
+        repo: repository ?? repo,
+        store: Ok(store),
+        clock: clock,
+        limitCheck: (_) async => limit,
+      );
+
+  StageAttachment stager() => StageAttachment(
     store: Ok(store),
     processor: AttachmentProcessor(_NoPdfThumbs()),
-    clock: clock,
-    limitCheck: (_) async => limit,
+  );
+
+  AddAttachment adder({AttachmentRepository? repository}) => AddAttachment(
+    items: items,
+    stage: stager(),
+    commit: committer(repository: repository),
   );
 
   Future<Attachment> addJpg({String name = 'bill.jpg'}) async => ok(
@@ -174,7 +184,7 @@ void main() {
       expect(filesUnder(root), isEmpty);
     });
 
-    test('limit check can refuse before any work', () async {
+    test('limit check can refuse and leaves nothing behind', () async {
       limit = const ValidationFailure('free limit');
       final r = await adder()(
         itemId: itemId,
@@ -368,5 +378,80 @@ void main() {
       ]),
     );
     expect((await db.select(db.attachments).get()).map((r) => r.id), [kept.id]);
+  });
+  group('staged flow', () {
+    Future<StagedAttachment> stage({
+      AttachmentKind kind = AttachmentKind.receipt,
+    }) async => ok(
+      await stager()(
+        bytes: jpg(),
+        fileName: 'bill.jpg',
+        kind: kind,
+        source: AttachmentSource.gallery,
+      ),
+    );
+
+    test('staging writes only under staging/ and no row', () async {
+      final s = await stage();
+      expect(s.kind, AttachmentKind.receipt);
+      expect(s.thumbnail, isNotNull);
+      expect(
+        filesUnder(root),
+        unorderedEquals([
+          p.join('staging', '${s.id}.enc'),
+          p.join('staging', '${s.id}.thumb.enc'),
+        ]),
+      );
+      expect(await db.select(db.attachments).get(), isEmpty);
+    });
+
+    test('commit moves files into place and inserts the row', () async {
+      final s = await stage();
+      final a = ok(await committer()(itemId, s));
+      expect(a.id, s.id);
+      expect(a.kind, AttachmentKind.receipt);
+      expect(
+        filesUnder(root),
+        unorderedEquals([
+          p.join('attachments', '${s.id}.enc'),
+          p.join('thumbs', '${s.id}.enc'),
+        ]),
+      );
+    });
+
+    test('a refused commit deletes the staged files', () async {
+      final s = await stage();
+      limit = const ValidationFailure('free limit');
+      expect(fail(await committer()(itemId, s)).message, 'free limit');
+      expect(filesUnder(root), isEmpty);
+    });
+
+    test('discard removes staged files', () async {
+      final s = await stage();
+      await DiscardStaged(Ok(store))([s]);
+      expect(filesUnder(root), isEmpty);
+    });
+
+    test('apply commits additions and removes marked attachments', () async {
+      final old = await addJpg(name: 'old.jpg');
+      final s = await stage(kind: AttachmentKind.warrantyCard);
+      final failed = await ApplyAttachmentChanges(
+        committer(),
+        DeleteAttachment(repo),
+      )(itemId, add: [s], removeIds: [old.id]);
+      expect(failed, 0);
+      final live = await WatchAttachments(repo)(itemId).first;
+      expect(live.map((a) => a.id), [s.id]);
+      expect(live.single.kind, AttachmentKind.warrantyCard);
+    });
+
+    test('apply counts changes that fail', () async {
+      final s = await stage();
+      final failed = await ApplyAttachmentChanges(
+        committer(),
+        DeleteAttachment(repo),
+      )(itemId, add: [s], removeIds: ['missing']);
+      expect(failed, 1);
+    });
   });
 }

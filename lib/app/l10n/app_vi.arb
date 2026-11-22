@@ -186,5 +186,33 @@
         "type": "String"
       }
     }
+  },
+  "attachStripLabel": "Tệp đính kèm",
+  "attachAddPhoto": "+ Ảnh",
+  "attachAddReceipt": "+ Hóa đơn",
+  "attachSheetTitle": "Thêm tệp",
+  "attachKindHeading": "Loại tệp",
+  "kindPhoto": "Ảnh",
+  "kindReceipt": "Hóa đơn",
+  "kindWarrantyCard": "Phiếu bảo hành",
+  "kindManual": "HDSD",
+  "kindServiceBill": "Phiếu sửa chữa",
+  "kindOther": "Khác",
+  "attachSourceCamera": "Chụp ảnh",
+  "attachSourceGallery": "Chọn ảnh từ thư viện",
+  "attachSourcePdf": "Chọn tệp PDF",
+  "attachRemove": "Xóa tệp",
+  "attachProcessing": "Đang xử lý tệp",
+  "attachErrStorageFull": "Bộ nhớ đầy. Hãy giải phóng dung lượng rồi thử lại.",
+  "attachErrTooLarge": "Tệp quá lớn (tối đa 25 MB).",
+  "attachErrUnsupported": "Chỉ nhận ảnh JPEG, PNG, WebP hoặc PDF.",
+  "attachErrCorrupt": "Không đọc được tệp này.",
+  "attachPartialFail": "{count, plural, other{Đã lưu đồ, nhưng {count} tệp chưa gắn được.}}",
+  "@attachPartialFail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

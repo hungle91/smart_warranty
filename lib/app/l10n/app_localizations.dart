@@ -799,6 +799,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired {text} ago'**
   String expiredAgo(String text);
+
+  /// No description provided for @attachStripLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachStripLabel;
+
+  /// No description provided for @attachAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Photo'**
+  String get attachAddPhoto;
+
+  /// No description provided for @attachAddReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Receipt'**
+  String get attachAddReceipt;
+
+  /// No description provided for @attachSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a file'**
+  String get attachSheetTitle;
+
+  /// No description provided for @attachKindHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'File type'**
+  String get attachKindHeading;
+
+  /// No description provided for @kindPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get kindPhoto;
+
+  /// No description provided for @kindReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get kindReceipt;
+
+  /// No description provided for @kindWarrantyCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty card'**
+  String get kindWarrantyCard;
+
+  /// No description provided for @kindManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get kindManual;
+
+  /// No description provided for @kindServiceBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Service bill'**
+  String get kindServiceBill;
+
+  /// No description provided for @kindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kindOther;
+
+  /// No description provided for @attachSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get attachSourceCamera;
+
+  /// No description provided for @attachSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get attachSourceGallery;
+
+  /// No description provided for @attachSourcePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF'**
+  String get attachSourcePdf;
+
+  /// No description provided for @attachRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove file'**
+  String get attachRemove;
+
+  /// No description provided for @attachProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing file'**
+  String get attachProcessing;
+
+  /// No description provided for @attachErrStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage is full. Free up some space and try again.'**
+  String get attachErrStorageFull;
+
+  /// No description provided for @attachErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large (25 MB maximum).'**
+  String get attachErrTooLarge;
+
+  /// No description provided for @attachErrUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPEG, PNG, WebP and PDF files are supported.'**
+  String get attachErrUnsupported;
+
+  /// No description provided for @attachErrCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be read.'**
+  String get attachErrCorrupt;
+
+  /// No description provided for @attachPartialFail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Item saved, but 1 file could not be attached.} other{Item saved, but {count} files could not be attached.}}'**
+  String attachPartialFail(int count);
 }
 
 class _AppLocalizationsDelegate

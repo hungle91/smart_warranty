@@ -1,12 +1,18 @@
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/files/attachment_processor.dart';
 import '../../core/files/pdf_rasterizer.dart';
 import '../../core/files/printing_pdf_rasterizer.dart';
 import '../../core/providers.dart';
+import '../../core/utils/result.dart';
 import '../items/providers.dart';
 import 'application/attachment_use_cases.dart';
 import 'data/drift_attachment_repository.dart';
+import 'data/system_attachment_picker.dart';
+import 'domain/attachment.dart';
+import 'domain/attachment_picker.dart';
 import 'domain/attachment_repository.dart';
 
 final attachmentRepositoryProvider = Provider<AttachmentRepository>(
@@ -25,14 +31,38 @@ final attachmentLimitCheckProvider = Provider<AttachmentLimitCheck>(
   (ref) => allowAnyAttachmentCount,
 );
 
-final addAttachmentProvider = Provider<AddAttachment>(
-  (ref) => AddAttachment(
-    repo: ref.watch(attachmentRepositoryProvider),
-    items: ref.watch(itemRepositoryProvider),
+final stageAttachmentProvider = Provider<StageAttachment>(
+  (ref) => StageAttachment(
     store: ref.watch(attachmentStoreProvider),
     processor: AttachmentProcessor(ref.watch(pdfRasterizerProvider)),
+  ),
+);
+
+final commitStagedAttachmentProvider = Provider<CommitStagedAttachment>(
+  (ref) => CommitStagedAttachment(
+    repo: ref.watch(attachmentRepositoryProvider),
+    store: ref.watch(attachmentStoreProvider),
     clock: ref.watch(clockProvider),
     limitCheck: ref.watch(attachmentLimitCheckProvider),
+  ),
+);
+
+final discardStagedProvider = Provider<DiscardStaged>(
+  (ref) => DiscardStaged(ref.watch(attachmentStoreProvider)),
+);
+
+final addAttachmentProvider = Provider<AddAttachment>(
+  (ref) => AddAttachment(
+    items: ref.watch(itemRepositoryProvider),
+    stage: ref.watch(stageAttachmentProvider),
+    commit: ref.watch(commitStagedAttachmentProvider),
+  ),
+);
+
+final applyAttachmentChangesProvider = Provider<ApplyAttachmentChanges>(
+  (ref) => ApplyAttachmentChanges(
+    ref.watch(commitStagedAttachmentProvider),
+    ref.watch(deleteAttachmentProvider),
   ),
 );
 
@@ -61,3 +91,21 @@ final openAttachmentProvider = Provider<OpenAttachment>(
     ref.watch(attachmentStoreProvider),
   ),
 );
+
+final attachmentPickerProvider = Provider<AttachmentPicker>(
+  (ref) => SystemAttachmentPicker(),
+);
+
+final itemAttachmentsProvider = StreamProvider.autoDispose
+    .family<List<Attachment>, String>(
+      (ref, itemId) => ref.watch(watchAttachmentsProvider)(itemId),
+    );
+
+final attachmentThumbnailProvider = FutureProvider.autoDispose
+    .family<Uint8List?, String>((ref, id) async {
+      final r = await ref.watch(openThumbnailProvider)(id);
+      return switch (r) {
+        Ok(:final value) => value,
+        Err() => null,
+      };
+    });

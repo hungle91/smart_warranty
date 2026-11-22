@@ -1,0 +1,116 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/utils/result.dart';
+import '../domain/attachment.dart';
+import '../domain/attachment_picker.dart';
+import '../providers.dart';
+import 'attachment_use_cases.dart';
+
+class AttachmentStripState {
+  const AttachmentStripState({
+    this.staged = const [],
+    this.removedIds = const {},
+    this.pending = 0,
+  });
+
+  final List<StagedAttachment> staged;
+  final Set<String> removedIds;
+  final int pending;
+
+  bool get hasChanges => staged.isNotEmpty || removedIds.isNotEmpty;
+  bool get busy => pending > 0;
+}
+
+/// Attachment edits of an item form. Nothing touches the DB until [apply].
+final attachmentStripProvider = NotifierProvider.autoDispose
+    .family<AttachmentStripController, AttachmentStripState, String?>(
+      AttachmentStripController.new,
+    );
+
+class AttachmentStripController extends Notifier<AttachmentStripState> {
+  AttachmentStripController(this.itemId);
+
+  final String? itemId;
+  final _staged = <StagedAttachment>[];
+
+  @override
+  AttachmentStripState build() {
+    final discard = ref.read(discardStagedProvider);
+    ref.onDispose(() => discard(List.of(_staged)));
+    return const AttachmentStripState();
+  }
+
+  Future<AppFailure?> add(PickSource source, AttachmentKind kind) async {
+    final discard = ref.read(discardStagedProvider);
+    state = _with(pending: state.pending + 1);
+    try {
+      final picked = await ref.read(attachmentPickerProvider).pick(source);
+      if (!ref.mounted) return null;
+      final PickedInput input;
+      switch (picked) {
+        case Err(:final failure):
+          return failure;
+        case Ok(value: null):
+          return null;
+        case Ok(:final value?):
+          input = value;
+      }
+      final staged = await ref.read(stageAttachmentProvider)(
+        bytes: input.bytes,
+        fileName: input.name,
+        kind: kind,
+        source: input.source,
+      );
+      if (!ref.mounted) {
+        if (staged case Ok(:final value)) await discard([value]);
+        return null;
+      }
+      switch (staged) {
+        case Err(:final failure):
+          return failure;
+        case Ok(:final value):
+          _staged.add(value);
+          state = _with(staged: List.of(_staged));
+          return null;
+      }
+    } finally {
+      if (ref.mounted) state = _with(pending: state.pending - 1);
+    }
+  }
+
+  Future<void> removeStaged(String id) async {
+    final index = _staged.indexWhere((s) => s.id == id);
+    if (index < 0) return;
+    final removed = _staged.removeAt(index);
+    state = _with(staged: List.of(_staged));
+    await _discardOne(removed);
+  }
+
+  void removeExisting(String id) =>
+      state = _with(removedIds: {...state.removedIds, id});
+
+  Future<int> apply(String savedItemId) async {
+    final add = List.of(_staged);
+    final remove = state.removedIds;
+    _staged.clear();
+    state = _with(staged: const [], removedIds: const {});
+    return ref.read(applyAttachmentChangesProvider)(
+      savedItemId,
+      add: add,
+      removeIds: remove,
+    );
+  }
+
+  Future<void> _discardOne(StagedAttachment s) =>
+      ref.read(discardStagedProvider)([s]);
+
+  AttachmentStripState _with({
+    List<StagedAttachment>? staged,
+    Set<String>? removedIds,
+    int? pending,
+  }) => AttachmentStripState(
+    staged: staged ?? state.staged,
+    removedIds: removedIds ?? state.removedIds,
+    pending: pending ?? state.pending,
+  );
+}

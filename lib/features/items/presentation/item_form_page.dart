@@ -8,6 +8,8 @@ import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../attachments/application/attachment_strip_controller.dart';
+import '../../attachments/presentation/attachment_strip.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/presentation/classifier_picker.dart';
@@ -85,6 +87,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   final _scroll = ScrollController();
   var _detailsOpen = false;
   var _invoiceOpen = false;
+  var _finishing = false;
 
   String get _locale => _args.locale;
 
@@ -214,13 +217,32 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   }
 
   Future<void> _save() async {
+    if (_finishing) return;
     final outcome = await _ctrl.submit();
     if (!mounted) return;
     final l = AppLocalizations.of(context);
     switch (outcome) {
-      case SubmitDone():
-        HapticFeedback.mediumImpact();
-        Navigator.of(context).pop();
+      case SubmitDone(:final item):
+        _finishing = true;
+        final messenger = ScaffoldMessenger.of(context);
+        final navigator = Navigator.of(context);
+        final int failed;
+        try {
+          failed = await ref
+              .read(attachmentStripProvider(widget.base?.id).notifier)
+              .apply(item.id);
+        } finally {
+          _finishing = false;
+        }
+        if (mounted) {
+          HapticFeedback.mediumImpact();
+          navigator.pop();
+        }
+        if (failed > 0) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l.attachPartialFail(failed))),
+          );
+        }
       case SubmitInvalid(:final firstField):
         _reveal(firstField);
       case SubmitFailed(:final failure):
@@ -307,6 +329,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final view = ref.watch(itemFormProvider(_args));
+    final strip = ref.watch(attachmentStripProvider(widget.base?.id));
     final ctrl = _ctrl;
     final errors = ctrl.visibleErrors;
     Widget? err(ItemField f) {
@@ -327,7 +350,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     const gap = SizedBox(height: 16);
 
     return PopScope(
-      canPop: view.saved || (!view.dirty && !view.saving),
+      canPop: view.saved || (!view.dirty && !strip.hasChanges && !view.saving),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmDiscard();
       },
@@ -346,6 +369,8 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
           controller: _scroll,
           padding: const EdgeInsets.all(16),
           children: [
+            AttachmentStrip(itemId: widget.base?.id),
+            gap,
             _textField(
               ItemField.name,
               l.fieldName,
@@ -562,7 +587,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         ),
         bottomNavigationBar: PrimaryBar(
           label: l.actionSave,
-          saving: view.saving,
+          saving: view.saving || strip.busy,
           onPressed: _save,
         ),
       ),
