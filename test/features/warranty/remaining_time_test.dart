@@ -5,7 +5,7 @@ import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 DateTime d(int y, int m, int day) => DateTime.utc(y, m, day);
 
 RemainingTime rt(DateTime? end, DateTime today) =>
-    remainingTimeOf(warrantyInfoOf(end, today), today);
+    remainingTimeOf(warrantyInfoOf(end, today));
 
 void main() {
   final today = d(2026, 6, 15);

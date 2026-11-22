@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
+import 'package:smart_warranty/app/theme/status_colors.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/warranty/domain/remaining_time.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
@@ -28,7 +29,7 @@ String format(String locale, DateTime? end, DateTime today) {
   final info = warrantyInfoOf(end, today);
   return remainingText(
     lookupAppLocalizations(Locale(locale)),
-    remainingTimeOf(info, today),
+    remainingTimeOf(info),
   );
 }
 
@@ -90,6 +91,61 @@ void main() {
     });
   });
 
+  group('StatusBadge variants', () {
+    testWidgets('english labels', (tester) async {
+      await tester.pumpWidget(
+        host(
+          const StatusBadge(status: WarrantyStatus.expiringSoon),
+          locale: 'en',
+        ),
+      );
+      expect(find.text('Expiring soon'), findsOneWidget);
+    });
+
+    testWidgets('dark theme uses dark tone', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('vi'),
+          theme: buildTheme(Brightness.dark),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(
+            body: StatusBadge(status: WarrantyStatus.expired),
+          ),
+        ),
+      );
+      final box = tester.widget<DecoratedBox>(find.byType(DecoratedBox).last);
+      expect(
+        (box.decoration as BoxDecoration).color,
+        StatusColors.dark.expired.bg,
+      );
+    });
+
+    testWidgets('long label ellipsizes at large text scale', (tester) async {
+      tester.view.physicalSize = const Size(200, 400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(3)),
+          child: host(
+            const SizedBox(
+              width: 120,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: StatusBadge(status: WarrantyStatus.none),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('expiringSoonDaysProvider', () {
     int read(Map<String, String> settings) {
       final c = ProviderContainer(
@@ -100,6 +156,10 @@ void main() {
     }
 
     test('defaults to 30', () => expect(read({}), 30));
+    test(
+      'negative falls back',
+      () => expect(read({'expiring_soon_days': '-5'}), 30),
+    );
     test('reads setting', () => expect(read({'expiring_soon_days': '14'}), 14));
     test(
       'invalid falls back',

@@ -22,7 +22,7 @@ class RemainingTime {
 const _maxDaysUnit = 30;
 
 /// Rounds down to the largest unit: calendar months/years beyond 30 days.
-RemainingTime remainingTimeOf(WarrantyInfo info, DateTime today) {
+RemainingTime remainingTimeOf(WarrantyInfo info) {
   final daysLeft = info.daysLeft;
   final end = info.end;
   if (daysLeft == null || end == null) {
@@ -33,6 +33,7 @@ RemainingTime remainingTimeOf(WarrantyInfo info, DateTime today) {
     return const RemainingTime(RemainingKind.yesterday, expired: true);
   }
   final expired = daysLeft < 0;
+  final today = fromEpochDay(toEpochDay(end) - daysLeft);
   if (daysLeft.abs() <= _maxDaysUnit) {
     return RemainingTime(
       RemainingKind.days,

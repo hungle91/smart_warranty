@@ -726,8 +726,11 @@ Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom`
 | 0 (ngày cuối, vẫn còn bảo hành) | "Hôm nay là ngày cuối bảo hành" |
 | < 0 | "Hết hạn 3 tháng trước" ("Hết hạn hôm qua" khi -1) |
 
-Hạn bảo hành tính cả ngày cuối: ngày đó trạng thái vẫn là Sắp hết, từ hôm sau mới là Đã hết.
 | Không có dữ liệu | "Chưa có thông tin bảo hành" |
+
+Hạn bảo hành tính cả ngày cuối: ngày đó trạng thái vẫn là Sắp hết, từ hôm sau mới là Đã hết.
+
+Quy tắc làm tròn: từ 31 ngày trở lên tính theo tháng lịch và làm tròn xuống, chỉ hiện năm/tháng khác 0 (đúng 12 tháng hiện "Còn 1 năm"; 1 năm 0 tháng không hiện "0 tháng"). Quá hạn dùng cùng quy tắc: "Hết hạn 2 ngày trước" (2–30 ngày), "Hết hạn 3 tháng trước" (> 30 ngày).
 
 Tất cả chuỗi nằm trong ARB và dùng `intl` plural/select. Chuỗi cố định trong code bị chặn bằng lint.
 
