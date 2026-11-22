@@ -7,18 +7,21 @@ import 'package:path/path.dart' as p;
 import 'package:smart_warranty/core/crypto/crypto_service.dart';
 import 'package:smart_warranty/core/crypto/file_cipher.dart';
 import 'package:smart_warranty/core/files/attachment_store.dart';
-import 'package:smart_warranty/core/files/free_space.dart';
+import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 
-class FakeFreeSpace implements FreeSpace {
-  FakeFreeSpace(this.free);
+class FakeStorage implements DeviceStorage {
+  FakeStorage(this.free);
   int? free;
+  final synced = <String>[];
   @override
   Future<int?> freeBytes(String path) async => free;
+  @override
+  Future<void> syncDirectory(String path) async => synced.add(path);
 }
 
 class FailingCipher extends FileCipher {
-  FailingCipher(super.key, {required this.failOn});
+  FailingCipher(super.keyOf, {required this.failOn});
   final bool Function(String id) failOn;
 
   @override
@@ -41,25 +44,25 @@ List<String> filesUnder(Directory d) => d.existsSync()
 void main() {
   late Directory root;
   late Directory cache;
-  late SecretKey key;
+  late Future<SecretKey> Function() key;
   late FileCipher cipher;
-  late FakeFreeSpace space;
+  late FakeStorage space;
 
   setUp(() async {
     final tmp = await Directory.systemTemp.createTemp('store_test');
     addTearDown(() => tmp.delete(recursive: true));
     root = Directory(p.join(tmp.path, 'docs'))..createSync();
     cache = Directory(p.join(tmp.path, 'cache'))..createSync();
-    key = await CryptoService(Uint8List.fromList(List.filled(32, 5))).fileKey();
+    key = CryptoService(Uint8List.fromList(List.filled(32, 5))).fileKey;
     cipher = FileCipher(key);
-    space = FakeFreeSpace(null);
+    space = FakeStorage(null);
   });
 
   AttachmentStore store([FileCipher? c]) => AttachmentStore(
     root: root,
     cache: cache,
     cipher: c ?? cipher,
-    freeSpace: space,
+    storage: space,
   );
 
   test('put then read round-trips blob and thumbnail', () async {
@@ -80,6 +83,20 @@ void main() {
     expect((back as Ok<Uint8List>).value, blob);
     final th = await store().readBytes('thumb:abc', stored.thumbPath!);
     expect((th as Ok<Uint8List>).value, thumb);
+  });
+
+  test('put syncs the parent directories after renaming', () async {
+    await store().put('abc', bytes(10), bytes(5));
+    expect(space.synced, [
+      p.join(root.path, 'attachments'),
+      p.join(root.path, 'thumbs'),
+    ]);
+  });
+
+  test('readThumbnail hides the thumbnail cipher id', () async {
+    await store().put('abc', bytes(10), bytes(5));
+    final r = await store().readThumbnail('abc', 'thumbs/abc.enc');
+    expect((r as Ok<Uint8List>).value, bytes(5));
   });
 
   test('put without thumbnail has no thumb path', () async {

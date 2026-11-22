@@ -17,7 +17,7 @@ void main() {
 
   setUp(() async {
     final service = CryptoService(Uint8List.fromList(List.filled(32, 7)));
-    cipher = FileCipher(await service.fileKey());
+    cipher = FileCipher(service.fileKey);
   });
 
   Future<Uint8List> seal(String id, Uint8List plain) async {
@@ -130,7 +130,7 @@ void main() {
 
     test('a different key', () async {
       final other = FileCipher(
-        await CryptoService(Uint8List.fromList(List.filled(32, 9))).fileKey(),
+        CryptoService(Uint8List.fromList(List.filled(32, 9))).fileKey,
       );
       final sealed = await seal('a', plain);
       await expectLater(

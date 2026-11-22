@@ -11,7 +11,7 @@ import 'package:smart_warranty/core/crypto/file_cipher.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/files/attachment_store.dart';
-import 'package:smart_warranty/core/files/free_space.dart';
+import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_use_cases.dart';
@@ -27,10 +27,12 @@ class _NoPdfThumbs implements PdfRasterizer {
   Future<Uint8List?> firstPage(Uint8List pdf) async => null;
 }
 
-class _FreeSpace implements FreeSpace {
+class _Storage implements DeviceStorage {
   int? free;
   @override
   Future<int?> freeBytes(String path) async => free;
+  @override
+  Future<void> syncDirectory(String path) async {}
 }
 
 class _FailingInsertRepo extends DriftAttachmentRepository {
@@ -70,7 +72,7 @@ void main() {
   late Directory root;
   late AppDatabase db;
   late DateTime now;
-  late _FreeSpace space;
+  late _Storage space;
   late AttachmentStore store;
   late DriftItemRepository items;
   late DriftAttachmentRepository repo;
@@ -104,13 +106,13 @@ void main() {
     root = Directory(p.join(tmp.path, 'docs'))..createSync();
     now = DateTime.utc(2026, 6, 15, 10);
     limit = null;
-    space = _FreeSpace();
+    space = _Storage();
     final crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
     store = AttachmentStore(
       root: root,
       cache: Directory(p.join(tmp.path, 'cache')),
-      cipher: FileCipher(await crypto.fileKey()),
-      freeSpace: space,
+      cipher: FileCipher(crypto.fileKey),
+      storage: space,
     );
     db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -278,6 +280,43 @@ void main() {
         expect(one.path, isNot(two.path));
       },
     );
+
+    test('releasing cached content deletes the decrypted copy', () async {
+      final a = ok(
+        await adder()(
+          itemId: itemId,
+          bytes: pdf(11 * 1024 * 1024),
+          fileName: 'm.pdf',
+          kind: AttachmentKind.manual,
+          source: AttachmentSource.file,
+        ),
+      );
+      final content = ok(await OpenAttachment(repo, Ok(store))(a.id));
+      final file = (content as CachedFileContent).file;
+      expect(file.existsSync(), isTrue);
+      await content.release();
+      expect(file.existsSync(), isFalse);
+      await content.release();
+    });
+
+    test('OpenThumbnail returns the thumbnail, null without one', () async {
+      final withThumb = await addJpg();
+      final open = OpenThumbnail(repo, Ok(store));
+      final bytes = ok(await open(withThumb.id));
+      expect(img.decodeJpg(bytes!), isNotNull);
+      final pdfOnly = ok(
+        await adder()(
+          itemId: itemId,
+          bytes: pdf(1000),
+          fileName: 'm.pdf',
+          kind: AttachmentKind.manual,
+          source: AttachmentSource.file,
+        ),
+      );
+      expect(ok(await open(pdfOnly.id)), isNull);
+      ok(await DeleteAttachment(repo)(withThumb.id));
+      expect(fail(await open(withThumb.id)), isA<NotFoundFailure>());
+    });
 
     test('files of 10 MB or more are opened through the cache', () async {
       final a = ok(

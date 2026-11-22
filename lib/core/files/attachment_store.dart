@@ -5,7 +5,7 @@ import 'package:path/path.dart' as p;
 
 import '../crypto/file_cipher.dart';
 import '../utils/result.dart';
-import 'free_space.dart';
+import 'device_storage.dart';
 
 class StoredFiles {
   const StoredFiles({required this.blobPath, this.thumbPath});
@@ -20,18 +20,18 @@ class AttachmentStore {
     required this.root,
     required this.cache,
     required this.cipher,
-    required this.freeSpace,
+    required this.storage,
   });
 
   final Directory root;
   final Directory cache;
   final FileCipher cipher;
-  final FreeSpace freeSpace;
+  final DeviceStorage storage;
 
   static const _enospc = 28;
   static const _spaceMargin = 1024 * 1024;
 
-  static String thumbId(String id) => 'thumb:$id';
+  static String _thumbId(String id) => 'thumb:$id';
 
   Future<Result<StoredFiles>> put(
     String id,
@@ -40,7 +40,7 @@ class AttachmentStore {
   ) async {
     final needed =
         ((blob.length + (thumb?.length ?? 0)) * 1.2).ceil() + _spaceMargin;
-    final free = await freeSpace.freeBytes(root.path);
+    final free = await storage.freeBytes(root.path);
     if (free != null && free < needed) {
       return const Err(StorageFullFailure('not enough free space'));
     }
@@ -48,7 +48,7 @@ class AttachmentStore {
     final thumbPath = thumb == null ? null : 'thumbs/$id.enc';
     try {
       await _write(blobPath, id, blob);
-      if (thumb != null) await _write(thumbPath!, thumbId(id), thumb);
+      if (thumb != null) await _write(thumbPath!, _thumbId(id), thumb);
       return Ok(StoredFiles(blobPath: blobPath, thumbPath: thumbPath));
     } catch (e) {
       await delete([blobPath, ?thumbPath]);
@@ -67,6 +67,9 @@ class AttachmentStore {
       return Err(_failure(e));
     }
   }
+
+  Future<Result<Uint8List>> readThumbnail(String id, String path) =>
+      readBytes(_thumbId(id), path);
 
   Future<Result<File>> readToCache(
     String cipherId,
@@ -130,6 +133,7 @@ class AttachmentStore {
         await out.close();
       }
       await tmp.rename(target.path);
+      await storage.syncDirectory(target.parent.path);
     } catch (_) {
       await _deleteQuietly(tmp);
       rethrow;

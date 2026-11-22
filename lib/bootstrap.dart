@@ -15,7 +15,7 @@ import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
 import 'core/files/attachment_store.dart';
-import 'core/files/free_space.dart';
+import 'core/files/device_storage.dart';
 import 'core/providers.dart';
 import 'core/utils/result.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
@@ -65,14 +65,14 @@ Future<void> bootstrap() async {
         cache: Directory(
           p.join((await getTemporaryDirectory()).path, 'attachment_cache'),
         ),
-        cipher: FileCipher(await value.fileKey()),
-        freeSpace: const PlatformFreeSpace(),
+        cipher: FileCipher(value.fileKey),
+        storage: const PlatformDeviceStorage(),
       ),
     ),
     Err(:final failure) => Err(failure),
   };
   if (attachmentStore case Ok(:final value)) {
-    await value.cleanupOnStart();
+    WidgetsBinding.instance.addPostFrameCallback((_) => value.cleanupOnStart());
   }
 
   runApp(

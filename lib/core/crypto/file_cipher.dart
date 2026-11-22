@@ -15,7 +15,7 @@ class FileCipherException implements Exception {
 /// AAD binds id, chunk index and the last-chunk flag, so truncation and
 /// reordering fail authentication.
 class FileCipher {
-  FileCipher(this._key);
+  FileCipher(this._keyOf);
 
   static const chunkSize = 64 * 1024;
   static const _version = 1;
@@ -26,10 +26,11 @@ class FileCipher {
   static const _overhead = _nonceLen + _tagLen;
   static const _maxChunkSize = 1024 * 1024;
 
-  final SecretKey _key;
+  final Future<SecretKey> Function() _keyOf;
   final _aes = AesGcm.with256bits();
 
   Stream<Uint8List> encrypt(String id, Uint8List plain) async* {
+    final key = await _keyOf();
     yield Uint8List.fromList([
       ..._magic,
       _version,
@@ -46,7 +47,7 @@ class FileCipher {
       );
       final box = await _aes.encrypt(
         part,
-        secretKey: _key,
+        secretKey: key,
         aad: _aad(id, i, i == chunks - 1),
       );
       yield Uint8List.fromList([
@@ -58,6 +59,7 @@ class FileCipher {
   }
 
   Stream<Uint8List> decrypt(String id, Stream<List<int>> input) async* {
+    final key = await _keyOf();
     final buffer = BytesBuilder(copy: false);
     var header = true;
     var frameLen = 0;
@@ -72,7 +74,7 @@ class FileCipher {
               nonce: frame.sublist(0, _nonceLen),
               mac: Mac(frame.sublist(frame.length - _tagLen)),
             ),
-            secretKey: _key,
+            secretKey: key,
             aad: _aad(id, index++, last),
           ),
         );

@@ -415,7 +415,7 @@ flowchart LR
 
 - **DEK (Data Encryption Key):** 32 byte ngẫu nhiên, tạo khi cài lần đầu. Lưu trong `flutter_secure_storage`; trên Android nó được bọc bởi key Keystore (`encryptedSharedPreferences` / AES Keystore).
 - **Định dạng field:** `0x01 | nonce(12) | ciphertext | tag(16)`. AAD = `table:column:rowId` để chặn hoán đổi ciphertext giữa các row.
-- **File đính kèm:** chunk 64 KiB, mỗi chunk AES-GCM với nonce = `prefix(8) || counter(4)`. AAD = `attachmentId || chunkIndex || isLast`. Chống cắt xén và hoán vị chunk (học theo frame design của app_01/K20).
+- **File đính kèm:** chunk 64 KiB, mỗi chunk AES-GCM với nonce ngẫu nhiên 12 byte ghi ngay trước ciphertext (`nonce(12) || ciphertext || tag(16)`). Header `SWAT | version | chunkSize u32`. Khóa là subkey HKDF dẫn xuất từ DEK (`info = smart_warranty:file`), tách miền với mã hóa field. AAD = `attachmentId || chunkIndex || isLast`. Chống cắt xén và hoán vị chunk (học theo frame design của app_01/K20).
 - **Preview:** giải mã vào `cache/preview/` và xóa khi rời màn hình hoặc khi app khởi động. Hoặc giải mã thẳng vào bộ nhớ nếu file < 10 MB.
 - **Mất DEK** (người dùng xóa dữ liệu app hoặc đổi máy): dữ liệu cục bộ không đọc được nữa. UI phải nói rõ điều này và khuyến khích backup. Đây là trade-off có chủ ý, giống app_01.
 - `CryptoService` chạy trong `Isolate` (`compute`) với file lớn.

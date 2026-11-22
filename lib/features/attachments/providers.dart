@@ -48,6 +48,13 @@ final watchAttachmentsProvider = Provider<WatchAttachments>(
   (ref) => WatchAttachments(ref.watch(attachmentRepositoryProvider)),
 );
 
+final openThumbnailProvider = Provider<OpenThumbnail>(
+  (ref) => OpenThumbnail(
+    ref.watch(attachmentRepositoryProvider),
+    ref.watch(attachmentStoreProvider),
+  ),
+);
+
 final openAttachmentProvider = Provider<OpenAttachment>(
   (ref) => OpenAttachment(
     ref.watch(attachmentRepositoryProvider),

@@ -132,6 +132,9 @@ class WatchAttachments {
 sealed class AttachmentContent {
   const AttachmentContent(this.mimeType);
   final String mimeType;
+
+  /// Call when the viewer is closed; removes any decrypted copy on disk.
+  Future<void> release() async {}
 }
 
 class InMemoryContent extends AttachmentContent {
@@ -142,6 +145,15 @@ class InMemoryContent extends AttachmentContent {
 class CachedFileContent extends AttachmentContent {
   const CachedFileContent(this.file, super.mimeType);
   final File file;
+
+  @override
+  Future<void> release() async {
+    try {
+      if (await file.exists()) await file.delete();
+    } on FileSystemException {
+      return;
+    }
+  }
 }
 
 class OpenAttachment {
@@ -176,6 +188,34 @@ class OpenAttachment {
     );
     return switch (r) {
       Ok(:final value) => Ok(CachedFileContent(value, a.mimeType)),
+      Err(:final failure) => Err(failure),
+    };
+  }
+}
+
+class OpenThumbnail {
+  OpenThumbnail(this._repo, this._store);
+
+  final AttachmentRepository _repo;
+  final Result<AttachmentStore> _store;
+
+  /// Ok(null) when the attachment has no thumbnail (e.g. an unrenderable PDF).
+  Future<Result<Uint8List?>> call(String id) async {
+    final s = _store;
+    if (s is Err<AttachmentStore>) return Err(s.failure);
+    final found = await _repo.get(id);
+    if (found is Err<Attachment>) return Err(found.failure);
+    final a = (found as Ok<Attachment>).value;
+    if (a.deletedAt != null) {
+      return const Err(NotFoundFailure('attachment deleted'));
+    }
+    final path = a.thumbPath;
+    if (path == null) return const Ok(null);
+    return switch (await (s as Ok<AttachmentStore>).value.readThumbnail(
+      a.id,
+      path,
+    )) {
+      Ok(:final value) => Ok(value),
       Err(:final failure) => Err(failure),
     };
   }
