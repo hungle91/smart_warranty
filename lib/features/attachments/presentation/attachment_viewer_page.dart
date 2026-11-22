@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/viewer_colors.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/undo_delete.dart';
 import '../application/attachment_share_controller.dart';
@@ -14,8 +15,6 @@ import '../providers.dart';
 import 'attachment_labels.dart';
 import 'attachment_pages.dart';
 
-const _black = Color(0xFF000000);
-const _lightText = Color(0xFFFFFFFF);
 const _kinds = [
   AttachmentKind.photo,
   AttachmentKind.receipt,
@@ -50,15 +49,15 @@ class _Frame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: _black,
+    backgroundColor: ViewerColors.background,
     appBar: AppBar(
-      backgroundColor: _black,
-      foregroundColor: _lightText,
+      backgroundColor: ViewerColors.background,
+      foregroundColor: ViewerColors.text,
       systemOverlayStyle: SystemUiOverlayStyle.light,
     ),
     body: Center(
       child: DefaultTextStyle.merge(
-        style: const TextStyle(color: _lightText),
+        style: const TextStyle(color: ViewerColors.text),
         child: child,
       ),
     ),
@@ -143,10 +142,10 @@ class _ViewerState extends ConsumerState<_Viewer> {
         }
         final current = attachments[_index];
         return Scaffold(
-          backgroundColor: _black,
+          backgroundColor: ViewerColors.background,
           appBar: AppBar(
-            backgroundColor: _black,
-            foregroundColor: _lightText,
+            backgroundColor: ViewerColors.background,
+            foregroundColor: ViewerColors.text,
             systemOverlayStyle: SystemUiOverlayStyle.light,
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,7 +158,7 @@ class _ViewerState extends ConsumerState<_Viewer> {
                     attachmentKindLabel(l, current.kind),
                   ),
                   style: Theme.of(context).textTheme.labelMedium
-                      ?.copyWith(color: _lightText.withValues(alpha: 0.8)),
+                      ?.copyWith(color: ViewerColors.mutedText),
                 ),
               ],
             ),
@@ -191,22 +190,29 @@ class _ViewerState extends ConsumerState<_Viewer> {
                   ),
                 ),
               ),
-              _Actions(attachment: current),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  Space.lg,
-                  0,
-                  Space.lg,
-                  Space.md,
-                ),
-                child: SafeArea(
-                  top: false,
-                  child: Text(
-                    l.viewerEncryptedNote,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: _lightText.withValues(alpha: 0.7)),
-                  ),
+              ColoredBox(
+                color: ViewerColors.bar,
+                child: Column(
+                  children: [
+                    _Actions(attachment: current),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.lg,
+                        0,
+                        Space.lg,
+                        Space.md,
+                      ),
+                      child: SafeArea(
+                        top: false,
+                        child: Text(
+                          l.viewerEncryptedNote,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: ViewerColors.mutedText),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -228,8 +234,8 @@ class _Actions extends ConsumerWidget {
     final readable =
         ref.watch(attachmentContentProvider(attachment.id)).value is Ok;
     final style = TextButton.styleFrom(
-      foregroundColor: _lightText,
-      disabledForegroundColor: _lightText.withValues(alpha: 0.38),
+      foregroundColor: ViewerColors.text,
+      disabledForegroundColor: ViewerColors.text.withValues(alpha: 0.38),
     );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -247,7 +253,7 @@ class _Actions extends ConsumerWidget {
           label: Text(l.viewerActionChangeKind),
         ),
         TextButton.icon(
-          style: style,
+          style: TextButton.styleFrom(foregroundColor: ViewerColors.danger),
           onPressed: () => _delete(context, ref),
           icon: const Icon(AppIcons.trash),
           label: Text(l.actionDelete),
@@ -259,9 +265,7 @@ class _Actions extends ConsumerWidget {
   Future<void> _share(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final failure = await ref
-        .read(attachmentShareProvider.notifier)
-        .share(attachment);
+    final failure = await ref.read(attachmentShareProvider).share(attachment);
     if (failure != null) {
       messenger
         ..clearSnackBars()

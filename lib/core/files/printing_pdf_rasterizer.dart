@@ -18,6 +18,22 @@ class PrintingPdfRasterizer implements PdfRasterizer {
   }
 
   @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async {
+    await for (final page in Printing.raster(
+      pdf,
+      pages: [index],
+      dpi: _viewerDpi,
+    )) {
+      return PdfPageImage(
+        png: await page.toPng(),
+        width: page.width,
+        height: page.height,
+      );
+    }
+    return null;
+  }
+
+  @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) async* {
     var count = 0;
     await for (final page in Printing.raster(pdf, dpi: _viewerDpi)) {

@@ -26,6 +26,8 @@ class _NoPdfThumbs implements PdfRasterizer {
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) async => null;
   @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
+  @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
       const Stream.empty();
 }

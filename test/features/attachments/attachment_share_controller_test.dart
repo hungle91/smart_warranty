@@ -96,8 +96,7 @@ void main() {
     addTearDown(() => container.dispose());
   });
 
-  AttachmentShareController ctrl() =>
-      container.read(attachmentShareProvider.notifier);
+  AttachmentShare ctrl() => container.read(attachmentShareProvider);
 
   List<File> cacheFiles() => cache.existsSync()
       ? cache.listSync().whereType<File>().toList()

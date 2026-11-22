@@ -12,6 +12,8 @@ class _FakeRasterizer implements PdfRasterizer {
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) async => png;
   @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
+  @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
       const Stream.empty();
 }
@@ -19,6 +21,8 @@ class _FakeRasterizer implements PdfRasterizer {
 class _ThrowingRasterizer implements PdfRasterizer {
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) => throw StateError('boom');
+  @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
   @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
       const Stream.empty();

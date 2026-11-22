@@ -186,6 +186,7 @@ Chế độ cho người lớn tuổi. Tăng chữ × 1.3 (`TextScaler`), touch 
 lib/app/theme/
   color_schemes.dart   # §1.1, §1.2 (ColorScheme light/dark)
   status_colors.dart   # §1.3, §1.4 (ThemeExtension)
+  viewer_colors.dart   # §1.5 (trình xem luôn nền tối)
   typography.dart      # §2
   spacing.dart         # §3 (spacing, radius, elevation)
   motion.dart          # §4

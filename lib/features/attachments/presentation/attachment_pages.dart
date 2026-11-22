@@ -7,13 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/viewer_colors.dart';
 import '../../../core/files/pdf_rasterizer.dart';
 import '../domain/attachment.dart';
 import '../providers.dart';
 import 'attachment_labels.dart';
 
 const pdfPageLimit = 100;
-const _lightText = Color(0xFFFFFFFF);
 
 class AttachmentPage extends ConsumerWidget {
   const AttachmentPage({
@@ -38,7 +38,9 @@ class AttachmentPage extends ConsumerWidget {
       error: (_, _) => const UnreadableFile(),
       data: (data) {
         if (data == null) return const UnreadableFile();
-        if (attachment.isPdf) return PdfPages(bytes: data);
+        if (attachment.isPdf) {
+          return PdfPages(bytes: data, onZoomChanged: onZoomChanged);
+        }
         return Semantics(
           image: true,
           label: l.viewerPageSemantics(
@@ -64,11 +66,15 @@ class UnreadableFile extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(AppIcons.warningCircle, color: _lightText, size: 40),
+          const Icon(
+            AppIcons.warningCircle,
+            color: ViewerColors.text,
+            size: 40,
+          ),
           const SizedBox(height: Space.sm),
           Text(
             l.attachErrCorrupt,
-            style: const TextStyle(color: _lightText),
+            style: const TextStyle(color: ViewerColors.text),
             textAlign: TextAlign.center,
           ),
         ],
@@ -125,10 +131,21 @@ class _ZoomableImageState extends State<ZoomableImage> {
   );
 }
 
+class _PdfPage {
+  _PdfPage(this.width, this.height, this.png);
+
+  final int width;
+  final int height;
+
+  /// Dropped for pages far from the one on screen, rendered again on demand.
+  Uint8List? png;
+}
+
 class PdfPages extends ConsumerStatefulWidget {
-  const PdfPages({super.key, required this.bytes});
+  const PdfPages({super.key, required this.bytes, this.onZoomChanged});
 
   final Uint8List bytes;
+  final ValueChanged<bool>? onZoomChanged;
 
   @override
   ConsumerState<PdfPages> createState() => _PdfPagesState();
@@ -136,15 +153,27 @@ class PdfPages extends ConsumerStatefulWidget {
 
 class _PdfPagesState extends ConsumerState<PdfPages> {
   static const _gap = 8.0;
+  static const _maxZoom = 3.0;
+  static const _lookahead = 4;
+  static const _keepBehind = 2;
 
-  final _pages = <PdfPageImage>[];
+  final _pages = <_PdfPage>[];
+  final _reloading = <int>{};
   final _scroll = ScrollController();
+  final _hScroll = ScrollController();
+  final _pointers = <int, Offset>{};
   StreamSubscription<PdfPageImage>? _sub;
   var _done = false;
   var _truncated = false;
   var _failed = false;
   var _current = 0;
-  var _width = 0.0;
+  var _viewport = Size.zero;
+  var _zoom = 1.0;
+  var _pinchDistance = 0.0;
+  var _pinchZoom = 1.0;
+
+  bool get _pinching => _pointers.length >= 2;
+  double get _pageWidth => _viewport.width * _zoom - _gap * 2;
 
   @override
   void initState() {
@@ -154,16 +183,7 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
         .read(pdfRasterizerProvider)
         .pages(widget.bytes, limit: pdfPageLimit)
         .listen(
-          (page) {
-            if (!mounted) return;
-            setState(() {
-              if (_pages.length < pdfPageLimit) {
-                _pages.add(page);
-              } else {
-                _truncated = true;
-              }
-            });
-          },
+          _onPage,
           onDone: () {
             if (mounted) setState(() => _done = true);
           },
@@ -182,13 +202,52 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
   void dispose() {
     _sub?.cancel();
     _scroll.dispose();
+    _hScroll.dispose();
     super.dispose();
   }
 
-  double _heightOf(PdfPageImage p) => _width * p.height / p.width + _gap;
+  void _onPage(PdfPageImage page) {
+    if (!mounted) return;
+    setState(() {
+      if (_pages.length < pdfPageLimit) {
+        _pages.add(_PdfPage(page.width, page.height, page.png));
+      } else {
+        _truncated = true;
+      }
+      _balance();
+    });
+  }
+
+  /// Keeps a few pages around the current one decoded and pauses rasterizing
+  /// once enough pages are ready ahead of the reader.
+  void _balance() {
+    final sub = _sub;
+    if (sub != null) {
+      final ahead = _pages.length - 1 - _current;
+      if (ahead >= _lookahead && !sub.isPaused) sub.pause();
+      if (ahead < _lookahead && sub.isPaused) sub.resume();
+    }
+    for (var i = 0; i < _pages.length; i++) {
+      final inWindow =
+          i >= _current - _keepBehind && i <= _current + _lookahead + 2;
+      if (!inWindow) _pages[i].png = null;
+    }
+  }
+
+  Future<void> _reload(int index) async {
+    if (!_reloading.add(index)) return;
+    final page = await ref
+        .read(pdfRasterizerProvider)
+        .page(widget.bytes, index: index);
+    _reloading.remove(index);
+    if (!mounted || page == null || index >= _pages.length) return;
+    setState(() => _pages[index].png = page.png);
+  }
+
+  double _heightOf(_PdfPage p) => _pageWidth * p.height / p.width + _gap;
 
   void _trackPage() {
-    if (_width == 0 || _pages.isEmpty) return;
+    if (_viewport.width == 0 || _pages.isEmpty) return;
     final probe = _scroll.offset + _gap + 48;
     var bottom = _gap;
     var page = _pages.length - 1;
@@ -199,7 +258,64 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
         break;
       }
     }
-    if (page != _current) setState(() => _current = page);
+    if (page == _current) return;
+    setState(() {
+      _current = page;
+      _balance();
+    });
+  }
+
+  void _pointerDown(PointerDownEvent e) {
+    _pointers[e.pointer] = e.position;
+    if (_pointers.length == 2) {
+      _pinchDistance = _spread();
+      _pinchZoom = _zoom;
+      setState(() {});
+    }
+  }
+
+  void _pointerMove(PointerMoveEvent e) {
+    if (!_pointers.containsKey(e.pointer)) return;
+    _pointers[e.pointer] = e.position;
+    if (!_pinching || _pinchDistance == 0) return;
+    final next = (_pinchZoom * _spread() / _pinchDistance).clamp(1.0, _maxZoom);
+    if (next != _zoom) _setZoom(next);
+  }
+
+  void _pointerEnd(PointerEvent e) {
+    if (_pointers.remove(e.pointer) != null && _pointers.length < 2) {
+      setState(() {});
+    }
+  }
+
+  double _spread() {
+    final points = _pointers.values.take(2).toList();
+    return (points[0] - points[1]).distance;
+  }
+
+  void _setZoom(double zoom) {
+    final ratio = zoom / _zoom;
+    final wasZoomed = _zoom > 1.01;
+    final vOffset = _scroll.hasClients ? _scroll.offset * ratio : 0.0;
+    final hCenter = _hScroll.hasClients
+        ? (_hScroll.offset + _viewport.width / 2) * ratio - _viewport.width / 2
+        : 0.0;
+    setState(() => _zoom = zoom);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_scroll.hasClients) {
+        _scroll.jumpTo(
+          vOffset.clamp(0.0, _scroll.position.maxScrollExtent).toDouble(),
+        );
+      }
+      if (_hScroll.hasClients) {
+        _hScroll.jumpTo(
+          hCenter.clamp(0.0, _hScroll.position.maxScrollExtent).toDouble(),
+        );
+      }
+    });
+    final zoomed = zoom > 1.01;
+    if (zoomed != wasZoomed) widget.onZoomChanged?.call(zoomed);
   }
 
   @override
@@ -210,51 +326,58 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
     final total = _done ? _pages.length : null;
     return LayoutBuilder(
       builder: (context, constraints) {
-        _width = constraints.maxWidth - _gap * 2;
+        _viewport = constraints.biggest;
         return Stack(
           children: [
-            ListView.builder(
-              controller: _scroll,
-              padding: const EdgeInsets.all(_gap),
-              itemCount: _pages.length + 1,
-              itemBuilder: (context, i) {
-                if (i == _pages.length) return _tail(l);
-                final p = _pages[i];
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: _gap),
-                  child: Semantics(
-                    image: true,
-                    label: total == null
-                        ? l.viewerPdfPageOpen(i + 1)
-                        : l.viewerPdfPageSemantics(i + 1, total),
-                    child: AspectRatio(
-                      aspectRatio: p.width / p.height,
-                      child: Image.memory(p.png, fit: BoxFit.fill),
-                    ),
+            Listener(
+              onPointerDown: _pointerDown,
+              onPointerMove: _pointerMove,
+              onPointerUp: _pointerEnd,
+              onPointerCancel: _pointerEnd,
+              child: SingleChildScrollView(
+                controller: _hScroll,
+                scrollDirection: Axis.horizontal,
+                physics: _pinching
+                    ? const NeverScrollableScrollPhysics()
+                    : const ClampingScrollPhysics(),
+                child: SizedBox(
+                  width: _viewport.width * _zoom,
+                  height: _viewport.height,
+                  child: ListView.builder(
+                    controller: _scroll,
+                    physics: _pinching
+                        ? const NeverScrollableScrollPhysics()
+                        : null,
+                    padding: const EdgeInsets.all(_gap),
+                    itemCount: _pages.length + 1,
+                    itemBuilder: (context, i) =>
+                        i == _pages.length ? _tail(l) : _pageTile(l, i, total),
                   ),
-                );
-              },
+                ),
+              ),
             ),
             Positioned(
               top: Space.sm,
               left: 0,
               right: 0,
-              child: Center(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: const Color(0xCC000000),
-                    borderRadius: BorderRadius.circular(Radii.full),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Space.md,
-                      vertical: Space.xs,
+              child: IgnorePointer(
+                child: Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: ViewerColors.background.withValues(alpha: 0.8),
+                      borderRadius: BorderRadius.circular(Radii.full),
                     ),
-                    child: Text(
-                      total == null
-                          ? l.viewerPdfPageOpen(_current + 1)
-                          : l.viewerPdfPageOf(_current + 1, total),
-                      style: const TextStyle(color: _lightText),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Space.md,
+                        vertical: Space.xs,
+                      ),
+                      child: Text(
+                        total == null
+                            ? l.viewerPdfPageOpen(_current + 1)
+                            : l.viewerPdfPageOf(_current + 1, total),
+                        style: const TextStyle(color: ViewerColors.text),
+                      ),
                     ),
                   ),
                 ),
@@ -266,6 +389,32 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
     );
   }
 
+  Widget _pageTile(AppLocalizations l, int i, int? total) {
+    final p = _pages[i];
+    final png = p.png;
+    if (png == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _reload(i));
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: _gap),
+      child: Semantics(
+        image: true,
+        label: total == null
+            ? l.viewerPdfPageOpen(i + 1)
+            : l.viewerPdfPageSemantics(i + 1, total),
+        child: ColoredBox(
+          color: ViewerColors.paper,
+          child: AspectRatio(
+            aspectRatio: p.width / p.height,
+            child: png == null
+                ? null
+                : Image.memory(png, fit: BoxFit.fill, gaplessPlayback: true),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _tail(AppLocalizations l) {
     if (_truncated) {
       return Padding(
@@ -273,7 +422,7 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
         child: Text(
           l.viewerPdfTruncated(pdfPageLimit),
           textAlign: TextAlign.center,
-          style: const TextStyle(color: _lightText),
+          style: const TextStyle(color: ViewerColors.text),
         ),
       );
     }
@@ -283,7 +432,7 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
         child: Text(
           l.attachErrCorrupt,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: _lightText),
+          style: const TextStyle(color: ViewerColors.text),
         ),
       );
     }

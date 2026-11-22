@@ -19,4 +19,7 @@ abstract interface class PdfRasterizer {
   /// Pages in order, produced one at a time. Yields at most [limit] + 1
   /// pages, so a caller can tell that the document was cut short.
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit});
+
+  /// One page again, for pages that were dropped to save memory.
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index});
 }

@@ -11,6 +11,7 @@ import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_share_controller.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_use_cases.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/attachments/presentation/attachment_pages.dart';
 import 'package:smart_warranty/features/attachments/presentation/attachment_viewer_page.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 
@@ -19,20 +20,29 @@ import '../../support/attachment_fakes.dart';
 class _FakePdf implements PdfRasterizer {
   _FakePdf(this.count);
   final int count;
+  var produced = 0;
+  final reloaded = <int>[];
+  final _png = img.encodePng(img.Image(width: 100, height: 140));
 
   @override
   Future<Uint8List?> firstPage(Uint8List pdf) async => null;
 
   @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) async* {
-    final png = img.encodePng(img.Image(width: 100, height: 140));
     for (var i = 0; i < count && i <= limit; i++) {
-      yield PdfPageImage(png: png, width: 100, height: 140);
+      produced++;
+      yield PdfPageImage(png: _png, width: 100, height: 140);
     }
+  }
+
+  @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async {
+    reloaded.add(index);
+    return PdfPageImage(png: _png, width: 100, height: 140);
   }
 }
 
-class _FakeShare extends AttachmentShareController {
+class _FakeShare implements AttachmentShare {
   static final shared = <String>[];
 
   @override
@@ -40,6 +50,9 @@ class _FakeShare extends AttachmentShareController {
     shared.add(a.id);
     return null;
   }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 Attachment att(
@@ -63,6 +76,7 @@ Attachment att(
 void main() {
   late FakeAttachmentRepository repo;
   late Set<String> unreadable;
+  late _FakePdf pdf;
 
   final three = [
     att('a1', AttachmentKind.photo, minute: 1),
@@ -83,6 +97,7 @@ void main() {
     repo = FakeAttachmentRepository(files ?? three);
     unreadable = {...broken};
     _FakeShare.shared.clear();
+    pdf = _FakePdf(pdfPages);
     final bytes = sampleJpg(w: 80, h: 60);
     final router = GoRouter(
       routes: [
@@ -116,8 +131,8 @@ void main() {
                 ? const Err(CryptoFailure('bad'))
                 : Ok(InMemoryContent(bytes, 'image/jpeg')),
           ),
-          pdfRasterizerProvider.overrideWithValue(_FakePdf(pdfPages)),
-          attachmentShareProvider.overrideWith(_FakeShare.new),
+          pdfRasterizerProvider.overrideWithValue(pdf),
+          attachmentShareProvider.overrideWithValue(_FakeShare()),
         ],
         child: MaterialApp.router(
           locale: const Locale('vi'),
@@ -326,14 +341,68 @@ void main() {
       expect(find.text('Chỉ hiển thị 100 trang đầu'), findsOneWidget);
     });
 
+    testWidgets(
+      'only a few pages ahead are rasterized until the reader moves',
+      (tester) async {
+        await open(tester, startAt: 'a3', pdfPages: 40);
+        expect(pdf.produced, lessThan(10));
+        expect(pdf.produced, greaterThan(0));
+      },
+    );
+
+    testWidgets('pages far behind are dropped and rendered again on return', (
+      tester,
+    ) async {
+      await open(tester, startAt: 'a3', pdfPages: 40);
+      for (var i = 0; i < 14; i++) {
+        await tester.drag(find.byType(ListView), const Offset(0, -700));
+        await tester.pumpAndSettle();
+      }
+      expect(pdf.produced, greaterThan(10));
+      expect(pdf.reloaded, isEmpty);
+      for (var i = 0; i < 14; i++) {
+        await tester.drag(find.byType(ListView), const Offset(0, 700));
+        await tester.pumpAndSettle();
+      }
+      expect(pdf.reloaded, contains(0));
+      expect(find.text('Trang 1'), findsOneWidget);
+    });
+
+    testWidgets('pinching zooms the pages and locks swiping between files', (
+      tester,
+    ) async {
+      await open(tester, startAt: 'a3');
+      double width() => tester.getSize(find.byType(AspectRatio).first).width;
+      final before = width();
+      final center = tester.getCenter(find.byType(PdfPages));
+      final a = await tester.startGesture(center - const Offset(60, 0));
+      final b = await tester.startGesture(
+        center + const Offset(60, 0),
+        pointer: 2,
+      );
+      await a.moveBy(const Offset(-60, 0));
+      await b.moveBy(const Offset(60, 0));
+      await tester.pump();
+      expect(width(), greaterThan(before * 1.5));
+      await a.up();
+      await b.up();
+      await tester.pumpAndSettle();
+
+      await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('3/3 · HDSD'), findsOneWidget);
+    });
+
     testWidgets('the counter follows the scroll position', (tester) async {
       await open(tester, startAt: 'a3', pdfPages: 6);
       await tester.drag(find.byType(ListView), const Offset(0, -1500));
       await tester.pumpAndSettle();
+      expect(find.text('Trang 1'), findsNothing);
       expect(find.text('Trang 1/6'), findsNothing);
       expect(
         find.byWidgetPredicate(
-          (w) => w is Text && RegExp(r'^Trang [2-6]/6$').hasMatch(w.data ?? ''),
+          (w) =>
+              w is Text && RegExp(r'^Trang [2-6](/6)?$').hasMatch(w.data ?? ''),
         ),
         findsOneWidget,
       );
