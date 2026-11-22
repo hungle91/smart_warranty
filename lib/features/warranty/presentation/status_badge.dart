@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../domain/warranty_status.dart';
+import 'status_presentation.dart';
 
 class StatusBadge extends StatelessWidget {
   const StatusBadge({super.key, required this.status});
@@ -15,27 +15,12 @@ class StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).extension<StatusColors>()!;
-    final (tone, icon, label) = switch (status) {
-      WarrantyStatus.active => (
-        colors.active,
-        AppIcons.checkCircle,
-        l10n.statusActive,
-      ),
-      WarrantyStatus.expiringSoon => (
-        colors.expiringSoon,
-        AppIcons.warningCircle,
-        l10n.statusExpiringSoon,
-      ),
-      WarrantyStatus.expired => (
-        colors.expired,
-        AppIcons.xCircle,
-        l10n.statusExpired,
-      ),
-      WarrantyStatus.none => (
-        colors.none,
-        AppIcons.minusCircle,
-        l10n.statusNone,
-      ),
+    final (:icon, :label) = statusPresentation(l10n, status);
+    final tone = switch (status) {
+      WarrantyStatus.active => colors.active,
+      WarrantyStatus.expiringSoon => colors.expiringSoon,
+      WarrantyStatus.expired => colors.expired,
+      WarrantyStatus.none => colors.none,
     };
     return Semantics(
       label: label,

@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,12 +8,12 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../attachments/application/item_attachment_adder.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
 import '../../attachments/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
-import '../../taxonomy/domain/default_classifiers.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
 import '../../warranty/domain/warranty_status.dart';
@@ -22,9 +21,10 @@ import '../../warranty/presentation/warranty_meter.dart';
 import '../../warranty/providers.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
-import '../domain/serial_mask.dart';
 import '../providers.dart';
 import 'item_delete_flow.dart';
+import 'item_detail_widgets.dart';
+import 'item_serial_row.dart';
 import 'item_share_text.dart';
 
 enum _MenuAction { duplicate, share, delete }
@@ -39,13 +39,13 @@ class ItemDetailPage extends ConsumerStatefulWidget {
 }
 
 class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
-  var _leaving = false;
-  var _adding = 0;
+  Item? _leaving;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    if (_leaving) return const Scaffold(body: SizedBox.shrink());
+    final leaving = _leaving;
+    if (leaving != null) return _content(context, leaving);
     final items = ref.watch(itemsProvider);
     return items.when(
       loading: () => Scaffold(
@@ -97,6 +97,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       ref.watch(classifiersProvider((ClassifierKind.room, true))),
     )[item.roomId];
     final theme = Theme.of(context);
+    final adding = ref.watch(itemAttachmentAdderProvider(item.id));
 
     final subtitle = [
       for (final s in [
@@ -154,7 +155,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
-          _Hero(photo: photo, categoryIconKey: category?.iconKey),
+          DetailHero(photo: photo, categoryIconKey: category?.iconKey),
           const SizedBox(height: Space.lg),
           Text(item.name, style: theme.textTheme.titleLarge),
           if (subtitle.isNotEmpty)
@@ -175,17 +176,17 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             ),
           ],
           if (purchaseRows.isNotEmpty) ...[
-            _SectionTitle(l.sectionPurchase),
+            DetailSectionTitle(l.sectionPurchase),
             for (final (label, value) in purchaseRows)
-              _InfoRow(label: label, value: value),
+              DetailInfoRow(label: label, value: value),
           ],
           if (_has(item.serial) || _has(item.barcode)) ...[
-            _SectionTitle(l.detailSectionProduct),
-            if (_has(item.serial)) _SerialRow(serial: item.serial!),
+            DetailSectionTitle(l.detailSectionProduct),
+            if (_has(item.serial)) SerialRow(serial: item.serial!),
             if (_has(item.barcode))
-              _InfoRow(label: l.fieldBarcode, value: item.barcode!),
+              DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
           ],
-          _SectionTitle(
+          DetailSectionTitle(
             l.attachGridTitle(attachments.length),
             trailing: IconButton(
               tooltip: l.attachSheetTitle,
@@ -200,12 +201,12 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             mainAxisSpacing: Space.sm,
             crossAxisSpacing: Space.sm,
             children: [
-              for (final a in attachments) _GridTile(attachment: a),
-              for (var i = 0; i < _adding; i++) const _AddingTile(),
+              for (final a in attachments) AttachmentGridTile(attachment: a),
+              for (var i = 0; i < adding; i++) const AddingTile(),
             ],
           ),
           if (_has(item.notes)) ...[
-            _SectionTitle(l.fieldNotes),
+            DetailSectionTitle(l.fieldNotes),
             Text(item.notes!, style: theme.textTheme.bodyLarge),
           ],
         ],
@@ -249,7 +250,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         }
       case _MenuAction.delete:
         final router = GoRouter.of(context);
-        setState(() => _leaving = true);
+        setState(() => _leaving = item);
         final deleted = await deleteItemWithUndo(
           context,
           item,
@@ -258,7 +259,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         );
         if (!mounted) return;
         if (!deleted) {
-          setState(() => _leaving = false);
+          setState(() => _leaving = null);
           return;
         }
         if (router.canPop()) {
@@ -274,30 +275,15 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     if (choice == null || !mounted) return;
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    void fail(AppFailure f) => messenger
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(attachmentErrorText(l, f))));
-
-    setState(() => _adding++);
-    try {
-      final picked = await ref.read(attachmentPickerProvider).pick(choice.$2);
-      switch (picked) {
-        case Err(:final failure):
-          fail(failure);
-        case Ok(value: null):
-          break;
-        case Ok(:final value?):
-          final added = await ref.read(addAttachmentProvider)(
-            itemId: item.id,
-            bytes: value.bytes,
-            fileName: value.name,
-            kind: choice.$1,
-            source: value.source,
-          );
-          if (added case Err(:final failure)) fail(failure);
-      }
-    } finally {
-      if (mounted) setState(() => _adding--);
+    final failure = await ref
+        .read(itemAttachmentAdderProvider(item.id).notifier)
+        .add(choice.$2, choice.$1);
+    if (failure != null) {
+      messenger
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(attachmentErrorText(l, failure))),
+        );
     }
   }
 
@@ -317,228 +303,5 @@ class _Message extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(),
     body: Center(child: Text(text)),
-  );
-}
-
-class _Hero extends ConsumerWidget {
-  const _Hero({required this.photo, required this.categoryIconKey});
-
-  final Attachment? photo;
-  final String? categoryIconKey;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final a = photo;
-    final image = a == null ? null : ref.watch(attachmentImageProvider(a.id));
-    final bytes = image?.value;
-    final showIcon = a == null || (image != null && !image.isLoading);
-    return AspectRatio(
-      aspectRatio: 16 / 9,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(Radii.lg),
-        child: bytes != null
-            ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true)
-            : ColoredBox(
-                color: showIcon
-                    ? theme.colorScheme.secondaryContainer
-                    : theme.colorScheme.surfaceContainerHighest,
-                child: showIcon
-                    ? Center(
-                        child: Icon(
-                          classifierIcon(
-                            categoryIconKey ?? customCategoryIconKey,
-                          ),
-                          size: 56,
-                          color: theme.colorScheme.onSecondaryContainer,
-                        ),
-                      )
-                    : null,
-              ),
-      ),
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.text, {this.trailing});
-
-  final String text;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.xl, bottom: Space.sm),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-        ),
-        ?trailing,
-      ],
-    ),
-  );
-}
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Space.xs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 2,
-            child: Text(label, style: theme.textTheme.bodyMedium),
-          ),
-          Expanded(
-            flex: 3,
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: theme.textTheme.bodyLarge,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SerialRow extends StatefulWidget {
-  const _SerialRow({required this.serial});
-
-  final String serial;
-
-  @override
-  State<_SerialRow> createState() => _SerialRowState();
-}
-
-class _SerialRowState extends State<_SerialRow> {
-  var _shown = false;
-
-  Future<void> _copy() async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    await Clipboard.setData(ClipboardData(text: widget.serial));
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(SnackBar(content: Text(l.serialCopied)));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '${l.fieldSerial}  ',
-                  style: theme.textTheme.bodyMedium,
-                ),
-                TextSpan(
-                  text: _shown ? widget.serial : maskSerial(widget.serial),
-                  style: theme.textTheme.bodyLarge,
-                ),
-              ],
-            ),
-          ),
-        ),
-        TextButton(
-          onPressed: () => setState(() => _shown = !_shown),
-          child: Text(_shown ? l.serialHide : l.serialShow),
-        ),
-        TextButton(onPressed: _copy, child: Text(l.serialCopy)),
-      ],
-    );
-  }
-}
-
-class _GridTile extends StatelessWidget {
-  const _GridTile({required this.attachment});
-
-  final Attachment attachment;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final label = attachmentKindLabel(l, attachment.kind);
-    return Semantics(
-      button: true,
-      label: '$label, ${attachment.fileName}',
-      excludeSemantics: true,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.md),
-        onTap: () => context.push('/attachment/${attachment.id}'),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.md),
-              child: ExistingAttachmentThumb(attachment: attachment),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surface.withValues(alpha: 0.85),
-                  borderRadius: const BorderRadius.vertical(
-                    bottom: Radius.circular(Radii.md),
-                  ),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Space.xs,
-                    vertical: 2,
-                  ),
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _AddingTile extends StatelessWidget {
-  const _AddingTile();
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: AppLocalizations.of(context).attachProcessing,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(Radii.md),
-      ),
-      child: const Center(
-        child: SizedBox(
-          width: 24,
-          height: 24,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
-      ),
-    ),
   );
 }

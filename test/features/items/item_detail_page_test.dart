@@ -79,12 +79,13 @@ void main() {
     String locale = 'vi',
     Map<String, List<Attachment>> files = const {},
     bool staleList = false,
+    bool failDelete = false,
     Map<String, Uint8List> images = const {},
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    repo = FakeItemRepo(items: items);
+    repo = FakeItemRepo(items: items, failSoftDelete: failDelete);
     attachments = FakeAttachmentBackend()
       ..existing.addAll(files)
       ..images.addAll(images);
@@ -455,6 +456,15 @@ void main() {
 
       await tester.tap(find.text('Hoàn tác'));
       await tester.pumpAndSettle();
+      expect(repo.live, hasLength(1));
+    });
+
+    testWidgets('a failed delete keeps the screen and says so', (tester) async {
+      await pumpDetail(tester, [item()], failDelete: true);
+      await openMenu(tester, 'Xóa');
+      expect(find.text('Có lỗi xảy ra. Hãy thử lại.'), findsOneWidget);
+      expect(find.text('Tủ lạnh LG'), findsOneWidget);
+      expect(find.byIcon(AppIcons.pencilSimple), findsOneWidget);
       expect(repo.live, hasLength(1));
     });
 

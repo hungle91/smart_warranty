@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/money_format.dart';
@@ -9,6 +8,7 @@ import '../domain/remaining_time.dart';
 import '../domain/warranty_meter.dart';
 import '../domain/warranty_status.dart';
 import 'remaining_text.dart';
+import 'status_presentation.dart';
 import 'status_badge.dart';
 
 class WarrantyMeter extends StatelessWidget {
@@ -35,20 +35,12 @@ class WarrantyMeter extends StatelessWidget {
     final expires = end == null
         ? null
         : l.warrantyExpires(formatDate(end, locale));
-    final (ring, icon) = switch (info.status) {
-      WarrantyStatus.active => (colors.ringActive, AppIcons.checkCircle),
-      WarrantyStatus.expiringSoon => (
-        colors.ringExpiring,
-        AppIcons.warningCircle,
-      ),
-      WarrantyStatus.expired => (colors.ringExpired, AppIcons.xCircle),
-      WarrantyStatus.none => (colors.none.fg, AppIcons.minusCircle),
-    };
-    final statusLabel = switch (info.status) {
-      WarrantyStatus.active => l.statusActive,
-      WarrantyStatus.expiringSoon => l.statusExpiringSoon,
-      WarrantyStatus.expired => l.statusExpired,
-      WarrantyStatus.none => l.statusNone,
+    final (:icon, label: statusLabel) = statusPresentation(l, info.status);
+    final ring = switch (info.status) {
+      WarrantyStatus.active => colors.ringActive,
+      WarrantyStatus.expiringSoon => colors.ringExpiring,
+      WarrantyStatus.expired => colors.ringExpired,
+      WarrantyStatus.none => colors.none.fg,
     };
 
     return Card(
