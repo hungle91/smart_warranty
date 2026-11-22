@@ -345,4 +345,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemMenuTooltip => 'More actions';
+
+  @override
+  String get statusActive => 'In warranty';
+
+  @override
+  String get statusExpiringSoon => 'Expiring soon';
+
+  @override
+  String get statusExpired => 'Expired';
+
+  @override
+  String get statusNone => 'No warranty info';
+
+  @override
+  String get remainingLastDay => 'Last day of warranty today';
+
+  @override
+  String get expiredYesterday => 'Expired yesterday';
+
+  @override
+  String get warrantyNoInfo => 'No warranty information yet';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return '$text left';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return 'Expired $text ago';
+  }
 }

@@ -1,0 +1,109 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/warranty/domain/remaining_time.dart';
+import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
+import 'package:smart_warranty/features/warranty/presentation/remaining_text.dart';
+import 'package:smart_warranty/features/warranty/presentation/status_badge.dart';
+import 'package:smart_warranty/features/warranty/providers.dart';
+
+Widget host(Widget child, {String locale = 'vi'}) => MaterialApp(
+  locale: Locale(locale),
+  theme: buildTheme(Brightness.light),
+  localizationsDelegates: [
+    AppLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ],
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: Scaffold(body: child),
+);
+
+DateTime d(int y, int m, int day) => DateTime.utc(y, m, day);
+
+String format(String locale, DateTime? end, DateTime today) {
+  final info = warrantyInfoOf(end, today);
+  return remainingText(
+    lookupAppLocalizations(Locale(locale)),
+    remainingTimeOf(info, today),
+  );
+}
+
+void main() {
+  group('remainingText', () {
+    final today = d(2026, 6, 15);
+    final cases = <String, (DateTime?, String, String)>{
+      '>365': (d(2027, 8, 20), 'Còn 1 năm 2 tháng', '1 year 2 months left'),
+      '2 years': (d(2028, 6, 15), 'Còn 2 năm', '2 years left'),
+      '31-365': (d(2026, 11, 20), 'Còn 5 tháng', '5 months left'),
+      '1 month': (d(2026, 7, 16), 'Còn 1 tháng', '1 month left'),
+      '2-30': (d(2026, 6, 27), 'Còn 12 ngày', '12 days left'),
+      '1': (d(2026, 6, 16), 'Còn 1 ngày', '1 day left'),
+      '0': (
+        d(2026, 6, 15),
+        'Hôm nay là ngày cuối bảo hành',
+        'Last day of warranty today',
+      ),
+      '-1': (d(2026, 6, 14), 'Hết hạn hôm qua', 'Expired yesterday'),
+      '-2': (d(2026, 6, 13), 'Hết hạn 2 ngày trước', 'Expired 2 days ago'),
+      '< -30': (
+        d(2026, 3, 10),
+        'Hết hạn 3 tháng trước',
+        'Expired 3 months ago',
+      ),
+      'none': (
+        null,
+        'Chưa có thông tin bảo hành',
+        'No warranty information yet',
+      ),
+    };
+    cases.forEach((name, c) {
+      test(name, () {
+        expect(format('vi', c.$1, today), c.$2);
+        expect(format('en', c.$1, today), c.$3);
+      });
+    });
+  });
+
+  group('StatusBadge', () {
+    const expected = {
+      WarrantyStatus.active: (AppIcons.checkCircle, 'Còn bảo hành'),
+      WarrantyStatus.expiringSoon: (AppIcons.warningCircle, 'Sắp hết'),
+      WarrantyStatus.expired: (AppIcons.xCircle, 'Đã hết'),
+      WarrantyStatus.none: (AppIcons.minusCircle, 'Chưa có thông tin'),
+    };
+    expected.forEach((status, e) {
+      testWidgets('$status shows icon and text', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(host(StatusBadge(status: status)));
+        expect(find.text(e.$2), findsOneWidget);
+        expect(
+          find.byWidgetPredicate((w) => w is Icon && w.icon == e.$1),
+          findsOneWidget,
+        );
+        expect(find.bySemanticsLabel(e.$2), findsOneWidget);
+        handle.dispose();
+      });
+    });
+  });
+
+  group('expiringSoonDaysProvider', () {
+    int read(Map<String, String> settings) {
+      final c = ProviderContainer(
+        overrides: [initialSettingsProvider.overrideWithValue(settings)],
+      );
+      addTearDown(c.dispose);
+      return c.read(expiringSoonDaysProvider);
+    }
+
+    test('defaults to 30', () => expect(read({}), 30));
+    test('reads setting', () => expect(read({'expiring_soon_days': '14'}), 14));
+    test(
+      'invalid falls back',
+      () => expect(read({'expiring_soon_days': 'x'}), 30),
+    );
+  });
+}

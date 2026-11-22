@@ -139,5 +139,52 @@
   },
   "actionUndo": "Undo",
   "actionEdit": "Edit",
-  "itemMenuTooltip": "More actions"
+  "itemMenuTooltip": "More actions",
+  "statusActive": "In warranty",
+  "statusExpiringSoon": "Expiring soon",
+  "statusExpired": "Expired",
+  "statusNone": "No warranty info",
+  "remainingLastDay": "Last day of warranty today",
+  "expiredYesterday": "Expired yesterday",
+  "warrantyNoInfo": "No warranty information yet",
+  "unitDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@unitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@unitMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@unitYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remainingLeft": "{text} left",
+  "@remainingLeft": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredAgo": "Expired {text} ago",
+  "@expiredAgo": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
 }

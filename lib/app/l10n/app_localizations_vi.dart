@@ -342,4 +342,65 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get itemMenuTooltip => 'Thêm thao tác';
+
+  @override
+  String get statusActive => 'Còn bảo hành';
+
+  @override
+  String get statusExpiringSoon => 'Sắp hết';
+
+  @override
+  String get statusExpired => 'Đã hết';
+
+  @override
+  String get statusNone => 'Chưa có thông tin';
+
+  @override
+  String get remainingLastDay => 'Hôm nay là ngày cuối bảo hành';
+
+  @override
+  String get expiredYesterday => 'Hết hạn hôm qua';
+
+  @override
+  String get warrantyNoInfo => 'Chưa có thông tin bảo hành';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tháng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count năm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return 'Còn $text';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return 'Hết hạn $text trước';
+  }
 }

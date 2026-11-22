@@ -139,5 +139,52 @@
   },
   "actionUndo": "Hoàn tác",
   "actionEdit": "Sửa",
-  "itemMenuTooltip": "Thêm thao tác"
+  "itemMenuTooltip": "Thêm thao tác",
+  "statusActive": "Còn bảo hành",
+  "statusExpiringSoon": "Sắp hết",
+  "statusExpired": "Đã hết",
+  "statusNone": "Chưa có thông tin",
+  "remainingLastDay": "Hôm nay là ngày cuối bảo hành",
+  "expiredYesterday": "Hết hạn hôm qua",
+  "warrantyNoInfo": "Chưa có thông tin bảo hành",
+  "unitDays": "{count, plural, other{{count} ngày}}",
+  "@unitDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitMonths": "{count, plural, other{{count} tháng}}",
+  "@unitMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitYears": "{count, plural, other{{count} năm}}",
+  "@unitYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remainingLeft": "Còn {text}",
+  "@remainingLeft": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "expiredAgo": "Hết hạn {text} trước",
+  "@expiredAgo": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
 }

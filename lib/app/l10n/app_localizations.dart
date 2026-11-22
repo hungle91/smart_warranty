@@ -727,6 +727,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More actions'**
   String get itemMenuTooltip;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In warranty'**
+  String get statusActive;
+
+  /// No description provided for @statusExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get statusExpiringSoon;
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get statusExpired;
+
+  /// No description provided for @statusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranty info'**
+  String get statusNone;
+
+  /// No description provided for @remainingLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of warranty today'**
+  String get remainingLastDay;
+
+  /// No description provided for @expiredYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired yesterday'**
+  String get expiredYesterday;
+
+  /// No description provided for @warrantyNoInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranty information yet'**
+  String get warrantyNoInfo;
+
+  /// No description provided for @unitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String unitDays(int count);
+
+  /// No description provided for @unitMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String unitMonths(int count);
+
+  /// No description provided for @unitYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String unitYears(int count);
+
+  /// No description provided for @remainingLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{text} left'**
+  String remainingLeft(String text);
+
+  /// No description provided for @expiredAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired {text} ago'**
+  String expiredAgo(String text);
 }
 
 class _AppLocalizationsDelegate
