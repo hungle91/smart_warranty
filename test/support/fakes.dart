@@ -174,6 +174,15 @@ class FakeItemRepo implements ItemRepository {
       : _mark(id, DateTime.utc(2026, 6, 15));
 
   @override
+  Future<Result<void>> setRemindersEnabled(String id, bool enabled) async {
+    final index = _items.indexWhere((i) => i.id == id);
+    if (index < 0) return const Err(NotFoundFailure('item not found'));
+    _items[index] = _items[index].copyWith(remindersEnabled: enabled);
+    _changes.add(null);
+    return const Ok(null);
+  }
+
+  @override
   Future<Result<void>> restore(String id) async =>
       failRestore ? const Err(UnknownFailure()) : _mark(id, null);
 

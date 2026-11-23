@@ -1291,6 +1291,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the app to view.'**
   String get notifGroupHiddenBody;
+
+  /// No description provided for @notifActionView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notifActionView;
+
+  /// No description provided for @notifActionSnoozeSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze 7 days'**
+  String get notifActionSnoozeSevenDays;
+
+  /// No description provided for @notifActionSnoozeToLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze to last day'**
+  String get notifActionSnoozeToLastDay;
+
+  /// No description provided for @notifActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get notifActionDone;
+
+  /// No description provided for @notifActionMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reminding'**
+  String get notifActionMute;
 }
 
 class _AppLocalizationsDelegate

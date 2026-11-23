@@ -26,5 +26,8 @@ abstract interface class ItemRepository {
   });
   Future<Result<void>> softDelete(String id);
   Future<Result<void>> restore(String id);
+
+  /// Switches reminders for one item without rewriting its encrypted fields.
+  Future<Result<void>> setRemindersEnabled(String id, bool enabled);
   Future<PurgedItems> purgeDeletedBefore(DateTime cutoff);
 }

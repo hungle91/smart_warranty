@@ -7,6 +7,8 @@ class _Texts implements NotificationTexts {
   @override
   String channelName(NotificationChannelKind channel) => channel.name;
   @override
+  String actionLabel(NotificationAction action) => action.name;
+  @override
   String warrantyTitle(int daysLeft) => 'T$daysLeft';
   @override
   String warrantyBody(int daysLeft, String itemName, DateTime end) =>
@@ -72,7 +74,7 @@ void main() {
   test('a single reminder fires at due date and time of day', () {
     final result = plan([reminder('a', 7)]);
     expect(result.single.fireAt, DateTime(2026, 7, 8, 9));
-    expect(result.single.payload, 'sw://item/a');
+    expect(result.single.payload, 'sw://item/a?r=warranty%3Aa%3A7');
     expect(result.single.id, reminder('a', 7).reminder.notificationId);
     expect(result.single.title, 'T7');
   });
@@ -93,7 +95,7 @@ void main() {
       reminder('c', 0, end: today, timeOfDay: 480),
       reminder('d', 0, end: today, timeOfDay: 720),
     ]);
-    expect(result.map((n) => n.payload), ['sw://item/d']);
+    expect(result.map((n) => n.payload), ['sw://item/d?r=warranty%3Ad%3A0']);
   });
 
   test('a snoozed reminder fires on its snoozed day', () {

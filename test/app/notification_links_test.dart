@@ -1,0 +1,101 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/notification_links.dart';
+import 'package:smart_warranty/app/router.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/presentation/home_page.dart';
+import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/taxonomy/providers.dart';
+
+import '../support/attachment_fakes.dart';
+import '../support/fakes.dart';
+
+void main() {
+  setUpAll(() => initializeDateFormatting('en'));
+
+  const id = '0f8fad5b-d9cb-469f-a165-70867728950e';
+  late GoRouter router;
+
+  Future<void> pumpApp(WidgetTester tester, {List<Item>? items}) async {
+    router = createRouter();
+    final attachments = FakeAttachmentBackend();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...attachments.overrides,
+          itemRepositoryProvider.overrideWithValue(
+            FakeItemRepo(
+              items: items ?? [Item(id: id, name: 'Tủ lạnh LG')],
+            ),
+          ),
+          initialSettingsProvider.overrideWithValue(const {}),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          theme: buildTheme(Brightness.light),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> open(
+    WidgetTester tester,
+    String? payload, {
+    bool exists = true,
+  }) async {
+    await openNotificationLink(router, (_) async => exists, payload);
+    await tester.pumpAndSettle();
+  }
+
+  String location() =>
+      router.routerDelegate.currentConfiguration.uri.toString();
+
+  testWidgets('a valid item payload opens the detail, Back returns Home', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await open(tester, 'sw://item/$id?r=warranty%3A$id%3A7');
+    expect(find.byType(ItemDetailPage), findsOneWidget);
+
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemDetailPage), findsNothing);
+    expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  testWidgets('a malformed id is refused and lands on Home', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'sw://item/not-an-id');
+    expect(location(), '/');
+  });
+
+  testWidgets('a deleted item lands on Home', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'sw://item/$id', exists: false);
+    expect(location(), '/');
+  });
+
+  testWidgets('the reminders payload opens the reminders tab', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'sw://reminders');
+    expect(location(), '/reminders');
+  });
+}

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' show TableUpdate;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -10,6 +11,8 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'app/app.dart';
+import 'app/notification_links.dart';
+import 'app/router.dart';
 import 'core/crypto/crypto_service.dart';
 import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
@@ -23,6 +26,7 @@ import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
 import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
+import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
 import 'features/reminders/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
@@ -77,11 +81,32 @@ Future<void> bootstrap() async {
     Err(:final failure) => Err(failure),
   };
   final reminderSync = DriftReminderSync(db, DateTime.now);
-  final scheduler = buildNotificationScheduler(db);
+  Future<void> openLink(String? payload) async {
+    try {
+      await openNotificationLink(
+        appRouter,
+        (id) => itemIsLive(db, id),
+        payload,
+      );
+    } on Object {
+      // Staying on the current screen beats a crash from a bad link.
+    }
+  }
+
+  final gateway = createNotificationGateway(
+    db,
+    onOpen: (payload) => openLink(payload),
+  );
+  final scheduler = buildNotificationScheduler(db, gateway: gateway);
   reminderSync.onSynced = scheduler.run;
   WidgetsBinding.instance.addObserver(
     _ResumeObserver(() async {
       try {
+        // Other isolates write reminders and items, which streams cannot see.
+        db.notifyUpdates({
+          TableUpdate.onTable(db.reminders),
+          TableUpdate.onTable(db.items),
+        });
         await scheduler.run();
       } on Object {
         // The next sync or the daily job schedules again.
@@ -100,6 +125,14 @@ Future<void> bootstrap() async {
       await reminderSync.syncAll();
     } on Object {
       // Reminders are rebuilt on the next launch or the next item save.
+    }
+  });
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      final launch = await gateway.launchedFromNotification();
+      if (launch != null) await openLink(launch.payload);
+    } on Object {
+      // Opening Home is the fallback when the launch link cannot be read.
     }
   });
   WidgetsBinding.instance.addPostFrameCallback((_) async {

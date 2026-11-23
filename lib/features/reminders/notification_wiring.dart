@@ -1,23 +1,33 @@
+import 'package:drift/drift.dart';
+
 import '../../core/db/app_database.dart';
 import '../../core/utils/clock.dart';
 import 'application/arb_notification_texts.dart';
 import 'application/notification_scheduler.dart';
 import 'data/drift_reminder_source.dart';
-import 'data/local_notification_gateway.dart';
 import 'data/settings_schedule_ledger.dart';
 import 'domain/notification_plan.dart';
+import 'domain/notification_ports.dart';
 
-/// Shared by the app and the background job so both schedule the same way.
+Future<NotificationTexts> Function() notificationTextsLoader(AppDatabase db) =>
+    () => loadNotificationTexts(db.readSettings);
+
+/// Shared by the app and the background isolates so all schedule the same way.
 NotificationScheduler buildNotificationScheduler(
   AppDatabase db, {
+  required NotificationGateway gateway,
   Clock clock = DateTime.now,
-}) {
-  Future<NotificationTexts> texts() => loadNotificationTexts(db.readSettings);
-  return NotificationScheduler(
-    gateway: LocalNotificationGateway(texts),
-    source: DriftReminderSource(db),
-    ledger: SettingsScheduleLedger(db),
-    texts: texts,
-    clock: clock,
-  );
+}) => NotificationScheduler(
+  gateway: gateway,
+  source: DriftReminderSource(db),
+  ledger: SettingsScheduleLedger(db),
+  texts: notificationTextsLoader(db),
+  clock: clock,
+);
+
+Future<bool> itemIsLive(AppDatabase db, String id) async {
+  final query = db.selectOnly(db.items)
+    ..addColumns([db.items.id])
+    ..where(db.items.id.equals(id) & db.items.deletedAt.isNull());
+  return (await query.get()).isNotEmpty;
 }

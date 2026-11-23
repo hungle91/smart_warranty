@@ -466,5 +466,10 @@
   },
   "notifHiddenTitle": "Smart Warranty",
   "notifHiddenBody": "A warranty is ending soon. Open the app to view.",
-  "notifGroupHiddenBody": "Open the app to view."
+  "notifGroupHiddenBody": "Open the app to view.",
+  "notifActionView": "View",
+  "notifActionSnoozeSevenDays": "Snooze 7 days",
+  "notifActionSnoozeToLastDay": "Snooze to last day",
+  "notifActionDone": "Done",
+  "notifActionMute": "Stop reminding"
 }

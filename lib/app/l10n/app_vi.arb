@@ -408,5 +408,10 @@
   "notifGroupLineDays": "{item}: còn {days} ngày",
   "notifHiddenTitle": "Smart Warranty",
   "notifHiddenBody": "Một bảo hành sắp hết hạn. Mở ứng dụng để xem.",
-  "notifGroupHiddenBody": "Mở ứng dụng để xem."
+  "notifGroupHiddenBody": "Mở ứng dụng để xem.",
+  "notifActionView": "Xem",
+  "notifActionSnoozeSevenDays": "Hoãn 7 ngày",
+  "notifActionSnoozeToLastDay": "Hoãn đến ngày cuối",
+  "notifActionDone": "Đã xong",
+  "notifActionMute": "Không cần nhắc nữa"
 }

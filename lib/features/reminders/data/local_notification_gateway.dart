@@ -9,12 +9,21 @@ import '../domain/notification_plan.dart';
 import '../domain/notification_ports.dart';
 
 class LocalNotificationGateway implements NotificationGateway {
-  LocalNotificationGateway(this._texts);
+  LocalNotificationGateway(this._texts, {this.onOpen, this.onBackground});
+
+  /// Called with the payload when the user opens the app from a notification.
+  final void Function(String? payload)? onOpen;
+
+  /// Entry point for actions that run without the UI. It has to be a
+  /// top-level function, and every isolate that initializes the plugin passes
+  /// the same one.
+  final DidReceiveBackgroundNotificationResponseCallback? onBackground;
 
   final Future<NotificationTexts> Function() _texts;
   final _plugin = FlutterLocalNotificationsPlugin();
   Future<void>? _ready;
   final _channelNames = <NotificationChannelKind, String>{};
+  final _actionLabels = <NotificationAction, String>{};
 
   static const _icon = 'ic_stat_shield';
   static const _accent = Color(0xFF0F766E);
@@ -33,12 +42,17 @@ class LocalNotificationGateway implements NotificationGateway {
       settings: const InitializationSettings(
         android: AndroidInitializationSettings(_icon),
       ),
+      onDidReceiveNotificationResponse: _onResponse,
+      onDidReceiveBackgroundNotificationResponse: onBackground,
     );
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >();
     final texts = await _texts();
+    for (final action in NotificationAction.values) {
+      _actionLabels[action] = texts.actionLabel(action);
+    }
     for (final channel in NotificationChannelKind.values) {
       final name = texts.channelName(channel);
       _channelNames[channel] = name;
@@ -46,6 +60,30 @@ class LocalNotificationGateway implements NotificationGateway {
         AndroidNotificationChannel(channel.name, name),
       );
     }
+  }
+
+  void _onResponse(NotificationResponse response) {
+    if (_opensApp(response)) onOpen?.call(response.payload);
+  }
+
+  bool _opensApp(NotificationResponse response) =>
+      response.actionId == NotificationAction.view.name ||
+      (response.actionId == null &&
+          response.notificationResponseType ==
+              NotificationResponseType.selectedNotification);
+
+  /// Set when the app was started by tapping a notification.
+  Future<({String? payload})?> launchedFromNotification() async {
+    await _ensureReady();
+    final details = await _plugin.getNotificationAppLaunchDetails();
+    final response = details?.notificationResponse;
+    if (details == null ||
+        !details.didNotificationLaunchApp ||
+        response == null ||
+        !_opensApp(response)) {
+      return null;
+    }
+    return (payload: response.payload);
   }
 
   @override
@@ -81,6 +119,14 @@ class LocalNotificationGateway implements NotificationGateway {
           _channelNames[notification.channel]!,
           icon: _icon,
           color: _accent,
+          actions: [
+            for (final action in notification.actions)
+              AndroidNotificationAction(
+                action.name,
+                _actionLabels[action]!,
+                showsUserInterface: action == NotificationAction.view,
+              ),
+          ],
           styleInformation: notification.lines.isEmpty
               ? null
               : InboxStyleInformation(

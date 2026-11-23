@@ -9,6 +9,8 @@ class _Texts implements NotificationTexts {
   @override
   String channelName(NotificationChannelKind channel) => channel.name;
   @override
+  String actionLabel(NotificationAction action) => action.name;
+  @override
   String warrantyTitle(int daysLeft) => 'T$daysLeft';
   @override
   String warrantyBody(int daysLeft, String itemName, DateTime end) =>

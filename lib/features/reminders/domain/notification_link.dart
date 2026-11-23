@@ -1,0 +1,51 @@
+sealed class NotificationLink {
+  const NotificationLink();
+}
+
+class ItemLink extends NotificationLink {
+  const ItemLink(this.itemId, this.reminderId);
+
+  final String itemId;
+  final String? reminderId;
+}
+
+class RemindersLink extends NotificationLink {
+  const RemindersLink();
+}
+
+final _idPattern = RegExp(r'^[0-9a-f-]{36}$');
+final _reminderIdPattern = RegExp(r'^warranty:[0-9a-f-]{36}:\d+$');
+
+/// Null when the payload is not one of ours or carries a malformed id.
+NotificationLink? parseNotificationPayload(String? payload) {
+  if (payload == null) return null;
+  final uri = Uri.tryParse(payload);
+  if (uri == null || uri.scheme != 'sw') return null;
+  if (uri.host == 'reminders') return const RemindersLink();
+  if (uri.host != 'item' || uri.pathSegments.length != 1) return null;
+  final itemId = uri.pathSegments.single;
+  if (!_idPattern.hasMatch(itemId)) return null;
+  final reminderId = uri.queryParameters['r'];
+  return ItemLink(
+    itemId,
+    reminderId != null && _reminderIdPattern.hasMatch(reminderId)
+        ? reminderId
+        : null,
+  );
+}
+
+/// Locations to open, in order. The first is a `go`, the rest are pushed on
+/// top so Back from an item returns to Home.
+Future<List<String>> notificationRoutes(
+  String? payload,
+  Future<bool> Function(String itemId) itemExists,
+) async {
+  switch (parseNotificationPayload(payload)) {
+    case RemindersLink():
+      return const ['/reminders'];
+    case ItemLink(:final itemId):
+      return await itemExists(itemId) ? ['/', '/item/$itemId'] : const ['/'];
+    case null:
+      return const ['/'];
+  }
+}

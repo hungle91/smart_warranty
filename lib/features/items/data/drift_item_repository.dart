@@ -270,6 +270,28 @@ class DriftItemRepository implements ItemRepository {
   Future<Result<void>> restore(String id) => _setDeleted(id, deleted: false);
 
   @override
+  Future<Result<void>> setRemindersEnabled(String id, bool enabled) =>
+      _guard(() async {
+        final existing = await _row(id);
+        if (existing == null || existing.deletedAt != null) {
+          return const Err(NotFoundFailure('item not found'));
+        }
+        if (existing.remindersEnabled == enabled) return const Ok(null);
+        await _db.transaction(() async {
+          await (_db.update(_db.items)..where((t) => t.id.equals(id))).write(
+            ItemsCompanion(
+              remindersEnabled: Value(enabled),
+              updatedAt: Value(_clock().millisecondsSinceEpoch),
+              rev: Value(existing.rev + 1),
+            ),
+          );
+          await _reminders?.syncItem(id);
+        });
+        await _reminders?.notifyChanged();
+        return const Ok(null);
+      });
+
+  @override
   Future<PurgedItems> purgeDeletedBefore(DateTime cutoff) {
     final ms = cutoff.millisecondsSinceEpoch;
     return _db.transaction(() async {

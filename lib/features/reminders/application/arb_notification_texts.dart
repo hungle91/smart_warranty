@@ -21,6 +21,15 @@ class ArbNotificationTexts implements NotificationTexts {
   };
 
   @override
+  String actionLabel(NotificationAction action) => switch (action) {
+    NotificationAction.view => _l.notifActionView,
+    NotificationAction.snoozeSevenDays => _l.notifActionSnoozeSevenDays,
+    NotificationAction.snoozeToLastDay => _l.notifActionSnoozeToLastDay,
+    NotificationAction.done => _l.notifActionDone,
+    NotificationAction.mute => _l.notifActionMute,
+  };
+
+  @override
   String warrantyTitle(int daysLeft) => daysLeft <= 0
       ? _l.notifTitleLastDay
       : daysLeft <= _checkWithinDays

@@ -68,6 +68,7 @@ class NotificationScheduler {
       n.payload,
       n.channel.name,
       ...n.lines,
+      ...n.actions.map((a) => a.name),
     ];
     return stableNotificationId(parts.join('|')).toString();
   }

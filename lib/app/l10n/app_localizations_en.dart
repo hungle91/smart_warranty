@@ -750,4 +750,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifGroupHiddenBody => 'Open the app to view.';
+
+  @override
+  String get notifActionView => 'View';
+
+  @override
+  String get notifActionSnoozeSevenDays => 'Snooze 7 days';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'Snooze to last day';
+
+  @override
+  String get notifActionDone => 'Done';
+
+  @override
+  String get notifActionMute => 'Stop reminding';
 }

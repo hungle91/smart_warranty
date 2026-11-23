@@ -18,6 +18,7 @@ import '../../core/utils/result.dart';
 import '../items/application/item_use_cases.dart';
 import '../items/data/drift_item_repository.dart';
 import 'data/drift_reminder_sync.dart';
+import 'notification_background.dart';
 import 'notification_wiring.dart';
 
 const dailyTaskName = 'smart_warranty.daily';
@@ -58,7 +59,10 @@ Future<void> runDailyJob() async {
   final db = openDatabaseFile(file);
   try {
     final sync = DriftReminderSync(db, DateTime.now);
-    sync.onSynced = buildNotificationScheduler(db).run;
+    sync.onSynced = buildNotificationScheduler(
+      db,
+      gateway: createNotificationGateway(db),
+    ).run;
     await sync.syncAll();
     await _purgeDeletedItems(db, dir);
   } finally {

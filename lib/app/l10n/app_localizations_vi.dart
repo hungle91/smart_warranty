@@ -730,4 +730,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notifGroupHiddenBody => 'Mở ứng dụng để xem.';
+
+  @override
+  String get notifActionView => 'Xem';
+
+  @override
+  String get notifActionSnoozeSevenDays => 'Hoãn 7 ngày';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'Hoãn đến ngày cuối';
+
+  @override
+  String get notifActionDone => 'Đã xong';
+
+  @override
+  String get notifActionMute => 'Không cần nhắc nữa';
 }

@@ -1,0 +1,148 @@
+import 'dart:typed_data';
+
+import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/reminders/application/arb_notification_texts.dart';
+import 'package:smart_warranty/features/reminders/application/notification_action_handler.dart';
+import 'package:smart_warranty/features/reminders/application/notification_scheduler.dart';
+import 'package:smart_warranty/features/reminders/data/drift_reminder_source.dart';
+import 'package:smart_warranty/features/reminders/data/drift_reminder_store.dart';
+import 'package:smart_warranty/features/reminders/data/drift_reminder_sync.dart';
+import 'package:smart_warranty/features/reminders/data/settings_schedule_ledger.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_ports.dart';
+
+class _Gateway implements NotificationGateway {
+  final pending = <int, PlannedNotification>{};
+  final cancelled = <int>[];
+
+  @override
+  Future<String> timeZoneName() async => 'Asia/Ho_Chi_Minh';
+  @override
+  Future<Set<int>> pendingIds() async => pending.keys.toSet();
+  @override
+  Future<void> schedule(PlannedNotification notification) async =>
+      pending[notification.id] = notification;
+  @override
+  Future<void> cancel(int id) async {
+    cancelled.add(id);
+    pending.remove(id);
+  }
+}
+
+void main() {
+  setUpAll(() => initializeDateFormatting('en'));
+
+  late AppDatabase db;
+  late DateTime now;
+  late DriftReminderSync sync;
+  late DriftItemRepository repo;
+  late _Gateway gateway;
+  late NotificationScheduler scheduler;
+  late NotificationActionHandler handler;
+  late Item item;
+  final end = DateTime.utc(2026, 9, 15);
+
+  DateTime clock() => now;
+
+  setUp(() async {
+    db = AppDatabase(NativeDatabase.memory());
+    now = DateTime(2026, 7, 17, 8);
+    gateway = _Gateway();
+    sync = DriftReminderSync(db, clock);
+    repo = DriftItemRepository(
+      db,
+      Ok(CryptoService(Uint8List.fromList(List.filled(32, 7)))),
+      clock,
+      sync,
+    );
+    scheduler = NotificationScheduler(
+      gateway: gateway,
+      source: DriftReminderSource(db),
+      ledger: SettingsScheduleLedger(db),
+      texts: () async => ArbNotificationTexts(
+        lookupAppLocalizations(const Locale('en')),
+        'en',
+      ),
+      clock: clock,
+    );
+    sync.onSynced = scheduler.run;
+    handler = NotificationActionHandler(
+      store: DriftReminderStore(db),
+      items: repo,
+      reschedule: scheduler.run,
+      clock: clock,
+    );
+    item = (await SaveItem(repo, clock)(
+      Item(id: '', name: 'Máy giặt', warranty: WarrantyUntil(end)),
+    ) as Ok<Item>).value;
+  });
+  tearDown(() => db.close());
+
+  String payload(int offset) =>
+      'sw://item/${item.id}?r=${Uri.encodeQueryComponent('warranty:${item.id}:$offset')}';
+
+  Future<Map<int, String>> statuses() async => {
+    for (final r in await db.select(db.reminders).get())
+      int.parse(r.id.split(':').last): r.status,
+  };
+
+  test('done closes exactly the reminder in the payload', () async {
+    await handler.handle(actionId: 'done', payload: payload(30));
+    expect(await statuses(), {30: 'DONE', 7: 'OPEN', 0: 'OPEN'});
+  });
+
+  test('snooze with 3 days left stops at the warranty end', () async {
+    now = DateTime(2026, 9, 12, 8);
+    await sync.syncAll();
+    await handler.handle(actionId: 'snoozeToLastDay', payload: payload(7));
+    final row = await (db.select(
+      db.reminders,
+    )..where((t) => t.id.equals('warranty:${item.id}:7'))).getSingle();
+    expect(row.snoozedUntil, toEpochDay(end));
+    expect(row.status, 'OPEN');
+  });
+
+  test(
+    'stop reminding switches the item off and cancels its notifications',
+    () async {
+      await scheduler.run();
+      expect(gateway.pending, isNotEmpty);
+      await handler.handle(actionId: 'mute', payload: payload(30));
+      final row = await (db.select(db.items)).getSingle();
+      expect(row.remindersEnabled, isFalse);
+      expect(await db.select(db.reminders).get(), isEmpty);
+      expect(gateway.pending, isEmpty);
+      expect(gateway.cancelled, isNotEmpty);
+    },
+  );
+
+  test('view, unknown actions and bad payloads change nothing', () async {
+    await handler.handle(actionId: 'view', payload: payload(30));
+    await handler.handle(actionId: 'bogus', payload: payload(30));
+    await handler.handle(actionId: 'done', payload: 'sw://item/nope');
+    await handler.handle(actionId: 'done', payload: null);
+    expect(await statuses(), {30: 'OPEN', 7: 'OPEN', 0: 'OPEN'});
+  });
+
+  test('a payload whose reminder belongs to another item is ignored', () async {
+    const other = '11111111-2222-3333-4444-555555555555';
+    await handler.handle(
+      actionId: 'done',
+      payload:
+          'sw://item/$other?r=${Uri.encodeQueryComponent('warranty:${item.id}:30')}',
+    );
+    expect(await statuses(), {30: 'OPEN', 7: 'OPEN', 0: 'OPEN'});
+  });
+}

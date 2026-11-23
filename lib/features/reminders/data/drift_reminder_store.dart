@@ -1,0 +1,35 @@
+import 'package:drift/drift.dart';
+
+import '../../../core/db/app_database.dart';
+import '../domain/notification_plan.dart';
+import '../domain/notification_ports.dart';
+import '../domain/reminder.dart';
+import 'reminder_rows.dart';
+
+class DriftReminderStore implements ReminderStore {
+  DriftReminderStore(this._db);
+
+  final AppDatabase _db;
+
+  @override
+  Future<ScheduledReminder?> find(String reminderId) async {
+    final query = _db.select(_db.reminders).join([
+      leftOuterJoin(_db.items, _db.items.id.equalsExp(_db.reminders.itemId)),
+    ])..where(_db.reminders.id.equals(reminderId));
+    final row = await query.getSingleOrNull();
+    if (row == null) return null;
+    final reminder = reminderFromRow(row.readTable(_db.reminders));
+    if (reminder == null) return null;
+    final item = row.readTableOrNull(_db.items);
+    return ScheduledReminder(
+      reminder: reminder,
+      itemName: item?.name ?? '',
+      warrantyEnd: item?.warrantyEnd,
+    );
+  }
+
+  @override
+  Future<void> save(Reminder reminder) => _db
+      .into(_db.reminders)
+      .insertOnConflictUpdate(reminderToCompanion(reminder));
+}

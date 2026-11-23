@@ -1,4 +1,5 @@
 import 'notification_plan.dart';
+import 'reminder.dart';
 
 abstract interface class NotificationGateway {
   Future<String> timeZoneName();
@@ -16,4 +17,9 @@ abstract interface class ReminderSource {
 abstract interface class ScheduleLedger {
   Future<Map<int, String>> read();
   Future<void> write(Map<int, String> scheduled);
+}
+
+abstract interface class ReminderStore {
+  Future<ScheduledReminder?> find(String reminderId);
+  Future<void> save(Reminder reminder);
 }

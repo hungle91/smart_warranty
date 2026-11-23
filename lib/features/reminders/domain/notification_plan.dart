@@ -5,8 +5,14 @@ const notificationWindow = 50;
 
 enum NotificationChannelKind { warranty, maintenance, custom }
 
+/// The enum name is the action id the plugin sends back.
+enum NotificationAction { view, snoozeSevenDays, snoozeToLastDay, done, mute }
+
+const _snoozeLimitDays = 7;
+
 abstract interface class NotificationTexts {
   String channelName(NotificationChannelKind channel);
+  String actionLabel(NotificationAction action);
   String warrantyTitle(int daysLeft);
   String warrantyBody(int daysLeft, String itemName, DateTime end);
   String groupTitle(int count);
@@ -39,6 +45,7 @@ class PlannedNotification {
     required this.payload,
     required this.channel,
     this.lines = const [],
+    this.actions = const [],
   });
 
   final int id;
@@ -52,6 +59,7 @@ class PlannedNotification {
 
   /// Digest lines of a grouped notification. Empty for a single reminder.
   final List<String> lines;
+  final List<NotificationAction> actions;
 }
 
 const remindersPayload = 'sw://reminders';
@@ -110,7 +118,7 @@ List<PlannedNotification> planNotifications({
       final r = s.reminder;
       final payload = r.itemId == null
           ? remindersPayload
-          : 'sw://item/${r.itemId}';
+          : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}';
       final channel = switch (r.type) {
         ReminderType.maintenance => NotificationChannelKind.maintenance,
         ReminderType.custom => NotificationChannelKind.custom,
@@ -133,6 +141,9 @@ List<PlannedNotification> planNotifications({
                 ),
           payload: payload,
           channel: channel,
+          actions: r.type == ReminderType.warrantyAuto && s.warrantyEnd != null
+              ? _actionsFor(left)
+              : const [],
         ),
       );
     } else {
@@ -161,4 +172,20 @@ List<PlannedNotification> planNotifications({
   }
   planned.sort((a, b) => a.fireAt.compareTo(b.fireAt));
   return planned;
+}
+
+List<NotificationAction> _actionsFor(int daysLeft) {
+  if (daysLeft <= 0) return const [NotificationAction.view];
+  if (daysLeft <= _snoozeLimitDays) {
+    return const [
+      NotificationAction.view,
+      NotificationAction.done,
+      NotificationAction.snoozeToLastDay,
+    ];
+  }
+  return const [
+    NotificationAction.view,
+    NotificationAction.snoozeSevenDays,
+    NotificationAction.mute,
+  ];
 }
