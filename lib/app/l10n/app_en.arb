@@ -543,5 +543,47 @@
         "type": "String"
       }
     }
-  }
+  },
+  "setRemSection": "Reminders",
+  "setRemEnabled": "Warranty reminders",
+  "setRemOffsets": "Default reminder days",
+  "setRemTime": "Reminder time",
+  "remOffsetsValue": "{days} days before",
+  "@remOffsetsValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "remOffsetsSheetHint": "Choose when to be reminded before the warranty ends.",
+  "remOffsetOnDay": "On the last day",
+  "remOffsetsUseDefault": "Use default",
+  "remOffsetsNeedOne": "Choose at least one",
+  "formRemSection": "Reminders",
+  "formRemSwitch": "Remind me about this warranty",
+  "formRemOffsets": "Remind before: {value} days",
+  "@formRemOffsets": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "detailRemRow": "Reminders ({count} upcoming)",
+  "@detailRemRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailRemOff": "Reminders: off",
+  "remFilterClear": "Show all reminders",
+  "remBannerOff": "Notifications are off",
+  "remBannerEnable": "Turn on",
+  "primerTitle": "Get reminded in time",
+  "primerBody": "Smart Warranty can notify you before a warranty ends. Reminders stay on this device.",
+  "primerAllow": "Allow",
+  "primerLater": "Not now"
 }

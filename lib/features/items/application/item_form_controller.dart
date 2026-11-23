@@ -111,6 +111,8 @@ class ItemFormController extends Notifier<ItemFormView> {
       barcode: text(v.barcode),
       invoiceNo: text(v.invoiceNo),
       notes: text(v.notes),
+      remindersEnabled: v.remindersEnabled,
+      reminderOffsetsOverride: v.reminderOffsets,
     );
   }
 

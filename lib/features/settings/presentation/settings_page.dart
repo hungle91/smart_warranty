@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../reminders/presentation/offsets_sheet.dart';
+import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -14,6 +16,9 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final days = ref.watch(expiringSoonDaysProvider);
+    final reminders = ref.watch(reminderSettingsProvider);
+    final reminderCtrl = ref.read(reminderSettingsProvider.notifier);
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(
@@ -23,6 +28,76 @@ class SettingsPage extends ConsumerWidget {
             title: Text(l.categoriesAndRooms),
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => context.push('/settings/categories-rooms'),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Space.lg,
+              Space.lg,
+              Space.lg,
+              Space.xs,
+            ),
+            child: Semantics(
+              header: true,
+              child: Text(
+                l.setRemSection,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(AppIcons.bell),
+            title: Text(l.setRemEnabled),
+            value: reminders.enabled,
+            onChanged: reminderCtrl.setEnabled,
+          ),
+          ListTile(
+            enabled: reminders.enabled,
+            leading: const Icon(AppIcons.calendarBlank),
+            title: Text(l.setRemOffsets),
+            subtitle: Text(offsetsText(l, reminders.offsets)),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () async {
+              final choice = await showOffsetsSheet(
+                context,
+                title: l.setRemOffsets,
+                current: reminders.offsets,
+              );
+              final offsets = choice?.offsets;
+              if (offsets != null) await reminderCtrl.setOffsets(offsets);
+            },
+          ),
+          ListTile(
+            enabled: reminders.enabled,
+            leading: const Icon(AppIcons.calendarBlank),
+            title: Text(l.setRemTime),
+            subtitle: Text(
+              MaterialLocalizations.of(context).formatTimeOfDay(
+                TimeOfDay(
+                  hour: reminders.timeOfDay ~/ 60,
+                  minute: reminders.timeOfDay % 60,
+                ),
+                alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(
+                  context,
+                ),
+              ),
+            ),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () async {
+              final picked = await showTimePicker(
+                context: context,
+                initialTime: TimeOfDay(
+                  hour: reminders.timeOfDay ~/ 60,
+                  minute: reminders.timeOfDay % 60,
+                ),
+              );
+              if (picked != null) {
+                await reminderCtrl.setTimeOfDay(
+                  picked.hour * 60 + picked.minute,
+                );
+              }
+            },
           ),
           ListTile(
             leading: const Icon(AppIcons.calendarBlank),

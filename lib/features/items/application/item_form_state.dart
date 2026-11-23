@@ -76,6 +76,8 @@ abstract class ItemFormValues with _$ItemFormValues {
     @Default('') String barcode,
     @Default('') String invoiceNo,
     @Default('') String notes,
+    @Default(true) bool remindersEnabled,
+    List<int>? reminderOffsets,
   }) = _ItemFormValues;
 
   factory ItemFormValues.fromItem(Item i, String locale, String defaultCur) {
@@ -100,6 +102,8 @@ abstract class ItemFormValues with _$ItemFormValues {
       barcode: i.barcode ?? '',
       invoiceNo: i.invoiceNo ?? '',
       notes: i.notes ?? '',
+      remindersEnabled: i.remindersEnabled,
+      reminderOffsets: i.reminderOffsetsOverride,
     );
   }
 
@@ -126,6 +130,8 @@ abstract class ItemFormValues with _$ItemFormValues {
       barcode: j['barcode'] as String? ?? '',
       invoiceNo: j['invoiceNo'] as String? ?? '',
       notes: j['notes'] as String? ?? '',
+      remindersEnabled: j['remindersEnabled'] as bool? ?? true,
+      reminderOffsets: (j['reminderOffsets'] as List?)?.cast<int>(),
     );
   }
 
@@ -150,6 +156,8 @@ abstract class ItemFormValues with _$ItemFormValues {
       'barcode': barcode,
       'invoiceNo': invoiceNo,
       'notes': notes,
+      'remindersEnabled': remindersEnabled,
+      'reminderOffsets': reminderOffsets,
     };
   }
 }

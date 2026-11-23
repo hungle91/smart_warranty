@@ -1441,6 +1441,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} warranty has ended'**
   String remTitleEnded(String name);
+
+  /// No description provided for @setRemSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get setRemSection;
+
+  /// No description provided for @setRemEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty reminders'**
+  String get setRemEnabled;
+
+  /// No description provided for @setRemOffsets.
+  ///
+  /// In en, this message translates to:
+  /// **'Default reminder days'**
+  String get setRemOffsets;
+
+  /// No description provided for @setRemTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get setRemTime;
+
+  /// No description provided for @remOffsetsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days before'**
+  String remOffsetsValue(String days);
+
+  /// No description provided for @remOffsetsSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose when to be reminded before the warranty ends.'**
+  String get remOffsetsSheetHint;
+
+  /// No description provided for @remOffsetOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the last day'**
+  String get remOffsetOnDay;
+
+  /// No description provided for @remOffsetsUseDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use default'**
+  String get remOffsetsUseDefault;
+
+  /// No description provided for @remOffsetsNeedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one'**
+  String get remOffsetsNeedOne;
+
+  /// No description provided for @formRemSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get formRemSection;
+
+  /// No description provided for @formRemSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me about this warranty'**
+  String get formRemSwitch;
+
+  /// No description provided for @formRemOffsets.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind before: {value} days'**
+  String formRemOffsets(String value);
+
+  /// No description provided for @detailRemRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders ({count} upcoming)'**
+  String detailRemRow(int count);
+
+  /// No description provided for @detailRemOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders: off'**
+  String get detailRemOff;
+
+  /// No description provided for @remFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all reminders'**
+  String get remFilterClear;
+
+  /// No description provided for @remBannerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get remBannerOff;
+
+  /// No description provided for @remBannerEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get remBannerEnable;
+
+  /// No description provided for @primerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminded in time'**
+  String get primerTitle;
+
+  /// No description provided for @primerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty can notify you before a warranty ends. Reminders stay on this device.'**
+  String get primerBody;
+
+  /// No description provided for @primerAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get primerAllow;
+
+  /// No description provided for @primerLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get primerLater;
 }
 
 class _AppLocalizationsDelegate

@@ -846,4 +846,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String remTitleEnded(String name) {
     return '$name warranty has ended';
   }
+
+  @override
+  String get setRemSection => 'Reminders';
+
+  @override
+  String get setRemEnabled => 'Warranty reminders';
+
+  @override
+  String get setRemOffsets => 'Default reminder days';
+
+  @override
+  String get setRemTime => 'Reminder time';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days days before';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'Choose when to be reminded before the warranty ends.';
+
+  @override
+  String get remOffsetOnDay => 'On the last day';
+
+  @override
+  String get remOffsetsUseDefault => 'Use default';
+
+  @override
+  String get remOffsetsNeedOne => 'Choose at least one';
+
+  @override
+  String get formRemSection => 'Reminders';
+
+  @override
+  String get formRemSwitch => 'Remind me about this warranty';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'Remind before: $value days';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'Reminders ($count upcoming)';
+  }
+
+  @override
+  String get detailRemOff => 'Reminders: off';
+
+  @override
+  String get remFilterClear => 'Show all reminders';
+
+  @override
+  String get remBannerOff => 'Notifications are off';
+
+  @override
+  String get remBannerEnable => 'Turn on';
+
+  @override
+  String get primerTitle => 'Get reminded in time';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty can notify you before a warranty ends. Reminders stay on this device.';
+
+  @override
+  String get primerAllow => 'Allow';
+
+  @override
+  String get primerLater => 'Not now';
 }

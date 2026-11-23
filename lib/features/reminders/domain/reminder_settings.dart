@@ -8,6 +8,7 @@ class ReminderSettings {
   });
 
   static const defaultOffsets = [30, 7, 0];
+  static const offsetChoices = [60, 30, 14, 7, 1, 0];
   static const offsetsKey = 'reminder_offsets';
   static const timeOfDayKey = 'reminder_time';
   static const enabledKey = 'reminders_enabled';
@@ -15,6 +16,16 @@ class ReminderSettings {
   final List<int> offsets;
   final int timeOfDay;
   final bool enabled;
+
+  ReminderSettings copyWith({
+    List<int>? offsets,
+    int? timeOfDay,
+    bool? enabled,
+  }) => ReminderSettings(
+    offsets: offsets ?? this.offsets,
+    timeOfDay: timeOfDay ?? this.timeOfDay,
+    enabled: enabled ?? this.enabled,
+  );
 
   factory ReminderSettings.fromMap(Map<String, String> map) {
     final time = int.tryParse(map[timeOfDayKey] ?? '');

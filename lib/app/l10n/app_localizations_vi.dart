@@ -820,4 +820,74 @@ class AppLocalizationsVi extends AppLocalizations {
   String remTitleEnded(String name) {
     return 'Bảo hành $name đã hết hạn';
   }
+
+  @override
+  String get setRemSection => 'Nhắc hạn';
+
+  @override
+  String get setRemEnabled => 'Nhắc hạn bảo hành';
+
+  @override
+  String get setRemOffsets => 'Mốc nhắc mặc định';
+
+  @override
+  String get setRemTime => 'Giờ nhắc';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days ngày trước';
+  }
+
+  @override
+  String get remOffsetsSheetHint => 'Chọn lúc nhắc trước khi hết bảo hành.';
+
+  @override
+  String get remOffsetOnDay => 'Đúng ngày cuối';
+
+  @override
+  String get remOffsetsUseDefault => 'Dùng mặc định';
+
+  @override
+  String get remOffsetsNeedOne => 'Chọn ít nhất một mốc';
+
+  @override
+  String get formRemSection => 'Nhắc hạn';
+
+  @override
+  String get formRemSwitch => 'Nhắc hạn cho đồ này';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'Nhắc trước: $value ngày';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'Nhắc hạn ($count sắp tới)';
+  }
+
+  @override
+  String get detailRemOff => 'Nhắc hạn: Đã tắt';
+
+  @override
+  String get remFilterClear => 'Xem tất cả nhắc hạn';
+
+  @override
+  String get remBannerOff => 'Thông báo đang tắt';
+
+  @override
+  String get remBannerEnable => 'Bật lại';
+
+  @override
+  String get primerTitle => 'Nhận nhắc đúng lúc';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty có thể báo trước khi bảo hành hết hạn. Nhắc hạn chỉ nằm trên máy này.';
+
+  @override
+  String get primerAllow => 'Cho phép';
+
+  @override
+  String get primerLater => 'Để sau';
 }

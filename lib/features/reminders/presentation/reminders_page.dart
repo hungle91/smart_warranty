@@ -8,7 +8,9 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../items/application/home_query.dart';
+import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
+import '../../items/providers.dart';
 import '../domain/reminder_actions.dart';
 import '../domain/reminder_board.dart';
 import '../providers.dart';
@@ -17,7 +19,10 @@ import 'reminder_card.dart';
 enum _Segment { upcoming, overdue, done }
 
 class RemindersPage extends ConsumerStatefulWidget {
-  const RemindersPage({super.key});
+  const RemindersPage({super.key, this.itemId});
+
+  /// Shows the reminders of this item only.
+  final String? itemId;
 
   @override
   ConsumerState<RemindersPage> createState() => _RemindersPageState();
@@ -105,10 +110,19 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final async = ref.watch(scheduledRemindersProvider);
-    final board = async.value == null
+    final all = async.value;
+    final itemId = widget.itemId;
+    final shown = all == null || itemId == null
+        ? all
+        : [
+            for (final r in all)
+              if (r.reminder.itemId == itemId) r,
+          ];
+    final notificationsOn = ref.watch(notificationsEnabledProvider);
+    final board = shown == null
         ? null
         : buildReminderBoard(
-            async.value!,
+            shown,
             today: toEpochDay(ref.watch(todayProvider)),
             firstDayOfWeek: MaterialLocalizations.of(context)
                 .firstDayOfWeekIndex,
@@ -200,8 +214,78 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
               ),
             ),
           ),
+          if (!notificationsOn && (all?.isNotEmpty ?? false))
+            _NotificationsOffBanner(
+              onEnable: ref.read(notificationPermissionProvider).openSettings,
+            ),
+          if (itemId != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: InputChip(
+                  label: Text(
+                    all
+                            ?.where((r) => r.reminder.itemId == itemId)
+                            .firstOrNull
+                            ?.itemName ??
+                        switch (ref.watch(itemProvider(itemId)).value) {
+                          Ok(:final value) => value.name,
+                          _ => '',
+                        },
+                  ),
+                  deleteButtonTooltipMessage: l.remFilterClear,
+                  onDeleted: () => context.go('/reminders'),
+                ),
+              ),
+            ),
           Expanded(child: body),
         ],
+      ),
+    );
+  }
+}
+
+class _NotificationsOffBanner extends StatelessWidget {
+  const _NotificationsOffBanner({required this.onEnable});
+
+  final VoidCallback onEnable;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.sm),
+      child: Material(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(Radii.md),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.md,
+            vertical: Space.xs,
+          ),
+          child: Row(
+            children: [
+              ExcludeSemantics(
+                child: Icon(
+                  AppIcons.warningCircle,
+                  color: theme.colorScheme.onSecondaryContainer,
+                ),
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(
+                child: Text(
+                  l.remBannerOff,
+                  style: TextStyle(
+                    color: theme.colorScheme.onSecondaryContainer,
+                  ),
+                ),
+              ),
+              TextButton(onPressed: onEnable, child: Text(l.remBannerEnable)),
+            ],
+          ),
+        ),
       ),
     );
   }

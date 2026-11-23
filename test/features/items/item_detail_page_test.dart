@@ -11,6 +11,7 @@ import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_display.dart';
 import 'package:smart_warranty/features/taxonomy/domain/default_classifiers.dart';
@@ -22,6 +23,10 @@ import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
+import '../../support/reminder_fakes.dart';
+
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 
 final today = DateTime(2026, 6, 15, 9);
 
@@ -81,6 +86,7 @@ void main() {
     bool staleList = false,
     bool failDelete = false,
     Map<String, Uint8List> images = const {},
+    FakeReminderStore? reminders,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -126,6 +132,12 @@ void main() {
               ItemDetailPage(itemId: state.pathParameters['id']!),
         ),
         GoRoute(
+          path: '/reminders',
+          builder: (context, state) => Scaffold(
+            body: Text('reminders ${state.uri.queryParameters['item']}'),
+          ),
+        ),
+        GoRoute(
           path: '/item/:id/edit',
           builder: (context, state) =>
               Scaffold(body: Text('edit ${state.pathParameters['id']}')),
@@ -141,6 +153,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...attachments.overrides,
+          ...reminderOverrides(reminders ?? FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(repo),
           if (staleList)
             itemsProvider.overrideWith((ref) => Stream.value(const <Item>[])),
@@ -168,6 +181,54 @@ void main() {
     await tester.tap(find.text('home'));
     await tester.pumpAndSettle();
   }
+
+  group('reminders row', () {
+    final created = DateTime.utc(2026, 1, 1);
+    final end = DateTime(2026, 9, 1);
+
+    ScheduledReminder reminder(int offset) => ScheduledReminder(
+      reminder: Reminder(
+        id: 'warranty:i1:$offset',
+        itemId: 'i1',
+        type: ReminderType.warrantyAuto,
+        dueDate: toEpochDay(end) - offset,
+        notificationId: 1,
+        createdAt: created,
+        updatedAt: created,
+      ),
+      itemName: 'Tủ lạnh LG',
+      warrantyEnd: toEpochDay(end),
+    );
+
+    testWidgets('shows the upcoming count and opens the filtered tab', (
+      tester,
+    ) async {
+      await pumpDetail(
+        tester,
+        [item(warranty: WarrantyUntil(end))],
+        locale: 'en',
+        reminders: FakeReminderStore([reminder(30), reminder(7)]),
+      );
+      expect(find.text('Reminders (2 upcoming)'), findsOneWidget);
+      await tester.tap(find.text('Reminders (2 upcoming)'));
+      await tester.pumpAndSettle();
+      expect(find.text('reminders i1'), findsOneWidget);
+    });
+
+    testWidgets('says reminders are off for an item that opted out', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [
+        item(warranty: WarrantyUntil(end)).copyWith(remindersEnabled: false),
+      ], locale: 'en');
+      expect(find.text('Reminders: off'), findsOneWidget);
+    });
+
+    testWidgets('no row for an item without a warranty', (tester) async {
+      await pumpDetail(tester, [item()], locale: 'en');
+      expect(find.textContaining('Reminders'), findsNothing);
+    });
+  });
 
   group('receipt button', () {
     testWidgets('shows when the item has a receipt and opens it', (

@@ -10,6 +10,9 @@ import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/presentation/attachment_strip.dart';
+import '../../reminders/presentation/notification_primer.dart';
+import '../../reminders/presentation/offsets_sheet.dart';
+import '../../reminders/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -237,8 +240,9 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         }
         if (mounted) {
           HapticFeedback.mediumImpact();
-          navigator.pop();
+          await maybeShowNotificationPrimer(context, ref, item);
         }
+        if (mounted) navigator.pop();
         if (failed > 0) {
           messenger.showSnackBar(
             SnackBar(content: Text(l.attachPartialFail(failed))),
@@ -525,6 +529,43 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                   },
                 ),
               ),
+            gap,
+            _sectionTitle(l.formRemSection),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.formRemSwitch),
+              value: v.remindersEnabled,
+              onChanged: (on) =>
+                  ctrl.update((x) => x.copyWith(remindersEnabled: on)),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              enabled: v.remindersEnabled,
+              title: Text(
+                l.formRemOffsets(
+                  ([
+                    ...(v.reminderOffsets ??
+                        ref.watch(reminderSettingsProvider).offsets),
+                  ]..sort((a, b) => b.compareTo(a))).join(', '),
+                ),
+              ),
+              trailing: const Icon(AppIcons.pencilSimple),
+              onTap: () async {
+                final defaults = ref.read(reminderSettingsProvider).offsets;
+                final choice = await showOffsetsSheet(
+                  context,
+                  title: l.formRemSection,
+                  current: v.reminderOffsets ?? defaults,
+                  defaults: defaults,
+                  usesDefault: v.reminderOffsets == null,
+                );
+                if (choice != null) {
+                  ctrl.update(
+                    (x) => x.copyWith(reminderOffsets: choice.offsets),
+                  );
+                }
+              },
+            ),
             gap,
             CollapsibleSection(
               title: l.sectionProduct,

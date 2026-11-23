@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:go_router/go_router.dart';
 
 import '../features/attachments/presentation/attachment_viewer_page.dart';
@@ -25,7 +26,10 @@ GoRouter createRouter() => GoRouter(
           routes: [
             GoRoute(
               path: '/reminders',
-              builder: (context, state) => const RemindersPage(),
+              builder: (context, state) => RemindersPage(
+                key: ValueKey(state.uri.queryParameters['item']),
+                itemId: state.uri.queryParameters['item'],
+              ),
             ),
           ],
         ),

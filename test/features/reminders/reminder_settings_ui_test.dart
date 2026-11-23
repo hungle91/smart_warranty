@@ -1,0 +1,329 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_permission.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
+import 'package:smart_warranty/features/reminders/presentation/notification_primer.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
+import 'package:smart_warranty/features/settings/presentation/settings_page.dart';
+
+import '../../support/fakes.dart';
+import '../../support/reminder_fakes.dart';
+
+class _FakeSync implements ReminderSync {
+  int syncAlls = 0;
+
+  @override
+  Future<void> syncItem(String itemId) async {}
+  @override
+  Future<void> syncAll() async => syncAlls++;
+  @override
+  Future<void> notifyChanged() async {}
+}
+
+class _FakePermission implements NotificationPermission {
+  _FakePermission({this.enabled = true});
+
+  bool enabled;
+  int requests = 0;
+  int openedSettings = 0;
+
+  @override
+  Future<bool> isEnabled() async => enabled;
+  @override
+  Future<bool> request() async {
+    requests++;
+    return enabled;
+  }
+
+  @override
+  Future<void> openSettings() async => openedSettings++;
+}
+
+Widget _app(Widget home) => MaterialApp(
+  locale: const Locale('en'),
+  theme: buildTheme(Brightness.light),
+  localizationsDelegates: [
+    AppLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ],
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: home,
+);
+
+void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+  });
+
+  late FakeSettingsStore settingsStore;
+  late _FakeSync sync;
+
+  Future<void> pumpSettings(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    settingsStore = FakeSettingsStore();
+    sync = _FakeSync();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          initialSettingsProvider.overrideWithValue(const {}),
+          settingsStoreProvider.overrideWithValue(settingsStore),
+          reminderSyncProvider.overrideWithValue(sync),
+        ],
+        child: _app(const SettingsPage()),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  group('settings', () {
+    testWidgets('the switch is saved and reminders are synced', (tester) async {
+      await pumpSettings(tester);
+      await tester.tap(find.byType(SwitchListTile));
+      await tester.pumpAndSettle();
+      expect(settingsStore.written['reminders_enabled'], '0');
+      expect(sync.syncAlls, 1);
+    });
+
+    testWidgets('the default offsets are chosen from chips', (tester) async {
+      await pumpSettings(tester);
+      expect(find.text('30, 7, 0 days before'), findsOneWidget);
+      await tester.tap(find.text('Default reminder days'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilterChip, '7 days'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilterChip, '60 days'));
+      await tester.pump();
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(settingsStore.written['reminder_offsets'], '[60, 30, 0]');
+      expect(sync.syncAlls, 1);
+    });
+
+    testWidgets('at least one offset has to stay chosen', (tester) async {
+      await pumpSettings(tester);
+      await tester.tap(find.text('Default reminder days'));
+      await tester.pumpAndSettle();
+      for (final label in ['30 days', '7 days', 'On the last day']) {
+        await tester.tap(find.widgetWithText(FilterChip, label));
+        await tester.pump();
+      }
+      expect(find.text('Choose at least one'), findsOneWidget);
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Save'))
+            .onPressed,
+        isNull,
+      );
+    });
+  });
+
+  group('permission primer', () {
+    late _FakePermission permission;
+
+    Item item(String id, {bool warranty = true, bool reminders = true}) => Item(
+      id: id,
+      name: id,
+      warranty: warranty ? WarrantyUntil(DateTime.utc(2027, 1, 1)) : null,
+      remindersEnabled: reminders,
+    );
+
+    Future<void> pumpHost(
+      WidgetTester tester,
+      List<Item> items, {
+      bool enabled = false,
+    }) async {
+      permission = _FakePermission(enabled: enabled);
+      settingsStore = FakeSettingsStore();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            initialSettingsProvider.overrideWithValue(const {}),
+            settingsStoreProvider.overrideWithValue(settingsStore),
+            notificationPermissionProvider.overrideWithValue(permission),
+          ],
+          child: _app(
+            Consumer(
+              builder: (context, ref, _) => Scaffold(
+                body: Column(
+                  children: [
+                    for (final i in items)
+                      TextButton(
+                        onPressed: () =>
+                            maybeShowNotificationPrimer(context, ref, i),
+                        child: Text('save ${i.id}'),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('it shows once, for the first item with a warranty', (
+      tester,
+    ) async {
+      await pumpHost(tester, [item('a'), item('b')]);
+      await tester.tap(find.text('save a'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsOneWidget);
+
+      await tester.tap(find.text('Allow'));
+      await tester.pumpAndSettle();
+      expect(permission.requests, 1);
+      expect(settingsStore.written['notif_primer_done'], '1');
+
+      await tester.tap(find.text('save b'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsNothing);
+      expect(permission.requests, 1);
+    });
+
+    testWidgets('Not now does not prompt but counts as shown', (tester) async {
+      await pumpHost(tester, [item('a'), item('b')]);
+      await tester.tap(find.text('save a'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Not now'));
+      await tester.pumpAndSettle();
+      expect(permission.requests, 0);
+      await tester.tap(find.text('save b'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsNothing);
+    });
+
+    testWidgets('no warranty, reminders off or already allowed means no '
+        'prompt', (tester) async {
+      await pumpHost(tester, [
+        item('plain', warranty: false),
+        item('muted', reminders: false),
+      ]);
+      await tester.tap(find.text('save plain'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('save muted'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsNothing);
+
+      await pumpHost(tester, [item('a')], enabled: true);
+      await tester.tap(find.text('save a'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsNothing);
+    });
+  });
+
+  group('reminders tab', () {
+    final now = DateTime(2026, 11, 18, 10);
+    final today = toEpochDay(now);
+    final created = DateTime.utc(2026, 1, 1);
+
+    ScheduledReminder reminder(String name) => ScheduledReminder(
+      reminder: Reminder(
+        id: 'warranty:$name:7',
+        itemId: name,
+        type: ReminderType.warrantyAuto,
+        dueDate: today + 1,
+        notificationId: 1,
+        createdAt: created,
+        updatedAt: created,
+      ),
+      itemName: name,
+      warrantyEnd: today + 8,
+    );
+
+    Future<_FakePermission> pumpTab(
+      WidgetTester tester,
+      List<ScheduledReminder> reminders, {
+      bool enabled = true,
+      String location = '/reminders',
+    }) async {
+      tester.view.physicalSize = const Size(800, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final permission = _FakePermission(enabled: enabled);
+      final router = GoRouter(
+        initialLocation: location,
+        routes: [
+          GoRoute(
+            path: '/reminders',
+            builder: (context, state) => RemindersPage(
+              key: ValueKey(state.uri.queryParameters['item']),
+              itemId: state.uri.queryParameters['item'],
+            ),
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            ...reminderOverrides(FakeReminderStore(reminders)),
+            clockProvider.overrideWithValue(() => now),
+            notificationPermissionProvider.overrideWithValue(permission),
+          ],
+          child: MaterialApp.router(
+            locale: const Locale('en'),
+            theme: buildTheme(Brightness.light),
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return permission;
+    }
+
+    testWidgets('a banner shows when notifications are blocked', (
+      tester,
+    ) async {
+      final permission = await pumpTab(tester, [
+        reminder('Washer'),
+      ], enabled: false);
+      expect(find.text('Notifications are off'), findsOneWidget);
+      await tester.tap(find.text('Turn on'));
+      expect(permission.openedSettings, 1);
+    });
+
+    testWidgets('no banner when allowed or when there are no reminders', (
+      tester,
+    ) async {
+      await pumpTab(tester, [reminder('Washer')]);
+      expect(find.text('Notifications are off'), findsNothing);
+      await pumpTab(tester, const [], enabled: false);
+      expect(find.text('Notifications are off'), findsNothing);
+    });
+
+    testWidgets('an item filter limits the list and can be cleared', (
+      tester,
+    ) async {
+      await pumpTab(tester, [
+        reminder('Washer'),
+        reminder('Fridge'),
+      ], location: '/reminders?item=Washer');
+      expect(find.textContaining('Washer warranty'), findsOneWidget);
+      expect(find.textContaining('Fridge warranty'), findsNothing);
+      expect(find.widgetWithText(InputChip, 'Washer'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Show all reminders'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Fridge warranty'), findsOneWidget);
+      expect(find.byType(InputChip), findsNothing);
+    });
+  });
+}

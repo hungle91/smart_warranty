@@ -13,6 +13,7 @@ import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
 import '../../attachments/providers.dart';
+import '../../reminders/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -167,6 +168,24 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             locale: locale,
             onAddWarranty: () => context.push('/item/${item.id}/edit'),
           ),
+          if (item.warrantyEnd != null)
+            item.remindersEnabled
+                ? ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(AppIcons.bell),
+                    title: Text(
+                      l.detailRemRow(
+                        ref.watch(upcomingRemindersProvider(item.id)),
+                      ),
+                    ),
+                    trailing: const Icon(AppIcons.caretRight),
+                    onTap: () => context.go('/reminders?item=${item.id}'),
+                  )
+                : ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(AppIcons.bell),
+                    title: Text(l.detailRemOff),
+                  ),
           if (receipt != null) ...[
             const SizedBox(height: Space.md),
             FilledButton.tonalIcon(
