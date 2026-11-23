@@ -10,6 +10,17 @@
     "purchase date",
     "date of purchase"
   ],
+  "ignoreDateLabels": [
+    "print",
+    "printed",
+    "due",
+    "expiry",
+    "expires",
+    "expiration",
+    "warranty",
+    "valid",
+    "delivery"
+  ],
   "totalLabels": [
     "कुल राशि",
     "कुल योग",

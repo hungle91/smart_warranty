@@ -11,6 +11,17 @@
     "purchase date",
     "date of purchase"
   ],
+  "ignoreDateLabels": [
+    "print",
+    "printed",
+    "due",
+    "expiry",
+    "expires",
+    "expiration",
+    "warranty",
+    "valid",
+    "delivery"
+  ],
   "totalLabels": [
     "税込合計",
     "総合計",

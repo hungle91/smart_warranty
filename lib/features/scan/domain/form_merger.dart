@@ -1,4 +1,3 @@
-import '../../../core/utils/text_fold.dart';
 import '../../items/domain/item.dart';
 import '../../items/domain/money.dart';
 import 'parsed_receipt.dart';
@@ -51,7 +50,8 @@ class FormMerger {
       if (existing == null || existing.trim().isEmpty) {
         merged = apply(merged, value);
         filled.add(field);
-      } else if (propose && foldForSearch(existing) != foldForSearch(value)) {
+      } else if (propose &&
+          existing.trim().toLowerCase() != value.trim().toLowerCase()) {
         proposals.add(FieldProposal(field, existing, value));
       }
     }

@@ -106,6 +106,12 @@ void main() {
     },
   );
 
+  test('a different accent is a different value', () {
+    final current = blank.copyWith(retailer: 'Dien May Xanh');
+    final r = merger.merge(current, fullReceipt);
+    expect(r.proposals.map((p) => p.field), [ReceiptField.retailer]);
+  });
+
   test('same amount in another currency is a proposal', () {
     final current = blank.copyWith(price: const Money(14990000, 'USD'));
     final r = merger.merge(current, fullReceipt);

@@ -101,6 +101,30 @@ LabelHit? findLabel(String hay, List<String> labels) {
   return best;
 }
 
+String _afterLabel(String s) => s
+    .replaceAll(RegExp(r'\([^)]*\)'), ' ')
+    .replaceFirst(RegExp(r'^[\s:.\-#*]+'), '');
+
+/// Whether [folded] opens with one of [labels], ignoring a leading separator
+/// and any parenthesised qualifier.
+bool startsWithLabel(String folded, List<String> labels) {
+  final rest = _afterLabel(folded);
+  return labels.any((l) => findWord(rest, l) == 0);
+}
+
+/// A label made void by a neighbour: "sub total", "total tax", "date printed".
+bool labelIgnored(String folded, LabelHit hit, List<String> ignore) {
+  final before = folded
+      .substring(0, hit.start)
+      .replaceAll(RegExp(r'[\s:.\-]+$'), '');
+  for (final ig in ignore) {
+    if (!before.endsWith(ig)) continue;
+    final start = before.length - ig.length;
+    if (findWord(before, ig, start) == start) return true;
+  }
+  return startsWithLabel(folded.substring(hit.end), ignore);
+}
+
 class Amount {
   const Amount(this.text, this.start, this.end);
 

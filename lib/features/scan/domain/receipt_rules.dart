@@ -1,5 +1,8 @@
 import '../../../core/utils/text_fold.dart';
 
+/// How `03/04/2025` is read.
+enum DateOrder { dayFirst, monthFirst }
+
 class CategoryRule {
   const CategoryRule(this.label, this.keywords);
 
@@ -13,6 +16,7 @@ class ReceiptRules {
   ReceiptRules({
     required this.dateOrder,
     required this.dateLabels,
+    required this.ignoreDateLabels,
     required this.totalLabels,
     required this.ignoreTotalLabels,
     required this.modelLabels,
@@ -34,8 +38,11 @@ class ReceiptRules {
     List<String> wordList(String key) =>
         _foldedLongestFirst((words[key] as List?)?.cast<String>() ?? const []);
     return ReceiptRules(
-      dateOrder: j['dateOrder'] as String? ?? 'dMy',
+      dateOrder: j['dateOrder'] == 'Mdy'
+          ? DateOrder.monthFirst
+          : DateOrder.dayFirst,
       dateLabels: labels('dateLabels'),
+      ignoreDateLabels: labels('ignoreDateLabels'),
       totalLabels: labels('totalLabels'),
       ignoreTotalLabels: labels('ignoreTotalLabels'),
       modelLabels: labels('modelLabels'),
@@ -68,9 +75,9 @@ class ReceiptRules {
     );
   }
 
-  /// `dMy` or `Mdy`: how `03/04/2025` is read.
-  final String dateOrder;
+  final DateOrder dateOrder;
   final List<String> dateLabels;
+  final List<String> ignoreDateLabels;
   final List<String> totalLabels;
   final List<String> ignoreTotalLabels;
   final List<String> modelLabels;

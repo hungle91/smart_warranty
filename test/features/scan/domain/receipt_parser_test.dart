@@ -59,6 +59,24 @@ void main() {
       expect(r.date!.confidence, greaterThan(0.8));
     });
 
+    test('a print date never beats the purchase date', () {
+      final r = parse([
+        'Date printed: 25/12/2025',
+        'Purchase date: 04/03/2025',
+      ]);
+      expect(r.date?.value, DateTime(2025, 3, 4));
+      final vi = parse([
+        'Ngày in: 25/12/2025',
+        'Ngày bán: 04/03/2025',
+      ], locale: 'vi');
+      expect(vi.date?.value, DateTime(2025, 3, 4));
+    });
+
+    test('a print date alone is not taken as the purchase date', () {
+      expect(parse(['Printed: 25/12/2025']).date, isNull);
+      expect(parse(['Date printed: 25/12/2025']).date, isNull);
+    });
+
     test('unlabelled date has lower confidence', () {
       expect(parse(['2025-03-04']).date!.confidence, lessThan(0.7));
     });
@@ -157,6 +175,24 @@ void main() {
     test('a qualifier after the label is not an ignore word', () {
       expect(parse(['Total (incl. VAT) €1.299,00']).total?.value, 129900);
       expect(parse(['Total incl. VAT: 1.299,00 €']).total?.value, 129900);
+    });
+
+    test('only the first amount after the label counts on a line', () {
+      expect(parse(['Total 5,000 Cash 10,000']).total?.value, 500000);
+    });
+
+    test('a percentage next to the label is not the total', () {
+      expect(
+        parse([
+          'Total (incl. 10% VAT) 14.990.000',
+        ], fallback: 'VND').total?.value,
+        14990000,
+      );
+      expect(parse(['Total 10% 1.299,00 EUR']).total?.value, 129900);
+    });
+
+    test('a bare total label does not borrow the cash line below it', () {
+      expect(parse(['TOTAL', 'Cash 2,000,000']).total, isNull);
     });
 
     test('amounts without any total label are not guessed', () {
@@ -262,6 +298,20 @@ void main() {
     test('brand needs a word boundary and an alias counts', () {
       expect(parse(['Belgrade market']).brand, isNull);
       expect(parse(['Hewlett Packard printer']).brand?.value, 'HP');
+    });
+
+    test('a hotline line is not a product category', () {
+      final r = parse([
+        'Điện thoại: 028 3822 1234',
+        'Tivi Samsung 55 inch',
+      ], locale: 'vi');
+      expect(r.suggestedName?.value, 'Tivi Samsung');
+      expect(
+        parse([
+          'ĐT hỗ trợ - Điện thoại: 1800 1060',
+        ], locale: 'vi').suggestedName,
+        isNull,
+      );
     });
 
     test('brand only gives the brand as name, category only the label', () {

@@ -11,6 +11,22 @@
     "purchase date",
     "date of purchase"
   ],
+  "ignoreDateLabels": [
+    "in",
+    "hết hạn",
+    "bảo hành",
+    "giao hàng",
+    "đáo hạn",
+    "print",
+    "printed",
+    "due",
+    "expiry",
+    "expires",
+    "expiration",
+    "warranty",
+    "valid",
+    "delivery"
+  ],
   "totalLabels": [
     "tổng cộng",
     "tổng tiền",

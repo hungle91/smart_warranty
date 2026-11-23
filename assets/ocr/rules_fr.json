@@ -9,6 +9,17 @@
     "purchase date",
     "date of purchase"
   ],
+  "ignoreDateLabels": [
+    "print",
+    "printed",
+    "due",
+    "expiry",
+    "expires",
+    "expiration",
+    "warranty",
+    "valid",
+    "delivery"
+  ],
   "totalLabels": [
     "total ttc",
     "total à payer",
