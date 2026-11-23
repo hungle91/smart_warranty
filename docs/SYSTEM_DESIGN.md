@@ -91,7 +91,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | NFR-04 | **Hiệu năng:** danh sách 5.000 item cuộn 60 fps; mở app < 1,5 s (cold start, máy tầm trung); OCR < 3 s/ảnh. |
 | NFR-05 | **Dung lượng:** ảnh nén (JPEG/WebP, ≤ 1600 px, quality 85); thumbnail 256 px. |
 | NFR-06 | **Accessibility:** hỗ trợ text scale tới 200%, TalkBack, contrast AA, Comfort View. |
-| NFR-07 | **i18n:** en, vi, de, es, fr, pt (MVP); định dạng ngày/tiền theo locale. |
+| NFR-07 | **i18n:** hỗ trợ 20 ngôn ngữ: `vi`, `en` (mặc định), `zh` (简体中文), `zh_TW` (繁體中文), `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` (RTL), `hi`, `id`, `th`, `ms`, `it`, `tr`, `pl`, `nl`; định dạng ngày/tiền theo locale. |
 | NFR-08 | **Quyền tối thiểu:** không xin `READ/WRITE_EXTERNAL_STORAGE`; dùng Photo Picker/SAF; camera chỉ khi scan. |
 | NFR-09 | **Android backup:** tắt Auto Backup (`allowBackup=false`) vì key Keystore không di chuyển được; dùng `.swbackup`. |
 | NFR-10 | **Min SDK** 26 (Android 8), target SDK mới nhất. |
@@ -150,7 +150,7 @@ Kiến trúc theo **feature-first + layered** (Presentation → Application → 
 | Model | `freezed`, `json_serializable` | Entity bất biến, copyWith, JSON cho backup/CSV |
 | Mã hóa | `cryptography` (AES-GCM, PBKDF2) + `flutter_secure_storage` | Key được Keystore/Keychain bảo vệ |
 | Ảnh | `image_picker` (Photo Picker), `flutter_image_compress`, `image` (EXIF) | Không cần quyền storage |
-| OCR | `google_mlkit_text_recognition` (Latin; Devanagari/Chinese tùy chọn) | On-device |
+| OCR | `google_mlkit_text_recognition`: recognizer theo script của locale app (Latin mặc định; Chinese cho zh/zh_TW, Japanese ja, Korean ko, Devanagari hi). ru/ar/th cần kiểm chứng ML Kit có hỗ trợ không | On-device |
 | Barcode | `mobile_scanner` | CameraX + ML Kit, iOS hỗ trợ |
 | Document scan | `google_mlkit_document_scanner` (Android) / VisionKit qua plugin (iOS) | v1.1 |
 | Notification | `flutter_local_notifications` + `timezone` + `flutter_timezone` | Lên lịch chính xác; tự reschedule sau boot |
@@ -774,10 +774,10 @@ Fixture OCR: thư mục `test/fixtures/receipts/<locale>/*.txt` chứa output th
 | S1 | Bootstrap, Drift schema v1, crypto (DEK, field), CRUD item, category/room seed, list + form | — |
 | S2 | Attachment pipeline + mã hóa file, item detail, warranty status, search/filter/sort | S1 |
 | S3 | Reminder planner + scheduler + notification actions, settings reminder | S1 |
-| S4 | OCR receipt parser (en, vi) + barcode, form merger | S2 |
+| S4 | OCR receipt parser (rules theo locale, fallback en) + barcode, form merger | S2 |
 | S5 | RevenueCat + FeatureGate + paywall, App Lock | S1 |
 | S6 | PDF report, backup/restore `.swbackup`, CSV import/export | S2, S5 |
-| S7 | i18n đủ 6 ngôn ngữ, Comfort View, onboarding, analytics opt-in, QA, release MVP | Tất cả |
+| S7 | i18n đủ 20 ngôn ngữ (NFR-07), Comfort View, onboarding, analytics opt-in, QA, release MVP | Tất cả |
 | v1.1 | Service history, maintenance, providers, doc scanner, share intent, value breakdown | MVP |
 | v1.2 | Support directory CDN, household members, audit log | v1.1 |
 | v2.0 | E2E sync: thiết kế riêng (bên dưới) | v1.2 |

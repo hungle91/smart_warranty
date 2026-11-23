@@ -34,7 +34,7 @@ flutter build appbundle --dart-define-from-file=env/prod.json --obfuscate --spli
 ```
 
 - Generated code (`riverpod_generator`, `drift_dev`, `freezed`, `json_serializable`) is declared in `pubspec.yaml` but none is generated yet. When adding annotated code: `dart run build_runner build --delete-conflicting-outputs`.
-- l10n: ARB files in `lib/app/l10n/` (`app_en.arb` is the template, `app_vi.arb`). `flutter: generate: true` regenerates `app_localizations*.dart` on build/`flutter gen-l10n`. Those generated files are **committed** but excluded from analysis (`analysis_options.yaml`). Design targets 6 languages eventually; only en/vi exist.
+- l10n: ARB files in `lib/app/l10n/` (`app_en.arb` is the template, `app_vi.arb`). `flutter: generate: true` regenerates `app_localizations*.dart` on build/`flutter gen-l10n`. Those generated files are **committed** but excluded from analysis (`analysis_options.yaml`). Design targets 20 languages (`SYSTEM_DESIGN.md` NFR-07; `en` is default); only en/vi exist.
 - Build-time config via `--dart-define-from-file=env/dev.json|prod.json`, read through `lib/core/env.dart` (`Env.revenueCatApiKey`, `supportCdnBase`, `supportPubKey`). These are public SDK keys, not secrets; values are currently empty.
 
 ## Architecture
