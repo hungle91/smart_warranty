@@ -90,7 +90,12 @@ List<PlannedNotification> planNotifications({
 
   final byDay =
       <int, List<({ScheduledReminder source, DateTime fireAt, int day})>>{};
-  for (final d in due.take(limit)) {
+  final window = due.take(limit).toList();
+  if (window.isNotEmpty && window.length < due.length) {
+    final lastDay = window.last.day;
+    window.addAll(due.skip(window.length).takeWhile((d) => d.day == lastDay));
+  }
+  for (final d in window) {
     byDay.putIfAbsent(d.day, () => []).add(d);
   }
 

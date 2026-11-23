@@ -150,4 +150,11 @@ void main() {
     expect(result.single.payload, 'sw://reminders');
     expect(result.single.channel, NotificationChannelKind.custom);
   });
+
+  test('a day cut by the window keeps all its reminders in one group', () {
+    final end = today + 10;
+    final all = [for (var i = 0; i < 60; i++) reminder('i$i', 0, end: end)];
+    final result = plan(all);
+    expect(result.single.title, 'G60');
+  });
 }
