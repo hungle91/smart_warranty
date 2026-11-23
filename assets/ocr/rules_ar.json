@@ -1,0 +1,230 @@
+{
+  "dateLabels": [
+    "تاريخ الشراء",
+    "التاريخ",
+    "تاريخ",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "الإجمالي النهائي",
+    "المبلغ الإجمالي",
+    "المجموع الكلي",
+    "المبلغ المستحق",
+    "الإجمالي",
+    "المجموع",
+    "إجمالي",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "الضريبة",
+    "ضريبة",
+    "خصم",
+    "الباقي",
+    "نقدا",
+    "الكمية",
+    "نقاط",
+    "التوصيل",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "رقم الموديل",
+    "الموديل",
+    "موديل",
+    "طراز",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "الرقم التسلسلي",
+    "رقم تسلسلي",
+    "رقم السيريال",
+    "سيريال",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "رقم الفاتورة",
+    "فاتورة رقم",
+    "رقم الإيصال",
+    "رقم الطلب",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "يناير": 1,
+    "كانون الثاني": 1,
+    "فبراير": 2,
+    "شباط": 2,
+    "مارس": 3,
+    "آذار": 3,
+    "أبريل": 4,
+    "نيسان": 4,
+    "مايو": 5,
+    "أيار": 5,
+    "يونيو": 6,
+    "حزيران": 6,
+    "يوليو": 7,
+    "تموز": 7,
+    "أغسطس": 8,
+    "آب": 8,
+    "سبتمبر": 9,
+    "أيلول": 9,
+    "أكتوبر": 10,
+    "تشرين الأول": 10,
+    "نوفمبر": 11,
+    "تشرين الثاني": 11,
+    "ديسمبر": 12,
+    "كانون الأول": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "ر.س": "SAR",
+    "ريال": "SAR",
+    "د.إ": "AED",
+    "درهم": "AED",
+    "ج.م": "EGP",
+    "جنيه": "EGP"
+  },
+  "retailers": [
+    "إكسترا",
+    "جرير",
+    "نون",
+    "لولو",
+    "شرف دي جي",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "تلفزيون",
+      "keywords": [
+        "تلفزيون",
+        "تلفاز"
+      ]
+    },
+    {
+      "label": "ثلاجة",
+      "keywords": [
+        "ثلاجة"
+      ]
+    },
+    {
+      "label": "غسالة",
+      "keywords": [
+        "غسالة"
+      ]
+    },
+    {
+      "label": "مكيف",
+      "keywords": [
+        "مكيف"
+      ]
+    },
+    {
+      "label": "هاتف",
+      "keywords": [
+        "هاتف",
+        "جوال",
+        "موبايل"
+      ]
+    },
+    {
+      "label": "لابتوب",
+      "keywords": [
+        "لابتوب",
+        "حاسوب محمول"
+      ]
+    }
+  ]
+}

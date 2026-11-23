@@ -1,0 +1,230 @@
+{
+  "dateLabels": [
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12
+  },
+  "dateConnectors": [
+    "of"
+  ],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP"
+  },
+  "retailers": [
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "TV",
+      "keywords": [
+        "television",
+        "smart tv",
+        "tv",
+        "oled",
+        "qled"
+      ]
+    },
+    {
+      "label": "Refrigerator",
+      "keywords": [
+        "refrigerator",
+        "fridge",
+        "freezer"
+      ]
+    },
+    {
+      "label": "Washing machine",
+      "keywords": [
+        "washing machine",
+        "washer",
+        "dryer"
+      ]
+    },
+    {
+      "label": "Air conditioner",
+      "keywords": [
+        "air conditioner",
+        "air conditioning",
+        "split ac"
+      ]
+    },
+    {
+      "label": "Phone",
+      "keywords": [
+        "smartphone",
+        "mobile phone",
+        "cell phone",
+        "iphone"
+      ]
+    },
+    {
+      "label": "Laptop",
+      "keywords": [
+        "laptop",
+        "notebook",
+        "macbook"
+      ]
+    },
+    {
+      "label": "Tablet",
+      "keywords": [
+        "tablet",
+        "ipad"
+      ]
+    },
+    {
+      "label": "Monitor",
+      "keywords": [
+        "monitor",
+        "display"
+      ]
+    },
+    {
+      "label": "Microwave",
+      "keywords": [
+        "microwave"
+      ]
+    },
+    {
+      "label": "Dishwasher",
+      "keywords": [
+        "dishwasher"
+      ]
+    },
+    {
+      "label": "Vacuum cleaner",
+      "keywords": [
+        "vacuum"
+      ]
+    },
+    {
+      "label": "Water purifier",
+      "keywords": [
+        "water purifier",
+        "water filter"
+      ]
+    },
+    {
+      "label": "Camera",
+      "keywords": [
+        "camera"
+      ]
+    },
+    {
+      "label": "Headphones",
+      "keywords": [
+        "headphones",
+        "earbuds"
+      ]
+    }
+  ]
+}

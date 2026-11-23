@@ -1,0 +1,229 @@
+{
+  "dateLabels": [
+    "satın alma tarihi",
+    "fatura tarihi",
+    "tarih",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "genel toplam",
+    "ödenecek tutar",
+    "toplam tutar",
+    "ödenecek",
+    "toplam",
+    "tutar",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "kdv",
+    "vergi",
+    "indirim",
+    "para üstü",
+    "nakit",
+    "adet",
+    "miktar",
+    "puan",
+    "kargo",
+    "ara",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "model numarası",
+    "model no",
+    "model",
+    "ürün kodu",
+    "model number",
+    "model name",
+    "model #",
+    "mdl"
+  ],
+  "serialLabels": [
+    "seri numarası",
+    "seri no",
+    "seri",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "fatura numarası",
+    "fatura no",
+    "fiş numarası",
+    "fiş no",
+    "sipariş no",
+    "belge no",
+    "fatura",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "ocak": 1,
+    "oca": 1,
+    "şubat": 2,
+    "şub": 2,
+    "mart": 3,
+    "nisan": 4,
+    "nis": 4,
+    "mayıs": 5,
+    "haziran": 6,
+    "haz": 6,
+    "temmuz": 7,
+    "tem": 7,
+    "ağustos": 8,
+    "ağu": 8,
+    "eylül": 9,
+    "eyl": 9,
+    "ekim": 10,
+    "eki": 10,
+    "kasım": 11,
+    "kas": 11,
+    "aralık": 12,
+    "ara": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "tl": "TRY",
+    "₺": "TRY"
+  },
+  "retailers": [
+    "Teknosa",
+    "MediaMarkt",
+    "Vatan Bilgisayar",
+    "Hepsiburada",
+    "Trendyol",
+    "n11",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Televizyon",
+      "keywords": [
+        "televizyon",
+        "tv"
+      ]
+    },
+    {
+      "label": "Buzdolabı",
+      "keywords": [
+        "buzdolabı",
+        "dondurucu"
+      ]
+    },
+    {
+      "label": "Çamaşır makinesi",
+      "keywords": [
+        "çamaşır makinesi",
+        "kurutma makinesi"
+      ]
+    },
+    {
+      "label": "Klima",
+      "keywords": [
+        "klima"
+      ]
+    },
+    {
+      "label": "Telefon",
+      "keywords": [
+        "akıllı telefon",
+        "cep telefonu",
+        "telefon"
+      ]
+    },
+    {
+      "label": "Dizüstü bilgisayar",
+      "keywords": [
+        "dizüstü",
+        "laptop",
+        "notebook"
+      ]
+    }
+  ]
+}

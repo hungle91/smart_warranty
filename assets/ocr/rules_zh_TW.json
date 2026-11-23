@@ -1,0 +1,204 @@
+{
+  "dateLabels": [
+    "日期",
+    "購買日期",
+    "開立日期",
+    "交易時間",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "總計",
+    "合計",
+    "總金額",
+    "應付",
+    "實付",
+    "應收金額",
+    "總額",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "稅額",
+    "折扣",
+    "優惠",
+    "找零",
+    "現金",
+    "數量",
+    "點數",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "產品型號",
+    "型號",
+    "規格",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "序號",
+    "序列號",
+    "機身號",
+    "出廠編號",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "發票號碼",
+    "統一發票",
+    "發票號",
+    "訂單編號",
+    "單號",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "TWD",
+    "¥": "JPY",
+    "£": "GBP",
+    "元": "TWD",
+    "新台幣": "TWD"
+  },
+  "retailers": [
+    "全國電子",
+    "燦坤",
+    "順發",
+    "PChome",
+    "momo",
+    "蝦皮",
+    "良興",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "電視",
+      "keywords": [
+        "電視機",
+        "電視"
+      ]
+    },
+    {
+      "label": "冰箱",
+      "keywords": [
+        "冰箱"
+      ]
+    },
+    {
+      "label": "洗衣機",
+      "keywords": [
+        "洗衣機"
+      ]
+    },
+    {
+      "label": "冷氣",
+      "keywords": [
+        "冷氣",
+        "空調"
+      ]
+    },
+    {
+      "label": "手機",
+      "keywords": [
+        "手機",
+        "智慧型手機"
+      ]
+    },
+    {
+      "label": "筆記型電腦",
+      "keywords": [
+        "筆記型電腦",
+        "筆電"
+      ]
+    }
+  ]
+}

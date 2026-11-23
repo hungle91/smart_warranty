@@ -1,0 +1,207 @@
+{
+  "dateLabels": [
+    "日期",
+    "开票日期",
+    "购买日期",
+    "购买时间",
+    "交易时间",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "价税合计",
+    "总计",
+    "合计",
+    "总金额",
+    "应付",
+    "实付",
+    "应付金额",
+    "金额合计",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "税额",
+    "税金",
+    "折扣",
+    "优惠",
+    "找零",
+    "现金",
+    "数量",
+    "积分",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "规格型号",
+    "产品型号",
+    "型号",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "序列号",
+    "序号",
+    "串号",
+    "机身号",
+    "出厂编号",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "发票号码",
+    "发票号",
+    "订单号",
+    "小票号",
+    "单号",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "CNY",
+    "£": "GBP",
+    "￥": "CNY",
+    "元": "CNY",
+    "人民币": "CNY"
+  },
+  "retailers": [
+    "京东",
+    "苏宁",
+    "国美",
+    "天猫",
+    "淘宝",
+    "小米之家",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "电视",
+      "keywords": [
+        "电视机",
+        "电视"
+      ]
+    },
+    {
+      "label": "冰箱",
+      "keywords": [
+        "冰箱"
+      ]
+    },
+    {
+      "label": "洗衣机",
+      "keywords": [
+        "洗衣机"
+      ]
+    },
+    {
+      "label": "空调",
+      "keywords": [
+        "空调"
+      ]
+    },
+    {
+      "label": "手机",
+      "keywords": [
+        "手机",
+        "智能手机"
+      ]
+    },
+    {
+      "label": "笔记本电脑",
+      "keywords": [
+        "笔记本电脑",
+        "笔记本"
+      ]
+    }
+  ]
+}

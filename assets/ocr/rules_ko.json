@@ -1,0 +1,202 @@
+{
+  "dateLabels": [
+    "날짜",
+    "일자",
+    "구매일",
+    "발행일",
+    "거래일시",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "합계",
+    "총계",
+    "총액",
+    "결제금액",
+    "청구금액",
+    "받을금액",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "부가세",
+    "세금",
+    "할인",
+    "거스름돈",
+    "현금",
+    "수량",
+    "포인트",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "모델번호",
+    "모델명",
+    "모델",
+    "품번",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "일련번호",
+    "시리얼번호",
+    "시리얼",
+    "제조번호",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "영수증번호",
+    "거래번호",
+    "주문번호",
+    "청구서번호",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "원": "KRW",
+    "₩": "KRW"
+  },
+  "retailers": [
+    "하이마트",
+    "전자랜드",
+    "쿠팡",
+    "11번가",
+    "G마켓",
+    "삼성전자판매",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "TV",
+      "keywords": [
+        "텔레비전",
+        "티비",
+        "tv"
+      ]
+    },
+    {
+      "label": "냉장고",
+      "keywords": [
+        "냉장고"
+      ]
+    },
+    {
+      "label": "세탁기",
+      "keywords": [
+        "세탁기"
+      ]
+    },
+    {
+      "label": "에어컨",
+      "keywords": [
+        "에어컨"
+      ]
+    },
+    {
+      "label": "휴대폰",
+      "keywords": [
+        "휴대폰",
+        "스마트폰"
+      ]
+    },
+    {
+      "label": "노트북",
+      "keywords": [
+        "노트북"
+      ]
+    }
+  ]
+}

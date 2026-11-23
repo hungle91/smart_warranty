@@ -1,0 +1,110 @@
+import '../../../core/utils/text_fold.dart';
+
+class CategoryRule {
+  const CategoryRule(this.label, this.keywords);
+
+  final String label;
+  final List<String> keywords;
+}
+
+/// Labels and keywords are stored folded (see [foldChars]) and longest first, so
+/// a longer label always wins over the shorter one it contains.
+class ReceiptRules {
+  ReceiptRules({
+    required this.dateOrder,
+    required this.dateLabels,
+    required this.totalLabels,
+    required this.ignoreTotalLabels,
+    required this.modelLabels,
+    required this.serialLabels,
+    required this.invoiceLabels,
+    required this.months,
+    required this.dateConnectors,
+    required this.dateMonthWords,
+    required this.dateYearWords,
+    required this.symbolCurrency,
+    required this.retailers,
+    required this.categories,
+  });
+
+  factory ReceiptRules.fromJson(Map<String, dynamic> j) {
+    List<String> labels(String key) =>
+        _foldedLongestFirst((j[key] as List?)?.cast<String>() ?? const []);
+    final words = j['dateWords'] as Map<String, dynamic>? ?? const {};
+    List<String> wordList(String key) =>
+        _foldedLongestFirst((words[key] as List?)?.cast<String>() ?? const []);
+    return ReceiptRules(
+      dateOrder: j['dateOrder'] as String? ?? 'dMy',
+      dateLabels: labels('dateLabels'),
+      totalLabels: labels('totalLabels'),
+      ignoreTotalLabels: labels('ignoreTotalLabels'),
+      modelLabels: labels('modelLabels'),
+      serialLabels: labels('serialLabels'),
+      invoiceLabels: labels('invoiceLabels'),
+      months: {
+        for (final e
+            in (j['months'] as Map<String, dynamic>? ?? const {}).entries)
+          foldChars(e.key): e.value as int,
+      },
+      dateConnectors: _foldedLongestFirst(
+        (j['dateConnectors'] as List?)?.cast<String>() ?? const [],
+      ),
+      dateMonthWords: wordList('month'),
+      dateYearWords: wordList('year'),
+      symbolCurrency: {
+        for (final e
+            in (j['symbolCurrency'] as Map<String, dynamic>? ?? const {})
+                .entries)
+          e.key.toLowerCase(): e.value as String,
+      },
+      retailers: (j['retailers'] as List?)?.cast<String>() ?? const [],
+      categories: [
+        for (final c in (j['categories'] as List? ?? const []))
+          CategoryRule(
+            (c as Map<String, dynamic>)['label'] as String,
+            _foldedLongestFirst((c['keywords'] as List).cast<String>()),
+          ),
+      ],
+    );
+  }
+
+  /// `dMy` or `Mdy`: how `03/04/2025` is read.
+  final String dateOrder;
+  final List<String> dateLabels;
+  final List<String> totalLabels;
+  final List<String> ignoreTotalLabels;
+  final List<String> modelLabels;
+  final List<String> serialLabels;
+  final List<String> invoiceLabels;
+  final Map<String, int> months;
+  final List<String> dateConnectors;
+  final List<String> dateMonthWords;
+  final List<String> dateYearWords;
+  final Map<String, String> symbolCurrency;
+  final List<String> retailers;
+  final List<CategoryRule> categories;
+
+  List<List<String>> get labelLists => [
+    dateLabels,
+    totalLabels,
+    modelLabels,
+    serialLabels,
+    invoiceLabels,
+  ];
+}
+
+List<String> _foldedLongestFirst(List<String> raw) =>
+    ({for (final s in raw) foldChars(s)}.toList()
+      ..sort((a, b) => b.length.compareTo(a.length)));
+
+/// Exact locale, then its language, then `en`. Never throws for a known `en`.
+ReceiptRules resolveReceiptRules(
+  Map<String, ReceiptRules> byLocale,
+  String locale,
+) {
+  final key = locale.replaceAll('-', '_');
+  final language = key.split('_').first;
+  final rules = byLocale[key] ?? byLocale[language] ?? byLocale['en'];
+  if (rules == null) throw StateError('rules_en.json is required');
+  return rules;
+}

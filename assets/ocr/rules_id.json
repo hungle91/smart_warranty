@@ -1,0 +1,230 @@
+{
+  "dateLabels": [
+    "tanggal pembelian",
+    "tanggal faktur",
+    "tanggal",
+    "tgl",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "total pembayaran",
+    "total bayar",
+    "total tagihan",
+    "total harga",
+    "jumlah bayar",
+    "grand total",
+    "total",
+    "jumlah",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "ppn",
+    "pajak",
+    "diskon",
+    "kembali",
+    "kembalian",
+    "tunai",
+    "kuantitas",
+    "poin",
+    "ongkir",
+    "pengiriman",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "kode model",
+    "no model",
+    "model",
+    "tipe",
+    "type",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "mdl"
+  ],
+  "serialLabels": [
+    "nomor seri",
+    "no. seri",
+    "no seri",
+    "seri",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "nomor faktur",
+    "no. faktur",
+    "no faktur",
+    "nomor invoice",
+    "no. invoice",
+    "no invoice",
+    "no. struk",
+    "nomor nota",
+    "no. nota",
+    "no nota",
+    "faktur",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "januari": 1,
+    "februari": 2,
+    "maret": 3,
+    "mei": 5,
+    "juni": 6,
+    "juli": 7,
+    "agustus": 8,
+    "agu": 8,
+    "agt": 8,
+    "oktober": 10,
+    "okt": 10,
+    "desember": 12,
+    "des": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "rp": "IDR"
+  },
+  "retailers": [
+    "Erafone",
+    "Electronic City",
+    "Tokopedia",
+    "Shopee",
+    "Bukalapak",
+    "Lazada",
+    "Hartono",
+    "Informa",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Televisi",
+      "keywords": [
+        "televisi",
+        "tv",
+        "smart tv"
+      ]
+    },
+    {
+      "label": "Kulkas",
+      "keywords": [
+        "kulkas",
+        "lemari es"
+      ]
+    },
+    {
+      "label": "Mesin cuci",
+      "keywords": [
+        "mesin cuci"
+      ]
+    },
+    {
+      "label": "AC",
+      "keywords": [
+        "ac",
+        "pendingin ruangan",
+        "air conditioner"
+      ]
+    },
+    {
+      "label": "Ponsel",
+      "keywords": [
+        "ponsel",
+        "handphone",
+        "smartphone"
+      ]
+    },
+    {
+      "label": "Laptop",
+      "keywords": [
+        "laptop",
+        "notebook"
+      ]
+    }
+  ]
+}

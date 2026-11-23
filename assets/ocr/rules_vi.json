@@ -1,0 +1,313 @@
+{
+  "dateLabels": [
+    "ngày",
+    "ngày bán",
+    "ngày lập",
+    "ngày mua",
+    "ngày xuất",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "tổng cộng",
+    "tổng tiền",
+    "tổng thanh toán",
+    "tiền thanh toán",
+    "số tiền thanh toán",
+    "thành tiền",
+    "phải thanh toán",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "thuế",
+    "tiền thuế",
+    "gtgt",
+    "chiết khấu",
+    "giảm giá",
+    "khuyến mại",
+    "khuyến mãi",
+    "tiền khách đưa",
+    "khách đưa",
+    "tiền thừa",
+    "tiền mặt",
+    "trả lại",
+    "số lượng",
+    "sl",
+    "phí vận chuyển",
+    "phí ship",
+    "điểm",
+    "hàng",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "mã model",
+    "model",
+    "mã máy",
+    "kiểu máy",
+    "mã hàng",
+    "mã sản phẩm",
+    "mã sp",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "mdl"
+  ],
+  "serialLabels": [
+    "số serial",
+    "số seri",
+    "serial",
+    "seri",
+    "s/n",
+    "số máy",
+    "imei",
+    "số khung",
+    "serial no",
+    "serial number",
+    "serial #",
+    "sn"
+  ],
+  "invoiceLabels": [
+    "số hóa đơn",
+    "số hđ",
+    "số hd",
+    "hóa đơn số",
+    "số phiếu",
+    "số chứng từ",
+    "mã hóa đơn",
+    "số biên nhận",
+    "số:",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {
+    "month": [
+      "tháng"
+    ],
+    "year": [
+      "năm"
+    ]
+  },
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "đ": "VND",
+    "vnđ": "VND",
+    "đồng": "VND"
+  },
+  "retailers": [
+    "Thế Giới Di Động",
+    "Điện Máy Xanh",
+    "FPT Shop",
+    "Nguyễn Kim",
+    "Điện Máy Chợ Lớn",
+    "Pico",
+    "MediaMart",
+    "CellphoneS",
+    "Viettel Store",
+    "Bách Hóa Xanh",
+    "Hoàng Hà Mobile",
+    "Phong Vũ",
+    "An Phát",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Tivi",
+      "keywords": [
+        "tivi",
+        "ti vi",
+        "tv",
+        "smart tv",
+        "television",
+        "oled",
+        "qled"
+      ]
+    },
+    {
+      "label": "Tủ lạnh",
+      "keywords": [
+        "tủ lạnh",
+        "tu lanh",
+        "tủ đông",
+        "refrigerator",
+        "fridge"
+      ]
+    },
+    {
+      "label": "Máy giặt",
+      "keywords": [
+        "máy giặt",
+        "máy sấy",
+        "washing machine"
+      ]
+    },
+    {
+      "label": "Điều hòa",
+      "keywords": [
+        "điều hòa",
+        "điều hoà",
+        "máy lạnh",
+        "air conditioner"
+      ]
+    },
+    {
+      "label": "Điện thoại",
+      "keywords": [
+        "điện thoại",
+        "smartphone",
+        "iphone"
+      ]
+    },
+    {
+      "label": "Laptop",
+      "keywords": [
+        "laptop",
+        "máy tính xách tay",
+        "macbook"
+      ]
+    },
+    {
+      "label": "Máy tính bảng",
+      "keywords": [
+        "máy tính bảng",
+        "tablet",
+        "ipad"
+      ]
+    },
+    {
+      "label": "Màn hình",
+      "keywords": [
+        "màn hình",
+        "monitor"
+      ]
+    },
+    {
+      "label": "Lò vi sóng",
+      "keywords": [
+        "lò vi sóng",
+        "microwave"
+      ]
+    },
+    {
+      "label": "Máy rửa bát",
+      "keywords": [
+        "máy rửa bát",
+        "máy rửa chén",
+        "dishwasher"
+      ]
+    },
+    {
+      "label": "Máy hút bụi",
+      "keywords": [
+        "máy hút bụi",
+        "robot hút bụi",
+        "vacuum"
+      ]
+    },
+    {
+      "label": "Máy lọc nước",
+      "keywords": [
+        "máy lọc nước",
+        "water purifier"
+      ]
+    },
+    {
+      "label": "Máy ảnh",
+      "keywords": [
+        "máy ảnh",
+        "camera"
+      ]
+    },
+    {
+      "label": "Tai nghe",
+      "keywords": [
+        "tai nghe",
+        "headphones",
+        "earbuds"
+      ]
+    }
+  ]
+}

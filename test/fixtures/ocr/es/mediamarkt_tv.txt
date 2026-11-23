@@ -1,0 +1,10 @@
+MediaMarkt Madrid
+Fecha: 04/03/2025
+Factura Nº: F-2025-004512
+Televisor Samsung 55" Crystal UHD
+Modelo: UE55CU7105
+Nº de serie: 0ABC123456
+Subtotal 449,00
+IVA 21% 94,29
+Total 543,29 €
+Entregado 550,00 €

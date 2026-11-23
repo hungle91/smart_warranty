@@ -85,6 +85,10 @@ flutter:
   uses-material-design: true
   generate: true # l10n, see l10n.yaml
 
+  assets:
+    - assets/brands.json
+    - assets/ocr/
+
   fonts:
     - family: BeVietnamPro
       fonts:

@@ -1,0 +1,236 @@
+{
+  "dateLabels": [
+    "fecha",
+    "fecha de compra",
+    "fecha de emisión",
+    "fecha factura",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "total",
+    "importe total",
+    "total a pagar",
+    "a pagar",
+    "total factura",
+    "importe",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "iva",
+    "impuesto",
+    "impuestos",
+    "descuento",
+    "cambio",
+    "efectivo",
+    "entregado",
+    "cantidad",
+    "unidades",
+    "puntos",
+    "envío",
+    "propina",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "modelo",
+    "referencia",
+    "ref",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "número de serie",
+    "numero de serie",
+    "nº de serie",
+    "n.º de serie",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "número de factura",
+    "numero de factura",
+    "nº factura",
+    "factura",
+    "ticket",
+    "recibo",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "enero": 1,
+    "ene": 1,
+    "febrero": 2,
+    "marzo": 3,
+    "abril": 4,
+    "abr": 4,
+    "mayo": 5,
+    "junio": 6,
+    "julio": 7,
+    "agosto": 8,
+    "ago": 8,
+    "septiembre": 9,
+    "setiembre": 9,
+    "octubre": 10,
+    "noviembre": 11,
+    "diciembre": 12,
+    "dic": 12
+  },
+  "dateConnectors": [
+    "de",
+    "del"
+  ],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP"
+  },
+  "retailers": [
+    "El Corte Inglés",
+    "MediaMarkt",
+    "Fnac",
+    "PcComponentes",
+    "Carrefour",
+    "Worten",
+    "Coolmod",
+    "Liverpool",
+    "Coppel",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Televisor",
+      "keywords": [
+        "televisor",
+        "televisión",
+        "tv",
+        "smart tv"
+      ]
+    },
+    {
+      "label": "Frigorífico",
+      "keywords": [
+        "frigorífico",
+        "nevera",
+        "refrigerador",
+        "congelador"
+      ]
+    },
+    {
+      "label": "Lavadora",
+      "keywords": [
+        "lavadora",
+        "secadora"
+      ]
+    },
+    {
+      "label": "Aire acondicionado",
+      "keywords": [
+        "aire acondicionado"
+      ]
+    },
+    {
+      "label": "Móvil",
+      "keywords": [
+        "móvil",
+        "smartphone",
+        "teléfono",
+        "celular"
+      ]
+    },
+    {
+      "label": "Portátil",
+      "keywords": [
+        "portátil",
+        "laptop",
+        "notebook"
+      ]
+    }
+  ]
+}

@@ -2,18 +2,9 @@ import 'dart:math';
 
 import 'package:intl/intl.dart';
 
-const currencyDigits = <String, int>{
-  'VND': 0,
-  'JPY': 0,
-  'KRW': 0,
-  'USD': 2,
-  'EUR': 2,
-  'GBP': 2,
-  'CNY': 2,
-  'THB': 2,
-  'SGD': 2,
-  'AUD': 2,
-};
+import 'currencies.dart';
+
+export 'currencies.dart' show currencyDigits;
 
 String defaultCurrency(String locale, String? configured) {
   if (configured != null && currencyDigits.containsKey(configured)) {

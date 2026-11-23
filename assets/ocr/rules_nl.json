@@ -1,0 +1,219 @@
+{
+  "dateLabels": [
+    "aankoopdatum",
+    "factuurdatum",
+    "datum",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "totaal te betalen",
+    "totaalbedrag",
+    "eindtotaal",
+    "te betalen",
+    "totaal",
+    "bedrag",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "btw",
+    "belasting",
+    "korting",
+    "wisselgeld",
+    "contant",
+    "aantal",
+    "punten",
+    "verzending",
+    "fooi",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "modelnummer",
+    "modelnr",
+    "typenummer",
+    "model",
+    "type",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "mdl"
+  ],
+  "serialLabels": [
+    "serienummer",
+    "serienr",
+    "serie nr",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "factuurnummer",
+    "factuurnr",
+    "factuur nr",
+    "bonnummer",
+    "bonnr",
+    "bestelnummer",
+    "kassabon",
+    "factuur",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "januari": 1,
+    "februari": 2,
+    "maart": 3,
+    "mrt": 3,
+    "mei": 5,
+    "juni": 6,
+    "juli": 7,
+    "augustus": 8,
+    "oktober": 10,
+    "okt": 10
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP"
+  },
+  "retailers": [
+    "MediaMarkt",
+    "Coolblue",
+    "BCC",
+    "Bol.com",
+    "Expert",
+    "Belsimpel",
+    "Wehkamp",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Televisie",
+      "keywords": [
+        "televisie",
+        "tv",
+        "smart tv"
+      ]
+    },
+    {
+      "label": "Koelkast",
+      "keywords": [
+        "koelkast",
+        "vriezer"
+      ]
+    },
+    {
+      "label": "Wasmachine",
+      "keywords": [
+        "wasmachine",
+        "droger"
+      ]
+    },
+    {
+      "label": "Airconditioner",
+      "keywords": [
+        "airconditioner",
+        "airco"
+      ]
+    },
+    {
+      "label": "Smartphone",
+      "keywords": [
+        "smartphone",
+        "telefoon",
+        "mobiel"
+      ]
+    },
+    {
+      "label": "Laptop",
+      "keywords": [
+        "laptop",
+        "notebook"
+      ]
+    }
+  ]
+}

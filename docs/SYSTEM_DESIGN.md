@@ -91,7 +91,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | NFR-04 | **Hiệu năng:** danh sách 5.000 item cuộn 60 fps; mở app < 1,5 s (cold start, máy tầm trung); OCR < 3 s/ảnh. |
 | NFR-05 | **Dung lượng:** ảnh nén (JPEG/WebP, ≤ 1600 px, quality 85); thumbnail 256 px. |
 | NFR-06 | **Accessibility:** hỗ trợ text scale tới 200%, TalkBack, contrast AA, Comfort View. |
-| NFR-07 | **i18n:** hỗ trợ 20 ngôn ngữ: `vi`, `en` (mặc định), `zh` (简体中文), `zh_TW` (繁體中文), `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` (RTL), `hi`, `id`, `th`, `ms`, `it`, `tr`, `pl`, `nl`; định dạng ngày/tiền theo locale. |
+| NFR-07 | **i18n:** hỗ trợ 20 ngôn ngữ: `vi`, `en` (mặc định), `zh` (简体中文), `zh_TW` (繁體中文), `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` (RTL), `hi`, `id`, `th`, `ms`, `it`, `tr`, `pl`, `nl`; định dạng ngày/tiền theo locale. Mỗi ngôn ngữ được hỗ trợ phải có `assets/ocr/rules_<locale>.json` và fixture OCR trong `test/fixtures/ocr/<locale>/` (§6.4); test cấu trúc fail nếu thiếu. Tiền tệ hỗ trợ: toàn bộ ISO 4217. |
 | NFR-08 | **Quyền tối thiểu:** không xin `READ/WRITE_EXTERNAL_STORAGE`; dùng Photo Picker/SAF; camera chỉ khi scan. |
 | NFR-09 | **Android backup:** tắt Auto Backup (`allowBackup=false`) vì key Keystore không di chuyển được; dùng `.swbackup`. |
 | NFR-10 | **Min SDK** 26 (Android 8), target SDK mới nhất. |
@@ -484,10 +484,16 @@ flowchart LR
 
 **`ReceiptParser`** dựa trên luật, cấu hình được theo locale (file `assets/ocr/rules_<locale>.json`):
 
-- Ngày: nhiều pattern (`dd/MM/yyyy`, `dd.MM.yyyy`, `yyyy-MM-dd`, `d MMM yyyy`). Chọn ngày hợp lệ ≤ hôm nay; ưu tiên dòng có nhãn ("Date", "Ngày", "Datum").
-- Tổng tiền: ký hiệu tiền (`₫`, `VND`, `$`, `€`, `₹`, …) và nhãn ("Total", "Tổng cộng", "Gesamt"); chọn số lớn nhất gần nhãn.
-- Model/serial/invoice: nhãn đa ngôn ngữ (`model no`, `S/N`, `serial`, `số máy`, `invoice no`, `số hóa đơn`, …) theo cách app_01/K07. Lấy token sau nhãn trên cùng dòng hoặc dòng kế tiếp.
+- Phạm vi locale: đủ 20 ngôn ngữ của NFR-07, mỗi ngôn ngữ một file luật. Tìm luật theo thứ tự mã đầy đủ (`zh_TW`) → mã ngôn ngữ (`zh`) → `en`; không bao giờ ném lỗi. Hằng `receiptLocales` liệt kê 20 mã. Test cấu trúc yêu cầu mỗi mã có file luật và fixture (≥ 5 cho `en`, `vi`; ≥ 2 cho các locale còn lại) và `AppLocalizations.supportedLocales` ⊆ `receiptLocales`, nên thêm ngôn ngữ mới thì phải thêm luật và fixture.
+- Đầu vào: `List<String>` đã theo thứ tự đọc, locale, ngày hôm nay, `fallbackCurrency` (tiền tệ đang chọn trong form). Đầu ra: `ParsedField<T>{value, confidence 0..1}` cho mỗi trường, cộng `suggestedName` (loại + hãng, ví dụ "Tivi Samsung"; bảng từ khóa loại nằm trong rules). Parser thuần Dart, nhận rules và brands đã nạp sẵn; không import Flutter.
+- Chuẩn hóa: chữ số Ả Rập-Ấn, Devanagari, fullwidth về ASCII trước khi khớp.
+- Ngày: nhiều pattern (`dd/MM/yyyy`, `dd.MM.yyyy`, `yyyy-MM-dd`, `d MMM yyyy`, `yyyy年M月d日`; năm Phật lịch `th` trừ 543). Thứ tự chính theo `dateOrder` của rules; thử thứ tự còn lại khi thứ tự chính không hợp lệ. Chọn ngày hợp lệ ≤ hôm nay; ưu tiên dòng có nhãn ("Date", "Ngày", "Datum"). Ngoài phạm vi: năm hiệu Nhật, lịch Hijri.
+- Tổng tiền: chỉ xét số trên dòng (hoặc dòng kế) có nhãn tổng ("Total", "Tổng cộng", "Gesamt"); bỏ nhãn con (subtotal, thuế, chiết khấu) và nhãn tiền khách đưa/tiền thừa; chọn số lớn nhất. Không có nhãn tổng thì `total` null. Tiền tệ: mã ISO hoặc ký hiệu không mơ hồ (`₫`, `€`, `₹`, …); ký hiệu mơ hồ (`$`, `¥`, `kr`, …) tra `symbolCurrency` của rules; không có thì dùng `fallbackCurrency` và hạ confidence. Dấu thập phân suy ra từ số chữ số sau dấu phân cách cuối và số mũ ISO 4217; hỗ trợ dấu phân cách nghìn là `.`, `,`, khoảng trắng, `'` và nhóm kiểu Ấn Độ. Kết quả là minor unit + mã ISO 4217. Bảng tiền tệ (mã, số mũ, ký hiệu) là một nguồn duy nhất, gồm toàn bộ ISO 4217.
+- Model/serial/invoice: nhãn đa ngôn ngữ (`model no`, `S/N`, `serial`, `số máy`, `invoice no`, `số hóa đơn`, …) theo cách app_01/K07. Lấy token sau nhãn trên cùng dòng; chỉ khi không có token hợp lệ mới xét dòng kế tiếp. Token ≥ 3 ký tự gồm chữ, số, `-/._`; serial và số hóa đơn phải có ít nhất một chữ số; token là một nhãn khác thì bỏ. Nhiều ứng viên lấy cái đầu và hạ confidence. Bố cục hai cột bị ML Kit tách khối chưa xử lý.
 - Brand: so khớp với `assets/brands.json` (tên + alias), không phân biệt hoa thường.
+- Retailer: so khớp danh sách nơi bán trong rules; không khớp thì null.
+
+**`FormMerger`**: `merge(Item current, ParsedReceipt parsed)` trả về `{Item merged, List<FormField> filled, List<FieldProposal> proposals}`. Chỉ điền trường trống (null hoặc chỉ có khoảng trắng). Trường đã có giá trị khác sinh `FieldProposal{field, current, fromReceipt}`; trùng giá trị (sau trim, không phân biệt hoa thường, cùng ngày, cùng `Money`) không sinh đề xuất. Không có ngưỡng confidence; UI dùng confidence để highlight. Khi giá trống, điền cả giá và tiền tệ từ hóa đơn. `filled` dùng cho "Đã tìm thấy n thông tin" và để trừ Lượt quét hóa đơn.
 - Ảnh gốc luôn được lưu thành attachment `RECEIPT`.
 
 **Barcode** (`mobile_scanner`):

@@ -1,0 +1,227 @@
+{
+  "dateLabels": [
+    "datum",
+    "kaufdatum",
+    "rechnungsdatum",
+    "belegdatum",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "gesamtbetrag",
+    "gesamtsumme",
+    "rechnungsbetrag",
+    "endbetrag",
+    "zu zahlen",
+    "gesamt",
+    "summe",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "mwst",
+    "ust",
+    "steuer",
+    "rabatt",
+    "rückgeld",
+    "bar",
+    "anzahl",
+    "menge",
+    "punkte",
+    "versand",
+    "trinkgeld",
+    "netto",
+    "zwischen",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "modellnummer",
+    "modell-nr",
+    "modell",
+    "typ",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "seriennummer",
+    "serien-nr",
+    "serien nr",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "rechnungsnummer",
+    "rechnungs-nr",
+    "rechnung nr",
+    "belegnummer",
+    "beleg-nr",
+    "bon-nr",
+    "rechnung",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "januar": 1,
+    "februar": 2,
+    "märz": 3,
+    "mär": 3,
+    "mrz": 3,
+    "mai": 5,
+    "juni": 6,
+    "juli": 7,
+    "oktober": 10,
+    "okt": 10,
+    "dezember": 12,
+    "dez": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP"
+  },
+  "retailers": [
+    "MediaMarkt",
+    "Saturn",
+    "Expert",
+    "Conrad",
+    "Otto",
+    "Cyberport",
+    "Alternate",
+    "notebooksbilliger",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Fernseher",
+      "keywords": [
+        "fernseher",
+        "tv",
+        "smart tv"
+      ]
+    },
+    {
+      "label": "Kühlschrank",
+      "keywords": [
+        "kühlschrank",
+        "gefrierschrank"
+      ]
+    },
+    {
+      "label": "Waschmaschine",
+      "keywords": [
+        "waschmaschine",
+        "trockner"
+      ]
+    },
+    {
+      "label": "Klimaanlage",
+      "keywords": [
+        "klimaanlage",
+        "klimagerät"
+      ]
+    },
+    {
+      "label": "Smartphone",
+      "keywords": [
+        "smartphone",
+        "handy",
+        "mobiltelefon"
+      ]
+    },
+    {
+      "label": "Laptop",
+      "keywords": [
+        "laptop",
+        "notebook"
+      ]
+    }
+  ]
+}

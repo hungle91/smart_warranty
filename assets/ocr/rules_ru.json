@@ -1,0 +1,242 @@
+{
+  "dateLabels": [
+    "дата",
+    "дата покупки",
+    "дата выдачи",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "итоговая сумма",
+    "общая сумма",
+    "к оплате",
+    "итого",
+    "итог",
+    "всего",
+    "сумма",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "ндс",
+    "налог",
+    "скидка",
+    "сдача",
+    "наличные",
+    "количество",
+    "кол-во",
+    "бонусы",
+    "доставка",
+    "подытог",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "код модели",
+    "модель",
+    "артикул",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "серийный номер",
+    "серийный №",
+    "с/н",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "номер чека",
+    "чек №",
+    "номер накладной",
+    "накладная №",
+    "счёт №",
+    "номер заказа",
+    "чек",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "января": 1,
+    "январь": 1,
+    "янв": 1,
+    "февраля": 2,
+    "февраль": 2,
+    "фев": 2,
+    "марта": 3,
+    "март": 3,
+    "мар": 3,
+    "апреля": 4,
+    "апрель": 4,
+    "апр": 4,
+    "мая": 5,
+    "май": 5,
+    "июня": 6,
+    "июнь": 6,
+    "июн": 6,
+    "июля": 7,
+    "июль": 7,
+    "июл": 7,
+    "августа": 8,
+    "август": 8,
+    "авг": 8,
+    "сентября": 9,
+    "сентябрь": 9,
+    "сен": 9,
+    "октября": 10,
+    "октябрь": 10,
+    "окт": 10,
+    "ноября": 11,
+    "ноябрь": 11,
+    "ноя": 11,
+    "декабря": 12,
+    "декабрь": 12,
+    "дек": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "руб": "RUB",
+    "₽": "RUB"
+  },
+  "retailers": [
+    "М.Видео",
+    "Эльдорадо",
+    "DNS",
+    "Ситилинк",
+    "Ozon",
+    "Wildberries",
+    "Технопоинт",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Телевизор",
+      "keywords": [
+        "телевизор",
+        "тв"
+      ]
+    },
+    {
+      "label": "Холодильник",
+      "keywords": [
+        "холодильник",
+        "морозильник"
+      ]
+    },
+    {
+      "label": "Стиральная машина",
+      "keywords": [
+        "стиральная машина",
+        "сушильная машина"
+      ]
+    },
+    {
+      "label": "Кондиционер",
+      "keywords": [
+        "кондиционер"
+      ]
+    },
+    {
+      "label": "Смартфон",
+      "keywords": [
+        "смартфон",
+        "телефон"
+      ]
+    },
+    {
+      "label": "Ноутбук",
+      "keywords": [
+        "ноутбук"
+      ]
+    }
+  ]
+}

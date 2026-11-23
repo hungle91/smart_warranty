@@ -1,0 +1,218 @@
+{
+  "dateLabels": [
+    "tarikh pembelian",
+    "tarikh invois",
+    "tarikh",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "jumlah keseluruhan",
+    "jumlah bayaran",
+    "jumlah besar",
+    "jumlah perlu dibayar",
+    "amaun",
+    "jumlah",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "cukai",
+    "sst",
+    "gst",
+    "diskaun",
+    "baki",
+    "tunai",
+    "kuantiti",
+    "mata",
+    "penghantaran",
+    "sub",
+    "tax",
+    "vat",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "nombor model",
+    "no model",
+    "model",
+    "jenis",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "mdl"
+  ],
+  "serialLabels": [
+    "nombor siri",
+    "no. siri",
+    "no siri",
+    "siri",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "nombor invois",
+    "no. invois",
+    "no invois",
+    "nombor resit",
+    "no. resit",
+    "no resit",
+    "invois",
+    "resit",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "januari": 1,
+    "februari": 2,
+    "mac": 3,
+    "mei": 5,
+    "julai": 7,
+    "ogos": 8,
+    "oktober": 10,
+    "okt": 10,
+    "disember": 12,
+    "dis": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "rm": "MYR"
+  },
+  "retailers": [
+    "Harvey Norman",
+    "Senheng",
+    "Courts",
+    "Switch",
+    "Machines",
+    "Lazada",
+    "Shopee",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "Televisyen",
+      "keywords": [
+        "televisyen",
+        "tv",
+        "smart tv"
+      ]
+    },
+    {
+      "label": "Peti sejuk",
+      "keywords": [
+        "peti sejuk",
+        "peti ais"
+      ]
+    },
+    {
+      "label": "Mesin basuh",
+      "keywords": [
+        "mesin basuh"
+      ]
+    },
+    {
+      "label": "Penyaman udara",
+      "keywords": [
+        "penyaman udara",
+        "aircond"
+      ]
+    },
+    {
+      "label": "Telefon",
+      "keywords": [
+        "telefon pintar",
+        "telefon",
+        "smartphone"
+      ]
+    },
+    {
+      "label": "Komputer riba",
+      "keywords": [
+        "komputer riba",
+        "laptop"
+      ]
+    }
+  ]
+}

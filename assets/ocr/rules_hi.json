@@ -1,0 +1,217 @@
+{
+  "dateLabels": [
+    "खरीद की तारीख",
+    "दिनांक",
+    "तारीख",
+    "तिथि",
+    "date",
+    "dated",
+    "invoice date",
+    "purchase date",
+    "date of purchase"
+  ],
+  "totalLabels": [
+    "कुल राशि",
+    "कुल योग",
+    "कुल देय",
+    "देय राशि",
+    "ग्रैंड टोटल",
+    "कुल",
+    "योग",
+    "total",
+    "grand total",
+    "total due",
+    "amount due",
+    "balance due",
+    "total payable",
+    "amount payable",
+    "order total",
+    "total amount"
+  ],
+  "ignoreTotalLabels": [
+    "जीएसटी",
+    "कर",
+    "छूट",
+    "वापसी",
+    "नकद",
+    "मात्रा",
+    "sub",
+    "tax",
+    "vat",
+    "gst",
+    "discount",
+    "savings",
+    "tip",
+    "shipping",
+    "delivery",
+    "item",
+    "items",
+    "qty",
+    "quantity",
+    "points",
+    "cash",
+    "change",
+    "tendered",
+    "rounding"
+  ],
+  "modelLabels": [
+    "मॉडल नंबर",
+    "मॉडल नं",
+    "मॉडल",
+    "model no",
+    "model number",
+    "model name",
+    "model #",
+    "model",
+    "mdl"
+  ],
+  "serialLabels": [
+    "सीरियल नंबर",
+    "सीरियल",
+    "क्रमांक",
+    "serial no",
+    "serial number",
+    "serial #",
+    "serial",
+    "s/n",
+    "sn",
+    "imei"
+  ],
+  "invoiceLabels": [
+    "चालान संख्या",
+    "चालान नंबर",
+    "बिल नंबर",
+    "बिल संख्या",
+    "इनवॉइस नंबर",
+    "रसीद संख्या",
+    "रसीद नंबर",
+    "invoice no",
+    "invoice number",
+    "invoice #",
+    "invoice",
+    "receipt no",
+    "receipt number",
+    "receipt #",
+    "receipt",
+    "order no",
+    "order number",
+    "bill no",
+    "no.:"
+  ],
+  "dateOrder": "dMy",
+  "months": {
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
+    "जनवरी": 1,
+    "फरवरी": 2,
+    "मार्च": 3,
+    "अप्रैल": 4,
+    "मई": 5,
+    "जून": 6,
+    "जुलाई": 7,
+    "अगस्त": 8,
+    "सितंबर": 9,
+    "अक्टूबर": 10,
+    "नवंबर": 11,
+    "दिसंबर": 12
+  },
+  "dateConnectors": [],
+  "dateWords": {},
+  "symbolCurrency": {
+    "$": "USD",
+    "¥": "JPY",
+    "£": "GBP",
+    "₹": "INR",
+    "रु": "INR",
+    "रुपये": "INR"
+  },
+  "retailers": [
+    "क्रोमा",
+    "विजय सेल्स",
+    "रिलायंस डिजिटल",
+    "Croma",
+    "Reliance Digital",
+    "Vijay Sales",
+    "Flipkart",
+    "Best Buy",
+    "Walmart",
+    "Target",
+    "Costco",
+    "Amazon",
+    "Home Depot",
+    "Lowe's",
+    "Newegg",
+    "Micro Center",
+    "Staples",
+    "Currys",
+    "Argos",
+    "John Lewis",
+    "IKEA",
+    "Apple Store",
+    "Samsung Store"
+  ],
+  "categories": [
+    {
+      "label": "टीवी",
+      "keywords": [
+        "टीवी",
+        "टेलीविजन"
+      ]
+    },
+    {
+      "label": "फ्रिज",
+      "keywords": [
+        "फ्रिज",
+        "रेफ्रिजरेटर"
+      ]
+    },
+    {
+      "label": "वॉशिंग मशीन",
+      "keywords": [
+        "वॉशिंग मशीन"
+      ]
+    },
+    {
+      "label": "एसी",
+      "keywords": [
+        "एयर कंडीशनर",
+        "एसी"
+      ]
+    },
+    {
+      "label": "मोबाइल",
+      "keywords": [
+        "मोबाइल",
+        "स्मार्टफोन"
+      ]
+    },
+    {
+      "label": "लैपटॉप",
+      "keywords": [
+        "लैपटॉप"
+      ]
+    }
+  ]
+}
