@@ -23,7 +23,10 @@ class DbSnapshots {
       if (version == 0 || version >= schemaVersion) return;
       final target = File(_snapshotPath(version));
       if (await target.exists()) return;
-      final temp = File('${target.path}.tmp');
+      // The UI isolate and a background isolate can both get here.
+      final temp = File(
+        '${target.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
+      );
       try {
         await dbFile.copy(temp.path);
         await temp.rename(target.path);
@@ -62,9 +65,12 @@ class DbSnapshots {
   String _baseName(FileSystemEntity e) => e.uri.pathSegments.last;
 
   Future<int> _readCount(File counter) async {
+    if (!await counter.exists()) return 0;
     try {
       return int.parse(await counter.readAsString());
-    } on Object {
+    } on Object catch (e) {
+      // Counting again keeps the snapshot longer, never shorter.
+      _log.warning('unreadable snapshot launch count, restarting it', e);
       return 0;
     }
   }
