@@ -17,6 +17,7 @@ import 'core/crypto/crypto_service.dart';
 import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
+import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
@@ -50,7 +51,7 @@ Future<void> bootstrap() async {
   AppFailure? dbFailure;
   var db = key is Err<Uint8List> && !dbExists
       ? AppDatabase(NativeDatabase.memory())
-      : openDatabaseFile(dbFile);
+      : await openDatabaseFile(dbFile);
   Map<String, String> settings;
   try {
     await seedDefaults(db, DateTime.now);
@@ -151,6 +152,13 @@ Future<void> bootstrap() async {
         DateTime.now,
       )();
     });
+  }
+
+  if (dbFailure == null) {
+    await DbSnapshots(
+      dbFile,
+      schemaVersion: AppDatabase.latestSchemaVersion,
+    ).recordSuccessfulStart();
   }
 
   runApp(
