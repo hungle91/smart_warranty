@@ -1,0 +1,159 @@
+import '../../items/domain/dates.dart';
+import 'reminder.dart';
+
+const notificationWindow = 50;
+
+enum NotificationChannelKind { warranty, maintenance, custom }
+
+abstract interface class NotificationTexts {
+  String channelName(NotificationChannelKind channel);
+  String warrantyTitle(int daysLeft);
+  String warrantyBody(int daysLeft, String itemName, DateTime end);
+  String groupTitle(int count);
+  String groupLine(String itemName, int daysLeft);
+  String hiddenTitle();
+  String hiddenBody();
+  String groupHiddenBody();
+}
+
+class ScheduledReminder {
+  const ScheduledReminder({
+    required this.reminder,
+    required this.itemName,
+    required this.warrantyEnd,
+  });
+
+  final Reminder reminder;
+  final String itemName;
+
+  /// Epoch day. Null for reminders that are not tied to a warranty.
+  final int? warrantyEnd;
+}
+
+class PlannedNotification {
+  const PlannedNotification({
+    required this.id,
+    required this.fireAt,
+    required this.title,
+    required this.body,
+    required this.payload,
+    required this.channel,
+    this.lines = const [],
+  });
+
+  final int id;
+
+  /// Local wall-clock time.
+  final DateTime fireAt;
+  final String title;
+  final String body;
+  final String payload;
+  final NotificationChannelKind channel;
+
+  /// Digest lines of a grouped notification. Empty for a single reminder.
+  final List<String> lines;
+}
+
+const remindersPayload = 'sw://reminders';
+
+/// What to schedule for the open reminders (design section 6.3): the nearest
+/// [limit] reminders from [now] on, with reminders firing on the same day
+/// merged into one notification.
+List<PlannedNotification> planNotifications({
+  required List<ScheduledReminder> reminders,
+  required DateTime now,
+  required bool hideItemName,
+  required NotificationTexts texts,
+  int limit = notificationWindow,
+}) {
+  final due = <({ScheduledReminder source, DateTime fireAt, int day})>[];
+  for (final s in reminders) {
+    final r = s.reminder;
+    if (!r.isOpen) continue;
+    final day = r.snoozedUntil ?? r.dueDate;
+    final date = fromEpochDay(day);
+    final fireAt = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      r.timeOfDay ~/ 60,
+      r.timeOfDay % 60,
+    );
+    if (fireAt.isAfter(now)) due.add((source: s, fireAt: fireAt, day: day));
+  }
+  due.sort((a, b) {
+    final byTime = a.fireAt.compareTo(b.fireAt);
+    return byTime != 0
+        ? byTime
+        : a.source.reminder.id.compareTo(b.source.reminder.id);
+  });
+
+  final byDay =
+      <int, List<({ScheduledReminder source, DateTime fireAt, int day})>>{};
+  for (final d in due.take(limit)) {
+    byDay.putIfAbsent(d.day, () => []).add(d);
+  }
+
+  final planned = <PlannedNotification>[];
+  for (final entry in byDay.entries) {
+    final group = entry.value;
+    final fireAt = group.first.fireAt;
+    int daysLeft(ScheduledReminder s) =>
+        s.warrantyEnd == null ? 0 : s.warrantyEnd! - entry.key;
+    if (group.length == 1) {
+      final s = group.single.source;
+      final r = s.reminder;
+      final payload = r.itemId == null
+          ? remindersPayload
+          : 'sw://item/${r.itemId}';
+      final channel = switch (r.type) {
+        ReminderType.maintenance => NotificationChannelKind.maintenance,
+        ReminderType.custom => NotificationChannelKind.custom,
+        _ => NotificationChannelKind.warranty,
+      };
+      final left = daysLeft(s);
+      planned.add(
+        PlannedNotification(
+          id: r.notificationId,
+          fireAt: fireAt,
+          title: hideItemName ? texts.hiddenTitle() : texts.warrantyTitle(left),
+          body: hideItemName
+              ? texts.hiddenBody()
+              : texts.warrantyBody(
+                  left,
+                  s.itemName,
+                  s.warrantyEnd == null
+                      ? fromEpochDay(r.dueDate)
+                      : fromEpochDay(s.warrantyEnd!),
+                ),
+          payload: payload,
+          channel: channel,
+        ),
+      );
+    } else {
+      planned.add(
+        PlannedNotification(
+          id: stableNotificationId('group:${entry.key}'),
+          fireAt: fireAt,
+          title: texts.groupTitle(group.length),
+          body: hideItemName
+              ? texts.groupHiddenBody()
+              : texts.groupLine(
+                  group.first.source.itemName,
+                  daysLeft(group.first.source),
+                ),
+          payload: remindersPayload,
+          channel: NotificationChannelKind.warranty,
+          lines: hideItemName
+              ? const []
+              : [
+                  for (final g in group)
+                    texts.groupLine(g.source.itemName, daysLeft(g.source)),
+                ],
+        ),
+      );
+    }
+  }
+  planned.sort((a, b) => a.fireAt.compareTo(b.fireAt));
+  return planned;
+}

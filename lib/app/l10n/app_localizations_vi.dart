@@ -671,4 +671,63 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tileValueNone => 'Chưa có giá';
+
+  @override
+  String get notifChannelWarranty => 'Nhắc bảo hành';
+
+  @override
+  String get notifChannelMaintenance => 'Bảo dưỡng';
+
+  @override
+  String get notifChannelCustom => 'Nhắc tùy chỉnh';
+
+  @override
+  String get notifTitleLastDay => 'Hôm nay là ngày cuối bảo hành';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    return 'Còn $days ngày bảo hành';
+  }
+
+  @override
+  String get notifTitleSoon => 'Sắp hết bảo hành';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item – kiểm tra máy và gửi bảo hành nếu cần';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item hết bảo hành ngày $date (còn $days ngày)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count bảo hành sắp hết hạn';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: hôm nay';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: còn $days ngày';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody => 'Một bảo hành sắp hết hạn. Mở ứng dụng để xem.';
+
+  @override
+  String get notifGroupHiddenBody => 'Mở ứng dụng để xem.';
 }

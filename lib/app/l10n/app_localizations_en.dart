@@ -684,4 +684,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tileValueNone => 'No prices yet';
+
+  @override
+  String get notifChannelWarranty => 'Warranty reminders';
+
+  @override
+  String get notifChannelMaintenance => 'Maintenance';
+
+  @override
+  String get notifChannelCustom => 'Custom reminders';
+
+  @override
+  String get notifTitleLastDay => 'Last day of warranty today';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days of warranty left',
+      one: '1 day of warranty left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'Warranty ending soon';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: check it and claim the warranty if needed';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: warranty ends on $date ($days days left)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count warranties ending soon';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: today';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: $days days left';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody =>
+      'A warranty is ending soon. Open the app to view.';
+
+  @override
+  String get notifGroupHiddenBody => 'Open the app to view.';
 }

@@ -393,5 +393,20 @@
       }
     }
   },
-  "tileValueNone": "Chưa có giá"
+  "tileValueNone": "Chưa có giá",
+  "notifChannelWarranty": "Nhắc bảo hành",
+  "notifChannelMaintenance": "Bảo dưỡng",
+  "notifChannelCustom": "Nhắc tùy chỉnh",
+  "notifTitleLastDay": "Hôm nay là ngày cuối bảo hành",
+  "notifTitleDaysLeft": "Còn {days} ngày bảo hành",
+  "notifTitleSoon": "Sắp hết bảo hành",
+  "notifBodyLastDay": "{item}",
+  "notifBodyCheck": "{item} – kiểm tra máy và gửi bảo hành nếu cần",
+  "notifBodySoon": "{item} hết bảo hành ngày {date} (còn {days} ngày)",
+  "notifGroupTitle": "{count} bảo hành sắp hết hạn",
+  "notifGroupLineToday": "{item}: hôm nay",
+  "notifGroupLineDays": "{item}: còn {days} ngày",
+  "notifHiddenTitle": "Smart Warranty",
+  "notifHiddenBody": "Một bảo hành sắp hết hạn. Mở ứng dụng để xem.",
+  "notifGroupHiddenBody": "Mở ứng dụng để xem."
 }

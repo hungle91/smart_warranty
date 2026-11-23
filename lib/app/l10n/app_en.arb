@@ -393,5 +393,78 @@
       }
     }
   },
-  "tileValueNone": "No prices yet"
+  "tileValueNone": "No prices yet",
+  "notifChannelWarranty": "Warranty reminders",
+  "notifChannelMaintenance": "Maintenance",
+  "notifChannelCustom": "Custom reminders",
+  "notifTitleLastDay": "Last day of warranty today",
+  "notifTitleDaysLeft": "{days, plural, =1{1 day of warranty left} other{{days} days of warranty left}}",
+  "@notifTitleDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifTitleSoon": "Warranty ending soon",
+  "notifBodyLastDay": "{item}",
+  "@notifBodyLastDay": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBodyCheck": "{item}: check it and claim the warranty if needed",
+  "@notifBodyCheck": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBodySoon": "{item}: warranty ends on {date} ({days} days left)",
+  "@notifBodySoon": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupTitle": "{count} warranties ending soon",
+  "@notifGroupTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifGroupLineToday": "{item}: today",
+  "@notifGroupLineToday": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGroupLineDays": "{item}: {days} days left",
+  "@notifGroupLineDays": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifHiddenTitle": "Smart Warranty",
+  "notifHiddenBody": "A warranty is ending soon. Open the app to view.",
+  "notifGroupHiddenBody": "Open the app to view."
 }

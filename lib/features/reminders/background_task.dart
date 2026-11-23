@@ -1,0 +1,86 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:workmanager/workmanager.dart';
+
+import '../../core/crypto/crypto_service.dart';
+import '../../core/crypto/file_cipher.dart';
+import '../../core/crypto/key_manager.dart';
+import '../../core/db/app_database.dart';
+import '../../core/db/open_database.dart';
+import '../../core/files/attachment_store.dart';
+import '../../core/files/device_storage.dart';
+import '../../core/utils/result.dart';
+import '../items/application/item_use_cases.dart';
+import '../items/data/drift_item_repository.dart';
+import 'data/drift_reminder_sync.dart';
+import 'notification_wiring.dart';
+
+const dailyTaskName = 'smart_warranty.daily';
+const deletedItemRetention = Duration(days: 30);
+
+@pragma('vm:entry-point')
+void backgroundDispatcher() {
+  Workmanager().executeTask((task, inputData) async {
+    try {
+      await runDailyJob();
+      return true;
+    } on Object {
+      return false;
+    }
+  });
+}
+
+Future<void> registerDailyJob() async {
+  await Workmanager().initialize(backgroundDispatcher);
+  await Workmanager().registerPeriodicTask(
+    dailyTaskName,
+    dailyTaskName,
+    frequency: const Duration(hours: 24),
+    existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+  );
+}
+
+/// Closes reminders whose time has passed, refreshes the scheduled
+/// notifications and removes items deleted more than 30 days ago.
+Future<void> runDailyJob() async {
+  await Future.wait([
+    initializeDateFormatting('en'),
+    initializeDateFormatting('vi'),
+  ]);
+  final dir = await getApplicationDocumentsDirectory();
+  final file = File(p.join(dir.path, 'db.sqlite'));
+  if (!await file.exists()) return;
+  final db = openDatabaseFile(file);
+  try {
+    final sync = DriftReminderSync(db, DateTime.now);
+    sync.onSynced = buildNotificationScheduler(db).run;
+    await sync.syncAll();
+    await _purgeDeletedItems(db, dir);
+  } finally {
+    await db.close();
+  }
+}
+
+Future<void> _purgeDeletedItems(AppDatabase db, Directory dir) async {
+  final key = await KeyManager(const FlutterSecureStorage())
+      .loadOrCreate(dbExists: true);
+  if (key is! Ok<Uint8List>) return;
+  final crypto = CryptoService(key.value);
+  final store = AttachmentStore(
+    root: dir,
+    cache: Directory(
+      p.join((await getTemporaryDirectory()).path, 'attachment_cache'),
+    ),
+    cipher: FileCipher(crypto.fileKey),
+    storage: const PlatformDeviceStorage(),
+  );
+  await PurgeDeletedItems(
+    DriftItemRepository(db, Ok(crypto), DateTime.now),
+    Ok(store),
+  )(DateTime.now().subtract(deletedItemRetention));
+}

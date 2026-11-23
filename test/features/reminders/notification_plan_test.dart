@@ -1,0 +1,153 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
+
+class _Texts implements NotificationTexts {
+  @override
+  String channelName(NotificationChannelKind channel) => channel.name;
+  @override
+  String warrantyTitle(int daysLeft) => 'T$daysLeft';
+  @override
+  String warrantyBody(int daysLeft, String itemName, DateTime end) =>
+      'B $itemName $daysLeft';
+  @override
+  String groupTitle(int count) => 'G$count';
+  @override
+  String groupLine(String itemName, int daysLeft) => 'L $itemName $daysLeft';
+  @override
+  String hiddenTitle() => 'HT';
+  @override
+  String hiddenBody() => 'HB';
+  @override
+  String groupHiddenBody() => 'GHB';
+}
+
+void main() {
+  final texts = _Texts();
+  final created = DateTime.utc(2026, 1, 1);
+  final today = toEpochDay(DateTime(2026, 6, 15));
+  final now = DateTime(2026, 6, 15, 10);
+
+  ScheduledReminder reminder(
+    String itemId,
+    int offset, {
+    int end = 0,
+    int? snoozedUntil,
+    ReminderStatus status = ReminderStatus.open,
+    int timeOfDay = 540,
+    String? name,
+  }) {
+    final warrantyEnd = end == 0 ? today + 30 : end;
+    return ScheduledReminder(
+      reminder: Reminder(
+        id: 'warranty:$itemId:$offset',
+        itemId: itemId,
+        type: ReminderType.warrantyAuto,
+        dueDate: warrantyEnd - offset,
+        timeOfDay: timeOfDay,
+        status: status,
+        snoozedUntil: snoozedUntil,
+        notificationId: stableNotificationId('warranty:$itemId:$offset'),
+        createdAt: created,
+        updatedAt: created,
+      ),
+      itemName: name ?? 'Item $itemId',
+      warrantyEnd: warrantyEnd,
+    );
+  }
+
+  List<PlannedNotification> plan(
+    List<ScheduledReminder> rs, {
+    bool hide = false,
+    int limit = notificationWindow,
+  }) => planNotifications(
+    reminders: rs,
+    now: now,
+    hideItemName: hide,
+    texts: texts,
+    limit: limit,
+  );
+
+  test('a single reminder fires at due date and time of day', () {
+    final result = plan([reminder('a', 7)]);
+    expect(result.single.fireAt, DateTime(2026, 7, 8, 9));
+    expect(result.single.payload, 'sw://item/a');
+    expect(result.single.id, reminder('a', 7).reminder.notificationId);
+    expect(result.single.title, 'T7');
+  });
+
+  test('only the nearest 50 are planned', () {
+    final all = [
+      for (var i = 0; i < 60; i++) reminder('i$i', 0, end: today + 1 + i),
+    ];
+    final result = plan(all);
+    expect(result.length, 50);
+    expect(result.last.fireAt, DateTime(2026, 6, 16 + 49, 9));
+  });
+
+  test('closed reminders and times already past are left out', () {
+    final result = plan([
+      reminder('a', 0, end: today + 5, status: ReminderStatus.done),
+      reminder('b', 0, end: today + 5, status: ReminderStatus.dismissed),
+      reminder('c', 0, end: today, timeOfDay: 480),
+      reminder('d', 0, end: today, timeOfDay: 720),
+    ]);
+    expect(result.map((n) => n.payload), ['sw://item/d']);
+  });
+
+  test('a snoozed reminder fires on its snoozed day', () {
+    final result = plan([reminder('a', 7, snoozedUntil: today + 3)]);
+    expect(result.single.fireAt, DateTime(2026, 6, 18, 9));
+    expect(result.single.title, 'T27');
+  });
+
+  test('three reminders on one day become one grouped notification', () {
+    final end = today + 10;
+    final result = plan([
+      reminder('a', 0, end: end),
+      reminder('b', 0, end: end),
+      reminder('c', 0, end: end),
+    ]);
+    expect(result.length, 1);
+    expect(result.single.title, 'G3');
+    expect(result.single.payload, 'sw://reminders');
+    expect(result.single.lines.length, 3);
+  });
+
+  test('item names are hidden when asked', () {
+    final single = plan([reminder('a', 7, name: 'Secret TV')], hide: true);
+    expect(
+      '${single.single.title} ${single.single.body}',
+      isNot(contains('Secret')),
+    );
+    expect(single.single.title, 'HT');
+    final end = today + 10;
+    final group = plan([
+      reminder('a', 0, end: end, name: 'Secret TV'),
+      reminder('b', 0, end: end, name: 'Secret Fridge'),
+    ], hide: true);
+    expect(group.single.lines, isEmpty);
+    expect(group.single.body, 'GHB');
+    expect(group.single.title, 'G2');
+  });
+
+  test('reminders without an item open the reminders tab', () {
+    final result = plan([
+      ScheduledReminder(
+        reminder: Reminder(
+          id: 'c1',
+          type: ReminderType.custom,
+          dueDate: today + 2,
+          notificationId: 9,
+          createdAt: created,
+          updatedAt: created,
+        ),
+        itemName: '',
+        warrantyEnd: null,
+      ),
+    ]);
+    expect(result.single.payload, 'sw://reminders');
+    expect(result.single.channel, NotificationChannelKind.custom);
+  });
+}

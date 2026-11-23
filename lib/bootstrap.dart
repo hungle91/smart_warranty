@@ -14,13 +14,16 @@ import 'core/crypto/crypto_service.dart';
 import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
+import 'core/db/open_database.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
 import 'core/providers.dart';
 import 'core/utils/result.dart';
 import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
+import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
+import 'features/reminders/notification_wiring.dart';
 import 'features/reminders/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
@@ -41,11 +44,9 @@ Future<void> bootstrap() async {
   // In-memory fallback keeps the app alive without creating a db.sqlite that a
   // later launch would mistake for "DB exists, DEK lost".
   AppFailure? dbFailure;
-  var db = AppDatabase(
-    key is Err<Uint8List> && !dbExists
-        ? NativeDatabase.memory()
-        : NativeDatabase.createInBackground(dbFile),
-  );
+  var db = key is Err<Uint8List> && !dbExists
+      ? AppDatabase(NativeDatabase.memory())
+      : openDatabaseFile(dbFile);
   Map<String, String> settings;
   try {
     await seedDefaults(db, DateTime.now);
@@ -76,6 +77,17 @@ Future<void> bootstrap() async {
     Err(:final failure) => Err(failure),
   };
   final reminderSync = DriftReminderSync(db, DateTime.now);
+  final scheduler = buildNotificationScheduler(db);
+  reminderSync.onSynced = scheduler.run;
+  WidgetsBinding.instance.addObserver(
+    _ResumeObserver(() async {
+      try {
+        await scheduler.run();
+      } on Object {
+        // The next sync or the daily job schedules again.
+      }
+    }),
+  );
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
       await db.reindexSearchKeys();
@@ -88,6 +100,13 @@ Future<void> bootstrap() async {
       await reminderSync.syncAll();
     } on Object {
       // Reminders are rebuilt on the next launch or the next item save.
+    }
+  });
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      await registerDailyJob();
+    } on Object {
+      // Without the job, reminders still refresh whenever the app opens.
     }
   });
   if (attachmentStore case Ok(:final value)) {
@@ -114,4 +133,15 @@ Future<void> bootstrap() async {
       child: const SmartWarrantyApp(),
     ),
   );
+}
+
+class _ResumeObserver with WidgetsBindingObserver {
+  _ResumeObserver(this._onResume);
+
+  final Future<void> Function() _onResume;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _onResume();
+  }
 }

@@ -1201,6 +1201,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No prices yet'**
   String get tileValueNone;
+
+  /// No description provided for @notifChannelWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty reminders'**
+  String get notifChannelWarranty;
+
+  /// No description provided for @notifChannelMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get notifChannelMaintenance;
+
+  /// No description provided for @notifChannelCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom reminders'**
+  String get notifChannelCustom;
+
+  /// No description provided for @notifTitleLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of warranty today'**
+  String get notifTitleLastDay;
+
+  /// No description provided for @notifTitleDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day of warranty left} other{{days} days of warranty left}}'**
+  String notifTitleDaysLeft(int days);
+
+  /// No description provided for @notifTitleSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty ending soon'**
+  String get notifTitleSoon;
+
+  /// No description provided for @notifBodyLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}'**
+  String notifBodyLastDay(String item);
+
+  /// No description provided for @notifBodyCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: check it and claim the warranty if needed'**
+  String notifBodyCheck(String item);
+
+  /// No description provided for @notifBodySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: warranty ends on {date} ({days} days left)'**
+  String notifBodySoon(String item, String date, int days);
+
+  /// No description provided for @notifGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} warranties ending soon'**
+  String notifGroupTitle(int count);
+
+  /// No description provided for @notifGroupLineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: today'**
+  String notifGroupLineToday(String item);
+
+  /// No description provided for @notifGroupLineDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: {days} days left'**
+  String notifGroupLineDays(String item, int days);
+
+  /// No description provided for @notifHiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty'**
+  String get notifHiddenTitle;
+
+  /// No description provided for @notifHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A warranty is ending soon. Open the app to view.'**
+  String get notifHiddenBody;
+
+  /// No description provided for @notifGroupHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to view.'**
+  String get notifGroupHiddenBody;
 }
 
 class _AppLocalizationsDelegate

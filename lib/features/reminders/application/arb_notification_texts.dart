@@ -1,0 +1,73 @@
+import 'dart:ui';
+
+import 'package:intl/intl.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../domain/notification_plan.dart';
+
+class ArbNotificationTexts implements NotificationTexts {
+  ArbNotificationTexts(this._l, this._localeTag);
+
+  final AppLocalizations _l;
+  final String _localeTag;
+
+  static const _checkWithinDays = 7;
+
+  @override
+  String channelName(NotificationChannelKind channel) => switch (channel) {
+    NotificationChannelKind.warranty => _l.notifChannelWarranty,
+    NotificationChannelKind.maintenance => _l.notifChannelMaintenance,
+    NotificationChannelKind.custom => _l.notifChannelCustom,
+  };
+
+  @override
+  String warrantyTitle(int daysLeft) => daysLeft <= 0
+      ? _l.notifTitleLastDay
+      : daysLeft <= _checkWithinDays
+      ? _l.notifTitleDaysLeft(daysLeft)
+      : _l.notifTitleSoon;
+
+  @override
+  String warrantyBody(int daysLeft, String itemName, DateTime end) =>
+      daysLeft <= 0
+      ? _l.notifBodyLastDay(itemName)
+      : daysLeft <= _checkWithinDays
+      ? _l.notifBodyCheck(itemName)
+      : _l.notifBodySoon(
+          itemName,
+          DateFormat.yMd(_localeTag).format(end),
+          daysLeft,
+        );
+
+  @override
+  String groupTitle(int count) => _l.notifGroupTitle(count);
+
+  @override
+  String groupLine(String itemName, int daysLeft) => daysLeft <= 0
+      ? _l.notifGroupLineToday(itemName)
+      : _l.notifGroupLineDays(itemName, daysLeft);
+
+  @override
+  String hiddenTitle() => _l.notifHiddenTitle;
+
+  @override
+  String hiddenBody() => _l.notifHiddenBody;
+
+  @override
+  String groupHiddenBody() => _l.notifGroupHiddenBody;
+}
+
+/// The scheduler also runs in a background isolate, so the language comes from
+/// the stored setting or the device instead of a widget tree.
+Future<NotificationTexts> loadNotificationTexts(
+  Future<Map<String, String>> Function() readSettings,
+) async {
+  final stored = (await readSettings())['locale'];
+  final code = stored == null || stored.isEmpty
+      ? PlatformDispatcher.instance.locale.languageCode
+      : stored;
+  final locale = Locale(code);
+  final supported = AppLocalizations.delegate.isSupported(locale);
+  final tag = supported ? code : 'en';
+  return ArbNotificationTexts(lookupAppLocalizations(Locale(tag)), tag);
+}
