@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
-import '../../reminders/application/reminder_sync.dart';
+import '../../reminders/domain/reminder_sync.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';

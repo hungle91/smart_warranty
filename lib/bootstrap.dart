@@ -20,7 +20,7 @@ import 'core/providers.dart';
 import 'core/utils/result.dart';
 import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
-import 'features/reminders/application/reminder_sync.dart';
+import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
@@ -75,9 +75,13 @@ Future<void> bootstrap() async {
     ),
     Err(:final failure) => Err(failure),
   };
-  final reminderSync = ReminderSync(db, DateTime.now);
+  final reminderSync = DriftReminderSync(db, DateTime.now);
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await db.reindexSearchKeys();
+    try {
+      await db.reindexSearchKeys();
+    } on Object {
+      // Search keys are repaired on the next launch.
+    }
   });
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {

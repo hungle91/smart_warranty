@@ -1,18 +1,17 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart';
-
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
 import '../../items/domain/dates.dart';
-import '../data/reminder_rows.dart';
 import '../domain/reminder_planner.dart';
 import '../domain/reminder_settings.dart';
+import '../domain/reminder_sync.dart';
+import 'reminder_rows.dart';
 
 /// Brings the stored `WARRANTY_AUTO` reminders in line with what
 /// [planWarrantyReminders] wants. Safe to run any number of times.
-class ReminderSync {
-  ReminderSync(this._db, this._clock, {this.onSynced});
+class DriftReminderSync implements ReminderSync {
+  DriftReminderSync(this._db, this._clock, {this.onSynced});
 
   final AppDatabase _db;
   final Clock _clock;
@@ -21,39 +20,51 @@ class ReminderSync {
   /// sync.
   Future<void> Function()? onSynced;
 
-  /// Runs inside the caller's transaction when there is one. Callers that
-  /// write items call [notifyChanged] once that transaction has committed.
+  @override
   Future<void> syncItem(String itemId) => _db.transaction(() async {
-    await _sync(itemId, await _settings());
+    final item = await (_db.select(
+      _db.items,
+    )..where((t) => t.id.equals(itemId))).getSingleOrNull();
+    final existing = await (_db.select(
+      _db.reminders,
+    )..where((t) => t.itemId.equals(itemId))).get();
+    await _sync(itemId, item, existing, await _settings());
   });
 
+  @override
   Future<void> syncAll() async {
     await _db.transaction(() async {
       final settings = await _settings();
-      final ids = await (_db.selectOnly(
-        _db.items,
-      )..addColumns([_db.items.id])).map((r) => r.read(_db.items.id)!).get();
-      for (final id in ids) {
-        await _sync(id, settings);
+      final byItem = <String, List<ReminderRow>>{};
+      for (final r in await _db.select(_db.reminders).get()) {
+        final id = r.itemId;
+        if (id != null) byItem.putIfAbsent(id, () => []).add(r);
+      }
+      for (final item in await _db.select(_db.items).get()) {
+        await _sync(item.id, item, byItem[item.id] ?? const [], settings);
       }
     });
     await notifyChanged();
   }
 
-  Future<void> notifyChanged() async => onSynced?.call();
+  @override
+  Future<void> notifyChanged() async {
+    try {
+      await onSynced?.call();
+    } on Object {
+      // A failing scheduler must not turn a saved item into an error.
+    }
+  }
 
   Future<ReminderSettings> _settings() async =>
       ReminderSettings.fromMap(await _db.readSettings());
 
-  Future<void> _sync(String itemId, ReminderSettings settings) async {
-    final item = await (_db.select(
-      _db.items,
-    )..where((t) => t.id.equals(itemId))).getSingleOrNull();
-    final existing =
-        await (_db.select(_db.reminders)..where(
-              (t) => t.itemId.equals(itemId) & t.type.equals('WARRANTY_AUTO'),
-            ))
-            .get();
+  Future<void> _sync(
+    String itemId,
+    ItemRow? item,
+    List<ReminderRow> existing,
+    ReminderSettings settings,
+  ) async {
     final now = _clock();
     final plan = planWarrantyReminders(
       itemId: itemId,
@@ -67,7 +78,10 @@ class ReminderSync {
       timeOfDay: settings.timeOfDay,
       today: toEpochDay(now),
       now: now.toUtc(),
-      existing: [for (final r in existing) ?reminderFromRow(r)],
+      existing: [
+        for (final r in existing)
+          if (r.type == 'WARRANTY_AUTO') ?reminderFromRow(r),
+      ],
     );
     if (plan.deleteIds.isNotEmpty) {
       await (_db.delete(

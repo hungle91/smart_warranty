@@ -10,13 +10,13 @@ import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
-import 'package:smart_warranty/features/reminders/application/reminder_sync.dart';
+import 'package:smart_warranty/features/reminders/data/drift_reminder_sync.dart';
 
 void main() {
   late AppDatabase db;
   late DateTime now;
   late DriftItemRepository repo;
-  late ReminderSync sync;
+  late DriftReminderSync sync;
   late SaveItem save;
   var notified = 0;
 
@@ -26,7 +26,7 @@ void main() {
     db = AppDatabase(NativeDatabase.memory());
     now = DateTime.utc(2026, 6, 15, 10);
     notified = 0;
-    sync = ReminderSync(db, clock, onSynced: () async => notified++);
+    sync = DriftReminderSync(db, clock, onSynced: () async => notified++);
     repo = DriftItemRepository(
       db,
       Ok(CryptoService(Uint8List.fromList(List.filled(32, 7)))),
@@ -170,5 +170,10 @@ void main() {
   test('an item added late only gets the offsets still ahead', () async {
     ok(await save(draft(end: DateTime.utc(2026, 6, 20))));
     expect(await auto(), {'0': 'OPEN'});
+  });
+
+  test('a failing scheduler hook does not fail the save', () async {
+    sync.onSynced = () async => throw StateError('no plugin');
+    expect(await save(draft()), isA<Ok<Item>>());
   });
 }
