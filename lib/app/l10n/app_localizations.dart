@@ -716,6 +716,48 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get actionUndo;
 
+  /// No description provided for @actionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get actionRestore;
+
+  /// No description provided for @recentlyDeletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently deleted'**
+  String get recentlyDeletedTitle;
+
+  /// No description provided for @recentlyDeletedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing deleted'**
+  String get recentlyDeletedEmpty;
+
+  /// No description provided for @recentlyDeletedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items are kept for 30 days so you can restore them.'**
+  String get recentlyDeletedNote;
+
+  /// No description provided for @deletedMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {date} · {count, plural, =1{1 day left} other{{count} days left}}'**
+  String deletedMeta(String date, int count);
+
+  /// No description provided for @itemRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} restored'**
+  String itemRestored(String name);
+
+  /// No description provided for @restoreItemSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore {name}'**
+  String restoreItemSemantics(String name);
+
   /// No description provided for @actionEdit.
   ///
   /// In en, this message translates to:

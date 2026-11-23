@@ -17,12 +17,12 @@ import '../../core/files/device_storage.dart';
 import '../../core/utils/result.dart';
 import '../items/application/item_use_cases.dart';
 import '../items/data/drift_item_repository.dart';
+import '../items/domain/deleted_retention.dart';
 import 'data/drift_reminder_sync.dart';
 import 'notification_background.dart';
 import 'notification_wiring.dart';
 
 const dailyTaskName = 'smart_warranty.daily';
-const deletedItemRetention = Duration(days: 30);
 
 @pragma('vm:entry-point')
 void backgroundDispatcher() {

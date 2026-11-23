@@ -138,6 +138,37 @@
     }
   },
   "actionUndo": "Hoàn tác",
+  "actionRestore": "Khôi phục",
+  "recentlyDeletedTitle": "Đã xóa gần đây",
+  "recentlyDeletedEmpty": "Chưa có Đồ nào bị xóa",
+  "recentlyDeletedNote": "Đồ đã xóa được giữ 30 ngày để bạn khôi phục.",
+  "deletedMeta": "Đã xóa {date} · Còn {count, plural, other{{count} ngày}}",
+  "@deletedMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemRestored": "Đã khôi phục {name}",
+  "@itemRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreItemSemantics": "Khôi phục {name}",
+  "@restoreItemSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "actionEdit": "Sửa",
   "itemMenuTooltip": "Thêm thao tác",
   "statusActive": "Còn bảo hành",

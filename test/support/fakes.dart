@@ -66,6 +66,23 @@ class FakeItemRepo implements ItemRepository {
     return controller.stream;
   }
 
+  @override
+  Stream<List<Item>> watchDeleted() {
+    List<Item> deleted() =>
+        _items.where((i) => i.deletedAt != null).toList()
+          ..sort((a, b) => b.deletedAt!.compareTo(a.deletedAt!));
+    late StreamController<List<Item>> controller;
+    StreamSubscription<void>? sub;
+    controller = StreamController<List<Item>>(
+      onListen: () {
+        controller.add(deleted());
+        sub = _changes.stream.listen((_) => controller.add(deleted()));
+      },
+      onCancel: () => sub?.cancel(),
+    );
+    return controller.stream;
+  }
+
   final queries = <ItemQuery>[];
 
   /// A simplified stand-in for the SQL query, enough for widget tests.
@@ -171,7 +188,7 @@ class FakeItemRepo implements ItemRepository {
   @override
   Future<Result<void>> softDelete(String id) async => failSoftDelete
       ? const Err(UnknownFailure())
-      : _mark(id, DateTime.utc(2026, 6, 15));
+      : _mark(id, DateTime.utc(2026, 6, 15, 12));
 
   @override
   Future<Result<void>> setRemindersEnabled(String id, bool enabled) async {

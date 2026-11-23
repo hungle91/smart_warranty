@@ -1,4 +1,5 @@
 import '../../../core/utils/result.dart';
+import 'deleted_retention.dart';
 import 'item.dart';
 import 'item_query.dart';
 
@@ -18,6 +19,9 @@ abstract interface class ItemRepository {
   Future<Result<Item>> update(Item item);
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
+
+  /// Items deleted within [deletedItemRetention], most recently deleted first.
+  Stream<List<Item>> watchDeleted();
   Stream<List<Item>> watchList(ItemQuery query);
   Stream<ItemSummary> watchSummary({
     required DateTime today,

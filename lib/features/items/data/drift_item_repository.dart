@@ -11,6 +11,7 @@ import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/utils/text_fold.dart';
 import '../domain/dates.dart';
+import '../domain/deleted_retention.dart';
 import '../domain/item.dart';
 import '../domain/item_query.dart';
 import '../domain/item_repository.dart';
@@ -108,6 +109,17 @@ class DriftItemRepository implements ItemRepository {
     final query = _db.select(_db.items)
       ..where((t) => t.deletedAt.isNull())
       ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
+    return query.watch().asyncMap(_toItems);
+  }
+
+  @override
+  Stream<List<Item>> watchDeleted() {
+    final cutoff = _clock().subtract(deletedItemRetention);
+    final query = _db.select(_db.items)
+      ..where(
+        (t) => t.deletedAt.isBiggerThanValue(cutoff.millisecondsSinceEpoch),
+      )
+      ..orderBy([(t) => OrderingTerm.desc(t.deletedAt)]);
     return query.watch().asyncMap(_toItems);
   }
 

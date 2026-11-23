@@ -5,6 +5,7 @@ import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
+import '../features/items/presentation/recently_deleted_page.dart';
 import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
 import '../features/settings/presentation/settings_page.dart';
@@ -52,6 +53,10 @@ GoRouter createRouter() => GoRouter(
                 GoRoute(
                   path: 'categories-rooms',
                   builder: (context, state) => const ClassifierManagementPage(),
+                ),
+                GoRoute(
+                  path: 'recently-deleted',
+                  builder: (context, state) => const RecentlyDeletedPage(),
                 ),
               ],
             ),

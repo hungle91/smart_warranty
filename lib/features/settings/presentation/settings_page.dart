@@ -29,6 +29,12 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => context.push('/settings/categories-rooms'),
           ),
+          ListTile(
+            leading: const Icon(AppIcons.trash),
+            title: Text(l.recentlyDeletedTitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/settings/recently-deleted'),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               Space.lg,

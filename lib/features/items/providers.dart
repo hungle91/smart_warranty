@@ -40,6 +40,10 @@ final itemsProvider = StreamProvider.autoDispose<List<Item>>(
   (ref) => ref.watch(itemRepositoryProvider).watchAll(),
 );
 
+final deletedItemsProvider = StreamProvider.autoDispose<List<Item>>(
+  (ref) => ref.watch(itemRepositoryProvider).watchDeleted(),
+);
+
 final deleteItemProvider = Provider<DeleteItem>(
   (ref) => DeleteItem(ref.watch(itemRepositoryProvider)),
 );

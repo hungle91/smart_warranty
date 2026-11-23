@@ -341,6 +341,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionUndo => 'Undo';
 
   @override
+  String get actionRestore => 'Restore';
+
+  @override
+  String get recentlyDeletedTitle => 'Recently deleted';
+
+  @override
+  String get recentlyDeletedEmpty => 'Nothing deleted';
+
+  @override
+  String get recentlyDeletedNote =>
+      'Deleted items are kept for 30 days so you can restore them.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return 'Deleted $date · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return '$name restored';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return 'Restore $name';
+  }
+
+  @override
   String get actionEdit => 'Edit';
 
   @override

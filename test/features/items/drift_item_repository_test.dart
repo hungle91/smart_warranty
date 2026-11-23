@@ -131,6 +131,38 @@ void main() {
   });
 
   test(
+    'watchDeleted lists deleted items of the last 30 days, newest first',
+    () async {
+      final old = ok(await save(draft(name: 'old')));
+      final first = ok(await save(draft(name: 'first')));
+      final second = ok(await save(draft(name: 'second')));
+      ok(await save(draft(name: 'live')));
+      now = DateTime.utc(2026, 6, 1);
+      ok(await repo.softDelete(old.id));
+      now = DateTime.utc(2026, 6, 20);
+      ok(await repo.softDelete(first.id));
+      now = DateTime.utc(2026, 6, 25);
+      ok(await repo.softDelete(second.id));
+      now = DateTime.utc(2026, 7, 5);
+
+      final deleted = await repo.watchDeleted().first;
+
+      expect(deleted.map((i) => i.name), ['second', 'first']);
+      expect(deleted.every((i) => i.deletedAt != null), isTrue);
+    },
+  );
+
+  test('watchDeleted drops an item once it is restored', () async {
+    final saved = ok(await save(draft()));
+    ok(await repo.softDelete(saved.id));
+    final stream = repo.watchDeleted();
+    expectLater(stream.map((l) => l.length), emitsInOrder([1, 0]));
+
+    await Future<void>.delayed(Duration.zero);
+    ok(await repo.restore(saved.id));
+  });
+
+  test(
     'crypto failure: writes fail, list hides undecryptable fields',
     () async {
       final saved = ok(await save(draft()));

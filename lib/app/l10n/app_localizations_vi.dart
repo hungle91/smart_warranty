@@ -338,6 +338,39 @@ class AppLocalizationsVi extends AppLocalizations {
   String get actionUndo => 'Hoàn tác';
 
   @override
+  String get actionRestore => 'Khôi phục';
+
+  @override
+  String get recentlyDeletedTitle => 'Đã xóa gần đây';
+
+  @override
+  String get recentlyDeletedEmpty => 'Chưa có Đồ nào bị xóa';
+
+  @override
+  String get recentlyDeletedNote =>
+      'Đồ đã xóa được giữ 30 ngày để bạn khôi phục.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return 'Đã xóa $date · Còn $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return 'Đã khôi phục $name';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return 'Khôi phục $name';
+  }
+
+  @override
   String get actionEdit => 'Sửa';
 
   @override

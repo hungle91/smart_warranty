@@ -138,6 +138,37 @@
     }
   },
   "actionUndo": "Undo",
+  "actionRestore": "Restore",
+  "recentlyDeletedTitle": "Recently deleted",
+  "recentlyDeletedEmpty": "Nothing deleted",
+  "recentlyDeletedNote": "Deleted items are kept for 30 days so you can restore them.",
+  "deletedMeta": "Deleted {date} · {count, plural, =1{1 day left} other{{count} days left}}",
+  "@deletedMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemRestored": "{name} restored",
+  "@itemRestored": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreItemSemantics": "Restore {name}",
+  "@restoreItemSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "actionEdit": "Edit",
   "itemMenuTooltip": "More actions",
   "statusActive": "In warranty",
