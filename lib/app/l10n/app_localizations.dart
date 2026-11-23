@@ -1523,7 +1523,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailRemOff.
   ///
   /// In en, this message translates to:
-  /// **'Reminders: off'**
+  /// **'Warranty reminders: off'**
   String get detailRemOff;
 
   /// No description provided for @remFilterClear.
@@ -1567,6 +1567,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get primerLater;
+
+  /// No description provided for @notifHiddenCustomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a reminder. Open the app to view.'**
+  String get notifHiddenCustomBody;
+
+  /// No description provided for @remAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get remAdd;
+
+  /// No description provided for @remDeletedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder deleted'**
+  String get remDeletedSnack;
+
+  /// No description provided for @remRepeatsEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats every {days, plural, =1{day} other{{days} days}}'**
+  String remRepeatsEvery(int days);
+
+  /// No description provided for @remFormNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New reminder'**
+  String get remFormNewTitle;
+
+  /// No description provided for @remFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reminder'**
+  String get remFormEditTitle;
+
+  /// No description provided for @remFieldItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get remFieldItem;
+
+  /// No description provided for @remFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get remFieldTitle;
+
+  /// No description provided for @remFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get remFieldDate;
+
+  /// No description provided for @remFieldTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get remFieldTime;
+
+  /// No description provided for @remFieldRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get remFieldRepeat;
+
+  /// No description provided for @remRepeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get remRepeatNone;
+
+  /// No description provided for @remRepeatEveryN.
+  ///
+  /// In en, this message translates to:
+  /// **'Every n days'**
+  String get remRepeatEveryN;
+
+  /// No description provided for @remRepeatDaysField.
+  ///
+  /// In en, this message translates to:
+  /// **'Days between reminders'**
+  String get remRepeatDaysField;
+
+  /// No description provided for @remErrItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get remErrItem;
+
+  /// No description provided for @remErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title'**
+  String get remErrTitle;
+
+  /// No description provided for @remErrTitleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most 80 characters'**
+  String get remErrTitleLong;
+
+  /// No description provided for @remErrDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get remErrDate;
+
+  /// No description provided for @remErrPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose today or a later date'**
+  String get remErrPast;
+
+  /// No description provided for @remErrRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a number from 1 to 365'**
+  String get remErrRepeat;
 }
 
 class _AppLocalizationsDelegate

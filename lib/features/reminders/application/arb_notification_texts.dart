@@ -63,6 +63,9 @@ class ArbNotificationTexts implements NotificationTexts {
   String hiddenBody() => _l.notifHiddenBody;
 
   @override
+  String hiddenCustomBody() => _l.notifHiddenCustomBody;
+
+  @override
   String groupHiddenBody() => _l.notifGroupHiddenBody;
 }
 

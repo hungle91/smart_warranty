@@ -27,6 +27,7 @@ class ReminderEntry {
   final SnoozeLabel? snoozeLabel;
 
   Reminder get reminder => source.reminder;
+  bool get isCustom => reminder.type == ReminderType.custom;
   bool get canSnooze => snoozeLabel != null;
 }
 
@@ -67,16 +68,17 @@ ReminderBoard buildReminderBoard(
     final end = s.warrantyEnd;
     final from = fireDay > today ? fireDay : today;
     final left = end == null ? 0 : end - from;
-    final canSnooze = end != null && r.dueDate < end && from < end;
+    final custom = r.type == ReminderType.custom;
+    final canSnooze = custom || (end != null && r.dueDate < end && from < end);
     return ReminderEntry(
       source: s,
       fireDay: fireDay,
       daysLeft: left,
       snoozeLabel: !canSnooze
           ? null
-          : end - today <= snoozeDays
-          ? SnoozeLabel.untilLastDay
-          : SnoozeLabel.sevenDays,
+          : custom || end! - today > snoozeDays
+          ? SnoozeLabel.sevenDays
+          : SnoozeLabel.untilLastDay,
     );
   }
 
@@ -87,7 +89,10 @@ ReminderBoard buildReminderBoard(
   final overdue = <ReminderEntry>[];
   final done = <ReminderEntry>[];
   for (final s in reminders) {
-    if (s.reminder.type != ReminderType.warrantyAuto) continue;
+    final type = s.reminder.type;
+    if (type != ReminderType.warrantyAuto && type != ReminderType.custom) {
+      continue;
+    }
     final e = entry(s);
     switch (s.reminder.status) {
       case ReminderStatus.open:

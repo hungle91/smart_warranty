@@ -132,6 +132,12 @@ void main() {
               ItemDetailPage(itemId: state.pathParameters['id']!),
         ),
         GoRoute(
+          path: '/reminder/new',
+          builder: (context, state) => Scaffold(
+            body: Text('new reminder ${state.uri.queryParameters['item']}'),
+          ),
+        ),
+        GoRoute(
           path: '/reminders',
           builder: (context, state) => Scaffold(
             body: Text('reminders ${state.uri.queryParameters['item']}'),
@@ -221,12 +227,24 @@ void main() {
       await pumpDetail(tester, [
         item(warranty: WarrantyUntil(end)).copyWith(remindersEnabled: false),
       ], locale: 'en');
-      expect(find.text('Reminders: off'), findsOneWidget);
+      expect(find.text('Warranty reminders: off'), findsOneWidget);
     });
 
-    testWidgets('no row for an item without a warranty', (tester) async {
+    testWidgets('an item without a warranty still has the row and a plus', (
+      tester,
+    ) async {
       await pumpDetail(tester, [item()], locale: 'en');
-      expect(find.textContaining('Reminders'), findsNothing);
+      expect(find.text('Reminders (0 upcoming)'), findsOneWidget);
+      expect(find.byTooltip('Add reminder'), findsOneWidget);
+    });
+
+    testWidgets('the plus opens the new reminder form for this item', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [item()], locale: 'en');
+      await tester.tap(find.byTooltip('Add reminder'));
+      await tester.pumpAndSettle();
+      expect(find.text('new reminder i1'), findsOneWidget);
     });
   });
 

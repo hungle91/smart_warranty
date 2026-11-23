@@ -67,4 +67,28 @@ void main() {
     expect(en.warrantyTitle(30), 'Warranty ending soon');
     expect(en.channelName(NotificationChannelKind.custom), 'Custom reminders');
   });
+
+  test(
+    'custom reminders follow their item through delete and restore',
+    () async {
+      await addItem('a', 'Tủ lạnh');
+      await db.customStatement(
+        'INSERT INTO reminders (id, item_id, type, title, due_date, status, '
+        "notification_id, created_at, updated_at) VALUES ('custom:r1', 'a', "
+        "'CUSTOM', 'Clean', 19990, 'OPEN', 1, 1, 1)",
+      );
+      final source = DriftReminderSource(db);
+      expect((await source.openReminders()).map((r) => r.reminder.id), [
+        'custom:r1',
+      ]);
+      await db.customStatement(
+        "UPDATE items SET deleted_at = 5 WHERE id = 'a'",
+      );
+      expect(await source.openReminders(), isEmpty);
+      await db.customStatement(
+        "UPDATE items SET deleted_at = NULL WHERE id = 'a'",
+      );
+      expect((await source.openReminders()).length, 1);
+    },
+  );
 }

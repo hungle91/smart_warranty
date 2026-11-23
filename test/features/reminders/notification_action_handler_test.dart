@@ -22,6 +22,7 @@ import 'package:smart_warranty/features/reminders/data/drift_reminder_sync.dart'
 import 'package:smart_warranty/features/reminders/data/settings_schedule_ledger.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_ports.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 
 class _Gateway implements NotificationGateway {
   final pending = <int, PlannedNotification>{};
@@ -144,5 +145,65 @@ void main() {
           'sw://item/$other?r=${Uri.encodeQueryComponent('warranty:${item.id}:30')}',
     );
     expect(await statuses(), {30: 'OPEN', 7: 'OPEN', 0: 'OPEN'});
+  });
+
+  group('custom reminders', () {
+    String customPayload() =>
+        'sw://item/${item.id}?r=${Uri.encodeQueryComponent('custom:${item.id}')}';
+
+    Future<void> addCustom({int repeat = 0}) => DriftReminderStore(db).save(
+      Reminder(
+        id: 'custom:${item.id}',
+        itemId: item.id,
+        type: ReminderType.custom,
+        title: 'Clean the filter',
+        dueDate: toEpochDay(now) + 1,
+        timeOfDay: 600,
+        repeatDays: repeat,
+        notificationId: 42,
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+
+    test(
+      'done on a repeating reminder closes it and adds the next one',
+      () async {
+        await addCustom(repeat: 90);
+        await handler.handle(actionId: 'done', payload: customPayload());
+        final rows = await (db.select(
+          db.reminders,
+        )..where((t) => t.type.equals('CUSTOM'))).get();
+        expect(rows.length, 2);
+        final closed = rows.firstWhere((r) => r.status == 'DONE');
+        final next = rows.firstWhere((r) => r.status == 'OPEN');
+        expect(closed.id, 'custom:${item.id}');
+        expect(next.dueDate, toEpochDay(now) + 91);
+        expect(next.title, 'Clean the filter');
+        expect(next.repeatDays, 90);
+      },
+    );
+
+    test('done without a repeat only closes it', () async {
+      await addCustom();
+      await handler.handle(actionId: 'done', payload: customPayload());
+      final rows = await (db.select(
+        db.reminders,
+      )..where((t) => t.type.equals('CUSTOM'))).get();
+      expect(rows.map((r) => r.status), ['DONE']);
+    });
+
+    test('snooze moves it a week on', () async {
+      await addCustom();
+      await handler.handle(
+        actionId: 'snoozeSevenDays',
+        payload: customPayload(),
+      );
+      final row = await (db.select(
+        db.reminders,
+      )..where((t) => t.id.equals('custom:${item.id}'))).getSingle();
+      expect(row.snoozedUntil, toEpochDay(now) + 7);
+      expect(row.status, 'OPEN');
+    });
   });
 }

@@ -894,7 +894,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get detailRemOff => 'Reminders: off';
+  String get detailRemOff => 'Warranty reminders: off';
 
   @override
   String get remFilterClear => 'Show all reminders';
@@ -917,4 +917,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get primerLater => 'Not now';
+
+  @override
+  String get notifHiddenCustomBody =>
+      'You have a reminder. Open the app to view.';
+
+  @override
+  String get remAdd => 'Add reminder';
+
+  @override
+  String get remDeletedSnack => 'Reminder deleted';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'Repeats every $_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => 'New reminder';
+
+  @override
+  String get remFormEditTitle => 'Edit reminder';
+
+  @override
+  String get remFieldItem => 'Item';
+
+  @override
+  String get remFieldTitle => 'Title';
+
+  @override
+  String get remFieldDate => 'Date';
+
+  @override
+  String get remFieldTime => 'Time';
+
+  @override
+  String get remFieldRepeat => 'Repeat';
+
+  @override
+  String get remRepeatNone => 'Does not repeat';
+
+  @override
+  String get remRepeatEveryN => 'Every n days';
+
+  @override
+  String get remRepeatDaysField => 'Days between reminders';
+
+  @override
+  String get remErrItem => 'Choose an item';
+
+  @override
+  String get remErrTitle => 'Enter a title';
+
+  @override
+  String get remErrTitleLong => 'Use at most 80 characters';
+
+  @override
+  String get remErrDate => 'Choose a date';
+
+  @override
+  String get remErrPast => 'Choose today or a later date';
+
+  @override
+  String get remErrRepeat => 'Use a number from 1 to 365';
 }

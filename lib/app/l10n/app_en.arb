@@ -578,12 +578,39 @@
       }
     }
   },
-  "detailRemOff": "Reminders: off",
+  "detailRemOff": "Warranty reminders: off",
   "remFilterClear": "Show all reminders",
   "remBannerOff": "Notifications are off",
   "remBannerEnable": "Turn on",
   "primerTitle": "Get reminded in time",
   "primerBody": "Smart Warranty can notify you before a warranty ends. Reminders stay on this device.",
   "primerAllow": "Allow",
-  "primerLater": "Not now"
+  "primerLater": "Not now",
+  "notifHiddenCustomBody": "You have a reminder. Open the app to view.",
+  "remAdd": "Add reminder",
+  "remDeletedSnack": "Reminder deleted",
+  "remRepeatsEvery": "Repeats every {days, plural, =1{day} other{{days} days}}",
+  "@remRepeatsEvery": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remFormNewTitle": "New reminder",
+  "remFormEditTitle": "Edit reminder",
+  "remFieldItem": "Item",
+  "remFieldTitle": "Title",
+  "remFieldDate": "Date",
+  "remFieldTime": "Time",
+  "remFieldRepeat": "Repeat",
+  "remRepeatNone": "Does not repeat",
+  "remRepeatEveryN": "Every n days",
+  "remRepeatDaysField": "Days between reminders",
+  "remErrItem": "Choose an item",
+  "remErrTitle": "Enter a title",
+  "remErrTitleLong": "Use at most 80 characters",
+  "remErrDate": "Choose a date",
+  "remErrPast": "Choose today or a later date",
+  "remErrRepeat": "Use a number from 1 to 365"
 }

@@ -1,0 +1,255 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../core/providers.dart';
+import '../../../core/widgets/form_widgets.dart';
+import '../../items/domain/dates.dart';
+import '../../items/providers.dart';
+import '../domain/custom_reminder.dart';
+import '../domain/reminder.dart';
+import '../providers.dart';
+
+/// Creates a custom reminder, or edits the one in [reminderId].
+class ReminderFormPage extends ConsumerStatefulWidget {
+  const ReminderFormPage({super.key, this.reminderId, this.itemId});
+
+  final String? reminderId;
+
+  /// Item to pick when creating, for example the one being viewed.
+  final String? itemId;
+
+  @override
+  ConsumerState<ReminderFormPage> createState() => _ReminderFormPageState();
+}
+
+class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
+  final _title = TextEditingController();
+  final _repeatDays = TextEditingController();
+  Reminder? _base;
+  bool _loading = false;
+  String? _itemId;
+  DateTime? _date;
+  late int _timeOfDay;
+  bool _repeats = false;
+  bool _submitted = false;
+  bool _saving = false;
+
+  bool get _isNew => widget.reminderId == null;
+
+  @override
+  void initState() {
+    super.initState();
+    _itemId = widget.itemId;
+    _timeOfDay = ref.read(reminderSettingsProvider).timeOfDay;
+    final id = widget.reminderId;
+    if (id != null) {
+      _loading = true;
+      _load(id);
+    }
+  }
+
+  Future<void> _load(String id) async {
+    final found = await ref.read(reminderStoreProvider).find(id);
+    if (!mounted) return;
+    if (found == null) {
+      Navigator.of(context).pop();
+      return;
+    }
+    final r = found.reminder;
+    setState(() {
+      _base = r;
+      _itemId = r.itemId;
+      _title.text = r.title;
+      _date = fromEpochDay(r.dueDate);
+      _timeOfDay = r.timeOfDay;
+      _repeats = r.repeatDays > 0;
+      _repeatDays.text = r.repeatDays > 0 ? '${r.repeatDays}' : '';
+      _loading = false;
+    });
+  }
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _repeatDays.dispose();
+    super.dispose();
+  }
+
+  int get _repeatValue => _repeats ? int.tryParse(_repeatDays.text) ?? 0 : 0;
+
+  Set<CustomReminderError> _errors() {
+    final today = toEpochDay(ref.read(clockProvider)());
+    final errors = validateCustomReminder(
+      itemId: _itemId,
+      title: _title.text,
+      dueDay: _date == null ? null : toEpochDay(_date!),
+      repeatDays: _repeatValue,
+      today: today,
+      isNew: _isNew,
+    ).toSet();
+    if (_repeats && _repeatValue < 1) {
+      errors.add(CustomReminderError.repeatOutOfRange);
+    }
+    return errors;
+  }
+
+  String _message(AppLocalizations l, CustomReminderError e) => switch (e) {
+    CustomReminderError.itemRequired => l.remErrItem,
+    CustomReminderError.titleRequired => l.remErrTitle,
+    CustomReminderError.titleTooLong => l.remErrTitleLong,
+    CustomReminderError.dateRequired => l.remErrDate,
+    CustomReminderError.dateInPast => l.remErrPast,
+    CustomReminderError.repeatOutOfRange => l.remErrRepeat,
+  };
+
+  Future<void> _save() async {
+    if (_saving) return;
+    setState(() => _submitted = true);
+    if (_errors().isNotEmpty) return;
+    setState(() => _saving = true);
+    final navigator = Navigator.of(context);
+    await ref
+        .read(reminderControllerProvider)
+        .saveCustom(
+          base: _base,
+          itemId: _itemId!,
+          title: _title.text,
+          dueDay: toEpochDay(_date!),
+          timeOfDay: _timeOfDay,
+          repeatDays: _repeatValue,
+        );
+    if (mounted) navigator.pop();
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: _timeOfDay ~/ 60, minute: _timeOfDay % 60),
+    );
+    if (picked != null) {
+      setState(() => _timeOfDay = picked.hour * 60 + picked.minute);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final errors = _submitted ? _errors() : const <CustomReminderError>{};
+
+    String? errorOf(Set<CustomReminderError> kinds) {
+      for (final e in kinds) {
+        if (errors.contains(e)) return _message(l, e);
+      }
+      return null;
+    }
+
+    final items = ref.watch(itemsProvider).value ?? const [];
+    final time = MaterialLocalizations.of(context).formatTimeOfDay(
+      TimeOfDay(hour: _timeOfDay ~/ 60, minute: _timeOfDay % 60),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    final dateError = errorOf({
+      CustomReminderError.dateRequired,
+      CustomReminderError.dateInPast,
+    });
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_isNew ? l.remFormNewTitle : l.remFormEditTitle),
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(Space.lg),
+              children: [
+                DropdownMenu<String>(
+                  expandedInsets: EdgeInsets.zero,
+                  label: Text(l.remFieldItem),
+                  initialSelection: _itemId,
+                  errorText: errorOf({CustomReminderError.itemRequired}),
+                  dropdownMenuEntries: [
+                    for (final i in items)
+                      DropdownMenuEntry(value: i.id, label: i.name),
+                  ],
+                  onSelected: (id) => setState(() => _itemId = id),
+                ),
+                const SizedBox(height: Space.lg),
+                TextField(
+                  controller: _title,
+                  maxLength: customTitleMax,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: l.remFieldTitle,
+                    errorText: errorOf({
+                      CustomReminderError.titleRequired,
+                      CustomReminderError.titleTooLong,
+                    }),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: Space.md),
+                DateField(
+                  label: l.remFieldDate,
+                  value: _date,
+                  locale: locale,
+                  clearTooltip: l.clearDate,
+                  error: dateError == null
+                      ? null
+                      : Text(
+                          dateError,
+                          style: TextStyle(color: theme.colorScheme.error),
+                        ),
+                  onChanged: (d) => setState(() => _date = d),
+                ),
+                const SizedBox(height: Space.md),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.remFieldTime),
+                  subtitle: Text(time),
+                  onTap: _pickTime,
+                ),
+                const SizedBox(height: Space.md),
+                Text(l.remFieldRepeat, style: theme.textTheme.titleSmall),
+                const SizedBox(height: Space.sm),
+                SegmentedButton<bool>(
+                  showSelectedIcon: false,
+                  segments: [
+                    ButtonSegment(value: false, label: Text(l.remRepeatNone)),
+                    ButtonSegment(value: true, label: Text(l.remRepeatEveryN)),
+                  ],
+                  selected: {_repeats},
+                  onSelectionChanged: (s) => setState(() => _repeats = s.first),
+                ),
+                if (_repeats) ...[
+                  const SizedBox(height: Space.md),
+                  TextField(
+                    controller: _repeatDays,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(3),
+                    ],
+                    decoration: InputDecoration(
+                      labelText: l.remRepeatDaysField,
+                      errorText: errorOf({
+                        CustomReminderError.repeatOutOfRange,
+                      }),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                ],
+                const SizedBox(height: Space.xl),
+                FilledButton(
+                  onPressed: _saving ? null : _save,
+                  child: Text(l.actionSave),
+                ),
+              ],
+            ),
+    );
+  }
+}

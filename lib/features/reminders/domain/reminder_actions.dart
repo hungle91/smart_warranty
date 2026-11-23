@@ -25,15 +25,75 @@ Result<Reminder> markDone(Reminder reminder, DateTime now) {
   );
 }
 
-/// Snoozing never goes past the warranty end, and the reminder due on the end
-/// day itself cannot be snoozed (design section 5.2).
+class CompletionOutcome {
+  const CompletionOutcome(this.closed, this.next);
+
+  final Reminder closed;
+
+  /// The following occurrence of a repeating reminder.
+  final Reminder? next;
+}
+
+/// Marks a reminder done. A repeating custom reminder also gets its next
+/// occurrence: the old date plus the interval, moved on by whole intervals
+/// until it is after [today] so finishing late does not leave it overdue.
+Result<CompletionOutcome> completeReminder(
+  Reminder reminder, {
+  required DateTime now,
+  required int today,
+  required String Function() newId,
+}) {
+  final done = markDone(reminder, now);
+  if (done is! Ok<Reminder>) return Err((done as Err<Reminder>).failure);
+  final every = reminder.repeatDays;
+  if (reminder.type != ReminderType.custom || every <= 0) {
+    return Ok(CompletionOutcome(done.value, null));
+  }
+  var due = reminder.dueDate + every;
+  while (due <= today) {
+    due += every;
+  }
+  final id = newId();
+  return Ok(
+    CompletionOutcome(
+      done.value,
+      Reminder(
+        id: id,
+        itemId: reminder.itemId,
+        type: ReminderType.custom,
+        title: reminder.title,
+        dueDate: due,
+        timeOfDay: reminder.timeOfDay,
+        repeatDays: every,
+        notificationId: stableNotificationId(id),
+        createdAt: now,
+        updatedAt: now,
+      ),
+    ),
+  );
+}
+
+/// A warranty reminder never snoozes past the warranty end, and the one due on
+/// the end day itself cannot be snoozed (design section 5.2). A custom
+/// reminder simply moves a week on.
 Result<SnoozeOutcome> snooze(
   Reminder reminder, {
   required int today,
-  required int warrantyEnd,
+  required int? warrantyEnd,
   required DateTime now,
 }) {
-  if (!reminder.isOpen || reminder.type != ReminderType.warrantyAuto) {
+  if (!reminder.isOpen) {
+    return const Err(ValidationFailure('reminder cannot be snoozed'));
+  }
+  if (reminder.type == ReminderType.custom) {
+    return Ok(
+      SnoozeOutcome(
+        reminder.copyWith(snoozedUntil: today + snoozeDays, updatedAt: now),
+        SnoozeLabel.sevenDays,
+      ),
+    );
+  }
+  if (reminder.type != ReminderType.warrantyAuto || warrantyEnd == null) {
     return const Err(ValidationFailure('reminder cannot be snoozed'));
   }
   if (reminder.dueDate >= warrantyEnd || today > warrantyEnd) {

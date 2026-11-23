@@ -23,6 +23,11 @@ abstract interface class ReminderStore {
   Future<ScheduledReminder?> find(String reminderId);
   Future<void> save(Reminder reminder);
 
-  /// Open and done warranty reminders of items that are not deleted.
+  /// Writes all of them or none, for a reminder and its next occurrence.
+  Future<void> saveAll(List<Reminder> reminders);
+
+  Future<void> delete(String reminderId);
+
+  /// Open and done reminders of items that are not deleted.
   Stream<List<ScheduledReminder>> watchReminders();
 }

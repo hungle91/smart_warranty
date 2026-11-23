@@ -58,13 +58,13 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
   Future<bool> _done(ReminderEntry entry) async {
     final l = AppLocalizations.of(context);
     final controller = ref.read(reminderControllerProvider);
-    final previous = await controller.markDone(entry.source);
-    if (!mounted) return previous != null;
-    if (previous == null) {
+    final undo = await controller.markDone(entry.source);
+    if (!mounted) return undo != null;
+    if (undo == null) {
       _tellUser(l.errGeneric);
       return false;
     }
-    _tellUser(l.remDoneSnack, undo: () => controller.undo(previous));
+    _tellUser(l.remDoneSnack, undo: () => controller.undo(undo));
     return true;
   }
 
@@ -80,7 +80,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     _tellUser(switch (result.label) {
       SnoozeLabel.sevenDays => l.remSnoozedSevenDays,
       SnoozeLabel.untilLastDay => l.remSnoozedToLastDay,
-    }, undo: () => controller.undo(result.previous));
+    }, undo: () => controller.undo(result.undo));
     return true;
   }
 
@@ -94,7 +94,22 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       },
       onDone: actionable ? () => _done(entry) : null,
       onSnooze: actionable ? () => _snooze(entry) : null,
+      onEdit: actionable && entry.isCustom
+          ? () => context.push(
+              '/reminder/${Uri.encodeComponent(entry.reminder.id)}/edit',
+            )
+          : null,
+      onDelete: actionable && entry.isCustom ? () => _delete(entry) : null,
     );
+  }
+
+  Future<void> _delete(ReminderEntry entry) async {
+    final l = AppLocalizations.of(context);
+    final controller = ref.read(reminderControllerProvider);
+    final reminder = entry.reminder;
+    await controller.delete(reminder);
+    if (!mounted) return;
+    _tellUser(l.remDeletedSnack, undo: () => controller.restore(reminder));
   }
 
   String _groupTitle(AppLocalizations l, ReminderGroup group) =>
@@ -181,7 +196,20 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.navReminders)),
+      appBar: AppBar(
+        title: Text(l.navReminders),
+        actions: [
+          IconButton(
+            tooltip: l.remAdd,
+            icon: const Icon(AppIcons.plus),
+            onPressed: () => context.push(
+              itemId == null
+                  ? '/reminder/new'
+                  : '/reminder/new?item=${Uri.encodeQueryComponent(itemId)}',
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

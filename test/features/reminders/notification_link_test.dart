@@ -45,4 +45,11 @@ void main() {
     expect(await notificationRoutes(null, exists), ['/']);
     expect(await notificationRoutes('sw://reminders', gone), ['/reminders']);
   });
+
+  test('a custom reminder id is accepted', () {
+    final link = parseNotificationPayload(
+      'sw://item/$id?r=${Uri.encodeQueryComponent('custom:$id')}',
+    ) as ItemLink;
+    expect(link.reminderId, 'custom:$id');
+  });
 }

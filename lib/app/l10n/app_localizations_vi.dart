@@ -867,7 +867,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get detailRemOff => 'Nhắc hạn: Đã tắt';
+  String get detailRemOff => 'Nhắc hạn bảo hành: Đã tắt';
 
   @override
   String get remFilterClear => 'Xem tất cả nhắc hạn';
@@ -890,4 +890,67 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get primerLater => 'Để sau';
+
+  @override
+  String get notifHiddenCustomBody =>
+      'Bạn có một nhắc hạn. Mở ứng dụng để xem.';
+
+  @override
+  String get remAdd => 'Thêm nhắc hạn';
+
+  @override
+  String get remDeletedSnack => 'Đã xóa nhắc hạn';
+
+  @override
+  String remRepeatsEvery(int days) {
+    return 'Lặp mỗi $days ngày';
+  }
+
+  @override
+  String get remFormNewTitle => 'Nhắc hạn mới';
+
+  @override
+  String get remFormEditTitle => 'Sửa nhắc hạn';
+
+  @override
+  String get remFieldItem => 'Đồ';
+
+  @override
+  String get remFieldTitle => 'Tiêu đề';
+
+  @override
+  String get remFieldDate => 'Ngày';
+
+  @override
+  String get remFieldTime => 'Giờ';
+
+  @override
+  String get remFieldRepeat => 'Lặp lại';
+
+  @override
+  String get remRepeatNone => 'Không lặp';
+
+  @override
+  String get remRepeatEveryN => 'Mỗi n ngày';
+
+  @override
+  String get remRepeatDaysField => 'Số ngày giữa các lần';
+
+  @override
+  String get remErrItem => 'Chọn một đồ';
+
+  @override
+  String get remErrTitle => 'Nhập tiêu đề';
+
+  @override
+  String get remErrTitleLong => 'Tối đa 80 ký tự';
+
+  @override
+  String get remErrDate => 'Chọn ngày';
+
+  @override
+  String get remErrPast => 'Chọn hôm nay hoặc ngày sau';
+
+  @override
+  String get remErrRepeat => 'Nhập số từ 1 đến 365';
 }

@@ -53,7 +53,9 @@ void main() {
   });
 
   test('other reminder types are not listed', () {
-    final b = board([reminder('a', due: today + 2, type: ReminderType.custom)]);
+    final b = board([
+      reminder('a', due: today + 2, type: ReminderType.maintenance),
+    ]);
     expect(b.upcomingCount, 0);
   });
 
@@ -136,5 +138,23 @@ void main() {
       ),
     ]);
     expect(b.done.map((e) => e.source.itemName), ['new', 'old']);
+  });
+
+  test('custom reminders are listed and can always be snoozed a week', () {
+    final b = board([
+      reminder('a', due: today + 2, type: ReminderType.custom, end: today),
+    ]);
+    final e = b.upcoming.single.entries.single;
+    expect(e.isCustom, isTrue);
+    expect(e.snoozeLabel, SnoozeLabel.sevenDays);
+  });
+
+  test('overdue and due-today custom reminders count towards the badge', () {
+    final b = board([
+      reminder('a', due: today - 1, type: ReminderType.custom),
+      reminder('b', due: today, type: ReminderType.custom),
+      reminder('c', due: today + 3, type: ReminderType.custom),
+    ]);
+    expect(b.badge, 2);
   });
 }

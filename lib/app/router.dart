@@ -5,6 +5,7 @@ import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
+import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
@@ -57,6 +58,16 @@ GoRouter createRouter() => GoRouter(
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/reminder/new',
+      builder: (context, state) =>
+          ReminderFormPage(itemId: state.uri.queryParameters['item']),
+    ),
+    GoRoute(
+      path: '/reminder/:id/edit',
+      builder: (context, state) =>
+          ReminderFormPage(reminderId: state.pathParameters['id']),
     ),
     GoRoute(
       path: '/item/new',

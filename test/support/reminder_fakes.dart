@@ -11,6 +11,9 @@ class FakeReminderStore implements ReminderStore {
     : _reminders = [...reminders];
 
   final List<ScheduledReminder> _reminders;
+
+  /// Names for reminders saved for an item the fake has not seen yet.
+  final Map<String?, String> itemNames = {};
   final _changes = StreamController<void>.broadcast();
   int saves = 0;
 
@@ -24,16 +27,39 @@ class FakeReminderStore implements ReminderStore {
       _reminders.where((r) => r.reminder.id == reminderId).firstOrNull;
 
   @override
+  Future<void> saveAll(List<Reminder> reminders) async {
+    for (final r in reminders) {
+      await save(r);
+    }
+  }
+
+  @override
+  Future<void> delete(String reminderId) async {
+    _reminders.removeWhere((r) => r.reminder.id == reminderId);
+    _changes.add(null);
+  }
+
+  /// Adds a reminder the way the database would for a new row.
+  Future<void> add(ScheduledReminder reminder) async {
+    _reminders.add(reminder);
+    _changes.add(null);
+  }
+
+  @override
   Future<void> save(Reminder reminder) async {
     saves++;
     final i = _reminders.indexWhere((r) => r.reminder.id == reminder.id);
-    if (i < 0) return;
-    final old = _reminders[i];
-    _reminders[i] = ScheduledReminder(
+    final old = i < 0 ? null : _reminders[i];
+    final next = ScheduledReminder(
       reminder: reminder,
-      itemName: old.itemName,
-      warrantyEnd: old.warrantyEnd,
+      itemName: old?.itemName ?? itemNames[reminder.itemId] ?? '',
+      warrantyEnd: old?.warrantyEnd,
     );
+    if (i < 0) {
+      _reminders.add(next);
+    } else {
+      _reminders[i] = next;
+    }
     _changes.add(null);
   }
 

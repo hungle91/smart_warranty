@@ -24,6 +24,8 @@ class _Texts implements NotificationTexts {
   @override
   String hiddenBody() => 'HB';
   @override
+  String hiddenCustomBody() => 'HCB';
+  @override
   String groupHiddenBody() => 'GHB';
 }
 
@@ -197,5 +199,29 @@ void main() {
     expect(gateway.pending, isEmpty);
     await scheduler.run();
     expect(gateway.pending.length, 1);
+  });
+
+  test('a custom reminder is scheduled on the custom channel', () async {
+    source.reminders = [
+      ScheduledReminder(
+        reminder: Reminder(
+          id: 'custom:c1',
+          itemId: 'i1',
+          type: ReminderType.custom,
+          title: 'Clean the filter',
+          dueDate: today + 3,
+          notificationId: 77,
+          createdAt: created,
+          updatedAt: created,
+        ),
+        itemName: 'Washer',
+        warrantyEnd: null,
+      ),
+    ];
+    await scheduler.run();
+    final n = gateway.pending.values.single;
+    expect(n.id, 77);
+    expect(n.channel, NotificationChannelKind.custom);
+    expect(n.title, 'Clean the filter');
   });
 }

@@ -22,6 +22,8 @@ class _Texts implements NotificationTexts {
   @override
   String hiddenBody() => 'HB';
   @override
+  String hiddenCustomBody() => 'HCB';
+  @override
   String groupHiddenBody() => 'GHB';
 }
 
@@ -158,5 +160,68 @@ void main() {
     final all = [for (var i = 0; i < 60; i++) reminder('i$i', 0, end: end)];
     final result = plan(all);
     expect(result.single.title, 'G60');
+  });
+
+  ScheduledReminder custom(
+    String id, {
+    required int due,
+    String title = 'Clean',
+  }) => ScheduledReminder(
+    reminder: Reminder(
+      id: 'custom:$id',
+      itemId: 'item-$id',
+      type: ReminderType.custom,
+      title: title,
+      dueDate: due,
+      notificationId: 7,
+      createdAt: created,
+      updatedAt: created,
+    ),
+    itemName: 'Item $id',
+    warrantyEnd: null,
+  );
+
+  test('a custom reminder is its own notification on the custom channel', () {
+    final result = plan([
+      custom('a', due: today + 2, title: 'Clean the filter'),
+    ]);
+    final n = result.single;
+    expect(n.channel, NotificationChannelKind.custom);
+    expect(n.title, 'Clean the filter');
+    expect(n.body, 'Item a');
+    expect(n.payload, 'sw://item/item-a?r=custom%3Aa');
+    expect(n.actions, [
+      NotificationAction.view,
+      NotificationAction.done,
+      NotificationAction.snoozeSevenDays,
+    ]);
+  });
+
+  test('custom reminders are never merged with others on the same day', () {
+    final end = today + 10;
+    final result = plan([
+      custom('a', due: end),
+      custom('b', due: end),
+      reminder('x', 0, end: end),
+      reminder('y', 0, end: end),
+    ]);
+    expect(result.length, 3);
+    expect(
+      result.where((n) => n.channel == NotificationChannelKind.custom).length,
+      2,
+    );
+    expect(result.where((n) => n.title == 'G2').length, 1);
+  });
+
+  test('a custom reminder hides its title and item with the rest', () {
+    final result = plan([
+      custom('a', due: today + 2, title: 'Secret'),
+    ], hide: true);
+    expect(
+      '${result.single.title} ${result.single.body}',
+      isNot(contains('Secret')),
+    );
+    expect(result.single.title, 'HT');
+    expect(result.single.body, 'HCB');
   });
 }

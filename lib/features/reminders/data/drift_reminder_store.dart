@@ -35,7 +35,7 @@ class DriftReminderStore implements ReminderStore {
           innerJoin(_db.items, _db.items.id.equalsExp(_db.reminders.itemId)),
         ])..where(
           _db.items.deletedAt.isNull() &
-              _db.reminders.type.equals('WARRANTY_AUTO') &
+              _db.reminders.type.isIn(['WARRANTY_AUTO', 'CUSTOM']) &
               _db.reminders.status.isIn(['OPEN', 'DONE']),
         );
     return query.watch().map((rows) {
@@ -60,4 +60,15 @@ class DriftReminderStore implements ReminderStore {
   Future<void> save(Reminder reminder) => _db
       .into(_db.reminders)
       .insertOnConflictUpdate(reminderToCompanion(reminder));
+
+  @override
+  Future<void> saveAll(List<Reminder> reminders) => _db.transaction(() async {
+    for (final r in reminders) {
+      await save(r);
+    }
+  });
+
+  @override
+  Future<void> delete(String reminderId) =>
+      (_db.delete(_db.reminders)..where((t) => t.id.equals(reminderId))).go();
 }

@@ -168,24 +168,23 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             locale: locale,
             onAddWarranty: () => context.push('/item/${item.id}/edit'),
           ),
-          if (item.warrantyEnd != null)
-            item.remindersEnabled
-                ? ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(AppIcons.bell),
-                    title: Text(
-                      l.detailRemRow(
-                        ref.watch(upcomingRemindersProvider(item.id)),
-                      ),
-                    ),
-                    trailing: const Icon(AppIcons.caretRight),
-                    onTap: () => context.go('/reminders?item=${item.id}'),
-                  )
-                : ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(AppIcons.bell),
-                    title: Text(l.detailRemOff),
-                  ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(AppIcons.bell),
+            title: Text(
+              item.remindersEnabled || item.warrantyEnd == null
+                  ? l.detailRemRow(
+                      ref.watch(upcomingRemindersProvider(item.id)),
+                    )
+                  : l.detailRemOff,
+            ),
+            trailing: IconButton(
+              tooltip: l.remAdd,
+              icon: const Icon(AppIcons.plus),
+              onPressed: () => context.push('/reminder/new?item=${item.id}'),
+            ),
+            onTap: () => context.go('/reminders?item=${item.id}'),
+          ),
           if (receipt != null) ...[
             const SizedBox(height: Space.md),
             FilledButton.tonalIcon(

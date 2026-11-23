@@ -1,48 +1,122 @@
+import 'package:uuid/uuid.dart';
+
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
+import '../domain/custom_reminder.dart';
 import '../domain/notification_plan.dart';
 import '../domain/notification_ports.dart';
 import '../domain/reminder.dart' as model;
 import '../domain/reminder_actions.dart' as actions;
 
-/// What the Reminders tab does to a reminder. Each call returns the state
-/// before the change so the caller can offer Undo.
+/// What it takes to put a reminder back: its state before the change, and a
+/// following occurrence that the change created and Undo has to remove.
+class ReminderUndo {
+  const ReminderUndo(this.previous, {this.removeId});
+
+  final model.Reminder previous;
+  final String? removeId;
+}
+
+/// What the Reminders tab does to a reminder. Each change returns what Undo
+/// needs.
 class ReminderController {
-  ReminderController(this._store, this._reschedule, this._clock);
+  ReminderController(
+    this._store,
+    this._reschedule,
+    this._clock, {
+    String Function()? newId,
+  }) : _newId = newId ?? (() => customReminderId(const Uuid().v4()));
 
   final ReminderStore _store;
   final Future<void> Function() _reschedule;
   final Clock _clock;
+  final String Function() _newId;
 
-  Future<model.Reminder?> markDone(ScheduledReminder source) async {
-    final done = actions.markDone(source.reminder, _clock());
-    if (done is! Ok<model.Reminder>) return null;
-    await _save(done.value);
-    return source.reminder;
+  Future<ReminderUndo?> markDone(ScheduledReminder source) async {
+    final now = _clock();
+    final outcome = actions.completeReminder(
+      source.reminder,
+      now: now,
+      today: toEpochDay(now),
+      newId: _newId,
+    );
+    if (outcome is! Ok<actions.CompletionOutcome>) return null;
+    final value = outcome.value;
+    await _store.saveAll([value.closed, ?value.next]);
+    await _schedule();
+    return ReminderUndo(source.reminder, removeId: value.next?.id);
   }
 
-  Future<({model.Reminder previous, actions.SnoozeLabel label})?> snooze(
+  Future<({ReminderUndo undo, actions.SnoozeLabel label})?> snooze(
     ScheduledReminder source,
   ) async {
-    final end = source.warrantyEnd;
-    if (end == null) return null;
     final now = _clock();
     final result = actions.snooze(
       source.reminder,
       today: toEpochDay(now),
-      warrantyEnd: end,
+      warrantyEnd: source.warrantyEnd,
       now: now,
     );
     if (result is! Ok<actions.SnoozeOutcome>) return null;
-    await _save(result.value.reminder);
-    return (previous: source.reminder, label: result.value.label);
+    await _store.save(result.value.reminder);
+    await _schedule();
+    return (undo: ReminderUndo(source.reminder), label: result.value.label);
   }
 
-  Future<void> undo(model.Reminder previous) => _save(previous);
+  Future<void> undo(ReminderUndo undo) async {
+    await _store.save(undo.previous);
+    final remove = undo.removeId;
+    if (remove != null) await _store.delete(remove);
+    await _schedule();
+  }
 
-  Future<void> _save(model.Reminder reminder) async {
+  /// Creates a custom reminder, or updates [base] when given. Moving the date
+  /// of an existing one clears its snooze.
+  Future<model.Reminder> saveCustom({
+    model.Reminder? base,
+    required String itemId,
+    required String title,
+    required int dueDay,
+    required int timeOfDay,
+    required int repeatDays,
+  }) async {
+    final now = _clock();
+    final saved = base == null
+        ? newCustomReminder(
+            id: _newId(),
+            itemId: itemId,
+            title: title,
+            dueDay: dueDay,
+            timeOfDay: timeOfDay,
+            repeatDays: repeatDays,
+            now: now,
+          )
+        : base.copyWith(
+            itemId: itemId,
+            title: title.trim(),
+            dueDate: dueDay,
+            timeOfDay: timeOfDay,
+            repeatDays: repeatDays,
+            snoozedUntil: dueDay == base.dueDate ? base.snoozedUntil : null,
+            updatedAt: now,
+          );
+    await _store.save(saved);
+    await _schedule();
+    return saved;
+  }
+
+  Future<void> delete(model.Reminder reminder) async {
+    await _store.delete(reminder.id);
+    await _schedule();
+  }
+
+  Future<void> restore(model.Reminder reminder) async {
     await _store.save(reminder);
+    await _schedule();
+  }
+
+  Future<void> _schedule() async {
     try {
       await _reschedule();
     } on Object {

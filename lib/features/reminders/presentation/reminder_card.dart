@@ -22,6 +22,8 @@ class ReminderCard extends StatelessWidget {
     required this.onTap,
     this.onDone,
     this.onSnooze,
+    this.onEdit,
+    this.onDelete,
   });
 
   final ReminderEntry entry;
@@ -32,13 +34,19 @@ class ReminderCard extends StatelessWidget {
   final Future<bool> Function()? onDone;
   final Future<bool> Function()? onSnooze;
 
+  /// Only a custom reminder that is still open can be edited or deleted.
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
     final name = entry.source.itemName;
-    final title = entry.daysLeft < 0
+    final title = entry.isCustom
+        ? entry.reminder.title
+        : entry.daysLeft < 0
         ? l.remTitleEnded(name)
         : entry.daysLeft == 0
         ? l.remTitleToday(name)
@@ -90,7 +98,18 @@ class ReminderCard extends StatelessWidget {
                         Text(title, style: theme.textTheme.titleMedium),
                         const SizedBox(height: Space.xs),
                         Text(
-                          [?endText, time].join(' · '),
+                          entry.isCustom
+                              ? [
+                                  name,
+                                  '${DateFormat.EEEE(locale).format(fromEpochDay(entry.fireDay))}, '
+                                      '${DateFormat.Md(locale).format(fromEpochDay(entry.fireDay))}',
+                                  time,
+                                  if (entry.reminder.repeatDays > 0)
+                                    l.remRepeatsEvery(
+                                      entry.reminder.repeatDays,
+                                    ),
+                                ].join(' · ')
+                              : [?endText, time].join(' · '),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -98,6 +117,21 @@ class ReminderCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (onEdit != null && onDelete != null)
+                    PopupMenuButton<bool>(
+                      icon: const Icon(AppIcons.dotsThreeVertical),
+                      onSelected: (edit) => edit ? onEdit!() : onDelete!(),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(value: true, child: Text(l.actionEdit)),
+                        PopupMenuItem(
+                          value: false,
+                          child: Text(
+                            l.actionDelete,
+                            style: TextStyle(color: theme.colorScheme.error),
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
               if (done != null && snooze != null) ...[

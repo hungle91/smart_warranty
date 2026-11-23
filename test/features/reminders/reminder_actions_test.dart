@@ -80,4 +80,88 @@ void main() {
       isA<Err<SnoozeOutcome>>(),
     );
   });
+
+  group('custom reminders', () {
+    Reminder custom({int repeat = 0, int due = 5000}) => Reminder(
+      id: 'custom:c1',
+      itemId: 'i',
+      type: ReminderType.custom,
+      title: 'Clean the filter',
+      dueDate: due,
+      timeOfDay: 600,
+      repeatDays: repeat,
+      notificationId: 1,
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    test('done on a reminder that repeats every 90 days adds the next', () {
+      final outcome = ok(
+        completeReminder(
+          custom(repeat: 90),
+          now: now,
+          today: 5000,
+          newId: () => 'custom:c2',
+        ),
+      );
+      expect(outcome.closed.status, ReminderStatus.done);
+      final next = outcome.next!;
+      expect(next.dueDate, 5090);
+      expect(next.id, 'custom:c2');
+      expect(next.status, ReminderStatus.open);
+      expect(next.title, 'Clean the filter');
+      expect(next.timeOfDay, 600);
+      expect(next.repeatDays, 90);
+      expect(next.notificationId, stableNotificationId('custom:c2'));
+    });
+
+    test('finishing late moves the next one past today', () {
+      final outcome = ok(
+        completeReminder(
+          custom(repeat: 30),
+          now: now,
+          today: 5100,
+          newId: () => 'custom:c2',
+        ),
+      );
+      expect(outcome.next!.dueDate, 5120);
+    });
+
+    test('without a repeat it only closes', () {
+      final outcome = ok(
+        completeReminder(
+          custom(),
+          now: now,
+          today: 5000,
+          newId: () => 'custom:c2',
+        ),
+      );
+      expect(outcome.closed.status, ReminderStatus.done);
+      expect(outcome.next, isNull);
+    });
+
+    test('a warranty reminder never repeats', () {
+      final outcome = ok(
+        completeReminder(
+          reminder(7).copyWith(repeatDays: 30),
+          now: now,
+          today: 5000,
+          newId: () => 'x',
+        ),
+      );
+      expect(outcome.next, isNull);
+    });
+
+    test('snooze moves a week on whatever the warranty says', () {
+      final result = ok(
+        snooze(custom(), today: 5000, warrantyEnd: null, now: now),
+      );
+      expect(result.reminder.snoozedUntil, 5007);
+      expect(result.label, SnoozeLabel.sevenDays);
+      final past = ok(
+        snooze(custom(), today: 5000, warrantyEnd: 4000, now: now),
+      );
+      expect(past.reminder.snoozedUntil, 5007);
+    });
+  });
 }

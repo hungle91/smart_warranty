@@ -19,6 +19,7 @@ abstract interface class NotificationTexts {
   String groupLine(String itemName, int daysLeft);
   String hiddenTitle();
   String hiddenBody();
+  String hiddenCustomBody();
   String groupHiddenBody();
 }
 
@@ -103,11 +104,31 @@ List<PlannedNotification> planNotifications({
     final lastDay = window.last.day;
     window.addAll(due.skip(window.length).takeWhile((d) => d.day == lastDay));
   }
-  for (final d in window) {
-    byDay.putIfAbsent(d.day, () => []).add(d);
-  }
-
   final planned = <PlannedNotification>[];
+  for (final d in window) {
+    final r = d.source.reminder;
+    if (r.type == ReminderType.custom) {
+      planned.add(
+        PlannedNotification(
+          id: r.notificationId,
+          fireAt: d.fireAt,
+          title: hideItemName ? texts.hiddenTitle() : r.title,
+          body: hideItemName ? texts.hiddenCustomBody() : d.source.itemName,
+          payload: r.itemId == null
+              ? remindersPayload
+              : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}',
+          channel: NotificationChannelKind.custom,
+          actions: const [
+            NotificationAction.view,
+            NotificationAction.done,
+            NotificationAction.snoozeSevenDays,
+          ],
+        ),
+      );
+    } else {
+      byDay.putIfAbsent(d.day, () => []).add(d);
+    }
+  }
   for (final entry in byDay.entries) {
     final group = entry.value;
     final fireAt = group.first.fireAt;
