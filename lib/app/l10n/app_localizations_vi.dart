@@ -745,4 +745,79 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notifActionMute => 'Không cần nhắc nữa';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'Sắp tới ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'Quá hạn ($count)';
+  }
+
+  @override
+  String get remSegDone => 'Đã xong';
+
+  @override
+  String get remGroupToday => 'Hôm nay';
+
+  @override
+  String get remGroupThisWeek => 'Tuần này';
+
+  @override
+  String get remGroupThisMonth => 'Tháng này';
+
+  @override
+  String get remGroupLater => 'Sau đó';
+
+  @override
+  String remTitleDays(String name, int days) {
+    return 'Bảo hành $name hết hạn sau $days ngày';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return 'Bảo hành $name hết hạn hôm nay';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'Ngày cuối bảo hành: $date';
+  }
+
+  @override
+  String get remActionDone => 'Đã xong';
+
+  @override
+  String get remDoneSnack => 'Đã đánh dấu xong';
+
+  @override
+  String get remSnoozedSevenDays => 'Đã hoãn 7 ngày';
+
+  @override
+  String get remSnoozedToLastDay => 'Đã hoãn đến ngày cuối';
+
+  @override
+  String get remEmptyUpcoming =>
+      'Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!';
+
+  @override
+  String get remEmptyOverdue => 'Không có nhắc nào quá hạn.';
+
+  @override
+  String get remEmptyDone => 'Chưa có nhắc nào hoàn thành.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '$count nhắc cần xử lý';
+  }
+
+  @override
+  String get remSwipeDone => 'Vuốt phải để đánh dấu xong';
+
+  @override
+  String remTitleEnded(String name) {
+    return 'Bảo hành $name đã hết hạn';
+  }
 }

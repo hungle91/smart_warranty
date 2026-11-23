@@ -1,17 +1,20 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/reminders/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/phosphor_icons.dart';
 
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final attention = ref.watch(reminderBadgeProvider);
     return PopScope(
       canPop: shell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, _) {
@@ -29,7 +32,14 @@ class AppShell extends StatelessWidget {
               label: l.homeTitle,
             ),
             NavigationDestination(
-              icon: const Icon(AppIcons.bell),
+              icon: Semantics(
+                label: attention > 0 ? l.remBadgeLabel(attention) : null,
+                child: Badge(
+                  isLabelVisible: attention > 0,
+                  label: Text('$attention'),
+                  child: const Icon(AppIcons.bell),
+                ),
+              ),
               label: l.navReminders,
             ),
             NavigationDestination(

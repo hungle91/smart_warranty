@@ -16,6 +16,7 @@ import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../support/attachment_fakes.dart';
 import '../support/fakes.dart';
+import '../support/reminder_fakes.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('en'));
@@ -30,6 +31,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...attachments.overrides,
+          ...reminderOverrides(FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
               items: items ?? [Item(id: id, name: 'Tủ lạnh LG')],

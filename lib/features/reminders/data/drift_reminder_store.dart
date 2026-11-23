@@ -29,6 +29,34 @@ class DriftReminderStore implements ReminderStore {
   }
 
   @override
+  Stream<List<ScheduledReminder>> watchReminders() {
+    final query =
+        _db.select(_db.reminders).join([
+          innerJoin(_db.items, _db.items.id.equalsExp(_db.reminders.itemId)),
+        ])..where(
+          _db.items.deletedAt.isNull() &
+              _db.reminders.type.equals('WARRANTY_AUTO') &
+              _db.reminders.status.isIn(['OPEN', 'DONE']),
+        );
+    return query.watch().map((rows) {
+      final result = <ScheduledReminder>[];
+      for (final row in rows) {
+        final reminder = reminderFromRow(row.readTable(_db.reminders));
+        if (reminder == null) continue;
+        final item = row.readTable(_db.items);
+        result.add(
+          ScheduledReminder(
+            reminder: reminder,
+            itemName: item.name,
+            warrantyEnd: item.warrantyEnd,
+          ),
+        );
+      }
+      return result;
+    });
+  }
+
+  @override
   Future<void> save(Reminder reminder) => _db
       .into(_db.reminders)
       .insertOnConflictUpdate(reminderToCompanion(reminder));

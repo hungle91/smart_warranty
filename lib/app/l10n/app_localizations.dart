@@ -1321,6 +1321,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop reminding'**
   String get notifActionMute;
+
+  /// No description provided for @remSegUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming ({count})'**
+  String remSegUpcoming(int count);
+
+  /// No description provided for @remSegOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue ({count})'**
+  String remSegOverdue(int count);
+
+  /// No description provided for @remSegDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get remSegDone;
+
+  /// No description provided for @remGroupToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get remGroupToday;
+
+  /// No description provided for @remGroupThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get remGroupThisWeek;
+
+  /// No description provided for @remGroupThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get remGroupThisMonth;
+
+  /// No description provided for @remGroupLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get remGroupLater;
+
+  /// No description provided for @remTitleDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} warranty ends in {days, plural, =1{1 day} other{{days} days}}'**
+  String remTitleDays(String name, int days);
+
+  /// No description provided for @remTitleToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} warranty ends today'**
+  String remTitleToday(String name);
+
+  /// No description provided for @remEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty ends: {date}'**
+  String remEndsOn(String date);
+
+  /// No description provided for @remActionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get remActionDone;
+
+  /// No description provided for @remDoneSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done'**
+  String get remDoneSnack;
+
+  /// No description provided for @remSnoozedSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed for 7 days'**
+  String get remSnoozedSevenDays;
+
+  /// No description provided for @remSnoozedToLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed to the last day'**
+  String get remSnoozedToLastDay;
+
+  /// No description provided for @remEmptyUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to remind you of in the next 30 days. You are on top of it!'**
+  String get remEmptyUpcoming;
+
+  /// No description provided for @remEmptyOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'No overdue reminders.'**
+  String get remEmptyOverdue;
+
+  /// No description provided for @remEmptyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed reminders yet.'**
+  String get remEmptyDone;
+
+  /// No description provided for @remBadgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reminders need attention'**
+  String remBadgeLabel(int count);
+
+  /// No description provided for @remSwipeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right to mark as done'**
+  String get remSwipeDone;
+
+  /// No description provided for @remTitleEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} warranty has ended'**
+  String remTitleEnded(String name);
 }
 
 class _AppLocalizationsDelegate

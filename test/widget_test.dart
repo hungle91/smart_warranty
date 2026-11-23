@@ -6,6 +6,7 @@ import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import 'support/fakes.dart';
+import 'support/reminder_fakes.dart';
 
 void main() {
   testWidgets('app boots to Home with the empty state and bottom bar', (
@@ -14,6 +15,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...reminderOverrides(FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
           initialSettingsProvider.overrideWithValue(const {}),
           settingsStoreProvider.overrideWithValue(FakeSettingsStore()),

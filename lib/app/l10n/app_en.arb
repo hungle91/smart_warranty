@@ -471,5 +471,77 @@
   "notifActionSnoozeSevenDays": "Snooze 7 days",
   "notifActionSnoozeToLastDay": "Snooze to last day",
   "notifActionDone": "Done",
-  "notifActionMute": "Stop reminding"
+  "notifActionMute": "Stop reminding",
+  "remSegUpcoming": "Upcoming ({count})",
+  "@remSegUpcoming": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remSegOverdue": "Overdue ({count})",
+  "@remSegOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remSegDone": "Done",
+  "remGroupToday": "Today",
+  "remGroupThisWeek": "This week",
+  "remGroupThisMonth": "This month",
+  "remGroupLater": "Later",
+  "remTitleDays": "{name} warranty ends in {days, plural, =1{1 day} other{{days} days}}",
+  "@remTitleDays": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remTitleToday": "{name} warranty ends today",
+  "@remTitleToday": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remEndsOn": "Warranty ends: {date}",
+  "@remEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remActionDone": "Done",
+  "remDoneSnack": "Marked as done",
+  "remSnoozedSevenDays": "Snoozed for 7 days",
+  "remSnoozedToLastDay": "Snoozed to the last day",
+  "remEmptyUpcoming": "Nothing to remind you of in the next 30 days. You are on top of it!",
+  "remEmptyOverdue": "No overdue reminders.",
+  "remEmptyDone": "No completed reminders yet.",
+  "remBadgeLabel": "{count} reminders need attention",
+  "@remBadgeLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remSwipeDone": "Swipe right to mark as done",
+  "remTitleEnded": "{name} warranty has ended",
+  "@remTitleEnded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

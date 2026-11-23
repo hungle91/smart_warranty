@@ -1,0 +1,140 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_actions.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_board.dart';
+
+void main() {
+  final created = DateTime.utc(2026, 1, 1);
+  // Wednesday 2026-11-18.
+  final today = toEpochDay(DateTime.utc(2026, 11, 18));
+  const monday = 1;
+  const sunday = 0;
+
+  ScheduledReminder reminder(
+    String id, {
+    required int due,
+    int offset = 0,
+    int? end,
+    int? snoozedUntil,
+    ReminderStatus status = ReminderStatus.open,
+    DateTime? updatedAt,
+    ReminderType type = ReminderType.warrantyAuto,
+  }) => ScheduledReminder(
+    reminder: Reminder(
+      id: 'warranty:$id:$offset',
+      itemId: id,
+      type: type,
+      dueDate: due,
+      status: status,
+      snoozedUntil: snoozedUntil,
+      notificationId: 1,
+      createdAt: created,
+      updatedAt: updatedAt ?? created,
+    ),
+    itemName: id,
+    warrantyEnd: end ?? due + offset,
+  );
+
+  ReminderBoard board(List<ScheduledReminder> rs, {int firstDay = monday}) =>
+      buildReminderBoard(rs, today: today, firstDayOfWeek: firstDay);
+
+  test('reminders split into upcoming, overdue and done', () {
+    final b = board([
+      reminder('a', due: today + 2),
+      reminder('b', due: today - 1),
+      reminder('c', due: today + 5, status: ReminderStatus.done),
+      reminder('d', due: today + 5, status: ReminderStatus.dismissed),
+    ]);
+    expect(b.upcomingCount, 1);
+    expect(b.overdue.map((e) => e.source.itemName), ['b']);
+    expect(b.done.map((e) => e.source.itemName), ['c']);
+  });
+
+  test('other reminder types are not listed', () {
+    final b = board([reminder('a', due: today + 2, type: ReminderType.custom)]);
+    expect(b.upcomingCount, 0);
+  });
+
+  test('upcoming groups follow today, this week, this month, later', () {
+    final b = board([
+      reminder('today', due: today),
+      reminder('week', due: today + 3),
+      reminder('month', due: today + 10),
+      reminder('later', due: today + 20),
+    ]);
+    expect(b.upcoming.map((g) => g.group), [
+      ReminderGroup.today,
+      ReminderGroup.thisWeek,
+      ReminderGroup.thisMonth,
+      ReminderGroup.later,
+    ]);
+  });
+
+  test('the week starts on the locale first day', () {
+    final saturday = today + 3;
+    final mondayWeek = board([reminder('x', due: saturday)]);
+    expect(mondayWeek.upcoming.single.group, ReminderGroup.thisWeek);
+    final sundayWeek = board([reminder('x', due: today + 4)], firstDay: sunday);
+    expect(sundayWeek.upcoming.single.group, ReminderGroup.thisMonth);
+    final sundayEdge = board([reminder('x', due: today + 3)], firstDay: sunday);
+    expect(sundayEdge.upcoming.single.group, ReminderGroup.thisWeek);
+  });
+
+  test('a snoozed reminder sits at its snoozed day', () {
+    final b = board([reminder('a', due: today - 5, snoozedUntil: today + 20)]);
+    expect(b.overdue, isEmpty);
+    expect(b.upcoming.single.group, ReminderGroup.later);
+  });
+
+  test('3 days left offers snoozing to the last day', () {
+    final b = board([reminder('a', due: today, offset: 3)]);
+    final e = b.upcoming.single.entries.single;
+    expect(e.snoozeLabel, SnoozeLabel.untilLastDay);
+    expect(e.daysLeft, 3);
+  });
+
+  test('more than 7 days left offers a 7 day snooze', () {
+    final b = board([reminder('a', due: today, offset: 30)]);
+    expect(b.upcoming.single.entries.single.snoozeLabel, SnoozeLabel.sevenDays);
+  });
+
+  test('the last day reminder cannot be snoozed', () {
+    final b = board([reminder('a', due: today)]);
+    expect(b.upcoming.single.entries.single.canSnooze, isFalse);
+  });
+
+  test('overdue days left count from today', () {
+    final b = board([reminder('a', due: today - 1, offset: 7)]);
+    expect(b.overdue.single.daysLeft, 6);
+  });
+
+  test('the badge counts overdue plus due today', () {
+    final b = board([
+      reminder('a', due: today - 3),
+      reminder('b', due: today),
+      reminder('c', due: today + 1),
+      reminder('d', due: today, status: ReminderStatus.done),
+    ]);
+    expect(b.badge, 2);
+  });
+
+  test('done lists the latest first', () {
+    final b = board([
+      reminder(
+        'old',
+        due: today,
+        status: ReminderStatus.done,
+        updatedAt: DateTime.utc(2026, 5, 1),
+      ),
+      reminder(
+        'new',
+        due: today,
+        status: ReminderStatus.done,
+        updatedAt: DateTime.utc(2026, 6, 1),
+      ),
+    ]);
+    expect(b.done.map((e) => e.source.itemName), ['new', 'old']);
+  });
+}

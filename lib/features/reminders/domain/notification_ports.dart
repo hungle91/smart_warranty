@@ -22,4 +22,7 @@ abstract interface class ScheduleLedger {
 abstract interface class ReminderStore {
   Future<ScheduledReminder?> find(String reminderId);
   Future<void> save(Reminder reminder);
+
+  /// Open and done warranty reminders of items that are not deleted.
+  Stream<List<ScheduledReminder>> watchReminders();
 }

@@ -1,0 +1,134 @@
+import '../../items/domain/dates.dart';
+import 'notification_plan.dart';
+import 'reminder.dart';
+import 'reminder_actions.dart';
+
+enum ReminderGroup { today, thisWeek, thisMonth, later }
+
+const doneListLimit = 100;
+
+class ReminderEntry {
+  const ReminderEntry({
+    required this.source,
+    required this.fireDay,
+    required this.daysLeft,
+    required this.snoozeLabel,
+  });
+
+  final ScheduledReminder source;
+
+  /// Epoch day the reminder is due, or the day it was snoozed to.
+  final int fireDay;
+
+  /// Days of warranty left, counted from the later of today and [fireDay].
+  final int daysLeft;
+
+  /// Null when the reminder cannot be snoozed any further.
+  final SnoozeLabel? snoozeLabel;
+
+  Reminder get reminder => source.reminder;
+  bool get canSnooze => snoozeLabel != null;
+}
+
+class ReminderBoard {
+  const ReminderBoard({
+    required this.upcoming,
+    required this.overdue,
+    required this.done,
+    required this.badge,
+  });
+
+  /// Only groups that have reminders, in display order.
+  final List<({ReminderGroup group, List<ReminderEntry> entries})> upcoming;
+  final List<ReminderEntry> overdue;
+  final List<ReminderEntry> done;
+
+  /// Overdue plus due today.
+  final int badge;
+
+  int get upcomingCount => upcoming.fold(0, (sum, g) => sum + g.entries.length);
+}
+
+/// [firstDayOfWeek] counts from Sunday = 0, like `MaterialLocalizations`.
+ReminderBoard buildReminderBoard(
+  List<ScheduledReminder> reminders, {
+  required int today,
+  required int firstDayOfWeek,
+}) {
+  final weekday = (today + 4) % 7;
+  final weekStart = today - (weekday - firstDayOfWeek + 7) % 7;
+  final weekEnd = weekStart + 6;
+  final date = fromEpochDay(today);
+  final monthEnd = toEpochDay(DateTime.utc(date.year, date.month + 1, 0));
+
+  ReminderEntry entry(ScheduledReminder s) {
+    final r = s.reminder;
+    final fireDay = r.snoozedUntil ?? r.dueDate;
+    final end = s.warrantyEnd;
+    final from = fireDay > today ? fireDay : today;
+    final left = end == null ? 0 : end - from;
+    final canSnooze = end != null && r.dueDate < end && from < end;
+    return ReminderEntry(
+      source: s,
+      fireDay: fireDay,
+      daysLeft: left,
+      snoozeLabel: !canSnooze
+          ? null
+          : end - today <= snoozeDays
+          ? SnoozeLabel.untilLastDay
+          : SnoozeLabel.sevenDays,
+    );
+  }
+
+  int byName(ReminderEntry a, ReminderEntry b) =>
+      a.source.itemName.compareTo(b.source.itemName);
+
+  final upcoming = <ReminderEntry>[];
+  final overdue = <ReminderEntry>[];
+  final done = <ReminderEntry>[];
+  for (final s in reminders) {
+    if (s.reminder.type != ReminderType.warrantyAuto) continue;
+    final e = entry(s);
+    switch (s.reminder.status) {
+      case ReminderStatus.open:
+        (e.fireDay < today ? overdue : upcoming).add(e);
+      case ReminderStatus.done:
+        done.add(e);
+      case ReminderStatus.dismissed:
+        break;
+    }
+  }
+  upcoming.sort((a, b) {
+    final byDay = a.fireDay.compareTo(b.fireDay);
+    return byDay != 0 ? byDay : byName(a, b);
+  });
+  overdue.sort((a, b) {
+    final byDay = a.fireDay.compareTo(b.fireDay);
+    return byDay != 0 ? byDay : byName(a, b);
+  });
+  done.sort((a, b) => b.reminder.updatedAt.compareTo(a.reminder.updatedAt));
+
+  ReminderGroup groupOf(int day) => day == today
+      ? ReminderGroup.today
+      : day <= weekEnd
+      ? ReminderGroup.thisWeek
+      : day <= monthEnd
+      ? ReminderGroup.thisMonth
+      : ReminderGroup.later;
+
+  final grouped = <({ReminderGroup group, List<ReminderEntry> entries})>[];
+  for (final group in ReminderGroup.values) {
+    final entries = [
+      for (final e in upcoming)
+        if (groupOf(e.fireDay) == group) e,
+    ];
+    if (entries.isNotEmpty) grouped.add((group: group, entries: entries));
+  }
+
+  return ReminderBoard(
+    upcoming: grouped,
+    overdue: overdue,
+    done: done.take(doneListLimit).toList(),
+    badge: overdue.length + upcoming.where((e) => e.fireDay == today).length,
+  );
+}

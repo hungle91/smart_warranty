@@ -765,4 +765,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifActionMute => 'Stop reminding';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'Upcoming ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'Overdue ($count)';
+  }
+
+  @override
+  String get remSegDone => 'Done';
+
+  @override
+  String get remGroupToday => 'Today';
+
+  @override
+  String get remGroupThisWeek => 'This week';
+
+  @override
+  String get remGroupThisMonth => 'This month';
+
+  @override
+  String get remGroupLater => 'Later';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$name warranty ends in $_temp0';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return '$name warranty ends today';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'Warranty ends: $date';
+  }
+
+  @override
+  String get remActionDone => 'Done';
+
+  @override
+  String get remDoneSnack => 'Marked as done';
+
+  @override
+  String get remSnoozedSevenDays => 'Snoozed for 7 days';
+
+  @override
+  String get remSnoozedToLastDay => 'Snoozed to the last day';
+
+  @override
+  String get remEmptyUpcoming =>
+      'Nothing to remind you of in the next 30 days. You are on top of it!';
+
+  @override
+  String get remEmptyOverdue => 'No overdue reminders.';
+
+  @override
+  String get remEmptyDone => 'No completed reminders yet.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '$count reminders need attention';
+  }
+
+  @override
+  String get remSwipeDone => 'Swipe right to mark as done';
+
+  @override
+  String remTitleEnded(String name) {
+    return '$name warranty has ended';
+  }
 }
