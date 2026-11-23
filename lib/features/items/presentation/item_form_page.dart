@@ -10,10 +10,13 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
+import '../../attachments/domain/attachment.dart';
+import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
 import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/presentation/offsets_sheet.dart';
 import '../../reminders/providers.dart';
+import '../../scan/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -27,14 +30,15 @@ import '../providers.dart';
 import 'item_error_text.dart';
 
 class ItemFormPage extends ConsumerWidget {
-  const ItemFormPage({super.key, this.itemId});
+  const ItemFormPage({super.key, this.itemId, this.fromScan = false});
 
   final String? itemId;
+  final bool fromScan;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = itemId;
-    if (id == null) return const ItemFormBody(base: null);
+    if (id == null) return ItemFormBody(base: null, fromScan: fromScan);
     final l = AppLocalizations.of(context);
     return ref
         .watch(itemProvider(id))
@@ -73,9 +77,10 @@ class _LoadError extends StatelessWidget {
 }
 
 class ItemFormBody extends ConsumerStatefulWidget {
-  const ItemFormBody({super.key, required this.base});
+  const ItemFormBody({super.key, required this.base, this.fromScan = false});
 
   final Item? base;
+  final bool fromScan;
 
   @override
   ConsumerState<ItemFormBody> createState() => _ItemFormBodyState();
@@ -117,6 +122,25 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     _openSectionsWithContent(initial);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _offerDraft());
+    if (widget.fromScan) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _attachScanned());
+    }
+  }
+
+  Future<void> _attachScanned() async {
+    final input = ref.read(scanHandoffProvider.notifier).take();
+    if (input == null) return;
+    final failure = await ref
+        .read(attachmentStripProvider(widget.base?.id).notifier)
+        .addPicked(input, AttachmentKind.receipt);
+    if (failure == null || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          attachmentErrorText(AppLocalizations.of(context), failure),
+        ),
+      ),
+    );
   }
 
   @override

@@ -104,6 +104,35 @@ void main() {
     expect(filesUnder(root).every((f) => f.startsWith('staging')), isTrue);
   });
 
+  test(
+    'addPicked stages an already picked input without opening a picker',
+    () async {
+      final input = PickedInput(
+        name: 'receipt.jpg',
+        bytes: sampleJpg(),
+        source: AttachmentSource.camera,
+      );
+      final failure = await ctrl().addPicked(input, AttachmentKind.receipt);
+      expect(failure, isNull);
+      expect(picker.requested, isEmpty);
+      expect(view().staged.single.kind, AttachmentKind.receipt);
+      expect(view().staged.single.source, AttachmentSource.camera);
+      expect(view().busy, isFalse);
+    },
+  );
+
+  test('addPicked reports a staging failure', () async {
+    final input = PickedInput(
+      name: 'receipt.jpg',
+      bytes: Uint8List(0),
+      source: AttachmentSource.gallery,
+    );
+    final failure = await ctrl().addPicked(input, AttachmentKind.receipt);
+    expect(failure, isNotNull);
+    expect(view().staged, isEmpty);
+    expect(view().busy, isFalse);
+  });
+
   test('pending is counted while a file is processed', () async {
     final seen = <int>[];
     container.listen(

@@ -46,7 +46,6 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
   String get _formKey => itemId ?? 'new';
 
   Future<AppFailure?> add(PickSource source, AttachmentKind kind) async {
-    final discard = ref.read(discardStagedProvider);
     final captures = ref.read(pendingCaptureStoreProvider);
     state = _with(pending: state.pending + 1);
     try {
@@ -65,26 +64,41 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
         case Ok(:final value?):
           input = value;
       }
-      final staged = await ref.read(stageAttachmentProvider)(
-        bytes: input.bytes,
-        fileName: input.name,
-        kind: kind,
-        source: input.source,
-      );
-      if (!ref.mounted) {
-        if (staged case Ok(:final value)) await discard([value]);
-        return null;
-      }
-      switch (staged) {
-        case Err(:final failure):
-          return failure;
-        case Ok(:final value):
-          _staged.add(value);
-          state = _with(staged: List.of(_staged));
-          return null;
-      }
+      return await _stage(input, kind);
     } finally {
       if (ref.mounted) state = _with(pending: state.pending - 1);
+    }
+  }
+
+  /// Stages an input that was already picked elsewhere (the Quick Add sheet).
+  Future<AppFailure?> addPicked(PickedInput input, AttachmentKind kind) async {
+    state = _with(pending: state.pending + 1);
+    try {
+      return await _stage(input, kind);
+    } finally {
+      if (ref.mounted) state = _with(pending: state.pending - 1);
+    }
+  }
+
+  Future<AppFailure?> _stage(PickedInput input, AttachmentKind kind) async {
+    final discard = ref.read(discardStagedProvider);
+    final staged = await ref.read(stageAttachmentProvider)(
+      bytes: input.bytes,
+      fileName: input.name,
+      kind: kind,
+      source: input.source,
+    );
+    if (!ref.mounted) {
+      if (staged case Ok(:final value)) await discard([value]);
+      return null;
+    }
+    switch (staged) {
+      case Err(:final failure):
+        return failure;
+      case Ok(:final value):
+        _staged.add(value);
+        state = _with(staged: List.of(_staged));
+        return null;
     }
   }
 

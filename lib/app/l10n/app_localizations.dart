@@ -695,8 +695,104 @@ abstract class AppLocalizations {
   /// No description provided for @emptyHomeAction.
   ///
   /// In en, this message translates to:
-  /// **'Add manually'**
+  /// **'Add item'**
   String get emptyHomeAction;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddScanReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a receipt'**
+  String get quickAddScanReceipt;
+
+  /// No description provided for @quickAddScanReceiptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills in name, date and price'**
+  String get quickAddScanReceiptHint;
+
+  /// No description provided for @quickAddManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get quickAddManual;
+
+  /// No description provided for @quickAddPickExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo or PDF'**
+  String get quickAddPickExisting;
+
+  /// No description provided for @quickAddPickPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get quickAddPickPhoto;
+
+  /// No description provided for @quickAddPickPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get quickAddPickPdf;
+
+  /// No description provided for @receiptTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the receipt on a dark surface in good light'**
+  String get receiptTip;
+
+  /// No description provided for @cameraPrimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access to photograph the receipt? The photo stays on your device.'**
+  String get cameraPrimerBody;
+
+  /// No description provided for @cameraDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access was not granted. You can still choose an existing photo.'**
+  String get cameraDeniedBody;
+
+  /// No description provided for @cameraBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is turned off. Turn it on in system Settings, or choose an existing photo.'**
+  String get cameraBlockedBody;
+
+  /// No description provided for @cameraAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get cameraAllow;
+
+  /// No description provided for @cameraChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get cameraChoosePhoto;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get openSettings;
+
+  /// No description provided for @openCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Open camera'**
+  String get openCamera;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
 
   /// No description provided for @fabAddItem.
   ///

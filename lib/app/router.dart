@@ -76,7 +76,8 @@ GoRouter createRouter() => GoRouter(
     ),
     GoRoute(
       path: '/item/new',
-      builder: (context, state) => const ItemFormPage(),
+      builder: (context, state) =>
+          ItemFormPage(fromScan: state.uri.queryParameters['source'] == 'scan'),
     ),
     GoRoute(
       path: '/item/:id',

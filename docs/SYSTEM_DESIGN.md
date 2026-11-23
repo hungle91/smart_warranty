@@ -92,7 +92,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | NFR-05 | **Dung lượng:** ảnh nén (JPEG/WebP, ≤ 1600 px, quality 85); thumbnail 256 px. |
 | NFR-06 | **Accessibility:** hỗ trợ text scale tới 200%, TalkBack, contrast AA, Comfort View. |
 | NFR-07 | **i18n:** hỗ trợ 20 ngôn ngữ: `vi`, `en` (mặc định), `zh` (简体中文), `zh_TW` (繁體中文), `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` (RTL), `hi`, `id`, `th`, `ms`, `it`, `tr`, `pl`, `nl`; định dạng ngày/tiền theo locale. Mỗi ngôn ngữ được hỗ trợ phải có `assets/ocr/rules_<locale>.json` và fixture OCR trong `test/fixtures/ocr/<locale>/` (§6.4); test cấu trúc fail nếu thiếu. Tiền tệ hỗ trợ: toàn bộ ISO 4217. |
-| NFR-08 | **Quyền tối thiểu:** không xin `READ/WRITE_EXTERNAL_STORAGE`; dùng Photo Picker/SAF; camera chỉ khi scan. |
+| NFR-08 | **Quyền tối thiểu:** không xin `READ/WRITE_EXTERNAL_STORAGE`; dùng Photo Picker/SAF; `CAMERA` chỉ xin khi người dùng bấm Quét hóa đơn, qua màn mồi có lối "Chọn ảnh" (từ chối hoặc bị chặn vẫn chọn được ảnh có sẵn). |
 | NFR-09 | **Android backup:** tắt Auto Backup (`allowBackup=false`) vì key Keystore không di chuyển được; dùng `.swbackup`. |
 | NFR-10 | **Min SDK** 26 (Android 8), target SDK mới nhất. |
 
@@ -698,7 +698,7 @@ Manifest Android:
   - `INTERNET`, `ACCESS_NETWORK_STATE`
   - `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`
   - `USE_BIOMETRIC`
-  - `CAMERA` – chỉ cần cho scan trực tiếp; chụp ảnh thường đi qua intent camera hệ thống như app_03
+  - `CAMERA` – khai báo trong manifest cùng `<uses-feature camera required=false>`. Khi đã khai báo, cả intent camera hệ thống cũng đòi quyền, nên `CameraPermissionGate` (màn mồi → hộp thoại hệ thống → hướng dẫn mở cài đặt khi bị chặn vĩnh viễn) chạy trước mọi lần mở camera; chụp ảnh thường vẫn đi qua intent camera hệ thống như app_03
   - `com.android.vending.BILLING`
 - **Không** xin storage, location hay `SYSTEM_ALERT_WINDOW`.
 
@@ -810,7 +810,7 @@ Hướng v2.0 (chưa chốt):
 | ADR-07 | Support directory JSON ký số | Scrape HTML (app_01) | Ổn định, kiểm duyệt được, an toàn hơn |
 | ADR-08 | Free 25 item | 1 item (app_02) | Cho người dùng trải nghiệm đủ giá trị trước paywall (đề xuất, cần A/B test) |
 | ADR-09 | Analytics opt-in | Bật mặc định (app_01) | Nhất quán với định vị privacy-first |
-| ADR-10 | Camera hệ thống cho ảnh thường; `CAMERA` chỉ khi scan | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
+| ADR-10 | Camera hệ thống cho ảnh thường; xin `CAMERA` chỉ khi bấm Quét, qua `CameraPermissionGate` | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
 
 ---
 

@@ -327,7 +327,58 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add your first item and Smart Warranty will track its warranty and remind you before it expires.';
 
   @override
-  String get emptyHomeAction => 'Add manually';
+  String get emptyHomeAction => 'Add item';
+
+  @override
+  String get quickAddTitle => 'Add an item';
+
+  @override
+  String get quickAddScanReceipt => 'Scan a receipt';
+
+  @override
+  String get quickAddScanReceiptHint => 'Fills in name, date and price';
+
+  @override
+  String get quickAddManual => 'Enter manually';
+
+  @override
+  String get quickAddPickExisting => 'Choose a photo or PDF';
+
+  @override
+  String get quickAddPickPhoto => 'Photo';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip => 'Place the receipt on a dark surface in good light';
+
+  @override
+  String get cameraPrimerBody =>
+      'Allow camera access to photograph the receipt? The photo stays on your device.';
+
+  @override
+  String get cameraDeniedBody =>
+      'Camera access was not granted. You can still choose an existing photo.';
+
+  @override
+  String get cameraBlockedBody =>
+      'Camera access is turned off. Turn it on in system Settings, or choose an existing photo.';
+
+  @override
+  String get cameraAllow => 'Allow';
+
+  @override
+  String get cameraChoosePhoto => 'Choose photo';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get openCamera => 'Open camera';
+
+  @override
+  String get actionClose => 'Close';
 
   @override
   String get fabAddItem => 'Add item';

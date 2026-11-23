@@ -98,14 +98,17 @@ void main() {
   Finder fab() => find.byType(FloatingActionButton);
   Finder nameField() => find.widgetWithText(TextField, 'Tên đồ *');
 
-  testWidgets('no items shows the empty state with a manual-add button', (
+  testWidgets('no items shows the empty state with an add button', (
     tester,
   ) async {
     await pumpHome(tester);
     expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
     expect(fab(), findsNothing);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Nhập tay'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Thêm đồ'));
+    await tester.pumpAndSettle();
+    expect(find.text('Thêm đồ mới'), findsOneWidget);
+    await tester.tap(find.text('Nhập tay'));
     await tester.pumpAndSettle();
     expect(nameField(), findsOneWidget);
   });
@@ -207,9 +210,15 @@ void main() {
     expect(find.textContaining('Đã xóa Máy giặt'), findsOneWidget);
   });
 
-  testWidgets('the FAB opens the new item form', (tester) async {
+  testWidgets('the FAB opens Quick Add, manual entry opens the form', (
+    tester,
+  ) async {
     await pumpHome(tester, items: [fridge]);
     await tester.tap(fab());
+    await tester.pumpAndSettle();
+    expect(find.text('Thêm đồ mới'), findsOneWidget);
+    expect(nameField(), findsNothing);
+    await tester.tap(find.text('Nhập tay'));
     await tester.pumpAndSettle();
     expect(nameField(), findsOneWidget);
     expect(find.text('Thêm đồ'), findsWidgets);
@@ -400,6 +409,8 @@ void main() {
     testWidgets('the form hides the bottom bar', (tester) async {
       await pumpHome(tester, items: [fridge]);
       await tester.tap(fab());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Nhập tay'));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsNothing);
     });

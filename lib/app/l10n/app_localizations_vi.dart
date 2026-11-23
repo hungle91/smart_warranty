@@ -324,7 +324,58 @@ class AppLocalizationsVi extends AppLocalizations {
       'Thêm món đồ đầu tiên để Smart Warranty theo dõi bảo hành và nhắc bạn trước khi hết hạn.';
 
   @override
-  String get emptyHomeAction => 'Nhập tay';
+  String get emptyHomeAction => 'Thêm đồ';
+
+  @override
+  String get quickAddTitle => 'Thêm đồ mới';
+
+  @override
+  String get quickAddScanReceipt => 'Quét hóa đơn';
+
+  @override
+  String get quickAddScanReceiptHint => 'Tự điền tên, ngày, giá';
+
+  @override
+  String get quickAddManual => 'Nhập tay';
+
+  @override
+  String get quickAddPickExisting => 'Chọn ảnh/PDF có sẵn';
+
+  @override
+  String get quickAddPickPhoto => 'Ảnh';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip => 'Đặt hóa đơn trên nền tối, đủ sáng';
+
+  @override
+  String get cameraPrimerBody =>
+      'Cho phép dùng camera để chụp hóa đơn? Ảnh chỉ lưu trên máy bạn.';
+
+  @override
+  String get cameraDeniedBody =>
+      'Chưa có quyền camera. Bạn vẫn có thể chọn ảnh có sẵn.';
+
+  @override
+  String get cameraBlockedBody =>
+      'Quyền camera đang bị tắt. Bật lại trong Cài đặt hệ thống, hoặc chọn ảnh có sẵn.';
+
+  @override
+  String get cameraAllow => 'Cho phép';
+
+  @override
+  String get cameraChoosePhoto => 'Chọn ảnh';
+
+  @override
+  String get openSettings => 'Mở cài đặt';
+
+  @override
+  String get openCamera => 'Mở camera';
+
+  @override
+  String get actionClose => 'Đóng';
 
   @override
   String get fabAddItem => 'Thêm đồ';

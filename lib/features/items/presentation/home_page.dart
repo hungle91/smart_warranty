@@ -7,6 +7,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../scan/presentation/quick_add_sheet.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -149,7 +150,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               tooltip: l.fabAddItem,
               icon: const Icon(AppIcons.plus),
               label: Text(l.fabAddItem),
-              onPressed: () => context.push('/item/new'),
+              onPressed: () => showQuickAdd(context),
             )
           : null,
     );
@@ -169,7 +170,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           title: l.emptyHomeTitle,
           description: l.emptyHomeBody,
           action: FilledButton(
-            onPressed: () => context.push('/item/new'),
+            onPressed: () => showQuickAdd(context),
             child: Text(l.emptyHomeAction),
           ),
         );
