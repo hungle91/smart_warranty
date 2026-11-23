@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -250,6 +251,14 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         }
       case SubmitInvalid(:final firstField):
         _reveal(firstField);
+        final error = _ctrl.visibleErrors[firstField];
+        if (error != null) {
+          SemanticsService.sendAnnouncement(
+            View.of(context),
+            itemErrorText(l, error),
+            Directionality.of(context),
+          );
+        }
       case SubmitFailed(:final failure):
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
@@ -316,7 +325,8 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               : TextInputAction.next,
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
-            labelText: required ? '$label *' : label,
+            labelText: required ? null : label,
+            label: required ? Text('$label *', semanticsLabel: label) : null,
             suffixText: suffix,
             error: error,
           ),
@@ -327,7 +337,12 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         ),
       ),
     );
-    return required ? Semantics(hint: l.requiredMark, child: field0) : field0;
+    // Unmerged, the hint gets its own focusable node apart from the field.
+    return required
+        ? MergeSemantics(
+            child: Semantics(hint: l.requiredMark, child: field0),
+          )
+        : field0;
   }
 
   @override

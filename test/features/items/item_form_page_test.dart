@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart' show SemanticsAction;
+import 'package:flutter/services.dart' show SystemChannels;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -585,6 +588,75 @@ void main() {
         find.text('Đã lưu đồ, nhưng 2 tệp chưa gắn được.'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('semantics', () {
+    for (final (locale, label, hint) in [
+      ('vi', 'Tên đồ', 'bắt buộc'),
+      ('en', 'Item name', 'required'),
+    ]) {
+      testWidgets('name field reads "$label" with hint "$hint" ($locale)', (
+        tester,
+      ) async {
+        final handle = tester.ensureSemantics();
+        await openForm(tester, locale: locale);
+
+        final data = tester.getSemantics(field('$label *')).getSemanticsData();
+
+        expect(data.label, label);
+        expect(data.hint, hint);
+        expect(data.hasAction(SemanticsAction.focus), isTrue);
+        expect(data.hasAction(SemanticsAction.tap), isTrue);
+        handle.dispose();
+      });
+    }
+
+    for (final (locale, hint) in [('vi', 'bắt buộc'), ('en', 'required')]) {
+      testWidgets('no other text field is announced as required ($locale)', (
+        tester,
+      ) async {
+        final handle = tester.ensureSemantics();
+        await openForm(tester, locale: locale);
+
+        final others = find.byType(TextField).evaluate().skip(1);
+        expect(others, isNotEmpty);
+        for (final element in others) {
+          final data = tester
+              .getSemantics(find.byElementPredicate((e) => e == element))
+              .getSemanticsData();
+          expect(data.hint, isNot(contains(hint)));
+          expect(data.label, isNot(contains('*')));
+        }
+        handle.dispose();
+      });
+    }
+
+    testWidgets('saving without a name announces the error', (tester) async {
+      final handle = tester.ensureSemantics();
+      final announced = <String>[];
+      tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (
+            message,
+          ) async {
+            final map = message as Map<Object?, Object?>;
+            if (map['type'] == 'announce') {
+              announced.add((map['data'] as Map)['message'] as String);
+            }
+          });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger
+            .setMockDecodedMessageHandler<dynamic>(
+              SystemChannels.accessibility,
+              null,
+            ),
+      );
+      await openForm(tester);
+
+      await tapSave(tester);
+
+      expect(announced, ['Cần nhập tên']);
+      handle.dispose();
     });
   });
 }
