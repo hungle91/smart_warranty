@@ -113,3 +113,26 @@ class Attachments extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+@DataClassName('ReminderRow')
+@TableIndex(name: 'idx_reminders_item_id', columns: {#itemId})
+class Reminders extends Table {
+  TextColumn get id => text()();
+  TextColumn get itemId => text().nullable().customConstraint(
+    'REFERENCES items(id) ON DELETE CASCADE',
+  )();
+  TextColumn get type => text()();
+  TextColumn get title => text().withDefault(const Constant(''))();
+  IntColumn get dueDate => integer()();
+  IntColumn get timeOfDay => integer().withDefault(const Constant(540))();
+  IntColumn get repeatDays => integer().withDefault(const Constant(0))();
+  TextColumn get status => text()();
+  IntColumn get snoozedUntil => integer().nullable()();
+  IntColumn get lastNotifiedOn => integer().nullable()();
+  IntColumn get notificationId => integer()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

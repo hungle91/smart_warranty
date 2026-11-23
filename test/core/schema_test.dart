@@ -11,18 +11,18 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('schema v3 matches dump', () async {
-    final connection = await verifier.startAt(3);
+  test('schema v4 matches dump', () async {
+    final connection = await verifier.startAt(4);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
   });
 
-  test('migrates v1 to v3', () async {
+  test('migrates v1 to v4', () async {
     final connection = await verifier.startAt(1);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
   });
 
   test('v2 to v3 gives existing items a search key', () async {
@@ -37,7 +37,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
     final keys = {
       for (final r in await db.select(db.items).get()) r.id: r.searchKey,
     };
@@ -48,11 +48,18 @@ void main() {
     expect(names, {'a': 'tu lanh', 'b': 'quat'});
   });
 
-  test('migrates v2 to v3', () async {
+  test('migrates v2 to v4', () async {
     final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
+  });
+
+  test('migrates v3 to v4', () async {
+    final connection = await verifier.startAt(3);
+    final db = AppDatabase(connection);
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 4);
   });
 
   test('reindexing repairs items written without search keys', () async {

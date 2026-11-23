@@ -77,11 +77,11 @@ PlanResult planWarrantyReminders({
     next[id] = updated;
   }
 
-  final due = next.values.where((r) => r.isOpen && r.dueDate <= today).toList()
+  final reached = next.values.where((r) => r.dueDate <= today).toList()
     ..sort((a, b) => b.dueDate.compareTo(a.dueDate));
-  final keep = today > warrantyEnd || due.isEmpty ? null : due.first.id;
-  for (final r in due) {
-    if (r.id == keep) continue;
+  final keep = today > warrantyEnd || reached.isEmpty ? null : reached.first.id;
+  for (final r in reached) {
+    if (r.id == keep || !r.isOpen) continue;
     next[r.id] = r.copyWith(
       status: ReminderStatus.dismissed,
       snoozedUntil: null,

@@ -20,6 +20,8 @@ import 'core/providers.dart';
 import 'core/utils/result.dart';
 import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
+import 'features/reminders/application/reminder_sync.dart';
+import 'features/reminders/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
 /// Init order (design section 10): DB/settings first; RevenueCat, Firebase, scheduler after first frame.
@@ -73,7 +75,17 @@ Future<void> bootstrap() async {
     ),
     Err(:final failure) => Err(failure),
   };
-  WidgetsBinding.instance.addPostFrameCallback((_) => db.reindexSearchKeys());
+  final reminderSync = ReminderSync(db, DateTime.now);
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    await db.reindexSearchKeys();
+  });
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      await reminderSync.syncAll();
+    } on Object {
+      // Reminders are rebuilt on the next launch or the next item save.
+    }
+  });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await value.cleanupOnStart();
@@ -89,6 +101,7 @@ Future<void> bootstrap() async {
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
+        reminderSyncProvider.overrideWithValue(reminderSync),
         dbFailureProvider.overrideWithValue(dbFailure),
         initialSettingsProvider.overrideWithValue(settings),
         cryptoServiceProvider.overrideWithValue(crypto),

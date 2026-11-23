@@ -148,6 +148,23 @@ void main() {
     expect(first.snoozedUntil, isNull);
   });
 
+  test(
+    'an open earlier reminder is closed when a later one is already done',
+    () {
+      var state = apply(plan(today: end - 60), []);
+      state = [
+        for (final r in state)
+          r.dueDate == 993 ? r.copyWith(status: ReminderStatus.done) : r,
+      ];
+      state = apply(plan(today: end - 7, existing: state), state);
+      expect(statuses(state), {
+        970: ReminderStatus.dismissed,
+        993: ReminderStatus.done,
+        1000: ReminderStatus.open,
+      });
+    },
+  );
+
   test('notification id is stable and a positive int32', () {
     final id = stableNotificationId('warranty:item-1:7');
     expect(id, stableNotificationId('warranty:item-1:7'));

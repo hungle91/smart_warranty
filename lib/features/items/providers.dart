@@ -3,6 +3,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
+import '../reminders/providers.dart';
 import 'application/item_draft_store.dart';
 import 'application/item_use_cases.dart';
 import 'data/drift_item_repository.dart';
@@ -15,6 +16,7 @@ final itemRepositoryProvider = Provider<ItemRepository>(
     ref.watch(appDatabaseProvider),
     ref.watch(cryptoServiceProvider),
     ref.watch(clockProvider),
+    ref.watch(reminderSyncProvider),
   ),
 );
 

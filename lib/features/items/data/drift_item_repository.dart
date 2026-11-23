@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
+import '../../reminders/application/reminder_sync.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
@@ -17,11 +18,12 @@ import '../domain/money.dart';
 import '../domain/warranty_period.dart';
 
 class DriftItemRepository implements ItemRepository {
-  DriftItemRepository(this._db, this._crypto, this._clock);
+  DriftItemRepository(this._db, this._crypto, this._clock, [this._reminders]);
 
   final AppDatabase _db;
   final Result<CryptoService> _crypto;
   final Clock _clock;
+  final ReminderSync? _reminders;
 
   static const _table = 'items';
 
@@ -44,11 +46,15 @@ class DriftItemRepository implements ItemRepository {
     if (item.isNew) return const Err(ValidationFailure('item id required'));
     final now = _clock();
     final stored = item.copyWith(createdAt: now, updatedAt: now, rev: 0);
-    await _db
-        .into(_db.items)
-        .insert(
-          await _toCompanion(stored, (crypto as Ok<CryptoService>).value),
-        );
+    final companion = await _toCompanion(
+      stored,
+      (crypto as Ok<CryptoService>).value,
+    );
+    await _db.transaction(() async {
+      await _db.into(_db.items).insert(companion);
+      await _reminders?.syncItem(item.id);
+    });
+    await _reminders?.notifyChanged();
     return get(item.id);
   });
 
@@ -74,9 +80,17 @@ class DriftItemRepository implements ItemRepository {
       updatedAt: _clock(),
       rev: existing.rev + 1,
     );
-    await (_db.update(_db.items)..where((t) => t.id.equals(item.id))).write(
-      await _toCompanion(stored, (crypto as Ok<CryptoService>).value),
+    final companion = await _toCompanion(
+      stored,
+      (crypto as Ok<CryptoService>).value,
     );
+    await _db.transaction(() async {
+      await (_db.update(
+        _db.items,
+      )..where((t) => t.id.equals(item.id))).write(companion);
+      await _reminders?.syncItem(item.id);
+    });
+    await _reminders?.notifyChanged();
     return get(item.id);
   });
 
@@ -290,13 +304,17 @@ class DriftItemRepository implements ItemRepository {
         }
         if ((existing.deletedAt != null) == deleted) return const Ok(null);
         final now = _clock();
-        await (_db.update(_db.items)..where((t) => t.id.equals(id))).write(
-          ItemsCompanion(
-            deletedAt: Value(deleted ? now.millisecondsSinceEpoch : null),
-            updatedAt: Value(now.millisecondsSinceEpoch),
-            rev: Value(existing.rev + 1),
-          ),
-        );
+        await _db.transaction(() async {
+          await (_db.update(_db.items)..where((t) => t.id.equals(id))).write(
+            ItemsCompanion(
+              deletedAt: Value(deleted ? now.millisecondsSinceEpoch : null),
+              updatedAt: Value(now.millisecondsSinceEpoch),
+              rev: Value(existing.rev + 1),
+            ),
+          );
+          await _reminders?.syncItem(id);
+        });
+        await _reminders?.notifyChanged();
         return const Ok(null);
       });
 

@@ -1,0 +1,174 @@
+import 'dart:typed_data';
+
+import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/reminders/application/reminder_sync.dart';
+
+void main() {
+  late AppDatabase db;
+  late DateTime now;
+  late DriftItemRepository repo;
+  late ReminderSync sync;
+  late SaveItem save;
+  var notified = 0;
+
+  DateTime clock() => now;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    now = DateTime.utc(2026, 6, 15, 10);
+    notified = 0;
+    sync = ReminderSync(db, clock, onSynced: () async => notified++);
+    repo = DriftItemRepository(
+      db,
+      Ok(CryptoService(Uint8List.fromList(List.filled(32, 7)))),
+      clock,
+      sync,
+    );
+    save = SaveItem(repo, clock);
+  });
+  tearDown(() => db.close());
+
+  T ok<T>(Result<T> r) => (r as Ok<T>).value;
+
+  Item draft({DateTime? end, bool reminders = true, List<int>? offsets}) =>
+      Item(
+        id: '',
+        name: 'Máy giặt',
+        warranty: WarrantyUntil(end ?? DateTime.utc(2026, 9, 15)),
+        remindersEnabled: reminders,
+        reminderOffsetsOverride: offsets,
+      );
+
+  Future<Map<String, String>> auto() async => {
+    for (final r in await db.select(db.reminders).get())
+      if (r.type == 'WARRANTY_AUTO') r.id.split(':').last: r.status,
+  };
+
+  test(
+    'saving an item creates its reminders and notifies the scheduler',
+    () async {
+      ok(await save(draft()));
+      expect(await auto(), {'30': 'OPEN', '7': 'OPEN', '0': 'OPEN'});
+      expect(notified, greaterThan(0));
+    },
+  );
+
+  test('syncing twice does not duplicate or change anything', () async {
+    ok(await save(draft()));
+    final before = await db.select(db.reminders).get();
+    await sync.syncAll();
+    await sync.syncAll();
+    expect(await db.select(db.reminders).get(), before);
+  });
+
+  test('days passing close the older reminder', () async {
+    ok(await save(draft()));
+    now = DateTime.utc(2026, 9, 8, 10);
+    await sync.syncAll();
+    expect(await auto(), {'30': 'DISMISSED', '7': 'OPEN', '0': 'OPEN'});
+    now = DateTime.utc(2026, 9, 16, 10);
+    await sync.syncAll();
+    expect(await auto(), {
+      '30': 'DISMISSED',
+      '7': 'DISMISSED',
+      '0': 'DISMISSED',
+    });
+  });
+
+  test('custom reminders are never touched', () async {
+    final saved = ok(await save(draft()));
+    await db
+        .into(db.reminders)
+        .insert(
+          RemindersCompanion.insert(
+            id: 'custom-1',
+            itemId: Value(saved.id),
+            type: 'CUSTOM',
+            dueDate: 1,
+            status: 'OPEN',
+            notificationId: 5,
+            createdAt: 1,
+            updatedAt: 1,
+          ),
+        );
+    ok(await save(saved.copyWith(reminderOffsetsOverride: const [0])));
+    ok(await repo.softDelete(saved.id));
+    await sync.syncAll();
+    expect(
+      (await db.select(db.reminders).get()).map((r) => r.id),
+      contains('custom-1'),
+    );
+  });
+
+  test(
+    'soft delete stops the auto reminders and restore brings them back',
+    () async {
+      final saved = ok(await save(draft()));
+      ok(await repo.softDelete(saved.id));
+      expect(await auto(), isEmpty);
+      ok(await repo.restore(saved.id));
+      expect(await auto(), {'30': 'OPEN', '7': 'OPEN', '0': 'OPEN'});
+    },
+  );
+
+  test('changing the warranty end reopens a done reminder', () async {
+    final saved = ok(await save(draft()));
+    final id = 'warranty:${saved.id}:0';
+    await (db.update(db.reminders)..where((t) => t.id.equals(id))).write(
+      const RemindersCompanion(status: Value('DONE')),
+    );
+    ok(
+      await save(
+        saved.copyWith(warranty: WarrantyUntil(DateTime.utc(2026, 10, 1))),
+      ),
+    );
+    final row = await (db.select(
+      db.reminders,
+    )..where((t) => t.id.equals(id))).getSingle();
+    expect(row.status, 'OPEN');
+    expect(row.snoozedUntil, isNull);
+    expect(
+      row.dueDate,
+      DateTime.utc(2026, 10, 1).millisecondsSinceEpoch ~/ 86400000,
+    );
+  });
+
+  test('item offsets override and the per-item switch', () async {
+    final saved = ok(await save(draft(offsets: const [14, 0])));
+    expect(await auto(), {'14': 'OPEN', '0': 'OPEN'});
+    ok(await save(saved.copyWith(remindersEnabled: false)));
+    expect(await auto(), isEmpty);
+  });
+
+  test('global settings drive the offsets and the master switch', () async {
+    ok(await save(draft()));
+    await db
+        .into(db.settings)
+        .insertOnConflictUpdate(
+          SettingsCompanion.insert(key: 'reminder_offsets', value: '[3]'),
+        );
+    await sync.syncAll();
+    expect(await auto(), {'3': 'OPEN'});
+    await db
+        .into(db.settings)
+        .insertOnConflictUpdate(
+          SettingsCompanion.insert(key: 'reminders_enabled', value: '0'),
+        );
+    await sync.syncAll();
+    expect(await auto(), isEmpty);
+  });
+
+  test('an item added late only gets the offsets still ahead', () async {
+    ok(await save(draft(end: DateTime.utc(2026, 6, 20))));
+    expect(await auto(), {'0': 'OPEN'});
+  });
+}
