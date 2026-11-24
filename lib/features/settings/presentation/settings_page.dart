@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../reminders/presentation/offsets_sheet.dart';
+import 'premium_section.dart';
 import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
 
@@ -23,6 +24,7 @@ class SettingsPage extends ConsumerWidget {
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(
         children: [
+          const PremiumSection(),
           ListTile(
             leading: const Icon(AppIcons.squaresFour),
             title: Text(l.categoriesAndRooms),

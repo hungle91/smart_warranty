@@ -1,0 +1,460 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
+import '../../../core/entitlements/purchases_gateway.dart';
+import '../../../core/providers.dart';
+import '../domain/benefits.dart';
+import '../domain/savings.dart';
+import '../providers.dart';
+
+class PaywallPage extends ConsumerStatefulWidget {
+  const PaywallPage({super.key, this.reason});
+
+  final BlockReason? reason;
+
+  @override
+  ConsumerState<PaywallPage> createState() => _PaywallPageState();
+}
+
+class _PaywallPageState extends ConsumerState<PaywallPage> {
+  PremiumPlan? _plan;
+  var _busy = false;
+
+  PremiumPackage _selected(List<PremiumPackage> packages) =>
+      packages.firstWhere(
+        (p) => p.plan == _plan,
+        orElse: () => packages.firstWhere(
+          (p) => p.plan == PremiumPlan.yearly,
+          orElse: () => packages.first,
+        ),
+      );
+
+  void _say(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _buy(PremiumPlan plan) async {
+    final l = AppLocalizations.of(context);
+    final service = ref.read(entitlementServiceProvider);
+    if (service == null) return _say(l.paywallFailed);
+    setState(() => _busy = true);
+    final outcome = await service.purchase(plan);
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (outcome) {
+      case Purchased(:final snapshot) when snapshot.isPremium:
+        context.pop(true);
+      case PurchaseCancelled():
+        break;
+      case PurchasePending() || Purchased():
+        _say(l.paywallPending);
+      case PurchaseFailed():
+        _say(l.paywallFailed);
+    }
+  }
+
+  Future<void> _restore() async {
+    final l = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    final result = await ref.read(restorePremiumProvider)();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    switch (result) {
+      case RestoreResult.restored:
+        context.pop(true);
+      case RestoreResult.none:
+        _say(l.restoreNone);
+      case RestoreResult.failed:
+        _say(l.restoreFailed);
+    }
+  }
+
+  Future<void> _open(String url) => ref.read(urlOpenerProvider)(Uri.parse(url));
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final offerings = ref.watch(offeringsProvider);
+    final packages = offerings.value;
+    final chosen = packages == null ? null : _selected(packages);
+    final terms = ref.watch(termsUrlProvider);
+    final privacy = ref.watch(privacyUrlProvider);
+    return PopScope(
+      canPop: !_busy,
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: IconButton(
+                  tooltip: l.paywallClose,
+                  icon: const Icon(AppIcons.x),
+                  onPressed: _busy ? null : () => context.pop(false),
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                  children: [
+                    _Header(title: l.paywallTitle, subtitle: l.paywallSubtitle),
+                    const SizedBox(height: Space.lg),
+                    for (final b in benefitsFor(widget.reason))
+                      _BenefitRow(text: _benefitText(l, b)),
+                    const SizedBox(height: Space.lg),
+                    if (offerings.isLoading)
+                      const Padding(
+                        padding: EdgeInsets.all(Space.xl),
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    else if (packages == null)
+                      _OfferingError(
+                        onRetry: () => ref.invalidate(offeringsProvider),
+                      )
+                    else
+                      _Plans(
+                        packages: packages,
+                        selected: chosen!.plan,
+                        busy: _busy,
+                        onSelect: (p) => setState(() => _plan = p),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(Space.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (chosen != null) ...[
+                      _BuyButton(
+                        package: chosen,
+                        busy: _busy,
+                        onPressed: () => _buy(chosen.plan),
+                      ),
+                      const SizedBox(height: Space.sm),
+                      if (chosen.hasTrial)
+                        Text(
+                          _trialTerms(l, chosen),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                    ],
+                    const SizedBox(height: Space.sm),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      children: [
+                        TextButton(
+                          onPressed: _busy ? null : _restore,
+                          child: Text(l.paywallRestore),
+                        ),
+                        if (terms.isNotEmpty)
+                          TextButton(
+                            onPressed: _busy ? null : () => _open(terms),
+                            child: Text(l.paywallTerms),
+                          ),
+                        if (privacy.isNotEmpty)
+                          TextButton(
+                            onPressed: _busy ? null : () => _open(privacy),
+                            child: Text(l.paywallPrivacy),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+String _benefitText(AppLocalizations l, Benefit b) => switch (b) {
+  Benefit.items => l.benefitItems,
+  Benefit.pdfReport => l.benefitPdf,
+  Benefit.backup => l.benefitBackup,
+  Benefit.appLock => l.benefitAppLock,
+  Benefit.ocr => l.benefitOcr,
+  Benefit.attachments => l.benefitAttachments,
+  Benefit.csv => l.benefitCsv,
+};
+
+String _priceLine(AppLocalizations l, PremiumPackage p) => switch (p.plan) {
+  PremiumPlan.yearly => l.pricePerYear(p.priceText),
+  PremiumPlan.monthly => l.pricePerMonth(p.priceText),
+  PremiumPlan.lifetime => p.priceText,
+};
+
+String _trialTerms(AppLocalizations l, PremiumPackage p) {
+  final price = _priceLine(l, p);
+  final days = p.trialDays;
+  return days == null
+      ? l.paywallTrialTerms(price)
+      : l.paywallTrialTermsDays(days, price);
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.title, required this.subtitle});
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 32,
+          backgroundColor: theme.colorScheme.primaryContainer,
+          child: Icon(
+            AppIcons.shieldCheck,
+            size: 36,
+            color: theme.colorScheme.primary,
+          ),
+        ),
+        const SizedBox(width: Space.lg),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(title, style: theme.textTheme.headlineSmall),
+              ),
+              Text(subtitle, style: theme.textTheme.bodyMedium),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BenefitRow extends StatelessWidget {
+  const _BenefitRow({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: Space.xs),
+    child: Row(
+      children: [
+        Icon(AppIcons.check, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: Space.md),
+        Expanded(
+          child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
+        ),
+      ],
+    ),
+  );
+}
+
+class _OfferingError extends StatelessWidget {
+  const _OfferingError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      children: [
+        Text(l.paywallOfferingError, textAlign: TextAlign.center),
+        const SizedBox(height: Space.sm),
+        OutlinedButton(onPressed: onRetry, child: Text(l.paywallRetry)),
+      ],
+    );
+  }
+}
+
+class _Plans extends StatelessWidget {
+  const _Plans({
+    required this.packages,
+    required this.selected,
+    required this.busy,
+    required this.onSelect,
+  });
+
+  final List<PremiumPackage> packages;
+  final PremiumPlan selected;
+  final bool busy;
+  final ValueChanged<PremiumPlan> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final yearly = packages.where((p) => p.plan == PremiumPlan.yearly);
+    final others = packages.where((p) => p.plan != PremiumPlan.yearly);
+    final savings = yearlySavingsPercent(packages);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final p in yearly)
+          _PlanCard(
+            package: p,
+            selected: selected == p.plan,
+            savings: savings,
+            onTap: busy ? null : () => onSelect(p.plan),
+          ),
+        if (yearly.isNotEmpty) const SizedBox(height: Space.md),
+        Row(
+          children: [
+            for (final p in others) ...[
+              Expanded(
+                child: _PlanCard(
+                  package: p,
+                  selected: selected == p.plan,
+                  onTap: busy ? null : () => onSelect(p.plan),
+                ),
+              ),
+              if (p != others.last) const SizedBox(width: Space.md),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.package,
+    required this.selected,
+    required this.onTap,
+    this.savings,
+  });
+
+  final PremiumPackage package;
+  final bool selected;
+  final VoidCallback? onTap;
+  final int? savings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final name = switch (package.plan) {
+      PremiumPlan.yearly => l.planYearly,
+      PremiumPlan.monthly => l.planMonthly,
+      PremiumPlan.lifetime => l.planLifetime,
+    };
+    final days = package.trialDays;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected ? scheme.primaryContainer : Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Radii.lg),
+            side: BorderSide(
+              color: selected ? scheme.primary : scheme.outline,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(Radii.lg),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.lg),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name, style: theme.textTheme.titleMedium),
+                        Text(_priceLine(l, package)),
+                        if (package.hasTrial)
+                          Text(
+                            days == null
+                                ? l.paywallTrialGeneric
+                                : l.paywallTrialDays(days),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (selected)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: Space.sm),
+                      child: Icon(AppIcons.check, color: scheme.primary),
+                    ),
+                  if (savings != null)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Space.md,
+                        vertical: Space.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: scheme.primary,
+                        borderRadius: BorderRadius.circular(Radii.full),
+                      ),
+                      child: Text(
+                        l.paywallSave(savings!),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: scheme.onPrimary,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BuyButton extends StatelessWidget {
+  const _BuyButton({
+    required this.package,
+    required this.busy,
+    required this.onPressed,
+  });
+
+  final PremiumPackage package;
+  final bool busy;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final days = package.trialDays;
+    final label = !package.hasTrial
+        ? l.paywallCtaBuy
+        : days == null
+        ? l.paywallCtaTrial
+        : l.paywallCtaTrialDays(days);
+    return FilledButton(
+      style: FilledButton.styleFrom(
+        backgroundColor: scheme.secondary,
+        foregroundColor: scheme.onSecondary,
+        minimumSize: const Size.fromHeight(56),
+      ),
+      onPressed: busy ? null : onPressed,
+      child: busy
+          ? SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+                semanticsLabel: l.paywallBuying,
+              ),
+            )
+          : Text(label),
+    );
+  }
+}

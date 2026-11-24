@@ -10,6 +10,10 @@ class FakeGateway implements PurchasesGateway {
   Object? offeringError;
   PremiumSnapshot restoreResult = const PremiumSnapshot(isPremium: false);
   List<PremiumPackage> packages = const [];
+  PurchaseOutcome purchaseResult = const PurchaseCancelled();
+  Object? purchaseError;
+  final purchased = <PremiumPlan>[];
+  Completer<void>? purchaseGate;
 
   void emit(PremiumSnapshot s) => _live.add(s);
 
@@ -32,5 +36,13 @@ class FakeGateway implements PurchasesGateway {
   Future<List<PremiumPackage>> currentOffering() async {
     if (offeringError != null) throw offeringError!;
     return packages;
+  }
+
+  @override
+  Future<PurchaseOutcome> purchase(PremiumPlan plan) async {
+    purchased.add(plan);
+    await purchaseGate?.future;
+    if (purchaseError != null) throw purchaseError!;
+    return purchaseResult;
   }
 }

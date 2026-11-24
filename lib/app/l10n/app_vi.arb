@@ -576,5 +576,106 @@
         "type": "String"
       }
     }
-  }
+  },
+  "paywallTitle": "Smart Warranty Premium",
+  "paywallSubtitle": "Bảo vệ trọn vẹn tài sản gia đình",
+  "benefitItems": "Không giới hạn đồ vật",
+  "benefitPdf": "Báo cáo PDF cho bảo hiểm",
+  "benefitBackup": "Sao lưu kèm ảnh và hóa đơn",
+  "benefitAppLock": "Khóa ứng dụng",
+  "benefitOcr": "Quét hóa đơn không giới hạn",
+  "benefitAttachments": "Không giới hạn tệp mỗi đồ",
+  "benefitCsv": "Xuất dữ liệu CSV",
+  "planYearly": "Gói năm",
+  "planMonthly": "Gói tháng",
+  "planLifetime": "Trọn đời",
+  "pricePerYear": "{price}/năm",
+  "@pricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerMonth": "{price}/tháng",
+  "@pricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "Tiết kiệm {percent}%",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTrialDays": "Dùng thử miễn phí {days} ngày",
+  "@paywallTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTrialGeneric": "Dùng thử miễn phí",
+  "paywallCtaTrialDays": "Dùng thử miễn phí {days} ngày",
+  "@paywallCtaTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallCtaTrial": "Dùng thử miễn phí",
+  "paywallCtaBuy": "Mua",
+  "paywallTrialTermsDays": "Sau {days} ngày, {price}. Hủy bất cứ lúc nào trên Google Play.",
+  "@paywallTrialTermsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTrialTerms": "Sau thời gian dùng thử, {price}. Hủy bất cứ lúc nào trên Google Play.",
+  "@paywallTrialTerms": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallClose": "Đóng",
+  "paywallRestore": "Khôi phục giao dịch",
+  "paywallTerms": "Điều khoản",
+  "paywallPrivacy": "Quyền riêng tư",
+  "paywallOfferingError": "Không tải được các gói.",
+  "paywallRetry": "Thử lại",
+  "paywallBuying": "Đang xử lý giao dịch",
+  "paywallPending": "Giao dịch đang chờ xử lý. Premium sẽ bật khi hoàn tất.",
+  "paywallFailed": "Chưa mua được. Thử lại sau.",
+  "restoreDone": "Đã khôi phục Premium.",
+  "restoreNone": "Không tìm thấy giao dịch để khôi phục.",
+  "restoreFailed": "Chưa khôi phục được. Thử lại sau.",
+  "premiumLabel": "Premium",
+  "paywallCardAction": "Xem Premium",
+  "settingsPremiumSection": "Premium",
+  "settingsUpgrade": "Nâng cấp lên Premium",
+  "settingsPremiumActive": "Premium đang hoạt động",
+  "settingsPremiumLifetime": "Trọn đời",
+  "settingsPremiumUntil": "Có hiệu lực đến {date}",
+  "@settingsPremiumUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsManagePlay": "Quản lý trên Google Play"
 }

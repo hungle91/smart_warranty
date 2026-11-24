@@ -1,0 +1,316 @@
+import 'dart:async';
+
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_cache_store.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/providers.dart';
+import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/widgets/paywall_card.dart';
+import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
+import 'package:smart_warranty/features/paywall/providers.dart';
+
+import '../../support/entitlement_fakes.dart';
+
+const _yearly = PremiumPackage(
+  plan: PremiumPlan.yearly,
+  priceText: '299.000 ₫',
+  priceAmount: 299000,
+  hasTrial: true,
+  trialDays: 7,
+);
+const _monthly = PremiumPackage(
+  plan: PremiumPlan.monthly,
+  priceText: '39.000 ₫',
+  priceAmount: 39000,
+  hasTrial: false,
+);
+const _lifetime = PremiumPackage(
+  plan: PremiumPlan.lifetime,
+  priceText: '699.000 ₫',
+  priceAmount: 699000,
+  hasTrial: false,
+);
+
+void main() {
+  late AppDatabase db;
+  late FakeGateway gateway;
+  late bool? result;
+  late List<Uri> opened;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    gateway = FakeGateway()..packages = [_yearly, _monthly, _lifetime];
+    result = null;
+    opened = [];
+  });
+
+  Future<void> open(
+    WidgetTester tester, {
+    String? reason = 'ocr_limit',
+    String terms = '',
+    String privacy = '',
+  }) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final service = EntitlementService(
+      gateway: gateway,
+      cache: EntitlementCacheStore(db, DateTime.now),
+      clock: DateTime.now,
+      apiKey: 'key',
+    );
+    addTearDown(service.dispose);
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, _) => Scaffold(
+            body: TextButton(
+              onPressed: () async => result = await openPaywall(
+                context,
+                BlockReason.fromCode(reason),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/paywall',
+          builder: (context, state) => PaywallPage(
+            reason: BlockReason.fromCode(state.uri.queryParameters['reason']),
+          ),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          entitlementServiceProvider.overrideWithValue(service),
+          urlOpenerProvider.overrideWithValue((uri) async => opened.add(uri)),
+          termsUrlProvider.overrideWithValue(terms),
+          privacyUrlProvider.overrideWithValue(privacy),
+        ],
+        child: MaterialApp.router(
+          theme: buildTheme(Brightness.light),
+          locale: const Locale('vi'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+  }
+
+  double top(WidgetTester tester, String text) =>
+      tester.getTopLeft(find.text(text)).dy;
+
+  Finder buy(String label) => find.widgetWithText(FilledButton, label);
+
+  testWidgets('ocr_limit puts receipt scanning first, with close and restore', (
+    tester,
+  ) async {
+    await open(tester);
+    final first = top(tester, 'Quét hóa đơn không giới hạn');
+    for (final other in [
+      'Báo cáo PDF cho bảo hiểm',
+      'Không giới hạn đồ vật',
+      'Sao lưu kèm ảnh và hóa đơn',
+      'Khóa ứng dụng',
+    ]) {
+      expect(first, lessThan(top(tester, other)));
+    }
+    expect(find.byTooltip('Đóng'), findsOneWidget);
+    expect(find.text('Khôi phục giao dịch'), findsOneWidget);
+  });
+
+  testWidgets('an unknown reason shows the default list', (tester) async {
+    await open(tester, reason: 'whatever');
+    expect(
+      top(tester, 'Báo cáo PDF cho bảo hiểm'),
+      lessThan(top(tester, 'Quét hóa đơn không giới hạn')),
+    );
+  });
+
+  testWidgets('attachments_limit and csv_export put their own line first', (
+    tester,
+  ) async {
+    await open(tester, reason: 'attachments_limit');
+    expect(
+      top(tester, 'Không giới hạn tệp mỗi đồ'),
+      lessThan(top(tester, 'Báo cáo PDF cho bảo hiểm')),
+    );
+  });
+
+  testWidgets('csv_export puts the CSV line first', (tester) async {
+    await open(tester, reason: 'csv_export');
+    expect(
+      top(tester, 'Xuất dữ liệu CSV'),
+      lessThan(top(tester, 'Báo cáo PDF cho bảo hiểm')),
+    );
+  });
+
+  testWidgets('a pending purchase explains Premium turns on later', (
+    tester,
+  ) async {
+    gateway.purchaseResult = const PurchasePending();
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Giao dịch đang chờ xử lý. Premium sẽ bật khi hoàn tất.'),
+      findsOneWidget,
+    );
+    expect(find.byType(PaywallPage), findsOneWidget);
+  });
+
+  testWidgets('prices, trial and savings come from the offering', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.text('299.000 ₫/năm'), findsOneWidget);
+    expect(find.text('Tiết kiệm 36%'), findsOneWidget);
+    expect(find.text('699.000 ₫'), findsOneWidget);
+    expect(buy('Dùng thử miễn phí 7 ngày'), findsOneWidget);
+    expect(
+      find.text(
+        'Sau 7 ngày, 299.000 ₫/năm. Hủy bất cứ lúc nào trên Google Play.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a plan without a trial offers Buy and no trial terms', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(find.text('Gói tháng'));
+    await tester.pump();
+    expect(buy('Mua'), findsOneWidget);
+    expect(find.textContaining('Hủy bất cứ lúc nào'), findsNothing);
+  });
+
+  testWidgets('a successful purchase returns true', (tester) async {
+    gateway.purchaseResult = const Purchased(PremiumSnapshot(isPremium: true));
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pumpAndSettle();
+    expect(gateway.purchased, [PremiumPlan.yearly]);
+    expect(result, isTrue);
+    expect(find.byType(PaywallPage), findsNothing);
+  });
+
+  testWidgets('closing returns false', (tester) async {
+    await open(tester);
+    await tester.tap(find.byTooltip('Đóng'));
+    await tester.pumpAndSettle();
+    expect(result, isFalse);
+  });
+
+  testWidgets('cancelling stays on the paywall without a message', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PaywallPage), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
+    expect(result, isNull);
+  });
+
+  testWidgets('a failed purchase shows a friendly message', (tester) async {
+    gateway.purchaseResult = const PurchaseFailed();
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chưa mua được. Thử lại sau.'), findsOneWidget);
+    expect(find.byType(PaywallPage), findsOneWidget);
+  });
+
+  testWidgets('buttons are locked while a purchase runs', (tester) async {
+    gateway.purchaseGate = Completer<void>();
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(
+      tester
+          .widget<IconButton>(find.widgetWithIcon(IconButton, AppIcons.x))
+          .onPressed,
+      isNull,
+    );
+    gateway.purchaseGate!.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('offering failure shows no price and offers a retry', (
+    tester,
+  ) async {
+    gateway.offeringError = Exception('offline');
+    await open(tester);
+    expect(find.text('Không tải được các gói.'), findsOneWidget);
+    expect(find.text('Thử lại'), findsOneWidget);
+    expect(find.textContaining('₫'), findsNothing);
+    expect(find.byType(FilledButton), findsNothing);
+    expect(find.byTooltip('Đóng'), findsOneWidget);
+    expect(find.text('Khôi phục giao dịch'), findsOneWidget);
+
+    gateway.offeringError = null;
+    await tester.tap(find.text('Thử lại'));
+    await tester.pumpAndSettle();
+    expect(find.text('299.000 ₫/năm'), findsOneWidget);
+  });
+
+  testWidgets('restoring a purchase returns true', (tester) async {
+    gateway.restoreResult = const PremiumSnapshot(isPremium: true);
+    await open(tester);
+    await tester.tap(find.text('Khôi phục giao dịch'));
+    await tester.pumpAndSettle();
+    expect(result, isTrue);
+  });
+
+  testWidgets('restoring with nothing to restore says so', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Khôi phục giao dịch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Không tìm thấy giao dịch để khôi phục.'), findsOneWidget);
+    expect(result, isNull);
+  });
+
+  testWidgets('terms and privacy links appear only when configured', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.text('Điều khoản'), findsNothing);
+    expect(find.text('Quyền riêng tư'), findsNothing);
+  });
+
+  testWidgets('configured links open outside the app', (tester) async {
+    await open(
+      tester,
+      terms: 'https://example.com/terms',
+      privacy: 'https://example.com/privacy',
+    );
+    await tester.tap(find.text('Điều khoản'));
+    await tester.tap(find.text('Quyền riêng tư'));
+    expect(opened.map((u) => u.toString()), [
+      'https://example.com/terms',
+      'https://example.com/privacy',
+    ]);
+  });
+}

@@ -88,6 +88,27 @@ class EntitlementService {
     }
   }
 
+  /// Never throws; the paywall maps the outcome to a message.
+  Future<PurchaseOutcome> purchase(PremiumPlan plan) async {
+    if (!_enabled) return const PurchaseFailed();
+    try {
+      final outcome = await _gateway.purchase(plan);
+      if (outcome is Purchased) await _apply(outcome.snapshot);
+      return outcome;
+    } on Object catch (e) {
+      _log.warning('purchase failed', e);
+      return const PurchaseFailed();
+    }
+  }
+
+  Future<PremiumSnapshot?> cachedStatus() async {
+    try {
+      return await _cache.read();
+    } on Object {
+      return null;
+    }
+  }
+
   Future<Result<List<PremiumPackage>>> offerings() async {
     if (!_enabled) return const Ok([]);
     try {

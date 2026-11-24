@@ -1129,4 +1129,147 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get codeBlockedBody =>
       'Quyền camera đang bị tắt. Bật lại trong Cài đặt hệ thống để quét mã.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'Bảo vệ trọn vẹn tài sản gia đình';
+
+  @override
+  String get benefitItems => 'Không giới hạn đồ vật';
+
+  @override
+  String get benefitPdf => 'Báo cáo PDF cho bảo hiểm';
+
+  @override
+  String get benefitBackup => 'Sao lưu kèm ảnh và hóa đơn';
+
+  @override
+  String get benefitAppLock => 'Khóa ứng dụng';
+
+  @override
+  String get benefitOcr => 'Quét hóa đơn không giới hạn';
+
+  @override
+  String get benefitAttachments => 'Không giới hạn tệp mỗi đồ';
+
+  @override
+  String get benefitCsv => 'Xuất dữ liệu CSV';
+
+  @override
+  String get planYearly => 'Gói năm';
+
+  @override
+  String get planMonthly => 'Gói tháng';
+
+  @override
+  String get planLifetime => 'Trọn đời';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/năm';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/tháng';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'Tiết kiệm $percent%';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return 'Dùng thử miễn phí $days ngày';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'Dùng thử miễn phí';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return 'Dùng thử miễn phí $days ngày';
+  }
+
+  @override
+  String get paywallCtaTrial => 'Dùng thử miễn phí';
+
+  @override
+  String get paywallCtaBuy => 'Mua';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return 'Sau $days ngày, $price. Hủy bất cứ lúc nào trên Google Play.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'Sau thời gian dùng thử, $price. Hủy bất cứ lúc nào trên Google Play.';
+  }
+
+  @override
+  String get paywallClose => 'Đóng';
+
+  @override
+  String get paywallRestore => 'Khôi phục giao dịch';
+
+  @override
+  String get paywallTerms => 'Điều khoản';
+
+  @override
+  String get paywallPrivacy => 'Quyền riêng tư';
+
+  @override
+  String get paywallOfferingError => 'Không tải được các gói.';
+
+  @override
+  String get paywallRetry => 'Thử lại';
+
+  @override
+  String get paywallBuying => 'Đang xử lý giao dịch';
+
+  @override
+  String get paywallPending =>
+      'Giao dịch đang chờ xử lý. Premium sẽ bật khi hoàn tất.';
+
+  @override
+  String get paywallFailed => 'Chưa mua được. Thử lại sau.';
+
+  @override
+  String get restoreDone => 'Đã khôi phục Premium.';
+
+  @override
+  String get restoreNone => 'Không tìm thấy giao dịch để khôi phục.';
+
+  @override
+  String get restoreFailed => 'Chưa khôi phục được. Thử lại sau.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'Xem Premium';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Nâng cấp lên Premium';
+
+  @override
+  String get settingsPremiumActive => 'Premium đang hoạt động';
+
+  @override
+  String get settingsPremiumLifetime => 'Trọn đời';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'Có hiệu lực đến $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'Quản lý trên Google Play';
 }

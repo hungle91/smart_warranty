@@ -1164,4 +1164,148 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get codeBlockedBody =>
       'Camera access is turned off. Turn it on in system Settings to scan codes.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'Full protection for your household belongings';
+
+  @override
+  String get benefitItems => 'Unlimited items';
+
+  @override
+  String get benefitPdf => 'PDF reports for insurance';
+
+  @override
+  String get benefitBackup => 'Backups with photos and receipts';
+
+  @override
+  String get benefitAppLock => 'App lock';
+
+  @override
+  String get benefitOcr => 'Unlimited receipt scanning';
+
+  @override
+  String get benefitAttachments => 'Unlimited files per item';
+
+  @override
+  String get benefitCsv => 'CSV export';
+
+  @override
+  String get planYearly => 'Yearly plan';
+
+  @override
+  String get planMonthly => 'Monthly plan';
+
+  @override
+  String get planLifetime => 'Lifetime';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/year';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/month';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return '$days-day free trial';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'Free trial';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return 'Try free for $days days';
+  }
+
+  @override
+  String get paywallCtaTrial => 'Try free';
+
+  @override
+  String get paywallCtaBuy => 'Buy';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return 'After $days days, $price. Cancel anytime on Google Play.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'After the free trial, $price. Cancel anytime on Google Play.';
+  }
+
+  @override
+  String get paywallClose => 'Close';
+
+  @override
+  String get paywallRestore => 'Restore purchases';
+
+  @override
+  String get paywallTerms => 'Terms';
+
+  @override
+  String get paywallPrivacy => 'Privacy';
+
+  @override
+  String get paywallOfferingError => 'Couldn\'t load the plans.';
+
+  @override
+  String get paywallRetry => 'Try again';
+
+  @override
+  String get paywallBuying => 'Processing your purchase';
+
+  @override
+  String get paywallPending =>
+      'Your purchase is pending. Premium turns on once it completes.';
+
+  @override
+  String get paywallFailed =>
+      'The purchase didn\'t go through. Try again later.';
+
+  @override
+  String get restoreDone => 'Premium restored.';
+
+  @override
+  String get restoreNone => 'No purchase found to restore.';
+
+  @override
+  String get restoreFailed => 'Couldn\'t restore purchases. Try again later.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'See Premium';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Upgrade to Premium';
+
+  @override
+  String get settingsPremiumActive => 'Premium is active';
+
+  @override
+  String get settingsPremiumLifetime => 'Lifetime';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'Manage on Google Play';
 }

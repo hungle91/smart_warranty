@@ -714,5 +714,106 @@
         "type": "String"
       }
     }
-  }
+  },
+  "paywallTitle": "Smart Warranty Premium",
+  "paywallSubtitle": "Full protection for your household belongings",
+  "benefitItems": "Unlimited items",
+  "benefitPdf": "PDF reports for insurance",
+  "benefitBackup": "Backups with photos and receipts",
+  "benefitAppLock": "App lock",
+  "benefitOcr": "Unlimited receipt scanning",
+  "benefitAttachments": "Unlimited files per item",
+  "benefitCsv": "CSV export",
+  "planYearly": "Yearly plan",
+  "planMonthly": "Monthly plan",
+  "planLifetime": "Lifetime",
+  "pricePerYear": "{price}/year",
+  "@pricePerYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePerMonth": "{price}/month",
+  "@pricePerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSave": "Save {percent}%",
+  "@paywallSave": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTrialDays": "{days}-day free trial",
+  "@paywallTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallTrialGeneric": "Free trial",
+  "paywallCtaTrialDays": "Try free for {days} days",
+  "@paywallCtaTrialDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallCtaTrial": "Try free",
+  "paywallCtaBuy": "Buy",
+  "paywallTrialTermsDays": "After {days} days, {price}. Cancel anytime on Google Play.",
+  "@paywallTrialTermsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTrialTerms": "After the free trial, {price}. Cancel anytime on Google Play.",
+  "@paywallTrialTerms": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallClose": "Close",
+  "paywallRestore": "Restore purchases",
+  "paywallTerms": "Terms",
+  "paywallPrivacy": "Privacy",
+  "paywallOfferingError": "Couldn't load the plans.",
+  "paywallRetry": "Try again",
+  "paywallBuying": "Processing your purchase",
+  "paywallPending": "Your purchase is pending. Premium turns on once it completes.",
+  "paywallFailed": "The purchase didn't go through. Try again later.",
+  "restoreDone": "Premium restored.",
+  "restoreNone": "No purchase found to restore.",
+  "restoreFailed": "Couldn't restore purchases. Try again later.",
+  "premiumLabel": "Premium",
+  "paywallCardAction": "See Premium",
+  "settingsPremiumSection": "Premium",
+  "settingsUpgrade": "Upgrade to Premium",
+  "settingsPremiumActive": "Premium is active",
+  "settingsPremiumLifetime": "Lifetime",
+  "settingsPremiumUntil": "Valid until {date}",
+  "@settingsPremiumUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsManagePlay": "Manage on Google Play"
 }

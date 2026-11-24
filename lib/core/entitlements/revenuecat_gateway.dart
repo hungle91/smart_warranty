@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import 'purchases_gateway.dart';
@@ -34,23 +35,61 @@ class RevenueCatGateway implements PurchasesGateway {
     final offering = (await Purchases.getOfferings()).current;
     if (offering == null) return const [];
     return [
-      for (final (plan, package) in [
-        (PremiumPlan.monthly, offering.monthly),
-        (PremiumPlan.yearly, offering.annual),
-        (PremiumPlan.lifetime, offering.lifetime),
-      ])
-        if (package != null)
+      for (final plan in PremiumPlan.values)
+        if (_packageOf(offering, plan) case final package?)
           PremiumPackage(
             plan: plan,
             priceText: package.storeProduct.priceString,
-            hasTrial: _hasTrial(package.storeProduct),
+            priceAmount: package.storeProduct.price,
+            hasTrial: _trialDays(package.storeProduct).hasTrial,
+            trialDays: _trialDays(package.storeProduct).days,
           ),
     ];
   }
 
-  bool _hasTrial(StoreProduct product) =>
-      product.defaultOption?.freePhase != null ||
-      product.introductoryPrice?.price == 0;
+  @override
+  Future<PurchaseOutcome> purchase(PremiumPlan plan) async {
+    final offering = (await Purchases.getOfferings()).current;
+    final package = offering == null ? null : _packageOf(offering, plan);
+    if (package == null) return const PurchaseFailed();
+    try {
+      final result = await Purchases.purchase(PurchaseParams.package(package));
+      return Purchased(_snapshot(result.customerInfo));
+    } on PlatformException catch (e) {
+      return switch (PurchasesErrorHelper.getErrorCode(e)) {
+        PurchasesErrorCode.purchaseCancelledError => const PurchaseCancelled(),
+        PurchasesErrorCode.paymentPendingError => const PurchasePending(),
+        _ => const PurchaseFailed(),
+      };
+    }
+  }
+
+  Package? _packageOf(Offering offering, PremiumPlan plan) => switch (plan) {
+    PremiumPlan.monthly => offering.monthly,
+    PremiumPlan.yearly => offering.annual,
+    PremiumPlan.lifetime => offering.lifetime,
+  };
+
+  ({bool hasTrial, int? days}) _trialDays(StoreProduct product) {
+    final free = product.defaultOption?.freePhase?.billingPeriod;
+    if (free != null) {
+      return (hasTrial: true, days: _days(free.unit, free.value));
+    }
+    final intro = product.introductoryPrice;
+    if (intro != null && intro.price == 0) {
+      return (
+        hasTrial: true,
+        days: _days(intro.periodUnit, intro.periodNumberOfUnits),
+      );
+    }
+    return (hasTrial: false, days: null);
+  }
+
+  int? _days(PeriodUnit unit, int value) => switch (unit) {
+    PeriodUnit.day => value,
+    PeriodUnit.week => value * 7,
+    _ => null,
+  };
 
   PremiumSnapshot _snapshot(CustomerInfo info) {
     final entitlement = info.entitlements.active[_entitlementId];

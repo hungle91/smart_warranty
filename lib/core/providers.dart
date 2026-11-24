@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:url_launcher/url_launcher.dart';
+
 import 'crypto/crypto_service.dart';
 import 'db/app_database.dart';
 import 'files/attachment_store.dart';
@@ -25,6 +27,16 @@ final attachmentStoreProvider = Provider<Result<AttachmentStore>>(
 
 final settingsStoreProvider = Provider<SettingsStore>(
   (ref) => SettingsStore(ref.watch(appDatabaseProvider)),
+);
+
+final urlOpenerProvider = Provider<Future<void> Function(Uri)>(
+  (ref) => (uri) async {
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } on Object {
+      // No browser to open the link: nothing more to do.
+    }
+  },
 );
 
 final clockProvider = Provider<Clock>((ref) => DateTime.now);

@@ -179,7 +179,9 @@ void main() {
         PremiumPackage(
           plan: PremiumPlan.yearly,
           priceText: '499.000 ₫',
+          priceAmount: 499000,
           hasTrial: true,
+          trialDays: 7,
         ),
       ];
       final r = await service().offerings();
@@ -216,6 +218,54 @@ void main() {
       expect(s.current, Entitlement.premium);
     },
   );
+
+  group('purchase', () {
+    final premium = PremiumSnapshot(
+      isPremium: true,
+      productId: 'yearly',
+      expiresAt: DateTime.utc(2027, 11, 20),
+      willRenew: true,
+    );
+
+    test('a purchase turns Premium on and is cached', () async {
+      gateway.purchaseResult = Purchased(premium);
+      final s = service();
+      await s.init();
+      final out = await s.purchase(PremiumPlan.yearly);
+      expect(out, isA<Purchased>());
+      expect(gateway.purchased, [PremiumPlan.yearly]);
+      expect(s.current, Entitlement.premium);
+      expect((await cache.read())?.productId, 'yearly');
+    });
+
+    test('cancelled and pending change nothing', () async {
+      final s = service();
+      await s.init();
+      expect(await s.purchase(PremiumPlan.monthly), isA<PurchaseCancelled>());
+      gateway.purchaseResult = const PurchasePending();
+      expect(await s.purchase(PremiumPlan.monthly), isA<PurchasePending>());
+      expect(s.current, Entitlement.free);
+      expect(await cache.read(), isNull);
+    });
+
+    test('an SDK error becomes a failed outcome, not an exception', () async {
+      gateway.purchaseError = Exception('boom');
+      final s = service();
+      await s.init();
+      expect(await s.purchase(PremiumPlan.yearly), isA<PurchaseFailed>());
+    });
+
+    test('with an empty key nothing is bought', () async {
+      final s = service(key: '');
+      expect(await s.purchase(PremiumPlan.yearly), isA<PurchaseFailed>());
+      expect(gateway.purchased, isEmpty);
+    });
+
+    test('cachedStatus returns what was stored', () async {
+      await seed(expiresAt: DateTime.utc(2027));
+      expect((await service().cachedStatus())?.isPremium, isTrue);
+    });
+  });
 
   test('a throwing SDK does not stop init', () async {
     gateway.configureError = Exception('sdk');

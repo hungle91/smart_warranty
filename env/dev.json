@@ -1,5 +1,7 @@
 {
   "REVENUECAT_API_KEY": "",
   "SUPPORT_CDN_BASE": "",
-  "SUPPORT_PUBKEY": ""
+  "SUPPORT_PUBKEY": "",
+  "TERMS_URL": "",
+  "PRIVACY_URL": ""
 }

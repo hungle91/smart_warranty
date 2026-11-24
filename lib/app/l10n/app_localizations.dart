@@ -1987,6 +1987,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Camera access is turned off. Turn it on in system Settings to scan codes.'**
   String get codeBlockedBody;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty Premium'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full protection for your household belongings'**
+  String get paywallSubtitle;
+
+  /// No description provided for @benefitItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited items'**
+  String get benefitItems;
+
+  /// No description provided for @benefitPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF reports for insurance'**
+  String get benefitPdf;
+
+  /// No description provided for @benefitBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups with photos and receipts'**
+  String get benefitBackup;
+
+  /// No description provided for @benefitAppLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get benefitAppLock;
+
+  /// No description provided for @benefitOcr.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited receipt scanning'**
+  String get benefitOcr;
+
+  /// No description provided for @benefitAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited files per item'**
+  String get benefitAttachments;
+
+  /// No description provided for @benefitCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV export'**
+  String get benefitCsv;
+
+  /// No description provided for @planYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly plan'**
+  String get planYearly;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly plan'**
+  String get planMonthly;
+
+  /// No description provided for @planLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get planLifetime;
+
+  /// No description provided for @pricePerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/year'**
+  String pricePerYear(String price);
+
+  /// No description provided for @pricePerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/month'**
+  String pricePerMonth(String price);
+
+  /// No description provided for @paywallSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String paywallSave(int percent);
+
+  /// No description provided for @paywallTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial'**
+  String paywallTrialDays(int days);
+
+  /// No description provided for @paywallTrialGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial'**
+  String get paywallTrialGeneric;
+
+  /// No description provided for @paywallCtaTrialDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Try free for {days} days'**
+  String paywallCtaTrialDays(int days);
+
+  /// No description provided for @paywallCtaTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Try free'**
+  String get paywallCtaTrial;
+
+  /// No description provided for @paywallCtaBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get paywallCtaBuy;
+
+  /// No description provided for @paywallTrialTermsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'After {days} days, {price}. Cancel anytime on Google Play.'**
+  String paywallTrialTermsDays(int days, String price);
+
+  /// No description provided for @paywallTrialTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'After the free trial, {price}. Cancel anytime on Google Play.'**
+  String paywallTrialTerms(String price);
+
+  /// No description provided for @paywallClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get paywallClose;
+
+  /// No description provided for @paywallRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywallRestore;
+
+  /// No description provided for @paywallTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get paywallTerms;
+
+  /// No description provided for @paywallPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get paywallPrivacy;
+
+  /// No description provided for @paywallOfferingError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the plans.'**
+  String get paywallOfferingError;
+
+  /// No description provided for @paywallRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get paywallRetry;
+
+  /// No description provided for @paywallBuying.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing your purchase'**
+  String get paywallBuying;
+
+  /// No description provided for @paywallPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is pending. Premium turns on once it completes.'**
+  String get paywallPending;
+
+  /// No description provided for @paywallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase didn\'t go through. Try again later.'**
+  String get paywallFailed;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium restored.'**
+  String get restoreDone;
+
+  /// No description provided for @restoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase found to restore.'**
+  String get restoreNone;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore purchases. Try again later.'**
+  String get restoreFailed;
+
+  /// No description provided for @premiumLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumLabel;
+
+  /// No description provided for @paywallCardAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See Premium'**
+  String get paywallCardAction;
+
+  /// No description provided for @settingsPremiumSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get settingsPremiumSection;
+
+  /// No description provided for @settingsUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Premium'**
+  String get settingsUpgrade;
+
+  /// No description provided for @settingsPremiumActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is active'**
+  String get settingsPremiumActive;
+
+  /// No description provided for @settingsPremiumLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get settingsPremiumLifetime;
+
+  /// No description provided for @settingsPremiumUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String settingsPremiumUntil(String date);
+
+  /// No description provided for @settingsManagePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage on Google Play'**
+  String get settingsManagePlay;
 }
 
 class _AppLocalizationsDelegate

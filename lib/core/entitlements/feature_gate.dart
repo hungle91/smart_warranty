@@ -17,6 +17,13 @@ enum BlockReason {
 
   const BlockReason(this.code);
   final String code;
+
+  static BlockReason? fromCode(String? code) {
+    for (final r in values) {
+      if (r.code == code) return r;
+    }
+    return null;
+  }
 }
 
 sealed class Feature {
