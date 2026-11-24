@@ -66,8 +66,7 @@ android.permission.CAMERA
         allowed,
       );
       expect(problems, [
-        'permission not in the allowlist: android.permission.INTERNET'
-            .replaceFirst('INTERNET', 'RECORD_AUDIO'),
+        'permission not in the allowlist: android.permission.RECORD_AUDIO',
         'allowlisted permission is gone: android.permission.CAMERA',
         'android:allowBackup is not "false"',
       ]);

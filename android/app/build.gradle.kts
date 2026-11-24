@@ -12,9 +12,12 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// One source per build: a partly set environment must not mix with a stale key.properties.
+val signingFromEnv = !System.getenv("ANDROID_KEYSTORE_PATH").isNullOrBlank()
+
 fun signingValue(env: String, property: String): String? =
-    System.getenv(env)?.takeIf { it.isNotBlank() }
-        ?: keystoreProperties.getProperty(property)?.takeIf { it.isNotBlank() }
+    (if (signingFromEnv) System.getenv(env) else keystoreProperties.getProperty(property))
+        ?.takeIf { it.isNotBlank() }
 
 val releaseStoreFile = signingValue("ANDROID_KEYSTORE_PATH", "storeFile")
 val releaseStorePassword = signingValue("ANDROID_KEYSTORE_PASSWORD", "storePassword")

@@ -36,7 +36,7 @@ dart run tool/check_manifest.dart build/app/intermediates/merged_manifests/prodR
 ```
 
 - Android has two flavors, `dev` (id suffix `.dev`, app name "Smart Warranty Dev") and `prod`; every Android run/build needs `--flavor`. Pair `dev` with `env/dev.json` and `prod` with `env/prod.json`.
-- A release build refuses to run without signing: set `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (or `android/key.properties` with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`; both are gitignored). `ALLOW_UNSIGNED_RELEASE=true` builds an unsigned bundle (CI on PRs). Release is minified with R8 (`android/app/proguard-rules.pro`).
+- A release build refuses to run without signing: set `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (or `android/key.properties` with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`, which is gitignored; the environment wins when `ANDROID_KEYSTORE_PATH` is set). `ALLOW_UNSIGNED_RELEASE=true` builds an unsigned bundle (CI on PRs). Release is minified with R8 (`android/app/proguard-rules.pro`).
 - CI is `.github/workflows/ci.yml`. A new plugin's permissions must be reviewed against `docs/ANDROID_PERMISSIONS.md` and added to `android/permissions.allowlist`.
 
 - Generated code (`riverpod_generator`, `drift_dev`, `freezed`, `json_serializable`) is declared in `pubspec.yaml` but none is generated yet. When adding annotated code: `dart run build_runner build --delete-conflicting-outputs`.
@@ -64,7 +64,7 @@ Current wiring:
 - UI imports come from `package:material_ui/material_ui.dart` (not `package:flutter/material.dart`). Match that in new code.
 - Icons: Phosphor glyphs via `AppIcons` (`lib/app/theme/phosphor_icons.dart`). Do not import `package:phosphor_flutter`: 2.1.0 does not compile on Flutter 3.50 (it extends the final `IconData`); the dependency stays only to bundle its font. Add icons by copying the codepoint from the package's `phosphor_icons_regular.dart`.
 - `test/widget_test.dart` boots the real app with fakes from `test/support/fakes.dart` (no Drift: its stream timers hang widget tests) and asserts `Home` plus the empty state; update it when Home changes.
-- Android hardening lives in `android/app/src/main/AndroidManifest.xml` (last commit); review new plugins for permissions they add to the manifest (design §13). 
+- Android hardening lives in `android/app/src/main/AndroidManifest.xml` (last commit); review new plugins for permissions they add to the manifest (design §13).
 
 ## Agent skills
 

@@ -2,7 +2,7 @@
 
 Nguồn: manifest đã merge của `prodRelease`
 (`build/app/intermediates/merged_manifests/prodRelease/processProdReleaseManifest/AndroidManifest.xml`),
-đối chiếu với `SYSTEM_DESIGN.md` mục "Manifest Android" (phần 8) và NFR-08.
+đối chiếu với `SYSTEM_DESIGN.md` mục "Manifest Android" (phần 8, cập nhật cùng lúc với tài liệu này) và NFR-08; §13 chỉ yêu cầu rà quyền của plugin mới, nên danh sách đầy đủ nằm ở đây.
 
 Danh sách đã duyệt nằm ở `android/permissions.allowlist`. CI chạy
 `dart run tool/check_manifest.dart` và thất bại khi manifest merged có quyền mới, mất quyền cũ,

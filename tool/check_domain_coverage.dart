@@ -9,8 +9,10 @@ class DomainCoverage {
   double get percent => found == 0 ? 0 : 100 * hit / found;
 }
 
+String normalize(String path) => path.replaceAll(r'\', '/');
+
 bool isDomainFile(String path) {
-  final p = path.replaceAll(r'\', '/');
+  final p = normalize(path);
   return p.contains('/domain/') &&
       p.endsWith('.dart') &&
       !p.endsWith('.freezed.dart') &&
@@ -25,7 +27,7 @@ DomainCoverage domainCoverage(String lcov, {Set<String>? files}) {
   for (final raw in lcov.split('\n')) {
     final line = raw.trim();
     if (line.startsWith('SF:')) {
-      current = line.substring(3).replaceAll(r'\', '/');
+      current = normalize(line.substring(3));
       if (isDomainFile(current)) files?.add(current);
     } else if (current != null && isDomainFile(current)) {
       if (line.startsWith('LF:')) found += int.parse(line.substring(3));
@@ -49,8 +51,7 @@ void main(List<String> args) {
   final absent = [
     for (final e in Directory('lib').listSync(recursive: true))
       if (e is File && isDomainFile(e.path))
-        if (!measured.contains(e.path.replaceAll(r'\', '/')))
-          e.path.replaceAll(r'\', '/'),
+        if (!measured.contains(normalize(e.path))) normalize(e.path),
   ]..sort();
   if (absent.isNotEmpty) {
     stdout.writeln(
