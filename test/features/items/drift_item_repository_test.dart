@@ -102,6 +102,15 @@ void main() {
     expect(list.single.rev, 2);
   });
 
+  test('countLive ignores soft-deleted items', () async {
+    expect(await repo.countLive(), 0);
+    final a = ok(await save(draft(name: 'A')));
+    ok(await save(draft(name: 'B')));
+    expect(await repo.countLive(), 2);
+    ok(await repo.softDelete(a.id));
+    expect(await repo.countLive(), 1);
+  });
+
   test('update of missing or deleted item returns notFound', () async {
     final saved = ok(await save(draft()));
     ok(await repo.softDelete(saved.id));

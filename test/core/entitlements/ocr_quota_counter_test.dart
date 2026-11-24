@@ -1,0 +1,54 @@
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/entitlements/ocr_quota_counter.dart';
+import 'package:smart_warranty/core/settings_store.dart';
+
+void main() {
+  late AppDatabase db;
+  late DateTime now;
+  late OcrQuotaCounter counter;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    now = DateTime(2026, 11, 20, 9);
+    counter = OcrQuotaCounter(SettingsStore(db), () => now);
+  });
+
+  test('starts at zero', () async {
+    expect(await counter.used(), 0);
+  });
+
+  test('counts each recorded use', () async {
+    await counter.recordUse(filled: true);
+    await counter.recordUse(filled: true);
+    expect(await counter.used(), 2);
+  });
+
+  test('a scan that filled no field is not charged', () async {
+    await counter.recordUse(filled: false);
+    expect(await counter.used(), 0);
+  });
+
+  test('a new calendar month starts again from zero', () async {
+    await counter.recordUse(filled: true);
+    now = DateTime(2026, 12, 1, 0, 5);
+    expect(await counter.used(), 0);
+    await counter.recordUse(filled: true);
+    expect(await counter.used(), 1);
+  });
+
+  test('the last minute of the month still counts to that month', () async {
+    now = DateTime(2026, 11, 30, 23, 59);
+    await counter.recordUse(filled: true);
+    expect(await counter.used(), 1);
+  });
+
+  test('a corrupt stored count reads as zero', () async {
+    final store = SettingsStore(db);
+    await store.write(OcrQuotaCounter.usesKey, 'x');
+    await store.write(OcrQuotaCounter.monthKey, '2026-11');
+    expect(await counter.used(), 0);
+  });
+}

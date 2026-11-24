@@ -1,3 +1,5 @@
+import '../entitlements/feature_gate.dart';
+
 sealed class AppFailure {
   const AppFailure([this.message]);
   final String? message;
@@ -26,6 +28,11 @@ class PermissionDeniedFailure extends AppFailure {
 
 class CancelledFailure extends AppFailure {
   const CancelledFailure([super.message]);
+}
+
+class BlockedFailure extends AppFailure {
+  const BlockedFailure(this.reason);
+  final BlockReason reason;
 }
 
 class UnknownFailure extends AppFailure {

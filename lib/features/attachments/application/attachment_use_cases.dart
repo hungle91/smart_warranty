@@ -12,9 +12,10 @@ import '../../items/domain/item_repository.dart';
 import '../domain/attachment.dart';
 import '../domain/attachment_repository.dart';
 
-typedef AttachmentLimitCheck = Future<AppFailure?> Function(String itemId);
-
-Future<AppFailure?> allowAnyAttachmentCount(String itemId) async => null;
+typedef AttachmentLimitCheck = Future<AppFailure?> Function(
+  String itemId,
+  AttachmentKind kind,
+);
 
 const _maxFileNameLength = 255;
 
@@ -119,7 +120,7 @@ class CommitStagedAttachment {
     final st = store;
     if (st is Err<AttachmentStore>) return Err(st.failure);
     final files = (st as Ok<AttachmentStore>).value;
-    final denied = await limitCheck(itemId);
+    final denied = await limitCheck(itemId, s.kind);
     if (denied != null) {
       await files.delete([s.files.blobPath, ?s.files.thumbPath]);
       return Err(denied);

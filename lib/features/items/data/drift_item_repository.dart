@@ -134,6 +134,15 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
+  Future<int> countLive() async {
+    final count = _db.items.id.count();
+    final query = _db.selectOnly(_db.items)
+      ..addColumns([count])
+      ..where(_db.items.deletedAt.isNull());
+    return (await query.getSingle()).read(count) ?? 0;
+  }
+
+  @override
   Stream<List<Item>> watchDeleted() {
     final cutoff = _clock().subtract(deletedItemRetention);
     final query = _db.select(_db.items)

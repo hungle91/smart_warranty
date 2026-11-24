@@ -57,6 +57,9 @@ class FakeItemRepo implements ItemRepository {
   }
 
   @override
+  Future<int> countLive() async => live.length;
+
+  @override
   Stream<List<Item>> watchAll() {
     late StreamController<List<Item>> controller;
     StreamSubscription<void>? sub;
@@ -214,6 +217,9 @@ class FakeItemRepo implements ItemRepository {
 
 class FakeSettingsStore implements SettingsStore {
   final written = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => written[key];
 
   @override
   Future<void> write(String key, String value) async => written[key] = value;

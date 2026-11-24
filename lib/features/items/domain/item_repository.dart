@@ -20,6 +20,8 @@ abstract interface class ItemRepository {
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
 
+  Future<int> countLive();
+
   /// The newest live item whose barcode equals [code] after trimming.
   Future<Result<Item?>> findByBarcode(String code);
 

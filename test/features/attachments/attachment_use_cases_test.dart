@@ -99,7 +99,7 @@ void main() {
         repo: repository ?? repo,
         store: Ok(store),
         clock: clock,
-        limitCheck: (_) async => limit,
+        limitCheck: (_, _) async => limit,
       );
 
   StageAttachment stager() => StageAttachment(

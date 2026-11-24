@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/entitlements/feature_gate.dart';
+import '../../core/entitlements/providers.dart';
 import '../../core/files/attachment_processor.dart';
 import '../../core/files/pdf_rasterizer.dart';
 import '../../core/files/printing_pdf_rasterizer.dart';
@@ -31,10 +33,16 @@ final pdfRasterizerProvider = Provider<PdfRasterizer>(
   (ref) => const PrintingPdfRasterizer(),
 );
 
-/// S5 overrides this with the Free-tier cap (3 files per item) via FeatureGate.
-final attachmentLimitCheckProvider = Provider<AttachmentLimitCheck>(
-  (ref) => allowAnyAttachmentCount,
-);
+final attachmentLimitCheckProvider = Provider<AttachmentLimitCheck>((ref) {
+  final check = ref.watch(gateCheckProvider);
+  return (itemId, kind) async => switch (await check(
+    AttachFile(isReceipt: kind == AttachmentKind.receipt),
+    itemId: itemId,
+  )) {
+    Blocked(:final reason) => BlockedFailure(reason),
+    Allowed() => null,
+  };
+});
 
 final stageAttachmentProvider = Provider<StageAttachment>(
   (ref) => StageAttachment(
