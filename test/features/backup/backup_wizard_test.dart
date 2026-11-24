@@ -62,7 +62,7 @@ class _Writer implements BackupWriter {
   Future<Result<BackupEstimate>> estimate(BackupOptions options) async => Ok(
     BackupEstimate(
       items: 24,
-      files: 61,
+      files: options.includeFiles ? 61 : 0,
       bytes: !options.includeFiles
           ? 0
           : options.thumbnailsOnly

@@ -97,9 +97,10 @@ class BackupWizardController extends Notifier<BackupWizardState> {
   Future<void> _load() async {
     final gate = await ref.read(featureGateProvider)(const FullBackup());
     final full = gate is Allowed;
+    // Free needs the file count too, for the "not included" warning.
     final estimate = await ref
         .read(backupWriterProvider)
-        .estimate(BackupOptions(includeFiles: full));
+        .estimate(const BackupOptions());
     if (!ref.mounted) return;
     state = switch (estimate) {
       Ok(:final value) => state.copyWith(full: full, estimate: value),
