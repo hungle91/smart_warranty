@@ -1,0 +1,202 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/lock/presentation/lock_gate.dart';
+import 'package:smart_warranty/features/lock/providers.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
+
+import '../../support/fakes.dart';
+import '../../support/lock_fakes.dart';
+
+void main() {
+  late FakeAuthGateway auth;
+  late DateTime now;
+  late List<String> opened;
+  late ProviderContainer container;
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Map<String, String> settings = const {
+      'app_lock_enabled': 'true',
+      'lock_timeout_sec': '60',
+    },
+    bool authResult = true,
+  }) async {
+    auth = FakeAuthGateway()..result = authResult;
+    now = DateTime(2026, 6, 15, 9);
+    opened = [];
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => const Scaffold(
+            body: Column(children: [Text('home content'), TextField()]),
+          ),
+        ),
+      ],
+    );
+    container = ProviderContainer(
+      overrides: [
+        initialSettingsProvider.overrideWithValue(settings),
+        settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+        authGatewayProvider.overrideWithValue(auth),
+        secureWindowProvider.overrideWithValue(FakeSecureWindow()),
+        clockProvider.overrideWithValue(() => now),
+        linkOpenerProvider.overrideWithValue((payload) async {
+          opened.add(payload);
+        }),
+        rescheduleNotificationsProvider.overrideWithValue(() async {}),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          theme: buildTheme(Brightness.light),
+          locale: const Locale('vi'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+          builder: (context, child) => LockGate(child: child!),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> background(WidgetTester tester, {required Duration away}) async {
+    final binding = tester.binding;
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    now = now.add(away);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+  }
+
+  final lockTitle = find.text('Smart Warranty đang khóa');
+  final content = find.text('home content');
+
+  testWidgets('cold start with the lock on shows the lock screen only', (
+    tester,
+  ) async {
+    await pump(tester, authResult: false);
+    expect(lockTitle, findsOneWidget);
+    expect(content, findsNothing);
+  });
+
+  testWidgets('the lock screen asks to authenticate by itself', (tester) async {
+    await pump(tester, authResult: false);
+    expect(auth.reasons, ['Mở khóa Smart Warranty']);
+  });
+
+  testWidgets('authenticating opens the app', (tester) async {
+    await pump(tester);
+    expect(lockTitle, findsNothing);
+    expect(content, findsOneWidget);
+  });
+
+  testWidgets('Unlock tries again after a refusal', (tester) async {
+    await pump(tester, authResult: false);
+    auth.result = true;
+    await tester.tap(find.text('Mở khóa'));
+    await tester.pumpAndSettle();
+    expect(auth.reasons, hasLength(2));
+    expect(content, findsOneWidget);
+  });
+
+  testWidgets('with the lock off nothing is locked', (tester) async {
+    await pump(tester, settings: const {});
+    expect(lockTitle, findsNothing);
+    expect(content, findsOneWidget);
+    expect(auth.reasons, isEmpty);
+  });
+
+  group('coming back to the app', () {
+    testWidgets('before the timeout does not lock', (tester) async {
+      await pump(tester);
+      await background(tester, away: const Duration(seconds: 30));
+      expect(lockTitle, findsNothing);
+      expect(content, findsOneWidget);
+    });
+
+    testWidgets('after the timeout locks and asks again', (tester) async {
+      await pump(tester, authResult: false);
+      auth.result = true;
+      await tester.tap(find.text('Mở khóa'));
+      await tester.pumpAndSettle();
+      auth.result = false;
+      await background(tester, away: const Duration(seconds: 61));
+      expect(lockTitle, findsOneWidget);
+      expect(content, findsNothing);
+    });
+
+    testWidgets('locking drops the focus so the keyboard goes away', (
+      tester,
+    ) async {
+      await pump(tester);
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.hasPrimaryFocus, isTrue);
+      auth.result = false;
+      await background(tester, away: const Duration(seconds: 61));
+      expect(lockTitle, findsOneWidget);
+      expect(
+        FocusManager.instance.primaryFocus?.context?.widget is EditableText,
+        isFalse,
+      );
+    });
+
+    testWidgets('"immediately" locks on every return', (tester) async {
+      await pump(
+        tester,
+        settings: const {'app_lock_enabled': 'true', 'lock_timeout_sec': '0'},
+      );
+      auth.result = false;
+      await background(tester, away: Duration.zero);
+      expect(lockTitle, findsOneWidget);
+    });
+
+    testWidgets('the system prompt leaving the app does not re-lock', (
+      tester,
+    ) async {
+      await pump(tester);
+      final gate = Completer<void>();
+      auth.gate = gate;
+      final asking = container
+          .read(lockControllerProvider.notifier)
+          .confirm('turn off');
+      await background(tester, away: const Duration(minutes: 10));
+      gate.complete();
+      expect(await asking, isTrue);
+      await tester.pumpAndSettle();
+      expect(lockTitle, findsNothing);
+      expect(content, findsOneWidget);
+    });
+  });
+
+  group('a notification link', () {
+    testWidgets('waits for the unlock, then opens', (tester) async {
+      await pump(tester, authResult: false);
+      container.read(pendingLinkProvider.notifier).hold('item:i1');
+      expect(opened, isEmpty);
+      auth.result = true;
+      await tester.tap(find.text('Mở khóa'));
+      await tester.pumpAndSettle();
+      expect(opened, ['item:i1']);
+      expect(container.read(pendingLinkProvider), isNull);
+    });
+  });
+}

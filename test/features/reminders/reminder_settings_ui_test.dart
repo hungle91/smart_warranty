@@ -92,7 +92,9 @@ void main() {
   group('settings', () {
     testWidgets('the switch is saved and reminders are synced', (tester) async {
       await pumpSettings(tester);
-      await tester.tap(find.byType(SwitchListTile));
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'Warranty reminders'),
+      );
       await tester.pumpAndSettle();
       expect(settingsStore.written['reminders_enabled'], '0');
       expect(sync.syncAlls, 1);

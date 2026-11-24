@@ -27,9 +27,12 @@ import 'core/env.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
 import 'core/providers.dart';
+import 'core/settings_store.dart';
 import 'core/utils/result.dart';
 import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
+import 'features/lock/data/platform_secure_window.dart';
+import 'features/lock/providers.dart';
 import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
@@ -94,7 +97,14 @@ Future<void> bootstrap() async {
   );
   await entitlements.loadCached();
   final reminderSync = DriftReminderSync(db, DateTime.now);
+  late final ProviderContainer container;
   Future<void> openLink(String? payload) async {
+    if (container.read(lockControllerProvider).locked) {
+      if (payload != null) {
+        container.read(pendingLinkProvider.notifier).hold(payload);
+      }
+      return;
+    }
     try {
       await openNotificationLink(
         appRouter,
@@ -175,18 +185,25 @@ Future<void> bootstrap() async {
     ).recordSuccessfulStart();
   }
 
+  const secureWindow = PlatformSecureWindow();
+  if (settings[appLockEnabledKey] == 'true') await secureWindow.setSecure(true);
+  container = ProviderContainer(
+    overrides: [
+      appDatabaseProvider.overrideWithValue(db),
+      reminderSyncProvider.overrideWithValue(reminderSync),
+      rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
+      dbFailureProvider.overrideWithValue(dbFailure),
+      initialSettingsProvider.overrideWithValue(settings),
+      cryptoServiceProvider.overrideWithValue(crypto),
+      attachmentStoreProvider.overrideWithValue(attachmentStore),
+      entitlementServiceProvider.overrideWithValue(entitlements),
+      secureWindowProvider.overrideWithValue(secureWindow),
+      linkOpenerProvider.overrideWithValue(openLink),
+    ],
+  );
   runApp(
-    ProviderScope(
-      overrides: [
-        appDatabaseProvider.overrideWithValue(db),
-        reminderSyncProvider.overrideWithValue(reminderSync),
-        rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
-        dbFailureProvider.overrideWithValue(dbFailure),
-        initialSettingsProvider.overrideWithValue(settings),
-        cryptoServiceProvider.overrideWithValue(crypto),
-        attachmentStoreProvider.overrideWithValue(attachmentStore),
-        entitlementServiceProvider.overrideWithValue(entitlements),
-      ],
+    UncontrolledProviderScope(
+      container: container,
       child: const SmartWarrantyApp(),
     ),
   );

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../core/db/app_database.dart';
+import '../../core/settings_store.dart';
 import '../../core/utils/clock.dart';
 import 'application/arb_notification_texts.dart';
 import 'application/notification_scheduler.dart';
@@ -23,6 +24,8 @@ NotificationScheduler buildNotificationScheduler(
   ledger: SettingsScheduleLedger(db),
   texts: notificationTextsLoader(db),
   clock: clock,
+  hideItemName: () async =>
+      (await db.readSettings())[appLockEnabledKey] == 'true',
 );
 
 Future<bool> itemIsLive(AppDatabase db, String id) async {

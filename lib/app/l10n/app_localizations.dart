@@ -2228,6 +2228,108 @@ abstract class AppLocalizations {
   /// **'Go Premium to add as many items as you like. The ones you have stay as they are.'**
   String get itemsLimitBody;
 
+  /// No description provided for @settingsSecuritySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecuritySection;
+
+  /// No description provided for @lockSettingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App Lock'**
+  String get lockSettingTitle;
+
+  /// No description provided for @lockAutoLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after'**
+  String get lockAutoLockTitle;
+
+  /// No description provided for @lockTimeoutImmediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockTimeoutImmediate;
+
+  /// No description provided for @lockTimeout1m.
+  ///
+  /// In en, this message translates to:
+  /// **'1 minute'**
+  String get lockTimeout1m;
+
+  /// No description provided for @lockTimeout5m.
+  ///
+  /// In en, this message translates to:
+  /// **'5 minutes'**
+  String get lockTimeout5m;
+
+  /// No description provided for @lockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty is locked'**
+  String get lockScreenTitle;
+
+  /// No description provided for @lockUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// No description provided for @lockAuthReasonUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Smart Warranty'**
+  String get lockAuthReasonUnlock;
+
+  /// No description provided for @lockAuthReasonEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm to turn on App Lock'**
+  String get lockAuthReasonEnable;
+
+  /// No description provided for @lockAuthReasonDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm to turn off App Lock'**
+  String get lockAuthReasonDisable;
+
+  /// No description provided for @lockEnableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on App Lock'**
+  String get lockEnableTitle;
+
+  /// No description provided for @lockEnableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications will not show item names while App Lock is on. App Lock only stops other people from opening the app; it adds no extra encryption.'**
+  String get lockEnableBody;
+
+  /// No description provided for @lockEnableConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get lockEnableConfirm;
+
+  /// No description provided for @lockNoScreenLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a screen lock first'**
+  String get lockNoScreenLockTitle;
+
+  /// No description provided for @lockNoScreenLockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'App Lock uses your phone\'s screen lock. Set one in the system settings, then try again.'**
+  String get lockNoScreenLockBody;
+
+  /// No description provided for @lockOpenSecuritySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open security settings'**
+  String get lockOpenSecuritySettings;
+
   /// No description provided for @settingsPremiumSection.
   ///
   /// In en, this message translates to:

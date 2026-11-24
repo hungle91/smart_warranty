@@ -1276,6 +1276,59 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nâng cấp Premium để thêm không giới hạn. Các đồ hiện có vẫn giữ nguyên.';
 
   @override
+  String get settingsSecuritySection => 'Bảo mật';
+
+  @override
+  String get lockSettingTitle => 'Khóa ứng dụng';
+
+  @override
+  String get lockAutoLockTitle => 'Tự khóa sau';
+
+  @override
+  String get lockTimeoutImmediate => 'Ngay lập tức';
+
+  @override
+  String get lockTimeout1m => '1 phút';
+
+  @override
+  String get lockTimeout5m => '5 phút';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty đang khóa';
+
+  @override
+  String get lockUnlock => 'Mở khóa';
+
+  @override
+  String get lockAuthReasonUnlock => 'Mở khóa Smart Warranty';
+
+  @override
+  String get lockAuthReasonEnable => 'Xác nhận để bật khóa ứng dụng';
+
+  @override
+  String get lockAuthReasonDisable => 'Xác nhận để tắt khóa ứng dụng';
+
+  @override
+  String get lockEnableTitle => 'Bật khóa ứng dụng';
+
+  @override
+  String get lockEnableBody =>
+      'Thông báo sẽ không hiện tên đồ vật khi khóa đang bật. Khóa ứng dụng chỉ chặn người khác mở ứng dụng, không thêm lớp mã hóa.';
+
+  @override
+  String get lockEnableConfirm => 'Bật';
+
+  @override
+  String get lockNoScreenLockTitle => 'Cần đặt khóa màn hình trước';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'Khóa ứng dụng dùng khóa màn hình của máy. Hãy đặt khóa màn hình trong cài đặt hệ thống rồi thử lại.';
+
+  @override
+  String get lockOpenSecuritySettings => 'Mở cài đặt bảo mật';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

@@ -1313,6 +1313,59 @@ class AppLocalizationsEn extends AppLocalizations {
       'Go Premium to add as many items as you like. The ones you have stay as they are.';
 
   @override
+  String get settingsSecuritySection => 'Security';
+
+  @override
+  String get lockSettingTitle => 'App Lock';
+
+  @override
+  String get lockAutoLockTitle => 'Lock after';
+
+  @override
+  String get lockTimeoutImmediate => 'Immediately';
+
+  @override
+  String get lockTimeout1m => '1 minute';
+
+  @override
+  String get lockTimeout5m => '5 minutes';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty is locked';
+
+  @override
+  String get lockUnlock => 'Unlock';
+
+  @override
+  String get lockAuthReasonUnlock => 'Unlock Smart Warranty';
+
+  @override
+  String get lockAuthReasonEnable => 'Confirm to turn on App Lock';
+
+  @override
+  String get lockAuthReasonDisable => 'Confirm to turn off App Lock';
+
+  @override
+  String get lockEnableTitle => 'Turn on App Lock';
+
+  @override
+  String get lockEnableBody =>
+      'Notifications will not show item names while App Lock is on. App Lock only stops other people from opening the app; it adds no extra encryption.';
+
+  @override
+  String get lockEnableConfirm => 'Turn on';
+
+  @override
+  String get lockNoScreenLockTitle => 'Set a screen lock first';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'App Lock uses your phone\'s screen lock. Set one in the system settings, then try again.';
+
+  @override
+  String get lockOpenSecuritySettings => 'Open security settings';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override
