@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'Choose a photo or PDF'**
   String get quickAddPickExisting;
 
+  /// No description provided for @quickAddOcrLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 free scan left this month} other{{count} free scans left this month}}'**
+  String quickAddOcrLeft(int count);
+
+  /// No description provided for @quickAddOcrNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No free scans left this month'**
+  String get quickAddOcrNone;
+
   /// No description provided for @quickAddPickPhoto.
   ///
   /// In en, this message translates to:

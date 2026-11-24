@@ -345,6 +345,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickAddPickExisting => 'Choose a photo or PDF';
 
   @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count free scans left this month',
+      one: '1 free scan left this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'No free scans left this month';
+
+  @override
   String get quickAddPickPhoto => 'Photo';
 
   @override

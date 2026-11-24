@@ -342,6 +342,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickAddPickExisting => 'Chọn ảnh/PDF có sẵn';
 
   @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Còn $count lượt miễn phí tháng này',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'Hết lượt miễn phí tháng này';
+
+  @override
   String get quickAddPickPhoto => 'Ảnh';
 
   @override

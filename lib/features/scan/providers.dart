@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/entitlements/feature_gate.dart';
+import '../../core/entitlements/providers.dart';
 import '../attachments/providers.dart';
 
 import 'package:material_ui/material_ui.dart' show Widget;
@@ -66,8 +68,21 @@ final ocrServiceProvider = FutureProvider<OcrService>(
 );
 
 final ocrUsageReporterProvider = Provider<OcrUsageReporter>(
-  (ref) => const NoopOcrUsageReporter(),
+  (ref) => QuotaOcrUsageReporter(
+    ref.watch(ocrQuotaCounterProvider),
+    () => ref.read(entitlementProvider) == Entitlement.premium,
+  ),
 );
+
+/// Free scans left this month; null for Premium, which has no limit.
+final ocrFreeLeftProvider = FutureProvider.autoDispose<int?>((ref) async {
+  if (ref.watch(entitlementProvider) == Entitlement.premium) return null;
+  final used = await ref.watch(ocrQuotaCounterProvider).used();
+  return (FreeLimits.ocrScansPerMonth - used).clamp(
+    0,
+    FreeLimits.ocrScansPerMonth,
+  );
+});
 
 typedef CodeCameraBuilder = Widget Function(void Function(String code) onCode);
 

@@ -133,6 +133,13 @@
   "quickAddScanReceiptHint": "Fills in name, date and price",
   "quickAddManual": "Enter manually",
   "quickAddPickExisting": "Choose a photo or PDF",
+  "quickAddOcrLeft": "{count, plural, =1{1 free scan left this month} other{{count} free scans left this month}}",
+  "@quickAddOcrLeft": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "quickAddOcrNone": "No free scans left this month",
   "quickAddPickPhoto": "Photo",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Place the receipt on a dark surface in good light",

@@ -133,6 +133,8 @@
   "quickAddScanReceiptHint": "Tự điền tên, ngày, giá",
   "quickAddManual": "Nhập tay",
   "quickAddPickExisting": "Chọn ảnh/PDF có sẵn",
+  "quickAddOcrLeft": "{count, plural, other{Còn {count} lượt miễn phí tháng này}}",
+  "quickAddOcrNone": "Hết lượt miễn phí tháng này",
   "quickAddPickPhoto": "Ảnh",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Đặt hóa đơn trên nền tối, đủ sáng",

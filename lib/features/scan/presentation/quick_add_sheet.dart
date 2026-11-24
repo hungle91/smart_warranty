@@ -5,9 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/pro_badge.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
+import '../../entitlements/providers.dart';
 import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'capture_source.dart';
@@ -42,7 +46,20 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     }
   }
 
+  /// Fails open: a broken counter must not stop a scan.
+  Future<GateResult> _scanGate() async {
+    try {
+      return await ref.read(featureGateProvider)(const ScanReceipt());
+    } on Object {
+      return const Allowed();
+    }
+  }
+
   Future<void> _scan() async {
+    final gate = await _scanGate();
+    if (!mounted) return;
+    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+    if (!mounted) return;
     final source = await chooseCaptureSource(context, _gate);
     if (source != null && mounted) await _pick(source);
   }
@@ -57,6 +74,8 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
 
   Future<void> _chooseExisting() async {
     final l = AppLocalizations.of(context);
+    final ocr = await _scanGate() is Allowed;
+    if (!mounted) return;
     final source = await showModalBottomSheet<PickSource>(
       context: context,
       builder: (context) => SafeArea(
@@ -77,12 +96,12 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
         ),
       ),
     );
-    if (source != null && mounted) await _pick(source);
+    if (source != null && mounted) await _pick(source, ocr: ocr);
   }
 
   /// Picks first and navigates only with a result, so cancelling keeps the
-  /// sheet open.
-  Future<void> _pick(PickSource source) async {
+  /// sheet open. Without [ocr] the file goes straight to the form as a receipt.
+  Future<void> _pick(PickSource source, {bool ocr = true}) async {
     if (!mounted) return;
     final router = GoRouter.of(context);
     final navigator = Navigator.of(context);
@@ -99,7 +118,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
         break;
       case Ok():
         if (mounted) navigator.pop();
-        router.push('/item/scan-review');
+        router.push(ocr ? '/item/scan-review' : '/item/new?source=scan');
     }
   }
 
@@ -115,6 +134,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final left = ref.watch(ocrFreeLeftProvider).value;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
@@ -128,6 +148,12 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
               icon: AppIcons.receipt,
               title: l.quickAddScanReceipt,
               subtitle: l.quickAddScanReceiptHint,
+              note: switch (left) {
+                null => null,
+                0 => l.quickAddOcrNone,
+                final n => l.quickAddOcrLeft(n),
+              },
+              badge: left == 0,
               recommended: true,
               onTap: () => _once(_scan),
             ),
@@ -172,12 +198,16 @@ class _Tile extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.subtitle,
+    this.note,
+    this.badge = false,
     this.recommended = false,
   });
 
   final IconData icon;
   final String title;
   final String? subtitle;
+  final String? note;
+  final bool badge;
   final bool recommended;
   final VoidCallback onTap;
 
@@ -210,9 +240,12 @@ class _Tile extends StatelessWidget {
                     Text(title, style: theme.textTheme.titleMedium),
                     if (subtitle != null)
                       Text(subtitle!, style: theme.textTheme.bodyMedium),
+                    if (note != null)
+                      Text(note!, style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),
+              if (badge) const ProBadge(),
             ],
           ),
         ),
