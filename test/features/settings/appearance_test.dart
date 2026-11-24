@@ -29,7 +29,10 @@ void main() {
         overrides: [
           ...reminderOverrides(FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
-          initialSettingsProvider.overrideWithValue(saved),
+          initialSettingsProvider.overrideWithValue({
+            'onboarding_done': 'true',
+            ...saved,
+          }),
           settingsStoreProvider.overrideWithValue(store),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),

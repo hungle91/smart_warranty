@@ -112,7 +112,7 @@ Future<void> bootstrap() async {
     }
     try {
       await openNotificationLink(
-        appRouter,
+        container.read(routerProvider),
         (id) => itemIsLive(db, id),
         payload,
       );

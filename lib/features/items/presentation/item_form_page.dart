@@ -10,6 +10,7 @@ import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/default_currency.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
@@ -186,10 +187,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     if (_initialized) return;
     _initialized = true;
     final locale = Localizations.localeOf(context).languageCode;
-    final currency = defaultCurrency(
-      locale,
-      ref.read(initialSettingsProvider)['currency'],
-    );
+    final currency = ref.read(defaultCurrencyProvider);
     final base = widget.base;
     final initial = base == null
         ? ItemFormValues(currency: currency)

@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../taxonomy/domain/classifier_choice.dart';
+import '../../../core/default_currency.dart';
 import '../../../core/providers.dart';
-import '../../../core/utils/money_format.dart';
 import '../../warranty/providers.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
@@ -174,10 +173,7 @@ class TodayController extends Notifier<DateTime> with WidgetsBindingObserver {
 
 /// The currency whose prices come first when sorting by price.
 final primaryCurrencyProvider = Provider<String>(
-  (ref) => defaultCurrency(
-    PlatformDispatcher.instance.locale.languageCode,
-    ref.watch(initialSettingsProvider)['currency'],
-  ),
+  (ref) => ref.watch(defaultCurrencyProvider),
 );
 
 final itemQueryProvider = Provider<ItemQuery>((ref) {

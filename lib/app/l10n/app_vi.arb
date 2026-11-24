@@ -764,5 +764,31 @@
   "settingsDynamicColorHint": "Dùng màu nhấn của hệ thống. Cần Android 12 trở lên. Màu trạng thái bảo hành giữ nguyên.",
   "comfortPreviewItemName": "Máy giặt",
   "comfortPreviewBrand": "Samsung",
-  "comfortPreviewRoom": "Phòng giặt"
+  "comfortPreviewRoom": "Phòng giặt",
+  "onboardingSkip": "Bỏ qua",
+  "onboardingContinue": "Tiếp tục",
+  "onboardingStart": "Bắt đầu",
+  "onboardingStep1Title": "Mọi hóa đơn, một chỗ",
+  "onboardingStep1Body": "Chụp hóa đơn, phiếu bảo hành, tìm lại trong 2 giây",
+  "onboardingStep2Title": "Không bỏ lỡ hạn bảo hành",
+  "onboardingStep2Body": "Nhắc trước 30 ngày, 7 ngày và đúng ngày hết hạn",
+  "onboardingStep3Title": "Riêng tư trên máy bạn",
+  "onboardingStep3Body": "Không cần tài khoản. Hóa đơn, số serial và ghi chú được mã hóa, chỉ nằm trên điện thoại này",
+  "onboardingPageOf": "Bước {current} trên {total}",
+  "@onboardingPageOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quickSetupTitle": "Thiết lập nhanh",
+  "quickSetupSubtitle": "Bạn có thể đổi sau trong Cài đặt.",
+  "quickSetupCurrencyHint": "Dùng cho Đồ mới và tổng giá trị",
+  "settingsCurrencyTitle": "Tiền tệ",
+  "currencyPickerTitle": "Chọn tiền tệ",
+  "currencySearchHint": "Tìm theo mã tiền tệ"
 }

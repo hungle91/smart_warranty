@@ -2,15 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
-import '../../items/domain/item.dart';
-import '../../items/presentation/item_card.dart';
-import '../../warranty/domain/warranty_status.dart';
 import '../domain/appearance_settings.dart';
+import '../../../core/default_currency.dart';
 import '../providers.dart';
+import 'currency_picker.dart';
+import 'comfort_preview.dart';
 
 class AppearanceSection extends ConsumerWidget {
   const AppearanceSection({super.key});
@@ -74,7 +72,22 @@ class AppearanceSection extends ConsumerWidget {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-          child: _ComfortPreview(comfort: settings.comfort),
+          child: ComfortPreview(comfort: settings.comfort),
+        ),
+        ListTile(
+          leading: const Icon(AppIcons.currencyCircleDollar),
+          title: Text(l.settingsCurrencyTitle),
+          subtitle: Text(ref.watch(defaultCurrencyProvider)),
+          trailing: const Icon(AppIcons.caretRight),
+          onTap: () async {
+            final code = await showCurrencyPicker(
+              context,
+              ref.read(defaultCurrencyProvider),
+            );
+            if (code != null) {
+              await ref.read(defaultCurrencyProvider.notifier).set(code);
+            }
+          },
         ),
         SwitchListTile(
           secondary: const Icon(AppIcons.palette),
@@ -84,52 +97,6 @@ class AppearanceSection extends ConsumerWidget {
           onChanged: ctrl.setDynamicColor,
         ),
       ],
-    );
-  }
-}
-
-class _ComfortPreview extends StatelessWidget {
-  const _ComfortPreview({required this.comfort});
-
-  final bool comfort;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final media = MediaQuery.of(context);
-    final local = buildTheme(Theme.of(context).brightness, comfort: comfort);
-    final end = DateTime.now().add(const Duration(days: 400));
-    return ExcludeSemantics(
-      child: IgnorePointer(
-        child: Theme(
-          data: local,
-          child: MediaQuery(
-            data: comfort
-                ? media.copyWith(
-                    textScaler: comfortTextScaler(media.textScaler),
-                  )
-                : media,
-            child: ItemCard(
-              item: Item(
-                id: 'preview',
-                name: l.comfortPreviewItemName,
-                brand: l.comfortPreviewBrand,
-              ),
-              roomName: l.comfortPreviewRoom,
-              categoryIconKey: null,
-              info: WarrantyInfo(
-                status: WarrantyStatus.active,
-                end: end,
-                daysLeft: 400,
-              ),
-              locale: Localizations.localeOf(context).toLanguageTag(),
-              hero: false,
-              onTap: () {},
-              onAction: (_) {},
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

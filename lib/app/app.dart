@@ -33,7 +33,7 @@ class SmartWarrantyApp extends ConsumerWidget {
         AppThemeMode.light => ThemeMode.light,
         AppThemeMode.dark => ThemeMode.dark,
       },
-      routerConfig: appRouter,
+      routerConfig: ref.watch(routerProvider),
       builder: (context, child) {
         final gated = LockGate(child: child!);
         if (!settings.comfort) return gated;

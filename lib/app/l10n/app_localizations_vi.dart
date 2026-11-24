@@ -1494,4 +1494,57 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get comfortPreviewRoom => 'Phòng giặt';
+
+  @override
+  String get onboardingSkip => 'Bỏ qua';
+
+  @override
+  String get onboardingContinue => 'Tiếp tục';
+
+  @override
+  String get onboardingStart => 'Bắt đầu';
+
+  @override
+  String get onboardingStep1Title => 'Mọi hóa đơn, một chỗ';
+
+  @override
+  String get onboardingStep1Body =>
+      'Chụp hóa đơn, phiếu bảo hành, tìm lại trong 2 giây';
+
+  @override
+  String get onboardingStep2Title => 'Không bỏ lỡ hạn bảo hành';
+
+  @override
+  String get onboardingStep2Body =>
+      'Nhắc trước 30 ngày, 7 ngày và đúng ngày hết hạn';
+
+  @override
+  String get onboardingStep3Title => 'Riêng tư trên máy bạn';
+
+  @override
+  String get onboardingStep3Body =>
+      'Không cần tài khoản. Hóa đơn, số serial và ghi chú được mã hóa, chỉ nằm trên điện thoại này';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'Bước $current trên $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'Thiết lập nhanh';
+
+  @override
+  String get quickSetupSubtitle => 'Bạn có thể đổi sau trong Cài đặt.';
+
+  @override
+  String get quickSetupCurrencyHint => 'Dùng cho Đồ mới và tổng giá trị';
+
+  @override
+  String get settingsCurrencyTitle => 'Tiền tệ';
+
+  @override
+  String get currencyPickerTitle => 'Chọn tiền tệ';
+
+  @override
+  String get currencySearchHint => 'Tìm theo mã tiền tệ';
 }

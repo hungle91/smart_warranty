@@ -1,4 +1,5 @@
-import 'package:flutter/widgets.dart' show ValueKey;
+import 'package:flutter/widgets.dart' show Listenable, ValueKey, ValueNotifier;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/entitlements/feature_gate.dart';
@@ -9,6 +10,8 @@ import '../features/items/presentation/item_form_page.dart';
 import '../features/scan/presentation/code_scan_page.dart';
 import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
+import '../features/onboarding/presentation/onboarding_page.dart';
+import '../features/onboarding/providers.dart';
 import '../features/paywall/presentation/paywall_page.dart';
 import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
@@ -17,10 +20,38 @@ import '../features/settings/presentation/settings_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
 import 'shell/app_shell.dart';
 
-final appRouter = createRouter();
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier(0);
+  ref.listen(onboardingDoneProvider, (_, _) => refresh.value++);
+  final router = createRouter(
+    onboardingDone: () => ref.read(onboardingDoneProvider),
+    refreshListenable: refresh,
+  );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
 
-GoRouter createRouter() => GoRouter(
+/// Until onboarding is done, every location leads to `/onboarding`.
+GoRouter createRouter({
+  bool Function()? onboardingDone,
+  Listenable? refreshListenable,
+}) => GoRouter(
+  refreshListenable: refreshListenable,
+  redirect: (context, state) {
+    final done = onboardingDone?.call() ?? true;
+    final onOnboarding = state.matchedLocation == '/onboarding';
+    if (!done && !onOnboarding) return '/onboarding';
+    if (done && onOnboarding) return '/';
+    return null;
+  },
   routes: [
+    GoRoute(
+      path: '/onboarding',
+      builder: (context, state) => const OnboardingPage(),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(shell: shell),
       branches: [

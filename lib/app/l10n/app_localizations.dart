@@ -2611,6 +2611,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Laundry'**
   String get comfortPreviewRoom;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'All your receipts, one place'**
+  String get onboardingStep1Title;
+
+  /// No description provided for @onboardingStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap receipts and warranty cards, find them again in 2 seconds'**
+  String get onboardingStep1Body;
+
+  /// No description provided for @onboardingStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss a warranty deadline'**
+  String get onboardingStep2Title;
+
+  /// No description provided for @onboardingStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders 30 days and 7 days before, and on the expiry day'**
+  String get onboardingStep2Body;
+
+  /// No description provided for @onboardingStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Private on your phone'**
+  String get onboardingStep3Title;
+
+  /// No description provided for @onboardingStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'No account needed. Receipts, serial numbers and notes are encrypted and stay on this phone only'**
+  String get onboardingStep3Body;
+
+  /// No description provided for @onboardingPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingPageOf(int current, int total);
+
+  /// No description provided for @quickSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick setup'**
+  String get quickSetupTitle;
+
+  /// No description provided for @quickSetupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change these later in Settings.'**
+  String get quickSetupSubtitle;
+
+  /// No description provided for @quickSetupCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for new items and totals'**
+  String get quickSetupCurrencyHint;
+
+  /// No description provided for @settingsCurrencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingsCurrencyTitle;
+
+  /// No description provided for @currencyPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose currency'**
+  String get currencyPickerTitle;
+
+  /// No description provided for @currencySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by currency code'**
+  String get currencySearchHint;
 }
 
 class _AppLocalizationsDelegate

@@ -6,11 +6,23 @@ import 'currencies.dart';
 
 export 'currencies.dart' show currencyDigits;
 
+/// The currency of the region in [localeTag] (`vi_VN` -> VND), from intl's data.
+String guessCurrency(String localeTag) {
+  String? code;
+  try {
+    code = NumberFormat.simpleCurrency(locale: localeTag).currencyName;
+  } on Object {
+    code = null;
+  }
+  if (code != null && currencyDigits.containsKey(code)) return code;
+  return localeTag.startsWith('vi') ? 'VND' : 'USD';
+}
+
 String defaultCurrency(String locale, String? configured) {
   if (configured != null && currencyDigits.containsKey(configured)) {
     return configured;
   }
-  return locale == 'vi' ? 'VND' : 'USD';
+  return guessCurrency(locale);
 }
 
 int? parseMinor(String text, String currency, String locale) {

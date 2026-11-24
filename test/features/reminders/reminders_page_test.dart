@@ -268,7 +268,9 @@ void main() {
           ...reminderOverrides(shellStore),
           clockProvider.overrideWithValue(() => now),
           itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
-          initialSettingsProvider.overrideWithValue(const {}),
+          initialSettingsProvider.overrideWithValue(const {
+            'onboarding_done': 'true',
+          }),
           settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),

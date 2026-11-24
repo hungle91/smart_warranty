@@ -10,6 +10,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/files/attachment_processor.dart';
+import '../../../core/default_currency.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/app_icon_button.dart';
@@ -60,10 +61,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       return;
     }
     final locale = Localizations.localeOf(context).languageCode;
-    final currency = defaultCurrency(
-      locale,
-      ref.read(initialSettingsProvider)['currency'],
-    );
+    final currency = ref.read(defaultCurrencyProvider);
     final initial = ItemFormValues(currency: currency);
     _args = (
       form: (base: null, initial: initial, locale: locale),

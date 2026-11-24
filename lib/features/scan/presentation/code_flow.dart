@@ -3,8 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../core/providers.dart';
-import '../../../core/utils/money_format.dart';
+import '../../../core/default_currency.dart';
 import '../../../core/utils/result.dart';
 import '../../items/application/item_form_state.dart';
 import '../../items/domain/item.dart';
@@ -55,11 +54,7 @@ Future<bool> handleCode(
 }
 
 void _openNewItem(BuildContext context, WidgetRef ref, String code) {
-  final locale = Localizations.localeOf(context).languageCode;
-  final currency = defaultCurrency(
-    locale,
-    ref.read(initialSettingsProvider)['currency'],
-  );
+  final currency = ref.read(defaultCurrencyProvider);
   ref
       .read(scanHandoffProvider.notifier)
       .putCode(

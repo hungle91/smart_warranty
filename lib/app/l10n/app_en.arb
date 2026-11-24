@@ -912,5 +912,31 @@
   "settingsDynamicColorHint": "Use the system accent color. Needs Android 12 or later. Warranty status colors stay the same.",
   "comfortPreviewItemName": "Washing machine",
   "comfortPreviewBrand": "Samsung",
-  "comfortPreviewRoom": "Laundry"
+  "comfortPreviewRoom": "Laundry",
+  "onboardingSkip": "Skip",
+  "onboardingContinue": "Continue",
+  "onboardingStart": "Get started",
+  "onboardingStep1Title": "All your receipts, one place",
+  "onboardingStep1Body": "Snap receipts and warranty cards, find them again in 2 seconds",
+  "onboardingStep2Title": "Never miss a warranty deadline",
+  "onboardingStep2Body": "Reminders 30 days and 7 days before, and on the expiry day",
+  "onboardingStep3Title": "Private on your phone",
+  "onboardingStep3Body": "No account needed. Receipts, serial numbers and notes are encrypted and stay on this phone only",
+  "onboardingPageOf": "Step {current} of {total}",
+  "@onboardingPageOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quickSetupTitle": "Quick setup",
+  "quickSetupSubtitle": "You can change these later in Settings.",
+  "quickSetupCurrencyHint": "Used for new items and totals",
+  "settingsCurrencyTitle": "Currency",
+  "currencyPickerTitle": "Choose currency",
+  "currencySearchHint": "Search by currency code"
 }

@@ -1531,4 +1531,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comfortPreviewRoom => 'Laundry';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingStep1Title => 'All your receipts, one place';
+
+  @override
+  String get onboardingStep1Body =>
+      'Snap receipts and warranty cards, find them again in 2 seconds';
+
+  @override
+  String get onboardingStep2Title => 'Never miss a warranty deadline';
+
+  @override
+  String get onboardingStep2Body =>
+      'Reminders 30 days and 7 days before, and on the expiry day';
+
+  @override
+  String get onboardingStep3Title => 'Private on your phone';
+
+  @override
+  String get onboardingStep3Body =>
+      'No account needed. Receipts, serial numbers and notes are encrypted and stay on this phone only';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'Quick setup';
+
+  @override
+  String get quickSetupSubtitle => 'You can change these later in Settings.';
+
+  @override
+  String get quickSetupCurrencyHint => 'Used for new items and totals';
+
+  @override
+  String get settingsCurrencyTitle => 'Currency';
+
+  @override
+  String get currencyPickerTitle => 'Choose currency';
+
+  @override
+  String get currencySearchHint => 'Search by currency code';
 }

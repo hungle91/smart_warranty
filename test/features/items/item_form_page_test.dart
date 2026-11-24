@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/files/attachment_processor.dart';
+import 'package:smart_warranty/core/default_currency.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
@@ -58,6 +59,9 @@ void main() {
         (ref, kind) => FakeClassifierRepo(classifiers[kind] ?? const []),
       ),
       initialSettingsProvider.overrideWithValue(const {}),
+      deviceLocaleProvider.overrideWithValue(
+        locale == 'vi' ? 'vi_VN' : 'en_US',
+      ),
       clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
     ];
     await tester.pumpWidget(

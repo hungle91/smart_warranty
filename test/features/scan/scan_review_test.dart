@@ -9,6 +9,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
+import 'package:smart_warranty/core/default_currency.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_strip_controller.dart';
@@ -76,6 +77,7 @@ void main() {
         (ref, kind) => FakeClassifierRepo(),
       ),
       initialSettingsProvider.overrideWithValue(const {}),
+      deviceLocaleProvider.overrideWithValue('vi_VN'),
       clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 9)),
       if (pdf != null) pdfRasterizerProvider.overrideWithValue(pdf),
       ocrGatewayProvider.overrideWithValue(ocr),
