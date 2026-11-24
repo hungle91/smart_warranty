@@ -1,16 +1,43 @@
 package com.xocami.smart_warranty
 
 import android.content.Intent
+import android.net.Uri
 import android.os.StatFs
 import android.system.Os
 import android.provider.Settings
 import android.system.OsConstants
 import android.view.WindowManager
+import androidx.activity.result.contract.ActivityResultContracts
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 class MainActivity : FlutterFragmentActivity() {
+    private var pendingSave: Pair<MethodChannel.Result, String>? = null
+
+    private val createDocument =
+        registerForActivityResult(ActivityResultContracts.CreateDocument()) { uri: Uri? ->
+            val pending = pendingSave
+            pendingSave = null
+            if (pending == null) return@registerForActivityResult
+            val (result, source) = pending
+            if (uri == null) {
+                result.success(null)
+                return@registerForActivityResult
+            }
+            Thread {
+                try {
+                    val out = contentResolver.openOutputStream(uri, "w")
+                        ?: throw IllegalStateException("cannot open $uri")
+                    out.use { sink -> File(source).inputStream().use { it.copyTo(sink, 64 * 1024) } }
+                    runOnUiThread { result.success(uri.toString()) }
+                } catch (e: Exception) {
+                    runOnUiThread { result.error("save", e.message, null) }
+                }
+            }.start()
+        }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.xocami.smart_warranty/storage")
@@ -31,6 +58,15 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(null)
                     } catch (e: Exception) {
                         result.error("fsync", e.message, null)
+                    }
+                    "saveToDocument" -> {
+                        val args = call.arguments as Map<*, *>
+                        if (pendingSave != null) {
+                            result.error("busy", "a save is already in progress", null)
+                        } else {
+                            pendingSave = Pair(result, args["source"] as String)
+                            createDocument.launch(args["fileName"] as String)
+                        }
                     }
                     else -> result.notImplemented()
                 }

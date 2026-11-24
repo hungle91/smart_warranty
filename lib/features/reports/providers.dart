@@ -41,7 +41,7 @@ Future<ReportFonts> _loadFonts() async {
   );
 }
 
-final insuranceReportBuilderProvider = Provider<InsuranceReportBuilder>(
+final reportBuilderProvider = Provider<ReportBuilder>(
   (ref) => InsuranceReportBuilder(
     exportsDir: ref.watch(reportExportsDirProvider),
     assets: AttachmentReportAssets(

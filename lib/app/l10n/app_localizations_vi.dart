@@ -879,6 +879,58 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get reportExportTitle => 'Báo cáo PDF cho bảo hiểm';
+
+  @override
+  String get reportScopeTitle => 'Nội dung báo cáo';
+
+  @override
+  String get reportScopeStatus => 'Trạng thái';
+
+  @override
+  String get reportScopePick => 'Chọn…';
+
+  @override
+  String get reportOptPhotos => 'Kèm ảnh đồ vật';
+
+  @override
+  String get reportOptReceipts => 'Kèm hóa đơn ở phụ lục';
+
+  @override
+  String get reportOptMask => 'Che số serial';
+
+  @override
+  String get reportOptMaskHint => 'Chỉ hiện 4 ký tự cuối';
+
+  @override
+  String get reportOptOwner => 'Tên chủ sở hữu (không bắt buộc)';
+
+  @override
+  String get reportPreviewTitle => 'Xem trước trang 1';
+
+  @override
+  String get reportPreviewEmpty => 'Không có đồ nào trong phạm vi này';
+
+  @override
+  String get reportPreviewFailed => 'Không hiện được bản xem trước';
+
+  @override
+  String get reportExportAction => 'Xuất & chia sẻ';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'Đang tạo PDF… $done/$total đồ';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '$count ảnh không đưa vào được báo cáo';
+  }
+
+  @override
+  String get reportExportFailed => 'Không tạo được PDF';
+
+  @override
   String get notifChannelWarranty => 'Nhắc bảo hành';
 
   @override

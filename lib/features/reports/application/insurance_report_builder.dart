@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 import '../../../core/files/device_storage.dart';
 import '../../../core/files/pdf_rasterizer.dart';
 import '../../../core/utils/clock.dart';
+import '../../../core/utils/isolate_inbox.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/item.dart';
@@ -17,7 +18,7 @@ import '../data/report_assembler.dart';
 import '../data/report_isolate.dart';
 import '../domain/insurance_report.dart';
 
-class InsuranceReportBuilder {
+class InsuranceReportBuilder implements ReportBuilder {
   InsuranceReportBuilder({
     required this.exportsDir,
     required this.assets,
@@ -39,6 +40,7 @@ class InsuranceReportBuilder {
   final PdfRasterizer rasterizer;
   final Clock clock;
 
+  @override
   ReportJob start(
     List<Item> items,
     ReportOptions options,
@@ -51,6 +53,7 @@ class InsuranceReportBuilder {
 
   /// PNG of page 1 as it will look in the export: the summary covers every
   /// item, the table only the rows that fit, and there is no appendix.
+  @override
   Future<Uint8List?> renderFirstPage(
     List<Item> items,
     ReportOptions options,
@@ -186,35 +189,6 @@ class InsuranceReportBuilder {
   }
 }
 
-class _Inbox {
-  final _queue = <Object?>[];
-  Completer<Object?>? _waiting;
-  var _closed = false;
-
-  void add(Object? message) {
-    final waiting = _waiting;
-    if (waiting != null) {
-      _waiting = null;
-      waiting.complete(message);
-    } else {
-      _queue.add(message);
-    }
-  }
-
-  void close() {
-    _closed = true;
-    final waiting = _waiting;
-    _waiting = null;
-    waiting?.complete(null);
-  }
-
-  Future<Object?> next() {
-    if (_queue.isNotEmpty) return Future.value(_queue.removeAt(0));
-    if (_closed) return Future.value();
-    return (_waiting = Completer<Object?>()).future;
-  }
-}
-
 class _Job implements ReportJob {
   _Job(this._builder, this._items, this._options, this._strings);
 
@@ -223,7 +197,7 @@ class _Job implements ReportJob {
   final ReportOptions _options;
   final ReportStrings _strings;
   final _events = StreamController<ReportEvent>();
-  final _inbox = _Inbox();
+  final _inbox = IsolateInbox();
   final _reply = ReceivePort();
   Isolate? _isolate;
   var _cancelled = false;
@@ -241,7 +215,7 @@ class _Job implements ReportJob {
     _inbox.close();
     _reply.close();
     await _discardFiles();
-    await _events.close();
+    unawaited(_events.close());
   }
 
   Future<void> _discardFiles() async {
@@ -263,7 +237,7 @@ class _Job implements ReportJob {
     _reply.close();
     if (last is ReportFailed) await _discardFiles();
     _events.add(last);
-    await _events.close();
+    unawaited(_events.close());
   }
 
   Future<void> _run() async {
@@ -325,6 +299,10 @@ class _Job implements ReportJob {
       onError: _reply.sendPort,
       onExit: _reply.sendPort,
     );
+    if (_cancelled) {
+      _isolate?.kill(priority: Isolate.immediate);
+      return;
+    }
 
     final port = await _inbox.next();
     if (_cancelled) return;

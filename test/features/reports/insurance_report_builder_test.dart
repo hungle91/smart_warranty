@@ -229,6 +229,25 @@ void main() {
     expect(exports.listSync(), isEmpty);
   });
 
+  test('cancel returns even when nobody listens to the events', () async {
+    final job = builder().start([_item(1)], _options, _strings);
+    await job.cancel().timeout(const Duration(seconds: 5));
+    expect(exports.existsSync() ? exports.listSync() : const [], isEmpty);
+  });
+
+  test('cancelling before the worker is up leaves nothing behind', () async {
+    final job = builder().start(
+      [for (var i = 0; i < 3; i++) _item(i)],
+      _options,
+      _strings,
+    );
+    final events = job.events.toList();
+    await job.cancel();
+    expect((await events).whereType<ReportDone>(), isEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(exports.existsSync() ? exports.listSync() : const [], isEmpty);
+  });
+
   test('too little free space reports storageFull', () async {
     final events = await run(builder(storage: _Storage(1024)), [
       _item(1),

@@ -1,0 +1,344 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
+import '../../../core/utils/result.dart';
+import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/pro_badge.dart';
+import '../../entitlements/providers.dart';
+import '../../items/domain/item_query.dart';
+import '../../taxonomy/domain/classifier.dart';
+import '../../taxonomy/presentation/classifier_display.dart';
+import '../../taxonomy/providers.dart';
+import '../application/report_export_controller.dart';
+import '../application/report_strings.dart';
+
+class ReportExportPage extends ConsumerStatefulWidget {
+  const ReportExportPage({super.key});
+
+  @override
+  ConsumerState<ReportExportPage> createState() => _ReportExportPageState();
+}
+
+class _ReportExportPageState extends ConsumerState<ReportExportPage> {
+  late final TextEditingController _owner;
+  var _started = false;
+  var _exporting = false;
+
+  ReportExportController get _controller =>
+      ref.read(reportExportProvider.notifier);
+
+  @override
+  void initState() {
+    super.initState();
+    _owner = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    final locale = Localizations.localeOf(context).toString();
+    final strings = reportStringsOf(AppLocalizations.of(context));
+    Future.microtask(() => _controller.init(strings, locale));
+  }
+
+  @override
+  void dispose() {
+    _owner.dispose();
+    super.dispose();
+  }
+
+  void _say(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _export() async {
+    if (_exporting) return;
+    _exporting = true;
+    try {
+      await _runExport();
+    } finally {
+      _exporting = false;
+    }
+  }
+
+  Future<void> _runExport() async {
+    final l = AppLocalizations.of(context);
+    final gate = await ref.read(featureGateProvider)(const PdfReport());
+    if (!mounted) return;
+    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+    if (!mounted) return;
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const _ProgressDialog(),
+    );
+    final result = await _controller.export();
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop();
+    switch (result) {
+      case ExportReady ready:
+        await _controller.share(ready);
+        if (mounted && ready.skippedImages > 0) {
+          _say(l.reportSkippedSnack(ready.skippedImages));
+        }
+      case ExportFailed(:final failure):
+        _say(
+          failure is StorageFullFailure
+              ? l.attachErrStorageFull
+              : l.reportExportFailed,
+        );
+      case ExportCancelled():
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = ref.watch(reportExportProvider);
+    ref.listen(reportExportProvider.select((s) => s.ownerName), (_, name) {
+      if (_owner.text != name) _owner.text = name;
+    });
+    final isFree = ref.watch(entitlementProvider) == Entitlement.free;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.reportExportTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(Space.lg),
+        children: [
+          Text(
+            l.reportScopeTitle,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: Space.sm),
+          _ScopePicker(state: s),
+          const SizedBox(height: Space.md),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.reportOptPhotos),
+            value: s.includePhotos,
+            onChanged: _controller.setIncludePhotos,
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.reportOptReceipts),
+            value: s.includeReceipts,
+            onChanged: _controller.setIncludeReceipts,
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.reportOptMask),
+            subtitle: Text(l.reportOptMaskHint),
+            value: s.maskSerial,
+            onChanged: _controller.setMaskSerial,
+          ),
+          const SizedBox(height: Space.sm),
+          TextField(
+            controller: _owner,
+            maxLength: reportOwnerNameMaxLength,
+            decoration: InputDecoration(labelText: l.reportOptOwner),
+            onChanged: _controller.setOwnerName,
+          ),
+          const SizedBox(height: Space.md),
+          Text(
+            l.reportPreviewTitle,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: Space.sm),
+          _Preview(state: s),
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: FilledButton.icon(
+            onPressed: s.itemCount == 0 || s.progress != null ? null : _export,
+            icon: isFree ? const ProBadge() : null,
+            label: Text(l.reportExportAction),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ScopePicker extends ConsumerWidget {
+  const _ScopePicker({required this.state});
+
+  final ReportExportState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final controller = ref.read(reportExportProvider.notifier);
+    final labels = {
+      ScopeKind.all: l.filterAll,
+      ScopeKind.room: l.fieldRoom,
+      ScopeKind.category: l.fieldCategory,
+      ScopeKind.status: l.reportScopeStatus,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: Space.sm,
+          children: [
+            for (final kind in ScopeKind.values)
+              ChoiceChip(
+                label: Text(labels[kind]!),
+                selected: state.scopeKind == kind,
+                onSelected: (_) => controller.setScopeKind(kind),
+              ),
+          ],
+        ),
+        if (state.scopeKind == ScopeKind.room ||
+            state.scopeKind == ScopeKind.category)
+          _ClassifierDropdown(
+            kind: state.scopeKind == ScopeKind.room
+                ? ClassifierKind.room
+                : ClassifierKind.category,
+            selected: state.scopeId,
+            onChanged: controller.setScopeId,
+          ),
+        if (state.scopeKind == ScopeKind.status)
+          Padding(
+            padding: const EdgeInsets.only(top: Space.sm),
+            child: DropdownButtonFormField<StatusFilter>(
+              initialValue: state.status,
+              items: [
+                DropdownMenuItem(
+                  value: StatusFilter.expiringSoon,
+                  child: Text(l.statusExpiringSoon),
+                ),
+                DropdownMenuItem(
+                  value: StatusFilter.expired,
+                  child: Text(l.statusExpired),
+                ),
+              ],
+              onChanged: (v) {
+                if (v != null) controller.setStatus(v);
+              },
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ClassifierDropdown extends ConsumerWidget {
+  const _ClassifierDropdown({
+    required this.kind,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  final ClassifierKind kind;
+  final String? selected;
+  final ValueChanged<String?> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final all = ref.watch(classifiersProvider((kind, true))).value ?? const [];
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.sm),
+      child: DropdownButtonFormField<String>(
+        key: ValueKey(kind),
+        initialValue: all.any((c) => c.id == selected) ? selected : null,
+        hint: Text(l.reportScopePick),
+        isExpanded: true,
+        items: [
+          for (final c in all)
+            DropdownMenuItem(
+              value: c.id,
+              child: Text(classifierDisplayName(l, c)),
+            ),
+        ],
+        onChanged: onChanged,
+      ),
+    );
+  }
+}
+
+class _Preview extends StatelessWidget {
+  const _Preview({required this.state});
+
+  final ReportExportState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    Widget body;
+    if (state.itemCount == 0 && !state.previewLoading) {
+      body = Center(child: Text(l.reportPreviewEmpty));
+    } else if (state.preview != null) {
+      body = Stack(
+        fit: StackFit.expand,
+        children: [
+          Opacity(
+            opacity: state.previewLoading ? 0.4 : 1,
+            child: Image.memory(
+              state.preview!,
+              fit: BoxFit.contain,
+              gaplessPlayback: true,
+            ),
+          ),
+          if (state.previewLoading)
+            const Center(child: CircularProgressIndicator()),
+        ],
+      );
+    } else if (state.previewFailed) {
+      body = Center(child: Text(l.reportPreviewFailed));
+    } else {
+      body = const Center(child: CircularProgressIndicator());
+    }
+    return Semantics(
+      label: l.reportPreviewTitle,
+      child: Card(
+        margin: EdgeInsets.zero,
+        color: theme.colorScheme.surfaceContainerLow,
+        child: AspectRatio(aspectRatio: 210 / 297, child: body),
+      ),
+    );
+  }
+}
+
+class _ProgressDialog extends ConsumerWidget {
+  const _ProgressDialog();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final progress = ref.watch(reportExportProvider).progress;
+    final total = progress?.total ?? 0;
+    final done = progress?.done ?? 0;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) ref.read(reportExportProvider.notifier).cancelExport();
+      },
+      child: AlertDialog(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.reportGenerating(done, total)),
+            const SizedBox(height: Space.md),
+            LinearProgressIndicator(value: total == 0 ? null : done / total),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: ref.read(reportExportProvider.notifier).cancelExport,
+            child: Text(l.actionCancel),
+          ),
+        ],
+      ),
+    );
+  }
+}

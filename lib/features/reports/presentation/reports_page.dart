@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,7 +59,7 @@ class _Content extends StatelessWidget {
         _BreakdownCard(),
         const SizedBox(height: Space.lg),
         FilledButton.icon(
-          onPressed: null,
+          onPressed: () => context.push('/reports/export'),
           icon: const ProBadge(),
           label: Text(l.reportsExportPdf),
         ),

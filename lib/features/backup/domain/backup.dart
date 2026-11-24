@@ -1,0 +1,139 @@
+import 'dart:io';
+
+import '../../../core/utils/result.dart';
+
+const backupFormat = 'smart-warranty-backup';
+const backupFormatVersion = 1;
+const backupMinPasswordLength = 12;
+const backupSoftLimitBytes = 2 * 1024 * 1024 * 1024;
+const backupLastAtKey = 'last_backup_at';
+
+/// Preferences that make sense on another phone. App lock, the free scan
+/// counter and similar belong to the device and stay out.
+const backupSettingKeys = [
+  'expiring_soon_days',
+  'sort_mode',
+  'reminder_offsets',
+  'reminder_time',
+  'reminders_enabled',
+  'report_owner_name',
+];
+
+enum BackupPasswordError { tooShort }
+
+enum BackupLimitError { tooLarge }
+
+/// Null when the password is long enough. Counted in characters, not bytes.
+ValidationFailure? checkBackupPassword(String password) =>
+    password.runes.length < backupMinPasswordLength
+    ? const ValidationFailure('password too short', [
+        BackupPasswordError.tooShort,
+      ])
+    : null;
+
+class BackupOptions {
+  const BackupOptions({this.includeFiles = true, this.thumbnailsOnly = false});
+
+  /// Free backups leave the attachment files out.
+  final bool includeFiles;
+
+  /// Keep the thumbnail instead of the original image, to make the file
+  /// smaller. Ignored when [includeFiles] is false.
+  final bool thumbnailsOnly;
+}
+
+class BackupFileRef {
+  const BackupFileRef({
+    required this.id,
+    required this.size,
+    required this.blobPath,
+    this.thumbPath,
+  });
+
+  final String id;
+
+  /// Size of the original file, as recorded when it was attached.
+  final int size;
+  final String blobPath;
+  final String? thumbPath;
+}
+
+/// Everything small enough to hold at once. Attachment bytes are not here:
+/// they are read one at a time through [BackupSource.openFile].
+class BackupData {
+  const BackupData({
+    required this.schemaVersion,
+    required this.tables,
+    required this.files,
+  });
+
+  final int schemaVersion;
+
+  /// Table name to JSON lines, one entity per line, fields decrypted.
+  final Map<String, List<String>> tables;
+  final List<BackupFileRef> files;
+
+  Map<String, int> get counts => {
+    for (final e in tables.entries) e.key: e.value.length,
+  };
+}
+
+class BackupEstimate {
+  const BackupEstimate({
+    required this.items,
+    required this.files,
+    required this.bytes,
+  });
+
+  final int items;
+  final int files;
+  final int bytes;
+
+  bool get exceedsSoftLimit => bytes > backupSoftLimitBytes;
+}
+
+abstract interface class BackupSource {
+  Future<Result<BackupData>> read(BackupOptions options);
+
+  /// Bytes of one attachment (or its thumbnail), in pieces.
+  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options);
+}
+
+sealed class BackupEvent {
+  const BackupEvent();
+}
+
+class BackupProgress extends BackupEvent {
+  const BackupProgress(this.done, this.total);
+
+  final int done;
+  final int total;
+}
+
+class BackupReady extends BackupEvent {
+  const BackupReady(this.path, {this.skippedFiles = 0});
+
+  final String path;
+
+  /// Attachment files that could not be read and are not in the backup.
+  final int skippedFiles;
+}
+
+class BackupFailed extends BackupEvent {
+  const BackupFailed(this.failure);
+
+  final AppFailure failure;
+}
+
+abstract interface class BackupJob {
+  Stream<BackupEvent> get events;
+
+  /// Stops the work and removes the partial file. Does nothing once done.
+  Future<void> cancel();
+}
+
+/// Copies a finished backup to a place the user picks.
+abstract interface class BackupSaver {
+  /// The URI it was saved to, or null when the user backed out of the picker.
+  Future<Result<String?>> save(File file, String fileName);
+}

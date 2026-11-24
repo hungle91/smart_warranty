@@ -894,6 +894,58 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get reportExportTitle => 'Insurance PDF report';
+
+  @override
+  String get reportScopeTitle => 'What to include';
+
+  @override
+  String get reportScopeStatus => 'Status';
+
+  @override
+  String get reportScopePick => 'Choose…';
+
+  @override
+  String get reportOptPhotos => 'Include item photos';
+
+  @override
+  String get reportOptReceipts => 'Include receipts in the appendix';
+
+  @override
+  String get reportOptMask => 'Hide serial numbers';
+
+  @override
+  String get reportOptMaskHint => 'Only the last 4 characters are shown';
+
+  @override
+  String get reportOptOwner => 'Owner name (optional)';
+
+  @override
+  String get reportPreviewTitle => 'Preview of page 1';
+
+  @override
+  String get reportPreviewEmpty => 'No items in this scope';
+
+  @override
+  String get reportPreviewFailed => 'The preview could not be shown';
+
+  @override
+  String get reportExportAction => 'Export & share';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'Creating PDF… $done/$total items';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '$count images could not be included in the report';
+  }
+
+  @override
+  String get reportExportFailed => 'The PDF could not be created';
+
+  @override
   String get notifChannelWarranty => 'Warranty reminders';
 
   @override
