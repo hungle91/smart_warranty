@@ -1,5 +1,7 @@
 import 'db/app_database.dart';
 
+const appLockEnabledKey = 'app_lock_enabled';
+
 class SettingsStore {
   SettingsStore(this._db);
 

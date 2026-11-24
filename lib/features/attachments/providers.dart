@@ -5,36 +5,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/entitlements/feature_gate.dart';
-import '../../core/entitlements/providers.dart';
 import '../../core/files/attachment_processor.dart';
 import '../../core/files/pdf_rasterizer.dart';
 import '../../core/files/printing_pdf_rasterizer.dart';
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
+import '../entitlements/providers.dart';
 import '../items/providers.dart';
 import 'application/attachment_share_controller.dart';
 import 'application/attachment_use_cases.dart';
-import 'data/drift_attachment_repository.dart';
 import 'application/pending_capture_store.dart';
 import 'data/settings_pending_capture_store.dart';
 import 'data/system_attachment_picker.dart';
 import 'domain/attachment.dart';
 import 'domain/attachment_picker.dart';
-import 'domain/attachment_repository.dart';
 
-final attachmentRepositoryProvider = Provider<AttachmentRepository>(
-  (ref) => DriftAttachmentRepository(
-    ref.watch(appDatabaseProvider),
-    ref.watch(clockProvider),
-  ),
-);
+import 'attachment_repository_provider.dart';
+
+export 'attachment_repository_provider.dart';
 
 final pdfRasterizerProvider = Provider<PdfRasterizer>(
   (ref) => const PrintingPdfRasterizer(),
 );
 
 final attachmentLimitCheckProvider = Provider<AttachmentLimitCheck>((ref) {
-  final check = ref.watch(gateCheckProvider);
+  final check = ref.watch(featureGateProvider);
   return (itemId, kind) async => switch (await check(
     AttachFile(isReceipt: kind == AttachmentKind.receipt),
     itemId: itemId,

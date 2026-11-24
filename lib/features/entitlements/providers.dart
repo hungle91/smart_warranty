@@ -1,0 +1,44 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/entitlements/feature_gate.dart';
+import '../../core/entitlements/providers.dart';
+import '../../core/providers.dart';
+import '../../core/settings_store.dart';
+import '../attachments/attachment_repository_provider.dart';
+import '../attachments/domain/attachment.dart';
+import '../items/providers.dart';
+
+typedef GateCheck = Future<GateResult> Function(
+  Feature feature, {
+  String? itemId,
+});
+
+final featureGateProvider = Provider<GateCheck>((ref) {
+  const gate = FeatureGate();
+  return (feature, {itemId}) async {
+    if (ref.read(entitlementProvider) == Entitlement.premium) {
+      return gate.check(feature, const FeatureGateContext(isPremium: true));
+    }
+    final files = feature is AttachFile && itemId != null
+        ? await ref.read(attachmentRepositoryProvider).watchByItem(itemId).first
+        : const <Attachment>[];
+    return gate.check(
+      feature,
+      FeatureGateContext(
+        isPremium: false,
+        itemCount: feature is AddItem
+            ? await ref.read(itemRepositoryProvider).countLive()
+            : 0,
+        attachmentCount: files.length,
+        hasReceipt: files.any((a) => a.kind == AttachmentKind.receipt),
+        ocrUsesThisMonth: feature is ScanReceipt
+            ? await ref.read(ocrQuotaCounterProvider).used()
+            : 0,
+        appLockEnabled:
+            feature is EnableAppLock &&
+            await ref.read(settingsStoreProvider).read(appLockEnabledKey) ==
+                'true',
+      ),
+    );
+  };
+});

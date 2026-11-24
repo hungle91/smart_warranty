@@ -5,6 +5,7 @@ import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/ocr_quota_counter.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
+import 'package:smart_warranty/features/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
@@ -97,7 +98,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await counter.recordUse(filled: true);
       }
-      final check = c.read(gateCheckProvider);
+      final check = c.read(featureGateProvider);
       expect(await check(const ScanReceipt()), isA<Blocked>());
 
       await SettingsStore(db).write(OcrQuotaCounter.monthKey, '2026-10');
@@ -115,18 +116,18 @@ void main() {
 
   test('25 live plus 3 deleted items block adding', () async {
     final c = container(const [], items: items(live: 25, deleted: 3));
-    final r = await c.read(gateCheckProvider)(const AddItem());
+    final r = await c.read(featureGateProvider)(const AddItem());
     expect((r as Blocked).reason, BlockReason.itemsLimit);
   });
 
   test('24 live plus 3 deleted items still allow adding', () async {
     final c = container(const [], items: items(live: 24, deleted: 3));
-    expect(await c.read(gateCheckProvider)(const AddItem()), isA<Allowed>());
+    expect(await c.read(featureGateProvider)(const AddItem()), isA<Allowed>());
   });
 
   test('app lock already on stays allowed for Free', () async {
     final c = container(const []);
-    final check = c.read(gateCheckProvider);
+    final check = c.read(featureGateProvider);
     expect(await check(const EnableAppLock()), isA<Blocked>());
     await SettingsStore(db).write(appLockEnabledKey, 'true');
     expect(await check(const EnableAppLock()), isA<Allowed>());

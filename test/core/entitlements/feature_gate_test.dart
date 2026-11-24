@@ -58,6 +58,14 @@ void main() {
     });
   });
 
+  test('over the item limit only adding an item is blocked', () {
+    final c = free(items: 40);
+    blocked(const AddItem(), c, BlockReason.itemsLimit);
+    allowed(const ScanReceipt(), c);
+    allowed(const AttachFile(isReceipt: false), c);
+    allowed(const DisableAppLock(), c);
+  });
+
   group('attachments', () {
     test('3 photos and no invoice still accepts the first invoice', () {
       allowed(

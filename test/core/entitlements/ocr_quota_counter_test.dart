@@ -31,6 +31,13 @@ void main() {
     expect(await counter.used(), 0);
   });
 
+  test('overlapping scans are all counted', () async {
+    await Future.wait([
+      for (var i = 0; i < 5; i++) counter.recordUse(filled: true),
+    ]);
+    expect(await counter.used(), 5);
+  });
+
   test('a new calendar month starts again from zero', () async {
     await counter.recordUse(filled: true);
     now = DateTime(2026, 12, 1, 0, 5);

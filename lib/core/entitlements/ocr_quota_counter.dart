@@ -22,10 +22,15 @@ class OcrQuotaCounter {
     return int.tryParse(await _settings.read(usesKey) ?? '') ?? 0;
   }
 
-  Future<void> recordUse({required bool filled}) async {
-    if (!filled) return;
-    final next = await used() + 1;
-    await _settings.write(monthKey, _month);
-    await _settings.write(usesKey, '$next');
+  var _pending = Future<void>.value();
+
+  /// Serialised so two overlapping scans cannot lose a count.
+  Future<void> recordUse({required bool filled}) {
+    if (!filled) return Future.value();
+    return _pending = _pending.then((_) async {
+      final next = await used() + 1;
+      await _settings.write(monthKey, _month);
+      await _settings.write(usesKey, '$next');
+    });
   }
 }
