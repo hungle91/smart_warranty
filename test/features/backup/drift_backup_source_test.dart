@@ -1,0 +1,211 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:cryptography/cryptography.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/crypto/file_cipher.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/files/attachment_store.dart';
+import 'package:smart_warranty/core/files/device_storage.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/backup/data/drift_backup_source.dart';
+import 'package:smart_warranty/features/backup/domain/backup.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+
+class _Storage implements DeviceStorage {
+  @override
+  Future<int?> freeBytes(String path) async => null;
+
+  @override
+  Future<void> syncDirectory(String path) async {}
+}
+
+void main() {
+  late AppDatabase db;
+  late Directory tmp;
+  late AttachmentStore store;
+  late DriftBackupSource source;
+  late DriftItemRepository items;
+  late SaveItem save;
+  final now = DateTime.utc(2026, 6, 15, 10);
+  final key = SecretKey(List.filled(32, 3));
+
+  setUp(() async {
+    db = AppDatabase(NativeDatabase.memory());
+    tmp = await Directory.systemTemp.createTemp('backup_source');
+    final crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
+    store = AttachmentStore(
+      root: Directory('${tmp.path}/files'),
+      cache: Directory('${tmp.path}/cache'),
+      cipher: FileCipher(() async => key),
+      storage: _Storage(),
+    );
+    items = DriftItemRepository(db, Ok(crypto), () => now);
+    save = SaveItem(items, () => now);
+    source = DriftBackupSource(db, Ok(crypto), Ok(store));
+  });
+  tearDown(() async {
+    await db.close();
+    await tmp.delete(recursive: true);
+  });
+
+  Future<Item> add(String name, {String? serial, String? notes}) async =>
+      ((await save(
+        Item(
+          id: '',
+          name: name,
+          serial: serial,
+          notes: notes,
+          invoiceNo: 'INV-1',
+          price: const Money(1000, 'VND'),
+        ),
+      )) as Ok<Item>).value;
+
+  Future<void> attach(
+    String id,
+    String itemId, {
+    required Uint8List bytes,
+    Uint8List? thumb,
+    bool deleted = false,
+  }) async {
+    final stored =
+        ((await store.put(id, bytes, thumb)) as Ok<StoredFiles>).value;
+    await db
+        .into(db.attachments)
+        .insert(
+          AttachmentsCompanion.insert(
+            id: id,
+            itemId: itemId,
+            kind: 'PHOTO',
+            mimeType: 'image/jpeg',
+            fileName: '$id.jpg',
+            blobPath: stored.blobPath,
+            thumbPath: Value(stored.thumbPath),
+            sizeBytes: bytes.length,
+            sha256: 'x',
+            source: 'GALLERY',
+            createdAt: now.millisecondsSinceEpoch,
+            deletedAt: Value(deleted ? 1 : null),
+          ),
+        );
+  }
+
+  Future<BackupData> read([BackupOptions o = const BackupOptions()]) async =>
+      (await source.read(o) as Ok<BackupData>).value;
+
+  List<Map<String, dynamic>> rows(BackupData d, String table) => [
+    for (final l in d.tables[table]!) jsonDecode(l) as Map<String, dynamic>,
+  ];
+
+  test('items carry the decrypted serial, invoice number and notes', () async {
+    await add('Washer', serial: 'SN-SECRET-9', notes: 'bought at the mall');
+    final item = rows(await read(), 'items').single;
+    expect(item['name'], 'Washer');
+    expect(item['serial'], 'SN-SECRET-9');
+    expect(item['invoiceNo'], 'INV-1');
+    expect(item['notes'], 'bought at the mall');
+    expect(item['priceMinor'], 1000);
+    expect(item.keys, isNot(contains('serialEnc')));
+    expect(item.keys, isNot(contains('serialHash')));
+  });
+
+  test('deleted items, their files and unrelated settings stay out', () async {
+    final live = await add('Live', serial: 'A');
+    final gone = await add('Gone', serial: 'B');
+    await items.softDelete(gone.id);
+    await attach('a1', live.id, bytes: Uint8List.fromList([1, 2, 3]));
+    await attach('a2', gone.id, bytes: Uint8List.fromList([4]));
+    await attach('a3', live.id, bytes: Uint8List.fromList([5]), deleted: true);
+    for (final e in {
+      'sort_mode': 'name',
+      'app_lock_enabled': 'true',
+      'ocr_free_uses': '4',
+    }.entries) {
+      await db
+          .into(db.settings)
+          .insert(SettingsCompanion.insert(key: e.key, value: e.value));
+    }
+
+    final data = await read();
+    expect([for (final i in rows(data, 'items')) i['name']], ['Live']);
+    expect([for (final a in rows(data, 'attachments')) a['id']], ['a1']);
+    expect([for (final f in data.files) f.id], ['a1']);
+    expect([for (final s in rows(data, 'settings')) s['key']], ['sort_mode']);
+    expect(rows(data, 'attachments').single.keys, isNot(contains('blobPath')));
+    expect(data.schemaVersion, AppDatabase.latestSchemaVersion);
+    expect(data.counts['items'], 1);
+  });
+
+  test('files stream back as the original bytes', () async {
+    final live = await add('Live');
+    final bytes = Uint8List.fromList(List.generate(200000, (i) => i & 0xff));
+    await attach('a1', live.id, bytes: bytes);
+    final data = await read();
+    final out = BytesBuilder();
+    await for (final c in source.openFile(
+      data.files.single,
+      const BackupOptions(),
+    )) {
+      out.add(c);
+    }
+    expect(out.takeBytes(), bytes);
+  });
+
+  test('thumbnails only keeps just the thumbnails', () async {
+    final live = await add('Live');
+    final thumb = Uint8List.fromList([9, 9, 9]);
+    await attach('a1', live.id, bytes: Uint8List(1000), thumb: thumb);
+    await attach('a2', live.id, bytes: Uint8List(1000));
+    const options = BackupOptions(thumbnailsOnly: true);
+    final data = await read(options);
+    expect([for (final f in data.files) f.id], ['a1']);
+    final out = BytesBuilder();
+    await for (final c in source.openFile(data.files.single, options)) {
+      out.add(c);
+    }
+    expect(out.takeBytes(), thumb);
+  });
+
+  test('without files nothing is listed and the estimate is zero', () async {
+    final live = await add('Live');
+    await attach('a1', live.id, bytes: Uint8List(1000));
+    const options = BackupOptions(includeFiles: false);
+    final data = await read(options);
+    expect(data.files, isEmpty);
+    final e = estimateOf(data, options);
+    expect([e.items, e.files, e.bytes], [1, 0, 0]);
+  });
+
+  test('the estimate counts items, files and bytes', () async {
+    final live = await add('Live');
+    await attach('a1', live.id, bytes: Uint8List(1000));
+    await attach('a2', live.id, bytes: Uint8List(500));
+    final e = estimateOf(await read(), const BackupOptions());
+    expect([e.items, e.files, e.bytes], [1, 2, 1500]);
+    expect(e.exceedsSoftLimit, isFalse);
+    expect(
+      const BackupEstimate(
+        items: 1,
+        files: 1,
+        bytes: backupSoftLimitBytes + 1,
+      ).exceedsSoftLimit,
+      isTrue,
+    );
+  });
+
+  test('a key that cannot be used fails the read', () async {
+    final broken = DriftBackupSource(
+      db,
+      const Err(CryptoFailure('no key')),
+      Ok(store),
+    );
+    expect(await broken.read(const BackupOptions()), isA<Err<BackupData>>());
+  });
+}

@@ -53,6 +53,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   cryptography: ^2.9.0
   image: ^4.13.1
+  archive: ^4.7.1
   pdf: ^3.13.1
   printing: ^5.15.1
   image_picker: ^1.2.4

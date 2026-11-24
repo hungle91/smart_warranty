@@ -37,6 +37,8 @@ import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
+import 'features/backup/application/backup_writer.dart';
+import 'features/backup/providers.dart';
 import 'features/reminders/providers.dart';
 import 'features/reports/application/insurance_report_builder.dart';
 import 'features/reports/providers.dart';
@@ -76,6 +78,9 @@ Future<void> bootstrap() async {
 
   final exportsDir = Directory(
     p.join((await getTemporaryDirectory()).path, 'exports'),
+  );
+  final backupDir = Directory(
+    p.join((await getTemporaryDirectory()).path, 'backups'),
   );
   final Result<CryptoService> crypto = switch (key) {
     Ok(:final value) => Ok(CryptoService(value)),
@@ -172,9 +177,10 @@ Future<void> bootstrap() async {
       // Without the job, reminders still refresh whenever the app opens.
     }
   });
-  WidgetsBinding.instance.addPostFrameCallback(
-    (_) => InsuranceReportBuilder.cleanExports(exportsDir),
-  );
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    await InsuranceReportBuilder.cleanExports(exportsDir);
+    await BackupWriter.cleanDir(backupDir);
+  });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await value.cleanupOnStart();
@@ -205,6 +211,7 @@ Future<void> bootstrap() async {
       cryptoServiceProvider.overrideWithValue(crypto),
       attachmentStoreProvider.overrideWithValue(attachmentStore),
       reportExportsDirProvider.overrideWithValue(exportsDir),
+      backupDirProvider.overrideWithValue(backupDir),
       entitlementServiceProvider.overrideWithValue(entitlements),
       secureWindowProvider.overrideWithValue(secureWindow),
       linkOpenerProvider.overrideWithValue(openLink),

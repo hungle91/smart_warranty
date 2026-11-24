@@ -86,6 +86,10 @@ class AttachmentStore {
     }
   }
 
+  /// The decrypted bytes in pieces, for files too large to hold at once.
+  Stream<Uint8List> openRead(String cipherId, String path) =>
+      cipher.decrypt(cipherId, _file(path).openRead());
+
   Future<Result<Uint8List>> readThumbnail(String id, String path) =>
       readBytes(_thumbId(id), path);
 

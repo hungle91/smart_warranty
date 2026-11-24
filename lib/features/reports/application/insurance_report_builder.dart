@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 import '../../../core/files/device_storage.dart';
 import '../../../core/files/pdf_rasterizer.dart';
 import '../../../core/utils/clock.dart';
+import '../../../core/utils/isolate_inbox.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/item.dart';
@@ -188,35 +189,6 @@ class InsuranceReportBuilder implements ReportBuilder {
   }
 }
 
-class _Inbox {
-  final _queue = <Object?>[];
-  Completer<Object?>? _waiting;
-  var _closed = false;
-
-  void add(Object? message) {
-    final waiting = _waiting;
-    if (waiting != null) {
-      _waiting = null;
-      waiting.complete(message);
-    } else {
-      _queue.add(message);
-    }
-  }
-
-  void close() {
-    _closed = true;
-    final waiting = _waiting;
-    _waiting = null;
-    waiting?.complete(null);
-  }
-
-  Future<Object?> next() {
-    if (_queue.isNotEmpty) return Future.value(_queue.removeAt(0));
-    if (_closed) return Future.value();
-    return (_waiting = Completer<Object?>()).future;
-  }
-}
-
 class _Job implements ReportJob {
   _Job(this._builder, this._items, this._options, this._strings);
 
@@ -225,7 +197,7 @@ class _Job implements ReportJob {
   final ReportOptions _options;
   final ReportStrings _strings;
   final _events = StreamController<ReportEvent>();
-  final _inbox = _Inbox();
+  final _inbox = IsolateInbox();
   final _reply = ReceivePort();
   Isolate? _isolate;
   var _cancelled = false;
