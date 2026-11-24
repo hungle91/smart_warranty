@@ -55,6 +55,7 @@ void main() {
     PickedInput? input,
     Completer<void>? gate,
     PdfRasterizer? pdf,
+    FakeSettingsStore? store,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -78,7 +79,10 @@ void main() {
       clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 9)),
       if (pdf != null) pdfRasterizerProvider.overrideWithValue(pdf),
       ocrGatewayProvider.overrideWithValue(ocr),
-      ocrUsageReporterProvider.overrideWithValue(reporter),
+      if (store == null)
+        ocrUsageReporterProvider.overrideWithValue(reporter)
+      else
+        settingsStoreProvider.overrideWithValue(store),
       cameraPermissionGatewayProvider.overrideWithValue(camera),
       receiptParserProvider.overrideWith((ref) async => loadReceiptParser()),
     ];
@@ -141,6 +145,20 @@ void main() {
     expect(find.text('Từ hóa đơn'), findsNWidgets(5));
     expect(find.text('Đã tìm thấy 5 thông tin'), findsOneWidget);
     expect(reporter.reports, [true]);
+  });
+
+  testWidgets('a scan that fills fields costs one free scan', (tester) async {
+    final store = FakeSettingsStore();
+    await pumpReview(tester, store: store);
+    await tester.pump();
+    expect(await container.read(ocrFreeLeftProvider.future), 9);
+  });
+
+  testWidgets('an empty read keeps all ten free scans', (tester) async {
+    final store = FakeSettingsStore();
+    await pumpReview(tester, lines: const [], store: store);
+    await tester.pump();
+    expect(await container.read(ocrFreeLeftProvider.future), 10);
   });
 
   testWidgets('an edited field is what Save hands to SaveItem', (tester) async {
