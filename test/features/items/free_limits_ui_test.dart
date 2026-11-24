@@ -198,6 +198,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PaywallCard), findsNothing);
       expect(find.byType(TextField), findsWidgets);
+      await tester.enterText(find.widgetWithText(TextField, 'Tên đồ *'), 'Mới');
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
+      await tester.pumpAndSettle();
+      expect(repo.updated.single.name, 'Mới');
     });
   });
 
@@ -336,7 +341,7 @@ void main() {
       await tester.tap(find.text('close'));
       await tester.pumpAndSettle();
       expect(files.staged, isEmpty);
-      expect(find.byType(TextField), findsWidgets);
+      expect(find.text('Đồ 1'), findsOneWidget);
     });
 
     testWidgets('staged photos count towards the limit on a new item', (
