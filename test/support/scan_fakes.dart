@@ -1,4 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:smart_warranty/features/scan/application/camera_permission_gate.dart';
+import 'package:smart_warranty/features/scan/application/ocr_service.dart';
+import 'package:smart_warranty/features/scan/application/ocr_usage_reporter.dart';
+import 'package:smart_warranty/features/scan/domain/ocr_script.dart';
 
 class FakeCameraPermissionGateway implements CameraPermissionGateway {
   CameraPermission state = CameraPermission.denied;
@@ -18,4 +23,22 @@ class FakeCameraPermissionGateway implements CameraPermissionGateway {
 
   @override
   Future<void> openSettings() async => settingsOpened++;
+}
+
+class FakeOcrGateway implements OcrGateway {
+  List<String> lines = const [];
+  var reads = 0;
+
+  @override
+  Future<List<String>> recognize(Uint8List image, OcrScript script) async {
+    reads++;
+    return lines;
+  }
+}
+
+class FakeUsageReporter implements OcrUsageReporter {
+  final reports = <bool>[];
+
+  @override
+  void report({required bool filled}) => reports.add(filled);
 }

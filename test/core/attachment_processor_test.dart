@@ -10,7 +10,7 @@ class _FakeRasterizer implements PdfRasterizer {
   _FakeRasterizer(this.png);
   final Uint8List? png;
   @override
-  Future<Uint8List?> firstPage(Uint8List pdf) async => png;
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) async => png;
   @override
   Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
   @override
@@ -20,7 +20,8 @@ class _FakeRasterizer implements PdfRasterizer {
 
 class _ThrowingRasterizer implements PdfRasterizer {
   @override
-  Future<Uint8List?> firstPage(Uint8List pdf) => throw StateError('boom');
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) =>
+      throw StateError('boom');
   @override
   Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
   @override

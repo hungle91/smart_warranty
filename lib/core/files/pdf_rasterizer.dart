@@ -13,8 +13,9 @@ class PdfPageImage {
 }
 
 abstract interface class PdfRasterizer {
-  /// PNG of page 1, or null when the PDF cannot be rendered.
-  Future<Uint8List?> firstPage(Uint8List pdf);
+  /// PNG of page 1, or null when the PDF cannot be rendered. The default dpi
+  /// suits a thumbnail; text recognition needs more.
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72});
 
   /// Pages in order, produced one at a time. Yields at most [limit] + 1
   /// pages, so a caller can tell that the document was cut short.

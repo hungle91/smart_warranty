@@ -128,11 +128,21 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   }
 
   Future<void> _attachScanned() async {
-    final input = ref.read(scanHandoffProvider.notifier).take();
-    if (input == null) return;
+    final capture = ref.read(scanHandoffProvider.notifier).take();
+    if (capture == null) return;
+    final values = capture.values;
+    if (values != null) {
+      _ctrl.restore(values);
+      setState(() {
+        _syncText(values);
+        _openSectionsWithContent(values);
+      });
+    }
+    // The review page already staged the photo in this same strip.
+    if (values != null) return;
     final failure = await ref
         .read(attachmentStripProvider(widget.base?.id).notifier)
-        .addPicked(input, AttachmentKind.receipt);
+        .addPicked(capture.input, AttachmentKind.receipt);
     if (failure == null || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

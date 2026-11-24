@@ -1825,6 +1825,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use a number from 1 to 365'**
   String get remErrRepeat;
+
+  /// No description provided for @scanReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review details'**
+  String get scanReviewTitle;
+
+  /// No description provided for @scanReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the receipt…'**
+  String get scanReading;
+
+  /// No description provided for @scanFoundCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} details'**
+  String scanFoundCount(int count);
+
+  /// No description provided for @scanFromReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'From receipt'**
+  String get scanFromReceipt;
+
+  /// No description provided for @scanTapToEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'—  (tap to enter)'**
+  String get scanTapToEnter;
+
+  /// No description provided for @scanReceiptSays.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt says: {value}'**
+  String scanReceiptSays(String value);
+
+  /// No description provided for @scanUseValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get scanUseValue;
+
+  /// No description provided for @scanNothingRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read any text on the receipt. You can still enter it by hand – the photo is attached.'**
+  String get scanNothingRead;
+
+  /// No description provided for @scanRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get scanRetake;
+
+  /// No description provided for @scanMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get scanMoreDetails;
+
+  /// No description provided for @scanZoomReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom the receipt photo'**
+  String get scanZoomReceipt;
 }
 
 class _AppLocalizationsDelegate

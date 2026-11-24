@@ -1,0 +1,81 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import '../../../core/files/attachment_processor.dart';
+import '../../../core/files/pdf_rasterizer.dart';
+import '../../attachments/domain/attachment_picker.dart';
+import '../domain/ocr_script.dart';
+import '../domain/parsed_receipt.dart';
+import '../domain/receipt_parser.dart';
+
+abstract interface class OcrGateway {
+  /// Text lines in reading order. Throws when recognition fails.
+  Future<List<String>> recognize(Uint8List image, OcrScript script);
+}
+
+const _pdfOcrDpi = 200.0;
+
+/// Never throws: a failed, empty or slow read is an empty [ParsedReceipt], so
+/// the caller has one "nothing found" path.
+class OcrService {
+  OcrService({
+    required this.gateway,
+    required this.rasterizer,
+    required this.parser,
+    this.timeout = const Duration(seconds: 10),
+  });
+
+  final OcrGateway gateway;
+  final PdfRasterizer rasterizer;
+  final ReceiptParser parser;
+  final Duration timeout;
+
+  Future<ParsedReceipt> read(
+    PickedInput input, {
+    required String locale,
+    required String fallbackCurrency,
+    required DateTime today,
+  }) async {
+    try {
+      return await _read(
+        input,
+        locale,
+        fallbackCurrency,
+        today,
+      ).timeout(timeout);
+    } catch (_) {
+      return const ParsedReceipt();
+    }
+  }
+
+  Future<ParsedReceipt> _read(
+    PickedInput input,
+    String locale,
+    String fallbackCurrency,
+    DateTime today,
+  ) async {
+    final image = isPdf(input.bytes)
+        ? await rasterizer.firstPage(input.bytes, dpi: _pdfOcrDpi)
+        : input.bytes;
+    if (image == null) return const ParsedReceipt();
+
+    ParsedReceipt parse(List<String> lines, String rulesLocale) => parser.parse(
+      lines: lines,
+      locale: rulesLocale,
+      today: today,
+      fallbackCurrency: fallbackCurrency,
+    );
+
+    final script = ocrScriptFor(locale);
+    final lines = await gateway.recognize(image, script);
+    final first = parse(lines, locale);
+    if (!first.isEmpty || (script == OcrScript.latin && locale == 'en')) {
+      return first;
+    }
+    // Same image, same recognizer: only the rules differ, so reuse the lines.
+    final latin = script == OcrScript.latin
+        ? lines
+        : await gateway.recognize(image, OcrScript.latin);
+    return parse(latin, 'en');
+  }
+}

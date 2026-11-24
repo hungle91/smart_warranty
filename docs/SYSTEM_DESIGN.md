@@ -501,6 +501,8 @@ flowchart LR
 2. Nếu chưa có: đặt code vào `barcode`. Nếu code là QR có dạng `S/N:` hoặc giống serial, đề nghị điền serial.
 3. Không gọi API UPC ở MVP. Có thể thêm provider sau qua interface `ProductLookup`.
 
+**`OcrService`** (S4.3): `ocrScriptFor(locale)` chọn recognizer; `ru`, `ar`, `th` dùng Latin vì `google_mlkit_text_recognition` 1.0.3 chỉ có Latin, Chinese, Japanese, Korean, Devanagari. Model các script phi-Latin gắn sẵn trong app qua `implementation` trong `android/app/build.gradle.kts`, không tải lúc chạy, và plugin không thêm quyền manifest nào. Kết quả rỗng thì thử lại một lần với Latin + rules `en`; lỗi hoặc quá 10 giây coi như không đọc được. PDF dựng trang 1 ở 200 dpi.
+
 **Document scanner** (v1.1): `google_mlkit_document_scanner` trên Android. Trên iOS dùng `VNDocumentCameraViewController` qua plugin hoặc Platform Channel. Output là PDF hoặc JPEG, đưa vào attachment pipeline.
 
 ### 6.5. Báo cáo PDF bảo hiểm

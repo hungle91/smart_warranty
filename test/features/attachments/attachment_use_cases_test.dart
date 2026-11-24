@@ -24,7 +24,7 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 
 class _NoPdfThumbs implements PdfRasterizer {
   @override
-  Future<Uint8List?> firstPage(Uint8List pdf) async => null;
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) async => null;
   @override
   Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
   @override

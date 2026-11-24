@@ -13,7 +13,6 @@ import 'package:smart_warranty/features/attachments/application/pending_capture_
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
-import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/scan/application/camera_permission_gate.dart';
 import 'package:smart_warranty/features/scan/providers.dart';
@@ -21,6 +20,7 @@ import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
+import '../../support/receipt_loader.dart';
 import '../../support/scan_fakes.dart';
 
 const fridge = Item(id: 'i1', name: 'Tủ lạnh LG');
@@ -44,6 +44,8 @@ void main() {
       settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
       ...backend.overrides,
       cameraPermissionGatewayProvider.overrideWithValue(gateway),
+      ocrGatewayProvider.overrideWithValue(FakeOcrGateway()),
+      receiptParserProvider.overrideWith((ref) async => loadReceiptParser()),
       itemRepositoryProvider.overrideWithValue(FakeItemRepo(items: items)),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),
       classifierRepositoryProvider.overrideWith(
@@ -87,13 +89,13 @@ void main() {
 
   AttachmentStripState strip(WidgetTester tester) {
     final container = ProviderScope.containerOf(
-      tester.element(find.byType(ItemFormBody)),
+      tester.element(find.byType(MaterialApp)),
     );
     return container.read(attachmentStripProvider(null));
   }
 
   void expectReceiptForm(WidgetTester tester, AttachmentSource source) {
-    expect(nameField(), findsOneWidget);
+    expect(find.text('Kiểm tra thông tin'), findsOneWidget);
     final staged = strip(tester).staged.single;
     expect(staged.kind, AttachmentKind.receipt);
     expect(staged.source, source);
@@ -302,7 +304,7 @@ void main() {
       await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       await tapText(tester, 'PDF');
       expect(backend.picker.requested, [PickSource.pdf]);
-      expect(nameField(), findsOneWidget);
+      expect(find.text('Kiểm tra thông tin'), findsOneWidget);
       expect(strip(tester).staged.single.kind, AttachmentKind.receipt);
     });
 

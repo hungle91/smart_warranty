@@ -34,7 +34,7 @@ class AttachmentProcessor {
     if (input.length > maxAttachmentBytes) {
       return _fail(AttachmentError.tooLarge);
     }
-    if (_isPdf(input)) return Ok(await _pdf(input));
+    if (isPdf(input)) return Ok(await _pdf(input));
     if (!_isImage(input)) return _fail(AttachmentError.unsupportedType);
     try {
       final (bytes, thumb) = await Isolate.run(() => _processImage(input));
@@ -73,7 +73,7 @@ class _CorruptImage implements Exception {
   const _CorruptImage();
 }
 
-bool _isPdf(Uint8List b) =>
+bool isPdf(Uint8List b) =>
     b.length >= 5 &&
     b[0] == 0x25 &&
     b[1] == 0x50 &&

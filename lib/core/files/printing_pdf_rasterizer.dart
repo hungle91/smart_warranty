@@ -10,8 +10,8 @@ class PrintingPdfRasterizer implements PdfRasterizer {
   static const _viewerDpi = 144.0;
 
   @override
-  Future<Uint8List?> firstPage(Uint8List pdf) async {
-    await for (final page in Printing.raster(pdf, pages: [0], dpi: 72)) {
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) async {
+    await for (final page in Printing.raster(pdf, pages: [0], dpi: dpi)) {
       return page.toPng();
     }
     return null;

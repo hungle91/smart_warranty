@@ -10,7 +10,7 @@ import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../application/camera_permission_gate.dart';
 import '../providers.dart';
-import 'camera_primer.dart';
+import 'capture_source.dart';
 
 Future<void> showQuickAdd(BuildContext context) => showModalBottomSheet<void>(
   context: context,
@@ -42,56 +42,8 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   }
 
   Future<void> _scan() async {
-    final access = await _gate.check();
-    if (!mounted) return;
-    switch (access) {
-      case CameraAccess.granted:
-        if (!mounted) return;
-        final action = await showCameraPrimer(context, CameraPrimer.tip);
-        if (action == CameraPrimerAction.openCamera) {
-          await _pick(PickSource.camera);
-        }
-      case CameraAccess.askFirst:
-        if (!mounted) return;
-        final action = await showCameraPrimer(context, CameraPrimer.askFirst);
-        switch (action) {
-          case CameraPrimerAction.allow:
-            await _request();
-          case CameraPrimerAction.choosePhoto:
-            await _pick(PickSource.gallery);
-          default:
-        }
-      case CameraAccess.blocked:
-        await _blocked();
-    }
-  }
-
-  Future<void> _request() async {
-    final result = await _gate.request();
-    if (!mounted) return;
-    switch (result) {
-      case CameraRequestResult.granted:
-        await _pick(PickSource.camera);
-      case CameraRequestResult.denied:
-        final action = await showCameraPrimer(context, CameraPrimer.denied);
-        if (action == CameraPrimerAction.choosePhoto) {
-          await _pick(PickSource.gallery);
-        }
-      case CameraRequestResult.blocked:
-        await _blocked();
-    }
-  }
-
-  Future<void> _blocked() async {
-    if (!mounted) return;
-    final action = await showCameraPrimer(context, CameraPrimer.blocked);
-    switch (action) {
-      case CameraPrimerAction.openSettings:
-        await _gate.openSettings();
-      case CameraPrimerAction.choosePhoto:
-        await _pick(PickSource.gallery);
-      default:
-    }
+    final source = await chooseCaptureSource(context, _gate);
+    if (source != null && mounted) await _pick(source);
   }
 
   Future<void> _chooseExisting() async {
@@ -138,7 +90,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
         break;
       case Ok():
         if (mounted) navigator.pop();
-        router.push('/item/new?source=scan');
+        router.push('/item/scan-review');
     }
   }
 

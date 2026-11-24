@@ -25,7 +25,7 @@ class _FakePdf implements PdfRasterizer {
   final _png = img.encodePng(img.Image(width: 100, height: 140));
 
   @override
-  Future<Uint8List?> firstPage(Uint8List pdf) async => null;
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) async => null;
 
   @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) async* {

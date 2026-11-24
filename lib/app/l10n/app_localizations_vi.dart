@@ -1037,4 +1037,42 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get remErrRepeat => 'Nhập số từ 1 đến 365';
+
+  @override
+  String get scanReviewTitle => 'Kiểm tra thông tin';
+
+  @override
+  String get scanReading => 'Đang đọc hóa đơn…';
+
+  @override
+  String scanFoundCount(int count) {
+    return 'Đã tìm thấy $count thông tin';
+  }
+
+  @override
+  String get scanFromReceipt => 'Từ hóa đơn';
+
+  @override
+  String get scanTapToEnter => '—  (chạm để nhập)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'Hóa đơn ghi: $value';
+  }
+
+  @override
+  String get scanUseValue => 'Dùng';
+
+  @override
+  String get scanNothingRead =>
+      'Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm.';
+
+  @override
+  String get scanRetake => 'Chụp lại';
+
+  @override
+  String get scanMoreDetails => 'Thêm chi tiết';
+
+  @override
+  String get scanZoomReceipt => 'Phóng to ảnh hóa đơn';
 }

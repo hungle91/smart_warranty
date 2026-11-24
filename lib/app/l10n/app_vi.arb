@@ -521,5 +521,30 @@
   "remErrTitleLong": "Tối đa 80 ký tự",
   "remErrDate": "Chọn ngày",
   "remErrPast": "Chọn hôm nay hoặc ngày sau",
-  "remErrRepeat": "Nhập số từ 1 đến 365"
+  "remErrRepeat": "Nhập số từ 1 đến 365",
+  "scanReviewTitle": "Kiểm tra thông tin",
+  "scanReading": "Đang đọc hóa đơn…",
+  "scanFoundCount": "Đã tìm thấy {count} thông tin",
+  "scanFromReceipt": "Từ hóa đơn",
+  "scanTapToEnter": "—  (chạm để nhập)",
+  "scanReceiptSays": "Hóa đơn ghi: {value}",
+  "scanUseValue": "Dùng",
+  "scanNothingRead": "Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm.",
+  "scanRetake": "Chụp lại",
+  "scanMoreDetails": "Thêm chi tiết",
+  "scanZoomReceipt": "Phóng to ảnh hóa đơn",
+  "@scanFoundCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@scanReceiptSays": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

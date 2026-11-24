@@ -1071,4 +1071,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remErrRepeat => 'Use a number from 1 to 365';
+
+  @override
+  String get scanReviewTitle => 'Review details';
+
+  @override
+  String get scanReading => 'Reading the receipt…';
+
+  @override
+  String scanFoundCount(int count) {
+    return 'Found $count details';
+  }
+
+  @override
+  String get scanFromReceipt => 'From receipt';
+
+  @override
+  String get scanTapToEnter => '—  (tap to enter)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'Receipt says: $value';
+  }
+
+  @override
+  String get scanUseValue => 'Use';
+
+  @override
+  String get scanNothingRead =>
+      'Couldn\'t read any text on the receipt. You can still enter it by hand – the photo is attached.';
+
+  @override
+  String get scanRetake => 'Retake';
+
+  @override
+  String get scanMoreDetails => 'More details';
+
+  @override
+  String get scanZoomReceipt => 'Zoom the receipt photo';
 }

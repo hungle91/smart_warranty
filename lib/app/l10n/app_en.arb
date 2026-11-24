@@ -659,5 +659,30 @@
   "remErrTitleLong": "Use at most 80 characters",
   "remErrDate": "Choose a date",
   "remErrPast": "Choose today or a later date",
-  "remErrRepeat": "Use a number from 1 to 365"
+  "remErrRepeat": "Use a number from 1 to 365",
+  "scanReviewTitle": "Review details",
+  "scanReading": "Reading the receipt…",
+  "scanFoundCount": "Found {count} details",
+  "scanFromReceipt": "From receipt",
+  "scanTapToEnter": "—  (tap to enter)",
+  "scanReceiptSays": "Receipt says: {value}",
+  "scanUseValue": "Use",
+  "scanNothingRead": "Couldn't read any text on the receipt. You can still enter it by hand – the photo is attached.",
+  "scanRetake": "Retake",
+  "scanMoreDetails": "More details",
+  "scanZoomReceipt": "Zoom the receipt photo",
+  "@scanFoundCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@scanReceiptSays": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }
