@@ -1352,6 +1352,78 @@ abstract class AppLocalizations {
   /// **'No prices yet'**
   String get tileValueNone;
 
+  /// No description provided for @reportsAddPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a purchase price to see total value'**
+  String get reportsAddPrice;
+
+  /// No description provided for @reportsActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} under warranty'**
+  String reportsActive(int count);
+
+  /// No description provided for @reportsTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty over time'**
+  String get reportsTimelineTitle;
+
+  /// No description provided for @reportsTimelineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Items whose warranty ends each month, next 12 months'**
+  String get reportsTimelineHint;
+
+  /// No description provided for @reportsChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar chart of warranty expiries over the next 12 months. The table below lists every month.'**
+  String get reportsChartSemantics;
+
+  /// No description provided for @reportsTableToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'View as table'**
+  String get reportsTableToggle;
+
+  /// No description provided for @reportsTableMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get reportsTableMonth;
+
+  /// No description provided for @reportsTableCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Items expiring'**
+  String get reportsTableCount;
+
+  /// No description provided for @reportsMonthItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {count} items'**
+  String reportsMonthItems(String month, int count);
+
+  /// No description provided for @reportsBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By room / category'**
+  String get reportsBreakdownTitle;
+
+  /// No description provided for @reportsFromV11.
+  ///
+  /// In en, this message translates to:
+  /// **'From v1.1'**
+  String get reportsFromV11;
+
+  /// No description provided for @reportsExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export insurance PDF report'**
+  String get reportsExportPdf;
+
   /// No description provided for @notifChannelWarranty.
   ///
   /// In en, this message translates to:

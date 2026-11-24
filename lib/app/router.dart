@@ -12,6 +12,7 @@ import '../features/items/presentation/recently_deleted_page.dart';
 import '../features/paywall/presentation/paywall_page.dart';
 import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
+import '../features/reports/presentation/reports_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
 import 'shell/app_shell.dart';
@@ -43,8 +44,7 @@ GoRouter createRouter() => GoRouter(
           routes: [
             GoRoute(
               path: '/reports',
-              builder: (context, state) =>
-                  TitledPlaceholderPage(title: (l) => l.navReports),
+              builder: (context, state) => const ReportsPage(),
             ),
           ],
         ),

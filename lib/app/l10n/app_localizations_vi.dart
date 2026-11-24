@@ -770,6 +770,48 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tileValueNone => 'Chưa có giá';
 
   @override
+  String get reportsAddPrice => 'Thêm giá mua để thấy tổng giá trị';
+
+  @override
+  String reportsActive(int count) {
+    return '$count còn bảo hành';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'Bảo hành theo thời gian';
+
+  @override
+  String get reportsTimelineHint =>
+      'Số đồ hết bảo hành mỗi tháng, 12 tháng tới';
+
+  @override
+  String get reportsChartSemantics =>
+      'Biểu đồ cột số đồ hết bảo hành trong 12 tháng tới. Bảng bên dưới liệt kê từng tháng.';
+
+  @override
+  String get reportsTableToggle => 'Xem dạng bảng';
+
+  @override
+  String get reportsTableMonth => 'Tháng';
+
+  @override
+  String get reportsTableCount => 'Đồ hết hạn';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count đồ';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'Theo phòng / danh mục';
+
+  @override
+  String get reportsFromV11 => 'Từ v1.1';
+
+  @override
+  String get reportsExportPdf => 'Xuất báo cáo PDF cho bảo hiểm';
+
+  @override
   String get notifChannelWarranty => 'Nhắc bảo hành';
 
   @override

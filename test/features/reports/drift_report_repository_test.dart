@@ -1,0 +1,117 @@
+import 'dart:typed_data';
+
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/reports/data/drift_report_repository.dart';
+import 'package:smart_warranty/features/reports/domain/report.dart';
+
+void main() {
+  late AppDatabase db;
+  late DriftItemRepository items;
+  late SaveItem save;
+  late DriftReportRepository reports;
+  final now = DateTime.utc(2026, 6, 15, 10);
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    items = DriftItemRepository(
+      db,
+      Ok(CryptoService(Uint8List.fromList(List.filled(32, 7)))),
+      () => now,
+    );
+    save = SaveItem(items, () => now);
+    reports = DriftReportRepository(db);
+  });
+  tearDown(() => db.close());
+
+  Future<Item> add({
+    String name = 'A',
+    Money? price,
+    DateTime? warrantyEnd,
+  }) async => (await save(
+    Item(
+      id: '',
+      name: name,
+      price: price,
+      purchaseDate: DateTime.utc(2026, 1, 1),
+      warranty: warrantyEnd == null ? null : WarrantyUntil(warrantyEnd),
+    ),
+  ) as Ok<Item>).value;
+
+  Future<ReportSnapshot> load() => reports.watch(today: now).first;
+
+  test('timeline has 12 months from the current one, zero-filled', () async {
+    final r = await load();
+    expect(r.months.length, 12);
+    expect(r.months.first, const MonthCount(2026, 6, 0));
+    expect(r.months.last, const MonthCount(2027, 5, 0));
+  });
+
+  test('counts items by warranty end month, month edges included', () async {
+    await add(name: 'early', warrantyEnd: DateTime.utc(2026, 6, 1));
+    await add(name: 'past-this-month', warrantyEnd: DateTime.utc(2026, 6, 10));
+    await add(name: 'last-day', warrantyEnd: DateTime.utc(2026, 6, 30));
+    await add(name: 'next-first', warrantyEnd: DateTime.utc(2026, 7, 1));
+    await add(name: 'year-end', warrantyEnd: DateTime.utc(2026, 12, 31));
+    await add(name: 'last-bucket', warrantyEnd: DateTime.utc(2027, 5, 31));
+    await add(name: 'beyond', warrantyEnd: DateTime.utc(2027, 6, 1));
+    await add(name: 'before', warrantyEnd: DateTime.utc(2026, 5, 31));
+    final r = await load();
+    final m = {for (final c in r.months) c.year * 100 + c.month: c.count};
+    expect(m[202606], 3);
+    expect(m[202607], 1);
+    expect(m[202612], 1);
+    expect(m[202705], 1);
+    expect(r.months.fold(0, (a, b) => a + b.count), 6);
+  });
+
+  test('deleted items and items without warranty skip the timeline', () async {
+    final gone = await add(name: 'gone', warrantyEnd: DateTime.utc(2026, 8, 1));
+    await add(name: 'none');
+    await items.softDelete(gone.id);
+    final r = await load();
+    expect(r.months.fold(0, (a, b) => a + b.count), 0);
+    expect(r.itemCount, 1);
+  });
+
+  test('active count includes the last warranty day, not expired', () async {
+    await add(name: 'today', warrantyEnd: DateTime.utc(2026, 6, 15));
+    await add(name: 'later', warrantyEnd: DateTime.utc(2027, 1, 1));
+    await add(name: 'yesterday', warrantyEnd: DateTime.utc(2026, 6, 14));
+    await add(name: 'none');
+    final r = await load();
+    expect(r.itemCount, 4);
+    expect(r.activeCount, 2);
+  });
+
+  test(
+    'totals per currency, largest first, deleted and unpriced out',
+    () async {
+      await add(name: 'a', price: const Money(1000000, 'VND'));
+      await add(name: 'b', price: const Money(500000, 'VND'));
+      await add(name: 'c', price: const Money(2500, 'USD'));
+      await add(name: 'd');
+      final gone = await add(name: 'e', price: const Money(9999999, 'VND'));
+      await items.softDelete(gone.id);
+      expect((await load()).totals, const [
+        CurrencyTotal('VND', 1500000),
+        CurrencyTotal('USD', 2500),
+      ]);
+    },
+  );
+
+  test('empty database gives zero counts and no totals', () async {
+    final r = await load();
+    expect(r.itemCount, 0);
+    expect(r.activeCount, 0);
+    expect(r.totals, isEmpty);
+  });
+}

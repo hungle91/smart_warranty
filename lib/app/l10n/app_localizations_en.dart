@@ -785,6 +785,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tileValueNone => 'No prices yet';
 
   @override
+  String get reportsAddPrice => 'Add a purchase price to see total value';
+
+  @override
+  String reportsActive(int count) {
+    return '$count under warranty';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'Warranty over time';
+
+  @override
+  String get reportsTimelineHint =>
+      'Items whose warranty ends each month, next 12 months';
+
+  @override
+  String get reportsChartSemantics =>
+      'Bar chart of warranty expiries over the next 12 months. The table below lists every month.';
+
+  @override
+  String get reportsTableToggle => 'View as table';
+
+  @override
+  String get reportsTableMonth => 'Month';
+
+  @override
+  String get reportsTableCount => 'Items expiring';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count items';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'By room / category';
+
+  @override
+  String get reportsFromV11 => 'From v1.1';
+
+  @override
+  String get reportsExportPdf => 'Export insurance PDF report';
+
+  @override
   String get notifChannelWarranty => 'Warranty reminders';
 
   @override

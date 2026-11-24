@@ -443,6 +443,35 @@
     }
   },
   "tileValueNone": "Chưa có giá",
+  "reportsAddPrice": "Thêm giá mua để thấy tổng giá trị",
+  "reportsActive": "{count} còn bảo hành",
+  "@reportsActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTimelineTitle": "Bảo hành theo thời gian",
+  "reportsTimelineHint": "Số đồ hết bảo hành mỗi tháng, 12 tháng tới",
+  "reportsChartSemantics": "Biểu đồ cột số đồ hết bảo hành trong 12 tháng tới. Bảng bên dưới liệt kê từng tháng.",
+  "reportsTableToggle": "Xem dạng bảng",
+  "reportsTableMonth": "Tháng",
+  "reportsTableCount": "Đồ hết hạn",
+  "reportsMonthItems": "{month}: {count} đồ",
+  "@reportsMonthItems": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsBreakdownTitle": "Theo phòng / danh mục",
+  "reportsFromV11": "Từ v1.1",
+  "reportsExportPdf": "Xuất báo cáo PDF cho bảo hiểm",
   "notifChannelWarranty": "Nhắc bảo hành",
   "notifChannelMaintenance": "Bảo dưỡng",
   "notifChannelCustom": "Nhắc tùy chỉnh",

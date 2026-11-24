@@ -56,14 +56,3 @@ class AppShell extends ConsumerWidget {
     );
   }
 }
-
-class TitledPlaceholderPage extends StatelessWidget {
-  const TitledPlaceholderPage({super.key, required this.title});
-
-  final String Function(AppLocalizations l) title;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(title(AppLocalizations.of(context)))),
-  );
-}
