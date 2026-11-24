@@ -24,10 +24,13 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage> {
     if (_handling) return;
     _handling = true;
     HapticFeedback.mediumImpact();
+    var navigated = false;
     try {
-      await handleCode(context, ref, code);
+      navigated = await handleCode(context, ref, code);
     } finally {
-      _handling = false;
+      // The route lives on through its exit animation and the camera keeps
+      // detecting, so stay locked after navigating.
+      if (!navigated) _handling = false;
     }
   }
 
