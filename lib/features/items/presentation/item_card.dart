@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../core/utils/money_format.dart';
 import '../../taxonomy/domain/default_classifiers.dart';
@@ -11,6 +13,8 @@ import '../../warranty/presentation/remaining_text.dart';
 import '../../warranty/presentation/status_badge.dart';
 import '../../warranty/presentation/status_presentation.dart';
 import '../domain/item.dart';
+
+String itemHeroTag(String id) => 'item-hero-$id';
 
 enum ItemAction { edit, delete }
 
@@ -24,6 +28,7 @@ class ItemCard extends StatelessWidget {
     required this.locale,
     required this.onTap,
     required this.onAction,
+    this.hero = true,
   });
 
   final Item item;
@@ -34,11 +39,15 @@ class ItemCard extends StatelessWidget {
   final VoidCallback onTap;
   final ValueChanged<ItemAction> onAction;
 
+  /// Off for a second card of the same item on one page: Hero tags must be unique.
+  final bool hero;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final brand = item.brand;
+    final comfort = isComfort(context);
     final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
     final price = item.price;
     final priceText = price == null
@@ -47,7 +56,12 @@ class ItemCard extends StatelessWidget {
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     final remaining = remainingText(l, remainingTimeOf(info));
     final statusLabel = statusPresentation(l, info.status).label;
-    final label = [item.name, ...parts, statusLabel, remaining].join(', ');
+    final label = [
+      item.name,
+      if (!comfort) ...parts,
+      statusLabel,
+      remaining,
+    ].join(', ');
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -66,18 +80,22 @@ class ItemCard extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   child: Row(
                     children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.secondaryContainer,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          classifierIcon(
-                            categoryIconKey ?? customCategoryIconKey,
+                      motionHero(
+                        context,
+                        tag: hero ? itemHeroTag(item.id) : null,
+                        child: Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.secondaryContainer,
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          color: theme.colorScheme.onSecondaryContainer,
+                          child: Icon(
+                            classifierIcon(
+                              categoryIconKey ?? customCategoryIconKey,
+                            ),
+                            color: theme.colorScheme.onSecondaryContainer,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -91,7 +109,7 @@ class ItemCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.titleMedium,
                             ),
-                            if (parts.isNotEmpty)
+                            if (!comfort && parts.isNotEmpty)
                               Text(
                                 parts.join(' · '),
                                 maxLines: 1,

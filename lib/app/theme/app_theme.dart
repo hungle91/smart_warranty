@@ -1,23 +1,70 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'color_schemes.dart';
+import 'comfort.dart';
 import 'status_colors.dart';
 import 'typography.dart';
 
-ThemeData buildTheme(Brightness brightness) {
+/// [dynamicScheme] is the system palette; only the primary colors are taken
+/// from it so [StatusColors] and the rest stay stable (design 4.5).
+ThemeData buildTheme(
+  Brightness brightness, {
+  bool comfort = false,
+  ColorScheme? dynamicScheme,
+}) {
   final dark = brightness == Brightness.dark;
-  final scheme = dark ? darkColorScheme : lightColorScheme;
+  var scheme = dark ? darkColorScheme : lightColorScheme;
+  if (dynamicScheme != null) {
+    scheme = scheme.copyWith(
+      primary: dynamicScheme.primary,
+      onPrimary: dynamicScheme.onPrimary,
+      primaryContainer: dynamicScheme.primaryContainer,
+      onPrimaryContainer: dynamicScheme.onPrimaryContainer,
+    );
+  }
+  if (comfort) scheme = scheme.copyWith(onSurfaceVariant: scheme.onSurface);
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
     fontFamily: fontFamily,
     scaffoldBackgroundColor: scheme.surface,
     materialTapTargetSize: MaterialTapTargetSize.padded,
-    extensions: [dark ? StatusColors.dark : StatusColors.light],
+    visualDensity: comfort
+        ? const VisualDensity(horizontal: 1, vertical: 2)
+        : VisualDensity.standard,
+    navigationBarTheme: const NavigationBarThemeData(
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+    ),
+    extensions: [
+      dark ? StatusColors.dark : StatusColors.light,
+      ComfortMode(comfort),
+    ],
   );
+  final target = comfort ? const Size.square(comfortTouchTarget) : null;
   return base.copyWith(
     textTheme: base.textTheme
         .merge(textTheme)
         .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
+    filledButtonTheme: _filled(target),
+    outlinedButtonTheme: _outlined(target),
+    textButtonTheme: _text(target),
+    iconButtonTheme: IconButtonThemeData(
+      style: target == null ? null : IconButton.styleFrom(minimumSize: target),
+    ),
+    listTileTheme: ListTileThemeData(
+      minTileHeight: comfort ? comfortTouchTarget : null,
+    ),
   );
 }
+
+FilledButtonThemeData _filled(Size? min) => FilledButtonThemeData(
+  style: min == null ? null : FilledButton.styleFrom(minimumSize: min),
+);
+
+OutlinedButtonThemeData _outlined(Size? min) => OutlinedButtonThemeData(
+  style: min == null ? null : OutlinedButton.styleFrom(minimumSize: min),
+);
+
+TextButtonThemeData _text(Size? min) => TextButtonThemeData(
+  style: min == null ? null : TextButton.styleFrom(minimumSize: min),
+);

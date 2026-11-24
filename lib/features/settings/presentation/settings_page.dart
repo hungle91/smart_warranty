@@ -7,6 +7,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../reminders/presentation/offsets_sheet.dart';
 import '../../lock/presentation/security_section.dart';
+import 'appearance_section.dart';
 import 'premium_section.dart';
 import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
@@ -26,6 +27,7 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         children: [
           const PremiumSection(),
+          const AppearanceSection(),
           const SecuritySection(),
           ListTile(
             leading: const Icon(AppIcons.squaresFour),

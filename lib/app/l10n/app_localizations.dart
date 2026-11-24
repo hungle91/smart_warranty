@@ -2539,6 +2539,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage on Google Play'**
   String get settingsManagePlay;
+
+  /// No description provided for @settingsAppearanceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceSection;
+
+  /// No description provided for @settingsThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @settingsComfortTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfort View'**
+  String get settingsComfortTitle;
+
+  /// No description provided for @settingsComfortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text and buttons, labels under icons, simpler cards.'**
+  String get settingsComfortHint;
+
+  /// No description provided for @settingsDynamicColorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic color'**
+  String get settingsDynamicColorTitle;
+
+  /// No description provided for @settingsDynamicColorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the system accent color. Needs Android 12 or later. Warranty status colors stay the same.'**
+  String get settingsDynamicColorHint;
+
+  /// No description provided for @comfortPreviewItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Washing machine'**
+  String get comfortPreviewItemName;
+
+  /// No description provided for @comfortPreviewBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung'**
+  String get comfortPreviewBrand;
+
+  /// No description provided for @comfortPreviewRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry'**
+  String get comfortPreviewRoom;
 }
 
 class _AppLocalizationsDelegate

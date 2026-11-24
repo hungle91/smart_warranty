@@ -1456,4 +1456,42 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsManagePlay => 'Quản lý trên Google Play';
+
+  @override
+  String get settingsAppearanceSection => 'Giao diện';
+
+  @override
+  String get settingsThemeTitle => 'Chủ đề';
+
+  @override
+  String get themeSystem => 'Hệ thống';
+
+  @override
+  String get themeLight => 'Sáng';
+
+  @override
+  String get themeDark => 'Tối';
+
+  @override
+  String get settingsComfortTitle => 'Comfort View';
+
+  @override
+  String get settingsComfortHint =>
+      'Chữ và nút lớn hơn, nhãn dưới biểu tượng, thẻ gọn hơn.';
+
+  @override
+  String get settingsDynamicColorTitle => 'Màu động';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'Dùng màu nhấn của hệ thống. Cần Android 12 trở lên. Màu trạng thái bảo hành giữ nguyên.';
+
+  @override
+  String get comfortPreviewItemName => 'Máy giặt';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'Phòng giặt';
 }

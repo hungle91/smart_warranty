@@ -87,8 +87,10 @@ void main() {
     bool failDelete = false,
     Map<String, Uint8List> images = const {},
     FakeReminderStore? reminders,
+    double textScale = 1,
+    Size size = const Size(800, 2400),
   }) async {
-    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repo = FakeItemRepo(items: items, failSoftDelete: failDelete);
@@ -181,6 +183,11 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
         ),
       ),
     );
@@ -596,5 +603,18 @@ void main() {
       expect(find.text('Tệp quá lớn (tối đa 25 MB).'), findsOneWidget);
       expect(attachments.added, isEmpty);
     });
+  });
+
+  testWidgets('text at 200% does not overflow', (tester) async {
+    await pumpDetail(
+      tester,
+      [item(warranty: WarrantyUntil(DateTime(2027, 9, 1)), serial: 'SN-1')],
+      textScale: 2,
+      size: const Size(360, 800),
+    );
+    expect(tester.takeException(), isNull);
+    await tester.drag(find.byType(ListView), const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

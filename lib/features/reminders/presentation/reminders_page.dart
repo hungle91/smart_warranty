@@ -9,6 +9,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
 import '../domain/reminder_actions.dart';
@@ -199,9 +200,9 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       appBar: AppBar(
         title: Text(l.navReminders),
         actions: [
-          IconButton(
-            tooltip: l.remAdd,
-            icon: const Icon(AppIcons.plus),
+          AppIconButton(
+            label: l.remAdd,
+            icon: AppIcons.plus,
             onPressed: () => context.push(
               itemId == null
                   ? '/reminder/new'

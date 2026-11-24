@@ -12,6 +12,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/files/attachment_processor.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
@@ -575,9 +576,9 @@ class _ReceiptImage extends StatelessWidget {
                       PositionedDirectional(
                         top: Space.sm,
                         end: Space.sm,
-                        child: IconButton(
-                          tooltip: l.closeTooltip,
-                          icon: const Icon(AppIcons.x),
+                        child: AppIconButton(
+                          label: l.closeTooltip,
+                          icon: AppIcons.x,
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                       ),

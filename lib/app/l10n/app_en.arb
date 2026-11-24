@@ -900,5 +900,17 @@
       }
     }
   },
-  "settingsManagePlay": "Manage on Google Play"
+  "settingsManagePlay": "Manage on Google Play",
+  "settingsAppearanceSection": "Appearance",
+  "settingsThemeTitle": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsComfortTitle": "Comfort View",
+  "settingsComfortHint": "Larger text and buttons, labels under icons, simpler cards.",
+  "settingsDynamicColorTitle": "Dynamic color",
+  "settingsDynamicColorHint": "Use the system accent color. Needs Android 12 or later. Warranty status colors stay the same.",
+  "comfortPreviewItemName": "Washing machine",
+  "comfortPreviewBrand": "Samsung",
+  "comfortPreviewRoom": "Laundry"
 }

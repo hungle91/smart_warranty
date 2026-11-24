@@ -11,6 +11,7 @@ import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../attachments/application/attachment_gate.dart';
 import '../../attachments/application/item_attachment_adder.dart';
 import '../../attachments/domain/attachment.dart';
@@ -128,9 +129,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          IconButton(
-            tooltip: l.actionEdit,
-            icon: const Icon(AppIcons.pencilSimple),
+          AppIconButton(
+            label: l.actionEdit,
+            icon: AppIcons.pencilSimple,
             onPressed: () => context.push('/item/${item.id}/edit'),
           ),
           PopupMenuButton<_MenuAction>(
@@ -161,7 +162,11 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
-          DetailHero(photo: photo, categoryIconKey: category?.iconKey),
+          DetailHero(
+            itemId: item.id,
+            photo: photo,
+            categoryIconKey: category?.iconKey,
+          ),
           const SizedBox(height: Space.lg),
           Text(item.name, style: theme.textTheme.titleLarge),
           if (subtitle.isNotEmpty)
@@ -183,9 +188,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                     )
                   : l.detailRemOff,
             ),
-            trailing: IconButton(
-              tooltip: l.remAdd,
-              icon: const Icon(AppIcons.plus),
+            trailing: AppIconButton(
+              label: l.remAdd,
+              icon: AppIcons.plus,
               onPressed: () => context.push('/reminder/new?item=${item.id}'),
             ),
             onTap: () => context.go('/reminders?item=${item.id}'),
@@ -211,9 +216,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
           ],
           DetailSectionTitle(
             l.attachGridTitle(attachments.length),
-            trailing: IconButton(
-              tooltip: l.attachSheetTitle,
-              icon: const Icon(AppIcons.plus),
+            trailing: AppIconButton(
+              label: l.attachSheetTitle,
+              icon: AppIcons.plus,
               onPressed: () => _addFile(item),
             ),
           ),

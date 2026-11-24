@@ -29,29 +29,40 @@ class SerialRowState extends State<SerialRow> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final value = Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: '${l.fieldSerial}  ',
+            style: theme.textTheme.bodyMedium,
+          ),
+          TextSpan(
+            text: _shown ? widget.serial : maskSerial(widget.serial),
+            style: theme.textTheme.bodyLarge,
+          ),
+        ],
+      ),
+    );
+    final buttons = [
+      TextButton(
+        onPressed: () => setState(() => _shown = !_shown),
+        child: Text(_shown ? l.serialHide : l.serialShow),
+      ),
+      TextButton(onPressed: _copy, child: Text(l.serialCopy)),
+    ];
+    if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          value,
+          Wrap(children: buttons),
+        ],
+      );
+    }
     return Row(
       children: [
-        Expanded(
-          child: Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: '${l.fieldSerial}  ',
-                  style: theme.textTheme.bodyMedium,
-                ),
-                TextSpan(
-                  text: _shown ? widget.serial : maskSerial(widget.serial),
-                  style: theme.textTheme.bodyLarge,
-                ),
-              ],
-            ),
-          ),
-        ),
-        TextButton(
-          onPressed: () => setState(() => _shown = !_shown),
-          child: Text(_shown ? l.serialHide : l.serialShow),
-        ),
-        TextButton(onPressed: _copy, child: Text(l.serialCopy)),
+        Expanded(child: value),
+        ...buttons,
       ],
     );
   }

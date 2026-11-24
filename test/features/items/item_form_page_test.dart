@@ -42,8 +42,10 @@ void main() {
     String locale = 'vi',
     Map<ClassifierKind, List<Classifier>> classifiers = const {},
     FakeAttachmentBackend? backend,
+    double textScale = 1,
+    Size size = const Size(800, 2400),
   }) async {
-    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repo = FakeItemRepo(existing: existing);
@@ -68,6 +70,11 @@ void main() {
             ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
@@ -658,5 +665,13 @@ void main() {
       expect(announced, ['Cần nhập tên']);
       handle.dispose();
     });
+  });
+
+  testWidgets('text at 200% does not overflow', (tester) async {
+    await openForm(tester, textScale: 2, size: const Size(360, 800));
+    expect(tester.takeException(), isNull);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

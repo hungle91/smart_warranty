@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/spacing.dart';
+import 'item_card.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
@@ -14,10 +16,12 @@ import '../../taxonomy/presentation/classifier_display.dart';
 class DetailHero extends ConsumerWidget {
   const DetailHero({
     super.key,
+    required this.itemId,
     required this.photo,
     required this.categoryIconKey,
   });
 
+  final String itemId;
   final Attachment? photo;
   final String? categoryIconKey;
 
@@ -28,28 +32,32 @@ class DetailHero extends ConsumerWidget {
     final image = a == null ? null : ref.watch(attachmentBytesProvider(a.id));
     final bytes = image?.value;
     final showIcon = a == null || (image != null && !image.isLoading);
-    return AspectRatio(
-      aspectRatio: 16 / 9,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(Radii.lg),
-        child: bytes != null
-            ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true)
-            : ColoredBox(
-                color: showIcon
-                    ? theme.colorScheme.secondaryContainer
-                    : theme.colorScheme.surfaceContainerHighest,
-                child: showIcon
-                    ? Center(
-                        child: Icon(
-                          classifierIcon(
-                            categoryIconKey ?? customCategoryIconKey,
+    return motionHero(
+      context,
+      tag: itemHeroTag(itemId),
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(Radii.lg),
+          child: bytes != null
+              ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true)
+              : ColoredBox(
+                  color: showIcon
+                      ? theme.colorScheme.secondaryContainer
+                      : theme.colorScheme.surfaceContainerHighest,
+                  child: showIcon
+                      ? Center(
+                          child: Icon(
+                            classifierIcon(
+                              categoryIconKey ?? customCategoryIconKey,
+                            ),
+                            size: 56,
+                            color: theme.colorScheme.onSecondaryContainer,
                           ),
-                          size: 56,
-                          color: theme.colorScheme.onSecondaryContainer,
-                        ),
-                      )
-                    : null,
-              ),
+                        )
+                      : null,
+                ),
+        ),
       ),
     );
   }

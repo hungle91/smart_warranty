@@ -752,5 +752,17 @@
       }
     }
   },
-  "settingsManagePlay": "Quản lý trên Google Play"
+  "settingsManagePlay": "Quản lý trên Google Play",
+  "settingsAppearanceSection": "Giao diện",
+  "settingsThemeTitle": "Chủ đề",
+  "themeSystem": "Hệ thống",
+  "themeLight": "Sáng",
+  "themeDark": "Tối",
+  "settingsComfortTitle": "Comfort View",
+  "settingsComfortHint": "Chữ và nút lớn hơn, nhãn dưới biểu tượng, thẻ gọn hơn.",
+  "settingsDynamicColorTitle": "Màu động",
+  "settingsDynamicColorHint": "Dùng màu nhấn của hệ thống. Cần Android 12 trở lên. Màu trạng thái bảo hành giữ nguyên.",
+  "comfortPreviewItemName": "Máy giặt",
+  "comfortPreviewBrand": "Samsung",
+  "comfortPreviewRoom": "Phòng giặt"
 }

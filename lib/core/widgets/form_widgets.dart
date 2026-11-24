@@ -61,7 +61,7 @@ class MoneyField extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         SizedBox(
-          width: 104,
+          width: MediaQuery.textScalerOf(context).scale(104),
           child: DropdownButtonFormField<String>(
             key: ValueKey(currency),
             initialValue: currency,

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
@@ -14,6 +15,7 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -518,9 +520,10 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
       },
       child: Scaffold(
         appBar: AppBar(
-          leading: IconButton(
-            tooltip: l.closeTooltip,
-            icon: const Icon(AppIcons.x),
+          leadingWidth: isComfort(context) ? 80 : null,
+          leading: AppIconButton(
+            label: l.closeTooltip,
+            icon: AppIcons.x,
             onPressed: () => Navigator.of(context).maybePop(),
           ),
           title: Text(

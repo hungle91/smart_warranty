@@ -78,10 +78,11 @@ class _HomePageState extends ConsumerState<HomePage> {
         list.isNotEmpty &&
         summary != null;
 
-    Widget card(Item item, [Key? key]) {
+    Widget card(Item item, {Key? key, bool hero = true}) {
       final room = rooms[item.roomId];
       return ItemCard(
         key: key ?? ValueKey(item.id),
+        hero: hero,
         item: item,
         roomName: room == null ? null : classifierDisplayName(l, room),
         categoryIconKey: categories[item.categoryId]?.iconKey,
@@ -131,7 +132,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 items: query.isFiltered ? const [] : attention,
                                 card: (item) => card(
                                   item,
-                                  ValueKey('attention-${item.id}'),
+                                  key: ValueKey('attention-${item.id}'),
+                                  hero: false,
                                 ),
                               ),
                               const SizedBox(height: Space.sm),

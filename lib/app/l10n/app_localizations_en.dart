@@ -1493,4 +1493,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsManagePlay => 'Manage on Google Play';
+
+  @override
+  String get settingsAppearanceSection => 'Appearance';
+
+  @override
+  String get settingsThemeTitle => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsComfortTitle => 'Comfort View';
+
+  @override
+  String get settingsComfortHint =>
+      'Larger text and buttons, labels under icons, simpler cards.';
+
+  @override
+  String get settingsDynamicColorTitle => 'Dynamic color';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'Use the system accent color. Needs Android 12 or later. Warranty status colors stay the same.';
+
+  @override
+  String get comfortPreviewItemName => 'Washing machine';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'Laundry';
 }

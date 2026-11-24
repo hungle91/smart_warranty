@@ -9,6 +9,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
 import '../../../core/providers.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../domain/benefits.dart';
 import '../domain/savings.dart';
 import '../providers.dart';
@@ -94,9 +95,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
             children: [
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: IconButton(
-                  tooltip: l.paywallClose,
-                  icon: const Icon(AppIcons.x),
+                child: AppIconButton(
+                  label: l.paywallClose,
+                  icon: AppIcons.x,
                   onPressed: _busy ? null : () => context.pop(false),
                 ),
               ),
