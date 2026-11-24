@@ -1,0 +1,226 @@
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_cache_store.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+
+import '../../support/entitlement_fakes.dart';
+
+void main() {
+  late AppDatabase db;
+  late FakeGateway gateway;
+  late EntitlementCacheStore cache;
+  late DateTime now;
+
+  setUp(() {
+    db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    gateway = FakeGateway();
+    now = DateTime.utc(2026, 11, 20, 9);
+    cache = EntitlementCacheStore(db, () => now);
+  });
+
+  EntitlementService service({String key = 'rc_key'}) {
+    final s = EntitlementService(
+      gateway: gateway,
+      cache: cache,
+      clock: () => now,
+      apiKey: key,
+    );
+    addTearDown(s.dispose);
+    return s;
+  }
+
+  Future<void> seed({DateTime? expiresAt, bool premium = true}) => cache.write(
+    PremiumSnapshot(
+      isPremium: premium,
+      productId: 'yearly',
+      expiresAt: expiresAt,
+      willRenew: true,
+    ),
+  );
+
+  group('from cache', () {
+    test('offline with a valid cache is Premium', () async {
+      await seed(expiresAt: now.add(const Duration(days: 10)));
+      gateway.configureError = Exception('offline');
+      final s = service();
+      await s.init();
+      expect(s.current, Entitlement.premium);
+    });
+
+    test('expired 2 days ago is still Premium (grace)', () async {
+      await seed(expiresAt: now.subtract(const Duration(days: 2)));
+      final s = service();
+      expect(await s.loadCached(), Entitlement.premium);
+    });
+
+    test('expired 4 days ago is Free', () async {
+      await seed(expiresAt: now.subtract(const Duration(days: 4)));
+      final s = service();
+      expect(await s.loadCached(), Entitlement.free);
+    });
+
+    test('lifetime never expires', () async {
+      await seed();
+      now = DateTime.utc(2040);
+      final s = service();
+      expect(await s.loadCached(), Entitlement.premium);
+    });
+
+    test('a cache that says not premium is Free', () async {
+      await seed(premium: false);
+      final s = service();
+      expect(await s.loadCached(), Entitlement.free);
+    });
+
+    test('no cache is Free', () async {
+      expect(await service().loadCached(), Entitlement.free);
+    });
+
+    test('refresh drops Premium once the grace has passed', () async {
+      await seed(expiresAt: now.add(const Duration(days: 1)));
+      final s = service();
+      await s.loadCached();
+      expect(s.current, Entitlement.premium);
+      now = now.add(const Duration(days: 5));
+      await s.refresh();
+      expect(s.current, Entitlement.free);
+    });
+  });
+
+  group('live CustomerInfo', () {
+    test('configures the SDK once with the key and no user id', () async {
+      final s = service();
+      await s.init();
+      expect(gateway.configured, ['rc_key']);
+    });
+
+    test('a new CustomerInfo updates the cache and the stream', () async {
+      final s = service();
+      await s.init();
+      final seen = <Entitlement>[];
+      s.stream.listen(seen.add);
+      gateway.emit(
+        PremiumSnapshot(
+          isPremium: true,
+          productId: 'monthly',
+          expiresAt: now.add(const Duration(days: 30)),
+          willRenew: true,
+        ),
+      );
+      await pumpEventQueue();
+      expect(seen, [Entitlement.premium]);
+      final stored = await cache.read();
+      expect(stored?.isPremium, isTrue);
+      expect(stored?.productId, 'monthly');
+
+      gateway.emit(const PremiumSnapshot(isPremium: false));
+      await pumpEventQueue();
+      expect(seen, [Entitlement.premium, Entitlement.free]);
+      expect((await cache.read())?.isPremium, isFalse);
+    });
+
+    test('live "not premium" drops Premium at once, no grace', () async {
+      await seed(expiresAt: now.add(const Duration(days: 10)));
+      final s = service();
+      await s.init();
+      gateway.emit(const PremiumSnapshot(isPremium: false));
+      await pumpEventQueue();
+      expect(s.current, Entitlement.free);
+    });
+  });
+
+  group('empty API key', () {
+    test('is Free, ignores the cache, never calls the SDK', () async {
+      await seed();
+      final s = service(key: '');
+      await s.init();
+      expect(s.current, Entitlement.free);
+      expect(gateway.configured, isEmpty);
+      final r = await s.restore();
+      expect(r, isA<Ok<Entitlement>>());
+      expect((r as Ok<Entitlement>).value, Entitlement.free);
+      expect(await s.offerings(), isA<Ok<List<PremiumPackage>>>());
+    });
+  });
+
+  group('restore', () {
+    test('a restored purchase becomes Premium and is cached', () async {
+      gateway.restoreResult = PremiumSnapshot(
+        isPremium: true,
+        productId: 'lifetime',
+        expiresAt: null,
+      );
+      final s = service();
+      await s.init();
+      final r = await s.restore();
+      expect((r as Ok<Entitlement>).value, Entitlement.premium);
+      expect(s.current, Entitlement.premium);
+      expect((await cache.read())?.productId, 'lifetime');
+    });
+
+    test('a failure is returned and the state is kept', () async {
+      await seed(expiresAt: now.add(const Duration(days: 10)));
+      gateway.restoreError = Exception('network');
+      final s = service();
+      await s.init();
+      expect(await s.restore(), isA<Err<Entitlement>>());
+      expect(s.current, Entitlement.premium);
+    });
+  });
+
+  group('offerings', () {
+    test('returns the packages from the store', () async {
+      gateway.packages = const [
+        PremiumPackage(
+          plan: PremiumPlan.yearly,
+          priceText: '499.000 ₫',
+          hasTrial: true,
+        ),
+      ];
+      final r = await service().offerings();
+      expect((r as Ok<List<PremiumPackage>>).value.single.hasTrial, isTrue);
+    });
+
+    test('a failure is returned, not thrown', () async {
+      gateway.offeringError = Exception('network');
+      expect(await service().offerings(), isA<Err<List<PremiumPackage>>>());
+    });
+  });
+
+  test('a failed connection is retried on the next refresh', () async {
+    gateway.configureError = Exception('sdk');
+    final s = service();
+    await s.init();
+    gateway.configureError = null;
+    await s.refresh();
+    expect(gateway.configured, ['rc_key', 'rc_key']);
+    gateway.emit(const PremiumSnapshot(isPremium: true));
+    await pumpEventQueue();
+    expect(s.current, Entitlement.premium);
+  });
+
+  test(
+    'once live data arrived, refresh does not fall back to the cache',
+    () async {
+      final s = service();
+      await s.init();
+      gateway.emit(const PremiumSnapshot(isPremium: true));
+      await pumpEventQueue();
+      await db.delete(db.entitlementCache).go();
+      await s.refresh();
+      expect(s.current, Entitlement.premium);
+    },
+  );
+
+  test('a throwing SDK does not stop init', () async {
+    gateway.configureError = Exception('sdk');
+    final s = service();
+    await s.init();
+    expect(s.current, Entitlement.free);
+  });
+}

@@ -4198,6 +4198,410 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
   }
 }
 
+class $EntitlementCacheTable extends EntitlementCache
+    with TableInfo<$EntitlementCacheTable, EntitlementCacheRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EntitlementCacheTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    check: () => id.equals(1),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isPremiumMeta = const VerificationMeta(
+    'isPremium',
+  );
+  @override
+  late final GeneratedColumn<bool> isPremium = GeneratedColumn<bool>(
+    'is_premium',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_premium" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _expiresAtMeta = const VerificationMeta(
+    'expiresAt',
+  );
+  @override
+  late final GeneratedColumn<int> expiresAt = GeneratedColumn<int>(
+    'expires_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _willRenewMeta = const VerificationMeta(
+    'willRenew',
+  );
+  @override
+  late final GeneratedColumn<bool> willRenew = GeneratedColumn<bool>(
+    'will_renew',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("will_renew" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    isPremium,
+    productId,
+    expiresAt,
+    willRenew,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'entitlement_cache';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EntitlementCacheRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('is_premium')) {
+      context.handle(
+        _isPremiumMeta,
+        isPremium.isAcceptableOrUnknown(data['is_premium']!, _isPremiumMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isPremiumMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    }
+    if (data.containsKey('expires_at')) {
+      context.handle(
+        _expiresAtMeta,
+        expiresAt.isAcceptableOrUnknown(data['expires_at']!, _expiresAtMeta),
+      );
+    }
+    if (data.containsKey('will_renew')) {
+      context.handle(
+        _willRenewMeta,
+        willRenew.isAcceptableOrUnknown(data['will_renew']!, _willRenewMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EntitlementCacheRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EntitlementCacheRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      isPremium: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_premium'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      ),
+      expiresAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}expires_at'],
+      ),
+      willRenew: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}will_renew'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $EntitlementCacheTable createAlias(String alias) {
+    return $EntitlementCacheTable(attachedDatabase, alias);
+  }
+}
+
+class EntitlementCacheRow extends DataClass
+    implements Insertable<EntitlementCacheRow> {
+  final int id;
+  final bool isPremium;
+  final String? productId;
+  final int? expiresAt;
+  final bool willRenew;
+  final int updatedAt;
+  const EntitlementCacheRow({
+    required this.id,
+    required this.isPremium,
+    this.productId,
+    this.expiresAt,
+    required this.willRenew,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['is_premium'] = Variable<bool>(isPremium);
+    if (!nullToAbsent || productId != null) {
+      map['product_id'] = Variable<String>(productId);
+    }
+    if (!nullToAbsent || expiresAt != null) {
+      map['expires_at'] = Variable<int>(expiresAt);
+    }
+    map['will_renew'] = Variable<bool>(willRenew);
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  EntitlementCacheCompanion toCompanion(bool nullToAbsent) {
+    return EntitlementCacheCompanion(
+      id: Value(id),
+      isPremium: Value(isPremium),
+      productId: productId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(productId),
+      expiresAt: expiresAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiresAt),
+      willRenew: Value(willRenew),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory EntitlementCacheRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EntitlementCacheRow(
+      id: serializer.fromJson<int>(json['id']),
+      isPremium: serializer.fromJson<bool>(json['isPremium']),
+      productId: serializer.fromJson<String?>(json['productId']),
+      expiresAt: serializer.fromJson<int?>(json['expiresAt']),
+      willRenew: serializer.fromJson<bool>(json['willRenew']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'isPremium': serializer.toJson<bool>(isPremium),
+      'productId': serializer.toJson<String?>(productId),
+      'expiresAt': serializer.toJson<int?>(expiresAt),
+      'willRenew': serializer.toJson<bool>(willRenew),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  EntitlementCacheRow copyWith({
+    int? id,
+    bool? isPremium,
+    Value<String?> productId = const Value.absent(),
+    Value<int?> expiresAt = const Value.absent(),
+    bool? willRenew,
+    int? updatedAt,
+  }) => EntitlementCacheRow(
+    id: id ?? this.id,
+    isPremium: isPremium ?? this.isPremium,
+    productId: productId.present ? productId.value : this.productId,
+    expiresAt: expiresAt.present ? expiresAt.value : this.expiresAt,
+    willRenew: willRenew ?? this.willRenew,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  EntitlementCacheRow copyWithCompanion(EntitlementCacheCompanion data) {
+    return EntitlementCacheRow(
+      id: data.id.present ? data.id.value : this.id,
+      isPremium: data.isPremium.present ? data.isPremium.value : this.isPremium,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
+      willRenew: data.willRenew.present ? data.willRenew.value : this.willRenew,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EntitlementCacheRow(')
+          ..write('id: $id, ')
+          ..write('isPremium: $isPremium, ')
+          ..write('productId: $productId, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('willRenew: $willRenew, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, isPremium, productId, expiresAt, willRenew, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EntitlementCacheRow &&
+          other.id == this.id &&
+          other.isPremium == this.isPremium &&
+          other.productId == this.productId &&
+          other.expiresAt == this.expiresAt &&
+          other.willRenew == this.willRenew &&
+          other.updatedAt == this.updatedAt);
+}
+
+class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
+  final Value<int> id;
+  final Value<bool> isPremium;
+  final Value<String?> productId;
+  final Value<int?> expiresAt;
+  final Value<bool> willRenew;
+  final Value<int> updatedAt;
+  const EntitlementCacheCompanion({
+    this.id = const Value.absent(),
+    this.isPremium = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.willRenew = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  EntitlementCacheCompanion.insert({
+    this.id = const Value.absent(),
+    required bool isPremium,
+    this.productId = const Value.absent(),
+    this.expiresAt = const Value.absent(),
+    this.willRenew = const Value.absent(),
+    required int updatedAt,
+  }) : isPremium = Value(isPremium),
+       updatedAt = Value(updatedAt);
+  static Insertable<EntitlementCacheRow> custom({
+    Expression<int>? id,
+    Expression<bool>? isPremium,
+    Expression<String>? productId,
+    Expression<int>? expiresAt,
+    Expression<bool>? willRenew,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (isPremium != null) 'is_premium': isPremium,
+      if (productId != null) 'product_id': productId,
+      if (expiresAt != null) 'expires_at': expiresAt,
+      if (willRenew != null) 'will_renew': willRenew,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  EntitlementCacheCompanion copyWith({
+    Value<int>? id,
+    Value<bool>? isPremium,
+    Value<String?>? productId,
+    Value<int?>? expiresAt,
+    Value<bool>? willRenew,
+    Value<int>? updatedAt,
+  }) {
+    return EntitlementCacheCompanion(
+      id: id ?? this.id,
+      isPremium: isPremium ?? this.isPremium,
+      productId: productId ?? this.productId,
+      expiresAt: expiresAt ?? this.expiresAt,
+      willRenew: willRenew ?? this.willRenew,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (isPremium.present) {
+      map['is_premium'] = Variable<bool>(isPremium.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (expiresAt.present) {
+      map['expires_at'] = Variable<int>(expiresAt.value);
+    }
+    if (willRenew.present) {
+      map['will_renew'] = Variable<bool>(willRenew.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EntitlementCacheCompanion(')
+          ..write('id: $id, ')
+          ..write('isPremium: $isPremium, ')
+          ..write('productId: $productId, ')
+          ..write('expiresAt: $expiresAt, ')
+          ..write('willRenew: $willRenew, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4207,6 +4611,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SettingsTable settings = $SettingsTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $RemindersTable reminders = $RemindersTable(this);
+  late final $EntitlementCacheTable entitlementCache = $EntitlementCacheTable(
+    this,
+  );
   late final Index idxItemsName = Index(
     'idx_items_name',
     'CREATE INDEX idx_items_name ON items (name)',
@@ -4266,6 +4673,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     settings,
     attachments,
     reminders,
+    entitlementCache,
     idxItemsName,
     idxItemsWarrantyEnd,
     idxItemsCategoryId,
@@ -7110,6 +7518,240 @@ typedef $$RemindersTableProcessedTableManager =
       ReminderRow,
       PrefetchHooks Function({bool itemId})
     >;
+typedef $$EntitlementCacheTableCreateCompanionBuilder =
+    EntitlementCacheCompanion Function({
+      Value<int> id,
+      required bool isPremium,
+      Value<String?> productId,
+      Value<int?> expiresAt,
+      Value<bool> willRenew,
+      required int updatedAt,
+    });
+typedef $$EntitlementCacheTableUpdateCompanionBuilder =
+    EntitlementCacheCompanion Function({
+      Value<int> id,
+      Value<bool> isPremium,
+      Value<String?> productId,
+      Value<int?> expiresAt,
+      Value<bool> willRenew,
+      Value<int> updatedAt,
+    });
+
+class $$EntitlementCacheTableFilterComposer
+    extends Composer<_$AppDatabase, $EntitlementCacheTable> {
+  $$EntitlementCacheTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isPremium => $composableBuilder(
+    column: $table.isPremium,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get productId => $composableBuilder(
+    column: $table.productId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get willRenew => $composableBuilder(
+    column: $table.willRenew,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$EntitlementCacheTableOrderingComposer
+    extends Composer<_$AppDatabase, $EntitlementCacheTable> {
+  $$EntitlementCacheTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isPremium => $composableBuilder(
+    column: $table.isPremium,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get productId => $composableBuilder(
+    column: $table.productId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get expiresAt => $composableBuilder(
+    column: $table.expiresAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get willRenew => $composableBuilder(
+    column: $table.willRenew,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EntitlementCacheTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EntitlementCacheTable> {
+  $$EntitlementCacheTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get isPremium =>
+      $composableBuilder(column: $table.isPremium, builder: (column) => column);
+
+  GeneratedColumn<String> get productId =>
+      $composableBuilder(column: $table.productId, builder: (column) => column);
+
+  GeneratedColumn<int> get expiresAt =>
+      $composableBuilder(column: $table.expiresAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get willRenew =>
+      $composableBuilder(column: $table.willRenew, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$EntitlementCacheTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EntitlementCacheTable,
+          EntitlementCacheRow,
+          $$EntitlementCacheTableFilterComposer,
+          $$EntitlementCacheTableOrderingComposer,
+          $$EntitlementCacheTableAnnotationComposer,
+          $$EntitlementCacheTableCreateCompanionBuilder,
+          $$EntitlementCacheTableUpdateCompanionBuilder,
+          (
+            EntitlementCacheRow,
+            BaseReferences<
+              _$AppDatabase,
+              $EntitlementCacheTable,
+              EntitlementCacheRow
+            >,
+          ),
+          EntitlementCacheRow,
+          PrefetchHooks Function()
+        > {
+  $$EntitlementCacheTableTableManager(
+    _$AppDatabase db,
+    $EntitlementCacheTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EntitlementCacheTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EntitlementCacheTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EntitlementCacheTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> isPremium = const Value.absent(),
+                Value<String?> productId = const Value.absent(),
+                Value<int?> expiresAt = const Value.absent(),
+                Value<bool> willRenew = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+              }) => EntitlementCacheCompanion(
+                id: id,
+                isPremium: isPremium,
+                productId: productId,
+                expiresAt: expiresAt,
+                willRenew: willRenew,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required bool isPremium,
+                Value<String?> productId = const Value.absent(),
+                Value<int?> expiresAt = const Value.absent(),
+                Value<bool> willRenew = const Value.absent(),
+                required int updatedAt,
+              }) => EntitlementCacheCompanion.insert(
+                id: id,
+                isPremium: isPremium,
+                productId: productId,
+                expiresAt: expiresAt,
+                willRenew: willRenew,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EntitlementCacheTable, EntitlementCacheRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $EntitlementCacheTable,
+                    EntitlementCacheRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EntitlementCacheTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EntitlementCacheTable,
+      EntitlementCacheRow,
+      $$EntitlementCacheTableFilterComposer,
+      $$EntitlementCacheTableOrderingComposer,
+      $$EntitlementCacheTableAnnotationComposer,
+      $$EntitlementCacheTableCreateCompanionBuilder,
+      $$EntitlementCacheTableUpdateCompanionBuilder,
+      (
+        EntitlementCacheRow,
+        BaseReferences<
+          _$AppDatabase,
+          $EntitlementCacheTable,
+          EntitlementCacheRow
+        >,
+      ),
+      EntitlementCacheRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7126,4 +7768,6 @@ class $AppDatabaseManager {
       $$AttachmentsTableTableManager(_db, _db.attachments);
   $$RemindersTableTableManager get reminders =>
       $$RemindersTableTableManager(_db, _db.reminders);
+  $$EntitlementCacheTableTableManager get entitlementCache =>
+      $$EntitlementCacheTableTableManager(_db, _db.entitlementCache);
 }

@@ -19,6 +19,11 @@ import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
 import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
+import 'core/entitlements/entitlement_cache_store.dart';
+import 'core/entitlements/entitlement_service.dart';
+import 'core/entitlements/providers.dart';
+import 'core/entitlements/revenuecat_gateway.dart';
+import 'core/env.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
 import 'core/providers.dart';
@@ -81,6 +86,13 @@ Future<void> bootstrap() async {
     ),
     Err(:final failure) => Err(failure),
   };
+  final entitlements = EntitlementService(
+    gateway: RevenueCatGateway(),
+    cache: EntitlementCacheStore(db, DateTime.now),
+    clock: DateTime.now,
+    apiKey: Env.revenueCatApiKey,
+  );
+  await entitlements.loadCached();
   final reminderSync = DriftReminderSync(db, DateTime.now);
   Future<void> openLink(String? payload) async {
     try {
@@ -102,6 +114,7 @@ Future<void> bootstrap() async {
   reminderSync.onSynced = scheduler.run;
   WidgetsBinding.instance.addObserver(
     _ResumeObserver(() async {
+      await entitlements.refresh();
       try {
         // Other isolates write reminders and items, which streams cannot see.
         db.notifyUpdates({
@@ -114,6 +127,7 @@ Future<void> bootstrap() async {
       }
     }),
   );
+  WidgetsBinding.instance.addPostFrameCallback((_) => entitlements.init());
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
       await db.reindexSearchKeys();
@@ -171,6 +185,7 @@ Future<void> bootstrap() async {
         initialSettingsProvider.overrideWithValue(settings),
         cryptoServiceProvider.overrideWithValue(crypto),
         attachmentStoreProvider.overrideWithValue(attachmentStore),
+        entitlementServiceProvider.overrideWithValue(entitlements),
       ],
       child: const SmartWarrantyApp(),
     ),

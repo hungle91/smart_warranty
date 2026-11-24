@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,18 +12,18 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('schema v4 matches dump', () async {
-    final connection = await verifier.startAt(4);
+  test('schema v5 matches dump', () async {
+    final connection = await verifier.startAt(5);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
   });
 
-  test('migrates v1 to v4', () async {
+  test('migrates v1 to v5', () async {
     final connection = await verifier.startAt(1);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
   });
 
   test('v2 to v3 gives existing items a search key', () async {
@@ -37,7 +38,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     final keys = {
       for (final r in await db.select(db.items).get()) r.id: r.searchKey,
     };
@@ -48,18 +49,41 @@ void main() {
     expect(names, {'a': 'tu lanh', 'b': 'quat'});
   });
 
-  test('migrates v2 to v4', () async {
+  test('migrates v2 to v5', () async {
     final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
   });
 
-  test('migrates v3 to v4', () async {
+  test('migrates v3 to v5', () async {
     final connection = await verifier.startAt(3);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
+  });
+
+  test('migrates v4 to v5', () async {
+    final connection = await verifier.startAt(4);
+    final db = AppDatabase(connection);
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 5);
+  });
+
+  test('entitlement cache holds a single row', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    Future<void> insert(int id) => db
+        .into(db.entitlementCache)
+        .insert(
+          EntitlementCacheCompanion.insert(
+            id: Value(id),
+            isPremium: true,
+            updatedAt: 1,
+          ),
+        );
+    await insert(1);
+    await expectLater(insert(2), throwsA(anything));
   });
 
   test('reindexing repairs items written without search keys', () async {

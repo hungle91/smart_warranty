@@ -6,12 +6,20 @@ import 'tables.dart';
 part 'app_database.g.dart';
 
 @DriftDatabase(
-  tables: [Items, Categories, Rooms, Settings, Attachments, Reminders],
+  tables: [
+    Items,
+    Categories,
+    Rooms,
+    Settings,
+    Attachments,
+    Reminders,
+    EntitlementCache,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 4;
+  static const latestSchemaVersion = 5;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -32,6 +40,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.createTable(reminders);
         await m.createIndex(idxRemindersItemId);
+      }
+      if (from < 5) {
+        await m.createTable(entitlementCache);
       }
     },
     beforeOpen: (details) async {

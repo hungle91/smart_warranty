@@ -136,3 +136,18 @@ class Reminders extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+@DataClassName('EntitlementCacheRow')
+class EntitlementCache extends Table {
+  // The analyzer reads `id` inside check() as recursion; drift documents this form.
+  // ignore: recursive_getters
+  IntColumn get id => integer().check(id.equals(1))();
+  BoolColumn get isPremium => boolean()();
+  TextColumn get productId => text().nullable()();
+  IntColumn get expiresAt => integer().nullable()();
+  BoolColumn get willRenew => boolean().withDefault(const Constant(false))();
+  IntColumn get updatedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

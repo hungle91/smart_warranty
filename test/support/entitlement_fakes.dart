@@ -1,0 +1,36 @@
+import 'dart:async';
+
+import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
+
+class FakeGateway implements PurchasesGateway {
+  final configured = <String>[];
+  final _live = StreamController<PremiumSnapshot>.broadcast();
+  Object? configureError;
+  Object? restoreError;
+  Object? offeringError;
+  PremiumSnapshot restoreResult = const PremiumSnapshot(isPremium: false);
+  List<PremiumPackage> packages = const [];
+
+  void emit(PremiumSnapshot s) => _live.add(s);
+
+  @override
+  Future<void> configure(String apiKey) async {
+    configured.add(apiKey);
+    if (configureError != null) throw configureError!;
+  }
+
+  @override
+  Stream<PremiumSnapshot> get customerInfo => _live.stream;
+
+  @override
+  Future<PremiumSnapshot> restore() async {
+    if (restoreError != null) throw restoreError!;
+    return restoreResult;
+  }
+
+  @override
+  Future<List<PremiumPackage>> currentOffering() async {
+    if (offeringError != null) throw offeringError!;
+    return packages;
+  }
+}
