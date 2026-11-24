@@ -129,6 +129,16 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
   });
 
+  testWidgets('a failed save still lets this session reach Home', (
+    tester,
+  ) async {
+    store = _FailingStore();
+    await pumpApp(tester);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
   testWidgets('Back returns to the previous step', (tester) async {
     await pumpApp(tester);
     await tapButton(tester, 'Continue');
@@ -201,6 +211,7 @@ void main() {
 
     test('falls back on a language alone, then on USD', () {
       expect(guessCurrency('vi'), 'VND');
+      expect(guessCurrency('ja'), 'JPY');
       expect(guessCurrency('zz_ZZ'), 'USD');
     });
 
@@ -209,4 +220,10 @@ void main() {
       expect(defaultCurrency('vi_VN', 'XXX'), 'VND');
     });
   });
+}
+
+class _FailingStore extends FakeSettingsStore {
+  @override
+  Future<void> write(String key, String value) =>
+      Future.error(StateError('disk full'));
 }

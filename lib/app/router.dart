@@ -34,7 +34,6 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// Until onboarding is done, every location leads to `/onboarding`.
 GoRouter createRouter({
   bool Function()? onboardingDone,
   Listenable? refreshListenable,

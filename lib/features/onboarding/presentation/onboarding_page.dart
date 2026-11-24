@@ -8,8 +8,6 @@ import '../../../app/theme/spacing.dart';
 import '../providers.dart';
 import 'quick_setup.dart';
 
-const _steps = 3;
-
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({super.key});
 
@@ -40,12 +38,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final onSetup = _page == _steps;
     final steps = [
       (AppIcons.receipt, l.onboardingStep1Title, l.onboardingStep1Body),
       (AppIcons.bell, l.onboardingStep2Title, l.onboardingStep2Body),
       (AppIcons.lock, l.onboardingStep3Title, l.onboardingStep3Body),
     ];
+    final onSetup = _page == steps.length;
     return PopScope(
       canPop: _page == 0,
       onPopInvokedWithResult: (didPop, _) {
@@ -77,12 +75,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               ),
               if (!onSetup)
                 Semantics(
-                  label: l.onboardingPageOf(_page + 1, _steps),
+                  label: l.onboardingPageOf(_page + 1, steps.length),
                   excludeSemantics: true,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      for (var i = 0; i < _steps; i++)
+                      for (var i = 0; i < steps.length; i++)
                         Container(
                           width: 8,
                           height: 8,

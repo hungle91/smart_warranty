@@ -7,7 +7,6 @@ import '../../items/domain/item.dart';
 import '../../items/presentation/item_card.dart';
 import '../../warranty/domain/warranty_status.dart';
 
-/// A sample item card drawn as it will look with [comfort] on or off.
 class ComfortPreview extends StatelessWidget {
   const ComfortPreview({super.key, required this.comfort});
 

@@ -5,9 +5,8 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../domain/appearance_settings.dart';
-import '../../../core/default_currency.dart';
 import '../providers.dart';
-import 'currency_picker.dart';
+import 'currency_tile.dart';
 import 'comfort_preview.dart';
 
 class AppearanceSection extends ConsumerWidget {
@@ -74,21 +73,7 @@ class AppearanceSection extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           child: ComfortPreview(comfort: settings.comfort),
         ),
-        ListTile(
-          leading: const Icon(AppIcons.currencyCircleDollar),
-          title: Text(l.settingsCurrencyTitle),
-          subtitle: Text(ref.watch(defaultCurrencyProvider)),
-          trailing: const Icon(AppIcons.caretRight),
-          onTap: () async {
-            final code = await showCurrencyPicker(
-              context,
-              ref.read(defaultCurrencyProvider),
-            );
-            if (code != null) {
-              await ref.read(defaultCurrencyProvider.notifier).set(code);
-            }
-          },
-        ),
+        const CurrencyTile(),
         SwitchListTile(
           secondary: const Icon(AppIcons.palette),
           title: Text(l.settingsDynamicColorTitle),

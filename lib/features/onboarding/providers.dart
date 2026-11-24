@@ -19,11 +19,11 @@ class OnboardingController extends Notifier<bool> {
     await ref
         .read(defaultCurrencyProvider.notifier)
         .set(ref.read(defaultCurrencyProvider));
-    state = true;
     try {
       await ref.read(settingsStoreProvider).write(onboardingDoneKey, 'true');
     } on Object {
       // Onboarding is skipped for this session; it shows again next launch.
     }
+    state = true;
   }
 }
