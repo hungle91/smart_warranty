@@ -1,0 +1,562 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart' hide Sha256;
+import 'package:cryptography/cryptography.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/crypto/backup_cipher.dart';
+import 'package:smart_warranty/core/crypto/crypto_service.dart';
+import 'package:smart_warranty/core/crypto/file_cipher.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/files/attachment_processor.dart';
+import 'package:smart_warranty/core/files/attachment_store.dart';
+import 'package:smart_warranty/core/files/device_storage.dart';
+import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/backup/application/backup_reader.dart';
+import 'package:smart_warranty/features/backup/application/backup_writer.dart';
+import 'package:smart_warranty/features/backup/application/restore_service.dart';
+import 'package:smart_warranty/features/backup/data/backup_migrator.dart';
+import 'package:smart_warranty/features/backup/data/drift_backup_source.dart';
+import 'package:smart_warranty/features/backup/domain/backup.dart';
+import 'package:smart_warranty/features/backup/domain/restore.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
+
+import '../../support/attachment_fakes.dart';
+
+const _password = 'a long enough password';
+
+class _Storage implements DeviceStorage {
+  @override
+  Future<int?> freeBytes(String path) async => null;
+
+  @override
+  Future<void> syncDirectory(String path) async {}
+}
+
+class _NoPdf implements PdfRasterizer {
+  @override
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) async => null;
+
+  @override
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
+      const Stream.empty();
+
+  @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
+}
+
+class _Sync implements ReminderSync {
+  var syncAllCalls = 0;
+  var failing = false;
+
+  @override
+  Future<void> syncAll() async {
+    syncAllCalls++;
+    if (failing) throw StateError('scheduler down');
+  }
+
+  @override
+  Future<void> syncItem(String itemId) async {}
+
+  @override
+  Future<void> notifyChanged() async {}
+}
+
+class _FlakyStore extends AttachmentStore {
+  _FlakyStore({
+    required super.root,
+    required super.cache,
+    required super.cipher,
+    required super.storage,
+    required this.failAt,
+  });
+
+  final int failAt;
+  var puts = 0;
+
+  @override
+  Future<Result<StoredFiles>> put(
+    String id,
+    Uint8List blob,
+    Uint8List? thumb, {
+    bool staged = false,
+  }) {
+    if (++puts == failAt) {
+      return Future.value(const Err(StorageFullFailure('disk full')));
+    }
+    return super.put(id, blob, thumb, staged: staged);
+  }
+}
+
+Future<String> _sha(List<int> bytes) async =>
+    (await Sha256().hash(bytes)).bytes
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
+
+class _Env {
+  _Env._(this.tmp, this.db, this.crypto, this.store, this.items, this.save);
+
+  final Directory tmp;
+  final AppDatabase db;
+  final CryptoService crypto;
+  final AttachmentStore store;
+  final DriftItemRepository items;
+  final SaveItem save;
+
+  static Future<_Env> create(
+    String name,
+    int seed,
+    DateTime Function() clock, {
+    int? failPutAt,
+  }) async {
+    final tmp = await Directory.systemTemp.createTemp(name);
+    final db = AppDatabase(NativeDatabase.memory());
+    final crypto = CryptoService(Uint8List.fromList(List.filled(32, seed)));
+    final cipher = FileCipher(crypto.fileKey);
+    final root = Directory('${tmp.path}/files');
+    final cache = Directory('${tmp.path}/cache');
+    final store = failPutAt == null
+        ? AttachmentStore(
+            root: root,
+            cache: cache,
+            cipher: cipher,
+            storage: _Storage(),
+          )
+        : _FlakyStore(
+            root: root,
+            cache: cache,
+            cipher: cipher,
+            storage: _Storage(),
+            failAt: failPutAt,
+          );
+    final items = DriftItemRepository(db, Ok(crypto), clock);
+    return _Env._(tmp, db, crypto, store, items, SaveItem(items, clock));
+  }
+
+  Future<Item> add(String name, {String? serial, String? notes}) async =>
+      ((await save(
+        Item(
+          id: '',
+          name: name,
+          serial: serial,
+          notes: notes,
+          invoiceNo: 'INV-1',
+          price: const Money(1000, 'VND'),
+        ),
+      )) as Ok<Item>).value;
+
+  Future<void> attach(String id, String itemId, Uint8List bytes) async {
+    final put = await store.put(id, bytes, Uint8List.fromList([1, 2, 3]));
+    final stored = (put as Ok<StoredFiles>).value;
+    await db
+        .into(db.attachments)
+        .insert(
+          AttachmentsCompanion.insert(
+            id: id,
+            itemId: itemId,
+            kind: 'PHOTO',
+            mimeType: 'image/jpeg',
+            fileName: '$id.jpg',
+            blobPath: stored.blobPath,
+            thumbPath: Value(stored.thumbPath),
+            sizeBytes: bytes.length,
+            sha256: await _sha(bytes),
+            source: 'GALLERY',
+            createdAt: 1,
+          ),
+        );
+  }
+
+  Future<void> close() async {
+    await db.close();
+    await tmp.delete(recursive: true);
+  }
+}
+
+void main() {
+  var now = DateTime.utc(2026, 6, 15, 10);
+  late _Env source;
+  late _Env target;
+  late Directory work;
+  late Directory restoreDir;
+  late _Sync sync;
+
+  setUp(() async {
+    now = DateTime.utc(2026, 6, 15, 10);
+    source = await _Env.create('src', 7, () => now);
+    target = await _Env.create('dst', 9, () => now);
+    work = await Directory.systemTemp.createTemp('restore_work');
+    restoreDir = Directory('${work.path}/restore');
+    sync = _Sync();
+  });
+  tearDown(() async {
+    await source.close();
+    await target.close();
+    await work.delete(recursive: true);
+  });
+
+  Future<File> backup(
+    _Env env, {
+    BackupOptions options = const BackupOptions(),
+  }) async {
+    final events = await BackupWriter(
+      source: DriftBackupSource(env.db, Ok(env.crypto), Ok(env.store)),
+      dir: Directory('${work.path}/backups'),
+      storage: _Storage(),
+      clock: () => now,
+      iterations: 1000,
+    ).start(_password, options).events.toList();
+    return File((events.last as BackupReady).path);
+  }
+
+  BackupReader reader({AppDatabase? db, BackupMigrator? migrator}) =>
+      BackupReader(
+        db: db ?? target.db,
+        dir: restoreDir,
+        migrator: migrator ?? const BackupMigrator(),
+      );
+
+  RestoreService service(_Env env) => RestoreService(
+    db: env.db,
+    crypto: Ok(env.crypto),
+    store: Ok(env.store),
+    processor: AttachmentProcessor(_NoPdf()),
+    reminders: sync,
+  );
+
+  Future<RestoreSession> open(File f, {BackupReader? r}) async =>
+      ((await (r ?? reader()).open(f, _password)) as Ok<RestoreSession>).value;
+
+  Future<RestoreSummary> restore(
+    File f, {
+    RestoreOptions options = const RestoreOptions(),
+  }) async => ((await service(
+    target,
+  ).apply(await open(f), options)) as Ok<RestoreSummary>).value;
+
+  RestoreError? errorOf(Result<RestoreSession> r) => r is Err<RestoreSession>
+      ? (r.failure as ValidationFailure).errors.single as RestoreError
+      : null;
+
+  List<String> leftovers() => restoreDir.existsSync()
+      ? [for (final e in restoreDir.listSync()) e.path]
+      : [];
+
+  test('items, fields and files come back and match', () async {
+    final washer = await source.add(
+      'Washer',
+      serial: 'SN-SECRET-9',
+      notes: 'bought at the mall',
+    );
+    final photo = sampleJpg();
+    final big = sampleJpg(w: 640, h: 480);
+    await source.attach('a1', washer.id, photo);
+    await source.attach('a2', washer.id, big);
+
+    final file = await backup(source);
+    final session = await open(file);
+    expect(session.preview.newItems, 1);
+    expect(session.preview.existingItems, 0);
+    expect(session.preview.missingFiles, isEmpty);
+    await session.dispose();
+
+    final summary = await restore(file);
+    expect([summary.added, summary.replaced, summary.skipped], [1, 0, 0]);
+
+    final back = (await target.items.get(washer.id) as Ok<Item>).value;
+    expect(back.name, 'Washer');
+    expect(back.serial, 'SN-SECRET-9');
+    expect(back.invoiceNo, 'INV-1');
+    expect(back.notes, 'bought at the mall');
+    expect(back.price, const Money(1000, 'VND'));
+
+    final rows = await target.db.select(target.db.attachments).get();
+    expect(rows.map((r) => r.id).toSet(), {'a1', 'a2'});
+    for (final r in rows) {
+      final original = r.id == 'a1' ? photo : big;
+      final read = await target.store.readBytes(r.id, r.blobPath);
+      final bytes = (read as Ok<Uint8List>).value;
+      expect(bytes, original);
+      expect(await _sha(bytes), r.sha256);
+      expect(r.thumbPath, isNotNull);
+    }
+    expect(sync.syncAllCalls, 1);
+    expect(leftovers(), isEmpty);
+  });
+
+  test(
+    'a free backup restores all 60 items and lists the missing file',
+    () async {
+      final first = await source.add('Item 0');
+      for (var i = 1; i < 60; i++) {
+        await source.add('Item $i');
+      }
+      await source.attach('a1', first.id, sampleJpg());
+
+      final file = await backup(
+        source,
+        options: const BackupOptions(includeFiles: false),
+      );
+      final session = await open(file);
+      expect(session.preview.attachmentsIncluded, isFalse);
+      expect(session.preview.missingFiles, ['a1']);
+      expect(session.preview.newItems, 60);
+
+      final result = await service(target).apply(session);
+      final summary = (result as Ok<RestoreSummary>).value;
+      expect(summary.added, 60);
+      expect(summary.skippedAttachments, 1);
+      expect(await target.items.countLive(), 60);
+      expect(await target.db.select(target.db.attachments).get(), isEmpty);
+      expect(leftovers(), isEmpty);
+    },
+  );
+
+  test(
+    'existing data stays, and replace-if-newer touches only newer items',
+    () async {
+      final a = await source.add('A old');
+      final b = await source.add('B');
+      await restore(await backup(source));
+      final mine = await target.add('Only here', serial: 'LOCAL');
+
+      now = now.add(const Duration(days: 1));
+      await (source.db.update(
+        source.db.items,
+      )..where((t) => t.id.equals(a.id))).write(
+        ItemsCompanion(
+          name: const Value('A new'),
+          updatedAt: Value(now.millisecondsSinceEpoch),
+        ),
+      );
+      final file = await backup(source);
+
+      final plain = await restore(file);
+      expect([plain.added, plain.replaced, plain.skipped], [0, 0, 2]);
+      expect((await target.items.get(a.id) as Ok<Item>).value.name, 'A old');
+
+      final newer = await restore(
+        file,
+        options: const RestoreOptions(replaceIfNewer: true),
+      );
+      expect([newer.added, newer.replaced, newer.skipped], [0, 1, 1]);
+      expect((await target.items.get(a.id) as Ok<Item>).value.name, 'A new');
+      expect((await target.items.get(b.id) as Ok<Item>).value.name, 'B');
+      final kept = (await target.items.get(mine.id) as Ok<Item>).value;
+      expect(kept.serial, 'LOCAL');
+    },
+  );
+
+  test(
+    'a failure while writing files leaves database and disk as they were',
+    () async {
+      final failing = await _Env.create('flaky', 11, () => now, failPutAt: 2);
+      addTearDown(failing.close);
+      final item = await source.add('Washer');
+      await source.attach('a1', item.id, sampleJpg());
+      await source.attach('a2', item.id, sampleJpg(w: 80));
+      final file = await backup(source);
+
+      final opened = await reader(db: failing.db).open(file, _password);
+      final result = await service(failing)
+          .apply((opened as Ok<RestoreSession>).value);
+
+      expect(result, isA<Err<RestoreSummary>>());
+      expect(await failing.db.select(failing.db.items).get(), isEmpty);
+      expect(await failing.db.select(failing.db.attachments).get(), isEmpty);
+      final dir = Directory('${failing.tmp.path}/files');
+      expect(
+        dir.existsSync()
+            ? dir.listSync(recursive: true).whereType<File>().toList()
+            : <File>[],
+        isEmpty,
+      );
+      expect(leftovers(), isEmpty);
+    },
+  );
+
+  test(
+    'a scheduler failing after the commit does not fail the restore',
+    () async {
+      await source.add('Washer');
+      sync.failing = true;
+      final summary = await restore(await backup(source));
+      expect(summary.added, 1);
+    },
+  );
+
+  group('errors', () {
+    test('not a backup', () async {
+      final f = File('${work.path}/junk.swbackup')
+        ..writeAsBytesSync(List.filled(200, 5));
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.notABackup,
+      );
+      expect(leftovers(), isEmpty);
+    });
+
+    test('newer header version', () async {
+      await source.add('Washer');
+      final f = await backup(source);
+      f.writeAsBytesSync(f.readAsBytesSync()..[4] = 2);
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.newerVersion,
+      );
+    });
+
+    test('wrong password', () async {
+      await source.add('Washer');
+      final f = await backup(source);
+      expect(
+        errorOf(await reader().open(f, 'another long password')),
+        RestoreError.wrongPassword,
+      );
+      expect(leftovers(), isEmpty);
+    });
+
+    test('cut short', () async {
+      await source.add('Washer');
+      final f = await backup(source);
+      final bytes = f.readAsBytesSync();
+      f.writeAsBytesSync(bytes.sublist(0, bytes.length - 20));
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.corrupted,
+      );
+      expect(leftovers(), isEmpty);
+    });
+  });
+
+  group('hand-made backups', () {
+    Future<File> handmade(
+      Map<String, Object> manifest,
+      Map<String, List<int>> files,
+    ) async {
+      final zip = Archive();
+      void add(String name, List<int> bytes) =>
+          zip.addFile(ArchiveFile(name, bytes.length, bytes));
+      add(
+        'manifest.json',
+        utf8.encode(
+          jsonEncode({
+            'format': backupFormat,
+            'formatVersion': 1,
+            'schemaVersion': AppDatabase.latestSchemaVersion,
+            ...manifest,
+          }),
+        ),
+      );
+      files.forEach(add);
+      final out = File('${work.path}/hand.swbackup');
+      final sink = out.openWrite();
+      await sink.addStream(
+        BackupCipher(iterations: 1000)
+            .encrypt(Stream.value(ZipEncoder().encode(zip)), _password),
+      );
+      await sink.close();
+      return out;
+    }
+
+    List<int> itemLine(String id, Map<String, Object?> extra) => utf8.encode(
+      jsonEncode({
+        'id': id,
+        'name': 'Thing',
+        'remindersEnabled': true,
+        'createdAt': 1,
+        'updatedAt': 1,
+        'rev': 0,
+        'searchKey': '',
+        'nameKey': '',
+        ...extra,
+      }),
+    );
+
+    test('schema newer than the app', () async {
+      final f = await handmade({'schemaVersion': 99}, {});
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.newerVersion,
+      );
+    });
+
+    test('another format is not a backup', () async {
+      final f = await handmade({'format': 'something-else'}, {});
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.notABackup,
+      );
+    });
+
+    test('a file that fails its sha256 is listed and skipped', () async {
+      final photo = sampleJpg();
+      final f = await handmade(
+        {
+          'files': [
+            {'id': 'a1', 'path': 'files/a1', 'sha256': 'bad', 'size': 1},
+          ],
+        },
+        {
+          'data/items.jsonl': itemLine('i1', {}),
+          'data/attachments.jsonl': utf8.encode(
+            jsonEncode({
+              'id': 'a1',
+              'itemId': 'i1',
+              'kind': 'PHOTO',
+              'mimeType': 'image/jpeg',
+              'fileName': 'a.jpg',
+              'sizeBytes': photo.length,
+              'sha256': 'bad',
+              'source': 'GALLERY',
+              'createdAt': 1,
+              'rev': 0,
+            }),
+          ),
+          'files/a1': photo,
+        },
+      );
+      final session = await open(f);
+      expect(session.preview.corruptedFiles, ['a1']);
+      final result = await service(target).apply(session);
+      final summary = (result as Ok<RestoreSummary>).value;
+      expect(summary.added, 1);
+      expect(summary.skippedAttachments, 1);
+      expect(await target.db.select(target.db.attachments).get(), isEmpty);
+    });
+
+    test('rows of an older schema go through the migration steps', () async {
+      final f = await handmade(
+        {'schemaVersion': 3},
+        {
+          'data/items.jsonl': itemLine('i1', {'title': 'Old'}),
+        },
+      );
+      final migrator = BackupMigrator({
+        3: (t) => {
+          ...t,
+          'items': [
+            for (final r in t['items']!) {...r, 'name': '${r['title']}+3'},
+          ],
+        },
+        4: (t) => {
+          ...t,
+          'items': [
+            for (final r in t['items']!) {...r, 'name': '${r['name']}+4'},
+          ],
+        },
+      });
+      final session = await open(f, r: reader(migrator: migrator));
+      await service(target).apply(session);
+      expect((await target.items.get('i1') as Ok<Item>).value.name, 'Old+3+4');
+    });
+  });
+}

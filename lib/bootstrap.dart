@@ -82,6 +82,9 @@ Future<void> bootstrap() async {
   final backupDir = Directory(
     p.join((await getTemporaryDirectory()).path, 'backups'),
   );
+  final restoreDir = Directory(
+    p.join((await getTemporaryDirectory()).path, 'restore'),
+  );
   final Result<CryptoService> crypto = switch (key) {
     Ok(:final value) => Ok(CryptoService(value)),
     Err(:final failure) => Err(failure),
@@ -180,6 +183,7 @@ Future<void> bootstrap() async {
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     await InsuranceReportBuilder.cleanExports(exportsDir);
     await BackupWriter.cleanDir(backupDir);
+    await BackupWriter.cleanDir(restoreDir);
   });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -212,6 +216,7 @@ Future<void> bootstrap() async {
       attachmentStoreProvider.overrideWithValue(attachmentStore),
       reportExportsDirProvider.overrideWithValue(exportsDir),
       backupDirProvider.overrideWithValue(backupDir),
+      restoreDirProvider.overrideWithValue(restoreDir),
       entitlementServiceProvider.overrideWithValue(entitlements),
       secureWindowProvider.overrideWithValue(secureWindow),
       linkOpenerProvider.overrideWithValue(openLink),

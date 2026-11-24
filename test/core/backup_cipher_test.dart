@@ -133,9 +133,14 @@ void main() {
       decrypt(Uint8List(0)),
       throwsA(isA<NotABackupException>()),
     );
+  });
+
+  test('a header version above this one is a newer backup', () async {
     final sealed = await encrypt(_data(10));
     final newer = Uint8List.fromList(sealed)..[4] = 2;
-    await expectLater(decrypt(newer), throwsA(isA<NotABackupException>()));
+    await expectLater(decrypt(newer), throwsA(isA<NewerBackupException>()));
+    final older = Uint8List.fromList(sealed)..[4] = 0;
+    await expectLater(decrypt(older), throwsA(isA<NotABackupException>()));
   });
 
   test('the iteration count is read from the header', () async {

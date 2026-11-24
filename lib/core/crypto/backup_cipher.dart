@@ -19,6 +19,12 @@ class NotABackupException extends BackupCipherException {
   const NotABackupException(super.message);
 }
 
+/// The header is a backup's, but of a format version newer than this app.
+class NewerBackupException extends BackupCipherException {
+  const NewerBackupException()
+    : super('backup made by a newer version of the app');
+}
+
 /// The first frame failed authentication: the password is wrong, or that
 /// frame is damaged (the header carries no password check to tell them apart).
 class WrongPasswordException extends BackupCipherException {
@@ -138,6 +144,9 @@ class BackupCipher {
     try {
       final header = await reader.take(_headerLength);
       if (header == null || !_hasMagic(header)) {
+        if (header != null && header[4] > _magic[4] && _hasName(header)) {
+          throw const NewerBackupException();
+        }
         throw const NotABackupException('not a Smart Warranty backup');
       }
       if (header[5] != _kdfPbkdf2) {
@@ -187,6 +196,13 @@ class BackupCipher {
     } finally {
       await reader.close();
     }
+  }
+
+  static bool _hasName(Uint8List header) {
+    for (var i = 0; i < 4; i++) {
+      if (header[i] != _magic[i]) return false;
+    }
+    return true;
   }
 
   static bool _hasMagic(Uint8List header) {
