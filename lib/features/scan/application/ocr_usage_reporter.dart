@@ -1,4 +1,8 @@
+import 'package:logging/logging.dart';
+
 import '../../../core/entitlements/ocr_quota_counter.dart';
+
+final _log = Logger('OcrUsageReporter');
 
 abstract interface class OcrUsageReporter {
   void report({required bool filled});
@@ -14,6 +18,8 @@ class QuotaOcrUsageReporter implements OcrUsageReporter {
   @override
   void report({required bool filled}) {
     if (_isPremium()) return;
-    _counter.recordUse(filled: filled).ignore();
+    _counter
+        .recordUse(filled: filled)
+        .catchError((Object e) => _log.warning('could not record a scan', e));
   }
 }

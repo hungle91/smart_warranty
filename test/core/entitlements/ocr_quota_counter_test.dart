@@ -4,6 +4,21 @@ import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/entitlements/ocr_quota_counter.dart';
 import 'package:smart_warranty/core/settings_store.dart';
 
+class _FlakyStore extends SettingsStore {
+  _FlakyStore(super.db);
+
+  var failNextWrite = false;
+
+  @override
+  Future<void> write(String key, String value) async {
+    if (failNextWrite) {
+      failNextWrite = false;
+      throw StateError('disk');
+    }
+    return super.write(key, value);
+  }
+}
+
 void main() {
   late AppDatabase db;
   late DateTime now;
@@ -36,6 +51,15 @@ void main() {
       for (var i = 0; i < 5; i++) counter.recordUse(filled: true),
     ]);
     expect(await counter.used(), 5);
+  });
+
+  test('a failed write does not stop later scans being counted', () async {
+    final flaky = _FlakyStore(db);
+    final c = OcrQuotaCounter(flaky, () => now);
+    flaky.failNextWrite = true;
+    await expectLater(c.recordUse(filled: true), throwsStateError);
+    await c.recordUse(filled: true);
+    expect(await c.used(), 1);
   });
 
   test('a new calendar month starts again from zero', () async {

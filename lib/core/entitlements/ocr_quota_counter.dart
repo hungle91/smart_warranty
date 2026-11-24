@@ -24,13 +24,16 @@ class OcrQuotaCounter {
 
   var _pending = Future<void>.value();
 
-  /// Serialised so two overlapping scans cannot lose a count.
+  /// Serialised so two overlapping scans cannot lose a count. A failed write
+  /// reaches its caller but does not stop later ones.
   Future<void> recordUse({required bool filled}) {
     if (!filled) return Future.value();
-    return _pending = _pending.then((_) async {
+    final run = _pending.then((_) async {
       final next = await used() + 1;
       await _settings.write(monthKey, _month);
       await _settings.write(usesKey, '$next');
     });
+    _pending = run.catchError((Object _) {});
+    return run;
   }
 }

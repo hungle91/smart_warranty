@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -16,6 +17,8 @@ import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'capture_source.dart';
 import 'code_camera.dart';
+
+final _log = Logger('QuickAdd');
 
 Future<void> showQuickAdd(BuildContext context) => showModalBottomSheet<void>(
   context: context,
@@ -50,7 +53,8 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   Future<GateResult> _scanGate() async {
     try {
       return await ref.read(featureGateProvider)(const ScanReceipt());
-    } on Object {
+    } on Object catch (e) {
+      _log.warning('scan gate failed, allowing the scan', e);
       return const Allowed();
     }
   }
