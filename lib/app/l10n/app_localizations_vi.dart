@@ -1419,7 +1419,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get restoreNone => 'Không tìm thấy giao dịch để khôi phục.';
 
   @override
-  String get restoreFailed => 'Chưa khôi phục được. Thử lại sau.';
+  String get restoreFailed =>
+      'Khôi phục không thành công. Dữ liệu của bạn không bị thay đổi.';
 
   @override
   String get premiumLabel => 'Premium';
@@ -1599,4 +1600,236 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get currencySearchHint => 'Tìm theo mã tiền tệ';
+
+  @override
+  String get settingsDataSection => 'Dữ liệu';
+
+  @override
+  String get backupTitle => 'Sao lưu';
+
+  @override
+  String get backupSubtitle => 'Lưu đồ của bạn ra một tệp';
+
+  @override
+  String get restoreTitle => 'Khôi phục';
+
+  @override
+  String get restoreSubtitle => 'Lấy lại đồ từ một bản sao lưu';
+
+  @override
+  String get backupStepContent => 'Nội dung';
+
+  @override
+  String get backupStepPassword => 'Mật khẩu';
+
+  @override
+  String get backupStepSave => 'Lưu tệp';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items đồ · $files tệp · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items đồ';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'Bản sao lưu này không gồm $files ảnh và hóa đơn. Hóa đơn là bằng chứng khi đi bảo hành – Premium sao lưu đầy đủ.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Sao lưu đầy đủ với Premium';
+
+  @override
+  String get backupThumbsOnly => 'Chỉ giữ ảnh thu nhỏ để file nhỏ hơn';
+
+  @override
+  String get backupTooLarge =>
+      'Bản sao lưu này lớn hơn 2 GB. Hãy chỉ giữ ảnh thu nhỏ để file nhỏ hơn.';
+
+  @override
+  String get backupContinue => 'Tiếp tục';
+
+  @override
+  String get backupPasswordLabel => 'Mật khẩu';
+
+  @override
+  String get backupPasswordConfirm => 'Nhập lại mật khẩu';
+
+  @override
+  String get backupPasswordShow => 'Hiện mật khẩu';
+
+  @override
+  String get backupPasswordHide => 'Ẩn mật khẩu';
+
+  @override
+  String get backupPasswordHelp => 'Ít nhất 12 ký tự';
+
+  @override
+  String get backupPasswordTooShort => 'Dùng ít nhất 12 ký tự';
+
+  @override
+  String get backupPasswordMismatch => 'Mật khẩu nhập lại không khớp';
+
+  @override
+  String get backupStrengthWeak => 'Yếu';
+
+  @override
+  String get backupStrengthFair => 'Vừa';
+
+  @override
+  String get backupStrengthStrong => 'Mạnh';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn.';
+
+  @override
+  String get backupPasswordSaved => 'Tôi đã lưu mật khẩu';
+
+  @override
+  String get backupSaving => 'Đang tạo bản sao lưu…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get backupPicking => 'Chọn nơi lưu tệp';
+
+  @override
+  String get backupNotSavedTitle => 'Chưa lưu tệp';
+
+  @override
+  String get backupNotSavedBody =>
+      'Bản sao lưu đã sẵn sàng nhưng bạn chưa chọn nơi lưu.';
+
+  @override
+  String get backupChooseLocation => 'Chọn nơi lưu';
+
+  @override
+  String get backupLeave => 'Thoát';
+
+  @override
+  String backupDoneTitle(int items) {
+    return 'Đã sao lưu $items đồ';
+  }
+
+  @override
+  String get backupDoneTip => 'Hãy lưu thêm một bản ở nơi khác điện thoại này.';
+
+  @override
+  String get backupDone => 'Xong';
+
+  @override
+  String get backupFailedStorage => 'Không đủ dung lượng trống để sao lưu.';
+
+  @override
+  String get backupFailedGeneric => 'Không thể tạo bản sao lưu.';
+
+  @override
+  String get backupTryAgain => 'Thử lại';
+
+  @override
+  String get backupStopTitle => 'Dừng sao lưu?';
+
+  @override
+  String get backupStopBody => 'Tệp chưa hoàn tất sẽ bị xóa.';
+
+  @override
+  String get backupStopConfirm => 'Dừng';
+
+  @override
+  String get backupKeepGoing => 'Tiếp tục';
+
+  @override
+  String get restoreChoosePrompt =>
+      'Chọn tệp sao lưu (.swbackup) bạn muốn khôi phục.';
+
+  @override
+  String get restoreChooseFile => 'Chọn tệp';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return 'Nhập mật khẩu của $name';
+  }
+
+  @override
+  String get restoreOpen => 'Mở';
+
+  @override
+  String get restoreWrongPassword => 'Sai mật khẩu';
+
+  @override
+  String get restoreErrCorrupted =>
+      'Tệp sao lưu bị hỏng hoặc không đầy đủ. Không có dữ liệu nào bị thay đổi.';
+
+  @override
+  String get restoreErrNotBackup =>
+      'Đây không phải tệp sao lưu của Smart Warranty.';
+
+  @override
+  String get restoreErrNewer =>
+      'Bản sao lưu này được tạo bởi phiên bản app mới hơn. Hãy cập nhật app rồi thử lại.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added đồ mới · $existing đồ đã có (bỏ qua) · $missing ảnh bị thiếu';
+  }
+
+  @override
+  String get restoreNoFiles => 'Bản sao lưu không gồm ảnh và hóa đơn.';
+
+  @override
+  String get restoreThumbsOnly => 'Bản sao lưu này chỉ giữ ảnh thu nhỏ.';
+
+  @override
+  String get restoreUpdateExisting =>
+      'Cập nhật đồ đã có nếu bản sao lưu mới hơn';
+
+  @override
+  String get restoreAction => 'Khôi phục';
+
+  @override
+  String get restoring => 'Đang khôi phục…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return 'Đã khôi phục $added đồ';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return '$count đồ đã có được bỏ qua';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '$count đồ đã được cập nhật';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '$count tệp không khôi phục được';
+  }
+
+  @override
+  String get restoreFailedStorage => 'Không đủ dung lượng trống để khôi phục.';
+
+  @override
+  String get backupBannerTitle => 'Hãy sao lưu đồ của bạn';
+
+  @override
+  String get backupBannerBody =>
+      'Đã hơn 30 ngày. Hãy lưu một bản sao lưu để mất điện thoại không mất hóa đơn.';
+
+  @override
+  String get backupBannerAction => 'Sao lưu';
+
+  @override
+  String get backupBannerDismiss => 'Đóng';
 }

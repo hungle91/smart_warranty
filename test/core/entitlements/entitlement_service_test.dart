@@ -134,6 +134,28 @@ void main() {
     });
   });
 
+  group('premiumEndedAt', () {
+    test(
+      'keeps the last expiry once a live snapshot says not premium',
+      () async {
+        final end = now.subtract(const Duration(days: 10));
+        await seed(expiresAt: end);
+        final s = service();
+        await s.init();
+        gateway.emit(const PremiumSnapshot(isPremium: false));
+        await pumpEventQueue();
+        expect(s.current, Entitlement.free);
+        expect(await s.premiumEndedAt(), end);
+      },
+    );
+
+    test('is null for someone who never had Premium', () async {
+      final s = service();
+      await s.init();
+      expect(await s.premiumEndedAt(), isNull);
+    });
+  });
+
   group('empty API key', () {
     test('is Free, ignores the cache, never calls the SDK', () async {
       await seed();

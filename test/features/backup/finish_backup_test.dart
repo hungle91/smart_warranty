@@ -52,15 +52,25 @@ void main() {
     final r = await finish(_Saver(const Ok(null)))(BackupReady(file.path));
     expect((r as Ok<String?>).value, isNull);
     expect(settings.written, isEmpty);
+    expect(file.existsSync(), isTrue);
+  });
+
+  test('discard removes a backup that was not saved', () async {
+    final finish0 = finish(_Saver(const Ok(null)));
+    await finish0(BackupReady(file.path));
+    await finish0.discard(BackupReady(file.path));
     expect(file.existsSync(), isFalse);
   });
 
-  test('a failed save records nothing and still drops the temp file', () async {
-    final r = await finish(_Saver(const Err(UnknownFailure('disk'))))(
-      BackupReady(file.path),
-    );
-    expect(r, isA<Err<String?>>());
-    expect(settings.written, isEmpty);
-    expect(file.existsSync(), isFalse);
-  });
+  test(
+    'a failed save records nothing and keeps the file for a retry',
+    () async {
+      final r = await finish(_Saver(const Err(UnknownFailure('disk'))))(
+        BackupReady(file.path),
+      );
+      expect(r, isA<Err<String?>>());
+      expect(settings.written, isEmpty);
+      expect(file.existsSync(), isTrue);
+    },
+  );
 }

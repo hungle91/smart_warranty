@@ -28,16 +28,23 @@ class EntitlementCacheStore {
     );
   }
 
-  Future<void> write(PremiumSnapshot snapshot) => _db
-      .into(_db.entitlementCache)
-      .insertOnConflictUpdate(
-        EntitlementCacheCompanion.insert(
-          id: const Value(_singletonId),
-          isPremium: snapshot.isPremium,
-          productId: Value(snapshot.productId),
-          expiresAt: Value(snapshot.expiresAt?.millisecondsSinceEpoch),
-          willRenew: Value(snapshot.willRenew),
-          updatedAt: _clock().millisecondsSinceEpoch,
-        ),
-      );
+  /// A "not premium" snapshot carries no expiry, so the last one stays: it is
+  /// when Premium ended, which the 30-day backup grace counts from.
+  Future<void> write(PremiumSnapshot snapshot) async {
+    final expiresAt = snapshot.isPremium || snapshot.expiresAt != null
+        ? snapshot.expiresAt
+        : (await read())?.expiresAt;
+    await _db
+        .into(_db.entitlementCache)
+        .insertOnConflictUpdate(
+          EntitlementCacheCompanion.insert(
+            id: const Value(_singletonId),
+            isPremium: snapshot.isPremium,
+            productId: Value(snapshot.productId),
+            expiresAt: Value(expiresAt?.millisecondsSinceEpoch),
+            willRenew: Value(snapshot.willRenew),
+            updatedAt: _clock().millisecondsSinceEpoch,
+          ),
+        );
+  }
 }

@@ -136,7 +136,9 @@
   "quickAddOcrLeft": "{count, plural, =1{1 free scan left this month} other{{count} free scans left this month}}",
   "@quickAddOcrLeft": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "quickAddOcrNone": "No free scans left this month",
@@ -479,15 +481,45 @@
   "reportsExportPdf": "Export insurance PDF report",
   "reportPdfTitle": "Warranty report for insurance",
   "reportPdfGenerated": "Generated on {date}",
-  "@reportPdfGenerated": {"placeholders": {"date": {"type": "String"}}},
+  "@reportPdfGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfOwner": "Owner: {name}",
-  "@reportPdfOwner": {"placeholders": {"name": {"type": "String"}}},
+  "@reportPdfOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSummaryItems": "Items: {count}",
-  "@reportPdfSummaryItems": {"placeholders": {"count": {"type": "String"}}},
+  "@reportPdfSummaryItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSummaryActive": "Under warranty: {count}",
-  "@reportPdfSummaryActive": {"placeholders": {"count": {"type": "String"}}},
+  "@reportPdfSummaryActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSummaryValue": "Total value: {amount}",
-  "@reportPdfSummaryValue": {"placeholders": {"amount": {"type": "String"}}},
+  "@reportPdfSummaryValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfColumnItem": "Item",
   "reportPdfColumnBrandModel": "Brand / model",
   "reportPdfColumnSerial": "Serial",
@@ -496,12 +528,33 @@
   "reportPdfColumnStatus": "Warranty",
   "reportPdfAppendix": "Appendix: receipts",
   "reportPdfReceiptOf": "Receipt: {name}",
-  "@reportPdfReceiptOf": {"placeholders": {"name": {"type": "String"}}},
+  "@reportPdfReceiptOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSkippedImages": "{count} images could not be included in this report",
-  "@reportPdfSkippedImages": {"placeholders": {"count": {"type": "String"}}},
+  "@reportPdfSkippedImages": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfFooter": "Prices as recorded by the owner",
   "reportPdfPage": "Page {page} / {total}",
-  "@reportPdfPage": {"placeholders": {"page": {"type": "String"}, "total": {"type": "String"}}},
+  "@reportPdfPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "reportExportTitle": "Insurance PDF report",
   "reportScopeTitle": "What to include",
   "reportScopeStatus": "Status",
@@ -516,9 +569,24 @@
   "reportPreviewFailed": "The preview could not be shown",
   "reportExportAction": "Export & share",
   "reportGenerating": "Creating PDF… {done}/{total} items",
-  "@reportGenerating": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@reportGenerating": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reportSkippedSnack": "{count} images could not be included in the report",
-  "@reportSkippedSnack": {"placeholders": {"count": {"type": "int"}}},
+  "@reportSkippedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reportExportFailed": "The PDF could not be created",
   "notifChannelWarranty": "Warranty reminders",
   "notifChannelMaintenance": "Maintenance",
@@ -879,13 +947,15 @@
   "paywallFailed": "The purchase didn't go through. Try again later.",
   "restoreDone": "Premium restored.",
   "restoreNone": "No purchase found to restore.",
-  "restoreFailed": "Couldn't restore purchases. Try again later.",
+  "restoreFailed": "The restore failed. Your data was not changed.",
   "premiumLabel": "Premium",
   "paywallCardAction": "See Premium",
   "itemsLimitTitle": "You've used {limit}/{limit} free items",
   "@itemsLimitTitle": {
     "placeholders": {
-      "limit": {"type": "int"}
+      "limit": {
+        "type": "int"
+      }
     }
   },
   "itemsLimitBody": "Go Premium to add as many items as you like. The ones you have stay as they are.",
@@ -956,5 +1026,164 @@
   "quickSetupCurrencyHint": "Used for new items and totals",
   "settingsCurrencyTitle": "Currency",
   "currencyPickerTitle": "Choose currency",
-  "currencySearchHint": "Search by currency code"
+  "currencySearchHint": "Search by currency code",
+  "settingsDataSection": "Data",
+  "backupTitle": "Back up",
+  "backupSubtitle": "Save your items to a file",
+  "restoreTitle": "Restore",
+  "restoreSubtitle": "Bring items back from a backup",
+  "backupStepContent": "Contents",
+  "backupStepPassword": "Password",
+  "backupStepSave": "Save",
+  "backupSummary": "{items} items · {files} files · ~{size}",
+  "@backupSummary": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSummaryNoFiles": "{items} items",
+  "@backupSummaryNoFiles": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFreeWarning": "This backup will not include {files} photos and receipts. Receipts are your proof when you claim a warranty. Premium backs up everything.",
+  "@backupFreeWarning": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFreeCardTitle": "Back up everything with Premium",
+  "backupThumbsOnly": "Keep thumbnails only to make the file smaller",
+  "backupTooLarge": "This backup is over 2 GB. Keep thumbnails only to make it smaller.",
+  "backupContinue": "Continue",
+  "backupPasswordLabel": "Password",
+  "backupPasswordConfirm": "Confirm password",
+  "backupPasswordShow": "Show password",
+  "backupPasswordHide": "Hide password",
+  "backupPasswordHelp": "At least 12 characters",
+  "backupPasswordTooShort": "Use at least 12 characters",
+  "backupPasswordMismatch": "Passwords do not match",
+  "backupStrengthWeak": "Weak",
+  "backupStrengthFair": "Fair",
+  "backupStrengthStrong": "Strong",
+  "backupPasswordWarning": "Smart Warranty cannot recover this password. Keep it somewhere safe.",
+  "backupPasswordSaved": "I have saved the password",
+  "backupSaving": "Making the backup…",
+  "backupProgress": "{done} of {total}",
+  "@backupProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPicking": "Choose where to save the file",
+  "backupNotSavedTitle": "Not saved yet",
+  "backupNotSavedBody": "The backup is ready, but you have not chosen where to save it.",
+  "backupChooseLocation": "Choose location",
+  "backupLeave": "Leave",
+  "backupDoneTitle": "Backed up {items} items",
+  "@backupDoneTitle": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      }
+    }
+  },
+  "backupDoneTip": "Also keep a copy somewhere other than this phone.",
+  "backupDone": "Done",
+  "backupFailedStorage": "Not enough free space for the backup.",
+  "backupFailedGeneric": "The backup could not be made.",
+  "backupTryAgain": "Try again",
+  "backupStopTitle": "Stop the backup?",
+  "backupStopBody": "The unfinished file will be deleted.",
+  "backupStopConfirm": "Stop",
+  "backupKeepGoing": "Keep going",
+  "restoreChoosePrompt": "Choose the backup file (.swbackup) you want to restore.",
+  "restoreChooseFile": "Choose file",
+  "restorePasswordPrompt": "Enter the password for {name}",
+  "@restorePasswordPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreOpen": "Open",
+  "restoreWrongPassword": "Wrong password",
+  "restoreErrCorrupted": "The backup file is damaged or incomplete. Nothing on this phone was changed.",
+  "restoreErrNotBackup": "This is not a Smart Warranty backup.",
+  "restoreErrNewer": "This backup was made by a newer version of the app. Update the app and try again.",
+  "restorePreviewCounts": "{added} new items · {existing} already here (skipped) · {missing} photos missing",
+  "@restorePreviewCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "existing": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreNoFiles": "This backup has no photos or receipts.",
+  "restoreThumbsOnly": "This backup keeps thumbnails only.",
+  "restoreUpdateExisting": "Update items I already have if the backup is newer",
+  "restoreAction": "Restore",
+  "restoring": "Restoring…",
+  "restoreDoneTitle": "Restored {added} items",
+  "@restoreDoneTitle": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreDoneSkipped": "{count} items already here were skipped",
+  "@restoreDoneSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreDoneReplaced": "{count} items were updated",
+  "@restoreDoneReplaced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreDoneFiles": "{count} files could not be restored",
+  "@restoreDoneFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreFailedStorage": "Not enough free space to restore.",
+  "backupBannerTitle": "Back up your items",
+  "backupBannerBody": "It has been over 30 days. Save a backup so a lost phone does not take your receipts with it.",
+  "backupBannerAction": "Back up",
+  "backupBannerDismiss": "Dismiss"
 }

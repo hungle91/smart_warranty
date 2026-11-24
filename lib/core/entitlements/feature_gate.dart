@@ -1,3 +1,5 @@
+const fullBackupGrace = Duration(days: 30);
+
 abstract final class FreeLimits {
   static const items = 25;
   static const attachmentsPerItem = 3;
@@ -71,6 +73,8 @@ class FeatureGateContext {
     this.hasReceipt = false,
     this.ocrUsesThisMonth = 0,
     this.appLockEnabled = false,
+    this.premiumEndedAt,
+    this.now,
   });
 
   final bool isPremium;
@@ -79,6 +83,8 @@ class FeatureGateContext {
   final bool hasReceipt;
   final int ocrUsesThisMonth;
   final bool appLockEnabled;
+  final DateTime? premiumEndedAt;
+  final DateTime? now;
 }
 
 sealed class GateResult {
@@ -114,13 +120,24 @@ class FeatureGate {
         c.ocrUsesThisMonth >= FreeLimits.ocrScansPerMonth
             ? const Blocked(BlockReason.ocrLimit)
             : const Allowed(),
-      FullBackup() => const Blocked(BlockReason.backupFull),
+      FullBackup() =>
+        _lapsedRecently(c)
+            ? const Allowed()
+            : const Blocked(BlockReason.backupFull),
       PdfReport() => const Blocked(BlockReason.pdfReport),
       CsvExport() => const Blocked(BlockReason.csvExport),
       EnableAppLock() =>
         c.appLockEnabled ? const Allowed() : const Blocked(BlockReason.appLock),
       DisableAppLock() => const Allowed(),
     };
+  }
+
+  bool _lapsedRecently(FeatureGateContext c) {
+    final ended = c.premiumEndedAt;
+    final now = c.now;
+    return ended != null &&
+        now != null &&
+        now.difference(ended) <= fullBackupGrace;
   }
 
   bool _attachmentAllowed(FeatureGateContext c, bool isReceipt) {

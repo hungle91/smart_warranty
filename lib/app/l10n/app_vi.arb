@@ -474,15 +474,45 @@
   "reportsExportPdf": "Xuất báo cáo PDF cho bảo hiểm",
   "reportPdfTitle": "Báo cáo bảo hành cho bảo hiểm",
   "reportPdfGenerated": "Tạo ngày {date}",
-  "@reportPdfGenerated": {"placeholders": {"date": {"type": "String"}}},
+  "@reportPdfGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfOwner": "Chủ sở hữu: {name}",
-  "@reportPdfOwner": {"placeholders": {"name": {"type": "String"}}},
+  "@reportPdfOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSummaryItems": "Số đồ: {count}",
-  "@reportPdfSummaryItems": {"placeholders": {"count": {"type": "String"}}},
+  "@reportPdfSummaryItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSummaryActive": "Còn bảo hành: {count}",
-  "@reportPdfSummaryActive": {"placeholders": {"count": {"type": "String"}}},
+  "@reportPdfSummaryActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSummaryValue": "Tổng giá trị: {amount}",
-  "@reportPdfSummaryValue": {"placeholders": {"amount": {"type": "String"}}},
+  "@reportPdfSummaryValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfColumnItem": "Đồ vật",
   "reportPdfColumnBrandModel": "Hãng / model",
   "reportPdfColumnSerial": "Số serial",
@@ -491,12 +521,33 @@
   "reportPdfColumnStatus": "Bảo hành",
   "reportPdfAppendix": "Phụ lục: hóa đơn",
   "reportPdfReceiptOf": "Hóa đơn: {name}",
-  "@reportPdfReceiptOf": {"placeholders": {"name": {"type": "String"}}},
+  "@reportPdfReceiptOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfSkippedImages": "{count} ảnh không đưa vào được báo cáo này",
-  "@reportPdfSkippedImages": {"placeholders": {"count": {"type": "String"}}},
+  "@reportPdfSkippedImages": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "reportPdfFooter": "Giá do chủ sở hữu tự ghi nhận",
   "reportPdfPage": "Trang {page} / {total}",
-  "@reportPdfPage": {"placeholders": {"page": {"type": "String"}, "total": {"type": "String"}}},
+  "@reportPdfPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "reportExportTitle": "Báo cáo PDF cho bảo hiểm",
   "reportScopeTitle": "Nội dung báo cáo",
   "reportScopeStatus": "Trạng thái",
@@ -511,9 +562,24 @@
   "reportPreviewFailed": "Không hiện được bản xem trước",
   "reportExportAction": "Xuất & chia sẻ",
   "reportGenerating": "Đang tạo PDF… {done}/{total} đồ",
-  "@reportGenerating": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@reportGenerating": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "reportSkippedSnack": "{count} ảnh không đưa vào được báo cáo",
-  "@reportSkippedSnack": {"placeholders": {"count": {"type": "int"}}},
+  "@reportSkippedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reportExportFailed": "Không tạo được PDF",
   "notifChannelWarranty": "Nhắc bảo hành",
   "notifChannelMaintenance": "Bảo dưỡng",
@@ -736,7 +802,7 @@
   "paywallFailed": "Chưa mua được. Thử lại sau.",
   "restoreDone": "Đã khôi phục Premium.",
   "restoreNone": "Không tìm thấy giao dịch để khôi phục.",
-  "restoreFailed": "Chưa khôi phục được. Thử lại sau.",
+  "restoreFailed": "Khôi phục không thành công. Dữ liệu của bạn không bị thay đổi.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Xem Premium",
   "itemsLimitTitle": "Bạn đã dùng {limit}/{limit} đồ miễn phí",
@@ -808,5 +874,72 @@
   "quickSetupCurrencyHint": "Dùng cho Đồ mới và tổng giá trị",
   "settingsCurrencyTitle": "Tiền tệ",
   "currencyPickerTitle": "Chọn tiền tệ",
-  "currencySearchHint": "Tìm theo mã tiền tệ"
+  "currencySearchHint": "Tìm theo mã tiền tệ",
+  "settingsDataSection": "Dữ liệu",
+  "backupTitle": "Sao lưu",
+  "backupSubtitle": "Lưu đồ của bạn ra một tệp",
+  "restoreTitle": "Khôi phục",
+  "restoreSubtitle": "Lấy lại đồ từ một bản sao lưu",
+  "backupStepContent": "Nội dung",
+  "backupStepPassword": "Mật khẩu",
+  "backupStepSave": "Lưu tệp",
+  "backupSummary": "{items} đồ · {files} tệp · ~{size}",
+  "backupSummaryNoFiles": "{items} đồ",
+  "backupFreeWarning": "Bản sao lưu này không gồm {files} ảnh và hóa đơn. Hóa đơn là bằng chứng khi đi bảo hành – Premium sao lưu đầy đủ.",
+  "backupFreeCardTitle": "Sao lưu đầy đủ với Premium",
+  "backupThumbsOnly": "Chỉ giữ ảnh thu nhỏ để file nhỏ hơn",
+  "backupTooLarge": "Bản sao lưu này lớn hơn 2 GB. Hãy chỉ giữ ảnh thu nhỏ để file nhỏ hơn.",
+  "backupContinue": "Tiếp tục",
+  "backupPasswordLabel": "Mật khẩu",
+  "backupPasswordConfirm": "Nhập lại mật khẩu",
+  "backupPasswordShow": "Hiện mật khẩu",
+  "backupPasswordHide": "Ẩn mật khẩu",
+  "backupPasswordHelp": "Ít nhất 12 ký tự",
+  "backupPasswordTooShort": "Dùng ít nhất 12 ký tự",
+  "backupPasswordMismatch": "Mật khẩu nhập lại không khớp",
+  "backupStrengthWeak": "Yếu",
+  "backupStrengthFair": "Vừa",
+  "backupStrengthStrong": "Mạnh",
+  "backupPasswordWarning": "Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn.",
+  "backupPasswordSaved": "Tôi đã lưu mật khẩu",
+  "backupSaving": "Đang tạo bản sao lưu…",
+  "backupProgress": "{done} / {total}",
+  "backupPicking": "Chọn nơi lưu tệp",
+  "backupNotSavedTitle": "Chưa lưu tệp",
+  "backupNotSavedBody": "Bản sao lưu đã sẵn sàng nhưng bạn chưa chọn nơi lưu.",
+  "backupChooseLocation": "Chọn nơi lưu",
+  "backupLeave": "Thoát",
+  "backupDoneTitle": "Đã sao lưu {items} đồ",
+  "backupDoneTip": "Hãy lưu thêm một bản ở nơi khác điện thoại này.",
+  "backupDone": "Xong",
+  "backupFailedStorage": "Không đủ dung lượng trống để sao lưu.",
+  "backupFailedGeneric": "Không thể tạo bản sao lưu.",
+  "backupTryAgain": "Thử lại",
+  "backupStopTitle": "Dừng sao lưu?",
+  "backupStopBody": "Tệp chưa hoàn tất sẽ bị xóa.",
+  "backupStopConfirm": "Dừng",
+  "backupKeepGoing": "Tiếp tục",
+  "restoreChoosePrompt": "Chọn tệp sao lưu (.swbackup) bạn muốn khôi phục.",
+  "restoreChooseFile": "Chọn tệp",
+  "restorePasswordPrompt": "Nhập mật khẩu của {name}",
+  "restoreOpen": "Mở",
+  "restoreWrongPassword": "Sai mật khẩu",
+  "restoreErrCorrupted": "Tệp sao lưu bị hỏng hoặc không đầy đủ. Không có dữ liệu nào bị thay đổi.",
+  "restoreErrNotBackup": "Đây không phải tệp sao lưu của Smart Warranty.",
+  "restoreErrNewer": "Bản sao lưu này được tạo bởi phiên bản app mới hơn. Hãy cập nhật app rồi thử lại.",
+  "restorePreviewCounts": "{added} đồ mới · {existing} đồ đã có (bỏ qua) · {missing} ảnh bị thiếu",
+  "restoreNoFiles": "Bản sao lưu không gồm ảnh và hóa đơn.",
+  "restoreThumbsOnly": "Bản sao lưu này chỉ giữ ảnh thu nhỏ.",
+  "restoreUpdateExisting": "Cập nhật đồ đã có nếu bản sao lưu mới hơn",
+  "restoreAction": "Khôi phục",
+  "restoring": "Đang khôi phục…",
+  "restoreDoneTitle": "Đã khôi phục {added} đồ",
+  "restoreDoneSkipped": "{count} đồ đã có được bỏ qua",
+  "restoreDoneReplaced": "{count} đồ đã được cập nhật",
+  "restoreDoneFiles": "{count} tệp không khôi phục được",
+  "restoreFailedStorage": "Không đủ dung lượng trống để khôi phục.",
+  "backupBannerTitle": "Hãy sao lưu đồ của bạn",
+  "backupBannerBody": "Đã hơn 30 ngày. Hãy lưu một bản sao lưu để mất điện thoại không mất hóa đơn.",
+  "backupBannerAction": "Sao lưu",
+  "backupBannerDismiss": "Đóng"
 }

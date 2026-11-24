@@ -7,6 +7,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../backup/presentation/backup_reminder_banner.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -127,6 +128,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 summary: summary,
                                 activeStatus: query.status,
                               ),
+                              const BackupReminderBanner(),
                               const SizedBox(height: Space.sm),
                               AttentionSection(
                                 items: query.isFiltered ? const [] : attention,

@@ -49,6 +49,17 @@ class EntitlementService {
     return _current;
   }
 
+  /// When Premium last ran out, or null if it never did (or lasts forever).
+  Future<DateTime?> premiumEndedAt() async {
+    if (!_enabled) return null;
+    try {
+      return (await _cache.read())?.expiresAt;
+    } on Object catch (e) {
+      _log.warning('entitlement cache unreadable', e);
+      return null;
+    }
+  }
+
   Future<void> init() async {
     if (!_enabled) return;
     await loadCached();

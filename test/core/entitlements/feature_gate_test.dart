@@ -124,6 +124,20 @@ void main() {
       blocked(const CsvExport(), free(), BlockReason.csvExport);
     });
 
+    test('a lapsed Premium keeps full backup for 30 days', () {
+      final now = DateTime.utc(2026, 6, 15);
+      FeatureGateContext lapsed(int days) => FeatureGateContext(
+        isPremium: false,
+        now: now,
+        premiumEndedAt: now.subtract(Duration(days: days)),
+      );
+      allowed(const FullBackup(), lapsed(10));
+      allowed(const FullBackup(), lapsed(30));
+      blocked(const FullBackup(), lapsed(40), BlockReason.backupFull);
+      blocked(const PdfReport(), lapsed(10), BlockReason.pdfReport);
+      blocked(const FullBackup(), free(), BlockReason.backupFull);
+    });
+
     test('Premium may use everything', () {
       const premium = FeatureGateContext(
         isPremium: true,

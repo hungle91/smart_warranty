@@ -2471,7 +2471,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t restore purchases. Try again later.'**
+  /// **'The restore failed. Your data was not changed.'**
   String get restoreFailed;
 
   /// No description provided for @premiumLabel.
@@ -2803,6 +2803,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by currency code'**
   String get currencySearchHint;
+
+  /// No description provided for @settingsDataSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsDataSection;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your items to a file'**
+  String get backupSubtitle;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring items back from a backup'**
+  String get restoreSubtitle;
+
+  /// No description provided for @backupStepContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get backupStepContent;
+
+  /// No description provided for @backupStepPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupStepPassword;
+
+  /// No description provided for @backupStepSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get backupStepSave;
+
+  /// No description provided for @backupSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} items · {files} files · ~{size}'**
+  String backupSummary(int items, int files, String size);
+
+  /// No description provided for @backupSummaryNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} items'**
+  String backupSummaryNoFiles(int items);
+
+  /// No description provided for @backupFreeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup will not include {files} photos and receipts. Receipts are your proof when you claim a warranty. Premium backs up everything.'**
+  String backupFreeWarning(int files);
+
+  /// No description provided for @backupFreeCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up everything with Premium'**
+  String get backupFreeCardTitle;
+
+  /// No description provided for @backupThumbsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep thumbnails only to make the file smaller'**
+  String get backupThumbsOnly;
+
+  /// No description provided for @backupTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is over 2 GB. Keep thumbnails only to make it smaller.'**
+  String get backupTooLarge;
+
+  /// No description provided for @backupContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get backupContinue;
+
+  /// No description provided for @backupPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupPasswordLabel;
+
+  /// No description provided for @backupPasswordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get backupPasswordConfirm;
+
+  /// No description provided for @backupPasswordShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get backupPasswordShow;
+
+  /// No description provided for @backupPasswordHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get backupPasswordHide;
+
+  /// No description provided for @backupPasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 12 characters'**
+  String get backupPasswordHelp;
+
+  /// No description provided for @backupPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 12 characters'**
+  String get backupPasswordTooShort;
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupStrengthWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get backupStrengthWeak;
+
+  /// No description provided for @backupStrengthFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get backupStrengthFair;
+
+  /// No description provided for @backupStrengthStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get backupStrengthStrong;
+
+  /// No description provided for @backupPasswordWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty cannot recover this password. Keep it somewhere safe.'**
+  String get backupPasswordWarning;
+
+  /// No description provided for @backupPasswordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'I have saved the password'**
+  String get backupPasswordSaved;
+
+  /// No description provided for @backupSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the backup…'**
+  String get backupSaving;
+
+  /// No description provided for @backupProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String backupProgress(int done, int total);
+
+  /// No description provided for @backupPicking.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to save the file'**
+  String get backupPicking;
+
+  /// No description provided for @backupNotSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get backupNotSavedTitle;
+
+  /// No description provided for @backupNotSavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup is ready, but you have not chosen where to save it.'**
+  String get backupNotSavedBody;
+
+  /// No description provided for @backupChooseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location'**
+  String get backupChooseLocation;
+
+  /// No description provided for @backupLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get backupLeave;
+
+  /// No description provided for @backupDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up {items} items'**
+  String backupDoneTitle(int items);
+
+  /// No description provided for @backupDoneTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Also keep a copy somewhere other than this phone.'**
+  String get backupDoneTip;
+
+  /// No description provided for @backupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get backupDone;
+
+  /// No description provided for @backupFailedStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free space for the backup.'**
+  String get backupFailedStorage;
+
+  /// No description provided for @backupFailedGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be made.'**
+  String get backupFailedGeneric;
+
+  /// No description provided for @backupTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get backupTryAgain;
+
+  /// No description provided for @backupStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the backup?'**
+  String get backupStopTitle;
+
+  /// No description provided for @backupStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The unfinished file will be deleted.'**
+  String get backupStopBody;
+
+  /// No description provided for @backupStopConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get backupStopConfirm;
+
+  /// No description provided for @backupKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get backupKeepGoing;
+
+  /// No description provided for @restoreChoosePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the backup file (.swbackup) you want to restore.'**
+  String get restoreChoosePrompt;
+
+  /// No description provided for @restoreChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get restoreChooseFile;
+
+  /// No description provided for @restorePasswordPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the password for {name}'**
+  String restorePasswordPrompt(String name);
+
+  /// No description provided for @restoreOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get restoreOpen;
+
+  /// No description provided for @restoreWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password'**
+  String get restoreWrongPassword;
+
+  /// No description provided for @restoreErrCorrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup file is damaged or incomplete. Nothing on this phone was changed.'**
+  String get restoreErrCorrupted;
+
+  /// No description provided for @restoreErrNotBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Smart Warranty backup.'**
+  String get restoreErrNotBackup;
+
+  /// No description provided for @restoreErrNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of the app. Update the app and try again.'**
+  String get restoreErrNewer;
+
+  /// No description provided for @restorePreviewCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} new items · {existing} already here (skipped) · {missing} photos missing'**
+  String restorePreviewCounts(int added, int existing, int missing);
+
+  /// No description provided for @restoreNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup has no photos or receipts.'**
+  String get restoreNoFiles;
+
+  /// No description provided for @restoreThumbsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup keeps thumbnails only.'**
+  String get restoreThumbsOnly;
+
+  /// No description provided for @restoreUpdateExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Update items I already have if the backup is newer'**
+  String get restoreUpdateExisting;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @restoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring…'**
+  String get restoring;
+
+  /// No description provided for @restoreDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {added} items'**
+  String restoreDoneTitle(int added);
+
+  /// No description provided for @restoreDoneSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items already here were skipped'**
+  String restoreDoneSkipped(int count);
+
+  /// No description provided for @restoreDoneReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items were updated'**
+  String restoreDoneReplaced(int count);
+
+  /// No description provided for @restoreDoneFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files could not be restored'**
+  String restoreDoneFiles(int count);
+
+  /// No description provided for @restoreFailedStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough free space to restore.'**
+  String get restoreFailedStorage;
+
+  /// No description provided for @backupBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your items'**
+  String get backupBannerTitle;
+
+  /// No description provided for @backupBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been over 30 days. Save a backup so a lost phone does not take your receipts with it.'**
+  String get backupBannerBody;
+
+  /// No description provided for @backupBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up'**
+  String get backupBannerAction;
+
+  /// No description provided for @backupBannerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get backupBannerDismiss;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,360 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/providers.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/backup/application/backup_writer.dart';
+import 'package:smart_warranty/features/backup/application/finish_backup.dart';
+import 'package:smart_warranty/features/backup/domain/backup.dart';
+import 'package:smart_warranty/features/backup/presentation/backup_wizard_page.dart';
+import 'package:smart_warranty/features/backup/providers.dart';
+
+final _now = DateTime.utc(2026, 6, 15, 9);
+
+class _Entitlement extends EntitlementNotifier {
+  _Entitlement(this.initial);
+
+  final Entitlement initial;
+
+  @override
+  Entitlement build() => initial;
+}
+
+class _Service implements EntitlementService {
+  _Service(this.endedAt);
+
+  final DateTime? endedAt;
+
+  @override
+  Future<DateTime?> premiumEndedAt() async => endedAt;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Job implements BackupJob {
+  final controller = StreamController<BackupEvent>();
+  var cancelled = false;
+
+  @override
+  Stream<BackupEvent> get events => controller.stream;
+
+  @override
+  Future<void> cancel() async {
+    cancelled = true;
+    unawaited(controller.close());
+  }
+}
+
+class _Writer implements BackupWriter {
+  final starts = <(String, BackupOptions)>[];
+  final jobs = <_Job>[];
+
+  @override
+  Future<Result<BackupEstimate>> estimate(BackupOptions options) async => Ok(
+    BackupEstimate(
+      items: 24,
+      files: 61,
+      bytes: !options.includeFiles
+          ? 0
+          : options.thumbnailsOnly
+          ? 20 * 1024 * 1024
+          : 180 * 1024 * 1024,
+    ),
+  );
+
+  @override
+  BackupJob start(String password, BackupOptions options) {
+    starts.add((password, options));
+    final job = _Job();
+    jobs.add(job);
+    return job;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _Finish implements FinishBackup {
+  final results = <Result<String?>>[];
+  final finished = <String>[];
+  final discarded = <String>[];
+
+  @override
+  Future<Result<String?>> call(BackupReady ready) async {
+    finished.add(ready.path);
+    return results.removeAt(0);
+  }
+
+  @override
+  Future<void> discard(BackupReady ready) async => discarded.add(ready.path);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+void main() {
+  late _Writer writer;
+  late _Finish finish;
+
+  setUp(() {
+    writer = _Writer();
+    finish = _Finish();
+  });
+
+  Future<void> pump(
+    WidgetTester tester, {
+    Entitlement entitlement = Entitlement.free,
+    DateTime? premiumEndedAt,
+  }) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = GoRouter(
+      initialLocation: '/',
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, _) => Scaffold(
+            body: TextButton(
+              onPressed: () => context.push('/backup'),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+        GoRoute(path: '/backup', builder: (_, _) => const BackupWizardPage()),
+        GoRoute(
+          path: '/paywall',
+          builder: (_, _) => const Scaffold(body: Text('paywall')),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          backupWriterProvider.overrideWithValue(writer),
+          finishBackupProvider.overrideWithValue(finish),
+          entitlementProvider.overrideWith(() => _Entitlement(entitlement)),
+          entitlementServiceProvider.overrideWithValue(
+            _Service(premiumEndedAt),
+          ),
+          clockProvider.overrideWithValue(() => _now),
+        ],
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          theme: buildTheme(Brightness.light),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+  }
+
+  Finder next() => find.widgetWithText(FilledButton, 'Continue');
+
+  Future<void> toPasswordStep(WidgetTester tester) async {
+    await tester.tap(next());
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> fillPassword(
+    WidgetTester tester,
+    String password, {
+    bool acknowledge = true,
+  }) async {
+    await tester.enterText(find.byKey(const Key('backup-password')), password);
+    await tester.enterText(
+      find.byKey(const Key('backup-password-confirm')),
+      password,
+    );
+    if (acknowledge) await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+  }
+
+  bool nextEnabled(WidgetTester tester) =>
+      tester.widget<FilledButton>(next()).onPressed != null;
+
+  testWidgets('Free sees the warning and can still move on', (tester) async {
+    await pump(tester);
+    expect(find.textContaining('will not include 61 photos'), findsOneWidget);
+    expect(find.text('Back up everything with Premium'), findsOneWidget);
+    expect(find.text('24 items'), findsOneWidget);
+    await toPasswordStep(tester);
+    expect(find.byKey(const Key('backup-password')), findsOneWidget);
+  });
+
+  testWidgets('an 11 character password or a missing tick blocks step 3', (
+    tester,
+  ) async {
+    await pump(tester);
+    await toPasswordStep(tester);
+
+    await fillPassword(tester, 'abcdefghijk');
+    expect(find.text('Use at least 12 characters'), findsOneWidget);
+    expect(nextEnabled(tester), isFalse);
+
+    await fillPassword(tester, 'abcdefghijkl', acknowledge: false);
+    expect(nextEnabled(tester), isTrue);
+
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+    expect(nextEnabled(tester), isFalse);
+    expect(writer.starts, isEmpty);
+  });
+
+  testWidgets('the two passwords must match', (tester) async {
+    await pump(tester);
+    await toPasswordStep(tester);
+    await tester.enterText(
+      find.byKey(const Key('backup-password')),
+      'abcdefghijkl',
+    );
+    await tester.enterText(
+      find.byKey(const Key('backup-password-confirm')),
+      'abcdefghijkx',
+    );
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+    expect(find.text('Passwords do not match'), findsOneWidget);
+    expect(nextEnabled(tester), isFalse);
+  });
+
+  testWidgets('Premium that ended 10 days ago still backs up everything', (
+    tester,
+  ) async {
+    await pump(tester, premiumEndedAt: _now.subtract(const Duration(days: 10)));
+    expect(find.textContaining('will not include'), findsNothing);
+    expect(find.text('24 items · 61 files · ~180 MB'), findsOneWidget);
+    await toPasswordStep(tester);
+    await fillPassword(tester, 'abcdefghijkl');
+    await tester.tap(next());
+    await tester.pump();
+    expect(writer.starts.single.$2.includeFiles, isTrue);
+  });
+
+  testWidgets('Premium that ended 40 days ago gets the Free backup', (
+    tester,
+  ) async {
+    await pump(tester, premiumEndedAt: _now.subtract(const Duration(days: 40)));
+    expect(find.textContaining('will not include 61 photos'), findsOneWidget);
+    await toPasswordStep(tester);
+    await fillPassword(tester, 'abcdefghijkl');
+    await tester.tap(next());
+    await tester.pump();
+    expect(writer.starts.single.$2.includeFiles, isFalse);
+  });
+
+  testWidgets('Premium can keep thumbnails only and sees the smaller size', (
+    tester,
+  ) async {
+    await pump(tester, entitlement: Entitlement.premium);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(find.text('24 items · 61 files · ~20 MB'), findsOneWidget);
+    await toPasswordStep(tester);
+    await fillPassword(tester, 'abcdefghijkl');
+    await tester.tap(next());
+    await tester.pump();
+    expect(writer.starts.single.$2.thumbnailsOnly, isTrue);
+  });
+
+  Future<void> runToSave(WidgetTester tester) async {
+    await toPasswordStep(tester);
+    await fillPassword(tester, 'abcdefghijkl');
+    await tester.tap(next());
+    await tester.pump();
+  }
+
+  testWidgets('progress, then the picker, then the done screen', (
+    tester,
+  ) async {
+    finish.results.add(const Ok('content://x'));
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    expect(writer.starts.single.$1, 'abcdefghijkl');
+    writer.jobs.single.controller.add(const BackupProgress(2, 4));
+    await tester.pump();
+    expect(find.text('2 of 4'), findsOneWidget);
+    writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Backed up 24 items'), findsOneWidget);
+    expect(
+      find.text('Also keep a copy somewhere other than this phone.'),
+      findsOneWidget,
+    );
+    expect(finish.discarded, isEmpty);
+  });
+
+  testWidgets('backing out of the picker keeps the file for another try', (
+    tester,
+  ) async {
+    finish.results
+      ..add(const Ok(null))
+      ..add(const Ok('content://x'));
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not saved yet'), findsOneWidget);
+    expect(finish.discarded, isEmpty);
+
+    await tester.tap(find.text('Choose location'));
+    await tester.pumpAndSettle();
+    expect(find.text('Backed up 24 items'), findsOneWidget);
+    expect(finish.finished, ['/tmp/b.swbackup', '/tmp/b.swbackup']);
+  });
+
+  testWidgets('leaving without saving throws the temp file away', (
+    tester,
+  ) async {
+    finish.results.add(const Ok(null));
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Leave'));
+    await tester.pumpAndSettle();
+    expect(finish.discarded, ['/tmp/b.swbackup']);
+  });
+
+  testWidgets('stopping a running backup asks first and cancels the job', (
+    tester,
+  ) async {
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    await tester.tap(find.text('Cancel'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Stop the backup?'), findsOneWidget);
+    await tester.tap(find.text('Stop'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(writer.jobs.single.cancelled, isTrue);
+    expect(find.byKey(const Key('backup-password')), findsOneWidget);
+  });
+
+  testWidgets('a failed backup says so and goes back to the password', (
+    tester,
+  ) async {
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    writer.jobs.single.controller.add(
+      const BackupFailed(StorageFullFailure('full')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Not enough free space for the backup.'), findsOneWidget);
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('backup-password')), findsOneWidget);
+  });
+}

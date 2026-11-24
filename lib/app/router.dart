@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/entitlements/feature_gate.dart';
 import '../features/attachments/presentation/attachment_viewer_page.dart';
+import '../features/backup/presentation/backup_wizard_page.dart';
+import '../features/backup/presentation/restore_wizard_page.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
@@ -51,6 +53,14 @@ GoRouter createRouter({
     GoRoute(
       path: '/onboarding',
       builder: (context, state) => const OnboardingPage(),
+    ),
+    GoRoute(
+      path: '/backup',
+      builder: (context, state) => const BackupWizardPage(),
+    ),
+    GoRoute(
+      path: '/restore',
+      builder: (context, state) => const RestoreWizardPage(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(shell: shell),

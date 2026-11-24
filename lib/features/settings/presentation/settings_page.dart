@@ -35,6 +35,21 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => context.push('/settings/categories-rooms'),
           ),
+          _SectionHeader(l.settingsDataSection),
+          ListTile(
+            leading: const Icon(AppIcons.cloudArrowUp),
+            title: Text(l.backupTitle),
+            subtitle: Text(l.backupSubtitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/backup'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.downloadSimple),
+            title: Text(l.restoreTitle),
+            subtitle: Text(l.restoreSubtitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/restore'),
+          ),
           ListTile(
             leading: const Icon(AppIcons.trash),
             title: Text(l.recentlyDeletedTitle),
@@ -172,5 +187,33 @@ class SettingsPage extends ConsumerWidget {
     if (days != null && days != current) {
       await ref.read(expiringSoonDaysProvider.notifier).set(days);
     }
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Space.lg,
+        Space.lg,
+        Space.lg,
+        Space.xs,
+      ),
+      child: Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: theme.textTheme.titleSmall?.copyWith(
+            color: theme.colorScheme.primary,
+          ),
+        ),
+      ),
+    );
   }
 }

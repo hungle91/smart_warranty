@@ -12,7 +12,11 @@ import 'application/backup_writer.dart';
 import 'application/restore_service.dart';
 import 'application/finish_backup.dart';
 import 'data/drift_backup_source.dart';
+import 'data/drift_backup_reminder_source.dart';
 import 'data/platform_backup_saver.dart';
+import 'domain/backup_reminder.dart';
+import 'data/system_backup_file_picker.dart';
+import 'domain/restore.dart';
 
 /// Where a backup is written before it is copied to the place the user
 /// picks; set in bootstrap, where the cache path is known.
@@ -64,4 +68,12 @@ final restoreServiceProvider = Provider<RestoreService>(
     processor: AttachmentProcessor(ref.watch(pdfRasterizerProvider)),
     reminders: ref.watch(reminderSyncProvider),
   ),
+);
+
+final backupFilePickerProvider = Provider<BackupFilePicker>(
+  (ref) => const SystemBackupFilePicker(),
+);
+
+final backupReminderSourceProvider = Provider<BackupReminderSource>(
+  (ref) => DriftBackupReminderSource(ref.watch(appDatabaseProvider)),
 );

@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import '../../../core/utils/result.dart';
+
 enum RestoreError { notABackup, newerVersion, corrupted, wrongPassword }
 
 class RestoreOptions {
@@ -71,4 +73,9 @@ class RestoreSession {
       return;
     }
   }
+}
+
+abstract interface class BackupFilePicker {
+  /// The chosen file, or null when the user backed out of the picker.
+  Future<Result<File?>> pick();
 }

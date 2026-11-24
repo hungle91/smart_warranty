@@ -1456,7 +1456,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreNone => 'No purchase found to restore.';
 
   @override
-  String get restoreFailed => 'Couldn\'t restore purchases. Try again later.';
+  String get restoreFailed => 'The restore failed. Your data was not changed.';
 
   @override
   String get premiumLabel => 'Premium';
@@ -1636,4 +1636,237 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currencySearchHint => 'Search by currency code';
+
+  @override
+  String get settingsDataSection => 'Data';
+
+  @override
+  String get backupTitle => 'Back up';
+
+  @override
+  String get backupSubtitle => 'Save your items to a file';
+
+  @override
+  String get restoreTitle => 'Restore';
+
+  @override
+  String get restoreSubtitle => 'Bring items back from a backup';
+
+  @override
+  String get backupStepContent => 'Contents';
+
+  @override
+  String get backupStepPassword => 'Password';
+
+  @override
+  String get backupStepSave => 'Save';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items items · $files files · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items items';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'This backup will not include $files photos and receipts. Receipts are your proof when you claim a warranty. Premium backs up everything.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Back up everything with Premium';
+
+  @override
+  String get backupThumbsOnly =>
+      'Keep thumbnails only to make the file smaller';
+
+  @override
+  String get backupTooLarge =>
+      'This backup is over 2 GB. Keep thumbnails only to make it smaller.';
+
+  @override
+  String get backupContinue => 'Continue';
+
+  @override
+  String get backupPasswordLabel => 'Password';
+
+  @override
+  String get backupPasswordConfirm => 'Confirm password';
+
+  @override
+  String get backupPasswordShow => 'Show password';
+
+  @override
+  String get backupPasswordHide => 'Hide password';
+
+  @override
+  String get backupPasswordHelp => 'At least 12 characters';
+
+  @override
+  String get backupPasswordTooShort => 'Use at least 12 characters';
+
+  @override
+  String get backupPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get backupStrengthWeak => 'Weak';
+
+  @override
+  String get backupStrengthFair => 'Fair';
+
+  @override
+  String get backupStrengthStrong => 'Strong';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty cannot recover this password. Keep it somewhere safe.';
+
+  @override
+  String get backupPasswordSaved => 'I have saved the password';
+
+  @override
+  String get backupSaving => 'Making the backup…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get backupPicking => 'Choose where to save the file';
+
+  @override
+  String get backupNotSavedTitle => 'Not saved yet';
+
+  @override
+  String get backupNotSavedBody =>
+      'The backup is ready, but you have not chosen where to save it.';
+
+  @override
+  String get backupChooseLocation => 'Choose location';
+
+  @override
+  String get backupLeave => 'Leave';
+
+  @override
+  String backupDoneTitle(int items) {
+    return 'Backed up $items items';
+  }
+
+  @override
+  String get backupDoneTip =>
+      'Also keep a copy somewhere other than this phone.';
+
+  @override
+  String get backupDone => 'Done';
+
+  @override
+  String get backupFailedStorage => 'Not enough free space for the backup.';
+
+  @override
+  String get backupFailedGeneric => 'The backup could not be made.';
+
+  @override
+  String get backupTryAgain => 'Try again';
+
+  @override
+  String get backupStopTitle => 'Stop the backup?';
+
+  @override
+  String get backupStopBody => 'The unfinished file will be deleted.';
+
+  @override
+  String get backupStopConfirm => 'Stop';
+
+  @override
+  String get backupKeepGoing => 'Keep going';
+
+  @override
+  String get restoreChoosePrompt =>
+      'Choose the backup file (.swbackup) you want to restore.';
+
+  @override
+  String get restoreChooseFile => 'Choose file';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return 'Enter the password for $name';
+  }
+
+  @override
+  String get restoreOpen => 'Open';
+
+  @override
+  String get restoreWrongPassword => 'Wrong password';
+
+  @override
+  String get restoreErrCorrupted =>
+      'The backup file is damaged or incomplete. Nothing on this phone was changed.';
+
+  @override
+  String get restoreErrNotBackup => 'This is not a Smart Warranty backup.';
+
+  @override
+  String get restoreErrNewer =>
+      'This backup was made by a newer version of the app. Update the app and try again.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added new items · $existing already here (skipped) · $missing photos missing';
+  }
+
+  @override
+  String get restoreNoFiles => 'This backup has no photos or receipts.';
+
+  @override
+  String get restoreThumbsOnly => 'This backup keeps thumbnails only.';
+
+  @override
+  String get restoreUpdateExisting =>
+      'Update items I already have if the backup is newer';
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get restoring => 'Restoring…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return 'Restored $added items';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return '$count items already here were skipped';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '$count items were updated';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '$count files could not be restored';
+  }
+
+  @override
+  String get restoreFailedStorage => 'Not enough free space to restore.';
+
+  @override
+  String get backupBannerTitle => 'Back up your items';
+
+  @override
+  String get backupBannerBody =>
+      'It has been over 30 days. Save a backup so a lost phone does not take your receipts with it.';
+
+  @override
+  String get backupBannerAction => 'Back up';
+
+  @override
+  String get backupBannerDismiss => 'Dismiss';
 }

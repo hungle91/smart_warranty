@@ -1,0 +1,246 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../application/restore_wizard_controller.dart';
+import '../domain/restore.dart';
+import 'backup_widgets.dart';
+
+class RestoreWizardPage extends ConsumerWidget {
+  const RestoreWizardPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final state = ref.watch(restoreWizardProvider);
+    return PopScope(
+      canPop: state.stage != RestoreStage.working,
+      child: Scaffold(
+        appBar: AppBar(title: Text(l.restoreTitle)),
+        body: ListView(
+          padding: const EdgeInsets.all(Space.lg),
+          children: [
+            switch (state.stage) {
+              RestoreStage.pick => _PickStep(state: state),
+              RestoreStage.password => _PasswordStep(state: state),
+              RestoreStage.preview => _PreviewStep(state: state),
+              RestoreStage.working => const _WorkingStep(),
+              RestoreStage.done => _DoneStep(state: state),
+            },
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String _fileErrorText(AppLocalizations l, RestoreError error) =>
+    switch (error) {
+      RestoreError.notABackup => l.restoreErrNotBackup,
+      RestoreError.newerVersion => l.restoreErrNewer,
+      RestoreError.corrupted => l.restoreErrCorrupted,
+      RestoreError.wrongPassword => l.restoreWrongPassword,
+    };
+
+class _PickStep extends ConsumerWidget {
+  const _PickStep({required this.state});
+
+  final RestoreWizardState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final error = state.fileError;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (error != null) ...[
+          WarningCard(text: _fileErrorText(l, error)),
+          const SizedBox(height: Space.lg),
+        ] else if (state.failure != null) ...[
+          WarningCard(text: l.errGeneric),
+          const SizedBox(height: Space.lg),
+        ],
+        Text(l.restoreChoosePrompt),
+        const SizedBox(height: Space.xl),
+        FilledButton(
+          onPressed: ref.read(restoreWizardProvider.notifier).pickFile,
+          child: Text(l.restoreChooseFile),
+        ),
+      ],
+    );
+  }
+}
+
+class _PasswordStep extends ConsumerStatefulWidget {
+  const _PasswordStep({required this.state});
+
+  final RestoreWizardState state;
+
+  @override
+  ConsumerState<_PasswordStep> createState() => _PasswordStepState();
+}
+
+class _PasswordStepState extends ConsumerState<_PasswordStep> {
+  final _password = TextEditingController();
+  var _visible = false;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final state = widget.state;
+    final controller = ref.read(restoreWizardProvider.notifier);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.restorePasswordPrompt(state.fileName ?? '')),
+        const SizedBox(height: Space.lg),
+        TextField(
+          key: const Key('restore-password'),
+          controller: _password,
+          obscureText: !_visible,
+          autofillHints: const [AutofillHints.password],
+          enableSuggestions: false,
+          autocorrect: false,
+          onSubmitted: controller.open,
+          decoration: InputDecoration(
+            labelText: l.backupPasswordLabel,
+            errorText: state.wrongPassword ? l.restoreWrongPassword : null,
+            suffixIcon: IconButton(
+              tooltip: _visible ? l.backupPasswordHide : l.backupPasswordShow,
+              icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
+              onPressed: () => setState(() => _visible = !_visible),
+            ),
+          ),
+        ),
+        const SizedBox(height: Space.xl),
+        FilledButton(
+          onPressed: state.opening
+              ? null
+              : () => controller.open(_password.text),
+          child: state.opening
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : Text(l.restoreOpen),
+        ),
+      ],
+    );
+  }
+}
+
+class _PreviewStep extends ConsumerWidget {
+  const _PreviewStep({required this.state});
+
+  final RestoreWizardState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final controller = ref.read(restoreWizardProvider.notifier);
+    final preview = state.preview!;
+    final missing = preview.missingFiles.length + preview.corruptedFiles.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l.restorePreviewCounts(
+            preview.newItems,
+            preview.existingItems,
+            missing,
+          ),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        if (!preview.attachmentsIncluded) ...[
+          const SizedBox(height: Space.sm),
+          Text(l.restoreNoFiles),
+        ] else if (preview.thumbnailsOnly) ...[
+          const SizedBox(height: Space.sm),
+          Text(l.restoreThumbsOnly),
+        ],
+        const SizedBox(height: Space.lg),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.restoreUpdateExisting),
+          value: state.replaceIfNewer,
+          onChanged: controller.setReplaceIfNewer,
+        ),
+        const SizedBox(height: Space.xl),
+        FilledButton(onPressed: controller.apply, child: Text(l.restoreAction)),
+      ],
+    );
+  }
+}
+
+class _WorkingStep extends StatelessWidget {
+  const _WorkingStep();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      children: [
+        const CircularProgressIndicator(),
+        const SizedBox(height: Space.md),
+        Text(l.restoring),
+      ],
+    );
+  }
+}
+
+class _DoneStep extends StatelessWidget {
+  const _DoneStep({required this.state});
+
+  final RestoreWizardState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final summary = state.summary;
+    if (summary == null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          WarningCard(
+            text: isStorageFull(state.failure)
+                ? l.restoreFailedStorage
+                : l.restoreFailed,
+          ),
+          const SizedBox(height: Space.xl),
+          FilledButton(
+            onPressed: () => context.pop(),
+            child: Text(l.backupDone),
+          ),
+        ],
+      );
+    }
+    return Column(
+      children: [
+        Icon(AppIcons.checkCircle, size: 64, color: theme.colorScheme.primary),
+        const SizedBox(height: Space.md),
+        Text(
+          l.restoreDoneTitle(summary.added),
+          style: theme.textTheme.titleLarge,
+          textAlign: TextAlign.center,
+        ),
+        if (summary.replaced > 0) Text(l.restoreDoneReplaced(summary.replaced)),
+        if (summary.skipped > 0) Text(l.restoreDoneSkipped(summary.skipped)),
+        if (summary.skippedAttachments > 0)
+          Text(l.restoreDoneFiles(summary.skippedAttachments)),
+        const SizedBox(height: Space.xl),
+        FilledButton(onPressed: () => context.pop(), child: Text(l.backupDone)),
+      ],
+    );
+  }
+}
