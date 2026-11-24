@@ -17,6 +17,9 @@ class PurgedItems {
 abstract interface class ItemRepository {
   Future<Result<Item>> create(Item item);
   Future<Result<Item>> update(Item item);
+
+  /// All-or-nothing: one transaction, one scheduler notification at the end.
+  Future<Result<void>> createMany(List<Item> items);
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
 

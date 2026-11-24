@@ -41,6 +41,14 @@ class FakeItemRepo implements ItemRepository {
   }
 
   @override
+  Future<Result<void>> createMany(List<Item> items) async {
+    for (final i in items) {
+      await create(i);
+    }
+    return const Ok(null);
+  }
+
+  @override
   Future<Result<Item>> update(Item item) async {
     updated.add(item);
     return Ok(item);
