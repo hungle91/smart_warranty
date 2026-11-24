@@ -38,6 +38,8 @@ import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
 import 'features/reminders/providers.dart';
+import 'features/reports/application/insurance_report_builder.dart';
+import 'features/reports/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
 /// Init order (design section 10): DB/settings first; RevenueCat, Firebase, scheduler after first frame.
@@ -72,6 +74,9 @@ Future<void> bootstrap() async {
     settings = {};
   }
 
+  final exportsDir = Directory(
+    p.join((await getTemporaryDirectory()).path, 'exports'),
+  );
   final Result<CryptoService> crypto = switch (key) {
     Ok(:final value) => Ok(CryptoService(value)),
     Err(:final failure) => Err(failure),
@@ -167,6 +172,9 @@ Future<void> bootstrap() async {
       // Without the job, reminders still refresh whenever the app opens.
     }
   });
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => InsuranceReportBuilder.cleanExports(exportsDir),
+  );
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await value.cleanupOnStart();
@@ -196,6 +204,7 @@ Future<void> bootstrap() async {
       initialSettingsProvider.overrideWithValue(settings),
       cryptoServiceProvider.overrideWithValue(crypto),
       attachmentStoreProvider.overrideWithValue(attachmentStore),
+      reportExportsDirProvider.overrideWithValue(exportsDir),
       entitlementServiceProvider.overrideWithValue(entitlements),
       secureWindowProvider.overrideWithValue(secureWindow),
       linkOpenerProvider.overrideWithValue(openLink),

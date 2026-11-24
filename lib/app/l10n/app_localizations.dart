@@ -1424,6 +1424,108 @@ abstract class AppLocalizations {
   /// **'Export insurance PDF report'**
   String get reportsExportPdf;
 
+  /// No description provided for @reportPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty report for insurance'**
+  String get reportPdfTitle;
+
+  /// No description provided for @reportPdfGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated on {date}'**
+  String reportPdfGenerated(String date);
+
+  /// No description provided for @reportPdfOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {name}'**
+  String reportPdfOwner(String name);
+
+  /// No description provided for @reportPdfSummaryItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items: {count}'**
+  String reportPdfSummaryItems(String count);
+
+  /// No description provided for @reportPdfSummaryActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Under warranty: {count}'**
+  String reportPdfSummaryActive(String count);
+
+  /// No description provided for @reportPdfSummaryValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total value: {amount}'**
+  String reportPdfSummaryValue(String amount);
+
+  /// No description provided for @reportPdfColumnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get reportPdfColumnItem;
+
+  /// No description provided for @reportPdfColumnBrandModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand / model'**
+  String get reportPdfColumnBrandModel;
+
+  /// No description provided for @reportPdfColumnSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial'**
+  String get reportPdfColumnSerial;
+
+  /// No description provided for @reportPdfColumnPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get reportPdfColumnPurchased;
+
+  /// No description provided for @reportPdfColumnPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get reportPdfColumnPrice;
+
+  /// No description provided for @reportPdfColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get reportPdfColumnStatus;
+
+  /// No description provided for @reportPdfAppendix.
+  ///
+  /// In en, this message translates to:
+  /// **'Appendix: receipts'**
+  String get reportPdfAppendix;
+
+  /// No description provided for @reportPdfReceiptOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt: {name}'**
+  String reportPdfReceiptOf(String name);
+
+  /// No description provided for @reportPdfSkippedImages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} images could not be included in this report'**
+  String reportPdfSkippedImages(String count);
+
+  /// No description provided for @reportPdfFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices as recorded by the owner'**
+  String get reportPdfFooter;
+
+  /// No description provided for @reportPdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} / {total}'**
+  String reportPdfPage(String page, String total);
+
   /// No description provided for @notifChannelWarranty.
   ///
   /// In en, this message translates to:

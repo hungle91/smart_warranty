@@ -812,6 +812,73 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportsExportPdf => 'Xuất báo cáo PDF cho bảo hiểm';
 
   @override
+  String get reportPdfTitle => 'Báo cáo bảo hành cho bảo hiểm';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Tạo ngày $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'Chủ sở hữu: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'Số đồ: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'Còn bảo hành: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'Tổng giá trị: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'Đồ vật';
+
+  @override
+  String get reportPdfColumnBrandModel => 'Hãng / model';
+
+  @override
+  String get reportPdfColumnSerial => 'Số serial';
+
+  @override
+  String get reportPdfColumnPurchased => 'Ngày mua';
+
+  @override
+  String get reportPdfColumnPrice => 'Giá';
+
+  @override
+  String get reportPdfColumnStatus => 'Bảo hành';
+
+  @override
+  String get reportPdfAppendix => 'Phụ lục: hóa đơn';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'Hóa đơn: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count ảnh không đưa vào được báo cáo này';
+  }
+
+  @override
+  String get reportPdfFooter => 'Giá do chủ sở hữu tự ghi nhận';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'Trang $page / $total';
+  }
+
+  @override
   String get notifChannelWarranty => 'Nhắc bảo hành';
 
   @override

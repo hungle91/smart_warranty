@@ -827,6 +827,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsExportPdf => 'Export insurance PDF report';
 
   @override
+  String get reportPdfTitle => 'Warranty report for insurance';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Generated on $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'Owner: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'Items: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'Under warranty: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'Total value: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'Item';
+
+  @override
+  String get reportPdfColumnBrandModel => 'Brand / model';
+
+  @override
+  String get reportPdfColumnSerial => 'Serial';
+
+  @override
+  String get reportPdfColumnPurchased => 'Purchased';
+
+  @override
+  String get reportPdfColumnPrice => 'Price';
+
+  @override
+  String get reportPdfColumnStatus => 'Warranty';
+
+  @override
+  String get reportPdfAppendix => 'Appendix: receipts';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'Receipt: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count images could not be included in this report';
+  }
+
+  @override
+  String get reportPdfFooter => 'Prices as recorded by the owner';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'Page $page / $total';
+  }
+
+  @override
   String get notifChannelWarranty => 'Warranty reminders';
 
   @override
