@@ -1290,6 +1290,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallCardAction => 'See Premium';
 
   @override
+  String itemsLimitTitle(int limit) {
+    return 'You\'ve used $limit/$limit free items';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'Go Premium to add as many items as you like. The ones you have stay as they are.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

@@ -6,6 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
+import '../../../core/widgets/paywall_card.dart';
+import '../application/attachment_gate.dart';
 import '../application/attachment_strip_controller.dart';
 import '../domain/attachment.dart';
 import '../domain/attachment_picker.dart';
@@ -76,6 +80,19 @@ class AttachmentStrip extends ConsumerWidget {
   ) async {
     final choice = await showAddAttachmentSheet(context, initial);
     if (choice == null || !context.mounted) return;
+    final state = ref.read(attachmentStripProvider(itemId));
+    final id = itemId;
+    final saved = id == null
+        ? const <Attachment>[]
+        : ref.read(itemAttachmentsProvider(id)).value ?? const <Attachment>[];
+    final gate = checkAttach(ref.read(entitlementProvider), [
+      for (final a in saved)
+        if (!state.removedIds.contains(a.id)) a.kind,
+      for (final s in state.staged) s.kind,
+      for (var i = 0; i < state.pending; i++) AttachmentKind.photo,
+    ], choice.$1);
+    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+    if (!context.mounted) return;
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final failure = await ref

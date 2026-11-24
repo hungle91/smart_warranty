@@ -5,14 +5,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/paywall_card.dart';
+import '../../attachments/application/attachment_gate.dart';
 import '../../attachments/application/item_attachment_adder.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
 import '../../attachments/providers.dart';
+import '../../entitlements/providers.dart';
 import '../../reminders/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -253,6 +258,16 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         );
       case _MenuAction.duplicate:
         final router = GoRouter.of(context);
+        final GateResult gate;
+        try {
+          gate = await ref.read(featureGateProvider)(const AddItem());
+        } on Object {
+          messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+          return;
+        }
+        if (!mounted) return;
+        if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+        if (!mounted) return;
         final result = await ref.read(duplicateItemProvider)(
           item,
           l.itemCopyName(item.name),
@@ -291,6 +306,16 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
   Future<void> _addFile(Item item) async {
     final choice = await showAddAttachmentSheet(context, AttachmentKind.photo);
     if (choice == null || !mounted) return;
+    final saved =
+        ref.read(itemAttachmentsProvider(item.id)).value ??
+        const <Attachment>[];
+    final gate = checkAttach(ref.read(entitlementProvider), [
+      for (final a in saved) a.kind,
+      for (var i = 0; i < ref.read(itemAttachmentAdderProvider(item.id)); i++)
+        AttachmentKind.photo,
+    ], choice.$1);
+    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+    if (!mounted) return;
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final failure = await ref

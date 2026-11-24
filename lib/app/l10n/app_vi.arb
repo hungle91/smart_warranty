@@ -665,6 +665,8 @@
   "restoreFailed": "Chưa khôi phục được. Thử lại sau.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Xem Premium",
+  "itemsLimitTitle": "Bạn đã dùng {limit}/{limit} đồ miễn phí",
+  "itemsLimitBody": "Nâng cấp Premium để thêm không giới hạn. Các đồ hiện có vẫn giữ nguyên.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Nâng cấp lên Premium",
   "settingsPremiumActive": "Premium đang hoạt động",

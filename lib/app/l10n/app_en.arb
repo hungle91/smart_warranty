@@ -803,6 +803,13 @@
   "restoreFailed": "Couldn't restore purchases. Try again later.",
   "premiumLabel": "Premium",
   "paywallCardAction": "See Premium",
+  "itemsLimitTitle": "You've used {limit}/{limit} free items",
+  "@itemsLimitTitle": {
+    "placeholders": {
+      "limit": {"type": "int"}
+    }
+  },
+  "itemsLimitBody": "Go Premium to add as many items as you like. The ones you have stay as they are.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Upgrade to Premium",
   "settingsPremiumActive": "Premium is active",

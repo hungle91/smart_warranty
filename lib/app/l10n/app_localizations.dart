@@ -2204,6 +2204,18 @@ abstract class AppLocalizations {
   /// **'See Premium'**
   String get paywallCardAction;
 
+  /// No description provided for @itemsLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used {limit}/{limit} free items'**
+  String itemsLimitTitle(int limit);
+
+  /// No description provided for @itemsLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Premium to add as many items as you like. The ones you have stay as they are.'**
+  String get itemsLimitBody;
+
   /// No description provided for @settingsPremiumSection.
   ///
   /// In en, this message translates to:

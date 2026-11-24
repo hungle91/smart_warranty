@@ -1254,6 +1254,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallCardAction => 'Xem Premium';
 
   @override
+  String itemsLimitTitle(int limit) {
+    return 'Bạn đã dùng $limit/$limit đồ miễn phí';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'Nâng cấp Premium để thêm không giới hạn. Các đồ hiện có vẫn giữ nguyên.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

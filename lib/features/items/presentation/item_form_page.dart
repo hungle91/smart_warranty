@@ -1,3 +1,5 @@
+import 'dart:async' show scheduleMicrotask;
+
 import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,17 +7,22 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/paywall_card.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
+import '../../entitlements/providers.dart';
 import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/presentation/offsets_sheet.dart';
 import '../../reminders/providers.dart';
+import '../../scan/application/scan_handoff.dart';
 import '../../scan/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
@@ -38,7 +45,7 @@ class ItemFormPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = itemId;
-    if (id == null) return ItemFormBody(base: null, fromScan: fromScan);
+    if (id == null) return _NewItemGate(fromScan: fromScan);
     final l = AppLocalizations.of(context);
     return ref
         .watch(itemProvider(id))
@@ -60,6 +67,74 @@ class ItemFormPage extends ConsumerWidget {
           },
         );
   }
+}
+
+/// Checks the Free item limit once, when the form opens. Past the limit the
+/// form is not built, so nothing can be typed.
+class _NewItemGate extends ConsumerStatefulWidget {
+  const _NewItemGate({required this.fromScan});
+
+  final bool fromScan;
+
+  @override
+  ConsumerState<_NewItemGate> createState() => _NewItemGateState();
+}
+
+class _NewItemGateState extends ConsumerState<_NewItemGate> {
+  late Future<GateResult> _gate = _check();
+  late final ScanHandoff _handoff;
+  var _blocked = false;
+
+  Future<GateResult> _check() => ref.read(featureGateProvider)(const AddItem());
+
+  @override
+  void initState() {
+    super.initState();
+    _handoff = ref.read(scanHandoffProvider.notifier);
+  }
+
+  @override
+  void dispose() {
+    // A blocked scan never reached the form; drop what it captured.
+    if (widget.fromScan && _blocked) scheduleMicrotask(_handoff.take);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<GateResult>(
+    future: _gate,
+    builder: (context, snapshot) {
+      final gate = snapshot.data;
+      _blocked = gate is Blocked;
+      if (gate is Allowed || snapshot.hasError) {
+        return ItemFormBody(base: null, fromScan: widget.fromScan);
+      }
+      return Scaffold(
+        appBar: AppBar(),
+        body: gate is Blocked
+            ? Padding(
+                padding: const EdgeInsets.all(Space.lg),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: PaywallCard(
+                    reason: gate.reason,
+                    title: AppLocalizations.of(context)
+                        .itemsLimitTitle(FreeLimits.items),
+                    body: AppLocalizations.of(context).itemsLimitBody,
+                    onResult: (premium) {
+                      if (!premium) return;
+                      final next = _check();
+                      setState(() {
+                        _gate = next;
+                      });
+                    },
+                  ),
+                ),
+              )
+            : const Center(child: CircularProgressIndicator()),
+      );
+    },
+  );
 }
 
 class _LoadError extends StatelessWidget {
