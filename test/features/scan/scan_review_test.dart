@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,13 +8,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_strip_controller.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
+import 'package:smart_warranty/features/items/application/item_form_controller.dart';
+import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/scan/application/scan_review_controller.dart';
+import 'package:smart_warranty/features/scan/domain/form_merger.dart';
 import 'package:smart_warranty/features/scan/application/camera_permission_gate.dart';
 import 'package:smart_warranty/features/scan/presentation/scan_review_page.dart';
 import 'package:smart_warranty/features/scan/providers.dart';
@@ -45,6 +52,9 @@ void main() {
     WidgetTester tester, {
     List<String> lines = _receipt,
     bool stageFailure = false,
+    PickedInput? input,
+    Completer<void>? gate,
+    PdfRasterizer? pdf,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -52,7 +62,9 @@ void main() {
     backend = FakeAttachmentBackend();
     if (stageFailure) backend.stageFailure = const UnknownFailure('boom');
     repo = FakeItemRepo();
-    ocr = FakeOcrGateway()..lines = lines;
+    ocr = FakeOcrGateway()
+      ..lines = lines
+      ..gate = gate;
     reporter = FakeUsageReporter();
     camera = FakeCameraPermissionGateway()..state = CameraPermission.granted;
     final overrides = <Override>[
@@ -64,6 +76,7 @@ void main() {
       ),
       initialSettingsProvider.overrideWithValue(const {}),
       clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 9)),
+      if (pdf != null) pdfRasterizerProvider.overrideWithValue(pdf),
       ocrGatewayProvider.overrideWithValue(ocr),
       ocrUsageReporterProvider.overrideWithValue(reporter),
       cameraPermissionGatewayProvider.overrideWithValue(camera),
@@ -74,11 +87,12 @@ void main() {
     container
         .read(scanHandoffProvider.notifier)
         .put(
-          PickedInput(
-            name: 'receipt.jpg',
-            bytes: sampleJpg(),
-            source: AttachmentSource.camera,
-          ),
+          input ??
+              PickedInput(
+                name: 'receipt.jpg',
+                bytes: sampleJpg(),
+                source: AttachmentSource.camera,
+              ),
         );
     final router = GoRouter(
       routes: [
@@ -111,7 +125,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     unawaited(router.push('/item/scan-review'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    gate == null
+        ? await tester.pumpAndSettle()
+        : await tester.pump(const Duration(milliseconds: 500));
   }
 
   Finder field(String label) => find.widgetWithText(TextField, label);
@@ -182,4 +199,77 @@ void main() {
     expect(container.read(attachmentStripProvider(null)).staged, hasLength(1));
     expect(find.text('QA55Q60D'), findsOneWidget);
   });
+
+  testWidgets('a PDF is read through its rendered first page', (tester) async {
+    await pumpReview(
+      tester,
+      pdf: _OnePagePdf(),
+      input: PickedInput(
+        name: 'r.pdf',
+        bytes: Uint8List.fromList('%PDF-1.4'.codeUnits),
+        source: AttachmentSource.file,
+      ),
+    );
+    expect(ocr.reads, 1);
+    expect(find.text('Đã tìm thấy 5 thông tin'), findsOneWidget);
+  });
+
+  testWidgets('leaving while the receipt is being read reports nothing', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    await pumpReview(tester, gate: gate);
+    GoRouter.of(tester.element(find.byType(ScanReviewPage))).pop();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(ScanReviewPage), findsNothing);
+    gate.complete();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(reporter.reports, isEmpty);
+  });
+
+  testWidgets('a different reading of a filled field is offered, then used', (
+    tester,
+  ) async {
+    await pumpReview(tester);
+    ocr.lines = const ['LG', 'Model: QA55Q60D'];
+    final args = (
+      form: (
+        base: null,
+        initial: const ItemFormValues(currency: 'VND'),
+        locale: 'vi',
+      ),
+      input: PickedInput(
+        name: 'b.jpg',
+        bytes: sampleJpg(),
+        source: AttachmentSource.camera,
+      ),
+    );
+    final form = container.read(itemFormProvider(args.form).notifier);
+    form.update((v) => v.copyWith(brand: 'Sony'));
+    final review = container.read(scanReviewProvider(args).notifier);
+    container.listen(scanReviewProvider(args), (_, _) {});
+    await review.retake(args.input);
+    final proposal = container
+        .read(scanReviewProvider(args))
+        .proposals
+        .singleWhere((p) => p.field == ReceiptField.brand);
+    expect(proposal.fromReceipt, 'LG');
+    review.acceptProposal(proposal);
+    expect(container.read(itemFormProvider(args.form)).values.brand, 'LG');
+  });
+}
+
+class _OnePagePdf implements PdfRasterizer {
+  @override
+  Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72}) async =>
+      sampleJpg();
+
+  @override
+  Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) =>
+      const Stream.empty();
+
+  @override
+  Future<PdfPageImage?> page(Uint8List pdf, {required int index}) async => null;
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:smart_warranty/features/scan/application/camera_permission_gate.dart';
@@ -28,10 +29,12 @@ class FakeCameraPermissionGateway implements CameraPermissionGateway {
 class FakeOcrGateway implements OcrGateway {
   List<String> lines = const [];
   var reads = 0;
+  Completer<void>? gate;
 
   @override
   Future<List<String>> recognize(Uint8List image, OcrScript script) async {
     reads++;
+    await gate?.future;
     return lines;
   }
 }

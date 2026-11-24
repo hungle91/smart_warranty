@@ -119,7 +119,9 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     }
   }
 
-  void _openForm() {
+  Future<void> _openForm() async {
+    await _form.discardDraft();
+    if (!mounted) return;
     final view = ref.read(itemFormProvider(_args!.form));
     final image = ref.read(scanReviewProvider(_args!)).image;
     ref.read(scanHandoffProvider.notifier).put(image, values: view.values);
@@ -522,7 +524,12 @@ class _ReceiptImage extends StatelessWidget {
     final bytes = isPdf(image.bytes) ? thumbnail : image.bytes;
     Widget picture = bytes == null
         ? const Center(child: Icon(AppIcons.filePdf, size: 48))
-        : Image.memory(bytes, fit: BoxFit.cover, width: double.infinity);
+        : Image.memory(
+            bytes,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            cacheWidth: 1000,
+          );
     if (reading) {
       picture = Stack(
         fit: StackFit.expand,
@@ -560,7 +567,9 @@ class _ReceiptImage extends StatelessWidget {
                     children: [
                       InteractiveViewer(
                         maxScale: 5,
-                        child: Center(child: Image.memory(bytes)),
+                        child: Center(
+                          child: Image.memory(bytes, cacheWidth: 2400),
+                        ),
                       ),
                       PositionedDirectional(
                         top: Space.sm,

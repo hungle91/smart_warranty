@@ -9,6 +9,7 @@ import '../../attachments/domain/attachment.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../items/application/item_form_controller.dart';
 import '../../items/application/item_form_state.dart';
+import '../../items/providers.dart';
 import '../../items/domain/money.dart';
 import '../domain/form_merger.dart';
 import '../domain/parsed_receipt.dart';
@@ -61,6 +62,7 @@ class ScanReviewController extends Notifier<ScanReviewState> {
 
   final ScanReviewArgs args;
   var _generation = 0;
+  var _charged = false;
 
   ItemFormController get _form =>
       ref.read(itemFormProvider(args.form).notifier);
@@ -69,6 +71,8 @@ class ScanReviewController extends Notifier<ScanReviewState> {
 
   @override
   ScanReviewState build() {
+    final drafts = ref.read(draftStoreProvider);
+    ref.onDispose(() => drafts.clear('new'));
     Future.microtask(() => _scan(args.input, replacing: null));
     return ScanReviewState(image: args.input);
   }
@@ -109,13 +113,23 @@ class ScanReviewController extends Notifier<ScanReviewState> {
     } catch (_) {
       parsed = const ParsedReceipt();
     }
-    final failure = await staging;
+    AppFailure? failure;
+    try {
+      failure = await staging;
+    } catch (_) {
+      failure = const UnknownFailure('stage');
+    }
     if (!ref.mounted || generation != _generation) return;
 
     final values = ref.read(itemFormProvider(args.form)).values;
     final merge = const FormMerger().merge(_form.buildItem(values), parsed);
     _form.update((v) => _fill(v, merge));
-    ref.read(ocrUsageReporterProvider).report(filled: merge.filled.isNotEmpty);
+    if (!_charged) {
+      _charged = merge.filled.isNotEmpty;
+      ref
+          .read(ocrUsageReporterProvider)
+          .report(filled: merge.filled.isNotEmpty);
+    }
     final filled = {...state.filled, ...merge.filled};
     state = state.copyWith(
       phase: filled.isEmpty && merge.proposals.isEmpty
