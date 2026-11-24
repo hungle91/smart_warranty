@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/notification_links.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_gate.dart';
@@ -19,6 +20,7 @@ void main() {
   late DateTime now;
   late List<String> opened;
   late ProviderContainer container;
+  late GoRouter router;
 
   Future<void> pump(
     WidgetTester tester, {
@@ -31,8 +33,13 @@ void main() {
     auth = FakeAuthGateway()..result = authResult;
     now = DateTime(2026, 6, 15, 9);
     opened = [];
-    final router = GoRouter(
+    router = GoRouter(
       routes: [
+        GoRoute(
+          path: '/item/:id',
+          builder: (_, state) =>
+              Scaffold(body: Text('detail ${state.pathParameters['id']}')),
+        ),
         GoRoute(
           path: '/',
           builder: (_, _) => const Scaffold(
@@ -50,6 +57,7 @@ void main() {
         clockProvider.overrideWithValue(() => now),
         linkOpenerProvider.overrideWithValue((payload) async {
           opened.add(payload);
+          await openNotificationLink(router, (_) async => true, payload);
         }),
         rescheduleNotificationsProvider.overrideWithValue(() async {}),
       ],
@@ -188,6 +196,18 @@ void main() {
   });
 
   group('a notification link', () {
+    const id = '0f8fad5b-d9cb-469f-a165-70867728950e';
+
+    testWidgets('lands on the item detail once unlocked', (tester) async {
+      await pump(tester, authResult: false);
+      container.read(pendingLinkProvider.notifier).hold('sw://item/$id');
+      expect(find.text('detail $id'), findsNothing);
+      auth.result = true;
+      await tester.tap(find.text('Mở khóa'));
+      await tester.pumpAndSettle();
+      expect(find.text('detail $id'), findsOneWidget);
+    });
+
     testWidgets('waits for the unlock, then opens', (tester) async {
       await pump(tester, authResult: false);
       container.read(pendingLinkProvider.notifier).hold('item:i1');
