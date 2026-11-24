@@ -138,11 +138,14 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         _openSectionsWithContent(values);
       });
     }
+    final suggested = capture.suggestedSerial;
+    if (suggested != null) await _offerSerial(suggested);
+    final input = capture.input;
     // The review page already staged the photo in this same strip.
-    if (values != null) return;
+    if (input == null || values != null) return;
     final failure = await ref
         .read(attachmentStripProvider(widget.base?.id).notifier)
-        .addPicked(capture.input, AttachmentKind.receipt);
+        .addPicked(input, AttachmentKind.receipt);
     if (failure == null || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -151,6 +154,34 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         ),
       ),
     );
+  }
+
+  Future<void> _offerSerial(String serial) async {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    final use = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(l.codeUseAsSerial),
+        content: Text(l.codeUseAsSerialBody(serial)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l.codeNotSerial),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.scanUseValue),
+          ),
+        ],
+      ),
+    );
+    if (use != true || !mounted) return;
+    _ctrl.update((v) => v.copyWith(serial: serial));
+    setState(() {
+      _text[ItemField.serial]!.text = serial;
+      _detailsOpen = true;
+    });
   }
 
   @override
@@ -195,6 +226,8 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   }
 
   Future<void> _offerDraft() async {
+    // A scan fills the form itself; a draft dialog would stack on its prompts.
+    if (widget.fromScan) return;
     final draft = await ref
         .read(draftStoreProvider)
         .load(_ctrl.draftKey, _locale);

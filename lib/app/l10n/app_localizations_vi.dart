@@ -1075,4 +1075,58 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanZoomReceipt => 'Phóng to ảnh hóa đơn';
+
+  @override
+  String get quickAddScanCode => 'Quét mã';
+
+  @override
+  String get quickAddScanCodeHint => 'Mã vạch hoặc QR';
+
+  @override
+  String get codeScanTitle => 'Quét mã';
+
+  @override
+  String get codeScanHint => 'Hướng camera vào mã vạch hoặc QR';
+
+  @override
+  String get codeManual => 'Nhập mã thủ công';
+
+  @override
+  String get codeManualLabel => 'Mã';
+
+  @override
+  String get codeFlashTooltip => 'Đèn flash';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'Bạn đã lưu $name';
+  }
+
+  @override
+  String get codeOpen => 'Mở';
+
+  @override
+  String get codeAddNew => 'Thêm đồ mới với mã này';
+
+  @override
+  String get codeUseAsSerial => 'Dùng làm số serial?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'Mã này giống số serial: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'Không';
+
+  @override
+  String get codePrimerBody =>
+      'Cho phép dùng camera để quét mã? Không có gì rời khỏi máy bạn.';
+
+  @override
+  String get codeDeniedBody => 'Chưa có quyền camera nên chưa quét được mã.';
+
+  @override
+  String get codeBlockedBody =>
+      'Quyền camera đang bị tắt. Bật lại trong Cài đặt hệ thống để quét mã.';
 }

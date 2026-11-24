@@ -546,5 +546,35 @@
         "type": "String"
       }
     }
+  },
+  "quickAddScanCode": "Quét mã",
+  "quickAddScanCodeHint": "Mã vạch hoặc QR",
+  "codeScanTitle": "Quét mã",
+  "codeScanHint": "Hướng camera vào mã vạch hoặc QR",
+  "codeManual": "Nhập mã thủ công",
+  "codeManualLabel": "Mã",
+  "codeFlashTooltip": "Đèn flash",
+  "codeMatchTitle": "Bạn đã lưu {name}",
+  "codeOpen": "Mở",
+  "codeAddNew": "Thêm đồ mới với mã này",
+  "codeUseAsSerial": "Dùng làm số serial?",
+  "codeUseAsSerialBody": "Mã này giống số serial: {serial}",
+  "codeNotSerial": "Không",
+  "codePrimerBody": "Cho phép dùng camera để quét mã? Không có gì rời khỏi máy bạn.",
+  "codeDeniedBody": "Chưa có quyền camera nên chưa quét được mã.",
+  "codeBlockedBody": "Quyền camera đang bị tắt. Bật lại trong Cài đặt hệ thống để quét mã.",
+  "@codeMatchTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@codeUseAsSerialBody": {
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
   }
 }

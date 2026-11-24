@@ -684,5 +684,35 @@
         "type": "String"
       }
     }
+  },
+  "quickAddScanCode": "Scan a code",
+  "quickAddScanCodeHint": "Barcode or QR",
+  "codeScanTitle": "Scan a code",
+  "codeScanHint": "Point the camera at a barcode or QR code",
+  "codeManual": "Enter code manually",
+  "codeManualLabel": "Code",
+  "codeFlashTooltip": "Flash",
+  "codeMatchTitle": "You already saved {name}",
+  "codeOpen": "Open",
+  "codeAddNew": "Add a new item with this code",
+  "codeUseAsSerial": "Use as serial number?",
+  "codeUseAsSerialBody": "The code looks like a serial number: {serial}",
+  "codeNotSerial": "No",
+  "codePrimerBody": "Allow camera access to scan codes? Nothing leaves your device.",
+  "codeDeniedBody": "Camera access was not granted, so codes can't be scanned.",
+  "codeBlockedBody": "Camera access is turned off. Turn it on in system Settings to scan codes.",
+  "@codeMatchTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@codeUseAsSerialBody": {
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
   }
 }

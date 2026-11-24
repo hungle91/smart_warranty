@@ -5,6 +5,7 @@ import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
+import '../features/scan/presentation/code_scan_page.dart';
 import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
 import '../features/reminders/presentation/reminder_form_page.dart';
@@ -79,6 +80,10 @@ GoRouter createRouter() => GoRouter(
       path: '/item/new',
       builder: (context, state) =>
           ItemFormPage(fromScan: state.uri.queryParameters['source'] == 'scan'),
+    ),
+    GoRoute(
+      path: '/item/scan-code',
+      builder: (context, state) => const CodeScanPage(),
     ),
     GoRoute(
       path: '/item/scan-review',

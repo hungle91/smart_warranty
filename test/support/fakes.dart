@@ -47,6 +47,10 @@ class FakeItemRepo implements ItemRepository {
   }
 
   @override
+  Future<Result<Item?>> findByBarcode(String code) async =>
+      Ok(live.where((i) => i.barcode == code.trim()).lastOrNull);
+
+  @override
   Future<Result<Item>> get(String id) async {
     final found = existing ?? _items.where((i) => i.id == id).firstOrNull;
     return found == null ? const Err(NotFoundFailure()) : Ok(found);

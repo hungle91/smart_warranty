@@ -1109,4 +1109,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanZoomReceipt => 'Zoom the receipt photo';
+
+  @override
+  String get quickAddScanCode => 'Scan a code';
+
+  @override
+  String get quickAddScanCodeHint => 'Barcode or QR';
+
+  @override
+  String get codeScanTitle => 'Scan a code';
+
+  @override
+  String get codeScanHint => 'Point the camera at a barcode or QR code';
+
+  @override
+  String get codeManual => 'Enter code manually';
+
+  @override
+  String get codeManualLabel => 'Code';
+
+  @override
+  String get codeFlashTooltip => 'Flash';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'You already saved $name';
+  }
+
+  @override
+  String get codeOpen => 'Open';
+
+  @override
+  String get codeAddNew => 'Add a new item with this code';
+
+  @override
+  String get codeUseAsSerial => 'Use as serial number?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'The code looks like a serial number: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'No';
+
+  @override
+  String get codePrimerBody =>
+      'Allow camera access to scan codes? Nothing leaves your device.';
+
+  @override
+  String get codeDeniedBody =>
+      'Camera access was not granted, so codes can\'t be scanned.';
+
+  @override
+  String get codeBlockedBody =>
+      'Camera access is turned off. Turn it on in system Settings to scan codes.';
 }

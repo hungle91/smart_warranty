@@ -20,6 +20,9 @@ abstract interface class ItemRepository {
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
 
+  /// The newest live item whose barcode equals [code] after trimming.
+  Future<Result<Item?>> findByBarcode(String code);
+
   /// Items deleted within [deletedItemRetention], most recently deleted first.
   Stream<List<Item>> watchDeleted();
   Stream<List<Item>> watchList(ItemQuery query);

@@ -4,12 +4,16 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../attachments/providers.dart';
+
+import 'package:material_ui/material_ui.dart' show Widget;
+
 import 'application/camera_permission_gate.dart';
 import 'application/pick_receipt.dart';
 import 'application/scan_handoff.dart';
 import 'application/ocr_service.dart';
 import 'application/ocr_usage_reporter.dart';
 import 'data/mlkit_ocr_gateway.dart';
+import 'data/mobile_camera_view.dart';
 import 'data/system_camera_permission_gateway.dart';
 import 'domain/brand_catalog.dart';
 import 'domain/receipt_locales.dart';
@@ -63,4 +67,12 @@ final ocrServiceProvider = FutureProvider<OcrService>(
 
 final ocrUsageReporterProvider = Provider<OcrUsageReporter>(
   (ref) => const NoopOcrUsageReporter(),
+);
+
+typedef CodeCameraBuilder = Widget Function(void Function(String code) onCode);
+
+/// Tests replace this so no camera is needed.
+final codeCameraBuilderProvider = Provider<CodeCameraBuilder>(
+  (ref) =>
+      (onCode) => MobileCameraView(onCode: onCode),
 );

@@ -11,6 +11,7 @@ import '../../attachments/presentation/attachment_labels.dart';
 import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'capture_source.dart';
+import 'code_camera.dart';
 
 Future<void> showQuickAdd(BuildContext context) => showModalBottomSheet<void>(
   context: context,
@@ -44,6 +45,14 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   Future<void> _scan() async {
     final source = await chooseCaptureSource(context, _gate);
     if (source != null && mounted) await _pick(source);
+  }
+
+  Future<void> _scanCode() async {
+    final router = GoRouter.of(context);
+    final ok = await ensureCodeCamera(context, _gate);
+    if (!ok || !mounted) return;
+    Navigator.of(context).pop();
+    router.push('/item/scan-code');
   }
 
   Future<void> _chooseExisting() async {
@@ -121,6 +130,13 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
               subtitle: l.quickAddScanReceiptHint,
               recommended: true,
               onTap: () => _once(_scan),
+            ),
+            const SizedBox(height: Space.sm),
+            _Tile(
+              icon: AppIcons.barcode,
+              title: l.quickAddScanCode,
+              subtitle: l.quickAddScanCodeHint,
+              onTap: () => _once(_scanCode),
             ),
             const SizedBox(height: Space.sm),
             _Tile(

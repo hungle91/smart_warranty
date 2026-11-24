@@ -227,6 +227,18 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const flashlight = IconData(
+    0xe246,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const barcode = IconData(
+    0xe0b8,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const sparkle = IconData(
     0xe6a2,
     fontFamily: 'PhosphorRegular',

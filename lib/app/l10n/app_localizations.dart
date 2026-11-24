@@ -1891,6 +1891,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Zoom the receipt photo'**
   String get scanZoomReceipt;
+
+  /// No description provided for @quickAddScanCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a code'**
+  String get quickAddScanCode;
+
+  /// No description provided for @quickAddScanCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode or QR'**
+  String get quickAddScanCodeHint;
+
+  /// No description provided for @codeScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a code'**
+  String get codeScanTitle;
+
+  /// No description provided for @codeScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a barcode or QR code'**
+  String get codeScanHint;
+
+  /// No description provided for @codeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter code manually'**
+  String get codeManual;
+
+  /// No description provided for @codeManualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get codeManualLabel;
+
+  /// No description provided for @codeFlashTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get codeFlashTooltip;
+
+  /// No description provided for @codeMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already saved {name}'**
+  String codeMatchTitle(String name);
+
+  /// No description provided for @codeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get codeOpen;
+
+  /// No description provided for @codeAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new item with this code'**
+  String get codeAddNew;
+
+  /// No description provided for @codeUseAsSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as serial number?'**
+  String get codeUseAsSerial;
+
+  /// No description provided for @codeUseAsSerialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The code looks like a serial number: {serial}'**
+  String codeUseAsSerialBody(String serial);
+
+  /// No description provided for @codeNotSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get codeNotSerial;
+
+  /// No description provided for @codePrimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera access to scan codes? Nothing leaves your device.'**
+  String get codePrimerBody;
+
+  /// No description provided for @codeDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access was not granted, so codes can\'t be scanned.'**
+  String get codeDeniedBody;
+
+  /// No description provided for @codeBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is turned off. Turn it on in system Settings to scan codes.'**
+  String get codeBlockedBody;
 }
 
 class _AppLocalizationsDelegate

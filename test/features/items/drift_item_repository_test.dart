@@ -266,4 +266,30 @@ void main() {
     expect(row.serialHash, isNull);
     expect(row.warrantyEnd, isNull);
   });
+
+  group('findByBarcode', () {
+    test('matches a live item by its exact code', () async {
+      final saved = ok(await save(draft().copyWith(barcode: '8935001234567')));
+      expect(ok(await repo.findByBarcode(' 8935001234567 '))?.id, saved.id);
+      expect(ok(await repo.findByBarcode('8935001234568')), isNull);
+    });
+
+    test('a deleted item does not match', () async {
+      final saved = ok(await save(draft().copyWith(barcode: 'X-1')));
+      await repo.softDelete(saved.id);
+      expect(ok(await repo.findByBarcode('X-1')), isNull);
+    });
+
+    test('with several matches the newest live item wins', () async {
+      ok(await save(draft(name: 'Cũ').copyWith(barcode: 'X-2')));
+      now = now.add(const Duration(days: 1));
+      final newer = ok(await save(draft(name: 'Mới').copyWith(barcode: 'X-2')));
+      expect(ok(await repo.findByBarcode('X-2'))?.id, newer.id);
+    });
+
+    test('an empty code matches nothing', () async {
+      ok(await save(draft()));
+      expect(ok(await repo.findByBarcode('  ')), isNull);
+    });
+  });
 }

@@ -105,6 +105,27 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
+  Future<Result<Item?>> findByBarcode(String code) async {
+    final wanted = code.trim();
+    if (wanted.isEmpty) return const Ok(null);
+    final crypto = _crypto;
+    if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    final row =
+        await (_db.select(_db.items)
+              ..where((t) => t.barcode.equals(wanted) & t.deletedAt.isNull())
+              ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+              ..limit(1))
+            .getSingleOrNull();
+    if (row == null) return const Ok(null);
+    return _toItem(row, (crypto as Ok<CryptoService>).value).then(
+      (r) => switch (r) {
+        Ok(:final value) => Ok<Item?>(value),
+        Err(:final failure) => Err<Item?>(failure),
+      },
+    );
+  }
+
+  @override
   Stream<List<Item>> watchAll() {
     final query = _db.select(_db.items)
       ..where((t) => t.deletedAt.isNull())

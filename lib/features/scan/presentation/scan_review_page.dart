@@ -51,7 +51,8 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => ref.read(scanHandoffProvider.notifier).take(),
     );
-    if (capture == null) {
+    final input = capture?.input;
+    if (input == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) context.pushReplacement('/item/new');
       });
@@ -65,7 +66,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     final initial = ItemFormValues(currency: currency);
     _args = (
       form: (base: null, initial: initial, locale: locale),
-      input: capture.input,
+      input: input,
     );
     _syncText(initial);
   }
