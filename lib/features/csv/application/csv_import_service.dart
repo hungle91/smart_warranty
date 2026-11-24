@@ -5,7 +5,9 @@ import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
+import '../../items/domain/item.dart';
 import '../../items/domain/item_repository.dart';
+import '../../reminders/domain/reminder_sync.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/domain/classifier_repository.dart';
 import '../domain/csv_header_map.dart';
@@ -46,6 +48,7 @@ class CsvImportService {
     required this.categories,
     required this.rooms,
     required this.crypto,
+    required this.reminders,
     required this.clock,
   });
 
@@ -54,6 +57,7 @@ class CsvImportService {
   final ClassifierRepository categories;
   final ClassifierRepository rooms;
   final Result<CryptoService> crypto;
+  final ReminderSync reminders;
   final Clock clock;
 
   /// Adds the rows of [analysis] in one transaction; nothing is written if any
@@ -69,16 +73,56 @@ class CsvImportService {
   }) async {
     final c = crypto;
     if (c is! Ok<CryptoService>) return Err((c as Err<CryptoService>).failure);
-    final today = dateOnly(clock());
-    final map = mapping ?? analysis.mapping;
+    try {
+      final parsed = _parse(
+        analysis,
+        mapping ?? analysis.mapping,
+        fallbackCurrency,
+      );
+      final plan = await _dedupe(c.value, parsed.drafts, maxItems);
+      await db.transaction(() async {
+        final categoryIds = await _resolve(categories, [
+          for (final d in plan.accepted) d.draft.categoryName,
+        ], displayName);
+        final roomIds = await _resolve(rooms, [
+          for (final d in plan.accepted) d.draft.roomName,
+        ], displayName);
+        final result = await items.createMany([
+          for (final (:draft, :id) in plan.accepted)
+            draft.item.copyWith(
+              id: id,
+              categoryId: categoryIds[draft.categoryName?.toLowerCase()],
+              roomId: roomIds[draft.roomName?.toLowerCase()],
+            ),
+        ]);
+        if (result is Err<void>) throw _Abort(result.failure);
+      });
+      await reminders.notifyChanged();
+      return Ok(
+        CsvImportResult(
+          imported: plan.accepted.length,
+          duplicates: plan.duplicates,
+          overLimit: plan.overLimit,
+          invalid: parsed.invalid,
+        ),
+      );
+    } on _Abort catch (e) {
+      return Err(e.failure);
+    } on Object catch (e) {
+      return Err(UnknownFailure('$e'));
+    }
+  }
 
+  ({List<CsvInvalidRow> invalid, List<({CsvDraft draft, String? id})> drafts})
+  _parse(CsvAnalysis analysis, CsvMapping mapping, String fallbackCurrency) {
+    final today = dateOnly(clock());
     final invalid = <CsvInvalidRow>[];
-    final drafts = <(CsvDraft, String?)>[];
+    final drafts = <({CsvDraft draft, String? id})>[];
     for (final (i, cells) in analysis.rows.indexed) {
       final outcome = parseCsvRow(
         cells,
         i + 2,
-        map,
+        mapping,
         fallbackCurrency: fallbackCurrency,
         today: today,
       );
@@ -88,93 +132,48 @@ class CsvImportService {
         case CsvInvalidRow():
           invalid.add(outcome);
         case CsvDraft(:final id):
-          drafts.add((outcome, id != null && _uuid.hasMatch(id) ? id : null));
+          final usable = id != null && _uuid.hasMatch(id) ? id : null;
+          drafts.add((draft: outcome, id: usable));
       }
     }
+    return (invalid: invalid, drafts: drafts);
+  }
 
-    final knownIds = {
-      for (final row in await (db.selectOnly(
-        db.items,
-      )..addColumns([db.items.id])).get())
-        row.read(db.items.id)!,
-    };
+  Future<
+    ({
+      List<({CsvDraft draft, String id})> accepted,
+      int duplicates,
+      int overLimit,
+    })
+  >
+  _dedupe(
+    CryptoService crypto,
+    List<({CsvDraft draft, String? id})> drafts,
+    int? maxItems,
+  ) async {
+    // Deleted items count too: inserting their id again would hit the key.
+    final knownIds = await items.allIds();
     final knownKeys = {
       for (final item in await items.watchAll().first)
-        await _key(
-          c.value,
-          item.name,
-          item.serial,
-          item.purchaseDate,
-          item.price?.minor,
-        ),
+        await _dedupeKey(crypto, item),
     };
-
-    final accepted = <CsvDraft>[];
-    final acceptedIds = <CsvDraft, String>{};
+    final accepted = <({CsvDraft draft, String id})>[];
     var duplicates = 0;
     var overLimit = 0;
-    for (final (draft, id) in drafts) {
-      final item = draft.item;
-      final String? key;
-      if (id != null) {
-        key = null;
-        if (knownIds.contains(id)) {
-          duplicates++;
-          continue;
-        }
-      } else {
-        key = await _key(
-          c.value,
-          item.name,
-          item.serial,
-          item.purchaseDate,
-          item.price?.minor,
-        );
-        if (knownKeys.contains(key)) {
-          duplicates++;
-          continue;
-        }
-      }
-      if (maxItems != null && accepted.length >= maxItems) {
+    for (final (:draft, :id) in drafts) {
+      final key = await _dedupeKey(crypto, draft.item);
+      if (id != null ? knownIds.contains(id) : knownKeys.contains(key)) {
+        duplicates++;
+      } else if (maxItems != null && accepted.length >= maxItems) {
         overLimit++;
-        continue;
+      } else {
+        knownKeys.add(key);
+        final newId = id ?? const Uuid().v4();
+        knownIds.add(newId);
+        accepted.add((draft: draft, id: newId));
       }
-      if (id != null) knownIds.add(id);
-      if (key != null) knownKeys.add(key);
-      accepted.add(draft);
-      acceptedIds[draft] = id ?? const Uuid().v4();
     }
-
-    try {
-      await db.transaction(() async {
-        final categoryIds = await _resolve(categories, [
-          for (final d in accepted) d.categoryName,
-        ], displayName);
-        final roomIds = await _resolve(rooms, [
-          for (final d in accepted) d.roomName,
-        ], displayName);
-        final result = await items.createMany([
-          for (final d in accepted)
-            d.item.copyWith(
-              id: acceptedIds[d]!,
-              categoryId: categoryIds[d.categoryName?.toLowerCase()],
-              roomId: roomIds[d.roomName?.toLowerCase()],
-            ),
-        ]);
-        if (result is Err<void>) throw _Abort(result.failure);
-      });
-    } on _Abort catch (e) {
-      return Err(e.failure);
-    }
-
-    return Ok(
-      CsvImportResult(
-        imported: accepted.length,
-        duplicates: duplicates,
-        overLimit: overLimit,
-        invalid: invalid,
-      ),
-    );
+    return (accepted: accepted, duplicates: duplicates, overLimit: overLimit);
   }
 
   /// Lower-cased name to id, creating the names nobody has yet.
@@ -201,17 +200,14 @@ class CsvImportService {
     return ids;
   }
 
-  Future<String> _key(
-    CryptoService crypto,
-    String name,
-    String? serial,
-    DateTime? purchase,
-    int? minor,
-  ) async {
+  Future<String> _dedupeKey(CryptoService crypto, Item item) async {
+    final serial = item.serial;
     final hash = serial == null || serial.isEmpty
         ? ''
         : await crypto.serialHash(serial);
-    return '${name.trim().toLowerCase()}|$hash|'
-        '${purchase == null ? '' : toEpochDay(purchase)}|${minor ?? ''}';
+    final purchase = item.purchaseDate;
+    return '${item.name.trim().toLowerCase()}|$hash|'
+        '${purchase == null ? '' : toEpochDay(purchase)}|'
+        '${item.price?.minor ?? ''}';
   }
 }

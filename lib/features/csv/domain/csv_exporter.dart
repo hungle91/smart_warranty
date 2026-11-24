@@ -13,7 +13,6 @@ import 'csv_fields.dart';
 class CsvExporter {
   const CsvExporter();
 
-  /// [categoryNames] and [roomNames] map ids to the names shown to the user.
   String export(
     List<Item> items, {
     required Map<String, String> categoryNames,
@@ -51,7 +50,7 @@ class CsvExporter {
           CsvField.model => text(item.model),
           CsvField.serial => text(item.serial),
           CsvField.barcode => text(item.barcode),
-          CsvField.purchaseDate => _iso(item.purchaseDate),
+          CsvField.purchaseDate => _isoDate(item.purchaseDate),
           CsvField.price => price == null ? '' : _major(price),
           CsvField.currency => price?.currency ?? '',
           CsvField.retailer => text(item.retailer),
@@ -60,7 +59,7 @@ class CsvExporter {
             WarrantyMonths(:final months) => '$months',
             _ => '',
           },
-          CsvField.warrantyEnd => _iso(end),
+          CsvField.warrantyEnd => _isoDate(end),
           CsvField.status => warrantyInfoOf(
             end,
             today,
@@ -72,7 +71,7 @@ class CsvExporter {
   }
 }
 
-String _iso(DateTime? d) {
+String _isoDate(DateTime? d) {
   if (d == null) return '';
   final day = dateOnly(d);
   String two(int n) => n.toString().padLeft(2, '0');

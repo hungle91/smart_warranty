@@ -88,6 +88,17 @@ void main() {
     },
   );
 
+  test('a three-decimal currency keeps its fraction', () {
+    expect(
+      _draft(['TV', '', '1.234', 'KWD', '', '']).item.price,
+      const Money(1234, 'KWD'),
+    );
+    expect(
+      _draft(['TV', '', '1.234', 'VND', '', '']).item.price,
+      const Money(1234, 'VND'),
+    );
+  });
+
   test('an unreadable or negative price is invalid', () {
     expect(_invalid(['a', '', 'abc', '', '', '']).reasons, [
       CsvRowError.priceUnreadable,
@@ -126,6 +137,13 @@ void main() {
     final draft = _draft(["'=SUM(A1)", '5'], mapping: mapping);
     expect(draft.item.name, '=SUM(A1)');
     expect(_draft(["'plain", '5'], mapping: mapping).item.name, "'plain");
+  });
+
+  test('a name that really starts with a quote survives the guard', () {
+    expect(guardFormula("'=x"), "''=x");
+    expect(unguardFormula("''=x"), "'=x");
+    expect(unguardFormula(guardFormula("'+1")), "'+1");
+    expect(guardFormula("'plain"), "'plain");
   });
 
   test('carries the id and the names to resolve later', () {

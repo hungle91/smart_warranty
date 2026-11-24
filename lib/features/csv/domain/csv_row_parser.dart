@@ -139,12 +139,12 @@ CsvRowOutcome? parseCsvRow(
   );
 }
 
-final _iso = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$');
+final _isoPattern = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$');
 final _dayFirst = RegExp(r'^(\d{1,2})[./](\d{1,2})[./](\d{4})$');
 
 DateTime? _parseDate(String text) {
   int y, m, d;
-  final iso = _iso.firstMatch(text);
+  final iso = _isoPattern.firstMatch(text);
   if (iso != null) {
     (y, m, d) = (
       int.parse(iso.group(1)!),
@@ -164,8 +164,9 @@ DateTime? _parseDate(String text) {
   return date.year == y && date.month == m && date.day == d ? date : null;
 }
 
-/// The last `.` or `,` is the decimal mark when one or two digits follow it
-/// and that mark appears once; any other separator groups thousands.
+/// The last `.` or `,` is the decimal mark when it appears once and at most
+/// two digits (the currency's own count if larger) follow it; any other
+/// separator groups thousands.
 int? _parseMinor(String text, int digits) {
   final cleaned = text.replaceAll(RegExp(r'[^0-9.,\-]'), '');
   final negative = cleaned.startsWith('-');
@@ -179,7 +180,7 @@ int? _parseMinor(String text, int digits) {
     final after = body.length - last - 1;
     final mark = body[last];
     final repeated = mark.allMatches(body).length > 1;
-    if (after >= 1 && after <= 2 && !repeated) {
+    if (after >= 1 && after <= (digits > 2 ? digits : 2) && !repeated) {
       whole = body.substring(0, last);
       fraction = body.substring(last + 1);
     }

@@ -22,13 +22,14 @@ enum CsvField {
   final String header;
 }
 
-const _injectionLeads = '=+-@';
+final _formulaLead = RegExp(r"^'*[=+\-@]");
 
-/// Stops spreadsheets from running a cell as a formula.
+/// A value that already starts with `'` before a formula lead is guarded too,
+/// so unguarding it later gives back the original.
 String guardFormula(String value) =>
-    value.isNotEmpty && _injectionLeads.contains(value[0]) ? "'$value" : value;
+    _formulaLead.hasMatch(value) ? "'$value" : value;
 
 String unguardFormula(String value) =>
-    value.length > 1 && value[0] == "'" && _injectionLeads.contains(value[1])
+    _formulaLead.hasMatch(value) && value.startsWith("'")
     ? value.substring(1)
     : value;

@@ -23,22 +23,13 @@ const _synonyms = <CsvField, List<String>>{
   ],
   CsvField.category: [
     'category',
-    'type',
     'danh mục',
     'loại',
     'nhóm',
     'kategorie',
     'typ',
   ],
-  CsvField.room: [
-    'room',
-    'location',
-    'phòng',
-    'vị trí',
-    'raum',
-    'standort',
-    'ort',
-  ],
+  CsvField.room: ['room', 'location', 'phòng', 'vị trí', 'raum', 'standort'],
   CsvField.brand: [
     'brand',
     'manufacturer',
@@ -67,7 +58,6 @@ const _synonyms = <CsvField, List<String>>{
     'purchase date',
     'date of purchase',
     'bought',
-    'date',
     'ngày mua',
     'kaufdatum',
     'gekauft am',
@@ -100,7 +90,6 @@ const _synonyms = <CsvField, List<String>>{
     'invoice no',
     'invoice number',
     'invoice',
-    'receipt',
     'số hóa đơn',
     'hóa đơn',
     'rechnungsnummer',
@@ -110,7 +99,6 @@ const _synonyms = <CsvField, List<String>>{
   CsvField.warrantyMonths: [
     'warranty months',
     'warranty',
-    'months',
     'số tháng bảo hành',
     'bảo hành',
     'thời hạn bảo hành',
@@ -144,14 +132,14 @@ const _synonyms = <CsvField, List<String>>{
   ],
 };
 
-String _key(String header) =>
+String _headerKey(String header) =>
     foldForSearch(header)
         .replaceAll(RegExp(r'[^\p{L}\p{N}]', unicode: true), '');
 
 final _byKey = {
   for (final e in _synonyms.entries)
-    for (final s in e.value) _key(s): e.key,
-  for (final f in CsvField.values) _key(f.header): f,
+    for (final s in e.value) _headerKey(s): e.key,
+  for (final f in CsvField.values) _headerKey(f.header): f,
 };
 
 final _currencySuffix = RegExp(r'^(.+?)[\s(\[]+([A-Za-z]{3})[)\]]?$');
@@ -159,7 +147,6 @@ final _currencySuffix = RegExp(r'^(.+?)[\s(\[]+([A-Za-z]{3})[)\]]?$');
 class CsvMapping {
   const CsvMapping(this.columns, {this.headerCurrency});
 
-  /// Field to column index.
   final Map<CsvField, int> columns;
 
   /// The currency named in a price header such as `Preis EUR`.
@@ -204,13 +191,13 @@ CsvAnalysis analyzeCsv(List<int> bytes) {
   final unrecognized = <int>[];
   String? headerCurrency;
   for (final (i, header) in headers.indexed) {
-    var field = _byKey[_key(header)];
+    var field = _byKey[_headerKey(header)];
     String? suffix;
     if (field == null) {
       final m = _currencySuffix.firstMatch(header.trim());
       final code = m?.group(2)!.toUpperCase();
       if (m != null &&
-          _byKey[_key(m.group(1)!)] == CsvField.price &&
+          _byKey[_headerKey(m.group(1)!)] == CsvField.price &&
           currencyDigits.containsKey(code)) {
         field = CsvField.price;
         suffix = code;

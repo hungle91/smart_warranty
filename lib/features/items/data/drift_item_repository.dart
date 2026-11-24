@@ -80,9 +80,15 @@ class DriftItemRepository implements ItemRepository {
         await _reminders?.syncItem(items[i].id);
       }
     });
-    await _reminders?.notifyChanged();
     return const Ok(null);
   });
+
+  @override
+  Future<Set<String>> allIds() async {
+    final id = _db.items.id;
+    final rows = await (_db.selectOnly(_db.items)..addColumns([id])).get();
+    return {for (final r in rows) r.read(id)!};
+  }
 
   @override
   Future<Result<Item>> update(Item item) => _guard(() async {

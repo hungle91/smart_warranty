@@ -12,6 +12,7 @@ import 'package:smart_warranty/features/csv/domain/csv_header_map.dart';
 import 'package:smart_warranty/features/csv/domain/csv_row_parser.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item_validation.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -58,6 +59,7 @@ class _Env {
       categories: categories,
       rooms: rooms,
       crypto: Ok(crypto),
+      reminders: sync,
       clock: () => _now,
     );
   }
@@ -284,6 +286,7 @@ void main() {
       categories: env.categories,
       rooms: env.rooms,
       crypto: Ok(env.crypto),
+      reminders: env.sync,
       clock: () => _now,
     );
     final before = (await env.categories.list(includeHidden: true)).length;
@@ -295,4 +298,35 @@ void main() {
     expect(result, isA<Err<CsvImportResult>>());
     expect((await env.categories.list(includeHidden: true)).length, before);
   });
+
+  test(
+    'a row with a new id still blocks a later row with the same content',
+    () async {
+      final result = await env.import('id,name\n$_id1,TV\n,TV\n');
+      expect((result.imported, result.duplicates), (1, 1));
+    },
+  );
+
+  test('an unexpected failure comes back as an Err, not a throw', () async {
+    final broken = CsvImportService(
+      db: env.db,
+      items: _Broken(),
+      categories: env.categories,
+      rooms: env.rooms,
+      crypto: Ok(env.crypto),
+      reminders: env.sync,
+      clock: () => _now,
+    );
+    final result = await broken.import(
+      analyzeCsv(utf8.encode('name\nTV\n')),
+      fallbackCurrency: 'VND',
+      displayName: _name,
+    );
+    expect(result, isA<Err<CsvImportResult>>());
+  });
+}
+
+class _Broken extends Fake implements ItemRepository {
+  @override
+  Future<Set<String>> allIds() => throw StateError('disk gone');
 }

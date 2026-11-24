@@ -49,6 +49,9 @@ class FakeItemRepo implements ItemRepository {
   }
 
   @override
+  Future<Set<String>> allIds() async => {for (final i in _items) i.id};
+
+  @override
   Future<Result<Item>> update(Item item) async {
     updated.add(item);
     return Ok(item);
