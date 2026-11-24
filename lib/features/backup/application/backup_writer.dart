@@ -26,6 +26,7 @@ class BackupWriter {
     required this.clock,
     this.appVersion = 'dev',
     this.iterations = BackupCipher.defaultIterations,
+    this.maxEntries = ZipStreamWriter.maxZipEntries,
   });
 
   static const _pieceSize = 64 * 1024;
@@ -37,6 +38,7 @@ class BackupWriter {
   final Clock clock;
   final String appVersion;
   final int iterations;
+  final int maxEntries;
 
   /// Most bytes the sender has had in flight, to show it never runs ahead.
   var maxBytesInFlight = 0;
@@ -140,8 +142,6 @@ class _Job implements BackupJob {
   Future<void> _run() async {
     try {
       await _execute();
-    } on ZipLimitException catch (e) {
-      await _end(BackupFailed(StorageFullFailure(e.message)));
     } catch (e) {
       await _end(BackupFailed(UnknownFailure(e.toString())));
     }
@@ -156,6 +156,9 @@ class _Job implements BackupJob {
     if (_cancelled) return;
     if (read is Err<BackupData>) return _end(BackupFailed(read.failure));
     final data = (read as Ok<BackupData>).value;
+
+    final entries = data.tables.length + data.files.length + 1;
+    if (entries > w.maxEntries) return _end(_tooLarge);
 
     final estimate = estimateOf(data, _options);
     final needed = (estimate.bytes * 1.2).ceil() + BackupWriter._spaceMargin;
@@ -197,6 +200,7 @@ class _Job implements BackupJob {
         iterations: w.iterations,
         outputPath: _path!,
         modified: now,
+        maxEntries: w.maxEntries,
         replyTo: _reply.sendPort,
       ),
       onError: _reply.sendPort,
@@ -214,8 +218,9 @@ class _Job implements BackupJob {
     }
     _command = port;
 
-    final total = data.tables.length + data.files.length + 1;
+    final total = entries;
     var done = 0;
+    var skipped = 0;
     var inFlight = 0;
 
     Future<bool> send(Object message, {int bytes = 0}) async {
@@ -232,33 +237,53 @@ class _Job implements BackupJob {
       return true;
     }
 
-    Future<bool> entry(
+    /// True when written, false when the job must stop, null when the source
+    /// could not be opened and [skipUnreadable] let it go. A failure after the
+    /// first piece cannot be taken back, so it fails the whole backup.
+    Future<bool?> entry(
       String name,
       Stream<List<int>> bytes, {
       void Function(List<int>)? onBytes,
+      bool skipUnreadable = false,
     }) async {
-      if (!await send(BackupEntryStart(name))) return false;
-      await for (final piece in bytes) {
-        onBytes?.call(piece);
-        for (var i = 0; i < piece.length; i += BackupWriter._pieceSize) {
-          final end = min(i + BackupWriter._pieceSize, piece.length);
-          final slice = Uint8List.fromList(piece.sublist(i, end));
-          if (!await send(BackupChunk(slice), bytes: slice.length)) {
-            return false;
-          }
+      final pieces = StreamIterator(bytes);
+      try {
+        bool more;
+        try {
+          more = await pieces.moveNext();
+        } on Object {
+          if (!skipUnreadable) rethrow;
+          _events.add(BackupProgress(++done, total));
+          return null;
         }
+        if (!await send(BackupEntryStart(name))) return false;
+        while (more) {
+          final piece = pieces.current;
+          onBytes?.call(piece);
+          for (var i = 0; i < piece.length; i += BackupWriter._pieceSize) {
+            final end = min(i + BackupWriter._pieceSize, piece.length);
+            final slice = Uint8List.fromList(piece.sublist(i, end));
+            if (!await send(BackupChunk(slice), bytes: slice.length)) {
+              return false;
+            }
+          }
+          more = await pieces.moveNext();
+        }
+        if (!await send(const BackupEntryEnd())) return false;
+        _events.add(BackupProgress(++done, total));
+        return true;
+      } finally {
+        await pieces.cancel();
       }
-      if (!await send(const BackupEntryEnd())) return false;
-      _events.add(BackupProgress(++done, total));
-      return true;
     }
 
     for (final table in data.tables.entries) {
       final text = table.value.isEmpty ? '' : '${table.value.join('\n')}\n';
-      if (!await entry(
-        'data/${table.key}.jsonl',
-        Stream.value(utf8.encode(text)),
-      )) {
+      if (await entry(
+            'data/${table.key}.jsonl',
+            Stream.value(utf8.encode(text)),
+          ) !=
+          true) {
         return;
       }
     }
@@ -270,13 +295,18 @@ class _Job implements BackupJob {
       final ok = await entry(
         'files/${file.id}',
         w.source.openFile(file, _options),
+        skipUnreadable: true,
         onBytes: (piece) {
           hash.add(piece);
           size += piece.length;
         },
       );
-      if (!ok) return;
+      if (ok == false) return;
       hash.close();
+      if (ok == null) {
+        skipped++;
+        continue;
+      }
       manifestFiles.add({
         'id': file.id,
         'path': 'files/${file.id}',
@@ -296,30 +326,36 @@ class _Job implements BackupJob {
       'thumbnailsOnly': _options.includeFiles && _options.thumbnailsOnly,
       'files': manifestFiles,
     };
-    if (!await entry(
+    final wrote = await entry(
       'manifest.json',
       Stream.value(
         utf8.encode(const JsonEncoder.withIndent('  ').convert(manifest)),
       ),
-    )) {
-      return;
-    }
+    );
+    if (wrote != true) return;
 
     port.send(const BackupFinish());
     final result = await _inbox.next();
     if (_cancelled) return;
-    if (result is BackupWritten) return _end(BackupReady(_path!));
+    if (result is BackupWritten) {
+      return _end(BackupReady(_path!, skippedFiles: skipped));
+    }
     return _failFrom(result);
   }
 
   Future<void> _failFrom(Object? message) => _end(
     BackupFailed(switch (message) {
+      BackupWriteFailed(tooLarge: true) => _tooLarge.failure,
       BackupWriteFailed(storageFull: true, :final message) =>
         StorageFullFailure(message),
       BackupWriteFailed(:final message) => UnknownFailure(message),
       List(:final first) => UnknownFailure('$first'),
       _ => const UnknownFailure('backup worker stopped'),
     }),
+  );
+
+  static const _tooLarge = BackupFailed(
+    ValidationFailure('backup too large', [BackupLimitError.tooLarge]),
   );
 
   static String _hex(List<int> bytes) =>

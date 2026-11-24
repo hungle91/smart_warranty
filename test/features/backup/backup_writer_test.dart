@@ -90,15 +90,18 @@ void main() {
   });
   tearDown(() => tmp.delete(recursive: true));
 
-  BackupWriter writer(BackupSource source, {DeviceStorage? storage}) =>
-      BackupWriter(
-        source: source,
-        dir: dir,
-        storage: storage ?? _Storage(),
-        clock: () => DateTime.utc(2026, 6, 15, 10, 30),
-        appVersion: '1.0.0',
-        iterations: 1000,
-      );
+  BackupWriter writer(
+    BackupSource source, {
+    DeviceStorage? storage,
+    int iterations = 1000,
+  }) => BackupWriter(
+    source: source,
+    dir: dir,
+    storage: storage ?? _Storage(),
+    clock: () => DateTime.utc(2026, 6, 15, 10, 30),
+    appVersion: '1.0.0',
+    iterations: iterations,
+  );
 
   Future<List<BackupEvent>> run(
     BackupWriter w, {
@@ -243,6 +246,63 @@ void main() {
     expect(w.maxBytesInFlight, lessThanOrEqualTo(64 * 1024));
   }, timeout: const Timeout(Duration(minutes: 5)));
 
+  test('cancelling while the key is still being made leaves nothing', () async {
+    final job = writer(
+      _Source(files: {'f1': _bytes(1000, 1)}),
+      iterations: 2000000,
+    ).start(_password, const BackupOptions());
+    final closed = Completer<void>();
+    job.events.listen((_) {}, onDone: closed.complete);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await job.cancel();
+    await closed.future;
+    expect(dir.listSync(), isEmpty);
+  });
+
+  test('a file that cannot be opened is skipped and counted', () async {
+    final good = _bytes(1000, 1);
+    final events = await run(
+      writer(
+        _FlakySource({'good': good, 'bad': _bytes(10, 2)}, unreadable: {'bad'}),
+      ),
+    );
+    final ready = events.last as BackupReady;
+    expect(ready.skippedFiles, 1);
+    final zip = await open(ready);
+    expect([for (final f in manifest(zip)['files']) f['id']], ['good']);
+    expect(zip.findFile('files/bad'), isNull);
+    expect(zip.findFile('files/good')!.content, good);
+    final last = events.whereType<BackupProgress>().last;
+    expect(last.done, last.total);
+  });
+
+  test(
+    'a file that fails halfway fails the backup and leaves nothing',
+    () async {
+      final events = await run(
+        writer(_FlakySource({'big': _bytes(200000, 1)}, breakMidway: {'big'})),
+      );
+      expect((events.last as BackupFailed).failure, isA<UnknownFailure>());
+      expect(dir.listSync(), isEmpty);
+    },
+  );
+
+  test('an archive with too many entries is reported as too large', () async {
+    final w = BackupWriter(
+      source: _Source(files: {'a': _bytes(1, 1), 'b': _bytes(1, 1)}),
+      dir: dir,
+      storage: _Storage(),
+      clock: () => DateTime.utc(2026, 6, 15),
+      iterations: 1000,
+      maxEntries: 3,
+    );
+    final events = await run(w);
+    final failure = (events.single as BackupFailed).failure;
+    expect(failure, isA<ValidationFailure>());
+    expect((failure as ValidationFailure).errors, [BackupLimitError.tooLarge]);
+    expect(dir.existsSync() ? dir.listSync() : const [], isEmpty);
+  });
+
   test('cleanDir empties the folder and ignores a missing one', () async {
     await BackupWriter.cleanDir(dir);
     await dir.create(recursive: true);
@@ -288,6 +348,29 @@ class _BigSource implements BackupSource {
     final piece = Uint8List(64 * 1024)..fillRange(0, 64 * 1024, 7);
     for (var sent = 0; sent < file.size; sent += piece.length) {
       yield piece;
+    }
+  }
+}
+
+class _FlakySource extends _Source {
+  _FlakySource(
+    Map<String, Uint8List> files, {
+    this.unreadable = const {},
+    this.breakMidway = const {},
+  }) : super(files: files);
+
+  final Set<String> unreadable;
+  final Set<String> breakMidway;
+
+  @override
+  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options) async* {
+    if (unreadable.contains(file.id)) throw const FileSystemException('gone');
+    var n = 0;
+    await for (final piece in super.openFile(file, options)) {
+      yield piece;
+      if (breakMidway.contains(file.id) && ++n == 1) {
+        throw const FileSystemException('disk error');
+      }
     }
   }
 }

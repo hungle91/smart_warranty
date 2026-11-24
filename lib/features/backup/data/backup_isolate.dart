@@ -13,6 +13,7 @@ class BackupInit {
     required this.iterations,
     required this.outputPath,
     required this.modified,
+    required this.maxEntries,
     required this.replyTo,
   });
 
@@ -20,6 +21,7 @@ class BackupInit {
   final int iterations;
   final String outputPath;
   final DateTime modified;
+  final int maxEntries;
   final SendPort replyTo;
 }
 
@@ -62,9 +64,14 @@ class BackupWritten {
 }
 
 class BackupWriteFailed {
-  const BackupWriteFailed({required this.storageFull, required this.message});
+  const BackupWriteFailed({
+    required this.message,
+    this.storageFull = false,
+    this.tooLarge = false,
+  });
 
   final bool storageFull;
+  final bool tooLarge;
   final String message;
 }
 
@@ -82,7 +89,10 @@ Future<void> backupIsolateMain(BackupInit init) async {
   commands.listen(inbox.add);
   init.replyTo.send(commands.sendPort);
 
-  final zip = ZipStreamWriter(modified: init.modified);
+  final zip = ZipStreamWriter(
+    modified: init.modified,
+    maxEntries: init.maxEntries,
+  );
 
   Stream<List<int>> zipPieces() async* {
     while (true) {
@@ -109,14 +119,16 @@ Future<void> backupIsolateMain(BackupInit init) async {
   final part = File('${init.outputPath}.part');
   IOSink? sink;
   try {
-    sink = part.openWrite();
     await for (final bytes in BackupCipher(
       iterations: init.iterations,
     ).encrypt(zipPieces(), init.password)) {
+      // Opened with the first bytes, which only come after the key is made:
+      // a worker stopped during that long step has no file to leave behind.
+      sink ??= part.openWrite();
       sink.add(bytes);
       await sink.flush();
     }
-    await sink.close();
+    await sink?.close();
     sink = null;
     await part.rename(init.outputPath);
     init.replyTo.send(const BackupWritten());
@@ -132,7 +144,11 @@ Future<void> backupIsolateMain(BackupInit init) async {
       // The caller removes whatever is left.
     }
     init.replyTo.send(
-      BackupWriteFailed(storageFull: isOutOfSpace(e), message: e.toString()),
+      BackupWriteFailed(
+        storageFull: isOutOfSpace(e),
+        tooLarge: e is ZipLimitException,
+        message: e.toString(),
+      ),
     );
   } finally {
     commands.close();

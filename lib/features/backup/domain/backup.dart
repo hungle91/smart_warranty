@@ -21,6 +21,8 @@ const backupSettingKeys = [
 
 enum BackupPasswordError { tooShort }
 
+enum BackupLimitError { tooLarge }
+
 /// Null when the password is long enough. Counted in characters, not bytes.
 ValidationFailure? checkBackupPassword(String password) =>
     password.runes.length < backupMinPasswordLength
@@ -109,9 +111,12 @@ class BackupProgress extends BackupEvent {
 }
 
 class BackupReady extends BackupEvent {
-  const BackupReady(this.path);
+  const BackupReady(this.path, {this.skippedFiles = 0});
 
   final String path;
+
+  /// Attachment files that could not be read and are not in the backup.
+  final int skippedFiles;
 }
 
 class BackupFailed extends BackupEvent {

@@ -28,8 +28,12 @@ class _Entry {
 /// has to be known before it is written. No ZIP64: at most 65535 entries and
 /// 4 GiB in all, which the 2 GiB soft limit keeps well away from.
 class ZipStreamWriter {
-  ZipStreamWriter({DateTime? modified})
+  ZipStreamWriter({DateTime? modified, this.maxEntries = maxZipEntries})
     : _modified = modified ?? DateTime.now();
+
+  static const maxZipEntries = 0xffff;
+
+  final int maxEntries;
 
   static const _flags = 0x0808; // data descriptor + UTF-8 names
   static const _max32 = 0xffffffff;
@@ -51,7 +55,7 @@ class ZipStreamWriter {
   Uint8List begin(String name) {
     assert(_open == null, 'an entry is still open');
     final nameBytes = utf8.encode(name);
-    if (_done.length >= 0xffff) {
+    if (_done.length >= maxEntries) {
       throw const ZipLimitException('too many entries');
     }
     final out = Uint8List(30 + nameBytes.length);
