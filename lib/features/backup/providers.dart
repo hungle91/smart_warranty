@@ -45,7 +45,6 @@ final finishBackupProvider = Provider<FinishBackup>(
   ),
 );
 
-/// Where an opened backup is decrypted before it is merged; emptied at start.
 final restoreDirProvider = Provider<Directory>(
   (ref) => throw UnimplementedError('restoreDirProvider'),
 );

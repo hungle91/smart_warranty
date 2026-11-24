@@ -44,7 +44,6 @@ class BackupReader {
 
   final AppDatabase db;
 
-  /// Where the decrypted zip goes (`cache/restore`).
   final Directory dir;
   final BackupMigrator migrator;
 
@@ -75,6 +74,9 @@ class BackupReader {
             ? StorageFullFailure(e.message)
             : UnknownFailure(e.toString()),
       );
+    } on Object catch (e) {
+      await _discard(zip);
+      return Err(UnknownFailure(e.toString()));
     }
   }
 

@@ -22,13 +22,10 @@ class RestorePreview {
 
   final int newItems;
 
-  /// Same ID already on this phone, trashed or not.
   final int existingItems;
 
-  /// Attachment ids that have a row but no file in the backup.
   final List<String> missingFiles;
 
-  /// Attachment ids whose file failed its checksum.
   final List<String> corruptedFiles;
   final bool attachmentsIncluded;
   final bool thumbnailsOnly;
@@ -61,10 +58,8 @@ class RestoreSession {
 
   final File zip;
 
-  /// Table name to rows, already migrated to the current schema.
   final Map<String, List<Map<String, dynamic>>> tables;
 
-  /// Attachment id to the verified sha256 of its file in the zip.
   final Map<String, String> usableFiles;
   final bool thumbnailsOnly;
   final RestorePreview preview;
