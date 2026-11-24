@@ -1526,6 +1526,102 @@ abstract class AppLocalizations {
   /// **'Page {page} / {total}'**
   String reportPdfPage(String page, String total);
 
+  /// No description provided for @reportExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance PDF report'**
+  String get reportExportTitle;
+
+  /// No description provided for @reportScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What to include'**
+  String get reportScopeTitle;
+
+  /// No description provided for @reportScopeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get reportScopeStatus;
+
+  /// No description provided for @reportScopePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose…'**
+  String get reportScopePick;
+
+  /// No description provided for @reportOptPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Include item photos'**
+  String get reportOptPhotos;
+
+  /// No description provided for @reportOptReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Include receipts in the appendix'**
+  String get reportOptReceipts;
+
+  /// No description provided for @reportOptMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide serial numbers'**
+  String get reportOptMask;
+
+  /// No description provided for @reportOptMaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the last 4 characters are shown'**
+  String get reportOptMaskHint;
+
+  /// No description provided for @reportOptOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner name (optional)'**
+  String get reportOptOwner;
+
+  /// No description provided for @reportPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of page 1'**
+  String get reportPreviewTitle;
+
+  /// No description provided for @reportPreviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items in this scope'**
+  String get reportPreviewEmpty;
+
+  /// No description provided for @reportPreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview could not be shown'**
+  String get reportPreviewFailed;
+
+  /// No description provided for @reportExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export & share'**
+  String get reportExportAction;
+
+  /// No description provided for @reportGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating PDF… {done}/{total} items'**
+  String reportGenerating(int done, int total);
+
+  /// No description provided for @reportSkippedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} images could not be included in the report'**
+  String reportSkippedSnack(int count);
+
+  /// No description provided for @reportExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF could not be created'**
+  String get reportExportFailed;
+
   /// No description provided for @notifChannelWarranty.
   ///
   /// In en, this message translates to:

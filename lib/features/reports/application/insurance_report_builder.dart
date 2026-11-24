@@ -17,7 +17,7 @@ import '../data/report_assembler.dart';
 import '../data/report_isolate.dart';
 import '../domain/insurance_report.dart';
 
-class InsuranceReportBuilder {
+class InsuranceReportBuilder implements ReportBuilder {
   InsuranceReportBuilder({
     required this.exportsDir,
     required this.assets,
@@ -39,6 +39,7 @@ class InsuranceReportBuilder {
   final PdfRasterizer rasterizer;
   final Clock clock;
 
+  @override
   ReportJob start(
     List<Item> items,
     ReportOptions options,
@@ -51,6 +52,7 @@ class InsuranceReportBuilder {
 
   /// PNG of page 1 as it will look in the export: the summary covers every
   /// item, the table only the rows that fit, and there is no appendix.
+  @override
   Future<Uint8List?> renderFirstPage(
     List<Item> items,
     ReportOptions options,
@@ -241,7 +243,7 @@ class _Job implements ReportJob {
     _inbox.close();
     _reply.close();
     await _discardFiles();
-    await _events.close();
+    unawaited(_events.close());
   }
 
   Future<void> _discardFiles() async {
@@ -263,7 +265,7 @@ class _Job implements ReportJob {
     _reply.close();
     if (last is ReportFailed) await _discardFiles();
     _events.add(last);
-    await _events.close();
+    unawaited(_events.close());
   }
 
   Future<void> _run() async {
@@ -325,6 +327,10 @@ class _Job implements ReportJob {
       onError: _reply.sendPort,
       onExit: _reply.sendPort,
     );
+    if (_cancelled) {
+      _isolate?.kill(priority: Isolate.immediate);
+      return;
+    }
 
     final port = await _inbox.next();
     if (_cancelled) return;

@@ -92,7 +92,7 @@ void main() {
     expect(find.text('Warranty over time'), findsNothing);
   });
 
-  testWidgets('export button is shown disabled with PRO badge', (tester) async {
+  testWidgets('export button shows the PRO badge', (tester) async {
     await _pump(tester, _snapshot());
     await tester.scrollUntilVisible(
       find.text('Export insurance PDF report'),

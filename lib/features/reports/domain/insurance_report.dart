@@ -200,3 +200,19 @@ abstract interface class ReportJob {
   /// report is finished.
   Future<void> cancel();
 }
+
+abstract interface class ReportBuilder {
+  ReportJob start(
+    List<Item> items,
+    ReportOptions options,
+    ReportStrings strings,
+  );
+
+  /// PNG of page 1, or null when there is nothing to draw or it cannot be
+  /// rendered.
+  Future<Uint8List?> renderFirstPage(
+    List<Item> items,
+    ReportOptions options,
+    ReportStrings strings,
+  );
+}
