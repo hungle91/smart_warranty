@@ -122,21 +122,31 @@ class ReportExportController extends Notifier<ReportExportState> {
   var _locale = 'en';
   var _generation = 0;
   ReportJob? _job;
+  var _cancelRequested = false;
 
   @override
   ReportExportState build() {
     ref.onDispose(() => _debounce?.cancel());
-    return ReportExportState(
-      ownerName: ref.read(initialSettingsProvider)[reportOwnerNameKey] ?? '',
-    );
+    return const ReportExportState();
   }
 
   /// Called once by the page: the controller has no `BuildContext`, so the
   /// translated text and locale come from outside.
-  void init(ReportStrings strings, String locale) {
+  Future<void> init(ReportStrings strings, String locale) async {
     _strings = strings;
     _locale = locale;
-    _schedulePreview(immediately: true);
+    try {
+      final saved = await ref
+          .read(settingsStoreProvider)
+          .read(reportOwnerNameKey);
+      if (!ref.mounted) return;
+      if (saved != null && state.ownerName.isEmpty) {
+        state = state.copyWith(ownerName: saved);
+      }
+    } on Object {
+      // The name just starts empty.
+    }
+    if (ref.mounted) _schedulePreview(immediately: true);
   }
 
   void setScopeKind(ScopeKind kind) {
@@ -253,6 +263,7 @@ class ReportExportController extends Notifier<ReportExportState> {
     if (strings == null) {
       return const ExportFailed(UnknownFailure('not initialised'));
     }
+    _cancelRequested = false;
     final owner = state.ownerName.trim();
     try {
       await ref.read(settingsStoreProvider).write(reportOwnerNameKey, owner);
@@ -265,6 +276,7 @@ class ReportExportController extends Notifier<ReportExportState> {
     } on Object catch (e) {
       return ExportFailed(UnknownFailure(e.toString()));
     }
+    if (_cancelRequested) return const ExportCancelled();
     final job = ref.read(reportBuilderProvider).start(items, _options, strings);
     _job = job;
     state = state.copyWith(progress: ReportProgress(0, items.length));
@@ -284,7 +296,10 @@ class ReportExportController extends Notifier<ReportExportState> {
     return result;
   }
 
-  Future<void> cancelExport() async => _job?.cancel();
+  Future<void> cancelExport() async {
+    _cancelRequested = true;
+    await _job?.cancel();
+  }
 
   /// Opens the share sheet, then removes the file whatever the user did.
   Future<void> share(ExportReady ready) async {

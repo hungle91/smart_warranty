@@ -276,7 +276,8 @@ void main() {
   });
 
   testWidgets('changing scope and options reaches the builder', (tester) async {
-    await pump(tester, initialSettings: {reportOwnerNameKey: 'Lan'});
+    settings.written[reportOwnerNameKey] = 'Lan';
+    await pump(tester);
     expect(find.widgetWithText(TextField, 'Lan'), findsOneWidget);
     expect(builder.previews.last.$1.length, 3);
 
@@ -305,6 +306,46 @@ void main() {
     expect(options.includePhotos, isFalse);
     expect(options.ownerName, 'Lan');
     expect(settings.written[reportOwnerNameKey], 'Lan');
+    await builder.jobs.single.cancel();
+    await settle(tester);
+  });
+
+  testWidgets('the owner name saved by an export is there on reopening', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.enterText(find.byType(TextField), 'Minh');
+    await settle(tester);
+    await tapExport(tester);
+    await builder.jobs.single.cancel();
+    await settle(tester);
+    await tester.pumpWidget(const SizedBox());
+
+    await pump(tester);
+    expect(find.widgetWithText(TextField, 'Minh'), findsOneWidget);
+  });
+
+  testWidgets('cancel before the job exists still stops the export', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.text('Export & share'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Cancel'));
+    await settle(tester);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(builder.starts, isEmpty);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('tapping Export twice starts one export', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Export & share'));
+    await tester.tap(find.text('Export & share'), warnIfMissed: false);
+    await settle(tester);
+    expect(builder.starts.length, 1);
+    expect(find.byType(AlertDialog), findsOneWidget);
     await builder.jobs.single.cancel();
     await settle(tester);
   });

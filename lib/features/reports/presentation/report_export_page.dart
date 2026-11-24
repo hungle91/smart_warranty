@@ -26,6 +26,7 @@ class ReportExportPage extends ConsumerStatefulWidget {
 class _ReportExportPageState extends ConsumerState<ReportExportPage> {
   late final TextEditingController _owner;
   var _started = false;
+  var _exporting = false;
 
   ReportExportController get _controller =>
       ref.read(reportExportProvider.notifier);
@@ -33,9 +34,7 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
   @override
   void initState() {
     super.initState();
-    _owner = TextEditingController(
-      text: ref.read(reportExportProvider).ownerName,
-    );
+    _owner = TextEditingController();
   }
 
   @override
@@ -58,6 +57,16 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _export() async {
+    if (_exporting) return;
+    _exporting = true;
+    try {
+      await _runExport();
+    } finally {
+      _exporting = false;
+    }
+  }
+
+  Future<void> _runExport() async {
     final l = AppLocalizations.of(context);
     final gate = await ref.read(featureGateProvider)(const PdfReport());
     if (!mounted) return;
@@ -92,6 +101,9 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final s = ref.watch(reportExportProvider);
+    ref.listen(reportExportProvider.select((s) => s.ownerName), (_, name) {
+      if (_owner.text != name) _owner.text = name;
+    });
     final isFree = ref.watch(entitlementProvider) == Entitlement.free;
     return Scaffold(
       appBar: AppBar(title: Text(l.reportExportTitle)),
