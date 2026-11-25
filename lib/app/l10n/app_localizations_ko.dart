@@ -1063,6 +1063,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return '다음 알림: $dates';
+  }
+
+  @override
   String get remActionDone => '완료';
 
   @override

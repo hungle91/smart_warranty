@@ -1063,6 +1063,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return '次のリマインダー: $dates';
+  }
+
+  @override
   String get remActionDone => '完了';
 
   @override

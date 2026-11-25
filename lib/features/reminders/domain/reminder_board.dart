@@ -13,6 +13,7 @@ class ReminderEntry {
     required this.fireDay,
     required this.daysLeft,
     required this.snoozeLabel,
+    required this.laterDays,
   });
 
   final ScheduledReminder source;
@@ -25,6 +26,10 @@ class ReminderEntry {
 
   /// Null when the reminder cannot be snoozed any further.
   final SnoozeLabel? snoozeLabel;
+
+  /// Epoch days of the item's other open warranty reminders after this one,
+  /// folded into this entry so an item shows as one card.
+  final List<int> laterDays;
 
   Reminder get reminder => source.reminder;
   bool get isCustom => reminder.type == ReminderType.custom;
@@ -74,6 +79,7 @@ ReminderBoard buildReminderBoard(
       source: s,
       fireDay: fireDay,
       daysLeft: left,
+      laterDays: <int>[],
       snoozeLabel: !canSnooze
           ? null
           : custom || end! - today > snoozeDays
@@ -121,10 +127,23 @@ ReminderBoard buildReminderBoard(
       ? ReminderGroup.thisMonth
       : ReminderGroup.later;
 
+  final merged = <ReminderEntry>[];
+  final headOf = <String, int>{};
+  for (final e in upcoming) {
+    final id = e.reminder.itemId;
+    final head = e.isCustom || id == null ? null : headOf[id];
+    if (head == null) {
+      if (!e.isCustom && id != null) headOf[id] = merged.length;
+      merged.add(e);
+    } else {
+      merged[head].laterDays.add(e.fireDay);
+    }
+  }
+
   final grouped = <({ReminderGroup group, List<ReminderEntry> entries})>[];
   for (final group in ReminderGroup.values) {
     final entries = [
-      for (final e in upcoming)
+      for (final e in merged)
         if (groupOf(e.fireDay) == group) e,
     ];
     if (entries.isNotEmpty) grouped.add((group: group, entries: entries));

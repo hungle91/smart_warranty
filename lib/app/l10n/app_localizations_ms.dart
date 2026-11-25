@@ -1094,6 +1094,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Peringatan seterusnya: $dates';
+  }
+
+  @override
   String get remActionDone => 'Selesai';
 
   @override

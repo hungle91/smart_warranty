@@ -544,7 +544,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Nhóm theo: Hôm nay · Tuần này · Tháng này · Sau đó.
 - Vuốt phải = Đã xong, vuốt trái = Hoãn 7 ngày. Luôn có nút tương ứng hiển thị sẵn (`swipe-clarity`, `gesture-alternative`).
 - Hoãn không vượt hạn bảo hành. Còn ≤ 7 ngày: nút đổi thành "Hoãn đến ngày cuối". Mốc ngày cuối không có nút Hoãn.
-- Mỗi đồ chỉ có 1 nhắc hạn bảo hành đang mở. Mốc sau đến thì mốc trước tự đóng (không vào "Đã xong"), nên "Quá hạn" không chồng nhiều nhắc của cùng một đồ.
+- Mỗi đồ chỉ hiện 1 card trong "Sắp tới": card lấy mốc gần nhất làm tiêu đề, dòng nhỏ bên dưới liệt kê các mốc còn lại ("Nhắc tiếp: 19/11 · 26/11"). Nút và vuốt chỉ tác động lên mốc gần nhất; "Đã xong" xong thì card chuyển sang mốc kế tiếp. Số "Sắp tới N" đếm số đồ. Nhắc tùy chỉnh không gộp. Mốc sau đến thì mốc trước tự đóng (không vào "Đã xong"), nên "Quá hạn" không chồng nhiều nhắc của cùng một đồ. Tab "Đã xong" giữ mỗi mốc một dòng.
 - "Đã xong" chỉ đóng nhắc đó; các mốc sau vẫn nhắc. Muốn dừng hẳn: toggle "Nhắc hạn" trong đồ.
 - Sửa hạn bảo hành thì các mốc nhắc được mở lại theo hạn mới.
 - Empty: "Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!"

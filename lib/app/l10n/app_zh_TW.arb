@@ -295,6 +295,7 @@
   "remTitleDays": "{name} 的保固將於 {days, plural, =1{1 天} other{{days} 天}}後到期",
   "remTitleToday": "{name} 的保固今天到期",
   "remEndsOn": "保固到期日：{date}",
+  "remNextDates": "後續提醒：{dates}",
   "remActionDone": "完成",
   "remDoneSnack": "已標示為完成",
   "remSnoozedSevenDays": "已延後 7 天",

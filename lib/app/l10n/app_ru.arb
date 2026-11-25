@@ -295,6 +295,7 @@
   "remTitleDays": "Гарантия на «{name}» закончится через {days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}}",
   "remTitleToday": "Гарантия на «{name}» заканчивается сегодня",
   "remEndsOn": "Гарантия заканчивается: {date}",
+  "remNextDates": "Следующие напоминания: {dates}",
   "remActionDone": "Готово",
   "remDoneSnack": "Отмечено как выполненное",
   "remSnoozedSevenDays": "Отложено на 7 дней",

@@ -1060,6 +1060,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return '后续提醒：$dates';
+  }
+
+  @override
   String get remActionDone => '完成';
 
   @override
@@ -3272,6 +3277,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String remEndsOn(String date) {
     return '保固到期日：$date';
+  }
+
+  @override
+  String remNextDates(String dates) {
+    return '後續提醒：$dates';
   }
 
   @override

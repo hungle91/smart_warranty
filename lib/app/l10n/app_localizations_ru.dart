@@ -1121,6 +1121,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Следующие напоминания: $dates';
+  }
+
+  @override
   String get remActionDone => 'Готово';
 
   @override

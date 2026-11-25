@@ -1092,6 +1092,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'अगले रिमाइंडर: $dates';
+  }
+
+  @override
   String get remActionDone => 'हो गया';
 
   @override

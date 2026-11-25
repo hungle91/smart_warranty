@@ -295,6 +295,7 @@
   "remTitleDays": "Garantie van {name} eindigt over {days, plural, =1{1 dag} other{{days} dagen}}",
   "remTitleToday": "Garantie van {name} eindigt vandaag",
   "remEndsOn": "Garantie eindigt op: {date}",
+  "remNextDates": "Volgende herinneringen: {dates}",
   "remActionDone": "Klaar",
   "remDoneSnack": "Gemarkeerd als klaar",
   "remSnoozedSevenDays": "7 dagen uitgesteld",

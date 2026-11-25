@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/status_colors.dart';
 import '../../items/domain/dates.dart';
 import '../domain/reminder_actions.dart';
 import '../domain/reminder_board.dart';
@@ -42,6 +43,7 @@ class ReminderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final status = theme.extension<StatusColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final name = entry.source.itemName;
     final title = entry.isCustom
@@ -69,90 +71,166 @@ class ReminderCard extends StatelessWidget {
     final done = onDone;
     final snooze = onSnooze;
 
-    final card = Card(
+    final tone = overdue
+        ? status.expired
+        : !entry.isCustom && entry.daysLeft <= snoozeDays
+        ? status.expiringSoon
+        : StatusTone(
+            theme.colorScheme.onPrimaryContainer,
+            theme.colorScheme.primaryContainer,
+          );
+    final laterText = entry.laterDays.isEmpty
+        ? null
+        : l.remNextDates(
+            entry.laterDays
+                .map((d) => DateFormat.Md(locale).format(fromEpochDay(d)))
+                .join(' · '),
+          );
+
+    final card = Container(
       margin: const EdgeInsets.symmetric(vertical: Space.xs),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.md),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Space.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ExcludeSemantics(
-                    child: Icon(
-                      overdue ? AppIcons.warningCircle : AppIcons.bell,
-                      color: overdue
-                          ? theme.colorScheme.error
-                          : theme.colorScheme.primary,
-                    ),
-                  ),
-                  const SizedBox(width: Space.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: theme.textTheme.titleMedium),
-                        const SizedBox(height: Space.xs),
-                        Text(
-                          entry.isCustom
-                              ? [
-                                  name,
-                                  '${DateFormat.EEEE(locale).format(fromEpochDay(entry.fireDay))}, '
-                                      '${DateFormat.Md(locale).format(fromEpochDay(entry.fireDay))}',
-                                  time,
-                                  if (entry.reminder.repeatDays > 0)
-                                    l.remRepeatsEvery(
-                                      entry.reminder.repeatDays,
-                                    ),
-                                ].join(' · ')
-                              : [?endText, time].join(' · '),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (onEdit != null && onDelete != null)
-                    PopupMenuButton<bool>(
-                      icon: const Icon(AppIcons.dotsThreeVertical),
-                      onSelected: (edit) => edit ? onEdit!() : onDelete!(),
-                      itemBuilder: (context) => [
-                        PopupMenuItem(value: true, child: Text(l.actionEdit)),
-                        PopupMenuItem(
-                          value: false,
-                          child: Text(
-                            l.actionDelete,
-                            style: TextStyle(color: theme.colorScheme.error),
-                          ),
-                        ),
-                      ],
-                    ),
-                ],
-              ),
-              if (done != null && snooze != null) ...[
-                const SizedBox(height: Space.md),
-                Wrap(
-                  spacing: Space.sm,
-                  runSpacing: Space.sm,
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(Radii.lg),
+        boxShadow: theme.brightness == Brightness.dark
+            ? null
+            : const [
+                BoxShadow(
+                  color: Color(0x0F0F172A),
+                  offset: Offset(0, 1),
+                  blurRadius: 2,
+                ),
+                BoxShadow(
+                  color: Color(0x0F0F172A),
+                  offset: Offset(0, 2),
+                  blurRadius: 8,
+                ),
+              ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Radii.lg),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.lg,
+              vertical: 14,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    FilledButton.tonal(
-                      onPressed: done,
-                      child: Text(l.remActionDone),
+                    ExcludeSemantics(
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: tone.bg,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(
+                          overdue ? AppIcons.warningCircle : AppIcons.clock,
+                          size: 20,
+                          color: tone.fg,
+                        ),
+                      ),
                     ),
-                    if (snoozeLabel != null)
-                      OutlinedButton(
-                        onPressed: snooze,
-                        child: Text(snoozeLabelText(l, snoozeLabel)),
+                    const SizedBox(width: Space.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(title, style: theme.textTheme.titleMedium),
+                          const SizedBox(height: Space.xs),
+                          Text(
+                            entry.isCustom
+                                ? [
+                                    name,
+                                    '${DateFormat.EEEE(locale).format(fromEpochDay(entry.fireDay))}, '
+                                        '${DateFormat.Md(locale).format(fromEpochDay(entry.fireDay))}',
+                                    time,
+                                    if (entry.reminder.repeatDays > 0)
+                                      l.remRepeatsEvery(
+                                        entry.reminder.repeatDays,
+                                      ),
+                                  ].join(' · ')
+                                : [?endText, time].join(' · '),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          if (laterText != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: Space.xs),
+                              child: Text(
+                                laterText,
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (onEdit != null && onDelete != null)
+                      PopupMenuButton<bool>(
+                        icon: const Icon(AppIcons.dotsThreeVertical),
+                        onSelected: (edit) => edit ? onEdit!() : onDelete!(),
+                        itemBuilder: (context) => [
+                          PopupMenuItem(value: true, child: Text(l.actionEdit)),
+                          PopupMenuItem(
+                            value: false,
+                            child: Text(
+                              l.actionDelete,
+                              style: TextStyle(color: theme.colorScheme.error),
+                            ),
+                          ),
+                        ],
                       ),
                   ],
                 ),
+                if (done != null && snooze != null) ...[
+                  const SizedBox(height: Space.md),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(44),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(Radii.md),
+                            ),
+                          ),
+                          onPressed: done,
+                          child: Text(l.remActionDone),
+                        ),
+                      ),
+                      if (snoozeLabel != null) ...[
+                        const SizedBox(width: Space.sm),
+                        Expanded(
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size.fromHeight(44),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(Radii.md),
+                              ),
+                            ),
+                            onPressed: snooze,
+                            child: Text(
+                              snoozeLabelText(l, snoozeLabel),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -211,7 +289,7 @@ class _SwipeBackground extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Space.lg),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(Radii.md),
+        borderRadius: BorderRadius.circular(Radii.lg),
       ),
       alignment: alignment,
       child: Row(

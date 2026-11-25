@@ -1062,6 +1062,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Nhắc tiếp: $dates';
+  }
+
+  @override
   String get remActionDone => 'Đã xong';
 
   @override

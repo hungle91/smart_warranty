@@ -1096,6 +1096,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Prossimi promemoria: $dates';
+  }
+
+  @override
   String get remActionDone => 'Fatto';
 
   @override

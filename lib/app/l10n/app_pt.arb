@@ -295,6 +295,7 @@
   "remTitleDays": "A garantia de {name} termina em {days, plural, =1{1 dia} other{{days} dias}}",
   "remTitleToday": "A garantia de {name} termina hoje",
   "remEndsOn": "A garantia termina em: {date}",
+  "remNextDates": "Próximos lembretes: {dates}",
   "remActionDone": "Concluir",
   "remDoneSnack": "Marcado como concluído",
   "remSnoozedSevenDays": "Adiado por 7 dias",

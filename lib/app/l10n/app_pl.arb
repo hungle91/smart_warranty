@@ -295,6 +295,7 @@
   "remTitleDays": "Gwarancja na „{name}” kończy się za {days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}}",
   "remTitleToday": "Gwarancja na „{name}” kończy się dziś",
   "remEndsOn": "Gwarancja kończy się: {date}",
+  "remNextDates": "Następne przypomnienia: {dates}",
   "remActionDone": "Gotowe",
   "remDoneSnack": "Oznaczono jako wykonane",
   "remSnoozedSevenDays": "Odłożono o 7 dni",

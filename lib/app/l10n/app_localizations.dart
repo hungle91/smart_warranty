@@ -1867,6 +1867,12 @@ abstract class AppLocalizations {
   /// **'Warranty ends: {date}'**
   String remEndsOn(String date);
 
+  /// No description provided for @remNextDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminders: {dates}'**
+  String remNextDates(String dates);
+
   /// No description provided for @remActionDone.
   ///
   /// In en, this message translates to:

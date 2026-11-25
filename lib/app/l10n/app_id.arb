@@ -295,6 +295,7 @@
   "remTitleDays": "Garansi {name} berakhir dalam {days, plural, =1{1 hari} other{{days} hari}}",
   "remTitleToday": "Garansi {name} berakhir hari ini",
   "remEndsOn": "Garansi berakhir: {date}",
+  "remNextDates": "Pengingat berikutnya: {dates}",
   "remActionDone": "Selesai",
   "remDoneSnack": "Ditandai selesai",
   "remSnoozedSevenDays": "Ditunda 7 hari",

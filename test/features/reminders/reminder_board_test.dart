@@ -52,6 +52,30 @@ void main() {
     expect(b.done.map((e) => e.source.itemName), ['c']);
   });
 
+  test('open warranty reminders of one item fold into its nearest one', () {
+    final end = today + 30;
+    final b = board([
+      reminder('a', due: end, offset: 0, end: end),
+      reminder('a', due: end - 7, offset: 7, end: end),
+      reminder('a', due: end - 30, offset: 30, end: end),
+      reminder('b', due: today + 2),
+    ]);
+    expect(b.upcomingCount, 2);
+    final a = b.upcoming
+        .expand((g) => g.entries)
+        .firstWhere((e) => e.source.itemName == 'a');
+    expect(a.fireDay, today);
+    expect(a.laterDays, [end - 7, end]);
+  });
+
+  test('custom reminders are never folded', () {
+    final b = board([
+      reminder('a', due: today + 2, type: ReminderType.custom),
+      reminder('a', due: today + 3, offset: 1, type: ReminderType.custom),
+    ]);
+    expect(b.upcomingCount, 2);
+  });
+
   test('other reminder types are not listed', () {
     final b = board([
       reminder('a', due: today + 2, type: ReminderType.maintenance),

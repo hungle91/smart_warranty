@@ -1144,6 +1144,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'التذكيرات التالية: $dates';
+  }
+
+  @override
   String get remActionDone => 'تم';
 
   @override

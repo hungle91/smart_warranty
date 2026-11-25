@@ -6,10 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/status_colors.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
-import '../../../core/widgets/app_icon_button.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
 import '../domain/reminder_actions.dart';
@@ -167,7 +167,9 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                           header: true,
                           child: Text(
                             _groupTitle(l, group.group),
-                            style: theme.textTheme.titleSmall,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       ),
@@ -197,79 +199,116 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l.navReminders),
-        actions: [
-          AppIconButton(
-            label: l.remAdd,
-            icon: AppIcons.plus,
-            onPressed: () => context.push(
-              itemId == null
-                  ? '/reminder/new'
-                  : '/reminder/new?item=${Uri.encodeQueryComponent(itemId)}',
-            ),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              Space.lg,
-              Space.sm,
-              Space.lg,
-              Space.sm,
-            ),
-            child: SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<_Segment>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: _Segment.upcoming,
-                    label: Text(l.remSegUpcoming(board?.upcomingCount ?? 0)),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.lg,
+                20,
+                Space.lg,
+                0,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        l.navReminders,
+                        style: theme.textTheme.headlineSmall,
+                      ),
+                    ),
                   ),
-                  ButtonSegment(
-                    value: _Segment.overdue,
-                    label: Text(l.remSegOverdue(board?.overdue.length ?? 0)),
-                  ),
-                  ButtonSegment(
-                    value: _Segment.done,
-                    label: Text(l.remSegDone),
+                  IconButton.filledTonal(
+                    tooltip: l.remAdd,
+                    iconSize: 24,
+                    constraints: const BoxConstraints.tightFor(
+                      width: 48,
+                      height: 48,
+                    ),
+                    style: IconButton.styleFrom(
+                      backgroundColor: theme.colorScheme.surfaceContainer,
+                      foregroundColor: theme.colorScheme.onSurface,
+                    ),
+                    icon: const Icon(AppIcons.plus),
+                    onPressed: () => context.push(
+                      itemId == null
+                          ? '/reminder/new'
+                          : '/reminder/new?item=${Uri.encodeQueryComponent(itemId)}',
+                    ),
                   ),
                 ],
-                selected: {_segment},
-                onSelectionChanged: (s) => setState(() => _segment = s.first),
               ),
             ),
-          ),
-          if (!notificationsOn && (all?.isNotEmpty ?? false))
-            _NotificationsOffBanner(
-              onEnable: ref.read(notificationPermissionProvider).openSettings,
-            ),
-          if (itemId != null)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: InputChip(
-                  label: Text(
-                    all
-                            ?.where((r) => r.reminder.itemId == itemId)
-                            .firstOrNull
-                            ?.itemName ??
-                        switch (ref.watch(itemProvider(itemId)).value) {
-                          Ok(:final value) => value.name,
-                          _ => '',
-                        },
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.lg,
+                Space.lg,
+                Space.lg,
+                Space.lg,
+              ),
+              child: SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<_Segment>(
+                  showSelectedIcon: false,
+                  style: SegmentedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(44),
+                    side: BorderSide(color: theme.colorScheme.outline),
+                    selectedBackgroundColor: theme.colorScheme.primaryContainer,
+                    selectedForegroundColor:
+                        theme.colorScheme.onPrimaryContainer,
+                    foregroundColor: theme.colorScheme.onSurface,
+                    textStyle: theme.textTheme.labelLarge,
                   ),
-                  deleteButtonTooltipMessage: l.remFilterClear,
-                  onDeleted: () => context.go('/reminders'),
+                  segments: [
+                    ButtonSegment(
+                      value: _Segment.upcoming,
+                      label: Text(l.remSegUpcoming(board?.upcomingCount ?? 0)),
+                    ),
+                    ButtonSegment(
+                      value: _Segment.overdue,
+                      label: Text(l.remSegOverdue(board?.overdue.length ?? 0)),
+                    ),
+                    ButtonSegment(
+                      value: _Segment.done,
+                      label: Text(l.remSegDone),
+                    ),
+                  ],
+                  selected: {_segment},
+                  onSelectionChanged: (s) => setState(() => _segment = s.first),
                 ),
               ),
             ),
-          Expanded(child: body),
-        ],
+            if (!notificationsOn && (all?.isNotEmpty ?? false))
+              _NotificationsOffBanner(
+                onEnable: ref.read(notificationPermissionProvider).openSettings,
+              ),
+            if (itemId != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: InputChip(
+                    label: Text(
+                      all
+                              ?.where((r) => r.reminder.itemId == itemId)
+                              .firstOrNull
+                              ?.itemName ??
+                          switch (ref.watch(itemProvider(itemId)).value) {
+                            Ok(:final value) => value.name,
+                            _ => '',
+                          },
+                    ),
+                    deleteButtonTooltipMessage: l.remFilterClear,
+                    onDeleted: () => context.go('/reminders'),
+                  ),
+                ),
+              ),
+            Expanded(child: body),
+          ],
+        ),
       ),
     );
   }
@@ -284,6 +323,7 @@ class _NotificationsOffBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final status = theme.extension<StatusColors>()!;
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         Space.lg,
@@ -292,31 +332,40 @@ class _NotificationsOffBanner extends StatelessWidget {
         Space.sm,
       ),
       child: Material(
-        color: theme.colorScheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(Radii.md),
+        color: status.expiringSoon.bg,
+        borderRadius: BorderRadius.circular(Radii.lg),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Space.md,
-            vertical: Space.xs,
+            vertical: Space.sm,
           ),
           child: Row(
             children: [
               ExcludeSemantics(
                 child: Icon(
                   AppIcons.warningCircle,
-                  color: theme.colorScheme.onSecondaryContainer,
+                  color: status.expiringSoon.fg,
                 ),
               ),
               const SizedBox(width: Space.sm),
               Expanded(
                 child: Text(
                   l.remBannerOff,
-                  style: TextStyle(
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
+                  style: TextStyle(color: status.expiringSoon.fg),
                 ),
               ),
-              TextButton(onPressed: onEnable, child: Text(l.remBannerEnable)),
+              TextButton(
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 44),
+                  foregroundColor: status.expiringSoon.fg,
+                  textStyle: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+                onPressed: onEnable,
+                child: Text(l.remBannerEnable),
+              ),
             ],
           ),
         ),

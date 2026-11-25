@@ -295,6 +295,7 @@
   "remTitleDays": "ينتهي ضمان {name} خلال {days, plural, zero{0 يوم} one{يوم واحد} two{يومين} few{{days} أيام} many{{days} يومًا} other{{days} يوم}}",
   "remTitleToday": "ينتهي ضمان {name} اليوم",
   "remEndsOn": "ينتهي الضمان: {date}",
+  "remNextDates": "التذكيرات التالية: {dates}",
   "remActionDone": "تم",
   "remDoneSnack": "تم وضع علامة الإنجاز",
   "remSnoozedSevenDays": "تم التأجيل 7 أيام",

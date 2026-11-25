@@ -1095,6 +1095,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Próximos recordatorios: $dates';
+  }
+
+  @override
   String get remActionDone => 'Hecho';
 
   @override

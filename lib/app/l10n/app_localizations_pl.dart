@@ -1122,6 +1122,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Następne przypomnienia: $dates';
+  }
+
+  @override
   String get remActionDone => 'Gotowe';
 
   @override

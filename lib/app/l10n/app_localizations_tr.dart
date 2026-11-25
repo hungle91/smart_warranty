@@ -1091,6 +1091,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Sonraki hatırlatmalar: $dates';
+  }
+
+  @override
   String get remActionDone => 'Tamam';
 
   @override

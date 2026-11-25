@@ -295,6 +295,7 @@
   "remTitleDays": "{name} की वारंटी {days, plural, =1{1 दिन} other{{days} दिन}} में समाप्त होगी",
   "remTitleToday": "{name} की वारंटी आज समाप्त होगी",
   "remEndsOn": "वारंटी समाप्ति: {date}",
+  "remNextDates": "अगले रिमाइंडर: {dates}",
   "remActionDone": "हो गया",
   "remDoneSnack": "पूरा हुआ चिह्नित किया गया",
   "remSnoozedSevenDays": "7 दिन के लिए टाला गया",

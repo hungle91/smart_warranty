@@ -142,6 +142,19 @@ void main() {
     expect(find.textContaining('9:00 AM'), findsOneWidget);
   });
 
+  testWidgets('several open reminders of one item show as one card', (
+    tester,
+  ) async {
+    await pumpPage(tester, [
+      reminder('Washer', due: today + 1, offset: 7),
+      reminder('Washer', due: today + 8, offset: 0),
+    ]);
+    expect(find.text('Upcoming (1)'), findsOneWidget);
+    expect(find.textContaining('Washer warranty ends'), findsOneWidget);
+    expect(find.textContaining('Next reminders:'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Done'), findsOneWidget);
+  });
+
   testWidgets('3 days left offers snoozing to the last day', (tester) async {
     await pumpPage(tester, [
       reminder('Washer', due: today, offset: 3),

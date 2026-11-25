@@ -1095,6 +1095,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String remNextDates(String dates) {
+    return 'Volgende herinneringen: $dates';
+  }
+
+  @override
   String get remActionDone => 'Klaar';
 
   @override
