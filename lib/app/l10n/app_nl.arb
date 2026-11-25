@@ -104,7 +104,6 @@
   "homeGreetingNoon": "Goedemiddag",
   "homeGreetingAfternoon": "Goedemiddag",
   "homeGreetingEvening": "Goedenavond",
-  "emptyHomeManual": "Of handmatig invoeren",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

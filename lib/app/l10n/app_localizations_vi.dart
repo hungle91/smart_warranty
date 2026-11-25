@@ -324,7 +324,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chụp hóa đơn, Smart Warranty sẽ tự điền phần còn lại và nhắc bạn trước khi hết hạn.';
 
   @override
-  String get emptyHomeAction => 'Thêm đồ';
+  String get emptyHomeAction => 'Thêm đồ mới';
 
   @override
   String get homeGreetingMorning => 'Chào buổi sáng';
@@ -337,9 +337,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get homeGreetingEvening => 'Chào buổi tối';
-
-  @override
-  String get emptyHomeManual => 'Hoặc nhập tay';
 
   @override
   String homeDate(String weekday, String date) {

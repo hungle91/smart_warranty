@@ -191,12 +191,6 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
-  static const scan = IconData(
-    0xebb6,
-    fontFamily: 'PhosphorRegular',
-    fontPackage: 'phosphor_flutter',
-    matchTextDirection: true,
-  );
   static const lock = IconData(
     0xe2fa,
     fontFamily: 'PhosphorRegular',

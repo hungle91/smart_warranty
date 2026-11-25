@@ -104,7 +104,6 @@
   "homeGreetingNoon": "午安",
   "homeGreetingAfternoon": "午安",
   "homeGreetingEvening": "晚安",
-  "emptyHomeManual": "或手動輸入",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

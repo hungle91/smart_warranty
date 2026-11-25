@@ -342,9 +342,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeGreetingEvening => 'İyi akşamlar';
 
   @override
-  String get emptyHomeManual => 'Ya da elle gir';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday, $date';
   }

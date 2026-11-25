@@ -337,9 +337,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeGreetingEvening => 'こんばんは';
 
   @override
-  String get emptyHomeManual => 'または手入力';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday, $date';
   }

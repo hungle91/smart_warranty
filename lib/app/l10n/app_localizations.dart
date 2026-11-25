@@ -757,12 +757,6 @@ abstract class AppLocalizations {
   /// **'Good evening'**
   String get homeGreetingEvening;
 
-  /// No description provided for @emptyHomeManual.
-  ///
-  /// In en, this message translates to:
-  /// **'Or enter manually'**
-  String get emptyHomeManual;
-
   /// No description provided for @homeDate.
   ///
   /// In en, this message translates to:

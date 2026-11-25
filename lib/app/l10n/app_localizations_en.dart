@@ -342,9 +342,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeGreetingEvening => 'Good evening';
 
   @override
-  String get emptyHomeManual => 'Or enter manually';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday, $date';
   }

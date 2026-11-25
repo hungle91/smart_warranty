@@ -104,7 +104,6 @@
   "homeGreetingNoon": "Guten Mittag",
   "homeGreetingAfternoon": "Guten Nachmittag",
   "homeGreetingEvening": "Guten Abend",
-  "emptyHomeManual": "Oder manuell eingeben",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

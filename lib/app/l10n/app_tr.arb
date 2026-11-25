@@ -104,7 +104,6 @@
   "homeGreetingNoon": "İyi öğlenler",
   "homeGreetingAfternoon": "İyi günler",
   "homeGreetingEvening": "İyi akşamlar",
-  "emptyHomeManual": "Ya da elle gir",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

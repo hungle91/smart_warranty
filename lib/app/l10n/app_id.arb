@@ -104,7 +104,6 @@
   "homeGreetingNoon": "Selamat siang",
   "homeGreetingAfternoon": "Selamat sore",
   "homeGreetingEvening": "Selamat malam",
-  "emptyHomeManual": "Atau masukkan manual",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

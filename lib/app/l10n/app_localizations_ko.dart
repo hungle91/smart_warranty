@@ -337,9 +337,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeGreetingEvening => '좋은 저녁이에요';
 
   @override
-  String get emptyHomeManual => '또는 직접 입력';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday, $date';
   }

@@ -336,9 +336,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeGreetingEvening => '晚上好';
 
   @override
-  String get emptyHomeManual => '或手动输入';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday, $date';
   }
@@ -2539,9 +2536,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get homeGreetingEvening => '晚安';
-
-  @override
-  String get emptyHomeManual => '或手動輸入';
 
   @override
   String homeDate(String weekday, String date) {

@@ -104,7 +104,6 @@
   "homeGreetingNoon": "สวัสดีตอนเที่ยง",
   "homeGreetingAfternoon": "สวัสดีตอนบ่าย",
   "homeGreetingEvening": "สวัสดีตอนเย็น",
-  "emptyHomeManual": "หรือกรอกเอง",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

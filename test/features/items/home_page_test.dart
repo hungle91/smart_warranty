@@ -107,9 +107,15 @@ void main() {
     expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
     expect(fab(), findsNothing);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Quét hóa đơn'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Thêm đồ mới'));
     await tester.pumpAndSettle();
-    expect(find.text('Thêm đồ mới'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.text('Thêm đồ mới'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Nhập tay'));
     await tester.pumpAndSettle();
     expect(nameField(), findsOneWidget);

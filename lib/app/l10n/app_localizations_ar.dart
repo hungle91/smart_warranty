@@ -344,9 +344,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeGreetingEvening => 'مساء الخير';
 
   @override
-  String get emptyHomeManual => 'أو أدخل يدويًا';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday، $date';
   }

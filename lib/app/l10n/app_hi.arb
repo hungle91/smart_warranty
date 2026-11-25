@@ -104,7 +104,6 @@
   "homeGreetingNoon": "नमस्कार",
   "homeGreetingAfternoon": "शुभ दोपहर",
   "homeGreetingEvening": "शुभ संध्या",
-  "emptyHomeManual": "या हाथ से दर्ज करें",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

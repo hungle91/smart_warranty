@@ -127,12 +127,11 @@
   "navReports": "Báo cáo",
   "emptyHomeTitle": "Bắt đầu với món đồ đắt nhất",
   "emptyHomeBody": "Chụp hóa đơn, Smart Warranty sẽ tự điền phần còn lại và nhắc bạn trước khi hết hạn.",
-  "emptyHomeAction": "Thêm đồ",
+  "emptyHomeAction": "Thêm đồ mới",
   "homeGreetingMorning": "Chào buổi sáng",
   "homeGreetingNoon": "Chào buổi trưa",
   "homeGreetingAfternoon": "Chào buổi chiều",
   "homeGreetingEvening": "Chào buổi tối",
-  "emptyHomeManual": "Hoặc nhập tay",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

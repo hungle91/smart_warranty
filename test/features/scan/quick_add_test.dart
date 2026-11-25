@@ -115,9 +115,15 @@ void main() {
 
     testWidgets('the empty-state button opens it too', (tester) async {
       await pumpHome(tester, items: const []);
-      await tester.tap(find.widgetWithText(FilledButton, 'Quét hóa đơn'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Thêm đồ mới'));
       await tester.pumpAndSettle();
-      expect(find.text('Thêm đồ mới'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text('Thêm đồ mới'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('enter manually opens a blank form', (tester) async {

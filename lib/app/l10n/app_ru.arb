@@ -104,7 +104,6 @@
   "homeGreetingNoon": "Добрый день",
   "homeGreetingAfternoon": "Добрый день",
   "homeGreetingEvening": "Добрый вечер",
-  "emptyHomeManual": "Или введите вручную",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

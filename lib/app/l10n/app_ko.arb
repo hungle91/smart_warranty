@@ -104,7 +104,6 @@
   "homeGreetingNoon": "좋은 점심이에요",
   "homeGreetingAfternoon": "좋은 오후예요",
   "homeGreetingEvening": "좋은 저녁이에요",
-  "emptyHomeManual": "또는 직접 입력",
   "homeDate": "{weekday}, {date}",
   "@homeDate": {
     "placeholders": {

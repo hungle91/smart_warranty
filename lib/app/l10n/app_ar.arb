@@ -104,7 +104,6 @@
   "homeGreetingNoon": "طاب يومك",
   "homeGreetingAfternoon": "مساء الخير",
   "homeGreetingEvening": "مساء الخير",
-  "emptyHomeManual": "أو أدخل يدويًا",
   "homeDate": "{weekday}، {date}",
   "@homeDate": {
     "placeholders": {

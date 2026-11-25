@@ -343,9 +343,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeGreetingEvening => 'शुभ संध्या';
 
   @override
-  String get emptyHomeManual => 'या हाथ से दर्ज करें';
-
-  @override
   String homeDate(String weekday, String date) {
     return '$weekday, $date';
   }
