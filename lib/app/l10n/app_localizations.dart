@@ -3205,6 +3205,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dismiss'**
   String get backupBannerDismiss;
+
+  /// No description provided for @csvImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get csvImportTitle;
+
+  /// No description provided for @csvImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items from a spreadsheet'**
+  String get csvImportSubtitle;
+
+  /// No description provided for @csvExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get csvExportTitle;
+
+  /// No description provided for @csvExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your items as a spreadsheet'**
+  String get csvExportSubtitle;
+
+  /// No description provided for @csvPickPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file. Columns are matched for you, and you can adjust them next.'**
+  String get csvPickPrompt;
+
+  /// No description provided for @csvPickAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get csvPickAction;
+
+  /// No description provided for @csvErrTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than 5 MB.'**
+  String get csvErrTooLarge;
+
+  /// No description provided for @csvErrUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read.'**
+  String get csvErrUnreadable;
+
+  /// No description provided for @csvErrEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The file has no data rows.'**
+  String get csvErrEmpty;
+
+  /// No description provided for @csvFileSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {rows} rows · {columns} columns'**
+  String csvFileSummary(String name, int rows, int columns);
+
+  /// No description provided for @csvMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match columns to Smart Warranty fields'**
+  String get csvMapTitle;
+
+  /// No description provided for @csvMapSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get csvMapSkip;
+
+  /// No description provided for @csvMapUnrecognized.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recognised'**
+  String get csvMapUnrecognized;
+
+  /// No description provided for @csvMapSample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {sample}'**
+  String csvMapSample(String sample);
+
+  /// No description provided for @csvMapNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Match a column to Name to continue'**
+  String get csvMapNameRequired;
+
+  /// No description provided for @csvPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First 3 rows'**
+  String get csvPreviewTitle;
+
+  /// No description provided for @csvImportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get csvImportAction;
+
+  /// No description provided for @csvImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import. Nothing was added.'**
+  String get csvImportFailed;
+
+  /// No description provided for @csvResultSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {added} · Duplicates {duplicates} · Errors {invalid}'**
+  String csvResultSummary(int added, int duplicates, int invalid);
+
+  /// No description provided for @csvOverLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more items need Premium'**
+  String csvOverLimitTitle(int count);
+
+  /// No description provided for @csvOverLimitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Free plan holds 25 items. Upgrade to add the rest.'**
+  String get csvOverLimitBody;
+
+  /// No description provided for @csvViewErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'View error rows'**
+  String get csvViewErrors;
+
+  /// No description provided for @csvErrorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows with errors'**
+  String get csvErrorsTitle;
+
+  /// No description provided for @csvErrorRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: {reasons}'**
+  String csvErrorRow(int row, String reasons);
+
+  /// No description provided for @csvShareErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get csvShareErrors;
+
+  /// No description provided for @csvDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get csvDone;
+
+  /// No description provided for @csvRowDateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Date is not valid'**
+  String get csvRowDateInvalid;
+
+  /// No description provided for @csvRowPriceUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Price cannot be read'**
+  String get csvRowPriceUnreadable;
+
+  /// No description provided for @csvRowMonthsUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty months cannot be read'**
+  String get csvRowMonthsUnreadable;
+
+  /// No description provided for @csvRowCategoryTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name is too long'**
+  String get csvRowCategoryTooLong;
+
+  /// No description provided for @csvRowRoomTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Room name is too long'**
+  String get csvRowRoomTooLong;
+
+  /// No description provided for @csvFieldId.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get csvFieldId;
+
+  /// No description provided for @csvFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get csvFieldName;
+
+  /// No description provided for @csvFieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get csvFieldCategory;
+
+  /// No description provided for @csvFieldRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get csvFieldRoom;
+
+  /// No description provided for @csvFieldBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get csvFieldBrand;
+
+  /// No description provided for @csvFieldModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get csvFieldModel;
+
+  /// No description provided for @csvFieldSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'Serial number'**
+  String get csvFieldSerial;
+
+  /// No description provided for @csvFieldBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get csvFieldBarcode;
+
+  /// No description provided for @csvFieldPurchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date'**
+  String get csvFieldPurchaseDate;
+
+  /// No description provided for @csvFieldPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get csvFieldPrice;
+
+  /// No description provided for @csvFieldCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get csvFieldCurrency;
+
+  /// No description provided for @csvFieldRetailer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retailer'**
+  String get csvFieldRetailer;
+
+  /// No description provided for @csvFieldInvoiceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice number'**
+  String get csvFieldInvoiceNo;
+
+  /// No description provided for @csvFieldWarrantyMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty months'**
+  String get csvFieldWarrantyMonths;
+
+  /// No description provided for @csvFieldWarrantyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty end'**
+  String get csvFieldWarrantyEnd;
+
+  /// No description provided for @csvFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get csvFieldStatus;
+
+  /// No description provided for @csvFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get csvFieldNotes;
+
+  /// No description provided for @csvExportDelimiter.
+  ///
+  /// In en, this message translates to:
+  /// **'Separator'**
+  String get csvExportDelimiter;
+
+  /// No description provided for @csvDelimComma.
+  ///
+  /// In en, this message translates to:
+  /// **'Comma ( , )'**
+  String get csvDelimComma;
+
+  /// No description provided for @csvDelimSemicolon.
+  ///
+  /// In en, this message translates to:
+  /// **'Semicolon ( ; )'**
+  String get csvDelimSemicolon;
+
+  /// No description provided for @csvExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a semicolon if your spreadsheet opens everything in one column.'**
+  String get csvExportHint;
+
+  /// No description provided for @csvExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get csvExportAction;
+
+  /// No description provided for @csvExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export the file.'**
+  String get csvExportFailed;
 }
 
 class _AppLocalizationsDelegate

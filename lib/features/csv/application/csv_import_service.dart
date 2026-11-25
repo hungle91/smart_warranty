@@ -41,7 +41,17 @@ final _uuid = RegExp(
   caseSensitive: false,
 );
 
-class CsvImportService {
+abstract interface class CsvImporter {
+  Future<Result<CsvImportResult>> import(
+    CsvAnalysis analysis, {
+    CsvMapping? mapping,
+    required String fallbackCurrency,
+    required String Function(Classifier) displayName,
+    int? maxItems,
+  });
+}
+
+class CsvImportService implements CsvImporter {
   CsvImportService({
     required this.db,
     required this.items,
@@ -64,6 +74,7 @@ class CsvImportService {
   /// step fails. [maxItems] is how many items may still be added, null for no
   /// limit. [displayName] is how a built-in category or room is named to the
   /// user, which is what the file's names are matched against.
+  @override
   Future<Result<CsvImportResult>> import(
     CsvAnalysis analysis, {
     CsvMapping? mapping,

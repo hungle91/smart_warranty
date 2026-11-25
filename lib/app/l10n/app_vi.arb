@@ -941,5 +941,109 @@
   "backupBannerTitle": "Hãy sao lưu đồ của bạn",
   "backupBannerBody": "Đã hơn 30 ngày. Hãy lưu một bản sao lưu để mất điện thoại không mất hóa đơn.",
   "backupBannerAction": "Sao lưu",
-  "backupBannerDismiss": "Đóng"
+  "backupBannerDismiss": "Đóng",
+  "csvImportTitle": "Nhập CSV",
+  "csvImportSubtitle": "Thêm đồ từ bảng tính",
+  "csvExportTitle": "Xuất CSV",
+  "csvExportSubtitle": "Lưu danh sách đồ thành bảng tính",
+  "csvPickPrompt": "Chọn tệp CSV. Ứng dụng tự nhận cột, bạn có thể chỉnh ở bước sau.",
+  "csvPickAction": "Chọn tệp",
+  "csvErrTooLarge": "Tệp lớn hơn 5 MB.",
+  "csvErrUnreadable": "Không đọc được tệp.",
+  "csvErrEmpty": "Tệp không có dòng dữ liệu nào.",
+  "csvFileSummary": "{name} · {rows} dòng · {columns} cột",
+  "@csvFileSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "csvMapTitle": "Ghép cột với trường của ứng dụng",
+  "csvMapSkip": "Bỏ qua",
+  "csvMapUnrecognized": "Chưa nhận ra",
+  "csvMapSample": "Ví dụ: {sample}",
+  "@csvMapSample": {
+    "placeholders": {
+      "sample": {
+        "type": "String"
+      }
+    }
+  },
+  "csvMapNameRequired": "Hãy ghép một cột với Tên để tiếp tục",
+  "csvPreviewTitle": "3 dòng đầu",
+  "csvImportAction": "Nhập",
+  "csvImportFailed": "Không nhập được. Chưa có món nào được thêm.",
+  "csvResultSummary": "Đã thêm {added} · Trùng {duplicates} · Lỗi {invalid}",
+  "@csvResultSummary": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      },
+      "invalid": {
+        "type": "int"
+      }
+    }
+  },
+  "csvOverLimitTitle": "Còn {count} món cần Premium",
+  "@csvOverLimitTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvOverLimitBody": "Gói Free chứa tối đa 25 món. Nâng cấp để thêm phần còn lại.",
+  "csvViewErrors": "Xem dòng lỗi",
+  "csvErrorsTitle": "Các dòng lỗi",
+  "csvErrorRow": "Dòng {row}: {reasons}",
+  "@csvErrorRow": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "csvShareErrors": "Chia sẻ",
+  "csvDone": "Xong",
+  "csvRowDateInvalid": "Ngày không hợp lệ",
+  "csvRowPriceUnreadable": "Không đọc được giá",
+  "csvRowMonthsUnreadable": "Không đọc được số tháng bảo hành",
+  "csvRowCategoryTooLong": "Tên danh mục quá dài",
+  "csvRowRoomTooLong": "Tên phòng quá dài",
+  "csvFieldId": "Mã",
+  "csvFieldName": "Tên",
+  "csvFieldCategory": "Danh mục",
+  "csvFieldRoom": "Phòng",
+  "csvFieldBrand": "Hãng",
+  "csvFieldModel": "Mẫu",
+  "csvFieldSerial": "Số sê-ri",
+  "csvFieldBarcode": "Mã vạch",
+  "csvFieldPurchaseDate": "Ngày mua",
+  "csvFieldPrice": "Giá",
+  "csvFieldCurrency": "Tiền tệ",
+  "csvFieldRetailer": "Nơi mua",
+  "csvFieldInvoiceNo": "Số hóa đơn",
+  "csvFieldWarrantyMonths": "Số tháng bảo hành",
+  "csvFieldWarrantyEnd": "Hạn bảo hành",
+  "csvFieldStatus": "Trạng thái",
+  "csvFieldNotes": "Ghi chú",
+  "csvExportDelimiter": "Dấu phân cách",
+  "csvDelimComma": "Dấu phẩy ( , )",
+  "csvDelimSemicolon": "Dấu chấm phẩy ( ; )",
+  "csvExportHint": "Dùng dấu chấm phẩy nếu bảng tính mở ra chỉ một cột.",
+  "csvExportAction": "Xuất",
+  "csvExportFailed": "Không xuất được tệp."
 }

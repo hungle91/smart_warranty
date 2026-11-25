@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:csv/csv.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/utils/money_format.dart' show currencyDigits;
 import '../../items/domain/dates.dart';
@@ -9,6 +10,11 @@ import '../../items/domain/money.dart';
 import '../../items/domain/warranty_period.dart';
 import '../../warranty/domain/warranty_status.dart';
 import 'csv_fields.dart';
+
+/// A semicolon where the decimal mark is a comma, so spreadsheets in those
+/// locales split the columns.
+String defaultCsvDelimiter(String locale) =>
+    NumberFormat.decimalPattern(locale).symbols.DECIMAL_SEP == ',' ? ';' : ',';
 
 class CsvExporter {
   const CsvExporter();

@@ -1869,4 +1869,179 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupBannerDismiss => 'Dismiss';
+
+  @override
+  String get csvImportTitle => 'Import CSV';
+
+  @override
+  String get csvImportSubtitle => 'Add items from a spreadsheet';
+
+  @override
+  String get csvExportTitle => 'Export CSV';
+
+  @override
+  String get csvExportSubtitle => 'Save your items as a spreadsheet';
+
+  @override
+  String get csvPickPrompt =>
+      'Choose a CSV file. Columns are matched for you, and you can adjust them next.';
+
+  @override
+  String get csvPickAction => 'Choose file';
+
+  @override
+  String get csvErrTooLarge => 'The file is larger than 5 MB.';
+
+  @override
+  String get csvErrUnreadable => 'The file could not be read.';
+
+  @override
+  String get csvErrEmpty => 'The file has no data rows.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows rows · $columns columns';
+  }
+
+  @override
+  String get csvMapTitle => 'Match columns to Smart Warranty fields';
+
+  @override
+  String get csvMapSkip => 'Skip';
+
+  @override
+  String get csvMapUnrecognized => 'Not recognised';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'e.g. $sample';
+  }
+
+  @override
+  String get csvMapNameRequired => 'Match a column to Name to continue';
+
+  @override
+  String get csvPreviewTitle => 'First 3 rows';
+
+  @override
+  String get csvImportAction => 'Import';
+
+  @override
+  String get csvImportFailed => 'Could not import. Nothing was added.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'Added $added · Duplicates $duplicates · Errors $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count more items need Premium';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'The Free plan holds 25 items. Upgrade to add the rest.';
+
+  @override
+  String get csvViewErrors => 'View error rows';
+
+  @override
+  String get csvErrorsTitle => 'Rows with errors';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'Row $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'Share';
+
+  @override
+  String get csvDone => 'Done';
+
+  @override
+  String get csvRowDateInvalid => 'Date is not valid';
+
+  @override
+  String get csvRowPriceUnreadable => 'Price cannot be read';
+
+  @override
+  String get csvRowMonthsUnreadable => 'Warranty months cannot be read';
+
+  @override
+  String get csvRowCategoryTooLong => 'Category name is too long';
+
+  @override
+  String get csvRowRoomTooLong => 'Room name is too long';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => 'Name';
+
+  @override
+  String get csvFieldCategory => 'Category';
+
+  @override
+  String get csvFieldRoom => 'Room';
+
+  @override
+  String get csvFieldBrand => 'Brand';
+
+  @override
+  String get csvFieldModel => 'Model';
+
+  @override
+  String get csvFieldSerial => 'Serial number';
+
+  @override
+  String get csvFieldBarcode => 'Barcode';
+
+  @override
+  String get csvFieldPurchaseDate => 'Purchase date';
+
+  @override
+  String get csvFieldPrice => 'Price';
+
+  @override
+  String get csvFieldCurrency => 'Currency';
+
+  @override
+  String get csvFieldRetailer => 'Retailer';
+
+  @override
+  String get csvFieldInvoiceNo => 'Invoice number';
+
+  @override
+  String get csvFieldWarrantyMonths => 'Warranty months';
+
+  @override
+  String get csvFieldWarrantyEnd => 'Warranty end';
+
+  @override
+  String get csvFieldStatus => 'Status';
+
+  @override
+  String get csvFieldNotes => 'Notes';
+
+  @override
+  String get csvExportDelimiter => 'Separator';
+
+  @override
+  String get csvDelimComma => 'Comma ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'Semicolon ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'Use a semicolon if your spreadsheet opens everything in one column.';
+
+  @override
+  String get csvExportAction => 'Export';
+
+  @override
+  String get csvExportFailed => 'Could not export the file.';
 }

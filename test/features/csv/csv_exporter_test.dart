@@ -22,6 +22,12 @@ String _export(List<Item> items, {String delimiter = ','}) =>
     );
 
 void main() {
+  test('the default delimiter follows the decimal mark of the locale', () {
+    expect(defaultCsvDelimiter('en'), ',');
+    expect(defaultCsvDelimiter('vi'), ';');
+    expect(defaultCsvDelimiter('de_DE'), ';');
+  });
+
   test('starts with a BOM and the fixed header', () {
     final csv = _export(const []);
     expect(csv.codeUnitAt(0), 0xFEFF);

@@ -1832,4 +1832,179 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get backupBannerDismiss => 'Đóng';
+
+  @override
+  String get csvImportTitle => 'Nhập CSV';
+
+  @override
+  String get csvImportSubtitle => 'Thêm đồ từ bảng tính';
+
+  @override
+  String get csvExportTitle => 'Xuất CSV';
+
+  @override
+  String get csvExportSubtitle => 'Lưu danh sách đồ thành bảng tính';
+
+  @override
+  String get csvPickPrompt =>
+      'Chọn tệp CSV. Ứng dụng tự nhận cột, bạn có thể chỉnh ở bước sau.';
+
+  @override
+  String get csvPickAction => 'Chọn tệp';
+
+  @override
+  String get csvErrTooLarge => 'Tệp lớn hơn 5 MB.';
+
+  @override
+  String get csvErrUnreadable => 'Không đọc được tệp.';
+
+  @override
+  String get csvErrEmpty => 'Tệp không có dòng dữ liệu nào.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows dòng · $columns cột';
+  }
+
+  @override
+  String get csvMapTitle => 'Ghép cột với trường của ứng dụng';
+
+  @override
+  String get csvMapSkip => 'Bỏ qua';
+
+  @override
+  String get csvMapUnrecognized => 'Chưa nhận ra';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'Ví dụ: $sample';
+  }
+
+  @override
+  String get csvMapNameRequired => 'Hãy ghép một cột với Tên để tiếp tục';
+
+  @override
+  String get csvPreviewTitle => '3 dòng đầu';
+
+  @override
+  String get csvImportAction => 'Nhập';
+
+  @override
+  String get csvImportFailed => 'Không nhập được. Chưa có món nào được thêm.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'Đã thêm $added · Trùng $duplicates · Lỗi $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return 'Còn $count món cần Premium';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'Gói Free chứa tối đa 25 món. Nâng cấp để thêm phần còn lại.';
+
+  @override
+  String get csvViewErrors => 'Xem dòng lỗi';
+
+  @override
+  String get csvErrorsTitle => 'Các dòng lỗi';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'Dòng $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'Chia sẻ';
+
+  @override
+  String get csvDone => 'Xong';
+
+  @override
+  String get csvRowDateInvalid => 'Ngày không hợp lệ';
+
+  @override
+  String get csvRowPriceUnreadable => 'Không đọc được giá';
+
+  @override
+  String get csvRowMonthsUnreadable => 'Không đọc được số tháng bảo hành';
+
+  @override
+  String get csvRowCategoryTooLong => 'Tên danh mục quá dài';
+
+  @override
+  String get csvRowRoomTooLong => 'Tên phòng quá dài';
+
+  @override
+  String get csvFieldId => 'Mã';
+
+  @override
+  String get csvFieldName => 'Tên';
+
+  @override
+  String get csvFieldCategory => 'Danh mục';
+
+  @override
+  String get csvFieldRoom => 'Phòng';
+
+  @override
+  String get csvFieldBrand => 'Hãng';
+
+  @override
+  String get csvFieldModel => 'Mẫu';
+
+  @override
+  String get csvFieldSerial => 'Số sê-ri';
+
+  @override
+  String get csvFieldBarcode => 'Mã vạch';
+
+  @override
+  String get csvFieldPurchaseDate => 'Ngày mua';
+
+  @override
+  String get csvFieldPrice => 'Giá';
+
+  @override
+  String get csvFieldCurrency => 'Tiền tệ';
+
+  @override
+  String get csvFieldRetailer => 'Nơi mua';
+
+  @override
+  String get csvFieldInvoiceNo => 'Số hóa đơn';
+
+  @override
+  String get csvFieldWarrantyMonths => 'Số tháng bảo hành';
+
+  @override
+  String get csvFieldWarrantyEnd => 'Hạn bảo hành';
+
+  @override
+  String get csvFieldStatus => 'Trạng thái';
+
+  @override
+  String get csvFieldNotes => 'Ghi chú';
+
+  @override
+  String get csvExportDelimiter => 'Dấu phân cách';
+
+  @override
+  String get csvDelimComma => 'Dấu phẩy ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'Dấu chấm phẩy ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'Dùng dấu chấm phẩy nếu bảng tính mở ra chỉ một cột.';
+
+  @override
+  String get csvExportAction => 'Xuất';
+
+  @override
+  String get csvExportFailed => 'Không xuất được tệp.';
 }

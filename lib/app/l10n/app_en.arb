@@ -1185,5 +1185,109 @@
   "backupBannerTitle": "Back up your items",
   "backupBannerBody": "It has been over 30 days. Save a backup so a lost phone does not take your receipts with it.",
   "backupBannerAction": "Back up",
-  "backupBannerDismiss": "Dismiss"
+  "backupBannerDismiss": "Dismiss",
+  "csvImportTitle": "Import CSV",
+  "csvImportSubtitle": "Add items from a spreadsheet",
+  "csvExportTitle": "Export CSV",
+  "csvExportSubtitle": "Save your items as a spreadsheet",
+  "csvPickPrompt": "Choose a CSV file. Columns are matched for you, and you can adjust them next.",
+  "csvPickAction": "Choose file",
+  "csvErrTooLarge": "The file is larger than 5 MB.",
+  "csvErrUnreadable": "The file could not be read.",
+  "csvErrEmpty": "The file has no data rows.",
+  "csvFileSummary": "{name} · {rows} rows · {columns} columns",
+  "@csvFileSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "columns": {
+        "type": "int"
+      }
+    }
+  },
+  "csvMapTitle": "Match columns to Smart Warranty fields",
+  "csvMapSkip": "Skip",
+  "csvMapUnrecognized": "Not recognised",
+  "csvMapSample": "e.g. {sample}",
+  "@csvMapSample": {
+    "placeholders": {
+      "sample": {
+        "type": "String"
+      }
+    }
+  },
+  "csvMapNameRequired": "Match a column to Name to continue",
+  "csvPreviewTitle": "First 3 rows",
+  "csvImportAction": "Import",
+  "csvImportFailed": "Could not import. Nothing was added.",
+  "csvResultSummary": "Added {added} · Duplicates {duplicates} · Errors {invalid}",
+  "@csvResultSummary": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      },
+      "invalid": {
+        "type": "int"
+      }
+    }
+  },
+  "csvOverLimitTitle": "{count} more items need Premium",
+  "@csvOverLimitTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvOverLimitBody": "The Free plan holds 25 items. Upgrade to add the rest.",
+  "csvViewErrors": "View error rows",
+  "csvErrorsTitle": "Rows with errors",
+  "csvErrorRow": "Row {row}: {reasons}",
+  "@csvErrorRow": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "csvShareErrors": "Share",
+  "csvDone": "Done",
+  "csvRowDateInvalid": "Date is not valid",
+  "csvRowPriceUnreadable": "Price cannot be read",
+  "csvRowMonthsUnreadable": "Warranty months cannot be read",
+  "csvRowCategoryTooLong": "Category name is too long",
+  "csvRowRoomTooLong": "Room name is too long",
+  "csvFieldId": "ID",
+  "csvFieldName": "Name",
+  "csvFieldCategory": "Category",
+  "csvFieldRoom": "Room",
+  "csvFieldBrand": "Brand",
+  "csvFieldModel": "Model",
+  "csvFieldSerial": "Serial number",
+  "csvFieldBarcode": "Barcode",
+  "csvFieldPurchaseDate": "Purchase date",
+  "csvFieldPrice": "Price",
+  "csvFieldCurrency": "Currency",
+  "csvFieldRetailer": "Retailer",
+  "csvFieldInvoiceNo": "Invoice number",
+  "csvFieldWarrantyMonths": "Warranty months",
+  "csvFieldWarrantyEnd": "Warranty end",
+  "csvFieldStatus": "Status",
+  "csvFieldNotes": "Notes",
+  "csvExportDelimiter": "Separator",
+  "csvDelimComma": "Comma ( , )",
+  "csvDelimSemicolon": "Semicolon ( ; )",
+  "csvExportHint": "Use a semicolon if your spreadsheet opens everything in one column.",
+  "csvExportAction": "Export",
+  "csvExportFailed": "Could not export the file."
 }
