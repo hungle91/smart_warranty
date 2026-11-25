@@ -1,0 +1,38 @@
+# Bảng thuật ngữ đa ngôn ngữ
+
+Nguồn: `GLOSSARY.md` (gốc repo) và `UI_UX_DESIGN.md` §12.2. Bản dịch trong `lib/app/l10n/app_<locale>.arb` (trừ `en`, `vi`) là **bản dịch máy, chưa có người bản ngữ rà soát**. Cần rà trước khi phát hành cho thị trường tương ứng.
+
+## Quy tắc chung
+
+- **Đồ** là món người dùng sở hữu (không dịch thành "tài sản" hay "sản phẩm"). **Nhắc hạn** là mốc hẹn lưu trong app. **Thông báo** là thứ hệ điều hành hiện ra từ một Nhắc hạn. Hai từ này không dùng lẫn.
+- Giữ nguyên: `Smart Warranty`, `Premium`, `PDF`, `CSV`, `.swbackup`, `Google Play`, `OCR`, mã tiền tệ ISO 4217.
+- Giữ nguyên placeholder (`{name}`, `{count}`…) và cấu trúc `plural`/`select`. Thêm các nhánh CLDR mà ngôn ngữ cần (`zero`, `two`, `few`, `many`) cùng nhánh `other`.
+- Từ xác nhận xóa dữ liệu (`wipeConfirmWord`) là một từ ngắn, in hoa theo quy ước của ngôn ngữ, người dùng gõ được trên bàn phím thường.
+- Giọng văn: lịch sự, ngắn, dùng ngôi thứ hai trang trọng nếu ngôn ngữ phân biệt (de Sie, fr vous, es usted hoặc tú nhất quán, ru вы…).
+- PDF của các ngôn ngữ ngoài chữ Latin dùng nhãn tiếng Anh (font nhúng chỉ phủ Latin và tiếng Việt).
+
+## Thuật ngữ
+
+| vi | Đồ | Hóa đơn | Phiếu bảo hành | Bảo hành | Hết hạn bảo hành | Nhắc hạn | Thông báo | Sao lưu | Khôi phục | Phòng | Danh mục |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| en | Item | Receipt | Warranty card | Warranty | Warranty expired | Reminder | Notification | Back up | Restore | Room | Category |
+| zh | 物品 | 收据 | 保修卡 | 保修 | 保修已过期 | 提醒 | 通知 | 备份 | 恢复 | 房间 | 分类 |
+| zh_TW | 物品 | 收據 | 保固卡 | 保固 | 保固已過期 | 提醒 | 通知 | 備份 | 還原 | 房間 | 分類 |
+| ja | アイテム | レシート | 保証書 | 保証 | 保証期限切れ | リマインダー | 通知 | バックアップ | 復元 | 部屋 | カテゴリ |
+| ko | 물품 | 영수증 | 보증서 | 보증 | 보증 만료 | 알림 일정 | 알림 | 백업 | 복원 | 방 | 카테고리 |
+| es | Artículo | Recibo | Tarjeta de garantía | Garantía | Garantía vencida | Recordatorio | Notificación | Copia de seguridad | Restaurar | Habitación | Categoría |
+| fr | Article | Reçu | Carte de garantie | Garantie | Garantie expirée | Rappel | Notification | Sauvegarde | Restaurer | Pièce | Catégorie |
+| de | Gegenstand | Beleg | Garantiekarte | Garantie | Garantie abgelaufen | Erinnerung | Benachrichtigung | Sicherung | Wiederherstellen | Raum | Kategorie |
+| pt | Item | Recibo | Cartão de garantia | Garantia | Garantia vencida | Lembrete | Notificação | Backup | Restaurar | Cômodo | Categoria |
+| ru | Вещь | Чек | Гарантийный талон | Гарантия | Гарантия истекла | Напоминание | Уведомление | Резервная копия | Восстановить | Комната | Категория |
+| ar | غرض | إيصال | بطاقة الضمان | الضمان | انتهى الضمان | تذكير | إشعار | نسخة احتياطية | استعادة | غرفة | فئة |
+| hi | सामान | रसीद | वारंटी कार्ड | वारंटी | वारंटी समाप्त | रिमाइंडर | सूचना | बैकअप | पुनर्स्थापित करें | कमरा | श्रेणी |
+| id | Barang | Struk | Kartu garansi | Garansi | Garansi habis | Pengingat | Notifikasi | Cadangkan | Pulihkan | Ruangan | Kategori |
+| th | รายการสิ่งของ | ใบเสร็จ | บัตรรับประกัน | การรับประกัน | หมดประกัน | การเตือน | การแจ้งเตือน | สำรองข้อมูล | กู้คืน | ห้อง | หมวดหมู่ |
+| ms | Item | Resit | Kad waranti | Waranti | Waranti tamat | Peringatan | Pemberitahuan | Sandaran | Pulihkan | Bilik | Kategori |
+| it | Oggetto | Ricevuta | Tessera di garanzia | Garanzia | Garanzia scaduta | Promemoria | Notifica | Backup | Ripristina | Stanza | Categoria |
+| tr | Eşya | Fiş | Garanti belgesi | Garanti | Garanti bitti | Hatırlatıcı | Bildirim | Yedekle | Geri yükle | Oda | Kategori |
+| pl | Przedmiot | Paragon | Karta gwarancyjna | Gwarancja | Gwarancja wygasła | Przypomnienie | Powiadomienie | Kopia zapasowa | Przywróć | Pokój | Kategoria |
+| nl | Item | Bon | Garantiekaart | Garantie | Garantie verlopen | Herinnering | Melding | Back-up | Herstellen | Kamer | Categorie |
+
+Ghi chú: ở `ko`, "Nhắc hạn" dùng 알림 일정 để tránh trùng với 알림 (Thông báo); ở `th`, การเตือน (Nhắc hạn) khác การแจ้งเตือน (Thông báo).

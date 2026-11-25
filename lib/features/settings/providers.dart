@@ -8,6 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:path/path.dart' as p;
 import 'package:workmanager/workmanager.dart';
 
+import '../../app/locale_resolver.dart';
 import '../../core/crypto/key_manager.dart';
 import '../../core/providers.dart';
 import '../backup/providers.dart';
@@ -89,3 +90,25 @@ final dataWiperProvider = Provider<DataWiper>((ref) {
     deleteKey: () => KeyManager(const FlutterSecureStorage()).delete(),
   );
 });
+
+/// The stored language tag, or null to follow the device.
+final localeChoiceProvider = NotifierProvider<LocaleChoiceController, String?>(
+  LocaleChoiceController.new,
+);
+
+class LocaleChoiceController extends Notifier<String?> {
+  @override
+  String? build() {
+    final stored = ref.read(initialSettingsProvider)[localeKey];
+    return stored == null || stored.isEmpty ? null : stored;
+  }
+
+  Future<void> set(String? tag) async {
+    state = tag;
+    try {
+      await ref.read(settingsStoreProvider).write(localeKey, tag ?? '');
+    } on Object {
+      // The choice still applies for this session.
+    }
+  }
+}

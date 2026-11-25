@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:intl/intl.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/locale_resolver.dart';
 import '../domain/notification_plan.dart';
 
 class ArbNotificationTexts implements NotificationTexts {
@@ -75,11 +76,9 @@ Future<NotificationTexts> loadNotificationTexts(
   Future<Map<String, String>> Function() readSettings,
 ) async {
   final stored = (await readSettings())['locale'];
-  final code = stored == null || stored.isEmpty
-      ? PlatformDispatcher.instance.locale.languageCode
-      : stored;
-  final locale = Locale(code);
-  final supported = AppLocalizations.delegate.isSupported(locale);
-  final tag = supported ? code : 'en';
-  return ArbNotificationTexts(lookupAppLocalizations(Locale(tag)), tag);
+  final locale = resolveLocale(stored, PlatformDispatcher.instance.locale);
+  return ArbNotificationTexts(
+    lookupAppLocalizations(locale),
+    localeTag(locale),
+  );
 }

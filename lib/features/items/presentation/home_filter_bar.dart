@@ -68,7 +68,7 @@ class _HomeFilterBarState extends ConsumerState<HomeFilterBar> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             Space.lg,
             Space.sm,
             Space.lg,
@@ -91,7 +91,10 @@ class _HomeFilterBarState extends ConsumerState<HomeFilterBar> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(left: Space.lg, right: Space.sm),
+          padding: const EdgeInsetsDirectional.only(
+            start: Space.lg,
+            end: Space.sm,
+          ),
           child: Row(
             children: [
               Expanded(
@@ -157,7 +160,7 @@ class _StatusChip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Padding(
-    padding: const EdgeInsets.only(right: Space.sm),
+    padding: const EdgeInsetsDirectional.only(end: Space.sm),
     child: ChoiceChip(
       label: Text(label),
       selected: current == value,
@@ -193,7 +196,7 @@ class _ClassifierChip extends ConsumerWidget {
     final all = ref.watch(classifiersProvider((kind, true))).value;
     final selectedName = _selectedName(l, all);
     return Padding(
-      padding: const EdgeInsets.only(right: Space.sm),
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
       child: FilterChip(
         label: Row(
           mainAxisSize: MainAxisSize.min,

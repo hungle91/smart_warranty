@@ -84,7 +84,7 @@ class WarrantyMeter extends StatelessWidget {
                           Text(expires, style: theme.textTheme.bodyMedium),
                         const SizedBox(height: Space.sm),
                         Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: StatusBadge(status: info.status),
                         ),
                       ],
@@ -95,7 +95,7 @@ class WarrantyMeter extends StatelessWidget {
             ),
             if (info.status == WarrantyStatus.none && onAddWarranty != null)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton(
                   onPressed: onAddWarranty,
                   child: Text(l.addWarrantyInfo),

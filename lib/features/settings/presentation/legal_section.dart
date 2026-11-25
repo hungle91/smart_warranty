@@ -16,7 +16,7 @@ class LegalSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final code = Localizations.localeOf(context).languageCode;
+    final code = Localizations.localeOf(context).toString();
     void open(String base) =>
         ref.read(urlOpenerProvider)(Uri.parse(legalUrl(base, code)));
     return Column(

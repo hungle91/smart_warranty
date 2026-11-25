@@ -172,7 +172,7 @@ class CsvImportPage extends ConsumerWidget {
       if (r.invalid.isNotEmpty) ...[
         const SizedBox(height: Space.md),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton(
             onPressed: () => showModalBottomSheet<void>(
               context: context,

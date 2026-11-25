@@ -135,7 +135,7 @@ class _Tile extends StatelessWidget {
     final theme = Theme.of(context);
     final label = attachmentKindLabel(l, kind);
     return Padding(
-      padding: const EdgeInsets.only(right: Space.sm),
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
       child: Semantics(
         label: '$label, $fileName',
         child: SizedBox(
@@ -173,9 +173,9 @@ class _Tile extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
+              PositionedDirectional(
                 top: 0,
-                right: 0,
+                end: 0,
                 child: PopupMenuButton<void>(
                   tooltip: l.attachRemove,
                   padding: EdgeInsets.zero,
@@ -235,7 +235,7 @@ class _Skeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.only(right: Space.sm),
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
       child: Semantics(
         label: l.attachProcessing,
         child: SizedBox(
@@ -269,7 +269,7 @@ class _AddButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: Space.sm),
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
       child: SizedBox(
         height: _tileSize,
         child: OutlinedButton(onPressed: onPressed, child: Text(label)),

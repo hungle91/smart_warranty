@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/locale_resolver.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
@@ -42,8 +43,9 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    final locale = Localizations.localeOf(context).toString();
-    final strings = reportStringsOf(AppLocalizations.of(context));
+    final pdf = pdfLocale(Localizations.localeOf(context));
+    final locale = pdf.toString();
+    final strings = reportStringsOf(lookupAppLocalizations(pdf));
     Future.microtask(() => _controller.init(strings, locale));
   }
 

@@ -1351,5 +1351,7 @@
   "actionRetry": "Try again",
   "unreadableTitle": "Can't read the encrypted data",
   "unreadableBody": "The app's data may have been erased. Restore from a backup if you have one.",
-  "unreadableAction": "Restore"
+  "unreadableAction": "Restore",
+  "settingsLanguageTitle": "Language",
+  "settingsLanguageSystem": "System default"
 }

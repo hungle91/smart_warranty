@@ -12,7 +12,7 @@ class SummaryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = Padding(
       padding: const EdgeInsets.all(Space.md),
-      child: Align(alignment: Alignment.centerLeft, child: child),
+      child: Align(alignment: AlignmentDirectional.centerStart, child: child),
     );
     return Card(
       margin: EdgeInsets.zero,

@@ -130,7 +130,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                       onNotification: _onScroll,
                       child: ListView.builder(
                         key: const PageStorageKey('home-list'),
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          16,
+                          8,
+                          16,
+                          96,
+                        ),
                         itemCount: list.length + (showOverview ? 1 : 0),
                         itemBuilder: (context, i) {
                           if (!showOverview) return card(list[i]);

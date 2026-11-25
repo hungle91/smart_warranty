@@ -166,7 +166,12 @@ class SettingsPage extends ConsumerWidget {
       showDragHandle: true,
       builder: (_) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            Space.lg,
+            0,
+            Space.lg,
+            Space.lg,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

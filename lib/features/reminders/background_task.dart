@@ -49,10 +49,7 @@ Future<void> registerDailyJob() async {
 /// Closes reminders whose time has passed, refreshes the scheduled
 /// notifications and removes items deleted more than 30 days ago.
 Future<void> runDailyJob() async {
-  await Future.wait([
-    initializeDateFormatting('en'),
-    initializeDateFormatting('vi'),
-  ]);
+  await initializeDateFormatting();
   final dir = await getApplicationDocumentsDirectory();
   final file = File(p.join(dir.path, 'db.sqlite'));
   if (!await file.exists()) return;

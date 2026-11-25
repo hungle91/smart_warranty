@@ -196,7 +196,7 @@ class _ViewerState extends ConsumerState<_Viewer> {
                   children: [
                     _Actions(attachment: current),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
                         Space.lg,
                         0,
                         Space.lg,

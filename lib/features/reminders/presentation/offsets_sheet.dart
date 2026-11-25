@@ -66,7 +66,12 @@ class _OffsetsSheetState extends State<_OffsetsSheet> {
     final valid = _useDefault || _chosen.isNotEmpty;
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.lg,
+          0,
+          Space.lg,
+          Space.lg,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,

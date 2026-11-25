@@ -1100,5 +1100,7 @@
   "actionRetry": "Thử lại",
   "unreadableTitle": "Không đọc được dữ liệu đã mã hóa",
   "unreadableBody": "Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có.",
-  "unreadableAction": "Khôi phục"
+  "unreadableAction": "Khôi phục",
+  "settingsLanguageTitle": "Ngôn ngữ",
+  "settingsLanguageSystem": "Theo hệ thống"
 }

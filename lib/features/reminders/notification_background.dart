@@ -33,10 +33,7 @@ Future<void> notificationBackgroundHandler(
 ) async {
   DartPluginRegistrant.ensureInitialized();
   if (response.actionId == null) return;
-  await Future.wait([
-    initializeDateFormatting('en'),
-    initializeDateFormatting('vi'),
-  ]);
+  await initializeDateFormatting();
   final dir = await getApplicationDocumentsDirectory();
   final file = File(p.join(dir.path, 'db.sqlite'));
   if (!await file.exists()) return;

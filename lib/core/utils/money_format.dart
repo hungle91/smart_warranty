@@ -44,6 +44,8 @@ String formatMinor(int minor, String currency, String locale) {
   ).format(minor / pow(10, digits));
 }
 
+/// Vietnamese keeps the zero-padded form its users write; other locales
+/// follow intl.
 String formatDate(DateTime date, String locale) => locale == 'vi'
     ? DateFormat('dd/MM/yyyy', locale).format(date)
     : DateFormat.yMd(locale).format(date);

@@ -6,6 +6,7 @@ import '../features/lock/presentation/lock_gate.dart';
 import '../features/settings/domain/appearance_settings.dart';
 import '../features/settings/providers.dart';
 import 'l10n/app_localizations.dart';
+import 'locale_resolver.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 import 'theme/comfort.dart';
@@ -16,6 +17,7 @@ class SmartWarrantyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(appearanceSettingsProvider);
+    final choice = ref.watch(localeChoiceProvider);
     Widget app(ColorScheme? light, ColorScheme? dark) => MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: buildTheme(
@@ -48,6 +50,12 @@ class SmartWarrantyApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: choice == null ? null : resolveLocale(choice, const Locale('en')),
+      localeListResolutionCallback: (locales, supported) => resolveLocale(
+        choice,
+        locales?.firstOrNull ?? const Locale('en'),
+        supported: supported,
+      ),
     );
     return settings.dynamicColor
         ? DynamicColorBuilder(builder: app)

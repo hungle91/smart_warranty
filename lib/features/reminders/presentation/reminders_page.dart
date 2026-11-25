@@ -214,7 +214,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: const EdgeInsetsDirectional.fromSTEB(
               Space.lg,
               Space.sm,
               Space.lg,
@@ -285,7 +285,12 @@ class _NotificationsOffBanner extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.sm),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        Space.lg,
+        0,
+        Space.lg,
+        Space.sm,
+      ),
       child: Material(
         color: theme.colorScheme.secondaryContainer,
         borderRadius: BorderRadius.circular(Radii.md),

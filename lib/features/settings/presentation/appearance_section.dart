@@ -7,6 +7,7 @@ import '../../../app/theme/spacing.dart';
 import '../domain/appearance_settings.dart';
 import '../providers.dart';
 import 'currency_tile.dart';
+import 'language_tile.dart';
 import 'comfort_preview.dart';
 
 class AppearanceSection extends ConsumerWidget {
@@ -27,7 +28,7 @@ class AppearanceSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: const EdgeInsetsDirectional.fromSTEB(
             Space.lg,
             Space.lg,
             Space.lg,
@@ -73,6 +74,7 @@ class AppearanceSection extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           child: ComfortPreview(comfort: settings.comfort),
         ),
+        const LanguageTile(),
         const CurrencyTile(),
         SwitchListTile(
           secondary: const Icon(AppIcons.palette),

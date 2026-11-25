@@ -48,10 +48,7 @@ import 'features/taxonomy/data/seed_defaults.dart';
 /// Init order (design section 10): DB/settings first; RevenueCat, scheduler after first frame.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Future.wait([
-    initializeDateFormatting('en'),
-    initializeDateFormatting('vi'),
-  ]);
+  await initializeDateFormatting();
 
   final dir = await getApplicationDocumentsDirectory();
   final dbFile = File(p.join(dir.path, 'db.sqlite'));
