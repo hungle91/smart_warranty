@@ -9,6 +9,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/status_colors.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/default_currency.dart';
 import '../../../core/providers.dart';
@@ -447,44 +448,45 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     int maxLines = 1,
     bool last = false,
     bool required = false,
+    bool large = false,
     String? suffix,
     void Function(String text)? onTyped,
   }) {
     final l = AppLocalizations.of(context);
-    final field0 = KeyedSubtree(
-      key: _keys[field],
-      child: Focus(
-        onFocusChange: (focused) {
-          if (!focused) _ctrl.touch(field);
-        },
-        child: TextField(
-          controller: _text[field],
-          keyboardType: keyboardType,
-          inputFormatters: formatters,
-          maxLines: maxLines,
-          textInputAction: last || maxLines > 1
-              ? TextInputAction.newline
-              : TextInputAction.next,
-          textCapitalization: TextCapitalization.sentences,
-          decoration: InputDecoration(
-            labelText: required ? null : label,
-            label: required ? Text('$label *', semanticsLabel: label) : null,
-            suffixText: suffix,
-            error: error,
-          ),
-          onChanged: (t) {
-            _ctrl.update((v) => apply(v, t));
-            onTyped?.call(t);
+    return LabeledField(
+      label: label,
+      large: large,
+      requiredHint: required ? l.requiredMark : null,
+      child: KeyedSubtree(
+        key: _keys[field],
+        child: Focus(
+          onFocusChange: (focused) {
+            if (!focused) _ctrl.touch(field);
           },
+          child: TextField(
+            controller: _text[field],
+            keyboardType: keyboardType,
+            inputFormatters: formatters,
+            minLines: maxLines > 1 ? maxLines : null,
+            maxLines: maxLines,
+            textInputAction: last || maxLines > 1
+                ? TextInputAction.newline
+                : TextInputAction.next,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: boxDecoration(
+              context,
+              large: large,
+              error: error,
+              suffixText: suffix,
+            ),
+            onChanged: (t) {
+              _ctrl.update((v) => apply(v, t));
+              onTyped?.call(t);
+            },
+          ),
         ),
       ),
     );
-    // Unmerged, the hint gets its own focusable node apart from the field.
-    return required
-        ? MergeSemantics(
-            child: Semantics(hint: l.requiredMark, child: field0),
-          )
-        : field0;
   }
 
   @override
@@ -510,6 +512,10 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         months != null &&
         months <= 600;
     const gap = SizedBox(height: 16);
+    final scheme = Theme.of(context).colorScheme;
+    final expiryColor =
+        Theme.of(context).extension<StatusColors>()?.active.fg ??
+        scheme.primary;
 
     return PopScope(
       canPop: view.saved || (!view.dirty && !strip.hasChanges && !view.saving),
@@ -540,6 +546,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               (x, t) => x.copyWith(name: t),
               error: err(ItemField.name),
               required: true,
+              large: true,
             ),
             gap,
             Row(
@@ -573,156 +580,194 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               ],
             ),
             gap,
-            _sectionTitle(l.sectionPurchase),
-            KeyedSubtree(
-              key: _keys[ItemField.purchaseDate],
-              child: DateField(
-                label: l.fieldPurchaseDate,
-                value: v.purchaseDate,
-                locale: _locale,
-                lastDate: lastPurchase,
-                clearTooltip: l.clearDate,
-                error: err(ItemField.purchaseDate),
-                onChanged: (d) {
-                  ctrl.update((x) => x.copyWith(purchaseDate: d));
-                  ctrl.touch(ItemField.purchaseDate);
-                },
-              ),
-            ),
-            gap,
-            KeyedSubtree(
-              key: _keys[ItemField.price],
-              child: MoneyField(
-                controller: _text[ItemField.price]!,
-                label: l.fieldPrice,
-                currency: v.currency,
-                error: err(ItemField.price),
-                onChanged: (t) => ctrl.update((x) => x.copyWith(priceText: t)),
-                onBlur: _blurPrice,
-                onCurrencyChanged: (c) {
-                  ctrl.update((x) => x.copyWith(currency: c));
-                  _blurPrice();
-                },
-              ),
-            ),
-            gap,
-            _textField(
-              ItemField.retailer,
-              l.fieldRetailer,
-              (x, t) => x.copyWith(retailer: t),
-              error: err(ItemField.retailer),
-            ),
-            gap,
-            _sectionTitle(l.sectionWarranty),
-            SegmentedButton<WarrantyMode>(
-              segments: [
-                ButtonSegment(
-                  value: WarrantyMode.months,
-                  label: Text(l.modeMonths),
-                ),
-                ButtonSegment(
-                  value: WarrantyMode.until,
-                  label: Text(l.modeUntil),
-                ),
-              ],
-              selected: {v.mode},
-              onSelectionChanged: (s) =>
-                  ctrl.update((x) => x.copyWith(mode: s.first)),
-            ),
-            gap,
-            if (v.mode == WarrantyMode.months) ...[
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final n in _monthChips)
-                    ChoiceChip(
-                      label: Text('$n'),
-                      selected: v.monthsText == '$n',
-                      onSelected: (selected) {
-                        HapticFeedback.lightImpact();
-                        final text = selected ? '$n' : '';
-                        _text[ItemField.warrantyMonths]!.text = text;
-                        ctrl.update((x) => x.copyWith(monthsText: text));
-                        if (selected) ctrl.touch(ItemField.purchaseDate);
-                      },
-                    ),
-                ],
-              ),
-              gap,
-              _textField(
-                ItemField.warrantyMonths,
-                l.fieldMonths,
-                (x, t) => x.copyWith(monthsText: t),
-                error: err(ItemField.warrantyMonths),
-                keyboardType: TextInputType.number,
-                formatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(4),
-                ],
-                suffix: l.monthsSuffix,
-                onTyped: (t) {
-                  if (t.isNotEmpty) ctrl.touch(ItemField.purchaseDate);
-                },
-              ),
-              if (showPreview)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    l.warrantyExpires(formatDate(end, _locale)),
-                    style: Theme.of(context).textTheme.bodyLarge,
+            FormCard(
+              title: l.sectionPurchase,
+              children: [
+                KeyedSubtree(
+                  key: _keys[ItemField.purchaseDate],
+                  child: DateField(
+                    boxed: true,
+                    label: l.fieldPurchaseDate,
+                    value: v.purchaseDate,
+                    locale: _locale,
+                    lastDate: lastPurchase,
+                    clearTooltip: l.clearDate,
+                    error: err(ItemField.purchaseDate),
+                    onChanged: (d) {
+                      ctrl.update((x) => x.copyWith(purchaseDate: d));
+                      ctrl.touch(ItemField.purchaseDate);
+                    },
                   ),
                 ),
-            ] else
-              KeyedSubtree(
-                key: _keys[ItemField.warrantyEnd],
-                child: DateField(
-                  label: l.fieldExpiryDate,
-                  value: v.untilDate,
-                  locale: _locale,
-                  clearTooltip: l.clearDate,
-                  error: err(ItemField.warrantyEnd),
-                  onChanged: (d) {
-                    ctrl.update((x) => x.copyWith(untilDate: d));
-                    ctrl.touch(ItemField.warrantyEnd);
+                KeyedSubtree(
+                  key: _keys[ItemField.price],
+                  child: MoneyField(
+                    boxed: true,
+                    controller: _text[ItemField.price]!,
+                    label: l.fieldPrice,
+                    currencyLabel: l.currencyPickerTitle,
+                    currency: v.currency,
+                    error: err(ItemField.price),
+                    onChanged: (t) =>
+                        ctrl.update((x) => x.copyWith(priceText: t)),
+                    onBlur: _blurPrice,
+                    onCurrencyChanged: (c) {
+                      ctrl.update((x) => x.copyWith(currency: c));
+                      _blurPrice();
+                    },
+                  ),
+                ),
+                _textField(
+                  ItemField.retailer,
+                  l.fieldRetailer,
+                  (x, t) => x.copyWith(retailer: t),
+                  error: err(ItemField.retailer),
+                ),
+              ],
+            ),
+            gap,
+            FormCard(
+              title: l.sectionWarranty,
+              children: [
+                SegmentedButton<WarrantyMode>(
+                  expandedInsets: EdgeInsets.zero,
+                  style:
+                      SegmentedButton.styleFrom(
+                        selectedBackgroundColor: scheme.primaryContainer,
+                        selectedForegroundColor: scheme.onPrimaryContainer,
+                        side: BorderSide(color: scheme.outline),
+                      ).copyWith(
+                        minimumSize: const WidgetStatePropertyAll(
+                          Size.fromHeight(44),
+                        ),
+                      ),
+                  segments: [
+                    ButtonSegment(
+                      value: WarrantyMode.months,
+                      label: Text(l.modeMonths),
+                    ),
+                    ButtonSegment(
+                      value: WarrantyMode.until,
+                      label: Text(l.modeUntil),
+                    ),
+                  ],
+                  selected: {v.mode},
+                  onSelectionChanged: (s) =>
+                      ctrl.update((x) => x.copyWith(mode: s.first)),
+                ),
+                if (v.mode == WarrantyMode.months) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final n in _monthChips)
+                        _MonthChip(
+                          months: n,
+                          selected: v.monthsText == '$n',
+                          onTap: () {
+                            HapticFeedback.lightImpact();
+                            final select = v.monthsText != '$n';
+                            final text = select ? '$n' : '';
+                            _text[ItemField.warrantyMonths]!.text = text;
+                            ctrl.update((x) => x.copyWith(monthsText: text));
+                            if (select) ctrl.touch(ItemField.purchaseDate);
+                          },
+                        ),
+                    ],
+                  ),
+                  _textField(
+                    ItemField.warrantyMonths,
+                    l.fieldMonths,
+                    (x, t) => x.copyWith(monthsText: t),
+                    error: err(ItemField.warrantyMonths),
+                    keyboardType: TextInputType.number,
+                    formatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(4),
+                    ],
+                    suffix: l.monthsSuffix,
+                    onTyped: (t) {
+                      if (t.isNotEmpty) ctrl.touch(ItemField.purchaseDate);
+                    },
+                  ),
+                  if (showPreview)
+                    Row(
+                      children: [
+                        Icon(
+                          AppIcons.shieldCheck,
+                          size: 16,
+                          color: expiryColor,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            l.warrantyExpires(formatDate(end, _locale)),
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: expiryColor),
+                          ),
+                        ),
+                      ],
+                    ),
+                ] else
+                  KeyedSubtree(
+                    key: _keys[ItemField.warrantyEnd],
+                    child: DateField(
+                      boxed: true,
+                      label: l.fieldExpiryDate,
+                      value: v.untilDate,
+                      locale: _locale,
+                      clearTooltip: l.clearDate,
+                      error: err(ItemField.warrantyEnd),
+                      onChanged: (d) {
+                        ctrl.update((x) => x.copyWith(untilDate: d));
+                        ctrl.touch(ItemField.warrantyEnd);
+                      },
+                    ),
+                  ),
+              ],
+            ),
+            gap,
+            FormCard(
+              title: l.formRemSection,
+              children: [
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.formRemSwitch),
+                  value: v.remindersEnabled,
+                  onChanged: (on) =>
+                      ctrl.update((x) => x.copyWith(remindersEnabled: on)),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  enabled: v.remindersEnabled,
+                  title: Text(
+                    l.formRemOffsets(
+                      ([
+                        ...(v.reminderOffsets ??
+                            ref.watch(reminderSettingsProvider).offsets),
+                      ]..sort((a, b) => b.compareTo(a))).join(', '),
+                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                  trailing: const Icon(AppIcons.pencilSimple),
+                  onTap: () async {
+                    final defaults = ref.read(reminderSettingsProvider).offsets;
+                    final choice = await showOffsetsSheet(
+                      context,
+                      title: l.formRemSection,
+                      current: v.reminderOffsets ?? defaults,
+                      defaults: defaults,
+                      usesDefault: v.reminderOffsets == null,
+                    );
+                    if (choice != null) {
+                      ctrl.update(
+                        (x) => x.copyWith(reminderOffsets: choice.offsets),
+                      );
+                    }
                   },
                 ),
-              ),
-            gap,
-            _sectionTitle(l.formRemSection),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.formRemSwitch),
-              value: v.remindersEnabled,
-              onChanged: (on) =>
-                  ctrl.update((x) => x.copyWith(remindersEnabled: on)),
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              enabled: v.remindersEnabled,
-              title: Text(
-                l.formRemOffsets(
-                  ([
-                    ...(v.reminderOffsets ??
-                        ref.watch(reminderSettingsProvider).offsets),
-                  ]..sort((a, b) => b.compareTo(a))).join(', '),
-                ),
-              ),
-              trailing: const Icon(AppIcons.pencilSimple),
-              onTap: () async {
-                final defaults = ref.read(reminderSettingsProvider).offsets;
-                final choice = await showOffsetsSheet(
-                  context,
-                  title: l.formRemSection,
-                  current: v.reminderOffsets ?? defaults,
-                  defaults: defaults,
-                  usesDefault: v.reminderOffsets == null,
-                );
-                if (choice != null) {
-                  ctrl.update(
-                    (x) => x.copyWith(reminderOffsets: choice.offsets),
-                  );
-                }
-              },
+              ],
             ),
             gap,
             CollapsibleSection(
@@ -730,28 +775,27 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               expanded: _detailsOpen,
               onToggle: () => setState(() => _detailsOpen = !_detailsOpen),
               children: [
-                const SizedBox(height: 8),
                 _textField(
                   ItemField.brand,
                   l.fieldBrand,
                   (x, t) => x.copyWith(brand: t),
                   error: err(ItemField.brand),
                 ),
-                gap,
+                const SizedBox(height: 12),
                 _textField(
                   ItemField.model,
                   l.fieldModel,
                   (x, t) => x.copyWith(model: t),
                   error: err(ItemField.model),
                 ),
-                gap,
+                const SizedBox(height: 12),
                 _textField(
                   ItemField.serial,
                   l.fieldSerial,
                   (x, t) => x.copyWith(serial: t),
                   error: err(ItemField.serial),
                 ),
-                gap,
+                const SizedBox(height: 12),
                 _textField(
                   ItemField.barcode,
                   l.fieldBarcode,
@@ -765,20 +809,19 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               expanded: _invoiceOpen,
               onToggle: () => setState(() => _invoiceOpen = !_invoiceOpen),
               children: [
-                const SizedBox(height: 8),
                 _textField(
                   ItemField.invoiceNo,
                   l.fieldInvoiceNo,
                   (x, t) => x.copyWith(invoiceNo: t),
                   error: err(ItemField.invoiceNo),
                 ),
-                gap,
+                const SizedBox(height: 12),
                 _textField(
                   ItemField.notes,
                   l.fieldNotes,
                   (x, t) => x.copyWith(notes: t),
                   error: err(ItemField.notes),
-                  maxLines: 4,
+                  maxLines: 3,
                   last: true,
                 ),
               ],
@@ -786,6 +829,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
           ],
         ),
         bottomNavigationBar: PrimaryBar(
+          docked: true,
           label: l.actionSave,
           saving: view.saving || strip.busy,
           onPressed: _save,
@@ -793,11 +837,67 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
       ),
     );
   }
+}
 
-  Widget _sectionTitle(String text) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-  );
+class _MonthChip extends StatelessWidget {
+  const _MonthChip({
+    required this.months,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final int months;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.md),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: 48,
+            minHeight: isComfort(context) ? comfortTouchTarget : 48,
+          ),
+          child: Center(
+            widthFactor: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: selected ? scheme.primaryContainer : null,
+                border: Border.all(
+                  color: selected ? scheme.primary : scheme.outline,
+                ),
+                borderRadius: BorderRadius.circular(Radii.md),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 40),
+                child: Center(
+                  widthFactor: 1,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: Text(
+                      '$months',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: selected
+                            ? scheme.onPrimaryContainer
+                            : scheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _ClassifierField extends ConsumerWidget {
@@ -821,23 +921,29 @@ class _ClassifierField extends ConsumerWidget {
     final text = match == null
         ? l.uncategorized
         : classifierDisplayName(l, match);
-    return InkWell(
-      onTap: () async {
-        final pick = await showClassifierPicker(
-          context,
-          kind: kind,
-          selected: selectedId == null
-              ? ClassifierChoice.unassigned
-              : ClassifierChoice.only(selectedId!),
-        );
-        if (pick != null) onPicked(pick.id);
-      },
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          suffixIcon: const Icon(AppIcons.caretDown),
+    return LabeledField(
+      label: label,
+      large: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.md),
+        onTap: () async {
+          final pick = await showClassifierPicker(
+            context,
+            kind: kind,
+            selected: selectedId == null
+                ? ClassifierChoice.unassigned
+                : ClassifierChoice.only(selectedId!),
+          );
+          if (pick != null) onPicked(pick.id);
+        },
+        child: InputDecorator(
+          decoration: boxDecoration(
+            context,
+            large: true,
+            suffixIcon: const Icon(AppIcons.caretDown, size: 20),
+          ),
+          child: Text(text, overflow: TextOverflow.ellipsis),
         ),
-        child: Text(text, overflow: TextOverflow.ellipsis),
       ),
     );
   }

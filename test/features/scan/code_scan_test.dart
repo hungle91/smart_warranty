@@ -15,6 +15,7 @@ import 'package:smart_warranty/features/scan/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/finders.dart';
 import '../../support/fakes.dart';
 import '../../support/scan_fakes.dart';
 
@@ -81,7 +82,7 @@ void main() {
     await tapText(tester, 'Quét mã');
   }
 
-  Finder field(String label) => find.widgetWithText(TextField, label);
+  Finder field(String label) => labeledTextField(label);
 
   String textOf(WidgetTester tester, String label) =>
       tester.widget<TextField>(field(label)).controller!.text;

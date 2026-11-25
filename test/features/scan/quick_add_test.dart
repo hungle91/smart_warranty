@@ -19,6 +19,7 @@ import 'package:smart_warranty/features/scan/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/finders.dart';
 import '../../support/fakes.dart';
 import '../../support/receipt_loader.dart';
 import '../../support/scan_fakes.dart';
@@ -85,7 +86,7 @@ void main() {
   Finder inDialog(String text) =>
       find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
 
-  Finder nameField() => find.widgetWithText(TextField, 'Tên đồ *');
+  Finder nameField() => labeledTextField('Tên đồ');
 
   AttachmentStripState strip(WidgetTester tester) {
     final container = ProviderScope.containerOf(
