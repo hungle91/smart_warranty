@@ -743,6 +743,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get seeAll => 'Zobacz wszystkie';
 
   @override
+  String get overviewTitle => 'Przegląd gwarancji';
+
+  @override
+  String get overviewSubtitle => 'Wszystkie Twoje gwarancje w jednym miejscu';
+
+  @override
+  String get ringCaption => 'na gwarancji';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent% przedmiotów na gwarancji: $active aktywnych, $soon wkrótce wygasa, $expired wygasło';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status: $count, dotknij, aby filtrować';
+  }
+
+  @override
   String get tileValueLabel => 'Łączna wartość';
 
   @override
@@ -772,16 +791,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return 'Wkrótce wygasa: $count';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return 'Wygasło: $count';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -792,37 +801,6 @@ class AppLocalizationsPl extends AppLocalizations {
       one: '$count inna waluta',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count przedmiotu',
-      many: '$count przedmiotów',
-      few: '$count przedmioty',
-      one: '$count przedmiot',
-    );
-    return 'Wkrótce wygasa gwarancja: $_temp0, dotknij, aby filtrować';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count przedmiotu',
-      many: '$count przedmiotów',
-      few: '$count przedmioty',
-      one: '$count przedmiot',
-    );
-    return 'Gwarancja wygasła: $_temp0, dotknij, aby filtrować';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return 'Łączna wartość: $amount';
   }
 
   @override

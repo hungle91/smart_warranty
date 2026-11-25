@@ -726,6 +726,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get seeAll => 'Tümünü gör';
 
   @override
+  String get overviewTitle => 'Garanti özeti';
+
+  @override
+  String get overviewSubtitle => 'Tüm garantileriniz tek yerde';
+
+  @override
+  String get ringCaption => 'garantide';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return 'Eşyaların %$percent kadarı garantide: $active geçerli, $soon yakında bitecek, $expired bitti';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status: $count, filtrelemek için dokunun';
+  }
+
+  @override
   String get tileValueLabel => 'Toplam değer';
 
   @override
@@ -751,16 +770,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return 'Yakında bitiyor: $count';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return 'Biten: $count';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -769,33 +778,6 @@ class AppLocalizationsTr extends AppLocalizations {
       one: '1 diğer para birimi',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count eşya',
-      one: '1 eşya',
-    );
-    return 'Yakında bitiyor: $_temp0, filtrelemek için dokunun';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count eşya',
-      one: '1 eşya',
-    );
-    return 'Garantisi bitti: $_temp0, filtrelemek için dokunun';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return 'Toplam değer: $amount';
   }
 
   @override

@@ -293,7 +293,7 @@ flowchart TB
 | **ItemCard** | Thumbnail 56 dp (bo 12) · tên (titleMedium, 2 dòng) · dòng phụ "Samsung · Phòng khách" · `StatusBadge` bên phải · chevron | Toàn card là 1 vùng chạm, ripple; long-press mở menu (Sửa, Nhân bản, Xóa) – có cả nút "⋮" thay cho long-press (`gesture-alternative`) |
 | **StatusBadge** | Pill: icon 16 + chữ ("Còn 1 năm 2 tháng", "Còn 12 ngày", "Hết hạn 3 tháng trước", "Chưa có bảo hành") | Màu theo `StatusColors`; Semantics đọc đầy đủ "Bảo hành còn 12 ngày, hết hạn ngày 3 tháng 12" |
 | **WarrantyMeter** | Vòng tiến trình (detail) hiển thị % thời gian bảo hành đã qua + số ngày còn lại ở giữa | Không phải biểu đồ; luôn kèm chữ ngày hết hạn bên dưới |
-| **SummaryTile** | Ô số liệu ở Home: số lớn + label + icon | Chạm để lọc nhanh (ví dụ "Sắp hết · 3" → list đã lọc) |
+| **WarrantyRing** | Vòng chia đoạn ở thẻ Tổng quan bảo hành (Home): % còn hạn ở giữa | Chú giải bên dưới chạm để lọc nhanh (ví dụ "Sắp hết · 3" → list đã lọc) |
 | **FilterChips** | Hàng chip cuộn ngang: Tất cả · Sắp hết · Đã hết · Danh mục ▾ · Phòng ▾ · Sắp xếp ▾ | Chip được chọn có icon check; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
 | **SearchBar** | M3 `SearchAnchor` ở đầu Home | Gợi ý tìm gần đây; tìm theo tên, brand, model, serial |
 | **AttachmentStrip** | Hàng thumbnail ảnh/hóa đơn + ô "+ Thêm" | Badge "Hóa đơn" trên ảnh loại RECEIPT; PDF hiện icon `FilePdf` + tên file |
@@ -395,7 +395,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Tổng giá trị theo tiền tệ mặc định. Item khác tiền tệ không quy đổi; tile hiện "+ 2 tiền tệ khác".
 - FAB: extended "Thêm đồ" khi ở đầu trang, thu thành tròn khi cuộn xuống.
 - Sắp xếp mặc định: **Hết hạn sớm nhất** trước, item không có bảo hành cuối cùng.
-- Banner nhắc backup (§SYSTEM_DESIGN 6.6) nằm dưới SummaryTile, đóng được, mỗi 30 ngày hiện lại tối đa 1 lần.
+- Banner nhắc backup (§SYSTEM_DESIGN 6.6) nằm dưới thẻ Tổng quan bảo hành, đóng được, mỗi 30 ngày hiện lại tối đa 1 lần.
 
 ### 8.3. Quick Add (bottom sheet từ FAB)
 
@@ -673,7 +673,7 @@ Nhóm (list M3, mỗi nhóm một tiêu đề):
 | 600–839 dp (phone ngang, tablet nhỏ, foldable) | NavigationRail, lề 24; Home dùng lưới ItemCard 2 cột |
 | ≥ 840 dp (tablet) | NavigationRail mở rộng; Home **list–detail 2 cột** (list 360 dp + detail); form trong dialog toàn màn hoặc pane phải |
 | Ngang trên phone | Camera scan full; form vẫn 1 cột, PrimaryBar thu gọn |
-| Text scale 200% | ItemCard chuyển badge xuống dòng dưới tên; SummaryTile chuyển thành danh sách dọc |
+| Text scale 200% | ItemCard chuyển badge xuống dòng dưới tên; thẻ Tổng quan xếp dọc (tiêu đề, vòng, chú giải) |
 
 Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom` đủ cho FAB + bottom bar để nội dung cuối không bị che.
 
@@ -817,7 +817,7 @@ flowchart LR
 | App icon | Khiên bo tròn + dấu check bên trong, nền teal `#0F766E`, adaptive icon + monochrome (Android 13 themed icon) |
 | Code theme | `lib/app/theme/`: `color_schemes.dart`, `status_colors.dart`, `viewer_colors.dart`, `typography.dart`, `spacing.dart`, `motion.dart`, `comfort.dart`, `phosphor_icons.dart`, `app_theme.dart` |
 | Widget catalog | Màn "Design gallery" (`/design-gallery`, `lib/features/gallery/design_gallery.dart`) chỉ có trong flavor `dev`; dùng cho golden test |
-| Golden test | ItemCard × 4 trạng thái × light/dark × text scale 1.0/2.0; StatusBadge; SummaryTile; Comfort View; form có lỗi; paywall (`test/goldens/`, light/dark) |
+| Golden test | ItemCard × 4 trạng thái × light/dark × text scale 1.0/2.0; StatusBadge; WarrantyRing; Comfort View; form có lỗi; paywall (`test/goldens/`, light/dark) |
 
 ---
 

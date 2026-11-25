@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Вещи, гарантия на которые закончится в течение этого числа дней, считаются скоро истекающими.",
   "attentionTitle": "Требует внимания",
   "seeAll": "Показать все",
+  "overviewTitle": "Обзор гарантий",
+  "overviewSubtitle": "Все ваши гарантии в одном месте",
+  "ringCaption": "на гарантии",
+  "overviewRingSemantics": "{percent}% вещей на гарантии: {active} действует, {soon} скоро истекает, {expired} истекла",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, нажмите, чтобы отфильтровать",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Общая стоимость",
   "daysCount": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
   "tileItems": "{count, plural, one{{count} вещь} few{{count} вещи} many{{count} вещей} other{{count} вещи}}",
-  "tileExpiringSoon": "Скоро истекает: {count}",
-  "tileExpired": "Истекло: {count}",
   "tileOtherCurrencies": "+ {count, plural, one{ещё {count} валюта} few{ещё {count} валюты} many{ещё {count} валют} other{ещё {count} валюты}}",
-  "tileExpiringSoonSemantics": "Скоро истекает гарантия: {count, plural, one{{count} вещь} few{{count} вещи} many{{count} вещей} other{{count} вещи}}, нажмите для фильтра",
-  "tileExpiredSemantics": "Гарантия истекла: {count, plural, one{{count} вещь} few{{count} вещи} many{{count} вещей} other{{count} вещи}}, нажмите для фильтра",
-  "tileValueSemantics": "Общая стоимость: {amount}",
   "tileValueNone": "Цен пока нет",
   "reportsAddPrice": "Укажите цену покупки, чтобы увидеть общую стоимость",
   "reportsActive": "На гарантии: {count}",

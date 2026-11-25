@@ -1357,6 +1357,36 @@ abstract class AppLocalizations {
   /// **'See all'**
   String get seeAll;
 
+  /// No description provided for @overviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty overview'**
+  String get overviewTitle;
+
+  /// No description provided for @overviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All your warranties in one place'**
+  String get overviewSubtitle;
+
+  /// No description provided for @ringCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'in warranty'**
+  String get ringCaption;
+
+  /// No description provided for @overviewRingSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of items in warranty: {active} active, {soon} expiring soon, {expired} expired'**
+  String overviewRingSemantics(int percent, int active, int soon, int expired);
+
+  /// No description provided for @overviewRowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{status}: {count}, tap to filter'**
+  String overviewRowSemantics(String status, int count);
+
   /// No description provided for @tileValueLabel.
   ///
   /// In en, this message translates to:
@@ -1375,41 +1405,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 item} other{{count} items}}'**
   String tileItems(int count);
 
-  /// No description provided for @tileExpiringSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} expiring soon'**
-  String tileExpiringSoon(int count);
-
-  /// No description provided for @tileExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} expired'**
-  String tileExpired(int count);
-
   /// No description provided for @tileOtherCurrencies.
   ///
   /// In en, this message translates to:
   /// **'+ {count, plural, =1{1 other currency} other{{count} other currencies}}'**
   String tileOtherCurrencies(int count);
-
-  /// No description provided for @tileExpiringSoonSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 item} other{{count} items}} expiring soon, tap to filter'**
-  String tileExpiringSoonSemantics(int count);
-
-  /// No description provided for @tileExpiredSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 item} other{{count} items}} expired, tap to filter'**
-  String tileExpiredSemantics(int count);
-
-  /// No description provided for @tileValueSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Total value {amount}'**
-  String tileValueSemantics(String amount);
 
   /// No description provided for @tileValueNone.
   ///

@@ -210,15 +210,29 @@
   "settingsExpiringHint": "보증 만료까지 이 일수 이내로 남은 물품은 곧 만료로 표시돼요.",
   "attentionTitle": "확인이 필요해요",
   "seeAll": "모두 보기",
+  "overviewTitle": "보증 현황",
+  "overviewSubtitle": "모든 보증을 한곳에서",
+  "ringCaption": "보증 중",
+  "overviewRingSemantics": "{percent}%가 보증 중: 유효 {active}개, 곧 만료 {soon}개, 만료 {expired}개",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}개, 탭하여 필터링",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "총 금액",
   "daysCount": "{count, plural, other{{count}일}}",
   "tileItems": "{count, plural, other{{count}개}}",
-  "tileExpiringSoon": "곧 만료 {count}개",
-  "tileExpired": "만료 {count}개",
   "tileOtherCurrencies": "+ {count, plural, other{다른 통화 {count}개}}",
-  "tileExpiringSoonSemantics": "{count, plural, other{물품 {count}개}}가 곧 만료돼요. 눌러서 필터링",
-  "tileExpiredSemantics": "{count, plural, other{물품 {count}개}}가 만료되었어요. 눌러서 필터링",
-  "tileValueSemantics": "총 금액 {amount}",
   "tileValueNone": "아직 가격이 없어요",
   "reportsAddPrice": "구매 가격을 추가하면 총 금액을 볼 수 있어요",
   "reportsActive": "보증 중 {count}개",

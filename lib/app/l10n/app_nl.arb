@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Items waarvan de garantie binnen dit aantal dagen eindigt, tellen als binnenkort verlopend.",
   "attentionTitle": "Aandacht nodig",
   "seeAll": "Alles bekijken",
+  "overviewTitle": "Garantieoverzicht",
+  "overviewSubtitle": "Al je garanties op één plek",
+  "ringCaption": "onder garantie",
+  "overviewRingSemantics": "{percent}% van de items onder garantie: {active} geldig, {soon} verloopt binnenkort, {expired} verlopen",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, tik om te filteren",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Totale waarde",
   "daysCount": "{count, plural, =1{1 dag} other{{count} dagen}}",
   "tileItems": "{count, plural, =1{1 item} other{{count} items}}",
-  "tileExpiringSoon": "{count} verlopen binnenkort",
-  "tileExpired": "{count} verlopen",
   "tileOtherCurrencies": "+ {count, plural, =1{1 andere valuta} other{{count} andere valuta’s}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 item} other{{count} items}} verloopt binnenkort, tik om te filteren",
-  "tileExpiredSemantics": "{count, plural, =1{1 item} other{{count} items}} verlopen, tik om te filteren",
-  "tileValueSemantics": "Totale waarde {amount}",
   "tileValueNone": "Nog geen prijzen",
   "reportsAddPrice": "Voeg een aankoopprijs toe om de totale waarde te zien",
   "reportsActive": "{count} onder garantie",

@@ -355,10 +355,12 @@ void main() {
     await tester.scrollUntilVisible(
       find.textContaining('1.499.000.000'),
       200,
-      scrollable: find.descendant(
-        of: find.byKey(const PageStorageKey('home-list')),
-        matching: find.byType(Scrollable),
-      ),
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('home-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     expect(tester.takeException(), isNull);
     expect(find.textContaining('1.499.000.000'), findsOneWidget);

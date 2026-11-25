@@ -229,6 +229,9 @@ class DriftItemRepository implements ItemRepository {
     final i = _db.items;
     final day = toEpochDay(today);
     final total = i.id.count();
+    final active = i.id.count(
+      filter: i.warrantyEnd.isBiggerThanValue(day + expiringSoonDays),
+    );
     final soon = i.id.count(
       filter: i.warrantyEnd.isBetweenValues(day, day + expiringSoonDays),
     );
@@ -240,11 +243,12 @@ class DriftItemRepository implements ItemRepository {
           i.priceMinor.isNotNull() & i.currency.equals(primaryCurrency).not(),
     );
     final query = _db.selectOnly(i)
-      ..addColumns([total, soon, expired, value, others])
+      ..addColumns([total, active, soon, expired, value, others])
       ..where(i.deletedAt.isNull());
     return query.watchSingle().map(
       (row) => ItemSummary(
         total: row.read(total) ?? 0,
+        active: row.read(active) ?? 0,
         expiringSoon: row.read(soon) ?? 0,
         expired: row.read(expired) ?? 0,
         valueMinor: row.read(value) ?? 0,
@@ -263,6 +267,7 @@ class DriftItemRepository implements ItemRepository {
     int soonDays,
   ) => switch (status) {
     StatusFilter.all => const Constant(true),
+    StatusFilter.active => t.warrantyEnd.isBiggerThanValue(today + soonDays),
     StatusFilter.expired => t.warrantyEnd.isSmallerThanValue(today),
     StatusFilter.expiringSoon => t.warrantyEnd.isBetweenValues(
       today,

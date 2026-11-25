@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Itens cuja garantia termina dentro deste número de dias são considerados como vencendo em breve.",
   "attentionTitle": "Precisa de atenção",
   "seeAll": "Ver tudo",
+  "overviewTitle": "Resumo das garantias",
+  "overviewSubtitle": "Todas as suas garantias num só lugar",
+  "ringCaption": "em garantia",
+  "overviewRingSemantics": "{percent}% dos itens em garantia: {active} ativas, {soon} a expirar, {expired} expiradas",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, toque para filtrar",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Valor total",
   "daysCount": "{count, plural, =1{1 dia} other{{count} dias}}",
   "tileItems": "{count, plural, =1{1 item} other{{count} itens}}",
-  "tileExpiringSoon": "{count} vencendo em breve",
-  "tileExpired": "{count} vencidos",
   "tileOtherCurrencies": "+ {count, plural, =1{1 outra moeda} other{{count} outras moedas}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 item} other{{count} itens}} vencendo em breve, toque para filtrar",
-  "tileExpiredSemantics": "{count, plural, =1{1 item vencido} other{{count} itens vencidos}}, toque para filtrar",
-  "tileValueSemantics": "Valor total {amount}",
   "tileValueNone": "Ainda sem preços",
   "reportsAddPrice": "Adicione o preço de compra para ver o valor total",
   "reportsActive": "{count} na garantia",

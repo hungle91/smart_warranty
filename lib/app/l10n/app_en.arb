@@ -395,6 +395,25 @@
   "settingsExpiringHint": "Items whose warranty ends within this many days count as expiring soon.",
   "attentionTitle": "Needs attention",
   "seeAll": "See all",
+  "overviewTitle": "Warranty overview",
+  "overviewSubtitle": "All your warranties in one place",
+  "ringCaption": "in warranty",
+  "overviewRingSemantics": "{percent}% of items in warranty: {active} active, {soon} expiring soon, {expired} expired",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, tap to filter",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Total value",
   "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
   "@daysCount": {
@@ -412,51 +431,11 @@
       }
     }
   },
-  "tileExpiringSoon": "{count} expiring soon",
-  "@tileExpiringSoon": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileExpired": "{count} expired",
-  "@tileExpired": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tileOtherCurrencies": "+ {count, plural, =1{1 other currency} other{{count} other currencies}}",
   "@tileOtherCurrencies": {
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 item} other{{count} items}} expiring soon, tap to filter",
-  "@tileExpiringSoonSemantics": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileExpiredSemantics": "{count, plural, =1{1 item} other{{count} items}} expired, tap to filter",
-  "@tileExpiredSemantics": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileValueSemantics": "Total value {amount}",
-  "@tileValueSemantics": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
       }
     }
   },

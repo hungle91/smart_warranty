@@ -210,15 +210,29 @@
   "settingsExpiringHint": "保証の期限まで指定した日数以内のアイテムを「まもなく期限」として扱います。",
   "attentionTitle": "要確認",
   "seeAll": "すべて表示",
+  "overviewTitle": "保証の概要",
+  "overviewSubtitle": "すべての保証をひとつの場所で",
+  "ringCaption": "保証期間内",
+  "overviewRingSemantics": "{percent}% が保証期間内: 有効 {active} 件、まもなく終了 {soon} 件、終了 {expired} 件",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count} 件、タップで絞り込み",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "合計金額",
   "daysCount": "{count, plural, other{{count}日}}",
   "tileItems": "{count, plural, other{{count}件}}",
-  "tileExpiringSoon": "まもなく期限 {count}件",
-  "tileExpired": "期限切れ {count}件",
   "tileOtherCurrencies": "+ {count, plural, other{他の通貨{count}種類}}",
-  "tileExpiringSoonSemantics": "{count, plural, other{{count}件}}のアイテムがまもなく期限です。タップして絞り込み",
-  "tileExpiredSemantics": "{count, plural, other{{count}件}}のアイテムが期限切れです。タップして絞り込み",
-  "tileValueSemantics": "合計金額 {amount}",
   "tileValueNone": "価格がまだありません",
   "reportsAddPrice": "購入価格を追加すると合計金額が表示されます",
   "reportsActive": "保証期間内 {count}件",

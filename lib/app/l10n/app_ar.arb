@@ -210,15 +210,29 @@
   "settingsExpiringHint": "تُعدّ الأغراض التي ينتهي ضمانها خلال هذا العدد من الأيام منتهية قريبًا.",
   "attentionTitle": "تحتاج إلى انتباه",
   "seeAll": "عرض الكل",
+  "overviewTitle": "نظرة عامة على الضمان",
+  "overviewSubtitle": "كل ضماناتك في مكان واحد",
+  "ringCaption": "ضمان ساري",
+  "overviewRingSemantics": "{percent}٪ من العناصر ضمانها ساري: {active} ساري، {soon} ينتهي قريبًا، {expired} منتهٍ",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}، اضغط للتصفية",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "القيمة الإجمالية",
   "daysCount": "{count, plural, zero{0 يوم} one{يوم واحد} two{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
   "tileItems": "{count, plural, zero{لا أغراض} one{غرض واحد} two{غرضان} few{{count} أغراض} many{{count} غرضًا} other{{count} غرض}}",
-  "tileExpiringSoon": "{count} تنتهي قريبًا",
-  "tileExpired": "{count} منتهية",
   "tileOtherCurrencies": "+ {count, plural, zero{لا عملات أخرى} one{عملة أخرى} two{عملتان أخريان} few{{count} عملات أخرى} many{{count} عملة أخرى} other{{count} عملة أخرى}}",
-  "tileExpiringSoonSemantics": "{count, plural, zero{لا أغراض} one{غرض واحد} two{غرضان} few{{count} أغراض} many{{count} غرضًا} other{{count} غرض}} تنتهي قريبًا، اضغط للتصفية",
-  "tileExpiredSemantics": "{count, plural, zero{لا أغراض} one{غرض واحد} two{غرضان} few{{count} أغراض} many{{count} غرضًا} other{{count} غرض}} منتهية، اضغط للتصفية",
-  "tileValueSemantics": "القيمة الإجمالية {amount}",
   "tileValueNone": "لا توجد أسعار بعد",
   "reportsAddPrice": "أضف سعر الشراء لعرض القيمة الإجمالية",
   "reportsActive": "{count} ضمن الضمان",

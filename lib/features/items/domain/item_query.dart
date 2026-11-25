@@ -2,6 +2,7 @@ import '../../taxonomy/domain/classifier_choice.dart';
 
 enum StatusFilter {
   all,
+  active,
   expiringSoon,
   expired,
 
@@ -15,6 +16,7 @@ const attentionGraceDays = 30;
 class ItemSummary {
   const ItemSummary({
     this.total = 0,
+    this.active = 0,
     this.expiringSoon = 0,
     this.expired = 0,
     this.valueMinor = 0,
@@ -22,8 +24,12 @@ class ItemSummary {
   });
 
   final int total;
+  final int active;
   final int expiringSoon;
   final int expired;
+
+  /// Items with a warranty date: what the overview ring divides up.
+  int get tracked => active + expiringSoon + expired;
 
   /// Sum of the prices in the primary currency only.
   final int valueMinor;

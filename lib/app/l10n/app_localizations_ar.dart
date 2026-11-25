@@ -753,6 +753,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seeAll => 'عرض الكل';
 
   @override
+  String get overviewTitle => 'نظرة عامة على الضمان';
+
+  @override
+  String get overviewSubtitle => 'كل ضماناتك في مكان واحد';
+
+  @override
+  String get ringCaption => 'ضمان ساري';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent٪ من العناصر ضمانها ساري: $active ساري، $soon ينتهي قريبًا، $expired منتهٍ';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status: $count، اضغط للتصفية';
+  }
+
+  @override
   String get tileValueLabel => 'القيمة الإجمالية';
 
   @override
@@ -786,16 +805,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return '$count تنتهي قريبًا';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return '$count منتهية';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -808,41 +817,6 @@ class AppLocalizationsAr extends AppLocalizations {
       zero: 'لا عملات أخرى',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count غرض',
-      many: '$count غرضًا',
-      few: '$count أغراض',
-      two: 'غرضان',
-      one: 'غرض واحد',
-      zero: 'لا أغراض',
-    );
-    return '$_temp0 تنتهي قريبًا، اضغط للتصفية';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count غرض',
-      many: '$count غرضًا',
-      few: '$count أغراض',
-      two: 'غرضان',
-      one: 'غرض واحد',
-      zero: 'لا أغراض',
-    );
-    return '$_temp0 منتهية، اضغط للتصفية';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return 'القيمة الإجمالية $amount';
   }
 
   @override

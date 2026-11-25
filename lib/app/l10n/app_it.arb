@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Gli oggetti con garanzia in scadenza entro questo numero di giorni risultano in scadenza.",
   "attentionTitle": "Richiede attenzione",
   "seeAll": "Vedi tutti",
+  "overviewTitle": "Panoramica garanzie",
+  "overviewSubtitle": "Tutte le tue garanzie in un unico posto",
+  "ringCaption": "in garanzia",
+  "overviewRingSemantics": "{percent}% degli oggetti in garanzia: {active} attive, {soon} in scadenza, {expired} scadute",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, tocca per filtrare",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Valore totale",
   "daysCount": "{count, plural, =1{1 giorno} other{{count} giorni}}",
   "tileItems": "{count, plural, =1{1 oggetto} other{{count} oggetti}}",
-  "tileExpiringSoon": "{count} in scadenza",
-  "tileExpired": "{count} scaduti",
   "tileOtherCurrencies": "+ {count, plural, =1{1 altra valuta} other{{count} altre valute}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 oggetto} other{{count} oggetti}} in scadenza, tocca per filtrare",
-  "tileExpiredSemantics": "{count, plural, =1{1 oggetto scaduto} other{{count} oggetti scaduti}}, tocca per filtrare",
-  "tileValueSemantics": "Valore totale {amount}",
   "tileValueNone": "Ancora nessun prezzo",
   "reportsAddPrice": "Aggiungi un prezzo di acquisto per vedere il valore totale",
   "reportsActive": "{count} in garanzia",

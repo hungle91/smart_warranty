@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Przedmioty, których gwarancja kończy się w ciągu tylu dni, są uznawane za wkrótce wygasające.",
   "attentionTitle": "Wymaga uwagi",
   "seeAll": "Zobacz wszystkie",
+  "overviewTitle": "Przegląd gwarancji",
+  "overviewSubtitle": "Wszystkie Twoje gwarancje w jednym miejscu",
+  "ringCaption": "na gwarancji",
+  "overviewRingSemantics": "{percent}% przedmiotów na gwarancji: {active} aktywnych, {soon} wkrótce wygasa, {expired} wygasło",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, dotknij, aby filtrować",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Łączna wartość",
   "daysCount": "{count, plural, one{{count} dzień} few{{count} dni} many{{count} dni} other{{count} dnia}}",
   "tileItems": "{count, plural, one{{count} przedmiot} few{{count} przedmioty} many{{count} przedmiotów} other{{count} przedmiotu}}",
-  "tileExpiringSoon": "Wkrótce wygasa: {count}",
-  "tileExpired": "Wygasło: {count}",
   "tileOtherCurrencies": "+ {count, plural, one{{count} inna waluta} few{{count} inne waluty} many{{count} innych walut} other{{count} innej waluty}}",
-  "tileExpiringSoonSemantics": "Wkrótce wygasa gwarancja: {count, plural, one{{count} przedmiot} few{{count} przedmioty} many{{count} przedmiotów} other{{count} przedmiotu}}, dotknij, aby filtrować",
-  "tileExpiredSemantics": "Gwarancja wygasła: {count, plural, one{{count} przedmiot} few{{count} przedmioty} many{{count} przedmiotów} other{{count} przedmiotu}}, dotknij, aby filtrować",
-  "tileValueSemantics": "Łączna wartość: {amount}",
   "tileValueNone": "Brak jeszcze cen",
   "reportsAddPrice": "Dodaj cenę zakupu, aby zobaczyć łączną wartość",
   "reportsActive": "Na gwarancji: {count}",

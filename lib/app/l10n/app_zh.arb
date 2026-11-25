@@ -210,15 +210,29 @@
   "settingsExpiringHint": "保修在此天数内到期的物品会被视为即将到期。",
   "attentionTitle": "需要留意",
   "seeAll": "查看全部",
+  "overviewTitle": "保修概览",
+  "overviewSubtitle": "你的所有保修,一处查看",
+  "ringCaption": "在保",
+  "overviewRingSemantics": "{percent}% 的物品在保:{active} 件有效、{soon} 件即将到期、{expired} 件已过期",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}:{count},点按筛选",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "总价值",
   "daysCount": "{count, plural, other{{count} 天}}",
   "tileItems": "{count, plural, other{{count} 件}}",
-  "tileExpiringSoon": "{count} 件即将到期",
-  "tileExpired": "{count} 件已过期",
   "tileOtherCurrencies": "+ {count, plural, other{另外 {count} 种货币}}",
-  "tileExpiringSoonSemantics": "{count, plural, other{{count} 件物品}}即将到期，点按以筛选",
-  "tileExpiredSemantics": "{count, plural, other{{count} 件物品}}已过期，点按以筛选",
-  "tileValueSemantics": "总价值 {amount}",
   "tileValueNone": "还没有价格",
   "reportsAddPrice": "添加购买价格即可查看总价值",
   "reportsActive": "{count} 件在保修中",

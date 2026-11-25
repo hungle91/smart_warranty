@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Les articles dont la garantie se termine dans ce nombre de jours sont considérés comme expirant bientôt.",
   "attentionTitle": "À surveiller",
   "seeAll": "Tout voir",
+  "overviewTitle": "Aperçu des garanties",
+  "overviewSubtitle": "Toutes vos garanties au même endroit",
+  "ringCaption": "sous garantie",
+  "overviewRingSemantics": "{percent} % des articles sous garantie : {active} en cours, {soon} bientôt expirées, {expired} expirées",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status} : {count}, touchez pour filtrer",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Valeur totale",
   "daysCount": "{count, plural, =1{1 jour} other{{count} jours}}",
   "tileItems": "{count, plural, =1{1 article} other{{count} articles}}",
-  "tileExpiringSoon": "{count} expirent bientôt",
-  "tileExpired": "{count} expiré(s)",
   "tileOtherCurrencies": "+ {count, plural, =1{1 autre devise} other{{count} autres devises}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 article expire} other{{count} articles expirent}} bientôt, touchez pour filtrer",
-  "tileExpiredSemantics": "{count, plural, =1{1 article expiré} other{{count} articles expirés}}, touchez pour filtrer",
-  "tileValueSemantics": "Valeur totale : {amount}",
   "tileValueNone": "Aucun prix pour le moment",
   "reportsAddPrice": "Ajoutez un prix d’achat pour voir la valeur totale",
   "reportsActive": "{count} sous garantie",

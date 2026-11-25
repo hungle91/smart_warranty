@@ -1,19 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/money_compact.dart';
-import '../../../core/utils/money_format.dart';
 import '../application/home_query.dart';
 import '../domain/item.dart';
 import '../domain/item_query.dart';
-import 'summary_tile.dart';
+import '../../warranty/presentation/warranty_ring.dart';
 
-class OverviewTiles extends ConsumerWidget {
-  const OverviewTiles({
+class OverviewCard extends ConsumerWidget {
+  const OverviewCard({
     super.key,
     required this.summary,
     this.activeStatus = StatusFilter.all,
@@ -21,7 +21,7 @@ class OverviewTiles extends ConsumerWidget {
 
   final ItemSummary summary;
 
-  /// The status filter in force, so its tile row can show it is on.
+  /// The status filter in force, so its legend row can show it is on.
   final StatusFilter activeStatus;
 
   void _toggle(HomeFiltersController filters, StatusFilter status) =>
@@ -32,157 +32,271 @@ class OverviewTiles extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).languageCode;
-    final filters = ref.read(homeFiltersProvider.notifier);
-    final currency = ref.watch(primaryCurrencyProvider);
-    final colors = Theme.of(context).extension<StatusColors>()!;
     final theme = Theme.of(context);
+    final colors = theme.extension<StatusColors>()!;
+    final filters = ref.read(homeFiltersProvider.notifier);
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
+    final tracked = summary.tracked;
+    final percent = tracked == 0 ? 0 : (summary.active * 100 / tracked).round();
 
-    final items = SummaryTile(
-      child: Text(
-        l.tileItems(summary.total),
-        style: theme.textTheme.titleMedium,
-      ),
-    );
-    final warnings = SummaryTile(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _CountRow(
-            icon: AppIcons.warningCircle,
-            color: colors.expiringSoon.fg,
-            text: l.tileExpiringSoon(summary.expiringSoon),
-            semanticsLabel: l.tileExpiringSoonSemantics(summary.expiringSoon),
-            selected: activeStatus == StatusFilter.expiringSoon,
-            selectedColor: colors.expiringSoon.bg,
-            onTap: () => _toggle(filters, StatusFilter.expiringSoon),
-          ),
-          _CountRow(
-            icon: AppIcons.xCircle,
-            color: colors.expired.fg,
-            text: l.tileExpired(summary.expired),
-            semanticsLabel: l.tileExpiredSemantics(summary.expired),
-            selected: activeStatus == StatusFilter.expired,
-            selectedColor: colors.expired.bg,
-            onTap: () => _toggle(filters, StatusFilter.expired),
-          ),
-        ],
-      ),
-    );
-    final hasValue = summary.valueMinor > 0;
-    final value = SummaryTile(
-      semanticsLabel: [
-        l.tileValueSemantics(
-          hasValue
-              ? formatPrice(summary.valueMinor, currency, locale)
-              : l.tileValueNone,
+    final heading = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(l.overviewTitle, style: theme.textTheme.titleLarge),
         ),
-        if (summary.otherCurrencies > 0)
-          l.tileOtherCurrencies(summary.otherCurrencies),
-      ].join(', '),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l.tileValueLabel, style: theme.textTheme.bodySmall),
-          Text(
-            hasValue
-                ? formatCompactPrice(summary.valueMinor, currency, locale)
-                : l.tileValueNone,
-            style: hasValue
-                ? theme.textTheme.titleMedium
-                : theme.textTheme.bodyMedium,
-          ),
-          if (summary.otherCurrencies > 0)
-            Text(
-              l.tileOtherCurrencies(summary.otherCurrencies),
-              style: theme.textTheme.bodySmall,
+        if (!isComfort(context))
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              l.overviewSubtitle,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
-        ],
+          ),
+      ],
+    );
+    final ring = WarrantyRing(
+      active: summary.active,
+      expiringSoon: summary.expiringSoon,
+      expired: summary.expired,
+      centerText: '$percent%',
+      caption: l.ringCaption,
+      semanticsLabel: l.overviewRingSemantics(
+        percent,
+        summary.active,
+        summary.expiringSoon,
+        summary.expired,
       ),
     );
 
-    if (stacked) {
-      return Column(
-        children: [
-          items,
-          const SizedBox(height: Space.sm),
-          warnings,
-          const SizedBox(height: Space.sm),
-          value,
-        ],
-      );
-    }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: items),
-          const SizedBox(width: Space.sm),
-          Expanded(flex: 2, child: warnings),
-          const SizedBox(width: Space.sm),
-          Expanded(child: value),
-        ],
+    Widget legend(
+      String label,
+      int count,
+      Color dot,
+      StatusTone tone,
+      StatusFilter status,
+    ) => _LegendRow(
+      label: label,
+      count: count,
+      dot: dot,
+      selected: activeStatus == status,
+      selectedColor: tone.bg,
+      semanticsLabel: l.overviewRowSemantics(label, count),
+      onTap: () => _toggle(filters, status),
+    );
+
+    return Card(
+      margin: EdgeInsets.zero,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Radii.xl)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg + Space.xs),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (tracked == 0)
+              heading
+            else if (stacked) ...[
+              heading,
+              const SizedBox(height: Space.md),
+              Center(child: ring),
+            ] else
+              Row(
+                children: [
+                  Expanded(child: heading),
+                  const SizedBox(width: Space.md),
+                  ring,
+                ],
+              ),
+            if (tracked > 0) ...[
+              const SizedBox(height: Space.md),
+              legend(
+                l.statusActive,
+                summary.active,
+                colors.ringActive,
+                colors.active,
+                StatusFilter.active,
+              ),
+              legend(
+                l.statusExpiringSoon,
+                summary.expiringSoon,
+                colors.ringExpiring,
+                colors.expiringSoon,
+                StatusFilter.expiringSoon,
+              ),
+              legend(
+                l.statusExpired,
+                summary.expired,
+                colors.ringExpired,
+                colors.expired,
+                StatusFilter.expired,
+              ),
+            ],
+            const SizedBox(height: Space.sm),
+            const Divider(height: 1),
+            _Footer(summary: summary),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _CountRow extends StatelessWidget {
-  const _CountRow({
-    required this.icon,
-    required this.color,
-    required this.text,
-    required this.semanticsLabel,
-    required this.onTap,
+class _LegendRow extends StatelessWidget {
+  const _LegendRow({
+    required this.label,
+    required this.count,
+    required this.dot,
     required this.selected,
     required this.selectedColor,
+    required this.semanticsLabel,
+    required this.onTap,
   });
 
-  final IconData icon;
-  final Color color;
-  final String text;
-  final String semanticsLabel;
-  final VoidCallback onTap;
+  final String label;
+  final int count;
+  final Color dot;
   final bool selected;
   final Color selectedColor;
+  final String semanticsLabel;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    label: semanticsLabel,
-    excludeSemantics: true,
-    onTap: onTap,
-    child: Ink(
-      decoration: BoxDecoration(
-        color: selected ? selectedColor : null,
-        borderRadius: BorderRadius.circular(Radii.sm),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.sm),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: Space.xs),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48 - 2 * Space.xs),
-            child: Row(
-              children: [
-                Icon(icon, size: 18, color: color),
-                const SizedBox(width: Space.xs),
-                Flexible(
-                  child: Text(
-                    text,
-                    style: Theme.of(context).textTheme.titleSmall,
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: semanticsLabel,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.xs / 2),
+        child: Ink(
+          decoration: BoxDecoration(
+            color: selected ? selectedColor : null,
+            borderRadius: BorderRadius.circular(Radii.md),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(Radii.md),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: Space.xxxl),
+              child: Row(
+                children: [
+                  const SizedBox(width: Space.xs),
+                  Container(
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: dot,
+                      shape: BoxShape.circle,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: Space.md),
+                  Expanded(
+                    child: Text(label, style: theme.textTheme.titleMedium),
+                  ),
+                  Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 36,
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Space.md),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainer,
+                      border: Border.all(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
+                      borderRadius: BorderRadius.circular(Radii.md),
+                    ),
+                    child: Text(
+                      '$count',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: Space.xs),
+                ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class _Footer extends ConsumerWidget {
+  const _Footer({required this.summary});
+
+  final ItemSummary summary;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final currency = ref.watch(primaryCurrencyProvider);
+    final hasValue = summary.valueMinor > 0;
+    return InkWell(
+      borderRadius: BorderRadius.circular(Radii.md),
+      onTap: () => context.go('/reports'),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: Space.xxxl),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  children: [
+                    TextSpan(text: '${l.tileItems(summary.total)} · '),
+                    TextSpan(text: '${l.tileValueLabel} '),
+                    TextSpan(
+                      text: hasValue
+                          ? formatCompactPrice(
+                              summary.valueMinor,
+                              currency,
+                              locale,
+                            )
+                          : l.tileValueNone,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: theme.colorScheme.onSurface,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    if (summary.otherCurrencies > 0)
+                      TextSpan(
+                        text:
+                            ' ${l.tileOtherCurrencies(summary.otherCurrencies)}',
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: Space.sm),
+            Text(
+              '${l.navReports} ›',
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class AttentionSection extends ConsumerWidget {

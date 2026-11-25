@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Gegenstände, deren Garantie innerhalb dieser Tage endet, gelten als bald ablaufend.",
   "attentionTitle": "Braucht Aufmerksamkeit",
   "seeAll": "Alle anzeigen",
+  "overviewTitle": "Garantieübersicht",
+  "overviewSubtitle": "Alle Ihre Garantien an einem Ort",
+  "ringCaption": "in Garantie",
+  "overviewRingSemantics": "{percent} % der Gegenstände in Garantie: {active} gültig, {soon} laufen bald ab, {expired} abgelaufen",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, zum Filtern tippen",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Gesamtwert",
   "daysCount": "{count, plural, =1{1 Tag} other{{count} Tage}}",
   "tileItems": "{count, plural, =1{1 Gegenstand} other{{count} Gegenstände}}",
-  "tileExpiringSoon": "{count} laufen bald ab",
-  "tileExpired": "{count} abgelaufen",
   "tileOtherCurrencies": "+ {count, plural, =1{1 weitere Währung} other{{count} weitere Währungen}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 Gegenstand läuft} other{{count} Gegenstände laufen}} bald ab, zum Filtern tippen",
-  "tileExpiredSemantics": "{count, plural, =1{1 Gegenstand} other{{count} Gegenstände}} abgelaufen, zum Filtern tippen",
-  "tileValueSemantics": "Gesamtwert {amount}",
   "tileValueNone": "Noch keine Preise",
   "reportsAddPrice": "Fügen Sie einen Kaufpreis hinzu, um den Gesamtwert zu sehen",
   "reportsActive": "{count} in Garantie",

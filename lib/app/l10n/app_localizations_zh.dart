@@ -706,6 +706,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get seeAll => '查看全部';
 
   @override
+  String get overviewTitle => '保修概览';
+
+  @override
+  String get overviewSubtitle => '你的所有保修,一处查看';
+
+  @override
+  String get ringCaption => '在保';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent% 的物品在保:$active 件有效、$soon 件即将到期、$expired 件已过期';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status:$count,点按筛选';
+  }
+
+  @override
   String get tileValueLabel => '总价值';
 
   @override
@@ -729,16 +748,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return '$count 件即将到期';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return '$count 件已过期';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -746,31 +755,6 @@ class AppLocalizationsZh extends AppLocalizations {
       other: '另外 $count 种货币',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 件物品',
-    );
-    return '$_temp0即将到期，点按以筛选';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 件物品',
-    );
-    return '$_temp0已过期，点按以筛选';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return '总价值 $amount';
   }
 
   @override
@@ -2919,6 +2903,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get seeAll => '查看全部';
 
   @override
+  String get overviewTitle => '保固總覽';
+
+  @override
+  String get overviewSubtitle => '你的所有保固,一處查看';
+
+  @override
+  String get ringCaption => '保固中';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent% 的物品在保固中:$active 件有效、$soon 件即將到期、$expired 件已過期';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status:$count,點按篩選';
+  }
+
+  @override
   String get tileValueLabel => '總價值';
 
   @override
@@ -2944,16 +2947,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return '$count 件即將到期';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return '$count 件已過期';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2962,33 +2955,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       one: '1 種其他幣別',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 件物品',
-      one: '1 件物品',
-    );
-    return '$_temp0即將到期，點一下即可篩選';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 件物品',
-      one: '1 件物品',
-    );
-    return '$_temp0已過期，點一下即可篩選';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return '總價值 $amount';
   }
 
   @override

@@ -129,10 +129,15 @@ class _HomePageState extends ConsumerState<HomePage> {
                 null => const Center(child: CircularProgressIndicator()),
                 _ => Column(
                   children: [
-                    if (showBar) const HomeFilterBar(),
+                    if (showBar) const HomeSearchBar(),
                     Expanded(
                       child: list.isEmpty
-                          ? _empty(l, query.isFiltered)
+                          ? Column(
+                              children: [
+                                if (showBar) const HomeFilterChips(),
+                                Expanded(child: _empty(l, query.isFiltered)),
+                              ],
+                            )
                           : NotificationListener<ScrollNotification>(
                               onNotification: _onScroll,
                               child: ListView.builder(
@@ -143,30 +148,34 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   16,
                                   96,
                                 ),
-                                itemCount: list.length + (showOverview ? 1 : 0),
+                                itemCount: list.length + 1,
                                 itemBuilder: (context, i) {
-                                  if (!showOverview) return card(list[i]);
                                   if (i > 0) return card(list[i - 1]);
                                   return Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      OverviewTiles(
-                                        summary: summary,
-                                        activeStatus: query.status,
-                                      ),
-                                      const BackupReminderBanner(),
-                                      const SizedBox(height: Space.sm),
-                                      AttentionSection(
-                                        items: query.isFiltered
-                                            ? const []
-                                            : attention,
-                                        card: (item) => card(
-                                          item,
-                                          key: ValueKey('attention-${item.id}'),
-                                          hero: false,
+                                      if (showOverview) ...[
+                                        OverviewCard(
+                                          summary: summary,
+                                          activeStatus: query.status,
                                         ),
-                                      ),
+                                        const BackupReminderBanner(),
+                                        const SizedBox(height: Space.sm),
+                                        AttentionSection(
+                                          items: query.isFiltered
+                                              ? const []
+                                              : attention,
+                                          card: (item) => card(
+                                            item,
+                                            key: ValueKey(
+                                              'attention-${item.id}',
+                                            ),
+                                            hero: false,
+                                          ),
+                                        ),
+                                      ],
+                                      const HomeFilterChips(),
                                       const SizedBox(height: Space.sm),
                                     ],
                                   );
