@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart' show SemanticsAction;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -121,6 +122,16 @@ void main() {
               'Tủ lạnh, LG, Bếp, ${c.label}, ${c.remaining}',
             ),
             findsOneWidget,
+          );
+          final node = tester.getSemantics(
+            find.bySemanticsLabel(
+              'Tủ lạnh, LG, Bếp, ${c.label}, ${c.remaining}',
+            ),
+          );
+          expect(node.flagsCollection.isButton, isTrue);
+          expect(
+            node.getSemanticsData().hasAction(SemanticsAction.tap),
+            isTrue,
           );
           handle.dispose();
         },

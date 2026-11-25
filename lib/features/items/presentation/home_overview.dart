@@ -10,6 +10,7 @@ import '../../../core/utils/money_format.dart';
 import '../application/home_query.dart';
 import '../domain/item.dart';
 import '../domain/item_query.dart';
+import 'summary_tile.dart';
 
 class OverviewTiles extends ConsumerWidget {
   const OverviewTiles({
@@ -38,13 +39,13 @@ class OverviewTiles extends ConsumerWidget {
     final theme = Theme.of(context);
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
 
-    final items = _Tile(
+    final items = SummaryTile(
       child: Text(
         l.tileItems(summary.total),
         style: theme.textTheme.titleMedium,
       ),
     );
-    final warnings = _Tile(
+    final warnings = SummaryTile(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -70,7 +71,7 @@ class OverviewTiles extends ConsumerWidget {
       ),
     );
     final hasValue = summary.valueMinor > 0;
-    final value = _Tile(
+    final value = SummaryTile(
       semanticsLabel: [
         l.tileValueSemantics(
           hasValue
@@ -123,31 +124,6 @@ class OverviewTiles extends ConsumerWidget {
           Expanded(child: value),
         ],
       ),
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile({required this.child, this.semanticsLabel});
-
-  final Widget child;
-  final String? semanticsLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final content = Padding(
-      padding: const EdgeInsets.all(Space.md),
-      child: Align(alignment: Alignment.centerLeft, child: child),
-    );
-    return Card(
-      margin: EdgeInsets.zero,
-      child: semanticsLabel == null
-          ? content
-          : Semantics(
-              label: semanticsLabel,
-              excludeSemantics: true,
-              child: content,
-            ),
     );
   }
 }

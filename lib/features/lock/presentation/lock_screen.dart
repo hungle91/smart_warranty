@@ -37,12 +37,22 @@ class _LockScreenState extends ConsumerState<LockScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(AppIcons.lock, size: 56, color: theme.colorScheme.primary),
+              ExcludeSemantics(
+                child: Icon(
+                  AppIcons.lock,
+                  size: 56,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
               const SizedBox(height: Space.lg),
-              Text(
-                l.lockScreenTitle,
-                style: theme.textTheme.titleLarge,
-                textAlign: TextAlign.center,
+              Semantics(
+                header: true,
+                namesRoute: true,
+                child: Text(
+                  l.lockScreenTitle,
+                  style: theme.textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
               ),
               const SizedBox(height: Space.xl),
               FilledButton(onPressed: _unlock, child: Text(l.lockUnlock)),

@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/entitlements/feature_gate.dart';
+import '../core/env.dart';
 import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/backup/presentation/backup_wizard_page.dart';
 import '../features/backup/presentation/restore_wizard_page.dart';
 import '../features/csv/presentation/csv_export_page.dart';
 import '../features/csv/presentation/csv_import_page.dart';
+import '../features/gallery/design_gallery.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
@@ -124,6 +126,11 @@ GoRouter createRouter({
         ),
       ],
     ),
+    if (Env.isDevFlavor)
+      GoRoute(
+        path: '/design-gallery',
+        builder: (context, state) => const DesignGalleryPage(),
+      ),
     GoRoute(
       path: '/reports/export',
       builder: (context, state) => const ReportExportPage(),

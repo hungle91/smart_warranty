@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/env.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../csv/presentation/csv_export_page.dart';
@@ -157,6 +158,12 @@ class SettingsPage extends ConsumerWidget {
             onTap: () => _pickThreshold(context, ref, days),
           ),
           const VersionTile(),
+          if (Env.isDevFlavor)
+            ListTile(
+              leading: const Icon(AppIcons.squaresFour),
+              title: const Text('Design gallery'),
+              onTap: () => context.push('/design-gallery'),
+            ),
         ],
       ),
     );
