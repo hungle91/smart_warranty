@@ -2039,4 +2039,49 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get diagnosticsDataSize => 'Kích thước dữ liệu';
+
+  @override
+  String get galleryTitle => 'Thư viện thiết kế';
+
+  @override
+  String get galleryItemFridge => 'Tủ lạnh';
+
+  @override
+  String get galleryItemWasher => 'Máy giặt';
+
+  @override
+  String get galleryItemMicrowave => 'Lò vi sóng';
+
+  @override
+  String get galleryItemFan => 'Quạt đứng';
+
+  @override
+  String get galleryRoom => 'Bếp';
+
+  @override
+  String get galleryPaywallTitle => 'Giới hạn 25 món';
+
+  @override
+  String get galleryPaywallBody => 'Nâng cấp để thêm không giới hạn.';
+
+  @override
+  String get galleryButtonSave => 'Lưu';
+
+  @override
+  String get galleryButtonTonal => 'Tonal';
+
+  @override
+  String get galleryButtonCancel => 'Hủy';
+
+  @override
+  String get galleryButtonText => 'Text';
+
+  @override
+  String get galleryEmptyTitle => 'Chưa có món nào';
+
+  @override
+  String get galleryEmptyBody => 'Thêm món đầu tiên để theo dõi bảo hành.';
+
+  @override
+  String get galleryEmptyAction => 'Thêm món';
 }

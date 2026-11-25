@@ -241,6 +241,7 @@ class _Header extends StatelessWidget {
             children: [
               Semantics(
                 header: true,
+                namesRoute: true,
                 child: Text(title, style: theme.textTheme.headlineSmall),
               ),
               Text(subtitle, style: theme.textTheme.bodyMedium),

@@ -1299,5 +1299,20 @@
   "diagnosticsScheduled": "Scheduled reminders",
   "diagnosticsSchedulerError": "Last scheduler error",
   "diagnosticsNone": "None",
-  "diagnosticsDataSize": "Data size"
+  "diagnosticsDataSize": "Data size",
+  "galleryTitle": "Design gallery",
+  "galleryItemFridge": "Fridge",
+  "galleryItemWasher": "Washing machine",
+  "galleryItemMicrowave": "Microwave",
+  "galleryItemFan": "Standing fan",
+  "galleryRoom": "Kitchen",
+  "galleryPaywallTitle": "Limit of 25 items",
+  "galleryPaywallBody": "Upgrade to add as many as you like.",
+  "galleryButtonSave": "Save",
+  "galleryButtonTonal": "Tonal",
+  "galleryButtonCancel": "Cancel",
+  "galleryButtonText": "Text",
+  "galleryEmptyTitle": "No items yet",
+  "galleryEmptyBody": "Add your first item to track its warranty.",
+  "galleryEmptyAction": "Add item"
 }

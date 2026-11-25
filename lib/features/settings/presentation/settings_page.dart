@@ -161,7 +161,7 @@ class SettingsPage extends ConsumerWidget {
           if (Env.isDevFlavor)
             ListTile(
               leading: const Icon(AppIcons.squaresFour),
-              title: const Text('Design gallery'),
+              title: Text(l.galleryTitle),
               onTap: () => context.push('/design-gallery'),
             ),
         ],

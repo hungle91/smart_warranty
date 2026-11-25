@@ -1,0 +1,81 @@
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/default_currency.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_cache_store.dart';
+import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/providers.dart';
+import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
+import 'package:smart_warranty/features/taxonomy/providers.dart';
+
+import 'attachment_fakes.dart';
+import 'entitlement_fakes.dart';
+import 'fakes.dart';
+import 'golden.dart';
+
+/// The new-item form with fakes, shared by the golden and accessibility tests.
+Widget itemFormScreen({
+  Brightness brightness = Brightness.light,
+  DateTime? now,
+}) => ProviderScope(
+  overrides: [
+    ...FakeAttachmentBackend().overrides,
+    itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+    draftStoreProvider.overrideWithValue(FakeDraftStore()),
+    classifierRepositoryProvider.overrideWith(
+      (ref, kind) => FakeClassifierRepo(),
+    ),
+    initialSettingsProvider.overrideWithValue(const {}),
+    deviceLocaleProvider.overrideWithValue('vi_VN'),
+    if (now != null) clockProvider.overrideWithValue(() => now),
+  ],
+  child: goldenApp(brightness: brightness, home: const ItemFormPage()),
+);
+
+/// The paywall with three offers. Call inside a test: it registers the teardown.
+Widget paywallScreen({Brightness brightness = Brightness.light}) {
+  final db = AppDatabase(NativeDatabase.memory());
+  addTearDown(db.close);
+  final service = EntitlementService(
+    gateway: FakeGateway()
+      ..packages = const [
+        PremiumPackage(
+          plan: PremiumPlan.yearly,
+          priceText: '299.000 ₫',
+          priceAmount: 299000,
+          hasTrial: true,
+          trialDays: 7,
+        ),
+        PremiumPackage(
+          plan: PremiumPlan.monthly,
+          priceText: '39.000 ₫',
+          priceAmount: 39000,
+          hasTrial: false,
+        ),
+        PremiumPackage(
+          plan: PremiumPlan.lifetime,
+          priceText: '699.000 ₫',
+          priceAmount: 699000,
+          hasTrial: false,
+        ),
+      ],
+    cache: EntitlementCacheStore(db, DateTime.now),
+    clock: DateTime.now,
+    apiKey: 'key',
+  );
+  addTearDown(service.dispose);
+  return ProviderScope(
+    overrides: [entitlementServiceProvider.overrideWithValue(service)],
+    child: goldenApp(
+      brightness: brightness,
+      home: const PaywallPage(reason: BlockReason.ocrLimit),
+    ),
+  );
+}

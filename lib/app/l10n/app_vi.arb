@@ -1055,5 +1055,20 @@
   "diagnosticsScheduled": "Nhắc hạn đã lên lịch",
   "diagnosticsSchedulerError": "Lỗi lên lịch gần nhất",
   "diagnosticsNone": "Không có",
-  "diagnosticsDataSize": "Kích thước dữ liệu"
+  "diagnosticsDataSize": "Kích thước dữ liệu",
+  "galleryTitle": "Thư viện thiết kế",
+  "galleryItemFridge": "Tủ lạnh",
+  "galleryItemWasher": "Máy giặt",
+  "galleryItemMicrowave": "Lò vi sóng",
+  "galleryItemFan": "Quạt đứng",
+  "galleryRoom": "Bếp",
+  "galleryPaywallTitle": "Giới hạn 25 món",
+  "galleryPaywallBody": "Nâng cấp để thêm không giới hạn.",
+  "galleryButtonSave": "Lưu",
+  "galleryButtonTonal": "Tonal",
+  "galleryButtonCancel": "Hủy",
+  "galleryButtonText": "Text",
+  "galleryEmptyTitle": "Chưa có món nào",
+  "galleryEmptyBody": "Thêm món đầu tiên để theo dõi bảo hành.",
+  "galleryEmptyAction": "Thêm món"
 }

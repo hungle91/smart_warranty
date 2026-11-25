@@ -3589,6 +3589,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data size'**
   String get diagnosticsDataSize;
+
+  /// No description provided for @galleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Design gallery'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryItemFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fridge'**
+  String get galleryItemFridge;
+
+  /// No description provided for @galleryItemWasher.
+  ///
+  /// In en, this message translates to:
+  /// **'Washing machine'**
+  String get galleryItemWasher;
+
+  /// No description provided for @galleryItemMicrowave.
+  ///
+  /// In en, this message translates to:
+  /// **'Microwave'**
+  String get galleryItemMicrowave;
+
+  /// No description provided for @galleryItemFan.
+  ///
+  /// In en, this message translates to:
+  /// **'Standing fan'**
+  String get galleryItemFan;
+
+  /// No description provided for @galleryRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get galleryRoom;
+
+  /// No description provided for @galleryPaywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit of 25 items'**
+  String get galleryPaywallTitle;
+
+  /// No description provided for @galleryPaywallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to add as many as you like.'**
+  String get galleryPaywallBody;
+
+  /// No description provided for @galleryButtonSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get galleryButtonSave;
+
+  /// No description provided for @galleryButtonTonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonal'**
+  String get galleryButtonTonal;
+
+  /// No description provided for @galleryButtonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get galleryButtonCancel;
+
+  /// No description provided for @galleryButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get galleryButtonText;
+
+  /// No description provided for @galleryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet'**
+  String get galleryEmptyTitle;
+
+  /// No description provided for @galleryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first item to track its warranty.'**
+  String get galleryEmptyBody;
+
+  /// No description provided for @galleryEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get galleryEmptyAction;
 }
 
 class _AppLocalizationsDelegate

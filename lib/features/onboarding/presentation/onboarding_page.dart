@@ -148,6 +148,7 @@ class _Step extends StatelessWidget {
           const SizedBox(height: Space.xxl),
           Semantics(
             header: true,
+            namesRoute: true,
             child: Text(
               title,
               textAlign: TextAlign.center,

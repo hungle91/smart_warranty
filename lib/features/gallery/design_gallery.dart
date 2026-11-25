@@ -28,12 +28,21 @@ class GalleryItemCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final day = DateTime.utc(today.year, today.month, today.day);
     final samples = <(String, String, DateTime?)>[
-      ('sample-active', 'Tủ lạnh', day.add(const Duration(days: 730))),
-      ('sample-soon', 'Máy giặt', day.add(const Duration(days: 12))),
-      ('sample-expired', 'Lò vi sóng', day.subtract(const Duration(days: 95))),
-      ('sample-none', 'Quạt đứng', null),
+      (
+        'sample-active',
+        l.galleryItemFridge,
+        day.add(const Duration(days: 730)),
+      ),
+      ('sample-soon', l.galleryItemWasher, day.add(const Duration(days: 12))),
+      (
+        'sample-expired',
+        l.galleryItemMicrowave,
+        day.subtract(const Duration(days: 95)),
+      ),
+      ('sample-none', l.galleryItemFan, null),
     ];
     return Column(
       children: [
@@ -45,7 +54,7 @@ class GalleryItemCards extends StatelessWidget {
               brand: 'LG',
               warranty: end == null ? null : WarrantyUntil(end),
             ),
-            roomName: 'Bếp',
+            roomName: l.galleryRoom,
             categoryIconKey: null,
             info: warrantyInfoOf(end, day),
             locale: locale,
@@ -119,6 +128,7 @@ class DesignGalleryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     Widget section(String title, Widget child) => Padding(
@@ -136,7 +146,7 @@ class DesignGalleryPage extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(title: const Text('Design gallery')),
+      appBar: AppBar(title: Text(l.galleryTitle)),
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
@@ -149,10 +159,10 @@ class DesignGalleryPage extends StatelessWidget {
           section('ProBadge', const ProBadge()),
           section(
             'PaywallCard',
-            const PaywallCard(
+            PaywallCard(
               reason: BlockReason.itemsLimit,
-              title: 'Giới hạn 25 món',
-              body: 'Nâng cấp để thêm không giới hạn.',
+              title: l.galleryPaywallTitle,
+              body: l.galleryPaywallBody,
             ),
           ),
           section(
@@ -161,13 +171,19 @@ class DesignGalleryPage extends StatelessWidget {
               spacing: Space.sm,
               runSpacing: Space.sm,
               children: [
-                FilledButton(onPressed: () {}, child: const Text('Lưu')),
+                FilledButton(
+                  onPressed: () {},
+                  child: Text(l.galleryButtonSave),
+                ),
                 FilledButton.tonal(
                   onPressed: () {},
-                  child: const Text('Tonal'),
+                  child: Text(l.galleryButtonTonal),
                 ),
-                OutlinedButton(onPressed: () {}, child: const Text('Hủy')),
-                TextButton(onPressed: () {}, child: const Text('Text')),
+                OutlinedButton(
+                  onPressed: () {},
+                  child: Text(l.galleryButtonCancel),
+                ),
+                TextButton(onPressed: () {}, child: Text(l.galleryButtonText)),
               ],
             ),
           ),
@@ -177,11 +193,11 @@ class DesignGalleryPage extends StatelessWidget {
               height: 280,
               child: EmptyState(
                 icon: AppIcons.shieldCheck,
-                title: 'Chưa có món nào',
-                description: 'Thêm món đầu tiên để theo dõi bảo hành.',
+                title: l.galleryEmptyTitle,
+                description: l.galleryEmptyBody,
                 action: FilledButton(
                   onPressed: () {},
-                  child: const Text('Thêm món'),
+                  child: Text(l.galleryEmptyAction),
                 ),
               ),
             ),

@@ -3,28 +3,14 @@ library;
 
 import 'dart:io';
 
-import 'package:drift/native.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:smart_warranty/core/db/app_database.dart';
-import 'package:smart_warranty/core/default_currency.dart';
-import 'package:smart_warranty/core/entitlements/entitlement_cache_store.dart';
-import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
-import 'package:smart_warranty/core/entitlements/feature_gate.dart';
-import 'package:smart_warranty/core/entitlements/providers.dart';
-import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
-import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
-import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
-import 'package:smart_warranty/features/taxonomy/providers.dart';
 
-import '../support/attachment_fakes.dart';
-import '../support/entitlement_fakes.dart';
-import '../support/fakes.dart';
 import '../support/golden.dart';
+import '../support/screens.dart';
 
 final _today = DateTime(2026, 6, 15, 9);
 final _forced = Platform.environment['GOLDEN_FORCE'] == '1';
@@ -153,25 +139,8 @@ void main() {
       skip: _skip != null,
       (tester) async {
         useGoldenSurface(tester, size: const Size(420, 1100));
-        final backend = FakeAttachmentBackend();
         await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              ...backend.overrides,
-              itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
-              draftStoreProvider.overrideWithValue(FakeDraftStore()),
-              classifierRepositoryProvider.overrideWith(
-                (ref, kind) => FakeClassifierRepo(),
-              ),
-              initialSettingsProvider.overrideWithValue(const {}),
-              deviceLocaleProvider.overrideWithValue('vi_VN'),
-              clockProvider.overrideWithValue(() => _today),
-            ],
-            child: goldenApp(
-              brightness: brightness,
-              home: const ItemFormPage(),
-            ),
-          ),
+          itemFormScreen(brightness: brightness, now: _today),
         );
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
@@ -187,46 +156,7 @@ void main() {
       tester,
     ) async {
       useGoldenSurface(tester, size: const Size(420, 1100));
-      final db = AppDatabase(NativeDatabase.memory());
-      addTearDown(db.close);
-      final gateway = FakeGateway()
-        ..packages = const [
-          PremiumPackage(
-            plan: PremiumPlan.yearly,
-            priceText: '299.000 ₫',
-            priceAmount: 299000,
-            hasTrial: true,
-            trialDays: 7,
-          ),
-          PremiumPackage(
-            plan: PremiumPlan.monthly,
-            priceText: '39.000 ₫',
-            priceAmount: 39000,
-            hasTrial: false,
-          ),
-          PremiumPackage(
-            plan: PremiumPlan.lifetime,
-            priceText: '699.000 ₫',
-            priceAmount: 699000,
-            hasTrial: false,
-          ),
-        ];
-      final service = EntitlementService(
-        gateway: gateway,
-        cache: EntitlementCacheStore(db, DateTime.now),
-        clock: DateTime.now,
-        apiKey: 'key',
-      );
-      addTearDown(service.dispose);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [entitlementServiceProvider.overrideWithValue(service)],
-          child: goldenApp(
-            brightness: brightness,
-            home: const PaywallPage(reason: BlockReason.ocrLimit),
-          ),
-        ),
-      );
+      await tester.pumpWidget(paywallScreen(brightness: brightness));
       await tester.pumpAndSettle();
       await expectLater(
         find.byType(PaywallPage),

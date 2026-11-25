@@ -2076,4 +2076,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diagnosticsDataSize => 'Data size';
+
+  @override
+  String get galleryTitle => 'Design gallery';
+
+  @override
+  String get galleryItemFridge => 'Fridge';
+
+  @override
+  String get galleryItemWasher => 'Washing machine';
+
+  @override
+  String get galleryItemMicrowave => 'Microwave';
+
+  @override
+  String get galleryItemFan => 'Standing fan';
+
+  @override
+  String get galleryRoom => 'Kitchen';
+
+  @override
+  String get galleryPaywallTitle => 'Limit of 25 items';
+
+  @override
+  String get galleryPaywallBody => 'Upgrade to add as many as you like.';
+
+  @override
+  String get galleryButtonSave => 'Save';
+
+  @override
+  String get galleryButtonTonal => 'Tonal';
+
+  @override
+  String get galleryButtonCancel => 'Cancel';
+
+  @override
+  String get galleryButtonText => 'Text';
+
+  @override
+  String get galleryEmptyTitle => 'No items yet';
+
+  @override
+  String get galleryEmptyBody => 'Add your first item to track its warranty.';
+
+  @override
+  String get galleryEmptyAction => 'Add item';
 }

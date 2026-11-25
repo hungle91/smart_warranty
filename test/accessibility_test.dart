@@ -1,29 +1,21 @@
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/app.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
+import 'package:smart_warranty/features/onboarding/presentation/onboarding_page.dart';
+import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/lock/providers.dart';
-import 'package:smart_warranty/core/db/app_database.dart';
-import 'package:smart_warranty/core/default_currency.dart';
-import 'package:smart_warranty/core/entitlements/entitlement_cache_store.dart';
-import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
-import 'package:smart_warranty/core/entitlements/feature_gate.dart';
-import 'package:smart_warranty/core/entitlements/providers.dart';
-import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
-import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
-import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
-import 'support/attachment_fakes.dart';
-import 'support/entitlement_fakes.dart';
 import 'support/fakes.dart';
 import 'support/golden.dart';
+import 'support/screens.dart';
 import 'support/lock_fakes.dart';
 import 'support/reminder_fakes.dart';
 
@@ -120,6 +112,86 @@ void main() {
     handle.dispose();
   });
 
+  List<String> routeNames(WidgetTester tester) {
+    final names = <String>[];
+    void visit(SemanticsNode node) {
+      if (node.flagsCollection.namesRoute) names.add(node.label);
+      node.visitChildren((child) {
+        visit(child);
+        return true;
+      });
+    }
+
+    visit(tester.getSemantics(find.byType(MaterialApp)));
+    return names;
+  }
+
+  group('each screen names itself for the screen reader', () {
+    testWidgets('settings tab', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpApp(tester, Brightness.light);
+      await openTab(tester, 'Settings');
+      expect(routeNames(tester), contains('Settings'));
+      handle.dispose();
+    });
+
+    testWidgets('item form', (tester) async {
+      final handle = tester.ensureSemantics();
+      useGoldenSurface(tester, size: const Size(420, 1100));
+      await tester.pumpWidget(itemFormScreen());
+      await tester.pumpAndSettle();
+      expect(routeNames(tester), contains('Thêm đồ'));
+      handle.dispose();
+    });
+
+    testWidgets('paywall', (tester) async {
+      final handle = tester.ensureSemantics();
+      useGoldenSurface(tester, size: const Size(420, 1100));
+      await tester.pumpWidget(paywallScreen());
+      await tester.pumpAndSettle();
+      final l = AppLocalizations.of(tester.element(find.byType(PaywallPage)));
+      expect(
+        routeNames(tester).any((n) => n.startsWith(l.paywallTitle)),
+        isTrue,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('design gallery', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(goldenApp(home: const DesignGalleryPage()));
+      await tester.pumpAndSettle();
+      final l = AppLocalizations.of(
+        tester.element(find.byType(DesignGalleryPage)),
+      );
+      expect(routeNames(tester), contains(l.galleryTitle));
+      handle.dispose();
+    });
+
+    testWidgets('onboarding', (tester) async {
+      final handle = tester.ensureSemantics();
+      useGoldenSurface(tester);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            ...reminderOverrides(FakeReminderStore()),
+            itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+            initialSettingsProvider.overrideWithValue(const {}),
+            settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+            classifierRepositoryProvider.overrideWith(
+              (ref, kind) => FakeClassifierRepo(),
+            ),
+          ],
+          child: const SmartWarrantyApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(OnboardingPage), findsOneWidget);
+      expect(routeNames(tester).where((n) => n.isNotEmpty), isNotEmpty);
+      handle.dispose();
+    });
+  });
+
   for (final brightness in Brightness.values) {
     group(brightness.name, () {
       testWidgets('Home', (tester) async {
@@ -141,56 +213,14 @@ void main() {
 
       testWidgets('item form', (tester) async {
         useGoldenSurface(tester, size: const Size(420, 1100));
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              ...FakeAttachmentBackend().overrides,
-              itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
-              draftStoreProvider.overrideWithValue(FakeDraftStore()),
-              classifierRepositoryProvider.overrideWith(
-                (ref, kind) => FakeClassifierRepo(),
-              ),
-              initialSettingsProvider.overrideWithValue(const {}),
-              deviceLocaleProvider.overrideWithValue('vi_VN'),
-            ],
-            child: goldenApp(
-              brightness: brightness,
-              home: const ItemFormPage(),
-            ),
-          ),
-        );
+        await tester.pumpWidget(itemFormScreen(brightness: brightness));
         await tester.pumpAndSettle();
         await expectAccessible(tester);
       });
 
       testWidgets('paywall', (tester) async {
         useGoldenSurface(tester, size: const Size(420, 1100));
-        final db = AppDatabase(NativeDatabase.memory());
-        addTearDown(db.close);
-        final service = EntitlementService(
-          gateway: FakeGateway()
-            ..packages = const [
-              PremiumPackage(
-                plan: PremiumPlan.yearly,
-                priceText: '299.000 ₫',
-                priceAmount: 299000,
-                hasTrial: false,
-              ),
-            ],
-          cache: EntitlementCacheStore(db, DateTime.now),
-          clock: DateTime.now,
-          apiKey: 'key',
-        );
-        addTearDown(service.dispose);
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [entitlementServiceProvider.overrideWithValue(service)],
-            child: goldenApp(
-              brightness: brightness,
-              home: const PaywallPage(reason: BlockReason.ocrLimit),
-            ),
-          ),
-        );
+        await tester.pumpWidget(paywallScreen(brightness: brightness));
         await tester.pumpAndSettle();
         await expectAccessible(tester);
       });
