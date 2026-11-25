@@ -4,7 +4,7 @@ Nguồn: `docs/UI_UX_DESIGN.md` §4 và các màn hình mockup trong thư mục 
 Phong cách: Soft UI trên Material 3 · Font Be Vietnam Pro · lưới 4 dp.
 Quy tắc: không viết hex trực tiếp trong widget, luôn dùng token qua `Theme.of(context)`.
 
-Các token đánh dấu **(mockup)** chưa có trong `UI_UX_DESIGN.md`. Chúng được thêm khi vẽ mockup và cần được thêm vào tài liệu gốc nếu giữ lại.
+Các token đánh dấu **(mockup)** được thêm khi vẽ mockup; `UI_UX_DESIGN.md` §4.1 đã có đủ các token này. Khi hai tài liệu lệch nhau, `design-tokens.md` là bản chuẩn.
 
 ---
 

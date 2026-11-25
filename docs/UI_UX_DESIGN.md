@@ -93,7 +93,7 @@ Token đặt theo vai trò Material 3 (`ColorScheme`) cộng extension `StatusCo
 | `onPrimary` | `#FFFFFF` | Chữ/icon trên primary | |
 | `primaryContainer` | `#E3F4F1` | Chip chọn, nền thẻ tổng quan | `primary` trên nền: **4.82:1** ✅ |
 | `onPrimaryContainer` | `#0B4F4A` | | |
-| `secondary` (accent) | `#C2410C` (Orange 700) | CTA nhấn (Premium, "Quét hóa đơn") – tối đa 1 chỗ/màn | Chữ trắng: **5.18:1** ✅ |
+| `secondary` (accent) | `#C2410C` (Orange 700) | CTA nhấn (Premium, xuất PDF) – tối đa 1 chỗ/màn | Chữ trắng: **5.18:1** ✅ |
 | `onSecondary` | `#FFFFFF` | | |
 | `surface` / `background` | `#F6FAF9` | Nền app | |
 | `surfaceContainerLowest` | `#FFFFFF` | Card | |
@@ -103,7 +103,8 @@ Token đặt theo vai trò Material 3 (`ColorScheme`) cộng extension `StatusCo
 | `outline` | `#6B7F7C` | Viền input, viền nút outline (non-text ≥ 3:1) | **4.24:1** ✅ |
 | `outlineVariant` | `#CBD5D3` | Divider (trang trí) | 1.5:1 – chỉ để phân cách |
 | `error` | `#B91C1C` | Lỗi, xóa | **6.47:1** ✅ |
-| `scrim` | `#0F172A` @ 40% | Nền modal | |
+| `onError` | `#FFFFFF` | Chữ/icon trên `error` | |
+| `scrim` | `#0F172A` @ 40% | Nền modal, bottom sheet | |
 
 **Dark** (giảm bão hòa, không đảo màu)
 
@@ -111,24 +112,41 @@ Token đặt theo vai trò Material 3 (`ColorScheme`) cộng extension `StatusCo
 |---|---|---|
 | `primary` | `#5EEAD4` | Trên surface: **11.32:1**; chữ trên nút `#042F2E`: **9.78:1** ✅ |
 | `onPrimary` | `#042F2E` | |
+| `primaryContainer` | `#14352F` | |
+| `onPrimaryContainer` | `#B5F3EA` | |
 | `secondary` | `#FDBA74` | |
+| `onSecondary` | `#2B1404` | Chữ trên nút cam |
 | `surface` | `#0B1514` | Chữ `#E6F2F0`: **16.19:1** ✅ |
 | `surfaceContainerLowest` (card) | `#13201F` | Chữ: **14.61:1** ✅ |
+| `surfaceContainer` | `#1A2B29` | Bottom bar, field fill |
+| `onSurface` | `#E6F2F0` | |
 | `onSurfaceVariant` | `#9FB3B0` | **7.61:1** ✅ |
 | `outline` | `#6E8C88` | **4.6:1** ✅ |
 | `outlineVariant` | `#2A3D3B` | Divider |
 | `error` | `#FCA5A5` | |
+| `onError` | `#3B1A1A` | Chữ/icon trên `error` |
+| `scrim` | `#0F172A` @ 40% | Giống light |
 
 **Màu trạng thái bảo hành** (`StatusColors` extension) – luôn đi kèm icon và chữ (`color-not-only`).
 
 | Trạng thái | Icon (Phosphor) | Light: chữ / nền chip | Dark: chữ / nền chip | Contrast |
 |---|---|---|---|---|
 | `ACTIVE` – Còn bảo hành | `ShieldCheck` | `#166534` / `#DCFCE7` | `#86EFAC` / `#14352A` | 6.49 / 9.51 ✅ |
-| `EXPIRING_SOON` – Sắp hết | `Clock` / `Hourglass` | `#92400E` / `#FEF3C7` | `#FCD34D` / `#3A2E10` | 6.37 / 9.23 ✅ |
+| `EXPIRING_SOON` – Sắp hết | `Clock` | `#92400E` / `#FEF3C7` | `#FCD34D` / `#3A2E10` | 6.37 / 9.23 ✅ |
 | `EXPIRED` – Đã hết | `ShieldSlash` | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3B1A1A` | 6.8 / 8.2 ✅ |
 | `NONE` – Chưa có thông tin | `Question` | `#334155` / `#E2E8F0` | `#CBD5E1` / `#243231` | 8.4 / 8.98 ✅ |
 
 Màu xanh và đỏ cũng phân biệt được bằng icon và chữ, nên an toàn với người mù màu đỏ–lục.
+
+**Màu biểu đồ vòng** (vòng "Tổng quan bảo hành" ở Trang chủ, §8.2). Là màu đồ họa, cần ≥ 3:1 so với nền thẻ; mỗi đoạn luôn có chú giải chữ bên cạnh.
+
+| Token | Light | Dark | Nghĩa |
+|---|---|---|---|
+| `ringActive` | `#16A34A` | `#34D399` | Còn bảo hành |
+| `ringExpiring` | `#D97706` | `#FBBF24` | Sắp hết |
+| `ringExpired` | `#DC2626` | `#F87171` | Đã hết |
+
+**Màu trình xem hóa đơn** (§8.8). Luôn nền tối, không đổi theo theme: nền `#0B0F14`, thanh dưới `#131A22`, chữ `#F1F5F9`, chữ phụ `#CBD5E1`, nút xóa `#FCA5A5`, giấy hóa đơn `#F8FAFC`.
 
 Dynamic color (Material You) mặc định **tắt** để màu trạng thái và thương hiệu ổn định. Settings có tùy chọn bật (`dynamic_color`); khi bật, chỉ nhóm `primary` (`primary`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`) đổi theo hình nền, còn `StatusColors` giữ nguyên.
 
@@ -140,14 +158,16 @@ Font: **Be Vietnam Pro** (Google Fonts, đóng gói vào asset, không tải run
 
 | Role (M3) | Size / Line height | Weight | Dùng cho |
 |---|---|---|---|
-| `displaySmall` | 36 / 44 | 700 | Số lớn trên thẻ tổng quan ("24 đồ") |
-| `headlineSmall` | 24 / 32 | 700 | Tiêu đề màn hình lớn (Home greeting) |
+| `displaySmall` | 36 / 44 | 700 | Số lớn (tổng giá trị, số đồ) |
+| `headlineSmall` | 24 / 32 | 700 | Tiêu đề màn hình |
 | `titleLarge` | 22 / 28 | 600 | AppBar, tên item ở detail |
 | `titleMedium` | 16 / 24 | 600 | Tên item trong list, tiêu đề card |
 | `bodyLarge` | 16 / 24 | 400 | Nội dung, input |
 | `bodyMedium` | 14 / 20 | 400 | Mô tả phụ, metadata |
 | `labelLarge` | 14 / 20 | 600 | Nút |
 | `labelMedium` | 12 / 16 | 600 | Badge, chip (luôn kèm icon; không dùng cho câu dài) |
+
+Ngoại lệ: cụm "Còn 1 năm 11 tháng" ở Chi tiết đồ dùng 20 / 28 để không xuống dòng trên màn 360 dp. Be Vietnam Pro đóng gói thêm Medium 500.
 
 Quy tắc:
 - Tôn trọng text scale của hệ thống tới 200%. Layout dùng `Wrap`/`Flexible`, không cố định chiều cao dòng chữ.
@@ -160,7 +180,7 @@ Quy tắc:
 | Spacing (4 dp grid) | `xs 4` · `sm 8` · `md 12` · `lg 16` · `xl 24` · `2xl 32` · `3xl 48` |
 | Lề màn hình | 16 dp (phone) · 24 dp (≥ 600 dp) · max content width 720 dp |
 | Khoảng giữa section | 24 dp; giữa item trong list 8 dp |
-| Radius | `sm 8` (chip, badge) · `md 12` (input, nút) · `lg 16` (card) · `xl 24` (bottom sheet, thẻ hero) · `full` (FAB, avatar) |
+| Radius | `sm 8` (chip, badge) · `md 12` (input, nút nhỏ) · `lg 16` (card, nút chính) · `xl 24` (bottom sheet, thẻ hero) · `full 999` (FAB, avatar, search bar) |
 | Elevation (soft) | `e0` phẳng · `e1` card: `0 1 2 rgba(15,23,42,.06), 0 2 8 rgba(15,23,42,.06)` · `e2` thanh dính, FAB: `0 4 16 rgba(15,23,42,.10)` · `e3` sheet/dialog: `0 8 32 rgba(15,23,42,.16)` |
 | Dark mode elevation | Không dùng bóng; phân lớp bằng màu `surfaceContainer*` sáng dần |
 | Touch target | ≥ 48 × 48 dp (Comfort View: 56 dp); khoảng cách giữa các target ≥ 8 dp |
@@ -370,6 +390,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 ```
 *(Biểu tượng trong wireframe chỉ minh họa vị trí; bản thật dùng icon Phosphor, không dùng emoji.)*
 
+- **Tổng quan bảo hành:** vòng chia đoạn Còn bảo hành / Sắp hết / Đã hết (màu `ring*`, §4.1), mỗi đoạn có chú giải chữ bên cạnh.
 - **Cần chú ý:** tối đa 3 item sắp hết hoặc vừa hết hạn trong 30 ngày, kèm link "Xem tất cả".
 - Tổng giá trị theo tiền tệ mặc định. Item khác tiền tệ không quy đổi; tile hiện "+ 2 tiền tệ khác".
 - FAB: extended "Thêm đồ" khi ở đầu trang, thu thành tròn khi cuộn xuống.
