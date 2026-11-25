@@ -21,6 +21,10 @@ The MVP sprints S1–S6 are in code (items, taxonomy, attachments, warranty stat
 
 Read the relevant design section before implementing a feature; code comments reference sections (e.g. "design section 10", "design-tokens.md 1.3").
 
+## Landing page
+
+`web/IntroductionPage/`: site tĩnh giới thiệu app, chạy tại https://smart-warranty.xocami.com (privacy: `/privacy/`, terms: `/terms/`, nhận `?language=<locale>`). Độc lập với Flutter. Chuỗi trong `content/<locale>.json`, legal build từ `docs/legal` bằng `node tools/build.mjs`. Xem `web/IntroductionPage/README.md`.
+
 ## Commands
 
 ```powershell
