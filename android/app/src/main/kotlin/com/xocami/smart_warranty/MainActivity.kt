@@ -94,6 +94,7 @@ class MainActivity : FlutterFragmentActivity() {
                             result.error("restart", "no launch intent", null)
                         } else {
                             startActivity(Intent.makeRestartActivityTask(launch.component))
+                            finishAffinity()
                             Runtime.getRuntime().exit(0)
                         }
                     }
