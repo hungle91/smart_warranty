@@ -702,6 +702,7 @@ Manifest Android:
   - `USE_BIOMETRIC`
   - `CAMERA` – khai báo trong manifest cùng `<uses-feature camera required=false>`. Khi đã khai báo, cả intent camera hệ thống cũng đòi quyền, nên `CameraPermissionGate` (màn mồi → hộp thoại hệ thống → hướng dẫn mở cài đặt khi bị chặn vĩnh viễn) chạy trước mọi lần mở camera; chụp ảnh thường vẫn đi qua intent camera hệ thống như app_03
   - `com.android.vending.BILLING`
+  - Do thư viện kéo vào, không xin lúc chạy: `USE_FINGERPRINT` (`androidx.biometric`, vân tay Android 8–9), `VIBRATE` (`flutter_local_notifications`), `WAKE_LOCK` (`androidx.work`). Danh sách đã duyệt và lý do: `docs/ANDROID_PERMISSIONS.md`; CI so manifest merged với `android/permissions.allowlist`.
 - **Không** xin storage, location hay `SYSTEM_ALERT_WINDOW`.
 
 ---
@@ -762,15 +763,17 @@ Fixture OCR: thư mục `test/fixtures/receipts/<locale>/*.txt` chứa output th
 
 ## 13. Build, release & cấu hình
 
-- Flavors: `dev` (RevenueCat sandbox, analytics bật cho tester), `prod`.
+- Flavors: `dev` (RevenueCat sandbox, analytics bật cho tester; `applicationIdSuffix .dev`, tên "Smart Warranty Dev"), `prod`. Mọi lệnh chạy/build Android cần `--flavor`.
 - Cấu hình bằng `--dart-define-from-file=env/<flavor>.json`: `REVENUECAT_API_KEY`, `SUPPORT_CDN_BASE`, `SUPPORT_PUBKEY`. Đây là public key/SDK key, không phải secret server.
 - R8/obfuscation: `--obfuscate --split-debug-info`. Upload symbol lên Crashlytics.
 - CI:
   1. `dart format --set-exit-if-changed`
   2. `dart analyze`
-  3. `flutter test --coverage` (domain ≥ 90%)
-  4. Build appbundle
-  5. Ký bằng Play App Signing
+  3. `flutter test --coverage`
+  4. Cổng coverage domain (`tool/check_domain_coverage.dart`)
+  5. Build appbundle `prod` (`--obfuscate --split-debug-info`): ký bằng upload key từ secrets trên `main` và tag; PR build không ký; thiếu keystore thì build release thất bại (không ký bằng debug key)
+  6. Kiểm quyền manifest merged (`tool/check_manifest.dart`)
+  7. Play App Signing ký lại khi phát hành
 - Kiểm soát dependency: pin version, `dart pub outdated` hằng tháng; plugin native mới phải review quyền nó thêm vào manifest.
 
 ---
