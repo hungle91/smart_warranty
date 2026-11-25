@@ -17,6 +17,13 @@ class PurgedItems {
 abstract interface class ItemRepository {
   Future<Result<Item>> create(Item item);
   Future<Result<Item>> update(Item item);
+
+  /// All-or-nothing in one transaction. The caller runs
+  /// `ReminderSync.notifyChanged` once its own transaction has committed.
+  Future<Result<void>> createMany(List<Item> items);
+
+  /// Ids of every item row, deleted ones included.
+  Future<Set<String>> allIds();
   Future<Result<Item>> get(String id);
   Stream<List<Item>> watchAll();
 

@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
+import '../../../core/widgets/pro_badge.dart';
+import '../../csv/presentation/csv_export_page.dart';
 import '../../reminders/presentation/offsets_sheet.dart';
 import '../../lock/presentation/security_section.dart';
 import 'appearance_section.dart';
@@ -49,6 +53,22 @@ class SettingsPage extends ConsumerWidget {
             subtitle: Text(l.restoreSubtitle),
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => context.push('/restore'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.uploadSimple),
+            title: Text(l.csvImportTitle),
+            subtitle: Text(l.csvImportSubtitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/settings/csv-import'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.fileCsv),
+            title: Text(l.csvExportTitle),
+            subtitle: Text(l.csvExportSubtitle),
+            trailing: ref.watch(entitlementProvider) == Entitlement.free
+                ? const ProBadge()
+                : const Icon(AppIcons.caretRight),
+            onTap: () => openCsvExport(context, ref),
           ),
           ListTile(
             leading: const Icon(AppIcons.trash),

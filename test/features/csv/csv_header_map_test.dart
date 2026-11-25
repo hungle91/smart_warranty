@@ -1,0 +1,68 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/features/csv/domain/csv_fields.dart';
+import 'package:smart_warranty/features/csv/domain/csv_header_map.dart';
+
+CsvAnalysis _analyze(String text) => analyzeCsv(utf8.encode(text));
+
+void main() {
+  test('maps the app_03 German headers and reads the price currency', () {
+    final a = _analyze(
+      'Name;Kategorie;Kaufdatum;Preis EUR;Seriennummer;Foo\n'
+      'TV;Elektro;01.02.2024;499,00;SN1;x',
+    );
+    expect(a.mapping.columns, {
+      CsvField.name: 0,
+      CsvField.category: 1,
+      CsvField.purchaseDate: 2,
+      CsvField.price: 3,
+      CsvField.serial: 4,
+    });
+    expect(a.mapping.headerCurrency, 'EUR');
+    expect(a.unrecognized, [5]);
+    expect(a.rows, [
+      ['TV', 'Elektro', '01.02.2024', '499,00', 'SN1', 'x'],
+    ]);
+  });
+
+  test('maps Vietnamese headers with or without accents', () {
+    final a = _analyze('Tên,Danh mục,Phòng,Ngày mua,Giá,Ghi chu\na,b,c,d,e,f');
+    expect(a.mapping.columns.keys, {
+      CsvField.name,
+      CsvField.category,
+      CsvField.room,
+      CsvField.purchaseDate,
+      CsvField.price,
+      CsvField.notes,
+    });
+    expect(a.unrecognized, isEmpty);
+  });
+
+  test('maps English headers and keeps the first of two matching columns', () {
+    final a = _analyze('Product,Brand,Serial Number,Price,Cost\na,b,c,d,e');
+    expect(a.mapping.columns[CsvField.name], 0);
+    expect(a.mapping.columns[CsvField.price], 3);
+    expect(a.unrecognized, [4]);
+  });
+
+  test('detects the semicolon delimiter after a BOM', () {
+    final a = analyzeCsv([
+      0xEF,
+      0xBB,
+      0xBF,
+      ...utf8.encode('name;price\nTV;5'),
+    ]);
+    expect(a.headers, ['name', 'price']);
+    expect(a.mapping.columns, {CsvField.name: 0, CsvField.price: 1});
+  });
+
+  test('keeps blank rows so numbering matches the file', () {
+    final a = _analyze('name,notes\r\n"a\nb",x\r\n\r\nc,d');
+    expect(a.rows, [
+      ['a\nb', 'x'],
+      [''],
+      ['c', 'd'],
+    ]);
+  });
+}

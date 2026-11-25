@@ -60,6 +60,37 @@ class DriftItemRepository implements ItemRepository {
   });
 
   @override
+  Future<Result<void>> createMany(List<Item> items) => _guard<void>(() async {
+    final crypto = _crypto;
+    if (crypto is Err<CryptoService>) return Err(crypto.failure);
+    if (items.any((i) => i.isNew)) {
+      return const Err(ValidationFailure('item id required'));
+    }
+    final now = _clock();
+    final companions = [
+      for (final i in items)
+        await _toCompanion(
+          i.copyWith(createdAt: now, updatedAt: now, rev: 0),
+          (crypto as Ok<CryptoService>).value,
+        ),
+    ];
+    await _db.transaction(() async {
+      for (final (i, c) in companions.indexed) {
+        await _db.into(_db.items).insert(c);
+        await _reminders?.syncItem(items[i].id);
+      }
+    });
+    return const Ok(null);
+  });
+
+  @override
+  Future<Set<String>> allIds() async {
+    final id = _db.items.id;
+    final rows = await (_db.selectOnly(_db.items)..addColumns([id])).get();
+    return {for (final r in rows) r.read(id)!};
+  }
+
+  @override
   Future<Result<Item>> update(Item item) => _guard(() async {
     final crypto = _crypto;
     if (crypto is Err<CryptoService>) return Err(crypto.failure);

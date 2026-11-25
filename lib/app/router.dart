@@ -6,6 +6,8 @@ import '../core/entitlements/feature_gate.dart';
 import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/backup/presentation/backup_wizard_page.dart';
 import '../features/backup/presentation/restore_wizard_page.dart';
+import '../features/csv/presentation/csv_export_page.dart';
+import '../features/csv/presentation/csv_import_page.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
@@ -98,6 +100,14 @@ GoRouter createRouter({
                 GoRoute(
                   path: 'categories-rooms',
                   builder: (context, state) => const ClassifierManagementPage(),
+                ),
+                GoRoute(
+                  path: 'csv-import',
+                  builder: (context, state) => const CsvImportPage(),
+                ),
+                GoRoute(
+                  path: 'csv-export',
+                  builder: (context, state) => const CsvExportPage(),
                 ),
                 GoRoute(
                   path: 'recently-deleted',
