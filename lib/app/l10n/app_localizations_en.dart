@@ -2227,4 +2227,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unreadableAction => 'Restore';
+
+  @override
+  String get settingsLanguageTitle => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System default';
 }

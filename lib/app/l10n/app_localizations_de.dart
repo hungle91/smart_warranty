@@ -1,0 +1,2266 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => 'Start';
+
+  @override
+  String get homeEmpty => 'Noch keine Gegenstände';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get categoriesAndRooms => 'Kategorien & Räume';
+
+  @override
+  String get categoriesTab => 'Kategorien';
+
+  @override
+  String get roomsTab => 'Räume';
+
+  @override
+  String get unnamedItem => 'Ohne Namen';
+
+  @override
+  String get uncategorized => 'Ohne Kategorie';
+
+  @override
+  String get createNew => '+ Neu erstellen';
+
+  @override
+  String get searchHint => 'Suchen';
+
+  @override
+  String get noResults => 'Keine Treffer';
+
+  @override
+  String get actionRename => 'Umbenennen';
+
+  @override
+  String get actionHide => 'Ausblenden';
+
+  @override
+  String get actionUnhide => 'Einblenden';
+
+  @override
+  String get actionDelete => 'Löschen';
+
+  @override
+  String get actionCancel => 'Abbrechen';
+
+  @override
+  String get actionSave => 'Speichern';
+
+  @override
+  String get hiddenBadge => 'Ausgeblendet';
+
+  @override
+  String get newCategoryTitle => 'Neue Kategorie';
+
+  @override
+  String get newRoomTitle => 'Neuer Raum';
+
+  @override
+  String get renameTitle => 'Umbenennen';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get errNameRequired => 'Bitte einen Namen eingeben';
+
+  @override
+  String get errNameTooLong => 'Der Name darf höchstens 40 Zeichen lang sein';
+
+  @override
+  String get errNameDuplicate => 'Dieser Name wird bereits verwendet';
+
+  @override
+  String get errGeneric =>
+      'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.';
+
+  @override
+  String deleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände werden zu „Ohne Kategorie“ verschoben.',
+      one: '1 Gegenstand wird zu „Ohne Kategorie“ verschoben.',
+      zero: 'Es sind keine Gegenstände betroffen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'Fernseher';
+
+  @override
+  String get catMobile => 'Smartphone';
+
+  @override
+  String get catLaptop => 'Computer';
+
+  @override
+  String get catAirConditioner => 'Klimaanlage';
+
+  @override
+  String get catWashingMachine => 'Waschmaschine';
+
+  @override
+  String get catRefrigerator => 'Kühlschrank';
+
+  @override
+  String get catWaterPurifier => 'Wasserfilter';
+
+  @override
+  String get catVehicle => 'Fahrzeug';
+
+  @override
+  String get catElectrical => 'Elektro / Wechselrichter';
+
+  @override
+  String get catFurniture => 'Möbel';
+
+  @override
+  String get catTools => 'Werkzeug';
+
+  @override
+  String get catJewelry => 'Schmuck';
+
+  @override
+  String get catOther => 'Sonstiges';
+
+  @override
+  String get roomLiving => 'Wohnzimmer';
+
+  @override
+  String get roomBedroom => 'Schlafzimmer';
+
+  @override
+  String get roomKitchen => 'Küche';
+
+  @override
+  String get roomBathroom => 'Badezimmer';
+
+  @override
+  String get roomOffice => 'Arbeitszimmer';
+
+  @override
+  String get roomGarage => 'Garage';
+
+  @override
+  String get roomBalcony => 'Balkon';
+
+  @override
+  String get itemFormNewTitle => 'Gegenstand hinzufügen';
+
+  @override
+  String get itemFormEditTitle => 'Gegenstand bearbeiten';
+
+  @override
+  String get closeTooltip => 'Schließen';
+
+  @override
+  String get fieldName => 'Name des Gegenstands';
+
+  @override
+  String get requiredMark => 'erforderlich';
+
+  @override
+  String get fieldCategory => 'Kategorie';
+
+  @override
+  String get fieldRoom => 'Raum';
+
+  @override
+  String get sectionPurchase => 'Kauf';
+
+  @override
+  String get fieldPurchaseDate => 'Kaufdatum';
+
+  @override
+  String get fieldPrice => 'Preis';
+
+  @override
+  String get fieldRetailer => 'Händler';
+
+  @override
+  String get sectionWarranty => 'Garantie';
+
+  @override
+  String get modeMonths => 'Monate';
+
+  @override
+  String get modeUntil => 'Ablaufdatum';
+
+  @override
+  String get fieldMonths => 'Monate';
+
+  @override
+  String get monthsSuffix => 'Monate';
+
+  @override
+  String get fieldExpiryDate => 'Garantie läuft ab am';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'Läuft ab: $date';
+  }
+
+  @override
+  String get sectionProduct => 'Produktdetails';
+
+  @override
+  String get fieldBrand => 'Marke';
+
+  @override
+  String get fieldModel => 'Modell';
+
+  @override
+  String get fieldSerial => 'Seriennummer';
+
+  @override
+  String get fieldBarcode => 'Barcode';
+
+  @override
+  String get sectionInvoice => 'Beleg & Notizen';
+
+  @override
+  String get fieldInvoiceNo => 'Rechnungsnummer';
+
+  @override
+  String get fieldNotes => 'Notizen';
+
+  @override
+  String get clearDate => 'Datum löschen';
+
+  @override
+  String get errItemNameTooLong =>
+      'Der Name darf höchstens 160 Zeichen lang sein';
+
+  @override
+  String get errPurchaseInFuture =>
+      'Das Kaufdatum darf nicht in der Zukunft liegen';
+
+  @override
+  String get errNeedPurchaseDate =>
+      'Für die Berechnung des Ablaufs wird das Kaufdatum benötigt';
+
+  @override
+  String get errEndBeforePurchase =>
+      'Das Ablaufdatum darf nicht vor dem Kaufdatum liegen';
+
+  @override
+  String get errPriceNegative => 'Der Preis darf nicht negativ sein';
+
+  @override
+  String get errPriceInvalid => 'Bitte einen gültigen Betrag eingeben';
+
+  @override
+  String get errMonthsRange => 'Bitte 0 bis 600 Monate eingeben';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'Zu lang (höchstens $max Zeichen)';
+  }
+
+  @override
+  String get discardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get discardKeepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get discardConfirm => 'Verwerfen';
+
+  @override
+  String get draftFoundTitle => 'Sie haben einen nicht gespeicherten Entwurf';
+
+  @override
+  String get draftRestore => 'Wiederherstellen';
+
+  @override
+  String get saveErrNotFound => 'Dieser Gegenstand existiert nicht mehr.';
+
+  @override
+  String get saveErrStale =>
+      'Dieser Gegenstand wurde anderswo geändert. Gehen Sie zurück und öffnen Sie ihn erneut.';
+
+  @override
+  String get saveErrCrypto =>
+      'Die verschlüsselten Daten konnten nicht geschützt oder gelesen werden.';
+
+  @override
+  String get saveErrStorage => 'Nicht genügend Speicherplatz.';
+
+  @override
+  String get loadErrCrypto =>
+      'Die verschlüsselten Daten können nicht gelesen werden. Stellen Sie sie aus einer Sicherung wieder her.';
+
+  @override
+  String get loadErrNotFound => 'Gegenstand nicht gefunden.';
+
+  @override
+  String get navReminders => 'Erinnerungen';
+
+  @override
+  String get navReports => 'Berichte';
+
+  @override
+  String get emptyHomeTitle => 'Beginnen Sie mit Ihrem teuersten Gegenstand';
+
+  @override
+  String get emptyHomeBody =>
+      'Fügen Sie Ihren ersten Gegenstand hinzu. Smart Warranty verfolgt seine Garantie und erinnert Sie vor dem Ablauf.';
+
+  @override
+  String get emptyHomeAction => 'Gegenstand hinzufügen';
+
+  @override
+  String get quickAddTitle => 'Gegenstand hinzufügen';
+
+  @override
+  String get quickAddScanReceipt => 'Beleg scannen';
+
+  @override
+  String get quickAddScanReceiptHint => 'Füllt Name, Datum und Preis aus';
+
+  @override
+  String get quickAddManual => 'Manuell eingeben';
+
+  @override
+  String get quickAddPickExisting => 'Foto oder PDF auswählen';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kostenlose Scans diesen Monat übrig',
+      one: '1 kostenloser Scan diesen Monat übrig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'Keine kostenlosen Scans mehr in diesem Monat';
+
+  @override
+  String get quickAddPickPhoto => 'Foto';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip =>
+      'Legen Sie den Beleg bei gutem Licht auf eine dunkle Fläche';
+
+  @override
+  String get cameraPrimerBody =>
+      'Kamerazugriff erlauben, um den Beleg zu fotografieren? Das Foto bleibt auf Ihrem Gerät.';
+
+  @override
+  String get cameraDeniedBody =>
+      'Der Kamerazugriff wurde nicht erlaubt. Sie können weiterhin ein vorhandenes Foto auswählen.';
+
+  @override
+  String get cameraBlockedBody =>
+      'Der Kamerazugriff ist ausgeschaltet. Schalten Sie ihn in den Systemeinstellungen ein oder wählen Sie ein vorhandenes Foto.';
+
+  @override
+  String get cameraAllow => 'Erlauben';
+
+  @override
+  String get cameraChoosePhoto => 'Foto auswählen';
+
+  @override
+  String get openSettings => 'Einstellungen öffnen';
+
+  @override
+  String get openCamera => 'Kamera öffnen';
+
+  @override
+  String get actionClose => 'Schließen';
+
+  @override
+  String get fabAddItem => 'Gegenstand hinzufügen';
+
+  @override
+  String itemDeleted(String name) {
+    return '$name gelöscht';
+  }
+
+  @override
+  String get actionUndo => 'Rückgängig';
+
+  @override
+  String get actionRestore => 'Wiederherstellen';
+
+  @override
+  String get recentlyDeletedTitle => 'Zuletzt gelöscht';
+
+  @override
+  String get recentlyDeletedEmpty => 'Nichts gelöscht';
+
+  @override
+  String get recentlyDeletedNote =>
+      'Gelöschte Gegenstände werden 30 Tage lang aufbewahrt, damit Sie sie wiederherstellen können.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'noch $count Tage',
+      one: 'noch 1 Tag',
+    );
+    return 'Gelöscht am $date · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return '$name wiederhergestellt';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return '$name wiederherstellen';
+  }
+
+  @override
+  String get actionEdit => 'Bearbeiten';
+
+  @override
+  String get itemMenuTooltip => 'Weitere Aktionen';
+
+  @override
+  String get statusActive => 'In Garantie';
+
+  @override
+  String get statusExpiringSoon => 'Läuft bald ab';
+
+  @override
+  String get statusExpired => 'Abgelaufen';
+
+  @override
+  String get statusNone => 'Keine Garantieangaben';
+
+  @override
+  String get remainingLastDay => 'Heute ist der letzte Garantietag';
+
+  @override
+  String get expiredYesterday => 'Gestern abgelaufen';
+
+  @override
+  String get warrantyNoInfo => 'Noch keine Garantieangaben';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '1 Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Jahre',
+      one: '1 Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return 'noch $text';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return 'Vor $text abgelaufen';
+  }
+
+  @override
+  String get attachStripLabel => 'Anhänge';
+
+  @override
+  String get attachAddPhoto => '+ Foto';
+
+  @override
+  String get attachAddReceipt => '+ Beleg';
+
+  @override
+  String get attachSheetTitle => 'Datei hinzufügen';
+
+  @override
+  String get attachKindHeading => 'Dateityp';
+
+  @override
+  String get kindPhoto => 'Foto';
+
+  @override
+  String get kindReceipt => 'Beleg';
+
+  @override
+  String get kindWarrantyCard => 'Garantiekarte';
+
+  @override
+  String get kindManual => 'Anleitung';
+
+  @override
+  String get kindServiceBill => 'Servicerechnung';
+
+  @override
+  String get kindOther => 'Sonstiges';
+
+  @override
+  String get attachSourceCamera => 'Foto aufnehmen';
+
+  @override
+  String get attachSourceGallery => 'Foto auswählen';
+
+  @override
+  String get attachSourcePdf => 'PDF auswählen';
+
+  @override
+  String get attachRemove => 'Datei entfernen';
+
+  @override
+  String get attachProcessing => 'Datei wird verarbeitet';
+
+  @override
+  String get attachErrStorageFull =>
+      'Der Speicher ist voll. Geben Sie Speicherplatz frei und versuchen Sie es erneut.';
+
+  @override
+  String get attachErrTooLarge => 'Diese Datei ist zu groß (höchstens 25 MB).';
+
+  @override
+  String get attachErrUnsupported =>
+      'Nur JPEG-, PNG-, WebP- und PDF-Dateien werden unterstützt.';
+
+  @override
+  String get attachErrCorrupt => 'Diese Datei konnte nicht gelesen werden.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Gegenstand gespeichert, aber $count Dateien konnten nicht angehängt werden.',
+      one:
+          'Gegenstand gespeichert, aber 1 Datei konnte nicht angehängt werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => 'Duplizieren';
+
+  @override
+  String get actionShareInfo => 'Infos teilen';
+
+  @override
+  String get itemDuplicated => 'Gegenstand dupliziert';
+
+  @override
+  String get openInvoice => 'Beleg öffnen';
+
+  @override
+  String get addWarrantyInfo => 'Garantie hinzufügen';
+
+  @override
+  String get detailSectionProduct => 'Produkt';
+
+  @override
+  String get serialShow => 'Anzeigen';
+
+  @override
+  String get serialHide => 'Ausblenden';
+
+  @override
+  String get serialCopy => 'Kopieren';
+
+  @override
+  String get serialCopied => 'Seriennummer kopiert';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (Kopie)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'Fotos & Dokumente ($count)';
+  }
+
+  @override
+  String get viewerActionShare => 'Teilen';
+
+  @override
+  String get viewerActionChangeKind => 'Typ ändern';
+
+  @override
+  String get viewerChangeKindTitle => 'Dateityp ändern';
+
+  @override
+  String get viewerEncryptedNote =>
+      'Dateien sind auf diesem Gerät verschlüsselt. Beim Teilen wird eine entschlüsselte Kopie gesendet.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'Seite $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'Seite $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'Seite $page von $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'Es werden nur die ersten $count Seiten angezeigt';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, Datei $index von $total';
+  }
+
+  @override
+  String get homeSearchHint => 'Gegenstände, Marke, Seriennummer suchen…';
+
+  @override
+  String get clearSearch => 'Suche löschen';
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get sortLabel => 'Sortieren';
+
+  @override
+  String get sortExpiry => 'Zuerst ablaufende';
+
+  @override
+  String get sortName => 'Name';
+
+  @override
+  String get sortPurchaseDate => 'Kaufdatum';
+
+  @override
+  String get sortPrice => 'Preis';
+
+  @override
+  String get noMatchesTitle => 'Keine Gegenstände gefunden';
+
+  @override
+  String get clearFilters => 'Filter zurücksetzen';
+
+  @override
+  String get settingsExpiringTitle => 'Schwelle für „Läuft bald ab“';
+
+  @override
+  String get settingsExpiringHint =>
+      'Gegenstände, deren Garantie innerhalb dieser Tage endet, gelten als bald ablaufend.';
+
+  @override
+  String get attentionTitle => 'Braucht Aufmerksamkeit';
+
+  @override
+  String get seeAll => 'Alle anzeigen';
+
+  @override
+  String get tileValueLabel => 'Gesamtwert';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände',
+      one: '1 Gegenstand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return '$count laufen bald ab';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return '$count abgelaufen';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Währungen',
+      one: '1 weitere Währung',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände laufen',
+      one: '1 Gegenstand läuft',
+    );
+    return '$_temp0 bald ab, zum Filtern tippen';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände',
+      one: '1 Gegenstand',
+    );
+    return '$_temp0 abgelaufen, zum Filtern tippen';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'Gesamtwert $amount';
+  }
+
+  @override
+  String get tileValueNone => 'Noch keine Preise';
+
+  @override
+  String get reportsAddPrice =>
+      'Fügen Sie einen Kaufpreis hinzu, um den Gesamtwert zu sehen';
+
+  @override
+  String reportsActive(int count) {
+    return '$count in Garantie';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'Garantie im Zeitverlauf';
+
+  @override
+  String get reportsTimelineHint =>
+      'Gegenstände, deren Garantie je Monat endet, nächste 12 Monate';
+
+  @override
+  String get reportsChartSemantics =>
+      'Balkendiagramm der Garantieabläufe in den nächsten 12 Monaten. Die Tabelle darunter listet jeden Monat auf.';
+
+  @override
+  String get reportsTableToggle => 'Als Tabelle anzeigen';
+
+  @override
+  String get reportsTableMonth => 'Monat';
+
+  @override
+  String get reportsTableCount => 'Ablaufende Gegenstände';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count Gegenstände';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'Nach Raum / Kategorie';
+
+  @override
+  String get reportsFromV11 => 'Ab v1.1';
+
+  @override
+  String get reportsExportPdf => 'PDF-Bericht für die Versicherung exportieren';
+
+  @override
+  String get reportPdfTitle => 'Garantiebericht für die Versicherung';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Erstellt am $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'Eigentümer: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'Gegenstände: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'In Garantie: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'Gesamtwert: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'Gegenstand';
+
+  @override
+  String get reportPdfColumnBrandModel => 'Marke / Modell';
+
+  @override
+  String get reportPdfColumnSerial => 'Seriennr.';
+
+  @override
+  String get reportPdfColumnPurchased => 'Gekauft';
+
+  @override
+  String get reportPdfColumnPrice => 'Preis';
+
+  @override
+  String get reportPdfColumnStatus => 'Garantie';
+
+  @override
+  String get reportPdfAppendix => 'Anhang: Belege';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'Beleg: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count Bilder konnten nicht in diesen Bericht aufgenommen werden';
+  }
+
+  @override
+  String get reportPdfFooter => 'Preise wie vom Eigentümer erfasst';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'Seite $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => 'PDF-Bericht für die Versicherung';
+
+  @override
+  String get reportScopeTitle => 'Was enthalten sein soll';
+
+  @override
+  String get reportScopeStatus => 'Status';
+
+  @override
+  String get reportScopePick => 'Auswählen…';
+
+  @override
+  String get reportOptPhotos => 'Fotos der Gegenstände einbeziehen';
+
+  @override
+  String get reportOptReceipts => 'Belege im Anhang einbeziehen';
+
+  @override
+  String get reportOptMask => 'Seriennummern ausblenden';
+
+  @override
+  String get reportOptMaskHint => 'Nur die letzten 4 Zeichen werden angezeigt';
+
+  @override
+  String get reportOptOwner => 'Name des Eigentümers (optional)';
+
+  @override
+  String get reportPreviewTitle => 'Vorschau von Seite 1';
+
+  @override
+  String get reportPreviewEmpty => 'Keine Gegenstände in diesem Umfang';
+
+  @override
+  String get reportPreviewFailed =>
+      'Die Vorschau konnte nicht angezeigt werden';
+
+  @override
+  String get reportExportAction => 'Exportieren & teilen';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'PDF wird erstellt… $done/$total Gegenstände';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '$count Bilder konnten nicht in den Bericht aufgenommen werden';
+  }
+
+  @override
+  String get reportExportFailed => 'Das PDF konnte nicht erstellt werden';
+
+  @override
+  String get notifChannelWarranty => 'Garantie-Erinnerungen';
+
+  @override
+  String get notifChannelMaintenance => 'Wartung';
+
+  @override
+  String get notifChannelCustom => 'Eigene Erinnerungen';
+
+  @override
+  String get notifTitleLastDay => 'Heute ist der letzte Garantietag';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Noch $days Tage Garantie',
+      one: 'Noch 1 Tag Garantie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'Garantie läuft bald ab';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: Prüfen Sie den Gegenstand und nehmen Sie bei Bedarf die Garantie in Anspruch';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: Die Garantie endet am $date (noch $days Tage)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count Garantien laufen bald ab';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: heute';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: noch $days Tage';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody =>
+      'Eine Garantie läuft bald ab. Öffnen Sie die App, um sie anzusehen.';
+
+  @override
+  String get notifGroupHiddenBody => 'Öffnen Sie die App, um sie anzusehen.';
+
+  @override
+  String get notifActionView => 'Ansehen';
+
+  @override
+  String get notifActionSnoozeSevenDays => '7 Tage verschieben';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'Auf letzten Tag verschieben';
+
+  @override
+  String get notifActionDone => 'Erledigt';
+
+  @override
+  String get notifActionMute => 'Nicht mehr erinnern';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'Anstehend ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'Überfällig ($count)';
+  }
+
+  @override
+  String get remSegDone => 'Erledigt';
+
+  @override
+  String get remGroupToday => 'Heute';
+
+  @override
+  String get remGroupThisWeek => 'Diese Woche';
+
+  @override
+  String get remGroupThisMonth => 'Diesen Monat';
+
+  @override
+  String get remGroupLater => 'Später';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tagen',
+      one: '1 Tag',
+    );
+    return 'Garantie für $name endet in $_temp0';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return 'Garantie für $name endet heute';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'Garantie endet: $date';
+  }
+
+  @override
+  String get remActionDone => 'Erledigt';
+
+  @override
+  String get remDoneSnack => 'Als erledigt markiert';
+
+  @override
+  String get remSnoozedSevenDays => 'Um 7 Tage verschoben';
+
+  @override
+  String get remSnoozedToLastDay => 'Auf den letzten Tag verschoben';
+
+  @override
+  String get remEmptyUpcoming =>
+      'In den nächsten 30 Tagen gibt es nichts, woran wir Sie erinnern müssen. Alles im Griff!';
+
+  @override
+  String get remEmptyOverdue => 'Keine überfälligen Erinnerungen.';
+
+  @override
+  String get remEmptyDone => 'Noch keine erledigten Erinnerungen.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '$count Erinnerungen brauchen Aufmerksamkeit';
+  }
+
+  @override
+  String get remSwipeDone =>
+      'Nach rechts wischen, um als erledigt zu markieren';
+
+  @override
+  String remTitleEnded(String name) {
+    return 'Garantie für $name ist abgelaufen';
+  }
+
+  @override
+  String get setRemSection => 'Erinnerungen';
+
+  @override
+  String get setRemEnabled => 'Garantie-Erinnerungen';
+
+  @override
+  String get setRemOffsets => 'Standard-Erinnerungstage';
+
+  @override
+  String get setRemTime => 'Uhrzeit der Erinnerung';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days Tage vorher';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'Wählen Sie, wann Sie vor Ablauf der Garantie erinnert werden möchten.';
+
+  @override
+  String get remOffsetOnDay => 'Am letzten Tag';
+
+  @override
+  String get remOffsetsUseDefault => 'Standard verwenden';
+
+  @override
+  String get remOffsetsNeedOne => 'Wählen Sie mindestens eine Option';
+
+  @override
+  String get formRemSection => 'Erinnerungen';
+
+  @override
+  String get formRemSwitch => 'Mich an diese Garantie erinnern';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'Erinnern vorher: $value Tage';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'Erinnerungen ($count anstehend)';
+  }
+
+  @override
+  String get detailRemOff => 'Garantie-Erinnerungen: aus';
+
+  @override
+  String get remFilterClear => 'Alle Erinnerungen anzeigen';
+
+  @override
+  String get remBannerOff => 'Benachrichtigungen sind ausgeschaltet';
+
+  @override
+  String get remBannerEnable => 'Einschalten';
+
+  @override
+  String get primerTitle => 'Rechtzeitig erinnert werden';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty kann Sie vor Ablauf einer Garantie benachrichtigen. Erinnerungen bleiben auf diesem Gerät.';
+
+  @override
+  String get primerAllow => 'Erlauben';
+
+  @override
+  String get primerLater => 'Nicht jetzt';
+
+  @override
+  String get notifHiddenCustomBody =>
+      'Sie haben eine Erinnerung. Öffnen Sie die App, um sie anzusehen.';
+
+  @override
+  String get remAdd => 'Erinnerung hinzufügen';
+
+  @override
+  String get remDeletedSnack => 'Erinnerung gelöscht';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'alle $days Tage',
+      one: 'jeden Tag',
+    );
+    return 'Wiederholt sich $_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => 'Neue Erinnerung';
+
+  @override
+  String get remFormEditTitle => 'Erinnerung bearbeiten';
+
+  @override
+  String get remFieldItem => 'Gegenstand';
+
+  @override
+  String get remFieldTitle => 'Titel';
+
+  @override
+  String get remFieldDate => 'Datum';
+
+  @override
+  String get remFieldTime => 'Uhrzeit';
+
+  @override
+  String get remFieldRepeat => 'Wiederholung';
+
+  @override
+  String get remRepeatNone => 'Keine Wiederholung';
+
+  @override
+  String get remRepeatEveryN => 'Alle n Tage';
+
+  @override
+  String get remRepeatDaysField => 'Tage zwischen den Erinnerungen';
+
+  @override
+  String get remErrItem => 'Wählen Sie einen Gegenstand';
+
+  @override
+  String get remErrTitle => 'Bitte einen Titel eingeben';
+
+  @override
+  String get remErrTitleLong => 'Höchstens 80 Zeichen verwenden';
+
+  @override
+  String get remErrDate => 'Wählen Sie ein Datum';
+
+  @override
+  String get remErrPast => 'Wählen Sie heute oder ein späteres Datum';
+
+  @override
+  String get remErrRepeat => 'Verwenden Sie eine Zahl von 1 bis 365';
+
+  @override
+  String get scanReviewTitle => 'Details prüfen';
+
+  @override
+  String get scanReading => 'Beleg wird gelesen…';
+
+  @override
+  String scanFoundCount(int count) {
+    return '$count Angaben gefunden';
+  }
+
+  @override
+  String get scanFromReceipt => 'Vom Beleg';
+
+  @override
+  String get scanTapToEnter => '—  (zum Eingeben tippen)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'Auf dem Beleg: $value';
+  }
+
+  @override
+  String get scanUseValue => 'Übernehmen';
+
+  @override
+  String get scanNothingRead =>
+      'Auf dem Beleg konnte kein Text gelesen werden. Sie können die Angaben weiterhin von Hand eingeben – das Foto ist angehängt.';
+
+  @override
+  String get scanRetake => 'Neu aufnehmen';
+
+  @override
+  String get scanMoreDetails => 'Weitere Details';
+
+  @override
+  String get scanZoomReceipt => 'Belegfoto vergrößern';
+
+  @override
+  String get quickAddScanCode => 'Code scannen';
+
+  @override
+  String get quickAddScanCodeHint => 'Barcode oder QR';
+
+  @override
+  String get codeScanTitle => 'Code scannen';
+
+  @override
+  String get codeScanHint =>
+      'Richten Sie die Kamera auf einen Barcode oder QR-Code';
+
+  @override
+  String get codeManual => 'Code manuell eingeben';
+
+  @override
+  String get codeManualLabel => 'Code';
+
+  @override
+  String get codeFlashTooltip => 'Blitz';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'Sie haben $name bereits gespeichert';
+  }
+
+  @override
+  String get codeOpen => 'Öffnen';
+
+  @override
+  String get codeAddNew => 'Neuen Gegenstand mit diesem Code hinzufügen';
+
+  @override
+  String get codeUseAsSerial => 'Als Seriennummer verwenden?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'Der Code sieht wie eine Seriennummer aus: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'Nein';
+
+  @override
+  String get codePrimerBody =>
+      'Kamerazugriff erlauben, um Codes zu scannen? Nichts verlässt Ihr Gerät.';
+
+  @override
+  String get codeDeniedBody =>
+      'Der Kamerazugriff wurde nicht erlaubt, daher können keine Codes gescannt werden.';
+
+  @override
+  String get codeBlockedBody =>
+      'Der Kamerazugriff ist ausgeschaltet. Schalten Sie ihn in den Systemeinstellungen ein, um Codes zu scannen.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'Voller Schutz für Ihre Haushaltsgegenstände';
+
+  @override
+  String get benefitItems => 'Unbegrenzt viele Gegenstände';
+
+  @override
+  String get benefitPdf => 'PDF-Berichte für die Versicherung';
+
+  @override
+  String get benefitBackup => 'Sicherungen mit Fotos und Belegen';
+
+  @override
+  String get benefitAppLock => 'App-Sperre';
+
+  @override
+  String get benefitOcr => 'Unbegrenztes Scannen von Belegen';
+
+  @override
+  String get benefitAttachments => 'Unbegrenzt viele Dateien pro Gegenstand';
+
+  @override
+  String get benefitCsv => 'CSV-Export';
+
+  @override
+  String get planYearly => 'Jahresabo';
+
+  @override
+  String get planMonthly => 'Monatsabo';
+
+  @override
+  String get planLifetime => 'Lebenslang';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/Jahr';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/Monat';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return '$percent % sparen';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return '$days Tage kostenlos testen';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'Kostenlose Testphase';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return '$days Tage kostenlos testen';
+  }
+
+  @override
+  String get paywallCtaTrial => 'Kostenlos testen';
+
+  @override
+  String get paywallCtaBuy => 'Kaufen';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return 'Nach $days Tagen $price. Jederzeit über Google Play kündbar.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'Nach der kostenlosen Testphase $price. Jederzeit über Google Play kündbar.';
+  }
+
+  @override
+  String get paywallClose => 'Schließen';
+
+  @override
+  String get paywallRestore => 'Käufe wiederherstellen';
+
+  @override
+  String get paywallTerms => 'Nutzungsbedingungen';
+
+  @override
+  String get paywallPrivacy => 'Datenschutz';
+
+  @override
+  String get paywallOfferingError =>
+      'Die Angebote konnten nicht geladen werden.';
+
+  @override
+  String get paywallRetry => 'Erneut versuchen';
+
+  @override
+  String get paywallBuying => 'Ihr Kauf wird verarbeitet';
+
+  @override
+  String get paywallPending =>
+      'Ihr Kauf steht noch aus. Premium wird aktiviert, sobald er abgeschlossen ist.';
+
+  @override
+  String get paywallFailed =>
+      'Der Kauf ist nicht zustande gekommen. Bitte versuchen Sie es später erneut.';
+
+  @override
+  String get restoreDone => 'Premium wiederhergestellt.';
+
+  @override
+  String get restoreNone => 'Kein Kauf zum Wiederherstellen gefunden.';
+
+  @override
+  String get restoreFailed =>
+      'Die Wiederherstellung ist fehlgeschlagen. Ihre Daten wurden nicht geändert.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'Premium ansehen';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return 'Sie haben $limit/$limit kostenlose Gegenstände verwendet';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'Mit Premium können Sie beliebig viele Gegenstände hinzufügen. Ihre vorhandenen bleiben unverändert.';
+
+  @override
+  String get settingsSecuritySection => 'Sicherheit';
+
+  @override
+  String get lockSettingTitle => 'App-Sperre';
+
+  @override
+  String get lockAutoLockTitle => 'Sperren nach';
+
+  @override
+  String get lockTimeoutImmediate => 'Sofort';
+
+  @override
+  String get lockTimeout1m => '1 Minute';
+
+  @override
+  String get lockTimeout5m => '5 Minuten';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty ist gesperrt';
+
+  @override
+  String get lockUnlock => 'Entsperren';
+
+  @override
+  String get lockAuthReasonUnlock => 'Smart Warranty entsperren';
+
+  @override
+  String get lockAuthReasonEnable =>
+      'Bestätigen, um die App-Sperre einzuschalten';
+
+  @override
+  String get lockAuthReasonDisable =>
+      'Bestätigen, um die App-Sperre auszuschalten';
+
+  @override
+  String get lockEnableTitle => 'App-Sperre einschalten';
+
+  @override
+  String get lockEnableBody =>
+      'Bei aktiver App-Sperre zeigen Benachrichtigungen keine Namen von Gegenständen an. Die App-Sperre verhindert nur, dass andere Personen die App öffnen; sie fügt keine zusätzliche Verschlüsselung hinzu.';
+
+  @override
+  String get lockEnableConfirm => 'Einschalten';
+
+  @override
+  String get lockNoScreenLockTitle =>
+      'Richten Sie zuerst eine Bildschirmsperre ein';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'Die App-Sperre nutzt die Bildschirmsperre Ihres Telefons. Richten Sie in den Systemeinstellungen eine ein und versuchen Sie es dann erneut.';
+
+  @override
+  String get lockOpenSecuritySettings => 'Sicherheitseinstellungen öffnen';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Auf Premium upgraden';
+
+  @override
+  String get settingsPremiumActive => 'Premium ist aktiv';
+
+  @override
+  String get settingsPremiumLifetime => 'Lebenslang';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'Gültig bis $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'In Google Play verwalten';
+
+  @override
+  String get settingsAppearanceSection => 'Darstellung';
+
+  @override
+  String get settingsThemeTitle => 'Design';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Hell';
+
+  @override
+  String get themeDark => 'Dunkel';
+
+  @override
+  String get settingsComfortTitle => 'Komfortansicht';
+
+  @override
+  String get settingsComfortHint =>
+      'Größerer Text und größere Schaltflächen, Beschriftungen unter Symbolen, einfachere Karten.';
+
+  @override
+  String get settingsDynamicColorTitle => 'Dynamische Farben';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'Die Akzentfarbe des Systems verwenden. Erfordert Android 12 oder neuer. Die Farben des Garantiestatus bleiben gleich.';
+
+  @override
+  String get comfortPreviewItemName => 'Waschmaschine';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'Waschküche';
+
+  @override
+  String get onboardingSkip => 'Überspringen';
+
+  @override
+  String get onboardingContinue => 'Weiter';
+
+  @override
+  String get onboardingStart => 'Los geht’s';
+
+  @override
+  String get onboardingStep1Title => 'Alle Belege an einem Ort';
+
+  @override
+  String get onboardingStep1Body =>
+      'Fotografieren Sie Belege und Garantiekarten und finden Sie sie in 2 Sekunden wieder';
+
+  @override
+  String get onboardingStep2Title => 'Verpassen Sie nie eine Garantiefrist';
+
+  @override
+  String get onboardingStep2Body =>
+      'Erinnerungen 30 Tage und 7 Tage vorher sowie am Ablauftag';
+
+  @override
+  String get onboardingStep3Title => 'Privat auf Ihrem Telefon';
+
+  @override
+  String get onboardingStep3Body =>
+      'Kein Konto nötig. Belege, Seriennummern und Notizen sind verschlüsselt und bleiben nur auf diesem Telefon';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'Schnelleinrichtung';
+
+  @override
+  String get quickSetupSubtitle =>
+      'Sie können dies später in den Einstellungen ändern.';
+
+  @override
+  String get quickSetupCurrencyHint =>
+      'Wird für neue Gegenstände und Summen verwendet';
+
+  @override
+  String get settingsCurrencyTitle => 'Währung';
+
+  @override
+  String get currencyPickerTitle => 'Währung auswählen';
+
+  @override
+  String get currencySearchHint => 'Nach Währungscode suchen';
+
+  @override
+  String get settingsDataSection => 'Daten';
+
+  @override
+  String get backupTitle => 'Sichern';
+
+  @override
+  String get backupSubtitle => 'Ihre Gegenstände in einer Datei sichern';
+
+  @override
+  String get restoreTitle => 'Wiederherstellen';
+
+  @override
+  String get restoreSubtitle => 'Gegenstände aus einer Sicherung zurückholen';
+
+  @override
+  String get backupStepContent => 'Inhalt';
+
+  @override
+  String get backupStepPassword => 'Passwort';
+
+  @override
+  String get backupStepSave => 'Speichern';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items Gegenstände · $files Dateien · ca. $size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items Gegenstände';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'Diese Sicherung enthält $files Fotos und Belege nicht. Belege sind Ihr Nachweis bei einem Garantieanspruch. Premium sichert alles.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Mit Premium alles sichern';
+
+  @override
+  String get backupThumbsOnly =>
+      'Nur Vorschaubilder behalten, um die Datei zu verkleinern';
+
+  @override
+  String get backupTooLarge =>
+      'Diese Sicherung ist größer als 2 GB. Behalten Sie nur Vorschaubilder, um sie zu verkleinern.';
+
+  @override
+  String get backupContinue => 'Weiter';
+
+  @override
+  String get backupPasswordLabel => 'Passwort';
+
+  @override
+  String get backupPasswordConfirm => 'Passwort bestätigen';
+
+  @override
+  String get backupPasswordShow => 'Passwort anzeigen';
+
+  @override
+  String get backupPasswordHide => 'Passwort ausblenden';
+
+  @override
+  String get backupPasswordHelp => 'Mindestens 12 Zeichen';
+
+  @override
+  String get backupPasswordTooShort => 'Verwenden Sie mindestens 12 Zeichen';
+
+  @override
+  String get backupPasswordMismatch => 'Die Passwörter stimmen nicht überein';
+
+  @override
+  String get backupStrengthWeak => 'Schwach';
+
+  @override
+  String get backupStrengthFair => 'Mittel';
+
+  @override
+  String get backupStrengthStrong => 'Stark';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty kann dieses Passwort nicht wiederherstellen. Bewahren Sie es sicher auf.';
+
+  @override
+  String get backupPasswordSaved => 'Ich habe das Passwort gespeichert';
+
+  @override
+  String get backupSaving => 'Sicherung wird erstellt…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done von $total';
+  }
+
+  @override
+  String get backupPicking =>
+      'Wählen Sie, wo die Datei gespeichert werden soll';
+
+  @override
+  String get backupNotSavedTitle => 'Noch nicht gespeichert';
+
+  @override
+  String get backupNotSavedBody =>
+      'Die Sicherung ist fertig, aber Sie haben noch keinen Speicherort gewählt.';
+
+  @override
+  String get backupChooseLocation => 'Speicherort wählen';
+
+  @override
+  String get backupLeave => 'Verlassen';
+
+  @override
+  String backupDoneTitle(int items) {
+    return '$items Gegenstände gesichert';
+  }
+
+  @override
+  String get backupDoneTip =>
+      'Bewahren Sie auch eine Kopie an einem anderen Ort als diesem Telefon auf.';
+
+  @override
+  String get backupDone => 'Fertig';
+
+  @override
+  String get backupFailedStorage =>
+      'Nicht genügend freier Speicherplatz für die Sicherung.';
+
+  @override
+  String get backupFailedGeneric =>
+      'Die Sicherung konnte nicht erstellt werden.';
+
+  @override
+  String get backupTryAgain => 'Erneut versuchen';
+
+  @override
+  String get backupStopTitle => 'Sicherung abbrechen?';
+
+  @override
+  String get backupStopBody => 'Die unvollständige Datei wird gelöscht.';
+
+  @override
+  String get backupStopConfirm => 'Abbrechen';
+
+  @override
+  String get backupKeepGoing => 'Fortsetzen';
+
+  @override
+  String get restoreChoosePrompt =>
+      'Wählen Sie die Sicherungsdatei (.swbackup) aus, die Sie wiederherstellen möchten.';
+
+  @override
+  String get restoreChooseFile => 'Datei auswählen';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return 'Geben Sie das Passwort für $name ein';
+  }
+
+  @override
+  String get restoreOpen => 'Öffnen';
+
+  @override
+  String get restoreWrongPassword => 'Falsches Passwort';
+
+  @override
+  String get restoreErrCorrupted =>
+      'Die Sicherungsdatei ist beschädigt oder unvollständig. Auf diesem Telefon wurde nichts geändert.';
+
+  @override
+  String get restoreErrNotBackup => 'Dies ist keine Smart-Warranty-Sicherung.';
+
+  @override
+  String get restoreErrNewer =>
+      'Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisieren Sie die App und versuchen Sie es erneut.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added neue Gegenstände · $existing bereits vorhanden (übersprungen) · $missing Fotos fehlen';
+  }
+
+  @override
+  String get restoreNoFiles =>
+      'Diese Sicherung enthält keine Fotos oder Belege.';
+
+  @override
+  String get restoreThumbsOnly => 'Diese Sicherung enthält nur Vorschaubilder.';
+
+  @override
+  String get restoreUpdateExisting =>
+      'Vorhandene Gegenstände aktualisieren, wenn die Sicherung neuer ist';
+
+  @override
+  String get restoreAction => 'Wiederherstellen';
+
+  @override
+  String get restoring => 'Wird wiederhergestellt…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return '$added Gegenstände wiederhergestellt';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return '$count bereits vorhandene Gegenstände wurden übersprungen';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '$count Gegenstände wurden aktualisiert';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '$count Dateien konnten nicht wiederhergestellt werden';
+  }
+
+  @override
+  String get restoreFailedStorage =>
+      'Nicht genügend freier Speicherplatz zum Wiederherstellen.';
+
+  @override
+  String get backupBannerTitle => 'Sichern Sie Ihre Gegenstände';
+
+  @override
+  String get backupBannerBody =>
+      'Es sind mehr als 30 Tage vergangen. Erstellen Sie eine Sicherung, damit ein verlorenes Telefon Ihre Belege nicht mitnimmt.';
+
+  @override
+  String get backupBannerAction => 'Sichern';
+
+  @override
+  String get backupBannerDismiss => 'Schließen';
+
+  @override
+  String get csvImportTitle => 'CSV importieren';
+
+  @override
+  String get csvImportSubtitle => 'Gegenstände aus einer Tabelle hinzufügen';
+
+  @override
+  String get csvExportTitle => 'CSV exportieren';
+
+  @override
+  String get csvExportSubtitle => 'Ihre Gegenstände als Tabelle speichern';
+
+  @override
+  String get csvPickPrompt =>
+      'Wählen Sie eine CSV-Datei aus. Die Spalten werden automatisch zugeordnet und Sie können sie im nächsten Schritt anpassen.';
+
+  @override
+  String get csvPickAction => 'Datei auswählen';
+
+  @override
+  String get csvErrTooLarge => 'Die Datei ist größer als 5 MB.';
+
+  @override
+  String get csvErrUnreadable => 'Die Datei konnte nicht gelesen werden.';
+
+  @override
+  String get csvErrEmpty => 'Die Datei enthält keine Datenzeilen.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows Zeilen · $columns Spalten';
+  }
+
+  @override
+  String get csvMapTitle => 'Spalten den Feldern von Smart Warranty zuordnen';
+
+  @override
+  String get csvMapSkip => 'Überspringen';
+
+  @override
+  String get csvMapUnrecognized => 'Nicht erkannt';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'z. B. $sample';
+  }
+
+  @override
+  String get csvMapNameRequired =>
+      'Ordnen Sie dem Feld „Name“ eine Spalte zu, um fortzufahren';
+
+  @override
+  String get csvPreviewTitle => 'Erste 3 Zeilen';
+
+  @override
+  String get csvImportAction => 'Importieren';
+
+  @override
+  String get csvImportFailed =>
+      'Import nicht möglich. Es wurde nichts hinzugefügt.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'Hinzugefügt $added · Duplikate $duplicates · Fehler $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count weitere Gegenstände erfordern Premium';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'Der kostenlose Tarif fasst 25 Gegenstände. Führen Sie ein Upgrade durch, um den Rest hinzuzufügen.';
+
+  @override
+  String get csvViewErrors => 'Fehlerzeilen anzeigen';
+
+  @override
+  String get csvErrorsTitle => 'Zeilen mit Fehlern';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'Zeile $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'Teilen';
+
+  @override
+  String get csvDone => 'Fertig';
+
+  @override
+  String get csvRowDateInvalid => 'Das Datum ist ungültig';
+
+  @override
+  String get csvRowPriceUnreadable => 'Der Preis kann nicht gelesen werden';
+
+  @override
+  String get csvRowMonthsUnreadable =>
+      'Die Garantiemonate können nicht gelesen werden';
+
+  @override
+  String get csvRowCategoryTooLong => 'Der Kategoriename ist zu lang';
+
+  @override
+  String get csvRowRoomTooLong => 'Der Raumname ist zu lang';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => 'Name';
+
+  @override
+  String get csvFieldCategory => 'Kategorie';
+
+  @override
+  String get csvFieldRoom => 'Raum';
+
+  @override
+  String get csvFieldBrand => 'Marke';
+
+  @override
+  String get csvFieldModel => 'Modell';
+
+  @override
+  String get csvFieldSerial => 'Seriennummer';
+
+  @override
+  String get csvFieldBarcode => 'Barcode';
+
+  @override
+  String get csvFieldPurchaseDate => 'Kaufdatum';
+
+  @override
+  String get csvFieldPrice => 'Preis';
+
+  @override
+  String get csvFieldCurrency => 'Währung';
+
+  @override
+  String get csvFieldRetailer => 'Händler';
+
+  @override
+  String get csvFieldInvoiceNo => 'Rechnungsnummer';
+
+  @override
+  String get csvFieldWarrantyMonths => 'Garantiemonate';
+
+  @override
+  String get csvFieldWarrantyEnd => 'Garantieende';
+
+  @override
+  String get csvFieldStatus => 'Status';
+
+  @override
+  String get csvFieldNotes => 'Notizen';
+
+  @override
+  String get csvExportDelimiter => 'Trennzeichen';
+
+  @override
+  String get csvDelimComma => 'Komma ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'Semikolon ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'Verwenden Sie ein Semikolon, wenn Ihre Tabellenkalkulation alles in einer Spalte öffnet.';
+
+  @override
+  String get csvExportAction => 'Exportieren';
+
+  @override
+  String get csvExportFailed => 'Die Datei konnte nicht exportiert werden.';
+
+  @override
+  String get settingsVersionTitle => 'Version';
+
+  @override
+  String get diagnosticsTitle => 'Diagnose';
+
+  @override
+  String get diagnosticsScheduled => 'Geplante Erinnerungen';
+
+  @override
+  String get diagnosticsSchedulerError => 'Letzter Planerfehler';
+
+  @override
+  String get diagnosticsNone => 'Keine';
+
+  @override
+  String get diagnosticsDataSize => 'Datengröße';
+
+  @override
+  String get galleryTitle => 'Design-Galerie';
+
+  @override
+  String get galleryItemFridge => 'Kühlschrank';
+
+  @override
+  String get galleryItemWasher => 'Waschmaschine';
+
+  @override
+  String get galleryItemMicrowave => 'Mikrowelle';
+
+  @override
+  String get galleryItemFan => 'Standventilator';
+
+  @override
+  String get galleryRoom => 'Küche';
+
+  @override
+  String get galleryPaywallTitle => 'Limit von 25 Gegenständen';
+
+  @override
+  String get galleryPaywallBody =>
+      'Führen Sie ein Upgrade durch, um beliebig viele hinzuzufügen.';
+
+  @override
+  String get galleryButtonSave => 'Speichern';
+
+  @override
+  String get galleryButtonTonal => 'Tonal';
+
+  @override
+  String get galleryButtonCancel => 'Abbrechen';
+
+  @override
+  String get galleryButtonText => 'Text';
+
+  @override
+  String get galleryEmptyTitle => 'Noch keine Gegenstände';
+
+  @override
+  String get galleryEmptyBody =>
+      'Fügen Sie Ihren ersten Gegenstand hinzu, um seine Garantie zu verfolgen.';
+
+  @override
+  String get galleryEmptyAction => 'Gegenstand hinzufügen';
+
+  @override
+  String get settingsSupportSection => 'Support';
+
+  @override
+  String get feedbackTitle => 'Feedback senden';
+
+  @override
+  String get feedbackSubtitle => 'Schreiben Sie uns mit Ihren Geräteangaben';
+
+  @override
+  String get feedbackPreviewTitle => 'Vorschau Ihrer E-Mail';
+
+  @override
+  String get feedbackPreviewNote =>
+      'Ihre E-Mail enthält nur diese Angaben. Ihre Gegenstände werden nie mitgesendet.';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'Gerät: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'App-Version: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'Sprache: $value';
+  }
+
+  @override
+  String get feedbackSend => 'Senden';
+
+  @override
+  String get feedbackSubject => 'Smart-Warranty-Feedback';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'Keine E-Mail-App gefunden. Adresse kopiert: $email';
+  }
+
+  @override
+  String get rateTitle => 'App bewerten';
+
+  @override
+  String get shareTitle => 'Einem Freund empfehlen';
+
+  @override
+  String shareText(String url) {
+    return 'Ich verwalte meine Garantien in Smart Warranty. Die App ist privat und funktioniert offline: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'Rechtliches';
+
+  @override
+  String get privacyPolicyTitle => 'Datenschutzerklärung';
+
+  @override
+  String get termsTitle => 'Nutzungsbedingungen';
+
+  @override
+  String get licensesTitle => 'Open-Source-Lizenzen';
+
+  @override
+  String get settingsDangerSection => 'Gefahrenbereich';
+
+  @override
+  String get wipeTitle => 'Alle Daten löschen';
+
+  @override
+  String get wipeSubtitle =>
+      'Alle Gegenstände, Dateien und Einstellungen auf diesem Gerät löschen';
+
+  @override
+  String get wipeDialogTitle => 'Alle Daten löschen?';
+
+  @override
+  String get wipeDialogBody =>
+      'Alle Gegenstände, Fotos, Dokumente, Erinnerungen und Einstellungen auf diesem Gerät werden gelöscht und können nicht wiederhergestellt werden. Sicherungsdateien (.swbackup) und bereits exportierte CSV-Dateien bleiben dort, wo Sie sie gespeichert haben. Ihr Premium-Abo gehört zu Ihrem Google-Play-Konto und ist nicht betroffen.';
+
+  @override
+  String get wipeConfirmWord => 'LÖSCHEN';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'Geben Sie zur Bestätigung $word ein';
+  }
+
+  @override
+  String get wipeConfirmButton => 'Alles löschen';
+
+  @override
+  String get wipeRunning => 'Wird gelöscht…';
+
+  @override
+  String get wipeFailed =>
+      'Es konnte nicht alles gelöscht werden. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get wipeRetry => 'Erneut versuchen';
+
+  @override
+  String get actionRetry => 'Erneut versuchen';
+
+  @override
+  String get unreadableTitle =>
+      'Die verschlüsselten Daten können nicht gelesen werden';
+
+  @override
+  String get unreadableBody =>
+      'Die Daten der App wurden möglicherweise gelöscht. Stellen Sie sie aus einer Sicherung wieder her, falls vorhanden.';
+
+  @override
+  String get unreadableAction => 'Wiederherstellen';
+
+  @override
+  String get settingsLanguageTitle => 'Sprache';
+
+  @override
+  String get settingsLanguageSystem => 'Systemstandard';
+}

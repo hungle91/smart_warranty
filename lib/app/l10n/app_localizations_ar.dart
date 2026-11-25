@@ -1,0 +1,2295 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => 'الرئيسية';
+
+  @override
+  String get homeEmpty => 'لا توجد أغراض بعد';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get categoriesAndRooms => 'الفئات والغرف';
+
+  @override
+  String get categoriesTab => 'الفئات';
+
+  @override
+  String get roomsTab => 'الغرف';
+
+  @override
+  String get unnamedItem => 'بلا اسم';
+
+  @override
+  String get uncategorized => 'بدون فئة';
+
+  @override
+  String get createNew => '+ إنشاء جديد';
+
+  @override
+  String get searchHint => 'بحث';
+
+  @override
+  String get noResults => 'لا توجد نتائج';
+
+  @override
+  String get actionRename => 'إعادة التسمية';
+
+  @override
+  String get actionHide => 'إخفاء';
+
+  @override
+  String get actionUnhide => 'إظهار';
+
+  @override
+  String get actionDelete => 'حذف';
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get hiddenBadge => 'مخفي';
+
+  @override
+  String get newCategoryTitle => 'فئة جديدة';
+
+  @override
+  String get newRoomTitle => 'غرفة جديدة';
+
+  @override
+  String get renameTitle => 'إعادة التسمية';
+
+  @override
+  String get nameLabel => 'الاسم';
+
+  @override
+  String get errNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get errNameTooLong => 'يجب ألا يزيد الاسم على 40 حرفًا';
+
+  @override
+  String get errNameDuplicate => 'هذا الاسم مستخدم بالفعل';
+
+  @override
+  String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String deleteTitle(String name) {
+    return 'حذف \"$name\"؟';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيُنقل $count غرض إلى «بدون فئة».',
+      many: 'سيُنقل $count غرضًا إلى «بدون فئة».',
+      few: 'ستُنقل $count أغراض إلى «بدون فئة».',
+      two: 'سيُنقل غرضان إلى «بدون فئة».',
+      one: 'سيُنقل غرض واحد إلى «بدون فئة».',
+      zero: 'لن يتأثر أي غرض.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'تلفزيون';
+
+  @override
+  String get catMobile => 'هاتف';
+
+  @override
+  String get catLaptop => 'كمبيوتر';
+
+  @override
+  String get catAirConditioner => 'مكيف هواء';
+
+  @override
+  String get catWashingMachine => 'غسالة';
+
+  @override
+  String get catRefrigerator => 'ثلاجة';
+
+  @override
+  String get catWaterPurifier => 'منقي مياه';
+
+  @override
+  String get catVehicle => 'مركبة';
+
+  @override
+  String get catElectrical => 'كهربائيات / مولد';
+
+  @override
+  String get catFurniture => 'أثاث';
+
+  @override
+  String get catTools => 'أدوات';
+
+  @override
+  String get catJewelry => 'مجوهرات';
+
+  @override
+  String get catOther => 'أخرى';
+
+  @override
+  String get roomLiving => 'غرفة المعيشة';
+
+  @override
+  String get roomBedroom => 'غرفة النوم';
+
+  @override
+  String get roomKitchen => 'المطبخ';
+
+  @override
+  String get roomBathroom => 'الحمام';
+
+  @override
+  String get roomOffice => 'مكتب منزلي';
+
+  @override
+  String get roomGarage => 'المرآب';
+
+  @override
+  String get roomBalcony => 'الشرفة';
+
+  @override
+  String get itemFormNewTitle => 'إضافة غرض';
+
+  @override
+  String get itemFormEditTitle => 'تعديل الغرض';
+
+  @override
+  String get closeTooltip => 'إغلاق';
+
+  @override
+  String get fieldName => 'اسم الغرض';
+
+  @override
+  String get requiredMark => 'مطلوب';
+
+  @override
+  String get fieldCategory => 'الفئة';
+
+  @override
+  String get fieldRoom => 'الغرفة';
+
+  @override
+  String get sectionPurchase => 'الشراء';
+
+  @override
+  String get fieldPurchaseDate => 'تاريخ الشراء';
+
+  @override
+  String get fieldPrice => 'السعر';
+
+  @override
+  String get fieldRetailer => 'البائع';
+
+  @override
+  String get sectionWarranty => 'الضمان';
+
+  @override
+  String get modeMonths => 'أشهر';
+
+  @override
+  String get modeUntil => 'تاريخ الانتهاء';
+
+  @override
+  String get fieldMonths => 'الأشهر';
+
+  @override
+  String get monthsSuffix => 'أشهر';
+
+  @override
+  String get fieldExpiryDate => 'ينتهي الضمان في';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'ينتهي في: $date';
+  }
+
+  @override
+  String get sectionProduct => 'تفاصيل المنتج';
+
+  @override
+  String get fieldBrand => 'العلامة التجارية';
+
+  @override
+  String get fieldModel => 'الطراز';
+
+  @override
+  String get fieldSerial => 'الرقم التسلسلي';
+
+  @override
+  String get fieldBarcode => 'الباركود';
+
+  @override
+  String get sectionInvoice => 'الإيصال والملاحظات';
+
+  @override
+  String get fieldInvoiceNo => 'رقم الفاتورة';
+
+  @override
+  String get fieldNotes => 'ملاحظات';
+
+  @override
+  String get clearDate => 'مسح التاريخ';
+
+  @override
+  String get errItemNameTooLong => 'يجب ألا يزيد الاسم على 160 حرفًا';
+
+  @override
+  String get errPurchaseInFuture => 'لا يمكن أن يكون تاريخ الشراء في المستقبل';
+
+  @override
+  String get errNeedPurchaseDate => 'تاريخ الشراء مطلوب لحساب تاريخ الانتهاء';
+
+  @override
+  String get errEndBeforePurchase =>
+      'لا يمكن أن يسبق تاريخ الانتهاء تاريخ الشراء';
+
+  @override
+  String get errPriceNegative => 'لا يمكن أن يكون السعر سالبًا';
+
+  @override
+  String get errPriceInvalid => 'أدخل مبلغًا صالحًا';
+
+  @override
+  String get errMonthsRange => 'أدخل من 0 إلى 600 شهر';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'النص طويل جدًا (الحد الأقصى $max حرفًا)';
+  }
+
+  @override
+  String get discardTitle => 'تجاهل التغييرات؟';
+
+  @override
+  String get discardKeepEditing => 'متابعة التعديل';
+
+  @override
+  String get discardConfirm => 'تجاهل';
+
+  @override
+  String get draftFoundTitle => 'لديك مسودة غير محفوظة';
+
+  @override
+  String get draftRestore => 'استعادة';
+
+  @override
+  String get saveErrNotFound => 'هذا الغرض لم يعد موجودًا.';
+
+  @override
+  String get saveErrStale =>
+      'تم تغيير هذا الغرض من مكان آخر. ارجع وافتحه مرة أخرى.';
+
+  @override
+  String get saveErrCrypto => 'تعذّرت حماية البيانات المشفرة أو قراءتها.';
+
+  @override
+  String get saveErrStorage => 'مساحة التخزين غير كافية.';
+
+  @override
+  String get loadErrCrypto =>
+      'تعذّرت قراءة البيانات المشفرة. استعدها من نسخة احتياطية.';
+
+  @override
+  String get loadErrNotFound => 'لم يتم العثور على الغرض.';
+
+  @override
+  String get navReminders => 'التذكيرات';
+
+  @override
+  String get navReports => 'التقارير';
+
+  @override
+  String get emptyHomeTitle => 'ابدأ بأغلى أغراضك ثمنًا';
+
+  @override
+  String get emptyHomeBody =>
+      'أضف أول غرض وسيتتبع Smart Warranty ضمانه ويذكّرك قبل انتهائه.';
+
+  @override
+  String get emptyHomeAction => 'إضافة غرض';
+
+  @override
+  String get quickAddTitle => 'إضافة غرض';
+
+  @override
+  String get quickAddScanReceipt => 'مسح إيصال';
+
+  @override
+  String get quickAddScanReceiptHint => 'يملأ الاسم والتاريخ والسعر';
+
+  @override
+  String get quickAddManual => 'إدخال يدوي';
+
+  @override
+  String get quickAddPickExisting => 'اختيار صورة أو PDF';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تبقّت $count عملية مسح مجانية هذا الشهر',
+      many: 'تبقّت $count عملية مسح مجانية هذا الشهر',
+      few: 'تبقّت $count عمليات مسح مجانية هذا الشهر',
+      two: 'تبقّت عمليتا مسح مجانيتان هذا الشهر',
+      one: 'تبقّت عملية مسح مجانية واحدة هذا الشهر',
+      zero: 'لا توجد عمليات مسح مجانية متبقية هذا الشهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'لا توجد عمليات مسح مجانية متبقية هذا الشهر';
+
+  @override
+  String get quickAddPickPhoto => 'صورة';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip => 'ضع الإيصال على سطح داكن في إضاءة جيدة';
+
+  @override
+  String get cameraPrimerBody =>
+      'هل تسمح بالوصول إلى الكاميرا لتصوير الإيصال؟ تبقى الصورة على جهازك.';
+
+  @override
+  String get cameraDeniedBody =>
+      'لم يتم منح الإذن بالوصول إلى الكاميرا. لا يزال بإمكانك اختيار صورة موجودة.';
+
+  @override
+  String get cameraBlockedBody =>
+      'الوصول إلى الكاميرا متوقف. فعّله من إعدادات النظام أو اختر صورة موجودة.';
+
+  @override
+  String get cameraAllow => 'سماح';
+
+  @override
+  String get cameraChoosePhoto => 'اختيار صورة';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get openCamera => 'فتح الكاميرا';
+
+  @override
+  String get actionClose => 'إغلاق';
+
+  @override
+  String get fabAddItem => 'إضافة غرض';
+
+  @override
+  String itemDeleted(String name) {
+    return 'تم حذف $name';
+  }
+
+  @override
+  String get actionUndo => 'تراجع';
+
+  @override
+  String get actionRestore => 'استعادة';
+
+  @override
+  String get recentlyDeletedTitle => 'المحذوفات الأخيرة';
+
+  @override
+  String get recentlyDeletedEmpty => 'لا شيء محذوف';
+
+  @override
+  String get recentlyDeletedNote =>
+      'تُحفظ الأغراض المحذوفة 30 يومًا لتتمكن من استعادتها.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يتبقى $count يوم',
+      many: 'يتبقى $count يومًا',
+      few: 'تتبقى $count أيام',
+      two: 'يتبقى يومان',
+      one: 'يتبقى يوم واحد',
+      zero: 'انتهت المهلة',
+    );
+    return 'حُذف في $date · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return 'تمت استعادة $name';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return 'استعادة $name';
+  }
+
+  @override
+  String get actionEdit => 'تعديل';
+
+  @override
+  String get itemMenuTooltip => 'المزيد من الإجراءات';
+
+  @override
+  String get statusActive => 'ضمن الضمان';
+
+  @override
+  String get statusExpiringSoon => 'ينتهي قريبًا';
+
+  @override
+  String get statusExpired => 'منتهي';
+
+  @override
+  String get statusNone => 'لا توجد معلومات ضمان';
+
+  @override
+  String get remainingLastDay => 'اليوم آخر يوم في الضمان';
+
+  @override
+  String get expiredYesterday => 'انتهى أمس';
+
+  @override
+  String get warrantyNoInfo => 'لا توجد معلومات ضمان بعد';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شهر',
+      many: '$count شهرًا',
+      few: '$count أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+      zero: '0 شهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سنة',
+      many: '$count سنة',
+      few: '$count سنوات',
+      two: 'سنتان',
+      one: 'سنة واحدة',
+      zero: '0 سنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return 'المتبقي $text';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return 'انتهى منذ $text';
+  }
+
+  @override
+  String get attachStripLabel => 'المرفقات';
+
+  @override
+  String get attachAddPhoto => '+ صورة';
+
+  @override
+  String get attachAddReceipt => '+ إيصال';
+
+  @override
+  String get attachSheetTitle => 'إضافة ملف';
+
+  @override
+  String get attachKindHeading => 'نوع الملف';
+
+  @override
+  String get kindPhoto => 'صورة';
+
+  @override
+  String get kindReceipt => 'إيصال';
+
+  @override
+  String get kindWarrantyCard => 'بطاقة الضمان';
+
+  @override
+  String get kindManual => 'دليل الاستخدام';
+
+  @override
+  String get kindServiceBill => 'فاتورة الخدمة';
+
+  @override
+  String get kindOther => 'أخرى';
+
+  @override
+  String get attachSourceCamera => 'التقاط صورة';
+
+  @override
+  String get attachSourceGallery => 'اختيار صورة';
+
+  @override
+  String get attachSourcePdf => 'اختيار ملف PDF';
+
+  @override
+  String get attachRemove => 'إزالة الملف';
+
+  @override
+  String get attachProcessing => 'جارٍ معالجة الملف';
+
+  @override
+  String get attachErrStorageFull =>
+      'مساحة التخزين ممتلئة. أفرغ بعض المساحة وحاول مرة أخرى.';
+
+  @override
+  String get attachErrTooLarge =>
+      'هذا الملف كبير جدًا (الحد الأقصى 25 ميغابايت).';
+
+  @override
+  String get attachErrUnsupported =>
+      'الملفات المدعومة هي JPEG وPNG وWebP وPDF فقط.';
+
+  @override
+  String get attachErrCorrupt => 'تعذّرت قراءة هذا الملف.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حفظ الغرض، لكن تعذّر إرفاق $count ملف.',
+      many: 'تم حفظ الغرض، لكن تعذّر إرفاق $count ملفًا.',
+      few: 'تم حفظ الغرض، لكن تعذّر إرفاق $count ملفات.',
+      two: 'تم حفظ الغرض، لكن تعذّر إرفاق ملفين.',
+      one: 'تم حفظ الغرض، لكن تعذّر إرفاق ملف واحد.',
+      zero: 'تم حفظ الغرض.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => 'تكرار';
+
+  @override
+  String get actionShareInfo => 'مشاركة المعلومات';
+
+  @override
+  String get itemDuplicated => 'تم تكرار الغرض';
+
+  @override
+  String get openInvoice => 'فتح الإيصال';
+
+  @override
+  String get addWarrantyInfo => 'إضافة ضمان';
+
+  @override
+  String get detailSectionProduct => 'المنتج';
+
+  @override
+  String get serialShow => 'إظهار';
+
+  @override
+  String get serialHide => 'إخفاء';
+
+  @override
+  String get serialCopy => 'نسخ';
+
+  @override
+  String get serialCopied => 'تم نسخ الرقم التسلسلي';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (نسخة)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'الصور والمستندات ($count)';
+  }
+
+  @override
+  String get viewerActionShare => 'مشاركة';
+
+  @override
+  String get viewerActionChangeKind => 'تغيير النوع';
+
+  @override
+  String get viewerChangeKindTitle => 'تغيير نوع الملف';
+
+  @override
+  String get viewerEncryptedNote =>
+      'الملفات مشفرة على هذا الجهاز. عند المشاركة تُرسل نسخة غير مشفرة.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'الصفحة $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'الصفحة $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'الصفحة $page من $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'عرض أول $count صفحات فقط';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind، $name، الملف $index من $total';
+  }
+
+  @override
+  String get homeSearchHint => 'ابحث عن الأغراض أو العلامة أو الرقم التسلسلي…';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get sortLabel => 'ترتيب';
+
+  @override
+  String get sortExpiry => 'الأقرب انتهاءً أولًا';
+
+  @override
+  String get sortName => 'الاسم';
+
+  @override
+  String get sortPurchaseDate => 'تاريخ الشراء';
+
+  @override
+  String get sortPrice => 'السعر';
+
+  @override
+  String get noMatchesTitle => 'لم يتم العثور على أغراض';
+
+  @override
+  String get clearFilters => 'مسح عوامل التصفية';
+
+  @override
+  String get settingsExpiringTitle => 'حد \"ينتهي قريبًا\"';
+
+  @override
+  String get settingsExpiringHint =>
+      'تُعدّ الأغراض التي ينتهي ضمانها خلال هذا العدد من الأيام منتهية قريبًا.';
+
+  @override
+  String get attentionTitle => 'تحتاج إلى انتباه';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get tileValueLabel => 'القيمة الإجمالية';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count غرض',
+      many: '$count غرضًا',
+      few: '$count أغراض',
+      two: 'غرضان',
+      one: 'غرض واحد',
+      zero: 'لا أغراض',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return '$count تنتهي قريبًا';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return '$count منتهية';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملة أخرى',
+      many: '$count عملة أخرى',
+      few: '$count عملات أخرى',
+      two: 'عملتان أخريان',
+      one: 'عملة أخرى',
+      zero: 'لا عملات أخرى',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count غرض',
+      many: '$count غرضًا',
+      few: '$count أغراض',
+      two: 'غرضان',
+      one: 'غرض واحد',
+      zero: 'لا أغراض',
+    );
+    return '$_temp0 تنتهي قريبًا، اضغط للتصفية';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count غرض',
+      many: '$count غرضًا',
+      few: '$count أغراض',
+      two: 'غرضان',
+      one: 'غرض واحد',
+      zero: 'لا أغراض',
+    );
+    return '$_temp0 منتهية، اضغط للتصفية';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'القيمة الإجمالية $amount';
+  }
+
+  @override
+  String get tileValueNone => 'لا توجد أسعار بعد';
+
+  @override
+  String get reportsAddPrice => 'أضف سعر الشراء لعرض القيمة الإجمالية';
+
+  @override
+  String reportsActive(int count) {
+    return '$count ضمن الضمان';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'الضمان عبر الزمن';
+
+  @override
+  String get reportsTimelineHint =>
+      'الأغراض التي ينتهي ضمانها كل شهر، خلال الأشهر الـ12 القادمة';
+
+  @override
+  String get reportsChartSemantics =>
+      'مخطط شريطي لانتهاء الضمانات خلال الأشهر الـ12 القادمة. يعرض الجدول أدناه كل شهر.';
+
+  @override
+  String get reportsTableToggle => 'عرض كجدول';
+
+  @override
+  String get reportsTableMonth => 'الشهر';
+
+  @override
+  String get reportsTableCount => 'الأغراض المنتهية';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count أغراض';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'حسب الغرفة / الفئة';
+
+  @override
+  String get reportsFromV11 => 'ابتداءً من الإصدار 1.1';
+
+  @override
+  String get reportsExportPdf => 'تصدير تقرير PDF للتأمين';
+
+  @override
+  String get reportPdfTitle => 'تقرير الضمان للتأمين';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'تاريخ الإنشاء: $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'المالك: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'الأغراض: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'ضمن الضمان: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'القيمة الإجمالية: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'الغرض';
+
+  @override
+  String get reportPdfColumnBrandModel => 'العلامة / الطراز';
+
+  @override
+  String get reportPdfColumnSerial => 'الرقم التسلسلي';
+
+  @override
+  String get reportPdfColumnPurchased => 'الشراء';
+
+  @override
+  String get reportPdfColumnPrice => 'السعر';
+
+  @override
+  String get reportPdfColumnStatus => 'الضمان';
+
+  @override
+  String get reportPdfAppendix => 'ملحق: الإيصالات';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'الإيصال: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return 'تعذّر تضمين $count صور في هذا التقرير';
+  }
+
+  @override
+  String get reportPdfFooter => 'الأسعار كما سجّلها المالك';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'الصفحة $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => 'تقرير PDF للتأمين';
+
+  @override
+  String get reportScopeTitle => 'ما يتم تضمينه';
+
+  @override
+  String get reportScopeStatus => 'الحالة';
+
+  @override
+  String get reportScopePick => 'اختر…';
+
+  @override
+  String get reportOptPhotos => 'تضمين صور الأغراض';
+
+  @override
+  String get reportOptReceipts => 'تضمين الإيصالات في الملحق';
+
+  @override
+  String get reportOptMask => 'إخفاء الأرقام التسلسلية';
+
+  @override
+  String get reportOptMaskHint => 'تظهر آخر 4 أحرف فقط';
+
+  @override
+  String get reportOptOwner => 'اسم المالك (اختياري)';
+
+  @override
+  String get reportPreviewTitle => 'معاينة الصفحة 1';
+
+  @override
+  String get reportPreviewEmpty => 'لا توجد أغراض في هذا النطاق';
+
+  @override
+  String get reportPreviewFailed => 'تعذّر عرض المعاينة';
+
+  @override
+  String get reportExportAction => 'تصدير ومشاركة';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'جارٍ إنشاء PDF… $done/$total أغراض';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return 'تعذّر تضمين $count صور في التقرير';
+  }
+
+  @override
+  String get reportExportFailed => 'تعذّر إنشاء ملف PDF';
+
+  @override
+  String get notifChannelWarranty => 'تذكيرات الضمان';
+
+  @override
+  String get notifChannelMaintenance => 'الصيانة';
+
+  @override
+  String get notifChannelCustom => 'تذكيرات مخصصة';
+
+  @override
+  String get notifTitleLastDay => 'اليوم آخر يوم في الضمان';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'يتبقى $days يوم على انتهاء الضمان',
+      many: 'يتبقى $days يومًا على انتهاء الضمان',
+      few: 'تتبقى $days أيام على انتهاء الضمان',
+      two: 'يتبقى يومان على انتهاء الضمان',
+      one: 'يتبقى يوم واحد على انتهاء الضمان',
+      zero: 'اليوم آخر يوم في الضمان',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'الضمان على وشك الانتهاء';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: افحصه وطالب بالضمان إذا لزم الأمر';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: ينتهي الضمان في $date (يتبقى $days يوم)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count ضمانات تنتهي قريبًا';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: اليوم';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: يتبقى $days يوم';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody => 'ضمان على وشك الانتهاء. افتح التطبيق للاطلاع.';
+
+  @override
+  String get notifGroupHiddenBody => 'افتح التطبيق للاطلاع.';
+
+  @override
+  String get notifActionView => 'عرض';
+
+  @override
+  String get notifActionSnoozeSevenDays => 'تأجيل 7 أيام';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'تأجيل إلى آخر يوم';
+
+  @override
+  String get notifActionDone => 'تم';
+
+  @override
+  String get notifActionMute => 'إيقاف التذكير';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'القادمة ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'المتأخرة ($count)';
+  }
+
+  @override
+  String get remSegDone => 'المنجزة';
+
+  @override
+  String get remGroupToday => 'اليوم';
+
+  @override
+  String get remGroupThisWeek => 'هذا الأسبوع';
+
+  @override
+  String get remGroupThisMonth => 'هذا الشهر';
+
+  @override
+  String get remGroupLater => 'لاحقًا';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return 'ينتهي ضمان $name خلال $_temp0';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return 'ينتهي ضمان $name اليوم';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'ينتهي الضمان: $date';
+  }
+
+  @override
+  String get remActionDone => 'تم';
+
+  @override
+  String get remDoneSnack => 'تم وضع علامة الإنجاز';
+
+  @override
+  String get remSnoozedSevenDays => 'تم التأجيل 7 أيام';
+
+  @override
+  String get remSnoozedToLastDay => 'تم التأجيل إلى آخر يوم';
+
+  @override
+  String get remEmptyUpcoming =>
+      'لا شيء لتذكيرك به خلال الـ30 يومًا القادمة. أنت على اطلاع تام!';
+
+  @override
+  String get remEmptyOverdue => 'لا توجد تذكيرات متأخرة.';
+
+  @override
+  String get remEmptyDone => 'لا توجد تذكيرات منجزة بعد.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '$count تذكيرات تحتاج إلى انتباه';
+  }
+
+  @override
+  String get remSwipeDone => 'اسحب لليمين لوضع علامة الإنجاز';
+
+  @override
+  String remTitleEnded(String name) {
+    return 'انتهى ضمان $name';
+  }
+
+  @override
+  String get setRemSection => 'التذكيرات';
+
+  @override
+  String get setRemEnabled => 'تذكيرات الضمان';
+
+  @override
+  String get setRemOffsets => 'أيام التذكير الافتراضية';
+
+  @override
+  String get setRemTime => 'وقت التذكير';
+
+  @override
+  String remOffsetsValue(String days) {
+    return 'قبل $days يومًا';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'اختر متى تريد أن تُذكَّر قبل انتهاء الضمان.';
+
+  @override
+  String get remOffsetOnDay => 'في اليوم الأخير';
+
+  @override
+  String get remOffsetsUseDefault => 'استخدام الافتراضي';
+
+  @override
+  String get remOffsetsNeedOne => 'اختر خيارًا واحدًا على الأقل';
+
+  @override
+  String get formRemSection => 'التذكيرات';
+
+  @override
+  String get formRemSwitch => 'ذكّرني بهذا الضمان';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'التذكير قبل: $value يومًا';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'التذكيرات ($count قادمة)';
+  }
+
+  @override
+  String get detailRemOff => 'تذكيرات الضمان: متوقفة';
+
+  @override
+  String get remFilterClear => 'عرض كل التذكيرات';
+
+  @override
+  String get remBannerOff => 'الإشعارات متوقفة';
+
+  @override
+  String get remBannerEnable => 'تفعيل';
+
+  @override
+  String get primerTitle => 'احصل على التذكير في الوقت المناسب';
+
+  @override
+  String get primerBody =>
+      'يمكن لـ Smart Warranty إشعارك قبل انتهاء الضمان. تبقى التذكيرات على هذا الجهاز.';
+
+  @override
+  String get primerAllow => 'سماح';
+
+  @override
+  String get primerLater => 'ليس الآن';
+
+  @override
+  String get notifHiddenCustomBody => 'لديك تذكير. افتح التطبيق للاطلاع.';
+
+  @override
+  String get remAdd => 'إضافة تذكير';
+
+  @override
+  String get remDeletedSnack => 'تم حذف التذكير';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم',
+      many: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم',
+      zero: '0 يوم',
+    );
+    return 'يتكرر كل $_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => 'تذكير جديد';
+
+  @override
+  String get remFormEditTitle => 'تعديل التذكير';
+
+  @override
+  String get remFieldItem => 'الغرض';
+
+  @override
+  String get remFieldTitle => 'العنوان';
+
+  @override
+  String get remFieldDate => 'التاريخ';
+
+  @override
+  String get remFieldTime => 'الوقت';
+
+  @override
+  String get remFieldRepeat => 'التكرار';
+
+  @override
+  String get remRepeatNone => 'بدون تكرار';
+
+  @override
+  String get remRepeatEveryN => 'كل n يوم';
+
+  @override
+  String get remRepeatDaysField => 'الأيام بين التذكيرات';
+
+  @override
+  String get remErrItem => 'اختر غرضًا';
+
+  @override
+  String get remErrTitle => 'أدخل عنوانًا';
+
+  @override
+  String get remErrTitleLong => 'استخدم 80 حرفًا على الأكثر';
+
+  @override
+  String get remErrDate => 'اختر تاريخًا';
+
+  @override
+  String get remErrPast => 'اختر اليوم أو تاريخًا لاحقًا';
+
+  @override
+  String get remErrRepeat => 'استخدم رقمًا من 1 إلى 365';
+
+  @override
+  String get scanReviewTitle => 'مراجعة التفاصيل';
+
+  @override
+  String get scanReading => 'جارٍ قراءة الإيصال…';
+
+  @override
+  String scanFoundCount(int count) {
+    return 'تم العثور على $count تفاصيل';
+  }
+
+  @override
+  String get scanFromReceipt => 'من الإيصال';
+
+  @override
+  String get scanTapToEnter => '—  (اضغط للإدخال)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'الإيصال يذكر: $value';
+  }
+
+  @override
+  String get scanUseValue => 'استخدام';
+
+  @override
+  String get scanNothingRead =>
+      'تعذّرت قراءة أي نص على الإيصال. لا يزال بإمكانك إدخاله يدويًا – الصورة مرفقة.';
+
+  @override
+  String get scanRetake => 'إعادة التصوير';
+
+  @override
+  String get scanMoreDetails => 'المزيد من التفاصيل';
+
+  @override
+  String get scanZoomReceipt => 'تكبير صورة الإيصال';
+
+  @override
+  String get quickAddScanCode => 'مسح رمز';
+
+  @override
+  String get quickAddScanCodeHint => 'باركود أو QR';
+
+  @override
+  String get codeScanTitle => 'مسح رمز';
+
+  @override
+  String get codeScanHint => 'وجّه الكاميرا نحو باركود أو رمز QR';
+
+  @override
+  String get codeManual => 'إدخال الرمز يدويًا';
+
+  @override
+  String get codeManualLabel => 'الرمز';
+
+  @override
+  String get codeFlashTooltip => 'الفلاش';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'لقد حفظت $name من قبل';
+  }
+
+  @override
+  String get codeOpen => 'فتح';
+
+  @override
+  String get codeAddNew => 'إضافة غرض جديد بهذا الرمز';
+
+  @override
+  String get codeUseAsSerial => 'استخدامه كرقم تسلسلي؟';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'يبدو الرمز كرقم تسلسلي: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'لا';
+
+  @override
+  String get codePrimerBody =>
+      'هل تسمح بالوصول إلى الكاميرا لمسح الرموز؟ لا يغادر أي شيء جهازك.';
+
+  @override
+  String get codeDeniedBody =>
+      'لم يتم منح الإذن بالوصول إلى الكاميرا، لذا لا يمكن مسح الرموز.';
+
+  @override
+  String get codeBlockedBody =>
+      'الوصول إلى الكاميرا متوقف. فعّله من إعدادات النظام لمسح الرموز.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'حماية كاملة لمقتنيات منزلك';
+
+  @override
+  String get benefitItems => 'أغراض غير محدودة';
+
+  @override
+  String get benefitPdf => 'تقارير PDF للتأمين';
+
+  @override
+  String get benefitBackup => 'نسخ احتياطية مع الصور والإيصالات';
+
+  @override
+  String get benefitAppLock => 'قفل التطبيق';
+
+  @override
+  String get benefitOcr => 'مسح غير محدود للإيصالات';
+
+  @override
+  String get benefitAttachments => 'ملفات غير محدودة لكل غرض';
+
+  @override
+  String get benefitCsv => 'تصدير CSV';
+
+  @override
+  String get planYearly => 'الخطة السنوية';
+
+  @override
+  String get planMonthly => 'الخطة الشهرية';
+
+  @override
+  String get planLifetime => 'مدى الحياة';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/سنة';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/شهر';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'وفّر $percent%';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return 'تجربة مجانية لمدة $days يومًا';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'تجربة مجانية';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return 'جرّب مجانًا لمدة $days يومًا';
+  }
+
+  @override
+  String get paywallCtaTrial => 'جرّب مجانًا';
+
+  @override
+  String get paywallCtaBuy => 'شراء';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return 'بعد $days يومًا، $price. يمكنك الإلغاء في أي وقت على Google Play.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'بعد التجربة المجانية، $price. يمكنك الإلغاء في أي وقت على Google Play.';
+  }
+
+  @override
+  String get paywallClose => 'إغلاق';
+
+  @override
+  String get paywallRestore => 'استعادة المشتريات';
+
+  @override
+  String get paywallTerms => 'الشروط';
+
+  @override
+  String get paywallPrivacy => 'الخصوصية';
+
+  @override
+  String get paywallOfferingError => 'تعذّر تحميل الخطط.';
+
+  @override
+  String get paywallRetry => 'حاول مرة أخرى';
+
+  @override
+  String get paywallBuying => 'جارٍ معالجة عملية الشراء';
+
+  @override
+  String get paywallPending =>
+      'عملية الشراء قيد الانتظار. سيُفعَّل Premium عند اكتمالها.';
+
+  @override
+  String get paywallFailed => 'لم تتم عملية الشراء. حاول مرة أخرى لاحقًا.';
+
+  @override
+  String get restoreDone => 'تمت استعادة Premium.';
+
+  @override
+  String get restoreNone => 'لم يتم العثور على عملية شراء لاستعادتها.';
+
+  @override
+  String get restoreFailed => 'فشلت الاستعادة. لم تتغير بياناتك.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'عرض Premium';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return 'استخدمت $limit/$limit من الأغراض المجانية';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'اشترك في Premium لإضافة أي عدد من الأغراض. الأغراض الحالية تبقى كما هي.';
+
+  @override
+  String get settingsSecuritySection => 'الأمان';
+
+  @override
+  String get lockSettingTitle => 'قفل التطبيق';
+
+  @override
+  String get lockAutoLockTitle => 'القفل بعد';
+
+  @override
+  String get lockTimeoutImmediate => 'فورًا';
+
+  @override
+  String get lockTimeout1m => 'دقيقة واحدة';
+
+  @override
+  String get lockTimeout5m => '5 دقائق';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty مقفل';
+
+  @override
+  String get lockUnlock => 'إلغاء القفل';
+
+  @override
+  String get lockAuthReasonUnlock => 'إلغاء قفل Smart Warranty';
+
+  @override
+  String get lockAuthReasonEnable => 'أكّد لتفعيل قفل التطبيق';
+
+  @override
+  String get lockAuthReasonDisable => 'أكّد لإيقاف قفل التطبيق';
+
+  @override
+  String get lockEnableTitle => 'تفعيل قفل التطبيق';
+
+  @override
+  String get lockEnableBody =>
+      'لن تعرض الإشعارات أسماء الأغراض أثناء تفعيل قفل التطبيق. يمنع قفل التطبيق الآخرين من فتحه فقط، ولا يضيف تشفيرًا إضافيًا.';
+
+  @override
+  String get lockEnableConfirm => 'تفعيل';
+
+  @override
+  String get lockNoScreenLockTitle => 'عيّن قفل الشاشة أولًا';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'يستخدم قفل التطبيق قفل شاشة هاتفك. عيّن واحدًا من إعدادات النظام ثم حاول مرة أخرى.';
+
+  @override
+  String get lockOpenSecuritySettings => 'فتح إعدادات الأمان';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'الترقية إلى Premium';
+
+  @override
+  String get settingsPremiumActive => 'Premium مفعّل';
+
+  @override
+  String get settingsPremiumLifetime => 'مدى الحياة';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'صالح حتى $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'الإدارة على Google Play';
+
+  @override
+  String get settingsAppearanceSection => 'المظهر';
+
+  @override
+  String get settingsThemeTitle => 'السمة';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get settingsComfortTitle => 'العرض المريح';
+
+  @override
+  String get settingsComfortHint =>
+      'نص وأزرار أكبر، وتسميات تحت الأيقونات، وبطاقات أبسط.';
+
+  @override
+  String get settingsDynamicColorTitle => 'اللون الديناميكي';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'استخدم لون التمييز الخاص بالنظام. يتطلب Android 12 أو أحدث. تبقى ألوان حالة الضمان كما هي.';
+
+  @override
+  String get comfortPreviewItemName => 'غسالة';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'غرفة الغسيل';
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingContinue => 'متابعة';
+
+  @override
+  String get onboardingStart => 'ابدأ';
+
+  @override
+  String get onboardingStep1Title => 'كل إيصالاتك في مكان واحد';
+
+  @override
+  String get onboardingStep1Body =>
+      'صوّر الإيصالات وبطاقات الضمان واعثر عليها مجددًا في ثانيتين';
+
+  @override
+  String get onboardingStep2Title => 'لا تفوّت موعد انتهاء الضمان';
+
+  @override
+  String get onboardingStep2Body =>
+      'تذكيرات قبل 30 يومًا و7 أيام، وفي يوم الانتهاء';
+
+  @override
+  String get onboardingStep3Title => 'خصوصية على هاتفك';
+
+  @override
+  String get onboardingStep3Body =>
+      'لا حاجة إلى حساب. الإيصالات والأرقام التسلسلية والملاحظات مشفرة وتبقى على هذا الهاتف فقط';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'إعداد سريع';
+
+  @override
+  String get quickSetupSubtitle =>
+      'يمكنك تغيير هذه الخيارات لاحقًا من الإعدادات.';
+
+  @override
+  String get quickSetupCurrencyHint => 'تُستخدم للأغراض الجديدة والإجماليات';
+
+  @override
+  String get settingsCurrencyTitle => 'العملة';
+
+  @override
+  String get currencyPickerTitle => 'اختيار العملة';
+
+  @override
+  String get currencySearchHint => 'البحث برمز العملة';
+
+  @override
+  String get settingsDataSection => 'البيانات';
+
+  @override
+  String get backupTitle => 'نسخ احتياطي';
+
+  @override
+  String get backupSubtitle => 'احفظ أغراضك في ملف';
+
+  @override
+  String get restoreTitle => 'استعادة';
+
+  @override
+  String get restoreSubtitle => 'استرجع الأغراض من نسخة احتياطية';
+
+  @override
+  String get backupStepContent => 'المحتوى';
+
+  @override
+  String get backupStepPassword => 'كلمة المرور';
+
+  @override
+  String get backupStepSave => 'حفظ';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items أغراض · $files ملفات · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items أغراض';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'لن تتضمن هذه النسخة الاحتياطية $files من الصور والإيصالات. الإيصالات هي إثباتك عند المطالبة بالضمان. يحفظ Premium كل شيء.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'انسخ كل شيء احتياطيًا مع Premium';
+
+  @override
+  String get backupThumbsOnly => 'احتفظ بالصور المصغرة فقط لتقليل حجم الملف';
+
+  @override
+  String get backupTooLarge =>
+      'تتجاوز هذه النسخة الاحتياطية 2 غيغابايت. احتفظ بالصور المصغرة فقط لتقليل حجمها.';
+
+  @override
+  String get backupContinue => 'متابعة';
+
+  @override
+  String get backupPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get backupPasswordConfirm => 'تأكيد كلمة المرور';
+
+  @override
+  String get backupPasswordShow => 'إظهار كلمة المرور';
+
+  @override
+  String get backupPasswordHide => 'إخفاء كلمة المرور';
+
+  @override
+  String get backupPasswordHelp => '12 حرفًا على الأقل';
+
+  @override
+  String get backupPasswordTooShort => 'استخدم 12 حرفًا على الأقل';
+
+  @override
+  String get backupPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get backupStrengthWeak => 'ضعيفة';
+
+  @override
+  String get backupStrengthFair => 'مقبولة';
+
+  @override
+  String get backupStrengthStrong => 'قوية';
+
+  @override
+  String get backupPasswordWarning =>
+      'لا يستطيع Smart Warranty استرداد كلمة المرور هذه. احتفظ بها في مكان آمن.';
+
+  @override
+  String get backupPasswordSaved => 'لقد حفظت كلمة المرور';
+
+  @override
+  String get backupSaving => 'جارٍ إنشاء النسخة الاحتياطية…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done من $total';
+  }
+
+  @override
+  String get backupPicking => 'اختر مكان حفظ الملف';
+
+  @override
+  String get backupNotSavedTitle => 'لم يتم الحفظ بعد';
+
+  @override
+  String get backupNotSavedBody =>
+      'النسخة الاحتياطية جاهزة، لكنك لم تختر مكان حفظها.';
+
+  @override
+  String get backupChooseLocation => 'اختيار الموقع';
+
+  @override
+  String get backupLeave => 'مغادرة';
+
+  @override
+  String backupDoneTitle(int items) {
+    return 'تم نسخ $items أغراض احتياطيًا';
+  }
+
+  @override
+  String get backupDoneTip => 'احتفظ أيضًا بنسخة في مكان آخر غير هذا الهاتف.';
+
+  @override
+  String get backupDone => 'تم';
+
+  @override
+  String get backupFailedStorage =>
+      'مساحة التخزين غير كافية للنسخة الاحتياطية.';
+
+  @override
+  String get backupFailedGeneric => 'تعذّر إنشاء النسخة الاحتياطية.';
+
+  @override
+  String get backupTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get backupStopTitle => 'إيقاف النسخ الاحتياطي؟';
+
+  @override
+  String get backupStopBody => 'سيتم حذف الملف غير المكتمل.';
+
+  @override
+  String get backupStopConfirm => 'إيقاف';
+
+  @override
+  String get backupKeepGoing => 'متابعة';
+
+  @override
+  String get restoreChoosePrompt =>
+      'اختر ملف النسخة الاحتياطية (.swbackup) الذي تريد استعادته.';
+
+  @override
+  String get restoreChooseFile => 'اختيار ملف';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return 'أدخل كلمة المرور الخاصة بـ $name';
+  }
+
+  @override
+  String get restoreOpen => 'فتح';
+
+  @override
+  String get restoreWrongPassword => 'كلمة المرور خاطئة';
+
+  @override
+  String get restoreErrCorrupted =>
+      'ملف النسخة الاحتياطية تالف أو غير مكتمل. لم يتغير أي شيء على هذا الهاتف.';
+
+  @override
+  String get restoreErrNotBackup =>
+      'هذا ليس ملف نسخة احتياطية من Smart Warranty.';
+
+  @override
+  String get restoreErrNewer =>
+      'أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من التطبيق. حدّث التطبيق وحاول مرة أخرى.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added أغراض جديدة · $existing موجودة بالفعل (تم تخطيها) · $missing صور مفقودة';
+  }
+
+  @override
+  String get restoreNoFiles =>
+      'لا تحتوي هذه النسخة الاحتياطية على صور أو إيصالات.';
+
+  @override
+  String get restoreThumbsOnly =>
+      'تحتفظ هذه النسخة الاحتياطية بالصور المصغرة فقط.';
+
+  @override
+  String get restoreUpdateExisting =>
+      'حدّث الأغراض الموجودة لديّ إذا كانت النسخة الاحتياطية أحدث';
+
+  @override
+  String get restoreAction => 'استعادة';
+
+  @override
+  String get restoring => 'جارٍ الاستعادة…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return 'تمت استعادة $added أغراض';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return 'تم تخطي $count أغراض موجودة بالفعل';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return 'تم تحديث $count أغراض';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return 'تعذّرت استعادة $count ملفات';
+  }
+
+  @override
+  String get restoreFailedStorage => 'مساحة التخزين غير كافية للاستعادة.';
+
+  @override
+  String get backupBannerTitle => 'انسخ أغراضك احتياطيًا';
+
+  @override
+  String get backupBannerBody =>
+      'مرّ أكثر من 30 يومًا. احفظ نسخة احتياطية حتى لا يضيع إيصالاتك مع هاتف مفقود.';
+
+  @override
+  String get backupBannerAction => 'نسخ احتياطي';
+
+  @override
+  String get backupBannerDismiss => 'إغلاق';
+
+  @override
+  String get csvImportTitle => 'استيراد CSV';
+
+  @override
+  String get csvImportSubtitle => 'أضف أغراضًا من جدول بيانات';
+
+  @override
+  String get csvExportTitle => 'تصدير CSV';
+
+  @override
+  String get csvExportSubtitle => 'احفظ أغراضك كجدول بيانات';
+
+  @override
+  String get csvPickPrompt =>
+      'اختر ملف CSV. تتم مطابقة الأعمدة تلقائيًا ويمكنك تعديلها في الخطوة التالية.';
+
+  @override
+  String get csvPickAction => 'اختيار ملف';
+
+  @override
+  String get csvErrTooLarge => 'حجم الملف أكبر من 5 ميغابايت.';
+
+  @override
+  String get csvErrUnreadable => 'تعذّرت قراءة الملف.';
+
+  @override
+  String get csvErrEmpty => 'لا يحتوي الملف على صفوف بيانات.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows صفوف · $columns أعمدة';
+  }
+
+  @override
+  String get csvMapTitle => 'طابق الأعمدة مع حقول Smart Warranty';
+
+  @override
+  String get csvMapSkip => 'تخطي';
+
+  @override
+  String get csvMapUnrecognized => 'غير معروف';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'مثال: $sample';
+  }
+
+  @override
+  String get csvMapNameRequired => 'طابق عمودًا مع الاسم للمتابعة';
+
+  @override
+  String get csvPreviewTitle => 'أول 3 صفوف';
+
+  @override
+  String get csvImportAction => 'استيراد';
+
+  @override
+  String get csvImportFailed => 'تعذّر الاستيراد. لم تتم إضافة أي شيء.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'تمت إضافة $added · مكرر $duplicates · أخطاء $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count أغراض أخرى تحتاج إلى Premium';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'تتسع الخطة المجانية لـ 25 غرضًا. قم بالترقية لإضافة الباقي.';
+
+  @override
+  String get csvViewErrors => 'عرض الصفوف الخاطئة';
+
+  @override
+  String get csvErrorsTitle => 'الصفوف التي بها أخطاء';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'الصف $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'مشاركة';
+
+  @override
+  String get csvDone => 'تم';
+
+  @override
+  String get csvRowDateInvalid => 'التاريخ غير صالح';
+
+  @override
+  String get csvRowPriceUnreadable => 'تعذّرت قراءة السعر';
+
+  @override
+  String get csvRowMonthsUnreadable => 'تعذّرت قراءة أشهر الضمان';
+
+  @override
+  String get csvRowCategoryTooLong => 'اسم الفئة طويل جدًا';
+
+  @override
+  String get csvRowRoomTooLong => 'اسم الغرفة طويل جدًا';
+
+  @override
+  String get csvFieldId => 'المعرّف';
+
+  @override
+  String get csvFieldName => 'الاسم';
+
+  @override
+  String get csvFieldCategory => 'الفئة';
+
+  @override
+  String get csvFieldRoom => 'الغرفة';
+
+  @override
+  String get csvFieldBrand => 'العلامة التجارية';
+
+  @override
+  String get csvFieldModel => 'الطراز';
+
+  @override
+  String get csvFieldSerial => 'الرقم التسلسلي';
+
+  @override
+  String get csvFieldBarcode => 'الباركود';
+
+  @override
+  String get csvFieldPurchaseDate => 'تاريخ الشراء';
+
+  @override
+  String get csvFieldPrice => 'السعر';
+
+  @override
+  String get csvFieldCurrency => 'العملة';
+
+  @override
+  String get csvFieldRetailer => 'البائع';
+
+  @override
+  String get csvFieldInvoiceNo => 'رقم الفاتورة';
+
+  @override
+  String get csvFieldWarrantyMonths => 'أشهر الضمان';
+
+  @override
+  String get csvFieldWarrantyEnd => 'انتهاء الضمان';
+
+  @override
+  String get csvFieldStatus => 'الحالة';
+
+  @override
+  String get csvFieldNotes => 'ملاحظات';
+
+  @override
+  String get csvExportDelimiter => 'الفاصل';
+
+  @override
+  String get csvDelimComma => 'فاصلة ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'فاصلة منقوطة ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'استخدم الفاصلة المنقوطة إذا كان جدول البيانات يعرض كل شيء في عمود واحد.';
+
+  @override
+  String get csvExportAction => 'تصدير';
+
+  @override
+  String get csvExportFailed => 'تعذّر تصدير الملف.';
+
+  @override
+  String get settingsVersionTitle => 'الإصدار';
+
+  @override
+  String get diagnosticsTitle => 'التشخيص';
+
+  @override
+  String get diagnosticsScheduled => 'التذكيرات المجدولة';
+
+  @override
+  String get diagnosticsSchedulerError => 'آخر خطأ في المجدول';
+
+  @override
+  String get diagnosticsNone => 'لا شيء';
+
+  @override
+  String get diagnosticsDataSize => 'حجم البيانات';
+
+  @override
+  String get galleryTitle => 'معرض التصميم';
+
+  @override
+  String get galleryItemFridge => 'ثلاجة';
+
+  @override
+  String get galleryItemWasher => 'غسالة';
+
+  @override
+  String get galleryItemMicrowave => 'ميكروويف';
+
+  @override
+  String get galleryItemFan => 'مروحة قائمة';
+
+  @override
+  String get galleryRoom => 'المطبخ';
+
+  @override
+  String get galleryPaywallTitle => 'الحد الأقصى 25 غرضًا';
+
+  @override
+  String get galleryPaywallBody => 'قم بالترقية لإضافة أي عدد تريده.';
+
+  @override
+  String get galleryButtonSave => 'حفظ';
+
+  @override
+  String get galleryButtonTonal => 'لوني';
+
+  @override
+  String get galleryButtonCancel => 'إلغاء';
+
+  @override
+  String get galleryButtonText => 'نصي';
+
+  @override
+  String get galleryEmptyTitle => 'لا توجد أغراض بعد';
+
+  @override
+  String get galleryEmptyBody => 'أضف أول غرض لتتبع ضمانه.';
+
+  @override
+  String get galleryEmptyAction => 'إضافة غرض';
+
+  @override
+  String get settingsSupportSection => 'الدعم';
+
+  @override
+  String get feedbackTitle => 'إرسال ملاحظات';
+
+  @override
+  String get feedbackSubtitle => 'راسلنا عبر البريد مع تفاصيل جهازك';
+
+  @override
+  String get feedbackPreviewTitle => 'معاينة رسالتك';
+
+  @override
+  String get feedbackPreviewNote =>
+      'ستتضمن رسالتك هذه المعلومات فقط. لا تُرسل أغراضك أبدًا.';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'الجهاز: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'إصدار التطبيق: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'اللغة: $value';
+  }
+
+  @override
+  String get feedbackSend => 'إرسال';
+
+  @override
+  String get feedbackSubject => 'ملاحظات حول Smart Warranty';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'لم يتم العثور على تطبيق بريد. تم نسخ العنوان: $email';
+  }
+
+  @override
+  String get rateTitle => 'قيّم التطبيق';
+
+  @override
+  String get shareTitle => 'أخبر صديقًا';
+
+  @override
+  String shareText(String url) {
+    return 'أحتفظ بضماناتي في Smart Warranty. إنه خاص ويعمل دون اتصال: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'القانونية';
+
+  @override
+  String get privacyPolicyTitle => 'سياسة الخصوصية';
+
+  @override
+  String get termsTitle => 'شروط الخدمة';
+
+  @override
+  String get licensesTitle => 'تراخيص المصادر المفتوحة';
+
+  @override
+  String get settingsDangerSection => 'منطقة الخطر';
+
+  @override
+  String get wipeTitle => 'حذف كل البيانات';
+
+  @override
+  String get wipeSubtitle =>
+      'مسح كل الأغراض والملفات والإعدادات على هذا الجهاز';
+
+  @override
+  String get wipeDialogTitle => 'حذف كل البيانات؟';
+
+  @override
+  String get wipeDialogBody =>
+      'سيتم مسح كل الأغراض والصور والمستندات والتذكيرات والإعدادات على هذا الجهاز ولا يمكن استرجاعها. تبقى ملفات النسخ الاحتياطي (.swbackup) وملفات CSV التي صدّرتها سابقًا في أماكن حفظها. اشتراك Premium مرتبط بحسابك على Google Play ولا يتأثر.';
+
+  @override
+  String get wipeConfirmWord => 'حذف';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'اكتب $word للتأكيد';
+  }
+
+  @override
+  String get wipeConfirmButton => 'حذف كل شيء';
+
+  @override
+  String get wipeRunning => 'جارٍ الحذف…';
+
+  @override
+  String get wipeFailed => 'تعذّر مسح كل شيء. حاول مرة أخرى.';
+
+  @override
+  String get wipeRetry => 'حاول مرة أخرى';
+
+  @override
+  String get actionRetry => 'حاول مرة أخرى';
+
+  @override
+  String get unreadableTitle => 'تعذّرت قراءة البيانات المشفرة';
+
+  @override
+  String get unreadableBody =>
+      'ربما تم مسح بيانات التطبيق. استعدها من نسخة احتياطية إن كانت لديك.';
+
+  @override
+  String get unreadableAction => 'استعادة';
+
+  @override
+  String get settingsLanguageTitle => 'اللغة';
+
+  @override
+  String get settingsLanguageSystem => 'افتراضي النظام';
+}

@@ -1,0 +1,2240 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppLocalizationsHi extends AppLocalizations {
+  AppLocalizationsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => 'होम';
+
+  @override
+  String get homeEmpty => 'अभी कोई सामान नहीं है';
+
+  @override
+  String get settingsTitle => 'सेटिंग';
+
+  @override
+  String get categoriesAndRooms => 'श्रेणियां और कमरे';
+
+  @override
+  String get categoriesTab => 'श्रेणियां';
+
+  @override
+  String get roomsTab => 'कमरे';
+
+  @override
+  String get unnamedItem => 'बिना नाम';
+
+  @override
+  String get uncategorized => 'श्रेणी रहित';
+
+  @override
+  String get createNew => '+ नया बनाएं';
+
+  @override
+  String get searchHint => 'खोजें';
+
+  @override
+  String get noResults => 'कोई परिणाम नहीं मिला';
+
+  @override
+  String get actionRename => 'नाम बदलें';
+
+  @override
+  String get actionHide => 'छिपाएं';
+
+  @override
+  String get actionUnhide => 'दिखाएं';
+
+  @override
+  String get actionDelete => 'हटाएं';
+
+  @override
+  String get actionCancel => 'रद्द करें';
+
+  @override
+  String get actionSave => 'सहेजें';
+
+  @override
+  String get hiddenBadge => 'छिपा हुआ';
+
+  @override
+  String get newCategoryTitle => 'नई श्रेणी';
+
+  @override
+  String get newRoomTitle => 'नया कमरा';
+
+  @override
+  String get renameTitle => 'नाम बदलें';
+
+  @override
+  String get nameLabel => 'नाम';
+
+  @override
+  String get errNameRequired => 'नाम आवश्यक है';
+
+  @override
+  String get errNameTooLong => 'नाम 40 अक्षरों से अधिक नहीं होना चाहिए';
+
+  @override
+  String get errNameDuplicate => 'यह नाम पहले से उपयोग में है';
+
+  @override
+  String get errGeneric => 'कुछ गड़बड़ हो गई। फिर से कोशिश करें।';
+
+  @override
+  String deleteTitle(String name) {
+    return '\"$name\" हटाएं?';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान \"श्रेणी रहित\" में चले जाएंगे।',
+      one: '1 सामान \"श्रेणी रहित\" में चला जाएगा।',
+      zero: 'किसी सामान पर असर नहीं पड़ेगा।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'टीवी';
+
+  @override
+  String get catMobile => 'फ़ोन';
+
+  @override
+  String get catLaptop => 'कंप्यूटर';
+
+  @override
+  String get catAirConditioner => 'एयर कंडीशनर';
+
+  @override
+  String get catWashingMachine => 'वॉशिंग मशीन';
+
+  @override
+  String get catRefrigerator => 'रेफ्रिजरेटर';
+
+  @override
+  String get catWaterPurifier => 'वॉटर प्यूरीफायर';
+
+  @override
+  String get catVehicle => 'वाहन';
+
+  @override
+  String get catElectrical => 'बिजली उपकरण / इन्वर्टर';
+
+  @override
+  String get catFurniture => 'फ़र्नीचर';
+
+  @override
+  String get catTools => 'औज़ार';
+
+  @override
+  String get catJewelry => 'आभूषण';
+
+  @override
+  String get catOther => 'अन्य';
+
+  @override
+  String get roomLiving => 'बैठक';
+
+  @override
+  String get roomBedroom => 'शयनकक्ष';
+
+  @override
+  String get roomKitchen => 'रसोई';
+
+  @override
+  String get roomBathroom => 'बाथरूम';
+
+  @override
+  String get roomOffice => 'होम ऑफ़िस';
+
+  @override
+  String get roomGarage => 'गैराज';
+
+  @override
+  String get roomBalcony => 'बालकनी';
+
+  @override
+  String get itemFormNewTitle => 'सामान जोड़ें';
+
+  @override
+  String get itemFormEditTitle => 'सामान संपादित करें';
+
+  @override
+  String get closeTooltip => 'बंद करें';
+
+  @override
+  String get fieldName => 'सामान का नाम';
+
+  @override
+  String get requiredMark => 'आवश्यक';
+
+  @override
+  String get fieldCategory => 'श्रेणी';
+
+  @override
+  String get fieldRoom => 'कमरा';
+
+  @override
+  String get sectionPurchase => 'खरीद';
+
+  @override
+  String get fieldPurchaseDate => 'खरीद की तारीख';
+
+  @override
+  String get fieldPrice => 'कीमत';
+
+  @override
+  String get fieldRetailer => 'विक्रेता';
+
+  @override
+  String get sectionWarranty => 'वारंटी';
+
+  @override
+  String get modeMonths => 'महीने';
+
+  @override
+  String get modeUntil => 'समाप्ति की तारीख';
+
+  @override
+  String get fieldMonths => 'महीने';
+
+  @override
+  String get monthsSuffix => 'महीने';
+
+  @override
+  String get fieldExpiryDate => 'वारंटी इस तारीख को समाप्त होगी';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'समाप्ति: $date';
+  }
+
+  @override
+  String get sectionProduct => 'उत्पाद का विवरण';
+
+  @override
+  String get fieldBrand => 'ब्रांड';
+
+  @override
+  String get fieldModel => 'मॉडल';
+
+  @override
+  String get fieldSerial => 'सीरियल नंबर';
+
+  @override
+  String get fieldBarcode => 'बारकोड';
+
+  @override
+  String get sectionInvoice => 'रसीद और नोट';
+
+  @override
+  String get fieldInvoiceNo => 'बिल नंबर';
+
+  @override
+  String get fieldNotes => 'नोट';
+
+  @override
+  String get clearDate => 'तारीख हटाएं';
+
+  @override
+  String get errItemNameTooLong => 'नाम 160 अक्षरों से अधिक नहीं होना चाहिए';
+
+  @override
+  String get errPurchaseInFuture => 'खरीद की तारीख भविष्य में नहीं हो सकती';
+
+  @override
+  String get errNeedPurchaseDate =>
+      'समाप्ति की गणना के लिए खरीद की तारीख चाहिए';
+
+  @override
+  String get errEndBeforePurchase =>
+      'समाप्ति की तारीख खरीद की तारीख से पहले नहीं हो सकती';
+
+  @override
+  String get errPriceNegative => 'कीमत ऋणात्मक नहीं हो सकती';
+
+  @override
+  String get errPriceInvalid => 'सही राशि दर्ज करें';
+
+  @override
+  String get errMonthsRange => '0 से 600 महीने दर्ज करें';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'बहुत लंबा है (अधिकतम $max अक्षर)';
+  }
+
+  @override
+  String get discardTitle => 'बदलाव छोड़ें?';
+
+  @override
+  String get discardKeepEditing => 'संपादन जारी रखें';
+
+  @override
+  String get discardConfirm => 'छोड़ें';
+
+  @override
+  String get draftFoundTitle => 'आपका एक ड्राफ़्ट सहेजा नहीं गया है';
+
+  @override
+  String get draftRestore => 'पुनर्स्थापित करें';
+
+  @override
+  String get saveErrNotFound => 'यह सामान अब मौजूद नहीं है।';
+
+  @override
+  String get saveErrStale =>
+      'इस सामान को कहीं और बदल दिया गया है। वापस जाकर इसे फिर से खोलें।';
+
+  @override
+  String get saveErrCrypto =>
+      'एन्क्रिप्ट किए गए डेटा को सुरक्षित या पढ़ा नहीं जा सका।';
+
+  @override
+  String get saveErrStorage => 'स्टोरेज में पर्याप्त जगह नहीं है।';
+
+  @override
+  String get loadErrCrypto =>
+      'एन्क्रिप्ट किया गया डेटा पढ़ा नहीं जा सकता। बैकअप से पुनर्स्थापित करें।';
+
+  @override
+  String get loadErrNotFound => 'सामान नहीं मिला।';
+
+  @override
+  String get navReminders => 'रिमाइंडर';
+
+  @override
+  String get navReports => 'रिपोर्ट';
+
+  @override
+  String get emptyHomeTitle => 'अपने सबसे महंगे सामान से शुरू करें';
+
+  @override
+  String get emptyHomeBody =>
+      'अपना पहला सामान जोड़ें। Smart Warranty उसकी वारंटी पर नज़र रखेगा और समाप्त होने से पहले आपको याद दिलाएगा।';
+
+  @override
+  String get emptyHomeAction => 'सामान जोड़ें';
+
+  @override
+  String get quickAddTitle => 'सामान जोड़ें';
+
+  @override
+  String get quickAddScanReceipt => 'रसीद स्कैन करें';
+
+  @override
+  String get quickAddScanReceiptHint => 'नाम, तारीख और कीमत अपने आप भरेगी';
+
+  @override
+  String get quickAddManual => 'हाथ से दर्ज करें';
+
+  @override
+  String get quickAddPickExisting => 'फ़ोटो या PDF चुनें';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस महीने $count मुफ़्त स्कैन बाकी हैं',
+      one: 'इस महीने 1 मुफ़्त स्कैन बाकी है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'इस महीने कोई मुफ़्त स्कैन बाकी नहीं है';
+
+  @override
+  String get quickAddPickPhoto => 'फ़ोटो';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip =>
+      'रसीद को अच्छी रोशनी में किसी गहरे रंग की सतह पर रखें';
+
+  @override
+  String get cameraPrimerBody =>
+      'रसीद की फ़ोटो लेने के लिए कैमरा इस्तेमाल करने दें? फ़ोटो आपके डिवाइस पर ही रहती है।';
+
+  @override
+  String get cameraDeniedBody =>
+      'कैमरा इस्तेमाल करने की अनुमति नहीं दी गई। आप पहले से मौजूद फ़ोटो फिर भी चुन सकते हैं।';
+
+  @override
+  String get cameraBlockedBody =>
+      'कैमरा बंद है। इसे सिस्टम सेटिंग में चालू करें या पहले से मौजूद फ़ोटो चुनें।';
+
+  @override
+  String get cameraAllow => 'अनुमति दें';
+
+  @override
+  String get cameraChoosePhoto => 'फ़ोटो चुनें';
+
+  @override
+  String get openSettings => 'सेटिंग खोलें';
+
+  @override
+  String get openCamera => 'कैमरा खोलें';
+
+  @override
+  String get actionClose => 'बंद करें';
+
+  @override
+  String get fabAddItem => 'सामान जोड़ें';
+
+  @override
+  String itemDeleted(String name) {
+    return '$name हटाया गया';
+  }
+
+  @override
+  String get actionUndo => 'पूर्ववत करें';
+
+  @override
+  String get actionRestore => 'पुनर्स्थापित करें';
+
+  @override
+  String get recentlyDeletedTitle => 'हाल में हटाए गए';
+
+  @override
+  String get recentlyDeletedEmpty => 'कुछ भी हटाया नहीं गया';
+
+  @override
+  String get recentlyDeletedNote =>
+      'हटाए गए सामान 30 दिन तक रखे जाते हैं ताकि आप उन्हें पुनर्स्थापित कर सकें।';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन बाकी',
+      one: '1 दिन बाकी',
+    );
+    return 'हटाया गया $date · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return '$name पुनर्स्थापित किया गया';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return '$name पुनर्स्थापित करें';
+  }
+
+  @override
+  String get actionEdit => 'संपादित करें';
+
+  @override
+  String get itemMenuTooltip => 'और विकल्प';
+
+  @override
+  String get statusActive => 'वारंटी में';
+
+  @override
+  String get statusExpiringSoon => 'जल्द समाप्त होगी';
+
+  @override
+  String get statusExpired => 'समाप्त';
+
+  @override
+  String get statusNone => 'वारंटी की जानकारी नहीं है';
+
+  @override
+  String get remainingLastDay => 'आज वारंटी का आखिरी दिन है';
+
+  @override
+  String get expiredYesterday => 'कल समाप्त हुई';
+
+  @override
+  String get warrantyNoInfo => 'अभी वारंटी की जानकारी नहीं है';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count महीने',
+      one: '1 महीना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count साल',
+      one: '1 साल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return '$text बाकी';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return '$text पहले समाप्त हुई';
+  }
+
+  @override
+  String get attachStripLabel => 'अटैचमेंट';
+
+  @override
+  String get attachAddPhoto => '+ फ़ोटो';
+
+  @override
+  String get attachAddReceipt => '+ रसीद';
+
+  @override
+  String get attachSheetTitle => 'फ़ाइल जोड़ें';
+
+  @override
+  String get attachKindHeading => 'फ़ाइल का प्रकार';
+
+  @override
+  String get kindPhoto => 'फ़ोटो';
+
+  @override
+  String get kindReceipt => 'रसीद';
+
+  @override
+  String get kindWarrantyCard => 'वारंटी कार्ड';
+
+  @override
+  String get kindManual => 'मैनुअल';
+
+  @override
+  String get kindServiceBill => 'सर्विस बिल';
+
+  @override
+  String get kindOther => 'अन्य';
+
+  @override
+  String get attachSourceCamera => 'फ़ोटो खींचें';
+
+  @override
+  String get attachSourceGallery => 'फ़ोटो चुनें';
+
+  @override
+  String get attachSourcePdf => 'PDF चुनें';
+
+  @override
+  String get attachRemove => 'फ़ाइल हटाएं';
+
+  @override
+  String get attachProcessing => 'फ़ाइल प्रोसेस हो रही है';
+
+  @override
+  String get attachErrStorageFull =>
+      'स्टोरेज भर गया है। जगह खाली करके फिर से कोशिश करें।';
+
+  @override
+  String get attachErrTooLarge => 'यह फ़ाइल बहुत बड़ी है (अधिकतम 25 MB)।';
+
+  @override
+  String get attachErrUnsupported =>
+      'केवल JPEG, PNG, WebP और PDF फ़ाइलें समर्थित हैं।';
+
+  @override
+  String get attachErrCorrupt => 'यह फ़ाइल पढ़ी नहीं जा सकी।';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'सामान सहेज लिया गया, लेकिन $count फ़ाइलें अटैच नहीं हो सकीं।',
+      one: 'सामान सहेज लिया गया, लेकिन 1 फ़ाइल अटैच नहीं हो सकी।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => 'डुप्लिकेट करें';
+
+  @override
+  String get actionShareInfo => 'जानकारी शेयर करें';
+
+  @override
+  String get itemDuplicated => 'सामान डुप्लिकेट किया गया';
+
+  @override
+  String get openInvoice => 'रसीद खोलें';
+
+  @override
+  String get addWarrantyInfo => 'वारंटी जोड़ें';
+
+  @override
+  String get detailSectionProduct => 'उत्पाद';
+
+  @override
+  String get serialShow => 'दिखाएं';
+
+  @override
+  String get serialHide => 'छिपाएं';
+
+  @override
+  String get serialCopy => 'कॉपी करें';
+
+  @override
+  String get serialCopied => 'सीरियल नंबर कॉपी किया गया';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (कॉपी)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'फ़ोटो और दस्तावेज़ ($count)';
+  }
+
+  @override
+  String get viewerActionShare => 'शेयर करें';
+
+  @override
+  String get viewerActionChangeKind => 'प्रकार बदलें';
+
+  @override
+  String get viewerChangeKindTitle => 'फ़ाइल का प्रकार बदलें';
+
+  @override
+  String get viewerEncryptedNote =>
+      'फ़ाइलें इस डिवाइस पर एन्क्रिप्ट रहती हैं। शेयर करने पर डिक्रिप्ट की हुई कॉपी भेजी जाती है।';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'पृष्ठ $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'पृष्ठ $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return '$total में से पृष्ठ $page';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'केवल पहले $count पृष्ठ दिखाए जा रहे हैं';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, $total में से फ़ाइल $index';
+  }
+
+  @override
+  String get homeSearchHint => 'सामान, ब्रांड, सीरियल खोजें…';
+
+  @override
+  String get clearSearch => 'खोज हटाएं';
+
+  @override
+  String get filterAll => 'सभी';
+
+  @override
+  String get sortLabel => 'क्रम';
+
+  @override
+  String get sortExpiry => 'जल्द समाप्त होने वाले पहले';
+
+  @override
+  String get sortName => 'नाम';
+
+  @override
+  String get sortPurchaseDate => 'खरीद की तारीख';
+
+  @override
+  String get sortPrice => 'कीमत';
+
+  @override
+  String get noMatchesTitle => 'कोई सामान नहीं मिला';
+
+  @override
+  String get clearFilters => 'फ़िल्टर हटाएं';
+
+  @override
+  String get settingsExpiringTitle => '\"जल्द समाप्त होगी\" की सीमा';
+
+  @override
+  String get settingsExpiringHint =>
+      'जिन सामान की वारंटी इतने दिनों के भीतर समाप्त होती है, उन्हें जल्द समाप्त होने वाला माना जाता है।';
+
+  @override
+  String get attentionTitle => 'ध्यान देने योग्य';
+
+  @override
+  String get seeAll => 'सभी देखें';
+
+  @override
+  String get tileValueLabel => 'कुल मूल्य';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान',
+      one: '1 सामान',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return '$count जल्द समाप्त होंगे';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return '$count समाप्त';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count अन्य मुद्राएं',
+      one: '1 अन्य मुद्रा',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान',
+      one: '1 सामान',
+    );
+    return '$_temp0 जल्द समाप्त होंगे, फ़िल्टर करने के लिए टैप करें';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान',
+      one: '1 सामान',
+    );
+    return '$_temp0 समाप्त, फ़िल्टर करने के लिए टैप करें';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'कुल मूल्य $amount';
+  }
+
+  @override
+  String get tileValueNone => 'अभी कोई कीमत नहीं है';
+
+  @override
+  String get reportsAddPrice => 'कुल मूल्य देखने के लिए खरीद की कीमत जोड़ें';
+
+  @override
+  String reportsActive(int count) {
+    return '$count वारंटी में';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'समय के साथ वारंटी';
+
+  @override
+  String get reportsTimelineHint =>
+      'अगले 12 महीनों में हर महीने जिन सामान की वारंटी समाप्त होती है';
+
+  @override
+  String get reportsChartSemantics =>
+      'अगले 12 महीनों में वारंटी समाप्ति का बार चार्ट। नीचे दी गई तालिका में हर महीना दिखता है।';
+
+  @override
+  String get reportsTableToggle => 'तालिका के रूप में देखें';
+
+  @override
+  String get reportsTableMonth => 'महीना';
+
+  @override
+  String get reportsTableCount => 'समाप्त होने वाले सामान';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count सामान';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'कमरे / श्रेणी के अनुसार';
+
+  @override
+  String get reportsFromV11 => 'v1.1 से';
+
+  @override
+  String get reportsExportPdf => 'बीमा के लिए PDF रिपोर्ट एक्सपोर्ट करें';
+
+  @override
+  String get reportPdfTitle => 'बीमा के लिए वारंटी रिपोर्ट';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'बनाने की तारीख: $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'मालिक: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'सामान: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'वारंटी में: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'कुल मूल्य: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'सामान';
+
+  @override
+  String get reportPdfColumnBrandModel => 'ब्रांड / मॉडल';
+
+  @override
+  String get reportPdfColumnSerial => 'सीरियल';
+
+  @override
+  String get reportPdfColumnPurchased => 'खरीद';
+
+  @override
+  String get reportPdfColumnPrice => 'कीमत';
+
+  @override
+  String get reportPdfColumnStatus => 'वारंटी';
+
+  @override
+  String get reportPdfAppendix => 'परिशिष्ट: रसीदें';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'रसीद: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count चित्र इस रिपोर्ट में शामिल नहीं किए जा सके';
+  }
+
+  @override
+  String get reportPdfFooter => 'कीमतें मालिक द्वारा दर्ज की गई हैं';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'पृष्ठ $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => 'बीमा के लिए PDF रिपोर्ट';
+
+  @override
+  String get reportScopeTitle => 'क्या शामिल करें';
+
+  @override
+  String get reportScopeStatus => 'स्थिति';
+
+  @override
+  String get reportScopePick => 'चुनें…';
+
+  @override
+  String get reportOptPhotos => 'सामान की फ़ोटो शामिल करें';
+
+  @override
+  String get reportOptReceipts => 'परिशिष्ट में रसीदें शामिल करें';
+
+  @override
+  String get reportOptMask => 'सीरियल नंबर छिपाएं';
+
+  @override
+  String get reportOptMaskHint => 'केवल आखिरी 4 अक्षर दिखेंगे';
+
+  @override
+  String get reportOptOwner => 'मालिक का नाम (वैकल्पिक)';
+
+  @override
+  String get reportPreviewTitle => 'पृष्ठ 1 का पूर्वावलोकन';
+
+  @override
+  String get reportPreviewEmpty => 'इस दायरे में कोई सामान नहीं है';
+
+  @override
+  String get reportPreviewFailed => 'पूर्वावलोकन नहीं दिखाया जा सका';
+
+  @override
+  String get reportExportAction => 'एक्सपोर्ट और शेयर करें';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'PDF बन रही है… $done/$total सामान';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '$count चित्र रिपोर्ट में शामिल नहीं किए जा सके';
+  }
+
+  @override
+  String get reportExportFailed => 'PDF नहीं बनाई जा सकी';
+
+  @override
+  String get notifChannelWarranty => 'वारंटी रिमाइंडर';
+
+  @override
+  String get notifChannelMaintenance => 'रखरखाव';
+
+  @override
+  String get notifChannelCustom => 'कस्टम रिमाइंडर';
+
+  @override
+  String get notifTitleLastDay => 'आज वारंटी का आखिरी दिन है';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'वारंटी के $days दिन बाकी',
+      one: 'वारंटी का 1 दिन बाकी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'वारंटी जल्द समाप्त होगी';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: इसकी जांच करें और ज़रूरत हो तो वारंटी का दावा करें';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: वारंटी $date को समाप्त होगी ($days दिन बाकी)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count वारंटी जल्द समाप्त होंगी';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: आज';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: $days दिन बाकी';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody =>
+      'एक वारंटी जल्द समाप्त होगी। देखने के लिए ऐप खोलें।';
+
+  @override
+  String get notifGroupHiddenBody => 'देखने के लिए ऐप खोलें।';
+
+  @override
+  String get notifActionView => 'देखें';
+
+  @override
+  String get notifActionSnoozeSevenDays => '7 दिन के लिए टालें';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'आखिरी दिन तक टालें';
+
+  @override
+  String get notifActionDone => 'हो गया';
+
+  @override
+  String get notifActionMute => 'याद दिलाना बंद करें';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'आगामी ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'बीते हुए ($count)';
+  }
+
+  @override
+  String get remSegDone => 'पूरे हुए';
+
+  @override
+  String get remGroupToday => 'आज';
+
+  @override
+  String get remGroupThisWeek => 'इस सप्ताह';
+
+  @override
+  String get remGroupThisMonth => 'इस महीने';
+
+  @override
+  String get remGroupLater => 'बाद में';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return '$name की वारंटी $_temp0 में समाप्त होगी';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return '$name की वारंटी आज समाप्त होगी';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'वारंटी समाप्ति: $date';
+  }
+
+  @override
+  String get remActionDone => 'हो गया';
+
+  @override
+  String get remDoneSnack => 'पूरा हुआ चिह्नित किया गया';
+
+  @override
+  String get remSnoozedSevenDays => '7 दिन के लिए टाला गया';
+
+  @override
+  String get remSnoozedToLastDay => 'आखिरी दिन तक टाला गया';
+
+  @override
+  String get remEmptyUpcoming =>
+      'अगले 30 दिनों में याद दिलाने के लिए कुछ नहीं है। आप सब कुछ संभाले हुए हैं!';
+
+  @override
+  String get remEmptyOverdue => 'कोई बीता हुआ रिमाइंडर नहीं है।';
+
+  @override
+  String get remEmptyDone => 'अभी कोई रिमाइंडर पूरा नहीं हुआ है।';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '$count रिमाइंडर पर ध्यान देना है';
+  }
+
+  @override
+  String get remSwipeDone => 'पूरा चिह्नित करने के लिए दाईं ओर स्वाइप करें';
+
+  @override
+  String remTitleEnded(String name) {
+    return '$name की वारंटी समाप्त हो गई है';
+  }
+
+  @override
+  String get setRemSection => 'रिमाइंडर';
+
+  @override
+  String get setRemEnabled => 'वारंटी रिमाइंडर';
+
+  @override
+  String get setRemOffsets => 'रिमाइंडर के डिफ़ॉल्ट दिन';
+
+  @override
+  String get setRemTime => 'रिमाइंडर का समय';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days दिन पहले';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'चुनें कि वारंटी समाप्त होने से कितने पहले याद दिलाया जाए।';
+
+  @override
+  String get remOffsetOnDay => 'आखिरी दिन';
+
+  @override
+  String get remOffsetsUseDefault => 'डिफ़ॉल्ट उपयोग करें';
+
+  @override
+  String get remOffsetsNeedOne => 'कम से कम एक चुनें';
+
+  @override
+  String get formRemSection => 'रिमाइंडर';
+
+  @override
+  String get formRemSwitch => 'इस वारंटी के बारे में याद दिलाएं';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'पहले याद दिलाएं: $value दिन';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'रिमाइंडर ($count आगामी)';
+  }
+
+  @override
+  String get detailRemOff => 'वारंटी रिमाइंडर: बंद';
+
+  @override
+  String get remFilterClear => 'सभी रिमाइंडर दिखाएं';
+
+  @override
+  String get remBannerOff => 'सूचनाएं बंद हैं';
+
+  @override
+  String get remBannerEnable => 'चालू करें';
+
+  @override
+  String get primerTitle => 'समय पर याद दिलवाएं';
+
+  @override
+  String get primerBody =>
+      'वारंटी समाप्त होने से पहले Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।';
+
+  @override
+  String get primerAllow => 'अनुमति दें';
+
+  @override
+  String get primerLater => 'अभी नहीं';
+
+  @override
+  String get notifHiddenCustomBody =>
+      'आपका एक रिमाइंडर है। देखने के लिए ऐप खोलें।';
+
+  @override
+  String get remAdd => 'रिमाइंडर जोड़ें';
+
+  @override
+  String get remDeletedSnack => 'रिमाइंडर हटाया गया';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: 'दिन',
+    );
+    return 'हर $_temp0 दोहराएं';
+  }
+
+  @override
+  String get remFormNewTitle => 'नया रिमाइंडर';
+
+  @override
+  String get remFormEditTitle => 'रिमाइंडर संपादित करें';
+
+  @override
+  String get remFieldItem => 'सामान';
+
+  @override
+  String get remFieldTitle => 'शीर्षक';
+
+  @override
+  String get remFieldDate => 'तारीख';
+
+  @override
+  String get remFieldTime => 'समय';
+
+  @override
+  String get remFieldRepeat => 'दोहराव';
+
+  @override
+  String get remRepeatNone => 'दोहराएं नहीं';
+
+  @override
+  String get remRepeatEveryN => 'हर n दिन में';
+
+  @override
+  String get remRepeatDaysField => 'रिमाइंडर के बीच के दिन';
+
+  @override
+  String get remErrItem => 'एक सामान चुनें';
+
+  @override
+  String get remErrTitle => 'शीर्षक दर्ज करें';
+
+  @override
+  String get remErrTitleLong => 'अधिकतम 80 अक्षर रखें';
+
+  @override
+  String get remErrDate => 'तारीख चुनें';
+
+  @override
+  String get remErrPast => 'आज या उसके बाद की तारीख चुनें';
+
+  @override
+  String get remErrRepeat => '1 से 365 के बीच की संख्या दर्ज करें';
+
+  @override
+  String get scanReviewTitle => 'विवरण जांचें';
+
+  @override
+  String get scanReading => 'रसीद पढ़ी जा रही है…';
+
+  @override
+  String scanFoundCount(int count) {
+    return '$count विवरण मिले';
+  }
+
+  @override
+  String get scanFromReceipt => 'रसीद से';
+
+  @override
+  String get scanTapToEnter => '—  (दर्ज करने के लिए टैप करें)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'रसीद में लिखा है: $value';
+  }
+
+  @override
+  String get scanUseValue => 'उपयोग करें';
+
+  @override
+  String get scanNothingRead =>
+      'रसीद पर कोई टेक्स्ट नहीं पढ़ा जा सका। आप हाथ से दर्ज कर सकते हैं – फ़ोटो अटैच है।';
+
+  @override
+  String get scanRetake => 'दोबारा खींचें';
+
+  @override
+  String get scanMoreDetails => 'और विवरण';
+
+  @override
+  String get scanZoomReceipt => 'रसीद की फ़ोटो ज़ूम करें';
+
+  @override
+  String get quickAddScanCode => 'कोड स्कैन करें';
+
+  @override
+  String get quickAddScanCodeHint => 'बारकोड या QR';
+
+  @override
+  String get codeScanTitle => 'कोड स्कैन करें';
+
+  @override
+  String get codeScanHint => 'कैमरे को बारकोड या QR कोड की ओर रखें';
+
+  @override
+  String get codeManual => 'कोड हाथ से दर्ज करें';
+
+  @override
+  String get codeManualLabel => 'कोड';
+
+  @override
+  String get codeFlashTooltip => 'फ़्लैश';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'आपने $name पहले ही सहेजा है';
+  }
+
+  @override
+  String get codeOpen => 'खोलें';
+
+  @override
+  String get codeAddNew => 'इस कोड के साथ नया सामान जोड़ें';
+
+  @override
+  String get codeUseAsSerial => 'सीरियल नंबर के रूप में उपयोग करें?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'यह कोड सीरियल नंबर जैसा दिखता है: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'नहीं';
+
+  @override
+  String get codePrimerBody =>
+      'कोड स्कैन करने के लिए कैमरा इस्तेमाल करने दें? कुछ भी आपके डिवाइस से बाहर नहीं जाता।';
+
+  @override
+  String get codeDeniedBody =>
+      'कैमरा इस्तेमाल करने की अनुमति नहीं दी गई, इसलिए कोड स्कैन नहीं हो सकते।';
+
+  @override
+  String get codeBlockedBody =>
+      'कैमरा बंद है। कोड स्कैन करने के लिए इसे सिस्टम सेटिंग में चालू करें।';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'आपके घर के सामान की पूरी सुरक्षा';
+
+  @override
+  String get benefitItems => 'असीमित सामान';
+
+  @override
+  String get benefitPdf => 'बीमा के लिए PDF रिपोर्ट';
+
+  @override
+  String get benefitBackup => 'फ़ोटो और रसीदों के साथ बैकअप';
+
+  @override
+  String get benefitAppLock => 'ऐप लॉक';
+
+  @override
+  String get benefitOcr => 'असीमित रसीद स्कैन';
+
+  @override
+  String get benefitAttachments => 'हर सामान के लिए असीमित फ़ाइलें';
+
+  @override
+  String get benefitCsv => 'CSV एक्सपोर्ट';
+
+  @override
+  String get planYearly => 'वार्षिक प्लान';
+
+  @override
+  String get planMonthly => 'मासिक प्लान';
+
+  @override
+  String get planLifetime => 'आजीवन';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/साल';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/महीना';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return '$percent% बचाएं';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return '$days दिन का मुफ़्त ट्रायल';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'मुफ़्त ट्रायल';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return '$days दिन मुफ़्त आज़माएं';
+  }
+
+  @override
+  String get paywallCtaTrial => 'मुफ़्त आज़माएं';
+
+  @override
+  String get paywallCtaBuy => 'खरीदें';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return '$days दिन के बाद $price। Google Play पर कभी भी रद्द करें।';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'मुफ़्त ट्रायल के बाद $price। Google Play पर कभी भी रद्द करें।';
+  }
+
+  @override
+  String get paywallClose => 'बंद करें';
+
+  @override
+  String get paywallRestore => 'खरीदारी पुनर्स्थापित करें';
+
+  @override
+  String get paywallTerms => 'शर्तें';
+
+  @override
+  String get paywallPrivacy => 'गोपनीयता';
+
+  @override
+  String get paywallOfferingError => 'प्लान लोड नहीं हो सके।';
+
+  @override
+  String get paywallRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get paywallBuying => 'आपकी खरीदारी प्रोसेस हो रही है';
+
+  @override
+  String get paywallPending =>
+      'आपकी खरीदारी लंबित है। पूरी होते ही Premium चालू हो जाएगा।';
+
+  @override
+  String get paywallFailed =>
+      'खरीदारी पूरी नहीं हुई। बाद में फिर से कोशिश करें।';
+
+  @override
+  String get restoreDone => 'Premium पुनर्स्थापित हो गया।';
+
+  @override
+  String get restoreNone => 'पुनर्स्थापित करने के लिए कोई खरीदारी नहीं मिली।';
+
+  @override
+  String get restoreFailed => 'पुनर्स्थापना विफल रही। आपका डेटा नहीं बदला।';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'Premium देखें';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return 'आपने $limit/$limit मुफ़्त सामान इस्तेमाल कर लिए हैं';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'जितने चाहें उतने सामान जोड़ने के लिए Premium लें। आपके मौजूदा सामान जैसे हैं वैसे ही रहेंगे।';
+
+  @override
+  String get settingsSecuritySection => 'सुरक्षा';
+
+  @override
+  String get lockSettingTitle => 'ऐप लॉक';
+
+  @override
+  String get lockAutoLockTitle => 'इसके बाद लॉक करें';
+
+  @override
+  String get lockTimeoutImmediate => 'तुरंत';
+
+  @override
+  String get lockTimeout1m => '1 मिनट';
+
+  @override
+  String get lockTimeout5m => '5 मिनट';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty लॉक है';
+
+  @override
+  String get lockUnlock => 'अनलॉक करें';
+
+  @override
+  String get lockAuthReasonUnlock => 'Smart Warranty अनलॉक करें';
+
+  @override
+  String get lockAuthReasonEnable => 'ऐप लॉक चालू करने के लिए पुष्टि करें';
+
+  @override
+  String get lockAuthReasonDisable => 'ऐप लॉक बंद करने के लिए पुष्टि करें';
+
+  @override
+  String get lockEnableTitle => 'ऐप लॉक चालू करें';
+
+  @override
+  String get lockEnableBody =>
+      'ऐप लॉक चालू रहने पर सूचनाओं में सामान के नाम नहीं दिखेंगे। ऐप लॉक केवल दूसरों को ऐप खोलने से रोकता है, यह अतिरिक्त एन्क्रिप्शन नहीं जोड़ता।';
+
+  @override
+  String get lockEnableConfirm => 'चालू करें';
+
+  @override
+  String get lockNoScreenLockTitle => 'पहले स्क्रीन लॉक सेट करें';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'ऐप लॉक आपके फ़ोन के स्क्रीन लॉक का उपयोग करता है। सिस्टम सेटिंग में एक सेट करें, फिर दोबारा कोशिश करें।';
+
+  @override
+  String get lockOpenSecuritySettings => 'सुरक्षा सेटिंग खोलें';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Premium में अपग्रेड करें';
+
+  @override
+  String get settingsPremiumActive => 'Premium चालू है';
+
+  @override
+  String get settingsPremiumLifetime => 'आजीवन';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String get settingsManagePlay => 'Google Play पर प्रबंधित करें';
+
+  @override
+  String get settingsAppearanceSection => 'दिखावट';
+
+  @override
+  String get settingsThemeTitle => 'थीम';
+
+  @override
+  String get themeSystem => 'सिस्टम';
+
+  @override
+  String get themeLight => 'लाइट';
+
+  @override
+  String get themeDark => 'डार्क';
+
+  @override
+  String get settingsComfortTitle => 'आरामदायक व्यू';
+
+  @override
+  String get settingsComfortHint =>
+      'बड़ा टेक्स्ट और बटन, आइकन के नीचे लेबल, सरल कार्ड।';
+
+  @override
+  String get settingsDynamicColorTitle => 'डायनेमिक रंग';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'सिस्टम का एक्सेंट रंग उपयोग करें। Android 12 या उसके बाद का संस्करण चाहिए। वारंटी स्थिति के रंग वही रहते हैं।';
+
+  @override
+  String get comfortPreviewItemName => 'वॉशिंग मशीन';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'लॉन्ड्री';
+
+  @override
+  String get onboardingSkip => 'छोड़ें';
+
+  @override
+  String get onboardingContinue => 'आगे बढ़ें';
+
+  @override
+  String get onboardingStart => 'शुरू करें';
+
+  @override
+  String get onboardingStep1Title => 'आपकी सारी रसीदें, एक जगह';
+
+  @override
+  String get onboardingStep1Body =>
+      'रसीदों और वारंटी कार्ड की फ़ोटो लें और 2 सेकंड में दोबारा ढूंढें';
+
+  @override
+  String get onboardingStep2Title => 'वारंटी की आखिरी तारीख कभी न चूकें';
+
+  @override
+  String get onboardingStep2Body =>
+      'समाप्ति से 30 दिन और 7 दिन पहले तथा समाप्ति के दिन रिमाइंडर';
+
+  @override
+  String get onboardingStep3Title => 'आपके फ़ोन पर निजी';
+
+  @override
+  String get onboardingStep3Body =>
+      'खाते की ज़रूरत नहीं। रसीदें, सीरियल नंबर और नोट एन्क्रिप्ट रहते हैं और केवल इसी फ़ोन पर रहते हैं';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'चरण $current/$total';
+  }
+
+  @override
+  String get quickSetupTitle => 'त्वरित सेटअप';
+
+  @override
+  String get quickSetupSubtitle => 'आप इन्हें बाद में सेटिंग में बदल सकते हैं।';
+
+  @override
+  String get quickSetupCurrencyHint =>
+      'नए सामान और कुल योग के लिए उपयोग होती है';
+
+  @override
+  String get settingsCurrencyTitle => 'मुद्रा';
+
+  @override
+  String get currencyPickerTitle => 'मुद्रा चुनें';
+
+  @override
+  String get currencySearchHint => 'मुद्रा कोड से खोजें';
+
+  @override
+  String get settingsDataSection => 'डेटा';
+
+  @override
+  String get backupTitle => 'बैकअप';
+
+  @override
+  String get backupSubtitle => 'अपने सामान को फ़ाइल में सहेजें';
+
+  @override
+  String get restoreTitle => 'पुनर्स्थापित करें';
+
+  @override
+  String get restoreSubtitle => 'बैकअप से सामान वापस लाएं';
+
+  @override
+  String get backupStepContent => 'सामग्री';
+
+  @override
+  String get backupStepPassword => 'पासवर्ड';
+
+  @override
+  String get backupStepSave => 'सहेजें';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items सामान · $files फ़ाइलें · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items सामान';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'इस बैकअप में $files फ़ोटो और रसीदें शामिल नहीं होंगी। वारंटी का दावा करते समय रसीदें आपका प्रमाण होती हैं। Premium सब कुछ बैकअप करता है।';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Premium के साथ सब कुछ बैकअप करें';
+
+  @override
+  String get backupThumbsOnly => 'फ़ाइल छोटी करने के लिए केवल थंबनेल रखें';
+
+  @override
+  String get backupTooLarge =>
+      'यह बैकअप 2 GB से बड़ा है। इसे छोटा करने के लिए केवल थंबनेल रखें।';
+
+  @override
+  String get backupContinue => 'आगे बढ़ें';
+
+  @override
+  String get backupPasswordLabel => 'पासवर्ड';
+
+  @override
+  String get backupPasswordConfirm => 'पासवर्ड की पुष्टि करें';
+
+  @override
+  String get backupPasswordShow => 'पासवर्ड दिखाएं';
+
+  @override
+  String get backupPasswordHide => 'पासवर्ड छिपाएं';
+
+  @override
+  String get backupPasswordHelp => 'कम से कम 12 अक्षर';
+
+  @override
+  String get backupPasswordTooShort => 'कम से कम 12 अक्षर रखें';
+
+  @override
+  String get backupPasswordMismatch => 'पासवर्ड मेल नहीं खाते';
+
+  @override
+  String get backupStrengthWeak => 'कमज़ोर';
+
+  @override
+  String get backupStrengthFair => 'ठीक-ठाक';
+
+  @override
+  String get backupStrengthStrong => 'मज़बूत';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty यह पासवर्ड वापस नहीं पा सकता। इसे किसी सुरक्षित जगह रखें।';
+
+  @override
+  String get backupPasswordSaved => 'मैंने पासवर्ड सहेज लिया है';
+
+  @override
+  String get backupSaving => 'बैकअप बन रहा है…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$total में से $done';
+  }
+
+  @override
+  String get backupPicking => 'फ़ाइल सहेजने की जगह चुनें';
+
+  @override
+  String get backupNotSavedTitle => 'अभी सहेजा नहीं गया';
+
+  @override
+  String get backupNotSavedBody =>
+      'बैकअप तैयार है, लेकिन आपने उसे सहेजने की जगह नहीं चुनी है।';
+
+  @override
+  String get backupChooseLocation => 'जगह चुनें';
+
+  @override
+  String get backupLeave => 'छोड़ दें';
+
+  @override
+  String backupDoneTitle(int items) {
+    return '$items सामान का बैकअप हो गया';
+  }
+
+  @override
+  String get backupDoneTip => 'एक कॉपी इस फ़ोन के अलावा कहीं और भी रखें।';
+
+  @override
+  String get backupDone => 'हो गया';
+
+  @override
+  String get backupFailedStorage => 'बैकअप के लिए पर्याप्त खाली जगह नहीं है।';
+
+  @override
+  String get backupFailedGeneric => 'बैकअप नहीं बन सका।';
+
+  @override
+  String get backupTryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get backupStopTitle => 'बैकअप रोकें?';
+
+  @override
+  String get backupStopBody => 'अधूरी फ़ाइल हटा दी जाएगी।';
+
+  @override
+  String get backupStopConfirm => 'रोकें';
+
+  @override
+  String get backupKeepGoing => 'जारी रखें';
+
+  @override
+  String get restoreChoosePrompt =>
+      'वह बैकअप फ़ाइल (.swbackup) चुनें जिसे आप पुनर्स्थापित करना चाहते हैं।';
+
+  @override
+  String get restoreChooseFile => 'फ़ाइल चुनें';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return '$name का पासवर्ड दर्ज करें';
+  }
+
+  @override
+  String get restoreOpen => 'खोलें';
+
+  @override
+  String get restoreWrongPassword => 'गलत पासवर्ड';
+
+  @override
+  String get restoreErrCorrupted =>
+      'बैकअप फ़ाइल खराब या अधूरी है। इस फ़ोन पर कुछ भी नहीं बदला।';
+
+  @override
+  String get restoreErrNotBackup => 'यह Smart Warranty का बैकअप नहीं है।';
+
+  @override
+  String get restoreErrNewer =>
+      'यह बैकअप ऐप के नए संस्करण से बनाया गया था। ऐप अपडेट करके फिर से कोशिश करें।';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added नए सामान · $existing पहले से मौजूद (छोड़े गए) · $missing फ़ोटो गायब';
+  }
+
+  @override
+  String get restoreNoFiles => 'इस बैकअप में कोई फ़ोटो या रसीद नहीं है।';
+
+  @override
+  String get restoreThumbsOnly => 'इस बैकअप में केवल थंबनेल हैं।';
+
+  @override
+  String get restoreUpdateExisting =>
+      'बैकअप नया होने पर मेरे मौजूदा सामान अपडेट करें';
+
+  @override
+  String get restoreAction => 'पुनर्स्थापित करें';
+
+  @override
+  String get restoring => 'पुनर्स्थापित हो रहा है…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return '$added सामान पुनर्स्थापित हुए';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return 'पहले से मौजूद $count सामान छोड़े गए';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '$count सामान अपडेट किए गए';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '$count फ़ाइलें पुनर्स्थापित नहीं हो सकीं';
+  }
+
+  @override
+  String get restoreFailedStorage =>
+      'पुनर्स्थापित करने के लिए पर्याप्त खाली जगह नहीं है।';
+
+  @override
+  String get backupBannerTitle => 'अपने सामान का बैकअप लें';
+
+  @override
+  String get backupBannerBody =>
+      '30 दिन से ज़्यादा हो गए हैं। बैकअप सहेजें ताकि फ़ोन खोने पर आपकी रसीदें भी न खोएं।';
+
+  @override
+  String get backupBannerAction => 'बैकअप लें';
+
+  @override
+  String get backupBannerDismiss => 'हटाएं';
+
+  @override
+  String get csvImportTitle => 'CSV इम्पोर्ट करें';
+
+  @override
+  String get csvImportSubtitle => 'स्प्रेडशीट से सामान जोड़ें';
+
+  @override
+  String get csvExportTitle => 'CSV एक्सपोर्ट करें';
+
+  @override
+  String get csvExportSubtitle => 'अपने सामान को स्प्रेडशीट के रूप में सहेजें';
+
+  @override
+  String get csvPickPrompt =>
+      'CSV फ़ाइल चुनें। कॉलम अपने आप मिलाए जाते हैं और आप अगले चरण में उन्हें बदल सकते हैं।';
+
+  @override
+  String get csvPickAction => 'फ़ाइल चुनें';
+
+  @override
+  String get csvErrTooLarge => 'फ़ाइल 5 MB से बड़ी है।';
+
+  @override
+  String get csvErrUnreadable => 'फ़ाइल पढ़ी नहीं जा सकी।';
+
+  @override
+  String get csvErrEmpty => 'फ़ाइल में डेटा की कोई पंक्ति नहीं है।';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows पंक्तियां · $columns कॉलम';
+  }
+
+  @override
+  String get csvMapTitle => 'कॉलम को Smart Warranty के फ़ील्ड से मिलाएं';
+
+  @override
+  String get csvMapSkip => 'छोड़ें';
+
+  @override
+  String get csvMapUnrecognized => 'पहचाना नहीं गया';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'जैसे $sample';
+  }
+
+  @override
+  String get csvMapNameRequired =>
+      'आगे बढ़ने के लिए किसी कॉलम को नाम से मिलाएं';
+
+  @override
+  String get csvPreviewTitle => 'पहली 3 पंक्तियां';
+
+  @override
+  String get csvImportAction => 'इम्पोर्ट करें';
+
+  @override
+  String get csvImportFailed => 'इम्पोर्ट नहीं हो सका। कुछ भी नहीं जोड़ा गया।';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'जोड़े गए $added · डुप्लिकेट $duplicates · त्रुटियां $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count और सामान के लिए Premium चाहिए';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'मुफ़्त प्लान में 25 सामान रखे जा सकते हैं। बाकी जोड़ने के लिए अपग्रेड करें।';
+
+  @override
+  String get csvViewErrors => 'त्रुटि वाली पंक्तियां देखें';
+
+  @override
+  String get csvErrorsTitle => 'त्रुटि वाली पंक्तियां';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'पंक्ति $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'शेयर करें';
+
+  @override
+  String get csvDone => 'हो गया';
+
+  @override
+  String get csvRowDateInvalid => 'तारीख सही नहीं है';
+
+  @override
+  String get csvRowPriceUnreadable => 'कीमत पढ़ी नहीं जा सकती';
+
+  @override
+  String get csvRowMonthsUnreadable => 'वारंटी के महीने पढ़े नहीं जा सकते';
+
+  @override
+  String get csvRowCategoryTooLong => 'श्रेणी का नाम बहुत लंबा है';
+
+  @override
+  String get csvRowRoomTooLong => 'कमरे का नाम बहुत लंबा है';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => 'नाम';
+
+  @override
+  String get csvFieldCategory => 'श्रेणी';
+
+  @override
+  String get csvFieldRoom => 'कमरा';
+
+  @override
+  String get csvFieldBrand => 'ब्रांड';
+
+  @override
+  String get csvFieldModel => 'मॉडल';
+
+  @override
+  String get csvFieldSerial => 'सीरियल नंबर';
+
+  @override
+  String get csvFieldBarcode => 'बारकोड';
+
+  @override
+  String get csvFieldPurchaseDate => 'खरीद की तारीख';
+
+  @override
+  String get csvFieldPrice => 'कीमत';
+
+  @override
+  String get csvFieldCurrency => 'मुद्रा';
+
+  @override
+  String get csvFieldRetailer => 'विक्रेता';
+
+  @override
+  String get csvFieldInvoiceNo => 'बिल नंबर';
+
+  @override
+  String get csvFieldWarrantyMonths => 'वारंटी के महीने';
+
+  @override
+  String get csvFieldWarrantyEnd => 'वारंटी समाप्ति';
+
+  @override
+  String get csvFieldStatus => 'स्थिति';
+
+  @override
+  String get csvFieldNotes => 'नोट';
+
+  @override
+  String get csvExportDelimiter => 'विभाजक';
+
+  @override
+  String get csvDelimComma => 'कॉमा ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'सेमीकोलन ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'अगर आपकी स्प्रेडशीट सब कुछ एक ही कॉलम में खोलती है तो सेमीकोलन चुनें।';
+
+  @override
+  String get csvExportAction => 'एक्सपोर्ट करें';
+
+  @override
+  String get csvExportFailed => 'फ़ाइल एक्सपोर्ट नहीं हो सकी।';
+
+  @override
+  String get settingsVersionTitle => 'संस्करण';
+
+  @override
+  String get diagnosticsTitle => 'डायग्नोस्टिक्स';
+
+  @override
+  String get diagnosticsScheduled => 'निर्धारित रिमाइंडर';
+
+  @override
+  String get diagnosticsSchedulerError => 'शेड्यूलर की आखिरी त्रुटि';
+
+  @override
+  String get diagnosticsNone => 'कोई नहीं';
+
+  @override
+  String get diagnosticsDataSize => 'डेटा का आकार';
+
+  @override
+  String get galleryTitle => 'डिज़ाइन गैलरी';
+
+  @override
+  String get galleryItemFridge => 'फ़्रिज';
+
+  @override
+  String get galleryItemWasher => 'वॉशिंग मशीन';
+
+  @override
+  String get galleryItemMicrowave => 'माइक्रोवेव';
+
+  @override
+  String get galleryItemFan => 'स्टैंडिंग पंखा';
+
+  @override
+  String get galleryRoom => 'रसोई';
+
+  @override
+  String get galleryPaywallTitle => '25 सामान की सीमा';
+
+  @override
+  String get galleryPaywallBody =>
+      'जितने चाहें उतने जोड़ने के लिए अपग्रेड करें।';
+
+  @override
+  String get galleryButtonSave => 'सहेजें';
+
+  @override
+  String get galleryButtonTonal => 'टोनल';
+
+  @override
+  String get galleryButtonCancel => 'रद्द करें';
+
+  @override
+  String get galleryButtonText => 'टेक्स्ट';
+
+  @override
+  String get galleryEmptyTitle => 'अभी कोई सामान नहीं है';
+
+  @override
+  String get galleryEmptyBody =>
+      'वारंटी पर नज़र रखने के लिए अपना पहला सामान जोड़ें।';
+
+  @override
+  String get galleryEmptyAction => 'सामान जोड़ें';
+
+  @override
+  String get settingsSupportSection => 'सहायता';
+
+  @override
+  String get feedbackTitle => 'प्रतिक्रिया भेजें';
+
+  @override
+  String get feedbackSubtitle => 'डिवाइस की जानकारी के साथ हमें ईमेल करें';
+
+  @override
+  String get feedbackPreviewTitle => 'आपके ईमेल का पूर्वावलोकन';
+
+  @override
+  String get feedbackPreviewNote =>
+      'आपके ईमेल में केवल यही जानकारी होगी। आपके सामान कभी शामिल नहीं किए जाते।';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'डिवाइस: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'ऐप संस्करण: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'भाषा: $value';
+  }
+
+  @override
+  String get feedbackSend => 'भेजें';
+
+  @override
+  String get feedbackSubject => 'Smart Warranty पर प्रतिक्रिया';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'कोई ईमेल ऐप नहीं मिला। पता कॉपी किया गया: $email';
+  }
+
+  @override
+  String get rateTitle => 'ऐप को रेटिंग दें';
+
+  @override
+  String get shareTitle => 'दोस्त को बताएं';
+
+  @override
+  String shareText(String url) {
+    return 'मैं अपनी वारंटी Smart Warranty में रखता हूं। यह निजी है और ऑफ़लाइन चलता है: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'कानूनी';
+
+  @override
+  String get privacyPolicyTitle => 'गोपनीयता नीति';
+
+  @override
+  String get termsTitle => 'सेवा की शर्तें';
+
+  @override
+  String get licensesTitle => 'ओपन-सोर्स लाइसेंस';
+
+  @override
+  String get settingsDangerSection => 'खतरे का क्षेत्र';
+
+  @override
+  String get wipeTitle => 'सारा डेटा हटाएं';
+
+  @override
+  String get wipeSubtitle => 'इस डिवाइस से हर सामान, फ़ाइल और सेटिंग मिटाएं';
+
+  @override
+  String get wipeDialogTitle => 'सारा डेटा हटाएं?';
+
+  @override
+  String get wipeDialogBody =>
+      'इस डिवाइस के हर सामान, फ़ोटो, दस्तावेज़, रिमाइंडर और सेटिंग को मिटा दिया जाएगा और उन्हें वापस नहीं पाया जा सकेगा। आपके पहले से एक्सपोर्ट किए गए बैकअप (.swbackup) और CSV फ़ाइलें वहीं रहेंगी जहां आपने उन्हें सहेजा था। आपका Premium प्लान आपके Google Play खाते से जुड़ा है और उस पर कोई असर नहीं पड़ेगा।';
+
+  @override
+  String get wipeConfirmWord => 'हटाएं';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'पुष्टि के लिए $word टाइप करें';
+  }
+
+  @override
+  String get wipeConfirmButton => 'सब कुछ हटाएं';
+
+  @override
+  String get wipeRunning => 'हटाया जा रहा है…';
+
+  @override
+  String get wipeFailed => 'सब कुछ मिटाया नहीं जा सका। फिर से कोशिश करें।';
+
+  @override
+  String get wipeRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get actionRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get unreadableTitle => 'एन्क्रिप्ट किया गया डेटा पढ़ा नहीं जा सकता';
+
+  @override
+  String get unreadableBody =>
+      'हो सकता है ऐप का डेटा मिट गया हो। अगर आपके पास बैकअप है तो उससे पुनर्स्थापित करें।';
+
+  @override
+  String get unreadableAction => 'पुनर्स्थापित करें';
+
+  @override
+  String get settingsLanguageTitle => 'भाषा';
+
+  @override
+  String get settingsLanguageSystem => 'सिस्टम डिफ़ॉल्ट';
+}

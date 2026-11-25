@@ -1,0 +1,2248 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Indonesian (`id`).
+class AppLocalizationsId extends AppLocalizations {
+  AppLocalizationsId([String locale = 'id']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => 'Beranda';
+
+  @override
+  String get homeEmpty => 'Belum ada barang';
+
+  @override
+  String get settingsTitle => 'Pengaturan';
+
+  @override
+  String get categoriesAndRooms => 'Kategori & ruangan';
+
+  @override
+  String get categoriesTab => 'Kategori';
+
+  @override
+  String get roomsTab => 'Ruangan';
+
+  @override
+  String get unnamedItem => 'Tanpa nama';
+
+  @override
+  String get uncategorized => 'Tanpa kategori';
+
+  @override
+  String get createNew => '+ Buat baru';
+
+  @override
+  String get searchHint => 'Cari';
+
+  @override
+  String get noResults => 'Tidak ada hasil';
+
+  @override
+  String get actionRename => 'Ganti nama';
+
+  @override
+  String get actionHide => 'Sembunyikan';
+
+  @override
+  String get actionUnhide => 'Tampilkan';
+
+  @override
+  String get actionDelete => 'Hapus';
+
+  @override
+  String get actionCancel => 'Batal';
+
+  @override
+  String get actionSave => 'Simpan';
+
+  @override
+  String get hiddenBadge => 'Tersembunyi';
+
+  @override
+  String get newCategoryTitle => 'Kategori baru';
+
+  @override
+  String get newRoomTitle => 'Ruangan baru';
+
+  @override
+  String get renameTitle => 'Ganti nama';
+
+  @override
+  String get nameLabel => 'Nama';
+
+  @override
+  String get errNameRequired => 'Nama wajib diisi';
+
+  @override
+  String get errNameTooLong => 'Nama maksimal 40 karakter';
+
+  @override
+  String get errNameDuplicate => 'Nama ini sudah digunakan';
+
+  @override
+  String get errGeneric => 'Terjadi kesalahan. Coba lagi.';
+
+  @override
+  String deleteTitle(String name) {
+    return 'Hapus \"$name\"?';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang akan dipindahkan ke Tanpa kategori.',
+      one: '1 barang akan dipindahkan ke Tanpa kategori.',
+      zero: 'Tidak ada barang yang terpengaruh.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'TV';
+
+  @override
+  String get catMobile => 'Ponsel';
+
+  @override
+  String get catLaptop => 'Komputer';
+
+  @override
+  String get catAirConditioner => 'AC';
+
+  @override
+  String get catWashingMachine => 'Mesin cuci';
+
+  @override
+  String get catRefrigerator => 'Kulkas';
+
+  @override
+  String get catWaterPurifier => 'Penjernih air';
+
+  @override
+  String get catVehicle => 'Kendaraan';
+
+  @override
+  String get catElectrical => 'Listrik / inverter';
+
+  @override
+  String get catFurniture => 'Furnitur';
+
+  @override
+  String get catTools => 'Perkakas';
+
+  @override
+  String get catJewelry => 'Perhiasan';
+
+  @override
+  String get catOther => 'Lainnya';
+
+  @override
+  String get roomLiving => 'Ruang tamu';
+
+  @override
+  String get roomBedroom => 'Kamar tidur';
+
+  @override
+  String get roomKitchen => 'Dapur';
+
+  @override
+  String get roomBathroom => 'Kamar mandi';
+
+  @override
+  String get roomOffice => 'Kantor rumah';
+
+  @override
+  String get roomGarage => 'Garasi';
+
+  @override
+  String get roomBalcony => 'Balkon';
+
+  @override
+  String get itemFormNewTitle => 'Tambah barang';
+
+  @override
+  String get itemFormEditTitle => 'Ubah barang';
+
+  @override
+  String get closeTooltip => 'Tutup';
+
+  @override
+  String get fieldName => 'Nama barang';
+
+  @override
+  String get requiredMark => 'wajib';
+
+  @override
+  String get fieldCategory => 'Kategori';
+
+  @override
+  String get fieldRoom => 'Ruangan';
+
+  @override
+  String get sectionPurchase => 'Pembelian';
+
+  @override
+  String get fieldPurchaseDate => 'Tanggal pembelian';
+
+  @override
+  String get fieldPrice => 'Harga';
+
+  @override
+  String get fieldRetailer => 'Penjual';
+
+  @override
+  String get sectionWarranty => 'Garansi';
+
+  @override
+  String get modeMonths => 'Bulan';
+
+  @override
+  String get modeUntil => 'Tanggal berakhir';
+
+  @override
+  String get fieldMonths => 'Bulan';
+
+  @override
+  String get monthsSuffix => 'bulan';
+
+  @override
+  String get fieldExpiryDate => 'Garansi berakhir pada';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'Berakhir: $date';
+  }
+
+  @override
+  String get sectionProduct => 'Detail produk';
+
+  @override
+  String get fieldBrand => 'Merek';
+
+  @override
+  String get fieldModel => 'Model';
+
+  @override
+  String get fieldSerial => 'Nomor seri';
+
+  @override
+  String get fieldBarcode => 'Barcode';
+
+  @override
+  String get sectionInvoice => 'Struk & catatan';
+
+  @override
+  String get fieldInvoiceNo => 'Nomor faktur';
+
+  @override
+  String get fieldNotes => 'Catatan';
+
+  @override
+  String get clearDate => 'Hapus tanggal';
+
+  @override
+  String get errItemNameTooLong => 'Nama maksimal 160 karakter';
+
+  @override
+  String get errPurchaseInFuture =>
+      'Tanggal pembelian tidak boleh di masa depan';
+
+  @override
+  String get errNeedPurchaseDate =>
+      'Tanggal pembelian diperlukan untuk menghitung masa berlaku';
+
+  @override
+  String get errEndBeforePurchase =>
+      'Tanggal berakhir tidak boleh sebelum tanggal pembelian';
+
+  @override
+  String get errPriceNegative => 'Harga tidak boleh negatif';
+
+  @override
+  String get errPriceInvalid => 'Masukkan jumlah yang valid';
+
+  @override
+  String get errMonthsRange => 'Masukkan 0 sampai 600 bulan';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'Terlalu panjang (maks. $max karakter)';
+  }
+
+  @override
+  String get discardTitle => 'Buang perubahan?';
+
+  @override
+  String get discardKeepEditing => 'Lanjut mengedit';
+
+  @override
+  String get discardConfirm => 'Buang';
+
+  @override
+  String get draftFoundTitle => 'Anda punya draf yang belum disimpan';
+
+  @override
+  String get draftRestore => 'Pulihkan';
+
+  @override
+  String get saveErrNotFound => 'Barang ini sudah tidak ada.';
+
+  @override
+  String get saveErrStale =>
+      'Barang ini diubah di tempat lain. Kembali dan buka lagi.';
+
+  @override
+  String get saveErrCrypto =>
+      'Data terenkripsi tidak dapat diamankan atau dibaca.';
+
+  @override
+  String get saveErrStorage => 'Ruang penyimpanan tidak cukup.';
+
+  @override
+  String get loadErrCrypto =>
+      'Data terenkripsi tidak dapat dibaca. Pulihkan dari cadangan.';
+
+  @override
+  String get loadErrNotFound => 'Barang tidak ditemukan.';
+
+  @override
+  String get navReminders => 'Pengingat';
+
+  @override
+  String get navReports => 'Laporan';
+
+  @override
+  String get emptyHomeTitle => 'Mulai dari barang termahal Anda';
+
+  @override
+  String get emptyHomeBody =>
+      'Tambahkan barang pertama Anda dan Smart Warranty akan memantau garansinya serta mengingatkan Anda sebelum berakhir.';
+
+  @override
+  String get emptyHomeAction => 'Tambah barang';
+
+  @override
+  String get quickAddTitle => 'Tambah barang';
+
+  @override
+  String get quickAddScanReceipt => 'Pindai struk';
+
+  @override
+  String get quickAddScanReceiptHint => 'Mengisi nama, tanggal, dan harga';
+
+  @override
+  String get quickAddManual => 'Isi manual';
+
+  @override
+  String get quickAddPickExisting => 'Pilih foto atau PDF';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sisa $count pindaian gratis bulan ini',
+      one: 'Sisa 1 pindaian gratis bulan ini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'Tidak ada sisa pindaian gratis bulan ini';
+
+  @override
+  String get quickAddPickPhoto => 'Foto';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip =>
+      'Letakkan struk di permukaan gelap dengan cahaya yang cukup';
+
+  @override
+  String get cameraPrimerBody =>
+      'Izinkan akses kamera untuk memotret struk? Foto tetap ada di perangkat Anda.';
+
+  @override
+  String get cameraDeniedBody =>
+      'Akses kamera tidak diizinkan. Anda tetap bisa memilih foto yang sudah ada.';
+
+  @override
+  String get cameraBlockedBody =>
+      'Akses kamera dimatikan. Aktifkan di Pengaturan sistem, atau pilih foto yang sudah ada.';
+
+  @override
+  String get cameraAllow => 'Izinkan';
+
+  @override
+  String get cameraChoosePhoto => 'Pilih foto';
+
+  @override
+  String get openSettings => 'Buka Pengaturan';
+
+  @override
+  String get openCamera => 'Buka kamera';
+
+  @override
+  String get actionClose => 'Tutup';
+
+  @override
+  String get fabAddItem => 'Tambah barang';
+
+  @override
+  String itemDeleted(String name) {
+    return '$name dihapus';
+  }
+
+  @override
+  String get actionUndo => 'Urungkan';
+
+  @override
+  String get actionRestore => 'Pulihkan';
+
+  @override
+  String get recentlyDeletedTitle => 'Baru dihapus';
+
+  @override
+  String get recentlyDeletedEmpty => 'Tidak ada yang dihapus';
+
+  @override
+  String get recentlyDeletedNote =>
+      'Barang yang dihapus disimpan selama 30 hari agar bisa dipulihkan.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sisa $count hari',
+      one: 'sisa 1 hari',
+    );
+    return 'Dihapus $date · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return '$name dipulihkan';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return 'Pulihkan $name';
+  }
+
+  @override
+  String get actionEdit => 'Ubah';
+
+  @override
+  String get itemMenuTooltip => 'Tindakan lainnya';
+
+  @override
+  String get statusActive => 'Dalam garansi';
+
+  @override
+  String get statusExpiringSoon => 'Segera berakhir';
+
+  @override
+  String get statusExpired => 'Berakhir';
+
+  @override
+  String get statusNone => 'Tidak ada info garansi';
+
+  @override
+  String get remainingLastDay => 'Hari ini hari terakhir garansi';
+
+  @override
+  String get expiredYesterday => 'Berakhir kemarin';
+
+  @override
+  String get warrantyNoInfo => 'Belum ada informasi garansi';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+      one: '1 hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulan',
+      one: '1 bulan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tahun',
+      one: '1 tahun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return 'Sisa $text';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return 'Berakhir $text lalu';
+  }
+
+  @override
+  String get attachStripLabel => 'Lampiran';
+
+  @override
+  String get attachAddPhoto => '+ Foto';
+
+  @override
+  String get attachAddReceipt => '+ Struk';
+
+  @override
+  String get attachSheetTitle => 'Tambah file';
+
+  @override
+  String get attachKindHeading => 'Jenis file';
+
+  @override
+  String get kindPhoto => 'Foto';
+
+  @override
+  String get kindReceipt => 'Struk';
+
+  @override
+  String get kindWarrantyCard => 'Kartu garansi';
+
+  @override
+  String get kindManual => 'Buku panduan';
+
+  @override
+  String get kindServiceBill => 'Tagihan servis';
+
+  @override
+  String get kindOther => 'Lainnya';
+
+  @override
+  String get attachSourceCamera => 'Ambil foto';
+
+  @override
+  String get attachSourceGallery => 'Pilih foto';
+
+  @override
+  String get attachSourcePdf => 'Pilih PDF';
+
+  @override
+  String get attachRemove => 'Hapus file';
+
+  @override
+  String get attachProcessing => 'Memproses file';
+
+  @override
+  String get attachErrStorageFull =>
+      'Penyimpanan penuh. Kosongkan ruang lalu coba lagi.';
+
+  @override
+  String get attachErrTooLarge => 'File ini terlalu besar (maksimal 25 MB).';
+
+  @override
+  String get attachErrUnsupported =>
+      'Hanya file JPEG, PNG, WebP, dan PDF yang didukung.';
+
+  @override
+  String get attachErrCorrupt => 'File ini tidak dapat dibaca.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Barang disimpan, tetapi $count file tidak dapat dilampirkan.',
+      one: 'Barang disimpan, tetapi 1 file tidak dapat dilampirkan.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => 'Gandakan';
+
+  @override
+  String get actionShareInfo => 'Bagikan info';
+
+  @override
+  String get itemDuplicated => 'Barang digandakan';
+
+  @override
+  String get openInvoice => 'Buka struk';
+
+  @override
+  String get addWarrantyInfo => 'Tambah garansi';
+
+  @override
+  String get detailSectionProduct => 'Produk';
+
+  @override
+  String get serialShow => 'Tampilkan';
+
+  @override
+  String get serialHide => 'Sembunyikan';
+
+  @override
+  String get serialCopy => 'Salin';
+
+  @override
+  String get serialCopied => 'Nomor seri disalin';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (salinan)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'Foto & dokumen ($count)';
+  }
+
+  @override
+  String get viewerActionShare => 'Bagikan';
+
+  @override
+  String get viewerActionChangeKind => 'Ubah jenis';
+
+  @override
+  String get viewerChangeKindTitle => 'Ubah jenis file';
+
+  @override
+  String get viewerEncryptedNote =>
+      'File dienkripsi di perangkat ini. Saat dibagikan, salinan yang sudah didekripsi akan dikirim.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'Halaman $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'Halaman $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'Halaman $page dari $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'Hanya menampilkan $count halaman pertama';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, file $index dari $total';
+  }
+
+  @override
+  String get homeSearchHint => 'Cari barang, merek, nomor seri…';
+
+  @override
+  String get clearSearch => 'Hapus pencarian';
+
+  @override
+  String get filterAll => 'Semua';
+
+  @override
+  String get sortLabel => 'Urutkan';
+
+  @override
+  String get sortExpiry => 'Segera berakhir dulu';
+
+  @override
+  String get sortName => 'Nama';
+
+  @override
+  String get sortPurchaseDate => 'Tanggal pembelian';
+
+  @override
+  String get sortPrice => 'Harga';
+
+  @override
+  String get noMatchesTitle => 'Barang tidak ditemukan';
+
+  @override
+  String get clearFilters => 'Hapus filter';
+
+  @override
+  String get settingsExpiringTitle => 'Batas \"Segera berakhir\"';
+
+  @override
+  String get settingsExpiringHint =>
+      'Barang yang garansinya berakhir dalam jumlah hari ini dihitung sebagai segera berakhir.';
+
+  @override
+  String get attentionTitle => 'Perlu perhatian';
+
+  @override
+  String get seeAll => 'Lihat semua';
+
+  @override
+  String get tileValueLabel => 'Total nilai';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+      one: '1 hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang',
+      one: '1 barang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return '$count segera berakhir';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return '$count berakhir';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mata uang lain',
+      one: '1 mata uang lain',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang',
+      one: '1 barang',
+    );
+    return '$_temp0 segera berakhir, ketuk untuk memfilter';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang',
+      one: '1 barang',
+    );
+    return '$_temp0 berakhir, ketuk untuk memfilter';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'Total nilai $amount';
+  }
+
+  @override
+  String get tileValueNone => 'Belum ada harga';
+
+  @override
+  String get reportsAddPrice =>
+      'Tambahkan harga pembelian untuk melihat total nilai';
+
+  @override
+  String reportsActive(int count) {
+    return '$count dalam garansi';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'Garansi dari waktu ke waktu';
+
+  @override
+  String get reportsTimelineHint =>
+      'Barang yang garansinya berakhir tiap bulan, 12 bulan ke depan';
+
+  @override
+  String get reportsChartSemantics =>
+      'Diagram batang garansi yang berakhir dalam 12 bulan ke depan. Tabel di bawah mencantumkan setiap bulan.';
+
+  @override
+  String get reportsTableToggle => 'Lihat sebagai tabel';
+
+  @override
+  String get reportsTableMonth => 'Bulan';
+
+  @override
+  String get reportsTableCount => 'Barang berakhir';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count barang';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'Menurut ruangan / kategori';
+
+  @override
+  String get reportsFromV11 => 'Mulai v1.1';
+
+  @override
+  String get reportsExportPdf => 'Ekspor laporan PDF untuk asuransi';
+
+  @override
+  String get reportPdfTitle => 'Laporan garansi untuk asuransi';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Dibuat pada $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'Pemilik: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'Barang: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'Dalam garansi: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'Total nilai: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'Barang';
+
+  @override
+  String get reportPdfColumnBrandModel => 'Merek / model';
+
+  @override
+  String get reportPdfColumnSerial => 'Nomor seri';
+
+  @override
+  String get reportPdfColumnPurchased => 'Dibeli';
+
+  @override
+  String get reportPdfColumnPrice => 'Harga';
+
+  @override
+  String get reportPdfColumnStatus => 'Garansi';
+
+  @override
+  String get reportPdfAppendix => 'Lampiran: struk';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'Struk: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count gambar tidak dapat disertakan dalam laporan ini';
+  }
+
+  @override
+  String get reportPdfFooter => 'Harga sesuai catatan pemilik';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'Halaman $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => 'Laporan PDF asuransi';
+
+  @override
+  String get reportScopeTitle => 'Yang disertakan';
+
+  @override
+  String get reportScopeStatus => 'Status';
+
+  @override
+  String get reportScopePick => 'Pilih…';
+
+  @override
+  String get reportOptPhotos => 'Sertakan foto barang';
+
+  @override
+  String get reportOptReceipts => 'Sertakan struk di lampiran';
+
+  @override
+  String get reportOptMask => 'Sembunyikan nomor seri';
+
+  @override
+  String get reportOptMaskHint => 'Hanya 4 karakter terakhir yang ditampilkan';
+
+  @override
+  String get reportOptOwner => 'Nama pemilik (opsional)';
+
+  @override
+  String get reportPreviewTitle => 'Pratinjau halaman 1';
+
+  @override
+  String get reportPreviewEmpty => 'Tidak ada barang dalam cakupan ini';
+
+  @override
+  String get reportPreviewFailed => 'Pratinjau tidak dapat ditampilkan';
+
+  @override
+  String get reportExportAction => 'Ekspor & bagikan';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'Membuat PDF… $done/$total barang';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '$count gambar tidak dapat disertakan dalam laporan';
+  }
+
+  @override
+  String get reportExportFailed => 'PDF tidak dapat dibuat';
+
+  @override
+  String get notifChannelWarranty => 'Pengingat garansi';
+
+  @override
+  String get notifChannelMaintenance => 'Perawatan';
+
+  @override
+  String get notifChannelCustom => 'Pengingat khusus';
+
+  @override
+  String get notifTitleLastDay => 'Hari ini hari terakhir garansi';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sisa garansi $days hari',
+      one: 'Sisa garansi 1 hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'Garansi segera berakhir';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: periksa dan klaim garansi jika perlu';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: garansi berakhir pada $date (sisa $days hari)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count garansi segera berakhir';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: hari ini';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: sisa $days hari';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody =>
+      'Ada garansi yang segera berakhir. Buka aplikasi untuk melihat.';
+
+  @override
+  String get notifGroupHiddenBody => 'Buka aplikasi untuk melihat.';
+
+  @override
+  String get notifActionView => 'Lihat';
+
+  @override
+  String get notifActionSnoozeSevenDays => 'Tunda 7 hari';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'Tunda sampai hari terakhir';
+
+  @override
+  String get notifActionDone => 'Selesai';
+
+  @override
+  String get notifActionMute => 'Berhenti mengingatkan';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'Mendatang ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'Terlewat ($count)';
+  }
+
+  @override
+  String get remSegDone => 'Selesai';
+
+  @override
+  String get remGroupToday => 'Hari ini';
+
+  @override
+  String get remGroupThisWeek => 'Minggu ini';
+
+  @override
+  String get remGroupThisMonth => 'Bulan ini';
+
+  @override
+  String get remGroupLater => 'Nanti';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari',
+      one: '1 hari',
+    );
+    return 'Garansi $name berakhir dalam $_temp0';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return 'Garansi $name berakhir hari ini';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'Garansi berakhir: $date';
+  }
+
+  @override
+  String get remActionDone => 'Selesai';
+
+  @override
+  String get remDoneSnack => 'Ditandai selesai';
+
+  @override
+  String get remSnoozedSevenDays => 'Ditunda 7 hari';
+
+  @override
+  String get remSnoozedToLastDay => 'Ditunda sampai hari terakhir';
+
+  @override
+  String get remEmptyUpcoming =>
+      'Tidak ada yang perlu diingatkan dalam 30 hari ke depan. Semua terkendali!';
+
+  @override
+  String get remEmptyOverdue => 'Tidak ada pengingat yang terlewat.';
+
+  @override
+  String get remEmptyDone => 'Belum ada pengingat yang selesai.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '$count pengingat perlu perhatian';
+  }
+
+  @override
+  String get remSwipeDone => 'Geser ke kanan untuk menandai selesai';
+
+  @override
+  String remTitleEnded(String name) {
+    return 'Garansi $name telah berakhir';
+  }
+
+  @override
+  String get setRemSection => 'Pengingat';
+
+  @override
+  String get setRemEnabled => 'Pengingat garansi';
+
+  @override
+  String get setRemOffsets => 'Hari pengingat default';
+
+  @override
+  String get setRemTime => 'Waktu pengingat';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days hari sebelumnya';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'Pilih kapan Anda ingin diingatkan sebelum garansi berakhir.';
+
+  @override
+  String get remOffsetOnDay => 'Pada hari terakhir';
+
+  @override
+  String get remOffsetsUseDefault => 'Gunakan default';
+
+  @override
+  String get remOffsetsNeedOne => 'Pilih setidaknya satu';
+
+  @override
+  String get formRemSection => 'Pengingat';
+
+  @override
+  String get formRemSwitch => 'Ingatkan saya tentang garansi ini';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'Ingatkan sebelumnya: $value hari';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'Pengingat ($count mendatang)';
+  }
+
+  @override
+  String get detailRemOff => 'Pengingat garansi: mati';
+
+  @override
+  String get remFilterClear => 'Tampilkan semua pengingat';
+
+  @override
+  String get remBannerOff => 'Notifikasi dimatikan';
+
+  @override
+  String get remBannerEnable => 'Aktifkan';
+
+  @override
+  String get primerTitle => 'Dapatkan pengingat tepat waktu';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty dapat memberi tahu Anda sebelum garansi berakhir. Pengingat tetap ada di perangkat ini.';
+
+  @override
+  String get primerAllow => 'Izinkan';
+
+  @override
+  String get primerLater => 'Nanti saja';
+
+  @override
+  String get notifHiddenCustomBody =>
+      'Anda punya pengingat. Buka aplikasi untuk melihat.';
+
+  @override
+  String get remAdd => 'Tambah pengingat';
+
+  @override
+  String get remDeletedSnack => 'Pengingat dihapus';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari',
+      one: 'hari',
+    );
+    return 'Berulang setiap $_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => 'Pengingat baru';
+
+  @override
+  String get remFormEditTitle => 'Ubah pengingat';
+
+  @override
+  String get remFieldItem => 'Barang';
+
+  @override
+  String get remFieldTitle => 'Judul';
+
+  @override
+  String get remFieldDate => 'Tanggal';
+
+  @override
+  String get remFieldTime => 'Waktu';
+
+  @override
+  String get remFieldRepeat => 'Ulangi';
+
+  @override
+  String get remRepeatNone => 'Tidak berulang';
+
+  @override
+  String get remRepeatEveryN => 'Setiap n hari';
+
+  @override
+  String get remRepeatDaysField => 'Jarak hari antar pengingat';
+
+  @override
+  String get remErrItem => 'Pilih barang';
+
+  @override
+  String get remErrTitle => 'Masukkan judul';
+
+  @override
+  String get remErrTitleLong => 'Gunakan maksimal 80 karakter';
+
+  @override
+  String get remErrDate => 'Pilih tanggal';
+
+  @override
+  String get remErrPast => 'Pilih hari ini atau tanggal setelahnya';
+
+  @override
+  String get remErrRepeat => 'Gunakan angka 1 sampai 365';
+
+  @override
+  String get scanReviewTitle => 'Periksa detail';
+
+  @override
+  String get scanReading => 'Membaca struk…';
+
+  @override
+  String scanFoundCount(int count) {
+    return 'Ditemukan $count detail';
+  }
+
+  @override
+  String get scanFromReceipt => 'Dari struk';
+
+  @override
+  String get scanTapToEnter => '—  (ketuk untuk mengisi)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'Tertulis di struk: $value';
+  }
+
+  @override
+  String get scanUseValue => 'Gunakan';
+
+  @override
+  String get scanNothingRead =>
+      'Tidak ada teks yang terbaca pada struk. Anda tetap bisa mengisinya manual – foto sudah dilampirkan.';
+
+  @override
+  String get scanRetake => 'Ambil ulang';
+
+  @override
+  String get scanMoreDetails => 'Detail lainnya';
+
+  @override
+  String get scanZoomReceipt => 'Perbesar foto struk';
+
+  @override
+  String get quickAddScanCode => 'Pindai kode';
+
+  @override
+  String get quickAddScanCodeHint => 'Barcode atau QR';
+
+  @override
+  String get codeScanTitle => 'Pindai kode';
+
+  @override
+  String get codeScanHint => 'Arahkan kamera ke barcode atau kode QR';
+
+  @override
+  String get codeManual => 'Masukkan kode manual';
+
+  @override
+  String get codeManualLabel => 'Kode';
+
+  @override
+  String get codeFlashTooltip => 'Lampu kilat';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'Anda sudah menyimpan $name';
+  }
+
+  @override
+  String get codeOpen => 'Buka';
+
+  @override
+  String get codeAddNew => 'Tambah barang baru dengan kode ini';
+
+  @override
+  String get codeUseAsSerial => 'Gunakan sebagai nomor seri?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'Kode ini tampak seperti nomor seri: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'Tidak';
+
+  @override
+  String get codePrimerBody =>
+      'Izinkan akses kamera untuk memindai kode? Tidak ada yang keluar dari perangkat Anda.';
+
+  @override
+  String get codeDeniedBody =>
+      'Akses kamera tidak diizinkan, jadi kode tidak dapat dipindai.';
+
+  @override
+  String get codeBlockedBody =>
+      'Akses kamera dimatikan. Aktifkan di Pengaturan sistem untuk memindai kode.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle =>
+      'Perlindungan penuh untuk barang-barang rumah Anda';
+
+  @override
+  String get benefitItems => 'Barang tanpa batas';
+
+  @override
+  String get benefitPdf => 'Laporan PDF untuk asuransi';
+
+  @override
+  String get benefitBackup => 'Cadangan beserta foto dan struk';
+
+  @override
+  String get benefitAppLock => 'Kunci aplikasi';
+
+  @override
+  String get benefitOcr => 'Pindai struk tanpa batas';
+
+  @override
+  String get benefitAttachments => 'File tanpa batas per barang';
+
+  @override
+  String get benefitCsv => 'Ekspor CSV';
+
+  @override
+  String get planYearly => 'Paket tahunan';
+
+  @override
+  String get planMonthly => 'Paket bulanan';
+
+  @override
+  String get planLifetime => 'Seumur hidup';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/tahun';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/bulan';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'Hemat $percent%';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return 'Uji coba gratis $days hari';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'Uji coba gratis';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return 'Coba gratis $days hari';
+  }
+
+  @override
+  String get paywallCtaTrial => 'Coba gratis';
+
+  @override
+  String get paywallCtaBuy => 'Beli';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return 'Setelah $days hari, $price. Batalkan kapan saja di Google Play.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'Setelah uji coba gratis, $price. Batalkan kapan saja di Google Play.';
+  }
+
+  @override
+  String get paywallClose => 'Tutup';
+
+  @override
+  String get paywallRestore => 'Pulihkan pembelian';
+
+  @override
+  String get paywallTerms => 'Ketentuan';
+
+  @override
+  String get paywallPrivacy => 'Privasi';
+
+  @override
+  String get paywallOfferingError => 'Paket tidak dapat dimuat.';
+
+  @override
+  String get paywallRetry => 'Coba lagi';
+
+  @override
+  String get paywallBuying => 'Memproses pembelian Anda';
+
+  @override
+  String get paywallPending =>
+      'Pembelian Anda sedang menunggu. Premium aktif setelah selesai.';
+
+  @override
+  String get paywallFailed => 'Pembelian tidak berhasil. Coba lagi nanti.';
+
+  @override
+  String get restoreDone => 'Premium dipulihkan.';
+
+  @override
+  String get restoreNone => 'Tidak ada pembelian yang bisa dipulihkan.';
+
+  @override
+  String get restoreFailed => 'Pemulihan gagal. Data Anda tidak berubah.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'Lihat Premium';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return 'Anda sudah memakai $limit/$limit barang gratis';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'Beralih ke Premium untuk menambah barang sebanyak yang Anda mau. Barang yang ada tetap seperti semula.';
+
+  @override
+  String get settingsSecuritySection => 'Keamanan';
+
+  @override
+  String get lockSettingTitle => 'Kunci aplikasi';
+
+  @override
+  String get lockAutoLockTitle => 'Kunci setelah';
+
+  @override
+  String get lockTimeoutImmediate => 'Segera';
+
+  @override
+  String get lockTimeout1m => '1 menit';
+
+  @override
+  String get lockTimeout5m => '5 menit';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty terkunci';
+
+  @override
+  String get lockUnlock => 'Buka kunci';
+
+  @override
+  String get lockAuthReasonUnlock => 'Buka kunci Smart Warranty';
+
+  @override
+  String get lockAuthReasonEnable =>
+      'Konfirmasi untuk mengaktifkan Kunci aplikasi';
+
+  @override
+  String get lockAuthReasonDisable =>
+      'Konfirmasi untuk menonaktifkan Kunci aplikasi';
+
+  @override
+  String get lockEnableTitle => 'Aktifkan Kunci aplikasi';
+
+  @override
+  String get lockEnableBody =>
+      'Notifikasi tidak akan menampilkan nama barang saat Kunci aplikasi aktif. Kunci aplikasi hanya mencegah orang lain membuka aplikasi; tidak menambah enkripsi.';
+
+  @override
+  String get lockEnableConfirm => 'Aktifkan';
+
+  @override
+  String get lockNoScreenLockTitle => 'Atur kunci layar terlebih dahulu';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'Kunci aplikasi memakai kunci layar ponsel Anda. Atur di pengaturan sistem, lalu coba lagi.';
+
+  @override
+  String get lockOpenSecuritySettings => 'Buka pengaturan keamanan';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Tingkatkan ke Premium';
+
+  @override
+  String get settingsPremiumActive => 'Premium aktif';
+
+  @override
+  String get settingsPremiumLifetime => 'Seumur hidup';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'Berlaku hingga $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'Kelola di Google Play';
+
+  @override
+  String get settingsAppearanceSection => 'Tampilan';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Terang';
+
+  @override
+  String get themeDark => 'Gelap';
+
+  @override
+  String get settingsComfortTitle => 'Tampilan Nyaman';
+
+  @override
+  String get settingsComfortHint =>
+      'Teks dan tombol lebih besar, label di bawah ikon, kartu lebih sederhana.';
+
+  @override
+  String get settingsDynamicColorTitle => 'Warna dinamis';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'Gunakan warna aksen sistem. Memerlukan Android 12 atau lebih baru. Warna status garansi tetap sama.';
+
+  @override
+  String get comfortPreviewItemName => 'Mesin cuci';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'Ruang cuci';
+
+  @override
+  String get onboardingSkip => 'Lewati';
+
+  @override
+  String get onboardingContinue => 'Lanjut';
+
+  @override
+  String get onboardingStart => 'Mulai';
+
+  @override
+  String get onboardingStep1Title => 'Semua struk Anda, satu tempat';
+
+  @override
+  String get onboardingStep1Body =>
+      'Foto struk dan kartu garansi, temukan lagi dalam 2 detik';
+
+  @override
+  String get onboardingStep2Title => 'Jangan lewatkan batas garansi';
+
+  @override
+  String get onboardingStep2Body =>
+      'Pengingat 30 hari dan 7 hari sebelumnya, serta pada hari berakhir';
+
+  @override
+  String get onboardingStep3Title => 'Privat di ponsel Anda';
+
+  @override
+  String get onboardingStep3Body =>
+      'Tanpa akun. Struk, nomor seri, dan catatan dienkripsi dan hanya tersimpan di ponsel ini';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'Langkah $current dari $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'Pengaturan cepat';
+
+  @override
+  String get quickSetupSubtitle =>
+      'Anda dapat mengubahnya nanti di Pengaturan.';
+
+  @override
+  String get quickSetupCurrencyHint => 'Digunakan untuk barang baru dan total';
+
+  @override
+  String get settingsCurrencyTitle => 'Mata uang';
+
+  @override
+  String get currencyPickerTitle => 'Pilih mata uang';
+
+  @override
+  String get currencySearchHint => 'Cari berdasarkan kode mata uang';
+
+  @override
+  String get settingsDataSection => 'Data';
+
+  @override
+  String get backupTitle => 'Cadangkan';
+
+  @override
+  String get backupSubtitle => 'Simpan barang Anda ke dalam file';
+
+  @override
+  String get restoreTitle => 'Pulihkan';
+
+  @override
+  String get restoreSubtitle => 'Kembalikan barang dari cadangan';
+
+  @override
+  String get backupStepContent => 'Isi';
+
+  @override
+  String get backupStepPassword => 'Kata sandi';
+
+  @override
+  String get backupStepSave => 'Simpan';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items barang · $files file · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items barang';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'Cadangan ini tidak akan menyertakan $files foto dan struk. Struk adalah bukti Anda saat mengklaim garansi. Premium mencadangkan semuanya.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Cadangkan semuanya dengan Premium';
+
+  @override
+  String get backupThumbsOnly => 'Simpan thumbnail saja agar file lebih kecil';
+
+  @override
+  String get backupTooLarge =>
+      'Cadangan ini lebih dari 2 GB. Simpan thumbnail saja agar lebih kecil.';
+
+  @override
+  String get backupContinue => 'Lanjut';
+
+  @override
+  String get backupPasswordLabel => 'Kata sandi';
+
+  @override
+  String get backupPasswordConfirm => 'Konfirmasi kata sandi';
+
+  @override
+  String get backupPasswordShow => 'Tampilkan kata sandi';
+
+  @override
+  String get backupPasswordHide => 'Sembunyikan kata sandi';
+
+  @override
+  String get backupPasswordHelp => 'Minimal 12 karakter';
+
+  @override
+  String get backupPasswordTooShort => 'Gunakan minimal 12 karakter';
+
+  @override
+  String get backupPasswordMismatch => 'Kata sandi tidak cocok';
+
+  @override
+  String get backupStrengthWeak => 'Lemah';
+
+  @override
+  String get backupStrengthFair => 'Cukup';
+
+  @override
+  String get backupStrengthStrong => 'Kuat';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty tidak dapat memulihkan kata sandi ini. Simpan di tempat yang aman.';
+
+  @override
+  String get backupPasswordSaved => 'Saya sudah menyimpan kata sandi';
+
+  @override
+  String get backupSaving => 'Membuat cadangan…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String get backupPicking => 'Pilih lokasi penyimpanan file';
+
+  @override
+  String get backupNotSavedTitle => 'Belum disimpan';
+
+  @override
+  String get backupNotSavedBody =>
+      'Cadangan sudah siap, tetapi Anda belum memilih lokasi penyimpanannya.';
+
+  @override
+  String get backupChooseLocation => 'Pilih lokasi';
+
+  @override
+  String get backupLeave => 'Tinggalkan';
+
+  @override
+  String backupDoneTitle(int items) {
+    return '$items barang dicadangkan';
+  }
+
+  @override
+  String get backupDoneTip =>
+      'Simpan juga salinannya di tempat selain ponsel ini.';
+
+  @override
+  String get backupDone => 'Selesai';
+
+  @override
+  String get backupFailedStorage => 'Ruang kosong tidak cukup untuk cadangan.';
+
+  @override
+  String get backupFailedGeneric => 'Cadangan tidak dapat dibuat.';
+
+  @override
+  String get backupTryAgain => 'Coba lagi';
+
+  @override
+  String get backupStopTitle => 'Hentikan pencadangan?';
+
+  @override
+  String get backupStopBody => 'File yang belum selesai akan dihapus.';
+
+  @override
+  String get backupStopConfirm => 'Hentikan';
+
+  @override
+  String get backupKeepGoing => 'Lanjutkan';
+
+  @override
+  String get restoreChoosePrompt =>
+      'Pilih file cadangan (.swbackup) yang ingin dipulihkan.';
+
+  @override
+  String get restoreChooseFile => 'Pilih file';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return 'Masukkan kata sandi untuk $name';
+  }
+
+  @override
+  String get restoreOpen => 'Buka';
+
+  @override
+  String get restoreWrongPassword => 'Kata sandi salah';
+
+  @override
+  String get restoreErrCorrupted =>
+      'File cadangan rusak atau tidak lengkap. Tidak ada yang berubah di ponsel ini.';
+
+  @override
+  String get restoreErrNotBackup => 'Ini bukan cadangan Smart Warranty.';
+
+  @override
+  String get restoreErrNewer =>
+      'Cadangan ini dibuat oleh aplikasi versi lebih baru. Perbarui aplikasi lalu coba lagi.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added barang baru · $existing sudah ada (dilewati) · $missing foto hilang';
+  }
+
+  @override
+  String get restoreNoFiles => 'Cadangan ini tidak berisi foto atau struk.';
+
+  @override
+  String get restoreThumbsOnly => 'Cadangan ini hanya menyimpan thumbnail.';
+
+  @override
+  String get restoreUpdateExisting =>
+      'Perbarui barang yang sudah ada jika cadangan lebih baru';
+
+  @override
+  String get restoreAction => 'Pulihkan';
+
+  @override
+  String get restoring => 'Memulihkan…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return '$added barang dipulihkan';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return '$count barang yang sudah ada dilewati';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '$count barang diperbarui';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '$count file tidak dapat dipulihkan';
+  }
+
+  @override
+  String get restoreFailedStorage =>
+      'Ruang kosong tidak cukup untuk memulihkan.';
+
+  @override
+  String get backupBannerTitle => 'Cadangkan barang Anda';
+
+  @override
+  String get backupBannerBody =>
+      'Sudah lebih dari 30 hari. Simpan cadangan agar struk Anda tidak ikut hilang bersama ponsel.';
+
+  @override
+  String get backupBannerAction => 'Cadangkan';
+
+  @override
+  String get backupBannerDismiss => 'Tutup';
+
+  @override
+  String get csvImportTitle => 'Impor CSV';
+
+  @override
+  String get csvImportSubtitle => 'Tambah barang dari spreadsheet';
+
+  @override
+  String get csvExportTitle => 'Ekspor CSV';
+
+  @override
+  String get csvExportSubtitle => 'Simpan barang Anda sebagai spreadsheet';
+
+  @override
+  String get csvPickPrompt =>
+      'Pilih file CSV. Kolom dicocokkan otomatis dan Anda dapat menyesuaikannya di langkah berikutnya.';
+
+  @override
+  String get csvPickAction => 'Pilih file';
+
+  @override
+  String get csvErrTooLarge => 'File lebih besar dari 5 MB.';
+
+  @override
+  String get csvErrUnreadable => 'File tidak dapat dibaca.';
+
+  @override
+  String get csvErrEmpty => 'File tidak memiliki baris data.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows baris · $columns kolom';
+  }
+
+  @override
+  String get csvMapTitle => 'Cocokkan kolom dengan kolom Smart Warranty';
+
+  @override
+  String get csvMapSkip => 'Lewati';
+
+  @override
+  String get csvMapUnrecognized => 'Tidak dikenali';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'mis. $sample';
+  }
+
+  @override
+  String get csvMapNameRequired =>
+      'Cocokkan satu kolom dengan Nama untuk melanjutkan';
+
+  @override
+  String get csvPreviewTitle => '3 baris pertama';
+
+  @override
+  String get csvImportAction => 'Impor';
+
+  @override
+  String get csvImportFailed =>
+      'Tidak dapat mengimpor. Tidak ada yang ditambahkan.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'Ditambahkan $added · Duplikat $duplicates · Galat $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count barang lagi memerlukan Premium';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'Paket Gratis memuat 25 barang. Tingkatkan untuk menambah sisanya.';
+
+  @override
+  String get csvViewErrors => 'Lihat baris galat';
+
+  @override
+  String get csvErrorsTitle => 'Baris dengan galat';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'Baris $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'Bagikan';
+
+  @override
+  String get csvDone => 'Selesai';
+
+  @override
+  String get csvRowDateInvalid => 'Tanggal tidak valid';
+
+  @override
+  String get csvRowPriceUnreadable => 'Harga tidak dapat dibaca';
+
+  @override
+  String get csvRowMonthsUnreadable => 'Bulan garansi tidak dapat dibaca';
+
+  @override
+  String get csvRowCategoryTooLong => 'Nama kategori terlalu panjang';
+
+  @override
+  String get csvRowRoomTooLong => 'Nama ruangan terlalu panjang';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => 'Nama';
+
+  @override
+  String get csvFieldCategory => 'Kategori';
+
+  @override
+  String get csvFieldRoom => 'Ruangan';
+
+  @override
+  String get csvFieldBrand => 'Merek';
+
+  @override
+  String get csvFieldModel => 'Model';
+
+  @override
+  String get csvFieldSerial => 'Nomor seri';
+
+  @override
+  String get csvFieldBarcode => 'Barcode';
+
+  @override
+  String get csvFieldPurchaseDate => 'Tanggal pembelian';
+
+  @override
+  String get csvFieldPrice => 'Harga';
+
+  @override
+  String get csvFieldCurrency => 'Mata uang';
+
+  @override
+  String get csvFieldRetailer => 'Penjual';
+
+  @override
+  String get csvFieldInvoiceNo => 'Nomor faktur';
+
+  @override
+  String get csvFieldWarrantyMonths => 'Bulan garansi';
+
+  @override
+  String get csvFieldWarrantyEnd => 'Garansi berakhir';
+
+  @override
+  String get csvFieldStatus => 'Status';
+
+  @override
+  String get csvFieldNotes => 'Catatan';
+
+  @override
+  String get csvExportDelimiter => 'Pemisah';
+
+  @override
+  String get csvDelimComma => 'Koma ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'Titik koma ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'Gunakan titik koma jika spreadsheet Anda membuka semuanya dalam satu kolom.';
+
+  @override
+  String get csvExportAction => 'Ekspor';
+
+  @override
+  String get csvExportFailed => 'File tidak dapat diekspor.';
+
+  @override
+  String get settingsVersionTitle => 'Versi';
+
+  @override
+  String get diagnosticsTitle => 'Diagnostik';
+
+  @override
+  String get diagnosticsScheduled => 'Pengingat terjadwal';
+
+  @override
+  String get diagnosticsSchedulerError => 'Galat penjadwal terakhir';
+
+  @override
+  String get diagnosticsNone => 'Tidak ada';
+
+  @override
+  String get diagnosticsDataSize => 'Ukuran data';
+
+  @override
+  String get galleryTitle => 'Galeri desain';
+
+  @override
+  String get galleryItemFridge => 'Kulkas';
+
+  @override
+  String get galleryItemWasher => 'Mesin cuci';
+
+  @override
+  String get galleryItemMicrowave => 'Microwave';
+
+  @override
+  String get galleryItemFan => 'Kipas berdiri';
+
+  @override
+  String get galleryRoom => 'Dapur';
+
+  @override
+  String get galleryPaywallTitle => 'Batas 25 barang';
+
+  @override
+  String get galleryPaywallBody =>
+      'Tingkatkan untuk menambah sebanyak yang Anda mau.';
+
+  @override
+  String get galleryButtonSave => 'Simpan';
+
+  @override
+  String get galleryButtonTonal => 'Tonal';
+
+  @override
+  String get galleryButtonCancel => 'Batal';
+
+  @override
+  String get galleryButtonText => 'Teks';
+
+  @override
+  String get galleryEmptyTitle => 'Belum ada barang';
+
+  @override
+  String get galleryEmptyBody =>
+      'Tambahkan barang pertama Anda untuk memantau garansinya.';
+
+  @override
+  String get galleryEmptyAction => 'Tambah barang';
+
+  @override
+  String get settingsSupportSection => 'Dukungan';
+
+  @override
+  String get feedbackTitle => 'Kirim masukan';
+
+  @override
+  String get feedbackSubtitle =>
+      'Kirim email kepada kami beserta detail perangkat Anda';
+
+  @override
+  String get feedbackPreviewTitle => 'Pratinjau email Anda';
+
+  @override
+  String get feedbackPreviewNote =>
+      'Email Anda hanya akan berisi informasi ini. Barang Anda tidak pernah disertakan.';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'Perangkat: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'Versi aplikasi: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'Bahasa: $value';
+  }
+
+  @override
+  String get feedbackSend => 'Kirim';
+
+  @override
+  String get feedbackSubject => 'Masukan untuk Smart Warranty';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'Aplikasi email tidak ditemukan. Alamat disalin: $email';
+  }
+
+  @override
+  String get rateTitle => 'Beri nilai aplikasi';
+
+  @override
+  String get shareTitle => 'Beri tahu teman';
+
+  @override
+  String shareText(String url) {
+    return 'Saya menyimpan garansi di Smart Warranty. Aplikasinya privat dan berfungsi offline: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'Hukum';
+
+  @override
+  String get privacyPolicyTitle => 'Kebijakan privasi';
+
+  @override
+  String get termsTitle => 'Ketentuan layanan';
+
+  @override
+  String get licensesTitle => 'Lisensi sumber terbuka';
+
+  @override
+  String get settingsDangerSection => 'Zona bahaya';
+
+  @override
+  String get wipeTitle => 'Hapus semua data';
+
+  @override
+  String get wipeSubtitle =>
+      'Hapus setiap barang, file, dan pengaturan di perangkat ini';
+
+  @override
+  String get wipeDialogTitle => 'Hapus semua data?';
+
+  @override
+  String get wipeDialogBody =>
+      'Setiap barang, foto, dokumen, pengingat, dan pengaturan di perangkat ini akan dihapus dan tidak dapat dipulihkan. File cadangan (.swbackup) dan CSV yang sudah Anda ekspor tetap berada di tempat Anda menyimpannya. Paket Premium Anda terkait dengan akun Google Play Anda dan tidak terpengaruh.';
+
+  @override
+  String get wipeConfirmWord => 'HAPUS';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'Ketik $word untuk mengonfirmasi';
+  }
+
+  @override
+  String get wipeConfirmButton => 'Hapus semuanya';
+
+  @override
+  String get wipeRunning => 'Menghapus…';
+
+  @override
+  String get wipeFailed => 'Tidak dapat menghapus semuanya. Coba lagi.';
+
+  @override
+  String get wipeRetry => 'Coba lagi';
+
+  @override
+  String get actionRetry => 'Coba lagi';
+
+  @override
+  String get unreadableTitle => 'Data terenkripsi tidak dapat dibaca';
+
+  @override
+  String get unreadableBody =>
+      'Data aplikasi mungkin telah terhapus. Pulihkan dari cadangan jika Anda punya.';
+
+  @override
+  String get unreadableAction => 'Pulihkan';
+
+  @override
+  String get settingsLanguageTitle => 'Bahasa';
+
+  @override
+  String get settingsLanguageSystem => 'Default sistem';
+}

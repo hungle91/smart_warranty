@@ -1,0 +1,2244 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => 'Ana sayfa';
+
+  @override
+  String get homeEmpty => 'Henüz eşya yok';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get categoriesAndRooms => 'Kategoriler ve odalar';
+
+  @override
+  String get categoriesTab => 'Kategoriler';
+
+  @override
+  String get roomsTab => 'Odalar';
+
+  @override
+  String get unnamedItem => 'Adsız';
+
+  @override
+  String get uncategorized => 'Kategorisiz';
+
+  @override
+  String get createNew => '+ Yeni oluştur';
+
+  @override
+  String get searchHint => 'Ara';
+
+  @override
+  String get noResults => 'Eşleşme yok';
+
+  @override
+  String get actionRename => 'Yeniden adlandır';
+
+  @override
+  String get actionHide => 'Gizle';
+
+  @override
+  String get actionUnhide => 'Göster';
+
+  @override
+  String get actionDelete => 'Sil';
+
+  @override
+  String get actionCancel => 'İptal';
+
+  @override
+  String get actionSave => 'Kaydet';
+
+  @override
+  String get hiddenBadge => 'Gizli';
+
+  @override
+  String get newCategoryTitle => 'Yeni kategori';
+
+  @override
+  String get newRoomTitle => 'Yeni oda';
+
+  @override
+  String get renameTitle => 'Yeniden adlandır';
+
+  @override
+  String get nameLabel => 'Ad';
+
+  @override
+  String get errNameRequired => 'Ad gerekli';
+
+  @override
+  String get errNameTooLong => 'Ad en fazla 40 karakter olabilir';
+
+  @override
+  String get errNameDuplicate => 'Bu ad zaten kullanılıyor';
+
+  @override
+  String get errGeneric => 'Bir sorun oluştu. Lütfen tekrar deneyin.';
+
+  @override
+  String deleteTitle(String name) {
+    return '“$name” silinsin mi?';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya Kategorisiz’e taşınacak.',
+      one: '1 eşya Kategorisiz’e taşınacak.',
+      zero: 'Hiçbir eşya etkilenmeyecek.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'TV';
+
+  @override
+  String get catMobile => 'Telefon';
+
+  @override
+  String get catLaptop => 'Bilgisayar';
+
+  @override
+  String get catAirConditioner => 'Klima';
+
+  @override
+  String get catWashingMachine => 'Çamaşır makinesi';
+
+  @override
+  String get catRefrigerator => 'Buzdolabı';
+
+  @override
+  String get catWaterPurifier => 'Su arıtma cihazı';
+
+  @override
+  String get catVehicle => 'Araç';
+
+  @override
+  String get catElectrical => 'Elektrik / inverter';
+
+  @override
+  String get catFurniture => 'Mobilya';
+
+  @override
+  String get catTools => 'Aletler';
+
+  @override
+  String get catJewelry => 'Mücevher';
+
+  @override
+  String get catOther => 'Diğer';
+
+  @override
+  String get roomLiving => 'Oturma odası';
+
+  @override
+  String get roomBedroom => 'Yatak odası';
+
+  @override
+  String get roomKitchen => 'Mutfak';
+
+  @override
+  String get roomBathroom => 'Banyo';
+
+  @override
+  String get roomOffice => 'Ev ofisi';
+
+  @override
+  String get roomGarage => 'Garaj';
+
+  @override
+  String get roomBalcony => 'Balkon';
+
+  @override
+  String get itemFormNewTitle => 'Eşya ekle';
+
+  @override
+  String get itemFormEditTitle => 'Eşyayı düzenle';
+
+  @override
+  String get closeTooltip => 'Kapat';
+
+  @override
+  String get fieldName => 'Eşya adı';
+
+  @override
+  String get requiredMark => 'zorunlu';
+
+  @override
+  String get fieldCategory => 'Kategori';
+
+  @override
+  String get fieldRoom => 'Oda';
+
+  @override
+  String get sectionPurchase => 'Satın alma';
+
+  @override
+  String get fieldPurchaseDate => 'Satın alma tarihi';
+
+  @override
+  String get fieldPrice => 'Fiyat';
+
+  @override
+  String get fieldRetailer => 'Satıcı';
+
+  @override
+  String get sectionWarranty => 'Garanti';
+
+  @override
+  String get modeMonths => 'Ay';
+
+  @override
+  String get modeUntil => 'Bitiş tarihi';
+
+  @override
+  String get fieldMonths => 'Ay';
+
+  @override
+  String get monthsSuffix => 'ay';
+
+  @override
+  String get fieldExpiryDate => 'Garanti bitiş tarihi';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'Bitiş: $date';
+  }
+
+  @override
+  String get sectionProduct => 'Ürün bilgileri';
+
+  @override
+  String get fieldBrand => 'Marka';
+
+  @override
+  String get fieldModel => 'Model';
+
+  @override
+  String get fieldSerial => 'Seri numarası';
+
+  @override
+  String get fieldBarcode => 'Barkod';
+
+  @override
+  String get sectionInvoice => 'Fiş ve notlar';
+
+  @override
+  String get fieldInvoiceNo => 'Fatura numarası';
+
+  @override
+  String get fieldNotes => 'Notlar';
+
+  @override
+  String get clearDate => 'Tarihi temizle';
+
+  @override
+  String get errItemNameTooLong => 'Ad en fazla 160 karakter olabilir';
+
+  @override
+  String get errPurchaseInFuture => 'Satın alma tarihi gelecekte olamaz';
+
+  @override
+  String get errNeedPurchaseDate =>
+      'Bitiş tarihini hesaplamak için satın alma tarihi gerekli';
+
+  @override
+  String get errEndBeforePurchase =>
+      'Bitiş tarihi satın alma tarihinden önce olamaz';
+
+  @override
+  String get errPriceNegative => 'Fiyat negatif olamaz';
+
+  @override
+  String get errPriceInvalid => 'Geçerli bir tutar girin';
+
+  @override
+  String get errMonthsRange => '0 ile 600 arasında ay girin';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'Çok uzun (en fazla $max karakter)';
+  }
+
+  @override
+  String get discardTitle => 'Değişiklikler silinsin mi?';
+
+  @override
+  String get discardKeepEditing => 'Düzenlemeye devam et';
+
+  @override
+  String get discardConfirm => 'Sil';
+
+  @override
+  String get draftFoundTitle => 'Kaydedilmemiş bir taslağınız var';
+
+  @override
+  String get draftRestore => 'Geri yükle';
+
+  @override
+  String get saveErrNotFound => 'Bu eşya artık yok.';
+
+  @override
+  String get saveErrStale =>
+      'Bu eşya başka bir yerde değiştirildi. Geri dönüp yeniden açın.';
+
+  @override
+  String get saveErrCrypto => 'Şifreli veriler korunamadı veya okunamadı.';
+
+  @override
+  String get saveErrStorage => 'Depolama alanı yetersiz.';
+
+  @override
+  String get loadErrCrypto =>
+      'Şifreli veriler okunamıyor. Yedekten geri yükleyin.';
+
+  @override
+  String get loadErrNotFound => 'Eşya bulunamadı.';
+
+  @override
+  String get navReminders => 'Hatırlatıcılar';
+
+  @override
+  String get navReports => 'Raporlar';
+
+  @override
+  String get emptyHomeTitle => 'En pahalı eşyanızla başlayın';
+
+  @override
+  String get emptyHomeBody =>
+      'İlk eşyanızı ekleyin; Smart Warranty garantisini takip eder ve bitmeden önce sizi uyarır.';
+
+  @override
+  String get emptyHomeAction => 'Eşya ekle';
+
+  @override
+  String get quickAddTitle => 'Eşya ekle';
+
+  @override
+  String get quickAddScanReceipt => 'Fişi tara';
+
+  @override
+  String get quickAddScanReceiptHint => 'Ad, tarih ve fiyatı doldurur';
+
+  @override
+  String get quickAddManual => 'Elle gir';
+
+  @override
+  String get quickAddPickExisting => 'Fotoğraf veya PDF seç';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu ay $count ücretsiz tarama hakkı kaldı',
+      one: 'Bu ay 1 ücretsiz tarama hakkı kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'Bu ay ücretsiz tarama hakkı kalmadı';
+
+  @override
+  String get quickAddPickPhoto => 'Fotoğraf';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip => 'Fişi koyu bir yüzeye, iyi ışıkta koyun';
+
+  @override
+  String get cameraPrimerBody =>
+      'Fişi fotoğraflamak için kamera erişimine izin verilsin mi? Fotoğraf cihazınızda kalır.';
+
+  @override
+  String get cameraDeniedBody =>
+      'Kamera erişimi verilmedi. Yine de var olan bir fotoğrafı seçebilirsiniz.';
+
+  @override
+  String get cameraBlockedBody =>
+      'Kamera erişimi kapalı. Sistem ayarlarından açın veya var olan bir fotoğrafı seçin.';
+
+  @override
+  String get cameraAllow => 'İzin ver';
+
+  @override
+  String get cameraChoosePhoto => 'Fotoğraf seç';
+
+  @override
+  String get openSettings => 'Ayarları aç';
+
+  @override
+  String get openCamera => 'Kamerayı aç';
+
+  @override
+  String get actionClose => 'Kapat';
+
+  @override
+  String get fabAddItem => 'Eşya ekle';
+
+  @override
+  String itemDeleted(String name) {
+    return '$name silindi';
+  }
+
+  @override
+  String get actionUndo => 'Geri al';
+
+  @override
+  String get actionRestore => 'Geri yükle';
+
+  @override
+  String get recentlyDeletedTitle => 'Son silinenler';
+
+  @override
+  String get recentlyDeletedEmpty => 'Silinen bir şey yok';
+
+  @override
+  String get recentlyDeletedNote =>
+      'Silinen eşyalar 30 gün saklanır, böylece geri yükleyebilirsiniz.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün kaldı',
+      one: '1 gün kaldı',
+    );
+    return '$date tarihinde silindi · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return '$name geri yüklendi';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return '$name öğesini geri yükle';
+  }
+
+  @override
+  String get actionEdit => 'Düzenle';
+
+  @override
+  String get itemMenuTooltip => 'Diğer işlemler';
+
+  @override
+  String get statusActive => 'Garantili';
+
+  @override
+  String get statusExpiringSoon => 'Yakında bitiyor';
+
+  @override
+  String get statusExpired => 'Bitti';
+
+  @override
+  String get statusNone => 'Garanti bilgisi yok';
+
+  @override
+  String get remainingLastDay => 'Garantinin son günü bugün';
+
+  @override
+  String get expiredYesterday => 'Dün bitti';
+
+  @override
+  String get warrantyNoInfo => 'Henüz garanti bilgisi yok';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+      one: '1 gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ay',
+      one: '1 ay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yıl',
+      one: '1 yıl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return '$text kaldı';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return '$text önce bitti';
+  }
+
+  @override
+  String get attachStripLabel => 'Ekler';
+
+  @override
+  String get attachAddPhoto => '+ Fotoğraf';
+
+  @override
+  String get attachAddReceipt => '+ Fiş';
+
+  @override
+  String get attachSheetTitle => 'Dosya ekle';
+
+  @override
+  String get attachKindHeading => 'Dosya türü';
+
+  @override
+  String get kindPhoto => 'Fotoğraf';
+
+  @override
+  String get kindReceipt => 'Fiş';
+
+  @override
+  String get kindWarrantyCard => 'Garanti belgesi';
+
+  @override
+  String get kindManual => 'Kullanım kılavuzu';
+
+  @override
+  String get kindServiceBill => 'Servis faturası';
+
+  @override
+  String get kindOther => 'Diğer';
+
+  @override
+  String get attachSourceCamera => 'Fotoğraf çek';
+
+  @override
+  String get attachSourceGallery => 'Fotoğraf seç';
+
+  @override
+  String get attachSourcePdf => 'PDF seç';
+
+  @override
+  String get attachRemove => 'Dosyayı kaldır';
+
+  @override
+  String get attachProcessing => 'Dosya işleniyor';
+
+  @override
+  String get attachErrStorageFull =>
+      'Depolama alanı dolu. Yer açıp tekrar deneyin.';
+
+  @override
+  String get attachErrTooLarge => 'Bu dosya çok büyük (en fazla 25 MB).';
+
+  @override
+  String get attachErrUnsupported =>
+      'Yalnızca JPEG, PNG, WebP ve PDF dosyaları desteklenir.';
+
+  @override
+  String get attachErrCorrupt => 'Bu dosya okunamadı.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eşya kaydedildi ancak $count dosya eklenemedi.',
+      one: 'Eşya kaydedildi ancak 1 dosya eklenemedi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => 'Kopyasını oluştur';
+
+  @override
+  String get actionShareInfo => 'Bilgileri paylaş';
+
+  @override
+  String get itemDuplicated => 'Eşyanın kopyası oluşturuldu';
+
+  @override
+  String get openInvoice => 'Fişi aç';
+
+  @override
+  String get addWarrantyInfo => 'Garanti ekle';
+
+  @override
+  String get detailSectionProduct => 'Ürün';
+
+  @override
+  String get serialShow => 'Göster';
+
+  @override
+  String get serialHide => 'Gizle';
+
+  @override
+  String get serialCopy => 'Kopyala';
+
+  @override
+  String get serialCopied => 'Seri numarası kopyalandı';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (kopya)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'Fotoğraflar ve belgeler ($count)';
+  }
+
+  @override
+  String get viewerActionShare => 'Paylaş';
+
+  @override
+  String get viewerActionChangeKind => 'Türü değiştir';
+
+  @override
+  String get viewerChangeKindTitle => 'Dosya türünü değiştir';
+
+  @override
+  String get viewerEncryptedNote =>
+      'Dosyalar bu cihazda şifrelenir. Paylaştığınızda şifresi çözülmüş bir kopya gönderilir.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'Sayfa $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'Sayfa $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'Sayfa $page / $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'Yalnızca ilk $count sayfa gösteriliyor';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, dosya $index / $total';
+  }
+
+  @override
+  String get homeSearchHint => 'Eşya, marka, seri numarası ara…';
+
+  @override
+  String get clearSearch => 'Aramayı temizle';
+
+  @override
+  String get filterAll => 'Tümü';
+
+  @override
+  String get sortLabel => 'Sırala';
+
+  @override
+  String get sortExpiry => 'Önce bitecekler';
+
+  @override
+  String get sortName => 'Ad';
+
+  @override
+  String get sortPurchaseDate => 'Satın alma tarihi';
+
+  @override
+  String get sortPrice => 'Fiyat';
+
+  @override
+  String get noMatchesTitle => 'Eşya bulunamadı';
+
+  @override
+  String get clearFilters => 'Filtreleri temizle';
+
+  @override
+  String get settingsExpiringTitle => '“Yakında bitiyor” eşiği';
+
+  @override
+  String get settingsExpiringHint =>
+      'Garantisi bu kadar gün içinde biten eşyalar yakında bitiyor sayılır.';
+
+  @override
+  String get attentionTitle => 'Dikkat gerektirenler';
+
+  @override
+  String get seeAll => 'Tümünü gör';
+
+  @override
+  String get tileValueLabel => 'Toplam değer';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+      one: '1 gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya',
+      one: '1 eşya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return 'Yakında bitiyor: $count';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return 'Biten: $count';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count diğer para birimi',
+      one: '1 diğer para birimi',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya',
+      one: '1 eşya',
+    );
+    return 'Yakında bitiyor: $_temp0, filtrelemek için dokunun';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya',
+      one: '1 eşya',
+    );
+    return 'Garantisi bitti: $_temp0, filtrelemek için dokunun';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'Toplam değer: $amount';
+  }
+
+  @override
+  String get tileValueNone => 'Henüz fiyat yok';
+
+  @override
+  String get reportsAddPrice =>
+      'Toplam değeri görmek için satın alma fiyatı ekleyin';
+
+  @override
+  String reportsActive(int count) {
+    return 'Garantili: $count';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'Zaman içinde garanti';
+
+  @override
+  String get reportsTimelineHint =>
+      'Garantisi her ay biten eşyalar, sonraki 12 ay';
+
+  @override
+  String get reportsChartSemantics =>
+      'Sonraki 12 ayda biten garantilerin sütun grafiği. Aşağıdaki tabloda tüm aylar listelenir.';
+
+  @override
+  String get reportsTableToggle => 'Tablo olarak göster';
+
+  @override
+  String get reportsTableMonth => 'Ay';
+
+  @override
+  String get reportsTableCount => 'Biten eşyalar';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count eşya';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'Odaya / kategoriye göre';
+
+  @override
+  String get reportsFromV11 => '1.1 sürümünden itibaren';
+
+  @override
+  String get reportsExportPdf => 'Sigorta için PDF raporu dışa aktar';
+
+  @override
+  String get reportPdfTitle => 'Sigorta için garanti raporu';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Oluşturulma tarihi: $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'Sahibi: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'Eşya: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'Garantili: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'Toplam değer: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'Eşya';
+
+  @override
+  String get reportPdfColumnBrandModel => 'Marka / model';
+
+  @override
+  String get reportPdfColumnSerial => 'Seri no';
+
+  @override
+  String get reportPdfColumnPurchased => 'Satın alma';
+
+  @override
+  String get reportPdfColumnPrice => 'Fiyat';
+
+  @override
+  String get reportPdfColumnStatus => 'Garanti';
+
+  @override
+  String get reportPdfAppendix => 'Ek: fişler';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'Fiş: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count görsel bu rapora eklenemedi';
+  }
+
+  @override
+  String get reportPdfFooter => 'Fiyatlar sahibi tarafından girildiği gibidir';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'Sayfa $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => 'Sigorta PDF raporu';
+
+  @override
+  String get reportScopeTitle => 'Neler dahil edilsin';
+
+  @override
+  String get reportScopeStatus => 'Durum';
+
+  @override
+  String get reportScopePick => 'Seç…';
+
+  @override
+  String get reportOptPhotos => 'Eşya fotoğraflarını ekle';
+
+  @override
+  String get reportOptReceipts => 'Fişleri eke ekle';
+
+  @override
+  String get reportOptMask => 'Seri numaralarını gizle';
+
+  @override
+  String get reportOptMaskHint => 'Yalnızca son 4 karakter gösterilir';
+
+  @override
+  String get reportOptOwner => 'Sahibinin adı (isteğe bağlı)';
+
+  @override
+  String get reportPreviewTitle => '1. sayfa önizlemesi';
+
+  @override
+  String get reportPreviewEmpty => 'Bu kapsamda eşya yok';
+
+  @override
+  String get reportPreviewFailed => 'Önizleme gösterilemedi';
+
+  @override
+  String get reportExportAction => 'Dışa aktar ve paylaş';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'PDF oluşturuluyor… $done/$total eşya';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '$count görsel rapora eklenemedi';
+  }
+
+  @override
+  String get reportExportFailed => 'PDF oluşturulamadı';
+
+  @override
+  String get notifChannelWarranty => 'Garanti hatırlatıcıları';
+
+  @override
+  String get notifChannelMaintenance => 'Bakım';
+
+  @override
+  String get notifChannelCustom => 'Özel hatırlatıcılar';
+
+  @override
+  String get notifTitleLastDay => 'Garantinin son günü bugün';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Garantinin bitmesine $days gün kaldı',
+      one: 'Garantinin bitmesine 1 gün kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'Garanti yakında bitiyor';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: kontrol edin, gerekirse garantiden yararlanın';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: garanti $date tarihinde bitiyor ($days gün kaldı)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '$count garanti yakında bitiyor';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: bugün';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: $days gün kaldı';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody =>
+      'Bir garanti yakında bitiyor. Görmek için uygulamayı açın.';
+
+  @override
+  String get notifGroupHiddenBody => 'Görmek için uygulamayı açın.';
+
+  @override
+  String get notifActionView => 'Görüntüle';
+
+  @override
+  String get notifActionSnoozeSevenDays => '7 gün ertele';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'Son güne ertele';
+
+  @override
+  String get notifActionDone => 'Tamam';
+
+  @override
+  String get notifActionMute => 'Hatırlatmayı durdur';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'Yaklaşanlar ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'Geciken ($count)';
+  }
+
+  @override
+  String get remSegDone => 'Tamamlanan';
+
+  @override
+  String get remGroupToday => 'Bugün';
+
+  @override
+  String get remGroupThisWeek => 'Bu hafta';
+
+  @override
+  String get remGroupThisMonth => 'Bu ay';
+
+  @override
+  String get remGroupLater => 'Daha sonra';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün',
+      one: '1 gün',
+    );
+    return '$name garantisi $_temp0 sonra bitiyor';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return '$name garantisi bugün bitiyor';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'Garanti bitişi: $date';
+  }
+
+  @override
+  String get remActionDone => 'Tamam';
+
+  @override
+  String get remDoneSnack => 'Tamamlandı olarak işaretlendi';
+
+  @override
+  String get remSnoozedSevenDays => '7 gün ertelendi';
+
+  @override
+  String get remSnoozedToLastDay => 'Son güne ertelendi';
+
+  @override
+  String get remEmptyUpcoming =>
+      'Önümüzdeki 30 günde hatırlatılacak bir şey yok. Her şey yolunda!';
+
+  @override
+  String get remEmptyOverdue => 'Geciken hatırlatıcı yok.';
+
+  @override
+  String get remEmptyDone => 'Henüz tamamlanan hatırlatıcı yok.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return 'Dikkat gerektiren hatırlatıcı: $count';
+  }
+
+  @override
+  String get remSwipeDone => 'Tamamlandı olarak işaretlemek için sağa kaydırın';
+
+  @override
+  String remTitleEnded(String name) {
+    return '$name garantisi sona erdi';
+  }
+
+  @override
+  String get setRemSection => 'Hatırlatıcılar';
+
+  @override
+  String get setRemEnabled => 'Garanti hatırlatıcıları';
+
+  @override
+  String get setRemOffsets => 'Varsayılan hatırlatma günleri';
+
+  @override
+  String get setRemTime => 'Hatırlatma saati';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days gün önce';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'Garanti bitmeden ne zaman hatırlatılacağını seçin.';
+
+  @override
+  String get remOffsetOnDay => 'Son gün';
+
+  @override
+  String get remOffsetsUseDefault => 'Varsayılanı kullan';
+
+  @override
+  String get remOffsetsNeedOne => 'En az birini seçin';
+
+  @override
+  String get formRemSection => 'Hatırlatıcılar';
+
+  @override
+  String get formRemSwitch => 'Bu garantiyi bana hatırlat';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'Şu kadar önce hatırlat: $value gün';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'Hatırlatıcılar (yaklaşan: $count)';
+  }
+
+  @override
+  String get detailRemOff => 'Garanti hatırlatıcıları: kapalı';
+
+  @override
+  String get remFilterClear => 'Tüm hatırlatıcıları göster';
+
+  @override
+  String get remBannerOff => 'Bildirimler kapalı';
+
+  @override
+  String get remBannerEnable => 'Aç';
+
+  @override
+  String get primerTitle => 'Zamanında hatırlatma alın';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty, garanti bitmeden önce size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.';
+
+  @override
+  String get primerAllow => 'İzin ver';
+
+  @override
+  String get primerLater => 'Şimdi değil';
+
+  @override
+  String get notifHiddenCustomBody =>
+      'Bir hatırlatıcınız var. Görmek için uygulamayı açın.';
+
+  @override
+  String get remAdd => 'Hatırlatıcı ekle';
+
+  @override
+  String get remDeletedSnack => 'Hatırlatıcı silindi';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Her $days günde bir tekrarlanır',
+      one: 'Her gün tekrarlanır',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => 'Yeni hatırlatıcı';
+
+  @override
+  String get remFormEditTitle => 'Hatırlatıcıyı düzenle';
+
+  @override
+  String get remFieldItem => 'Eşya';
+
+  @override
+  String get remFieldTitle => 'Başlık';
+
+  @override
+  String get remFieldDate => 'Tarih';
+
+  @override
+  String get remFieldTime => 'Saat';
+
+  @override
+  String get remFieldRepeat => 'Tekrar';
+
+  @override
+  String get remRepeatNone => 'Tekrarlanmaz';
+
+  @override
+  String get remRepeatEveryN => 'Her n günde bir';
+
+  @override
+  String get remRepeatDaysField => 'Hatırlatıcılar arası gün sayısı';
+
+  @override
+  String get remErrItem => 'Bir eşya seçin';
+
+  @override
+  String get remErrTitle => 'Bir başlık girin';
+
+  @override
+  String get remErrTitleLong => 'En fazla 80 karakter kullanın';
+
+  @override
+  String get remErrDate => 'Bir tarih seçin';
+
+  @override
+  String get remErrPast => 'Bugünü veya sonraki bir tarihi seçin';
+
+  @override
+  String get remErrRepeat => '1 ile 365 arasında bir sayı girin';
+
+  @override
+  String get scanReviewTitle => 'Bilgileri gözden geçirin';
+
+  @override
+  String get scanReading => 'Fiş okunuyor…';
+
+  @override
+  String scanFoundCount(int count) {
+    return '$count bilgi bulundu';
+  }
+
+  @override
+  String get scanFromReceipt => 'Fişten';
+
+  @override
+  String get scanTapToEnter => '—  (girmek için dokunun)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'Fişte yazan: $value';
+  }
+
+  @override
+  String get scanUseValue => 'Kullan';
+
+  @override
+  String get scanNothingRead =>
+      'Fişteki metin okunamadı. Bilgileri elle girebilirsiniz; fotoğraf eklendi.';
+
+  @override
+  String get scanRetake => 'Yeniden çek';
+
+  @override
+  String get scanMoreDetails => 'Daha fazla ayrıntı';
+
+  @override
+  String get scanZoomReceipt => 'Fiş fotoğrafını yakınlaştır';
+
+  @override
+  String get quickAddScanCode => 'Kod tara';
+
+  @override
+  String get quickAddScanCodeHint => 'Barkod veya QR';
+
+  @override
+  String get codeScanTitle => 'Kod tara';
+
+  @override
+  String get codeScanHint => 'Kamerayı bir barkoda veya QR koduna doğrultun';
+
+  @override
+  String get codeManual => 'Kodu elle gir';
+
+  @override
+  String get codeManualLabel => 'Kod';
+
+  @override
+  String get codeFlashTooltip => 'Flaş';
+
+  @override
+  String codeMatchTitle(String name) {
+    return '$name zaten kayıtlı';
+  }
+
+  @override
+  String get codeOpen => 'Aç';
+
+  @override
+  String get codeAddNew => 'Bu kodla yeni eşya ekle';
+
+  @override
+  String get codeUseAsSerial => 'Seri numarası olarak kullanılsın mı?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'Kod bir seri numarasına benziyor: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'Hayır';
+
+  @override
+  String get codePrimerBody =>
+      'Kod taramak için kamera erişimine izin verilsin mi? Hiçbir şey cihazınızdan ayrılmaz.';
+
+  @override
+  String get codeDeniedBody =>
+      'Kamera erişimi verilmedi, bu yüzden kodlar taranamıyor.';
+
+  @override
+  String get codeBlockedBody =>
+      'Kamera erişimi kapalı. Kod taramak için sistem ayarlarından açın.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'Ev eşyalarınız için tam koruma';
+
+  @override
+  String get benefitItems => 'Sınırsız eşya';
+
+  @override
+  String get benefitPdf => 'Sigorta için PDF raporları';
+
+  @override
+  String get benefitBackup => 'Fotoğraf ve fişlerle yedekleme';
+
+  @override
+  String get benefitAppLock => 'Uygulama kilidi';
+
+  @override
+  String get benefitOcr => 'Sınırsız fiş tarama';
+
+  @override
+  String get benefitAttachments => 'Eşya başına sınırsız dosya';
+
+  @override
+  String get benefitCsv => 'CSV dışa aktarma';
+
+  @override
+  String get planYearly => 'Yıllık plan';
+
+  @override
+  String get planMonthly => 'Aylık plan';
+
+  @override
+  String get planLifetime => 'Ömür boyu';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/yıl';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/ay';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return '%$percent tasarruf';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return '$days gün ücretsiz deneme';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'Ücretsiz deneme';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return '$days gün ücretsiz dene';
+  }
+
+  @override
+  String get paywallCtaTrial => 'Ücretsiz dene';
+
+  @override
+  String get paywallCtaBuy => 'Satın al';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return '$days gün sonra $price. Google Play’den istediğiniz zaman iptal edebilirsiniz.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'Ücretsiz denemeden sonra $price. Google Play’den istediğiniz zaman iptal edebilirsiniz.';
+  }
+
+  @override
+  String get paywallClose => 'Kapat';
+
+  @override
+  String get paywallRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get paywallTerms => 'Koşullar';
+
+  @override
+  String get paywallPrivacy => 'Gizlilik';
+
+  @override
+  String get paywallOfferingError => 'Planlar yüklenemedi.';
+
+  @override
+  String get paywallRetry => 'Tekrar dene';
+
+  @override
+  String get paywallBuying => 'Satın alma işleniyor';
+
+  @override
+  String get paywallPending =>
+      'Satın alma beklemede. Premium, tamamlandığında etkinleşir.';
+
+  @override
+  String get paywallFailed =>
+      'Satın alma tamamlanamadı. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get restoreDone => 'Premium geri yüklendi.';
+
+  @override
+  String get restoreNone => 'Geri yüklenecek satın alma bulunamadı.';
+
+  @override
+  String get restoreFailed =>
+      'Geri yükleme başarısız oldu. Verileriniz değişmedi.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'Premium’u gör';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return 'Ücretsiz eşya hakkınızın $limit/$limit kısmını kullandınız';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'İstediğiniz kadar eşya eklemek için Premium’a geçin. Mevcut eşyalarınız olduğu gibi kalır.';
+
+  @override
+  String get settingsSecuritySection => 'Güvenlik';
+
+  @override
+  String get lockSettingTitle => 'Uygulama kilidi';
+
+  @override
+  String get lockAutoLockTitle => 'Şu süre sonra kilitle';
+
+  @override
+  String get lockTimeoutImmediate => 'Hemen';
+
+  @override
+  String get lockTimeout1m => '1 dakika';
+
+  @override
+  String get lockTimeout5m => '5 dakika';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty kilitli';
+
+  @override
+  String get lockUnlock => 'Kilidi aç';
+
+  @override
+  String get lockAuthReasonUnlock => 'Smart Warranty kilidini aç';
+
+  @override
+  String get lockAuthReasonEnable => 'Uygulama kilidini açmak için onaylayın';
+
+  @override
+  String get lockAuthReasonDisable =>
+      'Uygulama kilidini kapatmak için onaylayın';
+
+  @override
+  String get lockEnableTitle => 'Uygulama kilidini aç';
+
+  @override
+  String get lockEnableBody =>
+      'Uygulama kilidi açıkken bildirimlerde eşya adları gösterilmez. Uygulama kilidi yalnızca başkalarının uygulamayı açmasını engeller; ek şifreleme sağlamaz.';
+
+  @override
+  String get lockEnableConfirm => 'Aç';
+
+  @override
+  String get lockNoScreenLockTitle => 'Önce bir ekran kilidi ayarlayın';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'Uygulama kilidi telefonunuzun ekran kilidini kullanır. Sistem ayarlarından bir tane ayarlayıp tekrar deneyin.';
+
+  @override
+  String get lockOpenSecuritySettings => 'Güvenlik ayarlarını aç';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Premium’a geç';
+
+  @override
+  String get settingsPremiumActive => 'Premium etkin';
+
+  @override
+  String get settingsPremiumLifetime => 'Ömür boyu';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'Geçerlilik: $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'Google Play’de yönet';
+
+  @override
+  String get settingsAppearanceSection => 'Görünüm';
+
+  @override
+  String get settingsThemeTitle => 'Tema';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get settingsComfortTitle => 'Rahat görünüm';
+
+  @override
+  String get settingsComfortHint =>
+      'Daha büyük metin ve düğmeler, simgelerin altında etiketler, daha sade kartlar.';
+
+  @override
+  String get settingsDynamicColorTitle => 'Dinamik renk';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'Sistem vurgu rengini kullan. Android 12 veya üstü gerekir. Garanti durum renkleri değişmez.';
+
+  @override
+  String get comfortPreviewItemName => 'Çamaşır makinesi';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'Çamaşır odası';
+
+  @override
+  String get onboardingSkip => 'Atla';
+
+  @override
+  String get onboardingContinue => 'Devam';
+
+  @override
+  String get onboardingStart => 'Başlayın';
+
+  @override
+  String get onboardingStep1Title => 'Tüm fişleriniz tek yerde';
+
+  @override
+  String get onboardingStep1Body =>
+      'Fişlerin ve garanti belgelerinin fotoğrafını çekin, 2 saniyede yeniden bulun';
+
+  @override
+  String get onboardingStep2Title => 'Garanti bitişini kaçırmayın';
+
+  @override
+  String get onboardingStep2Body =>
+      '30 gün ve 7 gün önce ve bitiş gününde hatırlatma';
+
+  @override
+  String get onboardingStep3Title => 'Telefonunuzda gizli';
+
+  @override
+  String get onboardingStep3Body =>
+      'Hesap gerekmez. Fişler, seri numaraları ve notlar şifrelenir ve yalnızca bu telefonda kalır';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'Adım $current / $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'Hızlı kurulum';
+
+  @override
+  String get quickSetupSubtitle =>
+      'Bunları daha sonra Ayarlar’dan değiştirebilirsiniz.';
+
+  @override
+  String get quickSetupCurrencyHint =>
+      'Yeni eşyalar ve toplamlar için kullanılır';
+
+  @override
+  String get settingsCurrencyTitle => 'Para birimi';
+
+  @override
+  String get currencyPickerTitle => 'Para birimi seçin';
+
+  @override
+  String get currencySearchHint => 'Para birimi koduyla ara';
+
+  @override
+  String get settingsDataSection => 'Veriler';
+
+  @override
+  String get backupTitle => 'Yedekle';
+
+  @override
+  String get backupSubtitle => 'Eşyalarınızı bir dosyaya kaydedin';
+
+  @override
+  String get restoreTitle => 'Geri yükle';
+
+  @override
+  String get restoreSubtitle => 'Eşyaları bir yedekten geri getirin';
+
+  @override
+  String get backupStepContent => 'İçerik';
+
+  @override
+  String get backupStepPassword => 'Parola';
+
+  @override
+  String get backupStepSave => 'Kaydet';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items eşya · $files dosya · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items eşya';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'Bu yedek $files fotoğraf ve fişi içermeyecek. Fişler, garanti talebinde kanıtınızdır. Premium her şeyi yedekler.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Premium ile her şeyi yedekleyin';
+
+  @override
+  String get backupThumbsOnly =>
+      'Dosyayı küçültmek için yalnızca küçük resimleri tut';
+
+  @override
+  String get backupTooLarge =>
+      'Bu yedek 2 GB’tan büyük. Küçültmek için yalnızca küçük resimleri tutun.';
+
+  @override
+  String get backupContinue => 'Devam';
+
+  @override
+  String get backupPasswordLabel => 'Parola';
+
+  @override
+  String get backupPasswordConfirm => 'Parolayı onaylayın';
+
+  @override
+  String get backupPasswordShow => 'Parolayı göster';
+
+  @override
+  String get backupPasswordHide => 'Parolayı gizle';
+
+  @override
+  String get backupPasswordHelp => 'En az 12 karakter';
+
+  @override
+  String get backupPasswordTooShort => 'En az 12 karakter kullanın';
+
+  @override
+  String get backupPasswordMismatch => 'Parolalar eşleşmiyor';
+
+  @override
+  String get backupStrengthWeak => 'Zayıf';
+
+  @override
+  String get backupStrengthFair => 'Orta';
+
+  @override
+  String get backupStrengthStrong => 'Güçlü';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty bu parolayı kurtaramaz. Güvenli bir yerde saklayın.';
+
+  @override
+  String get backupPasswordSaved => 'Parolayı kaydettim';
+
+  @override
+  String get backupSaving => 'Yedek oluşturuluyor…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get backupPicking => 'Dosyanın nereye kaydedileceğini seçin';
+
+  @override
+  String get backupNotSavedTitle => 'Henüz kaydedilmedi';
+
+  @override
+  String get backupNotSavedBody =>
+      'Yedek hazır ancak nereye kaydedileceğini seçmediniz.';
+
+  @override
+  String get backupChooseLocation => 'Konum seç';
+
+  @override
+  String get backupLeave => 'Çık';
+
+  @override
+  String backupDoneTitle(int items) {
+    return '$items eşya yedeklendi';
+  }
+
+  @override
+  String get backupDoneTip =>
+      'Bir kopyasını bu telefon dışında bir yerde de saklayın.';
+
+  @override
+  String get backupDone => 'Tamam';
+
+  @override
+  String get backupFailedStorage => 'Yedek için yeterli boş alan yok.';
+
+  @override
+  String get backupFailedGeneric => 'Yedek oluşturulamadı.';
+
+  @override
+  String get backupTryAgain => 'Tekrar dene';
+
+  @override
+  String get backupStopTitle => 'Yedekleme durdurulsun mu?';
+
+  @override
+  String get backupStopBody => 'Tamamlanmamış dosya silinecek.';
+
+  @override
+  String get backupStopConfirm => 'Durdur';
+
+  @override
+  String get backupKeepGoing => 'Devam et';
+
+  @override
+  String get restoreChoosePrompt =>
+      'Geri yüklemek istediğiniz yedek dosyasını (.swbackup) seçin.';
+
+  @override
+  String get restoreChooseFile => 'Dosya seç';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return '$name için parolayı girin';
+  }
+
+  @override
+  String get restoreOpen => 'Aç';
+
+  @override
+  String get restoreWrongPassword => 'Yanlış parola';
+
+  @override
+  String get restoreErrCorrupted =>
+      'Yedek dosyası hasarlı veya eksik. Bu telefondaki hiçbir şey değişmedi.';
+
+  @override
+  String get restoreErrNotBackup => 'Bu bir Smart Warranty yedeği değil.';
+
+  @override
+  String get restoreErrNewer =>
+      'Bu yedek uygulamanın daha yeni bir sürümüyle oluşturulmuş. Uygulamayı güncelleyip tekrar deneyin.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '$added yeni eşya · $existing zaten var (atlanacak) · $missing fotoğraf eksik';
+  }
+
+  @override
+  String get restoreNoFiles => 'Bu yedekte fotoğraf veya fiş yok.';
+
+  @override
+  String get restoreThumbsOnly => 'Bu yedekte yalnızca küçük resimler var.';
+
+  @override
+  String get restoreUpdateExisting =>
+      'Yedek daha yeniyse mevcut eşyalarımı güncelle';
+
+  @override
+  String get restoreAction => 'Geri yükle';
+
+  @override
+  String get restoring => 'Geri yükleniyor…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return '$added eşya geri yüklendi';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return 'Zaten var olan $count eşya atlandı';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '$count eşya güncellendi';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '$count dosya geri yüklenemedi';
+  }
+
+  @override
+  String get restoreFailedStorage => 'Geri yüklemek için yeterli boş alan yok.';
+
+  @override
+  String get backupBannerTitle => 'Eşyalarınızı yedekleyin';
+
+  @override
+  String get backupBannerBody =>
+      '30 günden fazla oldu. Telefon kaybolursa fişleriniz de gitmesin diye bir yedek kaydedin.';
+
+  @override
+  String get backupBannerAction => 'Yedekle';
+
+  @override
+  String get backupBannerDismiss => 'Kapat';
+
+  @override
+  String get csvImportTitle => 'CSV içe aktar';
+
+  @override
+  String get csvImportSubtitle => 'Eşyaları bir tablodan ekleyin';
+
+  @override
+  String get csvExportTitle => 'CSV dışa aktar';
+
+  @override
+  String get csvExportSubtitle => 'Eşyalarınızı tablo olarak kaydedin';
+
+  @override
+  String get csvPickPrompt =>
+      'Bir CSV dosyası seçin. Sütunlar sizin için eşleştirilir, ardından düzenleyebilirsiniz.';
+
+  @override
+  String get csvPickAction => 'Dosya seç';
+
+  @override
+  String get csvErrTooLarge => 'Dosya 5 MB’tan büyük.';
+
+  @override
+  String get csvErrUnreadable => 'Dosya okunamadı.';
+
+  @override
+  String get csvErrEmpty => 'Dosyada veri satırı yok.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows satır · $columns sütun';
+  }
+
+  @override
+  String get csvMapTitle => 'Sütunları Smart Warranty alanlarıyla eşleştirin';
+
+  @override
+  String get csvMapSkip => 'Atla';
+
+  @override
+  String get csvMapUnrecognized => 'Tanınmadı';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'örn. $sample';
+  }
+
+  @override
+  String get csvMapNameRequired =>
+      'Devam etmek için bir sütunu Ad ile eşleştirin';
+
+  @override
+  String get csvPreviewTitle => 'İlk 3 satır';
+
+  @override
+  String get csvImportAction => 'İçe aktar';
+
+  @override
+  String get csvImportFailed => 'İçe aktarılamadı. Hiçbir şey eklenmedi.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'Eklenen: $added · Yinelenen: $duplicates · Hatalı: $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count eşya daha için Premium gerekli';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'Ücretsiz plan 25 eşya alır. Kalanını eklemek için Premium’a geçin.';
+
+  @override
+  String get csvViewErrors => 'Hatalı satırları gör';
+
+  @override
+  String get csvErrorsTitle => 'Hatalı satırlar';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'Satır $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'Paylaş';
+
+  @override
+  String get csvDone => 'Tamam';
+
+  @override
+  String get csvRowDateInvalid => 'Tarih geçerli değil';
+
+  @override
+  String get csvRowPriceUnreadable => 'Fiyat okunamıyor';
+
+  @override
+  String get csvRowMonthsUnreadable => 'Garanti ayı okunamıyor';
+
+  @override
+  String get csvRowCategoryTooLong => 'Kategori adı çok uzun';
+
+  @override
+  String get csvRowRoomTooLong => 'Oda adı çok uzun';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => 'Ad';
+
+  @override
+  String get csvFieldCategory => 'Kategori';
+
+  @override
+  String get csvFieldRoom => 'Oda';
+
+  @override
+  String get csvFieldBrand => 'Marka';
+
+  @override
+  String get csvFieldModel => 'Model';
+
+  @override
+  String get csvFieldSerial => 'Seri numarası';
+
+  @override
+  String get csvFieldBarcode => 'Barkod';
+
+  @override
+  String get csvFieldPurchaseDate => 'Satın alma tarihi';
+
+  @override
+  String get csvFieldPrice => 'Fiyat';
+
+  @override
+  String get csvFieldCurrency => 'Para birimi';
+
+  @override
+  String get csvFieldRetailer => 'Satıcı';
+
+  @override
+  String get csvFieldInvoiceNo => 'Fatura numarası';
+
+  @override
+  String get csvFieldWarrantyMonths => 'Garanti ayı';
+
+  @override
+  String get csvFieldWarrantyEnd => 'Garanti bitişi';
+
+  @override
+  String get csvFieldStatus => 'Durum';
+
+  @override
+  String get csvFieldNotes => 'Notlar';
+
+  @override
+  String get csvExportDelimiter => 'Ayırıcı';
+
+  @override
+  String get csvDelimComma => 'Virgül ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'Noktalı virgül ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'Tablonuz her şeyi tek sütunda açıyorsa noktalı virgül kullanın.';
+
+  @override
+  String get csvExportAction => 'Dışa aktar';
+
+  @override
+  String get csvExportFailed => 'Dosya dışa aktarılamadı.';
+
+  @override
+  String get settingsVersionTitle => 'Sürüm';
+
+  @override
+  String get diagnosticsTitle => 'Tanılama';
+
+  @override
+  String get diagnosticsScheduled => 'Zamanlanmış hatırlatıcılar';
+
+  @override
+  String get diagnosticsSchedulerError => 'Son zamanlayıcı hatası';
+
+  @override
+  String get diagnosticsNone => 'Yok';
+
+  @override
+  String get diagnosticsDataSize => 'Veri boyutu';
+
+  @override
+  String get galleryTitle => 'Tasarım galerisi';
+
+  @override
+  String get galleryItemFridge => 'Buzdolabı';
+
+  @override
+  String get galleryItemWasher => 'Çamaşır makinesi';
+
+  @override
+  String get galleryItemMicrowave => 'Mikrodalga fırın';
+
+  @override
+  String get galleryItemFan => 'Ayaklı vantilatör';
+
+  @override
+  String get galleryRoom => 'Mutfak';
+
+  @override
+  String get galleryPaywallTitle => '25 eşya sınırı';
+
+  @override
+  String get galleryPaywallBody =>
+      'İstediğiniz kadar eklemek için Premium’a geçin.';
+
+  @override
+  String get galleryButtonSave => 'Kaydet';
+
+  @override
+  String get galleryButtonTonal => 'Tonal';
+
+  @override
+  String get galleryButtonCancel => 'İptal';
+
+  @override
+  String get galleryButtonText => 'Metin';
+
+  @override
+  String get galleryEmptyTitle => 'Henüz eşya yok';
+
+  @override
+  String get galleryEmptyBody =>
+      'Garantisini takip etmek için ilk eşyanızı ekleyin.';
+
+  @override
+  String get galleryEmptyAction => 'Eşya ekle';
+
+  @override
+  String get settingsSupportSection => 'Destek';
+
+  @override
+  String get feedbackTitle => 'Geri bildirim gönder';
+
+  @override
+  String get feedbackSubtitle => 'Cihaz bilgilerinizle bize e-posta gönderin';
+
+  @override
+  String get feedbackPreviewTitle => 'E-posta önizlemesi';
+
+  @override
+  String get feedbackPreviewNote =>
+      'E-postanız yalnızca bu bilgileri içerir. Eşyalarınız asla eklenmez.';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'Cihaz: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'Uygulama sürümü: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'Dil: $value';
+  }
+
+  @override
+  String get feedbackSend => 'Gönder';
+
+  @override
+  String get feedbackSubject => 'Smart Warranty geri bildirimi';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'E-posta uygulaması bulunamadı. Adres kopyalandı: $email';
+  }
+
+  @override
+  String get rateTitle => 'Uygulamayı değerlendir';
+
+  @override
+  String get shareTitle => 'Bir arkadaşınıza anlatın';
+
+  @override
+  String shareText(String url) {
+    return 'Garantilerimi Smart Warranty’de tutuyorum. Gizli ve çevrimdışı çalışıyor: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'Yasal';
+
+  @override
+  String get privacyPolicyTitle => 'Gizlilik politikası';
+
+  @override
+  String get termsTitle => 'Hizmet şartları';
+
+  @override
+  String get licensesTitle => 'Açık kaynak lisansları';
+
+  @override
+  String get settingsDangerSection => 'Tehlikeli bölge';
+
+  @override
+  String get wipeTitle => 'Tüm verileri sil';
+
+  @override
+  String get wipeSubtitle =>
+      'Bu cihazdaki tüm eşyaları, dosyaları ve ayarları sil';
+
+  @override
+  String get wipeDialogTitle => 'Tüm veriler silinsin mi?';
+
+  @override
+  String get wipeDialogBody =>
+      'Bu cihazdaki tüm eşyalar, fotoğraflar, belgeler, hatırlatıcılar ve ayarlar silinecek ve geri getirilemez. Daha önce dışa aktardığınız yedek (.swbackup) ve CSV dosyaları kaydettiğiniz yerde kalır. Premium planınız Google Play hesabınıza bağlıdır ve etkilenmez.';
+
+  @override
+  String get wipeConfirmWord => 'SİL';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'Onaylamak için $word yazın';
+  }
+
+  @override
+  String get wipeConfirmButton => 'Her şeyi sil';
+
+  @override
+  String get wipeRunning => 'Siliniyor…';
+
+  @override
+  String get wipeFailed => 'Her şey silinemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get wipeRetry => 'Tekrar dene';
+
+  @override
+  String get actionRetry => 'Tekrar dene';
+
+  @override
+  String get unreadableTitle => 'Şifreli veriler okunamıyor';
+
+  @override
+  String get unreadableBody =>
+      'Uygulama verileri silinmiş olabilir. Yedeğiniz varsa oradan geri yükleyin.';
+
+  @override
+  String get unreadableAction => 'Geri yükle';
+
+  @override
+  String get settingsLanguageTitle => 'Dil';
+
+  @override
+  String get settingsLanguageSystem => 'Sistem varsayılanı';
+}

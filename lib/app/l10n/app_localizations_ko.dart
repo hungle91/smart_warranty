@@ -1,0 +1,2186 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Korean (`ko`).
+class AppLocalizationsKo extends AppLocalizations {
+  AppLocalizationsKo([String locale = 'ko']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => '홈';
+
+  @override
+  String get homeEmpty => '아직 물품이 없어요';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get categoriesAndRooms => '카테고리 및 방';
+
+  @override
+  String get categoriesTab => '카테고리';
+
+  @override
+  String get roomsTab => '방';
+
+  @override
+  String get unnamedItem => '이름 없음';
+
+  @override
+  String get uncategorized => '미분류';
+
+  @override
+  String get createNew => '+ 새로 만들기';
+
+  @override
+  String get searchHint => '검색';
+
+  @override
+  String get noResults => '일치하는 결과가 없어요';
+
+  @override
+  String get actionRename => '이름 변경';
+
+  @override
+  String get actionHide => '숨기기';
+
+  @override
+  String get actionUnhide => '표시';
+
+  @override
+  String get actionDelete => '삭제';
+
+  @override
+  String get actionCancel => '취소';
+
+  @override
+  String get actionSave => '저장';
+
+  @override
+  String get hiddenBadge => '숨김';
+
+  @override
+  String get newCategoryTitle => '새 카테고리';
+
+  @override
+  String get newRoomTitle => '새 방';
+
+  @override
+  String get renameTitle => '이름 변경';
+
+  @override
+  String get nameLabel => '이름';
+
+  @override
+  String get errNameRequired => '이름을 입력해 주세요';
+
+  @override
+  String get errNameTooLong => '이름은 40자 이하로 입력해 주세요';
+
+  @override
+  String get errNameDuplicate => '이미 사용 중인 이름이에요';
+
+  @override
+  String get errGeneric => '문제가 생겼어요. 다시 시도해 주세요.';
+
+  @override
+  String deleteTitle(String name) {
+    return '\"$name\"을(를) 삭제할까요?';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품 $count개가 미분류로 이동해요.',
+      zero: '영향을 받는 물품이 없어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'TV';
+
+  @override
+  String get catMobile => '휴대폰';
+
+  @override
+  String get catLaptop => '컴퓨터';
+
+  @override
+  String get catAirConditioner => '에어컨';
+
+  @override
+  String get catWashingMachine => '세탁기';
+
+  @override
+  String get catRefrigerator => '냉장고';
+
+  @override
+  String get catWaterPurifier => '정수기';
+
+  @override
+  String get catVehicle => '차량';
+
+  @override
+  String get catElectrical => '전기 설비 / 인버터';
+
+  @override
+  String get catFurniture => '가구';
+
+  @override
+  String get catTools => '공구';
+
+  @override
+  String get catJewelry => '보석류';
+
+  @override
+  String get catOther => '기타';
+
+  @override
+  String get roomLiving => '거실';
+
+  @override
+  String get roomBedroom => '침실';
+
+  @override
+  String get roomKitchen => '주방';
+
+  @override
+  String get roomBathroom => '욕실';
+
+  @override
+  String get roomOffice => '서재';
+
+  @override
+  String get roomGarage => '차고';
+
+  @override
+  String get roomBalcony => '발코니';
+
+  @override
+  String get itemFormNewTitle => '물품 추가';
+
+  @override
+  String get itemFormEditTitle => '물품 수정';
+
+  @override
+  String get closeTooltip => '닫기';
+
+  @override
+  String get fieldName => '물품 이름';
+
+  @override
+  String get requiredMark => '필수';
+
+  @override
+  String get fieldCategory => '카테고리';
+
+  @override
+  String get fieldRoom => '방';
+
+  @override
+  String get sectionPurchase => '구매 정보';
+
+  @override
+  String get fieldPurchaseDate => '구매일';
+
+  @override
+  String get fieldPrice => '가격';
+
+  @override
+  String get fieldRetailer => '구매처';
+
+  @override
+  String get sectionWarranty => '보증';
+
+  @override
+  String get modeMonths => '개월 수';
+
+  @override
+  String get modeUntil => '만료일';
+
+  @override
+  String get fieldMonths => '개월 수';
+
+  @override
+  String get monthsSuffix => '개월';
+
+  @override
+  String get fieldExpiryDate => '보증 만료일';
+
+  @override
+  String warrantyExpires(String date) {
+    return '만료: $date';
+  }
+
+  @override
+  String get sectionProduct => '제품 정보';
+
+  @override
+  String get fieldBrand => '브랜드';
+
+  @override
+  String get fieldModel => '모델';
+
+  @override
+  String get fieldSerial => '일련번호';
+
+  @override
+  String get fieldBarcode => '바코드';
+
+  @override
+  String get sectionInvoice => '영수증 및 메모';
+
+  @override
+  String get fieldInvoiceNo => '영수증 번호';
+
+  @override
+  String get fieldNotes => '메모';
+
+  @override
+  String get clearDate => '날짜 지우기';
+
+  @override
+  String get errItemNameTooLong => '이름은 160자 이하로 입력해 주세요';
+
+  @override
+  String get errPurchaseInFuture => '구매일은 미래 날짜로 지정할 수 없어요';
+
+  @override
+  String get errNeedPurchaseDate => '만료일을 계산하려면 구매일이 필요해요';
+
+  @override
+  String get errEndBeforePurchase => '만료일은 구매일보다 앞설 수 없어요';
+
+  @override
+  String get errPriceNegative => '가격은 음수일 수 없어요';
+
+  @override
+  String get errPriceInvalid => '올바른 금액을 입력해 주세요';
+
+  @override
+  String get errMonthsRange => '0~600개월 사이로 입력해 주세요';
+
+  @override
+  String errFieldTooLong(int max) {
+    return '너무 길어요(최대 $max자)';
+  }
+
+  @override
+  String get discardTitle => '변경 사항을 버릴까요?';
+
+  @override
+  String get discardKeepEditing => '계속 수정';
+
+  @override
+  String get discardConfirm => '버리기';
+
+  @override
+  String get draftFoundTitle => '저장하지 않은 임시 저장본이 있어요';
+
+  @override
+  String get draftRestore => '복원';
+
+  @override
+  String get saveErrNotFound => '이 물품은 더 이상 존재하지 않아요.';
+
+  @override
+  String get saveErrStale => '이 물품이 다른 곳에서 변경되었어요. 뒤로 가서 다시 열어 주세요.';
+
+  @override
+  String get saveErrCrypto => '암호화된 데이터를 보호하거나 읽을 수 없어요.';
+
+  @override
+  String get saveErrStorage => '저장 공간이 부족해요.';
+
+  @override
+  String get loadErrCrypto => '암호화된 데이터를 읽을 수 없어요. 백업에서 복원해 주세요.';
+
+  @override
+  String get loadErrNotFound => '물품을 찾을 수 없어요.';
+
+  @override
+  String get navReminders => '알림 일정';
+
+  @override
+  String get navReports => '리포트';
+
+  @override
+  String get emptyHomeTitle => '가장 비싼 물품부터 시작해 보세요';
+
+  @override
+  String get emptyHomeBody =>
+      '첫 물품을 추가하면 Smart Warranty가 보증을 관리하고 만료 전에 알려 드려요.';
+
+  @override
+  String get emptyHomeAction => '물품 추가';
+
+  @override
+  String get quickAddTitle => '물품 추가';
+
+  @override
+  String get quickAddScanReceipt => '영수증 스캔';
+
+  @override
+  String get quickAddScanReceiptHint => '이름, 날짜, 가격을 자동으로 입력해요';
+
+  @override
+  String get quickAddManual => '직접 입력';
+
+  @override
+  String get quickAddPickExisting => '사진 또는 PDF 선택';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이번 달 무료 스캔 $count회 남음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => '이번 달 무료 스캔을 모두 사용했어요';
+
+  @override
+  String get quickAddPickPhoto => '사진';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip => '밝은 곳에서 어두운 바닥 위에 영수증을 놓아 주세요';
+
+  @override
+  String get cameraPrimerBody => '영수증을 촬영하도록 카메라 접근을 허용할까요? 사진은 이 기기에만 저장돼요.';
+
+  @override
+  String get cameraDeniedBody => '카메라 접근이 허용되지 않았어요. 기존 사진은 선택할 수 있어요.';
+
+  @override
+  String get cameraBlockedBody =>
+      '카메라 접근이 꺼져 있어요. 시스템 설정에서 켜거나 기존 사진을 선택해 주세요.';
+
+  @override
+  String get cameraAllow => '허용';
+
+  @override
+  String get cameraChoosePhoto => '사진 선택';
+
+  @override
+  String get openSettings => '설정 열기';
+
+  @override
+  String get openCamera => '카메라 열기';
+
+  @override
+  String get actionClose => '닫기';
+
+  @override
+  String get fabAddItem => '물품 추가';
+
+  @override
+  String itemDeleted(String name) {
+    return '$name을(를) 삭제했어요';
+  }
+
+  @override
+  String get actionUndo => '실행 취소';
+
+  @override
+  String get actionRestore => '복원';
+
+  @override
+  String get recentlyDeletedTitle => '최근 삭제한 항목';
+
+  @override
+  String get recentlyDeletedEmpty => '삭제한 항목이 없어요';
+
+  @override
+  String get recentlyDeletedNote => '삭제한 물품은 30일 동안 보관되어 복원할 수 있어요.';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일 남음',
+    );
+    return '$date 삭제 · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return '$name을(를) 복원했어요';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return '$name 복원';
+  }
+
+  @override
+  String get actionEdit => '수정';
+
+  @override
+  String get itemMenuTooltip => '더보기';
+
+  @override
+  String get statusActive => '보증 중';
+
+  @override
+  String get statusExpiringSoon => '곧 만료';
+
+  @override
+  String get statusExpired => '보증 만료';
+
+  @override
+  String get statusNone => '보증 정보 없음';
+
+  @override
+  String get remainingLastDay => '오늘이 보증 마지막 날이에요';
+
+  @override
+  String get expiredYesterday => '어제 만료되었어요';
+
+  @override
+  String get warrantyNoInfo => '아직 보증 정보가 없어요';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개월',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count년',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return '$text 남음';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return '$text 전에 만료됨';
+  }
+
+  @override
+  String get attachStripLabel => '첨부 파일';
+
+  @override
+  String get attachAddPhoto => '+ 사진';
+
+  @override
+  String get attachAddReceipt => '+ 영수증';
+
+  @override
+  String get attachSheetTitle => '파일 추가';
+
+  @override
+  String get attachKindHeading => '파일 종류';
+
+  @override
+  String get kindPhoto => '사진';
+
+  @override
+  String get kindReceipt => '영수증';
+
+  @override
+  String get kindWarrantyCard => '보증서';
+
+  @override
+  String get kindManual => '사용 설명서';
+
+  @override
+  String get kindServiceBill => '수리 내역서';
+
+  @override
+  String get kindOther => '기타';
+
+  @override
+  String get attachSourceCamera => '사진 촬영';
+
+  @override
+  String get attachSourceGallery => '사진 선택';
+
+  @override
+  String get attachSourcePdf => 'PDF 선택';
+
+  @override
+  String get attachRemove => '파일 삭제';
+
+  @override
+  String get attachProcessing => '파일을 처리하고 있어요';
+
+  @override
+  String get attachErrStorageFull => '저장 공간이 가득 찼어요. 공간을 확보한 뒤 다시 시도해 주세요.';
+
+  @override
+  String get attachErrTooLarge => '파일이 너무 커요(최대 25MB).';
+
+  @override
+  String get attachErrUnsupported => 'JPEG, PNG, WebP, PDF 파일만 지원해요.';
+
+  @override
+  String get attachErrCorrupt => '이 파일을 읽을 수 없어요.';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품은 저장했지만 파일 $count개를 첨부하지 못했어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => '복제';
+
+  @override
+  String get actionShareInfo => '정보 공유';
+
+  @override
+  String get itemDuplicated => '물품을 복제했어요';
+
+  @override
+  String get openInvoice => '영수증 열기';
+
+  @override
+  String get addWarrantyInfo => '보증 추가';
+
+  @override
+  String get detailSectionProduct => '제품';
+
+  @override
+  String get serialShow => '표시';
+
+  @override
+  String get serialHide => '숨기기';
+
+  @override
+  String get serialCopy => '복사';
+
+  @override
+  String get serialCopied => '일련번호를 복사했어요';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (사본)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return '사진 및 문서 ($count)';
+  }
+
+  @override
+  String get viewerActionShare => '공유';
+
+  @override
+  String get viewerActionChangeKind => '종류 변경';
+
+  @override
+  String get viewerChangeKindTitle => '파일 종류 변경';
+
+  @override
+  String get viewerEncryptedNote => '파일은 이 기기에서 암호화돼요. 공유하면 복호화된 사본이 전송돼요.';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return '$page페이지';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return '$page/$total페이지';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return '$total페이지 중 $page페이지';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return '처음 $count페이지만 표시해요';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, 파일 $total개 중 $index번째';
+  }
+
+  @override
+  String get homeSearchHint => '물품, 브랜드, 일련번호 검색…';
+
+  @override
+  String get clearSearch => '검색어 지우기';
+
+  @override
+  String get filterAll => '전체';
+
+  @override
+  String get sortLabel => '정렬';
+
+  @override
+  String get sortExpiry => '만료 임박순';
+
+  @override
+  String get sortName => '이름';
+
+  @override
+  String get sortPurchaseDate => '구매일';
+
+  @override
+  String get sortPrice => '가격';
+
+  @override
+  String get noMatchesTitle => '물품을 찾을 수 없어요';
+
+  @override
+  String get clearFilters => '필터 지우기';
+
+  @override
+  String get settingsExpiringTitle => '\"곧 만료\" 기준';
+
+  @override
+  String get settingsExpiringHint => '보증 만료까지 이 일수 이내로 남은 물품은 곧 만료로 표시돼요.';
+
+  @override
+  String get attentionTitle => '확인이 필요해요';
+
+  @override
+  String get seeAll => '모두 보기';
+
+  @override
+  String get tileValueLabel => '총 금액';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return '곧 만료 $count개';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return '만료 $count개';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '다른 통화 $count개',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품 $count개',
+    );
+    return '$_temp0가 곧 만료돼요. 눌러서 필터링';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품 $count개',
+    );
+    return '$_temp0가 만료되었어요. 눌러서 필터링';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return '총 금액 $amount';
+  }
+
+  @override
+  String get tileValueNone => '아직 가격이 없어요';
+
+  @override
+  String get reportsAddPrice => '구매 가격을 추가하면 총 금액을 볼 수 있어요';
+
+  @override
+  String reportsActive(int count) {
+    return '보증 중 $count개';
+  }
+
+  @override
+  String get reportsTimelineTitle => '보증 추이';
+
+  @override
+  String get reportsTimelineHint => '앞으로 12개월 동안 매달 보증이 끝나는 물품';
+
+  @override
+  String get reportsChartSemantics =>
+      '앞으로 12개월 동안의 보증 만료를 보여 주는 막대 차트예요. 월별 내용은 아래 표에서 확인할 수 있어요.';
+
+  @override
+  String get reportsTableToggle => '표로 보기';
+
+  @override
+  String get reportsTableMonth => '월';
+
+  @override
+  String get reportsTableCount => '만료 예정 물품';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count개';
+  }
+
+  @override
+  String get reportsBreakdownTitle => '방 / 카테고리별';
+
+  @override
+  String get reportsFromV11 => 'v1.1부터';
+
+  @override
+  String get reportsExportPdf => '보험용 PDF 리포트 내보내기';
+
+  @override
+  String get reportPdfTitle => 'Warranty report for insurance';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Generated on $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'Owner: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'Items: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'Under warranty: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'Total value: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'Item';
+
+  @override
+  String get reportPdfColumnBrandModel => 'Brand / model';
+
+  @override
+  String get reportPdfColumnSerial => 'Serial';
+
+  @override
+  String get reportPdfColumnPurchased => 'Purchased';
+
+  @override
+  String get reportPdfColumnPrice => 'Price';
+
+  @override
+  String get reportPdfColumnStatus => 'Warranty';
+
+  @override
+  String get reportPdfAppendix => 'Appendix: receipts';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'Receipt: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return '$count images could not be included in this report';
+  }
+
+  @override
+  String get reportPdfFooter => 'Prices as recorded by the owner';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'Page $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => '보험용 PDF 리포트';
+
+  @override
+  String get reportScopeTitle => '포함할 내용';
+
+  @override
+  String get reportScopeStatus => '상태';
+
+  @override
+  String get reportScopePick => '선택…';
+
+  @override
+  String get reportOptPhotos => '물품 사진 포함';
+
+  @override
+  String get reportOptReceipts => '부록에 영수증 포함';
+
+  @override
+  String get reportOptMask => '일련번호 가리기';
+
+  @override
+  String get reportOptMaskHint => '마지막 4자만 표시돼요';
+
+  @override
+  String get reportOptOwner => '소유자 이름(선택)';
+
+  @override
+  String get reportPreviewTitle => '1페이지 미리 보기';
+
+  @override
+  String get reportPreviewEmpty => '이 범위에는 물품이 없어요';
+
+  @override
+  String get reportPreviewFailed => '미리 보기를 표시할 수 없어요';
+
+  @override
+  String get reportExportAction => '내보내기 및 공유';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'PDF 만드는 중… $done/$total개';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return '이미지 $count개를 리포트에 포함하지 못했어요';
+  }
+
+  @override
+  String get reportExportFailed => 'PDF를 만들 수 없어요';
+
+  @override
+  String get notifChannelWarranty => '보증 알림';
+
+  @override
+  String get notifChannelMaintenance => '유지 관리';
+
+  @override
+  String get notifChannelCustom => '사용자 지정 알림';
+
+  @override
+  String get notifTitleLastDay => '오늘이 보증 마지막 날이에요';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '보증 $days일 남음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => '보증이 곧 끝나요';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: 상태를 확인하고 필요하면 보증을 청구하세요';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: 보증이 $date에 끝나요($days일 남음)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return '곧 끝나는 보증 $count개';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: 오늘';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: $days일 남음';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody => '곧 끝나는 보증이 있어요. 앱을 열어 확인하세요.';
+
+  @override
+  String get notifGroupHiddenBody => '앱을 열어 확인하세요.';
+
+  @override
+  String get notifActionView => '보기';
+
+  @override
+  String get notifActionSnoozeSevenDays => '7일 뒤에 다시 알림';
+
+  @override
+  String get notifActionSnoozeToLastDay => '마지막 날에 다시 알림';
+
+  @override
+  String get notifActionDone => '완료';
+
+  @override
+  String get notifActionMute => '알림 중지';
+
+  @override
+  String remSegUpcoming(int count) {
+    return '예정 ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return '기한 지남 ($count)';
+  }
+
+  @override
+  String get remSegDone => '완료';
+
+  @override
+  String get remGroupToday => '오늘';
+
+  @override
+  String get remGroupThisWeek => '이번 주';
+
+  @override
+  String get remGroupThisMonth => '이번 달';
+
+  @override
+  String get remGroupLater => '나중';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 뒤',
+    );
+    return '$name 보증이 $_temp0 끝나요';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return '$name 보증이 오늘 끝나요';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return '보증 종료일: $date';
+  }
+
+  @override
+  String get remActionDone => '완료';
+
+  @override
+  String get remDoneSnack => '완료로 표시했어요';
+
+  @override
+  String get remSnoozedSevenDays => '7일 뒤로 미뤘어요';
+
+  @override
+  String get remSnoozedToLastDay => '마지막 날로 미뤘어요';
+
+  @override
+  String get remEmptyUpcoming => '앞으로 30일 동안 알릴 내용이 없어요. 잘 관리하고 계세요!';
+
+  @override
+  String get remEmptyOverdue => '기한이 지난 알림 일정이 없어요.';
+
+  @override
+  String get remEmptyDone => '완료한 알림 일정이 아직 없어요.';
+
+  @override
+  String remBadgeLabel(int count) {
+    return '확인이 필요한 알림 일정 $count개';
+  }
+
+  @override
+  String get remSwipeDone => '오른쪽으로 밀어 완료로 표시하세요';
+
+  @override
+  String remTitleEnded(String name) {
+    return '$name 보증이 끝났어요';
+  }
+
+  @override
+  String get setRemSection => '알림 일정';
+
+  @override
+  String get setRemEnabled => '보증 알림';
+
+  @override
+  String get setRemOffsets => '기본 알림 시점';
+
+  @override
+  String get setRemTime => '알림 시간';
+
+  @override
+  String remOffsetsValue(String days) {
+    return '$days일 전';
+  }
+
+  @override
+  String get remOffsetsSheetHint => '보증이 끝나기 며칠 전에 알릴지 선택하세요.';
+
+  @override
+  String get remOffsetOnDay => '마지막 날';
+
+  @override
+  String get remOffsetsUseDefault => '기본값 사용';
+
+  @override
+  String get remOffsetsNeedOne => '하나 이상 선택해 주세요';
+
+  @override
+  String get formRemSection => '알림 일정';
+
+  @override
+  String get formRemSwitch => '이 보증 알려 주기';
+
+  @override
+  String formRemOffsets(String value) {
+    return '알림 시점: $value일 전';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return '알림 일정 (예정 $count개)';
+  }
+
+  @override
+  String get detailRemOff => '보증 알림: 꺼짐';
+
+  @override
+  String get remFilterClear => '모든 알림 일정 보기';
+
+  @override
+  String get remBannerOff => '알림이 꺼져 있어요';
+
+  @override
+  String get remBannerEnable => '켜기';
+
+  @override
+  String get primerTitle => '제때 알림을 받아 보세요';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty가 보증이 끝나기 전에 알려 드려요. 알림 일정은 이 기기에만 저장돼요.';
+
+  @override
+  String get primerAllow => '허용';
+
+  @override
+  String get primerLater => '나중에';
+
+  @override
+  String get notifHiddenCustomBody => '알림 일정이 있어요. 앱을 열어 확인하세요.';
+
+  @override
+  String get remAdd => '알림 일정 추가';
+
+  @override
+  String get remDeletedSnack => '알림 일정을 삭제했어요';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일마다 반복',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => '새 알림 일정';
+
+  @override
+  String get remFormEditTitle => '알림 일정 수정';
+
+  @override
+  String get remFieldItem => '물품';
+
+  @override
+  String get remFieldTitle => '제목';
+
+  @override
+  String get remFieldDate => '날짜';
+
+  @override
+  String get remFieldTime => '시간';
+
+  @override
+  String get remFieldRepeat => '반복';
+
+  @override
+  String get remRepeatNone => '반복 안 함';
+
+  @override
+  String get remRepeatEveryN => 'n일마다';
+
+  @override
+  String get remRepeatDaysField => '알림 간격(일)';
+
+  @override
+  String get remErrItem => '물품을 선택해 주세요';
+
+  @override
+  String get remErrTitle => '제목을 입력해 주세요';
+
+  @override
+  String get remErrTitleLong => '80자 이하로 입력해 주세요';
+
+  @override
+  String get remErrDate => '날짜를 선택해 주세요';
+
+  @override
+  String get remErrPast => '오늘 또는 이후 날짜를 선택해 주세요';
+
+  @override
+  String get remErrRepeat => '1~365 사이의 숫자를 입력해 주세요';
+
+  @override
+  String get scanReviewTitle => '내용 확인';
+
+  @override
+  String get scanReading => '영수증을 읽는 중…';
+
+  @override
+  String scanFoundCount(int count) {
+    return '정보 $count개를 찾았어요';
+  }
+
+  @override
+  String get scanFromReceipt => '영수증에서';
+
+  @override
+  String get scanTapToEnter => '—  (눌러서 입력)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return '영수증 내용: $value';
+  }
+
+  @override
+  String get scanUseValue => '사용';
+
+  @override
+  String get scanNothingRead => '영수증에서 글자를 읽지 못했어요. 직접 입력할 수 있고, 사진은 첨부돼 있어요.';
+
+  @override
+  String get scanRetake => '다시 촬영';
+
+  @override
+  String get scanMoreDetails => '자세히';
+
+  @override
+  String get scanZoomReceipt => '영수증 사진 확대';
+
+  @override
+  String get quickAddScanCode => '코드 스캔';
+
+  @override
+  String get quickAddScanCodeHint => '바코드 또는 QR';
+
+  @override
+  String get codeScanTitle => '코드 스캔';
+
+  @override
+  String get codeScanHint => '카메라를 바코드나 QR 코드에 비춰 주세요';
+
+  @override
+  String get codeManual => '코드 직접 입력';
+
+  @override
+  String get codeManualLabel => '코드';
+
+  @override
+  String get codeFlashTooltip => '플래시';
+
+  @override
+  String codeMatchTitle(String name) {
+    return '$name은(는) 이미 저장되어 있어요';
+  }
+
+  @override
+  String get codeOpen => '열기';
+
+  @override
+  String get codeAddNew => '이 코드로 새 물품 추가';
+
+  @override
+  String get codeUseAsSerial => '일련번호로 사용할까요?';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return '이 코드는 일련번호처럼 보여요: $serial';
+  }
+
+  @override
+  String get codeNotSerial => '아니요';
+
+  @override
+  String get codePrimerBody => '코드를 스캔하도록 카메라 접근을 허용할까요? 데이터는 기기 밖으로 나가지 않아요.';
+
+  @override
+  String get codeDeniedBody => '카메라 접근이 허용되지 않아 코드를 스캔할 수 없어요.';
+
+  @override
+  String get codeBlockedBody => '카메라 접근이 꺼져 있어요. 코드를 스캔하려면 시스템 설정에서 켜 주세요.';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => '우리 집 소중한 물건을 빈틈없이 지켜 드려요';
+
+  @override
+  String get benefitItems => '물품 개수 무제한';
+
+  @override
+  String get benefitPdf => '보험용 PDF 리포트';
+
+  @override
+  String get benefitBackup => '사진과 영수증 포함 백업';
+
+  @override
+  String get benefitAppLock => '앱 잠금';
+
+  @override
+  String get benefitOcr => '영수증 스캔 무제한';
+
+  @override
+  String get benefitAttachments => '물품당 파일 개수 무제한';
+
+  @override
+  String get benefitCsv => 'CSV 내보내기';
+
+  @override
+  String get planYearly => '연간 플랜';
+
+  @override
+  String get planMonthly => '월간 플랜';
+
+  @override
+  String get planLifetime => '평생 이용';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/년';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/월';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return '$percent% 절약';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return '$days일 무료 체험';
+  }
+
+  @override
+  String get paywallTrialGeneric => '무료 체험';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return '$days일 무료로 체험하기';
+  }
+
+  @override
+  String get paywallCtaTrial => '무료로 체험하기';
+
+  @override
+  String get paywallCtaBuy => '구매';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return '$days일 후 $price이 결제돼요. Google Play에서 언제든 해지할 수 있어요.';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return '무료 체험이 끝나면 $price이 결제돼요. Google Play에서 언제든 해지할 수 있어요.';
+  }
+
+  @override
+  String get paywallClose => '닫기';
+
+  @override
+  String get paywallRestore => '구매 복원';
+
+  @override
+  String get paywallTerms => '이용약관';
+
+  @override
+  String get paywallPrivacy => '개인정보처리방침';
+
+  @override
+  String get paywallOfferingError => '플랜을 불러오지 못했어요.';
+
+  @override
+  String get paywallRetry => '다시 시도';
+
+  @override
+  String get paywallBuying => '구매를 처리하고 있어요';
+
+  @override
+  String get paywallPending => '구매가 보류 중이에요. 완료되면 Premium이 켜져요.';
+
+  @override
+  String get paywallFailed => '구매가 완료되지 않았어요. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get restoreDone => 'Premium을 복원했어요.';
+
+  @override
+  String get restoreNone => '복원할 구매 내역이 없어요.';
+
+  @override
+  String get restoreFailed => '복원하지 못했어요. 데이터는 변경되지 않았어요.';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'Premium 보기';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return '무료 물품 $limit/$limit개를 모두 사용했어요';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'Premium으로 업그레이드하면 물품을 원하는 만큼 추가할 수 있어요. 기존 물품은 그대로 유지돼요.';
+
+  @override
+  String get settingsSecuritySection => '보안';
+
+  @override
+  String get lockSettingTitle => '앱 잠금';
+
+  @override
+  String get lockAutoLockTitle => '잠금 시간';
+
+  @override
+  String get lockTimeoutImmediate => '즉시';
+
+  @override
+  String get lockTimeout1m => '1분';
+
+  @override
+  String get lockTimeout5m => '5분';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty가 잠겨 있어요';
+
+  @override
+  String get lockUnlock => '잠금 해제';
+
+  @override
+  String get lockAuthReasonUnlock => 'Smart Warranty 잠금 해제';
+
+  @override
+  String get lockAuthReasonEnable => '앱 잠금을 켜려면 인증해 주세요';
+
+  @override
+  String get lockAuthReasonDisable => '앱 잠금을 끄려면 인증해 주세요';
+
+  @override
+  String get lockEnableTitle => '앱 잠금 켜기';
+
+  @override
+  String get lockEnableBody =>
+      '앱 잠금이 켜져 있는 동안 알림에 물품 이름이 표시되지 않아요. 앱 잠금은 다른 사람이 앱을 여는 것만 막으며, 추가 암호화는 하지 않아요.';
+
+  @override
+  String get lockEnableConfirm => '켜기';
+
+  @override
+  String get lockNoScreenLockTitle => '먼저 화면 잠금을 설정해 주세요';
+
+  @override
+  String get lockNoScreenLockBody =>
+      '앱 잠금은 휴대폰의 화면 잠금을 사용해요. 시스템 설정에서 화면 잠금을 설정한 뒤 다시 시도해 주세요.';
+
+  @override
+  String get lockOpenSecuritySettings => '보안 설정 열기';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'Premium으로 업그레이드';
+
+  @override
+  String get settingsPremiumActive => 'Premium 이용 중';
+
+  @override
+  String get settingsPremiumLifetime => '평생 이용';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return '$date까지 이용 가능';
+  }
+
+  @override
+  String get settingsManagePlay => 'Google Play에서 관리';
+
+  @override
+  String get settingsAppearanceSection => '화면';
+
+  @override
+  String get settingsThemeTitle => '테마';
+
+  @override
+  String get themeSystem => '시스템 설정';
+
+  @override
+  String get themeLight => '라이트';
+
+  @override
+  String get themeDark => '다크';
+
+  @override
+  String get settingsComfortTitle => '편한 보기';
+
+  @override
+  String get settingsComfortHint =>
+      '글자와 버튼을 키우고, 아이콘 아래에 이름을 표시하며, 카드를 단순하게 보여 줘요.';
+
+  @override
+  String get settingsDynamicColorTitle => '다이내믹 컬러';
+
+  @override
+  String get settingsDynamicColorHint =>
+      '시스템 강조 색상을 사용해요. Android 12 이상이 필요해요. 보증 상태 색상은 그대로예요.';
+
+  @override
+  String get comfortPreviewItemName => '세탁기';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => '다용도실';
+
+  @override
+  String get onboardingSkip => '건너뛰기';
+
+  @override
+  String get onboardingContinue => '계속';
+
+  @override
+  String get onboardingStart => '시작하기';
+
+  @override
+  String get onboardingStep1Title => '모든 영수증을 한곳에';
+
+  @override
+  String get onboardingStep1Body => '영수증과 보증서를 찍어 두면 2초 만에 다시 찾을 수 있어요';
+
+  @override
+  String get onboardingStep2Title => '보증 만료일을 놓치지 마세요';
+
+  @override
+  String get onboardingStep2Body => '만료 30일 전, 7일 전, 그리고 만료일에 알려 드려요';
+
+  @override
+  String get onboardingStep3Title => '내 휴대폰 안에서만';
+
+  @override
+  String get onboardingStep3Body =>
+      '계정이 필요 없어요. 영수증, 일련번호, 메모는 암호화되어 이 휴대폰에만 저장돼요';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return '$total단계 중 $current단계';
+  }
+
+  @override
+  String get quickSetupTitle => '빠른 설정';
+
+  @override
+  String get quickSetupSubtitle => '나중에 설정에서 바꿀 수 있어요.';
+
+  @override
+  String get quickSetupCurrencyHint => '새 물품과 총 금액에 사용돼요';
+
+  @override
+  String get settingsCurrencyTitle => '통화';
+
+  @override
+  String get currencyPickerTitle => '통화 선택';
+
+  @override
+  String get currencySearchHint => '통화 코드로 검색';
+
+  @override
+  String get settingsDataSection => '데이터';
+
+  @override
+  String get backupTitle => '백업';
+
+  @override
+  String get backupSubtitle => '물품을 파일로 저장해요';
+
+  @override
+  String get restoreTitle => '복원';
+
+  @override
+  String get restoreSubtitle => '백업에서 물품을 되돌려요';
+
+  @override
+  String get backupStepContent => '내용';
+
+  @override
+  String get backupStepPassword => '비밀번호';
+
+  @override
+  String get backupStepSave => '저장';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '물품 $items개 · 파일 $files개 · 약 $size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '물품 $items개';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return '이 백업에는 사진과 영수증 $files개가 포함되지 않아요. 영수증은 보증을 청구할 때 증빙이 돼요. Premium은 모든 것을 백업해 줘요.';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'Premium으로 모두 백업하세요';
+
+  @override
+  String get backupThumbsOnly => '파일 크기를 줄이기 위해 썸네일만 저장';
+
+  @override
+  String get backupTooLarge => '이 백업이 2GB를 넘어요. 썸네일만 저장하면 크기를 줄일 수 있어요.';
+
+  @override
+  String get backupContinue => '계속';
+
+  @override
+  String get backupPasswordLabel => '비밀번호';
+
+  @override
+  String get backupPasswordConfirm => '비밀번호 확인';
+
+  @override
+  String get backupPasswordShow => '비밀번호 표시';
+
+  @override
+  String get backupPasswordHide => '비밀번호 숨기기';
+
+  @override
+  String get backupPasswordHelp => '12자 이상';
+
+  @override
+  String get backupPasswordTooShort => '12자 이상 입력해 주세요';
+
+  @override
+  String get backupPasswordMismatch => '비밀번호가 일치하지 않아요';
+
+  @override
+  String get backupStrengthWeak => '약함';
+
+  @override
+  String get backupStrengthFair => '보통';
+
+  @override
+  String get backupStrengthStrong => '강함';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty는 이 비밀번호를 복구할 수 없어요. 안전한 곳에 보관해 주세요.';
+
+  @override
+  String get backupPasswordSaved => '비밀번호를 보관했어요';
+
+  @override
+  String get backupSaving => '백업을 만드는 중…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$total 중 $done';
+  }
+
+  @override
+  String get backupPicking => '파일을 저장할 위치를 선택하세요';
+
+  @override
+  String get backupNotSavedTitle => '아직 저장되지 않았어요';
+
+  @override
+  String get backupNotSavedBody => '백업은 준비되었지만 저장할 위치를 선택하지 않았어요.';
+
+  @override
+  String get backupChooseLocation => '위치 선택';
+
+  @override
+  String get backupLeave => '나가기';
+
+  @override
+  String backupDoneTitle(int items) {
+    return '물품 $items개를 백업했어요';
+  }
+
+  @override
+  String get backupDoneTip => '이 휴대폰이 아닌 다른 곳에도 사본을 보관해 두세요.';
+
+  @override
+  String get backupDone => '완료';
+
+  @override
+  String get backupFailedStorage => '백업할 저장 공간이 부족해요.';
+
+  @override
+  String get backupFailedGeneric => '백업을 만들 수 없어요.';
+
+  @override
+  String get backupTryAgain => '다시 시도';
+
+  @override
+  String get backupStopTitle => '백업을 중지할까요?';
+
+  @override
+  String get backupStopBody => '완료되지 않은 파일은 삭제돼요.';
+
+  @override
+  String get backupStopConfirm => '중지';
+
+  @override
+  String get backupKeepGoing => '계속하기';
+
+  @override
+  String get restoreChoosePrompt => '복원할 백업 파일(.swbackup)을 선택하세요.';
+
+  @override
+  String get restoreChooseFile => '파일 선택';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return '$name의 비밀번호를 입력하세요';
+  }
+
+  @override
+  String get restoreOpen => '열기';
+
+  @override
+  String get restoreWrongPassword => '비밀번호가 틀렸어요';
+
+  @override
+  String get restoreErrCorrupted =>
+      '백업 파일이 손상되었거나 불완전해요. 이 휴대폰의 데이터는 변경되지 않았어요.';
+
+  @override
+  String get restoreErrNotBackup => 'Smart Warranty 백업 파일이 아니에요.';
+
+  @override
+  String get restoreErrNewer =>
+      '이 백업은 더 최신 버전의 앱에서 만들어졌어요. 앱을 업데이트한 뒤 다시 시도해 주세요.';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return '새 물품 $added개 · 이미 있음 $existing개(건너뜀) · 사진 $missing개 누락';
+  }
+
+  @override
+  String get restoreNoFiles => '이 백업에는 사진이나 영수증이 없어요.';
+
+  @override
+  String get restoreThumbsOnly => '이 백업에는 썸네일만 들어 있어요.';
+
+  @override
+  String get restoreUpdateExisting => '백업이 더 최신이면 이미 있는 물품을 업데이트';
+
+  @override
+  String get restoreAction => '복원';
+
+  @override
+  String get restoring => '복원하는 중…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return '물품 $added개를 복원했어요';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return '이미 있는 물품 $count개는 건너뛰었어요';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return '물품 $count개를 업데이트했어요';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return '파일 $count개를 복원하지 못했어요';
+  }
+
+  @override
+  String get restoreFailedStorage => '복원할 저장 공간이 부족해요.';
+
+  @override
+  String get backupBannerTitle => '물품을 백업하세요';
+
+  @override
+  String get backupBannerBody =>
+      '30일이 넘었어요. 휴대폰을 잃어버려도 영수증을 잃지 않도록 백업을 저장해 두세요.';
+
+  @override
+  String get backupBannerAction => '백업';
+
+  @override
+  String get backupBannerDismiss => '닫기';
+
+  @override
+  String get csvImportTitle => 'CSV 가져오기';
+
+  @override
+  String get csvImportSubtitle => '스프레드시트에서 물품을 추가해요';
+
+  @override
+  String get csvExportTitle => 'CSV 내보내기';
+
+  @override
+  String get csvExportSubtitle => '물품을 스프레드시트로 저장해요';
+
+  @override
+  String get csvPickPrompt => 'CSV 파일을 선택하세요. 열은 자동으로 맞춰지며, 다음 화면에서 조정할 수 있어요.';
+
+  @override
+  String get csvPickAction => '파일 선택';
+
+  @override
+  String get csvErrTooLarge => '파일이 5MB보다 커요.';
+
+  @override
+  String get csvErrUnreadable => '파일을 읽을 수 없어요.';
+
+  @override
+  String get csvErrEmpty => '파일에 데이터 행이 없어요.';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows행 · $columns열';
+  }
+
+  @override
+  String get csvMapTitle => '열을 Smart Warranty 항목에 맞추기';
+
+  @override
+  String get csvMapSkip => '건너뛰기';
+
+  @override
+  String get csvMapUnrecognized => '인식되지 않음';
+
+  @override
+  String csvMapSample(String sample) {
+    return '예: $sample';
+  }
+
+  @override
+  String get csvMapNameRequired => '계속하려면 이름에 열을 맞춰 주세요';
+
+  @override
+  String get csvPreviewTitle => '처음 3개 행';
+
+  @override
+  String get csvImportAction => '가져오기';
+
+  @override
+  String get csvImportFailed => '가져올 수 없어요. 아무것도 추가되지 않았어요.';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return '추가 $added · 중복 $duplicates · 오류 $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return '$count개를 더 추가하려면 Premium이 필요해요';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      '무료 플랜은 물품을 25개까지 담을 수 있어요. 나머지를 추가하려면 업그레이드하세요.';
+
+  @override
+  String get csvViewErrors => '오류 행 보기';
+
+  @override
+  String get csvErrorsTitle => '오류가 있는 행';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return '$row행: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => '공유';
+
+  @override
+  String get csvDone => '완료';
+
+  @override
+  String get csvRowDateInvalid => '날짜가 올바르지 않아요';
+
+  @override
+  String get csvRowPriceUnreadable => '가격을 읽을 수 없어요';
+
+  @override
+  String get csvRowMonthsUnreadable => '보증 개월 수를 읽을 수 없어요';
+
+  @override
+  String get csvRowCategoryTooLong => '카테고리 이름이 너무 길어요';
+
+  @override
+  String get csvRowRoomTooLong => '방 이름이 너무 길어요';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => '이름';
+
+  @override
+  String get csvFieldCategory => '카테고리';
+
+  @override
+  String get csvFieldRoom => '방';
+
+  @override
+  String get csvFieldBrand => '브랜드';
+
+  @override
+  String get csvFieldModel => '모델';
+
+  @override
+  String get csvFieldSerial => '일련번호';
+
+  @override
+  String get csvFieldBarcode => '바코드';
+
+  @override
+  String get csvFieldPurchaseDate => '구매일';
+
+  @override
+  String get csvFieldPrice => '가격';
+
+  @override
+  String get csvFieldCurrency => '통화';
+
+  @override
+  String get csvFieldRetailer => '구매처';
+
+  @override
+  String get csvFieldInvoiceNo => '영수증 번호';
+
+  @override
+  String get csvFieldWarrantyMonths => '보증 개월 수';
+
+  @override
+  String get csvFieldWarrantyEnd => '보증 종료일';
+
+  @override
+  String get csvFieldStatus => '상태';
+
+  @override
+  String get csvFieldNotes => '메모';
+
+  @override
+  String get csvExportDelimiter => '구분자';
+
+  @override
+  String get csvDelimComma => '쉼표 ( , )';
+
+  @override
+  String get csvDelimSemicolon => '세미콜론 ( ; )';
+
+  @override
+  String get csvExportHint => '스프레드시트에서 모든 내용이 한 열에 나타나면 세미콜론을 사용하세요.';
+
+  @override
+  String get csvExportAction => '내보내기';
+
+  @override
+  String get csvExportFailed => '파일을 내보낼 수 없어요.';
+
+  @override
+  String get settingsVersionTitle => '버전';
+
+  @override
+  String get diagnosticsTitle => '진단';
+
+  @override
+  String get diagnosticsScheduled => '예약된 알림 일정';
+
+  @override
+  String get diagnosticsSchedulerError => '마지막 스케줄러 오류';
+
+  @override
+  String get diagnosticsNone => '없음';
+
+  @override
+  String get diagnosticsDataSize => '데이터 크기';
+
+  @override
+  String get galleryTitle => '디자인 갤러리';
+
+  @override
+  String get galleryItemFridge => '냉장고';
+
+  @override
+  String get galleryItemWasher => '세탁기';
+
+  @override
+  String get galleryItemMicrowave => '전자레인지';
+
+  @override
+  String get galleryItemFan => '스탠드 선풍기';
+
+  @override
+  String get galleryRoom => '주방';
+
+  @override
+  String get galleryPaywallTitle => '물품 25개 한도';
+
+  @override
+  String get galleryPaywallBody => '업그레이드하면 원하는 만큼 추가할 수 있어요.';
+
+  @override
+  String get galleryButtonSave => '저장';
+
+  @override
+  String get galleryButtonTonal => '톤';
+
+  @override
+  String get galleryButtonCancel => '취소';
+
+  @override
+  String get galleryButtonText => '텍스트';
+
+  @override
+  String get galleryEmptyTitle => '아직 물품이 없어요';
+
+  @override
+  String get galleryEmptyBody => '첫 물품을 추가해서 보증을 관리해 보세요.';
+
+  @override
+  String get galleryEmptyAction => '물품 추가';
+
+  @override
+  String get settingsSupportSection => '지원';
+
+  @override
+  String get feedbackTitle => '의견 보내기';
+
+  @override
+  String get feedbackSubtitle => '기기 정보와 함께 이메일을 보내요';
+
+  @override
+  String get feedbackPreviewTitle => '이메일 미리 보기';
+
+  @override
+  String get feedbackPreviewNote => '이메일에는 이 정보만 포함돼요. 물품 정보는 포함되지 않아요.';
+
+  @override
+  String feedbackDevice(String value) {
+    return '기기: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return '앱 버전: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return '언어: $value';
+  }
+
+  @override
+  String get feedbackSend => '보내기';
+
+  @override
+  String get feedbackSubject => 'Smart Warranty 의견';
+
+  @override
+  String feedbackNoMail(String email) {
+    return '이메일 앱을 찾을 수 없어요. 주소를 복사했어요: $email';
+  }
+
+  @override
+  String get rateTitle => '앱 평가하기';
+
+  @override
+  String get shareTitle => '친구에게 알리기';
+
+  @override
+  String shareText(String url) {
+    return '저는 보증을 Smart Warranty로 관리해요. 개인정보가 안전하고 오프라인에서도 쓸 수 있어요: $url';
+  }
+
+  @override
+  String get settingsLegalSection => '법적 고지';
+
+  @override
+  String get privacyPolicyTitle => '개인정보처리방침';
+
+  @override
+  String get termsTitle => '서비스 이용약관';
+
+  @override
+  String get licensesTitle => '오픈소스 라이선스';
+
+  @override
+  String get settingsDangerSection => '위험 구역';
+
+  @override
+  String get wipeTitle => '모든 데이터 삭제';
+
+  @override
+  String get wipeSubtitle => '이 기기의 모든 물품, 파일, 설정을 지워요';
+
+  @override
+  String get wipeDialogTitle => '모든 데이터를 삭제할까요?';
+
+  @override
+  String get wipeDialogBody =>
+      '이 기기의 모든 물품, 사진, 문서, 알림 일정, 설정이 지워지며 복구할 수 없어요. 이미 내보낸 백업(.swbackup)과 CSV 파일은 저장한 위치에 그대로 남아요. Premium 플랜은 Google Play 계정에 연결되어 있어 영향을 받지 않아요.';
+
+  @override
+  String get wipeConfirmWord => '삭제';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return '확인하려면 \"$word\"를 입력하세요';
+  }
+
+  @override
+  String get wipeConfirmButton => '모두 삭제';
+
+  @override
+  String get wipeRunning => '삭제하는 중…';
+
+  @override
+  String get wipeFailed => '모두 지우지 못했어요. 다시 시도해 주세요.';
+
+  @override
+  String get wipeRetry => '다시 시도';
+
+  @override
+  String get actionRetry => '다시 시도';
+
+  @override
+  String get unreadableTitle => '암호화된 데이터를 읽을 수 없어요';
+
+  @override
+  String get unreadableBody => '앱 데이터가 지워졌을 수 있어요. 백업이 있다면 복원해 주세요.';
+
+  @override
+  String get unreadableAction => '복원';
+
+  @override
+  String get settingsLanguageTitle => '언어';
+
+  @override
+  String get settingsLanguageSystem => '시스템 기본값';
+}

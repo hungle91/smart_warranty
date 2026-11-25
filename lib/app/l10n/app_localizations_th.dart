@@ -1,0 +1,2234 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Thai (`th`).
+class AppLocalizationsTh extends AppLocalizations {
+  AppLocalizationsTh([String locale = 'th']) : super(locale);
+
+  @override
+  String get appTitle => 'Smart Warranty';
+
+  @override
+  String get homeTitle => 'หน้าแรก';
+
+  @override
+  String get homeEmpty => 'ยังไม่มีรายการสิ่งของ';
+
+  @override
+  String get settingsTitle => 'การตั้งค่า';
+
+  @override
+  String get categoriesAndRooms => 'หมวดหมู่และห้อง';
+
+  @override
+  String get categoriesTab => 'หมวดหมู่';
+
+  @override
+  String get roomsTab => 'ห้อง';
+
+  @override
+  String get unnamedItem => 'ไม่มีชื่อ';
+
+  @override
+  String get uncategorized => 'ไม่มีหมวดหมู่';
+
+  @override
+  String get createNew => '+ สร้างใหม่';
+
+  @override
+  String get searchHint => 'ค้นหา';
+
+  @override
+  String get noResults => 'ไม่พบรายการที่ตรงกัน';
+
+  @override
+  String get actionRename => 'เปลี่ยนชื่อ';
+
+  @override
+  String get actionHide => 'ซ่อน';
+
+  @override
+  String get actionUnhide => 'แสดง';
+
+  @override
+  String get actionDelete => 'ลบ';
+
+  @override
+  String get actionCancel => 'ยกเลิก';
+
+  @override
+  String get actionSave => 'บันทึก';
+
+  @override
+  String get hiddenBadge => 'ซ่อนอยู่';
+
+  @override
+  String get newCategoryTitle => 'หมวดหมู่ใหม่';
+
+  @override
+  String get newRoomTitle => 'ห้องใหม่';
+
+  @override
+  String get renameTitle => 'เปลี่ยนชื่อ';
+
+  @override
+  String get nameLabel => 'ชื่อ';
+
+  @override
+  String get errNameRequired => 'กรุณากรอกชื่อ';
+
+  @override
+  String get errNameTooLong => 'ชื่อต้องไม่เกิน 40 ตัวอักษร';
+
+  @override
+  String get errNameDuplicate => 'ชื่อนี้ถูกใช้แล้ว';
+
+  @override
+  String get errGeneric => 'เกิดข้อผิดพลาด โปรดลองอีกครั้ง';
+
+  @override
+  String deleteTitle(String name) {
+    return 'ลบ \"$name\" หรือไม่';
+  }
+
+  @override
+  String deleteConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'รายการสิ่งของ $count รายการจะย้ายไปที่ \"ไม่มีหมวดหมู่\"',
+      one: 'รายการสิ่งของ 1 รายการจะย้ายไปที่ \"ไม่มีหมวดหมู่\"',
+      zero: 'ไม่มีรายการสิ่งของที่ได้รับผลกระทบ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catTelevision => 'โทรทัศน์';
+
+  @override
+  String get catMobile => 'โทรศัพท์';
+
+  @override
+  String get catLaptop => 'คอมพิวเตอร์';
+
+  @override
+  String get catAirConditioner => 'เครื่องปรับอากาศ';
+
+  @override
+  String get catWashingMachine => 'เครื่องซักผ้า';
+
+  @override
+  String get catRefrigerator => 'ตู้เย็น';
+
+  @override
+  String get catWaterPurifier => 'เครื่องกรองน้ำ';
+
+  @override
+  String get catVehicle => 'ยานพาหนะ';
+
+  @override
+  String get catElectrical => 'เครื่องใช้ไฟฟ้า / อินเวอร์เตอร์';
+
+  @override
+  String get catFurniture => 'เฟอร์นิเจอร์';
+
+  @override
+  String get catTools => 'เครื่องมือ';
+
+  @override
+  String get catJewelry => 'เครื่องประดับ';
+
+  @override
+  String get catOther => 'อื่นๆ';
+
+  @override
+  String get roomLiving => 'ห้องนั่งเล่น';
+
+  @override
+  String get roomBedroom => 'ห้องนอน';
+
+  @override
+  String get roomKitchen => 'ห้องครัว';
+
+  @override
+  String get roomBathroom => 'ห้องน้ำ';
+
+  @override
+  String get roomOffice => 'ห้องทำงานที่บ้าน';
+
+  @override
+  String get roomGarage => 'โรงรถ';
+
+  @override
+  String get roomBalcony => 'ระเบียง';
+
+  @override
+  String get itemFormNewTitle => 'เพิ่มรายการสิ่งของ';
+
+  @override
+  String get itemFormEditTitle => 'แก้ไขรายการสิ่งของ';
+
+  @override
+  String get closeTooltip => 'ปิด';
+
+  @override
+  String get fieldName => 'ชื่อสิ่งของ';
+
+  @override
+  String get requiredMark => 'จำเป็น';
+
+  @override
+  String get fieldCategory => 'หมวดหมู่';
+
+  @override
+  String get fieldRoom => 'ห้อง';
+
+  @override
+  String get sectionPurchase => 'การซื้อ';
+
+  @override
+  String get fieldPurchaseDate => 'วันที่ซื้อ';
+
+  @override
+  String get fieldPrice => 'ราคา';
+
+  @override
+  String get fieldRetailer => 'ร้านค้า';
+
+  @override
+  String get sectionWarranty => 'การรับประกัน';
+
+  @override
+  String get modeMonths => 'จำนวนเดือน';
+
+  @override
+  String get modeUntil => 'วันหมดอายุ';
+
+  @override
+  String get fieldMonths => 'จำนวนเดือน';
+
+  @override
+  String get monthsSuffix => 'เดือน';
+
+  @override
+  String get fieldExpiryDate => 'การรับประกันหมดอายุวันที่';
+
+  @override
+  String warrantyExpires(String date) {
+    return 'หมดอายุ: $date';
+  }
+
+  @override
+  String get sectionProduct => 'รายละเอียดสินค้า';
+
+  @override
+  String get fieldBrand => 'ยี่ห้อ';
+
+  @override
+  String get fieldModel => 'รุ่น';
+
+  @override
+  String get fieldSerial => 'หมายเลขซีเรียล';
+
+  @override
+  String get fieldBarcode => 'บาร์โค้ด';
+
+  @override
+  String get sectionInvoice => 'ใบเสร็จและบันทึก';
+
+  @override
+  String get fieldInvoiceNo => 'เลขที่ใบเสร็จ';
+
+  @override
+  String get fieldNotes => 'บันทึก';
+
+  @override
+  String get clearDate => 'ล้างวันที่';
+
+  @override
+  String get errItemNameTooLong => 'ชื่อต้องไม่เกิน 160 ตัวอักษร';
+
+  @override
+  String get errPurchaseInFuture => 'วันที่ซื้อต้องไม่เป็นวันในอนาคต';
+
+  @override
+  String get errNeedPurchaseDate => 'ต้องระบุวันที่ซื้อเพื่อคำนวณวันหมดอายุ';
+
+  @override
+  String get errEndBeforePurchase => 'วันหมดอายุต้องไม่อยู่ก่อนวันที่ซื้อ';
+
+  @override
+  String get errPriceNegative => 'ราคาต้องไม่เป็นค่าติดลบ';
+
+  @override
+  String get errPriceInvalid => 'กรุณากรอกจำนวนเงินที่ถูกต้อง';
+
+  @override
+  String get errMonthsRange => 'กรอกตั้งแต่ 0 ถึง 600 เดือน';
+
+  @override
+  String errFieldTooLong(int max) {
+    return 'ยาวเกินไป (สูงสุด $max ตัวอักษร)';
+  }
+
+  @override
+  String get discardTitle => 'ละทิ้งการเปลี่ยนแปลงหรือไม่';
+
+  @override
+  String get discardKeepEditing => 'แก้ไขต่อ';
+
+  @override
+  String get discardConfirm => 'ละทิ้ง';
+
+  @override
+  String get draftFoundTitle => 'คุณมีฉบับร่างที่ยังไม่ได้บันทึก';
+
+  @override
+  String get draftRestore => 'กู้คืน';
+
+  @override
+  String get saveErrNotFound => 'ไม่พบรายการสิ่งของนี้แล้ว';
+
+  @override
+  String get saveErrStale =>
+      'รายการสิ่งของนี้ถูกเปลี่ยนแปลงจากที่อื่น กรุณาย้อนกลับแล้วเปิดใหม่อีกครั้ง';
+
+  @override
+  String get saveErrCrypto => 'ไม่สามารถป้องกันหรืออ่านข้อมูลที่เข้ารหัสได้';
+
+  @override
+  String get saveErrStorage => 'พื้นที่จัดเก็บไม่เพียงพอ';
+
+  @override
+  String get loadErrCrypto =>
+      'ไม่สามารถอ่านข้อมูลที่เข้ารหัสได้ กรุณากู้คืนจากข้อมูลสำรอง';
+
+  @override
+  String get loadErrNotFound => 'ไม่พบรายการสิ่งของ';
+
+  @override
+  String get navReminders => 'การเตือน';
+
+  @override
+  String get navReports => 'รายงาน';
+
+  @override
+  String get emptyHomeTitle => 'เริ่มจากสิ่งของที่แพงที่สุดของคุณ';
+
+  @override
+  String get emptyHomeBody =>
+      'เพิ่มรายการสิ่งของชิ้นแรก แล้ว Smart Warranty จะติดตามการรับประกันและเตือนคุณก่อนหมดอายุ';
+
+  @override
+  String get emptyHomeAction => 'เพิ่มรายการสิ่งของ';
+
+  @override
+  String get quickAddTitle => 'เพิ่มรายการสิ่งของ';
+
+  @override
+  String get quickAddScanReceipt => 'สแกนใบเสร็จ';
+
+  @override
+  String get quickAddScanReceiptHint => 'กรอกชื่อ วันที่ และราคาให้อัตโนมัติ';
+
+  @override
+  String get quickAddManual => 'กรอกเอง';
+
+  @override
+  String get quickAddPickExisting => 'เลือกรูปภาพหรือ PDF';
+
+  @override
+  String quickAddOcrLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'เดือนนี้เหลือสแกนฟรี $count ครั้ง',
+      one: 'เดือนนี้เหลือสแกนฟรี 1 ครั้ง',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickAddOcrNone => 'เดือนนี้ไม่เหลือสิทธิ์สแกนฟรีแล้ว';
+
+  @override
+  String get quickAddPickPhoto => 'รูปภาพ';
+
+  @override
+  String get quickAddPickPdf => 'PDF';
+
+  @override
+  String get receiptTip => 'วางใบเสร็จบนพื้นผิวสีเข้มในที่ที่มีแสงสว่างเพียงพอ';
+
+  @override
+  String get cameraPrimerBody =>
+      'อนุญาตให้เข้าถึงกล้องเพื่อถ่ายใบเสร็จหรือไม่ รูปภาพจะอยู่บนอุปกรณ์ของคุณเท่านั้น';
+
+  @override
+  String get cameraDeniedBody =>
+      'ยังไม่ได้รับอนุญาตให้ใช้กล้อง คุณยังเลือกรูปภาพที่มีอยู่ได้';
+
+  @override
+  String get cameraBlockedBody =>
+      'การเข้าถึงกล้องถูกปิดอยู่ เปิดได้ในการตั้งค่าระบบ หรือเลือกรูปภาพที่มีอยู่';
+
+  @override
+  String get cameraAllow => 'อนุญาต';
+
+  @override
+  String get cameraChoosePhoto => 'เลือกรูปภาพ';
+
+  @override
+  String get openSettings => 'เปิดการตั้งค่า';
+
+  @override
+  String get openCamera => 'เปิดกล้อง';
+
+  @override
+  String get actionClose => 'ปิด';
+
+  @override
+  String get fabAddItem => 'เพิ่มรายการสิ่งของ';
+
+  @override
+  String itemDeleted(String name) {
+    return 'ลบ $name แล้ว';
+  }
+
+  @override
+  String get actionUndo => 'เลิกทำ';
+
+  @override
+  String get actionRestore => 'กู้คืน';
+
+  @override
+  String get recentlyDeletedTitle => 'ลบล่าสุด';
+
+  @override
+  String get recentlyDeletedEmpty => 'ไม่มีรายการที่ลบ';
+
+  @override
+  String get recentlyDeletedNote =>
+      'รายการสิ่งของที่ลบจะถูกเก็บไว้ 30 วัน คุณจึงกู้คืนได้';
+
+  @override
+  String deletedMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'เหลือ $count วัน',
+      one: 'เหลือ 1 วัน',
+    );
+    return 'ลบเมื่อ $date · $_temp0';
+  }
+
+  @override
+  String itemRestored(String name) {
+    return 'กู้คืน $name แล้ว';
+  }
+
+  @override
+  String restoreItemSemantics(String name) {
+    return 'กู้คืน $name';
+  }
+
+  @override
+  String get actionEdit => 'แก้ไข';
+
+  @override
+  String get itemMenuTooltip => 'การดำเนินการเพิ่มเติม';
+
+  @override
+  String get statusActive => 'อยู่ในประกัน';
+
+  @override
+  String get statusExpiringSoon => 'ใกล้หมดประกัน';
+
+  @override
+  String get statusExpired => 'หมดประกัน';
+
+  @override
+  String get statusNone => 'ไม่มีข้อมูลการรับประกัน';
+
+  @override
+  String get remainingLastDay => 'วันนี้เป็นวันสุดท้ายของการรับประกัน';
+
+  @override
+  String get expiredYesterday => 'หมดประกันเมื่อวาน';
+
+  @override
+  String get warrantyNoInfo => 'ยังไม่มีข้อมูลการรับประกัน';
+
+  @override
+  String unitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count วัน',
+      one: '1 วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count เดือน',
+      one: '1 เดือน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ปี',
+      one: '1 ปี',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String text) {
+    return 'เหลือ $text';
+  }
+
+  @override
+  String expiredAgo(String text) {
+    return 'หมดประกันมาแล้ว $text';
+  }
+
+  @override
+  String get attachStripLabel => 'ไฟล์แนบ';
+
+  @override
+  String get attachAddPhoto => '+ รูปภาพ';
+
+  @override
+  String get attachAddReceipt => '+ ใบเสร็จ';
+
+  @override
+  String get attachSheetTitle => 'เพิ่มไฟล์';
+
+  @override
+  String get attachKindHeading => 'ประเภทไฟล์';
+
+  @override
+  String get kindPhoto => 'รูปภาพ';
+
+  @override
+  String get kindReceipt => 'ใบเสร็จ';
+
+  @override
+  String get kindWarrantyCard => 'บัตรรับประกัน';
+
+  @override
+  String get kindManual => 'คู่มือ';
+
+  @override
+  String get kindServiceBill => 'ใบแจ้งค่าบริการ';
+
+  @override
+  String get kindOther => 'อื่นๆ';
+
+  @override
+  String get attachSourceCamera => 'ถ่ายรูป';
+
+  @override
+  String get attachSourceGallery => 'เลือกรูปภาพ';
+
+  @override
+  String get attachSourcePdf => 'เลือกไฟล์ PDF';
+
+  @override
+  String get attachRemove => 'ลบไฟล์';
+
+  @override
+  String get attachProcessing => 'กำลังประมวลผลไฟล์';
+
+  @override
+  String get attachErrStorageFull =>
+      'พื้นที่จัดเก็บเต็ม กรุณาเพิ่มพื้นที่ว่างแล้วลองอีกครั้ง';
+
+  @override
+  String get attachErrTooLarge => 'ไฟล์นี้ใหญ่เกินไป (สูงสุด 25 MB)';
+
+  @override
+  String get attachErrUnsupported => 'รองรับเฉพาะไฟล์ JPEG, PNG, WebP และ PDF';
+
+  @override
+  String get attachErrCorrupt => 'ไม่สามารถอ่านไฟล์นี้ได้';
+
+  @override
+  String attachPartialFail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'บันทึกรายการสิ่งของแล้ว แต่แนบไฟล์ไม่สำเร็จ $count ไฟล์',
+      one: 'บันทึกรายการสิ่งของแล้ว แต่แนบไฟล์ไม่สำเร็จ 1 ไฟล์',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionDuplicate => 'ทำสำเนา';
+
+  @override
+  String get actionShareInfo => 'แชร์ข้อมูล';
+
+  @override
+  String get itemDuplicated => 'ทำสำเนารายการสิ่งของแล้ว';
+
+  @override
+  String get openInvoice => 'เปิดใบเสร็จ';
+
+  @override
+  String get addWarrantyInfo => 'เพิ่มการรับประกัน';
+
+  @override
+  String get detailSectionProduct => 'สินค้า';
+
+  @override
+  String get serialShow => 'แสดง';
+
+  @override
+  String get serialHide => 'ซ่อน';
+
+  @override
+  String get serialCopy => 'คัดลอก';
+
+  @override
+  String get serialCopied => 'คัดลอกหมายเลขซีเรียลแล้ว';
+
+  @override
+  String itemCopyName(String name) {
+    return '$name (สำเนา)';
+  }
+
+  @override
+  String attachGridTitle(int count) {
+    return 'รูปภาพและเอกสาร ($count)';
+  }
+
+  @override
+  String get viewerActionShare => 'แชร์';
+
+  @override
+  String get viewerActionChangeKind => 'เปลี่ยนประเภท';
+
+  @override
+  String get viewerChangeKindTitle => 'เปลี่ยนประเภทไฟล์';
+
+  @override
+  String get viewerEncryptedNote =>
+      'ไฟล์ถูกเข้ารหัสบนอุปกรณ์นี้ เมื่อแชร์ จะส่งสำเนาที่ถอดรหัสแล้ว';
+
+  @override
+  String viewerCounter(int index, int total, String kind) {
+    return '$index/$total · $kind';
+  }
+
+  @override
+  String viewerPdfPageOpen(int page) {
+    return 'หน้า $page';
+  }
+
+  @override
+  String viewerPdfPageOf(int page, int total) {
+    return 'หน้า $page/$total';
+  }
+
+  @override
+  String viewerPdfPageSemantics(int page, int total) {
+    return 'หน้า $page จาก $total';
+  }
+
+  @override
+  String viewerPdfTruncated(int count) {
+    return 'แสดงเฉพาะ $count หน้าแรก';
+  }
+
+  @override
+  String viewerPageSemantics(String kind, String name, int index, int total) {
+    return '$kind, $name, ไฟล์ที่ $index จาก $total';
+  }
+
+  @override
+  String get homeSearchHint => 'ค้นหาสิ่งของ ยี่ห้อ ซีเรียล…';
+
+  @override
+  String get clearSearch => 'ล้างการค้นหา';
+
+  @override
+  String get filterAll => 'ทั้งหมด';
+
+  @override
+  String get sortLabel => 'เรียงลำดับ';
+
+  @override
+  String get sortExpiry => 'ใกล้หมดประกันก่อน';
+
+  @override
+  String get sortName => 'ชื่อ';
+
+  @override
+  String get sortPurchaseDate => 'วันที่ซื้อ';
+
+  @override
+  String get sortPrice => 'ราคา';
+
+  @override
+  String get noMatchesTitle => 'ไม่พบรายการสิ่งของ';
+
+  @override
+  String get clearFilters => 'ล้างตัวกรอง';
+
+  @override
+  String get settingsExpiringTitle => 'เกณฑ์ของ \"ใกล้หมดประกัน\"';
+
+  @override
+  String get settingsExpiringHint =>
+      'สิ่งของที่หมดประกันภายในจำนวนวันนี้จะนับเป็นใกล้หมดประกัน';
+
+  @override
+  String get attentionTitle => 'ควรตรวจสอบ';
+
+  @override
+  String get seeAll => 'ดูทั้งหมด';
+
+  @override
+  String get tileValueLabel => 'มูลค่ารวม';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count วัน',
+      one: '1 วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการ',
+      one: '1 รายการ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileExpiringSoon(int count) {
+    return 'ใกล้หมดประกัน $count รายการ';
+  }
+
+  @override
+  String tileExpired(int count) {
+    return 'หมดประกัน $count รายการ';
+  }
+
+  @override
+  String tileOtherCurrencies(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'สกุลเงินอื่น $count สกุล',
+      one: 'สกุลเงินอื่น 1 สกุล',
+    );
+    return '+ $_temp0';
+  }
+
+  @override
+  String tileExpiringSoonSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการ',
+      one: '1 รายการ',
+    );
+    return '$_temp0ใกล้หมดประกัน แตะเพื่อกรอง';
+  }
+
+  @override
+  String tileExpiredSemantics(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการ',
+      one: '1 รายการ',
+    );
+    return '$_temp0หมดประกัน แตะเพื่อกรอง';
+  }
+
+  @override
+  String tileValueSemantics(String amount) {
+    return 'มูลค่ารวม $amount';
+  }
+
+  @override
+  String get tileValueNone => 'ยังไม่มีราคา';
+
+  @override
+  String get reportsAddPrice => 'เพิ่มราคาซื้อเพื่อดูมูลค่ารวม';
+
+  @override
+  String reportsActive(int count) {
+    return 'อยู่ในประกัน $count รายการ';
+  }
+
+  @override
+  String get reportsTimelineTitle => 'การรับประกันตามช่วงเวลา';
+
+  @override
+  String get reportsTimelineHint =>
+      'สิ่งของที่หมดประกันในแต่ละเดือน 12 เดือนข้างหน้า';
+
+  @override
+  String get reportsChartSemantics =>
+      'แผนภูมิแท่งแสดงการหมดประกันใน 12 เดือนข้างหน้า ตารางด้านล่างแสดงทุกเดือน';
+
+  @override
+  String get reportsTableToggle => 'ดูเป็นตาราง';
+
+  @override
+  String get reportsTableMonth => 'เดือน';
+
+  @override
+  String get reportsTableCount => 'รายการที่หมดประกัน';
+
+  @override
+  String reportsMonthItems(String month, int count) {
+    return '$month: $count รายการ';
+  }
+
+  @override
+  String get reportsBreakdownTitle => 'ตามห้อง / หมวดหมู่';
+
+  @override
+  String get reportsFromV11 => 'ตั้งแต่ v1.1';
+
+  @override
+  String get reportsExportPdf => 'ส่งออกรายงาน PDF สำหรับประกันภัย';
+
+  @override
+  String get reportPdfTitle => 'รายงานการรับประกันสำหรับประกันภัย';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'สร้างเมื่อ $date';
+  }
+
+  @override
+  String reportPdfOwner(String name) {
+    return 'เจ้าของ: $name';
+  }
+
+  @override
+  String reportPdfSummaryItems(String count) {
+    return 'รายการสิ่งของ: $count';
+  }
+
+  @override
+  String reportPdfSummaryActive(String count) {
+    return 'อยู่ในประกัน: $count';
+  }
+
+  @override
+  String reportPdfSummaryValue(String amount) {
+    return 'มูลค่ารวม: $amount';
+  }
+
+  @override
+  String get reportPdfColumnItem => 'รายการ';
+
+  @override
+  String get reportPdfColumnBrandModel => 'ยี่ห้อ / รุ่น';
+
+  @override
+  String get reportPdfColumnSerial => 'ซีเรียล';
+
+  @override
+  String get reportPdfColumnPurchased => 'วันที่ซื้อ';
+
+  @override
+  String get reportPdfColumnPrice => 'ราคา';
+
+  @override
+  String get reportPdfColumnStatus => 'การรับประกัน';
+
+  @override
+  String get reportPdfAppendix => 'ภาคผนวก: ใบเสร็จ';
+
+  @override
+  String reportPdfReceiptOf(String name) {
+    return 'ใบเสร็จ: $name';
+  }
+
+  @override
+  String reportPdfSkippedImages(String count) {
+    return 'ไม่สามารถรวมรูปภาพ $count รูปในรายงานนี้ได้';
+  }
+
+  @override
+  String get reportPdfFooter => 'ราคาตามที่เจ้าของบันทึกไว้';
+
+  @override
+  String reportPdfPage(String page, String total) {
+    return 'หน้า $page / $total';
+  }
+
+  @override
+  String get reportExportTitle => 'รายงาน PDF สำหรับประกันภัย';
+
+  @override
+  String get reportScopeTitle => 'สิ่งที่จะรวมไว้';
+
+  @override
+  String get reportScopeStatus => 'สถานะ';
+
+  @override
+  String get reportScopePick => 'เลือก…';
+
+  @override
+  String get reportOptPhotos => 'รวมรูปภาพสิ่งของ';
+
+  @override
+  String get reportOptReceipts => 'รวมใบเสร็จในภาคผนวก';
+
+  @override
+  String get reportOptMask => 'ซ่อนหมายเลขซีเรียล';
+
+  @override
+  String get reportOptMaskHint => 'แสดงเฉพาะ 4 ตัวอักษรสุดท้าย';
+
+  @override
+  String get reportOptOwner => 'ชื่อเจ้าของ (ไม่บังคับ)';
+
+  @override
+  String get reportPreviewTitle => 'ตัวอย่างหน้า 1';
+
+  @override
+  String get reportPreviewEmpty => 'ไม่มีรายการสิ่งของในขอบเขตนี้';
+
+  @override
+  String get reportPreviewFailed => 'ไม่สามารถแสดงตัวอย่างได้';
+
+  @override
+  String get reportExportAction => 'ส่งออกและแชร์';
+
+  @override
+  String reportGenerating(int done, int total) {
+    return 'กำลังสร้าง PDF… $done/$total รายการ';
+  }
+
+  @override
+  String reportSkippedSnack(int count) {
+    return 'ไม่สามารถรวมรูปภาพ $count รูปในรายงานได้';
+  }
+
+  @override
+  String get reportExportFailed => 'ไม่สามารถสร้าง PDF ได้';
+
+  @override
+  String get notifChannelWarranty => 'การเตือนการรับประกัน';
+
+  @override
+  String get notifChannelMaintenance => 'การบำรุงรักษา';
+
+  @override
+  String get notifChannelCustom => 'การเตือนที่กำหนดเอง';
+
+  @override
+  String get notifTitleLastDay => 'วันนี้เป็นวันสุดท้ายของการรับประกัน';
+
+  @override
+  String notifTitleDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'เหลือการรับประกัน $days วัน',
+      one: 'เหลือการรับประกัน 1 วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifTitleSoon => 'การรับประกันใกล้หมดอายุ';
+
+  @override
+  String notifBodyLastDay(String item) {
+    return '$item';
+  }
+
+  @override
+  String notifBodyCheck(String item) {
+    return '$item: ตรวจสอบและเคลมประกันหากจำเป็น';
+  }
+
+  @override
+  String notifBodySoon(String item, String date, int days) {
+    return '$item: การรับประกันหมดอายุวันที่ $date (เหลือ $days วัน)';
+  }
+
+  @override
+  String notifGroupTitle(int count) {
+    return 'การรับประกัน $count รายการใกล้หมดอายุ';
+  }
+
+  @override
+  String notifGroupLineToday(String item) {
+    return '$item: วันนี้';
+  }
+
+  @override
+  String notifGroupLineDays(String item, int days) {
+    return '$item: เหลือ $days วัน';
+  }
+
+  @override
+  String get notifHiddenTitle => 'Smart Warranty';
+
+  @override
+  String get notifHiddenBody => 'มีการรับประกันใกล้หมดอายุ เปิดแอปเพื่อดู';
+
+  @override
+  String get notifGroupHiddenBody => 'เปิดแอปเพื่อดู';
+
+  @override
+  String get notifActionView => 'ดู';
+
+  @override
+  String get notifActionSnoozeSevenDays => 'เลื่อน 7 วัน';
+
+  @override
+  String get notifActionSnoozeToLastDay => 'เลื่อนไปวันสุดท้าย';
+
+  @override
+  String get notifActionDone => 'เสร็จแล้ว';
+
+  @override
+  String get notifActionMute => 'หยุดเตือน';
+
+  @override
+  String remSegUpcoming(int count) {
+    return 'ที่จะถึง ($count)';
+  }
+
+  @override
+  String remSegOverdue(int count) {
+    return 'เกินกำหนด ($count)';
+  }
+
+  @override
+  String get remSegDone => 'เสร็จแล้ว';
+
+  @override
+  String get remGroupToday => 'วันนี้';
+
+  @override
+  String get remGroupThisWeek => 'สัปดาห์นี้';
+
+  @override
+  String get remGroupThisMonth => 'เดือนนี้';
+
+  @override
+  String get remGroupLater => 'ภายหลัง';
+
+  @override
+  String remTitleDays(String name, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days วัน',
+      one: '1 วัน',
+    );
+    return 'การรับประกัน $name จะหมดใน $_temp0';
+  }
+
+  @override
+  String remTitleToday(String name) {
+    return 'การรับประกัน $name หมดอายุวันนี้';
+  }
+
+  @override
+  String remEndsOn(String date) {
+    return 'การรับประกันสิ้นสุด: $date';
+  }
+
+  @override
+  String get remActionDone => 'เสร็จแล้ว';
+
+  @override
+  String get remDoneSnack => 'ทำเครื่องหมายว่าเสร็จแล้ว';
+
+  @override
+  String get remSnoozedSevenDays => 'เลื่อนไป 7 วันแล้ว';
+
+  @override
+  String get remSnoozedToLastDay => 'เลื่อนไปวันสุดท้ายแล้ว';
+
+  @override
+  String get remEmptyUpcoming =>
+      'ไม่มีสิ่งที่ต้องเตือนใน 30 วันข้างหน้า คุณจัดการได้เรียบร้อยแล้ว!';
+
+  @override
+  String get remEmptyOverdue => 'ไม่มีการเตือนที่เกินกำหนด';
+
+  @override
+  String get remEmptyDone => 'ยังไม่มีการเตือนที่เสร็จแล้ว';
+
+  @override
+  String remBadgeLabel(int count) {
+    return 'มี $count การเตือนที่ควรตรวจสอบ';
+  }
+
+  @override
+  String get remSwipeDone => 'ปัดไปทางขวาเพื่อทำเครื่องหมายว่าเสร็จแล้ว';
+
+  @override
+  String remTitleEnded(String name) {
+    return 'การรับประกัน $name สิ้นสุดแล้ว';
+  }
+
+  @override
+  String get setRemSection => 'การเตือน';
+
+  @override
+  String get setRemEnabled => 'การเตือนการรับประกัน';
+
+  @override
+  String get setRemOffsets => 'จำนวนวันเตือนเริ่มต้น';
+
+  @override
+  String get setRemTime => 'เวลาเตือน';
+
+  @override
+  String remOffsetsValue(String days) {
+    return 'ล่วงหน้า $days วัน';
+  }
+
+  @override
+  String get remOffsetsSheetHint =>
+      'เลือกว่าจะให้เตือนก่อนการรับประกันสิ้นสุดเมื่อใด';
+
+  @override
+  String get remOffsetOnDay => 'ในวันสุดท้าย';
+
+  @override
+  String get remOffsetsUseDefault => 'ใช้ค่าเริ่มต้น';
+
+  @override
+  String get remOffsetsNeedOne => 'เลือกอย่างน้อยหนึ่งรายการ';
+
+  @override
+  String get formRemSection => 'การเตือน';
+
+  @override
+  String get formRemSwitch => 'เตือนฉันเกี่ยวกับการรับประกันนี้';
+
+  @override
+  String formRemOffsets(String value) {
+    return 'เตือนล่วงหน้า: $value วัน';
+  }
+
+  @override
+  String detailRemRow(int count) {
+    return 'การเตือน (ที่จะถึง $count รายการ)';
+  }
+
+  @override
+  String get detailRemOff => 'การเตือนการรับประกัน: ปิด';
+
+  @override
+  String get remFilterClear => 'แสดงการเตือนทั้งหมด';
+
+  @override
+  String get remBannerOff => 'การแจ้งเตือนปิดอยู่';
+
+  @override
+  String get remBannerEnable => 'เปิด';
+
+  @override
+  String get primerTitle => 'รับการเตือนทันเวลา';
+
+  @override
+  String get primerBody =>
+      'Smart Warranty แจ้งเตือนคุณก่อนการรับประกันสิ้นสุดได้ การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
+
+  @override
+  String get primerAllow => 'อนุญาต';
+
+  @override
+  String get primerLater => 'ไว้ทีหลัง';
+
+  @override
+  String get notifHiddenCustomBody => 'คุณมีการเตือน เปิดแอปเพื่อดู';
+
+  @override
+  String get remAdd => 'เพิ่มการเตือน';
+
+  @override
+  String get remDeletedSnack => 'ลบการเตือนแล้ว';
+
+  @override
+  String remRepeatsEvery(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days วัน',
+      one: 'วัน',
+    );
+    return 'ทำซ้ำทุก $_temp0';
+  }
+
+  @override
+  String get remFormNewTitle => 'การเตือนใหม่';
+
+  @override
+  String get remFormEditTitle => 'แก้ไขการเตือน';
+
+  @override
+  String get remFieldItem => 'รายการสิ่งของ';
+
+  @override
+  String get remFieldTitle => 'หัวข้อ';
+
+  @override
+  String get remFieldDate => 'วันที่';
+
+  @override
+  String get remFieldTime => 'เวลา';
+
+  @override
+  String get remFieldRepeat => 'ทำซ้ำ';
+
+  @override
+  String get remRepeatNone => 'ไม่ทำซ้ำ';
+
+  @override
+  String get remRepeatEveryN => 'ทุก n วัน';
+
+  @override
+  String get remRepeatDaysField => 'จำนวนวันระหว่างการเตือน';
+
+  @override
+  String get remErrItem => 'เลือกรายการสิ่งของ';
+
+  @override
+  String get remErrTitle => 'กรุณากรอกหัวข้อ';
+
+  @override
+  String get remErrTitleLong => 'ใช้ได้ไม่เกิน 80 ตัวอักษร';
+
+  @override
+  String get remErrDate => 'เลือกวันที่';
+
+  @override
+  String get remErrPast => 'เลือกวันนี้หรือวันที่หลังจากนี้';
+
+  @override
+  String get remErrRepeat => 'ใช้ตัวเลขตั้งแต่ 1 ถึง 365';
+
+  @override
+  String get scanReviewTitle => 'ตรวจสอบรายละเอียด';
+
+  @override
+  String get scanReading => 'กำลังอ่านใบเสร็จ…';
+
+  @override
+  String scanFoundCount(int count) {
+    return 'พบ $count รายละเอียด';
+  }
+
+  @override
+  String get scanFromReceipt => 'จากใบเสร็จ';
+
+  @override
+  String get scanTapToEnter => '—  (แตะเพื่อกรอก)';
+
+  @override
+  String scanReceiptSays(String value) {
+    return 'ใบเสร็จระบุว่า: $value';
+  }
+
+  @override
+  String get scanUseValue => 'ใช้';
+
+  @override
+  String get scanNothingRead =>
+      'ไม่สามารถอ่านข้อความบนใบเสร็จได้ คุณยังกรอกเองได้ รูปภาพถูกแนบไว้แล้ว';
+
+  @override
+  String get scanRetake => 'ถ่ายใหม่';
+
+  @override
+  String get scanMoreDetails => 'รายละเอียดเพิ่มเติม';
+
+  @override
+  String get scanZoomReceipt => 'ขยายรูปภาพใบเสร็จ';
+
+  @override
+  String get quickAddScanCode => 'สแกนรหัส';
+
+  @override
+  String get quickAddScanCodeHint => 'บาร์โค้ดหรือ QR';
+
+  @override
+  String get codeScanTitle => 'สแกนรหัส';
+
+  @override
+  String get codeScanHint => 'ชี้กล้องไปที่บาร์โค้ดหรือ QR code';
+
+  @override
+  String get codeManual => 'กรอกรหัสเอง';
+
+  @override
+  String get codeManualLabel => 'รหัส';
+
+  @override
+  String get codeFlashTooltip => 'แฟลช';
+
+  @override
+  String codeMatchTitle(String name) {
+    return 'คุณบันทึก $name ไว้แล้ว';
+  }
+
+  @override
+  String get codeOpen => 'เปิด';
+
+  @override
+  String get codeAddNew => 'เพิ่มรายการสิ่งของใหม่ด้วยรหัสนี้';
+
+  @override
+  String get codeUseAsSerial => 'ใช้เป็นหมายเลขซีเรียลหรือไม่';
+
+  @override
+  String codeUseAsSerialBody(String serial) {
+    return 'รหัสนี้ดูเหมือนหมายเลขซีเรียล: $serial';
+  }
+
+  @override
+  String get codeNotSerial => 'ไม่';
+
+  @override
+  String get codePrimerBody =>
+      'อนุญาตให้เข้าถึงกล้องเพื่อสแกนรหัสหรือไม่ ไม่มีข้อมูลใดออกจากอุปกรณ์ของคุณ';
+
+  @override
+  String get codeDeniedBody =>
+      'ยังไม่ได้รับอนุญาตให้ใช้กล้อง จึงสแกนรหัสไม่ได้';
+
+  @override
+  String get codeBlockedBody =>
+      'การเข้าถึงกล้องถูกปิดอยู่ เปิดได้ในการตั้งค่าระบบเพื่อสแกนรหัส';
+
+  @override
+  String get paywallTitle => 'Smart Warranty Premium';
+
+  @override
+  String get paywallSubtitle => 'ปกป้องข้าวของในบ้านของคุณอย่างครบถ้วน';
+
+  @override
+  String get benefitItems => 'เพิ่มรายการสิ่งของได้ไม่จำกัด';
+
+  @override
+  String get benefitPdf => 'รายงาน PDF สำหรับประกันภัย';
+
+  @override
+  String get benefitBackup => 'สำรองข้อมูลพร้อมรูปภาพและใบเสร็จ';
+
+  @override
+  String get benefitAppLock => 'ล็อกแอป';
+
+  @override
+  String get benefitOcr => 'สแกนใบเสร็จได้ไม่จำกัด';
+
+  @override
+  String get benefitAttachments => 'แนบไฟล์ได้ไม่จำกัดต่อรายการ';
+
+  @override
+  String get benefitCsv => 'ส่งออก CSV';
+
+  @override
+  String get planYearly => 'แพ็กเกจรายปี';
+
+  @override
+  String get planMonthly => 'แพ็กเกจรายเดือน';
+
+  @override
+  String get planLifetime => 'ตลอดชีพ';
+
+  @override
+  String pricePerYear(String price) {
+    return '$price/ปี';
+  }
+
+  @override
+  String pricePerMonth(String price) {
+    return '$price/เดือน';
+  }
+
+  @override
+  String paywallSave(int percent) {
+    return 'ประหยัด $percent%';
+  }
+
+  @override
+  String paywallTrialDays(int days) {
+    return 'ทดลองใช้ฟรี $days วัน';
+  }
+
+  @override
+  String get paywallTrialGeneric => 'ทดลองใช้ฟรี';
+
+  @override
+  String paywallCtaTrialDays(int days) {
+    return 'ทดลองใช้ฟรี $days วัน';
+  }
+
+  @override
+  String get paywallCtaTrial => 'ทดลองใช้ฟรี';
+
+  @override
+  String get paywallCtaBuy => 'ซื้อ';
+
+  @override
+  String paywallTrialTermsDays(int days, String price) {
+    return 'หลังจาก $days วัน คิดค่าบริการ $price ยกเลิกได้ทุกเมื่อบน Google Play';
+  }
+
+  @override
+  String paywallTrialTerms(String price) {
+    return 'หลังช่วงทดลองใช้ฟรี คิดค่าบริการ $price ยกเลิกได้ทุกเมื่อบน Google Play';
+  }
+
+  @override
+  String get paywallClose => 'ปิด';
+
+  @override
+  String get paywallRestore => 'กู้คืนการซื้อ';
+
+  @override
+  String get paywallTerms => 'ข้อกำหนด';
+
+  @override
+  String get paywallPrivacy => 'ความเป็นส่วนตัว';
+
+  @override
+  String get paywallOfferingError => 'ไม่สามารถโหลดแพ็กเกจได้';
+
+  @override
+  String get paywallRetry => 'ลองอีกครั้ง';
+
+  @override
+  String get paywallBuying => 'กำลังดำเนินการซื้อ';
+
+  @override
+  String get paywallPending =>
+      'การซื้อของคุณอยู่ระหว่างดำเนินการ Premium จะเปิดใช้งานเมื่อเสร็จสมบูรณ์';
+
+  @override
+  String get paywallFailed => 'การซื้อไม่สำเร็จ โปรดลองอีกครั้งภายหลัง';
+
+  @override
+  String get restoreDone => 'กู้คืน Premium แล้ว';
+
+  @override
+  String get restoreNone => 'ไม่พบการซื้อที่จะกู้คืน';
+
+  @override
+  String get restoreFailed => 'กู้คืนไม่สำเร็จ ข้อมูลของคุณไม่ถูกเปลี่ยนแปลง';
+
+  @override
+  String get premiumLabel => 'Premium';
+
+  @override
+  String get paywallCardAction => 'ดู Premium';
+
+  @override
+  String itemsLimitTitle(int limit) {
+    return 'คุณใช้รายการสิ่งของฟรีครบ $limit/$limit แล้ว';
+  }
+
+  @override
+  String get itemsLimitBody =>
+      'อัปเกรดเป็น Premium เพื่อเพิ่มรายการสิ่งของได้ไม่จำกัด รายการที่มีอยู่จะไม่เปลี่ยนแปลง';
+
+  @override
+  String get settingsSecuritySection => 'ความปลอดภัย';
+
+  @override
+  String get lockSettingTitle => 'ล็อกแอป';
+
+  @override
+  String get lockAutoLockTitle => 'ล็อกหลังจาก';
+
+  @override
+  String get lockTimeoutImmediate => 'ทันที';
+
+  @override
+  String get lockTimeout1m => '1 นาที';
+
+  @override
+  String get lockTimeout5m => '5 นาที';
+
+  @override
+  String get lockScreenTitle => 'Smart Warranty ถูกล็อกอยู่';
+
+  @override
+  String get lockUnlock => 'ปลดล็อก';
+
+  @override
+  String get lockAuthReasonUnlock => 'ปลดล็อก Smart Warranty';
+
+  @override
+  String get lockAuthReasonEnable => 'ยืนยันเพื่อเปิดการล็อกแอป';
+
+  @override
+  String get lockAuthReasonDisable => 'ยืนยันเพื่อปิดการล็อกแอป';
+
+  @override
+  String get lockEnableTitle => 'เปิดการล็อกแอป';
+
+  @override
+  String get lockEnableBody =>
+      'การแจ้งเตือนจะไม่แสดงชื่อสิ่งของขณะเปิดการล็อกแอป การล็อกแอปเพียงป้องกันไม่ให้ผู้อื่นเปิดแอป และไม่ได้เพิ่มการเข้ารหัส';
+
+  @override
+  String get lockEnableConfirm => 'เปิด';
+
+  @override
+  String get lockNoScreenLockTitle => 'ตั้งค่าล็อกหน้าจอก่อน';
+
+  @override
+  String get lockNoScreenLockBody =>
+      'การล็อกแอปใช้การล็อกหน้าจอของโทรศัพท์ ตั้งค่าในการตั้งค่าระบบ แล้วลองอีกครั้ง';
+
+  @override
+  String get lockOpenSecuritySettings => 'เปิดการตั้งค่าความปลอดภัย';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsUpgrade => 'อัปเกรดเป็น Premium';
+
+  @override
+  String get settingsPremiumActive => 'Premium เปิดใช้งานอยู่';
+
+  @override
+  String get settingsPremiumLifetime => 'ตลอดชีพ';
+
+  @override
+  String settingsPremiumUntil(String date) {
+    return 'ใช้ได้ถึง $date';
+  }
+
+  @override
+  String get settingsManagePlay => 'จัดการบน Google Play';
+
+  @override
+  String get settingsAppearanceSection => 'รูปลักษณ์';
+
+  @override
+  String get settingsThemeTitle => 'ธีม';
+
+  @override
+  String get themeSystem => 'ตามระบบ';
+
+  @override
+  String get themeLight => 'สว่าง';
+
+  @override
+  String get themeDark => 'มืด';
+
+  @override
+  String get settingsComfortTitle => 'มุมมองสบายตา';
+
+  @override
+  String get settingsComfortHint =>
+      'ข้อความและปุ่มใหญ่ขึ้น มีป้ายกำกับใต้ไอคอน และการ์ดที่เรียบง่ายขึ้น';
+
+  @override
+  String get settingsDynamicColorTitle => 'สีไดนามิก';
+
+  @override
+  String get settingsDynamicColorHint =>
+      'ใช้สีเน้นของระบบ ต้องใช้ Android 12 ขึ้นไป สีสถานะการรับประกันยังคงเดิม';
+
+  @override
+  String get comfortPreviewItemName => 'เครื่องซักผ้า';
+
+  @override
+  String get comfortPreviewBrand => 'Samsung';
+
+  @override
+  String get comfortPreviewRoom => 'ห้องซักรีด';
+
+  @override
+  String get onboardingSkip => 'ข้าม';
+
+  @override
+  String get onboardingContinue => 'ต่อไป';
+
+  @override
+  String get onboardingStart => 'เริ่มต้นใช้งาน';
+
+  @override
+  String get onboardingStep1Title => 'ใบเสร็จทั้งหมดอยู่ในที่เดียว';
+
+  @override
+  String get onboardingStep1Body =>
+      'ถ่ายใบเสร็จและบัตรรับประกัน แล้วค้นหาเจอใน 2 วินาที';
+
+  @override
+  String get onboardingStep2Title => 'ไม่พลาดกำหนดการรับประกัน';
+
+  @override
+  String get onboardingStep2Body =>
+      'เตือนล่วงหน้า 30 วัน 7 วัน และในวันหมดอายุ';
+
+  @override
+  String get onboardingStep3Title => 'เป็นส่วนตัวบนโทรศัพท์ของคุณ';
+
+  @override
+  String get onboardingStep3Body =>
+      'ไม่ต้องมีบัญชี ใบเสร็จ หมายเลขซีเรียล และบันทึกถูกเข้ารหัสและอยู่บนโทรศัพท์เครื่องนี้เท่านั้น';
+
+  @override
+  String onboardingPageOf(int current, int total) {
+    return 'ขั้นตอนที่ $current จาก $total';
+  }
+
+  @override
+  String get quickSetupTitle => 'ตั้งค่าอย่างรวดเร็ว';
+
+  @override
+  String get quickSetupSubtitle =>
+      'คุณเปลี่ยนค่าเหล่านี้ภายหลังได้ในการตั้งค่า';
+
+  @override
+  String get quickSetupCurrencyHint => 'ใช้กับรายการสิ่งของใหม่และยอดรวม';
+
+  @override
+  String get settingsCurrencyTitle => 'สกุลเงิน';
+
+  @override
+  String get currencyPickerTitle => 'เลือกสกุลเงิน';
+
+  @override
+  String get currencySearchHint => 'ค้นหาด้วยรหัสสกุลเงิน';
+
+  @override
+  String get settingsDataSection => 'ข้อมูล';
+
+  @override
+  String get backupTitle => 'สำรองข้อมูล';
+
+  @override
+  String get backupSubtitle => 'บันทึกรายการสิ่งของของคุณเป็นไฟล์';
+
+  @override
+  String get restoreTitle => 'กู้คืน';
+
+  @override
+  String get restoreSubtitle => 'นำรายการสิ่งของกลับมาจากข้อมูลสำรอง';
+
+  @override
+  String get backupStepContent => 'เนื้อหา';
+
+  @override
+  String get backupStepPassword => 'รหัสผ่าน';
+
+  @override
+  String get backupStepSave => 'บันทึก';
+
+  @override
+  String backupSummary(int items, int files, String size) {
+    return '$items รายการ · $files ไฟล์ · ~$size';
+  }
+
+  @override
+  String backupSummaryNoFiles(int items) {
+    return '$items รายการ';
+  }
+
+  @override
+  String backupFreeWarning(int files) {
+    return 'ข้อมูลสำรองนี้จะไม่รวมรูปภาพและใบเสร็จ $files รายการ ใบเสร็จคือหลักฐานของคุณเมื่อเคลมประกัน Premium สำรองข้อมูลได้ครบทั้งหมด';
+  }
+
+  @override
+  String get backupFreeCardTitle => 'สำรองข้อมูลทั้งหมดด้วย Premium';
+
+  @override
+  String get backupThumbsOnly => 'เก็บเฉพาะภาพย่อเพื่อให้ไฟล์เล็กลง';
+
+  @override
+  String get backupTooLarge =>
+      'ข้อมูลสำรองนี้ใหญ่กว่า 2 GB เก็บเฉพาะภาพย่อเพื่อให้เล็กลง';
+
+  @override
+  String get backupContinue => 'ต่อไป';
+
+  @override
+  String get backupPasswordLabel => 'รหัสผ่าน';
+
+  @override
+  String get backupPasswordConfirm => 'ยืนยันรหัสผ่าน';
+
+  @override
+  String get backupPasswordShow => 'แสดงรหัสผ่าน';
+
+  @override
+  String get backupPasswordHide => 'ซ่อนรหัสผ่าน';
+
+  @override
+  String get backupPasswordHelp => 'อย่างน้อย 12 ตัวอักษร';
+
+  @override
+  String get backupPasswordTooShort => 'ใช้อย่างน้อย 12 ตัวอักษร';
+
+  @override
+  String get backupPasswordMismatch => 'รหัสผ่านไม่ตรงกัน';
+
+  @override
+  String get backupStrengthWeak => 'อ่อน';
+
+  @override
+  String get backupStrengthFair => 'ปานกลาง';
+
+  @override
+  String get backupStrengthStrong => 'แข็งแรง';
+
+  @override
+  String get backupPasswordWarning =>
+      'Smart Warranty ไม่สามารถกู้คืนรหัสผ่านนี้ได้ โปรดเก็บไว้ในที่ปลอดภัย';
+
+  @override
+  String get backupPasswordSaved => 'ฉันบันทึกรหัสผ่านไว้แล้ว';
+
+  @override
+  String get backupSaving => 'กำลังสำรองข้อมูล…';
+
+  @override
+  String backupProgress(int done, int total) {
+    return '$done จาก $total';
+  }
+
+  @override
+  String get backupPicking => 'เลือกที่บันทึกไฟล์';
+
+  @override
+  String get backupNotSavedTitle => 'ยังไม่ได้บันทึก';
+
+  @override
+  String get backupNotSavedBody =>
+      'ข้อมูลสำรองพร้อมแล้ว แต่คุณยังไม่ได้เลือกที่บันทึก';
+
+  @override
+  String get backupChooseLocation => 'เลือกตำแหน่ง';
+
+  @override
+  String get backupLeave => 'ออก';
+
+  @override
+  String backupDoneTitle(int items) {
+    return 'สำรองข้อมูล $items รายการแล้ว';
+  }
+
+  @override
+  String get backupDoneTip =>
+      'เก็บสำเนาไว้ที่อื่นนอกเหนือจากโทรศัพท์เครื่องนี้ด้วย';
+
+  @override
+  String get backupDone => 'เสร็จสิ้น';
+
+  @override
+  String get backupFailedStorage => 'พื้นที่ว่างไม่พอสำหรับการสำรองข้อมูล';
+
+  @override
+  String get backupFailedGeneric => 'ไม่สามารถสำรองข้อมูลได้';
+
+  @override
+  String get backupTryAgain => 'ลองอีกครั้ง';
+
+  @override
+  String get backupStopTitle => 'หยุดการสำรองข้อมูลหรือไม่';
+
+  @override
+  String get backupStopBody => 'ไฟล์ที่ยังไม่เสร็จจะถูกลบ';
+
+  @override
+  String get backupStopConfirm => 'หยุด';
+
+  @override
+  String get backupKeepGoing => 'ทำต่อ';
+
+  @override
+  String get restoreChoosePrompt =>
+      'เลือกไฟล์สำรองข้อมูล (.swbackup) ที่ต้องการกู้คืน';
+
+  @override
+  String get restoreChooseFile => 'เลือกไฟล์';
+
+  @override
+  String restorePasswordPrompt(String name) {
+    return 'กรอกรหัสผ่านของ $name';
+  }
+
+  @override
+  String get restoreOpen => 'เปิด';
+
+  @override
+  String get restoreWrongPassword => 'รหัสผ่านไม่ถูกต้อง';
+
+  @override
+  String get restoreErrCorrupted =>
+      'ไฟล์สำรองข้อมูลเสียหายหรือไม่สมบูรณ์ ไม่มีสิ่งใดบนโทรศัพท์เครื่องนี้ถูกเปลี่ยนแปลง';
+
+  @override
+  String get restoreErrNotBackup =>
+      'นี่ไม่ใช่ไฟล์สำรองข้อมูลของ Smart Warranty';
+
+  @override
+  String get restoreErrNewer =>
+      'ข้อมูลสำรองนี้สร้างโดยแอปเวอร์ชันที่ใหม่กว่า อัปเดตแอปแล้วลองอีกครั้ง';
+
+  @override
+  String restorePreviewCounts(int added, int existing, int missing) {
+    return 'รายการใหม่ $added รายการ · มีอยู่แล้ว $existing รายการ (ข้าม) · รูปภาพหายไป $missing รูป';
+  }
+
+  @override
+  String get restoreNoFiles => 'ข้อมูลสำรองนี้ไม่มีรูปภาพหรือใบเสร็จ';
+
+  @override
+  String get restoreThumbsOnly => 'ข้อมูลสำรองนี้เก็บเฉพาะภาพย่อ';
+
+  @override
+  String get restoreUpdateExisting =>
+      'อัปเดตรายการที่มีอยู่แล้วหากข้อมูลสำรองใหม่กว่า';
+
+  @override
+  String get restoreAction => 'กู้คืน';
+
+  @override
+  String get restoring => 'กำลังกู้คืน…';
+
+  @override
+  String restoreDoneTitle(int added) {
+    return 'กู้คืน $added รายการแล้ว';
+  }
+
+  @override
+  String restoreDoneSkipped(int count) {
+    return 'ข้าม $count รายการที่มีอยู่แล้ว';
+  }
+
+  @override
+  String restoreDoneReplaced(int count) {
+    return 'อัปเดต $count รายการแล้ว';
+  }
+
+  @override
+  String restoreDoneFiles(int count) {
+    return 'กู้คืนไฟล์ไม่สำเร็จ $count ไฟล์';
+  }
+
+  @override
+  String get restoreFailedStorage => 'พื้นที่ว่างไม่พอสำหรับการกู้คืน';
+
+  @override
+  String get backupBannerTitle => 'สำรองข้อมูลรายการสิ่งของของคุณ';
+
+  @override
+  String get backupBannerBody =>
+      'ผ่านมากว่า 30 วันแล้ว บันทึกข้อมูลสำรองไว้ เพื่อไม่ให้ใบเสร็จหายไปพร้อมโทรศัพท์ที่สูญหาย';
+
+  @override
+  String get backupBannerAction => 'สำรองข้อมูล';
+
+  @override
+  String get backupBannerDismiss => 'ปิด';
+
+  @override
+  String get csvImportTitle => 'นำเข้า CSV';
+
+  @override
+  String get csvImportSubtitle => 'เพิ่มรายการสิ่งของจากสเปรดชีต';
+
+  @override
+  String get csvExportTitle => 'ส่งออก CSV';
+
+  @override
+  String get csvExportSubtitle => 'บันทึกรายการสิ่งของของคุณเป็นสเปรดชีต';
+
+  @override
+  String get csvPickPrompt =>
+      'เลือกไฟล์ CSV ระบบจะจับคู่คอลัมน์ให้ และคุณปรับแก้ได้ในขั้นตอนถัดไป';
+
+  @override
+  String get csvPickAction => 'เลือกไฟล์';
+
+  @override
+  String get csvErrTooLarge => 'ไฟล์ใหญ่กว่า 5 MB';
+
+  @override
+  String get csvErrUnreadable => 'ไม่สามารถอ่านไฟล์ได้';
+
+  @override
+  String get csvErrEmpty => 'ไฟล์ไม่มีแถวข้อมูล';
+
+  @override
+  String csvFileSummary(String name, int rows, int columns) {
+    return '$name · $rows แถว · $columns คอลัมน์';
+  }
+
+  @override
+  String get csvMapTitle => 'จับคู่คอลัมน์กับช่องของ Smart Warranty';
+
+  @override
+  String get csvMapSkip => 'ข้าม';
+
+  @override
+  String get csvMapUnrecognized => 'ไม่รู้จัก';
+
+  @override
+  String csvMapSample(String sample) {
+    return 'เช่น $sample';
+  }
+
+  @override
+  String get csvMapNameRequired =>
+      'จับคู่คอลัมน์กับ \"ชื่อ\" เพื่อดำเนินการต่อ';
+
+  @override
+  String get csvPreviewTitle => '3 แถวแรก';
+
+  @override
+  String get csvImportAction => 'นำเข้า';
+
+  @override
+  String get csvImportFailed => 'นำเข้าไม่สำเร็จ ไม่มีการเพิ่มข้อมูล';
+
+  @override
+  String csvResultSummary(int added, int duplicates, int invalid) {
+    return 'เพิ่ม $added · ซ้ำ $duplicates · ผิดพลาด $invalid';
+  }
+
+  @override
+  String csvOverLimitTitle(int count) {
+    return 'อีก $count รายการต้องใช้ Premium';
+  }
+
+  @override
+  String get csvOverLimitBody =>
+      'แพ็กเกจฟรีเก็บได้ 25 รายการ อัปเกรดเพื่อเพิ่มส่วนที่เหลือ';
+
+  @override
+  String get csvViewErrors => 'ดูแถวที่ผิดพลาด';
+
+  @override
+  String get csvErrorsTitle => 'แถวที่ผิดพลาด';
+
+  @override
+  String csvErrorRow(int row, String reasons) {
+    return 'แถวที่ $row: $reasons';
+  }
+
+  @override
+  String get csvShareErrors => 'แชร์';
+
+  @override
+  String get csvDone => 'เสร็จสิ้น';
+
+  @override
+  String get csvRowDateInvalid => 'วันที่ไม่ถูกต้อง';
+
+  @override
+  String get csvRowPriceUnreadable => 'ไม่สามารถอ่านราคาได้';
+
+  @override
+  String get csvRowMonthsUnreadable =>
+      'ไม่สามารถอ่านจำนวนเดือนของการรับประกันได้';
+
+  @override
+  String get csvRowCategoryTooLong => 'ชื่อหมวดหมู่ยาวเกินไป';
+
+  @override
+  String get csvRowRoomTooLong => 'ชื่อห้องยาวเกินไป';
+
+  @override
+  String get csvFieldId => 'ID';
+
+  @override
+  String get csvFieldName => 'ชื่อ';
+
+  @override
+  String get csvFieldCategory => 'หมวดหมู่';
+
+  @override
+  String get csvFieldRoom => 'ห้อง';
+
+  @override
+  String get csvFieldBrand => 'ยี่ห้อ';
+
+  @override
+  String get csvFieldModel => 'รุ่น';
+
+  @override
+  String get csvFieldSerial => 'หมายเลขซีเรียล';
+
+  @override
+  String get csvFieldBarcode => 'บาร์โค้ด';
+
+  @override
+  String get csvFieldPurchaseDate => 'วันที่ซื้อ';
+
+  @override
+  String get csvFieldPrice => 'ราคา';
+
+  @override
+  String get csvFieldCurrency => 'สกุลเงิน';
+
+  @override
+  String get csvFieldRetailer => 'ร้านค้า';
+
+  @override
+  String get csvFieldInvoiceNo => 'เลขที่ใบเสร็จ';
+
+  @override
+  String get csvFieldWarrantyMonths => 'จำนวนเดือนรับประกัน';
+
+  @override
+  String get csvFieldWarrantyEnd => 'วันสิ้นสุดการรับประกัน';
+
+  @override
+  String get csvFieldStatus => 'สถานะ';
+
+  @override
+  String get csvFieldNotes => 'บันทึก';
+
+  @override
+  String get csvExportDelimiter => 'ตัวคั่น';
+
+  @override
+  String get csvDelimComma => 'จุลภาค ( , )';
+
+  @override
+  String get csvDelimSemicolon => 'อัฒภาค ( ; )';
+
+  @override
+  String get csvExportHint =>
+      'ใช้อัฒภาคหากสเปรดชีตของคุณแสดงทุกอย่างในคอลัมน์เดียว';
+
+  @override
+  String get csvExportAction => 'ส่งออก';
+
+  @override
+  String get csvExportFailed => 'ไม่สามารถส่งออกไฟล์ได้';
+
+  @override
+  String get settingsVersionTitle => 'เวอร์ชัน';
+
+  @override
+  String get diagnosticsTitle => 'การวินิจฉัย';
+
+  @override
+  String get diagnosticsScheduled => 'การเตือนที่ตั้งเวลาไว้';
+
+  @override
+  String get diagnosticsSchedulerError => 'ข้อผิดพลาดล่าสุดของตัวตั้งเวลา';
+
+  @override
+  String get diagnosticsNone => 'ไม่มี';
+
+  @override
+  String get diagnosticsDataSize => 'ขนาดข้อมูล';
+
+  @override
+  String get galleryTitle => 'แกลเลอรีการออกแบบ';
+
+  @override
+  String get galleryItemFridge => 'ตู้เย็น';
+
+  @override
+  String get galleryItemWasher => 'เครื่องซักผ้า';
+
+  @override
+  String get galleryItemMicrowave => 'ไมโครเวฟ';
+
+  @override
+  String get galleryItemFan => 'พัดลมตั้งพื้น';
+
+  @override
+  String get galleryRoom => 'ห้องครัว';
+
+  @override
+  String get galleryPaywallTitle => 'จำกัด 25 รายการ';
+
+  @override
+  String get galleryPaywallBody => 'อัปเกรดเพื่อเพิ่มได้ไม่จำกัด';
+
+  @override
+  String get galleryButtonSave => 'บันทึก';
+
+  @override
+  String get galleryButtonTonal => 'โทนสี';
+
+  @override
+  String get galleryButtonCancel => 'ยกเลิก';
+
+  @override
+  String get galleryButtonText => 'ข้อความ';
+
+  @override
+  String get galleryEmptyTitle => 'ยังไม่มีรายการสิ่งของ';
+
+  @override
+  String get galleryEmptyBody =>
+      'เพิ่มรายการสิ่งของชิ้นแรกเพื่อติดตามการรับประกัน';
+
+  @override
+  String get galleryEmptyAction => 'เพิ่มรายการสิ่งของ';
+
+  @override
+  String get settingsSupportSection => 'ความช่วยเหลือ';
+
+  @override
+  String get feedbackTitle => 'ส่งความคิดเห็น';
+
+  @override
+  String get feedbackSubtitle => 'ส่งอีเมลถึงเราพร้อมรายละเอียดอุปกรณ์ของคุณ';
+
+  @override
+  String get feedbackPreviewTitle => 'ตัวอย่างอีเมลของคุณ';
+
+  @override
+  String get feedbackPreviewNote =>
+      'อีเมลของคุณจะมีเฉพาะข้อมูลนี้เท่านั้น จะไม่มีรายการสิ่งของของคุณแนบไปด้วย';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'อุปกรณ์: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'เวอร์ชันแอป: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'ภาษา: $value';
+  }
+
+  @override
+  String get feedbackSend => 'ส่ง';
+
+  @override
+  String get feedbackSubject => 'ความคิดเห็นเกี่ยวกับ Smart Warranty';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'ไม่พบแอปอีเมล คัดลอกที่อยู่แล้ว: $email';
+  }
+
+  @override
+  String get rateTitle => 'ให้คะแนนแอป';
+
+  @override
+  String get shareTitle => 'บอกเพื่อน';
+
+  @override
+  String shareText(String url) {
+    return 'ฉันเก็บการรับประกันไว้ใน Smart Warranty เป็นส่วนตัวและใช้งานแบบออฟไลน์ได้: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'ข้อมูลทางกฎหมาย';
+
+  @override
+  String get privacyPolicyTitle => 'นโยบายความเป็นส่วนตัว';
+
+  @override
+  String get termsTitle => 'ข้อกำหนดการให้บริการ';
+
+  @override
+  String get licensesTitle => 'สัญญาอนุญาตโอเพนซอร์ส';
+
+  @override
+  String get settingsDangerSection => 'โซนอันตราย';
+
+  @override
+  String get wipeTitle => 'ลบข้อมูลทั้งหมด';
+
+  @override
+  String get wipeSubtitle =>
+      'ลบรายการสิ่งของ ไฟล์ และการตั้งค่าทั้งหมดบนอุปกรณ์นี้';
+
+  @override
+  String get wipeDialogTitle => 'ลบข้อมูลทั้งหมดหรือไม่';
+
+  @override
+  String get wipeDialogBody =>
+      'รายการสิ่งของ รูปภาพ เอกสาร การเตือน และการตั้งค่าทั้งหมดบนอุปกรณ์นี้จะถูกลบและกู้คืนไม่ได้ ไฟล์สำรองข้อมูล (.swbackup) และไฟล์ CSV ที่คุณส่งออกไว้แล้วจะยังอยู่ในที่ที่คุณบันทึกไว้ แพ็กเกจ Premium ของคุณผูกกับบัญชี Google Play และจะไม่ได้รับผลกระทบ';
+
+  @override
+  String get wipeConfirmWord => 'ลบ';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'พิมพ์ $word เพื่อยืนยัน';
+  }
+
+  @override
+  String get wipeConfirmButton => 'ลบทั้งหมด';
+
+  @override
+  String get wipeRunning => 'กำลังลบ…';
+
+  @override
+  String get wipeFailed => 'ไม่สามารถลบทั้งหมดได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get wipeRetry => 'ลองอีกครั้ง';
+
+  @override
+  String get actionRetry => 'ลองอีกครั้ง';
+
+  @override
+  String get unreadableTitle => 'ไม่สามารถอ่านข้อมูลที่เข้ารหัสได้';
+
+  @override
+  String get unreadableBody =>
+      'ข้อมูลของแอปอาจถูกลบไปแล้ว กู้คืนจากข้อมูลสำรองหากมี';
+
+  @override
+  String get unreadableAction => 'กู้คืน';
+
+  @override
+  String get settingsLanguageTitle => 'ภาษา';
+
+  @override
+  String get settingsLanguageSystem => 'ค่าเริ่มต้นของระบบ';
+}

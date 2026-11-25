@@ -2189,4 +2189,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get unreadableAction => 'Khôi phục';
+
+  @override
+  String get settingsLanguageTitle => 'Ngôn ngữ';
+
+  @override
+  String get settingsLanguageSystem => 'Theo hệ thống';
 }
