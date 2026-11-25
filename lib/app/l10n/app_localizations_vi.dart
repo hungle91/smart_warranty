@@ -2007,4 +2007,36 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get csvExportFailed => 'Không xuất được tệp.';
+
+  @override
+  String get settingsPrivacySection => 'Quyền riêng tư';
+
+  @override
+  String get privacyShareTitle => 'Chia sẻ thống kê ẩn danh';
+
+  @override
+  String get privacySent =>
+      'Được gửi: các tính năng bạn dùng (ví dụ thêm Đồ, xuất PDF), giá trị thô như cách thêm Đồ hoặc sao lưu có thành công không, phiên bản dữ liệu, bạn có dùng Premium không, và báo cáo lỗi kèm chi tiết kỹ thuật.';
+
+  @override
+  String get privacyNotSent =>
+      'Không bao giờ gửi: tên Đồ, số serial, giá, ghi chú, ảnh hay nội dung tệp của bạn. Mặc định tắt.';
+
+  @override
+  String get settingsVersionTitle => 'Phiên bản';
+
+  @override
+  String get diagnosticsTitle => 'Chẩn đoán';
+
+  @override
+  String get diagnosticsScheduled => 'Nhắc hạn đã lên lịch';
+
+  @override
+  String get diagnosticsSchedulerError => 'Lỗi lên lịch gần nhất';
+
+  @override
+  String get diagnosticsNone => 'Không có';
+
+  @override
+  String get diagnosticsDataSize => 'Kích thước dữ liệu';
 }

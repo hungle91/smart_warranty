@@ -1,3 +1,6 @@
+import '../../../core/analytics/analytics_service.dart';
+import '../../../core/analytics/providers.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
@@ -126,6 +129,10 @@ class ScanReviewController extends Notifier<ScanReviewState> {
     _form.update((v) => _fill(v, merge));
     if (!_charged) {
       _charged = merge.filled.isNotEmpty;
+      if (_charged) {
+        ref.read(analyticsProvider).ocrUsed(merge.filled.length);
+        ref.read(pendingItemSourceProvider.notifier).set(ItemSource.ocr);
+      }
       ref
           .read(ocrUsageReporterProvider)
           .report(filled: merge.filled.isNotEmpty);

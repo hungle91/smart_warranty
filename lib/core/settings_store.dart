@@ -1,6 +1,7 @@
 import 'db/app_database.dart';
 
 const appLockEnabledKey = 'app_lock_enabled';
+const lastSchedulerErrorKey = 'last_scheduler_error';
 
 class SettingsStore {
   SettingsStore(this._db);

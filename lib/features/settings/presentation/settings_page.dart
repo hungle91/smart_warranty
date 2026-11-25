@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/env.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../csv/presentation/csv_export_page.dart';
@@ -13,6 +14,8 @@ import '../../reminders/presentation/offsets_sheet.dart';
 import '../../lock/presentation/security_section.dart';
 import 'appearance_section.dart';
 import 'premium_section.dart';
+import 'privacy_section.dart';
+import 'version_tile.dart';
 import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
 
@@ -33,6 +36,7 @@ class SettingsPage extends ConsumerWidget {
           const PremiumSection(),
           const AppearanceSection(),
           const SecuritySection(),
+          const PrivacySection(),
           ListTile(
             leading: const Icon(AppIcons.squaresFour),
             title: Text(l.categoriesAndRooms),
@@ -153,6 +157,13 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => _pickThreshold(context, ref, days),
           ),
+          const VersionTile(),
+          if (Env.isDevFlavor)
+            ListTile(
+              leading: const Icon(AppIcons.squaresFour),
+              title: const Text('Design gallery'),
+              onTap: () => context.push('/design-gallery'),
+            ),
         ],
       ),
     );

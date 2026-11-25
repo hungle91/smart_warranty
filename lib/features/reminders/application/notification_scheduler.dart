@@ -11,6 +11,7 @@ class NotificationScheduler {
     required this.texts,
     required this.clock,
     Future<bool> Function()? hideItemName,
+    this.recordError,
   }) : hideItemName = hideItemName ?? (() async => false);
 
   final NotificationGateway gateway;
@@ -19,6 +20,7 @@ class NotificationScheduler {
   final Future<NotificationTexts> Function() texts;
   final Clock clock;
   final Future<bool> Function() hideItemName;
+  final Future<void> Function(Object error)? recordError;
 
   Future<void> _last = Future.value();
 
@@ -31,6 +33,19 @@ class NotificationScheduler {
   }
 
   Future<void> _run() async {
+    try {
+      await _plan();
+    } on Object catch (e) {
+      try {
+        await recordError?.call(e);
+      } on Object {
+        // The original failure matters more than a failed record of it.
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> _plan() async {
     final planned = planNotifications(
       reminders: await source.openReminders(),
       now: clock(),

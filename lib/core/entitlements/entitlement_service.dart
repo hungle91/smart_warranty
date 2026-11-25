@@ -21,12 +21,14 @@ class EntitlementService {
     required this._cache,
     required this._clock,
     required this._apiKey,
+    this.onPurchased,
   });
 
   final PurchasesGateway _gateway;
   final EntitlementCacheStore _cache;
   final Clock _clock;
   final String _apiKey;
+  final void Function(PremiumPlan plan)? onPurchased;
   final _changes = StreamController<Entitlement>.broadcast();
   StreamSubscription<PremiumSnapshot>? _live;
   var _current = Entitlement.free;
@@ -104,7 +106,10 @@ class EntitlementService {
     if (!_enabled) return const PurchaseFailed();
     try {
       final outcome = await _gateway.purchase(plan);
-      if (outcome is Purchased) await _apply(outcome.snapshot);
+      if (outcome is Purchased) {
+        await _apply(outcome.snapshot);
+        if (outcome.snapshot.isPremium) onPurchased?.call(plan);
+      }
       return outcome;
     } on Object catch (e) {
       _log.warning('purchase failed', e);

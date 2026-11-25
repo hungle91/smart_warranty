@@ -26,6 +26,10 @@ NotificationScheduler buildNotificationScheduler(
   clock: clock,
   hideItemName: () async =>
       (await db.readSettings())[appLockEnabledKey] == 'true',
+  recordError: (e) => SettingsStore(db).write(
+    lastSchedulerErrorKey,
+    '${clock().millisecondsSinceEpoch}|${e.runtimeType}',
+  ),
 );
 
 Future<bool> itemIsLive(AppDatabase db, String id) async {

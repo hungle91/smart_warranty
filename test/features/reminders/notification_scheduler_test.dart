@@ -127,6 +127,20 @@ void main() {
     );
   });
 
+  test('records the type of a failed run and still throws', () async {
+    final recorded = <Object>[];
+    final failing = NotificationScheduler(
+      gateway: gateway,
+      source: source,
+      ledger: ledger,
+      texts: () async => throw StateError('boom'),
+      clock: () => now,
+      recordError: (e) async => recorded.add(e),
+    );
+    await expectLater(failing.run(), throwsStateError);
+    expect(recorded.single, isA<StateError>());
+  });
+
   test('schedules only the nearest 50', () async {
     source.reminders = [for (var i = 0; i < 60; i++) reminder('i$i', 1 + i)];
     await scheduler.run();
