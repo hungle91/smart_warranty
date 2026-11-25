@@ -38,6 +38,13 @@ Release bundle (needs signing, see `CLAUDE.md`):
 flutter build appbundle --flavor prod --dart-define-from-file=env/prod.json --obfuscate --split-debug-info=build/symbols
 ```
 
+APK (output `build/app/outputs/flutter-apk/app-<flavor>-release.apk`; omitting `--flavor` fails with "Gradle build failed to produce an .apk file"):
+
+```powershell
+flutter build apk --flavor prod --dart-define-from-file=env/prod.json
+flutter build apk --flavor dev --dart-define-from-file=env/dev.json
+```
+
 ## Documentation
 
 - `docs/SYSTEM_DESIGN.md`: architecture, data model, business rules, ADRs, roadmap
