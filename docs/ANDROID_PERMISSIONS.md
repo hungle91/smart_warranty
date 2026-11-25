@@ -1,0 +1,48 @@
+# Quyền Android của bản phát hành
+
+Nguồn: manifest đã merge của `prodRelease`
+(`build/app/intermediates/merged_manifests/prodRelease/processProdReleaseManifest/AndroidManifest.xml`),
+đối chiếu với `SYSTEM_DESIGN.md` mục "Manifest Android" (phần 8, cập nhật cùng lúc với tài liệu này) và NFR-08; §13 chỉ yêu cầu rà quyền của plugin mới, nên danh sách đầy đủ nằm ở đây.
+
+Danh sách đã duyệt nằm ở `android/permissions.allowlist`. CI chạy
+`dart run tool/check_manifest.dart` và thất bại khi manifest merged có quyền mới, mất quyền cũ,
+hoặc `allowBackup` khác `"false"`. Khi thêm plugin native, xem quyền nó kéo vào, cân nhắc
+`tools:node="remove"` trong `android/app/src/main/AndroidManifest.xml`, rồi cập nhật allowlist và tài liệu này.
+
+## Quyền có trong thiết kế
+
+| Quyền | Nguồn | Lý do |
+|---|---|---|
+| `INTERNET` | khai báo trong manifest | RevenueCat, kiểm tra hạn dùng thử |
+| `ACCESS_NETWORK_STATE` | khai báo trong manifest | RevenueCat và SDK mạng |
+| `POST_NOTIFICATIONS` | `flutter_local_notifications` | Nhắc hạn bảo hành (Android 13+, chỉ xin khi người dùng bật nhắc) |
+| `RECEIVE_BOOT_COMPLETED` | khai báo trong manifest | Lên lịch lại thông báo sau khi khởi động máy |
+| `USE_BIOMETRIC` | `local_auth` | Khóa ứng dụng |
+| `CAMERA` | khai báo trong manifest | Quét hóa đơn và mã vạch; chỉ xin khi bấm Quét, đi qua `CameraPermissionGate`; kèm `<uses-feature camera required="false">` |
+| `com.android.vending.BILLING` | `purchases_flutter` | Mua Premium |
+
+## Quyền do thư viện kéo vào, không có trong danh sách thiết kế
+
+Các quyền này không xin người dùng lúc chạy (quyền "normal", tự cấp khi cài). Đã xem xét và giữ lại
+vì gỡ đi làm hỏng chức năng; mục "Manifest Android" của `SYSTEM_DESIGN.md` chưa nhắc tới chúng.
+
+| Quyền | Nguồn | Vì sao giữ |
+|---|---|---|
+| `USE_FINGERPRINT` | `androidx.biometric` (qua `local_auth`) | Khóa bằng vân tay trên Android 8 và 9 (minSdk 26) |
+| `VIBRATE` | `flutter_local_notifications` | Thông báo rung theo kênh |
+| `WAKE_LOCK` | `androidx.work` (qua `workmanager`) | Job nền hằng ngày làm mới nhắc hạn |
+| `<app id>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX | Quyền riêng của app, không cấp cho app khác |
+
+## Đã gỡ khỏi manifest
+
+`FOREGROUND_SERVICE` và `FOREGROUND_SERVICE_SHORT_SERVICE` (do `workmanager` thêm cho foreground worker;
+job hằng ngày không phải foreground worker) bằng `tools:node="remove"`.
+
+## Không có
+
+Không có quyền storage, location, `SYSTEM_ALERT_WINDOW` hay `SCHEDULE_EXACT_ALARM` (nhắc hạn dùng lịch inexact).
+
+## Thuộc tính ứng dụng
+
+`allowBackup="false"`, `fullBackupContent="false"`, `dataExtractionRules` loại trừ mọi domain,
+`usesCleartextTraffic="false"`, `networkSecurityConfig` cấm cleartext.
