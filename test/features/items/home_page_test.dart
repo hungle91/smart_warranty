@@ -17,6 +17,7 @@ import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/finders.dart';
 import '../../support/fakes.dart';
 
 const kitchen = Classifier(
@@ -98,7 +99,7 @@ void main() {
   }
 
   Finder fab() => find.byType(FloatingActionButton);
-  Finder nameField() => find.widgetWithText(TextField, 'Tên đồ *');
+  Finder nameField() => labeledTextField('Tên đồ');
 
   testWidgets('no items shows the empty state with an add button', (
     tester,

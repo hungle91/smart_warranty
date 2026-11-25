@@ -13,6 +13,7 @@ import 'package:smart_warranty/features/scan/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/finders.dart';
 import '../../support/fakes.dart';
 
 void main() {
@@ -85,7 +86,7 @@ void main() {
   ) async {
     await pumpForm(tester, fromScan: true);
     expect(strip().staged, isEmpty);
-    expect(find.text('Tên đồ *'), findsOneWidget);
+    expect(labeledField('Tên đồ'), findsOneWidget);
   });
 
   testWidgets('a photo left in the handoff is ignored by a plain form', (

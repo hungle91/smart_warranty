@@ -16,7 +16,7 @@ import '../domain/attachment_picker.dart';
 import '../providers.dart';
 import 'attachment_labels.dart';
 
-const _tileSize = 88.0;
+const _tileSize = 64.0;
 
 class AttachmentStrip extends ConsumerWidget {
   const AttachmentStrip({super.key, required this.itemId});
@@ -268,14 +268,67 @@ class _AddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: Space.sm),
-      child: SizedBox(
-        height: _tileSize,
-        child: OutlinedButton(onPressed: onPressed, child: Text(label)),
+      child: Semantics(
+        button: true,
+        label: label,
+        child: ExcludeSemantics(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(Radii.md),
+            onTap: onPressed,
+            child: CustomPaint(
+              foregroundPainter: _DashedBorder(scheme.outline),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: _tileSize),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.labelLarge
+                          ?.copyWith(color: scheme.primary),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
+}
+
+class _DashedBorder extends CustomPainter {
+  const _DashedBorder(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Offset.zero & size,
+          const Radius.circular(Radii.md),
+        ),
+      );
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (final m in path.computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 6) {
+        canvas.drawPath(m.extractPath(d, d + 3), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorder old) => old.color != color;
 }
 
 class _AddSheet extends StatefulWidget {

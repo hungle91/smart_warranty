@@ -115,7 +115,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(OutlinedButton, '+ Ảnh'));
+    await tester.tap(find.widgetWithText(InkWell, '+ Ảnh'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Chọn ảnh từ thư viện'));
     await tester.pump();

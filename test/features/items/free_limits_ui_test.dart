@@ -17,6 +17,7 @@ import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/finders.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
 
@@ -198,7 +199,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PaywallCard), findsNothing);
       expect(find.byType(TextField), findsWidgets);
-      await tester.enterText(find.widgetWithText(TextField, 'Tên đồ *'), 'Mới');
+      await tester.enterText(labeledTextField('Tên đồ'), 'Mới');
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
       await tester.pumpAndSettle();
