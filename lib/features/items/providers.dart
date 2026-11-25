@@ -1,5 +1,3 @@
-import '../../core/analytics/providers.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -47,10 +45,7 @@ final deletedItemsProvider = StreamProvider.autoDispose<List<Item>>(
 );
 
 final deleteItemProvider = Provider<DeleteItem>(
-  (ref) => DeleteItem(
-    ref.watch(itemRepositoryProvider),
-    ref.watch(analyticsProvider),
-  ),
+  (ref) => DeleteItem(ref.watch(itemRepositoryProvider)),
 );
 
 final duplicateItemProvider = Provider<DuplicateItem>(

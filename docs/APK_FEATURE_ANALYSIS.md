@@ -166,7 +166,6 @@ Có trong 2 app:
 | Comfort View / dark mode | app_01 | Chữ lớn, vùng chạm lớn, theme | LOW | `ThemeData`, `MediaQuery.textScaler` | Không | Không | Thấp | P2 |
 | Đa ngôn ngữ + tiền tệ theo locale | app_02, app_03 | 5 ngôn ngữ, chọn currency | LOW | `flutter_localizations`, `intl` | Không | Không | Thấp | P1 |
 | Feedback mailto có thông tin thiết bị | app_03 | Template báo lỗi/đề xuất | LOW | `url_launcher` + `device_info_plus` + `package_info_plus` | Không | Không | Thấp | P3 |
-| Analytics có opt-out | app_01 | Firebase + toggle | LOW | `firebase_analytics`, `firebase_crashlytics` | Firebase | Firebase | Gián tiếp | P2 |
 | Cloud sync / chia sẻ gia đình (chưa app nào có) | — | Đồng bộ đa thiết bị | VERY HIGH | Flutter + Firebase/Supabase; cần mã hóa E2E nếu giữ định vị privacy | Có | Có | Rất cao (subscription) | P2 |
 
 Phần cần Native Plugin hoặc Platform Channel (không phải Flutter thuần):

@@ -1,5 +1,3 @@
-import '../../../core/analytics/analytics_service.dart';
-
 import 'package:uuid/uuid.dart';
 
 import '../../../core/utils/clock.dart';
@@ -28,14 +26,12 @@ class ReminderController {
     this._reschedule,
     this._clock, {
     String Function()? newId,
-    this._analytics = const NoopAnalytics(),
   }) : _newId = newId ?? (() => customReminderId(const Uuid().v4()));
 
   final ReminderStore _store;
   final Future<void> Function() _reschedule;
   final Clock _clock;
   final String Function() _newId;
-  final AnalyticsService _analytics;
 
   Future<ReminderUndo?> markDone(ScheduledReminder source) async {
     final now = _clock();
@@ -48,7 +44,6 @@ class ReminderController {
     if (outcome is! Ok<actions.CompletionOutcome>) return null;
     final value = outcome.value;
     await _store.saveAll([value.closed, ?value.next]);
-    _analytics.reminderDone();
     await _schedule();
     return ReminderUndo(source.reminder, removeId: value.next?.id);
   }
@@ -107,7 +102,6 @@ class ReminderController {
             updatedAt: now,
           );
     await _store.save(saved);
-    if (base == null) _analytics.reminderCreated(ReminderKind.custom);
     await _schedule();
     return saved;
   }

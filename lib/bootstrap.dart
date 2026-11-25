@@ -13,9 +13,6 @@ import 'package:path_provider/path_provider.dart';
 import 'app/app.dart';
 import 'app/notification_links.dart';
 import 'app/router.dart';
-import 'core/analytics/analytics_hub.dart';
-import 'core/analytics/firebase_analytics_gateway.dart';
-import 'core/analytics/providers.dart';
 import 'core/crypto/crypto_service.dart';
 import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
@@ -23,7 +20,6 @@ import 'core/db/app_database.dart';
 import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
 import 'core/entitlements/entitlement_cache_store.dart';
-import 'core/entitlements/feature_gate.dart' show Entitlement;
 import 'core/entitlements/entitlement_service.dart';
 import 'core/entitlements/providers.dart';
 import 'core/entitlements/revenuecat_gateway.dart';
@@ -49,7 +45,7 @@ import 'features/reports/application/insurance_report_builder.dart';
 import 'features/reports/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
-/// Init order (design section 10): DB/settings first; RevenueCat, Firebase, scheduler after first frame.
+/// Init order (design section 10): DB/settings first; RevenueCat, scheduler after first frame.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait([
@@ -107,22 +103,13 @@ Future<void> bootstrap() async {
     ),
     Err(:final failure) => Err(failure),
   };
-  final analytics = AnalyticsHub(
-    gateway: FirebaseAnalyticsGateway(),
-    schemaVersion: AppDatabase.latestSchemaVersion,
-  );
   final entitlements = EntitlementService(
     gateway: RevenueCatGateway(),
     cache: EntitlementCacheStore(db, DateTime.now),
     clock: DateTime.now,
     apiKey: Env.revenueCatApiKey,
-    onPurchased: analytics.purchaseCompleted,
   );
   await entitlements.loadCached();
-  analytics.setPremium(entitlements.current == Entitlement.premium);
-  entitlements.stream.listen(
-    (e) => analytics.setPremium(e == Entitlement.premium),
-  );
   final reminderSync = DriftReminderSync(db, DateTime.now);
   late final ProviderContainer container;
   Future<void> openLink(String? payload) async {
@@ -165,10 +152,6 @@ Future<void> bootstrap() async {
     }),
   );
   WidgetsBinding.instance.addPostFrameCallback((_) => entitlements.init());
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await analytics.setOptIn(settings[analyticsOptInKey] == 'true');
-    analytics.appOpen();
-  });
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
       await db.reindexSearchKeys();
@@ -226,7 +209,6 @@ Future<void> bootstrap() async {
   container = ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
-      analyticsHubProvider.overrideWithValue(analytics),
       appDataDirProvider.overrideWithValue(dir),
       reminderSyncProvider.overrideWithValue(reminderSync),
       rescheduleNotificationsProvider.overrideWithValue(scheduler.run),

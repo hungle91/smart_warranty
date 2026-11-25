@@ -26,7 +26,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | G1 | Thêm một item trong < 30 giây nhờ OCR và scan | Thời gian từ màn Add tới Save |
 | G2 | Không bỏ lỡ hạn bảo hành | Tỉ lệ item có reminder hợp lệ |
 | G3 | Dữ liệu an toàn khi mất máy hoặc đổi máy | Backup mã hóa; restore thành công |
-| G4 | Riêng tư mặc định | Không gửi dữ liệu item ra ngoài; analytics là opt-in |
+| G4 | Riêng tư mặc định | Không gửi dữ liệu item ra ngoài; không có analytics hay crash reporting |
 | G5 | Kiếm tiền bền vững | Tỉ lệ chuyển đổi Premium |
 
 ### 1.3. Phạm vi theo phiên bản
@@ -77,7 +77,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | FR-20 | Danh bạ hỗ trợ chính hãng theo quốc gia | app_01/K17 | Free (v1.2) |
 | FR-21 | Thành viên gia đình và người phụ trách item | app_01/K18 | Free (v1.2) |
 | FR-22 | Onboarding, empty state, mẹo "chụp hóa đơn" | app_01/K28, app_03/F21 | Free |
-| FR-23 | Cài đặt: ngôn ngữ, tiền tệ, theme (System/Light/Dark), Comfort View, reminder, analytics opt-in | app_01/K24–K26, app_02/M17–M18 | Free |
+| FR-23 | Cài đặt: ngôn ngữ, tiền tệ, theme (System/Light/Dark), Comfort View, reminder | app_01/K24–K26, app_02/M17–M18 | Free |
 | FR-24 | Feedback qua email có thông tin thiết bị; rate app; share app | app_03/F19, app_01/K32 | Free |
 | FR-25 | Xóa toàn bộ dữ liệu cục bộ | app_01/K23 | Free |
 
@@ -85,7 +85,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 
 | ID | Yêu cầu |
 |---|---|
-| NFR-01 | **Offline 100%** cho mọi tính năng lõi. Mạng chỉ dùng cho Premium (RevenueCat), danh bạ hỗ trợ và analytics opt-in. |
+| NFR-01 | **Offline 100%** cho mọi tính năng lõi. Mạng chỉ dùng cho Premium (RevenueCat), và danh bạ hỗ trợ. |
 | NFR-02 | **Bảo mật at-rest:** serial, invoice number, notes và file đính kèm được mã hóa AES-256-GCM; key nằm trong Android Keystore / iOS Keychain. |
 | NFR-03 | **Không mất dữ liệu:** ghi DB trong transaction; file ghi vào tạm rồi rename; migration có test; backup kiểm tra toàn vẹn trước khi restore. |
 | NFR-04 | **Hiệu năng:** danh sách 5.000 item cuộn 60 fps; mở app < 1,5 s (cold start, máy tầm trung); OCR < 3 s/ảnh. |
@@ -116,7 +116,6 @@ flowchart TB
   end
   RC["RevenueCat"]
   CDN["CDN JSON<br/>support directory"]
-  FB["Firebase<br/>(opt-in)"]
 
   UI --> APP --> DOM
   APP --> DATA
@@ -126,7 +125,6 @@ flowchart TB
   APP --> PLUG
   APP -. Premium .-> RC
   APP -. v1.2 .-> CDN
-  APP -. opt-in .-> FB
 ```
 
 ### 3.2. Layer
@@ -165,7 +163,6 @@ Kiến trúc theo **feature-first + layered** (Presentation → Application → 
 | Màu động | `dynamic_color` | Material You (Android 12+), mặc định tắt |
 | IAP | `purchases_flutter` (RevenueCat) | Paywall, trial, restore; app_02 cũng dùng RevenueCat |
 | i18n | `flutter_localizations`, `intl`, ARB | |
-| Analytics | `firebase_core`, `firebase_analytics`, `firebase_crashlytics` (opt-in) | Tắt mặc định; plugin Gradle Firebase chỉ được áp khi có `android/app/google-services.json` (không commit), thiếu file thì app chạy analytics no-op |
 | Phiên bản app | `package_info_plus` | Dòng Phiên bản trong Settings |
 | Logging | `logging` (ring buffer cục bộ chưa làm) | Đính kèm vào feedback khi người dùng đồng ý |
 
@@ -187,7 +184,6 @@ lib/
 │   ├── files/                     # AttachmentStore, AttachmentProcessor, PdfRasterizer, DeviceStorage
 │   ├── notifications/             # (trống; NotificationGateway nằm ở features/reminders/data)
 │   ├── entitlements/              # EntitlementService, FeatureGate, OcrQuotaCounter, RevenueCat gateway
-│   ├── analytics/                 # AnalyticsService, AnalyticsHub (no-op khi tắt), gateway Firebase
 │   ├── utils/                     # Clock, Result, currencies, money format, text fold
 │   ├── widgets/                   # EmptyState, PaywallCard, ProBadge, undo xóa…
 │   ├── env.dart, providers.dart, settings_store.dart, default_currency.dart
@@ -211,7 +207,7 @@ lib/
     ├── onboarding/
     ├── entitlements/              # provider nối entitlement vào UI
     ├── gallery/                   # Design gallery (chỉ flavor dev, dùng cho golden)
-    └── settings/                  # gồm Diagnostics, Quyền riêng tư (analytics opt-in)
+    └── settings/                  # gồm Diagnostics
        (mỗi feature: domain/ application/ data/ presentation/ khi cần, cộng providers.dart)
 ```
 
@@ -325,7 +321,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 **`household_members`** (v1.2): `id`, `name`, `role`, `created_at`.
 
-**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `analytics_opt_in` (false), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` (cho màn Diagnostics).
+**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` (cho màn Diagnostics).
 - Hiện code chỉ đọc `locale` (ngôn ngữ notification ở isolate nền), chưa có chỗ ghi.
 - Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`).
 
@@ -696,7 +692,7 @@ Route `go_router` (`lib/app/router.dart`):
 | Item detail | Header ảnh, trạng thái, countdown ngày còn lại, các section ở trên, timeline sửa chữa/bảo dưỡng, nhà cung cấp |
 | Reminders | Tab: Sắp tới / Quá hạn / Đã xong; action Snooze/Done; banner khi notification bị chặn |
 | Reports | MVP: tổng giá trị, số đồ, số đồ còn bảo hành, timeline hết hạn 12 tháng, CTA xuất PDF (Premium). v1.1: phân bổ theo phòng/danh mục (FR-19) |
-| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, restore, CSV, xóa toàn bộ), Quyền riêng tư (analytics opt-in), Feedback / Rate / Share, Pháp lý |
+| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, restore, CSV, xóa toàn bộ), Feedback / Rate / Share, Pháp lý |
 
 ### 7.3. Design system
 
@@ -718,7 +714,6 @@ Route `go_router` (`lib/app/router.dart`):
 | Deep link độc hại | Chỉ scheme nội bộ; validate ID; không thực thi action ghi từ link |
 | Share intent độc hại (file lớn, MIME giả) | Kiểm tra MIME bằng ContentResolver, giới hạn 25 MB, decode ảnh trong isolate có try/catch |
 | Dữ liệu support directory giả mạo | Chữ ký Ed25519 + chỉ chấp nhận `https` |
-| Rò rỉ qua analytics | Opt-in mặc định tắt; chỉ gửi tên event + tham số không định danh (không gửi name/serial/price/notes); có danh sách event cố định |
 | Log lộ dữ liệu | Logger tự che serial/invoice/notes; ring buffer chỉ nằm cục bộ |
 
 Manifest Android:
@@ -735,21 +730,10 @@ Manifest Android:
 
 ---
 
-## 9. Analytics & observability
+## 9. Observability
 
-- `AnalyticsService` là interface (`lib/core/analytics/`). `AnalyticsHub` giữ `NoopAnalytics` khi `analytics_opt_in = false`; chỉ khi bật mới gọi `Firebase.initializeApp()`, bật collection (`setAnalyticsCollectionEnabled`, `setCrashlyticsCollectionEnabled`) và chuyển sang `FirebaseAnalyticsService`. Tắt lại thì quay về `NoopAnalytics` và tắt collection. Manifest đặt sẵn collection của Analytics/Crashlytics/AD ID là `false`. Khởi tạo Firebase lỗi (ví dụ thiếu `google-services.json`) thì giữ `NoopAnalytics`.
-- Event (cố định):
-  - `app_open`, `onboarding_completed`
-  - `item_added{source: manual|ocr|barcode|share|csv}`, `item_deleted`
-  - `ocr_used{fields_filled: n}`, `barcode_scanned{match: bool}`
-  - `reminder_created{type}`, `reminder_done`, `reminder_snoozed`
-  - `pdf_exported{items_bucket}`
-  - `backup_created`, `backup_restored{result}`
-  - `csv_imported{result}`
-  - `paywall_shown{reason}`, `purchase_completed{product}`
-  - `app_lock_toggled`, `theme_changed`, `comfort_view_toggled`
-- Crash: Crashlytics (opt-in), custom key `schemaVersion`, `isPremium`. Không gửi log có dữ liệu người dùng.
-- Không dùng analytics thì vẫn có health check cục bộ: màn "Diagnostics" (ẩn, `/settings/diagnostics`, mở bằng 7 lần chạm dòng Phiên bản trong 3 giây) hiển thị số reminder đã lên lịch, lỗi scheduler gần nhất (`last_scheduler_error`), kích thước dữ liệu.
+- App không có analytics hay crash reporting; không gửi telemetry nào ra ngoài. Crash và ANR xem qua Android vitals của Play Console.
+- Health check cục bộ: màn "Diagnostics" (ẩn, `/settings/diagnostics`, mở bằng 7 lần chạm dòng Phiên bản trong 3 giây) hiển thị số reminder đã lên lịch, lỗi scheduler gần nhất (`last_scheduler_error`), kích thước dữ liệu.
 
 ---
 
@@ -760,7 +744,7 @@ Manifest Android:
 - Việc nặng (resize ảnh, OCR post-processing, PDF, backup, CSV lớn) chạy trong `Isolate.run`, có progress và cho hủy.
 - Startup:
   - Mở DB và đọc settings + entitlement cache đồng bộ.
-  - Khởi tạo RevenueCat, Firebase, scheduler sau frame đầu tiên.
+  - Khởi tạo RevenueCat, scheduler sau frame đầu tiên.
 
 ---
 
@@ -793,10 +777,9 @@ Golden UI chỉ so trên Linux (CI); ở nơi khác hoặc khi `test/goldens/` c
 
 ## 13. Build, release & cấu hình
 
-- Flavors: `dev` (RevenueCat sandbox, analytics bật cho tester; `applicationIdSuffix .dev`, tên "Smart Warranty Dev"), `prod`. Mọi lệnh chạy/build Android cần `--flavor`.
+- Flavors: `dev` (RevenueCat sandbox; `applicationIdSuffix .dev`, tên "Smart Warranty Dev"), `prod`. Mọi lệnh chạy/build Android cần `--flavor`.
 - Cấu hình bằng `--dart-define-from-file=env/<flavor>.json`: `REVENUECAT_API_KEY`, `SUPPORT_CDN_BASE`, `SUPPORT_PUBKEY`, `TERMS_URL`, `PRIVACY_URL` (đọc qua `lib/core/env.dart`; hiện để trống). Đây là public key/SDK key, không phải secret server. Flavor đọc qua `appFlavor` (`Env.isDevFlavor`).
-- Firebase: `android/app/google-services.json` không commit; Gradle chỉ áp plugin `google-services` và `firebase-crashlytics` khi có file này.
-- R8/obfuscation: `--obfuscate --split-debug-info=build/symbols`. CI lưu `build/symbols` thành artifact `debug-symbols`; chưa có bước upload symbol lên Crashlytics.
+- R8/obfuscation: `--obfuscate --split-debug-info=build/symbols`. CI lưu `build/symbols` thành artifact `debug-symbols`.
 - CI (`.github/workflows/ci.yml`, Flutter 3.50.1, JDK 21):
   1. `dart format --set-exit-if-changed`
   2. `dart analyze`
@@ -820,7 +803,7 @@ Golden UI chỉ so trên Linux (CI); ở nơi khác hoặc khi `test/goldens/` c
 | S4 | OCR receipt parser (rules theo locale, fallback en) + barcode, form merger | S2 |
 | S5 | RevenueCat + FeatureGate + paywall, App Lock | S1 |
 | S6 | PDF report, backup/restore `.swbackup`, CSV import/export | S2, S5 |
-| S7 | i18n đủ 20 ngôn ngữ (NFR-07), Comfort View, onboarding, analytics opt-in, QA, release MVP | Tất cả |
+| S7 | i18n đủ 20 ngôn ngữ (NFR-07), Comfort View, onboarding, QA, release MVP | Tất cả |
 | v1.1 | Service history, maintenance, providers, doc scanner, share intent, value breakdown | MVP |
 | v1.2 | Support directory CDN, household members, audit log | v1.1 |
 | v2.0 | E2E sync: thiết kế riêng (bên dưới) | v1.2 |
@@ -846,7 +829,7 @@ Hướng v2.0 (chưa chốt):
 | ADR-06 | Notification rolling window 50 | Lên lịch toàn bộ | Giới hạn 500 (Android) / 64 (iOS) |
 | ADR-07 | Support directory JSON ký số | Scrape HTML (app_01) | Ổn định, kiểm duyệt được, an toàn hơn |
 | ADR-08 | Free 25 item | 1 item (app_02) | Cho người dùng trải nghiệm đủ giá trị trước paywall (đề xuất, cần A/B test) |
-| ADR-09 | Analytics opt-in | Bật mặc định (app_01) | Nhất quán với định vị privacy-first |
+| ADR-09 | Không analytics, không crash reporting (đã gỡ Firebase) | Firebase Analytics/Crashlytics opt-in (app_01) | Opt-in cho ít dữ liệu và lệch; nhất quán privacy-first, bớt quyền và khai báo Data safety; crash xem qua Play vitals |
 | ADR-10 | Camera hệ thống cho ảnh thường; xin `CAMERA` chỉ khi bấm Quét, qua `CameraPermissionGate` | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
 
 ---

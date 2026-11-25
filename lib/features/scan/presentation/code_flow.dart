@@ -1,6 +1,3 @@
-import '../../../core/analytics/analytics_service.dart';
-import '../../../core/analytics/providers.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,11 +27,6 @@ Future<bool> handleCode(
   final l = AppLocalizations.of(context);
   final found = await ref.read(itemRepositoryProvider).findByBarcode(trimmed);
   if (!context.mounted) return false;
-  if (found is Ok) {
-    ref
-        .read(analyticsProvider)
-        .barcodeScanned((found as Ok<Item?>).value != null);
-  }
   switch (found) {
     case Err(:final failure):
       ScaffoldMessenger.of(context)
@@ -63,7 +55,6 @@ Future<bool> handleCode(
 
 void _openNewItem(BuildContext context, WidgetRef ref, String code) {
   final currency = ref.read(defaultCurrencyProvider);
-  ref.read(pendingItemSourceProvider.notifier).set(ItemSource.barcode);
   ref
       .read(scanHandoffProvider.notifier)
       .putCode(

@@ -1,5 +1,3 @@
-import '../../core/analytics/providers.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
@@ -15,25 +13,17 @@ class AppearanceSettingsController extends Notifier<AppearanceSettings> {
   AppearanceSettings build() =>
       AppearanceSettings.fromMap(ref.read(initialSettingsProvider));
 
-  Future<void> setThemeMode(AppThemeMode mode) {
-    if (mode != state.themeMode) ref.read(analyticsProvider).themeChanged();
-    return _apply(
-      state.copyWith(themeMode: mode),
-      AppearanceSettings.themeModeKey,
-      mode.name,
-    );
-  }
+  Future<void> setThemeMode(AppThemeMode mode) => _apply(
+    state.copyWith(themeMode: mode),
+    AppearanceSettings.themeModeKey,
+    mode.name,
+  );
 
-  Future<void> setComfort(bool value) {
-    if (value != state.comfort) {
-      ref.read(analyticsProvider).comfortViewToggled();
-    }
-    return _apply(
-      state.copyWith(comfort: value),
-      AppearanceSettings.comfortKey,
-      '$value',
-    );
-  }
+  Future<void> setComfort(bool value) => _apply(
+    state.copyWith(comfort: value),
+    AppearanceSettings.comfortKey,
+    '$value',
+  );
 
   Future<void> setDynamicColor(bool value) => _apply(
     state.copyWith(dynamicColor: value),

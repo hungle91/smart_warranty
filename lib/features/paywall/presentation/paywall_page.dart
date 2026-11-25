@@ -1,5 +1,3 @@
-import '../../../core/analytics/providers.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,15 +26,6 @@ class PaywallPage extends ConsumerStatefulWidget {
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   PremiumPlan? _plan;
   var _busy = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final reason = widget.reason;
-    if (reason != null) {
-      ref.read(analyticsProvider).paywallShown(reason);
-    }
-  }
 
   PremiumPackage _selected(List<PremiumPackage> packages) =>
       packages.firstWhere(

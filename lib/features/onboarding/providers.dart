@@ -1,5 +1,3 @@
-import '../../core/analytics/providers.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/default_currency.dart';
@@ -27,6 +25,5 @@ class OnboardingController extends Notifier<bool> {
       // Onboarding is skipped for this session; it shows again next launch.
     }
     state = true;
-    ref.read(analyticsProvider).onboardingCompleted();
   }
 }

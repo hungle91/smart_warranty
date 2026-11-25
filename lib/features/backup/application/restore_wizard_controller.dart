@@ -1,6 +1,3 @@
-import '../../../core/analytics/analytics_service.dart';
-import '../../../core/analytics/providers.dart';
-
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -143,11 +140,6 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
     final result = await ref
         .read(restoreServiceProvider)
         .apply(session, RestoreOptions(replaceIfNewer: state.replaceIfNewer));
-    ref
-        .read(analyticsProvider)
-        .backupRestored(
-          result is Ok ? AnalyticsResult.success : AnalyticsResult.failure,
-        );
     if (!ref.mounted) return;
     state = switch (result) {
       Ok(:final value) => state.copyWith(

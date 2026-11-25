@@ -12,7 +12,7 @@ Flutter app, Android only for now (`minSdk 26`, app id `com.xocami.smart_warrant
 - On-device receipt OCR (ML Kit) and barcode/QR scan
 - Insurance PDF report, encrypted backup/restore, CSV import/export
 - App Lock (biometric or device passcode), Comfort View, light/dark theme, dynamic color
-- Premium through RevenueCat; anonymous analytics only when the user opts in
+- Premium through RevenueCat; no analytics or crash reporting
 
 ## Getting started
 
@@ -37,8 +37,6 @@ Release bundle (needs signing, see `CLAUDE.md`):
 ```powershell
 flutter build appbundle --flavor prod --dart-define-from-file=env/prod.json --obfuscate --split-debug-info=build/symbols
 ```
-
-Firebase analytics needs a private `android/app/google-services.json`, which is not committed. Without it the app runs with analytics turned off.
 
 ## Documentation
 

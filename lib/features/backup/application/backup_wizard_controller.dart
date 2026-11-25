@@ -1,5 +1,3 @@
-import '../../../core/analytics/providers.dart';
-
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -192,7 +190,6 @@ class BackupWizardController extends Notifier<BackupWizardState> {
     if (!ref.mounted) return;
     switch (result) {
       case Ok(:final value) when value != null:
-        ref.read(analyticsProvider).backupCreated();
         _saved = true;
         state = state.copyWith(
           phase: SavePhase.done,

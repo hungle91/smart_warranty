@@ -1,5 +1,3 @@
-import '../../../core/analytics/analytics_service.dart';
-
 import 'package:uuid/uuid.dart';
 
 import '../../../core/files/attachment_store.dart';
@@ -39,16 +37,11 @@ class DuplicateItem {
 }
 
 class DeleteItem {
-  DeleteItem(this._repo, [this._analytics = const NoopAnalytics()]);
+  DeleteItem(this._repo);
 
   final ItemRepository _repo;
-  final AnalyticsService _analytics;
 
-  Future<Result<void>> call(String id) async {
-    final result = await _repo.softDelete(id);
-    if (result is Ok<void>) _analytics.itemDeleted();
-    return result;
-  }
+  Future<Result<void>> call(String id) => _repo.softDelete(id);
 }
 
 class PurgeDeletedItems {

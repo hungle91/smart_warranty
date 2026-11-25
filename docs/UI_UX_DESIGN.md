@@ -628,10 +628,9 @@ Nhóm (list M3, mỗi nhóm một tiêu đề):
 3. **Bảo mật** – Khóa ứng dụng · thời gian tự khóa.
 4. **Giao diện** – Chủ đề (Hệ thống/Sáng/Tối) · Comfort View (preview) · Màu động · Ngôn ngữ · Tiền tệ.
 5. **Dữ liệu** – Sao lưu · Khôi phục · Nhập CSV · Xuất CSV · Danh mục & phòng.
-6. **Quyền riêng tư** – Chia sẻ thống kê ẩn danh (tắt mặc định, có giải thích những gì được và không được gửi).
-7. **Hỗ trợ** – Gửi phản hồi (email kèm thông tin thiết bị, cho xem trước nội dung) · Đánh giá ứng dụng · Giới thiệu bạn bè.
-8. **Pháp lý** – Chính sách quyền riêng tư · Giấy phép mã nguồn mở · Phiên bản.
-9. **Vùng nguy hiểm** (tách riêng, cuối trang, chữ đỏ) – Xóa toàn bộ dữ liệu. Dialog xác nhận yêu cầu gõ "XÓA". Nhắc rằng file sao lưu đã xuất vẫn còn.
+6. **Hỗ trợ** – Gửi phản hồi (email kèm thông tin thiết bị, cho xem trước nội dung) · Đánh giá ứng dụng · Giới thiệu bạn bè.
+7. **Pháp lý** – Chính sách quyền riêng tư · Giấy phép mã nguồn mở · Phiên bản.
+8. **Vùng nguy hiểm** (tách riêng, cuối trang, chữ đỏ) – Xóa toàn bộ dữ liệu. Dialog xác nhận yêu cầu gõ "XÓA". Nhắc rằng file sao lưu đã xuất vẫn còn.
 
 ### 8.17. Màn v1.1 – v1.2 (tóm tắt)
 

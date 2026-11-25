@@ -1,6 +1,3 @@
-import '../../../core/analytics/analytics_service.dart';
-import '../../../core/analytics/providers.dart';
-
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -290,9 +287,6 @@ class ReportExportController extends Notifier<ReportExportState> {
           if (ref.mounted) state = state.copyWith(progress: event);
         case ReportDone(:final path, :final skippedImages):
           result = ExportReady(path, skippedImages);
-          ref
-              .read(analyticsProvider)
-              .pdfExported(ItemsBucket.from(items.length));
         case ReportFailed(:final failure):
           result = ExportFailed(failure);
       }

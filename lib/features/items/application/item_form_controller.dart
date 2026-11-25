@@ -1,5 +1,3 @@
-import '../../../core/analytics/providers.dart';
-
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,11 +150,6 @@ class ItemFormController extends Notifier<ItemFormView> {
     switch (result) {
       case Ok(:final value):
         await discardDraft();
-        if (args.base == null) {
-          ref
-              .read(analyticsProvider)
-              .itemAdded(ref.read(pendingItemSourceProvider.notifier).take());
-        }
         if (ref.mounted) state = state.copyWith(saving: false, saved: true);
         return SubmitDone(value);
       case Err(:final failure):

@@ -1,5 +1,3 @@
-import '../../core/analytics/providers.dart';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -38,7 +36,6 @@ final reminderControllerProvider = Provider<ReminderController>(
     ref.watch(reminderStoreProvider),
     ref.watch(rescheduleNotificationsProvider),
     ref.watch(clockProvider),
-    analytics: ref.watch(analyticsProvider),
   ),
 );
 

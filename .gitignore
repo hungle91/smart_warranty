@@ -150,5 +150,3 @@ codegraph.json
 .hallmark/
 
 /scripts/
-# Firebase config (private)
-android/app/google-services.json

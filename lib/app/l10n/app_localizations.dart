@@ -3530,30 +3530,6 @@ abstract class AppLocalizations {
   /// **'Could not export the file.'**
   String get csvExportFailed;
 
-  /// No description provided for @settingsPrivacySection.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy'**
-  String get settingsPrivacySection;
-
-  /// No description provided for @privacyShareTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share anonymous statistics'**
-  String get privacyShareTitle;
-
-  /// No description provided for @privacySent.
-  ///
-  /// In en, this message translates to:
-  /// **'Sent: which features you use (for example adding an item or exporting a PDF), coarse values such as how an item was added or whether a backup worked, your database version, whether you are Premium, and crash reports with technical details.'**
-  String get privacySent;
-
-  /// No description provided for @privacyNotSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Never sent: item names, serial numbers, prices, notes, photos or the contents of your files. Off by default.'**
-  String get privacyNotSent;
-
   /// No description provided for @settingsVersionTitle.
   ///
   /// In en, this message translates to:

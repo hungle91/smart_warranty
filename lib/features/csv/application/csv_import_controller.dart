@@ -1,6 +1,3 @@
-import '../../../core/analytics/analytics_service.dart';
-import '../../../core/analytics/providers.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/entitlements/feature_gate.dart';
@@ -189,14 +186,6 @@ class CsvImportController extends Notifier<CsvImportState> {
           fallbackCurrency: ref.read(primaryCurrencyProvider),
           displayName: displayName,
           maxItems: maxItems,
-        );
-    if (result is Ok<CsvImportResult> && result.value.imported > 0) {
-      ref.read(analyticsProvider).itemAdded(ItemSource.csv);
-    }
-    ref
-        .read(analyticsProvider)
-        .csvImported(
-          result is Ok ? AnalyticsResult.success : AnalyticsResult.failure,
         );
     if (!ref.mounted) return;
     state = switch (result) {
