@@ -1,0 +1,67 @@
+# Política de Privacidade
+
+**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-11-25 · Versão 1.0
+
+Esta é uma tradução. A versão original é a inglesa, que prevalece em caso de divergência.
+
+## 1. Quem somos
+
+O Smart Warranty ("o App") é publicado pela Xocami Studio, Vietnã ("nós"). Contato: support@xocami.com.
+
+## 2. Resumo
+
+- Seus dados ficam no seu dispositivo. Não temos servidores que armazenem seus itens, fotos ou documentos.
+- Não há conta, publicidade, análise de uso nem relatórios de falhas.
+- Os únicos terceiros são o Google Play e a RevenueCat, e somente para compras.
+
+## 3. Dados que o App trata
+
+O App trata os dados que você insere ou captura, todos no seu dispositivo:
+
+- Dados do item: nome, categoria, cômodo, marca, modelo, número de série, código de barras, data da compra, preço, loja, número da nota fiscal, período de garantia, observações.
+- Anexos: fotos de recibos, notas fiscais e produtos, e outros arquivos que você adicionar.
+- Lembretes e configurações do App.
+
+Câmera: usada apenas quando você escaneia um recibo ou código de barras. O reconhecimento de texto (OCR) e a leitura de códigos de barras rodam no seu dispositivo. As imagens não são enviadas a nós nem a terceiros.
+
+## 4. Armazenamento e proteção
+
+Os dados são armazenados localmente. Campos sensíveis e arquivos anexos são criptografados com uma chave protegida pelo Android Keystore. Você pode ativar o Bloqueio do App (biometria ou credencial do dispositivo). O App desativa o backup em nuvem do Android, então o backup do sistema não copia seus dados para servidores do Google.
+
+## 5. Terceiros
+
+- O **Google Play** processa pagamentos e assinaturas conforme a política de privacidade do próprio Google.
+- A **RevenueCat** (SDK de compras) recebe um identificador anônimo, o status da sua compra e assinatura e informações básicas do dispositivo e do App, para verificar seu direito premium. Ela não recebe seus itens, fotos ou documentos.
+
+Não vendemos seus dados nem os compartilhamos para fins publicitários.
+
+## 6. Backup, exportação e compartilhamento
+
+Arquivos de backup (`.swbackup`), arquivos CSV e relatórios em PDF só são criados quando você solicita. Eles podem conter seus dados pessoais. Você escolhe onde salvá-los ou enviá-los e é responsável por mantê-los seguros. Quando um arquivo sai do App, esta política deixa de regê-lo.
+
+## 7. Permissões
+
+- Câmera: escanear recibos e códigos de barras.
+- Notificações: lembretes de garantia e manutenção.
+- Execução após reiniciar o dispositivo: restaurar os lembretes agendados.
+- Internet e estado da rede: verificar compras.
+
+## 8. Retenção e exclusão
+
+Os dados ficam no seu dispositivo até você excluí-los. Itens excluídos vão para "Excluídos recentemente" antes de serem removidos de vez. Desinstalar o App remove seus dados locais. Como não temos cópia, não podemos recuperar dados perdidos: faça backups.
+
+## 9. Seus direitos
+
+Como seus dados estão no seu dispositivo, você mesmo pode vê-los, editá-los, exportá-los e excluí-los no App. Dependendo de onde você mora (por exemplo, UE/Reino Unido com o GDPR, Brasil com a LGPD ou Califórnia com a CCPA), você pode ter direito de acesso, correção, exclusão, limitação, portabilidade ou oposição ao tratamento, e de reclamar a uma autoridade de controle. Fale conosco em support@xocami.com. As leis obrigatórias do seu local de residência continuam se aplicando.
+
+## 10. Crianças
+
+O App não se destina a menores de 13 anos e não coletamos dados de crianças de forma intencional. Onde a lei local fixar uma idade maior (até 16 anos, por exemplo na UE), um pai, mãe ou responsável deve autorizar o uso do App.
+
+## 11. Alterações
+
+Podemos atualizar esta política. A nova versão entra em vigor quando publicada com uma nova data. Em caso de mudança relevante, avisaremos no App ou na página da loja.
+
+## 12. Contato
+
+Xocami Studio, Vietnã · support@xocami.com

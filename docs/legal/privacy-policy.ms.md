@@ -1,0 +1,67 @@
+# Dasar Privasi
+
+**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-11-25 · Versi 1.0
+
+Ini ialah terjemahan. Versi asal ialah bahasa Inggeris, yang diutamakan jika terdapat percanggahan.
+
+## 1. Siapa kami
+
+Smart Warranty ("Aplikasi") diterbitkan oleh Xocami Studio, Vietnam ("kami"). Hubungi: support@xocami.com.
+
+## 2. Ringkasan
+
+- Data anda kekal pada peranti anda. Kami tidak mempunyai pelayan yang menyimpan barang, foto atau dokumen anda.
+- Tiada akaun, iklan, analitik atau laporan ranap.
+- Satu-satunya pihak ketiga ialah Google Play dan RevenueCat, dan hanya untuk pembelian.
+
+## 3. Data yang dikendalikan Aplikasi
+
+Aplikasi mengendalikan data yang anda masukkan atau tangkap, semuanya pada peranti anda:
+
+- Butiran barang: nama, kategori, bilik, jenama, model, nombor siri, kod bar, tarikh pembelian, harga, peruncit, nombor invois, tempoh waranti, nota.
+- Lampiran: foto resit, invois dan produk, serta fail lain yang anda tambah.
+- Peringatan dan tetapan Aplikasi.
+
+Kamera: hanya digunakan apabila anda mengimbas resit atau kod bar. Pengecaman teks (OCR) dan pembacaan kod bar berjalan pada peranti anda. Imej tidak dihantar kepada kami atau mana-mana pihak ketiga.
+
+## 4. Penyimpanan dan perlindungan
+
+Data disimpan secara setempat. Medan sensitif dan fail lampiran disulitkan dengan kunci yang dilindungi oleh Android Keystore. Anda boleh mengaktifkan Kunci Aplikasi (biometrik atau bukti kelayakan peranti). Aplikasi melumpuhkan sandaran awan Android, jadi sandaran sistem tidak menyalin data anda ke pelayan Google.
+
+## 5. Pihak ketiga
+
+- **Google Play** memproses pembayaran dan langganan mengikut dasar privasi Google sendiri.
+- **RevenueCat** (SDK pembelian) menerima pengecam tanpa nama, status pembelian dan langganan anda, serta maklumat asas peranti dan Aplikasi, untuk mengesahkan hak premium anda. Ia tidak menerima barang, foto atau dokumen anda.
+
+Kami tidak menjual data anda dan tidak berkongsinya untuk tujuan pengiklanan.
+
+## 6. Sandaran, eksport dan perkongsian
+
+Fail sandaran (`.swbackup`), fail CSV dan laporan PDF hanya dicipta apabila anda memintanya. Ia mungkin mengandungi data peribadi anda. Anda memilih tempat menyimpan atau menghantarnya, dan anda bertanggungjawab memastikannya selamat. Setelah fail keluar daripada Aplikasi, dasar ini tidak lagi mengawalnya.
+
+## 7. Kebenaran
+
+- Kamera: mengimbas resit dan kod bar.
+- Pemberitahuan: peringatan waranti dan penyelenggaraan.
+- Berjalan selepas peranti dimulakan semula: memulihkan peringatan yang dijadualkan.
+- Internet dan status rangkaian: mengesahkan pembelian.
+
+## 8. Pengekalan dan pemadaman
+
+Data kekal pada peranti anda sehingga anda memadamnya. Barang yang dipadam masuk ke "Baru dipadam" sebelum dibuang sepenuhnya. Menyahpasang Aplikasi membuang data setempatnya. Oleh sebab kami tidak menyimpan salinan, kami tidak dapat memulihkan data yang hilang, jadi buat sandaran.
+
+## 9. Hak anda
+
+Data anda berada pada peranti anda, jadi anda boleh melihat, menyunting, mengeksport dan memadamnya sendiri dalam Aplikasi. Bergantung pada tempat tinggal anda (contohnya EU/UK di bawah GDPR, atau California di bawah CCPA), anda mungkin berhak mengakses, membetulkan, memadam, menyekat, memindahkan atau membantah pemprosesan data anda, dan membuat aduan kepada pihak berkuasa penyeliaan. Hubungi kami di support@xocami.com. Undang-undang mandatori di tempat tinggal anda terus terpakai.
+
+## 10. Kanak-kanak
+
+Aplikasi tidak ditujukan kepada kanak-kanak di bawah 13 tahun, dan kami tidak dengan sengaja mengumpul data mereka. Jika undang-undang tempatan menetapkan umur yang lebih tinggi (sehingga 16 tahun, contohnya di EU), ibu bapa atau penjaga mesti bersetuju dengan penggunaan Aplikasi.
+
+## 11. Perubahan
+
+Kami mungkin mengemas kini dasar ini. Versi baharu berkuat kuasa apabila diterbitkan dengan tarikh baharu. Untuk perubahan penting, kami akan memberi notis dalam Aplikasi atau di halaman kedai.
+
+## 12. Hubungi kami
+
+Xocami Studio, Vietnam · support@xocami.com
