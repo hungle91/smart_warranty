@@ -1100,6 +1100,12 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => 'Markeren als gedaan?';
+
+  @override
+  String get remConfirmSnoozeTitle => 'Deze herinnering uitstellen?';
+
+  @override
   String get remActionDone => 'Klaar';
 
   @override

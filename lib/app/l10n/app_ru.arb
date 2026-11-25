@@ -296,6 +296,8 @@
   "remTitleToday": "Гарантия на «{name}» заканчивается сегодня",
   "remEndsOn": "Гарантия заканчивается: {date}",
   "remNextDates": "Следующие напоминания: {dates}",
+  "remConfirmDoneTitle": "Отметить как выполненное?",
+  "remConfirmSnoozeTitle": "Отложить это напоминание?",
   "remActionDone": "Готово",
   "remDoneSnack": "Отмечено как выполненное",
   "remSnoozedSevenDays": "Отложено на 7 дней",

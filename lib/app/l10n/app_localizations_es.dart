@@ -1100,6 +1100,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => '¿Marcar como hecho?';
+
+  @override
+  String get remConfirmSnoozeTitle => '¿Posponer este recordatorio?';
+
+  @override
   String get remActionDone => 'Hecho';
 
   @override

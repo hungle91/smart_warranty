@@ -296,6 +296,8 @@
   "remTitleToday": "La garantía de {name} termina hoy",
   "remEndsOn": "La garantía termina: {date}",
   "remNextDates": "Próximos recordatorios: {dates}",
+  "remConfirmDoneTitle": "¿Marcar como hecho?",
+  "remConfirmSnoozeTitle": "¿Posponer este recordatorio?",
   "remActionDone": "Hecho",
   "remDoneSnack": "Marcado como hecho",
   "remSnoozedSevenDays": "Pospuesto 7 días",

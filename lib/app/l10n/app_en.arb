@@ -733,6 +733,8 @@
       }
     }
   },
+  "remConfirmDoneTitle": "Mark as done?",
+  "remConfirmSnoozeTitle": "Snooze this reminder?",
   "remActionDone": "Done",
   "remDoneSnack": "Marked as done",
   "remSnoozedSevenDays": "Snoozed for 7 days",

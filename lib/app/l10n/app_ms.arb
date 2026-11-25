@@ -296,6 +296,8 @@
   "remTitleToday": "Waranti {name} tamat hari ini",
   "remEndsOn": "Waranti tamat: {date}",
   "remNextDates": "Peringatan seterusnya: {dates}",
+  "remConfirmDoneTitle": "Tandakan selesai?",
+  "remConfirmSnoozeTitle": "Tangguhkan peringatan ini?",
   "remActionDone": "Selesai",
   "remDoneSnack": "Ditandakan sebagai selesai",
   "remSnoozedSevenDays": "Ditunda selama 7 hari",

@@ -623,6 +623,8 @@
   "remTitleToday": "Bảo hành {name} hết hạn hôm nay",
   "remEndsOn": "Ngày cuối bảo hành: {date}",
   "remNextDates": "Nhắc tiếp: {dates}",
+  "remConfirmDoneTitle": "Đánh dấu đã xong?",
+  "remConfirmSnoozeTitle": "Hoãn nhắc này?",
   "remActionDone": "Đã xong",
   "remDoneSnack": "Đã đánh dấu xong",
   "remSnoozedSevenDays": "Đã hoãn 7 ngày",

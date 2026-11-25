@@ -296,6 +296,8 @@
   "remTitleToday": "La garantie de {name} se termine aujourd’hui",
   "remEndsOn": "Fin de la garantie : {date}",
   "remNextDates": "Prochains rappels : {dates}",
+  "remConfirmDoneTitle": "Marquer comme terminé ?",
+  "remConfirmSnoozeTitle": "Reporter ce rappel ?",
   "remActionDone": "Terminé",
   "remDoneSnack": "Marqué comme terminé",
   "remSnoozedSevenDays": "Reporté de 7 jours",

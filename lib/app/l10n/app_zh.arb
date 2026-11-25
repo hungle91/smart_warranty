@@ -296,6 +296,8 @@
   "remTitleToday": "{name} 的保修今天结束",
   "remEndsOn": "保修结束日期：{date}",
   "remNextDates": "后续提醒：{dates}",
+  "remConfirmDoneTitle": "标记为已完成？",
+  "remConfirmSnoozeTitle": "推迟此提醒？",
   "remActionDone": "完成",
   "remDoneSnack": "已标记为完成",
   "remSnoozedSevenDays": "已推迟 7 天",

@@ -296,6 +296,8 @@
   "remTitleToday": "{name}の保証は今日終了します",
   "remEndsOn": "保証終了日：{date}",
   "remNextDates": "次のリマインダー: {dates}",
+  "remConfirmDoneTitle": "完了にしますか？",
+  "remConfirmSnoozeTitle": "このリマインダーを延期しますか？",
   "remActionDone": "完了",
   "remDoneSnack": "完了にしました",
   "remSnoozedSevenDays": "7日間スヌーズしました",

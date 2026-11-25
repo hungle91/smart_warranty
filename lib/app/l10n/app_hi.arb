@@ -296,6 +296,8 @@
   "remTitleToday": "{name} की वारंटी आज समाप्त होगी",
   "remEndsOn": "वारंटी समाप्ति: {date}",
   "remNextDates": "अगले रिमाइंडर: {dates}",
+  "remConfirmDoneTitle": "पूरा हुआ चिह्नित करें?",
+  "remConfirmSnoozeTitle": "इस रिमाइंडर को स्थगित करें?",
   "remActionDone": "हो गया",
   "remDoneSnack": "पूरा हुआ चिह्नित किया गया",
   "remSnoozedSevenDays": "7 दिन के लिए टाला गया",

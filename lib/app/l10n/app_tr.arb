@@ -296,6 +296,8 @@
   "remTitleToday": "{name} garantisi bugün bitiyor",
   "remEndsOn": "Garanti bitişi: {date}",
   "remNextDates": "Sonraki hatırlatmalar: {dates}",
+  "remConfirmDoneTitle": "Tamamlandı olarak işaretlensin mi?",
+  "remConfirmSnoozeTitle": "Bu hatırlatma ertelensin mi?",
   "remActionDone": "Tamam",
   "remDoneSnack": "Tamamlandı olarak işaretlendi",
   "remSnoozedSevenDays": "7 gün ertelendi",

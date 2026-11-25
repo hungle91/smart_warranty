@@ -296,6 +296,8 @@
   "remTitleToday": "Garantie für {name} endet heute",
   "remEndsOn": "Garantie endet: {date}",
   "remNextDates": "Nächste Erinnerungen: {dates}",
+  "remConfirmDoneTitle": "Als erledigt markieren?",
+  "remConfirmSnoozeTitle": "Diese Erinnerung verschieben?",
   "remActionDone": "Erledigt",
   "remDoneSnack": "Als erledigt markiert",
   "remSnoozedSevenDays": "Um 7 Tage verschoben",

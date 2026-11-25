@@ -1149,6 +1149,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => 'وضع علامة كمكتمل؟';
+
+  @override
+  String get remConfirmSnoozeTitle => 'تأجيل هذا التذكير؟';
+
+  @override
   String get remActionDone => 'تم';
 
   @override

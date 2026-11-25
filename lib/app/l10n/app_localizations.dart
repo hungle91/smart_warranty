@@ -1873,6 +1873,18 @@ abstract class AppLocalizations {
   /// **'Next reminders: {dates}'**
   String remNextDates(String dates);
 
+  /// No description provided for @remConfirmDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done?'**
+  String get remConfirmDoneTitle;
+
+  /// No description provided for @remConfirmSnoozeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze this reminder?'**
+  String get remConfirmSnoozeTitle;
+
   /// No description provided for @remActionDone.
   ///
   /// In en, this message translates to:

@@ -1097,6 +1097,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => 'पूरा हुआ चिह्नित करें?';
+
+  @override
+  String get remConfirmSnoozeTitle => 'इस रिमाइंडर को स्थगित करें?';
+
+  @override
   String get remActionDone => 'हो गया';
 
   @override

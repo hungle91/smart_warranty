@@ -56,8 +56,44 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     );
   }
 
+  Future<bool> _confirm({
+    required String title,
+    required String name,
+    required String action,
+  }) async {
+    final l = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(name),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+    return ok == true && mounted;
+  }
+
+  String _name(ReminderEntry entry) =>
+      entry.isCustom ? entry.reminder.title : entry.source.itemName;
+
   Future<bool> _done(ReminderEntry entry) async {
     final l = AppLocalizations.of(context);
+    if (!await _confirm(
+      title: l.remConfirmDoneTitle,
+      name: _name(entry),
+      action: l.remActionDone,
+    )) {
+      return false;
+    }
     final controller = ref.read(reminderControllerProvider);
     final undo = await controller.markDone(entry.source);
     if (!mounted) return undo != null;
@@ -71,6 +107,13 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
 
   Future<bool> _snooze(ReminderEntry entry) async {
     final l = AppLocalizations.of(context);
+    if (!await _confirm(
+      title: l.remConfirmSnoozeTitle,
+      name: _name(entry),
+      action: snoozeLabelText(l, entry.snoozeLabel!),
+    )) {
+      return false;
+    }
     final controller = ref.read(reminderControllerProvider);
     final result = await controller.snooze(entry.source);
     if (!mounted) return result != null;

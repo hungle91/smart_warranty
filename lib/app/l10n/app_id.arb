@@ -296,6 +296,8 @@
   "remTitleToday": "Garansi {name} berakhir hari ini",
   "remEndsOn": "Garansi berakhir: {date}",
   "remNextDates": "Pengingat berikutnya: {dates}",
+  "remConfirmDoneTitle": "Tandai selesai?",
+  "remConfirmSnoozeTitle": "Tunda pengingat ini?",
   "remActionDone": "Selesai",
   "remDoneSnack": "Ditandai selesai",
   "remSnoozedSevenDays": "Ditunda 7 hari",

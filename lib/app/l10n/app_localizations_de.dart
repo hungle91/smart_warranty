@@ -1104,6 +1104,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => 'Als erledigt markieren?';
+
+  @override
+  String get remConfirmSnoozeTitle => 'Diese Erinnerung verschieben?';
+
+  @override
   String get remActionDone => 'Erledigt';
 
   @override

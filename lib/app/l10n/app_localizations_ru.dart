@@ -1126,6 +1126,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => 'Отметить как выполненное?';
+
+  @override
+  String get remConfirmSnoozeTitle => 'Отложить это напоминание?';
+
+  @override
   String get remActionDone => 'Готово';
 
   @override

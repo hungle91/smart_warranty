@@ -1103,6 +1103,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => 'Marquer comme terminé ?';
+
+  @override
+  String get remConfirmSnoozeTitle => 'Reporter ce rappel ?';
+
+  @override
   String get remActionDone => 'Terminé';
 
   @override

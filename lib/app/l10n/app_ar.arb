@@ -296,6 +296,8 @@
   "remTitleToday": "ينتهي ضمان {name} اليوم",
   "remEndsOn": "ينتهي الضمان: {date}",
   "remNextDates": "التذكيرات التالية: {dates}",
+  "remConfirmDoneTitle": "وضع علامة كمكتمل؟",
+  "remConfirmSnoozeTitle": "تأجيل هذا التذكير؟",
   "remActionDone": "تم",
   "remDoneSnack": "تم وضع علامة الإنجاز",
   "remSnoozedSevenDays": "تم التأجيل 7 أيام",

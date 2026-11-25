@@ -17,6 +17,16 @@ import 'package:smart_warranty/features/taxonomy/providers.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
 
+Future<void> confirmDialog(WidgetTester tester) async {
+  await tester.tap(
+    find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(FilledButton),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(() async {
     await initializeDateFormatting('en');
@@ -188,6 +198,9 @@ void main() {
     await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 7)]);
     await tester.tap(find.widgetWithText(FilledButton, 'Done'));
     await tester.pumpAndSettle();
+    expect(find.text('Mark as done?'), findsOneWidget);
+    expect(store.all.single.reminder.status, ReminderStatus.open);
+    await confirmDialog(tester);
     expect(store.all.single.reminder.status, ReminderStatus.done);
     expect(rescheduled, 1);
     expect(find.text('Upcoming (0)'), findsOneWidget);
@@ -197,6 +210,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.all.single.reminder.status, ReminderStatus.open);
     expect(rescheduled, 2);
+    expect(find.text('Upcoming (1)'), findsOneWidget);
+  });
+
+  testWidgets('Cancel in the confirm dialog changes nothing', (tester) async {
+    await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 7)]);
+    await tester.tap(find.text('Snooze 7 days'));
+    await tester.pumpAndSettle();
+    expect(find.text('Snooze this reminder?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(store.saves, 0);
     expect(find.text('Upcoming (1)'), findsOneWidget);
   });
 
@@ -212,6 +236,7 @@ void main() {
       const Offset(600, 0),
     );
     await tester.pumpAndSettle();
+    await confirmDialog(tester);
     expect(
       store.byId('warranty:Washer:7').reminder.status,
       ReminderStatus.done,
@@ -222,6 +247,7 @@ void main() {
       const Offset(-600, 0),
     );
     await tester.pumpAndSettle();
+    await confirmDialog(tester);
     expect(store.byId('warranty:Fridge:30').reminder.snoozedUntil, today + 7);
     expect(find.text('Snoozed for 7 days'), findsOneWidget);
   });
@@ -230,6 +256,7 @@ void main() {
     await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 30)]);
     await tester.tap(find.text('Snooze 7 days'));
     await tester.pumpAndSettle();
+    await confirmDialog(tester);
     expect(store.all.single.reminder.snoozedUntil, today + 7);
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();

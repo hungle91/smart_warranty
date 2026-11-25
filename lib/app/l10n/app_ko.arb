@@ -296,6 +296,8 @@
   "remTitleToday": "{name} 보증이 오늘 끝나요",
   "remEndsOn": "보증 종료일: {date}",
   "remNextDates": "다음 알림: {dates}",
+  "remConfirmDoneTitle": "완료로 표시할까요?",
+  "remConfirmSnoozeTitle": "이 알림을 미룰까요?",
   "remActionDone": "완료",
   "remDoneSnack": "완료로 표시했어요",
   "remSnoozedSevenDays": "7일 뒤로 미뤘어요",

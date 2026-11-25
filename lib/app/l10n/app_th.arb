@@ -296,6 +296,8 @@
   "remTitleToday": "การรับประกัน {name} หมดอายุวันนี้",
   "remEndsOn": "การรับประกันสิ้นสุด: {date}",
   "remNextDates": "การเตือนครั้งถัดไป: {dates}",
+  "remConfirmDoneTitle": "ทำเครื่องหมายว่าเสร็จแล้ว?",
+  "remConfirmSnoozeTitle": "เลื่อนการเตือนนี้?",
   "remActionDone": "เสร็จแล้ว",
   "remDoneSnack": "ทำเครื่องหมายว่าเสร็จแล้ว",
   "remSnoozedSevenDays": "เลื่อนไป 7 วันแล้ว",

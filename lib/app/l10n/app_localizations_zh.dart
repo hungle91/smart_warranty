@@ -1065,6 +1065,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get remConfirmDoneTitle => '标记为已完成？';
+
+  @override
+  String get remConfirmSnoozeTitle => '推迟此提醒？';
+
+  @override
   String get remActionDone => '完成';
 
   @override
@@ -3283,6 +3289,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String remNextDates(String dates) {
     return '後續提醒：$dates';
   }
+
+  @override
+  String get remConfirmDoneTitle => '標記為已完成？';
+
+  @override
+  String get remConfirmSnoozeTitle => '延後此提醒？';
 
   @override
   String get remActionDone => '完成';
