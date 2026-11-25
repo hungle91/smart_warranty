@@ -45,9 +45,22 @@ class CsvImportState {
 
   bool get nameMatched => assignments.containsValue(CsvField.name);
 
-  CsvMapping get mapping => CsvMapping({
-    for (final e in assignments.entries) e.value: e.key,
-  }, headerCurrency: analysis?.mapping.headerCurrency);
+  /// Only a column still matched to Price keeps the currency its header named.
+  CsvMapping get mapping {
+    final priceColumn = analysis?.mapping.columns[CsvField.price];
+    final keepsHeaderCurrency =
+        priceColumn != null && assignments[priceColumn] == CsvField.price;
+    return CsvMapping(
+      {for (final e in assignments.entries) e.value: e.key},
+      headerCurrency: keepsHeaderCurrency
+          ? analysis?.mapping.headerCurrency
+          : null,
+    );
+  }
+
+  bool isUnrecognised(int column) =>
+      analysis!.unrecognized.contains(column) &&
+      !assignments.containsKey(column);
 
   CsvImportState copyWith({
     CsvImportStage? stage,
@@ -80,16 +93,24 @@ class CsvImportController extends Notifier<CsvImportState> {
   @override
   CsvImportState build() => const CsvImportState();
 
+  var _picking = false;
+
   Future<void> pickFile() async {
-    final picked = await ref.read(csvFilePickerProvider).pick();
-    if (!ref.mounted) return;
-    switch (picked) {
-      case Err(:final failure):
-        state = state.copyWith(fileError: _fileError(failure));
-      case Ok(value: null):
-        break;
-      case Ok(:final value?):
-        _open(value);
+    if (_picking) return;
+    _picking = true;
+    try {
+      final picked = await ref.read(csvFilePickerProvider).pick();
+      if (!ref.mounted) return;
+      switch (picked) {
+        case Err(:final failure):
+          state = state.copyWith(fileError: _fileError(failure));
+        case Ok(value: null):
+          state = state.copyWith(clearFileError: true);
+        case Ok(:final value?):
+          _open(value);
+      }
+    } finally {
+      _picking = false;
     }
   }
 
@@ -99,7 +120,13 @@ class CsvImportController extends Notifier<CsvImportState> {
       : CsvFileError.unreadable;
 
   void _open(CsvPicked file) {
-    final analysis = analyzeCsv(file.bytes);
+    final CsvAnalysis analysis;
+    try {
+      analysis = analyzeCsv(file.bytes);
+    } on Object {
+      state = state.copyWith(fileError: CsvFileError.unreadable);
+      return;
+    }
     if (analysis.rows.every((r) => r.every((c) => c.trim().isEmpty))) {
       state = state.copyWith(fileError: CsvFileError.empty);
       return;
@@ -110,7 +137,7 @@ class CsvImportController extends Notifier<CsvImportState> {
       analysis: analysis,
       assignments: {
         for (final e in analysis.mapping.columns.entries)
-          if (e.key != CsvField.status) e.value: e.key,
+          if (csvMappableFields.contains(e.key)) e.value: e.key,
       },
       clearFileError: true,
     );
@@ -121,22 +148,36 @@ class CsvImportController extends Notifier<CsvImportState> {
     final next = {...state.assignments}
       ..removeWhere((c, f) => c == column || f == field);
     if (field != null) next[column] = field;
-    state = state.copyWith(assignments: next);
+    state = state.copyWith(assignments: next, failed: false);
   }
 
   /// Free items still allowed, null for Premium.
-  Future<int?> room() async {
+  Future<int?> _remainingSlots() async {
     if (ref.read(entitlementProvider) == Entitlement.premium) return null;
     final used = await ref.read(itemRepositoryProvider).countLive();
     final left = FreeLimits.items - used;
     return left < 0 ? 0 : left;
   }
 
-  Future<void> run(String Function(Classifier) displayName) async {
+  /// [onFull] runs when a Free list has no room left; it resolves to true
+  /// only if the user became Premium, and the import then goes ahead.
+  Future<void> run(
+    String Function(Classifier) displayName, {
+    required Future<bool> Function() onFull,
+  }) async {
     final analysis = state.analysis;
     if (analysis == null || !state.nameMatched || state.busy) return;
     state = state.copyWith(busy: true, failed: false);
-    final maxItems = await room();
+    var maxItems = await _remainingSlots();
+    if (maxItems == 0) {
+      final upgraded = await onFull();
+      if (!ref.mounted) return;
+      if (!upgraded) {
+        state = state.copyWith(busy: false);
+        return;
+      }
+      maxItems = await _remainingSlots();
+    }
     final result = await ref
         .read(csvImporterProvider)
         .import(

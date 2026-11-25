@@ -41,10 +41,10 @@ class CsvExportService {
     try {
       final now = clock();
       final all = await items.watchAll().first;
-      final cn = await _names(categories, displayName);
+      final categoryNames = await _names(categories, displayName);
       final text = exporter.export(
         all,
-        categoryNames: cn,
+        categoryNames: categoryNames,
         roomNames: await _names(rooms, displayName),
         today: now,
         expiringSoonDays: expiringSoonDays(),

@@ -16,64 +16,72 @@ import 'csv_labels.dart';
 class CsvImportPage extends ConsumerWidget {
   const CsvImportPage({super.key});
 
-  Future<void> _import(BuildContext context, WidgetRef ref) async {
+  Future<void> _import(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final controller = ref.read(csvImportProvider.notifier);
-    if (await controller.room() == 0) {
-      if (!context.mounted) return;
-      if (!await openPaywall(context, BlockReason.itemsLimit)) return;
-    }
-    await controller.run((c) => classifierDisplayName(l, c));
+    return ref
+        .read(csvImportProvider.notifier)
+        .run(
+          (c) => classifierDisplayName(l, c),
+          onFull: () => openPaywall(context, BlockReason.itemsLimit),
+        );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(csvImportProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(l.csvImportTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(Space.lg),
-        children: switch (state.stage) {
-          CsvImportStage.pick => _pick(context, ref, state),
-          CsvImportStage.map => _map(context, ref, state),
-          CsvImportStage.result => _result(context, state),
-        },
-      ),
-      bottomNavigationBar: state.stage == CsvImportStage.map
-          ? SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(Space.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (!state.nameMatched)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Space.sm),
-                        child: Text(l.csvMapNameRequired),
-                      ),
-                    if (state.failed)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Space.sm),
-                        child: Text(
-                          l.csvImportFailed,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
+    return PopScope(
+      canPop: !state.busy,
+      child: Scaffold(
+        appBar: AppBar(title: Text(l.csvImportTitle)),
+        body: ListView(
+          padding: const EdgeInsets.all(Space.lg),
+          children: switch (state.stage) {
+            CsvImportStage.pick => _pick(context, ref, state),
+            CsvImportStage.map => _map(context, ref, state),
+            CsvImportStage.result => _result(context, state),
+          },
+        ),
+        bottomNavigationBar: state.stage == CsvImportStage.map
+            ? SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.lg),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (state.busy)
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: Space.sm),
+                          child: LinearProgressIndicator(),
+                        ),
+                      if (!state.nameMatched)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.sm),
+                          child: Text(l.csvMapNameRequired),
+                        ),
+                      if (state.failed)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: Space.sm),
+                          child: Text(
+                            l.csvImportFailed,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
                           ),
                         ),
+                      FilledButton(
+                        onPressed: state.nameMatched && !state.busy
+                            ? () => _import(context, ref)
+                            : null,
+                        child: Text(l.csvImportAction),
                       ),
-                    FilledButton(
-                      onPressed: state.nameMatched && !state.busy
-                          ? () => _import(context, ref)
-                          : null,
-                      child: Text(l.csvImportAction),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            )
-          : null,
+              )
+            : null,
+      ),
     );
   }
 
@@ -121,8 +129,7 @@ class CsvImportPage extends ConsumerWidget {
           header: header,
           sample: sample != null && i < sample.length ? sample[i] : '',
           field: s.assignments[i],
-          flagged:
-              analysis.unrecognized.contains(i) && s.assignments[i] == null,
+          flagged: s.isUnrecognised(i),
           onChanged: (f) => controller.assign(i, f),
         ),
       const SizedBox(height: Space.lg),

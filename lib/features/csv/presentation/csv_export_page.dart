@@ -41,6 +41,10 @@ class _CsvExportPageState extends ConsumerState<CsvExportPage> {
 
   Future<void> _export() async {
     final l = AppLocalizations.of(context);
+    final gate = await ref.read(featureGateProvider)(const CsvExport());
+    if (!mounted) return;
+    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+    if (!mounted) return;
     setState(() => _busy = true);
     final result = await ref
         .read(csvExportServiceProvider)

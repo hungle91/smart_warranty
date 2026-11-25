@@ -241,6 +241,40 @@ void main() {
     expect(find.text('The file is larger than 5 MB.'), findsOneWidget);
   });
 
+  testWidgets('a currency named in the price header is passed on', (
+    tester,
+  ) async {
+    picker.next = _file('name,Preis EUR\nTV,5\n');
+    await pump(tester);
+    await choose(tester);
+    await tapImport(tester);
+    expect(importer.calls.single.mapping!.headerCurrency, 'EUR');
+  });
+
+  testWidgets('skipping the price column drops the currency of its header', (
+    tester,
+  ) async {
+    picker.next = _file('name,Preis EUR\nTV,5\n');
+    await pump(tester);
+    await choose(tester);
+    await tester.tap(find.byKey(const Key('csv-col-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip').last);
+    await tester.pumpAndSettle();
+    await tapImport(tester);
+    expect(importer.calls.single.mapping!.headerCurrency, isNull);
+  });
+
+  testWidgets('cancelling the picker clears an earlier error', (tester) async {
+    picker.next = _file('name\n');
+    await pump(tester);
+    await choose(tester);
+    expect(find.text('The file has no data rows.'), findsOneWidget);
+    picker.next = const Ok(null);
+    await choose(tester);
+    expect(find.text('The file has no data rows.'), findsNothing);
+  });
+
   testWidgets('closing the file dialog is not an error', (tester) async {
     picker.next = const Ok(null);
     await pump(tester);

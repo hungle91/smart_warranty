@@ -74,6 +74,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     required Entitlement entitlement,
+    String open = 'export',
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -85,9 +86,17 @@ void main() {
           path: '/',
           builder: (context, _) => Consumer(
             builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                onPressed: () => openCsvExport(context, ref),
-                child: const Text('export'),
+              body: Column(
+                children: [
+                  TextButton(
+                    onPressed: () => openCsvExport(context, ref),
+                    child: const Text('export'),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push('/settings/csv-export'),
+                    child: const Text('direct'),
+                  ),
+                ],
               ),
             ),
           ),
@@ -137,7 +146,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('export'));
+    await tester.tap(find.text(open));
     await tester.pumpAndSettle();
   }
 
@@ -145,6 +154,17 @@ void main() {
     await pump(tester, entitlement: Entitlement.free);
     expect(find.text('paywall:csv_export'), findsOneWidget);
     expect(find.text('Separator'), findsNothing);
+  });
+
+  testWidgets('opening the page directly still stops Free at the paywall', (
+    tester,
+  ) async {
+    await pump(tester, entitlement: Entitlement.free, open: 'direct');
+    expect(find.text('Separator'), findsOneWidget);
+    await tester.tap(find.text('Export').last);
+    await _settle(tester);
+    expect(find.text('paywall:csv_export'), findsOneWidget);
+    expect(exporter.delimiters, isEmpty);
   });
 
   testWidgets('Premium picks a semicolon and the exporter receives it', (
