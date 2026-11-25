@@ -59,6 +59,7 @@ class LabeledField extends StatelessWidget {
     this.large = false,
     this.requiredHint,
     this.mergeSemantics = true,
+    this.hideLabel = false,
   });
 
   final String label;
@@ -66,6 +67,9 @@ class LabeledField extends StatelessWidget {
   final bool large;
   final String? requiredHint;
   final bool mergeSemantics;
+
+  /// Keeps the label's space but paints nothing, to align with a neighbour.
+  final bool hideLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -86,26 +90,31 @@ class LabeledField extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(bottom: large ? 6 : 4),
           child: ExcludeSemantics(
-            child: Text.rich(
-              TextSpan(
-                text: label,
-                children: [
-                  if (hint != null) ...[
-                    TextSpan(
-                      text: ' *',
-                      style: TextStyle(color: scheme.error),
-                    ),
-                    TextSpan(
-                      text: ' ($hint)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        color: scheme.onSurfaceVariant,
+            child: Opacity(
+              opacity: hideLabel ? 0 : 1,
+              child: Text.rich(
+                TextSpan(
+                  text: label,
+                  children: [
+                    if (hint != null) ...[
+                      TextSpan(
+                        text: ' *',
+                        style: TextStyle(color: scheme.error),
                       ),
-                    ),
+                      TextSpan(
+                        text: ' ($hint)',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w400,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
+                style: base,
+                maxLines: hideLabel ? 1 : null,
+                overflow: hideLabel ? TextOverflow.clip : null,
               ),
-              style: base,
             ),
           ),
         ),
@@ -258,11 +267,11 @@ class MoneyField extends StatelessWidget {
         const SizedBox(width: 12),
         SizedBox(
           width: width,
-          child: Padding(
-            // Aligns the picker with the price box; a visible currency label
-            // has no l10n key yet.
-            padding: const EdgeInsets.only(top: 20),
-            child: Semantics(label: currencyLabel, child: picker),
+          // A visible currency label has no l10n key yet.
+          child: LabeledField(
+            label: currencyLabel ?? '',
+            hideLabel: true,
+            child: picker,
           ),
         ),
       ],

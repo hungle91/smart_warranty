@@ -380,6 +380,18 @@ void main() {
     expect(repo.created.single.price, const Money(125050, 'USD'));
   });
 
+  testWidgets('price box and currency box share the same top and height', (
+    tester,
+  ) async {
+    await openForm(tester);
+    final price = tester.getRect(field('Giá'));
+    final currency = tester.getRect(
+      find.byType(DropdownButtonFormField<String>),
+    );
+    expect(currency.top, price.top);
+    expect(currency.height, price.height);
+  });
+
   testWidgets('an invalid price shows an error and blocks saving', (
     tester,
   ) async {
