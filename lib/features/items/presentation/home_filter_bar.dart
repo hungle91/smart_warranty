@@ -16,14 +16,14 @@ import '../domain/item_query.dart';
 
 const searchDebounce = Duration(milliseconds: 300);
 
-class HomeFilterBar extends ConsumerStatefulWidget {
-  const HomeFilterBar({super.key});
+class HomeSearchBar extends ConsumerStatefulWidget {
+  const HomeSearchBar({super.key});
 
   @override
-  ConsumerState<HomeFilterBar> createState() => _HomeFilterBarState();
+  ConsumerState<HomeSearchBar> createState() => _HomeSearchBarState();
 }
 
-class _HomeFilterBarState extends ConsumerState<HomeFilterBar> {
+class _HomeSearchBarState extends ConsumerState<HomeSearchBar> {
   late final _text = TextEditingController(
     text: ref.read(homeFiltersProvider).text,
   );
@@ -59,90 +59,103 @@ class _HomeFilterBarState extends ConsumerState<HomeFilterBar> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final filters = ref.watch(homeFiltersProvider);
     ref.listen(homeFiltersProvider.select((f) => f.clears), (_, _) {
       _debounce?.cancel();
       _text.clear();
     });
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.lg,
-            Space.sm,
-            Space.lg,
-            Space.xs,
-          ),
-          child: SearchBar(
-            controller: _text,
-            hintText: l.homeSearchHint,
-            leading: const Icon(AppIcons.magnifyingGlass),
-            textInputAction: TextInputAction.search,
-            onChanged: _typed,
-            trailing: [
-              if (_text.text.isNotEmpty)
-                IconButton(
-                  tooltip: l.clearSearch,
-                  icon: const Icon(AppIcons.x),
-                  onPressed: _clearText,
-                ),
-            ],
-          ),
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        Space.lg,
+        Space.sm,
+        Space.lg,
+        Space.sm,
+      ),
+      child: SearchBar(
+        constraints: const BoxConstraints(minHeight: 52),
+        elevation: const WidgetStatePropertyAll(1),
+        backgroundColor: WidgetStatePropertyAll(
+          theme.colorScheme.surfaceContainerLowest,
         ),
-        Padding(
-          padding: const EdgeInsetsDirectional.only(
-            start: Space.lg,
-            end: Space.sm,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _StatusChip(
-                        label: l.filterAll,
-                        value: StatusFilter.all,
-                        current: filters.status,
-                      ),
-                      _StatusChip(
-                        label: l.statusExpiringSoon,
-                        value: StatusFilter.expiringSoon,
-                        current: filters.status,
-                      ),
-                      _StatusChip(
-                        label: l.statusExpired,
-                        value: StatusFilter.expired,
-                        current: filters.status,
-                      ),
-                      _StatusChip(
-                        label: l.attentionTitle,
-                        value: StatusFilter.attention,
-                        current: filters.status,
-                      ),
-                      _ClassifierChip(
-                        kind: ClassifierKind.category,
-                        label: l.fieldCategory,
-                        filter: filters.category,
-                        onPicked: _filters.setCategory,
-                      ),
-                      _ClassifierChip(
-                        kind: ClassifierKind.room,
-                        label: l.fieldRoom,
-                        filter: filters.room,
-                        onPicked: _filters.setRoom,
-                      ),
-                    ],
+        side: WidgetStatePropertyAll(
+          BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
+        controller: _text,
+        hintText: l.homeSearchHint,
+        leading: const Icon(AppIcons.magnifyingGlass),
+        textInputAction: TextInputAction.search,
+        onChanged: _typed,
+        trailing: [
+          if (_text.text.isNotEmpty)
+            IconButton(
+              tooltip: l.clearSearch,
+              icon: const Icon(AppIcons.x),
+              onPressed: _clearText,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeFilterChips extends ConsumerWidget {
+  const HomeFilterChips({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final filters = ref.watch(homeFiltersProvider);
+    final controller = ref.read(homeFiltersProvider.notifier);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: Space.lg, end: Space.sm),
+      child: Row(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  _StatusChip(
+                    label: l.filterAll,
+                    value: StatusFilter.all,
+                    current: filters.status,
                   ),
-                ),
+                  _StatusChip(
+                    label: l.statusExpiringSoon,
+                    value: StatusFilter.expiringSoon,
+                    current: filters.status,
+                  ),
+                  _StatusChip(
+                    label: l.statusExpired,
+                    value: StatusFilter.expired,
+                    current: filters.status,
+                  ),
+                  _StatusChip(
+                    label: l.attentionTitle,
+                    value: StatusFilter.attention,
+                    current: filters.status,
+                  ),
+                  _ClassifierChip(
+                    kind: ClassifierKind.category,
+                    label: l.fieldCategory,
+                    filter: filters.category,
+                    onPicked: controller.setCategory,
+                  ),
+                  _ClassifierChip(
+                    kind: ClassifierKind.room,
+                    label: l.fieldRoom,
+                    filter: filters.room,
+                    onPicked: controller.setRoom,
+                  ),
+                ],
               ),
-              _SortMenu(current: filters.sort, onSelected: _filters.setSort),
-            ],
+            ),
           ),
-        ),
-      ],
+          _SortMenu(current: filters.sort, onSelected: controller.setSort),
+        ],
+      ),
     );
   }
 }

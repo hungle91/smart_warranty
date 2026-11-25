@@ -177,6 +177,10 @@ void main() {
       ]);
     });
 
+    test('active starts the day after the threshold day', () async {
+      expect(await names(q(status: StatusFilter.active)), ['day 31']);
+    });
+
     test('expired starts the day after the end', () async {
       expect(await names(q(status: StatusFilter.expired)), ['yesterday']);
     });
@@ -445,6 +449,7 @@ void main() {
       await add('none');
       final s = await summary();
       expect(s.total, 6);
+      expect(s.active, 1);
       expect(s.expiringSoon, 2);
       expect(s.expired, 2);
     });

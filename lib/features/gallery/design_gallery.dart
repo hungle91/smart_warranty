@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/phosphor_icons.dart';
 import '../../app/theme/spacing.dart';
-import '../../app/theme/status_colors.dart';
 import '../../core/entitlements/feature_gate.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/paywall_card.dart';
@@ -11,9 +10,9 @@ import '../../core/widgets/pro_badge.dart';
 import '../items/domain/item.dart';
 import '../items/domain/warranty_period.dart';
 import '../items/presentation/item_card.dart';
-import '../items/presentation/summary_tile.dart';
 import '../warranty/domain/warranty_status.dart';
 import '../warranty/presentation/status_badge.dart';
+import '../warranty/presentation/warranty_ring.dart';
 
 /// One card per warranty status, relative to [today].
 class GalleryItemCards extends StatelessWidget {
@@ -80,45 +79,27 @@ class GalleryBadges extends StatelessWidget {
   );
 }
 
-class GallerySummaryTiles extends StatelessWidget {
-  const GallerySummaryTiles({super.key});
+class GalleryWarrantyRing extends StatelessWidget {
+  const GalleryWarrantyRing({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final colors = theme.extension<StatusColors>()!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SummaryTile(
-          child: Text(l.tileItems(12), style: theme.textTheme.titleMedium),
-        ),
-        const SizedBox(height: Space.sm),
-        SummaryTile(
-          child: Row(
-            children: [
-              Icon(
-                AppIcons.warningCircle,
-                size: 18,
-                color: colors.expiringSoon.fg,
-              ),
-              const SizedBox(width: Space.xs),
-              Text(l.tileExpiringSoon(3), style: theme.textTheme.titleSmall),
-            ],
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: Center(
+          child: WarrantyRing(
+            active: 19,
+            expiringSoon: 3,
+            expired: 2,
+            centerText: '79%',
+            caption: l.ringCaption,
+            semanticsLabel: l.overviewRingSemantics(79, 19, 3, 2),
           ),
         ),
-        const SizedBox(height: Space.sm),
-        SummaryTile(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l.tileValueLabel, style: theme.textTheme.bodySmall),
-              Text('48,5 tr ₫', style: theme.textTheme.titleMedium),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -155,7 +136,7 @@ class DesignGalleryPage extends StatelessWidget {
             GalleryItemCards(today: DateTime.now(), locale: locale),
           ),
           section('StatusBadge', const GalleryBadges()),
-          section('SummaryTile', const GallerySummaryTiles()),
+          section('WarrantyRing', const GalleryWarrantyRing()),
           section('ProBadge', const ProBadge()),
           section(
             'PaywallCard',

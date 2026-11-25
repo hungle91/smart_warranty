@@ -716,6 +716,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get seeAll => 'Xem tất cả';
 
   @override
+  String get overviewTitle => 'Tổng quan bảo hành';
+
+  @override
+  String get overviewSubtitle => 'Mọi bảo hành của bạn trong một chỗ';
+
+  @override
+  String get ringCaption => 'còn hạn';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent% đồ còn bảo hành: $active còn hạn, $soon sắp hết, $expired đã hết';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status: $count, nhấn để lọc';
+  }
+
+  @override
   String get tileValueLabel => 'Tổng giá trị';
 
   @override
@@ -739,16 +758,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return '$count sắp hết';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return '$count đã hết';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -756,31 +765,6 @@ class AppLocalizationsVi extends AppLocalizations {
       other: '$count tiền tệ khác',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count đồ',
-    );
-    return '$_temp0 sắp hết, nhấn để lọc';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count đồ',
-    );
-    return '$_temp0 đã hết, nhấn để lọc';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return 'Tổng giá trị $amount';
   }
 
   @override

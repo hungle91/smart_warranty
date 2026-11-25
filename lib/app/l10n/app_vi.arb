@@ -388,6 +388,25 @@
   "settingsExpiringHint": "Đồ có bảo hành kết thúc trong số ngày này được tính là sắp hết.",
   "attentionTitle": "Cần chú ý",
   "seeAll": "Xem tất cả",
+  "overviewTitle": "Tổng quan bảo hành",
+  "overviewSubtitle": "Mọi bảo hành của bạn trong một chỗ",
+  "ringCaption": "còn hạn",
+  "overviewRingSemantics": "{percent}% đồ còn bảo hành: {active} còn hạn, {soon} sắp hết, {expired} đã hết",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, nhấn để lọc",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Tổng giá trị",
   "daysCount": "{count, plural, other{{count} ngày}}",
   "@daysCount": {
@@ -405,51 +424,11 @@
       }
     }
   },
-  "tileExpiringSoon": "{count} sắp hết",
-  "@tileExpiringSoon": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileExpired": "{count} đã hết",
-  "@tileExpired": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "tileOtherCurrencies": "+ {count, plural, other{{count} tiền tệ khác}}",
   "@tileOtherCurrencies": {
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "tileExpiringSoonSemantics": "{count, plural, other{{count} đồ}} sắp hết, nhấn để lọc",
-  "@tileExpiringSoonSemantics": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileExpiredSemantics": "{count, plural, other{{count} đồ}} đã hết, nhấn để lọc",
-  "@tileExpiredSemantics": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileValueSemantics": "Tổng giá trị {amount}",
-  "@tileValueSemantics": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
       }
     }
   },

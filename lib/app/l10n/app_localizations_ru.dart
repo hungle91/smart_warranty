@@ -742,6 +742,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get seeAll => 'Показать все';
 
   @override
+  String get overviewTitle => 'Обзор гарантий';
+
+  @override
+  String get overviewSubtitle => 'Все ваши гарантии в одном месте';
+
+  @override
+  String get ringCaption => 'на гарантии';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent% вещей на гарантии: $active действует, $soon скоро истекает, $expired истекла';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status: $count, нажмите, чтобы отфильтровать';
+  }
+
+  @override
   String get tileValueLabel => 'Общая стоимость';
 
   @override
@@ -771,16 +790,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return 'Скоро истекает: $count';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return 'Истекло: $count';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -791,37 +800,6 @@ class AppLocalizationsRu extends AppLocalizations {
       one: 'ещё $count валюта',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count вещи',
-      many: '$count вещей',
-      few: '$count вещи',
-      one: '$count вещь',
-    );
-    return 'Скоро истекает гарантия: $_temp0, нажмите для фильтра';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count вещи',
-      many: '$count вещей',
-      few: '$count вещи',
-      one: '$count вещь',
-    );
-    return 'Гарантия истекла: $_temp0, нажмите для фильтра';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return 'Общая стоимость: $amount';
   }
 
   @override

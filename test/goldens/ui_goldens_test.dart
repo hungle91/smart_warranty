@@ -102,13 +102,13 @@ void main() {
       );
     });
 
-    testWidgets('SummaryTile ${brightness.name}', skip: _skip != null, (
+    testWidgets('WarrantyRing ${brightness.name}', skip: _skip != null, (
       tester,
     ) async {
-      await pump(tester, const GallerySummaryTiles(), brightness: brightness);
+      await pump(tester, const GalleryWarrantyRing(), brightness: brightness);
       await expectLater(
         shot(),
-        matchesGoldenFile('summary_tile_${brightness.name}.png'),
+        matchesGoldenFile('warranty_ring_${brightness.name}.png'),
       );
     });
 
@@ -121,7 +121,7 @@ void main() {
           children: [
             GalleryItemCards(today: _today, locale: 'vi'),
             const SizedBox(height: 16),
-            const GallerySummaryTiles(),
+            const GalleryWarrantyRing(),
           ],
         ),
         brightness: brightness,

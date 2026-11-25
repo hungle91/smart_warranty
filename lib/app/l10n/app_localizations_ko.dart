@@ -708,6 +708,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get seeAll => '모두 보기';
 
   @override
+  String get overviewTitle => '보증 현황';
+
+  @override
+  String get overviewSubtitle => '모든 보증을 한곳에서';
+
+  @override
+  String get ringCaption => '보증 중';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent%가 보증 중: 유효 $active개, 곧 만료 $soon개, 만료 $expired개';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status: $count개, 탭하여 필터링';
+  }
+
+  @override
   String get tileValueLabel => '총 금액';
 
   @override
@@ -731,16 +750,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return '곧 만료 $count개';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return '만료 $count개';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -748,31 +757,6 @@ class AppLocalizationsKo extends AppLocalizations {
       other: '다른 통화 $count개',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '물품 $count개',
-    );
-    return '$_temp0가 곧 만료돼요. 눌러서 필터링';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '물품 $count개',
-    );
-    return '$_temp0가 만료되었어요. 눌러서 필터링';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return '총 금액 $amount';
   }
 
   @override

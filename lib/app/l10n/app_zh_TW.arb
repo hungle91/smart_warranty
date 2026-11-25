@@ -210,15 +210,29 @@
   "settingsExpiringHint": "保固在此天數內結束的物品會視為即將到期。",
   "attentionTitle": "需要注意",
   "seeAll": "查看全部",
+  "overviewTitle": "保固總覽",
+  "overviewSubtitle": "你的所有保固,一處查看",
+  "ringCaption": "保固中",
+  "overviewRingSemantics": "{percent}% 的物品在保固中:{active} 件有效、{soon} 件即將到期、{expired} 件已過期",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}:{count},點按篩選",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "總價值",
   "daysCount": "{count, plural, =1{1 天} other{{count} 天}}",
   "tileItems": "{count, plural, =1{1 件物品} other{{count} 件物品}}",
-  "tileExpiringSoon": "{count} 件即將到期",
-  "tileExpired": "{count} 件已過期",
   "tileOtherCurrencies": "+ {count, plural, =1{1 種其他幣別} other{{count} 種其他幣別}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 件物品} other{{count} 件物品}}即將到期，點一下即可篩選",
-  "tileExpiredSemantics": "{count, plural, =1{1 件物品} other{{count} 件物品}}已過期，點一下即可篩選",
-  "tileValueSemantics": "總價值 {amount}",
   "tileValueNone": "尚無價格",
   "reportsAddPrice": "新增購買價格即可查看總價值",
   "reportsActive": "{count} 件保固中",

@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Barang yang garansinya berakhir dalam jumlah hari ini dihitung sebagai segera berakhir.",
   "attentionTitle": "Perlu perhatian",
   "seeAll": "Lihat semua",
+  "overviewTitle": "Ringkasan garansi",
+  "overviewSubtitle": "Semua garansi Anda di satu tempat",
+  "ringCaption": "masih garansi",
+  "overviewRingSemantics": "{percent}% barang masih bergaransi: {active} aktif, {soon} segera habis, {expired} habis",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, ketuk untuk memfilter",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Total nilai",
   "daysCount": "{count, plural, =1{1 hari} other{{count} hari}}",
   "tileItems": "{count, plural, =1{1 barang} other{{count} barang}}",
-  "tileExpiringSoon": "{count} segera berakhir",
-  "tileExpired": "{count} berakhir",
   "tileOtherCurrencies": "+ {count, plural, =1{1 mata uang lain} other{{count} mata uang lain}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 barang} other{{count} barang}} segera berakhir, ketuk untuk memfilter",
-  "tileExpiredSemantics": "{count, plural, =1{1 barang} other{{count} barang}} berakhir, ketuk untuk memfilter",
-  "tileValueSemantics": "Total nilai {amount}",
   "tileValueNone": "Belum ada harga",
   "reportsAddPrice": "Tambahkan harga pembelian untuk melihat total nilai",
   "reportsActive": "{count} dalam garansi",

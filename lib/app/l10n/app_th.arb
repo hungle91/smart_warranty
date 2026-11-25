@@ -210,15 +210,29 @@
   "settingsExpiringHint": "สิ่งของที่หมดประกันภายในจำนวนวันนี้จะนับเป็นใกล้หมดประกัน",
   "attentionTitle": "ควรตรวจสอบ",
   "seeAll": "ดูทั้งหมด",
+  "overviewTitle": "ภาพรวมการรับประกัน",
+  "overviewSubtitle": "การรับประกันทั้งหมดของคุณในที่เดียว",
+  "ringCaption": "ในประกัน",
+  "overviewRingSemantics": "{percent}% ของรายการอยู่ในประกัน: {active} ยังคุ้มครอง, {soon} ใกล้หมด, {expired} หมดแล้ว",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count} แตะเพื่อกรอง",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "มูลค่ารวม",
   "daysCount": "{count, plural, =1{1 วัน} other{{count} วัน}}",
   "tileItems": "{count, plural, =1{1 รายการ} other{{count} รายการ}}",
-  "tileExpiringSoon": "ใกล้หมดประกัน {count} รายการ",
-  "tileExpired": "หมดประกัน {count} รายการ",
   "tileOtherCurrencies": "+ {count, plural, =1{สกุลเงินอื่น 1 สกุล} other{สกุลเงินอื่น {count} สกุล}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 รายการ} other{{count} รายการ}}ใกล้หมดประกัน แตะเพื่อกรอง",
-  "tileExpiredSemantics": "{count, plural, =1{1 รายการ} other{{count} รายการ}}หมดประกัน แตะเพื่อกรอง",
-  "tileValueSemantics": "มูลค่ารวม {amount}",
   "tileValueNone": "ยังไม่มีราคา",
   "reportsAddPrice": "เพิ่มราคาซื้อเพื่อดูมูลค่ารวม",
   "reportsActive": "อยู่ในประกัน {count} รายการ",

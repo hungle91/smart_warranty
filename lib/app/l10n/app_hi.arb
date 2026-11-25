@@ -210,15 +210,29 @@
   "settingsExpiringHint": "जिन सामान की वारंटी इतने दिनों के भीतर समाप्त होती है, उन्हें जल्द समाप्त होने वाला माना जाता है।",
   "attentionTitle": "ध्यान देने योग्य",
   "seeAll": "सभी देखें",
+  "overviewTitle": "वारंटी का अवलोकन",
+  "overviewSubtitle": "आपकी सभी वारंटी एक ही जगह",
+  "ringCaption": "वारंटी में",
+  "overviewRingSemantics": "{percent}% वस्तुएँ वारंटी में: {active} चालू, {soon} जल्द समाप्त, {expired} समाप्त",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, फ़िल्टर करने के लिए टैप करें",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "कुल मूल्य",
   "daysCount": "{count, plural, =1{1 दिन} other{{count} दिन}}",
   "tileItems": "{count, plural, =1{1 सामान} other{{count} सामान}}",
-  "tileExpiringSoon": "{count} जल्द समाप्त होंगे",
-  "tileExpired": "{count} समाप्त",
   "tileOtherCurrencies": "+ {count, plural, =1{1 अन्य मुद्रा} other{{count} अन्य मुद्राएं}}",
-  "tileExpiringSoonSemantics": "{count, plural, =1{1 सामान} other{{count} सामान}} जल्द समाप्त होंगे, फ़िल्टर करने के लिए टैप करें",
-  "tileExpiredSemantics": "{count, plural, =1{1 सामान} other{{count} सामान}} समाप्त, फ़िल्टर करने के लिए टैप करें",
-  "tileValueSemantics": "कुल मूल्य {amount}",
   "tileValueNone": "अभी कोई कीमत नहीं है",
   "reportsAddPrice": "कुल मूल्य देखने के लिए खरीद की कीमत जोड़ें",
   "reportsActive": "{count} वारंटी में",

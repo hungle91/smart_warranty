@@ -118,6 +118,7 @@ class FakeItemRepo implements ItemRepository {
       );
       final statusOk = switch (q.status) {
         StatusFilter.all => true,
+        StatusFilter.active => info.status == WarrantyStatus.active,
         StatusFilter.expiringSoon => info.status == WarrantyStatus.expiringSoon,
         StatusFilter.expired => info.status == WarrantyStatus.expired,
         StatusFilter.attention =>
@@ -161,6 +162,7 @@ class FakeItemRepo implements ItemRepository {
     required int expiringSoonDays,
     required String primaryCurrency,
   }) => watchAll().map((items) {
+    var active = 0;
     var soon = 0;
     var expired = 0;
     var value = 0;
@@ -175,7 +177,9 @@ class FakeItemRepo implements ItemRepository {
           soon++;
         case WarrantyStatus.expired:
           expired++;
-        case WarrantyStatus.active || WarrantyStatus.none:
+        case WarrantyStatus.active:
+          active++;
+        case WarrantyStatus.none:
           break;
       }
       final price = i.price;
@@ -188,6 +192,7 @@ class FakeItemRepo implements ItemRepository {
     }
     return ItemSummary(
       total: items.length,
+      active: active,
       expiringSoon: soon,
       expired: expired,
       valueMinor: value,

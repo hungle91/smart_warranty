@@ -210,15 +210,29 @@
   "settingsExpiringHint": "Garantisi bu kadar gün içinde biten eşyalar yakında bitiyor sayılır.",
   "attentionTitle": "Dikkat gerektirenler",
   "seeAll": "Tümünü gör",
+  "overviewTitle": "Garanti özeti",
+  "overviewSubtitle": "Tüm garantileriniz tek yerde",
+  "ringCaption": "garantide",
+  "overviewRingSemantics": "Eşyaların %{percent} kadarı garantide: {active} geçerli, {soon} yakında bitecek, {expired} bitti",
+  "@overviewRingSemantics": {
+    "placeholders": {
+      "percent": { "type": "int" },
+      "active": { "type": "int" },
+      "soon": { "type": "int" },
+      "expired": { "type": "int" }
+    }
+  },
+  "overviewRowSemantics": "{status}: {count}, filtrelemek için dokunun",
+  "@overviewRowSemantics": {
+    "placeholders": {
+      "status": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
   "tileValueLabel": "Toplam değer",
   "daysCount": "{count, plural, one{1 gün} other{{count} gün}}",
   "tileItems": "{count, plural, one{1 eşya} other{{count} eşya}}",
-  "tileExpiringSoon": "Yakında bitiyor: {count}",
-  "tileExpired": "Biten: {count}",
   "tileOtherCurrencies": "+ {count, plural, one{1 diğer para birimi} other{{count} diğer para birimi}}",
-  "tileExpiringSoonSemantics": "Yakında bitiyor: {count, plural, one{1 eşya} other{{count} eşya}}, filtrelemek için dokunun",
-  "tileExpiredSemantics": "Garantisi bitti: {count, plural, one{1 eşya} other{{count} eşya}}, filtrelemek için dokunun",
-  "tileValueSemantics": "Toplam değer: {amount}",
   "tileValueNone": "Henüz fiyat yok",
   "reportsAddPrice": "Toplam değeri görmek için satın alma fiyatı ekleyin",
   "reportsActive": "Garantili: {count}",

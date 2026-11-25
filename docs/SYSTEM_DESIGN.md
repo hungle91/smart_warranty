@@ -766,7 +766,7 @@ Manifest Android:
 | DB | Migration từng version (`SchemaVerifier`), DAO query, constraint | `drift_dev` |
 | Widget | Form validation, list filter, paywall gate, lock overlay | `flutter_test` |
 | Integration | Thêm item bằng OCR mock → reminder được lên lịch; backup → xóa dữ liệu → restore → so sánh | `integration_test` |
-| Golden | PDF report (raster trang 1, `integration_test/insurance_report_golden_test.dart`, chạy trên máy/desktop vì `printing` raster native); UI light/dark/comfort: ItemCard, StatusBadge, SummaryTile, form có lỗi, paywall (`test/goldens/ui_goldens_test.dart`, tag `golden`) | `flutter_test` `matchesGoldenFile`, `image` (so PNG của PDF) |
+| Golden | PDF report (raster trang 1, `integration_test/insurance_report_golden_test.dart`, chạy trên máy/desktop vì `printing` raster native); UI light/dark/comfort: ItemCard, StatusBadge, WarrantyRing, form có lỗi, paywall (`test/goldens/ui_goldens_test.dart`, tag `golden`) | `flutter_test` `matchesGoldenFile`, `image` (so PNG của PDF) |
 | Manual | Notification trên Android 8/13/14, Doze, reboot; Photo Picker; share intent từ Gmail/Files | Device lab |
 
 Fixture OCR: thư mục `test/fixtures/ocr/<locale>/*.txt` (kèm `*.expected.json`) chứa output thô của ML Kit, dùng để test parser không cần thiết bị.

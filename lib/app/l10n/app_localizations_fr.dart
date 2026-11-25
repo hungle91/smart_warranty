@@ -732,6 +732,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get seeAll => 'Tout voir';
 
   @override
+  String get overviewTitle => 'Aperçu des garanties';
+
+  @override
+  String get overviewSubtitle => 'Toutes vos garanties au même endroit';
+
+  @override
+  String get ringCaption => 'sous garantie';
+
+  @override
+  String overviewRingSemantics(int percent, int active, int soon, int expired) {
+    return '$percent % des articles sous garantie : $active en cours, $soon bientôt expirées, $expired expirées';
+  }
+
+  @override
+  String overviewRowSemantics(String status, int count) {
+    return '$status : $count, touchez pour filtrer';
+  }
+
+  @override
   String get tileValueLabel => 'Valeur totale';
 
   @override
@@ -757,16 +776,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String tileExpiringSoon(int count) {
-    return '$count expirent bientôt';
-  }
-
-  @override
-  String tileExpired(int count) {
-    return '$count expiré(s)';
-  }
-
-  @override
   String tileOtherCurrencies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -775,33 +784,6 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 autre devise',
     );
     return '+ $_temp0';
-  }
-
-  @override
-  String tileExpiringSoonSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count articles expirent',
-      one: '1 article expire',
-    );
-    return '$_temp0 bientôt, touchez pour filtrer';
-  }
-
-  @override
-  String tileExpiredSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count articles expirés',
-      one: '1 article expiré',
-    );
-    return '$_temp0, touchez pour filtrer';
-  }
-
-  @override
-  String tileValueSemantics(String amount) {
-    return 'Valeur totale : $amount';
   }
 
   @override
