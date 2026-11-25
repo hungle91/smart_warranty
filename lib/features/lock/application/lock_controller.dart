@@ -1,3 +1,5 @@
+import '../../../core/analytics/providers.dart';
+
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -86,12 +88,14 @@ class LockController extends Notifier<LockState> {
     await store.write(lockTimeoutKey, '$timeoutSec');
     await store.write(appLockEnabledKey, 'true');
     state = LockState(enabled: true, timeoutSec: timeoutSec, locked: false);
+    ref.read(analyticsProvider).appLockToggled();
     await _applyEnabled(true);
   }
 
   Future<void> disable() async {
     await ref.read(settingsStoreProvider).write(appLockEnabledKey, 'false');
     state = state.copyWith(enabled: false, locked: false);
+    ref.read(analyticsProvider).appLockToggled();
     await _applyEnabled(false);
   }
 

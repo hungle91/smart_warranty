@@ -21,6 +21,7 @@ import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
 import '../features/reports/presentation/report_export_page.dart';
 import '../features/reports/presentation/reports_page.dart';
+import '../features/settings/presentation/diagnostics_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
 import 'shell/app_shell.dart';
@@ -108,6 +109,10 @@ GoRouter createRouter({
                 GoRoute(
                   path: 'csv-export',
                   builder: (context, state) => const CsvExportPage(),
+                ),
+                GoRoute(
+                  path: 'diagnostics',
+                  builder: (context, state) => const DiagnosticsPage(),
                 ),
                 GoRoute(
                   path: 'recently-deleted',

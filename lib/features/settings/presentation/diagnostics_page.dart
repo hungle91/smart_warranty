@@ -1,0 +1,58 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../application/diagnostics.dart';
+
+String formatBytes(int bytes) {
+  if (bytes < 1024) return '$bytes B';
+  const units = ['KB', 'MB', 'GB'];
+  var value = bytes / 1024;
+  var unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return '${value.toStringAsFixed(1)} ${units[unit]}';
+}
+
+class DiagnosticsPage extends ConsumerWidget {
+  const DiagnosticsPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final data = ref.watch(diagnosticsProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.diagnosticsTitle)),
+      body: data.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => Center(child: Text(l.diagnosticsNone)),
+        data: (d) {
+          final error = d.lastSchedulerError;
+          return ListView(
+            children: [
+              ListTile(
+                title: Text(l.diagnosticsScheduled),
+                subtitle: Text('${d.scheduledReminders}'),
+              ),
+              ListTile(
+                title: Text(l.diagnosticsSchedulerError),
+                subtitle: Text(
+                  error == null
+                      ? l.diagnosticsNone
+                      : '${error.type} · ${DateFormat.yMd().add_Hm().format(error.at)}',
+                ),
+              ),
+              ListTile(
+                title: Text(l.diagnosticsDataSize),
+                subtitle: Text(formatBytes(d.dataBytes)),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

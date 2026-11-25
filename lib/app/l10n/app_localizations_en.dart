@@ -2044,4 +2044,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvExportFailed => 'Could not export the file.';
+
+  @override
+  String get settingsPrivacySection => 'Privacy';
+
+  @override
+  String get privacyShareTitle => 'Share anonymous statistics';
+
+  @override
+  String get privacySent =>
+      'Sent: which features you use (for example adding an item or exporting a PDF), coarse values such as how an item was added or whether a backup worked, your database version, whether you are Premium, and crash reports with technical details.';
+
+  @override
+  String get privacyNotSent =>
+      'Never sent: item names, serial numbers, prices, notes, photos or the contents of your files. Off by default.';
+
+  @override
+  String get settingsVersionTitle => 'Version';
+
+  @override
+  String get diagnosticsTitle => 'Diagnostics';
+
+  @override
+  String get diagnosticsScheduled => 'Scheduled reminders';
+
+  @override
+  String get diagnosticsSchedulerError => 'Last scheduler error';
+
+  @override
+  String get diagnosticsNone => 'None';
+
+  @override
+  String get diagnosticsDataSize => 'Data size';
 }

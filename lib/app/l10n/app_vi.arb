@@ -1045,5 +1045,15 @@
   "csvDelimSemicolon": "Dấu chấm phẩy ( ; )",
   "csvExportHint": "Dùng dấu chấm phẩy nếu bảng tính mở ra chỉ một cột.",
   "csvExportAction": "Xuất",
-  "csvExportFailed": "Không xuất được tệp."
+  "csvExportFailed": "Không xuất được tệp.",
+  "settingsPrivacySection": "Quyền riêng tư",
+  "privacyShareTitle": "Chia sẻ thống kê ẩn danh",
+  "privacySent": "Được gửi: các tính năng bạn dùng (ví dụ thêm Đồ, xuất PDF), giá trị thô như cách thêm Đồ hoặc sao lưu có thành công không, phiên bản dữ liệu, bạn có dùng Premium không, và báo cáo lỗi kèm chi tiết kỹ thuật.",
+  "privacyNotSent": "Không bao giờ gửi: tên Đồ, số serial, giá, ghi chú, ảnh hay nội dung tệp của bạn. Mặc định tắt.",
+  "settingsVersionTitle": "Phiên bản",
+  "diagnosticsTitle": "Chẩn đoán",
+  "diagnosticsScheduled": "Nhắc hạn đã lên lịch",
+  "diagnosticsSchedulerError": "Lỗi lên lịch gần nhất",
+  "diagnosticsNone": "Không có",
+  "diagnosticsDataSize": "Kích thước dữ liệu"
 }

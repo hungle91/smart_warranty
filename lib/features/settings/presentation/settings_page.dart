@@ -13,6 +13,8 @@ import '../../reminders/presentation/offsets_sheet.dart';
 import '../../lock/presentation/security_section.dart';
 import 'appearance_section.dart';
 import 'premium_section.dart';
+import 'privacy_section.dart';
+import 'version_tile.dart';
 import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
 
@@ -33,6 +35,7 @@ class SettingsPage extends ConsumerWidget {
           const PremiumSection(),
           const AppearanceSection(),
           const SecuritySection(),
+          const PrivacySection(),
           ListTile(
             leading: const Icon(AppIcons.squaresFour),
             title: Text(l.categoriesAndRooms),
@@ -153,6 +156,7 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => _pickThreshold(context, ref, days),
           ),
+          const VersionTile(),
         ],
       ),
     );
