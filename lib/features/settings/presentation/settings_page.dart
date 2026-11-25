@@ -14,7 +14,10 @@ import '../../reminders/presentation/offsets_sheet.dart';
 import '../../lock/presentation/security_section.dart';
 import 'appearance_section.dart';
 import 'premium_section.dart';
-import 'version_tile.dart';
+import 'danger_zone.dart';
+import 'legal_section.dart';
+import 'section_header.dart';
+import 'support_section.dart';
 import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
 
@@ -27,74 +30,12 @@ class SettingsPage extends ConsumerWidget {
     final days = ref.watch(expiringSoonDaysProvider);
     final reminders = ref.watch(reminderSettingsProvider);
     final reminderCtrl = ref.read(reminderSettingsProvider.notifier);
-    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(
         children: [
           const PremiumSection(),
-          const AppearanceSection(),
-          const SecuritySection(),
-          ListTile(
-            leading: const Icon(AppIcons.squaresFour),
-            title: Text(l.categoriesAndRooms),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/settings/categories-rooms'),
-          ),
-          _SectionHeader(l.settingsDataSection),
-          ListTile(
-            leading: const Icon(AppIcons.cloudArrowUp),
-            title: Text(l.backupTitle),
-            subtitle: Text(l.backupSubtitle),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/backup'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.downloadSimple),
-            title: Text(l.restoreTitle),
-            subtitle: Text(l.restoreSubtitle),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/restore'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.uploadSimple),
-            title: Text(l.csvImportTitle),
-            subtitle: Text(l.csvImportSubtitle),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/settings/csv-import'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.fileCsv),
-            title: Text(l.csvExportTitle),
-            subtitle: Text(l.csvExportSubtitle),
-            trailing: ref.watch(entitlementProvider) == Entitlement.free
-                ? const ProBadge()
-                : const Icon(AppIcons.caretRight),
-            onTap: () => openCsvExport(context, ref),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.trash),
-            title: Text(l.recentlyDeletedTitle),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/settings/recently-deleted'),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Space.lg,
-              Space.lg,
-              Space.lg,
-              Space.xs,
-            ),
-            child: Semantics(
-              header: true,
-              child: Text(
-                l.setRemSection,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-            ),
-          ),
+          SettingsSectionHeader(l.setRemSection),
           SwitchListTile(
             secondary: const Icon(AppIcons.bell),
             title: Text(l.setRemEnabled),
@@ -155,13 +96,60 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(AppIcons.caretRight),
             onTap: () => _pickThreshold(context, ref, days),
           ),
-          const VersionTile(),
+          const SecuritySection(),
+          const AppearanceSection(),
+          SettingsSectionHeader(l.settingsDataSection),
+          ListTile(
+            leading: const Icon(AppIcons.squaresFour),
+            title: Text(l.categoriesAndRooms),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/settings/categories-rooms'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.cloudArrowUp),
+            title: Text(l.backupTitle),
+            subtitle: Text(l.backupSubtitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/backup'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.downloadSimple),
+            title: Text(l.restoreTitle),
+            subtitle: Text(l.restoreSubtitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/restore'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.uploadSimple),
+            title: Text(l.csvImportTitle),
+            subtitle: Text(l.csvImportSubtitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/settings/csv-import'),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.fileCsv),
+            title: Text(l.csvExportTitle),
+            subtitle: Text(l.csvExportSubtitle),
+            trailing: ref.watch(entitlementProvider) == Entitlement.free
+                ? const ProBadge()
+                : const Icon(AppIcons.caretRight),
+            onTap: () => openCsvExport(context, ref),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.trash),
+            title: Text(l.recentlyDeletedTitle),
+            trailing: const Icon(AppIcons.caretRight),
+            onTap: () => context.push('/settings/recently-deleted'),
+          ),
+          const SupportSection(),
+          const LegalSection(),
           if (Env.isDevFlavor)
             ListTile(
               leading: const Icon(AppIcons.squaresFour),
               title: Text(l.galleryTitle),
               onTap: () => context.push('/design-gallery'),
             ),
+          const DangerZone(),
         ],
       ),
     );
@@ -216,33 +204,5 @@ class SettingsPage extends ConsumerWidget {
     if (days != null && days != current) {
       await ref.read(expiringSoonDaysProvider.notifier).set(days);
     }
-  }
-}
-
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.lg,
-        Space.lg,
-        Space.lg,
-        Space.xs,
-      ),
-      child: Semantics(
-        header: true,
-        child: Text(
-          text,
-          style: theme.textTheme.titleSmall?.copyWith(
-            color: theme.colorScheme.primary,
-          ),
-        ),
-      ),
-    );
   }
 }

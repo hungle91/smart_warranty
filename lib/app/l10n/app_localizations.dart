@@ -3655,6 +3655,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add item'**
   String get galleryEmptyAction;
+
+  /// No description provided for @settingsSupportSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupportSection;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us with your device details'**
+  String get feedbackSubtitle;
+
+  /// No description provided for @feedbackPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of your email'**
+  String get feedbackPreviewTitle;
+
+  /// No description provided for @feedbackPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email will include only this information. Your items are never included.'**
+  String get feedbackPreviewNote;
+
+  /// No description provided for @feedbackDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Device: {value}'**
+  String feedbackDevice(String value);
+
+  /// No description provided for @feedbackAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android: {value}'**
+  String feedbackAndroid(String value);
+
+  /// No description provided for @feedbackAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version: {value}'**
+  String feedbackAppVersion(String value);
+
+  /// No description provided for @feedbackLocale.
+  ///
+  /// In en, this message translates to:
+  /// **'Language: {value}'**
+  String feedbackLocale(String value);
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty feedback'**
+  String get feedbackSubject;
+
+  /// No description provided for @feedbackNoMail.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app found. Address copied: {email}'**
+  String feedbackNoMail(String email);
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app'**
+  String get rateTitle;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell a friend'**
+  String get shareTitle;
+
+  /// No description provided for @shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'I keep my warranties in Smart Warranty. It is private and works offline: {url}'**
+  String shareText(String url);
+
+  /// No description provided for @settingsLegalSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get settingsLegalSection;
+
+  /// No description provided for @privacyPolicyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicyTitle;
+
+  /// No description provided for @termsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get termsTitle;
+
+  /// No description provided for @licensesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get licensesTitle;
+
+  /// No description provided for @settingsDangerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get settingsDangerSection;
+
+  /// No description provided for @wipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get wipeTitle;
+
+  /// No description provided for @wipeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase every item, file and setting on this device'**
+  String get wipeSubtitle;
+
+  /// No description provided for @wipeDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data?'**
+  String get wipeDialogTitle;
+
+  /// No description provided for @wipeDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item, photo, document, reminder and setting on this device will be erased and cannot be recovered. Backup (.swbackup) and CSV files you already exported stay where you saved them. Your Premium plan belongs to your Google Play account and is not affected.'**
+  String get wipeDialogBody;
+
+  /// No description provided for @wipeConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get wipeConfirmWord;
+
+  /// No description provided for @wipeTypePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String wipeTypePrompt(String word);
+
+  /// No description provided for @wipeConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get wipeConfirmButton;
+
+  /// No description provided for @wipeRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get wipeRunning;
+
+  /// No description provided for @wipeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not erase everything. Try again.'**
+  String get wipeFailed;
+
+  /// No description provided for @wipeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wipeRetry;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get actionRetry;
+
+  /// No description provided for @unreadableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read the encrypted data'**
+  String get unreadableTitle;
+
+  /// No description provided for @unreadableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s data may have been erased. Restore from a backup if you have one.'**
+  String get unreadableBody;
+
+  /// No description provided for @unreadableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get unreadableAction;
 }
 
 class _AppLocalizationsDelegate

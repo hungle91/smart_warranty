@@ -1,0 +1,137 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../core/utils/text_fold.dart';
+import '../providers.dart';
+import 'section_header.dart';
+
+class DangerZone extends StatelessWidget {
+  const DangerZone({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final error = Theme.of(context).colorScheme.error;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SettingsSectionHeader(l.settingsDangerSection, color: error),
+        ListTile(
+          leading: Icon(AppIcons.trash, color: error),
+          title: Text(l.wipeTitle, style: TextStyle(color: error)),
+          subtitle: Text(l.wipeSubtitle),
+          onTap: () => showDialog<void>(
+            context: context,
+            barrierDismissible: false,
+            builder: (_) => const WipeDialog(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class WipeDialog extends ConsumerStatefulWidget {
+  const WipeDialog({super.key});
+
+  @override
+  ConsumerState<WipeDialog> createState() => _WipeDialogState();
+}
+
+class _WipeDialogState extends ConsumerState<WipeDialog> {
+  final _controller = TextEditingController();
+  var _running = false;
+  var _failed = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool _matches(String word) =>
+      foldForSearch(_controller.text) == foldForSearch(word);
+
+  Future<void> _wipe() async {
+    setState(() {
+      _running = true;
+      _failed = false;
+    });
+    final ok = await ref.read(dataWiperProvider)();
+    if (!mounted) return;
+    if (ok) {
+      try {
+        await ref.read(appRestarterProvider)();
+      } on Object {
+        await SystemNavigator.pop();
+      }
+      return;
+    }
+    setState(() {
+      _running = false;
+      _failed = true;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final error = Theme.of(context).colorScheme.error;
+    final word = l.wipeConfirmWord;
+    return PopScope(
+      canPop: !_running,
+      child: AlertDialog(
+        title: Text(l.wipeDialogTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.wipeDialogBody),
+              const SizedBox(height: Space.lg),
+              TextField(
+                controller: _controller,
+                enabled: !_running,
+                autocorrect: false,
+                decoration: InputDecoration(labelText: l.wipeTypePrompt(word)),
+                onChanged: (_) => setState(() {}),
+              ),
+              if (_running) ...[
+                const SizedBox(height: Space.lg),
+                Row(
+                  children: [
+                    const SizedBox.square(
+                      dimension: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    const SizedBox(width: Space.md),
+                    Text(l.wipeRunning),
+                  ],
+                ),
+              ],
+              if (_failed) ...[
+                const SizedBox(height: Space.lg),
+                Text(l.wipeFailed, style: TextStyle(color: error)),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: _running ? null : () => Navigator.pop(context),
+            child: Text(l.actionCancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: error),
+            onPressed: _running || !_matches(word) ? null : _wipe,
+            child: Text(_failed ? l.wipeRetry : l.wipeConfirmButton),
+          ),
+        ],
+      ),
+    );
+  }
+}

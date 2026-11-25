@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/providers.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../backup/presentation/backup_reminder_banner.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
 import '../../taxonomy/domain/classifier.dart';
@@ -65,6 +67,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       ref.watch(classifiersProvider((ClassifierKind.category, true))),
     );
     final list = items.value;
+    final unreadable = ref.watch(dataUnreadableProvider);
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
     final summary = ref.watch(summaryProvider).value;
     final attention = ref.watch(attentionItemsProvider).value ?? const [];
@@ -104,7 +107,18 @@ class _HomePageState extends ConsumerState<HomePage> {
     return Scaffold(
       appBar: AppBar(title: Text(l.homeTitle)),
       body: switch (list) {
-        null when items.hasError => Center(child: Text(l.errGeneric)),
+        _ when unreadable => EmptyState(
+          icon: AppIcons.lock,
+          title: l.unreadableTitle,
+          description: l.unreadableBody,
+          action: FilledButton(
+            onPressed: () => context.push('/restore'),
+            child: Text(l.unreadableAction),
+          ),
+        ),
+        null when items.hasError => ErrorState(
+          onRetry: () => ref.invalidate(homeItemsProvider),
+        ),
         null => const Center(child: CircularProgressIndicator()),
         _ => Column(
           children: [
@@ -148,7 +162,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           ],
         ),
       },
-      floatingActionButton: showBar
+      floatingActionButton: showBar && !unreadable
           ? FloatingActionButton.extended(
               isExtended: _fabExtended,
               tooltip: l.fabAddItem,

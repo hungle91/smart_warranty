@@ -46,3 +46,7 @@ Không có quyền storage, location, `SYSTEM_ALERT_WINDOW` hay `SCHEDULE_EXACT_
 
 `allowBackup="false"`, `fullBackupContent="false"`, `dataExtractionRules` loại trừ mọi domain,
 `usesCleartextTraffic="false"`, `networkSecurityConfig` cấm cleartext.
+
+## Plugin không thêm quyền
+
+`device_info_plus` (đọc model và phiên bản Android cho email phản hồi) không thêm quyền vào manifest merged; `android/permissions.allowlist` giữ nguyên.

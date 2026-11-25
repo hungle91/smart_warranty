@@ -33,4 +33,30 @@ void main() {
     expect(find.text('Start with your most expensive item'), findsOneWidget);
     expect(find.text('Reminders'), findsOneWidget);
   });
+
+  testWidgets('unreadable data shows a restore action instead of the list', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...reminderOverrides(FakeReminderStore()),
+          itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          initialSettingsProvider.overrideWithValue(const {
+            'onboarding_done': 'true',
+          }),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+          dataUnreadableProvider.overrideWithValue(true),
+        ],
+        child: const SmartWarrantyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text("Can't read the encrypted data"), findsOneWidget);
+    expect(find.text('Restore'), findsOneWidget);
+    expect(find.text('Start with your most expensive item'), findsNothing);
+  });
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/phosphor_icons.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/widgets/error_state.dart';
 import '../domain/classifier.dart';
 import '../providers.dart';
 import 'classifier_dialogs.dart';
@@ -81,7 +82,9 @@ class ClassifierTab extends ConsumerWidget {
           ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(l.errGeneric)),
+        error: (e, _) => ErrorState(
+          onRetry: () => ref.invalidate(classifiersProvider((kind, true))),
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: l.createNew,

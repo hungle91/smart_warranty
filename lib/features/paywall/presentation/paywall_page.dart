@@ -8,6 +8,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
+import '../../../core/legal_url.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../domain/benefits.dart';
@@ -75,7 +76,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     }
   }
 
-  Future<void> _open(String url) => ref.read(urlOpenerProvider)(Uri.parse(url));
+  Future<void> _open(String url) => ref.read(urlOpenerProvider)(
+    Uri.parse(legalUrl(url, Localizations.localeOf(context).languageCode)),
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -29,4 +29,6 @@ class KeyManager {
       return Err(CryptoFailure('keystore error: $e'));
     }
   }
+
+  Future<void> delete() => _storage.delete(key: _dekKey);
 }

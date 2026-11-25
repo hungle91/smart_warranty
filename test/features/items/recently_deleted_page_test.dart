@@ -81,6 +81,7 @@ void main() {
   Future<void> openRecentlyDeleted(WidgetTester tester) async {
     await tester.tap(find.text('Cài đặt'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Đã xóa gần đây'), 300);
     await tester.tap(find.text('Đã xóa gần đây'));
     await tester.pumpAndSettle();
   }

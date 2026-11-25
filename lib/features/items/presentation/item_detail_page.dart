@@ -10,6 +10,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../attachments/application/attachment_gate.dart';
@@ -59,7 +60,10 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         appBar: AppBar(),
         body: const Center(child: CircularProgressIndicator()),
       ),
-      error: (_, _) => _Message(text: l.errGeneric),
+      error: (_, _) => Scaffold(
+        appBar: AppBar(),
+        body: ErrorState(onRetry: () => ref.invalidate(itemsProvider)),
+      ),
       data: (list) {
         final item =
             list.where((i) => i.id == widget.itemId).firstOrNull ?? _fetched();

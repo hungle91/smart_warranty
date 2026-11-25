@@ -102,4 +102,30 @@ void main() {
     expect(find.text('PRO'), findsOneWidget);
     expect(find.text('From v1.1'), findsOneWidget);
   });
+
+  testWidgets('a failing report shows an error with a retry', (tester) async {
+    var calls = 0;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          reportProvider.overrideWith((ref) {
+            calls++;
+            return Stream.error(StateError('db'));
+          }),
+        ],
+        child: MaterialApp(
+          theme: buildTheme(Brightness.light),
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ReportsPage(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Try again'), findsOneWidget);
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+  });
 }

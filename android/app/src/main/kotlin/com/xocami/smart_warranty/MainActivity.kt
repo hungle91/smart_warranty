@@ -88,6 +88,15 @@ class MainActivity : FlutterFragmentActivity() {
                     } catch (e: Exception) {
                         result.error("settings", e.message, null)
                     }
+                    "restartApp" -> {
+                        val launch = packageManager.getLaunchIntentForPackage(packageName)
+                        if (launch == null) {
+                            result.error("restart", "no launch intent", null)
+                        } else {
+                            startActivity(Intent.makeRestartActivityTask(launch.component))
+                            Runtime.getRuntime().exit(0)
+                        }
+                    }
                     else -> result.notImplemented()
                 }
             }

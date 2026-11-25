@@ -1,0 +1,234 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
+import 'package:smart_warranty/features/settings/application/data_wiper.dart';
+import 'package:smart_warranty/features/settings/application/diagnostics.dart';
+import 'package:smart_warranty/features/settings/presentation/settings_page.dart';
+import 'package:smart_warranty/features/settings/providers.dart';
+
+import '../../support/fakes.dart';
+
+class _NoSync implements ReminderSync {
+  @override
+  Future<void> syncItem(String itemId) async {}
+  @override
+  Future<void> syncAll() async {}
+  @override
+  Future<void> notifyChanged() async {}
+}
+
+class _Wiper implements DataWiper {
+  _Wiper(this.result);
+  bool result;
+  int runs = 0;
+
+  @override
+  Future<bool> call() async {
+    runs++;
+    return result;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
+void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('en');
+    await initializeDateFormatting('vi');
+  });
+
+  late _Wiper wiper;
+  late int restarts;
+  late List<Uri> launched;
+  late bool canLaunch;
+  late List<String> shared;
+
+  Future<void> pump(WidgetTester tester, {String locale = 'en'}) async {
+    tester.view.physicalSize = const Size(800, 6000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    wiper = _Wiper(true);
+    restarts = 0;
+    launched = [];
+    canLaunch = true;
+    shared = [];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          initialSettingsProvider.overrideWithValue(const {}),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          reminderSyncProvider.overrideWithValue(_NoSync()),
+          dataWiperProvider.overrideWithValue(wiper),
+          appRestarterProvider.overrideWithValue(() async => restarts++),
+          deviceDetailsProvider.overrideWith(
+            (ref) async => (model: 'Acme Phone 9', android: '14 (API 34)'),
+          ),
+          appVersionProvider.overrideWith((ref) async => '1.2.3 (45)'),
+          urlLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return canLaunch;
+          }),
+          urlOpenerProvider.overrideWithValue((uri) async => launched.add(uri)),
+          textSharerProvider.overrideWithValue((t) async => shared.add(t)),
+        ],
+        child: MaterialApp(
+          locale: Locale(locale),
+          theme: buildTheme(Brightness.light),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const SettingsPage(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('groups appear in the designed order', (tester) async {
+    await pump(tester);
+    final headers = [
+      'Reminders',
+      'Security',
+      'Appearance',
+      'Data',
+      'Support',
+      'Legal',
+      'Danger zone',
+    ];
+    var last = -1.0;
+    for (final h in headers) {
+      final finder = find.text(h);
+      expect(finder, findsWidgets, reason: h);
+      final y = tester.getTopLeft(finder.first).dy;
+      expect(y, greaterThan(last), reason: h);
+      last = y;
+    }
+  });
+
+  testWidgets('wipe stays disabled until the word matches', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Delete all data'));
+    await tester.pumpAndSettle();
+    final button = find.widgetWithText(FilledButton, 'Delete everything');
+    expect(tester.widget<FilledButton>(button).onPressed, isNull);
+    await tester.enterText(find.byType(TextField), 'DELET');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(button).onPressed, isNull);
+    await tester.enterText(find.byType(TextField), ' delete ');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump();
+    expect(wiper.runs, 1);
+    expect(restarts, 1);
+  });
+
+  testWidgets('the Vietnamese word is XÓA', (tester) async {
+    await pump(tester, locale: 'vi');
+    await tester.tap(find.text('Xóa toàn bộ dữ liệu'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'xóa');
+    await tester.pump();
+    final button = find.widgetWithText(FilledButton, 'Xóa tất cả');
+    expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+  });
+
+  testWidgets('a failed wipe shows an error and does not restart', (
+    tester,
+  ) async {
+    await pump(tester);
+    wiper.result = false;
+    await tester.tap(find.text('Delete all data'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'DELETE');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete everything'));
+    await tester.pumpAndSettle();
+    expect(find.text('Could not erase everything. Try again.'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Try again'), findsOneWidget);
+    expect(restarts, 0);
+  });
+
+  testWidgets('feedback previews device info and sends mailto', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Send feedback'));
+    await tester.pumpAndSettle();
+    expect(find.text('Device: Acme Phone 9'), findsOneWidget);
+    expect(find.text('Android: 14 (API 34)'), findsOneWidget);
+    expect(find.text('App version: 1.2.3 (45)'), findsOneWidget);
+    expect(find.text('Language: en'), findsOneWidget);
+    expect(launched, isEmpty);
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    final uri = launched.single;
+    expect(uri.scheme, 'mailto');
+    expect(uri.path, 'support@xocami.com');
+    expect(uri.query, contains('Acme%20Phone%209'));
+  });
+
+  testWidgets('feedback falls back to copying the address', (tester) async {
+    await pump(tester);
+    canLaunch = false;
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.tap(find.text('Send feedback'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send'));
+    await tester.pumpAndSettle();
+    expect(copied, 'support@xocami.com');
+    expect(find.textContaining('No email app found'), findsOneWidget);
+  });
+
+  testWidgets('legal links carry the app language', (tester) async {
+    await pump(tester, locale: 'vi');
+    await tester.tap(find.text('Chính sách quyền riêng tư'));
+    await tester.tap(find.text('Điều khoản sử dụng'));
+    expect(launched.map((u) => u.toString()), [
+      'https://smart-warranty.xocami.com/privacy/?language=vi',
+      'https://smart-warranty.xocami.com/terms/?language=vi',
+    ]);
+  });
+
+  testWidgets('rate opens the store, share sends the Play link', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.text('Rate the app'));
+    await tester.pump();
+    expect(launched.single.scheme, 'market');
+    await tester.tap(find.text('Tell a friend'));
+    await tester.pump();
+    expect(
+      shared.single,
+      contains(
+        'play.google.com/store/apps/details?id=com.xocami.smart_warranty',
+      ),
+    );
+  });
+}

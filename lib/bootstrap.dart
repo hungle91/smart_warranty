@@ -213,6 +213,9 @@ Future<void> bootstrap() async {
       reminderSyncProvider.overrideWithValue(reminderSync),
       rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
       dbFailureProvider.overrideWithValue(dbFailure),
+      dataUnreadableProvider.overrideWithValue(
+        dbFailure != null || crypto is Err,
+      ),
       initialSettingsProvider.overrideWithValue(settings),
       cryptoServiceProvider.overrideWithValue(crypto),
       attachmentStoreProvider.overrideWithValue(attachmentStore),

@@ -309,8 +309,8 @@ void main() {
     await tester.tap(find.text('Điều khoản'));
     await tester.tap(find.text('Quyền riêng tư'));
     expect(opened.map((u) => u.toString()), [
-      'https://example.com/terms',
-      'https://example.com/privacy',
+      'https://example.com/terms?language=vi',
+      'https://example.com/privacy?language=vi',
     ]);
   });
 }

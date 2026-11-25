@@ -8,6 +8,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
 import '../domain/report.dart';
@@ -35,7 +36,8 @@ class ReportsPage extends ConsumerWidget {
               )
             : _Content(report: r),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => const SizedBox.shrink(),
+        error: (_, _) =>
+            ErrorState(onRetry: () => ref.invalidate(reportProvider)),
       ),
     );
   }

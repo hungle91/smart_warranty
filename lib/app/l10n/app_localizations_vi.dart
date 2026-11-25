@@ -2070,4 +2070,123 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get galleryEmptyAction => 'Thêm món';
+
+  @override
+  String get settingsSupportSection => 'Hỗ trợ';
+
+  @override
+  String get feedbackTitle => 'Gửi phản hồi';
+
+  @override
+  String get feedbackSubtitle => 'Gửi email kèm thông tin thiết bị';
+
+  @override
+  String get feedbackPreviewTitle => 'Xem trước email';
+
+  @override
+  String get feedbackPreviewNote =>
+      'Email chỉ kèm các thông tin này. Dữ liệu đồ vật của bạn không bao giờ được gửi.';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'Thiết bị: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'Phiên bản ứng dụng: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'Ngôn ngữ: $value';
+  }
+
+  @override
+  String get feedbackSend => 'Gửi';
+
+  @override
+  String get feedbackSubject => 'Phản hồi Smart Warranty';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'Không tìm thấy ứng dụng email. Đã sao chép địa chỉ: $email';
+  }
+
+  @override
+  String get rateTitle => 'Đánh giá ứng dụng';
+
+  @override
+  String get shareTitle => 'Giới thiệu bạn bè';
+
+  @override
+  String shareText(String url) {
+    return 'Mình lưu bảo hành bằng Smart Warranty. Ứng dụng riêng tư, dùng được khi không có mạng: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'Pháp lý';
+
+  @override
+  String get privacyPolicyTitle => 'Chính sách quyền riêng tư';
+
+  @override
+  String get termsTitle => 'Điều khoản sử dụng';
+
+  @override
+  String get licensesTitle => 'Giấy phép mã nguồn mở';
+
+  @override
+  String get settingsDangerSection => 'Vùng nguy hiểm';
+
+  @override
+  String get wipeTitle => 'Xóa toàn bộ dữ liệu';
+
+  @override
+  String get wipeSubtitle => 'Xóa mọi đồ vật, tệp và cài đặt trên thiết bị này';
+
+  @override
+  String get wipeDialogTitle => 'Xóa toàn bộ dữ liệu?';
+
+  @override
+  String get wipeDialogBody =>
+      'Mọi đồ vật, ảnh, tài liệu, nhắc hạn và cài đặt trên thiết bị này sẽ bị xóa và không thể khôi phục. Tệp sao lưu (.swbackup) và CSV bạn đã xuất vẫn còn ở nơi bạn đã lưu. Gói Premium gắn với tài khoản Google Play nên không bị ảnh hưởng.';
+
+  @override
+  String get wipeConfirmWord => 'XÓA';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'Gõ $word để xác nhận';
+  }
+
+  @override
+  String get wipeConfirmButton => 'Xóa tất cả';
+
+  @override
+  String get wipeRunning => 'Đang xóa…';
+
+  @override
+  String get wipeFailed => 'Không xóa hết được. Hãy thử lại.';
+
+  @override
+  String get wipeRetry => 'Thử lại';
+
+  @override
+  String get actionRetry => 'Thử lại';
+
+  @override
+  String get unreadableTitle => 'Không đọc được dữ liệu đã mã hóa';
+
+  @override
+  String get unreadableBody =>
+      'Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có.';
+
+  @override
+  String get unreadableAction => 'Khôi phục';
 }

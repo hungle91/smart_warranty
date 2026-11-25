@@ -2107,4 +2107,124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryEmptyAction => 'Add item';
+
+  @override
+  String get settingsSupportSection => 'Support';
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackSubtitle => 'Email us with your device details';
+
+  @override
+  String get feedbackPreviewTitle => 'Preview of your email';
+
+  @override
+  String get feedbackPreviewNote =>
+      'Your email will include only this information. Your items are never included.';
+
+  @override
+  String feedbackDevice(String value) {
+    return 'Device: $value';
+  }
+
+  @override
+  String feedbackAndroid(String value) {
+    return 'Android: $value';
+  }
+
+  @override
+  String feedbackAppVersion(String value) {
+    return 'App version: $value';
+  }
+
+  @override
+  String feedbackLocale(String value) {
+    return 'Language: $value';
+  }
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSubject => 'Smart Warranty feedback';
+
+  @override
+  String feedbackNoMail(String email) {
+    return 'No email app found. Address copied: $email';
+  }
+
+  @override
+  String get rateTitle => 'Rate the app';
+
+  @override
+  String get shareTitle => 'Tell a friend';
+
+  @override
+  String shareText(String url) {
+    return 'I keep my warranties in Smart Warranty. It is private and works offline: $url';
+  }
+
+  @override
+  String get settingsLegalSection => 'Legal';
+
+  @override
+  String get privacyPolicyTitle => 'Privacy policy';
+
+  @override
+  String get termsTitle => 'Terms of service';
+
+  @override
+  String get licensesTitle => 'Open-source licenses';
+
+  @override
+  String get settingsDangerSection => 'Danger zone';
+
+  @override
+  String get wipeTitle => 'Delete all data';
+
+  @override
+  String get wipeSubtitle =>
+      'Erase every item, file and setting on this device';
+
+  @override
+  String get wipeDialogTitle => 'Delete all data?';
+
+  @override
+  String get wipeDialogBody =>
+      'Every item, photo, document, reminder and setting on this device will be erased and cannot be recovered. Backup (.swbackup) and CSV files you already exported stay where you saved them. Your Premium plan belongs to your Google Play account and is not affected.';
+
+  @override
+  String get wipeConfirmWord => 'DELETE';
+
+  @override
+  String wipeTypePrompt(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get wipeConfirmButton => 'Delete everything';
+
+  @override
+  String get wipeRunning => 'Deleting…';
+
+  @override
+  String get wipeFailed => 'Could not erase everything. Try again.';
+
+  @override
+  String get wipeRetry => 'Try again';
+
+  @override
+  String get actionRetry => 'Try again';
+
+  @override
+  String get unreadableTitle => 'Can\'t read the encrypted data';
+
+  @override
+  String get unreadableBody =>
+      'The app\'s data may have been erased. Restore from a backup if you have one.';
+
+  @override
+  String get unreadableAction => 'Restore';
 }

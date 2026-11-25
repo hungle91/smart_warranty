@@ -1,0 +1,20 @@
+# Rà soát empty / error state
+
+Theo `UI_UX_DESIGN.md` §8.13. Đầu vào cho checklist QA ở lát 8. Cột "Kiểm tra" là thao tác thủ công để tái hiện.
+
+Trạng thái: **Có** = đã có nội dung và hành động riêng; **Đã bổ sung** = thêm trong lát S7.5; **Chưa** = còn thiếu, ghi chú lý do.
+
+| Màn | Empty | Error | Kiểm tra |
+|---|---|---|---|
+| Trang chủ | Có: "Bắt đầu với món đồ đắt nhất" + [Quét hóa đơn]/Nhập tay; lọc không ra: "Không tìm thấy" + [Xóa bộ lọc] | Đã bổ sung: `ErrorState` + [Thử lại]; dữ liệu không đọc được (mất DEK hoặc DB lỗi): "Không đọc được dữ liệu đã mã hóa" + [Khôi phục] | Xóa dữ liệu ứng dụng bằng Android Settings nhưng giữ Keystore không làm được; kiểm tra bằng widget test `dataUnreadableProvider` |
+| Chi tiết đồ | n/a | Đã bổ sung: `ErrorState` + [Thử lại]; không tìm thấy đồ: thông báo riêng | Mở `/item/<id lạ>` |
+| Form đồ | n/a | Có: `_LoadError` khi không nạp được | Mở `/item/<id lạ>/edit` |
+| Nhắc hạn | Có: "Không có gì cần nhắc" | Chưa: màn đọc từ stream cục bộ, chưa có nhánh lỗi riêng; theo dõi nếu phát sinh lỗi DB | Xóa hết đồ |
+| Báo cáo | Có: dùng EmptyState chung + [Thêm đồ] | Đã bổ sung: `ErrorState` + [Thử lại] (trước đó trang trắng) | Không có đồ; mô phỏng lỗi stream |
+| Danh mục & phòng | n/a (luôn có mục hệ thống) | Đã bổ sung: `ErrorState` + [Thử lại] | — |
+| Đồ đã xóa | Có | Có: xử lý trong `AsyncValue` | Xóa hết rồi mở Đồ đã xóa |
+| Tệp đính kèm / viewer | Có: "Chưa có ảnh hay hóa đơn" + [Thêm hóa đơn] | Có: `UnreadableFile` khi không giải mã được tệp | Sửa tệp `.enc` thủ công |
+| Chẩn đoán | Có: `diagnosticsNone` | Có | Mở bằng 7 lần chạm Phiên bản |
+| Paywall | n/a | Có: không tải được gói + [Thử lại] | Tắt mạng rồi mở Premium |
+| Cài đặt: Xóa toàn bộ dữ liệu | n/a | Đã bổ sung: báo lỗi + [Thử lại], không khởi động lại khi DB hoặc khóa chưa xóa được | Widget test `settings_page_test.dart` |
+| Cài đặt: Gửi phản hồi | n/a | Đã bổ sung: không có ứng dụng email thì sao chép địa chỉ và hiện snackbar | Máy không cài email |

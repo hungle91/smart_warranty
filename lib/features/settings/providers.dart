@@ -1,6 +1,21 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:path/path.dart' as p;
+import 'package:workmanager/workmanager.dart';
+
+import '../../core/crypto/key_manager.dart';
 import '../../core/providers.dart';
+import '../backup/providers.dart';
+import '../reminders/background_task.dart';
+import '../reports/providers.dart';
+import 'application/data_wiper.dart';
+import 'application/diagnostics.dart';
+import 'application/feedback_mail.dart';
 import 'domain/appearance_settings.dart';
 
 final appearanceSettingsProvider =
@@ -40,3 +55,37 @@ class AppearanceSettingsController extends Notifier<AppearanceSettings> {
     }
   }
 }
+
+final deviceDetailsProvider = FutureProvider<DeviceDetails>((ref) async {
+  final info = await DeviceInfoPlugin().androidInfo;
+  return (
+    model: '${info.manufacturer} ${info.model}',
+    android: '${info.version.release} (API ${info.version.sdkInt})',
+  );
+});
+
+/// Relaunches the app so it boots from nothing after a wipe.
+final appRestarterProvider = Provider<Future<void> Function()>(
+  (ref) => () async {
+    await const MethodChannel('com.xocami.smart_warranty/window')
+        .invokeMethod<void>('restartApp');
+  },
+);
+
+final dataWiperProvider = Provider<DataWiper>((ref) {
+  final data = ref.watch(appDataDirProvider)!;
+  final restore = ref.watch(restoreDirProvider);
+  return DataWiper(
+    dataDir: data,
+    tempDirs: [
+      ref.watch(reportExportsDirProvider),
+      ref.watch(backupDirProvider),
+      restore,
+      Directory(p.join(restore.parent.path, 'attachment_cache')),
+    ],
+    cancelNotifications: () => FlutterLocalNotificationsPlugin().cancelAll(),
+    cancelDailyJob: () => Workmanager().cancelByUniqueName(dailyTaskName),
+    closeDb: () => ref.read(appDatabaseProvider).close(),
+    deleteKey: () => KeyManager(const FlutterSecureStorage()).delete(),
+  );
+});

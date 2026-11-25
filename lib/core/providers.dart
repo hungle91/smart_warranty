@@ -39,7 +39,22 @@ final urlOpenerProvider = Provider<Future<void> Function(Uri)>(
   },
 );
 
+/// False when no app can handle the link.
+final urlLauncherProvider = Provider<Future<bool> Function(Uri)>(
+  (ref) => (uri) async {
+    try {
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } on Object {
+      return false;
+    }
+  },
+);
+
 final clockProvider = Provider<Clock>((ref) => DateTime.now);
+
+/// True when the database or the key could not be opened, so stored data
+/// cannot be read.
+final dataUnreadableProvider = Provider<bool>((ref) => false);
 
 final dbFailureProvider = Provider<AppFailure?>(
   (ref) => throw UnimplementedError('override in bootstrap'),
