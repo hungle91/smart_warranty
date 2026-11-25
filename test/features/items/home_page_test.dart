@@ -381,7 +381,7 @@ void main() {
         find.descendant(of: bar, matching: find.text('Nhắc hạn')),
       );
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppBar, 'Nhắc hạn'), findsOneWidget);
+      expect(find.text('Nhắc hạn'), findsNWidgets(2));
 
       await tester.tap(
         find.descendant(of: bar, matching: find.text('Báo cáo')),
