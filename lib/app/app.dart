@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,7 +52,9 @@ class SmartWarrantyApp extends ConsumerWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: choice == null ? null : resolveLocale(choice, const Locale('en')),
+      locale: choice == null
+          ? null
+          : resolveLocale(choice, PlatformDispatcher.instance.locale),
       localeListResolutionCallback: (locales, supported) => resolveLocale(
         choice,
         locales?.firstOrNull ?? const Locale('en'),

@@ -7,6 +7,7 @@ import 'package:smart_warranty/features/csv/domain/csv_header_map.dart';
 CsvAnalysis _analyze(String text) => analyzeCsv(utf8.encode(text));
 
 void main() {
+  _headersMapTests();
   test('maps the app_03 German headers and reads the price currency', () {
     final a = _analyze(
       'Name;Kategorie;Kaufdatum;Preis EUR;Seriennummer;Foo\n'
@@ -64,5 +65,38 @@ void main() {
       [''],
       ['c', 'd'],
     ]);
+  });
+}
+
+void _headersMapTests() {
+  test('main columns of the other app languages map to their field', () {
+    const price = {
+      'es': 'Precio',
+      'fr': 'Prix',
+      'it': 'Prezzo',
+      'pt': 'Preço',
+      'nl': 'Prijs',
+      'pl': 'Cena',
+      'tr': 'Fiyat',
+      'ru': 'Цена',
+      'id': 'Harga',
+      'ms': 'Harga',
+      'ja': '価格',
+      'ko': '가격',
+      'zh': '价格',
+      'zh_TW': '價格',
+      'th': 'ราคา',
+      'ar': 'السعر',
+      'hi': 'कीमत',
+    };
+    price.forEach((tag, header) {
+      final a = analyzeCsv(utf8.encode('$header\n1'));
+      expect(a.mapping.columns[CsvField.price], 0, reason: tag);
+    });
+  });
+
+  test('short ambiguous words are not mapped', () {
+    final a = analyzeCsv(utf8.encode('AD;Nom;Nota\nx;y;z'));
+    expect(a.mapping.columns, isEmpty);
   });
 }

@@ -1,6 +1,6 @@
 # Bảng thuật ngữ đa ngôn ngữ
 
-Nguồn: `GLOSSARY.md` (gốc repo) và `UI_UX_DESIGN.md` §12.2. Bản dịch trong `lib/app/l10n/app_<locale>.arb` (trừ `en`, `vi`) là **bản dịch máy, chưa có người bản ngữ rà soát**. Cần rà trước khi phát hành cho thị trường tương ứng.
+Nguồn: `GLOSSARY.md` (gốc repo) và `UI_UX_DESIGN.md` §12.2. Bản dịch trong `lib/app/l10n/app_<locale>.arb` (trừ `en`, `vi`) là **bản dịch máy, chưa có người bản ngữ rà soát**. Cần rà trước khi phát hành cho thị trường tương ứng, ưu tiên các chuỗi paywall (`paywall*`, `benefit*`, `price*`, `trial*`), cảnh báo xóa dữ liệu (`wipe*`), sao lưu/khôi phục (`backup*`, `restore*`) và nội dung Thông báo (`notif*`, `rem*`).
 
 ## Quy tắc chung
 

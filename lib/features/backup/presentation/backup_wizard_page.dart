@@ -108,7 +108,10 @@ class _ContentStep extends ConsumerWidget {
         ? l.backupSummary(
             estimate!.items,
             estimate.files,
-            formatSize(estimate.bytes),
+            formatSize(
+              estimate.bytes,
+              Localizations.localeOf(context).toString(),
+            ),
           )
         : l.backupSummaryNoFiles(estimate!.items);
     return Column(

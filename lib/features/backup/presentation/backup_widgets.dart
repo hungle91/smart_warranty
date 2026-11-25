@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -82,10 +83,15 @@ class WarningCard extends StatelessWidget {
   }
 }
 
-String formatSize(int bytes) {
+/// Units stay Latin (KB/MB/GB are universal); the number follows [locale].
+String formatSize(int bytes, [String? locale]) {
   const mb = 1024 * 1024;
   if (bytes >= 1024 * mb) {
-    return '${(bytes / (1024 * mb)).toStringAsFixed(1)} GB';
+    final gb = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: 1,
+    ).format(bytes / (1024 * mb));
+    return '$gb GB';
   }
   if (bytes >= mb) return '${(bytes / mb).round()} MB';
   return '${(bytes / 1024).ceil()} KB';

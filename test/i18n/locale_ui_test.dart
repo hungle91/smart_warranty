@@ -88,7 +88,7 @@ void main() {
     expect(localeTag(locale), 'zh_TW');
   });
 
-  for (final tag in ['de', 'ru', 'ms', 'fr']) {
+  for (final tag in ['de', 'ru', 'ms', 'fr', 'ar']) {
     testWidgets('long $tag text fits at 360 dp on the main screens', (
       tester,
     ) async {
@@ -100,6 +100,7 @@ void main() {
         '/reports',
         '/settings',
         '/item/new',
+        '/paywall?reason=items_limit',
       ]) {
         router.go(path);
         await tester.pumpAndSettle();

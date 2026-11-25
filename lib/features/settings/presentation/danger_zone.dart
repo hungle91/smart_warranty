@@ -54,7 +54,7 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
   }
 
   bool _matches(String word) =>
-      foldForSearch(_controller.text) == foldForSearch(word);
+      _canonical(_controller.text) == _canonical(word);
 
   Future<void> _wipe() async {
     setState(() {
@@ -134,4 +134,25 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
       ),
     );
   }
+}
+
+/// Makes equivalent spellings compare equal: full-width forms, invisible
+/// joiners, Arabic marks, Devanagari chandrabindu/anusvara, case and accents.
+String _canonical(String text) {
+  final out = StringBuffer();
+  for (final rune in text.runes) {
+    if (rune >= 0xFF01 && rune <= 0xFF5E) {
+      out.writeCharCode(rune - 0xFEE0);
+    } else if (rune == 0x3000 ||
+        (rune >= 0x200B && rune <= 0x200D) ||
+        rune == 0xFEFF ||
+        (rune >= 0x064B && rune <= 0x065F)) {
+      continue;
+    } else if (rune == 0x0901) {
+      out.writeCharCode(0x0902);
+    } else {
+      out.writeCharCode(rune);
+    }
+  }
+  return foldForSearch(out.toString()).replaceAll(' ', '');
 }

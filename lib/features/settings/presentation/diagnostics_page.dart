@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../application/diagnostics.dart';
 
-String formatBytes(int bytes) {
+String formatBytes(int bytes, [String? locale]) {
   if (bytes < 1024) return '$bytes B';
   const units = ['KB', 'MB', 'GB'];
   var value = bytes / 1024;
@@ -14,7 +14,11 @@ String formatBytes(int bytes) {
     value /= 1024;
     unit++;
   }
-  return '${value.toStringAsFixed(1)} ${units[unit]}';
+  final number = NumberFormat.decimalPatternDigits(
+    locale: locale,
+    decimalDigits: 1,
+  ).format(value);
+  return '$number ${units[unit]}';
 }
 
 class DiagnosticsPage extends ConsumerWidget {
@@ -47,7 +51,12 @@ class DiagnosticsPage extends ConsumerWidget {
               ),
               ListTile(
                 title: Text(l.diagnosticsDataSize),
-                subtitle: Text(formatBytes(d.dataBytes)),
+                subtitle: Text(
+                  formatBytes(
+                    d.dataBytes,
+                    Localizations.localeOf(context).toString(),
+                  ),
+                ),
               ),
             ],
           );

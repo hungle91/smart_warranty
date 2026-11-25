@@ -145,6 +145,18 @@ void main() {
     expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
   });
 
+  testWidgets('full-width and zero-width forms of the word are accepted', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.text('Delete all data'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ＤＥLETE​');
+    await tester.pump();
+    final button = find.widgetWithText(FilledButton, 'Delete everything');
+    expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+  });
+
   testWidgets('a failed wipe shows an error and does not restart', (
     tester,
   ) async {
