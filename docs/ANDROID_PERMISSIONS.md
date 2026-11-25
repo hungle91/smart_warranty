@@ -13,9 +13,9 @@ hoặc `allowBackup` khác `"false"`. Khi thêm plugin native, xem quyền nó k
 
 | Quyền | Nguồn | Lý do |
 |---|---|---|
-| `INTERNET` | khai báo trong manifest | RevenueCat, kiểm tra hạn dùng thử |
+| `INTERNET` | khai báo trong manifest | RevenueCat, kiểm tra hạn dùng thử, Firebase Analytics/Crashlytics khi người dùng bật |
 | `ACCESS_NETWORK_STATE` | khai báo trong manifest | RevenueCat và SDK mạng |
-| `POST_NOTIFICATIONS` | `flutter_local_notifications` | Nhắc hạn bảo hành (Android 13+, chỉ xin khi người dùng bật nhắc) |
+| `POST_NOTIFICATIONS` | `flutter_local_notifications` | Nhắc hạn bảo hành (Android 13+, chỉ xin một lần qua màn mồi ngay sau khi lưu đồ đầu tiên có bảo hành) |
 | `RECEIVE_BOOT_COMPLETED` | khai báo trong manifest | Lên lịch lại thông báo sau khi khởi động máy |
 | `USE_BIOMETRIC` | `local_auth` | Khóa ứng dụng |
 | `CAMERA` | khai báo trong manifest | Quét hóa đơn và mã vạch; chỉ xin khi bấm Quét, đi qua `CameraPermissionGate`; kèm `<uses-feature camera required="false">` |
@@ -24,7 +24,7 @@ hoặc `allowBackup` khác `"false"`. Khi thêm plugin native, xem quyền nó k
 ## Quyền do thư viện kéo vào, không có trong danh sách thiết kế
 
 Các quyền này không xin người dùng lúc chạy (quyền "normal", tự cấp khi cài). Đã xem xét và giữ lại
-vì gỡ đi làm hỏng chức năng; mục "Manifest Android" của `SYSTEM_DESIGN.md` chưa nhắc tới chúng.
+vì gỡ đi làm hỏng chức năng; mục "Manifest Android" của `SYSTEM_DESIGN.md` §8 nhắc tới ba quyền đầu và trỏ về tài liệu này.
 
 | Quyền | Nguồn | Vì sao giữ |
 |---|---|---|

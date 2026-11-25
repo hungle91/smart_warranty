@@ -28,6 +28,7 @@ Các token đánh dấu **(mockup)** chưa có trong `UI_UX_DESIGN.md`. Chúng �
 | `outline` | `#6B7F7C` | Viền input, viền nút outline (4.24:1) |
 | `outlineVariant` | `#CBD5D3` | Divider, chỉ để phân cách |
 | `error` | `#B91C1C` | Lỗi, xóa, nút hủy dữ liệu |
+| `onError` | `#FFFFFF` | Chữ/icon trên `error` |
 | `scrim` | `#0F172A` @ 40% | Nền modal, bottom sheet |
 
 ### 1.2. Dark
@@ -50,6 +51,8 @@ Giảm bão hòa, không đảo màu. Phân lớp bằng màu `surfaceContainer*
 | `outline` | `#6E8C88` | 4.6:1 |
 | `outlineVariant` | `#2A3D3B` | Divider |
 | `error` | `#FCA5A5` | |
+| `onError` | `#3B1A1A` | Chữ/icon trên `error` |
+| `scrim` | `#0F172A` @ 40% | Giống light |
 
 ### 1.3. Trạng thái bảo hành (`StatusColors`)
 
@@ -62,7 +65,7 @@ Luôn đi kèm icon và chữ, không dùng màu đơn thuần.
 | `EXPIRED` · Đã hết | `ShieldSlash` | `#991B1B` / `#FEE2E2` | `#FCA5A5` / `#3B1A1A` |
 | `NONE` · Chưa có thông tin | `Question` | `#334155` / `#E2E8F0` | `#CBD5E1` / `#243231` |
 
-Dynamic color (Material You) mặc định tắt. Khi bật, chỉ `primary` đổi theo hình nền, `StatusColors` giữ nguyên.
+Dynamic color (Material You) mặc định tắt. Khi bật, chỉ nhóm `primary` (`primary`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`) đổi theo hình nền, `StatusColors` giữ nguyên.
 
 ### 1.4. Màu biểu đồ vòng **(mockup)**
 
@@ -91,7 +94,7 @@ Màn xem hóa đơn luôn nền tối, không đổi theo theme.
 
 ## 2. Typography
 
-Font: **Be Vietnam Pro** (Regular 400, SemiBold 600, Bold 700), đóng gói vào asset. Fallback: Roboto (Android), SF Pro (iOS).
+Font: **Be Vietnam Pro** (Regular 400, SemiBold 600, Bold 700 dùng trong bảng dưới; Medium 500 cũng được đóng gói), đóng gói vào asset. Fallback: Roboto (Android), SF Pro (iOS).
 Chữ số trong giá, ngày, đếm ngược dùng tabular figures: `FontFeature.tabularFigures()`.
 Tối thiểu 14 sp cho chữ phụ, 16 sp cho body. Hỗ trợ text scale hệ thống tới 200%.
 
@@ -154,7 +157,7 @@ Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`.
 |---|---|
 | Touch target | ≥ 48 × 48 dp (Comfort View 56 dp), khoảng cách giữa các target ≥ 8 dp |
 | Icon | 16 (trong badge) · 20 (trong nút) · 24 (mặc định) · 32 (empty nhỏ) · 96 (illustration) |
-| Bộ icon | `phosphor_flutter`, Regular nét 1.5; Fill cho trạng thái active |
+| Bộ icon | Phosphor qua `AppIcons` (`lib/app/theme/phosphor_icons.dart`), Regular nét 1.5; Fill cho trạng thái active |
 
 ---
 
@@ -184,13 +187,15 @@ Chế độ cho người lớn tuổi. Tăng chữ × 1.3 (`TextScaler`), touch 
 
 ```text
 lib/app/theme/
-  color_schemes.dart   # §1.1, §1.2 (ColorScheme light/dark)
-  status_colors.dart   # §1.3, §1.4 (ThemeExtension)
-  viewer_colors.dart   # §1.5 (trình xem luôn nền tối)
+  color_schemes.dart   # §1.1, §1.2 (lightColorScheme, darkColorScheme)
+  status_colors.dart   # §1.3, §1.4 (StatusColors ThemeExtension, gồm ringActive/ringExpiring/ringExpired)
+  viewer_colors.dart   # §1.5 (ViewerColors, trình xem luôn nền tối)
   typography.dart      # §2
-  spacing.dart         # §3 (spacing, radius, elevation)
-  motion.dart          # §4
-  app_theme.dart       # buildTheme(brightness, comfort)
+  spacing.dart         # §3.1, §3.2 (Space, Radii)
+  motion.dart          # §4: chỉ helper Reduce motion (motionDuration ≤ 100 ms, motionHero)
+  comfort.dart         # §5 (comfortTextScaler ×1.3 tối đa 2.0, comfortTouchTarget 56, ComfortMode)
+  phosphor_icons.dart  # §3.4 (AppIcons)
+  app_theme.dart       # buildTheme(brightness, {comfort, dynamicScheme})
 ```
 
-`ringActive`, `ringExpiring`, `ringExpired` nên nằm trong `StatusColors` để dark mode đổi theo.
+Elevation (§3.3) và các token thời lượng/easing của §4 chưa có hằng số trong code.

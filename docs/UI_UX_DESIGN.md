@@ -1,6 +1,6 @@
 # Smart Warranty – UI/UX Design
 
-Phiên bản: 1.0 (2026-11-21)
+Phiên bản: 1.1 (2026-11-25, đối chiếu lại với code)
 Nền tảng: Flutter · Material 3 · Android trước, iOS sau
 Tài liệu nguồn: `SYSTEM_DESIGN.md` (kiến trúc, dữ liệu, FR), `APK_FEATURE_ANALYSIS.md` (bài học từ KeepSure, My Warranty, Inventar & Garantie)
 Công cụ: skill `ui-ux-pro-max` (tra cứu product/style/color/typography/UX/Flutter). Contrast WCAG đã được tính cho từng token (§4.1).
@@ -75,7 +75,7 @@ Chỉ dùng hiệu ứng blur cho **scrim của modal/bottom sheet**, đúng quy
 
 - **Giọng:** bình tĩnh, đáng tin, ấm áp. Như một người bạn cẩn thận, không phải nhân viên ngân hàng.
 - **Hình ảnh:** illustration nét mảnh 2 màu (teal + cam), hình đồ gia dụng. Không dùng ảnh stock.
-- **Icon:** `phosphor_flutter`, style **Regular** (nét 1.5) cho UI thường, **Fill** cho trạng thái active (tab đang chọn). Không dùng emoji làm icon.
+- **Icon:** bộ Phosphor, style **Regular** (nét 1.5) cho UI thường, **Fill** cho trạng thái active (tab đang chọn). Không dùng emoji làm icon. Trong code dùng `AppIcons` (`lib/app/theme/phosphor_icons.dart`, lấy font từ gói `phosphor_flutter`), không import API của `phosphor_flutter`.
 
 ---
 
@@ -130,7 +130,7 @@ Token đặt theo vai trò Material 3 (`ColorScheme`) cộng extension `StatusCo
 
 Màu xanh và đỏ cũng phân biệt được bằng icon và chữ, nên an toàn với người mù màu đỏ–lục.
 
-Dynamic color (Material You) mặc định **tắt** để màu trạng thái và thương hiệu ổn định. Settings có tùy chọn bật; khi bật, chỉ `primary` đổi theo hình nền, còn `StatusColors` giữ nguyên.
+Dynamic color (Material You) mặc định **tắt** để màu trạng thái và thương hiệu ổn định. Settings có tùy chọn bật (`dynamic_color`); khi bật, chỉ nhóm `primary` (`primary`, `onPrimary`, `primaryContainer`, `onPrimaryContainer`) đổi theo hình nền, còn `StatusColors` giữ nguyên.
 
 ### 4.2. Typography
 
@@ -190,22 +190,30 @@ Quy tắc:
 ### 4.5. Ánh xạ sang Flutter
 
 ```dart
-// lib/app/theme/app_theme.dart
-ThemeData buildTheme(Brightness b, {bool comfort = false}) {
-  final scheme = b == Brightness.light ? lightScheme : darkScheme; // §4.1
-  final base = ThemeData(useMaterial3: true, colorScheme: scheme, fontFamily: 'BeVietnamPro');
-  return base.copyWith(
-    textTheme: appTextTheme(scheme),                       // §4.2
-    visualDensity: comfort ? const VisualDensity(horizontal: 1, vertical: 2) : VisualDensity.standard,
+// lib/app/theme/app_theme.dart (rút gọn)
+ThemeData buildTheme(
+  Brightness brightness, {
+  bool comfort = false,
+  ColorScheme? dynamicScheme, // màu động: chỉ thay nhóm primary
+}) {
+  var scheme = dark ? darkColorScheme : lightColorScheme; // §4.1
+  if (comfort) scheme = scheme.copyWith(onSurfaceVariant: scheme.onSurface);
+  final base = ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    fontFamily: fontFamily, // 'BeVietnamPro'
     materialTapTargetSize: MaterialTapTargetSize.padded,
-    cardTheme: CardThemeData(elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
-    inputDecorationTheme: appInputTheme(scheme),            // filled, radius 12, outline 4.24:1
-    extensions: [StatusColors.of(b), AppSpacing.standard, AppMotion.standard],
+    visualDensity: comfort ? const VisualDensity(horizontal: 1, vertical: 2) : VisualDensity.standard,
+    extensions: [dark ? StatusColors.dark : StatusColors.light, ComfortMode(comfort)],
+  );
+  return base.copyWith(
+    textTheme: base.textTheme.merge(textTheme), // §4.2
+    // Comfort View: nút, icon button, ListTile tối thiểu 56 dp
   );
 }
 ```
 
-- Comfort View nhân `TextScaler` thêm × 1.3 (không vượt quá giới hạn của hệ thống), tăng `visualDensity` và touch target lên 56 dp, hiện label dưới mọi icon.
+- Comfort View (`lib/app/theme/comfort.dart`) nhân `TextScaler` thêm × 1.3 (tối đa 2.0), tăng `visualDensity` và touch target lên 56 dp, hiện label dưới mọi icon.
 - Theme: `ThemeMode.system | light | dark` (lưu `theme_mode`).
 
 ---
@@ -783,13 +791,13 @@ flowchart LR
 
 | Hạng mục | Quy định |
 |---|---|
-| Icon | `phosphor_flutter` (Regular/Fill). Danh sách icon danh mục: `Television`, `DeviceMobile`, `Laptop`, `Fan` (máy lạnh), `WashingMachine`, `Snowflake` (tủ lạnh), `Drop` (máy lọc nước), `Car`, `Lightning` (điện/inverter), `Armchair`, `Wrench`, `Diamond`, `Package` (khác) |
+| Icon | Phosphor (Regular/Fill) qua `AppIcons`. Danh sách icon danh mục: `Television`, `DeviceMobile`, `Laptop`, `Fan` (máy lạnh), `WashingMachine`, `Snowflake` (tủ lạnh), `Drop` (máy lọc nước), `Car`, `Lightning` (điện/inverter), `Armchair`, `Wrench`, `Diamond`, `Package` (khác) |
 | Illustration | SVG (`flutter_svg`), 2 màu theo token (`primary`, `secondary`), có bản dark; tối đa 8 hình (onboarding ×3, empty ×4, paywall ×1) |
 | Font | `assets/fonts/BeVietnamPro-{Regular,Medium,SemiBold,Bold}.ttf`, kèm license OFL |
 | App icon | Khiên bo tròn + dấu check bên trong, nền teal `#0F766E`, adaptive icon + monochrome (Android 13 themed icon) |
-| Code theme | `lib/app/theme/`: `color_schemes.dart`, `status_colors.dart`, `typography.dart`, `spacing.dart`, `motion.dart`, `app_theme.dart` |
-| Widget catalog | Màn "Design gallery" chỉ có trong flavor `dev` hiển thị mọi component ở light/dark/comfort; dùng cho golden test |
-| Golden test | ItemCard × 4 trạng thái × light/dark × text scale 1.0/2.0; StatusBadge; SummaryTile; form có lỗi |
+| Code theme | `lib/app/theme/`: `color_schemes.dart`, `status_colors.dart`, `viewer_colors.dart`, `typography.dart`, `spacing.dart`, `motion.dart`, `comfort.dart`, `phosphor_icons.dart`, `app_theme.dart` |
+| Widget catalog | Màn "Design gallery" (`/design-gallery`, `lib/features/gallery/design_gallery.dart`) chỉ có trong flavor `dev`; dùng cho golden test |
+| Golden test | ItemCard × 4 trạng thái × light/dark × text scale 1.0/2.0; StatusBadge; SummaryTile; Comfort View; form có lỗi; paywall (`test/goldens/`, light/dark) |
 
 ---
 

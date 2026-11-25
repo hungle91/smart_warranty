@@ -12,11 +12,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Smart Warranty: local-first, privacy-first warranty tracker for household assets. Flutter, **Android only for now** (only `android/` exists; iOS planned). Package/app id `com.xocami.smart_warranty`, `minSdk = 26`.
 
-The repo is a **scaffold**: theme, router, l10n, env and an empty Home page exist. Almost every `lib/features/*` and `lib/core/*` directory holds only `.gitkeep`. The design docs are the source of truth for what to build:
+The MVP sprints S1–S6 are in code (items, taxonomy, attachments, warranty status, reminders + notifications, OCR/barcode scan, FeatureGate/RevenueCat/paywall, App Lock, PDF report, `.swbackup` backup/restore, CSV), plus S7.1 (Comfort View, theme, dynamic color), S7.2 (onboarding), S7.4 (analytics opt-in), S7.6 (accessibility + golden tests), S7.7 (flavors, signing, CI). Still empty (`.gitkeep` only): `lib/core/notifications`, `lib/features/{household,maintenance,providers,service_history,support_directory}` (v1.1/v1.2). The design docs are the source of truth for what to build:
 
 - `docs/SYSTEM_DESIGN.md` (Vietnamese) — architecture, data model (§4), business rules (§5), components (§6), ADRs (§15), roadmap/sprints (§14), requirement→module trace (§16).
 - `docs/UI_UX_DESIGN.md`, `docs/design/*.html|png` (screen mockups), `docs/design/design-tokens.md` (colors/spacing/type tokens).
 - `docs/APK_FEATURE_ANALYSIS.md` — competitor app analysis.
+- `docs/ANDROID_PERMISSIONS.md` (reviewed manifest permissions, analytics/Data safety), `docs/QA_TALKBACK.md` (manual TalkBack review).
 
 Read the relevant design section before implementing a feature; code comments reference sections (e.g. "design section 10", "design-tokens.md 1.3").
 
@@ -33,38 +34,44 @@ flutter test --plain-name "app boots to Home"   # single test by name
 flutter build appbundle --flavor prod --dart-define-from-file=env/prod.json --obfuscate --split-debug-info=build/symbols
 flutter test --coverage; dart run tool/check_domain_coverage.dart   # CI gate: domain >= 90%
 dart run tool/check_manifest.dart build/app/intermediates/merged_manifests/prodRelease/processProdReleaseManifest/AndroidManifest.xml android/permissions.allowlist
+flutter test --tags golden           # UI goldens (compare on Linux only, skipped elsewhere)
 ```
 
 - Android has two flavors, `dev` (id suffix `.dev`, app name "Smart Warranty Dev") and `prod`; every Android run/build needs `--flavor`. Pair `dev` with `env/dev.json` and `prod` with `env/prod.json`.
-- A release build refuses to run without signing: set `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (or `android/key.properties` with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`, which is gitignored; the environment wins when `ANDROID_KEYSTORE_PATH` is set). `ALLOW_UNSIGNED_RELEASE=true` builds an unsigned bundle (CI on PRs). Release is minified with R8 (`android/app/proguard-rules.pro`).
-- CI is `.github/workflows/ci.yml`. A new plugin's permissions must be reviewed against `docs/ANDROID_PERMISSIONS.md` and added to `android/permissions.allowlist`.
+- A release build refuses to run without signing: set `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (or `android/key.properties` with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`, which is gitignored; the environment wins when `ANDROID_KEYSTORE_PATH` is set). `ALLOW_UNSIGNED_RELEASE=true` builds an unsigned bundle (CI sets it on PRs, and on `main` pushes when the `ANDROID_KEYSTORE_BASE64` secret is missing; a `v*` tag without it fails). Release is minified with R8 (`android/app/proguard-rules.pro`).
+- CI is `.github/workflows/ci.yml` (Flutter 3.50.1, JDK 21). `.github/workflows/update-goldens.yml` is a manual workflow that regenerates `test/goldens/*.png` (`flutter test --tags golden --update-goldens`, `GOLDEN_FORCE=1`) and uploads them as an artifact to commit. A new plugin's permissions must be reviewed against `docs/ANDROID_PERMISSIONS.md` and added to `android/permissions.allowlist`.
+- Firebase (analytics/crash, opt-in): `android/app/google-services.json` is private and gitignored. Without it Gradle skips the Firebase plugins and the app runs on `NoopAnalytics`.
 
-- Generated code (`riverpod_generator`, `drift_dev`, `freezed`, `json_serializable`) is declared in `pubspec.yaml` but none is generated yet. When adding annotated code: `dart run build_runner build --delete-conflicting-outputs`.
-- l10n: ARB files in `lib/app/l10n/` (`app_en.arb` is the template, `app_vi.arb`). `flutter: generate: true` regenerates `app_localizations*.dart` on build/`flutter gen-l10n`. Those generated files are **committed** but excluded from analysis (`analysis_options.yaml`). Design targets 20 languages (`SYSTEM_DESIGN.md` NFR-07; `en` is default); only en/vi exist.
-- Build-time config via `--dart-define-from-file=env/dev.json|prod.json`, read through `lib/core/env.dart` (`Env.revenueCatApiKey`, `supportCdnBase`, `supportPubKey`). These are public SDK keys, not secrets; values are currently empty.
+- Generated code is **committed**: `lib/core/db/app_database.g.dart` (`drift_dev`) and `*.freezed.dart` (`freezed`). `riverpod_generator` and `json_serializable` are declared but unused (providers are hand-written). After changing annotated code: `dart run build_runner build --delete-conflicting-outputs`.
+- DB schema is v5 (`AppDatabase.latestSchemaVersion`, migrations in `lib/core/db/app_database.dart`). Schema dumps live in `drift_schemas/`, generated migration helpers in `test/generated_migrations/`, checked by `test/core/schema_test.dart`. A schema change needs a version bump, a migration step, a new dump and regenerated helpers.
+- l10n: ARB files in `lib/app/l10n/` (`app_en.arb` is the template, `app_vi.arb`). `flutter: generate: true` regenerates `app_localizations*.dart` on build/`flutter gen-l10n`. Those generated files are **committed** but excluded from analysis (`analysis_options.yaml`). Design targets 20 languages (`SYSTEM_DESIGN.md` NFR-07; `en` is default); only en/vi exist in the UI, while OCR rules (`assets/ocr/rules_<locale>.json`) and fixtures (`test/fixtures/ocr/<locale>/`) exist for all 20.
+- Build-time config via `--dart-define-from-file=env/dev.json|prod.json`, read through `lib/core/env.dart` (`Env.revenueCatApiKey`, `supportCdnBase`, `supportPubKey`, `termsUrl`, `privacyUrl`; `Env.isDevFlavor` comes from `appFlavor`). These are public SDK keys, not secrets; values are currently empty.
 
 ## Architecture
 
-Feature-first + layered (design §3.2): Presentation → Application → Domain ← Data. Each feature under `lib/features/<name>/` is meant to have `domain/ application/ data/ presentation/`. Rules that matter:
+Feature-first + layered (design §3.2): Presentation → Application → Domain ← Data. Each feature under `lib/features/<name>/` has the subset of `domain/ application/ data/ presentation/` it needs, plus a `providers.dart`. Rules that matter:
 
-- **Domain** is pure Dart (no Flutter imports): `freezed` immutable entities, value objects (`Money`, `WarrantyPeriod`), pure rules (`WarrantyStatusCalculator`, `ReminderPlanner`).
-- **Presentation** never touches DB or plugins directly; goes through Application use cases via Riverpod (`flutter_riverpod` + `riverpod_generator` for DI and state).
-- Data conventions from ADRs: UUID TEXT primary keys, money as integer minor units, rows carry `rev` + `deleted_at` (future sync), per-field + per-file encryption with a Keystore-wrapped DEK (not SQLCipher), notification rolling window of 50.
-- Stack: `go_router`, `drift` (+ `sqlite3`), `freezed`/`json_serializable`, `intl`, `logging`.
+- **Domain** is pure Dart (no Flutter imports): `freezed` immutable entities (`Item`, `Reminder`, `ParsedReceipt`), value objects (`Money`, `WarrantyPeriod` = `WarrantyMonths | WarrantyUntil`), pure rules (`warrantyInfoOf`, `planWarrantyReminders`, `validateItem`, `FeatureGate`).
+- **Presentation** never touches DB or plugins directly; goes through Application use cases via Riverpod (`flutter_riverpod`, hand-written `Provider`/`Notifier`s).
+- Errors: `Result<T>` = `Ok<T> | Err<T>` carrying an `AppFailure` subtype (`lib/core/utils/result.dart`).
+- Data conventions from ADRs: UUID TEXT primary keys, money as integer minor units, `items`/`attachments` carry `rev` + `deleted_at` (future sync), per-field + per-file encryption with a Keystore-wrapped DEK (not SQLCipher), notification rolling window of 50.
+- Stack: `go_router`, `drift` (+ `sqlite3`), `freezed`, `intl`, `logging`, `cryptography` + `flutter_secure_storage`, `flutter_local_notifications` + `workmanager`, `google_mlkit_text_recognition`, `mobile_scanner`, `purchases_flutter`, `local_auth`, `pdf`/`printing`, `archive`, `csv`, Firebase (opt-in).
 
 Current wiring:
 
-- `lib/main.dart` → `bootstrap()` (`lib/bootstrap.dart`) → `ProviderScope(SmartWarrantyApp)`. Init order per design §10: DB/settings before first frame; RevenueCat, Firebase, scheduler after first frame.
-- `lib/app/app.dart`: `MaterialApp.router` with light/dark themes, `ThemeMode.system`, `AppLocalizations` delegates.
-- `lib/app/router.dart`: `createRouter()` (global `appRouter` for the app; tests build their own). A `StatefulShellRoute` with 4 tabs (`/` Home, `/reminders`, `/reports`, `/settings` → `/settings/categories-rooms`) inside `AppShell`'s `NavigationBar`; `/item/new` and `/item/:id/edit` (`ItemFormPage`) sit outside the shell so they cover the bar. Planned deep links: `/item/:id`, `/reminders` (from notifications).
-- `lib/app/theme/`: `app_theme.dart` (`buildTheme(Brightness)`), `color_schemes.dart`, `spacing.dart`, `typography.dart` (bundled BeVietnamPro font), `status_colors.dart` (`StatusColors` `ThemeExtension` for warranty status chips/rings; status is always shown as icon + text, never color alone).
+- `lib/main.dart` → `bootstrap()` (`lib/bootstrap.dart`) → `UncontrolledProviderScope(ProviderContainer(overrides: …), SmartWarrantyApp)`. Before the first frame: DEK (`KeyManager`), DB open + seed defaults + settings, entitlement cache. After the first frame: RevenueCat init, search-key reindex, `ReminderSync.syncAll`, notification launch link, daily `workmanager` job, temp dir cleanup, orphan attachment sweep, analytics opt-in. On resume: entitlement refresh + notification scheduler. A missing DEK or failed DB open falls back to an in-memory DB (`dbFailureProvider`).
+- `lib/app/app.dart`: `MaterialApp.router` with light/dark themes, theme mode from settings (`appearanceSettingsProvider`), optional `DynamicColorBuilder`, Comfort View text scaler, `LockGate` around every route, `AppLocalizations` delegates.
+- `lib/app/router.dart`: `routerProvider` (wraps `createRouter()`; tests build their own). Redirects to `/onboarding` until onboarding is done. A `StatefulShellRoute` with 4 tabs (`/` Home, `/reminders`, `/reports`, `/settings` with `categories-rooms`, `csv-import`, `csv-export`, `recently-deleted`, `diagnostics`) inside `AppShell`'s `NavigationBar`. Outside the shell (they cover the bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new`, `/reminder/:id/edit`, `/item/new`, `/item/scan-code`, `/item/scan-review`, `/item/:id`, `/item/:id/edit`, `/attachment/:id`, and `/design-gallery` in the `dev` flavor only. Notification payloads (`sw://item/<id>?r=<reminderId>`, `sw://reminders`) open through `lib/app/notification_links.dart`.
+- `lib/app/theme/`: `app_theme.dart` (`buildTheme(Brightness, {comfort, dynamicScheme})`), `color_schemes.dart`, `spacing.dart` (`Space`, `Radii`), `typography.dart` (bundled BeVietnamPro font), `status_colors.dart` (`StatusColors` `ThemeExtension` for warranty status chips/rings; status is always shown as icon + text, never color alone), `comfort.dart` (Comfort View), `motion.dart` (reduce-motion helpers), `viewer_colors.dart`, `phosphor_icons.dart`.
+- Platform channels in `MainActivity.kt`: `com.xocami.smart_warranty/storage` (`freeBytes`, `syncDirectory`, `saveToDocument`) and `com.xocami.smart_warranty/window` (`setSecure`, `openSecuritySettings`).
 
 ## Gotchas
 
 - UI imports come from `package:material_ui/material_ui.dart` (not `package:flutter/material.dart`). Match that in new code.
 - Icons: Phosphor glyphs via `AppIcons` (`lib/app/theme/phosphor_icons.dart`). Do not import `package:phosphor_flutter`: 2.1.0 does not compile on Flutter 3.50 (it extends the final `IconData`); the dependency stays only to bundle its font. Add icons by copying the codepoint from the package's `phosphor_icons_regular.dart`.
-- `test/widget_test.dart` boots the real app with fakes from `test/support/fakes.dart` (no Drift: its stream timers hang widget tests) and asserts `Home` plus the empty state; update it when Home changes.
-- Android hardening lives in `android/app/src/main/AndroidManifest.xml` (last commit); review new plugins for permissions they add to the manifest (design §13).
+- `test/widget_test.dart` boots the real app with fakes from `test/support/fakes.dart` and `test/support/reminder_fakes.dart` (no Drift: its stream timers hang widget tests) and asserts `Home` plus the empty state; update it when Home changes. Other fakes live in `test/support/`.
+- UI goldens (`test/goldens/ui_goldens_test.dart`, tag `golden`) only compare on Linux and are skipped elsewhere; regenerate baselines with the Update goldens workflow, not locally. The PDF golden (`integration_test/insurance_report_golden_test.dart`) needs a device/desktop because `printing` rasterises natively.
+- Android hardening lives in `android/app/src/main/AndroidManifest.xml`; review new plugins for permissions they add to the manifest (design §13).
 
 ## Agent skills
 
@@ -78,4 +85,4 @@ Dùng 5 nhãn chuẩn: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-f
 
 ### Domain docs
 
-Single-context: một `GLOSSARY.md` + `docs/adr/` ở gốc repo. Xem `docs/agents/domain.md`.
+Single-context: một `GLOSSARY.md` ở gốc repo + `docs/adr/` (chưa tạo; ADR hiện tóm tắt ở `docs/SYSTEM_DESIGN.md` §15). Xem `docs/agents/domain.md`.
