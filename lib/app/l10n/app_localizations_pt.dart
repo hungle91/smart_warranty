@@ -1631,11 +1631,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quickSetupTitle => 'Configuração rápida';
 
   @override
-  String get quickSetupSubtitle =>
-      'Você pode alterar isso depois em Configurações.';
+  String get quickSetupSubtitle => 'Escolha uma moeda e um estilo de exibição.';
 
   @override
-  String get quickSetupCurrencyHint => 'Usada em novos itens e totais';
+  String get quickSetupCurrencyHint =>
+      'Usada em novos itens e totais. Escolhida de acordo com seu idioma.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Sem conta · os dados ficam no seu telefone';
+
+  @override
+  String get onboardingStep2Note =>
+      'Você pode mudar os lembretes quando quiser em Configurações';
+
+  @override
+  String get onboardingStep3Note => 'Bloqueie o app com digital ou rosto';
+
+  @override
+  String get quickSetupBadge => 'Última etapa';
+
+  @override
+  String get quickSetupNote => 'Você pode mudar isso depois em Configurações';
+
+  @override
+  String get quickSetupPreview => 'Pré-visualização';
 
   @override
   String get settingsCurrencyTitle => 'Moeda';

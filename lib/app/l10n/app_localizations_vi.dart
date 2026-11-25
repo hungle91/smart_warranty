@@ -1562,21 +1562,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingStep1Body =>
-      'Chụp hóa đơn, phiếu bảo hành, tìm lại trong 2 giây';
+      'Chụp hóa đơn và phiếu bảo hành, tìm lại trong 2 giây.';
 
   @override
   String get onboardingStep2Title => 'Không bỏ lỡ hạn bảo hành';
 
   @override
   String get onboardingStep2Body =>
-      'Nhắc trước 30 ngày, 7 ngày và đúng ngày hết hạn';
+      'Nhắc trước 30 ngày, 7 ngày và đúng ngày hết hạn.';
 
   @override
   String get onboardingStep3Title => 'Riêng tư trên máy bạn';
 
   @override
   String get onboardingStep3Body =>
-      'Không cần tài khoản. Hóa đơn, số serial và ghi chú được mã hóa, chỉ nằm trên điện thoại này';
+      'Không cần tài khoản. Hóa đơn, số serial và ghi chú được mã hóa, chỉ nằm trên điện thoại này.';
 
   @override
   String onboardingPageOf(int current, int total) {
@@ -1587,10 +1587,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickSetupTitle => 'Thiết lập nhanh';
 
   @override
-  String get quickSetupSubtitle => 'Bạn có thể đổi sau trong Cài đặt.';
+  String get quickSetupSubtitle => 'Chọn tiền tệ và kiểu hiển thị phù hợp.';
 
   @override
-  String get quickSetupCurrencyHint => 'Dùng cho Đồ mới và tổng giá trị';
+  String get quickSetupCurrencyHint =>
+      'Dùng cho đồ mới và tổng giá trị. Đã chọn theo ngôn ngữ của bạn.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Không cần tài khoản · dữ liệu nằm trên máy bạn';
+
+  @override
+  String get onboardingStep2Note =>
+      'Bạn đổi mốc nhắc bất cứ lúc nào trong Cài đặt';
+
+  @override
+  String get onboardingStep3Note => 'Khóa app bằng vân tay hoặc khuôn mặt';
+
+  @override
+  String get quickSetupBadge => 'Bước cuối';
+
+  @override
+  String get quickSetupNote => 'Bạn có thể đổi sau trong Cài đặt';
+
+  @override
+  String get quickSetupPreview => 'Xem trước';
 
   @override
   String get settingsCurrencyTitle => 'Tiền tệ';

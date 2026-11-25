@@ -1679,11 +1679,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickSetupTitle => 'إعداد سريع';
 
   @override
-  String get quickSetupSubtitle =>
-      'يمكنك تغيير هذه الخيارات لاحقًا من الإعدادات.';
+  String get quickSetupSubtitle => 'اختر عملة وأسلوب العرض.';
 
   @override
-  String get quickSetupCurrencyHint => 'تُستخدم للأغراض الجديدة والإجماليات';
+  String get quickSetupCurrencyHint =>
+      'تُستخدم للعناصر الجديدة والإجماليات. تم اختيارها حسب لغتك.';
+
+  @override
+  String get onboardingStep1Note =>
+      'لا حاجة إلى حساب · تبقى البيانات على هاتفك';
+
+  @override
+  String get onboardingStep2Note =>
+      'يمكنك تغيير مواعيد التذكير في أي وقت من الإعدادات';
+
+  @override
+  String get onboardingStep3Note => 'اقفل التطبيق ببصمة الإصبع أو الوجه';
+
+  @override
+  String get quickSetupBadge => 'الخطوة الأخيرة';
+
+  @override
+  String get quickSetupNote => 'يمكنك تغيير هذا لاحقًا من الإعدادات';
+
+  @override
+  String get quickSetupPreview => 'معاينة';
 
   @override
   String get settingsCurrencyTitle => 'العملة';

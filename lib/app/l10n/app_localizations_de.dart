@@ -1639,12 +1639,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickSetupTitle => 'Schnelleinrichtung';
 
   @override
-  String get quickSetupSubtitle =>
-      'Sie können dies später in den Einstellungen ändern.';
+  String get quickSetupSubtitle => 'Wähle eine Währung und eine Darstellung.';
 
   @override
   String get quickSetupCurrencyHint =>
-      'Wird für neue Gegenstände und Summen verwendet';
+      'Für neue Artikel und Summen. Nach deiner Sprache gewählt.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Kein Konto nötig · Daten bleiben auf deinem Telefon';
+
+  @override
+  String get onboardingStep2Note =>
+      'Du kannst die Erinnerungszeiten jederzeit in den Einstellungen ändern';
+
+  @override
+  String get onboardingStep3Note =>
+      'App mit Fingerabdruck oder Gesicht sperren';
+
+  @override
+  String get quickSetupBadge => 'Letzter Schritt';
+
+  @override
+  String get quickSetupNote =>
+      'Du kannst das später in den Einstellungen ändern';
+
+  @override
+  String get quickSetupPreview => 'Vorschau';
 
   @override
   String get settingsCurrencyTitle => 'Währung';

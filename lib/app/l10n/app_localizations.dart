@@ -2812,14 +2812,50 @@ abstract class AppLocalizations {
   /// No description provided for @quickSetupSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'You can change these later in Settings.'**
+  /// **'Choose a currency and display style.'**
   String get quickSetupSubtitle;
 
   /// No description provided for @quickSetupCurrencyHint.
   ///
   /// In en, this message translates to:
-  /// **'Used for new items and totals'**
+  /// **'Used for new items and totals. Chosen from your language.'**
   String get quickSetupCurrencyHint;
+
+  /// No description provided for @onboardingStep1Note.
+  ///
+  /// In en, this message translates to:
+  /// **'No account needed · data stays on your phone'**
+  String get onboardingStep1Note;
+
+  /// No description provided for @onboardingStep2Note.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change reminder times anytime in Settings'**
+  String get onboardingStep2Note;
+
+  /// No description provided for @onboardingStep3Note.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the app with fingerprint or face'**
+  String get onboardingStep3Note;
+
+  /// No description provided for @quickSetupBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Last step'**
+  String get quickSetupBadge;
+
+  /// No description provided for @quickSetupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Settings'**
+  String get quickSetupNote;
+
+  /// No description provided for @quickSetupPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get quickSetupPreview;
 
   /// No description provided for @settingsCurrencyTitle.
   ///

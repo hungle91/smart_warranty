@@ -1585,10 +1585,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickSetupTitle => 'かんたん設定';
 
   @override
-  String get quickSetupSubtitle => 'あとから設定で変更できます。';
+  String get quickSetupSubtitle => '通貨と表示スタイルを選んでください。';
 
   @override
-  String get quickSetupCurrencyHint => '新しいアイテムと合計金額に使用します';
+  String get quickSetupCurrencyHint => '新しいアイテムと合計に使われます。言語に合わせて選択済みです。';
+
+  @override
+  String get onboardingStep1Note => 'アカウント不要 · データはお使いのスマホに保存されます';
+
+  @override
+  String get onboardingStep2Note => '通知のタイミングは設定でいつでも変更できます';
+
+  @override
+  String get onboardingStep3Note => '指紋または顔でアプリをロック';
+
+  @override
+  String get quickSetupBadge => '最後のステップ';
+
+  @override
+  String get quickSetupNote => 'あとで設定から変更できます';
+
+  @override
+  String get quickSetupPreview => 'プレビュー';
 
   @override
   String get settingsCurrencyTitle => '通貨';

@@ -152,17 +152,24 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await tapButton(tester, 'Continue');
     }
-    await tester.tap(find.text('Currency'));
+    await tester.tap(find.text('EUR €'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'eur');
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('EUR'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(SwitchListTile, 'Comfort View'));
+    await tester.tap(find.text('Comfort View'));
     await tester.pumpAndSettle();
     await tapButton(tester, 'Get started');
     expect(store.written['currency'], 'EUR');
     expect(store.written['comfort_mode'], 'true');
+  });
+
+  testWidgets('quick setup keeps a guessed currency outside the three chips', (
+    tester,
+  ) async {
+    await pumpApp(tester, deviceLocale: 'ja_JP');
+    for (var i = 0; i < 3; i++) {
+      await tapButton(tester, 'Continue');
+    }
+    expect(find.text('JPY'), findsOneWidget);
+    expect(find.text('VND ₫'), findsOneWidget);
   });
 
   testWidgets('the flow asks for no permission at all', (tester) async {

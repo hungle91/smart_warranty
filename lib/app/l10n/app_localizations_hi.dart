@@ -1625,11 +1625,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickSetupTitle => 'त्वरित सेटअप';
 
   @override
-  String get quickSetupSubtitle => 'आप इन्हें बाद में सेटिंग में बदल सकते हैं।';
+  String get quickSetupSubtitle => 'मुद्रा और डिस्प्ले शैली चुनें।';
 
   @override
   String get quickSetupCurrencyHint =>
-      'नए सामान और कुल योग के लिए उपयोग होती है';
+      'नए आइटम और कुल मूल्य के लिए। आपकी भाषा के अनुसार चुनी गई।';
+
+  @override
+  String get onboardingStep1Note =>
+      'खाता ज़रूरी नहीं · डेटा आपके फ़ोन पर ही रहता है';
+
+  @override
+  String get onboardingStep2Note =>
+      'रिमाइंडर का समय आप कभी भी सेटिंग्स में बदल सकते हैं';
+
+  @override
+  String get onboardingStep3Note => 'फ़िंगरप्रिंट या चेहरे से ऐप लॉक करें';
+
+  @override
+  String get quickSetupBadge => 'आखिरी चरण';
+
+  @override
+  String get quickSetupNote => 'आप इसे बाद में सेटिंग्स में बदल सकते हैं';
+
+  @override
+  String get quickSetupPreview => 'पूर्वावलोकन';
 
   @override
   String get settingsCurrencyTitle => 'मुद्रा';

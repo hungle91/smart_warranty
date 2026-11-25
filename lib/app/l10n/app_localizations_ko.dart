@@ -1584,10 +1584,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quickSetupTitle => '빠른 설정';
 
   @override
-  String get quickSetupSubtitle => '나중에 설정에서 바꿀 수 있어요.';
+  String get quickSetupSubtitle => '통화와 표시 방식을 선택하세요.';
 
   @override
-  String get quickSetupCurrencyHint => '새 물품과 총 금액에 사용돼요';
+  String get quickSetupCurrencyHint => '새 항목과 합계에 사용됩니다. 언어에 맞춰 선택되었어요.';
+
+  @override
+  String get onboardingStep1Note => '계정 불필요 · 데이터는 내 휴대폰에만 저장됩니다';
+
+  @override
+  String get onboardingStep2Note => '알림 시점은 설정에서 언제든 바꿀 수 있어요';
+
+  @override
+  String get onboardingStep3Note => '지문 또는 얼굴로 앱 잠금';
+
+  @override
+  String get quickSetupBadge => '마지막 단계';
+
+  @override
+  String get quickSetupNote => '나중에 설정에서 변경할 수 있어요';
+
+  @override
+  String get quickSetupPreview => '미리보기';
 
   @override
   String get settingsCurrencyTitle => '통화';

@@ -1632,10 +1632,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickSetupTitle => 'Configuración rápida';
 
   @override
-  String get quickSetupSubtitle => 'Puede cambiar esto más tarde en Ajustes.';
+  String get quickSetupSubtitle => 'Elige una moneda y un estilo de pantalla.';
 
   @override
-  String get quickSetupCurrencyHint => 'Se usa para artículos nuevos y totales';
+  String get quickSetupCurrencyHint =>
+      'Se usa para artículos nuevos y totales. Elegida según tu idioma.';
+
+  @override
+  String get onboardingStep1Note =>
+      'No necesitas cuenta · los datos se quedan en tu teléfono';
+
+  @override
+  String get onboardingStep2Note =>
+      'Puedes cambiar los avisos cuando quieras en Ajustes';
+
+  @override
+  String get onboardingStep3Note => 'Bloquea la app con huella o rostro';
+
+  @override
+  String get quickSetupBadge => 'Último paso';
+
+  @override
+  String get quickSetupNote => 'Puedes cambiarlo después en Ajustes';
+
+  @override
+  String get quickSetupPreview => 'Vista previa';
 
   @override
   String get settingsCurrencyTitle => 'Moneda';

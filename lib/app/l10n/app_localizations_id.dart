@@ -1629,11 +1629,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get quickSetupTitle => 'Pengaturan cepat';
 
   @override
-  String get quickSetupSubtitle =>
-      'Anda dapat mengubahnya nanti di Pengaturan.';
+  String get quickSetupSubtitle => 'Pilih mata uang dan gaya tampilan.';
 
   @override
-  String get quickSetupCurrencyHint => 'Digunakan untuk barang baru dan total';
+  String get quickSetupCurrencyHint =>
+      'Dipakai untuk barang baru dan total. Dipilih sesuai bahasa Anda.';
+
+  @override
+  String get onboardingStep1Note => 'Tanpa akun · data tetap di ponsel Anda';
+
+  @override
+  String get onboardingStep2Note =>
+      'Anda dapat mengubah waktu pengingat kapan saja di Pengaturan';
+
+  @override
+  String get onboardingStep3Note =>
+      'Kunci aplikasi dengan sidik jari atau wajah';
+
+  @override
+  String get quickSetupBadge => 'Langkah terakhir';
+
+  @override
+  String get quickSetupNote => 'Anda dapat mengubahnya nanti di Pengaturan';
+
+  @override
+  String get quickSetupPreview => 'Pratinjau';
 
   @override
   String get settingsCurrencyTitle => 'Mata uang';

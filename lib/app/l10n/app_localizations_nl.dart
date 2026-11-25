@@ -1632,11 +1632,32 @@ class AppLocalizationsNl extends AppLocalizations {
   String get quickSetupTitle => 'Snelle installatie';
 
   @override
-  String get quickSetupSubtitle =>
-      'Je kunt dit later wijzigen in Instellingen.';
+  String get quickSetupSubtitle => 'Kies een valuta en weergavestijl.';
 
   @override
-  String get quickSetupCurrencyHint => 'Gebruikt voor nieuwe items en totalen';
+  String get quickSetupCurrencyHint =>
+      'Gebruikt voor nieuwe items en totalen. Gekozen op basis van je taal.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Geen account nodig · gegevens blijven op je telefoon';
+
+  @override
+  String get onboardingStep2Note =>
+      'Je kunt de herinneringen altijd wijzigen in Instellingen';
+
+  @override
+  String get onboardingStep3Note =>
+      'Vergrendel de app met vingerafdruk of gezicht';
+
+  @override
+  String get quickSetupBadge => 'Laatste stap';
+
+  @override
+  String get quickSetupNote => 'Je kunt dit later wijzigen in Instellingen';
+
+  @override
+  String get quickSetupPreview => 'Voorbeeld';
 
   @override
   String get settingsCurrencyTitle => 'Valuta';

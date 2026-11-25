@@ -1639,11 +1639,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quickSetupSubtitle =>
-      'Vous pourrez modifier ces choix plus tard dans les réglages.';
+      'Choisissez une devise et un style d’affichage.';
 
   @override
   String get quickSetupCurrencyHint =>
-      'Utilisée pour les nouveaux articles et les totaux';
+      'Utilisée pour les nouveaux articles et les totaux. Choisie selon votre langue.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Aucun compte requis · les données restent sur votre téléphone';
+
+  @override
+  String get onboardingStep2Note =>
+      'Vous pouvez modifier les rappels à tout moment dans les Réglages';
+
+  @override
+  String get onboardingStep3Note => 'Verrouillez l’app par empreinte ou visage';
+
+  @override
+  String get quickSetupBadge => 'Dernière étape';
+
+  @override
+  String get quickSetupNote =>
+      'Vous pourrez le modifier plus tard dans les Réglages';
+
+  @override
+  String get quickSetupPreview => 'Aperçu';
 
   @override
   String get settingsCurrencyTitle => 'Devise';

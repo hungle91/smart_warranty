@@ -73,6 +73,7 @@ dependencies:
   csv: ^8.0.0
   package_info_plus: ^10.2.2
   device_info_plus: ^13.3.0
+  flutter_svg: ^2.5.0
 
 dev_dependencies:
   flutter_test:
@@ -102,6 +103,7 @@ flutter:
   assets:
     - assets/brands.json
     - assets/ocr/
+    - assets/illustrations/
 
   fonts:
     - family: BeVietnamPro

@@ -1659,10 +1659,32 @@ class AppLocalizationsPl extends AppLocalizations {
   String get quickSetupTitle => 'Szybka konfiguracja';
 
   @override
-  String get quickSetupSubtitle => 'Możesz to później zmienić w ustawieniach.';
+  String get quickSetupSubtitle => 'Wybierz walutę i styl wyświetlania.';
 
   @override
-  String get quickSetupCurrencyHint => 'Używana dla nowych przedmiotów i sum';
+  String get quickSetupCurrencyHint =>
+      'Używana dla nowych pozycji i sum. Wybrana na podstawie Twojego języka.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Konto nie jest potrzebne · dane zostają na Twoim telefonie';
+
+  @override
+  String get onboardingStep2Note =>
+      'Terminy przypomnień możesz zmienić w Ustawieniach';
+
+  @override
+  String get onboardingStep3Note =>
+      'Zablokuj aplikację odciskiem palca lub twarzą';
+
+  @override
+  String get quickSetupBadge => 'Ostatni krok';
+
+  @override
+  String get quickSetupNote => 'Możesz to zmienić później w Ustawieniach';
+
+  @override
+  String get quickSetupPreview => 'Podgląd';
 
   @override
   String get settingsCurrencyTitle => 'Waluta';

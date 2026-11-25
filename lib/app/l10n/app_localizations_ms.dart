@@ -1626,11 +1626,31 @@ class AppLocalizationsMs extends AppLocalizations {
   String get quickSetupTitle => 'Persediaan pantas';
 
   @override
-  String get quickSetupSubtitle =>
-      'Anda boleh mengubahnya kemudian dalam Tetapan.';
+  String get quickSetupSubtitle => 'Pilih mata wang dan gaya paparan.';
 
   @override
-  String get quickSetupCurrencyHint => 'Digunakan untuk item baharu dan jumlah';
+  String get quickSetupCurrencyHint =>
+      'Digunakan untuk item baharu dan jumlah. Dipilih mengikut bahasa anda.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Tiada akaun diperlukan · data kekal pada telefon anda';
+
+  @override
+  String get onboardingStep2Note =>
+      'Anda boleh menukar masa peringatan bila-bila masa dalam Tetapan';
+
+  @override
+  String get onboardingStep3Note => 'Kunci app dengan cap jari atau wajah';
+
+  @override
+  String get quickSetupBadge => 'Langkah terakhir';
+
+  @override
+  String get quickSetupNote => 'Anda boleh menukarnya kemudian dalam Tetapan';
+
+  @override
+  String get quickSetupPreview => 'Pratonton';
 
   @override
   String get settingsCurrencyTitle => 'Mata wang';

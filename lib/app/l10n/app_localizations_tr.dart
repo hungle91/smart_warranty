@@ -1626,12 +1626,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickSetupTitle => 'Hızlı kurulum';
 
   @override
-  String get quickSetupSubtitle =>
-      'Bunları daha sonra Ayarlar’dan değiştirebilirsiniz.';
+  String get quickSetupSubtitle => 'Bir para birimi ve görünüm stili seç.';
 
   @override
   String get quickSetupCurrencyHint =>
-      'Yeni eşyalar ve toplamlar için kullanılır';
+      'Yeni öğeler ve toplamlar için kullanılır. Dilinize göre seçildi.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Hesap gerekmez · veriler telefonunda kalır';
+
+  @override
+  String get onboardingStep2Note =>
+      'Hatırlatma zamanlarını istediğin an Ayarlar’dan değiştirebilirsin';
+
+  @override
+  String get onboardingStep3Note => 'Uygulamayı parmak izi veya yüzle kilitle';
+
+  @override
+  String get quickSetupBadge => 'Son adım';
+
+  @override
+  String get quickSetupNote => 'Bunu daha sonra Ayarlar’dan değiştirebilirsin';
+
+  @override
+  String get quickSetupPreview => 'Önizleme';
 
   @override
   String get settingsCurrencyTitle => 'Para birimi';

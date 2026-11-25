@@ -1623,10 +1623,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickSetupTitle => 'Quick setup';
 
   @override
-  String get quickSetupSubtitle => 'You can change these later in Settings.';
+  String get quickSetupSubtitle => 'Choose a currency and display style.';
 
   @override
-  String get quickSetupCurrencyHint => 'Used for new items and totals';
+  String get quickSetupCurrencyHint =>
+      'Used for new items and totals. Chosen from your language.';
+
+  @override
+  String get onboardingStep1Note =>
+      'No account needed · data stays on your phone';
+
+  @override
+  String get onboardingStep2Note =>
+      'You can change reminder times anytime in Settings';
+
+  @override
+  String get onboardingStep3Note => 'Lock the app with fingerprint or face';
+
+  @override
+  String get quickSetupBadge => 'Last step';
+
+  @override
+  String get quickSetupNote => 'You can change this later in Settings';
+
+  @override
+  String get quickSetupPreview => 'Preview';
 
   @override
   String get settingsCurrencyTitle => 'Currency';

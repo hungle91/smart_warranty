@@ -1632,10 +1632,31 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quickSetupSubtitle =>
-      'Potrai modificarle in seguito in Impostazioni.';
+      'Scegli una valuta e uno stile di visualizzazione.';
 
   @override
-  String get quickSetupCurrencyHint => 'Usata per i nuovi oggetti e i totali';
+  String get quickSetupCurrencyHint =>
+      'Usata per i nuovi oggetti e i totali. Scelta in base alla tua lingua.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Nessun account necessario · i dati restano sul tuo telefono';
+
+  @override
+  String get onboardingStep2Note =>
+      'Puoi cambiare gli avvisi quando vuoi in Impostazioni';
+
+  @override
+  String get onboardingStep3Note => 'Blocca l’app con impronta o volto';
+
+  @override
+  String get quickSetupBadge => 'Ultimo passo';
+
+  @override
+  String get quickSetupNote => 'Puoi cambiarlo più tardi in Impostazioni';
+
+  @override
+  String get quickSetupPreview => 'Anteprima';
 
   @override
   String get settingsCurrencyTitle => 'Valuta';

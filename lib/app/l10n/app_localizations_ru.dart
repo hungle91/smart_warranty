@@ -1658,10 +1658,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickSetupTitle => 'Быстрая настройка';
 
   @override
-  String get quickSetupSubtitle => 'Это можно изменить позже в настройках.';
+  String get quickSetupSubtitle => 'Выберите валюту и стиль отображения.';
 
   @override
-  String get quickSetupCurrencyHint => 'Используется для новых вещей и итогов';
+  String get quickSetupCurrencyHint =>
+      'Для новых вещей и итогов. Выбрана по вашему языку.';
+
+  @override
+  String get onboardingStep1Note =>
+      'Аккаунт не нужен · данные остаются на вашем телефоне';
+
+  @override
+  String get onboardingStep2Note =>
+      'Время напоминаний можно изменить в Настройках';
+
+  @override
+  String get onboardingStep3Note => 'Защитите приложение отпечатком или лицом';
+
+  @override
+  String get quickSetupBadge => 'Последний шаг';
+
+  @override
+  String get quickSetupNote => 'Это можно изменить позже в Настройках';
+
+  @override
+  String get quickSetupPreview => 'Предпросмотр';
 
   @override
   String get settingsCurrencyTitle => 'Валюта';

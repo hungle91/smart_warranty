@@ -1575,10 +1575,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickSetupTitle => '快速设置';
 
   @override
-  String get quickSetupSubtitle => '之后可以在设置中更改。';
+  String get quickSetupSubtitle => '选择货币和显示样式。';
 
   @override
-  String get quickSetupCurrencyHint => '用于新物品和总价值';
+  String get quickSetupCurrencyHint => '用于新物品和总额。已根据你的语言选择。';
+
+  @override
+  String get onboardingStep1Note => '无需账号 · 数据只保存在你的手机上';
+
+  @override
+  String get onboardingStep2Note => '你可以随时在设置中更改提醒时间';
+
+  @override
+  String get onboardingStep3Note => '用指纹或面容锁定应用';
+
+  @override
+  String get quickSetupBadge => '最后一步';
+
+  @override
+  String get quickSetupNote => '你可以稍后在设置中更改';
+
+  @override
+  String get quickSetupPreview => '预览';
 
   @override
   String get settingsCurrencyTitle => '货币';
@@ -3757,10 +3775,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get quickSetupTitle => '快速設定';
 
   @override
-  String get quickSetupSubtitle => '之後可以隨時在設定中變更。';
+  String get quickSetupSubtitle => '選擇貨幣和顯示樣式。';
 
   @override
-  String get quickSetupCurrencyHint => '用於新增物品與合計金額';
+  String get quickSetupCurrencyHint => '用於新物品和總額。已依你的語言選擇。';
+
+  @override
+  String get onboardingStep1Note => '無需帳號 · 資料只儲存在你的手機上';
+
+  @override
+  String get onboardingStep2Note => '你可以隨時在設定中更改提醒時間';
+
+  @override
+  String get onboardingStep3Note => '用指紋或臉部鎖定應用程式';
+
+  @override
+  String get quickSetupBadge => '最後一步';
+
+  @override
+  String get quickSetupNote => '你可以稍後在設定中更改';
+
+  @override
+  String get quickSetupPreview => '預覽';
 
   @override
   String get settingsCurrencyTitle => '幣別';

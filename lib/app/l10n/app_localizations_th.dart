@@ -1617,11 +1617,31 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickSetupTitle => 'ตั้งค่าอย่างรวดเร็ว';
 
   @override
-  String get quickSetupSubtitle =>
-      'คุณเปลี่ยนค่าเหล่านี้ภายหลังได้ในการตั้งค่า';
+  String get quickSetupSubtitle => 'เลือกสกุลเงินและรูปแบบการแสดงผล';
 
   @override
-  String get quickSetupCurrencyHint => 'ใช้กับรายการสิ่งของใหม่และยอดรวม';
+  String get quickSetupCurrencyHint =>
+      'ใช้กับรายการใหม่และยอดรวม เลือกให้ตามภาษาของคุณ';
+
+  @override
+  String get onboardingStep1Note =>
+      'ไม่ต้องมีบัญชี · ข้อมูลอยู่บนโทรศัพท์ของคุณ';
+
+  @override
+  String get onboardingStep2Note =>
+      'เปลี่ยนช่วงเวลาแจ้งเตือนได้ทุกเมื่อในการตั้งค่า';
+
+  @override
+  String get onboardingStep3Note => 'ล็อกแอปด้วยลายนิ้วมือหรือใบหน้า';
+
+  @override
+  String get quickSetupBadge => 'ขั้นตอนสุดท้าย';
+
+  @override
+  String get quickSetupNote => 'คุณเปลี่ยนได้ภายหลังในการตั้งค่า';
+
+  @override
+  String get quickSetupPreview => 'ตัวอย่าง';
 
   @override
   String get settingsCurrencyTitle => 'สกุลเงิน';
