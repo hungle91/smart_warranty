@@ -115,7 +115,7 @@ void main() {
 
     testWidgets('the empty-state button opens it too', (tester) async {
       await pumpHome(tester, items: const []);
-      await tester.tap(find.widgetWithText(FilledButton, 'Thêm đồ'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Quét hóa đơn'));
       await tester.pumpAndSettle();
       expect(find.text('Thêm đồ mới'), findsOneWidget);
     });

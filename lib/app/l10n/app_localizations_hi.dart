@@ -331,6 +331,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String get emptyHomeAction => 'सामान जोड़ें';
 
   @override
+  String get homeGreetingMorning => 'सुप्रभात';
+
+  @override
+  String get homeGreetingNoon => 'नमस्कार';
+
+  @override
+  String get homeGreetingAfternoon => 'शुभ दोपहर';
+
+  @override
+  String get homeGreetingEvening => 'शुभ संध्या';
+
+  @override
+  String get emptyHomeManual => 'या हाथ से दर्ज करें';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'सामान जोड़ें';
 
   @override

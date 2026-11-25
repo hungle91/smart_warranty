@@ -733,6 +733,42 @@ abstract class AppLocalizations {
   /// **'Add item'**
   String get emptyHomeAction;
 
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good noon'**
+  String get homeGreetingNoon;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @emptyHomeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Or enter manually'**
+  String get emptyHomeManual;
+
+  /// No description provided for @homeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {date}'**
+  String homeDate(String weekday, String date);
+
   /// No description provided for @quickAddTitle.
   ///
   /// In en, this message translates to:

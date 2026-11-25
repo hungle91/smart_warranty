@@ -332,6 +332,26 @@ class AppLocalizationsId extends AppLocalizations {
   String get emptyHomeAction => 'Tambah barang';
 
   @override
+  String get homeGreetingMorning => 'Selamat pagi';
+
+  @override
+  String get homeGreetingNoon => 'Selamat siang';
+
+  @override
+  String get homeGreetingAfternoon => 'Selamat sore';
+
+  @override
+  String get homeGreetingEvening => 'Selamat malam';
+
+  @override
+  String get emptyHomeManual => 'Atau masukkan manual';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'Tambah barang';
 
   @override

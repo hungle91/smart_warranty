@@ -333,6 +333,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emptyHomeAction => 'Ajouter un article';
 
   @override
+  String get homeGreetingMorning => 'Bonjour';
+
+  @override
+  String get homeGreetingNoon => 'Bon midi';
+
+  @override
+  String get homeGreetingAfternoon => 'Bon après-midi';
+
+  @override
+  String get homeGreetingEvening => 'Bonsoir';
+
+  @override
+  String get emptyHomeManual => 'Ou saisir à la main';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'Ajouter un article';
 
   @override

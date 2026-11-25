@@ -100,6 +100,18 @@
   "emptyHomeTitle": "いちばん高価なアイテムから始めましょう",
   "emptyHomeBody": "最初のアイテムを追加すると、Smart Warranty が保証を管理し、期限前にお知らせします。",
   "emptyHomeAction": "アイテムを追加",
+  "homeGreetingMorning": "おはようございます",
+  "homeGreetingNoon": "こんにちは",
+  "homeGreetingAfternoon": "こんにちは",
+  "homeGreetingEvening": "こんばんは",
+  "emptyHomeManual": "または手入力",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "アイテムを追加",
   "quickAddScanReceipt": "レシートをスキャン",
   "quickAddScanReceiptHint": "名前・日付・価格を自動入力します",

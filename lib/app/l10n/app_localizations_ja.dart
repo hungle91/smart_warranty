@@ -325,6 +325,26 @@ class AppLocalizationsJa extends AppLocalizations {
   String get emptyHomeAction => 'アイテムを追加';
 
   @override
+  String get homeGreetingMorning => 'おはようございます';
+
+  @override
+  String get homeGreetingNoon => 'こんにちは';
+
+  @override
+  String get homeGreetingAfternoon => 'こんにちは';
+
+  @override
+  String get homeGreetingEvening => 'こんばんは';
+
+  @override
+  String get emptyHomeManual => 'または手入力';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'アイテムを追加';
 
   @override

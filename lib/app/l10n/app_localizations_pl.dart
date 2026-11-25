@@ -333,6 +333,26 @@ class AppLocalizationsPl extends AppLocalizations {
   String get emptyHomeAction => 'Dodaj przedmiot';
 
   @override
+  String get homeGreetingMorning => 'Dzień dobry';
+
+  @override
+  String get homeGreetingNoon => 'Dzień dobry';
+
+  @override
+  String get homeGreetingAfternoon => 'Miłego popołudnia';
+
+  @override
+  String get homeGreetingEvening => 'Dobry wieczór';
+
+  @override
+  String get emptyHomeManual => 'Lub wpisz ręcznie';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'Dodaj przedmiot';
 
   @override

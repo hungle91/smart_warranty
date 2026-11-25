@@ -100,6 +100,18 @@
   "emptyHomeTitle": "अपने सबसे महंगे सामान से शुरू करें",
   "emptyHomeBody": "अपना पहला सामान जोड़ें। Smart Warranty उसकी वारंटी पर नज़र रखेगा और समाप्त होने से पहले आपको याद दिलाएगा।",
   "emptyHomeAction": "सामान जोड़ें",
+  "homeGreetingMorning": "सुप्रभात",
+  "homeGreetingNoon": "नमस्कार",
+  "homeGreetingAfternoon": "शुभ दोपहर",
+  "homeGreetingEvening": "शुभ संध्या",
+  "emptyHomeManual": "या हाथ से दर्ज करें",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "सामान जोड़ें",
   "quickAddScanReceipt": "रसीद स्कैन करें",
   "quickAddScanReceiptHint": "नाम, तारीख और कीमत अपने आप भरेगी",

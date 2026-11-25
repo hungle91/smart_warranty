@@ -328,6 +328,26 @@ class AppLocalizationsTh extends AppLocalizations {
   String get emptyHomeAction => 'เพิ่มรายการสิ่งของ';
 
   @override
+  String get homeGreetingMorning => 'สวัสดีตอนเช้า';
+
+  @override
+  String get homeGreetingNoon => 'สวัสดีตอนเที่ยง';
+
+  @override
+  String get homeGreetingAfternoon => 'สวัสดีตอนบ่าย';
+
+  @override
+  String get homeGreetingEvening => 'สวัสดีตอนเย็น';
+
+  @override
+  String get emptyHomeManual => 'หรือกรอกเอง';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'เพิ่มรายการสิ่งของ';
 
   @override

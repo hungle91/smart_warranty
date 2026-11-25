@@ -324,6 +324,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyHomeAction => '添加物品';
 
   @override
+  String get homeGreetingMorning => '早上好';
+
+  @override
+  String get homeGreetingNoon => '中午好';
+
+  @override
+  String get homeGreetingAfternoon => '下午好';
+
+  @override
+  String get homeGreetingEvening => '晚上好';
+
+  @override
+  String get emptyHomeManual => '或手动输入';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => '添加物品';
 
   @override
@@ -2507,6 +2527,26 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get emptyHomeAction => '新增物品';
+
+  @override
+  String get homeGreetingMorning => '早安';
+
+  @override
+  String get homeGreetingNoon => '午安';
+
+  @override
+  String get homeGreetingAfternoon => '午安';
+
+  @override
+  String get homeGreetingEvening => '晚安';
+
+  @override
+  String get emptyHomeManual => '或手動輸入';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
 
   @override
   String get quickAddTitle => '新增物品';

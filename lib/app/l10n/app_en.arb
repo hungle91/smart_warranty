@@ -128,6 +128,18 @@
   "emptyHomeTitle": "Start with your most expensive item",
   "emptyHomeBody": "Add your first item and Smart Warranty will track its warranty and remind you before it expires.",
   "emptyHomeAction": "Add item",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingNoon": "Good noon",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "emptyHomeManual": "Or enter manually",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Add an item",
   "quickAddScanReceipt": "Scan a receipt",
   "quickAddScanReceiptHint": "Fills in name, date and price",

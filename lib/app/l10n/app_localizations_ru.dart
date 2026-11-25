@@ -333,6 +333,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get emptyHomeAction => 'Добавить вещь';
 
   @override
+  String get homeGreetingMorning => 'Доброе утро';
+
+  @override
+  String get homeGreetingNoon => 'Добрый день';
+
+  @override
+  String get homeGreetingAfternoon => 'Добрый день';
+
+  @override
+  String get homeGreetingEvening => 'Добрый вечер';
+
+  @override
+  String get emptyHomeManual => 'Или введите вручную';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'Добавить вещь';
 
   @override

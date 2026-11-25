@@ -330,6 +330,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emptyHomeAction => 'Eşya ekle';
 
   @override
+  String get homeGreetingMorning => 'Günaydın';
+
+  @override
+  String get homeGreetingNoon => 'İyi öğlenler';
+
+  @override
+  String get homeGreetingAfternoon => 'İyi günler';
+
+  @override
+  String get homeGreetingEvening => 'İyi akşamlar';
+
+  @override
+  String get emptyHomeManual => 'Ya da elle gir';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'Eşya ekle';
 
   @override

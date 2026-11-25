@@ -100,6 +100,18 @@
   "emptyHomeTitle": "Начните с самой дорогой вещи",
   "emptyHomeBody": "Добавьте первую вещь, и Smart Warranty будет отслеживать гарантию и напомнит до её окончания.",
   "emptyHomeAction": "Добавить вещь",
+  "homeGreetingMorning": "Доброе утро",
+  "homeGreetingNoon": "Добрый день",
+  "homeGreetingAfternoon": "Добрый день",
+  "homeGreetingEvening": "Добрый вечер",
+  "emptyHomeManual": "Или введите вручную",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Добавить вещь",
   "quickAddScanReceipt": "Сканировать чек",
   "quickAddScanReceiptHint": "Заполнит название, дату и цену",

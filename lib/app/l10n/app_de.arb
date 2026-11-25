@@ -100,6 +100,18 @@
   "emptyHomeTitle": "Beginnen Sie mit Ihrem teuersten Gegenstand",
   "emptyHomeBody": "Fügen Sie Ihren ersten Gegenstand hinzu. Smart Warranty verfolgt seine Garantie und erinnert Sie vor dem Ablauf.",
   "emptyHomeAction": "Gegenstand hinzufügen",
+  "homeGreetingMorning": "Guten Morgen",
+  "homeGreetingNoon": "Guten Mittag",
+  "homeGreetingAfternoon": "Guten Nachmittag",
+  "homeGreetingEvening": "Guten Abend",
+  "emptyHomeManual": "Oder manuell eingeben",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Gegenstand hinzufügen",
   "quickAddScanReceipt": "Beleg scannen",
   "quickAddScanReceiptHint": "Füllt Name, Datum und Preis aus",

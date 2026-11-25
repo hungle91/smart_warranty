@@ -100,6 +100,18 @@
   "emptyHomeTitle": "가장 비싼 물품부터 시작해 보세요",
   "emptyHomeBody": "첫 물품을 추가하면 Smart Warranty가 보증을 관리하고 만료 전에 알려 드려요.",
   "emptyHomeAction": "물품 추가",
+  "homeGreetingMorning": "좋은 아침이에요",
+  "homeGreetingNoon": "좋은 점심이에요",
+  "homeGreetingAfternoon": "좋은 오후예요",
+  "homeGreetingEvening": "좋은 저녁이에요",
+  "emptyHomeManual": "또는 직접 입력",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "물품 추가",
   "quickAddScanReceipt": "영수증 스캔",
   "quickAddScanReceiptHint": "이름, 날짜, 가격을 자동으로 입력해요",

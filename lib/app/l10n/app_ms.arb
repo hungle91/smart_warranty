@@ -100,6 +100,18 @@
   "emptyHomeTitle": "Mulakan dengan item anda yang paling mahal",
   "emptyHomeBody": "Tambah item pertama anda dan Smart Warranty akan menjejak waranti serta mengingatkan anda sebelum tamat.",
   "emptyHomeAction": "Tambah item",
+  "homeGreetingMorning": "Selamat pagi",
+  "homeGreetingNoon": "Selamat tengah hari",
+  "homeGreetingAfternoon": "Selamat petang",
+  "homeGreetingEvening": "Selamat malam",
+  "emptyHomeManual": "Atau masukkan secara manual",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Tambah item",
   "quickAddScanReceipt": "Imbas resit",
   "quickAddScanReceiptHint": "Mengisi nama, tarikh dan harga",

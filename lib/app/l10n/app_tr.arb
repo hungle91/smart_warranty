@@ -100,6 +100,18 @@
   "emptyHomeTitle": "En pahalı eşyanızla başlayın",
   "emptyHomeBody": "İlk eşyanızı ekleyin; Smart Warranty garantisini takip eder ve bitmeden önce sizi uyarır.",
   "emptyHomeAction": "Eşya ekle",
+  "homeGreetingMorning": "Günaydın",
+  "homeGreetingNoon": "İyi öğlenler",
+  "homeGreetingAfternoon": "İyi günler",
+  "homeGreetingEvening": "İyi akşamlar",
+  "emptyHomeManual": "Ya da elle gir",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Eşya ekle",
   "quickAddScanReceipt": "Fişi tara",
   "quickAddScanReceiptHint": "Ad, tarih ve fiyatı doldurur",

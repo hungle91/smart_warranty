@@ -100,6 +100,18 @@
   "emptyHomeTitle": "Mulai dari barang termahal Anda",
   "emptyHomeBody": "Tambahkan barang pertama Anda dan Smart Warranty akan memantau garansinya serta mengingatkan Anda sebelum berakhir.",
   "emptyHomeAction": "Tambah barang",
+  "homeGreetingMorning": "Selamat pagi",
+  "homeGreetingNoon": "Selamat siang",
+  "homeGreetingAfternoon": "Selamat sore",
+  "homeGreetingEvening": "Selamat malam",
+  "emptyHomeManual": "Atau masukkan manual",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Tambah barang",
   "quickAddScanReceipt": "Pindai struk",
   "quickAddScanReceiptHint": "Mengisi nama, tanggal, dan harga",

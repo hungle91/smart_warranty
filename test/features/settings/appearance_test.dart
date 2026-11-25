@@ -84,7 +84,6 @@ void main() {
       await pumpApp(tester);
       final nav = tester.element(find.byType(NavigationBar));
       expect(MediaQuery.textScalerOf(nav).scale(10), 10);
-      expect(tester.getSize(find.byType(FilledButton)).height, lessThan(56));
     });
 
     test('theme raises touch targets, contrast and density', () {

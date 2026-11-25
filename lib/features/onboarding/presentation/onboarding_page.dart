@@ -5,8 +5,8 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/widgets/themed_svg.dart';
 import '../providers.dart';
-import 'onboarding_illustration.dart';
 import 'quick_setup.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
@@ -230,7 +230,7 @@ class _Step extends StatelessWidget {
                 child: Center(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: OnboardingIllustration(asset),
+                    child: ThemedSvg(asset),
                   ),
                 ),
               ),

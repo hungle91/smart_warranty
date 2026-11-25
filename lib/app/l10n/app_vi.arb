@@ -126,8 +126,20 @@
   "navReminders": "Nhắc hạn",
   "navReports": "Báo cáo",
   "emptyHomeTitle": "Bắt đầu với món đồ đắt nhất",
-  "emptyHomeBody": "Thêm món đồ đầu tiên để Smart Warranty theo dõi bảo hành và nhắc bạn trước khi hết hạn.",
+  "emptyHomeBody": "Chụp hóa đơn, Smart Warranty sẽ tự điền phần còn lại và nhắc bạn trước khi hết hạn.",
   "emptyHomeAction": "Thêm đồ",
+  "homeGreetingMorning": "Chào buổi sáng",
+  "homeGreetingNoon": "Chào buổi trưa",
+  "homeGreetingAfternoon": "Chào buổi chiều",
+  "homeGreetingEvening": "Chào buổi tối",
+  "emptyHomeManual": "Hoặc nhập tay",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Thêm đồ mới",
   "quickAddScanReceipt": "Quét hóa đơn",
   "quickAddScanReceiptHint": "Tự điền tên, ngày, giá",

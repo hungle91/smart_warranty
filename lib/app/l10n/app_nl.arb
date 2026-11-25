@@ -100,6 +100,18 @@
   "emptyHomeTitle": "Begin met je duurste item",
   "emptyHomeBody": "Voeg je eerste item toe en Smart Warranty houdt de garantie bij en herinnert je voordat deze verloopt.",
   "emptyHomeAction": "Item toevoegen",
+  "homeGreetingMorning": "Goedemorgen",
+  "homeGreetingNoon": "Goedemiddag",
+  "homeGreetingAfternoon": "Goedemiddag",
+  "homeGreetingEvening": "Goedenavond",
+  "emptyHomeManual": "Of handmatig invoeren",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "Een item toevoegen",
   "quickAddScanReceipt": "Een bon scannen",
   "quickAddScanReceiptHint": "Vult naam, datum en prijs in",

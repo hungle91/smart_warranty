@@ -18,7 +18,9 @@ import '../../warranty/domain/warranty_status.dart';
 import '../application/home_query.dart';
 import '../domain/item.dart';
 import '../providers.dart';
+import 'home_empty_state.dart';
 import 'home_filter_bar.dart';
+import 'home_header.dart';
 import 'home_overview.dart';
 import 'item_card.dart';
 import 'item_delete_flow.dart';
@@ -105,68 +107,80 @@ class _HomePageState extends ConsumerState<HomePage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.homeTitle)),
-      body: switch (list) {
-        _ when unreadable => EmptyState(
-          icon: AppIcons.lock,
-          title: l.unreadableTitle,
-          description: l.unreadableBody,
-          action: FilledButton(
-            onPressed: () => context.push('/restore'),
-            child: Text(l.unreadableAction),
-          ),
-        ),
-        null when items.hasError => ErrorState(
-          onRetry: () => ref.invalidate(homeItemsProvider),
-        ),
-        null => const Center(child: CircularProgressIndicator()),
-        _ => Column(
+      body: SafeArea(
+        bottom: false,
+        child: Column(
           children: [
-            if (showBar) const HomeFilterBar(),
+            const HomeHeader(),
             Expanded(
-              child: list.isEmpty
-                  ? _empty(l, query.isFiltered)
-                  : NotificationListener<ScrollNotification>(
-                      onNotification: _onScroll,
-                      child: ListView.builder(
-                        key: const PageStorageKey('home-list'),
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          16,
-                          8,
-                          16,
-                          96,
-                        ),
-                        itemCount: list.length + (showOverview ? 1 : 0),
-                        itemBuilder: (context, i) {
-                          if (!showOverview) return card(list[i]);
-                          if (i > 0) return card(list[i - 1]);
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              OverviewTiles(
-                                summary: summary,
-                                activeStatus: query.status,
-                              ),
-                              const BackupReminderBanner(),
-                              const SizedBox(height: Space.sm),
-                              AttentionSection(
-                                items: query.isFiltered ? const [] : attention,
-                                card: (item) => card(
-                                  item,
-                                  key: ValueKey('attention-${item.id}'),
-                                  hero: false,
+              child: switch (list) {
+                _ when unreadable => EmptyState(
+                  icon: AppIcons.lock,
+                  title: l.unreadableTitle,
+                  description: l.unreadableBody,
+                  action: FilledButton(
+                    onPressed: () => context.push('/restore'),
+                    child: Text(l.unreadableAction),
+                  ),
+                ),
+                null when items.hasError => ErrorState(
+                  onRetry: () => ref.invalidate(homeItemsProvider),
+                ),
+                null => const Center(child: CircularProgressIndicator()),
+                _ => Column(
+                  children: [
+                    if (showBar) const HomeFilterBar(),
+                    Expanded(
+                      child: list.isEmpty
+                          ? _empty(l, query.isFiltered)
+                          : NotificationListener<ScrollNotification>(
+                              onNotification: _onScroll,
+                              child: ListView.builder(
+                                key: const PageStorageKey('home-list'),
+                                padding: const EdgeInsetsDirectional.fromSTEB(
+                                  16,
+                                  8,
+                                  16,
+                                  96,
                                 ),
+                                itemCount: list.length + (showOverview ? 1 : 0),
+                                itemBuilder: (context, i) {
+                                  if (!showOverview) return card(list[i]);
+                                  if (i > 0) return card(list[i - 1]);
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      OverviewTiles(
+                                        summary: summary,
+                                        activeStatus: query.status,
+                                      ),
+                                      const BackupReminderBanner(),
+                                      const SizedBox(height: Space.sm),
+                                      AttentionSection(
+                                        items: query.isFiltered
+                                            ? const []
+                                            : attention,
+                                        card: (item) => card(
+                                          item,
+                                          key: ValueKey('attention-${item.id}'),
+                                          hero: false,
+                                        ),
+                                      ),
+                                      const SizedBox(height: Space.sm),
+                                    ],
+                                  );
+                                },
                               ),
-                              const SizedBox(height: Space.sm),
-                            ],
-                          );
-                        },
-                      ),
+                            ),
                     ),
+                  ],
+                ),
+              },
             ),
           ],
         ),
-      },
+      ),
       floatingActionButton: showBar && !unreadable
           ? FloatingActionButton.extended(
               isExtended: _fabExtended,
@@ -188,15 +202,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             child: Text(l.clearFilters),
           ),
         )
-      : EmptyState(
-          icon: AppIcons.package,
-          title: l.emptyHomeTitle,
-          description: l.emptyHomeBody,
-          action: FilledButton(
-            onPressed: () => showQuickAdd(context),
-            child: Text(l.emptyHomeAction),
-          ),
-        );
+      : const HomeEmptyState();
 
   Map<String, Classifier> _byId(AsyncValue<List<Classifier>> value) => {
     for (final c in value.value ?? const <Classifier>[]) c.id: c,

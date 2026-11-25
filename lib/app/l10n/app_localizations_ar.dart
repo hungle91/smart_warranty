@@ -332,6 +332,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emptyHomeAction => 'إضافة غرض';
 
   @override
+  String get homeGreetingMorning => 'صباح الخير';
+
+  @override
+  String get homeGreetingNoon => 'طاب يومك';
+
+  @override
+  String get homeGreetingAfternoon => 'مساء الخير';
+
+  @override
+  String get homeGreetingEvening => 'مساء الخير';
+
+  @override
+  String get emptyHomeManual => 'أو أدخل يدويًا';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday، $date';
+  }
+
+  @override
   String get quickAddTitle => 'إضافة غرض';
 
   @override

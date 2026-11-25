@@ -100,6 +100,18 @@
   "emptyHomeTitle": "ابدأ بأغلى أغراضك ثمنًا",
   "emptyHomeBody": "أضف أول غرض وسيتتبع Smart Warranty ضمانه ويذكّرك قبل انتهائه.",
   "emptyHomeAction": "إضافة غرض",
+  "homeGreetingMorning": "صباح الخير",
+  "homeGreetingNoon": "طاب يومك",
+  "homeGreetingAfternoon": "مساء الخير",
+  "homeGreetingEvening": "مساء الخير",
+  "emptyHomeManual": "أو أدخل يدويًا",
+  "homeDate": "{weekday}، {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "إضافة غرض",
   "quickAddScanReceipt": "مسح إيصال",
   "quickAddScanReceiptHint": "يملأ الاسم والتاريخ والسعر",

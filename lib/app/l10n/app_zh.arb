@@ -100,6 +100,18 @@
   "emptyHomeTitle": "从最贵重的物品开始吧",
   "emptyHomeBody": "添加你的第一件物品，Smart Warranty 会跟踪它的保修，并在到期前提醒你。",
   "emptyHomeAction": "添加物品",
+  "homeGreetingMorning": "早上好",
+  "homeGreetingNoon": "中午好",
+  "homeGreetingAfternoon": "下午好",
+  "homeGreetingEvening": "晚上好",
+  "emptyHomeManual": "或手动输入",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "添加物品",
   "quickAddScanReceipt": "扫描收据",
   "quickAddScanReceiptHint": "自动填写名称、日期和价格",

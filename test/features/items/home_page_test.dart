@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/l10n/app_localizations_vi.dart';
+import 'package:smart_warranty/features/items/presentation/home_header.dart';
 import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
@@ -105,12 +107,37 @@ void main() {
     expect(find.text('Bắt đầu với món đồ đắt nhất'), findsOneWidget);
     expect(fab(), findsNothing);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Thêm đồ'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Quét hóa đơn'));
     await tester.pumpAndSettle();
     expect(find.text('Thêm đồ mới'), findsOneWidget);
     await tester.tap(find.text('Nhập tay'));
     await tester.pumpAndSettle();
     expect(nameField(), findsOneWidget);
+  });
+
+  testWidgets('header shows the date and greeting and opens Settings', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    expect(find.text('Chào buổi sáng'), findsOneWidget);
+    expect(find.text('Thứ Hai, 15/6'), findsOneWidget);
+    await tester.tap(find.byTooltip('Cài đặt').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Chào buổi sáng'), findsNothing);
+  });
+
+  test('greeting follows the hour of the day', () {
+    final l = AppLocalizationsVi();
+    String at(int h) => homeGreeting(l, DateTime(2026, 6, 15, h));
+    expect(at(4), l.homeGreetingEvening);
+    expect(at(5), l.homeGreetingMorning);
+    expect(at(10), l.homeGreetingMorning);
+    expect(at(11), l.homeGreetingNoon);
+    expect(at(12), l.homeGreetingNoon);
+    expect(at(13), l.homeGreetingAfternoon);
+    expect(at(17), l.homeGreetingAfternoon);
+    expect(at(18), l.homeGreetingEvening);
+    expect(at(23), l.homeGreetingEvening);
   });
 
   testWidgets('items are listed with name, brand · room and price', (
@@ -317,6 +344,15 @@ void main() {
       ],
       size: const Size(360, 800),
       textScale: 2,
+    );
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(
+      find.textContaining('1.499.000.000'),
+      200,
+      scrollable: find.descendant(
+        of: find.byKey(const PageStorageKey('home-list')),
+        matching: find.byType(Scrollable),
+      ),
     );
     expect(tester.takeException(), isNull);
     expect(find.textContaining('1.499.000.000'), findsOneWidget);

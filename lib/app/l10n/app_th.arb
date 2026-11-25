@@ -100,6 +100,18 @@
   "emptyHomeTitle": "เริ่มจากสิ่งของที่แพงที่สุดของคุณ",
   "emptyHomeBody": "เพิ่มรายการสิ่งของชิ้นแรก แล้ว Smart Warranty จะติดตามการรับประกันและเตือนคุณก่อนหมดอายุ",
   "emptyHomeAction": "เพิ่มรายการสิ่งของ",
+  "homeGreetingMorning": "สวัสดีตอนเช้า",
+  "homeGreetingNoon": "สวัสดีตอนเที่ยง",
+  "homeGreetingAfternoon": "สวัสดีตอนบ่าย",
+  "homeGreetingEvening": "สวัสดีตอนเย็น",
+  "emptyHomeManual": "หรือกรอกเอง",
+  "homeDate": "{weekday}, {date}",
+  "@homeDate": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
   "quickAddTitle": "เพิ่มรายการสิ่งของ",
   "quickAddScanReceipt": "สแกนใบเสร็จ",
   "quickAddScanReceiptHint": "กรอกชื่อ วันที่ และราคาให้อัตโนมัติ",

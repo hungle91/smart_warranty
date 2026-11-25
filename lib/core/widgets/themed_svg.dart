@@ -4,20 +4,22 @@ import 'package:material_ui/material_ui.dart';
 
 /// Draws an SVG from `assets/illustrations/` with its `{token}` placeholders
 /// replaced by the current [ColorScheme], so it follows light and dark themes.
-class OnboardingIllustration extends StatefulWidget {
-  const OnboardingIllustration(this.asset, {super.key});
+class ThemedSvg extends StatefulWidget {
+  const ThemedSvg(this.asset, {super.key, this.width = 280, this.height = 260});
 
   final String asset;
+  final double width;
+  final double height;
 
   @override
-  State<OnboardingIllustration> createState() => _OnboardingIllustrationState();
+  State<ThemedSvg> createState() => _ThemedSvgState();
 }
 
-class _OnboardingIllustrationState extends State<OnboardingIllustration> {
+class _ThemedSvgState extends State<ThemedSvg> {
   late Future<String> _source = rootBundle.loadString(widget.asset);
 
   @override
-  void didUpdateWidget(OnboardingIllustration old) {
+  void didUpdateWidget(ThemedSvg old) {
     super.didUpdateWidget(old);
     if (old.asset != widget.asset) {
       _source = rootBundle.loadString(widget.asset);
@@ -45,10 +47,16 @@ class _OnboardingIllustrationState extends State<OnboardingIllustration> {
         future: _source,
         builder: (context, snap) {
           final raw = snap.data;
-          if (raw == null) return const SizedBox(width: 280, height: 260);
+          if (raw == null) {
+            return SizedBox(width: widget.width, height: widget.height);
+          }
           var svg = raw;
           tokens.forEach((k, v) => svg = svg.replaceAll('{$k}', _hex(v)));
-          return SvgPicture.string(svg, width: 280, height: 260);
+          return SvgPicture.string(
+            svg,
+            width: widget.width,
+            height: widget.height,
+          );
         },
       ),
     );

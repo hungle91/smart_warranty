@@ -330,6 +330,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyHomeAction => 'Add item';
 
   @override
+  String get homeGreetingMorning => 'Good morning';
+
+  @override
+  String get homeGreetingNoon => 'Good noon';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good evening';
+
+  @override
+  String get emptyHomeManual => 'Or enter manually';
+
+  @override
+  String homeDate(String weekday, String date) {
+    return '$weekday, $date';
+  }
+
+  @override
   String get quickAddTitle => 'Add an item';
 
   @override
