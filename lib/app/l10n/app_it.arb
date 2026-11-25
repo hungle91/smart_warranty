@@ -298,6 +298,7 @@
   "remNextDates": "Prossimi promemoria: {dates}",
   "remConfirmDoneTitle": "Segnare come fatto?",
   "remConfirmSnoozeTitle": "Posticipare questo promemoria?",
+  "remDoneMilestoneSnack": "Segnato come fatto ({milestone})",
   "remActionDone": "Fatto",
   "remDoneSnack": "Segnato come completato",
   "remSnoozedSevenDays": "Posticipato di 7 giorni",

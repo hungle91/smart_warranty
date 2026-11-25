@@ -1105,6 +1105,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'Adiar este lembrete?';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return 'Marcado como concluído ($milestone)';
+  }
+
+  @override
   String get remActionDone => 'Concluir';
 
   @override

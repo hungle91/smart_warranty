@@ -298,6 +298,7 @@
   "remNextDates": "Sonraki hatırlatmalar: {dates}",
   "remConfirmDoneTitle": "Tamamlandı olarak işaretlensin mi?",
   "remConfirmSnoozeTitle": "Bu hatırlatma ertelensin mi?",
+  "remDoneMilestoneSnack": "Tamamlandı olarak işaretlendi ({milestone})",
   "remActionDone": "Tamam",
   "remDoneSnack": "Tamamlandı olarak işaretlendi",
   "remSnoozedSevenDays": "7 gün ertelendi",

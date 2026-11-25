@@ -298,6 +298,7 @@
   "remNextDates": "Prochains rappels : {dates}",
   "remConfirmDoneTitle": "Marquer comme terminé ?",
   "remConfirmSnoozeTitle": "Reporter ce rappel ?",
+  "remDoneMilestoneSnack": "Marqué comme terminé ({milestone})",
   "remActionDone": "Terminé",
   "remDoneSnack": "Marqué comme terminé",
   "remSnoozedSevenDays": "Reporté de 7 jours",

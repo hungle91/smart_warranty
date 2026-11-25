@@ -298,6 +298,7 @@
   "remNextDates": "Volgende herinneringen: {dates}",
   "remConfirmDoneTitle": "Markeren als gedaan?",
   "remConfirmSnoozeTitle": "Deze herinnering uitstellen?",
+  "remDoneMilestoneSnack": "Gemarkeerd als gedaan ({milestone})",
   "remActionDone": "Klaar",
   "remDoneSnack": "Gemarkeerd als klaar",
   "remSnoozedSevenDays": "7 dagen uitgesteld",

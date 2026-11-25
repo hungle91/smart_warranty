@@ -1074,6 +1074,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'このリマインダーを延期しますか？';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return '完了にしました（$milestone）';
+  }
+
+  @override
   String get remActionDone => '完了';
 
   @override

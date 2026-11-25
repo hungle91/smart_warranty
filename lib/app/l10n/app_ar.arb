@@ -298,6 +298,7 @@
   "remNextDates": "التذكيرات التالية: {dates}",
   "remConfirmDoneTitle": "وضع علامة كمكتمل؟",
   "remConfirmSnoozeTitle": "تأجيل هذا التذكير؟",
+  "remDoneMilestoneSnack": "تم وضع علامة كمكتمل ({milestone})",
   "remActionDone": "تم",
   "remDoneSnack": "تم وضع علامة الإنجاز",
   "remSnoozedSevenDays": "تم التأجيل 7 أيام",

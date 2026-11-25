@@ -1885,6 +1885,12 @@ abstract class AppLocalizations {
   /// **'Snooze this reminder?'**
   String get remConfirmSnoozeTitle;
 
+  /// No description provided for @remDoneMilestoneSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as done ({milestone})'**
+  String remDoneMilestoneSnack(String milestone);
+
   /// No description provided for @remActionDone.
   ///
   /// In en, this message translates to:

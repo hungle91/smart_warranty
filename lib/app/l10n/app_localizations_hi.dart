@@ -1103,6 +1103,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'इस रिमाइंडर को स्थगित करें?';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return 'पूरा हुआ चिह्नित किया ($milestone)';
+  }
+
+  @override
   String get remActionDone => 'हो गया';
 
   @override

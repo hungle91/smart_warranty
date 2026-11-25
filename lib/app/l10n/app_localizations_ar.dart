@@ -1155,6 +1155,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'تأجيل هذا التذكير؟';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return 'تم وضع علامة كمكتمل ($milestone)';
+  }
+
+  @override
   String get remActionDone => 'تم';
 
   @override

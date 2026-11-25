@@ -101,7 +101,18 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       _tellUser(l.errGeneric);
       return false;
     }
-    _tellUser(l.remDoneSnack, undo: () => controller.undo(undo));
+    final end = entry.source.warrantyEnd;
+    final offset = end == null ? null : end - entry.reminder.dueDate;
+    _tellUser(
+      entry.isCustom || offset == null
+          ? l.remDoneSnack
+          : l.remDoneMilestoneSnack(
+              offset <= 0
+                  ? l.remOffsetOnDay
+                  : l.remOffsetsValue(offset.toString()),
+            ),
+      undo: () => controller.undo(undo),
+    );
     return true;
   }
 

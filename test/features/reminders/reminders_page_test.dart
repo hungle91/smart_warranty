@@ -204,7 +204,7 @@ void main() {
     expect(store.all.single.reminder.status, ReminderStatus.done);
     expect(rescheduled, 1);
     expect(find.text('Upcoming (0)'), findsOneWidget);
-    expect(find.text('Marked as done'), findsOneWidget);
+    expect(find.text('Marked as done (7 days before)'), findsOneWidget);
 
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();

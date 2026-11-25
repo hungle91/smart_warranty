@@ -1105,6 +1105,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'Tunda pengingat ini?';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return 'Ditandai selesai ($milestone)';
+  }
+
+  @override
   String get remActionDone => 'Selesai';
 
   @override

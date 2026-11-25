@@ -298,6 +298,7 @@
   "remNextDates": "Следующие напоминания: {dates}",
   "remConfirmDoneTitle": "Отметить как выполненное?",
   "remConfirmSnoozeTitle": "Отложить это напоминание?",
+  "remDoneMilestoneSnack": "Отмечено как выполненное ({milestone})",
   "remActionDone": "Готово",
   "remDoneSnack": "Отмечено как выполненное",
   "remSnoozedSevenDays": "Отложено на 7 дней",

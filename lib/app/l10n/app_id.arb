@@ -298,6 +298,7 @@
   "remNextDates": "Pengingat berikutnya: {dates}",
   "remConfirmDoneTitle": "Tandai selesai?",
   "remConfirmSnoozeTitle": "Tunda pengingat ini?",
+  "remDoneMilestoneSnack": "Ditandai selesai ({milestone})",
   "remActionDone": "Selesai",
   "remDoneSnack": "Ditandai selesai",
   "remSnoozedSevenDays": "Ditunda 7 hari",

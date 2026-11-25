@@ -1132,6 +1132,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'Отложить это напоминание?';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return 'Отмечено как выполненное ($milestone)';
+  }
+
+  @override
   String get remActionDone => 'Готово';
 
   @override

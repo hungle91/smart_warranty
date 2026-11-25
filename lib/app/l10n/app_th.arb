@@ -298,6 +298,7 @@
   "remNextDates": "การเตือนครั้งถัดไป: {dates}",
   "remConfirmDoneTitle": "ทำเครื่องหมายว่าเสร็จแล้ว?",
   "remConfirmSnoozeTitle": "เลื่อนการเตือนนี้?",
+  "remDoneMilestoneSnack": "ทำเครื่องหมายว่าเสร็จแล้ว ({milestone})",
   "remActionDone": "เสร็จแล้ว",
   "remDoneSnack": "ทำเครื่องหมายว่าเสร็จแล้ว",
   "remSnoozedSevenDays": "เลื่อนไป 7 วันแล้ว",

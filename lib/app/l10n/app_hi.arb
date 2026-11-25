@@ -298,6 +298,7 @@
   "remNextDates": "अगले रिमाइंडर: {dates}",
   "remConfirmDoneTitle": "पूरा हुआ चिह्नित करें?",
   "remConfirmSnoozeTitle": "इस रिमाइंडर को स्थगित करें?",
+  "remDoneMilestoneSnack": "पूरा हुआ चिह्नित किया ({milestone})",
   "remActionDone": "हो गया",
   "remDoneSnack": "पूरा हुआ चिह्नित किया गया",
   "remSnoozedSevenDays": "7 दिन के लिए टाला गया",

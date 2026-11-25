@@ -1101,6 +1101,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remConfirmSnoozeTitle => 'Snooze this reminder?';
 
   @override
+  String remDoneMilestoneSnack(String milestone) {
+    return 'Marked as done ($milestone)';
+  }
+
+  @override
   String get remActionDone => 'Done';
 
   @override

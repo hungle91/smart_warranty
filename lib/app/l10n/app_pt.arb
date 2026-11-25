@@ -298,6 +298,7 @@
   "remNextDates": "Próximos lembretes: {dates}",
   "remConfirmDoneTitle": "Marcar como concluído?",
   "remConfirmSnoozeTitle": "Adiar este lembrete?",
+  "remDoneMilestoneSnack": "Marcado como concluído ({milestone})",
   "remActionDone": "Concluir",
   "remDoneSnack": "Marcado como concluído",
   "remSnoozedSevenDays": "Adiado por 7 dias",
