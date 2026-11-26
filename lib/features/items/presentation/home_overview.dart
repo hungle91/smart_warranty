@@ -138,6 +138,7 @@ class OverviewCard extends ConsumerWidget {
             ],
             const SizedBox(height: Space.sm),
             const Divider(height: 1),
+            const SizedBox(height: Space.md),
             _Footer(summary: summary),
           ],
         ),
