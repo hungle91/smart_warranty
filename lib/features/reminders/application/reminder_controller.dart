@@ -33,10 +33,19 @@ class ReminderController {
   final Clock _clock;
   final String Function() _newId;
 
-  Future<ReminderUndo?> markDone(ScheduledReminder source) async {
+  /// The list may be stale: a notification action changes reminders from
+  /// another isolate. Null when the reminder is gone or no longer open.
+  Future<ScheduledReminder?> _current(ScheduledReminder shown) async {
+    final stored = await _store.find(shown.reminder.id);
+    return stored != null && stored.reminder.isOpen ? stored : null;
+  }
+
+  Future<ReminderUndo?> markDone(ScheduledReminder shown) async {
+    final current = await _current(shown);
+    if (current == null) return null;
     final now = _clock();
     final outcome = actions.completeReminder(
-      source.reminder,
+      current.reminder,
       now: now,
       today: toEpochDay(now),
       newId: _newId,
@@ -45,23 +54,25 @@ class ReminderController {
     final value = outcome.value;
     await _store.saveAll([value.closed, ?value.next]);
     await _schedule();
-    return ReminderUndo(source.reminder, removeId: value.next?.id);
+    return ReminderUndo(current.reminder, removeId: value.next?.id);
   }
 
   Future<({ReminderUndo undo, actions.SnoozeLabel label})?> snooze(
-    ScheduledReminder source,
+    ScheduledReminder shown,
   ) async {
+    final current = await _current(shown);
+    if (current == null) return null;
     final now = _clock();
     final result = actions.snooze(
-      source.reminder,
+      current.reminder,
       today: toEpochDay(now),
-      warrantyEnd: source.warrantyEnd,
+      warrantyEnd: current.warrantyEnd,
       now: now,
     );
     if (result is! Ok<actions.SnoozeOutcome>) return null;
     await _store.save(result.value.reminder);
     await _schedule();
-    return (undo: ReminderUndo(source.reminder), label: result.value.label);
+    return (undo: ReminderUndo(current.reminder), label: result.value.label);
   }
 
   Future<void> undo(ReminderUndo undo) async {

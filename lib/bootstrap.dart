@@ -18,6 +18,7 @@ import 'core/crypto/crypto_service.dart';
 import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
+import 'core/db/db_change_signal.dart';
 import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
 import 'core/entitlements/entitlement_cache_store.dart';
@@ -147,15 +148,17 @@ Future<void> bootstrap() async {
   );
   final scheduler = buildNotificationScheduler(db, gateway: gateway);
   reminderSync.onSynced = scheduler.run;
+  // Other isolates write reminders and items, which streams cannot see.
+  void refreshFromOtherIsolates() => db.notifyUpdates({
+    TableUpdate.onTable(db.reminders),
+    TableUpdate.onTable(db.items),
+  });
+  listenForDbChanges(refreshFromOtherIsolates);
   WidgetsBinding.instance.addObserver(
     _ResumeObserver(() async {
       await entitlements.refresh();
       try {
-        // Other isolates write reminders and items, which streams cannot see.
-        db.notifyUpdates({
-          TableUpdate.onTable(db.reminders),
-          TableUpdate.onTable(db.items),
-        });
+        refreshFromOtherIsolates();
         await scheduler.run();
       } on Object {
         // The next sync or the daily job schedules again.
