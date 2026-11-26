@@ -1,6 +1,6 @@
 name,category,room,brand,model,serial,barcode,purchase_date,price,currency,retailer,invoice_no,warranty_months,warranty_end,notes
-Tủ lạnh Inverter 322L,Điện gia dụng,Bếp,Samsung,RT32CG5444S9SV,SN-RT32-0098123,8806094990021,2025-03-15,12490000,VND,Điện Máy Xanh,HD-2025-031501,24,,Bảo hành máy nén 10 năm
-Máy giặt cửa trước 10kg,Điện gia dụng,Phòng giặt,LG,FV1410S4P,LG-FV1410-552871,8806091234567,2024-11-02,9990000,VND,Nguyễn Kim,NK-778120,24,,
-Laptop ThinkPad X1 Carbon Gen 12,Điện tử,Phòng làm việc,Lenovo,21KC00ABVN,PF4XK2LM,,10/01/2026,"42.990.000",VND,FPT Shop,FPT-26-001234,36,,Gói Premier Support
-Tai nghe WH-1000XM5,Điện tử,Phòng ngủ,Sony,WH-1000XM5,S01-5543210,4548736132597,2023-06-20,349.99,USD,Amazon,113-4567890-1234567,12,,Đã hết bảo hành
-Điều hòa 1.5HP,Điện gia dụng,Phòng khách,Daikin,FTKB35XVMV,DK35-2025-7731,,2025-07-01,11200000,VND,Điện Máy Chợ Lớn,CL-25070145,,2027-07-01,Bảo hành theo ngày hết hạn
+Inverter Refrigerator 322L,Appliances,Kitchen,Samsung,RT32CG5444S9SV,SN-RT32-0098123,8806094990021,2025-03-15,12490000,VND,Dien May Xanh,HD-2025-031501,24,,Compressor warranty 10 years
+Front Load Washer 10kg,Appliances,Laundry Room,LG,FV1410S4P,LG-FV1410-552871,8806091234567,2024-11-02,9990000,VND,Nguyen Kim,NK-778120,24,,
+ThinkPad X1 Carbon Gen 12,Electronics,Office,Lenovo,21KC00ABVN,PF4XK2LM,,10/01/2026,"42.990.000",VND,FPT Shop,FPT-26-001234,36,,Premier Support plan
+WH-1000XM5 Headphones,Electronics,Bedroom,Sony,WH-1000XM5,S01-5543210,4548736132597,2023-06-20,349.99,USD,Amazon,113-4567890-1234567,12,,Warranty expired
+Air Conditioner 1.5HP,Appliances,Living Room,Daikin,FTKB35XVMV,DK35-2025-7731,,2025-07-01,11200000,VND,Dien May Cho Lon,CL-25070145,,2027-07-01,Warranty by end date
