@@ -301,7 +301,7 @@ if (plain is! Ok<String>) {
 ### L11 — Số vòng PBKDF2
 
 - **Độ chắc chắn:** Đã xác nhận.
-- **Vị trí:** `lib/core/crypto/backup_cipher.dart:54` `defaultIterations = 310000`. OWASP (2023) khuyến nghị 600 000 cho PBKDF2-HMAC-SHA256. Mật khẩu tối thiểu 12 ký tự (`backup.dart:7`) bù lại phần nào.
+- **Vị trí:** `lib/core/crypto/backup_cipher.dart:54` `defaultIterations = 310000`. OWASP (2023) khuyến nghị 600 000 cho PBKDF2-HMAC-SHA256. Mật khẩu tối thiểu 8 ký tự (`backupMinPasswordLength`, `lib/features/backup/backup.dart:7`) bù lại phần nào.
 - **Cách sửa:** Tăng `defaultIterations` (header đã lưu số vòng, `maxIterations` = 10 triệu, nên backup cũ vẫn đọc được). Đo thời gian trên máy yếu vì KDF chạy thuần Dart trong isolate. **Công sức:** S.
 
 ### L12 — Giới hạn decode ảnh 50 MP
