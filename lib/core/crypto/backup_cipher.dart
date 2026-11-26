@@ -4,6 +4,8 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 
+import 'native_kdf.dart';
+
 sealed class BackupCipherException implements Exception {
   const BackupCipherException(this.message);
 
@@ -48,8 +50,11 @@ class CorruptBackupException extends BackupCipherException {
 /// end frame: len = 0
 /// ```
 class BackupCipher {
-  BackupCipher({this.iterations = defaultIterations, Random? random})
-    : _random = random ?? Random.secure();
+  BackupCipher({
+    this.iterations = defaultIterations,
+    Random? random,
+    this.nativeKdf,
+  }) : _random = random ?? Random.secure();
 
   /// OWASP 2023 for PBKDF2-HMAC-SHA256. Older backups keep the count in
   /// their header, so they still open.
@@ -66,17 +71,34 @@ class BackupCipher {
   static const _headerLength = 5 + 1 + 4 + _saltLength + _prefixLength;
 
   final int iterations;
+
+  /// Faster PBKDF2 tried before the Dart one.
+  final NativeKdf? nativeKdf;
   final Random _random;
   final _aes = AesGcm.with256bits();
 
   Uint8List _randomBytes(int n) =>
       Uint8List.fromList([for (var i = 0; i < n; i++) _random.nextInt(256)]);
 
-  Future<SecretKey> _key(String password, List<int> salt, int rounds) => Pbkdf2(
-    macAlgorithm: Hmac.sha256(),
-    iterations: rounds,
-    bits: 256,
-  ).deriveKeyFromPassword(password: password, nonce: salt);
+  Future<SecretKey> _dartKey(String password, List<int> salt, int rounds) =>
+      Pbkdf2(
+        macAlgorithm: Hmac.sha256(),
+        iterations: rounds,
+        bits: 256,
+      ).deriveKeyFromPassword(password: password, nonce: salt);
+
+  /// The key, and whether it came from [nativeKdf].
+  Future<(SecretKey, bool)> _key(
+    String password,
+    List<int> salt,
+    int rounds,
+  ) async {
+    final native = await nativeKdf?.call(password, salt, rounds);
+    if (native != null && native.length == 32) {
+      return (SecretKeyData(native), true);
+    }
+    return (await _dartKey(password, salt, rounds), false);
+  }
 
   static Uint8List _nonce(List<int> prefix, int counter) {
     final out = Uint8List(12)..setRange(0, _prefixLength, prefix);
@@ -103,7 +125,7 @@ class BackupCipher {
     header
       ..setRange(10, 10 + _saltLength, salt)
       ..setRange(10 + _saltLength, _headerLength, prefix);
-    final key = await _key(password, salt, iterations);
+    final (key, _) = await _key(password, salt, iterations);
     yield header;
 
     var counter = 0;
@@ -160,7 +182,7 @@ class BackupCipher {
       }
       final salt = Uint8List.sublistView(header, 10, 10 + _saltLength);
       final prefix = Uint8List.sublistView(header, 10 + _saltLength);
-      final key = await _key(password, salt, rounds);
+      var (key, native) = await _key(password, salt, rounds);
 
       var counter = 0;
       while (true) {
@@ -172,22 +194,35 @@ class BackupCipher {
         }
         final body = await reader.take(length + _tagLength);
         if (body == null) throw const CorruptBackupException('cut short');
-        final List<int> plain;
+        Future<List<int>> open() => _aes.decrypt(
+          SecretBox(
+            Uint8List.sublistView(body, 0, length),
+            nonce: _nonce(prefix, counter),
+            mac: Mac(Uint8List.sublistView(body, length)),
+          ),
+          secretKey: key,
+          aad: _aad(header, counter, length),
+        );
+        List<int>? plain;
         try {
-          plain = await _aes.decrypt(
-            SecretBox(
-              Uint8List.sublistView(body, 0, length),
-              nonce: _nonce(prefix, counter),
-              mac: Mac(Uint8List.sublistView(body, length)),
-            ),
-            secretKey: key,
-            aad: _aad(header, counter, length),
-          );
+          plain = await open();
         } on SecretBoxAuthenticationError {
-          throw counter == 0
-              ? const WrongPasswordException()
-              : const CorruptBackupException('frame failed authentication');
+          if (counter > 0) {
+            throw const CorruptBackupException('frame failed authentication');
+          }
         }
+        if (plain == null && native) {
+          // The platform may encode a non-ASCII password differently from
+          // Dart; a backup made with the Dart key must still open.
+          key = await _dartKey(password, salt, rounds);
+          native = false;
+          try {
+            plain = await open();
+          } on SecretBoxAuthenticationError {
+            // Handled below.
+          }
+        }
+        if (plain == null) throw const WrongPasswordException();
         counter++;
         if (length == 0) break;
         yield Uint8List.fromList(plain);

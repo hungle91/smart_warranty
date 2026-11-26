@@ -4,10 +4,12 @@ import 'dart:isolate';
 
 import 'package:archive/archive_io.dart' hide Sha256;
 import 'package:cryptography/cryptography.dart' show Sha256;
+import 'package:flutter/services.dart' show RootIsolateToken;
 import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 
 import '../../../core/crypto/backup_cipher.dart';
+import '../../../core/crypto/native_kdf.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/result.dart';
 import '../data/backup_isolate.dart';
@@ -15,11 +17,17 @@ import '../data/backup_migrator.dart';
 import '../domain/backup.dart';
 import '../domain/restore.dart';
 
-Future<void> _decryptToFile(String from, String to, String password) async {
+Future<void> _decryptToFile(
+  String from,
+  String to,
+  String password,
+  RootIsolateToken? token,
+) async {
   final sink = File(to).openWrite();
   try {
     await sink.addStream(
-      BackupCipher().decrypt(File(from).openRead(), password),
+      BackupCipher(nativeKdf: enableNativeKdf(token))
+          .decrypt(File(from).openRead(), password),
     );
     await sink.close();
   } catch (_) {
@@ -149,10 +157,13 @@ Future<_Inspected> _openInWorker(
   String zip,
   String password,
   BackupMigrator migrator,
-) => Isolate.run(() async {
-  await _decryptToFile(backup, zip, password);
-  return _inspect(zip, migrator);
-});
+) {
+  final token = nativeKdfToken();
+  return Isolate.run(() async {
+    await _decryptToFile(backup, zip, password, token);
+    return _inspect(zip, migrator);
+  });
+}
 
 Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
   final input = InputFileStream(zip);

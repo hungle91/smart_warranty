@@ -3,7 +3,10 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show RootIsolateToken;
+
 import '../../../core/crypto/backup_cipher.dart';
+import '../../../core/crypto/native_kdf.dart';
 import '../../../core/utils/isolate_inbox.dart';
 import 'zip_stream_writer.dart';
 
@@ -15,6 +18,7 @@ class BackupInit {
     required this.modified,
     required this.maxEntries,
     required this.replyTo,
+    this.token,
   });
 
   final String password;
@@ -23,6 +27,9 @@ class BackupInit {
   final DateTime modified;
   final int maxEntries;
   final SendPort replyTo;
+
+  /// Lets the worker use the platform's PBKDF2.
+  final RootIsolateToken? token;
 }
 
 class BackupEntryStart {
@@ -121,6 +128,7 @@ Future<void> backupIsolateMain(BackupInit init) async {
   try {
     await for (final bytes in BackupCipher(
       iterations: init.iterations,
+      nativeKdf: enableNativeKdf(init.token),
     ).encrypt(zipPieces(), init.password)) {
       // Opened with the first bytes, which only come after the key is made:
       // a worker stopped during that long step has no file to leave behind.

@@ -9,6 +9,7 @@ import 'package:cryptography/cryptography.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/crypto/backup_cipher.dart';
+import '../../../core/crypto/native_kdf.dart';
 import '../../../core/files/device_storage.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/isolate_inbox.dart';
@@ -210,6 +211,7 @@ class _Job implements BackupJob {
         modified: now,
         maxEntries: w.maxEntries,
         replyTo: _reply.sendPort,
+        token: nativeKdfToken(),
       ),
       onError: _reply.sendPort,
       onExit: _exit.sendPort,

@@ -152,4 +152,79 @@ void main() {
     }
     expect(out.takeBytes(), _data(10));
   });
+
+  group('native key derivation', () {
+    Future<Uint8List> seal(BackupCipher c) async {
+      final out = BytesBuilder();
+      await for (final b in c.encrypt(Stream.value(_data(5000)), _password)) {
+        out.add(b);
+      }
+      return out.takeBytes();
+    }
+
+    Future<Uint8List> open(
+      BackupCipher c,
+      Uint8List sealed, {
+      String password = _password,
+    }) async {
+      final out = BytesBuilder();
+      await for (final b in c.decrypt(Stream.value(sealed), password)) {
+        out.add(b);
+      }
+      return out.takeBytes();
+    }
+
+    // Stands in for a platform PBKDF2 that disagrees with Dart's.
+    Future<List<int>?> odd(String p, List<int> salt, int rounds) async =>
+        List.filled(32, p.length);
+
+    test('a backup keyed natively opens only with that key', () async {
+      final sealed = await seal(
+        BackupCipher(iterations: 1000, random: Random(2), nativeKdf: odd),
+      );
+      expect(
+        await open(BackupCipher(iterations: 1000, nativeKdf: odd), sealed),
+        _data(5000),
+      );
+      await expectLater(
+        open(BackupCipher(iterations: 1000), sealed),
+        throwsA(isA<WrongPasswordException>()),
+      );
+    });
+
+    test(
+      'a backup keyed by Dart still opens when the native key differs',
+      () async {
+        final sealed = await seal(
+          BackupCipher(iterations: 1000, random: Random(3)),
+        );
+        expect(
+          await open(BackupCipher(iterations: 1000, nativeKdf: odd), sealed),
+          _data(5000),
+        );
+      },
+    );
+
+    test('a wrong password is still wrong after the Dart retry', () async {
+      final sealed = await seal(
+        BackupCipher(iterations: 1000, random: Random(4)),
+      );
+      await expectLater(
+        open(
+          BackupCipher(iterations: 1000, nativeKdf: odd),
+          sealed,
+          password: 'not the password',
+        ),
+        throwsA(isA<WrongPasswordException>()),
+      );
+    });
+
+    test('no native result falls back to Dart', () async {
+      Future<List<int>?> none(String p, List<int> s, int r) async => null;
+      final sealed = await seal(
+        BackupCipher(iterations: 1000, random: Random(5), nativeKdf: none),
+      );
+      expect(await open(BackupCipher(iterations: 1000), sealed), _data(5000));
+    });
+  });
 }
