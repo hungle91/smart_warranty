@@ -2,11 +2,15 @@ import 'dart:ui';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:logging/logging.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../domain/notification_plan.dart';
 import '../domain/notification_ports.dart';
+import 'local_location.dart';
+
+final _log = Logger('LocalNotificationGateway');
 
 class LocalNotificationGateway implements NotificationGateway {
   LocalNotificationGateway(this._texts, {this.onOpen, this.onBackground});
@@ -36,8 +40,15 @@ class LocalNotificationGateway implements NotificationGateway {
 
   Future<void> _init() async {
     tzdata.initializeTimeZones();
-    final zone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(zone.identifier));
+    String? id;
+    try {
+      id = (await FlutterTimezone.getLocalTimezone()).identifier;
+    } on Object catch (e) {
+      _log.warning('could not read the time zone: $e');
+    }
+    tz.setLocalLocation(
+      resolveLocalLocation(id, DateTime.now().timeZoneOffset),
+    );
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings(_icon),

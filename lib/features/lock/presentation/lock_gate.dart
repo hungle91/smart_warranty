@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
 import '../providers.dart';
 import 'lock_screen.dart';
 import 'screen_lock_dialog.dart';
@@ -40,6 +41,7 @@ class _LockGateState extends ConsumerState<LockGate>
   @override
   Widget build(BuildContext context) {
     final locked = ref.watch(lockControllerProvider.select((s) => s.locked));
+    final covered = ref.watch(lockControllerProvider.select((s) => s.covered));
     ref.listen(lockControllerProvider.select((s) => s.locked), (_, now) {
       if (now) FocusManager.instance.primaryFocus?.unfocus();
     });
@@ -53,8 +55,12 @@ class _LockGateState extends ConsumerState<LockGate>
     return Stack(
       fit: StackFit.expand,
       children: [
-        Offstage(offstage: locked, child: widget.child),
+        Offstage(
+          offstage: locked,
+          child: ExcludeSemantics(excluding: covered, child: widget.child),
+        ),
         if (locked) const LockScreen(),
+        if (covered && !locked) const _PrivacyCover(),
       ],
     );
   }
@@ -69,6 +75,25 @@ class _LockGateState extends ConsumerState<LockGate>
       ref,
       title: l.lockTurnedOffTitle,
       body: l.lockTurnedOffBody,
+    );
+  }
+}
+
+/// Hides the app while it leaves the screen; nothing to read or tap.
+class _PrivacyCover extends StatelessWidget {
+  const _PrivacyCover();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ColoredBox(
+      key: const Key('privacy-cover'),
+      color: scheme.surface,
+      child: Center(
+        child: ExcludeSemantics(
+          child: Icon(AppIcons.shield, size: 56, color: scheme.primary),
+        ),
+      ),
     );
   }
 }

@@ -14,10 +14,35 @@ class LockScreen extends ConsumerStatefulWidget {
 }
 
 class _LockScreenState extends ConsumerState<LockScreen> {
+  AppLifecycleListener? _waiting;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _unlock());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _unlockWhenBack());
+  }
+
+  @override
+  void dispose() {
+    _waiting?.dispose();
+    super.dispose();
+  }
+
+  /// Locked on the way out, this screen is first drawn while the app is
+  /// still coming back; the system prompt needs it fully in the foreground.
+  void _unlockWhenBack() {
+    final now = WidgetsBinding.instance.lifecycleState;
+    if (now == null || now == AppLifecycleState.resumed) {
+      _unlock();
+      return;
+    }
+    _waiting = AppLifecycleListener(
+      onResume: () {
+        _waiting?.dispose();
+        _waiting = null;
+        _unlock();
+      },
+    );
   }
 
   Future<void> _unlock() async {

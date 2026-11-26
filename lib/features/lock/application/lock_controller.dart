@@ -16,6 +16,7 @@ class LockState {
     required this.timeoutSec,
     required this.locked,
     this.turnedOffNoScreenLock = false,
+    this.covered = false,
   });
 
   final bool enabled;
@@ -26,16 +27,22 @@ class LockState {
   /// user still has to be told.
   final bool turnedOffNoScreenLock;
 
+  /// The app is leaving the screen. On return the engine shows the last
+  /// frame before it rebuilds, so the content is hidden while still visible.
+  final bool covered;
+
   LockState copyWith({
     bool? enabled,
     int? timeoutSec,
     bool? locked,
     bool? turnedOffNoScreenLock,
+    bool? covered,
   }) => LockState(
     enabled: enabled ?? this.enabled,
     timeoutSec: timeoutSec ?? this.timeoutSec,
     locked: locked ?? this.locked,
     turnedOffNoScreenLock: turnedOffNoScreenLock ?? this.turnedOffNoScreenLock,
+    covered: covered ?? this.covered,
   );
 }
 
@@ -65,6 +72,8 @@ class LockController extends Notifier<LockState> {
     } finally {
       _authenticating = false;
       _pausedAt = null;
+      // The prompt hides the app's own return to the screen.
+      if (state.covered) state = state.copyWith(covered: false);
     }
   }
 
@@ -88,16 +97,29 @@ class LockController extends Notifier<LockState> {
 
   void onLifecycle(AppLifecycleState next) {
     if (!state.enabled || _authenticating) return;
-    if (next == AppLifecycleState.paused) {
-      if (!state.locked) _pausedAt = ref.read(clockProvider)();
-    } else if (next == AppLifecycleState.resumed) {
-      final at = _pausedAt;
-      _pausedAt = null;
-      if (at == null) return;
-      final away = ref.read(clockProvider)().difference(at);
-      if (away.inSeconds >= state.timeoutSec) {
-        state = state.copyWith(locked: true);
-      }
+    switch (next) {
+      case AppLifecycleState.inactive:
+        if (!state.locked && !state.covered) {
+          state = state.copyWith(covered: true);
+        }
+      case AppLifecycleState.paused:
+        if (state.locked) return;
+        _pausedAt = ref.read(clockProvider)();
+        if (state.timeoutSec == 0) state = state.copyWith(locked: true);
+      case AppLifecycleState.resumed:
+        final at = _pausedAt;
+        _pausedAt = null;
+        final away = at == null
+            ? null
+            : ref.read(clockProvider)().difference(at);
+        state = state.copyWith(
+          covered: false,
+          locked:
+              state.locked ||
+              (away != null && away.inSeconds >= state.timeoutSec),
+        );
+      case AppLifecycleState.hidden || AppLifecycleState.detached:
+        break;
     }
   }
 
@@ -111,7 +133,7 @@ class LockController extends Notifier<LockState> {
 
   Future<void> disable() async {
     await ref.read(settingsStoreProvider).write(appLockEnabledKey, 'false');
-    state = state.copyWith(enabled: false, locked: false);
+    state = state.copyWith(enabled: false, locked: false, covered: false);
     await _applyEnabled(false);
   }
 
