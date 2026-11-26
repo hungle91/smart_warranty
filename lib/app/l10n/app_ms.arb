@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Tetapkan kunci skrin dahulu",
   "lockNoScreenLockBody": "Kunci aplikasi menggunakan kunci skrin telefon anda. Tetapkan satu dalam tetapan sistem, kemudian cuba lagi.",
   "lockOpenSecuritySettings": "Buka tetapan keselamatan",
+  "lockTurnedOffTitle": "Kunci aplikasi dimatikan",
+  "lockTurnedOffBody": "Telefon anda tiada kunci skrin lagi, jadi kunci aplikasi telah dimatikan. Tetapkan kunci skrin, kemudian hidupkan semula kunci aplikasi dalam Tetapan.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Naik taraf ke Premium",
   "settingsPremiumActive": "Premium aktif",

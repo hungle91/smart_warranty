@@ -1558,6 +1558,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Abrir configurações de segurança';
 
   @override
+  String get lockTurnedOffTitle => 'Bloqueio do app desativado';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Seu telefone não tem mais bloqueio de tela, então o bloqueio do app foi desativado. Defina um bloqueio de tela e ative o bloqueio do app de novo em Configurações.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

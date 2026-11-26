@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "ตั้งค่าล็อกหน้าจอก่อน",
   "lockNoScreenLockBody": "การล็อกแอปใช้การล็อกหน้าจอของโทรศัพท์ ตั้งค่าในการตั้งค่าระบบ แล้วลองอีกครั้ง",
   "lockOpenSecuritySettings": "เปิดการตั้งค่าความปลอดภัย",
+  "lockTurnedOffTitle": "ปิดล็อกแอปแล้ว",
+  "lockTurnedOffBody": "โทรศัพท์ของคุณไม่มีล็อกหน้าจอแล้ว จึงปิดล็อกแอป ตั้งค่าล็อกหน้าจอ แล้วเปิดล็อกแอปอีกครั้งในการตั้งค่า",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "อัปเกรดเป็น Premium",
   "settingsPremiumActive": "Premium เปิดใช้งานอยู่",

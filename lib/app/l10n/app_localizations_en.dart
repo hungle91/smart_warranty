@@ -1550,6 +1550,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Open security settings';
 
   @override
+  String get lockTurnedOffTitle => 'App Lock turned off';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Your phone no longer has a screen lock, so App Lock was turned off. Set a screen lock, then turn App Lock on again in Settings.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

@@ -1581,6 +1581,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Открыть настройки безопасности';
 
   @override
+  String get lockTurnedOffTitle => 'Блокировка приложения отключена';
+
+  @override
+  String get lockTurnedOffBody =>
+      'На телефоне больше нет блокировки экрана, поэтому блокировка приложения отключена. Настройте блокировку экрана и снова включите блокировку приложения в настройках.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

@@ -1559,6 +1559,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Beveiligingsinstellingen openen';
 
   @override
+  String get lockTurnedOffTitle => 'App-vergrendeling uitgeschakeld';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Je telefoon heeft geen schermvergrendeling meer, dus de app-vergrendeling is uitgeschakeld. Stel een schermvergrendeling in en zet de app-vergrendeling opnieuw aan in Instellingen.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

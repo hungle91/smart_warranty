@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Définissez d’abord un verrouillage d’écran",
   "lockNoScreenLockBody": "Le verrouillage de l’application utilise le verrouillage d’écran de votre téléphone. Définissez-en un dans les réglages du système, puis réessayez.",
   "lockOpenSecuritySettings": "Ouvrir les réglages de sécurité",
+  "lockTurnedOffTitle": "Verrouillage de l’application désactivé",
+  "lockTurnedOffBody": "Votre téléphone n’a plus de verrouillage d’écran, le verrouillage de l’application a donc été désactivé. Définissez un verrouillage d’écran, puis réactivez-le dans les Réglages.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Passer à Premium",
   "settingsPremiumActive": "Premium est actif",

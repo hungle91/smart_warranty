@@ -8,7 +8,9 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../entitlements/providers.dart';
 import '../application/lock_controller.dart';
+import '../application/lock_ports.dart';
 import '../providers.dart';
+import 'screen_lock_dialog.dart';
 
 const _timeouts = [0, 60, 300];
 
@@ -89,7 +91,9 @@ class SecuritySection extends ConsumerWidget {
     if (!context.mounted) return;
     final l = AppLocalizations.of(context);
     final controller = ref.read(lockControllerProvider.notifier);
-    if (!await controller.confirm(l.lockAuthReasonEnable)) return;
+    if (await controller.confirm(l.lockAuthReasonEnable) != AuthResult.ok) {
+      return;
+    }
     if (!context.mounted) return;
     final timeout = await showDialog<int>(
       context: context,
@@ -101,30 +105,19 @@ class SecuritySection extends ConsumerWidget {
   Future<void> _disable(BuildContext context, WidgetRef ref) async {
     final reason = AppLocalizations.of(context).lockAuthReasonDisable;
     final controller = ref.read(lockControllerProvider.notifier);
-    if (await controller.confirm(reason)) await controller.disable();
+    // With no screen lock left there is nothing to confirm with.
+    if (await controller.confirm(reason) != AuthResult.failed) {
+      await controller.disable();
+    }
   }
 
   Future<void> _explainNoScreenLock(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return showDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(l.lockNoScreenLockTitle),
-        content: Text(l.lockNoScreenLockBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialog).pop(),
-            child: Text(l.actionClose),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(dialog).pop();
-              ref.read(secureWindowProvider).openSecuritySettings();
-            },
-            child: Text(l.lockOpenSecuritySettings),
-          ),
-        ],
-      ),
+    return showScreenLockDialog(
+      context,
+      ref,
+      title: l.lockNoScreenLockTitle,
+      body: l.lockNoScreenLockBody,
     );
   }
 }

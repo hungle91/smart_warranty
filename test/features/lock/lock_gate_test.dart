@@ -8,6 +8,7 @@ import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/notification_links.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/lock/application/lock_ports.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_gate.dart';
 import 'package:smart_warranty/features/lock/providers.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
@@ -17,6 +18,8 @@ import '../../support/lock_fakes.dart';
 
 void main() {
   late FakeAuthGateway auth;
+  late FakeSettingsStore store;
+  late FakeSecureWindow window;
   late DateTime now;
   late List<String> opened;
   late ProviderContainer container;
@@ -29,8 +32,13 @@ void main() {
       'lock_timeout_sec': '60',
     },
     bool authResult = true,
+    bool screenLock = true,
   }) async {
-    auth = FakeAuthGateway()..result = authResult;
+    auth = FakeAuthGateway()
+      ..result = authResult
+      ..secure = screenLock;
+    store = FakeSettingsStore();
+    window = FakeSecureWindow();
     now = DateTime(2026, 6, 15, 9);
     opened = [];
     router = GoRouter(
@@ -51,9 +59,9 @@ void main() {
     container = ProviderContainer(
       overrides: [
         initialSettingsProvider.overrideWithValue(settings),
-        settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+        settingsStoreProvider.overrideWithValue(store),
         authGatewayProvider.overrideWithValue(auth),
-        secureWindowProvider.overrideWithValue(FakeSecureWindow()),
+        secureWindowProvider.overrideWithValue(window),
         clockProvider.overrideWithValue(() => now),
         linkOpenerProvider.overrideWithValue((payload) async {
           opened.add(payload);
@@ -75,7 +83,10 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
-          builder: (context, child) => LockGate(child: child!),
+          builder: (context, child) => LockGate(
+            navigatorKey: router.routerDelegate.navigatorKey,
+            child: child!,
+          ),
         ),
       ),
     );
@@ -123,6 +134,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(auth.reasons, hasLength(2));
     expect(content, findsOneWidget);
+  });
+
+  testWidgets('a refusal keeps the lock on and explains nothing', (
+    tester,
+  ) async {
+    await pump(tester, authResult: false);
+    expect(lockTitle, findsOneWidget);
+    expect(container.read(lockControllerProvider).enabled, isTrue);
+    expect(find.text('Đã tắt khóa ứng dụng'), findsNothing);
   });
 
   testWidgets('with the lock off nothing is locked', (tester) async {
@@ -188,10 +208,51 @@ void main() {
           .confirm('turn off');
       await background(tester, away: const Duration(minutes: 10));
       gate.complete();
-      expect(await asking, isTrue);
+      expect(await asking, AuthResult.ok);
       await tester.pumpAndSettle();
       expect(lockTitle, findsNothing);
       expect(content, findsOneWidget);
+    });
+  });
+
+  group('a phone without a screen lock', () {
+    final notice = find.text('Đã tắt khóa ứng dụng');
+
+    testWidgets('opens the app, turns the lock off and says why', (
+      tester,
+    ) async {
+      await pump(tester, screenLock: false);
+      expect(lockTitle, findsNothing);
+      expect(content, findsOneWidget);
+      expect(container.read(lockControllerProvider).enabled, isFalse);
+      expect(store.written['app_lock_enabled'], 'false');
+      expect(window.on, isFalse);
+      expect(notice, findsOneWidget);
+    });
+
+    testWidgets('the notice opens the security settings', (tester) async {
+      await pump(tester, screenLock: false);
+      await tester.tap(find.text('Mở cài đặt bảo mật'));
+      await tester.pumpAndSettle();
+      expect(window.settingsOpened, 1);
+      expect(notice, findsNothing);
+    });
+
+    testWidgets('the notice closes', (tester) async {
+      await pump(tester, screenLock: false);
+      await tester.tap(find.text('Đóng'));
+      await tester.pumpAndSettle();
+      expect(notice, findsNothing);
+      expect(content, findsOneWidget);
+    });
+
+    testWidgets('a waiting link still opens', (tester) async {
+      await pump(tester, authResult: false);
+      container.read(pendingLinkProvider.notifier).hold('item:i1');
+      auth.secure = false;
+      await tester.tap(find.text('Mở khóa'));
+      await tester.pumpAndSettle();
+      expect(opened, ['item:i1']);
     });
   });
 

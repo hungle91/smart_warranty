@@ -1552,6 +1552,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get lockOpenSecuritySettings => 'सुरक्षा सेटिंग खोलें';
 
   @override
+  String get lockTurnedOffTitle => 'ऐप लॉक बंद हो गया';
+
+  @override
+  String get lockTurnedOffBody =>
+      'आपके फ़ोन में अब स्क्रीन लॉक नहीं है, इसलिए ऐप लॉक बंद कर दिया गया। स्क्रीन लॉक सेट करें, फिर सेटिंग में ऐप लॉक दोबारा चालू करें।';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

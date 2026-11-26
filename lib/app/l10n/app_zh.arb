@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "请先设置屏幕锁",
   "lockNoScreenLockBody": "应用锁使用手机的屏幕锁。请先在系统设置中设置屏幕锁，然后重试。",
   "lockOpenSecuritySettings": "打开安全设置",
+  "lockTurnedOffTitle": "应用锁已关闭",
+  "lockTurnedOffBody": "手机已没有屏幕锁，因此应用锁已关闭。请设置屏幕锁，然后在设置中重新开启应用锁。",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "升级到 Premium",
   "settingsPremiumActive": "Premium 已生效",

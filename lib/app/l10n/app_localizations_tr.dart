@@ -1553,6 +1553,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Güvenlik ayarlarını aç';
 
   @override
+  String get lockTurnedOffTitle => 'Uygulama kilidi kapatıldı';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Telefonunuzda artık ekran kilidi yok, bu yüzden uygulama kilidi kapatıldı. Bir ekran kilidi ayarlayın ve uygulama kilidini Ayarlar\'dan yeniden açın.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

@@ -1565,6 +1565,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Ouvrir les réglages de sécurité';
 
   @override
+  String get lockTurnedOffTitle => 'Verrouillage de l’application désactivé';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Votre téléphone n’a plus de verrouillage d’écran, le verrouillage de l’application a donc été désactivé. Définissez un verrouillage d’écran, puis réactivez-le dans les Réglages.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

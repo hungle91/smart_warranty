@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Najpierw ustaw blokadę ekranu",
   "lockNoScreenLockBody": "Blokada aplikacji korzysta z blokady ekranu telefonu. Ustaw ją w ustawieniach systemu i spróbuj ponownie.",
   "lockOpenSecuritySettings": "Otwórz ustawienia zabezpieczeń",
+  "lockTurnedOffTitle": "Blokada aplikacji wyłączona",
+  "lockTurnedOffBody": "Telefon nie ma już blokady ekranu, więc blokada aplikacji została wyłączona. Ustaw blokadę ekranu, a potem włącz blokadę aplikacji ponownie w Ustawieniach.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Przejdź na Premium",
   "settingsPremiumActive": "Premium jest aktywne",

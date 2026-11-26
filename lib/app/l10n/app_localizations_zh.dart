@@ -1508,6 +1508,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockOpenSecuritySettings => '打开安全设置';
 
   @override
+  String get lockTurnedOffTitle => '应用锁已关闭';
+
+  @override
+  String get lockTurnedOffBody => '手机已没有屏幕锁，因此应用锁已关闭。请设置屏幕锁，然后在设置中重新开启应用锁。';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override
@@ -3729,6 +3735,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get lockOpenSecuritySettings => '開啟安全性設定';
+
+  @override
+  String get lockTurnedOffTitle => 'App 鎖定已關閉';
+
+  @override
+  String get lockTurnedOffBody =>
+      '手機已沒有螢幕鎖定，因此 App 鎖定已關閉。請設定螢幕鎖定，然後在設定中重新開啟 App 鎖定。';
 
   @override
   String get settingsPremiumSection => 'Premium';

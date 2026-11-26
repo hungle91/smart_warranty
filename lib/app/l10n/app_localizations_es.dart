@@ -1559,6 +1559,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Abrir ajustes de seguridad';
 
   @override
+  String get lockTurnedOffTitle => 'Bloqueo de la aplicación desactivado';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Su teléfono ya no tiene bloqueo de pantalla, así que se desactivó el bloqueo de la aplicación. Configure un bloqueo de pantalla y vuelva a activarlo en Ajustes.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

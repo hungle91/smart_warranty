@@ -20,6 +20,7 @@ class SmartWarrantyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(appearanceSettingsProvider);
     final choice = ref.watch(localeChoiceProvider);
+    final router = ref.watch(routerProvider);
     Widget app(ColorScheme? light, ColorScheme? dark) => MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: buildTheme(
@@ -37,9 +38,12 @@ class SmartWarrantyApp extends ConsumerWidget {
         AppThemeMode.light => ThemeMode.light,
         AppThemeMode.dark => ThemeMode.dark,
       },
-      routerConfig: ref.watch(routerProvider),
+      routerConfig: router,
       builder: (context, child) {
-        final gated = LockGate(child: child!);
+        final gated = LockGate(
+          navigatorKey: router.routerDelegate.navigatorKey,
+          child: child!,
+        );
         if (!settings.comfort) return gated;
         final media = MediaQuery.of(context);
         return MediaQuery(

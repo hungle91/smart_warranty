@@ -2701,6 +2701,18 @@ abstract class AppLocalizations {
   /// **'Open security settings'**
   String get lockOpenSecuritySettings;
 
+  /// No description provided for @lockTurnedOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App Lock turned off'**
+  String get lockTurnedOffTitle;
+
+  /// No description provided for @lockTurnedOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone no longer has a screen lock, so App Lock was turned off. Set a screen lock, then turn App Lock on again in Settings.'**
+  String get lockTurnedOffBody;
+
   /// No description provided for @settingsPremiumSection.
   ///
   /// In en, this message translates to:

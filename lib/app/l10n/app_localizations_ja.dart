@@ -1517,6 +1517,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockOpenSecuritySettings => 'セキュリティ設定を開く';
 
   @override
+  String get lockTurnedOffTitle => 'アプリロックをオフにしました';
+
+  @override
+  String get lockTurnedOffBody =>
+      '画面ロックが設定されていないため、アプリロックをオフにしました。画面ロックを設定してから、設定でアプリロックをもう一度オンにしてください。';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

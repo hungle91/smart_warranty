@@ -1544,6 +1544,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get lockOpenSecuritySettings => 'เปิดการตั้งค่าความปลอดภัย';
 
   @override
+  String get lockTurnedOffTitle => 'ปิดล็อกแอปแล้ว';
+
+  @override
+  String get lockTurnedOffBody =>
+      'โทรศัพท์ของคุณไม่มีล็อกหน้าจอแล้ว จึงปิดล็อกแอป ตั้งค่าล็อกหน้าจอ แล้วเปิดล็อกแอปอีกครั้งในการตั้งค่า';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

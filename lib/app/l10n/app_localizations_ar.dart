@@ -1598,6 +1598,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lockOpenSecuritySettings => 'فتح إعدادات الأمان';
 
   @override
+  String get lockTurnedOffTitle => 'تم إيقاف قفل التطبيق';
+
+  @override
+  String get lockTurnedOffBody =>
+      'لم يعد لهاتفك قفل شاشة، لذا تم إيقاف قفل التطبيق. عيّن قفل الشاشة ثم شغّل قفل التطبيق مجددًا من الإعدادات.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

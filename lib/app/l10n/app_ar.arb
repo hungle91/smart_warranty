@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "عيّن قفل الشاشة أولًا",
   "lockNoScreenLockBody": "يستخدم قفل التطبيق قفل شاشة هاتفك. عيّن واحدًا من إعدادات النظام ثم حاول مرة أخرى.",
   "lockOpenSecuritySettings": "فتح إعدادات الأمان",
+  "lockTurnedOffTitle": "تم إيقاف قفل التطبيق",
+  "lockTurnedOffBody": "لم يعد لهاتفك قفل شاشة، لذا تم إيقاف قفل التطبيق. عيّن قفل الشاشة ثم شغّل قفل التطبيق مجددًا من الإعدادات.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "الترقية إلى Premium",
   "settingsPremiumActive": "Premium مفعّل",

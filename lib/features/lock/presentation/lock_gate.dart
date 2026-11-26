@@ -1,14 +1,18 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../../app/l10n/app_localizations.dart';
 import '../providers.dart';
 import 'lock_screen.dart';
+import 'screen_lock_dialog.dart';
 
 /// Hides the whole app behind the lock screen. The app stays built (and so
 /// keeps its place) but is neither painted nor reachable while locked.
 class LockGate extends ConsumerStatefulWidget {
-  const LockGate({super.key, required this.child});
+  const LockGate({super.key, required this.navigatorKey, required this.child});
 
+  /// The app's navigator, which sits below this gate and shows its notices.
+  final GlobalKey<NavigatorState> navigatorKey;
   final Widget child;
 
   @override
@@ -39,12 +43,32 @@ class _LockGateState extends ConsumerState<LockGate>
     ref.listen(lockControllerProvider.select((s) => s.locked), (_, now) {
       if (now) FocusManager.instance.primaryFocus?.unfocus();
     });
+    ref.listen(lockControllerProvider.select((s) => s.turnedOffNoScreenLock), (
+      _,
+      now,
+    ) {
+      if (!now) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _explainTurnedOff());
+    });
     return Stack(
       fit: StackFit.expand,
       children: [
         Offstage(offstage: locked, child: widget.child),
         if (locked) const LockScreen(),
       ],
+    );
+  }
+
+  void _explainTurnedOff() {
+    final context = widget.navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
+    ref.read(lockControllerProvider.notifier).clearTurnedOffNotice();
+    final l = AppLocalizations.of(context);
+    showScreenLockDialog(
+      context,
+      ref,
+      title: l.lockTurnedOffTitle,
+      body: l.lockTurnedOffBody,
     );
   }
 }

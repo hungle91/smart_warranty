@@ -1553,6 +1553,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Buka tetapan keselamatan';
 
   @override
+  String get lockTurnedOffTitle => 'Kunci aplikasi dimatikan';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Telefon anda tiada kunci skrin lagi, jadi kunci aplikasi telah dimatikan. Tetapkan kunci skrin, kemudian hidupkan semula kunci aplikasi dalam Tetapan.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

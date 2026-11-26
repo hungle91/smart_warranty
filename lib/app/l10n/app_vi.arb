@@ -820,6 +820,8 @@
   "lockNoScreenLockTitle": "Cần đặt khóa màn hình trước",
   "lockNoScreenLockBody": "Khóa ứng dụng dùng khóa màn hình của máy. Hãy đặt khóa màn hình trong cài đặt hệ thống rồi thử lại.",
   "lockOpenSecuritySettings": "Mở cài đặt bảo mật",
+  "lockTurnedOffTitle": "Đã tắt khóa ứng dụng",
+  "lockTurnedOffBody": "Điện thoại không còn khóa màn hình nên khóa ứng dụng đã được tắt. Hãy đặt khóa màn hình rồi bật lại trong Cài đặt.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Nâng cấp lên Premium",
   "settingsPremiumActive": "Premium đang hoạt động",

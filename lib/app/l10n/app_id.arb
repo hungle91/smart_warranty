@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Atur kunci layar terlebih dahulu",
   "lockNoScreenLockBody": "Kunci aplikasi memakai kunci layar ponsel Anda. Atur di pengaturan sistem, lalu coba lagi.",
   "lockOpenSecuritySettings": "Buka pengaturan keamanan",
+  "lockTurnedOffTitle": "Kunci aplikasi dimatikan",
+  "lockTurnedOffBody": "Ponsel Anda tidak lagi memiliki kunci layar, jadi kunci aplikasi dimatikan. Atur kunci layar, lalu aktifkan lagi kunci aplikasi di Pengaturan.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Tingkatkan ke Premium",
   "settingsPremiumActive": "Premium aktif",

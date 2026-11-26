@@ -1,8 +1,16 @@
+enum AuthResult {
+  /// The user proved they own the device.
+  ok,
+  failed,
+
+  /// The phone has no screen lock left to ask for.
+  noCredentials,
+}
+
 abstract interface class AuthGateway {
   Future<bool> isDeviceSecure();
 
-  /// True only when the user proved they own the device.
-  Future<bool> authenticate(String reason);
+  Future<AuthResult> authenticate(String reason);
 }
 
 abstract interface class SecureWindow {

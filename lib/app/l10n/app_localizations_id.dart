@@ -1556,6 +1556,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Buka pengaturan keamanan';
 
   @override
+  String get lockTurnedOffTitle => 'Kunci aplikasi dimatikan';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Ponsel Anda tidak lagi memiliki kunci layar, jadi kunci aplikasi dimatikan. Atur kunci layar, lalu aktifkan lagi kunci aplikasi di Pengaturan.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

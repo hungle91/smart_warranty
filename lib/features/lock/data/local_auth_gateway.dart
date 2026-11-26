@@ -18,14 +18,19 @@ class LocalAuthGateway implements AuthGateway {
   }
 
   @override
-  Future<bool> authenticate(String reason) async {
+  Future<AuthResult> authenticate(String reason) async {
     try {
-      return await _auth.authenticate(
+      final passed = await _auth.authenticate(
         localizedReason: reason,
         biometricOnly: false,
       );
+      return passed ? AuthResult.ok : AuthResult.failed;
+    } on LocalAuthException catch (e) {
+      return e.code == LocalAuthExceptionCode.noCredentialsSet
+          ? AuthResult.noCredentials
+          : AuthResult.failed;
     } on Object {
-      return false;
+      return AuthResult.failed;
     }
   }
 }

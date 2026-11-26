@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "請先設定螢幕鎖定",
   "lockNoScreenLockBody": "App 鎖定會使用手機的螢幕鎖定。請先在系統設定中設定，再重試一次。",
   "lockOpenSecuritySettings": "開啟安全性設定",
+  "lockTurnedOffTitle": "App 鎖定已關閉",
+  "lockTurnedOffBody": "手機已沒有螢幕鎖定，因此 App 鎖定已關閉。請設定螢幕鎖定，然後在設定中重新開啟 App 鎖定。",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "升級至 Premium",
   "settingsPremiumActive": "Premium 已啟用",

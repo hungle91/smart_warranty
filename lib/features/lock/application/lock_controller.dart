@@ -5,6 +5,7 @@ import '../../../core/providers.dart';
 import '../../../core/settings_store.dart';
 import '../../reminders/providers.dart';
 import '../providers.dart';
+import 'lock_ports.dart';
 
 const lockTimeoutKey = 'lock_timeout_sec';
 const defaultLockTimeoutSec = 60;
@@ -14,18 +15,28 @@ class LockState {
     required this.enabled,
     required this.timeoutSec,
     required this.locked,
+    this.turnedOffNoScreenLock = false,
   });
 
   final bool enabled;
   final int timeoutSec;
   final bool locked;
 
-  LockState copyWith({bool? enabled, int? timeoutSec, bool? locked}) =>
-      LockState(
-        enabled: enabled ?? this.enabled,
-        timeoutSec: timeoutSec ?? this.timeoutSec,
-        locked: locked ?? this.locked,
-      );
+  /// The lock turned itself off because the phone lost its screen lock; the
+  /// user still has to be told.
+  final bool turnedOffNoScreenLock;
+
+  LockState copyWith({
+    bool? enabled,
+    int? timeoutSec,
+    bool? locked,
+    bool? turnedOffNoScreenLock,
+  }) => LockState(
+    enabled: enabled ?? this.enabled,
+    timeoutSec: timeoutSec ?? this.timeoutSec,
+    locked: locked ?? this.locked,
+    turnedOffNoScreenLock: turnedOffNoScreenLock ?? this.turnedOffNoScreenLock,
+  );
 }
 
 class LockController extends Notifier<LockState> {
@@ -46,8 +57,8 @@ class LockController extends Notifier<LockState> {
 
   /// Asks the device owner to prove themselves. The system prompt takes the
   /// app out of the foreground, which must not count as going to background.
-  Future<bool> confirm(String reason) async {
-    if (_authenticating) return false;
+  Future<AuthResult> confirm(String reason) async {
+    if (_authenticating) return AuthResult.failed;
     _authenticating = true;
     try {
       return await ref.read(authGatewayProvider).authenticate(reason);
@@ -59,8 +70,17 @@ class LockController extends Notifier<LockState> {
 
   Future<bool> unlock(String reason) async {
     if (!state.locked) return true;
-    if (!await confirm(reason)) return false;
-    state = state.copyWith(locked: false);
+    switch (await confirm(reason)) {
+      case AuthResult.failed:
+        return false;
+      case AuthResult.noCredentials:
+        // Removing the screen lock needs its PIN, so whoever did it owns the
+        // phone; staying locked would only shut the owner out.
+        await disable();
+        state = state.copyWith(turnedOffNoScreenLock: true);
+      case AuthResult.ok:
+        state = state.copyWith(locked: false);
+    }
     final link = ref.read(pendingLinkProvider.notifier).take();
     if (link != null) await ref.read(linkOpenerProvider)(link);
     return true;
@@ -94,6 +114,9 @@ class LockController extends Notifier<LockState> {
     state = state.copyWith(enabled: false, locked: false);
     await _applyEnabled(false);
   }
+
+  void clearTurnedOffNotice() =>
+      state = state.copyWith(turnedOffNoScreenLock: false);
 
   Future<void> setTimeout(int timeoutSec) async {
     await ref.read(settingsStoreProvider).write(lockTimeoutKey, '$timeoutSec');

@@ -1558,6 +1558,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Apri impostazioni di sicurezza';
 
   @override
+  String get lockTurnedOffTitle => 'Blocco dell’app disattivato';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Il telefono non ha più un blocco schermo, quindi il blocco dell’app è stato disattivato. Imposta un blocco schermo, poi riattivalo nelle Impostazioni.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

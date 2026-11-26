@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Önce bir ekran kilidi ayarlayın",
   "lockNoScreenLockBody": "Uygulama kilidi telefonunuzun ekran kilidini kullanır. Sistem ayarlarından bir tane ayarlayıp tekrar deneyin.",
   "lockOpenSecuritySettings": "Güvenlik ayarlarını aç",
+  "lockTurnedOffTitle": "Uygulama kilidi kapatıldı",
+  "lockTurnedOffBody": "Telefonunuzda artık ekran kilidi yok, bu yüzden uygulama kilidi kapatıldı. Bir ekran kilidi ayarlayın ve uygulama kilidini Ayarlar'dan yeniden açın.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Premium’a geç",
   "settingsPremiumActive": "Premium etkin",

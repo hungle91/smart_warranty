@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Imposta prima un blocco schermo",
   "lockNoScreenLockBody": "Il blocco dell’app usa il blocco schermo del telefono. Impostane uno nelle impostazioni di sistema, poi riprova.",
   "lockOpenSecuritySettings": "Apri impostazioni di sicurezza",
+  "lockTurnedOffTitle": "Blocco dell’app disattivato",
+  "lockTurnedOffBody": "Il telefono non ha più un blocco schermo, quindi il blocco dell’app è stato disattivato. Imposta un blocco schermo, poi riattivalo nelle Impostazioni.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Passa a Premium",
   "settingsPremiumActive": "Premium è attivo",

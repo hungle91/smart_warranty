@@ -1516,6 +1516,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Mở cài đặt bảo mật';
 
   @override
+  String get lockTurnedOffTitle => 'Đã tắt khóa ứng dụng';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Điện thoại không còn khóa màn hình nên khóa ứng dụng đã được tắt. Hãy đặt khóa màn hình rồi bật lại trong Cài đặt.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

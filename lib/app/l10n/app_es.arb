@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Configure primero un bloqueo de pantalla",
   "lockNoScreenLockBody": "El bloqueo de la aplicación usa el bloqueo de pantalla de su teléfono. Configure uno en los ajustes del sistema e inténtelo de nuevo.",
   "lockOpenSecuritySettings": "Abrir ajustes de seguridad",
+  "lockTurnedOffTitle": "Bloqueo de la aplicación desactivado",
+  "lockTurnedOffBody": "Su teléfono ya no tiene bloqueo de pantalla, así que se desactivó el bloqueo de la aplicación. Configure un bloqueo de pantalla y vuelva a activarlo en Ajustes.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Pasar a Premium",
   "settingsPremiumActive": "Premium está activo",

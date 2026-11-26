@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "先に画面ロックを設定してください",
   "lockNoScreenLockBody": "アプリロックはお使いのスマートフォンの画面ロックを使用します。システムの設定で画面ロックを設定してから、もう一度お試しください。",
   "lockOpenSecuritySettings": "セキュリティ設定を開く",
+  "lockTurnedOffTitle": "アプリロックをオフにしました",
+  "lockTurnedOffBody": "画面ロックが設定されていないため、アプリロックをオフにしました。画面ロックを設定してから、設定でアプリロックをもう一度オンにしてください。",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Premium にアップグレード",
   "settingsPremiumActive": "Premium は有効です",

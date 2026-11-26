@@ -1582,6 +1582,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Otwórz ustawienia zabezpieczeń';
 
   @override
+  String get lockTurnedOffTitle => 'Blokada aplikacji wyłączona';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Telefon nie ma już blokady ekranu, więc blokada aplikacji została wyłączona. Ustaw blokadę ekranu, a potem włącz blokadę aplikacji ponownie w Ustawieniach.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override

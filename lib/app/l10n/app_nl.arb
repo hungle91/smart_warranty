@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Stel eerst een schermvergrendeling in",
   "lockNoScreenLockBody": "App-vergrendeling gebruikt de schermvergrendeling van je telefoon. Stel er een in via de systeeminstellingen en probeer het opnieuw.",
   "lockOpenSecuritySettings": "Beveiligingsinstellingen openen",
+  "lockTurnedOffTitle": "App-vergrendeling uitgeschakeld",
+  "lockTurnedOffBody": "Je telefoon heeft geen schermvergrendeling meer, dus de app-vergrendeling is uitgeschakeld. Stel een schermvergrendeling in en zet de app-vergrendeling opnieuw aan in Instellingen.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Upgraden naar Premium",
   "settingsPremiumActive": "Premium is actief",

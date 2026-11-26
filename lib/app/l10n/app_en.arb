@@ -993,6 +993,8 @@
   "lockNoScreenLockTitle": "Set a screen lock first",
   "lockNoScreenLockBody": "App Lock uses your phone's screen lock. Set one in the system settings, then try again.",
   "lockOpenSecuritySettings": "Open security settings",
+  "lockTurnedOffTitle": "App Lock turned off",
+  "lockTurnedOffBody": "Your phone no longer has a screen lock, so App Lock was turned off. Set a screen lock, then turn App Lock on again in Settings.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Upgrade to Premium",
   "settingsPremiumActive": "Premium is active",

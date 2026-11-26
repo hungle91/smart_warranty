@@ -448,6 +448,8 @@
   "lockNoScreenLockTitle": "Richten Sie zuerst eine Bildschirmsperre ein",
   "lockNoScreenLockBody": "Die App-Sperre nutzt die Bildschirmsperre Ihres Telefons. Richten Sie in den Systemeinstellungen eine ein und versuchen Sie es dann erneut.",
   "lockOpenSecuritySettings": "Sicherheitseinstellungen öffnen",
+  "lockTurnedOffTitle": "App-Sperre ausgeschaltet",
+  "lockTurnedOffBody": "Ihr Telefon hat keine Bildschirmsperre mehr, daher wurde die App-Sperre ausgeschaltet. Richten Sie eine Bildschirmsperre ein und schalten Sie die App-Sperre in den Einstellungen wieder ein.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Auf Premium upgraden",
   "settingsPremiumActive": "Premium ist aktiv",

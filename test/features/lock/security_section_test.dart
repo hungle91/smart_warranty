@@ -228,6 +228,14 @@ void main() {
       expect(enabled(), isTrue);
     });
 
+    testWidgets('with the screen lock gone it still turns off', (tester) async {
+      await pump(tester, lockOn: true);
+      auth.secure = false;
+      await tapSwitch(tester);
+      expect(enabled(), isFalse);
+      expect(store.written['app_lock_enabled'], 'false');
+    });
+
     testWidgets('the timeout stays changeable for a lapsed Premium', (
       tester,
     ) async {

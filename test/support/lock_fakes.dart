@@ -12,10 +12,11 @@ class FakeAuthGateway implements AuthGateway {
   Future<bool> isDeviceSecure() async => secure;
 
   @override
-  Future<bool> authenticate(String reason) async {
+  Future<AuthResult> authenticate(String reason) async {
     reasons.add(reason);
     await gate?.future;
-    return result;
+    if (!secure) return AuthResult.noCredentials;
+    return result ? AuthResult.ok : AuthResult.failed;
   }
 }
 

@@ -1566,6 +1566,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lockOpenSecuritySettings => 'Sicherheitseinstellungen öffnen';
 
   @override
+  String get lockTurnedOffTitle => 'App-Sperre ausgeschaltet';
+
+  @override
+  String get lockTurnedOffBody =>
+      'Ihr Telefon hat keine Bildschirmsperre mehr, daher wurde die App-Sperre ausgeschaltet. Richten Sie eine Bildschirmsperre ein und schalten Sie die App-Sperre in den Einstellungen wieder ein.';
+
+  @override
   String get settingsPremiumSection => 'Premium';
 
   @override
