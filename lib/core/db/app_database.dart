@@ -1,4 +1,6 @@
 import 'package:drift/drift.dart';
+import 'package:drift/isolate.dart' show DriftRemoteException;
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../utils/text_fold.dart';
 import 'tables.dart';
@@ -31,13 +33,7 @@ class AppDatabase extends _$AppDatabase {
       // on its own. The UI and a background isolate can both get here,
       // and a kill mid-way would leave a half-migrated file, so the steps run
       // in one write transaction against a version read inside it.
-      final timeout = await _intPragma('busy_timeout');
-      await customStatement('PRAGMA busy_timeout = 30000');
-      try {
-        await customStatement('BEGIN IMMEDIATE');
-      } finally {
-        await customStatement('PRAGMA busy_timeout = $timeout');
-      }
+      await _beginImmediate();
       try {
         final current = await _intPragma('user_version');
         if (current < to) {
@@ -54,6 +50,29 @@ class AppDatabase extends _$AppDatabase {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  static const migrationLockWait = Duration(seconds: 30);
+
+  /// Waits for the write lock on the clock. SQLite's own busy wait counts
+  /// one-second sleeps without measuring them, and on Linux and Android
+  /// builds those sleeps can end early, turning 30 s into a third of one.
+  Future<void> _beginImmediate() async {
+    final waited = Stopwatch()..start();
+    while (true) {
+      try {
+        await customStatement('BEGIN IMMEDIATE');
+        return;
+      } on Object catch (e) {
+        if (!_isBusy(e) || waited.elapsed > migrationLockWait) rethrow;
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+    }
+  }
+
+  static bool _isBusy(Object e) {
+    final cause = e is DriftRemoteException ? e.remoteCause : e;
+    return cause is SqliteException && cause.resultCode == 5;
+  }
 
   Future<int> _intPragma(String name) async =>
       (await customSelect('PRAGMA $name').getSingle()).data.values.single
