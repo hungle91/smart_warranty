@@ -111,7 +111,9 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
     if (_errors().isNotEmpty) return;
     setState(() => _saving = true);
     final navigator = Navigator.of(context);
-    await ref
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).errGeneric;
+    final saved = await ref
         .read(reminderControllerProvider)
         .saveCustom(
           base: _base,
@@ -121,6 +123,8 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
           timeOfDay: _timeOfDay,
           repeatDays: _repeatValue,
         );
+    // Deleted meanwhile, e.g. from a notification: nothing left to edit.
+    if (saved == null) messenger.showSnackBar(SnackBar(content: Text(failed)));
     if (mounted) navigator.pop();
   }
 

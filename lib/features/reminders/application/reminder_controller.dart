@@ -12,9 +12,13 @@ import '../domain/reminder_actions.dart' as actions;
 /// What it takes to put a reminder back: its state before the change, and a
 /// following occurrence that the change created and Undo has to remove.
 class ReminderUndo {
-  const ReminderUndo(this.previous, {this.removeId});
+  const ReminderUndo(this.previous, {required this.writtenAt, this.removeId});
 
   final model.Reminder previous;
+
+  /// The `updatedAt` the change wrote. A different one means something else
+  /// changed the reminder since, and Undo would overwrite that.
+  final DateTime writtenAt;
   final String? removeId;
 }
 
@@ -54,7 +58,11 @@ class ReminderController {
     final value = outcome.value;
     await _store.saveAll([value.closed, ?value.next]);
     await _schedule();
-    return ReminderUndo(current.reminder, removeId: value.next?.id);
+    return ReminderUndo(
+      current.reminder,
+      writtenAt: now,
+      removeId: value.next?.id,
+    );
   }
 
   Future<({ReminderUndo undo, actions.SnoozeLabel label})?> snooze(
@@ -72,10 +80,15 @@ class ReminderController {
     if (result is! Ok<actions.SnoozeOutcome>) return null;
     await _store.save(result.value.reminder);
     await _schedule();
-    return (undo: ReminderUndo(current.reminder), label: result.value.label);
+    return (
+      undo: ReminderUndo(current.reminder, writtenAt: now),
+      label: result.value.label,
+    );
   }
 
   Future<void> undo(ReminderUndo undo) async {
+    final stored = await _store.find(undo.previous.id);
+    if (stored?.reminder.updatedAt != undo.writtenAt) return;
     await _store.save(undo.previous);
     final remove = undo.removeId;
     if (remove != null) await _store.delete(remove);
@@ -83,8 +96,10 @@ class ReminderController {
   }
 
   /// Creates a custom reminder, or updates [base] when given. Moving the date
-  /// of an existing one clears its snooze.
-  Future<model.Reminder> saveCustom({
+  /// of an existing one clears its snooze. The edit lands on the stored
+  /// reminder, so a status changed from a notification meanwhile is kept;
+  /// null when it was deleted meanwhile.
+  Future<model.Reminder?> saveCustom({
     model.Reminder? base,
     required String itemId,
     required String title,
@@ -93,25 +108,30 @@ class ReminderController {
     required int repeatDays,
   }) async {
     final now = _clock();
-    final saved = base == null
-        ? newCustomReminder(
-            id: _newId(),
-            itemId: itemId,
-            title: title,
-            dueDay: dueDay,
-            timeOfDay: timeOfDay,
-            repeatDays: repeatDays,
-            now: now,
-          )
-        : base.copyWith(
-            itemId: itemId,
-            title: title.trim(),
-            dueDate: dueDay,
-            timeOfDay: timeOfDay,
-            repeatDays: repeatDays,
-            snoozedUntil: dueDay == base.dueDate ? base.snoozedUntil : null,
-            updatedAt: now,
-          );
+    final model.Reminder saved;
+    if (base == null) {
+      saved = newCustomReminder(
+        id: _newId(),
+        itemId: itemId,
+        title: title,
+        dueDay: dueDay,
+        timeOfDay: timeOfDay,
+        repeatDays: repeatDays,
+        now: now,
+      );
+    } else {
+      final stored = (await _store.find(base.id))?.reminder;
+      if (stored == null) return null;
+      saved = stored.copyWith(
+        itemId: itemId,
+        title: title.trim(),
+        dueDate: dueDay,
+        timeOfDay: timeOfDay,
+        repeatDays: repeatDays,
+        snoozedUntil: dueDay == stored.dueDate ? stored.snoozedUntil : null,
+        updatedAt: now,
+      );
+    }
     await _store.save(saved);
     await _schedule();
     return saved;
