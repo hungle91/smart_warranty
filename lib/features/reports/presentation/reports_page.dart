@@ -38,6 +38,7 @@ class ReportsPage extends ConsumerWidget {
               ),
               child: Semantics(
                 header: true,
+                namesRoute: true,
                 child: Text(
                   l.navReports,
                   style: Theme.of(context).textTheme.headlineSmall,

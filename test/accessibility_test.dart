@@ -127,6 +127,14 @@ void main() {
   }
 
   group('each screen names itself for the screen reader', () {
+    testWidgets('reports tab', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpApp(tester, Brightness.light);
+      await openTab(tester, 'Reports');
+      expect(routeNames(tester), contains('Reports'));
+      handle.dispose();
+    });
+
     testWidgets('settings tab', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpApp(tester, Brightness.light);
