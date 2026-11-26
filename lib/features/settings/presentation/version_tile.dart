@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../application/diagnostics.dart';
+import 'settings_group.dart';
 
 const diagnosticsTaps = 7;
 const diagnosticsWindow = Duration(seconds: 3);
@@ -38,10 +39,11 @@ class _VersionTileState extends ConsumerState<VersionTile> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return ListTile(
-      leading: const Icon(AppIcons.info),
-      title: Text(l.settingsVersionTitle),
-      subtitle: Text(ref.watch(appVersionProvider).value ?? '—'),
+    return SettingsRow(
+      icon: AppIcons.info,
+      title: l.settingsVersionTitle,
+      value: ref.watch(appVersionProvider).value ?? '—',
+      trailing: const SizedBox.shrink(),
       onTap: _tap,
     );
   }

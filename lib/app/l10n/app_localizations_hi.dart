@@ -1570,10 +1570,26 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपके फ़ोन में अब स्क्रीन लॉक नहीं है, इसलिए ऐप लॉक बंद कर दिया गया। स्क्रीन लॉक सेट करें, फिर सेटिंग में ऐप लॉक दोबारा चालू करें।';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'अपग्रेड करें';
 
   @override
-  String get settingsUpgrade => 'Premium में अपग्रेड करें';
+  String get settingsManageShort => 'प्रबंधित करें';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit मुफ़्त चीज़ें इस्तेमाल हुईं';
+  }
+
+  @override
+  String get backupLastToday => 'आज';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count दिन पहले';
+  }
+
+  @override
+  String get backupLastNever => 'कभी नहीं';
 
   @override
   String get settingsPremiumActive => 'Premium चालू है';
@@ -1585,9 +1601,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return '$date तक मान्य';
   }
-
-  @override
-  String get settingsManagePlay => 'Google Play पर प्रबंधित करें';
 
   @override
   String get settingsAppearanceSection => 'दिखावट';
@@ -1708,13 +1721,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get backupTitle => 'बैकअप';
 
   @override
-  String get backupSubtitle => 'अपने सामान को फ़ाइल में सहेजें';
-
-  @override
   String get restoreTitle => 'पुनर्स्थापित करें';
-
-  @override
-  String get restoreSubtitle => 'बैकअप से सामान वापस लाएं';
 
   @override
   String get backupStepContent => 'सामग्री';
@@ -1937,13 +1944,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get csvImportTitle => 'CSV इम्पोर्ट करें';
 
   @override
-  String get csvImportSubtitle => 'स्प्रेडशीट से सामान जोड़ें';
-
-  @override
   String get csvExportTitle => 'CSV एक्सपोर्ट करें';
-
-  @override
-  String get csvExportSubtitle => 'अपने सामान को स्प्रेडशीट के रूप में सहेजें';
 
   @override
   String get csvPickPrompt =>

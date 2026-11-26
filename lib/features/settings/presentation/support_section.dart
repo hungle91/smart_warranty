@@ -11,7 +11,7 @@ import '../../items/providers.dart';
 import '../application/diagnostics.dart';
 import '../application/feedback_mail.dart';
 import '../providers.dart';
-import 'section_header.dart';
+import 'settings_group.dart';
 
 final _playUrl =
     'https://play.google.com/store/apps/details?id=${Env.playStoreId}';
@@ -22,25 +22,23 @@ class SupportSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SettingsGroup(
+      title: l.settingsSupportSection,
       children: [
-        SettingsSectionHeader(l.settingsSupportSection),
-        ListTile(
-          leading: const Icon(AppIcons.envelopeSimple),
-          title: Text(l.feedbackTitle),
-          subtitle: Text(l.feedbackSubtitle),
-          trailing: const Icon(AppIcons.caretRight),
+        SettingsRow(
+          icon: AppIcons.envelopeSimple,
+          title: l.feedbackTitle,
+          subtitle: l.feedbackSubtitle,
           onTap: () => _feedback(context, ref),
         ),
-        ListTile(
-          leading: const Icon(AppIcons.star),
-          title: Text(l.rateTitle),
+        SettingsRow(
+          icon: AppIcons.star,
+          title: l.rateTitle,
           onTap: () => _rate(ref),
         ),
-        ListTile(
-          leading: const Icon(AppIcons.shareNetwork),
-          title: Text(l.shareTitle),
+        SettingsRow(
+          icon: AppIcons.shareNetwork,
+          title: l.shareTitle,
           onTap: () => ref.read(textSharerProvider)(l.shareText(_playUrl)),
         ),
       ],

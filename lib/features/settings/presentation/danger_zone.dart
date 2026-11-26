@@ -7,7 +7,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/text_fold.dart';
 import '../providers.dart';
-import 'section_header.dart';
+import 'settings_group.dart';
 
 class DangerZone extends StatelessWidget {
   const DangerZone({super.key});
@@ -16,14 +16,14 @@ class DangerZone extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final error = Theme.of(context).colorScheme.error;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SettingsGroup(
+      title: l.settingsDangerSection,
       children: [
-        SettingsSectionHeader(l.settingsDangerSection, color: error),
-        ListTile(
-          leading: Icon(AppIcons.trash, color: error),
-          title: Text(l.wipeTitle, style: TextStyle(color: error)),
-          subtitle: Text(l.wipeSubtitle),
+        SettingsRow(
+          icon: AppIcons.trash,
+          color: error,
+          title: l.wipeTitle,
+          subtitle: l.wipeSubtitle,
           onTap: () => showDialog<void>(
             context: context,
             barrierDismissible: false,

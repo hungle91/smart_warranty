@@ -1574,10 +1574,26 @@ class AppLocalizationsId extends AppLocalizations {
       'Ponsel Anda tidak lagi memiliki kunci layar, jadi kunci aplikasi dimatikan. Atur kunci layar, lalu aktifkan lagi kunci aplikasi di Pengaturan.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Tingkatkan';
 
   @override
-  String get settingsUpgrade => 'Tingkatkan ke Premium';
+  String get settingsManageShort => 'Kelola';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit barang gratis terpakai';
+  }
+
+  @override
+  String get backupLastToday => 'Hari ini';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count hari lalu';
+  }
+
+  @override
+  String get backupLastNever => 'Belum pernah';
 
   @override
   String get settingsPremiumActive => 'Premium aktif';
@@ -1589,9 +1605,6 @@ class AppLocalizationsId extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Berlaku hingga $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Kelola di Google Play';
 
   @override
   String get settingsAppearanceSection => 'Tampilan';
@@ -1712,13 +1725,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get backupTitle => 'Cadangkan';
 
   @override
-  String get backupSubtitle => 'Simpan barang Anda ke dalam file';
-
-  @override
   String get restoreTitle => 'Pulihkan';
-
-  @override
-  String get restoreSubtitle => 'Kembalikan barang dari cadangan';
 
   @override
   String get backupStepContent => 'Isi';
@@ -1942,13 +1949,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get csvImportTitle => 'Impor CSV';
 
   @override
-  String get csvImportSubtitle => 'Tambah barang dari spreadsheet';
-
-  @override
   String get csvExportTitle => 'Ekspor CSV';
-
-  @override
-  String get csvExportSubtitle => 'Simpan barang Anda sebagai spreadsheet';
 
   @override
   String get csvPickPrompt =>

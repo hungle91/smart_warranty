@@ -1584,10 +1584,32 @@ class AppLocalizationsNl extends AppLocalizations {
       'Je telefoon heeft geen schermvergrendeling meer, dus de app-vergrendeling is uitgeschakeld. Stel een schermvergrendeling in en zet de app-vergrendeling opnieuw aan in Instellingen.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Upgraden';
 
   @override
-  String get settingsUpgrade => 'Upgraden naar Premium';
+  String get settingsManageShort => 'Beheren';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit gratis items gebruikt';
+  }
+
+  @override
+  String get backupLastToday => 'Vandaag';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen geleden',
+      one: '1 dag geleden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Nooit';
 
   @override
   String get settingsPremiumActive => 'Premium is actief';
@@ -1599,9 +1621,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Geldig tot $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Beheren in Google Play';
 
   @override
   String get settingsAppearanceSection => 'Weergave';
@@ -1723,13 +1742,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get backupTitle => 'Back-up maken';
 
   @override
-  String get backupSubtitle => 'Sla je items op in een bestand';
-
-  @override
   String get restoreTitle => 'Herstellen';
-
-  @override
-  String get restoreSubtitle => 'Haal items terug uit een back-up';
 
   @override
   String get backupStepContent => 'Inhoud';
@@ -1954,13 +1967,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get csvImportTitle => 'CSV importeren';
 
   @override
-  String get csvImportSubtitle => 'Voeg items toe vanuit een spreadsheet';
-
-  @override
   String get csvExportTitle => 'CSV exporteren';
-
-  @override
-  String get csvExportSubtitle => 'Sla je items op als spreadsheet';
 
   @override
   String get csvPickPrompt =>

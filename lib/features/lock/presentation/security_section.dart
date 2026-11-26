@@ -7,6 +7,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../entitlements/providers.dart';
+import '../../settings/presentation/settings_group.dart';
 import '../application/lock_controller.dart';
 import '../application/lock_ports.dart';
 import '../providers.dart';
@@ -26,41 +27,22 @@ class SecuritySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final lock = ref.watch(lockControllerProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return SettingsGroup(
+      title: l.settingsSecuritySection,
       children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.lg,
-            Space.lg,
-            Space.lg,
-            Space.xs,
-          ),
-          child: Semantics(
-            header: true,
-            child: Text(
-              l.settingsSecuritySection,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
-              ),
-            ),
-          ),
-        ),
-        SwitchListTile(
-          secondary: const Icon(AppIcons.lock),
-          title: Text(l.lockSettingTitle),
+        SettingsSwitchRow(
+          icon: AppIcons.lock,
+          title: l.lockSettingTitle,
           value: lock.enabled,
           onChanged: (on) =>
               on ? _enable(context, ref) : _disable(context, ref),
         ),
-        ListTile(
+        SettingsRow(
           enabled: lock.enabled,
-          leading: const Icon(AppIcons.shieldCheck),
-          title: Text(l.lockAutoLockTitle),
-          subtitle: Text(_timeoutLabel(l, lock.timeoutSec)),
-          trailing: const Icon(AppIcons.caretRight),
+          icon: AppIcons.clock,
+          title: l.lockAutoLockTitle,
+          value: _timeoutLabel(l, lock.timeoutSec),
           onTap: () async {
             final picked = await _pickTimeout(
               context,

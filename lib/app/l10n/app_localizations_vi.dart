@@ -1534,10 +1534,26 @@ class AppLocalizationsVi extends AppLocalizations {
       'Điện thoại không còn khóa màn hình nên khóa ứng dụng đã được tắt. Hãy đặt khóa màn hình rồi bật lại trong Cài đặt.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Nâng cấp';
 
   @override
-  String get settingsUpgrade => 'Nâng cấp lên Premium';
+  String get settingsManageShort => 'Quản lý';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return 'Đã dùng $used/$limit đồ miễn phí';
+  }
+
+  @override
+  String get backupLastToday => 'Hôm nay';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count ngày trước';
+  }
+
+  @override
+  String get backupLastNever => 'Chưa sao lưu';
 
   @override
   String get settingsPremiumActive => 'Premium đang hoạt động';
@@ -1549,9 +1565,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Có hiệu lực đến $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Quản lý trên Google Play';
 
   @override
   String get settingsAppearanceSection => 'Giao diện';
@@ -1672,13 +1685,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupTitle => 'Sao lưu';
 
   @override
-  String get backupSubtitle => 'Lưu đồ của bạn ra một tệp';
-
-  @override
   String get restoreTitle => 'Khôi phục';
-
-  @override
-  String get restoreSubtitle => 'Lấy lại đồ từ một bản sao lưu';
 
   @override
   String get backupStepContent => 'Nội dung';
@@ -1901,13 +1908,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get csvImportTitle => 'Nhập CSV';
 
   @override
-  String get csvImportSubtitle => 'Thêm đồ từ bảng tính';
-
-  @override
   String get csvExportTitle => 'Xuất CSV';
-
-  @override
-  String get csvExportSubtitle => 'Lưu danh sách đồ thành bảng tính';
 
   @override
   String get csvPickPrompt =>

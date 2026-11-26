@@ -1573,10 +1573,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your phone no longer has a screen lock, so App Lock was turned off. Set a screen lock, then turn App Lock on again in Settings.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Upgrade';
 
   @override
-  String get settingsUpgrade => 'Upgrade to Premium';
+  String get settingsManageShort => 'Manage';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit free items used';
+  }
+
+  @override
+  String get backupLastToday => 'Today';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Never';
 
   @override
   String get settingsPremiumActive => 'Premium is active';
@@ -1588,9 +1610,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Valid until $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Manage on Google Play';
 
   @override
   String get settingsAppearanceSection => 'Appearance';
@@ -1711,13 +1730,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupTitle => 'Back up';
 
   @override
-  String get backupSubtitle => 'Save your items to a file';
-
-  @override
   String get restoreTitle => 'Restore';
-
-  @override
-  String get restoreSubtitle => 'Bring items back from a backup';
 
   @override
   String get backupStepContent => 'Contents';
@@ -1941,13 +1954,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csvImportTitle => 'Import CSV';
 
   @override
-  String get csvImportSubtitle => 'Add items from a spreadsheet';
-
-  @override
   String get csvExportTitle => 'Export CSV';
-
-  @override
-  String get csvExportSubtitle => 'Save your items as a spreadsheet';
 
   @override
   String get csvPickPrompt =>

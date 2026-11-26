@@ -1571,10 +1571,26 @@ class AppLocalizationsMs extends AppLocalizations {
       'Telefon anda tiada kunci skrin lagi, jadi kunci aplikasi telah dimatikan. Tetapkan kunci skrin, kemudian hidupkan semula kunci aplikasi dalam Tetapan.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Naik taraf';
 
   @override
-  String get settingsUpgrade => 'Naik taraf ke Premium';
+  String get settingsManageShort => 'Urus';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit barang percuma digunakan';
+  }
+
+  @override
+  String get backupLastToday => 'Hari ini';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count hari lalu';
+  }
+
+  @override
+  String get backupLastNever => 'Belum pernah';
 
   @override
   String get settingsPremiumActive => 'Premium aktif';
@@ -1586,9 +1602,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Sah sehingga $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Urus di Google Play';
 
   @override
   String get settingsAppearanceSection => 'Penampilan';
@@ -1709,13 +1722,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backupTitle => 'Sandarkan';
 
   @override
-  String get backupSubtitle => 'Simpan item anda ke dalam fail';
-
-  @override
   String get restoreTitle => 'Pulihkan';
-
-  @override
-  String get restoreSubtitle => 'Dapatkan semula item daripada sandaran';
 
   @override
   String get backupStepContent => 'Kandungan';
@@ -1941,13 +1948,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get csvImportTitle => 'Import CSV';
 
   @override
-  String get csvImportSubtitle => 'Tambah item daripada hamparan';
-
-  @override
   String get csvExportTitle => 'Eksport CSV';
-
-  @override
-  String get csvExportSubtitle => 'Simpan item anda sebagai hamparan';
 
   @override
   String get csvPickPrompt =>

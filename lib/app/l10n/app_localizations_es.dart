@@ -1584,10 +1584,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su teléfono ya no tiene bloqueo de pantalla, así que se desactivó el bloqueo de la aplicación. Configure un bloqueo de pantalla y vuelva a activarlo en Ajustes.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Mejorar';
 
   @override
-  String get settingsUpgrade => 'Pasar a Premium';
+  String get settingsManageShort => 'Gestionar';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit artículos gratis usados';
+  }
+
+  @override
+  String get backupLastToday => 'Hoy';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hace $count días',
+      one: 'hace 1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Nunca';
 
   @override
   String get settingsPremiumActive => 'Premium está activo';
@@ -1599,9 +1621,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Válido hasta el $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Gestionar en Google Play';
 
   @override
   String get settingsAppearanceSection => 'Apariencia';
@@ -1722,14 +1741,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get backupTitle => 'Copia de seguridad';
 
   @override
-  String get backupSubtitle => 'Guarde sus artículos en un archivo';
-
-  @override
   String get restoreTitle => 'Restaurar';
-
-  @override
-  String get restoreSubtitle =>
-      'Recupere artículos desde una copia de seguridad';
 
   @override
   String get backupStepContent => 'Contenido';
@@ -1959,13 +1971,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get csvImportTitle => 'Importar CSV';
 
   @override
-  String get csvImportSubtitle => 'Añada artículos desde una hoja de cálculo';
-
-  @override
   String get csvExportTitle => 'Exportar CSV';
-
-  @override
-  String get csvExportSubtitle => 'Guarde sus artículos como hoja de cálculo';
 
   @override
   String get csvPickPrompt =>

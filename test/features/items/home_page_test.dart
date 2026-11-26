@@ -443,7 +443,7 @@ void main() {
 
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        expect(find.widgetWithText(AppBar, 'Cài đặt'), findsOneWidget);
+        expect(find.text('Cài đặt'), findsNWidgets(2));
         expect(find.text('Bắt đầu với món đồ đắt nhất'), findsNothing);
 
         await tester.binding.handlePopRoute();

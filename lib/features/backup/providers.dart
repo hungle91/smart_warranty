@@ -14,6 +14,7 @@ import 'application/finish_backup.dart';
 import 'data/drift_backup_source.dart';
 import 'data/drift_backup_reminder_source.dart';
 import 'data/platform_backup_saver.dart';
+import 'domain/backup.dart';
 import 'domain/backup_reminder.dart';
 import 'data/system_backup_file_picker.dart';
 import 'domain/restore.dart';
@@ -79,3 +80,10 @@ final backupFilePickerProvider = Provider<BackupFilePicker>(
 final backupReminderSourceProvider = Provider<BackupReminderSource>(
   (ref) => DriftBackupReminderSource(ref.watch(appDatabaseProvider)),
 );
+
+/// When the last backup was saved, or null if never. Watchers refresh it
+/// after a backup finishes.
+final lastBackupAtProvider = FutureProvider.autoDispose<DateTime?>((ref) async {
+  final raw = await ref.watch(settingsStoreProvider).read(backupLastAtKey);
+  return raw == null ? null : DateTime.tryParse(raw);
+});

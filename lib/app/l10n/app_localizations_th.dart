@@ -1562,10 +1562,26 @@ class AppLocalizationsTh extends AppLocalizations {
       'โทรศัพท์ของคุณไม่มีการล็อกหน้าจอแล้ว จึงปิดการล็อกแอป ตั้งค่าการล็อกหน้าจอ แล้วเปิดการล็อกแอปอีกครั้งในการตั้งค่า';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'อัปเกรด';
 
   @override
-  String get settingsUpgrade => 'อัปเกรดเป็น Premium';
+  String get settingsManageShort => 'จัดการ';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return 'ใช้ไปแล้ว $used/$limit รายการฟรี';
+  }
+
+  @override
+  String get backupLastToday => 'วันนี้';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count วันที่แล้ว';
+  }
+
+  @override
+  String get backupLastNever => 'ยังไม่เคย';
 
   @override
   String get settingsPremiumActive => 'Premium เปิดใช้งานอยู่';
@@ -1577,9 +1593,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'ใช้ได้ถึง $date';
   }
-
-  @override
-  String get settingsManagePlay => 'จัดการบน Google Play';
 
   @override
   String get settingsAppearanceSection => 'รูปลักษณ์';
@@ -1700,13 +1713,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get backupTitle => 'สำรองข้อมูล';
 
   @override
-  String get backupSubtitle => 'บันทึกรายการสิ่งของของคุณเป็นไฟล์';
-
-  @override
   String get restoreTitle => 'กู้คืน';
-
-  @override
-  String get restoreSubtitle => 'นำรายการสิ่งของกลับมาจากข้อมูลสำรอง';
 
   @override
   String get backupStepContent => 'เนื้อหา';
@@ -1930,13 +1937,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get csvImportTitle => 'นำเข้า CSV';
 
   @override
-  String get csvImportSubtitle => 'เพิ่มรายการสิ่งของจากสเปรดชีต';
-
-  @override
   String get csvExportTitle => 'ส่งออก CSV';
-
-  @override
-  String get csvExportSubtitle => 'บันทึกรายการสิ่งของของคุณเป็นสเปรดชีต';
 
   @override
   String get csvPickPrompt =>

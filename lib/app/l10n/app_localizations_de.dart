@@ -1590,10 +1590,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihr Telefon hat keine Bildschirmsperre mehr, daher wurde die App-Sperre ausgeschaltet. Richten Sie eine Bildschirmsperre ein und schalten Sie die App-Sperre in den Einstellungen wieder ein.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Upgraden';
 
   @override
-  String get settingsUpgrade => 'Auf Premium upgraden';
+  String get settingsManageShort => 'Verwalten';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit kostenlose Gegenstände genutzt';
+  }
+
+  @override
+  String get backupLastToday => 'Heute';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vor $count Tagen',
+      one: 'vor 1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Noch nie';
 
   @override
   String get settingsPremiumActive => 'Premium ist aktiv';
@@ -1605,9 +1627,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Gültig bis $date';
   }
-
-  @override
-  String get settingsManagePlay => 'In Google Play verwalten';
 
   @override
   String get settingsAppearanceSection => 'Darstellung';
@@ -1730,13 +1749,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get backupTitle => 'Sichern';
 
   @override
-  String get backupSubtitle => 'Ihre Gegenstände in einer Datei sichern';
-
-  @override
   String get restoreTitle => 'Wiederherstellen';
-
-  @override
-  String get restoreSubtitle => 'Gegenstände aus einer Sicherung zurückholen';
 
   @override
   String get backupStepContent => 'Inhalt';
@@ -1965,13 +1978,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get csvImportTitle => 'CSV importieren';
 
   @override
-  String get csvImportSubtitle => 'Gegenstände aus einer Tabelle hinzufügen';
-
-  @override
   String get csvExportTitle => 'CSV exportieren';
-
-  @override
-  String get csvExportSubtitle => 'Ihre Gegenstände als Tabelle speichern';
 
   @override
   String get csvPickPrompt =>
