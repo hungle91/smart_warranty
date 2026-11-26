@@ -386,3 +386,4 @@ Phiên sau nên tiếp tục theo thứ tự: reminders domain, attachments UI, 
 11. **M3 (#62):** sau khi chuyển AES và SHA-256 sang worker isolate, mở DevTools (timeline UI thread) trên máy tầm thấp, đính kèm PDF 25 MB và mở viewer một ảnh lớn; đếm frame rớt so với bản trước.
 12. **M4 (#63):** trên máy thật, restore một backup khoảng 1 GB (vài trăm file): đo thời gian preview và apply, xem thanh tiến độ chạy đều, không có ANR và UI không đứng; so với bản trước.
 13. **M5 (#64):** tắt múi giờ tự động, chọn múi giờ thủ công (kể cả dạng GMT+07:00 và một múi lệch nửa giờ như +05:30), mở app; kiểm tra Diagnostics không có lỗi scheduler và nhắc bảo hành bắn đúng giờ địa phương.
+14. **L1 (#65):** bật App Lock với timeout "ngay lập tức", quay màn hình khi chuyển app qua lại và kéo thanh thông báo; khung hình đầu khi quay lại phải là lớp che (icon khiên) hoặc màn hình khóa, không thấy nội dung.

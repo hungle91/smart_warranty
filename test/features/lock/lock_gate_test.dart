@@ -215,6 +215,133 @@ void main() {
     });
   });
 
+  group('privacy cover', () {
+    final cover = find.byKey(const Key('privacy-cover'));
+
+    void lifecycle(WidgetTester tester, List<AppLifecycleState> states) {
+      for (final st in states) {
+        tester.binding.handleAppLifecycleStateChanged(st);
+      }
+    }
+
+    testWidgets('leaving the app covers it at once', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester);
+      expect(find.semantics.byLabel('home content'), findsOneWidget);
+      lifecycle(tester, [AppLifecycleState.inactive]);
+      await tester.pump();
+      expect(cover, findsOneWidget);
+      expect(lockTitle, findsNothing);
+      expect(find.semantics.byLabel('home content'), findsNothing);
+      semantics.dispose();
+    });
+
+    testWidgets('the cover goes when the app comes back without locking', (
+      tester,
+    ) async {
+      await pump(tester);
+      lifecycle(tester, [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]);
+      await tester.pumpAndSettle();
+      expect(cover, findsNothing);
+      expect(content, findsOneWidget);
+
+      await background(tester, away: const Duration(seconds: 30));
+      expect(cover, findsNothing);
+      expect(lockTitle, findsNothing);
+    });
+
+    testWidgets('"immediately" locks as soon as the app is paused', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        settings: const {'app_lock_enabled': 'true', 'lock_timeout_sec': '0'},
+      );
+      auth.result = false;
+      lifecycle(tester, [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]);
+      expect(container.read(lockControllerProvider).locked, isTrue);
+    });
+
+    testWidgets('the system prompt does not cover the app', (tester) async {
+      await pump(tester);
+      final gate = Completer<void>();
+      auth.gate = gate;
+      final asking = container
+          .read(lockControllerProvider.notifier)
+          .confirm('turn off');
+      lifecycle(tester, [AppLifecycleState.inactive]);
+      await tester.pump();
+      expect(cover, findsNothing);
+      gate.complete();
+      await asking;
+    });
+
+    testWidgets('"immediately" asks again only once the app is back', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        settings: const {'app_lock_enabled': 'true', 'lock_timeout_sec': '0'},
+      );
+      final asked = auth.reasons.length;
+      lifecycle(tester, [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+      ]);
+      await tester.pumpAndSettle();
+      expect(lockTitle, findsOneWidget);
+      expect(auth.reasons, hasLength(asked));
+
+      lifecycle(tester, [AppLifecycleState.resumed]);
+      await tester.pumpAndSettle();
+      expect(auth.reasons, hasLength(asked + 1));
+      expect(cover, findsNothing);
+      expect(content, findsOneWidget);
+    });
+
+    testWidgets('a return missed during a prompt still drops the cover', (
+      tester,
+    ) async {
+      await pump(tester);
+      lifecycle(tester, [AppLifecycleState.inactive]);
+      final gate = Completer<void>();
+      auth.gate = gate;
+      final asking = container
+          .read(lockControllerProvider.notifier)
+          .confirm('turn off');
+      lifecycle(tester, [AppLifecycleState.resumed]);
+      gate.complete();
+      await asking;
+      await tester.pumpAndSettle();
+      expect(cover, findsNothing);
+    });
+
+    testWidgets('turning the lock off drops the cover', (tester) async {
+      await pump(tester);
+      lifecycle(tester, [AppLifecycleState.inactive]);
+      await container.read(lockControllerProvider.notifier).disable();
+      await tester.pumpAndSettle();
+      expect(cover, findsNothing);
+    });
+
+    testWidgets('with the lock off nothing covers', (tester) async {
+      await pump(tester, settings: const {});
+      lifecycle(tester, [AppLifecycleState.inactive]);
+      await tester.pump();
+      expect(cover, findsNothing);
+    });
+  });
+
   group('a phone without a screen lock', () {
     final notice = find.text('Đã tắt khóa ứng dụng');
 
