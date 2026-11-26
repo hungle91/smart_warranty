@@ -60,6 +60,12 @@ void main() {
       expect(out.mimeType, 'image/jpeg');
     });
 
+    test('rotates a large image by EXIF after downsizing it', () async {
+      final out = ok(await processor.process(jpg(2000, 1000, orientation: 6)));
+      final decoded = img.decodeJpg(out.bytes)!;
+      expect((decoded.width, decoded.height), (800, 1600));
+    });
+
     test('downsizes long edge to 1600 and makes a 256 thumbnail', () async {
       final out = ok(await processor.process(jpg(3200, 1000)));
       final decoded = img.decodeJpg(out.bytes)!;

@@ -106,12 +106,12 @@ bool _isImage(Uint8List b) {
         info.width * info.height > _maxPixels) {
       throw const _CorruptImage();
     }
-    var image = decoder.decode(input);
-    if (image == null) throw const _CorruptImage();
-    image = img.bakeOrientation(image);
-    image.exif.clear();
-    if (image.hasAlpha) image = _onWhite(image);
-    final main = _fit(image, _maxEdge);
+    final decoded = decoder.decode(input);
+    if (decoded == null) throw const _CorruptImage();
+    // Shrink first: rotating or flattening a full-size decode copies it again.
+    var main = img.bakeOrientation(_fit(decoded, _maxEdge));
+    main.exif.clear();
+    if (main.hasAlpha) main = _onWhite(main);
     return (
       Uint8List.fromList(img.encodeJpg(main, quality: 85)),
       _thumbnail(main),
