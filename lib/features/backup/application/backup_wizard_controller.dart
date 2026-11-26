@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/result.dart';
+import '../../attachments/providers.dart';
 import '../../entitlements/providers.dart';
 import '../domain/backup.dart';
 import '../providers.dart';
@@ -18,6 +21,8 @@ class BackupWizardState {
     this.stage = BackupStage.content,
     this.full,
     this.estimate,
+    this.thumbBytes,
+    this.bareBytes,
     this.thumbnailsOnly = false,
     this.password = '',
     this.confirm = '',
@@ -25,13 +30,20 @@ class BackupWizardState {
     this.phase,
     this.progress,
     this.failure,
+    this.saved,
   });
 
   final BackupStage stage;
 
   /// Null while the gate is being asked; true when attachments may be saved.
   final bool? full;
+
+  /// Everything, attachment files at full size.
   final BackupEstimate? estimate;
+
+  /// Size with thumbnails only (Premium) and without any files (Free).
+  final int? thumbBytes;
+  final int? bareBytes;
   final bool thumbnailsOnly;
   final String password;
   final String confirm;
@@ -40,6 +52,9 @@ class BackupWizardState {
   final BackupProgress? progress;
   final AppFailure? failure;
 
+  /// The finished file, once it is saved.
+  final BackupReady? saved;
+
   bool get loading => full == null || estimate == null;
   bool get passwordLongEnough => checkBackupPassword(password) == null;
   bool get passwordsMatch => password == confirm;
@@ -47,10 +62,19 @@ class BackupWizardState {
       passwordLongEnough && passwordsMatch && acknowledged;
   bool get busy => phase == SavePhase.working || phase == SavePhase.picking;
 
+  /// Size of the backup the current options will make; null when unknown.
+  int? get bytes => !(full ?? false)
+      ? bareBytes
+      : thumbnailsOnly
+      ? thumbBytes ?? estimate!.bytes
+      : estimate!.bytes;
+
   BackupWizardState copyWith({
     BackupStage? stage,
     bool? full,
     BackupEstimate? estimate,
+    int? thumbBytes,
+    int? bareBytes,
     bool? thumbnailsOnly,
     String? password,
     String? confirm,
@@ -60,10 +84,13 @@ class BackupWizardState {
     BackupProgress? progress,
     AppFailure? failure,
     bool clearFailure = false,
+    BackupReady? saved,
   }) => BackupWizardState(
     stage: stage ?? this.stage,
     full: full ?? this.full,
     estimate: estimate ?? this.estimate,
+    thumbBytes: thumbBytes ?? this.thumbBytes,
+    bareBytes: bareBytes ?? this.bareBytes,
     thumbnailsOnly: thumbnailsOnly ?? this.thumbnailsOnly,
     password: password ?? this.password,
     confirm: confirm ?? this.confirm,
@@ -71,6 +98,7 @@ class BackupWizardState {
     phase: clearPhase ? null : phase ?? this.phase,
     progress: progress ?? this.progress,
     failure: clearFailure ? null : failure ?? this.failure,
+    saved: saved ?? this.saved,
   );
 }
 
@@ -83,7 +111,6 @@ class BackupWizardController extends Notifier<BackupWizardState> {
   BackupJob? _job;
   StreamSubscription<BackupEvent>? _events;
   BackupReady? _ready;
-  var _saved = false;
   late FinishBackup _finish;
 
   @override
@@ -97,13 +124,27 @@ class BackupWizardController extends Notifier<BackupWizardState> {
   Future<void> _load() async {
     final gate = await ref.read(featureGateProvider)(const FullBackup());
     final full = gate is Allowed;
+    final writer = ref.read(backupWriterProvider);
     // Free needs the file count too, for the "not included" warning.
-    final estimate = await ref
-        .read(backupWriterProvider)
-        .estimate(const BackupOptions());
+    final estimate = await writer.estimate(const BackupOptions());
+    // The other option's size, shown before the user picks it.
+    final other = await writer.estimate(
+      full
+          ? const BackupOptions(thumbnailsOnly: true)
+          : const BackupOptions(includeFiles: false),
+    );
     if (!ref.mounted) return;
+    final otherBytes = switch (other) {
+      Ok(:final value) => value.bytes,
+      Err() => null,
+    };
     state = switch (estimate) {
-      Ok(:final value) => state.copyWith(full: full, estimate: value),
+      Ok(:final value) => state.copyWith(
+        full: full,
+        estimate: value,
+        thumbBytes: full ? otherBytes : null,
+        bareBytes: full ? null : otherBytes,
+      ),
       Err(:final failure) => state.copyWith(
         full: full,
         phase: SavePhase.failed,
@@ -112,16 +153,8 @@ class BackupWizardController extends Notifier<BackupWizardState> {
     };
   }
 
-  Future<void> setThumbnailsOnly(bool value) async {
-    state = state.copyWith(thumbnailsOnly: value);
-    final estimate = await ref
-        .read(backupWriterProvider)
-        .estimate(BackupOptions(thumbnailsOnly: value));
-    if (!ref.mounted || state.thumbnailsOnly != value) return;
-    if (estimate case Ok(:final value)) {
-      state = state.copyWith(estimate: value);
-    }
-  }
+  void setThumbnailsOnly(bool value) =>
+      state = state.copyWith(thumbnailsOnly: value);
 
   void setPassword(String v) => state = state.copyWith(password: v);
   void setConfirm(String v) => state = state.copyWith(confirm: v);
@@ -190,12 +223,12 @@ class BackupWizardController extends Notifier<BackupWizardState> {
     if (!ref.mounted) return;
     switch (result) {
       case Ok(:final value) when value != null:
-        _saved = true;
         ref.invalidate(lastBackupAtProvider);
         state = state.copyWith(
           phase: SavePhase.done,
           password: '',
           confirm: '',
+          saved: ready,
         );
       case Ok():
         state = state.copyWith(phase: SavePhase.notSaved);
@@ -217,12 +250,26 @@ class BackupWizardController extends Notifier<BackupWizardState> {
     );
   }
 
+  /// Opens the share sheet for the saved file. False when it could not.
+  Future<bool> share() async {
+    final ready = state.saved;
+    if (ready == null) return false;
+    try {
+      await ref.read(fileSharerProvider)(
+        File(ready.path),
+        name: p.basename(ready.path),
+        mimeType: 'application/octet-stream',
+      );
+      return true;
+    } on Exception {
+      return false;
+    }
+  }
+
   void _release() {
     _events?.cancel();
     _job?.cancel();
-    final ready = _ready;
-    if (ready != null && !_saved) {
-      unawaited(_finish.discard(ready));
-    }
+    // Kept after a save for sharing, so it goes only when the wizard closes.
+    if (_ready case final ready?) unawaited(_finish.discard(ready));
   }
 }

@@ -1754,26 +1754,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get backupStepSave => 'Opslaan';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items items · $files bestanden · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items items';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Deze back-up bevat $files foto’s en bonnen niet. Bonnen zijn je bewijs bij een garantieclaim. Premium maakt een back-up van alles.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Maak een back-up van alles met Premium';
-
-  @override
-  String get backupThumbsOnly =>
-      'Alleen miniaturen bewaren om het bestand kleiner te maken';
+  String get backupThumbsOnly => 'Alleen miniaturen bewaren';
 
   @override
   String get backupTooLarge =>
@@ -1817,7 +1803,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Smart Warranty kan dit wachtwoord niet herstellen. Bewaar het op een veilige plek.';
 
   @override
-  String get backupPasswordSaved => 'Ik heb het wachtwoord bewaard';
+  String get backupPasswordSaved => 'Ik heb het wachtwoord veilig bewaard';
 
   @override
   String get backupSaving => 'Back-up wordt gemaakt…';
@@ -1850,7 +1836,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Bewaar ook een kopie op een andere plek dan deze telefoon.';
+      'Bewaar het bestand ergens anders dan op deze telefoon, zoals Google Drive of een computer. Raak je de telefoon kwijt, dan kun je toch herstellen.';
 
   @override
   String get backupDone => 'Klaar';
@@ -1875,6 +1861,53 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Doorgaan';
+
+  @override
+  String get backupContentHeading => 'Wat wordt er bewaard?';
+
+  @override
+  String get backupStatItems => 'items';
+
+  @override
+  String get backupStatFiles => 'foto’s & documenten';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Laatste back-up: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Kleiner bestand, ongeveer $size. Bonnen worden ook alleen als miniatuur bewaard.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Het back-upbestand wordt versleuteld met het wachtwoord dat je in de volgende stap instelt.';
+
+  @override
+  String get backupPasswordHeading => 'Stel een wachtwoord in voor de back-up';
+
+  @override
+  String get backupBack => 'Terug';
+
+  @override
+  String get backupDoneBody =>
+      'Foto’s en bonnen zitten in het bestand, versleuteld met je wachtwoord.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Foto’s en bonnen zitten niet in dit bestand. Het is versleuteld met je wachtwoord.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items items · $files bestanden · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items items · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

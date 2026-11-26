@@ -1094,28 +1094,6 @@
   "backupStepContent": "Contents",
   "backupStepPassword": "Password",
   "backupStepSave": "Save",
-  "backupSummary": "{items} items · {files} files · ~{size}",
-  "@backupSummary": {
-    "placeholders": {
-      "items": {
-        "type": "int"
-      },
-      "files": {
-        "type": "int"
-      },
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "backupSummaryNoFiles": "{items} items",
-  "@backupSummaryNoFiles": {
-    "placeholders": {
-      "items": {
-        "type": "int"
-      }
-    }
-  },
   "backupFreeWarning": "This backup will not include {files} photos and receipts. Receipts are your proof when you claim a warranty. Premium backs up everything.",
   "@backupFreeWarning": {
     "placeholders": {
@@ -1124,8 +1102,7 @@
       }
     }
   },
-  "backupFreeCardTitle": "Back up everything with Premium",
-  "backupThumbsOnly": "Keep thumbnails only to make the file smaller",
+  "backupThumbsOnly": "Keep thumbnails only",
   "backupTooLarge": "This backup is over 2 GB. Keep thumbnails only to make it smaller.",
   "backupContinue": "Continue",
   "backupPasswordLabel": "Password",
@@ -1139,7 +1116,7 @@
   "backupStrengthFair": "Fair",
   "backupStrengthStrong": "Strong",
   "backupPasswordWarning": "Smart Warranty cannot recover this password. Keep it somewhere safe.",
-  "backupPasswordSaved": "I have saved the password",
+  "backupPasswordSaved": "I have saved the password somewhere safe",
   "backupSaving": "Making the backup…",
   "backupProgress": "{done} of {total}",
   "@backupProgress": {
@@ -1165,7 +1142,7 @@
       }
     }
   },
-  "backupDoneTip": "Also keep a copy somewhere other than this phone.",
+  "backupDoneTip": "Keep the file somewhere other than this phone, such as Google Drive or a computer. If you lose the phone, you can still restore.",
   "backupDone": "Done",
   "backupFailedStorage": "Not enough free space for the backup.",
   "backupFailedGeneric": "The backup could not be made.",
@@ -1174,6 +1151,55 @@
   "backupStopBody": "The unfinished file will be deleted.",
   "backupStopConfirm": "Stop",
   "backupKeepGoing": "Keep going",
+  "backupContentHeading": "What will be backed up?",
+  "backupStatItems": "items",
+  "backupStatFiles": "photos & documents",
+  "backupLastAt": "Last backup: {when}",
+  "@backupLastAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "backupThumbsOnlyBody": "Smaller file, about {size}. Receipts are also kept as thumbnails only.",
+  "@backupThumbsOnlyBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupEncryptedNote": "The backup file is encrypted with the password you set in the next step.",
+  "backupPasswordHeading": "Set a password for the backup",
+  "backupBack": "Back",
+  "backupDoneBody": "Photos and receipts are in the file, encrypted with your password.",
+  "backupDoneBodyNoFiles": "Photos and receipts are not in this file. It is encrypted with your password.",
+  "backupFileSummary": "{items} items · {files} files · {size}",
+  "@backupFileSummary": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFileSummaryNoFiles": "{items} items · {size}",
+  "@backupFileSummaryNoFiles": {
+    "placeholders": {
+      "items": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "restoreChoosePrompt": "Choose the backup file (.swbackup) you want to restore.",
   "restoreChooseFile": "Choose file",
   "restorePasswordPrompt": "Enter the password for {name}",

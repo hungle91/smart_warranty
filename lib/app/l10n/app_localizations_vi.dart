@@ -1697,25 +1697,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupStepSave => 'Lưu tệp';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items đồ · $files tệp · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items đồ';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Bản sao lưu này không gồm $files ảnh và hóa đơn. Hóa đơn là bằng chứng khi đi bảo hành – Premium sao lưu đầy đủ.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Sao lưu đầy đủ với Premium';
-
-  @override
-  String get backupThumbsOnly => 'Chỉ giữ ảnh thu nhỏ để file nhỏ hơn';
+  String get backupThumbsOnly => 'Chỉ giữ ảnh thu nhỏ';
 
   @override
   String get backupTooLarge =>
@@ -1759,7 +1746,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn.';
 
   @override
-  String get backupPasswordSaved => 'Tôi đã lưu mật khẩu';
+  String get backupPasswordSaved => 'Tôi đã lưu mật khẩu ở nơi an toàn';
 
   @override
   String get backupSaving => 'Đang tạo bản sao lưu…';
@@ -1791,7 +1778,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => 'Hãy lưu thêm một bản ở nơi khác điện thoại này.';
+  String get backupDoneTip =>
+      'Lưu tệp ở nơi khác điện thoại này, ví dụ Google Drive hoặc máy tính. Nếu mất máy, bạn vẫn khôi phục được.';
 
   @override
   String get backupDone => 'Xong';
@@ -1816,6 +1804,53 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Tiếp tục';
+
+  @override
+  String get backupContentHeading => 'Sẽ sao lưu những gì?';
+
+  @override
+  String get backupStatItems => 'đồ vật';
+
+  @override
+  String get backupStatFiles => 'ảnh & giấy tờ';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Lần sao lưu gần nhất: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Tệp nhỏ hơn, còn khoảng $size. Hóa đơn cũng chỉ còn ảnh thu nhỏ.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Tệp sao lưu được mã hóa bằng mật khẩu bạn đặt ở bước sau.';
+
+  @override
+  String get backupPasswordHeading => 'Đặt mật khẩu cho bản sao lưu';
+
+  @override
+  String get backupBack => 'Quay lại';
+
+  @override
+  String get backupDoneBody =>
+      'Cả ảnh và hóa đơn đều nằm trong tệp, đã được mã hóa bằng mật khẩu của bạn.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Tệp không gồm ảnh và hóa đơn, đã được mã hóa bằng mật khẩu của bạn.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items đồ · $files tệp · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items đồ · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

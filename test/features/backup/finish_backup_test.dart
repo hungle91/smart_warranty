@@ -39,14 +39,17 @@ void main() {
     clock: () => DateTime.utc(2026, 6, 15, 10),
   );
 
-  test('a saved backup records the time and drops the temp file', () async {
-    final saver = _Saver(const Ok('content://x/b.swbackup'));
-    final r = await finish(saver)(BackupReady(file.path));
-    expect((r as Ok<String?>).value, 'content://x/b.swbackup');
-    expect(saver.saved, ['b.swbackup']);
-    expect(settings.written[backupLastAtKey], '2026-06-15T10:00:00.000Z');
-    expect(file.existsSync(), isFalse);
-  });
+  test(
+    'a saved backup records the time and keeps the temp file to share',
+    () async {
+      final saver = _Saver(const Ok('content://x/b.swbackup'));
+      final r = await finish(saver)(BackupReady(file.path));
+      expect((r as Ok<String?>).value, 'content://x/b.swbackup');
+      expect(saver.saved, ['b.swbackup']);
+      expect(settings.written[backupLastAtKey], '2026-06-15T10:00:00.000Z');
+      expect(file.existsSync(), isTrue);
+    },
+  );
 
   test('backing out of the picker records nothing', () async {
     final r = await finish(_Saver(const Ok(null)))(BackupReady(file.path));

@@ -1,16 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/status_colors.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/providers.dart';
+import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../application/backup_wizard_controller.dart';
 import '../domain/password_strength.dart';
+import '../providers.dart';
 import 'backup_widgets.dart';
 
+const _tabular = [FontFeature.tabularFigures()];
+
+/// Design 13, 13b, 14 and 15.
 class BackupWizardPage extends ConsumerWidget {
   const BackupWizardPage({super.key});
 
@@ -35,6 +43,73 @@ class BackupWizardPage extends ConsumerWidget {
     );
     if (stop != true) return;
     await ref.read(backupWizardProvider.notifier).cancel();
+  }
+
+  Future<void> _share(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final text = AppLocalizations.of(context).errGeneric;
+    final ok = await ref.read(backupWizardProvider.notifier).share();
+    if (!ok) messenger.showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Widget? _bar(
+    BuildContext context,
+    WidgetRef ref,
+    BackupWizardState state,
+    AppLocalizations l,
+  ) {
+    final controller = ref.read(backupWizardProvider.notifier);
+    return switch (state.stage) {
+      BackupStage.content => PrimaryBar(
+        docked: true,
+        saving: false,
+        label: l.backupContinue,
+        onPressed: state.loading ? null : controller.next,
+        secondaryLabel: l.actionCancel,
+        onSecondary: () => context.pop(),
+      ),
+      BackupStage.password => PrimaryBar(
+        docked: true,
+        saving: false,
+        label: l.backupContinue,
+        onPressed: state.canLeavePassword ? controller.next : null,
+        secondaryLabel: l.backupBack,
+        onSecondary: controller.back,
+      ),
+      BackupStage.save => switch (state.phase) {
+        SavePhase.done => PrimaryBar(
+          docked: true,
+          saving: false,
+          even: true,
+          label: l.backupDone,
+          onPressed: () => context.pop(),
+          secondaryLabel: l.viewerActionShare,
+          secondaryIcon: AppIcons.shareNetwork,
+          onSecondary: () => _share(context, ref),
+        ),
+        SavePhase.notSaved => PrimaryBar(
+          docked: true,
+          saving: false,
+          label: l.backupChooseLocation,
+          onPressed: controller.saveToPicker,
+          secondaryLabel: l.backupLeave,
+          onSecondary: () => context.pop(),
+        ),
+        SavePhase.failed => PrimaryBar(
+          docked: true,
+          saving: false,
+          label: l.backupTryAgain,
+          onPressed: controller.back,
+        ),
+        SavePhase.picking => null,
+        _ => PrimaryBar(
+          docked: true,
+          saving: false,
+          label: l.actionCancel,
+          onPressed: () => _confirmStop(context, ref),
+        ),
+      },
+    };
   }
 
   @override
@@ -64,24 +139,27 @@ class BackupWizardPage extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(title: Text(l.backupTitle)),
         body: ListView(
-          padding: const EdgeInsets.all(Space.lg),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            Space.lg,
+            Space.sm,
+            Space.lg,
+            Space.xl,
+          ),
           children: [
             StepProgress(
               current: state.stage.index + 1,
               total: 3,
               label: labels[state.stage.index],
             ),
-            const SizedBox(height: Space.xl),
+            const SizedBox(height: Space.lg),
             switch (state.stage) {
               BackupStage.content => _ContentStep(state: state),
               BackupStage.password => const _PasswordStep(),
-              BackupStage.save => _SaveStep(
-                state: state,
-                onStop: () => _confirmStop(context, ref),
-              ),
+              BackupStage.save => _SaveStep(state: state),
             },
           ],
         ),
+        bottomNavigationBar: _bar(context, ref, state, l),
       ),
     );
   }
@@ -95,50 +173,162 @@ class _ContentStep extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final controller = ref.read(backupWizardProvider.notifier);
-    final estimate = state.estimate;
     if (state.loading) {
       if (state.phase == SavePhase.failed) {
-        return Text(l.backupFailedGeneric);
+        return WarningCard(text: l.backupFailedGeneric);
       }
       return const Center(child: CircularProgressIndicator());
     }
+    final estimate = state.estimate!;
     final full = state.full!;
-    final summary = full
-        ? l.backupSummary(
-            estimate!.items,
-            estimate.files,
-            formatSize(
-              estimate.bytes,
-              Localizations.localeOf(context).toString(),
-            ),
-          )
-        : l.backupSummaryNoFiles(estimate!.items);
+    final locale = Localizations.localeOf(context).toString();
+    final bytes = state.bytes;
+    final size = bytes == null ? null : formatSize(bytes, locale);
+    final last = ref.watch(lastBackupAtProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(summary, style: Theme.of(context).textTheme.titleLarge),
+        Text(l.backupContentHeading, style: theme.textTheme.titleLarge),
+        const SizedBox(height: Space.lg),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _Stat(value: '${estimate.items}', label: l.backupStatItems),
+                    const SizedBox(width: Space.sm),
+                    _Stat(value: '${estimate.files}', label: l.backupStatFiles),
+                    const SizedBox(width: Space.sm),
+                    // "180 MB" splits into the number and its unit.
+                    _Stat(
+                      value: size == null ? '—' : '~${size.split(' ').first}',
+                      label: size?.split(' ').last ?? 'MB',
+                    ),
+                  ],
+                ),
+                if (last.hasValue) ...[
+                  const SizedBox(height: Space.lg),
+                  Divider(height: 1, color: theme.colorScheme.outlineVariant),
+                  const SizedBox(height: Space.md),
+                  Row(
+                    children: [
+                      Icon(
+                        AppIcons.clock,
+                        size: 18,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: Space.sm),
+                      Expanded(
+                        child: Text(
+                          l.backupLastAt(
+                            backupAgeText(
+                              l,
+                              last.value,
+                              ref.read(clockProvider)(),
+                            ),
+                          ),
+                          style: theme.textTheme.bodyMedium!.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                            fontFeatures: _tabular,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
         const SizedBox(height: Space.lg),
         if (full) ...[
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
+          CheckboxListTile(
+            controlAffinity: ListTileControlAffinity.leading,
+            contentPadding: const EdgeInsets.symmetric(horizontal: Space.sm),
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: theme.colorScheme.outline),
+              borderRadius: BorderRadius.circular(Radii.lg),
+            ),
             title: Text(l.backupThumbsOnly),
+            subtitle: Text(
+              l.backupThumbsOnlyBody(
+                formatSize(state.thumbBytes ?? estimate.bytes, locale),
+              ),
+            ),
             value: state.thumbnailsOnly,
-            onChanged: controller.setThumbnailsOnly,
+            onChanged: (v) => controller.setThumbnailsOnly(v ?? false),
           ),
-          if (estimate.exceedsSoftLimit && !state.thumbnailsOnly)
-            WarningCard(text: l.backupTooLarge),
-        ] else if (estimate.files > 0) ...[
-          WarningCard(text: l.backupFreeWarning(estimate.files)),
-          const SizedBox(height: Space.md),
-          PaywallCard(
-            reason: BlockReason.backupFull,
-            title: l.backupFreeCardTitle,
+          if (estimate.exceedsSoftLimit && !state.thumbnailsOnly) ...[
+            const SizedBox(height: Space.lg),
+            WarningCard(tone: WarningTone.caution, text: l.backupTooLarge),
+          ],
+        ] else if (estimate.files > 0)
+          WarningCard(
+            tone: WarningTone.caution,
+            text: l.backupFreeWarning(estimate.files),
+            action: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: theme.colorScheme.secondary,
+                foregroundColor: theme.colorScheme.onSecondary,
+                minimumSize: const Size(0, 48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Radii.md),
+                ),
+              ),
+              onPressed: () async {
+                final premium = await openPaywall(
+                  context,
+                  BlockReason.backupFull,
+                );
+                if (premium) ref.invalidate(backupWizardProvider);
+              },
+              child: Text(l.paywallCardAction),
+            ),
           ),
-        ],
-        const SizedBox(height: Space.xl),
-        FilledButton(onPressed: controller.next, child: Text(l.backupContinue)),
+        const SizedBox(height: Space.lg),
+        NoteCard(icon: AppIcons.lock, text: l.backupEncryptedNote),
       ],
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: MergeSemantics(
+        child: Column(
+          children: [
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall!.copyWith(
+                fontFeatures: _tabular,
+              ),
+            ),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -173,72 +363,64 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final state = ref.watch(backupWizardProvider);
     final controller = ref.read(backupWizardProvider.notifier);
-    final strength = passwordStrength(state.password);
-    final strengthText = switch (strength) {
-      PasswordStrength.weak => l.backupStrengthWeak,
-      PasswordStrength.fair => l.backupStrengthFair,
-      PasswordStrength.strong => l.backupStrengthStrong,
-    };
     final showTooShort = state.password.isNotEmpty && !state.passwordLongEnough;
     final showMismatch = state.confirm.isNotEmpty && !state.passwordsMatch;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          key: const Key('backup-password'),
-          controller: _password,
-          obscureText: !_visible,
-          autofillHints: const [AutofillHints.newPassword],
-          enableSuggestions: false,
-          autocorrect: false,
-          onChanged: controller.setPassword,
-          decoration: InputDecoration(
-            labelText: l.backupPasswordLabel,
-            helperText: l.backupPasswordHelp,
-            errorText: showTooShort ? l.backupPasswordTooShort : null,
-            suffixIcon: IconButton(
-              tooltip: _visible ? l.backupPasswordHide : l.backupPasswordShow,
-              icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
-              onPressed: () => setState(() => _visible = !_visible),
+        Text(l.backupPasswordHeading, style: theme.textTheme.titleLarge),
+        const SizedBox(height: Space.lg),
+        WarningCard(
+          tone: WarningTone.caution,
+          strong: true,
+          text: l.backupPasswordWarning,
+        ),
+        const SizedBox(height: Space.lg),
+        LabeledField(
+          large: true,
+          label: l.backupPasswordLabel,
+          child: TextField(
+            key: const Key('backup-password'),
+            controller: _password,
+            obscureText: !_visible,
+            autofillHints: const [AutofillHints.newPassword],
+            enableSuggestions: false,
+            autocorrect: false,
+            onChanged: controller.setPassword,
+            decoration: InputDecoration(
+              helperText: l.backupPasswordHelp,
+              errorText: showTooShort ? l.backupPasswordTooShort : null,
+              suffixIcon: IconButton(
+                tooltip: _visible ? l.backupPasswordHide : l.backupPasswordShow,
+                icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
+                onPressed: () => setState(() => _visible = !_visible),
+              ),
             ),
           ),
         ),
         const SizedBox(height: Space.sm),
-        Row(
-          children: [
-            Expanded(
-              child: LinearProgressIndicator(
-                value: state.password.isEmpty
-                    ? 0
-                    : switch (strength) {
-                        PasswordStrength.weak => 0.33,
-                        PasswordStrength.fair => 0.66,
-                        PasswordStrength.strong => 1,
-                      },
-              ),
-            ),
-            const SizedBox(width: Space.md),
-            Text(state.password.isEmpty ? '' : strengthText),
-          ],
-        ),
+        _StrengthMeter(password: state.password),
         const SizedBox(height: Space.lg),
-        TextField(
-          key: const Key('backup-password-confirm'),
-          controller: _confirm,
-          obscureText: !_visible,
-          autofillHints: const [AutofillHints.newPassword],
-          enableSuggestions: false,
-          autocorrect: false,
-          onChanged: controller.setConfirm,
-          decoration: InputDecoration(
-            labelText: l.backupPasswordConfirm,
-            errorText: showMismatch ? l.backupPasswordMismatch : null,
+        LabeledField(
+          large: true,
+          label: l.backupPasswordConfirm,
+          child: TextField(
+            key: const Key('backup-password-confirm'),
+            controller: _confirm,
+            obscureText: !_visible,
+            autofillHints: const [AutofillHints.newPassword],
+            enableSuggestions: false,
+            autocorrect: false,
+            onChanged: controller.setConfirm,
+            decoration: InputDecoration(
+              errorText: showMismatch ? l.backupPasswordMismatch : null,
+            ),
           ),
         ),
-        const SizedBox(height: Space.lg),
-        WarningCard(text: l.backupPasswordWarning),
+        const SizedBox(height: Space.sm),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
@@ -246,50 +428,86 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           value: state.acknowledged,
           onChanged: (v) => controller.setAcknowledged(v ?? false),
         ),
-        const SizedBox(height: Space.lg),
-        FilledButton(
-          onPressed: state.canLeavePassword ? controller.next : null,
-          child: Text(l.backupContinue),
-        ),
       ],
     );
   }
 }
 
-class _SaveStep extends ConsumerWidget {
-  const _SaveStep({required this.state, required this.onStop});
+class _StrengthMeter extends StatelessWidget {
+  const _StrengthMeter({required this.password});
 
-  final BackupWizardState state;
-  final VoidCallback onStop;
+  final String password;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final controller = ref.read(backupWizardProvider.notifier);
     final theme = Theme.of(context);
+    final status = theme.extension<StatusColors>()!;
+    final strength = passwordStrength(password);
+    final (filled, color, text) = password.isEmpty
+        ? (0, theme.colorScheme.outlineVariant, '')
+        : switch (strength) {
+            PasswordStrength.weak => (
+              1,
+              status.expired.fg,
+              l.backupStrengthWeak,
+            ),
+            PasswordStrength.fair => (
+              2,
+              status.expiringSoon.fg,
+              l.backupStrengthFair,
+            ),
+            PasswordStrength.strong => (
+              3,
+              status.active.fg,
+              l.backupStrengthStrong,
+            ),
+          };
+    return Row(
+      children: [
+        Expanded(
+          child: ExcludeSemantics(
+            child: Row(
+              children: [
+                for (var i = 0; i < 3; i++) ...[
+                  if (i > 0) const SizedBox(width: Space.xs),
+                  Expanded(
+                    child: Container(
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: i < filled
+                            ? color
+                            : theme.colorScheme.outlineVariant,
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: Space.sm),
+        Text(text, style: theme.textTheme.labelLarge!.copyWith(color: color)),
+      ],
+    );
+  }
+}
+
+class _SaveStep extends StatelessWidget {
+  const _SaveStep({required this.state});
+
+  final BackupWizardState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodyMedium!.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
     return switch (state.phase) {
-      SavePhase.done => Column(
-        children: [
-          Icon(
-            AppIcons.checkCircle,
-            size: 64,
-            color: theme.colorScheme.primary,
-          ),
-          const SizedBox(height: Space.md),
-          Text(
-            l.backupDoneTitle(state.estimate?.items ?? 0),
-            style: theme.textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: Space.sm),
-          Text(l.backupDoneTip, textAlign: TextAlign.center),
-          const SizedBox(height: Space.xl),
-          FilledButton(
-            onPressed: () => context.pop(),
-            child: Text(l.backupDone),
-          ),
-        ],
-      ),
+      SavePhase.done => _Done(state: state),
       SavePhase.notSaved => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -299,38 +517,21 @@ class _SaveStep extends ConsumerWidget {
             isStorageFull(state.failure)
                 ? l.backupFailedStorage
                 : l.backupNotSavedBody,
-          ),
-          const SizedBox(height: Space.xl),
-          FilledButton(
-            onPressed: controller.saveToPicker,
-            child: Text(l.backupChooseLocation),
-          ),
-          TextButton(
-            onPressed: () => context.pop(),
-            child: Text(l.backupLeave),
+            style: muted,
           ),
         ],
       ),
-      SavePhase.failed => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          WarningCard(
-            text: isStorageFull(state.failure)
-                ? l.backupFailedStorage
-                : l.backupFailedGeneric,
-          ),
-          const SizedBox(height: Space.xl),
-          FilledButton(
-            onPressed: controller.back,
-            child: Text(l.backupTryAgain),
-          ),
-        ],
+      SavePhase.failed => WarningCard(
+        text: isStorageFull(state.failure)
+            ? l.backupFailedStorage
+            : l.backupFailedGeneric,
       ),
       SavePhase.picking => Column(
         children: [
+          const SizedBox(height: Space.xl),
           const CircularProgressIndicator(),
           const SizedBox(height: Space.md),
-          Text(l.backupPicking),
+          Text(l.backupPicking, style: muted),
         ],
       ),
       _ => Column(
@@ -345,12 +546,115 @@ class _SaveStep extends ConsumerWidget {
           ),
           if (state.progress case final p?) ...[
             const SizedBox(height: Space.xs),
-            Text(l.backupProgress(p.done, p.total)),
+            Text(
+              l.backupProgress(p.done, p.total),
+              style: muted.copyWith(fontFeatures: _tabular),
+            ),
           ],
-          const SizedBox(height: Space.xl),
-          OutlinedButton(onPressed: onStop, child: Text(l.actionCancel)),
         ],
       ),
     };
+  }
+}
+
+class _Done extends StatelessWidget {
+  const _Done({required this.state});
+
+  final BackupWizardState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final ok = theme.extension<StatusColors>()!.active;
+    final full = state.full ?? false;
+    final items = state.estimate?.items ?? 0;
+    final saved = state.saved!;
+    final size = formatSize(
+      saved.bytes,
+      Localizations.localeOf(context).toString(),
+    );
+    final summary = full
+        ? l.backupFileSummary(
+            items,
+            (state.estimate?.files ?? 0) - saved.skippedFiles,
+            size,
+          )
+        : l.backupFileSummaryNoFiles(items, size);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: Space.md),
+        Center(
+          child: Container(
+            width: 88,
+            height: 88,
+            decoration: BoxDecoration(color: ok.bg, shape: BoxShape.circle),
+            child: Icon(AppIcons.check, size: 44, color: ok.fg),
+          ),
+        ),
+        const SizedBox(height: Space.md),
+        Text(
+          l.backupDoneTitle(items),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineSmall,
+        ),
+        const SizedBox(height: Space.sm),
+        Text(
+          full ? l.backupDoneBody : l.backupDoneBodyNoFiles,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: Space.xl),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.lg,
+              vertical: 14,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(Radii.md),
+                  ),
+                  child: Icon(
+                    AppIcons.fileText,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        p.basename(saved.path),
+                        style: theme.textTheme.labelLarge,
+                      ),
+                      Text(
+                        summary,
+                        style: theme.textTheme.bodyMedium!.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontFeatures: _tabular,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: Space.lg),
+        NoteCard(icon: AppIcons.info, text: l.backupDoneTip),
+      ],
+    );
   }
 }

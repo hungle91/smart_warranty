@@ -111,9 +111,12 @@ class BackupProgress extends BackupEvent {
 }
 
 class BackupReady extends BackupEvent {
-  const BackupReady(this.path, {this.skippedFiles = 0});
+  const BackupReady(this.path, {this.skippedFiles = 0, this.bytes = 0});
 
   final String path;
+
+  /// Size of the finished file.
+  final int bytes;
 
   /// Attachment files that could not be read and are not in the backup.
   final int skippedFiles;

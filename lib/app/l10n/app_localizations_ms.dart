@@ -1734,26 +1734,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backupStepSave => 'Simpan';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items item · $files fail · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items item';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Sandaran ini tidak akan merangkumi $files foto dan resit. Resit ialah bukti anda semasa menuntut waranti. Premium menyandarkan segala-galanya.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Sandarkan segala-galanya dengan Premium';
-
-  @override
-  String get backupThumbsOnly =>
-      'Simpan imej kecil sahaja untuk mengecilkan fail';
+  String get backupThumbsOnly => 'Simpan imej kecil sahaja';
 
   @override
   String get backupTooLarge =>
@@ -1797,7 +1783,8 @@ class AppLocalizationsMs extends AppLocalizations {
       'Smart Warranty tidak dapat memulihkan kata laluan ini. Simpan di tempat yang selamat.';
 
   @override
-  String get backupPasswordSaved => 'Saya telah menyimpan kata laluan';
+  String get backupPasswordSaved =>
+      'Saya telah menyimpan kata laluan di tempat selamat';
 
   @override
   String get backupSaving => 'Membuat sandaran…';
@@ -1830,7 +1817,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Simpan juga satu salinan di tempat selain telefon ini.';
+      'Simpan fail di tempat selain telefon ini, seperti Google Drive atau komputer. Jika telefon hilang, anda masih boleh memulihkan.';
 
   @override
   String get backupDone => 'Selesai';
@@ -1856,6 +1843,53 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Teruskan';
+
+  @override
+  String get backupContentHeading => 'Apakah yang akan disandarkan?';
+
+  @override
+  String get backupStatItems => 'item';
+
+  @override
+  String get backupStatFiles => 'foto & dokumen';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Sandaran terakhir: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Fail lebih kecil, kira-kira $size. Resit juga disimpan sebagai imej kecil sahaja.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Fail sandaran disulitkan dengan kata laluan yang anda tetapkan pada langkah seterusnya.';
+
+  @override
+  String get backupPasswordHeading => 'Tetapkan kata laluan untuk sandaran';
+
+  @override
+  String get backupBack => 'Kembali';
+
+  @override
+  String get backupDoneBody =>
+      'Foto dan resit ada dalam fail, disulitkan dengan kata laluan anda.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Foto dan resit tiada dalam fail ini. Fail ini disulitkan dengan kata laluan anda.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items item · $files fail · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items item · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

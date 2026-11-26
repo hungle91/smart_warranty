@@ -1691,25 +1691,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupStepSave => '저장';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '물품 $items개 · 파일 $files개 · 약 $size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '물품 $items개';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return '이 백업에는 사진과 영수증 $files개가 포함되지 않아요. 영수증은 보증을 청구할 때 증빙이 돼요. Premium은 모든 것을 백업해 줘요.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Premium으로 모두 백업하세요';
-
-  @override
-  String get backupThumbsOnly => '파일 크기를 줄이기 위해 썸네일만 저장';
+  String get backupThumbsOnly => '썸네일만 저장';
 
   @override
   String get backupTooLarge => '이 백업이 2GB를 넘어요. 썸네일만 저장하면 크기를 줄일 수 있어요.';
@@ -1752,7 +1739,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Smart Warranty는 이 비밀번호를 복구할 수 없어요. 안전한 곳에 보관해 주세요.';
 
   @override
-  String get backupPasswordSaved => '비밀번호를 보관했어요';
+  String get backupPasswordSaved => '비밀번호를 안전한 곳에 저장했어요';
 
   @override
   String get backupSaving => '백업을 만드는 중…';
@@ -1783,7 +1770,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => '이 휴대폰이 아닌 다른 곳에도 사본을 보관해 두세요.';
+  String get backupDoneTip =>
+      '파일을 이 휴대폰 말고 다른 곳(Google Drive나 컴퓨터 등)에 보관하세요. 휴대폰을 잃어버려도 복원할 수 있어요.';
 
   @override
   String get backupDone => '완료';
@@ -1808,6 +1796,50 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get backupKeepGoing => '계속하기';
+
+  @override
+  String get backupContentHeading => '무엇을 백업하나요?';
+
+  @override
+  String get backupStatItems => '물품';
+
+  @override
+  String get backupStatFiles => '사진 및 서류';
+
+  @override
+  String backupLastAt(String when) {
+    return '마지막 백업: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return '파일이 더 작아져 약 $size이에요. 영수증도 썸네일로만 저장돼요.';
+  }
+
+  @override
+  String get backupEncryptedNote => '백업 파일은 다음 단계에서 설정하는 비밀번호로 암호화돼요.';
+
+  @override
+  String get backupPasswordHeading => '백업 비밀번호 설정';
+
+  @override
+  String get backupBack => '뒤로';
+
+  @override
+  String get backupDoneBody => '사진과 영수증이 파일에 들어 있으며 비밀번호로 암호화되어 있어요.';
+
+  @override
+  String get backupDoneBodyNoFiles => '이 파일에는 사진과 영수증이 없어요. 비밀번호로 암호화되어 있어요.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '물품 $items개 · 파일 $files개 · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '물품 $items개 · $size';
+  }
 
   @override
   String get restoreChoosePrompt => '복원할 백업 파일(.swbackup)을 선택하세요.';

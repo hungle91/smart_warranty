@@ -1773,26 +1773,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupStepSave => 'Zapis';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return 'Przedmioty: $items · pliki: $files · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return 'Przedmioty: $items';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Ta kopia nie obejmie zdjęć i paragonów: $files. Paragony to Twój dowód przy zgłoszeniu gwarancyjnym. Premium tworzy kopię wszystkiego.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Kopiuj wszystko z Premium';
-
-  @override
-  String get backupThumbsOnly =>
-      'Zachowaj tylko miniatury, aby plik był mniejszy';
+  String get backupThumbsOnly => 'Zachowaj tylko miniatury';
 
   @override
   String get backupTooLarge =>
@@ -1836,7 +1822,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Smart Warranty nie może odzyskać tego hasła. Zachowaj je w bezpiecznym miejscu.';
 
   @override
-  String get backupPasswordSaved => 'Hasło zostało zapisane';
+  String get backupPasswordSaved => 'Zapisałem hasło w bezpiecznym miejscu';
 
   @override
   String get backupSaving => 'Tworzenie kopii zapasowej…';
@@ -1869,7 +1855,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Zachowaj też kopię w miejscu innym niż ten telefon.';
+      'Przechowuj plik poza tym telefonem, np. na Dysku Google lub komputerze. Jeśli zgubisz telefon, nadal przywrócisz dane.';
 
   @override
   String get backupDone => 'Gotowe';
@@ -1895,6 +1881,53 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Kontynuuj';
+
+  @override
+  String get backupContentHeading => 'Co zostanie zapisane?';
+
+  @override
+  String get backupStatItems => 'przedmioty';
+
+  @override
+  String get backupStatFiles => 'zdjęcia i dokumenty';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Ostatnia kopia: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Mniejszy plik, około $size. Paragony też zostaną zapisane tylko jako miniatury.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Plik kopii jest szyfrowany hasłem, które ustawisz w następnym kroku.';
+
+  @override
+  String get backupPasswordHeading => 'Ustaw hasło do kopii zapasowej';
+
+  @override
+  String get backupBack => 'Wstecz';
+
+  @override
+  String get backupDoneBody =>
+      'Zdjęcia i paragony są w pliku, zaszyfrowane Twoim hasłem.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Ten plik nie zawiera zdjęć ani paragonów. Jest zaszyfrowany Twoim hasłem.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return 'Przedmioty: $items · pliki: $files · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return 'Przedmioty: $items · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

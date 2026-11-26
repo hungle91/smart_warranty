@@ -8,9 +8,9 @@ import '../../../core/utils/result.dart';
 import '../domain/backup.dart';
 
 /// Hands a finished backup to the place the user picks and records the time.
-/// The temp copy goes only after a successful save; when the user backs out
-/// or the save fails it stays so the picker can be opened again, and the
-/// caller calls [discard] when it lets go.
+/// The temp copy stays after a save so it can still be shared, and after a
+/// cancelled or failed save so the picker can be opened again. The caller
+/// calls [discard] when it lets go.
 class FinishBackup {
   FinishBackup({
     required this.saver,
@@ -35,7 +35,6 @@ class FinishBackup {
       } on Object {
         // The backup is saved; only the reminder timestamp is missing.
       }
-      await discard(ready);
     }
     return saved;
   }

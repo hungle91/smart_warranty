@@ -567,13 +567,15 @@ MVP gồm: Tổng giá trị, Bảo hành theo thời gian, CTA xuất PDF. Phâ
 
 Tạo backup – 3 bước, có thanh tiến trình bước (`multi-step-progress`):
 
-1. **Nội dung:** "24 đồ · 61 tệp · ~180 MB". Có tùy chọn "Chỉ giữ ảnh thu nhỏ để file nhỏ hơn".
-   - Free: sao lưu không gồm tệp đính kèm. Cảnh báo nổi bật: "Bản sao lưu này không gồm 61 ảnh và hóa đơn. Hóa đơn là bằng chứng khi đi bảo hành – Premium sao lưu đầy đủ." Kèm `PaywallCard`; vẫn tiếp tục được với bản không kèm tệp.
+1. **Nội dung:** thẻ số liệu "24 đồ vật · 61 ảnh & giấy tờ · ~180 MB" kèm "Lần sao lưu gần nhất". Có tùy chọn "Chỉ giữ ảnh thu nhỏ" ghi rõ dung lượng còn lại. Hiện tại hóa đơn cũng chỉ còn ảnh thu nhỏ (issue #80 sẽ giữ bản gốc cho hóa đơn). Ghi chú: tệp được mã hóa bằng mật khẩu ở bước sau.
+   - Free: sao lưu không gồm tệp đính kèm, ô MB là dung lượng thật của bản không kèm tệp. Cảnh báo màu hổ phách: "Bản sao lưu này không gồm 61 ảnh và hóa đơn. Hóa đơn là bằng chứng khi đi bảo hành – Premium sao lưu đầy đủ." với nút "Xem Premium" (`secondary`) ngay trong khối cảnh báo (mockup 13b), không dùng `PaywallCard`; vẫn tiếp tục được với bản không kèm tệp.
 2. **Mật khẩu:**
    - Ô mật khẩu có nút hiện/ẩn, đo độ mạnh, ô xác nhận; cho phép password manager và paste.
    - Cảnh báo nổi bật: "Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn."
    - Checkbox "Tôi đã lưu mật khẩu" bắt buộc.
-3. **Lưu tệp:** mở trình chọn nơi lưu (Drive, Files…). Progress → màn thành công "Đã sao lưu 24 đồ" + gợi ý "Lưu file ở nơi khác điện thoại này".
+3. **Lưu tệp:** mở trình chọn nơi lưu (Drive, Files…). Progress → màn thành công "Đã sao lưu 24 đồ", thẻ tệp (tên, số đồ, số tệp, dung lượng) + gợi ý "Lưu file ở nơi khác điện thoại này". Nút "Chia sẻ" gửi tệp vừa tạo; tệp tạm bị xóa khi rời wizard.
+
+Các nút điều hướng của wizard nằm trên thanh dính ở đáy (`PrimaryBar` docked): "Hủy | Tiếp tục", "Quay lại | Tiếp tục", "Chia sẻ | Xong".
 
 Khôi phục:
 1. Chọn file → nhập mật khẩu.

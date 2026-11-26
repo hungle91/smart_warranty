@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
-import 'package:smart_warranty/features/settings/presentation/settings_page.dart';
+import 'package:smart_warranty/features/backup/presentation/backup_widgets.dart';
 
 void main() {
   final l = lookupAppLocalizations(const Locale('en'));

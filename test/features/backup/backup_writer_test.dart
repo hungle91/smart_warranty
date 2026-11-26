@@ -132,7 +132,10 @@ void main() {
       final events = await run(writer(_Source(files: files)));
       final last = events.whereType<BackupProgress>().last;
       expect([last.done, last.total], [4, 4]); // items, 2 files, manifest
-      final zip = await open(events.last as BackupReady);
+      final ready = events.last as BackupReady;
+      expect(ready.bytes, File(ready.path).lengthSync());
+      expect(ready.bytes, greaterThan(120000));
+      final zip = await open(ready);
 
       expect(zip.findFile('files/f1')!.content, files['f1']);
       final m = manifest(zip);

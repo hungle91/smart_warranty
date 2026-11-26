@@ -281,6 +281,12 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const warning = IconData(
+    0xe4e0,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const checkCircle = IconData(
     0xe184,
     fontFamily: 'PhosphorRegular',

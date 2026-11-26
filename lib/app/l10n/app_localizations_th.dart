@@ -1725,25 +1725,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get backupStepSave => 'บันทึก';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items รายการ · $files ไฟล์ · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items รายการ';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'ข้อมูลสำรองนี้จะไม่รวมรูปภาพและใบเสร็จ $files รายการ ใบเสร็จคือหลักฐานของคุณเมื่อเคลมประกัน Premium สำรองข้อมูลได้ครบทั้งหมด';
   }
 
   @override
-  String get backupFreeCardTitle => 'สำรองข้อมูลทั้งหมดด้วย Premium';
-
-  @override
-  String get backupThumbsOnly => 'เก็บเฉพาะภาพย่อเพื่อให้ไฟล์เล็กลง';
+  String get backupThumbsOnly => 'เก็บเฉพาะภาพย่อ';
 
   @override
   String get backupTooLarge =>
@@ -1787,7 +1774,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'Smart Warranty ไม่สามารถกู้คืนรหัสผ่านนี้ได้ โปรดเก็บไว้ในที่ปลอดภัย';
 
   @override
-  String get backupPasswordSaved => 'ฉันบันทึกรหัสผ่านไว้แล้ว';
+  String get backupPasswordSaved => 'ฉันเก็บรหัสผ่านไว้ในที่ปลอดภัยแล้ว';
 
   @override
   String get backupSaving => 'กำลังสำรองข้อมูล…';
@@ -1820,7 +1807,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'เก็บสำเนาไว้ที่อื่นนอกเหนือจากโทรศัพท์เครื่องนี้ด้วย';
+      'เก็บไฟล์ไว้ที่อื่นนอกจากโทรศัพท์เครื่องนี้ เช่น Google Drive หรือคอมพิวเตอร์ ถ้าโทรศัพท์หาย คุณก็ยังกู้คืนได้';
 
   @override
   String get backupDone => 'เสร็จสิ้น';
@@ -1845,6 +1832,53 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'ทำต่อ';
+
+  @override
+  String get backupContentHeading => 'จะสำรองข้อมูลอะไรบ้าง';
+
+  @override
+  String get backupStatItems => 'รายการ';
+
+  @override
+  String get backupStatFiles => 'รูปภาพและเอกสาร';
+
+  @override
+  String backupLastAt(String when) {
+    return 'สำรองข้อมูลล่าสุด: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'ไฟล์เล็กลง ประมาณ $size ใบเสร็จจะเหลือเพียงภาพย่อเช่นกัน';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'ไฟล์สำรองข้อมูลจะเข้ารหัสด้วยรหัสผ่านที่คุณตั้งในขั้นตอนถัดไป';
+
+  @override
+  String get backupPasswordHeading => 'ตั้งรหัสผ่านสำหรับข้อมูลสำรอง';
+
+  @override
+  String get backupBack => 'ย้อนกลับ';
+
+  @override
+  String get backupDoneBody =>
+      'รูปภาพและใบเสร็จอยู่ในไฟล์ และเข้ารหัสด้วยรหัสผ่านของคุณ';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'ไฟล์นี้ไม่มีรูปภาพและใบเสร็จ และเข้ารหัสด้วยรหัสผ่านของคุณ';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items รายการ · $files ไฟล์ · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items รายการ · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

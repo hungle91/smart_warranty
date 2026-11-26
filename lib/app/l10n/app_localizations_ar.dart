@@ -1779,25 +1779,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupStepSave => 'حفظ';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items أغراض · $files ملفات · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items أغراض';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'لن تتضمن هذه النسخة الاحتياطية $files من الصور والإيصالات. الإيصالات هي إثباتك عند المطالبة بالضمان. يحفظ Premium كل شيء.';
   }
 
   @override
-  String get backupFreeCardTitle => 'انسخ كل شيء احتياطيًا مع Premium';
-
-  @override
-  String get backupThumbsOnly => 'احتفظ بالصور المصغرة فقط لتقليل حجم الملف';
+  String get backupThumbsOnly => 'الاحتفاظ بالصور المصغرة فقط';
 
   @override
   String get backupTooLarge =>
@@ -1841,7 +1828,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يستطيع Smart Warranty استرداد كلمة المرور هذه. احتفظ بها في مكان آمن.';
 
   @override
-  String get backupPasswordSaved => 'لقد حفظت كلمة المرور';
+  String get backupPasswordSaved => 'لقد حفظت كلمة المرور في مكان آمن';
 
   @override
   String get backupSaving => 'جارٍ إنشاء النسخة الاحتياطية…';
@@ -1873,7 +1860,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => 'احتفظ أيضًا بنسخة في مكان آخر غير هذا الهاتف.';
+  String get backupDoneTip =>
+      'احفظ الملف في مكان غير هذا الهاتف، مثل Google Drive أو جهاز كمبيوتر. إذا فقدت الهاتف، يمكنك الاستعادة.';
 
   @override
   String get backupDone => 'تم';
@@ -1899,6 +1887,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'متابعة';
+
+  @override
+  String get backupContentHeading => 'ما الذي سيُنسخ احتياطيًا؟';
+
+  @override
+  String get backupStatItems => 'أغراض';
+
+  @override
+  String get backupStatFiles => 'صور ومستندات';
+
+  @override
+  String backupLastAt(String when) {
+    return 'آخر نسخة احتياطية: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'ملف أصغر، حوالي $size. الإيصالات أيضًا تُحفظ كصور مصغرة فقط.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'يُشفَّر ملف النسخة الاحتياطية بكلمة المرور التي تعيّنها في الخطوة التالية.';
+
+  @override
+  String get backupPasswordHeading => 'عيّن كلمة مرور للنسخة الاحتياطية';
+
+  @override
+  String get backupBack => 'رجوع';
+
+  @override
+  String get backupDoneBody =>
+      'الصور والإيصالات موجودة في الملف، ومشفّرة بكلمة المرور الخاصة بك.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'هذا الملف لا يتضمن الصور والإيصالات. وهو مشفّر بكلمة المرور الخاصة بك.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items أغراض · $files ملفات · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items أغراض · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

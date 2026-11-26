@@ -1742,26 +1742,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupStepSave => 'Save';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items items · $files files · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items items';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'This backup will not include $files photos and receipts. Receipts are your proof when you claim a warranty. Premium backs up everything.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Back up everything with Premium';
-
-  @override
-  String get backupThumbsOnly =>
-      'Keep thumbnails only to make the file smaller';
+  String get backupThumbsOnly => 'Keep thumbnails only';
 
   @override
   String get backupTooLarge =>
@@ -1805,7 +1791,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Smart Warranty cannot recover this password. Keep it somewhere safe.';
 
   @override
-  String get backupPasswordSaved => 'I have saved the password';
+  String get backupPasswordSaved => 'I have saved the password somewhere safe';
 
   @override
   String get backupSaving => 'Making the backup…';
@@ -1838,7 +1824,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Also keep a copy somewhere other than this phone.';
+      'Keep the file somewhere other than this phone, such as Google Drive or a computer. If you lose the phone, you can still restore.';
 
   @override
   String get backupDone => 'Done';
@@ -1863,6 +1849,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Keep going';
+
+  @override
+  String get backupContentHeading => 'What will be backed up?';
+
+  @override
+  String get backupStatItems => 'items';
+
+  @override
+  String get backupStatFiles => 'photos & documents';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Last backup: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Smaller file, about $size. Receipts are also kept as thumbnails only.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'The backup file is encrypted with the password you set in the next step.';
+
+  @override
+  String get backupPasswordHeading => 'Set a password for the backup';
+
+  @override
+  String get backupBack => 'Back';
+
+  @override
+  String get backupDoneBody =>
+      'Photos and receipts are in the file, encrypted with your password.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Photos and receipts are not in this file. It is encrypted with your password.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items items · $files files · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items items · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

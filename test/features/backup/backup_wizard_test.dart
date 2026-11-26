@@ -11,11 +11,14 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
 import 'package:smart_warranty/features/backup/application/finish_backup.dart';
 import 'package:smart_warranty/features/backup/domain/backup.dart';
 import 'package:smart_warranty/features/backup/presentation/backup_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
+
+import '../../support/fakes.dart';
 
 final _now = DateTime.utc(2026, 6, 15, 9);
 
@@ -64,7 +67,7 @@ class _Writer implements BackupWriter {
       items: 24,
       files: options.includeFiles ? 61 : 0,
       bytes: !options.includeFiles
-          ? 0
+          ? 30 * 1024
           : options.thumbnailsOnly
           ? 20 * 1024 * 1024
           : 180 * 1024 * 1024,
@@ -104,10 +107,12 @@ class _Finish implements FinishBackup {
 void main() {
   late _Writer writer;
   late _Finish finish;
+  late List<String> shared;
 
   setUp(() {
     writer = _Writer();
     finish = _Finish();
+    shared = [];
   });
 
   Future<void> pump(
@@ -147,6 +152,16 @@ void main() {
             _Service(premiumEndedAt),
           ),
           clockProvider.overrideWithValue(() => _now),
+          settingsStoreProvider.overrideWithValue(
+            FakeSettingsStore()
+              ..written[backupLastAtKey] = _now
+                  .subtract(const Duration(days: 12))
+                  .toIso8601String(),
+          ),
+          fileSharerProvider.overrideWithValue(
+            (file, {required name, required mimeType}) async =>
+                shared.add('${file.path} $name'),
+          ),
         ],
         child: MaterialApp.router(
           locale: const Locale('en'),
@@ -188,10 +203,31 @@ void main() {
   testWidgets('Free sees the warning and can still move on', (tester) async {
     await pump(tester);
     expect(find.textContaining('will not include 61 photos'), findsOneWidget);
-    expect(find.text('Back up everything with Premium'), findsOneWidget);
-    expect(find.text('24 items'), findsOneWidget);
+    expect(find.text('See Premium'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
+    expect(find.text('61'), findsOneWidget);
+    expect(find.text('~30'), findsOneWidget);
+    expect(find.text('KB'), findsOneWidget);
+    expect(find.text('Last backup: 12 days ago'), findsOneWidget);
     await toPasswordStep(tester);
     expect(find.byKey(const Key('backup-password')), findsOneWidget);
+  });
+
+  testWidgets('See Premium opens the paywall', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('See Premium'));
+    await tester.pumpAndSettle();
+    expect(find.text('paywall'), findsOneWidget);
+  });
+
+  testWidgets('Back on the password step returns to the contents', (
+    tester,
+  ) async {
+    await pump(tester);
+    await toPasswordStep(tester);
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('What will be backed up?'), findsOneWidget);
   });
 
   testWidgets('an 11 character password or a missing tick blocks step 3', (
@@ -235,7 +271,7 @@ void main() {
   ) async {
     await pump(tester, premiumEndedAt: _now.subtract(const Duration(days: 10)));
     expect(find.textContaining('will not include'), findsNothing);
-    expect(find.text('24 items · 61 files · ~180 MB'), findsOneWidget);
+    expect(find.text('~180'), findsOneWidget);
     await toPasswordStep(tester);
     await fillPassword(tester, 'abcdefghijkl');
     await tester.tap(next());
@@ -259,9 +295,16 @@ void main() {
     tester,
   ) async {
     await pump(tester, entitlement: Entitlement.premium);
-    await tester.tap(find.byType(Switch));
+    expect(find.text('~180'), findsOneWidget);
+    expect(
+      find.text(
+        'Smaller file, about 20 MB. Receipts are also kept as thumbnails only.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byType(Checkbox));
     await tester.pumpAndSettle();
-    expect(find.text('24 items · 61 files · ~20 MB'), findsOneWidget);
+    expect(find.text('~20'), findsOneWidget);
     await toPasswordStep(tester);
     await fillPassword(tester, 'abcdefghijkl');
     await tester.tap(next());
@@ -286,14 +329,41 @@ void main() {
     writer.jobs.single.controller.add(const BackupProgress(2, 4));
     await tester.pump();
     expect(find.text('2 of 4'), findsOneWidget);
-    writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
+    writer.jobs.single.controller.add(
+      const BackupReady('/tmp/b.swbackup', bytes: 2 * 1024 * 1024),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Backed up 24 items'), findsOneWidget);
     expect(
-      find.text('Also keep a copy somewhere other than this phone.'),
+      find.text(
+        'Photos and receipts are in the file, encrypted with your password.',
+      ),
       findsOneWidget,
     );
+    expect(find.text('b.swbackup'), findsOneWidget);
+    expect(find.text('24 items · 61 files · 2 MB'), findsOneWidget);
+    expect(find.textContaining('such as Google Drive'), findsOneWidget);
     expect(finish.discarded, isEmpty);
+
+    await tester.tap(find.text('Share'));
+    await tester.pumpAndSettle();
+    expect(shared, ['/tmp/b.swbackup b.swbackup']);
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(finish.discarded, ['/tmp/b.swbackup']);
+  });
+
+  testWidgets('a Free backup says the files are not in it', (tester) async {
+    finish.results.add(const Ok('content://x'));
+    await pump(tester);
+    await runToSave(tester);
+    writer.jobs.single.controller.add(
+      const BackupReady('/tmp/b.swbackup', bytes: 30 * 1024),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('are not in this file'), findsOneWidget);
+    expect(find.text('24 items · 30 KB'), findsOneWidget);
   });
 
   testWidgets('backing out of the picker keeps the file for another try', (

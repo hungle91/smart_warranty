@@ -1681,25 +1681,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupStepSave => '保存';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items 件物品 · $files 个文件 · 约 $size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items 件物品';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return '此备份不包含 $files 张照片和收据。收据是申请保修时的凭证。Premium 可备份全部内容。';
   }
 
   @override
-  String get backupFreeCardTitle => '用 Premium 备份全部内容';
-
-  @override
-  String get backupThumbsOnly => '仅保留缩略图，让文件更小';
+  String get backupThumbsOnly => '仅保留缩略图';
 
   @override
   String get backupTooLarge => '此备份超过 2 GB。仅保留缩略图可以让它变小。';
@@ -1741,7 +1728,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPasswordWarning => 'Smart Warranty 无法找回此密码。请妥善保管。';
 
   @override
-  String get backupPasswordSaved => '我已保存好密码';
+  String get backupPasswordSaved => '我已将密码保存在安全的地方';
 
   @override
   String get backupSaving => '正在创建备份…';
@@ -1772,7 +1759,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => '请再在这部手机以外的地方保存一份副本。';
+  String get backupDoneTip => '请将文件保存在这部手机以外的地方，例如 Google 云端硬盘或电脑。即使手机丢失，也能恢复。';
 
   @override
   String get backupDone => '完成';
@@ -1797,6 +1784,50 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupKeepGoing => '继续备份';
+
+  @override
+  String get backupContentHeading => '将备份哪些内容？';
+
+  @override
+  String get backupStatItems => '件物品';
+
+  @override
+  String get backupStatFiles => '照片和文档';
+
+  @override
+  String backupLastAt(String when) {
+    return '上次备份：$when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return '文件更小，约 $size。收据也只保留缩略图。';
+  }
+
+  @override
+  String get backupEncryptedNote => '备份文件将使用你在下一步设置的密码加密。';
+
+  @override
+  String get backupPasswordHeading => '为备份设置密码';
+
+  @override
+  String get backupBack => '返回';
+
+  @override
+  String get backupDoneBody => '照片和收据都在文件中，并已使用你的密码加密。';
+
+  @override
+  String get backupDoneBodyNoFiles => '此文件不含照片和收据，已使用你的密码加密。';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items 件物品 · $files 个文件 · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items 件物品 · $size';
+  }
 
   @override
   String get restoreChoosePrompt => '请选择要恢复的备份文件（.swbackup）。';
@@ -3955,25 +3986,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get backupStepSave => '儲存';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items 件物品 · $files 個檔案 · 約 $size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items 件物品';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return '此備份不會包含 $files 張相片與收據。收據是申請保固時的憑證。Premium 可備份所有內容。';
   }
 
   @override
-  String get backupFreeCardTitle => '使用 Premium 備份所有內容';
-
-  @override
-  String get backupThumbsOnly => '只保留縮圖以縮小檔案';
+  String get backupThumbsOnly => '僅保留縮圖';
 
   @override
   String get backupTooLarge => '此備份超過 2 GB。請只保留縮圖以縮小檔案。';
@@ -4015,7 +4033,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get backupPasswordWarning => 'Smart Warranty 無法找回此密碼。請妥善保管。';
 
   @override
-  String get backupPasswordSaved => '我已儲存密碼';
+  String get backupPasswordSaved => '我已將密碼存放在安全的地方';
 
   @override
   String get backupSaving => '正在建立備份…';
@@ -4046,7 +4064,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get backupDoneTip => '也請在這支手機以外的地方保留一份副本。';
+  String get backupDoneTip => '請將檔案存放在這支手機以外的地方，例如 Google 雲端硬碟或電腦。即使手機遺失，也能還原。';
 
   @override
   String get backupDone => '完成';
@@ -4071,6 +4089,50 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get backupKeepGoing => '繼續備份';
+
+  @override
+  String get backupContentHeading => '將備份哪些內容？';
+
+  @override
+  String get backupStatItems => '件物品';
+
+  @override
+  String get backupStatFiles => '相片與文件';
+
+  @override
+  String backupLastAt(String when) {
+    return '上次備份：$when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return '檔案更小，約 $size。收據也只保留縮圖。';
+  }
+
+  @override
+  String get backupEncryptedNote => '備份檔案會使用您在下一步設定的密碼加密。';
+
+  @override
+  String get backupPasswordHeading => '為備份設定密碼';
+
+  @override
+  String get backupBack => '返回';
+
+  @override
+  String get backupDoneBody => '相片與收據都在檔案中，並已使用您的密碼加密。';
+
+  @override
+  String get backupDoneBodyNoFiles => '此檔案不含相片與收據，已使用您的密碼加密。';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items 件物品 · $files 個檔案 · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items 件物品 · $size';
+  }
 
   @override
   String get restoreChoosePrompt => '請選擇要還原的備份檔案（.swbackup）。';

@@ -1733,26 +1733,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupStepSave => 'Kaydet';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items eşya · $files dosya · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items eşya';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Bu yedek $files fotoğraf ve fişi içermeyecek. Fişler, garanti talebinde kanıtınızdır. Premium her şeyi yedekler.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Premium ile her şeyi yedekleyin';
-
-  @override
-  String get backupThumbsOnly =>
-      'Dosyayı küçültmek için yalnızca küçük resimleri tut';
+  String get backupThumbsOnly => 'Yalnızca küçük resimleri tut';
 
   @override
   String get backupTooLarge =>
@@ -1796,7 +1782,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Smart Warranty bu parolayı kurtaramaz. Güvenli bir yerde saklayın.';
 
   @override
-  String get backupPasswordSaved => 'Parolayı kaydettim';
+  String get backupPasswordSaved => 'Parolayı güvenli bir yerde sakladım';
 
   @override
   String get backupSaving => 'Yedek oluşturuluyor…';
@@ -1829,7 +1815,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Bir kopyasını bu telefon dışında bir yerde de saklayın.';
+      'Dosyayı bu telefondan başka bir yerde, örneğin Google Drive’da veya bir bilgisayarda saklayın. Telefonu kaybetseniz de geri yükleyebilirsiniz.';
 
   @override
   String get backupDone => 'Tamam';
@@ -1854,6 +1840,53 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Devam et';
+
+  @override
+  String get backupContentHeading => 'Neler yedeklenecek?';
+
+  @override
+  String get backupStatItems => 'eşya';
+
+  @override
+  String get backupStatFiles => 'fotoğraf ve belge';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Son yedek: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Daha küçük dosya, yaklaşık $size. Fişler de yalnızca küçük resim olarak tutulur.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Yedek dosyası, sonraki adımda belirleyeceğiniz parolayla şifrelenir.';
+
+  @override
+  String get backupPasswordHeading => 'Yedek için bir parola belirleyin';
+
+  @override
+  String get backupBack => 'Geri';
+
+  @override
+  String get backupDoneBody =>
+      'Fotoğraflar ve fişler dosyada, parolanızla şifrelendi.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Bu dosyada fotoğraflar ve fişler yok. Dosya parolanızla şifrelendi.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items eşya · $files dosya · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items eşya · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

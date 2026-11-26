@@ -1733,25 +1733,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get backupStepSave => 'सहेजें';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items सामान · $files फ़ाइलें · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items सामान';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'इस बैकअप में $files फ़ोटो और रसीदें शामिल नहीं होंगी। वारंटी का दावा करते समय रसीदें आपका प्रमाण होती हैं। Premium सब कुछ बैकअप करता है।';
   }
 
   @override
-  String get backupFreeCardTitle => 'Premium के साथ सब कुछ बैकअप करें';
-
-  @override
-  String get backupThumbsOnly => 'फ़ाइल छोटी करने के लिए केवल थंबनेल रखें';
+  String get backupThumbsOnly => 'सिर्फ़ थंबनेल रखें';
 
   @override
   String get backupTooLarge =>
@@ -1795,7 +1782,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'Smart Warranty यह पासवर्ड वापस नहीं पा सकता। इसे किसी सुरक्षित जगह रखें।';
 
   @override
-  String get backupPasswordSaved => 'मैंने पासवर्ड सहेज लिया है';
+  String get backupPasswordSaved => 'मैंने पासवर्ड सुरक्षित जगह पर रख लिया है';
 
   @override
   String get backupSaving => 'बैकअप बन रहा है…';
@@ -1827,7 +1814,8 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => 'एक कॉपी इस फ़ोन के अलावा कहीं और भी रखें।';
+  String get backupDoneTip =>
+      'फ़ाइल को इस फ़ोन के अलावा कहीं और रखें, जैसे Google Drive या कंप्यूटर। फ़ोन खो जाने पर भी आप पुनर्स्थापित कर सकेंगे।';
 
   @override
   String get backupDone => 'हो गया';
@@ -1852,6 +1840,53 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'जारी रखें';
+
+  @override
+  String get backupContentHeading => 'किसका बैकअप होगा?';
+
+  @override
+  String get backupStatItems => 'सामान';
+
+  @override
+  String get backupStatFiles => 'फ़ोटो और दस्तावेज़';
+
+  @override
+  String backupLastAt(String when) {
+    return 'पिछला बैकअप: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'छोटी फ़ाइल, लगभग $size। रसीदें भी सिर्फ़ थंबनेल के रूप में रहेंगी।';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'बैकअप फ़ाइल अगले चरण में आपके द्वारा सेट किए गए पासवर्ड से एन्क्रिप्ट होती है।';
+
+  @override
+  String get backupPasswordHeading => 'बैकअप के लिए पासवर्ड सेट करें';
+
+  @override
+  String get backupBack => 'वापस';
+
+  @override
+  String get backupDoneBody =>
+      'फ़ोटो और रसीदें फ़ाइल में हैं, आपके पासवर्ड से एन्क्रिप्ट की गई हैं।';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'इस फ़ाइल में फ़ोटो और रसीदें नहीं हैं। यह आपके पासवर्ड से एन्क्रिप्ट है।';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items सामान · $files फ़ाइलें · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items सामान · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

@@ -1771,26 +1771,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupStepSave => 'Сохранение';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return 'Вещей: $items · файлов: $files · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return 'Вещей: $items';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'В эту копию не войдут фото и чеки: $files. Чеки — ваше доказательство при обращении по гарантии. Premium сохраняет всё.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Сохраняйте всё с Premium';
-
-  @override
-  String get backupThumbsOnly =>
-      'Оставить только миниатюры, чтобы уменьшить файл';
+  String get backupThumbsOnly => 'Сохранять только миниатюры';
 
   @override
   String get backupTooLarge =>
@@ -1834,7 +1820,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Smart Warranty не может восстановить этот пароль. Храните его в надёжном месте.';
 
   @override
-  String get backupPasswordSaved => 'Пароль сохранён';
+  String get backupPasswordSaved => 'Я сохранил пароль в надёжном месте';
 
   @override
   String get backupSaving => 'Создаём резервную копию…';
@@ -1866,7 +1852,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => 'Сохраните ещё одну копию не на этом телефоне.';
+  String get backupDoneTip =>
+      'Храните файл не только на этом телефоне, например в Google Диске или на компьютере. Если потеряете телефон, всё равно сможете восстановить данные.';
 
   @override
   String get backupDone => 'Готово';
@@ -1891,6 +1878,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Продолжить';
+
+  @override
+  String get backupContentHeading => 'Что войдёт в копию?';
+
+  @override
+  String get backupStatItems => 'вещей';
+
+  @override
+  String get backupStatFiles => 'фото и документы';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Последняя копия: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Файл меньше, около $size. Чеки тоже сохранятся только как миниатюры.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Файл копии шифруется паролем, который вы зададите на следующем шаге.';
+
+  @override
+  String get backupPasswordHeading => 'Задайте пароль для копии';
+
+  @override
+  String get backupBack => 'Назад';
+
+  @override
+  String get backupDoneBody =>
+      'Фото и чеки есть в файле, он зашифрован вашим паролем.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'В этом файле нет фото и чеков. Он зашифрован вашим паролем.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return 'Вещей: $items · файлов: $files · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return 'Вещей: $items · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

@@ -1692,25 +1692,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupStepSave => '保存';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items件 · $filesファイル · 約$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items件';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'このバックアップには、写真とレシート$files件は含まれません。レシートは保証を申請するときの証明になります。Premium ならすべてバックアップできます。';
   }
 
   @override
-  String get backupFreeCardTitle => 'Premium ですべてバックアップ';
-
-  @override
-  String get backupThumbsOnly => 'ファイルを小さくするため、サムネイルのみ保存する';
+  String get backupThumbsOnly => 'サムネイルのみ保存する';
 
   @override
   String get backupTooLarge => 'このバックアップは2 GBを超えています。サムネイルのみ保存すると小さくなります。';
@@ -1753,7 +1740,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'Smart Warranty ではこのパスワードを復旧できません。安全な場所に保管してください。';
 
   @override
-  String get backupPasswordSaved => 'パスワードを保管しました';
+  String get backupPasswordSaved => 'パスワードを安全な場所に保管しました';
 
   @override
   String get backupSaving => 'バックアップを作成しています…';
@@ -1784,7 +1771,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get backupDoneTip => 'このスマートフォン以外の場所にもコピーを保管してください。';
+  String get backupDoneTip =>
+      'ファイルはこのスマホ以外の場所（Google Drive やパソコンなど）にも保存してください。スマホをなくしても復元できます。';
 
   @override
   String get backupDone => '完了';
@@ -1809,6 +1797,50 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupKeepGoing => '続ける';
+
+  @override
+  String get backupContentHeading => 'バックアップする内容';
+
+  @override
+  String get backupStatItems => '件';
+
+  @override
+  String get backupStatFiles => '写真・書類';
+
+  @override
+  String backupLastAt(String when) {
+    return '前回のバックアップ：$when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'ファイルが小さくなり、約$sizeです。レシートもサムネイルのみになります。';
+  }
+
+  @override
+  String get backupEncryptedNote => 'バックアップファイルは、次のステップで設定するパスワードで暗号化されます。';
+
+  @override
+  String get backupPasswordHeading => 'バックアップのパスワードを設定';
+
+  @override
+  String get backupBack => '戻る';
+
+  @override
+  String get backupDoneBody => '写真とレシートはファイルに含まれ、パスワードで暗号化されています。';
+
+  @override
+  String get backupDoneBodyNoFiles => 'このファイルには写真とレシートは含まれません。パスワードで暗号化されています。';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items件 · $filesファイル · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items件 · $size';
+  }
 
   @override
   String get restoreChoosePrompt => '復元するバックアップファイル（.swbackup）を選んでください。';

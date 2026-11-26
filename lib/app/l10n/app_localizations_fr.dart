@@ -1761,26 +1761,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupStepSave => 'Enregistrer';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items articles · $files fichiers · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items articles';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Cette sauvegarde n’inclura pas $files photos et reçus. Les reçus sont votre preuve lors d’une demande de garantie. Premium sauvegarde tout.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Tout sauvegarder avec Premium';
-
-  @override
-  String get backupThumbsOnly =>
-      'Conserver uniquement les miniatures pour alléger le fichier';
+  String get backupThumbsOnly => 'Garder seulement les miniatures';
 
   @override
   String get backupTooLarge =>
@@ -1824,7 +1810,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Smart Warranty ne peut pas récupérer ce mot de passe. Conservez-le en lieu sûr.';
 
   @override
-  String get backupPasswordSaved => 'J’ai noté le mot de passe';
+  String get backupPasswordSaved => 'J’ai gardé le mot de passe en lieu sûr';
 
   @override
   String get backupSaving => 'Création de la sauvegarde…';
@@ -1857,7 +1843,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Conservez aussi une copie ailleurs que sur ce téléphone.';
+      'Gardez le fichier ailleurs que sur ce téléphone, par exemple sur Google Drive ou un ordinateur. Si vous perdez le téléphone, vous pourrez quand même restaurer.';
 
   @override
   String get backupDone => 'Terminé';
@@ -1883,6 +1869,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Continuer';
+
+  @override
+  String get backupContentHeading => 'Que va-t-on sauvegarder ?';
+
+  @override
+  String get backupStatItems => 'articles';
+
+  @override
+  String get backupStatFiles => 'photos et documents';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Dernière sauvegarde : $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'Fichier plus léger, environ $size. Les reçus sont aussi gardés en miniature seulement.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'Le fichier de sauvegarde est chiffré avec le mot de passe que vous définirez à l’étape suivante.';
+
+  @override
+  String get backupPasswordHeading =>
+      'Définissez un mot de passe pour la sauvegarde';
+
+  @override
+  String get backupBack => 'Retour';
+
+  @override
+  String get backupDoneBody =>
+      'Les photos et les reçus sont dans le fichier, chiffrés avec votre mot de passe.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Les photos et les reçus ne sont pas dans ce fichier. Il est chiffré avec votre mot de passe.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items articles · $files fichiers · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items articles · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>

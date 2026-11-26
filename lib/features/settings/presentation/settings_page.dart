@@ -10,6 +10,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/env.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../backup/presentation/backup_widgets.dart';
 import '../../backup/providers.dart';
 import '../../csv/presentation/csv_export_page.dart';
 import '../../lock/presentation/security_section.dart';
@@ -260,16 +261,4 @@ class _DataGroup extends ConsumerWidget {
       ],
     );
   }
-}
-
-/// "Today", "N days ago" or "Never", counted in calendar days.
-String backupAgeText(AppLocalizations l, DateTime? last, DateTime now) {
-  if (last == null) return l.backupLastNever;
-  DateTime day(DateTime t) {
-    final local = t.toLocal();
-    return DateTime.utc(local.year, local.month, local.day);
-  }
-
-  final days = day(now).difference(day(last)).inDays;
-  return days <= 0 ? l.backupLastToday : l.backupLastDaysAgo(days);
 }

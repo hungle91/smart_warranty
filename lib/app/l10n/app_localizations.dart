@@ -3025,34 +3025,16 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get backupStepSave;
 
-  /// No description provided for @backupSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{items} items · {files} files · ~{size}'**
-  String backupSummary(int items, int files, String size);
-
-  /// No description provided for @backupSummaryNoFiles.
-  ///
-  /// In en, this message translates to:
-  /// **'{items} items'**
-  String backupSummaryNoFiles(int items);
-
   /// No description provided for @backupFreeWarning.
   ///
   /// In en, this message translates to:
   /// **'This backup will not include {files} photos and receipts. Receipts are your proof when you claim a warranty. Premium backs up everything.'**
   String backupFreeWarning(int files);
 
-  /// No description provided for @backupFreeCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Back up everything with Premium'**
-  String get backupFreeCardTitle;
-
   /// No description provided for @backupThumbsOnly.
   ///
   /// In en, this message translates to:
-  /// **'Keep thumbnails only to make the file smaller'**
+  /// **'Keep thumbnails only'**
   String get backupThumbsOnly;
 
   /// No description provided for @backupTooLarge.
@@ -3136,7 +3118,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupPasswordSaved.
   ///
   /// In en, this message translates to:
-  /// **'I have saved the password'**
+  /// **'I have saved the password somewhere safe'**
   String get backupPasswordSaved;
 
   /// No description provided for @backupSaving.
@@ -3190,7 +3172,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupDoneTip.
   ///
   /// In en, this message translates to:
-  /// **'Also keep a copy somewhere other than this phone.'**
+  /// **'Keep the file somewhere other than this phone, such as Google Drive or a computer. If you lose the phone, you can still restore.'**
   String get backupDoneTip;
 
   /// No description provided for @backupDone.
@@ -3240,6 +3222,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep going'**
   String get backupKeepGoing;
+
+  /// No description provided for @backupContentHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What will be backed up?'**
+  String get backupContentHeading;
+
+  /// No description provided for @backupStatItems.
+  ///
+  /// In en, this message translates to:
+  /// **'items'**
+  String get backupStatItems;
+
+  /// No description provided for @backupStatFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'photos & documents'**
+  String get backupStatFiles;
+
+  /// No description provided for @backupLastAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {when}'**
+  String backupLastAt(String when);
+
+  /// No description provided for @backupThumbsOnlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller file, about {size}. Receipts are also kept as thumbnails only.'**
+  String backupThumbsOnlyBody(String size);
+
+  /// No description provided for @backupEncryptedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup file is encrypted with the password you set in the next step.'**
+  String get backupEncryptedNote;
+
+  /// No description provided for @backupPasswordHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a password for the backup'**
+  String get backupPasswordHeading;
+
+  /// No description provided for @backupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backupBack;
+
+  /// No description provided for @backupDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and receipts are in the file, encrypted with your password.'**
+  String get backupDoneBody;
+
+  /// No description provided for @backupDoneBodyNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and receipts are not in this file. It is encrypted with your password.'**
+  String get backupDoneBodyNoFiles;
+
+  /// No description provided for @backupFileSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} items · {files} files · {size}'**
+  String backupFileSummary(int items, int files, String size);
+
+  /// No description provided for @backupFileSummaryNoFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{items} items · {size}'**
+  String backupFileSummaryNoFiles(int items, String size);
 
   /// No description provided for @restoreChoosePrompt.
   ///

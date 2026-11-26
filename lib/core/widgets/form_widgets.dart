@@ -361,28 +361,39 @@ class PrimaryBar extends StatelessWidget {
     required this.saving,
     required this.onPressed,
     this.docked = false,
+    this.secondaryLabel,
+    this.secondaryIcon,
+    this.onSecondary,
+    this.even = false,
   });
 
   final String label;
   final bool saving;
-  final VoidCallback onPressed;
+
+  /// Null disables the button.
+  final VoidCallback? onPressed;
 
   /// Design 06 bar: container fill, e2 shadow (light only), 56 dp button.
   final bool docked;
 
+  /// Optional outlined button before the main one (docked bar only).
+  final String? secondaryLabel;
+  final IconData? secondaryIcon;
+  final VoidCallback? onSecondary;
+
+  /// Both buttons equally wide; otherwise the main one takes two thirds.
+  final bool even;
+
   @override
   Widget build(BuildContext context) {
-    final button = SizedBox(
+    final shape = docked
+        ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.lg))
+        : null;
+    Widget button = SizedBox(
       width: double.infinity,
       height: docked ? 56 : null,
       child: FilledButton(
-        style: docked
-            ? FilledButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Radii.lg),
-                ),
-              )
-            : null,
+        style: docked ? FilledButton.styleFrom(shape: shape) : null,
         onPressed: saving ? null : onPressed,
         child: saving
             ? const SizedBox(
@@ -393,6 +404,24 @@ class PrimaryBar extends StatelessWidget {
             : Text(label),
       ),
     );
+    if (docked && secondaryLabel != null) {
+      final secondary = SizedBox(
+        height: 56,
+        child: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(shape: shape),
+          onPressed: onSecondary,
+          icon: secondaryIcon == null ? null : Icon(secondaryIcon, size: 20),
+          label: Text(secondaryLabel!),
+        ),
+      );
+      button = Row(
+        children: [
+          Expanded(child: secondary),
+          const SizedBox(width: Space.md),
+          Expanded(flex: even ? 1 : 2, child: button),
+        ],
+      );
+    }
     if (!docked) {
       return Material(
         elevation: 3,

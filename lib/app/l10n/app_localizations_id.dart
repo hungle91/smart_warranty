@@ -1737,25 +1737,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get backupStepSave => 'Simpan';
 
   @override
-  String backupSummary(int items, int files, String size) {
-    return '$items barang · $files file · ~$size';
-  }
-
-  @override
-  String backupSummaryNoFiles(int items) {
-    return '$items barang';
-  }
-
-  @override
   String backupFreeWarning(int files) {
     return 'Cadangan ini tidak akan menyertakan $files foto dan struk. Struk adalah bukti Anda saat mengklaim garansi. Premium mencadangkan semuanya.';
   }
 
   @override
-  String get backupFreeCardTitle => 'Cadangkan semuanya dengan Premium';
-
-  @override
-  String get backupThumbsOnly => 'Simpan thumbnail saja agar file lebih kecil';
+  String get backupThumbsOnly => 'Simpan gambar mini saja';
 
   @override
   String get backupTooLarge =>
@@ -1799,7 +1786,8 @@ class AppLocalizationsId extends AppLocalizations {
       'Smart Warranty tidak dapat memulihkan kata sandi ini. Simpan di tempat yang aman.';
 
   @override
-  String get backupPasswordSaved => 'Saya sudah menyimpan kata sandi';
+  String get backupPasswordSaved =>
+      'Saya sudah menyimpan kata sandi di tempat aman';
 
   @override
   String get backupSaving => 'Membuat cadangan…';
@@ -1832,7 +1820,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backupDoneTip =>
-      'Simpan juga salinannya di tempat selain ponsel ini.';
+      'Simpan file di tempat selain ponsel ini, misalnya Google Drive atau komputer. Jika ponsel hilang, Anda tetap bisa memulihkan.';
 
   @override
   String get backupDone => 'Selesai';
@@ -1857,6 +1845,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backupKeepGoing => 'Lanjutkan';
+
+  @override
+  String get backupContentHeading => 'Apa yang akan dicadangkan?';
+
+  @override
+  String get backupStatItems => 'barang';
+
+  @override
+  String get backupStatFiles => 'foto & dokumen';
+
+  @override
+  String backupLastAt(String when) {
+    return 'Cadangan terakhir: $when';
+  }
+
+  @override
+  String backupThumbsOnlyBody(String size) {
+    return 'File lebih kecil, sekitar $size. Struk juga hanya disimpan sebagai gambar mini.';
+  }
+
+  @override
+  String get backupEncryptedNote =>
+      'File cadangan dienkripsi dengan kata sandi yang Anda atur di langkah berikutnya.';
+
+  @override
+  String get backupPasswordHeading => 'Atur kata sandi untuk cadangan';
+
+  @override
+  String get backupBack => 'Kembali';
+
+  @override
+  String get backupDoneBody =>
+      'Foto dan struk ada di dalam file, dienkripsi dengan kata sandi Anda.';
+
+  @override
+  String get backupDoneBodyNoFiles =>
+      'Foto dan struk tidak ada di file ini. File dienkripsi dengan kata sandi Anda.';
+
+  @override
+  String backupFileSummary(int items, int files, String size) {
+    return '$items barang · $files file · $size';
+  }
+
+  @override
+  String backupFileSummaryNoFiles(int items, String size) {
+    return '$items barang · $size';
+  }
 
   @override
   String get restoreChoosePrompt =>
