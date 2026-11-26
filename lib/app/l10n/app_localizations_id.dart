@@ -2281,14 +2281,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionRetry => 'Coba lagi';
 
   @override
-  String get unreadableTitle => 'Data terenkripsi tidak dapat dibaca';
+  String get unreadableTitle => 'Kunci enkripsi hilang';
 
   @override
   String get unreadableBody =>
-      'Data aplikasi mungkin telah terhapus. Pulihkan dari cadangan jika Anda punya.';
+      'Nomor seri, nomor faktur, catatan, dan lampiran tidak dapat dibaca lagi. Sisanya dapat dipertahankan.';
 
   @override
-  String get unreadableAction => 'Pulihkan';
+  String get unreadableAction => 'Atur ulang kunci';
+
+  @override
+  String get keyResetDialogTitle => 'Atur ulang kunci enkripsi?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Akan dihapus: nomor seri, nomor faktur, catatan, lampiran, dan draf.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Tetap disimpan: nama, merek, model, tanggal pembelian, harga, tanggal garansi, pengingat, kategori, dan ruangan.';
+
+  @override
+  String get keyResetFailed => 'Kunci tidak dapat diatur ulang. Coba lagi.';
+
+  @override
+  String get keyResetBannerTitle => 'Kunci enkripsi telah diatur ulang';
+
+  @override
+  String get keyResetBannerBody =>
+      'Jika Anda punya cadangan, pulihkan untuk mendapatkan kembali nomor seri, catatan, dan lampiran.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count barang mendapatkan kembali nomor seri, catatan, dan filenya';
+  }
 
   @override
   String get dbUnavailableTitle => 'Data Anda tidak dapat dibuka';

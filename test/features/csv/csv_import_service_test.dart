@@ -101,7 +101,7 @@ void main() {
       crypto: Ok(env.crypto),
       reminders: env.sync,
       clock: () => _now,
-      dbFailure: failure,
+      openFailure: failure,
     );
 
     final result = await service.import(

@@ -382,3 +382,4 @@ Phiên sau nên tiếp tục theo thứ tự: reminders domain, attachments UI, 
 7. WorkManager trên ROM tiết kiệm pin mạnh (Xiaomi, Oppo, Samsung): job hằng ngày có chạy không, thông báo `inexactAllowWhileIdle` lệch bao lâu.
 8. Process death khi đang ở picker hệ thống (lưu backup, chọn file) với tùy chọn "Không giữ hoạt động".
 9. Thanh toán RevenueCat thật: mua, hủy, pending, restore, hết hạn khi offline.
+10. **M1 (#60):** bản debug, xóa `dek_v1` khỏi secure storage (ví dụ `adb shell run-as <package> rm shared_prefs/FlutterSecureStorage.xml`), mở lại app; kiểm tra Home hiện "Mất khóa mã hóa", đặt lại khóa giữ tên và hạn bảo hành, rồi restore một backup cũ để lấy lại serial, ghi chú và file.

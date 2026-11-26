@@ -2273,14 +2273,40 @@ class AppLocalizationsHi extends AppLocalizations {
   String get actionRetry => 'फिर से कोशिश करें';
 
   @override
-  String get unreadableTitle => 'एन्क्रिप्ट किया गया डेटा पढ़ा नहीं जा सकता';
+  String get unreadableTitle => 'एन्क्रिप्शन कुंजी खो गई';
 
   @override
   String get unreadableBody =>
-      'हो सकता है ऐप का डेटा मिट गया हो। अगर आपके पास बैकअप है तो उससे पुनर्स्थापित करें।';
+      'सीरियल नंबर, इनवॉइस नंबर, नोट्स और अटैचमेंट अब पढ़े नहीं जा सकते। बाकी सब कुछ रखा जा सकता है।';
 
   @override
-  String get unreadableAction => 'पुनर्स्थापित करें';
+  String get unreadableAction => 'कुंजी रीसेट करें';
+
+  @override
+  String get keyResetDialogTitle => 'एन्क्रिप्शन कुंजी रीसेट करें?';
+
+  @override
+  String get keyResetDialogLost =>
+      'हटाए जाएंगे: सीरियल नंबर, इनवॉइस नंबर, नोट्स, अटैचमेंट और ड्राफ़्ट।';
+
+  @override
+  String get keyResetDialogKept =>
+      'रखे जाएंगे: नाम, ब्रांड, मॉडल, खरीद की तारीखें, कीमतें, वारंटी की तारीखें, रिमाइंडर, श्रेणियां और कमरे।';
+
+  @override
+  String get keyResetFailed => 'कुंजी रीसेट नहीं हो सकी। फिर से कोशिश करें।';
+
+  @override
+  String get keyResetBannerTitle => 'एन्क्रिप्शन कुंजी रीसेट हो गई';
+
+  @override
+  String get keyResetBannerBody =>
+      'अगर आपके पास बैकअप है, तो सीरियल नंबर, नोट्स और अटैचमेंट वापस पाने के लिए उसे पुनर्स्थापित करें।';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count सामानों के सीरियल नंबर, नोट्स और फ़ाइलें वापस आ गईं';
+  }
 
   @override
   String get dbUnavailableTitle => 'आपका डेटा नहीं खुल सका';

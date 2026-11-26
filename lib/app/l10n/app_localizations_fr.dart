@@ -2296,14 +2296,40 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionRetry => 'Réessayer';
 
   @override
-  String get unreadableTitle => 'Impossible de lire les données chiffrées';
+  String get unreadableTitle => 'Clé de chiffrement perdue';
 
   @override
   String get unreadableBody =>
-      'Les données de l’application ont peut-être été effacées. Restaurez une sauvegarde si vous en avez une.';
+      'Les numéros de série, numéros de facture, notes et pièces jointes ne peuvent plus être lus. Tout le reste peut être conservé.';
 
   @override
-  String get unreadableAction => 'Restaurer';
+  String get unreadableAction => 'Réinitialiser la clé';
+
+  @override
+  String get keyResetDialogTitle => 'Réinitialiser la clé de chiffrement ?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Supprimés : numéros de série, numéros de facture, notes, pièces jointes et brouillons.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Conservés : noms, marques, modèles, dates d\'achat, prix, dates de garantie, rappels, catégories et pièces.';
+
+  @override
+  String get keyResetFailed => 'Impossible de réinitialiser la clé. Réessayez.';
+
+  @override
+  String get keyResetBannerTitle => 'La clé de chiffrement a été réinitialisée';
+
+  @override
+  String get keyResetBannerBody =>
+      'Si vous avez une sauvegarde, restaurez-la pour récupérer les numéros de série, les notes et les pièces jointes.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count articles ont récupéré leurs numéros de série, notes et fichiers';
+  }
 
   @override
   String get dbUnavailableTitle => 'Impossible d\'ouvrir vos données';

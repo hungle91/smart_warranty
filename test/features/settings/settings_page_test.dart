@@ -56,7 +56,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     String locale = 'en',
-    AppFailure? dbFailure,
+    AppFailure? openFailure,
   }) async {
     tester.view.physicalSize = const Size(800, 6000);
     tester.view.devicePixelRatio = 1;
@@ -70,7 +70,7 @@ void main() {
       ProviderScope(
         overrides: [
           initialSettingsProvider.overrideWithValue(const {}),
-          dbFailureProvider.overrideWithValue(dbFailure),
+          openFailureProvider.overrideWithValue(openFailure),
           settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
           reminderSyncProvider.overrideWithValue(_NoSync()),
           dataWiperProvider.overrideWithValue(wiper),
@@ -139,7 +139,7 @@ void main() {
 
   testWidgets('a database that failed to open disables backup, restore, '
       'and CSV import', (tester) async {
-    await pump(tester, dbFailure: const UnknownFailure('db open failed'));
+    await pump(tester, openFailure: const UnknownFailure('db open failed'));
     for (final t in dbTiles) {
       expect(tile(tester, t).enabled, isFalse, reason: t);
     }

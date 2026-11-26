@@ -18,16 +18,20 @@ class KeyManager {
     try {
       final stored = await _storage.read(key: _dekKey);
       if (stored != null) return Ok(base64Decode(stored));
-      if (dbExists) return const Err(CryptoFailure('DEK missing'));
-      final rng = Random.secure();
-      final dek = Uint8List.fromList(
-        List.generate(32, (_) => rng.nextInt(256)),
-      );
-      await _storage.write(key: _dekKey, value: base64Encode(dek));
-      return Ok(dek);
+      if (dbExists) return const Err(KeyMissingFailure('DEK missing'));
+      return Ok(await replace());
     } catch (e) {
       return Err(CryptoFailure('keystore error: $e'));
     }
+  }
+
+  /// Stores a fresh DEK in place of whatever is there. Anything encrypted
+  /// with the old key can no longer be read.
+  Future<Uint8List> replace() async {
+    final rng = Random.secure();
+    final dek = Uint8List.fromList(List.generate(32, (_) => rng.nextInt(256)));
+    await _storage.write(key: _dekKey, value: base64Encode(dek));
+    return dek;
   }
 
   Future<void> delete() => _storage.delete(key: _dekKey);

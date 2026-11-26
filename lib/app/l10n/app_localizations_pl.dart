@@ -2310,14 +2310,41 @@ class AppLocalizationsPl extends AppLocalizations {
   String get actionRetry => 'Spróbuj ponownie';
 
   @override
-  String get unreadableTitle => 'Nie można odczytać zaszyfrowanych danych';
+  String get unreadableTitle => 'Utracono klucz szyfrowania';
 
   @override
   String get unreadableBody =>
-      'Dane aplikacji mogły zostać wymazane. Jeśli masz kopię zapasową, przywróć dane z niej.';
+      'Numerów seryjnych, numerów faktur, notatek i załączników nie można już odczytać. Wszystko inne można zachować.';
 
   @override
-  String get unreadableAction => 'Przywróć';
+  String get unreadableAction => 'Zresetuj klucz';
+
+  @override
+  String get keyResetDialogTitle => 'Zresetować klucz szyfrowania?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Zostaną usunięte: numery seryjne, numery faktur, notatki, załączniki i wersje robocze.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Zostaną zachowane: nazwy, marki, modele, daty zakupu, ceny, daty gwarancji, przypomnienia, kategorie i pokoje.';
+
+  @override
+  String get keyResetFailed =>
+      'Nie udało się zresetować klucza. Spróbuj ponownie.';
+
+  @override
+  String get keyResetBannerTitle => 'Klucz szyfrowania został zresetowany';
+
+  @override
+  String get keyResetBannerBody =>
+      'Jeśli masz kopię zapasową, przywróć ją, aby odzyskać numery seryjne, notatki i załączniki.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return 'Przedmioty z odzyskanymi numerami seryjnymi, notatkami i plikami: $count';
+  }
 
   @override
   String get dbUnavailableTitle => 'Nie można otworzyć danych';

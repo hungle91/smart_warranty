@@ -94,7 +94,7 @@ void main() {
     BackupSource source, {
     DeviceStorage? storage,
     int iterations = 1000,
-    AppFailure? dbFailure,
+    AppFailure? openFailure,
   }) => BackupWriter(
     source: source,
     dir: dir,
@@ -102,7 +102,7 @@ void main() {
     clock: () => DateTime.utc(2026, 6, 15, 10, 30),
     appVersion: '1.0.0',
     iterations: iterations,
-    dbFailure: dbFailure,
+    openFailure: openFailure,
   );
 
   Future<List<BackupEvent>> run(
@@ -216,7 +216,7 @@ void main() {
       const failure = UnknownFailure('db open failed');
       final w = writer(
         _Source(files: {'f1': _bytes(100, 1)}),
-        dbFailure: failure,
+        openFailure: failure,
       );
 
       final estimate = await w.estimate(const BackupOptions());

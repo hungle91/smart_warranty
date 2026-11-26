@@ -235,6 +235,7 @@ class _DoneStep extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         if (summary.replaced > 0) Text(l.restoreDoneReplaced(summary.replaced)),
+        if (summary.repaired > 0) Text(l.restoreDoneRepaired(summary.repaired)),
         if (summary.skipped > 0) Text(l.restoreDoneSkipped(summary.skipped)),
         if (summary.skippedAttachments > 0)
           Text(l.restoreDoneFiles(summary.skippedAttachments)),

@@ -2267,14 +2267,40 @@ class AppLocalizationsTh extends AppLocalizations {
   String get actionRetry => 'ลองอีกครั้ง';
 
   @override
-  String get unreadableTitle => 'ไม่สามารถอ่านข้อมูลที่เข้ารหัสได้';
+  String get unreadableTitle => 'คีย์เข้ารหัสสูญหาย';
 
   @override
   String get unreadableBody =>
-      'ข้อมูลของแอปอาจถูกลบไปแล้ว กู้คืนจากข้อมูลสำรองหากมี';
+      'หมายเลขซีเรียล เลขที่ใบแจ้งหนี้ บันทึก และไฟล์แนบจะอ่านไม่ได้อีกต่อไป ส่วนที่เหลือยังเก็บไว้ได้';
 
   @override
-  String get unreadableAction => 'กู้คืน';
+  String get unreadableAction => 'รีเซ็ตคีย์';
+
+  @override
+  String get keyResetDialogTitle => 'รีเซ็ตคีย์เข้ารหัสหรือไม่';
+
+  @override
+  String get keyResetDialogLost =>
+      'จะถูกลบ: หมายเลขซีเรียล เลขที่ใบแจ้งหนี้ บันทึก ไฟล์แนบ และฉบับร่าง';
+
+  @override
+  String get keyResetDialogKept =>
+      'จะเก็บไว้: ชื่อ แบรนด์ รุ่น วันที่ซื้อ ราคา วันที่รับประกัน การเตือน หมวดหมู่ และห้อง';
+
+  @override
+  String get keyResetFailed => 'รีเซ็ตคีย์ไม่ได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get keyResetBannerTitle => 'รีเซ็ตคีย์เข้ารหัสแล้ว';
+
+  @override
+  String get keyResetBannerBody =>
+      'หากคุณมีข้อมูลสำรอง ให้กู้คืนเพื่อนำหมายเลขซีเรียล บันทึก และไฟล์แนบกลับมา';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count รายการสิ่งของได้หมายเลขซีเรียล บันทึก และไฟล์กลับคืน';
+  }
 
   @override
   String get dbUnavailableTitle => 'เปิดข้อมูลของคุณไม่ได้';

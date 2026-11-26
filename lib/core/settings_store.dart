@@ -3,6 +3,13 @@ import 'db/app_database.dart';
 const appLockEnabledKey = 'app_lock_enabled';
 const lastSchedulerErrorKey = 'last_scheduler_error';
 
+/// Epoch ms of the last reset after a lost DEK. Items not edited since then
+/// lost their encrypted fields and files, which a restore may fill back.
+const keyResetAtKey = 'key_reset_at';
+
+/// Present while Home should suggest a restore after a key reset.
+const keyResetNoticeKey = 'key_reset_notice';
+
 class SettingsStore {
   SettingsStore(this._db);
 

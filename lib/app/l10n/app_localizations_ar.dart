@@ -2320,14 +2320,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionRetry => 'حاول مرة أخرى';
 
   @override
-  String get unreadableTitle => 'تعذّرت قراءة البيانات المشفرة';
+  String get unreadableTitle => 'فُقد مفتاح التشفير';
 
   @override
   String get unreadableBody =>
-      'ربما تم مسح بيانات التطبيق. استعدها من نسخة احتياطية إن كانت لديك.';
+      'لم يعد بالإمكان قراءة الأرقام التسلسلية وأرقام الفواتير والملاحظات والمرفقات. يمكن الاحتفاظ بكل ما عدا ذلك.';
 
   @override
-  String get unreadableAction => 'استعادة';
+  String get unreadableAction => 'إعادة تعيين المفتاح';
+
+  @override
+  String get keyResetDialogTitle => 'إعادة تعيين مفتاح التشفير؟';
+
+  @override
+  String get keyResetDialogLost =>
+      'سيُحذف: الأرقام التسلسلية وأرقام الفواتير والملاحظات والمرفقات والمسودات.';
+
+  @override
+  String get keyResetDialogKept =>
+      'سيُحتفظ بـ: الأسماء والعلامات التجارية والطرازات وتواريخ الشراء والأسعار وتواريخ الضمان والتذكيرات والفئات والغرف.';
+
+  @override
+  String get keyResetFailed => 'تعذّرت إعادة تعيين المفتاح. حاول مرة أخرى.';
+
+  @override
+  String get keyResetBannerTitle => 'تمت إعادة تعيين مفتاح التشفير';
+
+  @override
+  String get keyResetBannerBody =>
+      'إذا كانت لديك نسخة احتياطية، فاستعدها لاسترجاع الأرقام التسلسلية والملاحظات والمرفقات.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return 'استرجع $count أغراض أرقامها التسلسلية وملاحظاتها وملفاتها';
+  }
 
   @override
   String get dbUnavailableTitle => 'تعذّر فتح بياناتك';

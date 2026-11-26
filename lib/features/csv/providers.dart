@@ -27,7 +27,7 @@ final csvImporterProvider = Provider<CsvImporter>(
     ),
     rooms: ref.watch(classifierRepositoryProvider(ClassifierKind.room)),
     crypto: ref.watch(cryptoServiceProvider),
-    dbFailure: ref.watch(dbFailureProvider),
+    openFailure: ref.watch(openFailureProvider),
     reminders: ref.watch(reminderSyncProvider),
     clock: ref.watch(clockProvider),
   ),

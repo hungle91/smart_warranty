@@ -11,12 +11,14 @@ import 'package:workmanager/workmanager.dart';
 import '../../app/locale_resolver.dart';
 import '../../core/crypto/key_manager.dart';
 import '../../core/providers.dart';
+import '../../core/utils/result.dart';
 import '../backup/providers.dart';
 import '../reminders/background_task.dart';
 import '../reports/providers.dart';
 import 'application/data_wiper.dart';
 import 'application/diagnostics.dart';
 import 'application/feedback_mail.dart';
+import 'application/key_reset.dart';
 import 'domain/appearance_settings.dart';
 
 final appearanceSettingsProvider =
@@ -90,6 +92,17 @@ final dataWiperProvider = Provider<DataWiper>((ref) {
     deleteKey: () => KeyManager(const FlutterSecureStorage()).delete(),
   );
 });
+
+/// Drops what a lost DEK encrypted and stores a new key; the app must
+/// restart afterwards so every service picks the new key up.
+final keyResetProvider = Provider<Future<Result<void>> Function()>(
+  (ref) => KeyReset(
+    db: ref.watch(appDatabaseProvider),
+    dataDir: ref.watch(appDataDirProvider)!,
+    replaceKey: () => KeyManager(const FlutterSecureStorage()).replace(),
+    clock: ref.watch(clockProvider),
+  ).call,
+);
 
 /// The stored language tag, or null to follow the device.
 final localeChoiceProvider = NotifierProvider<LocaleChoiceController, String?>(

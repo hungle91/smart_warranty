@@ -15,6 +15,7 @@ import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/files/attachment_store.dart';
 import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
+import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
@@ -28,6 +29,7 @@ import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
+import 'package:smart_warranty/features/settings/application/key_reset.dart';
 
 import '../../support/attachment_fakes.dart';
 
@@ -224,13 +226,13 @@ void main() {
         migrator: migrator ?? const BackupMigrator(),
       );
 
-  RestoreService service(_Env env, {AppFailure? dbFailure}) => RestoreService(
+  RestoreService service(_Env env, {AppFailure? openFailure}) => RestoreService(
     db: env.db,
     crypto: Ok(env.crypto),
     store: Ok(env.store),
     processor: AttachmentProcessor(_NoPdf()),
     reminders: sync,
-    dbFailure: dbFailure,
+    openFailure: openFailure,
   );
 
   Future<RestoreSession> open(File f, {BackupReader? r}) async =>
@@ -356,6 +358,57 @@ void main() {
     },
   );
 
+  test('after a key reset, untouched items get their encrypted fields and '
+      'files back; items edited since are left alone', () async {
+    final washer = await source.add(
+      'Washer',
+      serial: 'SN-9',
+      notes: 'bought at the mall',
+    );
+    await source.attach('a1', washer.id, sampleJpg());
+    final edited = await source.add('Kettle', serial: 'SN-K');
+    final file = await backup(source);
+    await restore(file);
+
+    now = now.add(const Duration(hours: 1));
+    await KeyReset(
+      db: target.db,
+      dataDir: Directory('${target.tmp.path}/files'),
+      replaceKey: () async {},
+      clock: () => now,
+    )();
+    now = now.add(const Duration(hours: 1));
+    await (target.db.update(
+      target.db.items,
+    )..where((t) => t.id.equals(edited.id))).write(
+      ItemsCompanion(
+        name: const Value('Kettle 2'),
+        updatedAt: Value(now.millisecondsSinceEpoch),
+      ),
+    );
+
+    final summary = await restore(file);
+    expect([summary.added, summary.replaced, summary.repaired], [0, 0, 1]);
+    expect(summary.skipped, 1);
+
+    final back = (await target.items.get(washer.id) as Ok<Item>).value;
+    expect(back.serial, 'SN-9');
+    expect(back.notes, 'bought at the mall');
+    expect(back.invoiceNo, 'INV-1');
+    final rows = await target.db.select(target.db.attachments).get();
+    expect(rows.map((r) => r.id), ['a1']);
+    final kept = (await target.items.get(edited.id) as Ok<Item>).value;
+    expect(kept.name, 'Kettle 2');
+    expect(kept.serial, isNull);
+    expect(
+      (await target.db.readSettings()).containsKey(keyResetNoticeKey),
+      isFalse,
+    );
+
+    final again = await restore(file);
+    expect([again.repaired, again.skipped], [0, 2]);
+  });
+
   test(
     'a failure while writing files leaves database and disk as they were',
     () async {
@@ -404,7 +457,7 @@ void main() {
 
       final result = await service(
         target,
-        dbFailure: failure,
+        openFailure: failure,
       ).apply(await open(file));
 
       expect((result as Err<RestoreSummary>).failure, same(failure));

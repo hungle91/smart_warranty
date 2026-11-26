@@ -34,7 +34,7 @@ final backupWriterProvider = Provider<BackupWriter>(
     dir: ref.watch(backupDirProvider),
     storage: const PlatformDeviceStorage(),
     clock: ref.watch(clockProvider),
-    dbFailure: ref.watch(dbFailureProvider),
+    openFailure: ref.watch(openFailureProvider),
     appVersion: const String.fromEnvironment(
       'APP_VERSION',
       defaultValue: '1.0.0',
@@ -68,7 +68,7 @@ final restoreServiceProvider = Provider<RestoreService>(
     store: ref.watch(attachmentStoreProvider),
     processor: AttachmentProcessor(ref.watch(pdfRasterizerProvider)),
     reminders: ref.watch(reminderSyncProvider),
-    dbFailure: ref.watch(dbFailureProvider),
+    openFailure: ref.watch(openFailureProvider),
   ),
 );
 

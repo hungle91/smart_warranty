@@ -29,8 +29,8 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final days = ref.watch(expiringSoonDaysProvider);
-    // Backup, restore and import would run against the in-memory stand-in.
-    final dbFailed = ref.watch(dbFailureProvider) != null;
+    // Until a restart opens the data, these would read or fill a stand-in.
+    final openFailed = ref.watch(openFailureProvider) != null;
     final reminders = ref.watch(reminderSettingsProvider);
     final reminderCtrl = ref.read(reminderSettingsProvider.notifier);
     return Scaffold(
@@ -111,27 +111,31 @@ class SettingsPage extends ConsumerWidget {
           ListTile(
             leading: const Icon(AppIcons.cloudArrowUp),
             title: Text(l.backupTitle),
-            subtitle: Text(dbFailed ? l.dbUnavailableTitle : l.backupSubtitle),
+            subtitle: Text(
+              openFailed ? l.dbUnavailableTitle : l.backupSubtitle,
+            ),
             trailing: const Icon(AppIcons.caretRight),
-            enabled: !dbFailed,
+            enabled: !openFailed,
             onTap: () => context.push('/backup'),
           ),
           ListTile(
             leading: const Icon(AppIcons.downloadSimple),
             title: Text(l.restoreTitle),
-            subtitle: Text(dbFailed ? l.dbUnavailableTitle : l.restoreSubtitle),
+            subtitle: Text(
+              openFailed ? l.dbUnavailableTitle : l.restoreSubtitle,
+            ),
             trailing: const Icon(AppIcons.caretRight),
-            enabled: !dbFailed,
+            enabled: !openFailed,
             onTap: () => context.push('/restore'),
           ),
           ListTile(
             leading: const Icon(AppIcons.uploadSimple),
             title: Text(l.csvImportTitle),
             subtitle: Text(
-              dbFailed ? l.dbUnavailableTitle : l.csvImportSubtitle,
+              openFailed ? l.dbUnavailableTitle : l.csvImportSubtitle,
             ),
             trailing: const Icon(AppIcons.caretRight),
-            enabled: !dbFailed,
+            enabled: !openFailed,
             onTap: () => context.push('/settings/csv-import'),
           ),
           ListTile(

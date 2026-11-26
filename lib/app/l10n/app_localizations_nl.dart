@@ -2284,15 +2284,42 @@ class AppLocalizationsNl extends AppLocalizations {
   String get actionRetry => 'Opnieuw proberen';
 
   @override
-  String get unreadableTitle =>
-      'De versleutelde gegevens kunnen niet worden gelezen';
+  String get unreadableTitle => 'Versleutelingssleutel kwijt';
 
   @override
   String get unreadableBody =>
-      'De gegevens van de app zijn mogelijk gewist. Herstel vanaf een back-up als je er een hebt.';
+      'Serienummers, factuurnummers, notities en bijlagen kunnen niet meer worden gelezen. Al het andere kan blijven.';
 
   @override
-  String get unreadableAction => 'Herstellen';
+  String get unreadableAction => 'Sleutel opnieuw instellen';
+
+  @override
+  String get keyResetDialogTitle => 'Versleutelingssleutel opnieuw instellen?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Wordt verwijderd: serienummers, factuurnummers, notities, bijlagen en concepten.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Blijft bewaard: namen, merken, modellen, aankoopdatums, prijzen, garantiedatums, herinneringen, categorieën en kamers.';
+
+  @override
+  String get keyResetFailed =>
+      'De sleutel kon niet opnieuw worden ingesteld. Probeer het opnieuw.';
+
+  @override
+  String get keyResetBannerTitle =>
+      'Versleutelingssleutel is opnieuw ingesteld';
+
+  @override
+  String get keyResetBannerBody =>
+      'Heb je een back-up? Herstel die dan om serienummers, notities en bijlagen terug te krijgen.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count items hebben hun serienummers, notities en bestanden terug';
+  }
 
   @override
   String get dbUnavailableTitle => 'Je gegevens kunnen niet worden geopend';

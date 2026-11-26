@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/utils/result.dart';
 import '../domain/restore.dart';
+import 'key_reset_notice.dart';
 import '../providers.dart';
 
 enum RestoreStage { pick, password, preview, working, done }
@@ -141,6 +142,7 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
         .read(restoreServiceProvider)
         .apply(session, RestoreOptions(replaceIfNewer: state.replaceIfNewer));
     if (!ref.mounted) return;
+    if (result is Ok) ref.invalidate(keyResetNoticeProvider);
     state = switch (result) {
       Ok(:final value) => state.copyWith(
         stage: RestoreStage.done,

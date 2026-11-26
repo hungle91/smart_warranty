@@ -2299,15 +2299,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String get actionRetry => 'Erneut versuchen';
 
   @override
-  String get unreadableTitle =>
-      'Die verschlüsselten Daten können nicht gelesen werden';
+  String get unreadableTitle => 'Verschlüsselungsschlüssel verloren';
 
   @override
   String get unreadableBody =>
-      'Die Daten der App wurden möglicherweise gelöscht. Stellen Sie sie aus einer Sicherung wieder her, falls vorhanden.';
+      'Seriennummern, Rechnungsnummern, Notizen und Anhänge können nicht mehr gelesen werden. Alles andere bleibt erhalten.';
 
   @override
-  String get unreadableAction => 'Wiederherstellen';
+  String get unreadableAction => 'Schlüssel zurücksetzen';
+
+  @override
+  String get keyResetDialogTitle => 'Verschlüsselungsschlüssel zurücksetzen?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Entfernt werden: Seriennummern, Rechnungsnummern, Notizen, Anhänge und Entwürfe.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Erhalten bleiben: Namen, Marken, Modelle, Kaufdaten, Preise, Garantiedaten, Erinnerungen, Kategorien und Räume.';
+
+  @override
+  String get keyResetFailed =>
+      'Der Schlüssel konnte nicht zurückgesetzt werden. Versuchen Sie es erneut.';
+
+  @override
+  String get keyResetBannerTitle =>
+      'Verschlüsselungsschlüssel wurde zurückgesetzt';
+
+  @override
+  String get keyResetBannerBody =>
+      'Wenn Sie eine Sicherung haben, stellen Sie sie wieder her, um Seriennummern, Notizen und Anhänge zurückzubekommen.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count Gegenstände haben Seriennummern, Notizen und Dateien zurückerhalten';
+  }
 
   @override
   String get dbUnavailableTitle => 'Ihre Daten können nicht geöffnet werden';

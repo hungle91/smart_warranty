@@ -2286,14 +2286,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get actionRetry => 'Riprova';
 
   @override
-  String get unreadableTitle => 'Impossibile leggere i dati cifrati';
+  String get unreadableTitle => 'Chiave di crittografia persa';
 
   @override
   String get unreadableBody =>
-      'I dati dell’app potrebbero essere stati cancellati. Se hai un backup, ripristinalo.';
+      'Numeri di serie, numeri di fattura, note e allegati non sono più leggibili. Tutto il resto può essere conservato.';
 
   @override
-  String get unreadableAction => 'Ripristina';
+  String get unreadableAction => 'Reimposta chiave';
+
+  @override
+  String get keyResetDialogTitle => 'Reimpostare la chiave di crittografia?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Verranno rimossi: numeri di serie, numeri di fattura, note, allegati e bozze.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Verranno conservati: nomi, marche, modelli, date di acquisto, prezzi, date di garanzia, promemoria, categorie e stanze.';
+
+  @override
+  String get keyResetFailed => 'Impossibile reimpostare la chiave. Riprova.';
+
+  @override
+  String get keyResetBannerTitle =>
+      'La chiave di crittografia è stata reimpostata';
+
+  @override
+  String get keyResetBannerBody =>
+      'Se hai un backup, ripristinalo per recuperare numeri di serie, note e allegati.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count oggetti hanno recuperato numeri di serie, note e file';
+  }
 
   @override
   String get dbUnavailableTitle => 'Impossibile aprire i tuoi dati';

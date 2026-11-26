@@ -201,6 +201,8 @@ Future<void> bootstrap() async {
     ).recordSuccessfulStart();
   }
 
+  final openFailure = openFailureOf(dbFailure, key);
+
   const secureWindow = PlatformSecureWindow();
   if (settings[appLockEnabledKey] == 'true') await secureWindow.setSecure(true);
   container = ProviderContainer(
@@ -209,9 +211,9 @@ Future<void> bootstrap() async {
       appDataDirProvider.overrideWithValue(dir),
       reminderSyncProvider.overrideWithValue(reminderSync),
       rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
-      dbFailureProvider.overrideWithValue(dbFailure),
+      openFailureProvider.overrideWithValue(openFailure),
       dataUnreadableProvider.overrideWithValue(
-        dbFailure != null || crypto is Err,
+        openFailure != null || crypto is Err,
       ),
       initialSettingsProvider.overrideWithValue(settings),
       cryptoServiceProvider.overrideWithValue(crypto),
@@ -231,6 +233,15 @@ Future<void> bootstrap() async {
     ),
   );
 }
+
+/// What keeps the stored data from opening this launch, when a restart may
+/// fix it. A keystore that failed to answer is not a lost key.
+AppFailure? openFailureOf(AppFailure? dbFailure, Result<Object?> key) =>
+    dbFailure ??
+    switch (key) {
+      Err(:final failure) when failure is! KeyMissingFailure => failure,
+      _ => null,
+    };
 
 class _ResumeObserver with WidgetsBindingObserver {
   _ResumeObserver(this._onResume);

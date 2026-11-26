@@ -56,6 +56,7 @@ final clockProvider = Provider<Clock>((ref) => DateTime.now);
 /// cannot be read.
 final dataUnreadableProvider = Provider<bool>((ref) => false);
 
-/// Set when the database file failed to open and the app runs on an
-/// in-memory stand-in whose writes vanish on the next launch.
-final dbFailureProvider = Provider<AppFailure?>((ref) => null);
+/// Set when the database file or the keystore failed to open. The stored data
+/// is likely intact and a restart may open it; until then, writes would go to
+/// a stand-in (an in-memory database) or fail.
+final openFailureProvider = Provider<AppFailure?>((ref) => null);
