@@ -41,7 +41,6 @@ class ComfortPreview extends StatelessWidget {
                 end: end,
                 daysLeft: 400,
               ),
-              locale: Localizations.localeOf(context).toLanguageTag(),
               hero: false,
               onTap: () {},
               onAction: (_) {},

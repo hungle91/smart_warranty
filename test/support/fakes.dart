@@ -165,8 +165,7 @@ class FakeItemRepo implements ItemRepository {
     var active = 0;
     var soon = 0;
     var expired = 0;
-    var value = 0;
-    final others = <String>{};
+    final totals = <String, CurrencyTotal>{};
     for (final i in items) {
       switch (warrantyInfoOf(
         i.warrantyEnd,
@@ -184,19 +183,19 @@ class FakeItemRepo implements ItemRepository {
       }
       final price = i.price;
       if (price == null) continue;
-      if (price.currency == primaryCurrency) {
-        value += price.minor;
-      } else {
-        others.add(price.currency);
-      }
+      final t = totals[price.currency];
+      totals[price.currency] = CurrencyTotal(
+        price.currency,
+        (t?.count ?? 0) + 1,
+        (t?.minor ?? 0) + price.minor,
+      );
     }
     return ItemSummary(
       total: items.length,
       active: active,
       expiringSoon: soon,
       expired: expired,
-      valueMinor: value,
-      otherCurrencies: others.length,
+      values: orderCurrencyTotals(totals.values, primaryCurrency),
     );
   });
 

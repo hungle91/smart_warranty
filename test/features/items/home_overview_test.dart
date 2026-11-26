@@ -91,8 +91,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  ItemQuery lastQuery() => repo.queries.lastWhere((q) => q.limit == null);
-
   Finder row(String id) => find.byKey(ValueKey(id));
   Finder sectionTitle() => find.descendant(
     of: find.byType(AttentionSection),
@@ -124,17 +122,36 @@ void main() {
       expect(legendCount(tester, 'Còn bảo hành'), '1');
       expect(legendCount(tester, 'Sắp hết'), '1');
       expect(legendCount(tester, 'Đã hết'), '1');
-      expect(find.textContaining('4 đồ vật'), findsOneWidget);
-      expect(find.textContaining('Tổng giá trị 58,4 tr ₫'), findsOneWidget);
-      expect(find.textContaining('+ 1 tiền tệ khác'), findsOneWidget);
+      expect(find.text('4 đồ vật'), findsOneWidget);
+      expect(find.text('Tổng giá trị 58,4 tr ₫'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^Tổng giá trị .*1')), findsOne);
+      expect(find.textContaining('tiền tệ khác'), findsNothing);
     });
 
-    testWidgets('omit the other-currency note when there is none', (
+    testWidgets('shows one line per currency, the user\'s own first', (
       tester,
     ) async {
-      await pumpHome(tester, list: [items[0]]);
-      expect(find.textContaining('15 tr ₫'), findsOneWidget);
-      expect(find.textContaining('tiền tệ khác'), findsNothing);
+      await pumpHome(tester);
+      final lines = tester
+          .widgetList<Text>(find.textContaining('Tổng giá trị'))
+          .map((t) => t.textSpan!.toPlainText())
+          .toList();
+      expect(lines, hasLength(2));
+      expect(lines.first, contains('₫'));
+    });
+
+    testWidgets('folds the currencies past three into one note', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        list: [
+          for (final (i, c) in ['VND', 'USD', 'EUR', 'JPY', 'GBP'].indexed)
+            item('$i', 'Đồ $i', price: 1000, currency: c),
+        ],
+      );
+      expect(find.textContaining('Tổng giá trị'), findsNWidgets(3));
+      expect(find.text('+ 2 tiền tệ khác'), findsOneWidget);
     });
 
     testWidgets('tapping "Còn bảo hành" lists exactly those items', (
@@ -258,15 +275,15 @@ void main() {
       expect(find.textContaining('0 ₫'), findsNothing);
     });
 
-    testWidgets('says so too when only other currencies have prices', (
+    testWidgets('shows the total when only another currency has prices', (
       tester,
     ) async {
       await pumpHome(
         tester,
         list: [item('d', 'Điện thoại', price: 1000, currency: 'USD')],
       );
-      expect(find.textContaining('Chưa có giá'), findsOneWidget);
-      expect(find.textContaining('+ 1 tiền tệ khác'), findsOneWidget);
+      expect(find.textContaining('Chưa có giá'), findsNothing);
+      expect(find.textContaining(RegExp(r'^Tổng giá trị .*1')), findsOne);
     });
 
     testWidgets('drops the ring when no item has a warranty date', (
@@ -353,49 +370,12 @@ void main() {
       expect(find.text('Xem tất cả'), findsNothing);
     });
 
-    testWidgets('"Xem tất cả" lists them in the order of the preview', (
-      tester,
-    ) async {
-      await pumpHome(
-        tester,
-        saved: {'sort_mode': 'name'},
-        list: [
-          item('a', 'Zeta', end: DateTime.utc(2026, 6, 25)),
-          item('r', 'Alpha', end: DateTime.utc(2026, 6, 1)),
-          item('s', 'Mid', end: DateTime.utc(2026, 6, 18)),
-        ],
-      );
-      await tester.tap(find.text('Xem tất cả'));
-      await tester.pumpAndSettle();
-      expect(lastQuery().sort, SortMode.expiry);
-      expect(
-        tester.getTopLeft(row('s')).dy,
-        lessThan(tester.getTopLeft(row('a')).dy),
-      );
-      expect(
-        tester.getTopLeft(row('a')).dy,
-        lessThan(tester.getTopLeft(row('r')).dy),
-      );
-
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Tất cả'));
-      await tester.pumpAndSettle();
-      expect(lastQuery().sort, SortMode.name);
-      expect(settings.written, isEmpty);
-    });
-
-    testWidgets('"Xem tất cả" filters to the same items', (tester) async {
+    testWidgets('"Xem tất cả" opens the reminders tab', (tester) async {
       await pumpHome(tester);
       await tester.tap(find.text('Xem tất cả'));
       await tester.pumpAndSettle();
-      expect(repo.queries.last.status, StatusFilter.attention);
-      expect(
-        tester
-            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Cần chú ý'))
-            .selected,
-        isTrue,
-      );
-      expect(row('a'), findsOneWidget);
-      expect(row('b'), findsNothing);
+      expect(card(), findsNothing);
+      expect(find.text('Nhắc hạn'), findsWidgets);
     });
 
     testWidgets('has a heading for screen readers', (tester) async {

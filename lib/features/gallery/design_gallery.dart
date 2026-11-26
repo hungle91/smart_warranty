@@ -16,14 +16,9 @@ import '../warranty/presentation/warranty_ring.dart';
 
 /// One card per warranty status, relative to [today].
 class GalleryItemCards extends StatelessWidget {
-  const GalleryItemCards({
-    super.key,
-    required this.today,
-    required this.locale,
-  });
+  const GalleryItemCards({super.key, required this.today});
 
   final DateTime today;
-  final String locale;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +51,6 @@ class GalleryItemCards extends StatelessWidget {
             roomName: l.galleryRoom,
             categoryIconKey: null,
             info: warrantyInfoOf(end, day),
-            locale: locale,
             hero: false,
             onTap: () {},
             onAction: (_) {},
@@ -111,7 +105,6 @@ class DesignGalleryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final locale = Localizations.localeOf(context).languageCode;
     Widget section(String title, Widget child) => Padding(
       padding: const EdgeInsets.only(bottom: Space.lg),
       child: Column(
@@ -131,10 +124,7 @@ class DesignGalleryPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
-          section(
-            'ItemCard',
-            GalleryItemCards(today: DateTime.now(), locale: locale),
-          ),
+          section('ItemCard', GalleryItemCards(today: DateTime.now())),
           section('StatusBadge', const GalleryBadges()),
           section('WarrantyRing', const GalleryWarrantyRing()),
           section('ProBadge', const ProBadge()),

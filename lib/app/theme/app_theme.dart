@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'color_schemes.dart';
 import 'comfort.dart';
+import 'spacing.dart';
 import 'status_colors.dart';
 import 'typography.dart';
 
@@ -48,6 +49,20 @@ ThemeData buildTheme(
     filledButtonTheme: _filled(target),
     outlinedButtonTheme: _outlined(target),
     textButtonTheme: _text(target),
+    // Card is the "card" token; the M3 default (surfaceContainerLow) is unset and would fall back to the page color.
+    cardTheme: CardThemeData(
+      color: scheme.surfaceContainerLowest,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: const Color(0x290F172A),
+      elevation: 1,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Radii.lg)),
+      ),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: scheme.primary,
+      foregroundColor: scheme.onPrimary,
+    ),
     iconButtonTheme: IconButtonThemeData(
       style: target == null ? null : IconButton.styleFrom(minimumSize: target),
     ),

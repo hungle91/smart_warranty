@@ -432,12 +432,14 @@ void main() {
             )
             .first;
 
+    List<(String, int, int)> totals(ItemSummary s) => [
+      for (final t in s.values) (t.currency, t.count, t.minor),
+    ];
+
     test('is all zero without items', () async {
       final s = await summary();
-      expect(
-        (s.total, s.expiringSoon, s.expired, s.valueMinor, s.otherCurrencies),
-        (0, 0, 0, 0, 0),
-      );
+      expect((s.total, s.expiringSoon, s.expired), (0, 0, 0));
+      expect(s.values, isEmpty);
     });
 
     test('counts items by warranty status', () async {
@@ -461,25 +463,33 @@ void main() {
       expect((await summary(soonDays: 30)).expiringSoon, 2);
     });
 
-    test('sums only the primary currency and counts the other ones', () async {
+    test('sums each currency, primary first, then by item count', () async {
       await add('v1', price: 5000000);
       await add('v2', price: 2500000, warrantyEnd: d(2020, 1, 1));
       await add('u1', price: 1000, currency: 'USD');
-      await add('u2', price: 2000, currency: 'USD');
       await add('e1', price: 3000, currency: 'EUR');
+      await add('e2', price: 4000, currency: 'EUR');
       await add('free');
-      final s = await summary();
-      expect(s.valueMinor, 7500000);
-      expect(s.otherCurrencies, 2);
-      final usd = await summary(primary: 'USD');
-      expect(usd.valueMinor, 3000);
-      expect(usd.otherCurrencies, 2);
+      expect(totals(await summary()), [
+        ('VND', 2, 7500000),
+        ('EUR', 2, 7000),
+        ('USD', 1, 1000),
+      ]);
+      expect(totals(await summary(primary: 'USD')), [
+        ('USD', 1, 1000),
+        ('EUR', 2, 7000),
+        ('VND', 2, 7500000),
+      ]);
+    });
+
+    test('a primary currency without prices is left out', () async {
+      await add('u1', price: 1000, currency: 'USD');
+      expect(totals(await summary()), [('USD', 1, 1000)]);
     });
 
     test('items without a price add nothing', () async {
       await add('free');
-      final s = await summary();
-      expect((s.valueMinor, s.otherCurrencies), (0, 0));
+      expect((await summary()).values, isEmpty);
     });
 
     test('deleted items are not counted', () async {
@@ -491,7 +501,8 @@ void main() {
       await add('kept', price: 500000);
       await repo.softDelete(gone.id);
       final s = await summary();
-      expect((s.total, s.expiringSoon, s.valueMinor), (1, 0, 500000));
+      expect((s.total, s.expiringSoon), (1, 0));
+      expect(totals(s), [('VND', 1, 500000)]);
     });
 
     test('follows changes', () async {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/l10n/app_localizations_vi.dart';
 import 'package:smart_warranty/features/items/presentation/home_header.dart';
@@ -147,7 +148,7 @@ void main() {
     expect(at(23), l.homeGreetingEvening);
   });
 
-  testWidgets('items are listed with name, brand · room and price', (
+  testWidgets('items are listed with name and brand · room, without price', (
     tester,
   ) async {
     await pumpHome(
@@ -160,18 +161,18 @@ void main() {
     expect(find.text('Bắt đầu với món đồ đắt nhất'), findsNothing);
     expect(find.text('Tủ lạnh LG Inverter'), findsOneWidget);
     expect(find.text('LG · Bếp'), findsOneWidget);
-    expect(find.textContaining('14.990.000'), findsOneWidget);
+    expect(find.textContaining('14.990.000'), findsNothing);
     expect(find.text('Máy giặt'), findsOneWidget);
     expect(fab(), findsOneWidget);
   });
 
-  testWidgets('long names are limited to two lines', (tester) async {
+  testWidgets('long names are limited to one line', (tester) async {
     await pumpHome(
       tester,
       items: [Item(id: 'l', name: 'Rất dài ' * 40)],
     );
     final text = tester.widget<Text>(find.textContaining('Rất dài').first);
-    expect(text.maxLines, 2);
+    expect(text.maxLines, 1);
     expect(text.overflow, TextOverflow.ellipsis);
   });
 
@@ -193,7 +194,7 @@ void main() {
     tester,
   ) async {
     await pumpHome(tester, items: [fridge]);
-    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.longPress(find.byType(ItemCard).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Xóa'));
     await tester.pumpAndSettle();
@@ -210,7 +211,7 @@ void main() {
 
   testWidgets('the undo snackbar goes away after five seconds', (tester) async {
     await pumpHome(tester, items: [fridge]);
-    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.longPress(find.byType(ItemCard).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Xóa'));
     await tester.pump();
@@ -232,7 +233,7 @@ void main() {
       ],
     );
     Future<void> deleteAt(int index) async {
-      await tester.tap(find.byTooltip('Thêm thao tác').at(index));
+      await tester.longPress(find.byType(ItemCard).at(index));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Xóa'));
       await tester.pumpAndSettle();
@@ -269,7 +270,7 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.longPress(find.byType(ItemCard).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sửa'));
     await tester.pumpAndSettle();
@@ -314,7 +315,7 @@ void main() {
     tester,
   ) async {
     await pumpHome(tester, items: [fridge], failSoftDelete: true);
-    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.longPress(find.byType(ItemCard).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Xóa'));
     await tester.pumpAndSettle();
@@ -325,7 +326,7 @@ void main() {
 
   testWidgets('a failed undo shows an error', (tester) async {
     await pumpHome(tester, items: [fridge], failRestore: true);
-    await tester.tap(find.byTooltip('Thêm thao tác'));
+    await tester.longPress(find.byType(ItemCard).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Xóa'));
     await tester.pumpAndSettle();
@@ -354,7 +355,7 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     await tester.scrollUntilVisible(
-      find.textContaining('1.499.000.000'),
+      find.text('Tủ lạnh LG Inverter 635 lít'),
       200,
       scrollable: find
           .descendant(
@@ -364,7 +365,7 @@ void main() {
           .first,
     );
     expect(tester.takeException(), isNull);
-    expect(find.textContaining('1.499.000.000'), findsOneWidget);
+    expect(find.text('Tủ lạnh LG Inverter 635 lít'), findsOneWidget);
   });
 
   group('bottom navigation', () {

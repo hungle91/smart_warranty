@@ -58,7 +58,6 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).languageCode;
     final items = ref.watch(homeItemsProvider);
     final query = ref.watch(itemQueryProvider);
     final soonDays = query.expiringSoonDays;
@@ -97,7 +96,6 @@ class _HomePageState extends ConsumerState<HomePage> {
           query.today,
           expiringSoonDays: soonDays,
         ),
-        locale: locale,
         onTap: () => context.push('/item/${item.id}'),
         onAction: (a) => switch (a) {
           ItemAction.edit => context.push('/item/${item.id}/edit'),

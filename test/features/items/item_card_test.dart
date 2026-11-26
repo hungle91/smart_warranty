@@ -65,6 +65,7 @@ void main() {
     Case c, {
     required Brightness brightness,
     double textScale = 1,
+    ValueChanged<ItemAction>? onAction,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -95,9 +96,8 @@ void main() {
             roomName: 'Bếp',
             categoryIconKey: null,
             info: warrantyInfoOf(item.warrantyEnd, today),
-            locale: 'vi',
             onTap: () {},
-            onAction: (_) {},
+            onAction: onAction ?? (_) {},
           ),
         ),
       ),
@@ -111,7 +111,6 @@ void main() {
         (tester) async {
           final handle = tester.ensureSemantics();
           await pumpCard(tester, c, brightness: brightness);
-          expect(find.text(c.label), findsOneWidget);
           expect(find.text(c.remaining), findsOneWidget);
           expect(
             find.byWidgetPredicate((w) => w is Icon && w.icon == c.icon),
@@ -165,8 +164,52 @@ void main() {
       brightness: Brightness.light,
       textScale: 2,
     );
-    expect(find.text('Sắp hết'), findsOneWidget);
+    expect(find.byIcon(AppIcons.warningCircle), findsOneWidget);
     expect(find.text('Còn 12 ngày'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the card stands out from the page in dark mode', (tester) async {
+    await pumpCard(tester, cases[0], brightness: Brightness.dark);
+    final material = tester.widget<Material>(
+      find.descendant(of: find.byType(Card), matching: find.byType(Material)),
+    );
+    final scheme = buildTheme(Brightness.dark).colorScheme;
+    expect(material.color, scheme.surfaceContainerLowest);
+    expect(material.color, isNot(scheme.surface));
+  });
+
+  testWidgets('a long press offers edit and delete', (tester) async {
+    final picked = <ItemAction>[];
+    await pumpCard(
+      tester,
+      cases[0],
+      brightness: Brightness.light,
+      onAction: picked.add,
+    );
+    await tester.longPress(find.byType(ItemCard));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xóa'));
+    await tester.pumpAndSettle();
+    expect(picked, [ItemAction.delete]);
+  });
+
+  testWidgets('TalkBack reaches edit and delete as custom actions', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    final picked = <ItemAction>[];
+    await pumpCard(
+      tester,
+      cases[0],
+      brightness: Brightness.light,
+      onAction: picked.add,
+    );
+    final data = tester
+        .getSemantics(find.bySemanticsLabel(RegExp('^Tủ lạnh')))
+        .getSemanticsData();
+    expect(data.customSemanticsActionIds, hasLength(2));
+    expect(data.hasAction(SemanticsAction.customAction), isTrue);
+    handle.dispose();
   });
 }

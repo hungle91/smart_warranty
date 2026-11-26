@@ -247,6 +247,8 @@ void main() {
 
     testWidgets('picking a sort saves it', (tester) async {
       await pumpHome(tester);
+      await tester.ensureVisible(find.byTooltip('Sắp xếp'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Sắp xếp'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Giá'));
@@ -260,6 +262,8 @@ void main() {
     ) async {
       await pumpHome(tester, saved: {'sort_mode': 'name'});
       expect(lastQuery().sort, SortMode.name);
+      await tester.ensureVisible(find.byTooltip('Sắp xếp'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Sắp xếp'));
       await tester.pumpAndSettle();
       final checked = tester

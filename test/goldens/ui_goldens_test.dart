@@ -77,7 +77,7 @@ void main() {
         ) async {
           await pump(
             tester,
-            GalleryItemCards(today: _today, locale: 'vi'),
+            GalleryItemCards(today: _today),
             brightness: brightness,
             scale: scale,
             size: Size(420, scale == 1 ? 700 : 1500),
@@ -119,7 +119,7 @@ void main() {
         tester,
         Column(
           children: [
-            GalleryItemCards(today: _today, locale: 'vi'),
+            GalleryItemCards(today: _today),
             const SizedBox(height: 16),
             const GalleryWarrantyRing(),
           ],

@@ -234,55 +234,59 @@ class _LegendRow extends StatelessWidget {
   }
 }
 
-class _Footer extends ConsumerWidget {
+/// Currency totals shown before the rest fold into "+N other currencies".
+const maxValueLines = 3;
+
+class _Footer extends StatelessWidget {
   const _Footer({required this.summary});
 
   final ItemSummary summary;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final currency = ref.watch(primaryCurrencyProvider);
-    final hasValue = summary.valueMinor > 0;
+    final values = summary.values;
+    final shown = values.take(maxValueLines);
+    final hidden = values.length - shown.length;
+    final muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final strong = TextStyle(
+      fontWeight: FontWeight.w700,
+      color: theme.colorScheme.onSurface,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    Widget valueLine(String value) => Text.rich(
+      TextSpan(
+        style: muted,
+        children: [
+          TextSpan(text: '${l.tileValueLabel} '),
+          TextSpan(text: value, style: strong),
+        ],
+      ),
+    );
     return InkWell(
       borderRadius: BorderRadius.circular(Radii.md),
       onTap: () => context.go('/reports'),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: Space.xxxl),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Text.rich(
-                TextSpan(
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                  children: [
-                    TextSpan(text: '${l.tileItems(summary.total)} · '),
-                    TextSpan(text: '${l.tileValueLabel} '),
-                    TextSpan(
-                      text: hasValue
-                          ? formatCompactPrice(
-                              summary.valueMinor,
-                              currency,
-                              locale,
-                            )
-                          : l.tileValueNone,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: theme.colorScheme.onSurface,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    if (summary.otherCurrencies > 0)
-                      TextSpan(
-                        text:
-                            ' ${l.tileOtherCurrencies(summary.otherCurrencies)}',
-                      ),
-                  ],
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: Space.xs,
+                children: [
+                  Text(l.tileItems(summary.total), style: muted),
+                  if (values.isEmpty) valueLine(l.tileValueNone),
+                  for (final t in shown)
+                    valueLine(formatCompactPrice(t.minor, t.currency, locale)),
+                  if (hidden > 0)
+                    Text(l.tileOtherCurrencies(hidden), style: muted),
+                ],
               ),
             ),
             const SizedBox(width: Space.sm),
@@ -324,9 +328,7 @@ class AttentionSection extends ConsumerWidget {
               ),
             ),
             TextButton(
-              onPressed: () => ref
-                  .read(homeFiltersProvider.notifier)
-                  .showStatus(StatusFilter.attention),
+              onPressed: () => context.go('/reminders'),
               child: Text(l.seeAll),
             ),
           ],

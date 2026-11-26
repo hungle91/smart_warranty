@@ -236,25 +236,29 @@ class DriftItemRepository implements ItemRepository {
       filter: i.warrantyEnd.isBetweenValues(day, day + expiringSoonDays),
     );
     final expired = i.id.count(filter: i.warrantyEnd.isSmallerThanValue(day));
-    final value = i.priceMinor.sum(filter: i.currency.equals(primaryCurrency));
-    final others = i.currency.count(
-      distinct: true,
-      filter:
-          i.priceMinor.isNotNull() & i.currency.equals(primaryCurrency).not(),
-    );
     final query = _db.selectOnly(i)
-      ..addColumns([total, active, soon, expired, value, others])
+      ..addColumns([total, active, soon, expired])
       ..where(i.deletedAt.isNull());
-    return query.watchSingle().map(
-      (row) => ItemSummary(
+    final priced = i.id.count();
+    final sum = i.priceMinor.sum();
+    final byCurrency = _db.selectOnly(i)
+      ..addColumns([i.currency, priced, sum])
+      ..where(i.deletedAt.isNull() & i.priceMinor.isNotNull())
+      ..groupBy([i.currency]);
+    // The count query fires on every items change, so the totals are re-read with it.
+    return query.watchSingle().asyncMap((row) async {
+      final totals = [
+        for (final r in await byCurrency.get())
+          CurrencyTotal(r.read(i.currency)!, r.read(priced)!, r.read(sum)!),
+      ];
+      return ItemSummary(
         total: row.read(total) ?? 0,
         active: row.read(active) ?? 0,
         expiringSoon: row.read(soon) ?? 0,
         expired: row.read(expired) ?? 0,
-        valueMinor: row.read(value) ?? 0,
-        otherCurrencies: row.read(others) ?? 0,
-      ),
-    );
+        values: orderCurrencyTotals(totals, primaryCurrency),
+      );
+    });
   }
 
   static String _escapeLike(String s) =>

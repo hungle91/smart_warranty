@@ -1,10 +1,11 @@
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
-import '../../../core/utils/money_format.dart';
+import '../../../app/theme/spacing.dart';
 import '../../taxonomy/domain/default_classifiers.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../warranty/domain/remaining_time.dart';
@@ -18,6 +19,8 @@ String itemHeroTag(String id) => 'item-hero-$id';
 
 enum ItemAction { edit, delete }
 
+/// Edit and delete sit behind a long press (and TalkBack custom actions);
+/// the detail page has them too (design 03-home).
 class ItemCard extends StatelessWidget {
   const ItemCard({
     super.key,
@@ -25,7 +28,6 @@ class ItemCard extends StatelessWidget {
     required this.roomName,
     required this.categoryIconKey,
     required this.info,
-    required this.locale,
     required this.onTap,
     required this.onAction,
     this.hero = true,
@@ -35,24 +37,48 @@ class ItemCard extends StatelessWidget {
   final String? roomName;
   final String? categoryIconKey;
   final WarrantyInfo info;
-  final String locale;
   final VoidCallback onTap;
   final ValueChanged<ItemAction> onAction;
 
   /// Off for a second card of the same item on one page: Hero tags must be unique.
   final bool hero;
 
+  Future<void> _showActions(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final action = await showModalBottomSheet<ItemAction>(
+      context: context,
+      // The tab navigator sits under the shell's NavigationBar and snackbars.
+      useRootNavigator: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(AppIcons.pencilSimple),
+              title: Text(l.actionEdit),
+              onTap: () => Navigator.pop(context, ItemAction.edit),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.trash),
+              title: Text(l.actionDelete),
+              onTap: () => Navigator.pop(context, ItemAction.delete),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (action != null) onAction(action);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final brand = item.brand;
     final comfort = isComfort(context);
     final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
-    final price = item.price;
-    final priceText = price == null
-        ? null
-        : formatPrice(price.minor, price.currency, locale);
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     final remaining = remainingText(l, remainingTimeOf(info));
     final statusLabel = statusPresentation(l, info.status).label;
@@ -62,112 +88,80 @@ class ItemCard extends StatelessWidget {
       statusLabel,
       remaining,
     ].join(', ');
+    final badge = StatusBadge(status: info.status, text: remaining);
 
     return Card(
-      margin: const EdgeInsets.symmetric(vertical: 4),
+      margin: const EdgeInsets.symmetric(vertical: Space.xs),
       clipBehavior: Clip.antiAlias,
-      child: Row(
-        children: [
-          Expanded(
-            child: Semantics(
-              button: true,
-              label: label,
-              onTap: onTap,
-              excludeSemantics: true,
-              child: InkWell(
-                onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
+      child: Semantics(
+        button: true,
+        label: label,
+        onTap: onTap,
+        customSemanticsActions: {
+          CustomSemanticsAction(label: l.actionEdit): () =>
+              onAction(ItemAction.edit),
+          CustomSemanticsAction(label: l.actionDelete): () =>
+              onAction(ItemAction.delete),
+        },
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onTap,
+          onLongPress: () => _showActions(context),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.md,
+              vertical: 10,
+            ),
+            child: Row(
+              children: [
+                motionHero(
+                  context,
+                  tag: hero ? itemHeroTag(item.id) : null,
+                  child: Container(
+                    width: Space.xxxl,
+                    height: Space.xxxl,
+                    decoration: BoxDecoration(
+                      color: scheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(Radii.md),
+                    ),
+                    child: Icon(
+                      classifierIcon(categoryIconKey ?? customCategoryIconKey),
+                      color: scheme.primary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      motionHero(
-                        context,
-                        tag: hero ? itemHeroTag(item.id) : null,
-                        child: Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.secondaryContainer,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            classifierIcon(
-                              categoryIconKey ?? customCategoryIconKey,
-                            ),
-                            color: theme.colorScheme.onSecondaryContainer,
-                          ),
-                        ),
+                      Text(
+                        item.name,
+                        maxLines: stacked ? 2 : 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.name,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            if (!comfort && parts.isNotEmpty)
-                              Text(
-                                parts.join(' · '),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            const SizedBox(height: 4),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 4,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                StatusBadge(status: info.status),
-                                Text(
-                                  remaining,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ],
-                            ),
-                            if (stacked && priceText != null)
-                              Text(
-                                priceText,
-                                style: theme.textTheme.labelLarge,
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (!stacked && priceText != null) ...[
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            priceText,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelLarge,
+                      if (!comfort && parts.isNotEmpty)
+                        Text(
+                          parts.join(' · '),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
                           ),
                         ),
-                      ],
-                      const Icon(AppIcons.caretRight),
+                      if (stacked) ...[const SizedBox(height: Space.xs), badge],
                     ],
                   ),
                 ),
-              ),
+                if (!stacked) ...[
+                  const SizedBox(width: Space.sm),
+                  Flexible(child: badge),
+                ],
+              ],
             ),
           ),
-          PopupMenuButton<ItemAction>(
-            tooltip: l.itemMenuTooltip,
-            icon: const Icon(AppIcons.dotsThreeVertical),
-            onSelected: onAction,
-            itemBuilder: (_) => [
-              PopupMenuItem(value: ItemAction.edit, child: Text(l.actionEdit)),
-              PopupMenuItem(
-                value: ItemAction.delete,
-                child: Text(l.actionDelete),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

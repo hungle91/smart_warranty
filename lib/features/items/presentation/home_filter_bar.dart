@@ -108,50 +108,37 @@ class HomeFilterChips extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final filters = ref.watch(homeFiltersProvider);
     final controller = ref.read(homeFiltersProvider.notifier);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(start: Space.lg, end: Space.sm),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.lg),
       child: Row(
         children: [
-          Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  _StatusChip(
-                    label: l.filterAll,
-                    value: StatusFilter.all,
-                    current: filters.status,
-                  ),
-                  _StatusChip(
-                    label: l.statusExpiringSoon,
-                    value: StatusFilter.expiringSoon,
-                    current: filters.status,
-                  ),
-                  _StatusChip(
-                    label: l.statusExpired,
-                    value: StatusFilter.expired,
-                    current: filters.status,
-                  ),
-                  _StatusChip(
-                    label: l.attentionTitle,
-                    value: StatusFilter.attention,
-                    current: filters.status,
-                  ),
-                  _ClassifierChip(
-                    kind: ClassifierKind.category,
-                    label: l.fieldCategory,
-                    filter: filters.category,
-                    onPicked: controller.setCategory,
-                  ),
-                  _ClassifierChip(
-                    kind: ClassifierKind.room,
-                    label: l.fieldRoom,
-                    filter: filters.room,
-                    onPicked: controller.setRoom,
-                  ),
-                ],
-              ),
-            ),
+          _StatusChip(
+            label: l.filterAll,
+            value: StatusFilter.all,
+            current: filters.status,
+          ),
+          _StatusChip(
+            label: l.statusExpiringSoon,
+            value: StatusFilter.expiringSoon,
+            current: filters.status,
+          ),
+          _StatusChip(
+            label: l.statusExpired,
+            value: StatusFilter.expired,
+            current: filters.status,
+          ),
+          _ClassifierChip(
+            kind: ClassifierKind.category,
+            label: l.fieldCategory,
+            filter: filters.category,
+            onPicked: controller.setCategory,
+          ),
+          _ClassifierChip(
+            kind: ClassifierKind.room,
+            label: l.fieldRoom,
+            filter: filters.room,
+            onPicked: controller.setRoom,
           ),
           _SortMenu(current: filters.sort, onSelected: controller.setSort),
         ],

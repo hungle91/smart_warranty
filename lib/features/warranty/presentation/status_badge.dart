@@ -7,9 +7,12 @@ import '../domain/warranty_status.dart';
 import 'status_presentation.dart';
 
 class StatusBadge extends StatelessWidget {
-  const StatusBadge({super.key, required this.status});
+  const StatusBadge({super.key, required this.status, this.text});
 
   final WarrantyStatus status;
+
+  /// Shown instead of the status name, e.g. the remaining time; the icon still names the status.
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +25,9 @@ class StatusBadge extends StatelessWidget {
       WarrantyStatus.expired => colors.expired,
       WarrantyStatus.none => colors.none,
     };
+    final shown = text ?? label;
     return Semantics(
-      label: label,
+      label: text == null ? label : '$label, $shown',
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -42,7 +46,7 @@ class StatusBadge extends StatelessWidget {
               const SizedBox(width: Space.xs),
               Flexible(
                 child: Text(
-                  label,
+                  shown,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelMedium

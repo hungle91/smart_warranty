@@ -19,8 +19,7 @@ class ItemSummary {
     this.active = 0,
     this.expiringSoon = 0,
     this.expired = 0,
-    this.valueMinor = 0,
-    this.otherCurrencies = 0,
+    this.values = const [],
   });
 
   final int total;
@@ -31,11 +30,33 @@ class ItemSummary {
   /// Items with a warranty date: what the overview ring divides up.
   int get tracked => active + expiringSoon + expired;
 
-  /// Sum of the prices in the primary currency only.
-  final int valueMinor;
+  /// One total per currency with priced items, ordered by [orderCurrencyTotals].
+  final List<CurrencyTotal> values;
+}
 
-  /// How many other currencies have priced items (their sums are not added).
-  final int otherCurrencies;
+class CurrencyTotal {
+  const CurrencyTotal(this.currency, this.count, this.minor);
+
+  final String currency;
+
+  /// Priced items in this currency.
+  final int count;
+  final int minor;
+}
+
+/// The primary currency first, then the others by item count, most first.
+List<CurrencyTotal> orderCurrencyTotals(
+  Iterable<CurrencyTotal> totals,
+  String primary,
+) {
+  int rank(CurrencyTotal t) => t.currency == primary ? 0 : 1;
+  return totals.toList()..sort(
+    (a, b) => rank(a) != rank(b)
+        ? rank(a) - rank(b)
+        : b.count != a.count
+        ? b.count - a.count
+        : a.currency.compareTo(b.currency),
+  );
 }
 
 enum SortMode {
