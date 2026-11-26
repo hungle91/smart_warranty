@@ -25,6 +25,7 @@ class BackupWizardState {
     this.phase,
     this.progress,
     this.failure,
+    this.saved,
   });
 
   final BackupStage stage;
@@ -39,6 +40,9 @@ class BackupWizardState {
   final SavePhase? phase;
   final BackupProgress? progress;
   final AppFailure? failure;
+
+  /// The finished backup, once it is saved.
+  final BackupReady? saved;
 
   bool get loading => full == null || estimate == null;
   bool get passwordLongEnough => checkBackupPassword(password) == null;
@@ -60,6 +64,7 @@ class BackupWizardState {
     BackupProgress? progress,
     AppFailure? failure,
     bool clearFailure = false,
+    BackupReady? saved,
   }) => BackupWizardState(
     stage: stage ?? this.stage,
     full: full ?? this.full,
@@ -71,6 +76,7 @@ class BackupWizardState {
     phase: clearPhase ? null : phase ?? this.phase,
     progress: progress ?? this.progress,
     failure: clearFailure ? null : failure ?? this.failure,
+    saved: saved ?? this.saved,
   );
 }
 
@@ -196,6 +202,7 @@ class BackupWizardController extends Notifier<BackupWizardState> {
           phase: SavePhase.done,
           password: '',
           confirm: '',
+          saved: ready,
         );
       case Ok():
         state = state.copyWith(phase: SavePhase.notSaved);

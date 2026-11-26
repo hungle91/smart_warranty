@@ -1835,6 +1835,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Simpan juga salinannya di tempat selain ponsel ini.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count kolom tidak dapat dibaca dan dibiarkan kosong';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count file tidak dapat dibaca dan tidak ada di cadangan';
+  }
+
+  @override
   String get backupDone => 'Selesai';
 
   @override

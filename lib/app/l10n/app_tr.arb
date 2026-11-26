@@ -530,6 +530,8 @@
   "backupLeave": "Çık",
   "backupDoneTitle": "{items} eşya yedeklendi",
   "backupDoneTip": "Bir kopyasını bu telefon dışında bir yerde de saklayın.",
+  "backupDoneSkippedFields": "{count} alan okunamadı ve boş bırakıldı",
+  "backupDoneSkippedFiles": "{count} dosya okunamadı ve yedekte yok",
   "backupDone": "Tamam",
   "backupFailedStorage": "Yedek için yeterli boş alan yok.",
   "backupFailedGeneric": "Yedek oluşturulamadı.",

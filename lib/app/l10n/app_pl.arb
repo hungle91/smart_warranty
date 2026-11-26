@@ -530,6 +530,8 @@
   "backupLeave": "Wyjdź",
   "backupDoneTitle": "Zapisano przedmiotów: {items}",
   "backupDoneTip": "Zachowaj też kopię w miejscu innym niż ten telefon.",
+  "backupDoneSkippedFields": "Nie udało się odczytać pól, pozostawiono je puste: {count}",
+  "backupDoneSkippedFiles": "Nie udało się odczytać plików, nie ma ich w kopii zapasowej: {count}",
   "backupDone": "Gotowe",
   "backupFailedStorage": "Za mało wolnego miejsca na kopię zapasową.",
   "backupFailedGeneric": "Nie udało się utworzyć kopii zapasowej.",

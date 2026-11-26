@@ -530,6 +530,8 @@
   "backupLeave": "مغادرة",
   "backupDoneTitle": "تم نسخ {items} أغراض احتياطيًا",
   "backupDoneTip": "احتفظ أيضًا بنسخة في مكان آخر غير هذا الهاتف.",
+  "backupDoneSkippedFields": "تعذّرت قراءة {count} حقول فتُركت فارغة",
+  "backupDoneSkippedFiles": "تعذّرت قراءة {count} ملفات وهي غير موجودة في النسخة الاحتياطية",
   "backupDone": "تم",
   "backupFailedStorage": "مساحة التخزين غير كافية للنسخة الاحتياطية.",
   "backupFailedGeneric": "تعذّر إنشاء النسخة الاحتياطية.",

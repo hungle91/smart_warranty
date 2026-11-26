@@ -1775,6 +1775,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupDoneTip => '请再在这部手机以外的地方保存一份副本。';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '有 $count 个字段无法读取，已留空';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '有 $count 个文件无法读取，未包含在备份中';
+  }
+
+  @override
   String get backupDone => '完成';
 
   @override
@@ -4047,6 +4057,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get backupDoneTip => '也請在這支手機以外的地方保留一份副本。';
+
+  @override
+  String backupDoneSkippedFields(int count) {
+    return '有 $count 個欄位無法讀取，已留空';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '有 $count 個檔案無法讀取，未包含在備份中';
+  }
 
   @override
   String get backupDone => '完成';

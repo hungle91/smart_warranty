@@ -1876,6 +1876,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupDoneTip => 'احتفظ أيضًا بنسخة في مكان آخر غير هذا الهاتف.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'تعذّرت قراءة $count حقول فتُركت فارغة';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'تعذّرت قراءة $count ملفات وهي غير موجودة في النسخة الاحتياطية';
+  }
+
+  @override
   String get backupDone => 'تم';
 
   @override

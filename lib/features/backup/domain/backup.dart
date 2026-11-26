@@ -65,6 +65,7 @@ class BackupData {
     required this.schemaVersion,
     required this.tables,
     required this.files,
+    this.skippedFields = 0,
   });
 
   final int schemaVersion;
@@ -72,6 +73,9 @@ class BackupData {
   /// Table name to JSON lines, one entity per line, fields decrypted.
   final Map<String, List<String>> tables;
   final List<BackupFileRef> files;
+
+  /// Encrypted fields that could not be decrypted and are empty in the backup.
+  final int skippedFields;
 
   Map<String, int> get counts => {
     for (final e in tables.entries) e.key: e.value.length,
@@ -111,12 +115,15 @@ class BackupProgress extends BackupEvent {
 }
 
 class BackupReady extends BackupEvent {
-  const BackupReady(this.path, {this.skippedFiles = 0});
+  const BackupReady(this.path, {this.skippedFiles = 0, this.skippedFields = 0});
 
   final String path;
 
   /// Attachment files that could not be read and are not in the backup.
   final int skippedFiles;
+
+  /// Item fields that could not be decrypted and were left empty.
+  final int skippedFields;
 }
 
 class BackupFailed extends BackupEvent {

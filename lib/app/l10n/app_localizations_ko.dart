@@ -1786,6 +1786,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupDoneTip => '이 휴대폰이 아닌 다른 곳에도 사본을 보관해 두세요.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '항목 $count개를 읽지 못해 비워 두었어요';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '파일 $count개를 읽지 못해 백업에 포함되지 않았어요';
+  }
+
+  @override
   String get backupDone => '완료';
 
   @override

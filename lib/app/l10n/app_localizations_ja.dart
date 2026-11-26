@@ -1787,6 +1787,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupDoneTip => 'このスマートフォン以外の場所にもコピーを保管してください。';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count件の項目を読み取れなかったため空欄にしました';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count件のファイルを読み取れなかったため、バックアップに含まれていません';
+  }
+
+  @override
   String get backupDone => '完了';
 
   @override

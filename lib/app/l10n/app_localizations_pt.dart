@@ -1850,6 +1850,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupDoneTip => 'Guarde também uma cópia fora deste celular.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count campos não puderam ser lidos e ficaram vazios',
+      one: '1 campo não pôde ser lido e ficou vazio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count arquivos não puderam ser lidos e não estão no backup',
+      one: '1 arquivo não pôde ser lido e não está no backup',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupDone => 'Concluir';
 
   @override

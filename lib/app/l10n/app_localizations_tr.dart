@@ -1832,6 +1832,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir kopyasını bu telefon dışında bir yerde de saklayın.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count alan okunamadı ve boş bırakıldı';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count dosya okunamadı ve yedekte yok';
+  }
+
+  @override
   String get backupDone => 'Tamam';
 
   @override

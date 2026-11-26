@@ -530,6 +530,8 @@
   "backupLeave": "離開",
   "backupDoneTitle": "已備份 {items} 件物品",
   "backupDoneTip": "也請在這支手機以外的地方保留一份副本。",
+  "backupDoneSkippedFields": "有 {count} 個欄位無法讀取，已留空",
+  "backupDoneSkippedFiles": "有 {count} 個檔案無法讀取，未包含在備份中",
   "backupDone": "完成",
   "backupFailedStorage": "可用空間不足，無法備份。",
   "backupFailedGeneric": "無法建立備份。",

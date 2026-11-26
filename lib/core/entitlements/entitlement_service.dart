@@ -13,7 +13,9 @@ const premiumGrace = Duration(days: 3);
 final _log = Logger('EntitlementService');
 
 /// Premium state that survives being offline. The cache is trusted until
-/// [premiumGrace] after it expires; live data from the store wins over it.
+/// [premiumGrace] after it expires, and not while the clock reads earlier
+/// than the last cache write; live data from the store wins over it.
+/// Client-only by design (ADR-11).
 /// With an empty [apiKey] the SDK is never touched and the user is Free.
 class EntitlementService {
   EntitlementService({
@@ -147,8 +149,15 @@ class EntitlementService {
 
   Entitlement _fromCache(PremiumSnapshot s) {
     if (!s.isPremium) return Entitlement.free;
+    final now = _clock();
+    final cachedAt = s.cachedAt;
+    if (cachedAt != null && now.isBefore(cachedAt)) {
+      // Turning the clock back would otherwise stretch the cache forever.
+      _log.warning('clock is before the last cache write, cache ignored');
+      return Entitlement.free;
+    }
     final end = s.expiresAt;
-    final valid = end == null || !_clock().isAfter(end.add(premiumGrace));
+    final valid = end == null || !now.isAfter(end.add(premiumGrace));
     return valid ? Entitlement.premium : Entitlement.free;
   }
 

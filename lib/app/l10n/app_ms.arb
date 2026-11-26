@@ -530,6 +530,8 @@
   "backupLeave": "Keluar",
   "backupDoneTitle": "{items} item disandarkan",
   "backupDoneTip": "Simpan juga satu salinan di tempat selain telefon ini.",
+  "backupDoneSkippedFields": "{count} medan tidak dapat dibaca dan dibiarkan kosong",
+  "backupDoneSkippedFiles": "{count} fail tidak dapat dibaca dan tiada dalam sandaran",
   "backupDone": "Selesai",
   "backupFailedStorage": "Ruang kosong tidak mencukupi untuk sandaran.",
   "backupFailedGeneric": "Sandaran tidak dapat dibuat.",

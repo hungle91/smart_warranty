@@ -25,6 +25,7 @@ class EntitlementCacheStore {
           ? null
           : DateTime.fromMillisecondsSinceEpoch(row.expiresAt!, isUtc: true),
       willRenew: row.willRenew,
+      cachedAt: DateTime.fromMillisecondsSinceEpoch(row.updatedAt, isUtc: true),
     );
   }
 

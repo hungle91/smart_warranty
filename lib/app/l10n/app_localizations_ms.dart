@@ -1833,6 +1833,16 @@ class AppLocalizationsMs extends AppLocalizations {
       'Simpan juga satu salinan di tempat selain telefon ini.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count medan tidak dapat dibaca dan dibiarkan kosong';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count fail tidak dapat dibaca dan tiada dalam sandaran';
+  }
+
+  @override
   String get backupDone => 'Selesai';
 
   @override

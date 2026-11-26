@@ -530,6 +530,8 @@
   "backupLeave": "छोड़ दें",
   "backupDoneTitle": "{items} सामान का बैकअप हो गया",
   "backupDoneTip": "एक कॉपी इस फ़ोन के अलावा कहीं और भी रखें।",
+  "backupDoneSkippedFields": "{count, plural, =1{1 फ़ील्ड पढ़ा नहीं जा सका और खाली छोड़ा गया} other{{count} फ़ील्ड पढ़े नहीं जा सके और खाली छोड़े गए}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{1 फ़ाइल पढ़ी नहीं जा सकी और बैकअप में नहीं है} other{{count} फ़ाइलें पढ़ी नहीं जा सकीं और बैकअप में नहीं हैं}}",
   "backupDone": "हो गया",
   "backupFailedStorage": "बैकअप के लिए पर्याप्त खाली जगह नहीं है।",
   "backupFailedGeneric": "बैकअप नहीं बन सका।",

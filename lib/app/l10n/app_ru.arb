@@ -530,6 +530,8 @@
   "backupLeave": "Выйти",
   "backupDoneTitle": "Сохранено вещей: {items}",
   "backupDoneTip": "Сохраните ещё одну копию не на этом телефоне.",
+  "backupDoneSkippedFields": "Не удалось прочитать полей, они оставлены пустыми: {count}",
+  "backupDoneSkippedFiles": "Не удалось прочитать файлов, их нет в резервной копии: {count}",
   "backupDone": "Готово",
   "backupFailedStorage": "Недостаточно места для резервной копии.",
   "backupFailedGeneric": "Не удалось создать резервную копию.",
