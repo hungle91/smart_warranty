@@ -449,7 +449,7 @@
   "lockNoScreenLockBody": "O bloqueio do app usa o bloqueio de tela do seu celular. Defina um nas configurações do sistema e tente novamente.",
   "lockOpenSecuritySettings": "Abrir configurações de segurança",
   "lockTurnedOffTitle": "Bloqueio do app desativado",
-  "lockTurnedOffBody": "Seu telefone não tem mais bloqueio de tela, então o bloqueio do app foi desativado. Defina um bloqueio de tela e ative o bloqueio do app de novo em Configurações.",
+  "lockTurnedOffBody": "Seu celular não tem mais bloqueio de tela, então o bloqueio do app foi desativado. Defina um bloqueio de tela e ative o bloqueio do app de novo em Configurações.",
   "settingsPremiumSection": "Premium",
   "settingsUpgrade": "Assinar o Premium",
   "settingsPremiumActive": "O Premium está ativo",

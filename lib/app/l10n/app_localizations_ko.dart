@@ -1515,11 +1515,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockOpenSecuritySettings => '보안 설정 열기';
 
   @override
-  String get lockTurnedOffTitle => '앱 잠금이 꺼졌습니다';
+  String get lockTurnedOffTitle => '앱 잠금이 꺼졌어요';
 
   @override
   String get lockTurnedOffBody =>
-      '휴대전화에 화면 잠금이 없어 앱 잠금을 껐습니다. 화면 잠금을 설정한 뒤 설정에서 앱 잠금을 다시 켜 주세요.';
+      '휴대폰에 화면 잠금이 없어서 앱 잠금을 껐어요. 화면 잠금을 설정한 뒤 설정에서 앱 잠금을 다시 켜 주세요.';
 
   @override
   String get settingsPremiumSection => 'Premium';

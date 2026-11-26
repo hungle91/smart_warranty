@@ -1562,7 +1562,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lockTurnedOffBody =>
-      'Seu telefone não tem mais bloqueio de tela, então o bloqueio do app foi desativado. Defina um bloqueio de tela e ative o bloqueio do app de novo em Configurações.';
+      'Seu celular não tem mais bloqueio de tela, então o bloqueio do app foi desativado. Defina um bloqueio de tela e ative o bloqueio do app de novo em Configurações.';
 
   @override
   String get settingsPremiumSection => 'Premium';
