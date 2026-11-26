@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../core/db/app_database.dart';
+import '../../core/error_stamp.dart';
 import '../../core/settings_store.dart';
 import '../../core/utils/clock.dart';
 import 'application/arb_notification_texts.dart';
@@ -26,9 +27,11 @@ NotificationScheduler buildNotificationScheduler(
   clock: clock,
   hideItemName: () async =>
       (await db.readSettings())[appLockEnabledKey] == 'true',
-  recordError: (e) => SettingsStore(db).write(
+  recordError: (e) => recordErrorStamp(
+    SettingsStore(db),
     lastSchedulerErrorKey,
-    '${clock().millisecondsSinceEpoch}|${e.runtimeType}',
+    e,
+    clock: clock,
   ),
 );
 

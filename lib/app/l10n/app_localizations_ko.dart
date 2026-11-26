@@ -2115,6 +2115,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get diagnosticsSchedulerError => '마지막 스케줄러 오류';
 
   @override
+  String get diagnosticsAppError => '마지막 앱 오류';
+
+  @override
   String get diagnosticsNone => '없음';
 
   @override

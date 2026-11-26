@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/db/app_database.dart';
+import '../../core/db/db_change_signal.dart';
 import '../../core/db/open_database.dart';
 import '../../core/utils/result.dart';
 import '../items/data/drift_item_repository.dart';
@@ -59,5 +60,6 @@ Future<void> notificationBackgroundHandler(
     ).handle(actionId: response.actionId, payload: response.payload);
   } finally {
     await db.close();
+    notifyDbChanged();
   }
 }

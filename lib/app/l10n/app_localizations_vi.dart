@@ -2131,6 +2131,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Lỗi lên lịch gần nhất';
 
   @override
+  String get diagnosticsAppError => 'Lỗi ứng dụng gần nhất';
+
+  @override
   String get diagnosticsNone => 'Không có';
 
   @override

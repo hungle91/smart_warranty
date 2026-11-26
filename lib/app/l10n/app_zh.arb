@@ -628,6 +628,7 @@
   "diagnosticsTitle": "诊断",
   "diagnosticsScheduled": "已排程的提醒",
   "diagnosticsSchedulerError": "最近一次调度错误",
+  "diagnosticsAppError": "最近一次应用错误",
   "diagnosticsNone": "无",
   "diagnosticsDataSize": "数据大小",
   "galleryTitle": "设计图库",

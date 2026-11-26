@@ -80,10 +80,12 @@ class ItemFormController extends Notifier<ItemFormView> {
   }
 
   Future<void> _writeDraft() async {
+    // Saving ends by discarding the draft; a write now would only race it.
+    if (state.saving || state.saved) return;
     final store = ref.read(draftStoreProvider);
-    if (state.dirty && !state.saved) {
+    if (state.dirty) {
       await store.save(draftKey, state.values, args.locale);
-    } else if (!state.dirty) {
+    } else {
       await store.clear(draftKey);
     }
   }
@@ -144,9 +146,15 @@ class ItemFormController extends Notifier<ItemFormView> {
       final first = errors.keys.reduce((a, b) => a.index < b.index ? a : b);
       return SubmitInvalid(first);
     }
+    _draftTimer?.cancel();
+    final drafts = ref.read(draftStoreProvider);
     state = state.copyWith(saving: true);
     final result = await ref.read(saveItemProvider)(buildItem(state.values));
-    if (!ref.mounted) return const SubmitBusy();
+    if (!ref.mounted) {
+      // The form closed mid-save, but the item is saved: drop its draft too.
+      if (result is Ok<Item>) await drafts.clear(draftKey);
+      return const SubmitBusy();
+    }
     switch (result) {
       case Ok(:final value):
         await discardDraft();
@@ -154,6 +162,8 @@ class ItemFormController extends Notifier<ItemFormView> {
         return SubmitDone(value);
       case Err(:final failure):
         state = state.copyWith(saving: false);
+        // The pending draft write was cancelled when saving started.
+        await _writeDraft().catchError((_) {});
         return SubmitFailed(failure);
     }
   }

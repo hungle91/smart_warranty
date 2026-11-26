@@ -11,6 +11,7 @@ import '../../core/crypto/crypto_service.dart';
 import '../../core/crypto/file_cipher.dart';
 import '../../core/crypto/key_manager.dart';
 import '../../core/db/app_database.dart';
+import '../../core/db/db_change_signal.dart';
 import '../../core/db/open_database.dart';
 import '../../core/files/attachment_store.dart';
 import '../../core/files/device_storage.dart';
@@ -64,6 +65,7 @@ Future<void> runDailyJob() async {
     await _purgeDeletedItems(db, dir);
   } finally {
     await db.close();
+    notifyDbChanged();
   }
 }
 

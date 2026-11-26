@@ -628,6 +628,7 @@
   "diagnosticsTitle": "Diagnostik",
   "diagnosticsScheduled": "Pengingat terjadwal",
   "diagnosticsSchedulerError": "Galat penjadwal terakhir",
+  "diagnosticsAppError": "Galat aplikasi terakhir",
   "diagnosticsNone": "Tidak ada",
   "diagnosticsDataSize": "Ukuran data",
   "galleryTitle": "Galeri desain",

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -17,6 +18,7 @@ import 'core/crypto/crypto_service.dart';
 import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
+import 'core/db/db_change_signal.dart';
 import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
 import 'core/entitlements/entitlement_cache_store.dart';
@@ -24,6 +26,7 @@ import 'core/entitlements/entitlement_service.dart';
 import 'core/entitlements/providers.dart';
 import 'core/entitlements/revenuecat_gateway.dart';
 import 'core/env.dart';
+import 'core/error_stamp.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
 import 'core/providers.dart';
@@ -73,6 +76,18 @@ Future<void> bootstrap() async {
     await seedDefaults(db, DateTime.now);
     settings = {};
   }
+
+  final settingsStore = SettingsStore(db);
+  void recordAppError(Object error) =>
+      unawaited(recordErrorStamp(settingsStore, lastAppErrorKey, error));
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    recordAppError(details.exception);
+  };
+  WidgetsBinding.instance.platformDispatcher.onError = (error, _) {
+    recordAppError(error);
+    return false;
+  };
 
   final exportsDir = Directory(
     p.join((await getTemporaryDirectory()).path, 'exports'),
@@ -133,15 +148,17 @@ Future<void> bootstrap() async {
   );
   final scheduler = buildNotificationScheduler(db, gateway: gateway);
   reminderSync.onSynced = scheduler.run;
+  // Other isolates write reminders and items, which streams cannot see.
+  void refreshFromOtherIsolates() => db.notifyUpdates({
+    TableUpdate.onTable(db.reminders),
+    TableUpdate.onTable(db.items),
+  });
+  listenForDbChanges(refreshFromOtherIsolates);
   WidgetsBinding.instance.addObserver(
     _ResumeObserver(() async {
       await entitlements.refresh();
       try {
-        // Other isolates write reminders and items, which streams cannot see.
-        db.notifyUpdates({
-          TableUpdate.onTable(db.reminders),
-          TableUpdate.onTable(db.items),
-        });
+        refreshFromOtherIsolates();
         await scheduler.run();
       } on Object {
         // The next sync or the daily job schedules again.
@@ -151,7 +168,7 @@ Future<void> bootstrap() async {
   WidgetsBinding.instance.addPostFrameCallback((_) => entitlements.init());
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
-      await db.reindexSearchKeys();
+      await db.transaction(db.reindexSearchKeys);
     } on Object {
       // Search keys are repaired on the next launch.
     }
@@ -178,19 +195,32 @@ Future<void> bootstrap() async {
       // Without the job, reminders still refresh whenever the app opens.
     }
   });
+  // Each cleanup runs on its own, so one failing does not skip the rest.
+  Future<void> runAndRecordError(Future<void> Function() task) async {
+    try {
+      await task();
+    } on Object catch (e) {
+      recordAppError(e);
+    }
+  }
+
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await InsuranceReportBuilder.cleanExports(exportsDir);
-    await BackupWriter.cleanDir(backupDir);
-    await BackupWriter.cleanDir(restoreDir);
+    await runAndRecordError(
+      () => InsuranceReportBuilder.cleanExports(exportsDir),
+    );
+    await runAndRecordError(() => BackupWriter.cleanDir(backupDir));
+    await runAndRecordError(() => BackupWriter.cleanDir(restoreDir));
   });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await value.cleanupOnStart();
-      await SweepOrphanAttachments(
-        DriftAttachmentRepository(db, DateTime.now),
-        attachmentStore,
-        DateTime.now,
-      )();
+      await runAndRecordError(value.cleanupOnStart);
+      await runAndRecordError(
+        SweepOrphanAttachments(
+          DriftAttachmentRepository(db, DateTime.now),
+          attachmentStore,
+          DateTime.now,
+        ).call,
+      );
     });
   }
 

@@ -628,6 +628,7 @@
   "diagnosticsTitle": "Diagnostica",
   "diagnosticsScheduled": "Promemoria pianificati",
   "diagnosticsSchedulerError": "Ultimo errore dell’utilità di pianificazione",
+  "diagnosticsAppError": "Ultimo errore dell’app",
   "diagnosticsNone": "Nessuno",
   "diagnosticsDataSize": "Dimensione dei dati",
   "galleryTitle": "Galleria del design",

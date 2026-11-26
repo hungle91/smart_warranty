@@ -628,6 +628,7 @@
   "diagnosticsTitle": "Diagnóstico",
   "diagnosticsScheduled": "Lembretes agendados",
   "diagnosticsSchedulerError": "Último erro do agendador",
+  "diagnosticsAppError": "Último erro do app",
   "diagnosticsNone": "Nenhum",
   "diagnosticsDataSize": "Tamanho dos dados",
   "galleryTitle": "Galeria de design",

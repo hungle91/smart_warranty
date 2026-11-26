@@ -3781,6 +3781,12 @@ abstract class AppLocalizations {
   /// **'Last scheduler error'**
   String get diagnosticsSchedulerError;
 
+  /// No description provided for @diagnosticsAppError.
+  ///
+  /// In en, this message translates to:
+  /// **'Last app error'**
+  String get diagnosticsAppError;
+
   /// No description provided for @diagnosticsNone.
   ///
   /// In en, this message translates to:

@@ -628,6 +628,7 @@
   "diagnosticsTitle": "Диагностика",
   "diagnosticsScheduled": "Запланированные напоминания",
   "diagnosticsSchedulerError": "Последняя ошибка планировщика",
+  "diagnosticsAppError": "Последняя ошибка приложения",
   "diagnosticsNone": "Нет",
   "diagnosticsDataSize": "Размер данных",
   "galleryTitle": "Галерея дизайна",

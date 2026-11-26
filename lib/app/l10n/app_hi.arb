@@ -628,6 +628,7 @@
   "diagnosticsTitle": "डायग्नोस्टिक्स",
   "diagnosticsScheduled": "निर्धारित रिमाइंडर",
   "diagnosticsSchedulerError": "शेड्यूलर की आखिरी त्रुटि",
+  "diagnosticsAppError": "ऐप की आखिरी त्रुटि",
   "diagnosticsNone": "कोई नहीं",
   "diagnosticsDataSize": "डेटा का आकार",
   "galleryTitle": "डिज़ाइन गैलरी",

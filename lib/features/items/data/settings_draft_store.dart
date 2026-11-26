@@ -17,6 +17,16 @@ class SettingsDraftStore implements ItemDraftStore {
   final AppDatabase _db;
   final Result<CryptoService> _crypto;
 
+  /// A save awaits encryption before it writes, so without this a clear
+  /// called later could land first and leave a stale draft behind.
+  Future<void> _queue = Future.value();
+
+  Future<void> _enqueue(Future<void> Function() write) {
+    final done = _queue.then((_) => write());
+    _queue = done.catchError((_) {});
+    return done;
+  }
+
   String _settingKey(String key) => 'draft_item_$key';
 
   @override
@@ -48,7 +58,10 @@ class SettingsDraftStore implements ItemDraftStore {
   }
 
   @override
-  Future<void> save(String key, ItemFormValues values, String locale) async {
+  Future<void> save(String key, ItemFormValues values, String locale) =>
+      _enqueue(() => _save(key, values, locale));
+
+  Future<void> _save(String key, ItemFormValues values, String locale) async {
     final crypto = _crypto;
     if (crypto is! Ok<CryptoService>) return;
     final Uint8List blob = await crypto.value.encryptField(
@@ -68,7 +81,9 @@ class SettingsDraftStore implements ItemDraftStore {
   }
 
   @override
-  Future<void> clear(String key) => (_db.delete(
-    _db.settings,
-  )..where((t) => t.key.equals(_settingKey(key)))).go();
+  Future<void> clear(String key) => _enqueue(
+    () => (_db.delete(
+      _db.settings,
+    )..where((t) => t.key.equals(_settingKey(key)))).go(),
+  );
 }

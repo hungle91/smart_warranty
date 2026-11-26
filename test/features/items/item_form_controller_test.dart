@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:drift/native.dart';
@@ -9,6 +10,8 @@ import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_form_controller.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
+import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/data/settings_draft_store.dart';
 import 'package:smart_warranty/features/items/domain/item_validation.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -24,10 +27,12 @@ void main() {
   ItemFormController make({
     Result<CryptoService>? crypto,
     String locale = 'vi',
+    SaveItem? saveItem,
   }) {
     container = ProviderContainer(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
+        if (saveItem != null) saveItemProvider.overrideWithValue(saveItem),
         cryptoServiceProvider.overrideWithValue(
           crypto ?? Ok(CryptoService(Uint8List.fromList(List.filled(32, 5)))),
         ),
@@ -158,6 +163,56 @@ void main() {
     },
   );
 
+  group('while saving', () {
+    late _GatedSave save;
+    final values = ItemFormValues(
+      name: 'Máy giặt',
+      categoryId: 'sys_cat_washing_machine',
+      purchaseDate: DateTime.utc(2026, 3, 1),
+      monthsText: '12',
+    );
+    Future<ItemFormValues?> draft() =>
+        container.read(draftStoreProvider).load('new', 'vi');
+
+    setUp(() {
+      container.dispose();
+      save = _GatedSave();
+      ctrl = make(saveItem: save);
+    });
+
+    test('no draft is written, and none is left after', () async {
+      ctrl.update((_) => values);
+      final submitting = ctrl.submit();
+      await ctrl.flushDraft();
+      expect(await draft(), isNull);
+
+      save.gate.complete(const Ok(Item(id: 'i', name: 'Máy giặt')));
+      expect(await submitting, isA<SubmitDone>());
+      expect(await draft(), isNull);
+    });
+
+    test('a failed save keeps the latest values as the draft', () async {
+      ctrl.update((_) => values);
+      final submitting = ctrl.submit();
+      ctrl.update((v) => v.copyWith(notes: 'typed while saving'));
+      save.gate.complete(const Err(UnknownFailure()));
+      expect(await submitting, isA<SubmitFailed>());
+      expect(await draft(), values.copyWith(notes: 'typed while saving'));
+    });
+
+    test('a form closed mid-save leaves no draft behind', () async {
+      ctrl.update((_) => values);
+      await ctrl.flushDraft();
+      final drafts = container.read(draftStoreProvider);
+      final submitting = ctrl.submit();
+      container.dispose();
+      save.gate.complete(const Ok(Item(id: 'i', name: 'Máy giặt')));
+      expect(await submitting, isA<SubmitBusy>());
+      expect(await drafts.load('new', 'vi'), isNull);
+      ctrl = make();
+    });
+  });
+
   test('dirty tracks changes against the initial values', () {
     expect(view().dirty, isFalse);
     ctrl.update((v) => v.copyWith(name: 'x'));
@@ -182,6 +237,14 @@ void main() {
       expect(await store.load('abc', 'vi'), values);
       await store.clear('abc');
       expect(await store.load('abc', 'vi'), isNull);
+    });
+
+    test('a clear called during a save runs after it', () async {
+      final store = container.read(draftStoreProvider);
+      final saving = store.save('new', const ItemFormValues(name: 'x'), 'vi');
+      await store.clear('new');
+      await saving;
+      expect(await store.load('new', 'vi'), isNull);
     });
 
     test('is stored encrypted, not as plaintext', () async {
@@ -255,4 +318,11 @@ void main() {
       expect(await db.select(db.settings).get(), isEmpty);
     });
   });
+}
+
+class _GatedSave implements SaveItem {
+  final gate = Completer<Result<Item>>();
+
+  @override
+  Future<Result<Item>> call(Item item) => gate.future;
 }

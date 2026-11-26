@@ -2203,6 +2203,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ultimo errore dell’utilità di pianificazione';
 
   @override
+  String get diagnosticsAppError => 'Ultimo errore dell’app';
+
+  @override
   String get diagnosticsNone => 'Nessuno';
 
   @override

@@ -628,6 +628,7 @@
   "diagnosticsTitle": "การวินิจฉัย",
   "diagnosticsScheduled": "การเตือนที่ตั้งเวลาไว้",
   "diagnosticsSchedulerError": "ข้อผิดพลาดล่าสุดของตัวตั้งเวลา",
+  "diagnosticsAppError": "ข้อผิดพลาดล่าสุดของแอป",
   "diagnosticsNone": "ไม่มี",
   "diagnosticsDataSize": "ขนาดข้อมูล",
   "galleryTitle": "แกลเลอรีการออกแบบ",

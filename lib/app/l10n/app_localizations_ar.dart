@@ -2216,6 +2216,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get diagnosticsSchedulerError => 'آخر خطأ في المجدول';
 
   @override
+  String get diagnosticsAppError => 'آخر خطأ في التطبيق';
+
+  @override
   String get diagnosticsNone => 'لا شيء';
 
   @override

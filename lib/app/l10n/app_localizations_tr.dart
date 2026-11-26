@@ -2167,6 +2167,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Son zamanlayıcı hatası';
 
   @override
+  String get diagnosticsAppError => 'Son uygulama hatası';
+
+  @override
   String get diagnosticsNone => 'Yok';
 
   @override

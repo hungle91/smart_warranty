@@ -2172,6 +2172,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Ralat penjadual terakhir';
 
   @override
+  String get diagnosticsAppError => 'Ralat aplikasi terakhir';
+
+  @override
   String get diagnosticsNone => 'Tiada';
 
   @override

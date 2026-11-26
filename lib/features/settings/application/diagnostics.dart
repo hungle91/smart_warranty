@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../../core/error_stamp.dart';
+export '../../../core/error_stamp.dart' show ErrorStamp;
 import '../../../core/providers.dart';
 import '../../../core/settings_store.dart';
 import '../../reminders/data/settings_schedule_ledger.dart';
@@ -19,25 +21,16 @@ class Diagnostics {
   const Diagnostics({
     required this.scheduledReminders,
     required this.lastSchedulerError,
+    required this.lastAppError,
     required this.dataBytes,
   });
 
   final int scheduledReminders;
 
-  /// Epoch milliseconds and the error type, or null when nothing failed.
-  final ({DateTime at, String type})? lastSchedulerError;
+  /// Null when nothing failed.
+  final ErrorStamp? lastSchedulerError;
+  final ErrorStamp? lastAppError;
   final int dataBytes;
-}
-
-({DateTime at, String type})? parseSchedulerError(String? raw) {
-  if (raw == null) return null;
-  final cut = raw.indexOf('|');
-  final millis = int.tryParse(cut < 0 ? raw : raw.substring(0, cut));
-  if (cut < 0 || millis == null) return null;
-  return (
-    at: DateTime.fromMillisecondsSinceEpoch(millis),
-    type: raw.substring(cut + 1),
-  );
 }
 
 Future<int> directorySize(Directory? dir) async {
@@ -54,12 +47,13 @@ final diagnosticsProvider = FutureProvider.autoDispose<Diagnostics>((
 ) async {
   final db = ref.watch(appDatabaseProvider);
   final scheduled = await SettingsScheduleLedger(db).read();
-  final error = await ref
-      .read(settingsStoreProvider)
-      .read(lastSchedulerErrorKey);
+  final store = ref.read(settingsStoreProvider);
   return Diagnostics(
     scheduledReminders: scheduled.length,
-    lastSchedulerError: parseSchedulerError(error),
+    lastSchedulerError: parseErrorStamp(
+      await store.read(lastSchedulerErrorKey),
+    ),
+    lastAppError: parseErrorStamp(await store.read(lastAppErrorKey)),
     dataBytes: await directorySize(ref.read(appDataDirProvider)),
   );
 });

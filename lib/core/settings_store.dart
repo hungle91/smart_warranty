@@ -2,6 +2,7 @@ import 'db/app_database.dart';
 
 const appLockEnabledKey = 'app_lock_enabled';
 const lastSchedulerErrorKey = 'last_scheduler_error';
+const lastAppErrorKey = 'last_app_error';
 
 /// Epoch ms of the last reset after a lost DEK. Items not edited since then
 /// lost their encrypted fields and files, which a restore may fill back.

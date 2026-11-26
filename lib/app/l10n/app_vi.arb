@@ -1067,6 +1067,7 @@
   "diagnosticsTitle": "Chẩn đoán",
   "diagnosticsScheduled": "Nhắc hạn đã lên lịch",
   "diagnosticsSchedulerError": "Lỗi lên lịch gần nhất",
+  "diagnosticsAppError": "Lỗi ứng dụng gần nhất",
   "diagnosticsNone": "Không có",
   "diagnosticsDataSize": "Kích thước dữ liệu",
   "galleryTitle": "Thư viện thiết kế",

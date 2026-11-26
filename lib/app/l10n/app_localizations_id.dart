@@ -2174,6 +2174,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Galat penjadwal terakhir';
 
   @override
+  String get diagnosticsAppError => 'Galat aplikasi terakhir';
+
+  @override
   String get diagnosticsNone => 'Tidak ada';
 
   @override
