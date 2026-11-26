@@ -7,6 +7,26 @@ Chỉ phân tích, không sửa mã nguồn. Báo cáo lưu trong `docs/` theo q
 
 ---
 
+## Trạng thái xử lý (cập nhật 2026-11-26)
+
+Cả 19 vấn đề đã có issue riêng (#59–#77, issue tổng #58) và đều đã đóng: 18 đã sửa, L2 chấp nhận theo thiết kế (ADR-11) và có thêm kiểm tra lùi đồng hồ. Phần còn lại của báo cáo giữ nguyên như lúc audit; trạng thái từng mục nằm ở cột "Trạng thái" của bảng mục 2.
+
+- **L5** được xác nhận (không chỉ là nghi ngờ) và nâng lên Medium. Bản sửa dùng transaction `BEGIN IMMEDIATE` cho migration, không dùng hướng backoff ở mục 4.
+- **M3** chuyển AES-GCM và SHA-256 của tệp sang `Isolate.run`, không dùng `cryptography_flutter` như mục 4 gợi ý.
+- **L11:** mật khẩu backup tối thiểu là 8 ký tự (`backupMinPasswordLength`), không phải 12 như bản đầu của báo cáo.
+- **I1:** warning analyzer đã hết; các bản patch đã nâng; `osv-scanner` v2.7.1 quét `pubspec.lock` (210 gói) không có lỗ hổng, và CI có workflow `.github/workflows/osv.yml` quét định kỳ.
+- Các bản sửa L10, L11 (phần tài liệu), L12 và I1 nằm trên nhánh `claude/mattpocock-skills-grill-74-666fa3`, chưa merge vào `main`.
+
+Còn treo:
+
+- Chưa chạy thử hoặc đo trên máy thật: H1, M1, M2, M3 (chưa profile; thumbnail vẫn giải mã trên main isolate; RAM đỉnh gấp 2 kích thước tệp), M4 (chưa thử backup 1 GB), L1, L5, L9, L11 (thời gian KDF trên máy yếu), L12 (RAM trên máy 2–3 GB). Xem danh sách "Cần kiểm tra khi chạy trên máy thật" ở mục 5.
+- M5: zone dự phòng theo offset không có DST; lần mở app sau khi đổi offset sẽ lên lịch lại.
+- L8: mỗi lần mở app vẫn lấy write lock cho bước reindex; chưa đo.
+- L10: phiên xem trước restore để mở quá 1 giờ có thể mất file ZIP do job dọn hằng ngày.
+- I1: workflow OSV và bước `check_manifest` cho các plugin vừa nâng chưa chạy trên GitHub (chỉ chạy khi có PR hoặc vào `main`).
+
+---
+
 ## 1. Tóm tắt
 
 | Mức độ | Số lượng |
@@ -39,27 +59,27 @@ Không tìm thấy lỗ hổng Critical. Nền tảng bảo mật tốt: mã hó
 
 ## 2. Bảng tổng hợp
 
-| ID | Mức độ | Nhóm | Mô tả ngắn | File:dòng | Độ chắc chắn |
-|---|---|---|---|---|---|
-| H1 | High | Bug / Bảo mật (khả dụng) | App Lock khóa vĩnh viễn khi máy không còn khóa màn hình | `lib/features/lock/application/lock_controller.dart:60`, `lib/features/lock/data/local_auth_gateway.dart:21` | Đã xác nhận |
-| M1 | Medium | Bug | Gợi ý "Restore" khi mất DEK nhưng restore luôn thất bại | `lib/features/backup/application/restore_service.dart:40`, `lib/features/items/presentation/home_page.dart:115` | Đã xác nhận |
-| M2 | Medium | Bug tiềm ẩn (mất dữ liệu) | Restore vào DB in-memory khi DB mở lỗi, báo thành công rồi mất dữ liệu | `lib/bootstrap.dart:66`, `lib/features/backup/application/restore_service.dart:85` | Đã xác nhận (đường code); điều kiện kích hoạt hiếm |
-| M3 | Medium | Performance | Hash SHA-256 và AES-GCM thuần Dart trên UI isolate cho file tới 25 MB | `lib/features/attachments/application/attachment_use_cases.dart:64`, `lib/core/files/attachment_store.dart:179` | Đã xác nhận code; mức giật cần profile |
-| M4 | Medium | Performance | Restore đọc ZIP đồng bộ, hash, mã hóa toàn bộ file trên UI isolate | `lib/features/backup/application/backup_reader.dart:92`, `lib/features/backup/application/restore_service.dart:49` | Đã xác nhận code; mức treo cần profile |
-| M5 | Medium | Bug tiềm ẩn | Timezone id lạ làm hỏng khởi tạo plugin, mất mọi thông báo | `lib/features/reminders/data/local_notification_gateway.dart:37` | Nghi ngờ |
-| L1 | Low | Bảo mật | Nội dung có thể lộ trong khoảnh khắc trước khi lớp khóa hiện ra khi resume | `lib/features/lock/application/lock_controller.dart:69` | Nghi ngờ |
-| L2 | Low | Bảo mật | Premium và giới hạn Free chỉ kiểm tra ở client; lùi đồng hồ kéo dài grace khi offline | `lib/core/entitlements/entitlement_service.dart:148` | Đã xác nhận (đúng thiết kế) |
-| L3 | Low | Bug | Một field mã hóa hỏng chặn toàn bộ backup | `lib/features/backup/data/drift_backup_source.dart:69` | Đã xác nhận |
-| L4 | Low | Bug tiềm ẩn (migration) | Migration v<3 gọi query theo schema hiện tại | `lib/core/db/app_database.dart:35` | Đã xác nhận (chưa gây lỗi ở v5) |
-| L5 | Low | Bug tiềm ẩn (race) | UI isolate và isolate nền có thể cùng chạy migration sau khi update app | `lib/core/db/open_database.dart:11` | Nghi ngờ |
-| L6 | Low | Bug | Không có handler lỗi toàn cục; một số tác vụ post-frame không bắt lỗi | `lib/bootstrap.dart:181` | Đã xác nhận |
-| L7 | Low | Bug tiềm ẩn (race) | Timer draft không bị hủy khi bắt đầu lưu, draft cũ có thể quay lại | `lib/features/items/application/item_form_controller.dart:139` | Nghi ngờ |
-| L8 | Low | Performance | `reindexSearchKeys` đọc mọi cột của mọi item mỗi lần mở app, update từng dòng ngoài transaction | `lib/core/db/app_database.dart:57` | Đã xác nhận |
-| L9 | Low | Bug tiềm ẩn | Action từ thông báo chạy ở isolate nền, UI đang mở không cập nhật đến khi resume | `lib/bootstrap.dart:136`, `lib/features/reminders/notification_background.dart:31` | Nghi ngờ |
-| L10 | Low | Bảo mật | Bản giải mã (attachment, PDF, ZIP restore) nằm trong cache đến lần mở app sau nếu process bị kill | `lib/core/files/attachment_store.dart:96`, `lib/bootstrap.dart:77` | Đã xác nhận |
-| L11 | Low | Bảo mật | PBKDF2 310 000 vòng, thấp hơn khuyến nghị OWASP hiện tại (600 000) | `lib/core/crypto/backup_cipher.dart:54` | Đã sửa: 600 000 vòng |
-| L12 | Low | Performance / Bug tiềm ẩn | Giới hạn decode 50 MP cho phép dùng vài trăm MB RAM, có thể OOM trên máy yếu | `lib/core/files/attachment_processor.dart:14` | Nghi ngờ |
-| I1 | Info | Công cụ | Warning analyzer trong test, dependency có bản patch | `test/features/items/home_overview_test.dart:94` | Đã xác nhận |
+| ID | Mức độ | Nhóm | Mô tả ngắn | File:dòng | Độ chắc chắn | Trạng thái |
+|---|---|---|---|---|---|---|
+| H1 | High | Bug / Bảo mật (khả dụng) | App Lock khóa vĩnh viễn khi máy không còn khóa màn hình | `lib/features/lock/application/lock_controller.dart:60`, `lib/features/lock/data/local_auth_gateway.dart:21` | Đã xác nhận | #59 Đã sửa (`b410e2c`, `ef85bc1`) |
+| M1 | Medium | Bug | Gợi ý "Restore" khi mất DEK nhưng restore luôn thất bại | `lib/features/backup/application/restore_service.dart:40`, `lib/features/items/presentation/home_page.dart:115` | Đã xác nhận | #60 Đã sửa (`242fb75`) |
+| M2 | Medium | Bug tiềm ẩn (mất dữ liệu) | Restore vào DB in-memory khi DB mở lỗi, báo thành công rồi mất dữ liệu | `lib/bootstrap.dart:66`, `lib/features/backup/application/restore_service.dart:85` | Đã xác nhận (đường code); điều kiện kích hoạt hiếm | #61 Đã sửa (`48bc755`) |
+| M3 | Medium | Performance | Hash SHA-256 và AES-GCM thuần Dart trên UI isolate cho file tới 25 MB | `lib/features/attachments/application/attachment_use_cases.dart:64`, `lib/core/files/attachment_store.dart:179` | Đã xác nhận code; mức giật cần profile | #62 Đã sửa (`5a4c4f0`) |
+| M4 | Medium | Performance | Restore đọc ZIP đồng bộ, hash, mã hóa toàn bộ file trên UI isolate | `lib/features/backup/application/backup_reader.dart:92`, `lib/features/backup/application/restore_service.dart:49` | Đã xác nhận code; mức treo cần profile | #63 Đã sửa (`b09beca`) |
+| M5 | Medium | Bug tiềm ẩn | Timezone id lạ làm hỏng khởi tạo plugin, mất mọi thông báo | `lib/features/reminders/data/local_notification_gateway.dart:37` | Nghi ngờ | #64 Đã sửa (`596fc89`) |
+| L1 | Low | Bảo mật | Nội dung có thể lộ trong khoảnh khắc trước khi lớp khóa hiện ra khi resume | `lib/features/lock/application/lock_controller.dart:69` | Nghi ngờ | #65 Đã sửa (`e0900e0`) |
+| L2 | Low | Bảo mật | Premium và giới hạn Free chỉ kiểm tra ở client; lùi đồng hồ kéo dài grace khi offline | `lib/core/entitlements/entitlement_service.dart:148` | Đã xác nhận (đúng thiết kế) | #66 Chấp nhận theo thiết kế (ADR-11), thêm kiểm tra lùi đồng hồ (`d7517bc`) |
+| L3 | Low | Bug | Một field mã hóa hỏng chặn toàn bộ backup | `lib/features/backup/data/drift_backup_source.dart:69` | Đã xác nhận | #67 Đã sửa (`3026dfd`) |
+| L4 | Low | Bug tiềm ẩn (migration) | Migration v<3 gọi query theo schema hiện tại | `lib/core/db/app_database.dart:35` | Đã xác nhận (chưa gây lỗi ở v5) | #68 Đã sửa (`863c04e`) |
+| L5 | Low | Bug tiềm ẩn (race) | UI isolate và isolate nền có thể cùng chạy migration sau khi update app | `lib/core/db/open_database.dart:11` | Nghi ngờ | #69 Xác nhận, nâng lên Medium, đã sửa (`f4d3043`) |
+| L6 | Low | Bug | Không có handler lỗi toàn cục; một số tác vụ post-frame không bắt lỗi | `lib/bootstrap.dart:181` | Đã xác nhận | #70 Đã sửa (`a4d7a7a`) |
+| L7 | Low | Bug tiềm ẩn (race) | Timer draft không bị hủy khi bắt đầu lưu, draft cũ có thể quay lại | `lib/features/items/application/item_form_controller.dart:139` | Nghi ngờ | #71 Đã sửa (`6e1e8c8`) |
+| L8 | Low | Performance | `reindexSearchKeys` đọc mọi cột của mọi item mỗi lần mở app, update từng dòng ngoài transaction | `lib/core/db/app_database.dart:57` | Đã xác nhận | #72 Đã sửa (`863c04e`, `8739708`) |
+| L9 | Low | Bug tiềm ẩn | Action từ thông báo chạy ở isolate nền, UI đang mở không cập nhật đến khi resume | `lib/bootstrap.dart:136`, `lib/features/reminders/notification_background.dart:31` | Nghi ngờ | #73 Đã sửa (`9ad8bea`, `fdbd069`) |
+| L10 | Low | Bảo mật | Bản giải mã (attachment, PDF, ZIP restore) nằm trong cache đến lần mở app sau nếu process bị kill | `lib/core/files/attachment_store.dart:96`, `lib/bootstrap.dart:77` | Đã xác nhận | #74 Đã sửa (`a6c5059`) |
+| L11 | Low | Bảo mật | PBKDF2 310 000 vòng, thấp hơn khuyến nghị OWASP hiện tại (600 000) | `lib/core/crypto/backup_cipher.dart:54` | Đã xác nhận | #75 Đã sửa (`bb818ca`, `46e5c42`, `2eaffa7`) |
+| L12 | Low | Performance / Bug tiềm ẩn | Giới hạn decode 50 MP cho phép dùng vài trăm MB RAM, có thể OOM trên máy yếu | `lib/core/files/attachment_processor.dart:14` | Nghi ngờ | #76 Đã sửa (`384137c`) |
+| I1 | Info | Công cụ | Warning analyzer trong test, dependency có bản patch | `test/features/items/home_overview_test.dart:94` | Đã xác nhận | #77 Đã sửa (`29f391c`) |
 
 ---
 
@@ -387,3 +407,6 @@ Phiên sau nên tiếp tục theo thứ tự: reminders domain, attachments UI, 
 12. **M4 (#63):** trên máy thật, restore một backup khoảng 1 GB (vài trăm file): đo thời gian preview và apply, xem thanh tiến độ chạy đều, không có ANR và UI không đứng; so với bản trước.
 13. **M5 (#64):** tắt múi giờ tự động, chọn múi giờ thủ công (kể cả dạng GMT+07:00 và một múi lệch nửa giờ như +05:30), mở app; kiểm tra Diagnostics không có lỗi scheduler và nhắc bảo hành bắn đúng giờ địa phương.
 14. **L1 (#65):** bật App Lock với timeout "ngay lập tức", quay màn hình khi chuyển app qua lại và kéo thanh thông báo; khung hình đầu khi quay lại phải là lớp che (icon khiên) hoặc màn hình khóa, không thấy nội dung.
+15. **L10 (#74):** chia sẻ một tệp đính kèm hoặc xuất PDF, rồi kill process trước khi quay lại app; chờ job hằng ngày chạy rồi kiểm tra `cache/attachment_cache`, `cache/exports`, `cache/restore` không còn tệp cũ hơn 1 giờ.
+16. **L11 (#75):** trên máy tầm thấp, đo thời gian tạo và mở một backup (600 000 vòng PBKDF2 qua KDF native); thử cả trường hợp channel native lỗi (Dart thuần).
+17. **L12 (#76):** đính kèm ảnh 48–50 MP (có EXIF xoay và PNG có alpha) trên máy 2–3 GB RAM; theo dõi app có bị kill vì thiếu bộ nhớ không.

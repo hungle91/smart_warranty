@@ -6,7 +6,7 @@ Trạng thái: **Có** = đã có nội dung và hành động riêng; **Đã b�
 
 | Màn | Empty | Error | Kiểm tra |
 |---|---|---|---|
-| Trang chủ | Có: "Bắt đầu với món đồ đắt nhất" + [Quét hóa đơn]/Nhập tay; lọc không ra: "Không tìm thấy" + [Xóa bộ lọc] | Đã bổ sung: `ErrorState` + [Thử lại]; dữ liệu không đọc được (mất DEK hoặc DB lỗi): "Không đọc được dữ liệu đã mã hóa" + [Khôi phục] | Xóa dữ liệu ứng dụng bằng Android Settings nhưng giữ Keystore không làm được; kiểm tra bằng widget test `dataUnreadableProvider` |
+| Trang chủ | Có: "Bắt đầu với món đồ đắt nhất" + [Quét hóa đơn]/Nhập tay; lọc không ra: "Không tìm thấy" + [Xóa bộ lọc] | Đã bổ sung: `ErrorState` + [Thử lại]; mất DEK khi DB còn: "Mất khóa mã hóa" + [Đặt lại khóa], sau đó banner gợi ý khôi phục; DB mở lỗi: "Không mở được dữ liệu" + [Khởi động lại ứng dụng], sao lưu/khôi phục/nhập CSV bị khóa | Không tái hiện được trên máy (xóa dữ liệu app thì Keystore cũng mất); kiểm tra bằng widget test với `dataUnreadableProvider` và `openFailureProvider` (`test/widget_test.dart`, `test/features/settings/settings_page_test.dart`) |
 | Chi tiết đồ | n/a | Đã bổ sung: `ErrorState` + [Thử lại]; không tìm thấy đồ: thông báo riêng | Mở `/item/<id lạ>` |
 | Form đồ | n/a | Có: `_LoadError` khi không nạp được | Mở `/item/<id lạ>/edit` |
 | Nhắc hạn | Có: "Không có gì cần nhắc" | Chưa: màn đọc từ stream cục bộ, chưa có nhánh lỗi riêng; theo dõi nếu phát sinh lỗi DB | Xóa hết đồ |

@@ -604,7 +604,8 @@ Lỗi thường gặp:
 | Item không có ảnh | Chưa có ảnh hay hóa đơn | Hóa đơn là bằng chứng khi đi bảo hành | [Thêm hóa đơn] |
 | Nhắc hạn trống | Không có gì cần nhắc | Không có hạn nào trong 30 ngày tới | — |
 | Báo cáo trống | Chưa có dữ liệu để báo cáo | Thêm giá mua để thấy tổng giá trị tài sản | [Thêm đồ] |
-| Lỗi giải mã | Không đọc được dữ liệu đã mã hóa | Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có | [Khôi phục] |
+| Mất khóa mã hóa (DB còn, DEK mất) | Mất khóa mã hóa | Không còn đọc được số serial, số hóa đơn, ghi chú và tệp đính kèm. Phần còn lại vẫn giữ được. | [Đặt lại khóa] → hộp thoại liệt kê phần bị xóa và phần giữ lại; sau đó banner gợi ý khôi phục từ bản sao lưu |
+| Không mở được dữ liệu (DB lỗi, đang chạy tạm trong RAM) | Không mở được dữ liệu | Dữ liệu của bạn vẫn còn trên máy, nhưng ứng dụng chưa mở được. Khởi động lại ứng dụng để thử lại. | [Khởi động lại ứng dụng]; sao lưu, khôi phục và nhập CSV bị khóa |
 
 ### 8.14. Khóa ứng dụng
 
@@ -614,6 +615,8 @@ Lỗi thường gặp:
   2. Giải thích: "Thông báo sẽ không hiện tên đồ vật khi khóa đang bật".
   3. Chọn thời gian tự khóa: Ngay lập tức · 1 phút · 5 phút.
 - Thiết bị chưa có khóa màn hình: giải thích và nút [Mở cài đặt bảo mật].
+- Khóa màn hình bị gỡ sau khi đã bật khóa ứng dụng: lần mở khóa kế tiếp tự tắt khóa ứng dụng và hiện hộp thoại "Đã tắt khóa ứng dụng" ("Điện thoại không còn khóa màn hình nên khóa ứng dụng đã được tắt. Hãy đặt khóa màn hình rồi bật lại trong Cài đặt.").
+- Khi app rời màn hình (mở recent apps, kéo thanh thông báo) và khóa đang bật: lớp che (nền + biểu tượng khiên) phủ ngay, để nội dung không lộ trước khi màn khóa hiện ra.
 
 ### 8.15. Premium (paywall)
 

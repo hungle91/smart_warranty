@@ -58,6 +58,8 @@ flutter test --coverage
 dart run tool/check_domain_coverage.dart coverage/lcov.info 90
 ```
 
+The build job also checks the merged manifest's permissions (`tool/check_manifest.dart`). A separate workflow, `.github/workflows/osv.yml`, scans `pubspec.lock` with OSV-Scanner on PRs, `main` pushes and weekly.
+
 Release bundle (needs signing, see `CLAUDE.md`):
 
 ```powershell

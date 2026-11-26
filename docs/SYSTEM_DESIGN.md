@@ -321,7 +321,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 **`household_members`** (v1.2): `id`, `name`, `role`, `created_at`.
 
-**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` (cho màn Diagnostics).
+**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa).
 - Hiện code chỉ đọc `locale` (ngôn ngữ notification ở isolate nền), chưa có chỗ ghi.
 - Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`).
 
@@ -333,6 +333,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 - Dùng `drift` schema versioning và `drift_dev schema dump`. Mỗi version có test `SchemaVerifier`.
 - Hiện tại: schema v5 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`. Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và `busy_timeout = 5000`.
+- UI isolate và isolate nền có thể cùng mở DB sau khi cập nhật app. Vì vậy các bước migration chạy trong một transaction `BEGIN IMMEDIATE` (chờ lock tối đa 30 s), đọc lại `user_version` bên trong transaction; isolate đến sau thấy version đã mới thì bỏ qua. Lỗi giữa chừng thì rollback. Bước migration chỉ đọc các cột có từ version của nó (`selectOnly`), không dùng query theo schema hiện tại.
 - Không bao giờ drop cột có dữ liệu trong migration tự động. Muốn bỏ cột: tạo bảng mới → copy dữ liệu → rename.
 - Chụp DB trước migration: lưu bản sao `db.sqlite.pre-v<N>` (đã mã hóa field sẵn). Bản sao bị xóa sau khi app khởi động thành công 3 lần.
 
@@ -438,9 +439,10 @@ flowchart LR
 - **DEK (Data Encryption Key):** 32 byte ngẫu nhiên, tạo khi cài lần đầu. Lưu trong `flutter_secure_storage`; trên Android nó được bọc bởi key Keystore (`encryptedSharedPreferences` / AES Keystore).
 - **Định dạng field:** `0x01 | nonce(12) | ciphertext | tag(16)`. AAD = `table:column:rowId` để chặn hoán đổi ciphertext giữa các row.
 - **File đính kèm:** chunk 64 KiB, mỗi chunk AES-GCM với nonce ngẫu nhiên 12 byte ghi ngay trước ciphertext (`nonce(12) || ciphertext || tag(16)`). Header `SWAT | version | chunkSize u32`. Khóa là subkey HKDF dẫn xuất từ DEK (`info = smart_warranty:file`), tách miền với mã hóa field. AAD = `attachmentId || chunkIndex || isLast`. Chống cắt xén và hoán vị chunk (học theo frame design của app_01/K20).
-- **Preview:** giải mã thẳng vào bộ nhớ nếu file < 10 MB (`OpenAttachment.inMemoryLimit`); lớn hơn thì giải mã vào `cache/attachment_cache/` và xóa khi rời màn hình hoặc khi app khởi động (`AttachmentStore.cleanupOnStart`).
-- **Mất DEK** (người dùng xóa dữ liệu app hoặc đổi máy): dữ liệu cục bộ không đọc được nữa. UI phải nói rõ điều này và khuyến khích backup. Đây là trade-off có chủ ý, giống app_01.
-- `CryptoService` chạy trong `Isolate` (`compute`) với file lớn.
+- **Preview:** giải mã thẳng vào bộ nhớ nếu file < 10 MB (`OpenAttachment.inMemoryLimit`); lớn hơn thì giải mã vào `cache/attachment_cache/` và xóa khi rời màn hình. Bản sao còn sót (process bị kill) được dọn khi app khởi động và trong job `workmanager` hằng ngày (xem "Thư mục tạm" bên dưới).
+- **Mất DEK** (DB còn nhưng khóa trong Keystore mất): chỉ các field mã hóa (serial, số hóa đơn, ghi chú), tệp đính kèm và bản nháp không đọc được nữa. Home hiện "Mất khóa mã hóa" kèm nút "Đặt lại khóa": `KeyReset` (`lib/features/settings/application/key_reset.dart`) bỏ những gì khóa cũ đã mã hóa, giữ phần dữ liệu thường, rồi lưu khóa mới (làm lại được nếu bị cắt ngang). Sau đó Home gợi ý restore từ backup để điền lại phần đã mất. Đây là trade-off có chủ ý, giống app_01.
+- Mã hóa/giải mã và SHA-256 của tệp đính kèm chạy trong `Isolate.run` (`AttachmentStore`); field ngắn vẫn mã hóa trên main isolate.
+- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `restore`. App khởi động thì xóa sạch; job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
 
 Tùy chọn cân nhắc: dùng SQLCipher để mã hóa toàn bộ DB. **Quyết định MVP:** mã hóa theo field + file. Lý do: giữ được search nhanh trên name/brand và không phụ thuộc native SQLCipher. Đánh giá lại ở v2.0.
 
@@ -455,7 +457,7 @@ sequenceDiagram
   participant DB as Drift
   U->>UI: Camera / Gallery / File / Share
   UI->>P: bytes + mime
-  P->>P: EXIF rotate, xóa EXIF, resize ≤1600px, JPEG q85, thumbnail 256px JPEG q80
+  P->>P: resize ≤1600px, rồi xoay theo EXIF, xóa EXIF, phủ nền trắng nếu có alpha, JPEG q85, thumbnail 256px JPEG q80
   P-->>UI: processed + thumb
   UI->>S: put(attachmentId, bytes)
   S->>S: encrypt → write attachments/<id>.enc.tmp → fsync → rename
@@ -489,10 +491,12 @@ Thiết kế **rolling window**:
    - App Lock tắt: `"<Item name>: bảo hành hết hạn sau 7 ngày"`.
    - App Lock bật: `"Một bảo hành sắp hết hạn"` – không lộ tên (app_02/M09).
 5. Payload: `sw://item/<id>?r=<reminderId>` hoặc `sw://reminders`. `parseNotificationPayload` kiểm tra ID item theo regex `^[0-9a-f-]{36}$` và ID reminder theo `warranty:<uuid>:<n>` / `custom:<uuid>` trước khi điều hướng (app_01/K14).
-6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate, cập nhật DB rồi chạy lại scheduler.
+6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate: đọc lại reminder trong DB trước khi ghi (không dùng dữ liệu cũ trong payload), cập nhật DB, chạy lại scheduler, rồi báo cho UI isolate qua `notifyDbChanged` (`lib/core/db/db_change_signal.dart`) để màn đang mở cập nhật ngay.
 7. Android 13+: xin `POST_NOTIFICATIONS` ngay sau khi người dùng lưu đồ đầu tiên có bảo hành, qua màn mồi (`maybeShowNotificationPrimer`, chỉ một lần, cờ `notif_primer_done`); không xin ngay khi mở app. Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
 
 Notification channels: `warranty` (importance default), `maintenance`, `custom`.
+
+Timezone: lịch nhắc dùng timezone của máy. Nếu id không có trong IANA DB đi kèm (ví dụ máy đặt tay `GMT+07:00`), `resolveLocalLocation` (`lib/features/reminders/data/local_location.dart`) dùng một zone cố định theo offset hiện tại. Zone này không có DST; khi offset đổi, lần mở app sau lên lịch lại toàn bộ.
 
 ### 6.4. Scan: OCR, barcode, document
 
@@ -537,7 +541,7 @@ flowchart LR
   - Bảng: thumbnail, name, brand/model, serial (tùy chọn che `••••1234`), ngày mua, giá, trạng thái bảo hành có màu.
   - Phụ lục: ảnh hóa đơn mỗi item (tùy chọn).
 - Footer: "Prices as recorded by the owner" (app_02/M11). Không hứa hẹn giá trị pháp lý.
-- Tạo PDF trong isolate bằng package `pdf`. Ảnh được giải mã, resize còn 512 px rồi mới nhúng. Lưu tạm vào `cache/exports/`, chia sẻ bằng `share_plus`, xóa sau khi chia sẻ xong hoặc khi app khởi động lần sau.
+- Tạo PDF trong isolate bằng package `pdf`. Ảnh được giải mã, resize còn 512 px rồi mới nhúng. Lưu tạm vào `cache/exports/`, chia sẻ bằng `share_plus`, xóa sau khi chia sẻ xong; bản còn sót được dọn khi app khởi động và trong job hằng ngày (`TempDirs`, §6.1).
 - Lỗi thiếu dung lượng hoặc ảnh hỏng: bỏ ảnh lỗi, ghi chú trong PDF, báo số ảnh bị bỏ.
 
 ### 6.6. Backup & Restore (`.swbackup`)
@@ -570,7 +574,8 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 - **Dẫn xuất khóa:** trên Android, worker isolate gọi channel `com.xocami.smart_warranty/crypto` (method `pbkdf2Sha256`, `SecretKeyFactory("PBKDF2WithHmacSHA256")` chạy trên executor nền của `MainActivity`) qua `BackgroundIsolateBinaryMessenger` (`lib/core/crypto/native_kdf.dart`). Không có channel hoặc channel lỗi thì dùng PBKDF2 Dart (`cryptography`). Khi giải mã, nếu khóa native không mở được frame đầu thì thử lại một lần bằng khóa Dart, để bản sao lưu cũ (khóa Dart) vẫn mở được dù nền tảng mã hóa mật khẩu không phải ASCII khác Dart.
 - Mật khẩu ≥ 8 ký tự, có thanh đo độ mạnh. **Không có cách khôi phục** nếu quên mật khẩu; UI phải nói rõ điều này.
 - **Không dùng DEK cục bộ** cho backup. Backup chỉ phụ thuộc mật khẩu, nên restore được trên máy mới.
-- Ghi theo stream (ZIP → cipher → file tạm `cache/backups/<…>.swbackup`), không giữ toàn bộ trong RAM. Chạy trong isolate. Sau đó người dùng chọn nơi lưu: `MainActivity` mở `ACTION_CREATE_DOCUMENT` và chép file tạm sang (channel `com.xocami.smart_warranty/storage`, method `saveToDocument`). File tạm được giữ đến khi rời wizard (để nút Chia sẻ dùng), và bị dọn khi app khởi động (`BackupWriter.cleanDir`).
+- Ghi theo stream (ZIP → cipher → file tạm `cache/backups/<…>.swbackup`), không giữ toàn bộ trong RAM. Chạy trong isolate. Sau đó người dùng chọn nơi lưu: `MainActivity` mở `ACTION_CREATE_DOCUMENT` và chép file tạm sang (channel `com.xocami.smart_warranty/storage`, method `saveToDocument`). File tạm được giữ đến khi rời wizard (để nút Chia sẻ dùng), và bị dọn khi app khởi động hoặc trong job hằng ngày nếu cũ hơn 1 giờ (`TempDirs`, §6.1).
+- Gặp field mã hóa không đọc được thì ghi field đó là rỗng và báo số field bị bỏ, không chặn cả bản backup.
 - Giới hạn mềm 2 GB. Nếu lớn hơn, cảnh báo và cho chọn bỏ ảnh gốc, chỉ giữ thumbnail.
 
 **Restore (merge):**
@@ -581,7 +586,8 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 4. Màn xem trước: "X item mới, Y item đã có (bỏ qua), Z ảnh thiếu".
 5. Import trong **một transaction**. Gặp ID đã tồn tại: mặc định bỏ qua; tùy chọn "Thay bằng bản trong backup nếu mới hơn" (so `updated_at`). Không bao giờ xóa dữ liệu hiện có.
 6. Mã hóa lại field và file bằng DEK cục bộ, rồi chạy `ReminderSync` + scheduler.
-7. Xóa file tạm trong `finally`.
+7. Xóa file tạm trong `finally`. Đọc ZIP, kiểm tra hash và mã hóa lại tệp chạy trong worker isolate, có thanh tiến trình. Phiên xem trước để mở quá 1 giờ có thể mất file ZIP do job dọn hằng ngày; khi đó restore báo lỗi và người dùng mở lại file backup.
+8. Khi DB mở lỗi (đang chạy DB in-memory), restore bị chặn (§11).
 
 **Gói Free:** backup chỉ gồm `manifest.json` và `data/*.jsonl`, không có `files/`. `manifest` ghi `attachmentsIncluded: false`. Restore bản này thì attachment có row nhưng thiếu file được bỏ qua và liệt kê ở màn xem trước.
 
@@ -602,9 +608,10 @@ Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Banner 
 
 ### 6.8. App Lock
 
-- `local_auth` với `biometricOnly: false` để cho phép passcode thiết bị. Nếu thiết bị không có khóa màn hình thì không cho bật.
+- `local_auth` với `biometricOnly: false` để cho phép passcode thiết bị. Nếu thiết bị không có khóa màn hình thì không cho bật. Nếu khóa màn hình bị gỡ sau khi đã bật, lần mở khóa kế tiếp tự tắt App Lock và báo "Đã tắt khóa ứng dụng" (người gỡ khóa màn hình phải biết PIN, nên là chủ máy; giữ khóa chỉ nhốt chủ máy ở ngoài).
 - Khóa khi cold start và khi resume sau `lock_timeout_sec` (mặc định 60 s).
 - Khi khóa: overlay che toàn bộ UI (`LockGate` trong `MaterialApp.builder`). Khi App Lock bật, `FLAG_SECURE` được bật qua Platform Channel `com.xocami.smart_warranty/window` (method `setSecure`, xử lý trong `MainActivity`) để chặn screenshot và ẩn nội dung trong recent apps. Thời gian tự khóa chọn được: 0, 60, 300 giây.
+- Khi app vào `inactive` (mở recent apps, kéo thanh thông báo) và App Lock bật, một lớp che phủ ngay để nội dung không lộ trong lúc chờ khóa; quay lại `resumed` mà chưa tới hạn khóa thì bỏ lớp che.
 - Notification ẩn tên item (§6.3).
 - App Lock chỉ chặn mở UI, không thêm lớp mã hóa riêng (DEK đã được Keystore bảo vệ). Tài liệu UI phải mô tả đúng như vậy.
 
@@ -734,7 +741,7 @@ Manifest Android:
 ## 9. Observability
 
 - App không có analytics hay crash reporting; không gửi telemetry nào ra ngoài. Crash và ANR xem qua Android vitals của Play Console.
-- Health check cục bộ: màn "Diagnostics" (ẩn, `/settings/diagnostics`, mở bằng 7 lần chạm dòng Phiên bản trong 3 giây) hiển thị số reminder đã lên lịch, lỗi scheduler gần nhất (`last_scheduler_error`), kích thước dữ liệu.
+- Health check cục bộ: màn "Diagnostics" (ẩn, `/settings/diagnostics`, mở bằng 7 lần chạm dòng Phiên bản trong 3 giây) hiển thị số reminder đã lên lịch, lỗi scheduler gần nhất (`last_scheduler_error`), lỗi ứng dụng gần nhất (`last_app_error`, ghi bởi `FlutterError.onError` và `PlatformDispatcher.onError`), kích thước dữ liệu.
 
 ---
 
@@ -754,7 +761,9 @@ Manifest Android:
 - Repository trả về `Result<T>` (`Ok<T>` | `Err<T>` mang `AppFailure`, `lib/core/utils/result.dart`). `AppFailure` gồm: `ValidationFailure`, `StorageFullFailure`, `NotFoundFailure`, `CryptoFailure`, `PermissionDeniedFailure`, `CancelledFailure`, `BlockedFailure` (mang `BlockReason` của FeatureGate), `UnknownFailure`.
 - UI ánh xạ mỗi failure sang thông báo đã bản địa hóa và hành động gợi ý (thử lại, mở Settings, giải phóng dung lượng).
 - Ghi thất bại giữa chừng: transaction rollback, file `.tmp` bị xóa. Không bao giờ để row DB trỏ tới file chưa ghi xong.
-- `cryptoFailure` khi giải mã field (ví dụ DEK mất sau khi xóa dữ liệu app): hiển thị "Không đọc được dữ liệu đã mã hóa" kèm hướng dẫn restore từ backup. Không crash.
+- Mất DEK khi DB còn (`dataUnreadableProvider`): Home hiện "Mất khóa mã hóa" kèm nút "Đặt lại khóa" (§6.1). Không crash.
+- DB mở lỗi hoặc Keystore không trả lời (`openFailureProvider`, app chạy DB in-memory): Home hiện "Không mở được dữ liệu" kèm nút "Khởi động lại ứng dụng"; ghi dữ liệu, backup, restore và nhập CSV bị chặn để không ghi vào DB trong RAM rồi mất khi khởi động lại.
+- Lỗi không bắt được: `FlutterError.onError` và `PlatformDispatcher.onError` ghi `last_app_error` (xem ở Diagnostics). Các tác vụ sau frame đầu tiên chạy riêng từng việc, một việc lỗi không bỏ qua việc khác.
 
 ---
 
@@ -790,6 +799,7 @@ Golden UI chỉ so trên Linux (CI); ở nơi khác hoặc khi `test/goldens/` c
   6. Kiểm quyền manifest merged (`tool/check_manifest.dart`)
   7. Play App Signing ký lại khi phát hành
 - Workflow thủ công "Update goldens" sinh lại ảnh golden UI (§12).
+- Workflow `.github/workflows/osv.yml` quét `pubspec.lock` bằng OSV-Scanner khi có PR, push `main` và hằng tuần (thứ Hai 03:00 UTC). Có lỗ hổng thì job fail; lỗ hổng chấp nhận được ghi vào `IgnoredVulns` trong `osv-scanner.toml` kèm lý do.
 - Kiểm soát dependency: pin version, `dart pub outdated` hằng tháng; plugin native mới phải review quyền nó thêm vào manifest.
 
 ---
