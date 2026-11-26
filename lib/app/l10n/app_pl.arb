@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Diagnostyka",
   "diagnosticsScheduled": "Zaplanowane przypomnienia",
   "diagnosticsSchedulerError": "Ostatni błąd harmonogramu",
+  "diagnosticsAppError": "Ostatni błąd aplikacji",
   "diagnosticsNone": "Brak",
   "diagnosticsDataSize": "Rozmiar danych",
   "galleryTitle": "Galeria projektu",

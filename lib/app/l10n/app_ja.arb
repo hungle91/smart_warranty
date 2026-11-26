@@ -619,6 +619,7 @@
   "diagnosticsTitle": "診断",
   "diagnosticsScheduled": "予約済みのリマインダー",
   "diagnosticsSchedulerError": "最後のスケジューラーエラー",
+  "diagnosticsAppError": "最後のアプリエラー",
   "diagnosticsNone": "なし",
   "diagnosticsDataSize": "データサイズ",
   "galleryTitle": "デザインギャラリー",

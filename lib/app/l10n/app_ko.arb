@@ -619,6 +619,7 @@
   "diagnosticsTitle": "진단",
   "diagnosticsScheduled": "예약된 알림 일정",
   "diagnosticsSchedulerError": "마지막 스케줄러 오류",
+  "diagnosticsAppError": "마지막 앱 오류",
   "diagnosticsNone": "없음",
   "diagnosticsDataSize": "데이터 크기",
   "galleryTitle": "디자인 갤러리",

@@ -1367,6 +1367,7 @@
   "diagnosticsTitle": "Diagnostics",
   "diagnosticsScheduled": "Scheduled reminders",
   "diagnosticsSchedulerError": "Last scheduler error",
+  "diagnosticsAppError": "Last app error",
   "diagnosticsNone": "None",
   "diagnosticsDataSize": "Data size",
   "galleryTitle": "Design gallery",

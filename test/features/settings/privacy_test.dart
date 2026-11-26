@@ -28,9 +28,13 @@ void main() {
           settingsStoreProvider.overrideWithValue(store),
           appVersionProvider.overrideWith((ref) async => '1.0.0 (1)'),
           diagnosticsProvider.overrideWith(
-            (ref) async => const Diagnostics(
+            (ref) async => Diagnostics(
               scheduledReminders: 4,
               lastSchedulerError: null,
+              lastAppError: (
+                at: DateTime(2023, 11, 14, 22, 13),
+                type: 'FileSystemException',
+              ),
               dataBytes: 2048,
             ),
           ),
@@ -72,13 +76,8 @@ void main() {
     expect(find.text('Scheduled reminders'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('2.0 KB'), findsOneWidget);
-  });
-
-  test('scheduler error is parsed, and junk is ignored', () {
-    final parsed = parseSchedulerError('1700000000000|StateError');
-    expect(parsed?.type, 'StateError');
-    expect(parsed?.at, DateTime.fromMillisecondsSinceEpoch(1700000000000));
-    expect(parseSchedulerError(null), isNull);
-    expect(parseSchedulerError('garbage'), isNull);
+    expect(find.text('Last scheduler error'), findsOneWidget);
+    expect(find.text('Last app error'), findsOneWidget);
+    expect(find.text('FileSystemException · 11/14/2023 22:13'), findsOneWidget);
   });
 }

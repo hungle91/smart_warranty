@@ -2068,6 +2068,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get diagnosticsSchedulerError => '最近一次调度错误';
 
   @override
+  String get diagnosticsAppError => '最近一次应用错误';
+
+  @override
   String get diagnosticsNone => '无';
 
   @override
@@ -4350,6 +4353,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get diagnosticsSchedulerError => '最近一次排程錯誤';
+
+  @override
+  String get diagnosticsAppError => '最近一次 App 錯誤';
 
   @override
   String get diagnosticsNone => '無';

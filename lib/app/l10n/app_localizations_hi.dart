@@ -2145,6 +2145,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get diagnosticsSchedulerError => 'शेड्यूलर की आखिरी त्रुटि';
 
   @override
+  String get diagnosticsAppError => 'ऐप की आखिरी त्रुटि';
+
+  @override
   String get diagnosticsNone => 'कोई नहीं';
 
   @override

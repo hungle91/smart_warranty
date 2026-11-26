@@ -2177,6 +2177,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Ostatni błąd harmonogramu';
 
   @override
+  String get diagnosticsAppError => 'Ostatni błąd aplikacji';
+
+  @override
   String get diagnosticsNone => 'Brak';
 
   @override

@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Diagnostic",
   "diagnosticsScheduled": "Rappels planifiés",
   "diagnosticsSchedulerError": "Dernière erreur du planificateur",
+  "diagnosticsAppError": "Dernière erreur de l’application",
   "diagnosticsNone": "Aucune",
   "diagnosticsDataSize": "Taille des données",
   "galleryTitle": "Galerie de design",

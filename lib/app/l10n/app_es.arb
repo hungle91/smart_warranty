@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Diagnóstico",
   "diagnosticsScheduled": "Recordatorios programados",
   "diagnosticsSchedulerError": "Último error del programador",
+  "diagnosticsAppError": "Último error de la aplicación",
   "diagnosticsNone": "Ninguno",
   "diagnosticsDataSize": "Tamaño de los datos",
   "galleryTitle": "Galería de diseño",

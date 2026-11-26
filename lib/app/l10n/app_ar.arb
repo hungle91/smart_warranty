@@ -619,6 +619,7 @@
   "diagnosticsTitle": "التشخيص",
   "diagnosticsScheduled": "التذكيرات المجدولة",
   "diagnosticsSchedulerError": "آخر خطأ في المجدول",
+  "diagnosticsAppError": "آخر خطأ في التطبيق",
   "diagnosticsNone": "لا شيء",
   "diagnosticsDataSize": "حجم البيانات",
   "galleryTitle": "معرض التصميم",

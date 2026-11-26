@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Tanılama",
   "diagnosticsScheduled": "Zamanlanmış hatırlatıcılar",
   "diagnosticsSchedulerError": "Son zamanlayıcı hatası",
+  "diagnosticsAppError": "Son uygulama hatası",
   "diagnosticsNone": "Yok",
   "diagnosticsDataSize": "Veri boyutu",
   "galleryTitle": "Tasarım galerisi",

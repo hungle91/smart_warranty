@@ -2127,6 +2127,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get diagnosticsSchedulerError => 'ข้อผิดพลาดล่าสุดของตัวตั้งเวลา';
 
   @override
+  String get diagnosticsAppError => 'ข้อผิดพลาดล่าสุดของแอป';
+
+  @override
   String get diagnosticsNone => 'ไม่มี';
 
   @override

@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Diagnose",
   "diagnosticsScheduled": "Geplante Erinnerungen",
   "diagnosticsSchedulerError": "Letzter Planerfehler",
+  "diagnosticsAppError": "Letzter App-Fehler",
   "diagnosticsNone": "Keine",
   "diagnosticsDataSize": "Datengröße",
   "galleryTitle": "Design-Galerie",

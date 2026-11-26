@@ -2173,6 +2173,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Последняя ошибка планировщика';
 
   @override
+  String get diagnosticsAppError => 'Последняя ошибка приложения';
+
+  @override
   String get diagnosticsNone => 'Нет';
 
   @override

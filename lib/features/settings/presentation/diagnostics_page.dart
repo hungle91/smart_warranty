@@ -34,21 +34,22 @@ class DiagnosticsPage extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l.diagnosticsNone)),
         data: (d) {
-          final error = d.lastSchedulerError;
+          Widget errorTile(String title, ErrorStamp? error) => ListTile(
+            title: Text(title),
+            subtitle: Text(
+              error == null
+                  ? l.diagnosticsNone
+                  : '${error.type} · ${DateFormat.yMd().add_Hm().format(error.at)}',
+            ),
+          );
           return ListView(
             children: [
               ListTile(
                 title: Text(l.diagnosticsScheduled),
                 subtitle: Text('${d.scheduledReminders}'),
               ),
-              ListTile(
-                title: Text(l.diagnosticsSchedulerError),
-                subtitle: Text(
-                  error == null
-                      ? l.diagnosticsNone
-                      : '${error.type} · ${DateFormat.yMd().add_Hm().format(error.at)}',
-                ),
-              ),
+              errorTile(l.diagnosticsSchedulerError, d.lastSchedulerError),
+              errorTile(l.diagnosticsAppError, d.lastAppError),
               ListTile(
                 title: Text(l.diagnosticsDataSize),
                 subtitle: Text(

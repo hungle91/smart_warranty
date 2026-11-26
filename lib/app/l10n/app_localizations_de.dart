@@ -2182,6 +2182,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Letzter Planerfehler';
 
   @override
+  String get diagnosticsAppError => 'Letzter App-Fehler';
+
+  @override
   String get diagnosticsNone => 'Keine';
 
   @override

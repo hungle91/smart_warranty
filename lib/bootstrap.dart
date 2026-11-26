@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -24,6 +25,7 @@ import 'core/entitlements/entitlement_service.dart';
 import 'core/entitlements/providers.dart';
 import 'core/entitlements/revenuecat_gateway.dart';
 import 'core/env.dart';
+import 'core/error_stamp.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
 import 'core/providers.dart';
@@ -73,6 +75,18 @@ Future<void> bootstrap() async {
     await seedDefaults(db, DateTime.now);
     settings = {};
   }
+
+  final settingsStore = SettingsStore(db);
+  void recordAppError(Object error) =>
+      unawaited(recordErrorStamp(settingsStore, lastAppErrorKey, error));
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    recordAppError(details.exception);
+  };
+  WidgetsBinding.instance.platformDispatcher.onError = (error, _) {
+    recordAppError(error);
+    return false;
+  };
 
   final exportsDir = Directory(
     p.join((await getTemporaryDirectory()).path, 'exports'),
@@ -178,19 +192,32 @@ Future<void> bootstrap() async {
       // Without the job, reminders still refresh whenever the app opens.
     }
   });
+  // Each cleanup runs on its own, so one failing does not skip the rest.
+  Future<void> runAndRecordError(Future<void> Function() task) async {
+    try {
+      await task();
+    } on Object catch (e) {
+      recordAppError(e);
+    }
+  }
+
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await InsuranceReportBuilder.cleanExports(exportsDir);
-    await BackupWriter.cleanDir(backupDir);
-    await BackupWriter.cleanDir(restoreDir);
+    await runAndRecordError(
+      () => InsuranceReportBuilder.cleanExports(exportsDir),
+    );
+    await runAndRecordError(() => BackupWriter.cleanDir(backupDir));
+    await runAndRecordError(() => BackupWriter.cleanDir(restoreDir));
   });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await value.cleanupOnStart();
-      await SweepOrphanAttachments(
-        DriftAttachmentRepository(db, DateTime.now),
-        attachmentStore,
-        DateTime.now,
-      )();
+      await runAndRecordError(value.cleanupOnStart);
+      await runAndRecordError(
+        SweepOrphanAttachments(
+          DriftAttachmentRepository(db, DateTime.now),
+          attachmentStore,
+          DateTime.now,
+        ).call,
+      );
     });
   }
 

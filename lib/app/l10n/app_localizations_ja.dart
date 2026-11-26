@@ -2083,6 +2083,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get diagnosticsSchedulerError => '最後のスケジューラーエラー';
 
   @override
+  String get diagnosticsAppError => '最後のアプリエラー';
+
+  @override
   String get diagnosticsNone => 'なし';
 
   @override

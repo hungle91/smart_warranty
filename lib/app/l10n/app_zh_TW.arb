@@ -619,6 +619,7 @@
   "diagnosticsTitle": "診斷",
   "diagnosticsScheduled": "已排程的提醒",
   "diagnosticsSchedulerError": "最近一次排程錯誤",
+  "diagnosticsAppError": "最近一次 App 錯誤",
   "diagnosticsNone": "無",
   "diagnosticsDataSize": "資料大小",
   "galleryTitle": "設計圖庫",

@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Diagnose",
   "diagnosticsScheduled": "Geplande herinneringen",
   "diagnosticsSchedulerError": "Laatste planningsfout",
+  "diagnosticsAppError": "Laatste app-fout",
   "diagnosticsNone": "Geen",
   "diagnosticsDataSize": "Gegevensgrootte",
   "galleryTitle": "Ontwerpgalerij",

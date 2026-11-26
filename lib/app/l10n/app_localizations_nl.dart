@@ -2169,6 +2169,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get diagnosticsSchedulerError => 'Laatste planningsfout';
 
   @override
+  String get diagnosticsAppError => 'Laatste app-fout';
+
+  @override
   String get diagnosticsNone => 'Geen';
 
   @override

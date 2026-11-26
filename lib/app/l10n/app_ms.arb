@@ -619,6 +619,7 @@
   "diagnosticsTitle": "Diagnostik",
   "diagnosticsScheduled": "Peringatan berjadual",
   "diagnosticsSchedulerError": "Ralat penjadual terakhir",
+  "diagnosticsAppError": "Ralat aplikasi terakhir",
   "diagnosticsNone": "Tiada",
   "diagnosticsDataSize": "Saiz data",
   "galleryTitle": "Galeri reka bentuk",
