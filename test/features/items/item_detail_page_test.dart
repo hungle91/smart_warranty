@@ -419,8 +419,7 @@ void main() {
       await pumpDetail(tester, [
         item(purchase: DateTime.utc(2026, 1, 31), serial: 'SN-0001234'),
       ]);
-      final card = find.byType(DetailInfoCard);
-      expect(card, findsOneWidget);
+      final card = find.byType(DetailInfoCard).first;
       for (final text in ['31/01/2026', 'Điện Máy Xanh', 'HD-0098214']) {
         expect(
           find.descendant(of: card, matching: find.text(text)),
@@ -441,6 +440,29 @@ void main() {
       expect(find.text('Sản phẩm'), findsNothing);
       expect(find.text('Ghi chú'), findsNothing);
       expect(find.text('Ảnh & giấy tờ (0)'), findsOneWidget);
+      expect(find.byType(AddFileTile), findsOneWidget);
+    });
+
+    testWidgets('the add tile is gone once the item has files', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+      );
+      expect(find.byType(AddFileTile), findsNothing);
+    });
+
+    testWidgets('notes sit in a card', (tester) async {
+      await pumpDetail(tester, [item()]);
+      expect(
+        find.ancestor(
+          of: find.text('Mua cùng bếp từ'),
+          matching: find.byType(Card),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a file in the grid opens the viewer', (tester) async {

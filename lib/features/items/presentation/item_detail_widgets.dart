@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/motion.dart';
+import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import 'item_card.dart';
 import '../../attachments/domain/attachment.dart';
@@ -92,18 +93,25 @@ class DetailSectionTitle extends StatelessWidget {
 
 /// The purchase and product facts in one card, rows split by dividers (design 07).
 class DetailInfoCard extends StatelessWidget {
-  const DetailInfoCard({super.key, required this.rows});
+  const DetailInfoCard({
+    super.key,
+    required this.rows,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: Space.lg,
+      vertical: Space.xs,
+    ),
+  });
 
   final List<Widget> rows;
+
+  /// Zero for rows that bring their own padding, such as list tiles.
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
     child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.lg,
-        vertical: Space.xs,
-      ),
+      padding: padding,
       child: Column(
         children: [
           for (final (i, row) in rows.indexed) ...[
@@ -277,6 +285,53 @@ class AttachmentGridTile extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Stands in for the empty grid so adding the first file is one tap.
+class AddFileTile extends StatelessWidget {
+  const AddFileTile({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final label = AppLocalizations.of(context).attachSheetTitle;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.md),
+          side: BorderSide(color: theme.colorScheme.outline),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(AppIcons.plus, color: theme.colorScheme.primary),
+              const SizedBox(height: Space.xs),
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

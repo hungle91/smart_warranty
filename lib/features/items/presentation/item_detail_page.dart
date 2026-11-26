@@ -232,29 +232,43 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             children: [
               for (final a in attachments) AttachmentGridTile(attachment: a),
               for (var i = 0; i < adding; i++) const AddingTile(),
+              if (attachments.isEmpty && adding == 0)
+                AddFileTile(onTap: () => _addFile(item)),
             ],
           ),
-          const SizedBox(height: Space.sm),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(AppIcons.bell),
-            title: Text(
-              item.remindersEnabled || item.warrantyEnd == null
-                  ? l.detailRemRow(
-                      ref.watch(upcomingRemindersProvider(item.id)),
-                    )
-                  : l.detailRemOff,
-            ),
-            trailing: AppIconButton(
-              label: l.remAdd,
-              icon: AppIcons.plus,
-              onPressed: () => context.push('/reminder/new?item=${item.id}'),
-            ),
-            onTap: () => context.go('/reminders?item=${item.id}'),
+          const SizedBox(height: Space.xl),
+          // Rows that open other screens; "Repair history" joins here in v1.1.
+          DetailInfoCard(
+            padding: EdgeInsets.zero,
+            rows: [
+              ListTile(
+                leading: const Icon(AppIcons.bell),
+                title: Text(
+                  item.remindersEnabled || item.warrantyEnd == null
+                      ? l.detailRemRow(
+                          ref.watch(upcomingRemindersProvider(item.id)),
+                        )
+                      : l.detailRemOff,
+                ),
+                trailing: AppIconButton(
+                  label: l.remAdd,
+                  icon: AppIcons.plus,
+                  onPressed: () =>
+                      context.push('/reminder/new?item=${item.id}'),
+                ),
+                onTap: () => context.go('/reminders?item=${item.id}'),
+              ),
+            ],
           ),
           if (_has(item.notes)) ...[
             DetailSectionTitle(l.fieldNotes),
-            Text(item.notes!, style: theme.textTheme.bodyLarge),
+            Card(
+              margin: EdgeInsets.zero,
+              child: Padding(
+                padding: const EdgeInsets.all(Space.lg),
+                child: Text(item.notes!, style: theme.textTheme.bodyLarge),
+              ),
+            ),
           ],
         ],
       ),
