@@ -146,7 +146,7 @@ Kiến trúc theo **feature-first + layered** (Presentation → Application → 
 | Routing | `go_router` | Deep link nội bộ từ notification (`/item/:id`, `/reminders`) |
 | DB | `drift` + `sqlite3` | Type-safe, migration có test, stream query cho UI reactive |
 | Model | `freezed` (`json_serializable` có trong `dev_dependencies` nhưng chưa dùng; backup/CSV tự ánh xạ JSON) | Entity bất biến, copyWith |
-| Mã hóa | `cryptography` (AES-GCM, PBKDF2) + `flutter_secure_storage` | Key được Keystore/Keychain bảo vệ |
+| Mã hóa | `cryptography` (AES-GCM, PBKDF2) + `flutter_secure_storage`; PBKDF2 của backup chạy native trên Android (channel `com.xocami.smart_warranty/crypto`) | Key được Keystore/Keychain bảo vệ |
 | Ảnh | `image_picker` (Photo Picker), `image` (EXIF, resize, JPEG) | Không cần quyền storage |
 | OCR | `google_mlkit_text_recognition`: recognizer theo script của locale app (Latin mặc định; Chinese cho zh/zh_TW, Japanese ja, Korean ko, Devanagari hi). ru/ar/th cần kiểm chứng ML Kit có hỗ trợ không | On-device |
 | Barcode | `mobile_scanner` | CameraX + ML Kit, iOS hỗ trợ |
@@ -567,9 +567,10 @@ frames: [len u32][ciphertext len + tag 16]   len ≤ 1 MiB
 end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 ```
 
+- **Dẫn xuất khóa:** trên Android, worker isolate gọi channel `com.xocami.smart_warranty/crypto` (method `pbkdf2Sha256`, `SecretKeyFactory("PBKDF2WithHmacSHA256")` chạy trên executor nền của `MainActivity`) qua `BackgroundIsolateBinaryMessenger` (`lib/core/crypto/native_kdf.dart`). Không có channel hoặc channel lỗi thì dùng PBKDF2 Dart (`cryptography`). Khi giải mã, nếu khóa native không mở được frame đầu thì thử lại một lần bằng khóa Dart, để bản sao lưu cũ (khóa Dart) vẫn mở được dù nền tảng mã hóa mật khẩu không phải ASCII khác Dart.
 - Mật khẩu ≥ 8 ký tự, có thanh đo độ mạnh. **Không có cách khôi phục** nếu quên mật khẩu; UI phải nói rõ điều này.
 - **Không dùng DEK cục bộ** cho backup. Backup chỉ phụ thuộc mật khẩu, nên restore được trên máy mới.
-- Ghi theo stream (ZIP → cipher → file tạm `cache/backups/<…>.swbackup`), không giữ toàn bộ trong RAM. Chạy trong isolate. Sau đó người dùng chọn nơi lưu: `MainActivity` mở `ACTION_CREATE_DOCUMENT` và chép file tạm sang (channel `com.xocami.smart_warranty/storage`, method `saveToDocument`). File tạm bị xóa khi app khởi động (`BackupWriter.cleanDir`).
+- Ghi theo stream (ZIP → cipher → file tạm `cache/backups/<…>.swbackup`), không giữ toàn bộ trong RAM. Chạy trong isolate. Sau đó người dùng chọn nơi lưu: `MainActivity` mở `ACTION_CREATE_DOCUMENT` và chép file tạm sang (channel `com.xocami.smart_warranty/storage`, method `saveToDocument`). File tạm được giữ đến khi rời wizard (để nút Chia sẻ dùng), và bị dọn khi app khởi động (`BackupWriter.cleanDir`).
 - Giới hạn mềm 2 GB. Nếu lớn hơn, cảnh báo và cho chọn bỏ ảnh gốc, chỉ giữ thumbnail.
 
 **Restore (merge):**
