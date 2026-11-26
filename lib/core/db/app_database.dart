@@ -84,6 +84,9 @@ class AppDatabase extends _$AppDatabase {
   /// way (an import, a restore, a sync) has to call this afterwards. It also
   /// runs at startup as a safety net. Returns how many rows it had to fix.
   ///
+  /// Call it inside a transaction, so the row updates commit once. It cannot
+  /// open one itself: the migration runs it inside its own `BEGIN`.
+  ///
   /// The v3 migration calls it too, so it reads only columns that exist from
   /// v3 on: a full `select(items)` would ask for columns added later.
   Future<int> reindexSearchKeys() async {

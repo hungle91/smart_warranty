@@ -165,7 +165,7 @@ Future<void> bootstrap() async {
   WidgetsBinding.instance.addPostFrameCallback((_) => entitlements.init());
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
-      await db.reindexSearchKeys();
+      await db.transaction(db.reindexSearchKeys);
     } on Object {
       // Search keys are repaired on the next launch.
     }
