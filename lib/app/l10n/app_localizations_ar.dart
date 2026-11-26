@@ -2330,6 +2330,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unreadableAction => 'استعادة';
 
   @override
+  String get dbUnavailableTitle => 'تعذّر فتح بياناتك';
+
+  @override
+  String get dbUnavailableBody =>
+      'لا تزال بياناتك على هذا الهاتف، لكن التطبيق لم يتمكن من فتحها. أعد تشغيل التطبيق للمحاولة مرة أخرى.';
+
+  @override
+  String get dbUnavailableAction => 'إعادة تشغيل التطبيق';
+
+  @override
   String get settingsLanguageTitle => 'اللغة';
 
   @override

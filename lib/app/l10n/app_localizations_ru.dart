@@ -2315,6 +2315,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unreadableAction => 'Восстановить';
 
   @override
+  String get dbUnavailableTitle => 'Не удаётся открыть данные';
+
+  @override
+  String get dbUnavailableBody =>
+      'Ваши данные по-прежнему на этом телефоне, но приложению не удалось их открыть. Перезапустите приложение, чтобы попробовать снова.';
+
+  @override
+  String get dbUnavailableAction => 'Перезапустить приложение';
+
+  @override
   String get settingsLanguageTitle => 'Язык';
 
   @override

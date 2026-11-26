@@ -666,6 +666,9 @@
   "unreadableTitle": "Data terenkripsi tidak dapat dibaca",
   "unreadableBody": "Data aplikasi mungkin telah terhapus. Pulihkan dari cadangan jika Anda punya.",
   "unreadableAction": "Pulihkan",
+  "dbUnavailableTitle": "Data Anda tidak dapat dibuka",
+  "dbUnavailableBody": "Data Anda masih ada di ponsel ini, tetapi aplikasi tidak dapat membukanya. Mulai ulang aplikasi untuk mencoba lagi.",
+  "dbUnavailableAction": "Mulai ulang aplikasi",
   "settingsLanguageTitle": "Bahasa",
   "settingsLanguageSystem": "Default sistem"
 }

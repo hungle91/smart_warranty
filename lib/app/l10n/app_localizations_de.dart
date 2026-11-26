@@ -2310,6 +2310,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unreadableAction => 'Wiederherstellen';
 
   @override
+  String get dbUnavailableTitle => 'Ihre Daten können nicht geöffnet werden';
+
+  @override
+  String get dbUnavailableBody =>
+      'Ihre Daten sind noch auf diesem Telefon, aber die App konnte sie nicht öffnen. Starten Sie die App neu, um es erneut zu versuchen.';
+
+  @override
+  String get dbUnavailableAction => 'App neu starten';
+
+  @override
   String get settingsLanguageTitle => 'Sprache';
 
   @override

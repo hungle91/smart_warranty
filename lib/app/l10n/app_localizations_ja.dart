@@ -2229,6 +2229,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get unreadableAction => '復元';
 
   @override
+  String get dbUnavailableTitle => 'データを開けません';
+
+  @override
+  String get dbUnavailableBody =>
+      'データはこのスマートフォンに残っていますが、アプリで開けませんでした。アプリを再起動してもう一度お試しください。';
+
+  @override
+  String get dbUnavailableAction => 'アプリを再起動';
+
+  @override
   String get settingsLanguageTitle => '言語';
 
   @override

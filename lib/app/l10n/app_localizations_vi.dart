@@ -2244,6 +2244,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get unreadableAction => 'Khôi phục';
 
   @override
+  String get dbUnavailableTitle => 'Không mở được dữ liệu';
+
+  @override
+  String get dbUnavailableBody =>
+      'Dữ liệu của bạn vẫn còn trên máy, nhưng ứng dụng chưa mở được. Khởi động lại ứng dụng để thử lại.';
+
+  @override
+  String get dbUnavailableAction => 'Khởi động lại ứng dụng';
+
+  @override
   String get settingsLanguageTitle => 'Ngôn ngữ';
 
   @override

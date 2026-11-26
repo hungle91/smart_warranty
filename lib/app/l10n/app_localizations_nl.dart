@@ -2295,6 +2295,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get unreadableAction => 'Herstellen';
 
   @override
+  String get dbUnavailableTitle => 'Je gegevens kunnen niet worden geopend';
+
+  @override
+  String get dbUnavailableBody =>
+      'Je gegevens staan nog op deze telefoon, maar de app kon ze niet openen. Start de app opnieuw om het nog eens te proberen.';
+
+  @override
+  String get dbUnavailableAction => 'App opnieuw starten';
+
+  @override
   String get settingsLanguageTitle => 'Taal';
 
   @override

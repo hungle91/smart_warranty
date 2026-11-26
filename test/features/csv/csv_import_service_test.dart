@@ -91,6 +91,29 @@ void main() {
   setUp(() => env = _Env(7));
   tearDown(() => env.db.close());
 
+  test('a database that failed to open is refused before any write', () async {
+    const failure = UnknownFailure('db open failed');
+    final service = CsvImportService(
+      db: env.db,
+      items: env.items,
+      categories: env.categories,
+      rooms: env.rooms,
+      crypto: Ok(env.crypto),
+      reminders: env.sync,
+      clock: () => _now,
+      dbFailure: failure,
+    );
+
+    final result = await service.import(
+      analyzeCsv(utf8.encode('name\nKettle\n')),
+      fallbackCurrency: 'VND',
+      displayName: _name,
+    );
+
+    expect((result as Err<CsvImportResult>).failure, same(failure));
+    expect(await env.live(), isEmpty);
+  });
+
   test(
     'exports then imports into a fresh database with the same data',
     () async {

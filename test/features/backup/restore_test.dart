@@ -224,12 +224,13 @@ void main() {
         migrator: migrator ?? const BackupMigrator(),
       );
 
-  RestoreService service(_Env env) => RestoreService(
+  RestoreService service(_Env env, {AppFailure? dbFailure}) => RestoreService(
     db: env.db,
     crypto: Ok(env.crypto),
     store: Ok(env.store),
     processor: AttachmentProcessor(_NoPdf()),
     reminders: sync,
+    dbFailure: dbFailure,
   );
 
   Future<RestoreSession> open(File f, {BackupReader? r}) async =>
@@ -390,6 +391,27 @@ void main() {
       sync.failing = true;
       final summary = await restore(await backup(source));
       expect(summary.added, 1);
+    },
+  );
+
+  test(
+    'a database that failed to open is refused and the session disposed',
+    () async {
+      final washer = await source.add('Washer');
+      await source.attach('a1', washer.id, sampleJpg());
+      final file = await backup(source);
+      const failure = UnknownFailure('db open failed');
+
+      final result = await service(
+        target,
+        dbFailure: failure,
+      ).apply(await open(file));
+
+      expect((result as Err<RestoreSummary>).failure, same(failure));
+      expect(await target.db.select(target.db.items).get(), isEmpty);
+      expect(await target.db.select(target.db.attachments).get(), isEmpty);
+      expect(sync.syncAllCalls, 0);
+      expect(leftovers(), isEmpty);
     },
   );
 

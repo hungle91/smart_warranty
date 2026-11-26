@@ -666,6 +666,9 @@
   "unreadableTitle": "Nie można odczytać zaszyfrowanych danych",
   "unreadableBody": "Dane aplikacji mogły zostać wymazane. Jeśli masz kopię zapasową, przywróć dane z niej.",
   "unreadableAction": "Przywróć",
+  "dbUnavailableTitle": "Nie można otworzyć danych",
+  "dbUnavailableBody": "Twoje dane nadal są na tym telefonie, ale aplikacja nie mogła ich otworzyć. Uruchom aplikację ponownie, aby spróbować jeszcze raz.",
+  "dbUnavailableAction": "Uruchom ponownie",
   "settingsLanguageTitle": "Język",
   "settingsLanguageSystem": "Domyślny systemowy"
 }

@@ -666,6 +666,9 @@
   "unreadableTitle": "Die verschlüsselten Daten können nicht gelesen werden",
   "unreadableBody": "Die Daten der App wurden möglicherweise gelöscht. Stellen Sie sie aus einer Sicherung wieder her, falls vorhanden.",
   "unreadableAction": "Wiederherstellen",
+  "dbUnavailableTitle": "Ihre Daten können nicht geöffnet werden",
+  "dbUnavailableBody": "Ihre Daten sind noch auf diesem Telefon, aber die App konnte sie nicht öffnen. Starten Sie die App neu, um es erneut zu versuchen.",
+  "dbUnavailableAction": "App neu starten",
   "settingsLanguageTitle": "Sprache",
   "settingsLanguageSystem": "Systemstandard"
 }

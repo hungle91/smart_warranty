@@ -2214,6 +2214,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unreadableAction => '恢复';
 
   @override
+  String get dbUnavailableTitle => '无法打开你的数据';
+
+  @override
+  String get dbUnavailableBody => '你的数据仍在这部手机上，但应用无法打开。请重启应用后重试。';
+
+  @override
+  String get dbUnavailableAction => '重启应用';
+
+  @override
   String get settingsLanguageTitle => '语言';
 
   @override
@@ -4442,6 +4451,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get unreadableAction => '還原';
+
+  @override
+  String get dbUnavailableTitle => '無法開啟你的資料';
+
+  @override
+  String get dbUnavailableBody => '你的資料仍在這支手機上，但應用程式無法開啟。請重新啟動應用程式後再試一次。';
+
+  @override
+  String get dbUnavailableAction => '重新啟動應用程式';
 
   @override
   String get settingsLanguageTitle => '語言';

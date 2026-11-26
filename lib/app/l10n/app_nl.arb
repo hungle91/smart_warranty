@@ -666,6 +666,9 @@
   "unreadableTitle": "De versleutelde gegevens kunnen niet worden gelezen",
   "unreadableBody": "De gegevens van de app zijn mogelijk gewist. Herstel vanaf een back-up als je er een hebt.",
   "unreadableAction": "Herstellen",
+  "dbUnavailableTitle": "Je gegevens kunnen niet worden geopend",
+  "dbUnavailableBody": "Je gegevens staan nog op deze telefoon, maar de app kon ze niet openen. Start de app opnieuw om het nog eens te proberen.",
+  "dbUnavailableAction": "App opnieuw starten",
   "settingsLanguageTitle": "Taal",
   "settingsLanguageSystem": "Systeemstandaard"
 }

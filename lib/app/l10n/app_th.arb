@@ -666,6 +666,9 @@
   "unreadableTitle": "ไม่สามารถอ่านข้อมูลที่เข้ารหัสได้",
   "unreadableBody": "ข้อมูลของแอปอาจถูกลบไปแล้ว กู้คืนจากข้อมูลสำรองหากมี",
   "unreadableAction": "กู้คืน",
+  "dbUnavailableTitle": "เปิดข้อมูลของคุณไม่ได้",
+  "dbUnavailableBody": "ข้อมูลของคุณยังอยู่ในโทรศัพท์เครื่องนี้ แต่แอปเปิดไม่ได้ รีสตาร์ทแอปเพื่อลองอีกครั้ง",
+  "dbUnavailableAction": "รีสตาร์ทแอป",
   "settingsLanguageTitle": "ภาษา",
   "settingsLanguageSystem": "ค่าเริ่มต้นของระบบ"
 }

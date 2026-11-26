@@ -666,6 +666,9 @@
   "unreadableTitle": "تعذّرت قراءة البيانات المشفرة",
   "unreadableBody": "ربما تم مسح بيانات التطبيق. استعدها من نسخة احتياطية إن كانت لديك.",
   "unreadableAction": "استعادة",
+  "dbUnavailableTitle": "تعذّر فتح بياناتك",
+  "dbUnavailableBody": "لا تزال بياناتك على هذا الهاتف، لكن التطبيق لم يتمكن من فتحها. أعد تشغيل التطبيق للمحاولة مرة أخرى.",
+  "dbUnavailableAction": "إعادة تشغيل التطبيق",
   "settingsLanguageTitle": "اللغة",
   "settingsLanguageSystem": "افتراضي النظام"
 }

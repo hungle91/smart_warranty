@@ -2229,6 +2229,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get unreadableAction => '복원';
 
   @override
+  String get dbUnavailableTitle => '데이터를 열 수 없습니다';
+
+  @override
+  String get dbUnavailableBody =>
+      '데이터는 이 휴대전화에 그대로 있지만 앱에서 열지 못했습니다. 앱을 다시 시작하여 다시 시도하세요.';
+
+  @override
+  String get dbUnavailableAction => '앱 다시 시작';
+
+  @override
   String get settingsLanguageTitle => '언어';
 
   @override

@@ -2290,6 +2290,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get unreadableAction => 'Pulihkan';
 
   @override
+  String get dbUnavailableTitle => 'Data anda tidak dapat dibuka';
+
+  @override
+  String get dbUnavailableBody =>
+      'Data anda masih ada dalam telefon ini, tetapi apl tidak dapat membukanya. Mulakan semula apl untuk mencuba lagi.';
+
+  @override
+  String get dbUnavailableAction => 'Mulakan semula apl';
+
+  @override
   String get settingsLanguageTitle => 'Bahasa';
 
   @override

@@ -2306,6 +2306,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get unreadableAction => 'Restaurer';
 
   @override
+  String get dbUnavailableTitle => 'Impossible d\'ouvrir vos données';
+
+  @override
+  String get dbUnavailableBody =>
+      'Vos données sont toujours sur ce téléphone, mais l\'application n\'a pas pu les ouvrir. Redémarrez l\'application pour réessayer.';
+
+  @override
+  String get dbUnavailableAction => 'Redémarrer l\'application';
+
+  @override
   String get settingsLanguageTitle => 'Langue';
 
   @override

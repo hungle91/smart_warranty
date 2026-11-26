@@ -666,6 +666,9 @@
   "unreadableTitle": "Impossible de lire les données chiffrées",
   "unreadableBody": "Les données de l’application ont peut-être été effacées. Restaurez une sauvegarde si vous en avez une.",
   "unreadableAction": "Restaurer",
+  "dbUnavailableTitle": "Impossible d'ouvrir vos données",
+  "dbUnavailableBody": "Vos données sont toujours sur ce téléphone, mais l'application n'a pas pu les ouvrir. Redémarrez l'application pour réessayer.",
+  "dbUnavailableAction": "Redémarrer l'application",
   "settingsLanguageTitle": "Langue",
   "settingsLanguageSystem": "Par défaut du système"
 }

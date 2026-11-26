@@ -1105,6 +1105,9 @@
   "unreadableTitle": "Không đọc được dữ liệu đã mã hóa",
   "unreadableBody": "Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có.",
   "unreadableAction": "Khôi phục",
+  "dbUnavailableTitle": "Không mở được dữ liệu",
+  "dbUnavailableBody": "Dữ liệu của bạn vẫn còn trên máy, nhưng ứng dụng chưa mở được. Khởi động lại ứng dụng để thử lại.",
+  "dbUnavailableAction": "Khởi động lại ứng dụng",
   "settingsLanguageTitle": "Ngôn ngữ",
   "settingsLanguageSystem": "Theo hệ thống"
 }

@@ -2291,6 +2291,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get unreadableAction => 'Pulihkan';
 
   @override
+  String get dbUnavailableTitle => 'Data Anda tidak dapat dibuka';
+
+  @override
+  String get dbUnavailableBody =>
+      'Data Anda masih ada di ponsel ini, tetapi aplikasi tidak dapat membukanya. Mulai ulang aplikasi untuk mencoba lagi.';
+
+  @override
+  String get dbUnavailableAction => 'Mulai ulang aplikasi';
+
+  @override
   String get settingsLanguageTitle => 'Bahasa';
 
   @override

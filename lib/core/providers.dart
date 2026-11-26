@@ -56,6 +56,6 @@ final clockProvider = Provider<Clock>((ref) => DateTime.now);
 /// cannot be read.
 final dataUnreadableProvider = Provider<bool>((ref) => false);
 
-final dbFailureProvider = Provider<AppFailure?>(
-  (ref) => throw UnimplementedError('override in bootstrap'),
-);
+/// Set when the database file failed to open and the app runs on an
+/// in-memory stand-in whose writes vanish on the next launch.
+final dbFailureProvider = Provider<AppFailure?>((ref) => null);

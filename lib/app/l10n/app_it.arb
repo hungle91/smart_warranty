@@ -666,6 +666,9 @@
   "unreadableTitle": "Impossibile leggere i dati cifrati",
   "unreadableBody": "I dati dell’app potrebbero essere stati cancellati. Se hai un backup, ripristinalo.",
   "unreadableAction": "Ripristina",
+  "dbUnavailableTitle": "Impossibile aprire i tuoi dati",
+  "dbUnavailableBody": "I tuoi dati sono ancora su questo telefono, ma l'app non è riuscita ad aprirli. Riavvia l'app per riprovare.",
+  "dbUnavailableAction": "Riavvia l'app",
   "settingsLanguageTitle": "Lingua",
   "settingsLanguageSystem": "Predefinita di sistema"
 }

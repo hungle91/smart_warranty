@@ -2320,6 +2320,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get unreadableAction => 'Przywróć';
 
   @override
+  String get dbUnavailableTitle => 'Nie można otworzyć danych';
+
+  @override
+  String get dbUnavailableBody =>
+      'Twoje dane nadal są na tym telefonie, ale aplikacja nie mogła ich otworzyć. Uruchom aplikację ponownie, aby spróbować jeszcze raz.';
+
+  @override
+  String get dbUnavailableAction => 'Uruchom ponownie';
+
+  @override
   String get settingsLanguageTitle => 'Język';
 
   @override

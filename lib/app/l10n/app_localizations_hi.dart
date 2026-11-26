@@ -2283,6 +2283,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get unreadableAction => 'पुनर्स्थापित करें';
 
   @override
+  String get dbUnavailableTitle => 'आपका डेटा नहीं खुल सका';
+
+  @override
+  String get dbUnavailableBody =>
+      'आपका डेटा अभी भी इस फ़ोन पर है, लेकिन ऐप उसे खोल नहीं सका। फिर से कोशिश करने के लिए ऐप को रीस्टार्ट करें।';
+
+  @override
+  String get dbUnavailableAction => 'ऐप रीस्टार्ट करें';
+
+  @override
   String get settingsLanguageTitle => 'भाषा';
 
   @override

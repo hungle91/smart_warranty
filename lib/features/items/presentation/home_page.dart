@@ -11,6 +11,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../backup/presentation/backup_reminder_banner.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
+import '../../settings/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -69,6 +70,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
     final list = items.value;
     final unreadable = ref.watch(dataUnreadableProvider);
+    final dbFailed = ref.watch(dbFailureProvider) != null;
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
     final summary = ref.watch(summaryProvider).value;
     final attention = ref.watch(attentionItemsProvider).value ?? const [];
@@ -112,6 +114,17 @@ class _HomePageState extends ConsumerState<HomePage> {
             const HomeHeader(),
             Expanded(
               child: switch (list) {
+                // The real file is intact; a restart may open it, a restore
+                // would only fill the in-memory stand-in.
+                _ when dbFailed => EmptyState(
+                  icon: AppIcons.warningCircle,
+                  title: l.dbUnavailableTitle,
+                  description: l.dbUnavailableBody,
+                  action: FilledButton(
+                    onPressed: () => ref.read(appRestarterProvider)(),
+                    child: Text(l.dbUnavailableAction),
+                  ),
+                ),
                 _ when unreadable => EmptyState(
                   icon: AppIcons.lock,
                   title: l.unreadableTitle,

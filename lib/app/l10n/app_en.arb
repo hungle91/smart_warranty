@@ -1377,6 +1377,9 @@
   "unreadableTitle": "Can't read the encrypted data",
   "unreadableBody": "The app's data may have been erased. Restore from a backup if you have one.",
   "unreadableAction": "Restore",
+  "dbUnavailableTitle": "Can't open your data",
+  "dbUnavailableBody": "Your data is still on this phone, but the app couldn't open it. Restart the app to try again.",
+  "dbUnavailableAction": "Restart app",
   "settingsLanguageTitle": "Language",
   "settingsLanguageSystem": "System default"
 }

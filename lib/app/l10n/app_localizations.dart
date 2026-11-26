@@ -4009,6 +4009,24 @@ abstract class AppLocalizations {
   /// **'Restore'**
   String get unreadableAction;
 
+  /// No description provided for @dbUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open your data'**
+  String get dbUnavailableTitle;
+
+  /// No description provided for @dbUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is still on this phone, but the app couldn\'t open it. Restart the app to try again.'**
+  String get dbUnavailableBody;
+
+  /// No description provided for @dbUnavailableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart app'**
+  String get dbUnavailableAction;
+
   /// No description provided for @settingsLanguageTitle.
   ///
   /// In en, this message translates to:

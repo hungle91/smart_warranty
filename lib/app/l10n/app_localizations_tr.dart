@@ -2286,6 +2286,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get unreadableAction => 'Geri yükle';
 
   @override
+  String get dbUnavailableTitle => 'Verileriniz açılamıyor';
+
+  @override
+  String get dbUnavailableBody =>
+      'Verileriniz hâlâ bu telefonda, ancak uygulama bunları açamadı. Tekrar denemek için uygulamayı yeniden başlatın.';
+
+  @override
+  String get dbUnavailableAction => 'Uygulamayı yeniden başlat';
+
+  @override
   String get settingsLanguageTitle => 'Dil';
 
   @override

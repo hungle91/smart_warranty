@@ -2277,6 +2277,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get unreadableAction => 'กู้คืน';
 
   @override
+  String get dbUnavailableTitle => 'เปิดข้อมูลของคุณไม่ได้';
+
+  @override
+  String get dbUnavailableBody =>
+      'ข้อมูลของคุณยังอยู่ในโทรศัพท์เครื่องนี้ แต่แอปเปิดไม่ได้ รีสตาร์ทแอปเพื่อลองอีกครั้ง';
+
+  @override
+  String get dbUnavailableAction => 'รีสตาร์ทแอป';
+
+  @override
   String get settingsLanguageTitle => 'ภาษา';
 
   @override

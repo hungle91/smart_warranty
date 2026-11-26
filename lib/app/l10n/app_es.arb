@@ -666,6 +666,9 @@
   "unreadableTitle": "No se pueden leer los datos cifrados",
   "unreadableBody": "Es posible que los datos de la aplicación se hayan borrado. Restaure una copia de seguridad si tiene una.",
   "unreadableAction": "Restaurar",
+  "dbUnavailableTitle": "No se pueden abrir sus datos",
+  "dbUnavailableBody": "Sus datos siguen en este teléfono, pero la app no pudo abrirlos. Reinicie la app para volver a intentarlo.",
+  "dbUnavailableAction": "Reiniciar la app",
   "settingsLanguageTitle": "Idioma",
   "settingsLanguageSystem": "Predeterminado del sistema"
 }

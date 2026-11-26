@@ -666,6 +666,9 @@
   "unreadableTitle": "Não é possível ler os dados criptografados",
   "unreadableBody": "Os dados do app podem ter sido apagados. Restaure a partir de um backup, se tiver um.",
   "unreadableAction": "Restaurar",
+  "dbUnavailableTitle": "Não foi possível abrir seus dados",
+  "dbUnavailableBody": "Seus dados ainda estão neste telefone, mas o app não conseguiu abri-los. Reinicie o app para tentar novamente.",
+  "dbUnavailableAction": "Reiniciar o app",
   "settingsLanguageTitle": "Idioma",
   "settingsLanguageSystem": "Padrão do sistema"
 }

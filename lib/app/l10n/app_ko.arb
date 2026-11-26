@@ -666,6 +666,9 @@
   "unreadableTitle": "암호화된 데이터를 읽을 수 없어요",
   "unreadableBody": "앱 데이터가 지워졌을 수 있어요. 백업이 있다면 복원해 주세요.",
   "unreadableAction": "복원",
+  "dbUnavailableTitle": "데이터를 열 수 없습니다",
+  "dbUnavailableBody": "데이터는 이 휴대전화에 그대로 있지만 앱에서 열지 못했습니다. 앱을 다시 시작하여 다시 시도하세요.",
+  "dbUnavailableAction": "앱 다시 시작",
   "settingsLanguageTitle": "언어",
   "settingsLanguageSystem": "시스템 기본값"
 }

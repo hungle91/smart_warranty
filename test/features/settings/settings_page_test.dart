@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
@@ -52,7 +53,11 @@ void main() {
   late bool canLaunch;
   late List<String> shared;
 
-  Future<void> pump(WidgetTester tester, {String locale = 'en'}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    String locale = 'en',
+    AppFailure? dbFailure,
+  }) async {
     tester.view.physicalSize = const Size(800, 6000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -65,6 +70,7 @@ void main() {
       ProviderScope(
         overrides: [
           initialSettingsProvider.overrideWithValue(const {}),
+          dbFailureProvider.overrideWithValue(dbFailure),
           settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
           reminderSyncProvider.overrideWithValue(_NoSync()),
           dataWiperProvider.overrideWithValue(wiper),
@@ -114,6 +120,30 @@ void main() {
       expect(y, greaterThan(last), reason: h);
       last = y;
     }
+  });
+
+  ListTile tile(WidgetTester tester, String title) => tester.widget<ListTile>(
+    find.ancestor(of: find.text(title), matching: find.byType(ListTile)),
+  );
+
+  const dbTiles = ['Back up', 'Restore', 'Import CSV'];
+
+  testWidgets('backup, restore and CSV import are open normally', (
+    tester,
+  ) async {
+    await pump(tester);
+    for (final t in dbTiles) {
+      expect(tile(tester, t).enabled, isTrue, reason: t);
+    }
+  });
+
+  testWidgets('a database that failed to open disables backup, restore, '
+      'and CSV import', (tester) async {
+    await pump(tester, dbFailure: const UnknownFailure('db open failed'));
+    for (final t in dbTiles) {
+      expect(tile(tester, t).enabled, isFalse, reason: t);
+    }
+    expect(find.text("Can't open your data"), findsNWidgets(dbTiles.length));
   });
 
   testWidgets('wipe stays disabled until the word matches', (tester) async {

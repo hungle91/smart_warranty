@@ -666,6 +666,9 @@
   "unreadableTitle": "無法讀取加密資料",
   "unreadableBody": "App 的資料可能已被清除。如果有備份，請從備份還原。",
   "unreadableAction": "還原",
+  "dbUnavailableTitle": "無法開啟你的資料",
+  "dbUnavailableBody": "你的資料仍在這支手機上，但應用程式無法開啟。請重新啟動應用程式後再試一次。",
+  "dbUnavailableAction": "重新啟動應用程式",
   "settingsLanguageTitle": "語言",
   "settingsLanguageSystem": "跟隨系統"
 }

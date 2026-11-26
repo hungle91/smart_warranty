@@ -666,6 +666,9 @@
   "unreadableTitle": "Tidak dapat membaca data yang disulitkan",
   "unreadableBody": "Data aplikasi mungkin telah dihapuskan. Pulihkan daripada sandaran jika anda ada.",
   "unreadableAction": "Pulihkan",
+  "dbUnavailableTitle": "Data anda tidak dapat dibuka",
+  "dbUnavailableBody": "Data anda masih ada dalam telefon ini, tetapi apl tidak dapat membukanya. Mulakan semula apl untuk mencuba lagi.",
+  "dbUnavailableAction": "Mulakan semula apl",
   "settingsLanguageTitle": "Bahasa",
   "settingsLanguageSystem": "Lalai sistem"
 }

@@ -17,6 +17,7 @@ class RestoreService {
     required this.store,
     required this.processor,
     required this.reminders,
+    this.dbFailure,
   });
 
   final AppDatabase db;
@@ -24,6 +25,10 @@ class RestoreService {
   final Result<AttachmentStore> store;
   final AttachmentProcessor processor;
   final ReminderSync reminders;
+
+  /// Set when the real database failed to open and [db] is a throwaway
+  /// in-memory one: a restore into it would vanish on the next launch.
+  final AppFailure? dbFailure;
 
   /// Merges the backup into this phone's data and disposes [session].
   Future<Result<RestoreSummary>> apply(
@@ -37,6 +42,7 @@ class RestoreService {
     };
     final input = InputFileStream(session.zip.path);
     try {
+      if (dbFailure case final failure?) return Err(failure);
       final c = crypto;
       final s = store;
       if (c is! Ok<CryptoService> || s is! Ok<AttachmentStore>) {

@@ -666,6 +666,9 @@
   "unreadableTitle": "Şifreli veriler okunamıyor",
   "unreadableBody": "Uygulama verileri silinmiş olabilir. Yedeğiniz varsa oradan geri yükleyin.",
   "unreadableAction": "Geri yükle",
+  "dbUnavailableTitle": "Verileriniz açılamıyor",
+  "dbUnavailableBody": "Verileriniz hâlâ bu telefonda, ancak uygulama bunları açamadı. Tekrar denemek için uygulamayı yeniden başlatın.",
+  "dbUnavailableAction": "Uygulamayı yeniden başlat",
   "settingsLanguageTitle": "Dil",
   "settingsLanguageSystem": "Sistem varsayılanı"
 }
