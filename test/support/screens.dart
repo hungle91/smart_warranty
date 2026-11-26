@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +13,10 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/csv/domain/csv_file_picker.dart';
+import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
+import 'package:smart_warranty/features/csv/providers.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
@@ -37,6 +44,39 @@ Widget itemFormScreen({
     if (now != null) clockProvider.overrideWithValue(() => now),
   ],
   child: goldenApp(brightness: brightness, home: const ItemFormPage()),
+);
+
+class _CsvPicker implements CsvFilePicker {
+  const _CsvPicker();
+
+  @override
+  Future<Result<CsvPicked?>> pick() async => Ok(
+    CsvPicked(
+      'do-gia-dung.csv',
+      Uint8List.fromList(
+        utf8.encode(
+          'Tên,Ngày mua,Giá,Thời hạn BH,Ghi chú khác\n'
+          'Tivi Samsung 55,12/11/2025,14990000,24,Mua trả góp\n'
+          'Tủ lạnh LG,03/02/2025,abc,12,\n',
+        ),
+      ),
+    ),
+  );
+}
+
+/// CSV import before a file is picked; tap "Chọn tệp" to reach the matcher.
+Widget csvImportScreen({
+  Brightness brightness = Brightness.light,
+  DateTime? now,
+}) => ProviderScope(
+  overrides: [
+    csvFilePickerProvider.overrideWithValue(const _CsvPicker()),
+    itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+    initialSettingsProvider.overrideWithValue(const {}),
+    deviceLocaleProvider.overrideWithValue('vi_VN'),
+    if (now != null) clockProvider.overrideWithValue(() => now),
+  ],
+  child: goldenApp(brightness: brightness, home: const CsvImportPage()),
 );
 
 /// The paywall with three offers. Call inside a test: it registers the teardown.

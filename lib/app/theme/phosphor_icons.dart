@@ -442,6 +442,12 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const arrowRight = IconData(
+    0xe06c,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const fileText = IconData(
     0xe23a,
     fontFamily: 'PhosphorRegular',

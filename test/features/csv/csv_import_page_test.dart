@@ -156,13 +156,12 @@ void main() {
   }
 
   Future<void> tapImport(WidgetTester tester) async {
-    await tester.tap(find.text('Import').last);
+    await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
   }
 
-  bool importEnabled(WidgetTester tester) => tester
-      .widget<FilledButton>(find.widgetWithText(FilledButton, 'Import'))
-      .enabled;
+  bool importEnabled(WidgetTester tester) =>
+      tester.widget<FilledButton>(find.byType(FilledButton)).enabled;
 
   testWidgets('a column the dictionary cannot place shows in the matcher', (
     tester,
@@ -172,7 +171,12 @@ void main() {
     await choose(tester);
     expect(find.text('Mystery'), findsOneWidget);
     expect(find.text('Not recognised'), findsOneWidget);
-    expect(find.text('home.csv · 1 rows · 2 columns'), findsOneWidget);
+    expect(find.text('home.csv'), findsOneWidget);
+    expect(
+      find.text('1 row · 2 columns · detected automatically'),
+      findsOneWidget,
+    );
+    expect(find.text('Import 1 row'), findsOneWidget);
   });
 
   testWidgets('import stays off until a column is matched to Name', (
@@ -213,15 +217,42 @@ void main() {
     expect(importer.calls.single.mapping!.columns.values.single, 1);
   });
 
-  testWidgets('the preview shows the first three rows as matched', (
+  testWidgets('the preview reads the first row with content as the import', (
     tester,
   ) async {
-    picker.next = _file('name,price\nA,1\nB,2\nC,3\nD,4\n');
+    picker.next = _file(
+      'name,price,currency,purchase_date,warranty_months\n'
+      ',,,,\n'
+      'TV,15.5,USD,12/11/2025,24\n'
+      'Radio,2,USD,,\n',
+    );
     await pump(tester);
     await choose(tester);
-    expect(find.text('First 3 rows'), findsOneWidget);
-    expect(find.text('Name: C'), findsOneWidget);
-    expect(find.text('Name: D'), findsNothing);
+    expect(
+      find.text('2 rows · 5 columns · detected automatically'),
+      findsOneWidget,
+    );
+    expect(find.text('Import 2 rows'), findsOneWidget);
+    expect(find.text('Preview of the first row'), findsOneWidget);
+    expect(find.text('Row 3'), findsOneWidget);
+    expect(find.text(r'$15.50'), findsOneWidget);
+    expect(find.text('11/12/2025'), findsOneWidget);
+    expect(find.text('24 months'), findsOneWidget);
+    expect(find.text('Radio'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('csv-col-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Skip').last);
+    await tester.pumpAndSettle();
+    expect(find.text(r'$15.50'), findsNothing);
+  });
+
+  testWidgets('a preview row the import would reject says why', (tester) async {
+    picker.next = _file('name,purchase_date\nTV,31/02/2025\n');
+    await pump(tester);
+    await choose(tester);
+    expect(find.text('Date is not valid'), findsOneWidget);
+    expect(find.text('31/02/2025'), findsNWidgets(2));
   });
 
   testWidgets('a file with no data rows stays on the picker with a message', (

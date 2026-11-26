@@ -2013,9 +2013,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get csvErrEmpty => 'File tidak memiliki baris data.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows baris · $columns kolom';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows baris · $columns kolom';
   }
+
+  @override
+  String get csvAutoDetected => 'terdeteksi otomatis';
 
   @override
   String get csvMapTitle => 'Cocokkan kolom dengan kolom Smart Warranty';
@@ -2027,19 +2030,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get csvMapUnrecognized => 'Tidak dikenali';
 
   @override
-  String csvMapSample(String sample) {
-    return 'mis. $sample';
-  }
+  String get csvMapFileColumn => 'Kolom di file';
 
   @override
   String get csvMapNameRequired =>
       'Cocokkan satu kolom dengan Nama untuk melanjutkan';
 
   @override
-  String get csvPreviewTitle => '3 baris pertama';
+  String get csvPreviewTitle => 'Pratinjau baris pertama';
 
   @override
-  String get csvImportAction => 'Impor';
+  String csvPreviewRow(int row) {
+    return 'Baris $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return 'Impor $count baris';
+  }
 
   @override
   String get csvImportFailed =>

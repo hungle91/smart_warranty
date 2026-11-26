@@ -3490,8 +3490,14 @@ abstract class AppLocalizations {
   /// No description provided for @csvFileSummary.
   ///
   /// In en, this message translates to:
-  /// **'{name} · {rows} rows · {columns} columns'**
-  String csvFileSummary(String name, int rows, int columns);
+  /// **'{rows, plural, =1{1 row} other{{rows} rows}} · {columns, plural, =1{1 column} other{{columns} columns}}'**
+  String csvFileSummary(int rows, int columns);
+
+  /// No description provided for @csvAutoDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'detected automatically'**
+  String get csvAutoDetected;
 
   /// No description provided for @csvMapTitle.
   ///
@@ -3511,11 +3517,11 @@ abstract class AppLocalizations {
   /// **'Not recognised'**
   String get csvMapUnrecognized;
 
-  /// No description provided for @csvMapSample.
+  /// No description provided for @csvMapFileColumn.
   ///
   /// In en, this message translates to:
-  /// **'e.g. {sample}'**
-  String csvMapSample(String sample);
+  /// **'Column in file'**
+  String get csvMapFileColumn;
 
   /// No description provided for @csvMapNameRequired.
   ///
@@ -3526,14 +3532,20 @@ abstract class AppLocalizations {
   /// No description provided for @csvPreviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'First 3 rows'**
+  /// **'Preview of the first row'**
   String get csvPreviewTitle;
 
-  /// No description provided for @csvImportAction.
+  /// No description provided for @csvPreviewRow.
   ///
   /// In en, this message translates to:
-  /// **'Import'**
-  String get csvImportAction;
+  /// **'Row {row}'**
+  String csvPreviewRow(int row);
+
+  /// No description provided for @csvImportRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 row} other{Import {count} rows}}'**
+  String csvImportRows(int count);
 
   /// No description provided for @csvImportFailed.
   ///

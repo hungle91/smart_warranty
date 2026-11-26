@@ -1958,9 +1958,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get csvErrEmpty => 'ファイルにデータ行がありません。';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows行 · $columns列';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows行 · $columns列';
   }
+
+  @override
+  String get csvAutoDetected => '自動認識済み';
 
   @override
   String get csvMapTitle => '列を Smart Warranty の項目に対応付ける';
@@ -1972,18 +1975,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get csvMapUnrecognized => '認識できません';
 
   @override
-  String csvMapSample(String sample) {
-    return '例：$sample';
-  }
+  String get csvMapFileColumn => 'ファイルの列';
 
   @override
   String get csvMapNameRequired => '続けるには「名前」に列を対応付けてください';
 
   @override
-  String get csvPreviewTitle => '最初の3行';
+  String get csvPreviewTitle => '最初の行のプレビュー';
 
   @override
-  String get csvImportAction => '読み込む';
+  String csvPreviewRow(int row) {
+    return '$row行目';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return '$count行を読み込む';
+  }
 
   @override
   String get csvImportFailed => '読み込めませんでした。何も追加されていません。';

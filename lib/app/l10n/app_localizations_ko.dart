@@ -1957,9 +1957,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get csvErrEmpty => '파일에 데이터 행이 없어요.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows행 · $columns열';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows행 · $columns열';
   }
+
+  @override
+  String get csvAutoDetected => '자동 인식됨';
 
   @override
   String get csvMapTitle => '열을 Smart Warranty 항목에 맞추기';
@@ -1971,18 +1974,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get csvMapUnrecognized => '인식되지 않음';
 
   @override
-  String csvMapSample(String sample) {
-    return '예: $sample';
-  }
+  String get csvMapFileColumn => '파일의 열';
 
   @override
   String get csvMapNameRequired => '계속하려면 이름에 열을 맞춰 주세요';
 
   @override
-  String get csvPreviewTitle => '처음 3개 행';
+  String get csvPreviewTitle => '첫 행 미리보기';
 
   @override
-  String get csvImportAction => '가져오기';
+  String csvPreviewRow(int row) {
+    return '$row행';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return '$count행 가져오기';
+  }
 
   @override
   String get csvImportFailed => '가져올 수 없어요. 아무것도 추가되지 않았어요.';

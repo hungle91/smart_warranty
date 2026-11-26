@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
@@ -148,6 +149,28 @@ void main() {
         await expectLater(
           find.byType(ItemFormPage),
           matchesGoldenFile('item_form_errors_${brightness.name}.png'),
+        );
+      },
+    );
+
+    final csvGolden = 'csv_import_map_${brightness.name}.png';
+    testWidgets(
+      'csv import matcher ${brightness.name}',
+      // A new golden waits for its baseline from the Update goldens workflow.
+      skip:
+          _skip != null ||
+          (!_forced && !File('test/goldens/$csvGolden').existsSync()),
+      (tester) async {
+        useGoldenSurface(tester, size: const Size(420, 1400));
+        await tester.pumpWidget(
+          csvImportScreen(brightness: brightness, now: _today),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Chọn tệp'));
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(CsvImportPage),
+          matchesGoldenFile(csvGolden),
         );
       },
     );

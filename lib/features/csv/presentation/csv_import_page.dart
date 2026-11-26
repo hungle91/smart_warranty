@@ -3,15 +3,33 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../items/domain/warranty_period.dart';
 import '../../items/providers.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../application/csv_import_controller.dart';
 import '../domain/csv_fields.dart';
 import '../domain/csv_row_parser.dart';
 import 'csv_labels.dart';
+
+final _bigButton = FilledButton.styleFrom(
+  minimumSize: const Size.fromHeight(56),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.lg)),
+);
+
+Widget _errorLine(BuildContext context, String text) => DefaultTextStyle.merge(
+  style: TextStyle(color: Theme.of(context).colorScheme.error),
+  child: fieldError(context, text),
+);
+
+/// Past Comfort View's 1.3x the side-by-side rows no longer fit a phone.
+bool _stacked(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
 class CsvImportPage extends ConsumerWidget {
   const CsvImportPage({super.key});
@@ -30,6 +48,7 @@ class CsvImportPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(csvImportProvider);
+    final error = Theme.of(context).colorScheme.error;
     return PopScope(
       canPop: !state.busy,
       child: Scaffold(
@@ -43,42 +62,18 @@ class CsvImportPage extends ConsumerWidget {
           },
         ),
         bottomNavigationBar: state.stage == CsvImportStage.map
-            ? SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.lg),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (state.busy)
-                        const Padding(
-                          padding: EdgeInsets.only(bottom: Space.sm),
-                          child: LinearProgressIndicator(),
-                        ),
-                      if (!state.nameMatched)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: Space.sm),
-                          child: Text(l.csvMapNameRequired),
-                        ),
-                      if (state.failed)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: Space.sm),
-                          child: Text(
-                            l.csvImportFailed,
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                          ),
-                        ),
-                      FilledButton(
-                        onPressed: state.nameMatched && !state.busy
-                            ? () => _import(context, ref)
-                            : null,
-                        child: Text(l.csvImportAction),
-                      ),
-                    ],
-                  ),
-                ),
+            ? PrimaryBar(
+                docked: true,
+                label: l.csvImportRows(state.rowCount),
+                saving: state.busy,
+                onPressed: state.nameMatched
+                    ? () => _import(context, ref)
+                    : null,
+                above: [
+                  if (!state.nameMatched) Text(l.csvMapNameRequired),
+                  if (state.failed)
+                    Text(l.csvImportFailed, style: TextStyle(color: error)),
+                ],
               )
             : null,
       ),
@@ -99,6 +94,7 @@ class CsvImportPage extends ConsumerWidget {
         ),
       const SizedBox(height: Space.xl),
       FilledButton(
+        style: _bigButton,
         onPressed: ref.read(csvImportProvider.notifier).pickFile,
         child: Text(l.csvPickAction),
       ),
@@ -108,48 +104,68 @@ class CsvImportPage extends ConsumerWidget {
   List<Widget> _map(BuildContext context, WidgetRef ref, CsvImportState s) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final analysis = s.analysis!;
     final controller = ref.read(csvImportProvider.notifier);
-    final sample = analysis.rows.firstOrNull;
+    final sample = s.preview!.cells;
+    final summary = [
+      l.csvFileSummary(s.rowCount, analysis.headers.length),
+      if (analysis.mapping.columns.isNotEmpty) l.csvAutoDetected,
+    ].join(' · ');
     return [
-      Text(
-        l.csvFileSummary(
-          s.fileName ?? '',
-          analysis.rows.length,
-          analysis.headers.length,
+      DecoratedBox(
+        decoration: BoxDecoration(
+          color: scheme.primaryContainer,
+          borderRadius: BorderRadius.circular(Radii.lg),
         ),
-        style: theme.textTheme.bodySmall,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.lg,
+            vertical: Space.md,
+          ),
+          child: Row(
+            children: [
+              Icon(AppIcons.fileText, color: scheme.onPrimaryContainer),
+              const SizedBox(width: Space.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      s.fileName ?? '',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: scheme.onPrimaryContainer,
+                      ),
+                    ),
+                    Text(
+                      summary,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onPrimaryContainer,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
-      const SizedBox(height: Space.md),
+      const SizedBox(height: Space.lg),
       Text(l.csvMapTitle, style: theme.textTheme.titleMedium),
-      const SizedBox(height: Space.sm),
+      const SizedBox(height: Space.md),
       for (final (i, header) in analysis.headers.indexed)
         _ColumnRow(
           index: i,
           header: header,
-          sample: sample != null && i < sample.length ? sample[i] : '',
+          sample: i < sample.length ? sample[i].trim() : '',
           field: s.assignments[i],
           flagged: s.isUnrecognised(i),
           onChanged: (f) => controller.assign(i, f),
         ),
-      const SizedBox(height: Space.lg),
+      const SizedBox(height: Space.xl),
       Text(l.csvPreviewTitle, style: theme.textTheme.titleMedium),
-      const SizedBox(height: Space.sm),
-      for (final row in analysis.rows.take(3))
-        Card(
-          margin: const EdgeInsets.only(bottom: Space.sm),
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final e in s.assignments.entries)
-                  if (e.key < row.length && row[e.key].trim().isNotEmpty)
-                    Text('${csvFieldLabel(l, e.value)}: ${row[e.key]}'),
-              ],
-            ),
-          ),
-        ),
+      const SizedBox(height: Space.md),
+      _PreviewCard(state: s),
     ];
   }
 
@@ -184,7 +200,11 @@ class CsvImportPage extends ConsumerWidget {
         ),
       ],
       const SizedBox(height: Space.xl),
-      FilledButton(onPressed: () => context.pop(), child: Text(l.csvDone)),
+      FilledButton(
+        style: _bigButton,
+        onPressed: () => context.pop(),
+        child: Text(l.csvDone),
+      ),
     ];
   }
 }
@@ -210,44 +230,214 @@ class _ColumnRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Space.xs),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(header, style: theme.textTheme.titleSmall),
-                if (sample.isNotEmpty)
-                  Text(
-                    l.csvMapSample(sample),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                if (flagged)
-                  Text(
-                    l.csvMapUnrecognized,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.error,
+    final muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final stacked = _stacked(context);
+    final source = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.csvMapFileColumn, style: muted),
+        Text(header, style: theme.textTheme.titleMedium),
+        if (sample.isNotEmpty) Text(sample, style: muted),
+        if (flagged) _errorLine(context, l.csvMapUnrecognized),
+      ],
+    );
+    // The value key rebuilds the field when another column takes its field.
+    final picker = KeyedSubtree(
+      key: Key('csv-col-$index'),
+      child: DropdownButtonFormField<CsvField?>(
+        key: ValueKey(field),
+        initialValue: field,
+        isExpanded: true,
+        iconSize: 20,
+        decoration: boxDecoration(context).copyWith(
+          contentPadding: const EdgeInsetsDirectional.fromSTEB(
+            Space.md,
+            Space.md,
+            Space.xs,
+            Space.md,
+          ),
+        ),
+        style: theme.textTheme.labelLarge,
+        items: [
+          DropdownMenuItem(value: null, child: Text(l.csvMapSkip)),
+          for (final f in csvMappableFields)
+            DropdownMenuItem(value: f, child: Text(csvFieldLabel(l, f))),
+        ],
+        onChanged: onChanged,
+      ),
+    );
+    return Card(
+      margin: const EdgeInsets.only(bottom: Space.sm),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Radii.md)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: Space.sm,
+        ),
+        child: stacked
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  source,
+                  const SizedBox(height: Space.sm),
+                  picker,
+                ],
+              )
+            : Row(
+                children: [
+                  Expanded(flex: 3, child: source),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+                    child: Icon(
+                      AppIcons.arrowRight,
+                      size: 20,
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
-              ],
-            ),
-          ),
-          DropdownButton<CsvField?>(
-            key: Key('csv-col-$index'),
-            value: field,
-            items: [
-              DropdownMenuItem(value: null, child: Text(l.csvMapSkip)),
-              for (final f in csvMappableFields)
-                DropdownMenuItem(value: f, child: Text(csvFieldLabel(l, f))),
-            ],
-            onChanged: onChanged,
-          ),
-        ],
+                  Expanded(flex: 2, child: picker),
+                ],
+              ),
       ),
     );
   }
+}
+
+class _PreviewCard extends StatelessWidget {
+  const _PreviewCard({required this.state});
+
+  final CsvImportState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final preview = state.preview!;
+    final columns = {for (final e in state.assignments.entries) e.value: e.key};
+    String? raw(CsvField f) {
+      final i = columns[f];
+      if (i == null || i >= preview.cells.length) return null;
+      final v = unguardFormula(preview.cells[i].trim());
+      return v.isEmpty ? null : v;
+    }
+
+    final outcome = preview.outcome;
+    String? value(CsvField f) => switch (outcome) {
+      CsvDraft() => _draftValue(l, locale, f, outcome),
+      CsvInvalidRow() => raw(f),
+    };
+    final name = value(CsvField.name);
+    final rows = [
+      for (final f in csvMappableFields)
+        if (f != CsvField.name && columns.containsKey(f))
+          if (value(f) case final v?) (csvFieldLabel(l, f), v),
+    ];
+    final muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final stacked = _stacked(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    name ?? l.unnamedItem,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(width: Space.sm),
+                Text(
+                  l.csvPreviewRow(preview.row),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            if (outcome case CsvInvalidRow(:final reasons)) ...[
+              const SizedBox(height: Space.sm),
+              _errorLine(
+                context,
+                reasons.map((r) => csvReasonText(l, r)).join('; '),
+              ),
+            ],
+            for (final (label, v) in rows)
+              Padding(
+                padding: const EdgeInsets.only(top: Space.xs),
+                child: stacked
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(label, style: muted),
+                          Text(v, style: theme.textTheme.bodyMedium),
+                        ],
+                      )
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 2, child: Text(label, style: muted)),
+                          const SizedBox(width: Space.md),
+                          Expanded(
+                            flex: 3,
+                            child: Text(v, style: theme.textTheme.bodyMedium),
+                          ),
+                        ],
+                      ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A field as the import will store it; null when nothing is stored.
+String? _draftValue(
+  AppLocalizations l,
+  String locale,
+  CsvField f,
+  CsvDraft draft,
+) {
+  final item = draft.item;
+  final price = item.price;
+  return switch (f) {
+    CsvField.id => draft.id,
+    CsvField.name => item.name,
+    CsvField.category => draft.categoryName,
+    CsvField.room => draft.roomName,
+    CsvField.brand => item.brand,
+    CsvField.model => item.model,
+    CsvField.serial => item.serial,
+    CsvField.barcode => item.barcode,
+    CsvField.purchaseDate =>
+      item.purchaseDate == null ? null : formatDate(item.purchaseDate!, locale),
+    CsvField.price =>
+      price == null ? null : formatPrice(price.minor, price.currency, locale),
+    CsvField.currency => price?.currency,
+    CsvField.retailer => item.retailer,
+    CsvField.invoiceNo => item.invoiceNo,
+    CsvField.warrantyMonths => switch (item.warranty) {
+      WarrantyMonths(:final months) => l.unitMonths(months),
+      _ => null,
+    },
+    CsvField.warrantyEnd => switch (item.warranty) {
+      WarrantyUntil(:final end) => formatDate(end, locale),
+      _ => null,
+    },
+    CsvField.status => null,
+    CsvField.notes => item.notes,
+  };
 }
 
 class _ErrorRows extends ConsumerWidget {
