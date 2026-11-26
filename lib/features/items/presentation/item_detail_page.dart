@@ -129,6 +129,13 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       if (_has(item.retailer)) (l.fieldRetailer, item.retailer!),
       if (_has(item.invoiceNo)) (l.fieldInvoiceNo, item.invoiceNo!),
     ];
+    final infoRows = [
+      for (final (label, value) in purchaseRows)
+        DetailInfoRow(label: label, value: value),
+      if (_has(item.serial)) SerialRow(serial: item.serial!),
+      if (_has(item.barcode))
+        DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -174,7 +181,12 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
           const SizedBox(height: Space.lg),
           Text(item.name, style: theme.textTheme.titleLarge),
           if (subtitle.isNotEmpty)
-            Text(subtitle, style: theme.textTheme.bodyMedium),
+            Text(
+              subtitle,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           const SizedBox(height: Space.lg),
           WarrantyMeter(
             info: info,
@@ -182,41 +194,26 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             locale: locale,
             onAddWarranty: () => context.push('/item/${item.id}/edit'),
           ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(AppIcons.bell),
-            title: Text(
-              item.remindersEnabled || item.warrantyEnd == null
-                  ? l.detailRemRow(
-                      ref.watch(upcomingRemindersProvider(item.id)),
-                    )
-                  : l.detailRemOff,
-            ),
-            trailing: AppIconButton(
-              label: l.remAdd,
-              icon: AppIcons.plus,
-              onPressed: () => context.push('/reminder/new?item=${item.id}'),
-            ),
-            onTap: () => context.go('/reminders?item=${item.id}'),
-          ),
           if (receipt != null) ...[
-            const SizedBox(height: Space.md),
-            FilledButton.tonalIcon(
-              onPressed: () => context.push('/attachment/${receipt.id}'),
-              icon: const Icon(AppIcons.receipt),
-              label: Text(l.openInvoice),
+            const SizedBox(height: Space.lg),
+            Row(
+              children: [
+                Expanded(
+                  child: DetailQuickAction(
+                    icon: AppIcons.receipt,
+                    label: l.openInvoice,
+                    onPressed: () => context.push('/attachment/${receipt.id}'),
+                  ),
+                ),
+                const SizedBox(width: Space.md),
+                // Room for "Call for warranty" once support contacts exist (UI_UX_DESIGN 8.7).
+                const Spacer(),
+              ],
             ),
           ],
-          if (purchaseRows.isNotEmpty) ...[
-            DetailSectionTitle(l.sectionPurchase),
-            for (final (label, value) in purchaseRows)
-              DetailInfoRow(label: label, value: value),
-          ],
-          if (_has(item.serial) || _has(item.barcode)) ...[
-            DetailSectionTitle(l.detailSectionProduct),
-            if (_has(item.serial)) SerialRow(serial: item.serial!),
-            if (_has(item.barcode))
-              DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
+          if (infoRows.isNotEmpty) ...[
+            const SizedBox(height: Space.lg),
+            DetailInfoCard(rows: infoRows),
           ],
           DetailSectionTitle(
             l.attachGridTitle(attachments.length),
@@ -236,6 +233,24 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               for (final a in attachments) AttachmentGridTile(attachment: a),
               for (var i = 0; i < adding; i++) const AddingTile(),
             ],
+          ),
+          const SizedBox(height: Space.sm),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(AppIcons.bell),
+            title: Text(
+              item.remindersEnabled || item.warrantyEnd == null
+                  ? l.detailRemRow(
+                      ref.watch(upcomingRemindersProvider(item.id)),
+                    )
+                  : l.detailRemOff,
+            ),
+            trailing: AppIconButton(
+              label: l.remAdd,
+              icon: AppIcons.plus,
+              onPressed: () => context.push('/reminder/new?item=${item.id}'),
+            ),
+            onTap: () => context.go('/reminders?item=${item.id}'),
           ),
           if (_has(item.notes)) ...[
             DetailSectionTitle(l.fieldNotes),

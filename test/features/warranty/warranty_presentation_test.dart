@@ -71,10 +71,10 @@ void main() {
 
   group('StatusBadge', () {
     const expected = {
-      WarrantyStatus.active: (AppIcons.checkCircle, 'Còn bảo hành'),
-      WarrantyStatus.expiringSoon: (AppIcons.warningCircle, 'Sắp hết'),
-      WarrantyStatus.expired: (AppIcons.xCircle, 'Đã hết'),
-      WarrantyStatus.none: (AppIcons.minusCircle, 'Chưa có thông tin'),
+      WarrantyStatus.active: (AppIcons.shieldCheck, 'Còn bảo hành'),
+      WarrantyStatus.expiringSoon: (AppIcons.clock, 'Sắp hết'),
+      WarrantyStatus.expired: (AppIcons.shieldSlash, 'Đã hết'),
+      WarrantyStatus.none: (AppIcons.question, 'Chưa có thông tin'),
     };
     expected.forEach((status, e) {
       testWidgets('$status shows icon and text', (tester) async {

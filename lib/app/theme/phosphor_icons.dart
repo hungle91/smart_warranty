@@ -209,6 +209,18 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const shieldSlash = IconData(
+    0xe410,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const question = IconData(
+    0xe3e8,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const check = IconData(
     0xe182,
     fontFamily: 'PhosphorRegular',

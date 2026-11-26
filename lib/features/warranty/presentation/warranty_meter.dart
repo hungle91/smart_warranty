@@ -36,15 +36,19 @@ class WarrantyMeter extends StatelessWidget {
         ? null
         : l.warrantyExpires(formatDate(end, locale));
     final (:icon, label: statusLabel) = statusPresentation(l, info.status);
-    final ring = switch (info.status) {
-      WarrantyStatus.active => colors.ringActive,
-      WarrantyStatus.expiringSoon => colors.ringExpiring,
-      WarrantyStatus.expired => colors.ringExpired,
-      WarrantyStatus.none => colors.none.fg,
+    // The ring takes the badge's tone; ring* colors belong to the home overview (design-tokens 1.4).
+    final tone = switch (info.status) {
+      WarrantyStatus.active => colors.active,
+      WarrantyStatus.expiringSoon => colors.expiringSoon,
+      WarrantyStatus.expired => colors.expired,
+      WarrantyStatus.none => colors.none,
     };
 
     return Card(
       margin: EdgeInsets.zero,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Radii.xl)),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Column(
@@ -56,22 +60,25 @@ class WarrantyMeter extends StatelessWidget {
               excludeSemantics: true,
               child: Row(
                 children: [
-                  SizedBox(
-                    width: 72,
-                    height: 72,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        SizedBox.expand(
-                          child: CircularProgressIndicator(
-                            value: warrantyMeterFraction(info, purchaseDate),
-                            strokeWidth: 8,
-                            color: ring,
-                            backgroundColor: ring.withValues(alpha: 0.18),
+                  SizedBox.square(
+                    dimension: 88,
+                    child: Padding(
+                      padding: const EdgeInsets.all(5),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox.expand(
+                            child: CircularProgressIndicator(
+                              value: warrantyMeterFraction(info, purchaseDate),
+                              strokeWidth: 10,
+                              strokeCap: StrokeCap.round,
+                              color: tone.fg,
+                              backgroundColor: tone.bg,
+                            ),
                           ),
-                        ),
-                        Icon(icon, color: ring, size: 28),
-                      ],
+                          Icon(icon, color: tone.fg, size: 32),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: Space.lg),
@@ -79,14 +86,25 @@ class WarrantyMeter extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(remaining, style: theme.textTheme.titleMedium),
-                        if (expires != null)
-                          Text(expires, style: theme.textTheme.bodyMedium),
-                        const SizedBox(height: Space.sm),
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: StatusBadge(status: info.status),
+                        StatusBadge(status: info.status),
+                        const SizedBox(height: Space.xs),
+                        // design-tokens 2: 20/28 so it fits one line at 360 dp.
+                        Text(
+                          remaining,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontSize: 20,
+                            height: 28 / 20,
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
                         ),
+                        if (expires != null)
+                          Text(
+                            expires,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                       ],
                     ),
                   ),

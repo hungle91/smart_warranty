@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../domain/serial_mask.dart';
+import 'item_detail_widgets.dart';
 
 class SerialRow extends StatefulWidget {
   const SerialRow({super.key, required this.serial});
@@ -28,41 +29,19 @@ class SerialRowState extends State<SerialRow> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final value = Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(
-            text: '${l.fieldSerial}  ',
-            style: theme.textTheme.bodyMedium,
-          ),
-          TextSpan(
-            text: _shown ? widget.serial : maskSerial(widget.serial),
-            style: theme.textTheme.bodyLarge,
-          ),
-        ],
+    return DetailInfoRow.custom(
+      label: l.fieldSerial,
+      value: Text(
+        _shown ? widget.serial : maskSerial(widget.serial),
+        textAlign: TextAlign.end,
+        style: detailValueStyle(Theme.of(context)),
       ),
-    );
-    final buttons = [
-      TextButton(
-        onPressed: () => setState(() => _shown = !_shown),
-        child: Text(_shown ? l.serialHide : l.serialShow),
-      ),
-      TextButton(onPressed: _copy, child: Text(l.serialCopy)),
-    ];
-    if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          value,
-          Wrap(children: buttons),
-        ],
-      );
-    }
-    return Row(
-      children: [
-        Expanded(child: value),
-        ...buttons,
+      extra: [
+        TextButton(
+          onPressed: () => setState(() => _shown = !_shown),
+          child: Text(_shown ? l.serialHide : l.serialShow),
+        ),
+        TextButton(onPressed: _copy, child: Text(l.serialCopy)),
       ],
     );
   }

@@ -27,7 +27,7 @@ final cases = <Case>[
     name: 'active',
     end: DateTime.utc(2028, 6, 15),
     status: WarrantyStatus.active,
-    icon: AppIcons.checkCircle,
+    icon: AppIcons.shieldCheck,
     label: 'Còn bảo hành',
     remaining: 'Còn 2 năm',
   ),
@@ -35,7 +35,7 @@ final cases = <Case>[
     name: 'expiring soon',
     end: DateTime.utc(2026, 6, 27),
     status: WarrantyStatus.expiringSoon,
-    icon: AppIcons.warningCircle,
+    icon: AppIcons.clock,
     label: 'Sắp hết',
     remaining: 'Còn 12 ngày',
   ),
@@ -43,7 +43,7 @@ final cases = <Case>[
     name: 'expired',
     end: DateTime.utc(2026, 3, 10),
     status: WarrantyStatus.expired,
-    icon: AppIcons.xCircle,
+    icon: AppIcons.shieldSlash,
     label: 'Đã hết',
     remaining: 'Hết hạn 3 tháng trước',
   ),
@@ -51,7 +51,7 @@ final cases = <Case>[
     name: 'no warranty',
     end: null,
     status: WarrantyStatus.none,
-    icon: AppIcons.minusCircle,
+    icon: AppIcons.question,
     label: 'Chưa có thông tin',
     remaining: 'Chưa có thông tin bảo hành',
   ),
@@ -164,7 +164,7 @@ void main() {
       brightness: Brightness.light,
       textScale: 2,
     );
-    expect(find.byIcon(AppIcons.warningCircle), findsOneWidget);
+    expect(find.byIcon(AppIcons.clock), findsOneWidget);
     expect(find.text('Còn 12 ngày'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

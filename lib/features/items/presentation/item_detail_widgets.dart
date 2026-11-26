@@ -31,33 +31,40 @@ class DetailHero extends ConsumerWidget {
     final a = photo;
     final image = a == null ? null : ref.watch(attachmentBytesProvider(a.id));
     final bytes = image?.value;
-    final showIcon = a == null || (image != null && !image.isLoading);
+    final showIcon =
+        bytes == null && (a == null || (image != null && !image.isLoading));
+    final placeholder = ColoredBox(
+      color: showIcon
+          ? theme.colorScheme.primaryContainer
+          : theme.colorScheme.surfaceContainerHighest,
+      child: showIcon
+          ? Center(
+              child: Icon(
+                classifierIcon(categoryIconKey ?? customCategoryIconKey),
+                size: 64,
+                color: theme.colorScheme.primary,
+              ),
+            )
+          : null,
+    );
     return motionHero(
       context,
       tag: itemHeroTag(itemId),
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(Radii.lg),
-          child: bytes != null
-              ? Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true)
-              : ColoredBox(
-                  color: showIcon
-                      ? theme.colorScheme.secondaryContainer
-                      : theme.colorScheme.surfaceContainerHighest,
-                  child: showIcon
-                      ? Center(
-                          child: Icon(
-                            classifierIcon(
-                              categoryIconKey ?? customCategoryIconKey,
-                            ),
-                            size: 56,
-                            color: theme.colorScheme.onSecondaryContainer,
-                          ),
-                        )
-                      : null,
-                ),
-        ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(Radii.xl),
+        // A photo, or one still loading, keeps 16:9 so the page does not jump.
+        child: showIcon
+            ? SizedBox(height: 140, width: double.infinity, child: placeholder)
+            : AspectRatio(
+                aspectRatio: 16 / 9,
+                child: bytes != null
+                    ? Image.memory(
+                        bytes,
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true,
+                      )
+                    : placeholder,
+              ),
       ),
     );
   }
@@ -83,34 +90,139 @@ class DetailSectionTitle extends StatelessWidget {
   );
 }
 
+/// The purchase and product facts in one card, rows split by dividers (design 07).
+class DetailInfoCard extends StatelessWidget {
+  const DetailInfoCard({super.key, required this.rows});
+
+  final List<Widget> rows;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.lg,
+        vertical: Space.xs,
+      ),
+      child: Column(
+        children: [
+          for (final (i, row) in rows.indexed) ...[
+            if (i > 0) const Divider(height: 1),
+            row,
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
+TextStyle? detailValueStyle(ThemeData theme) =>
+    theme.textTheme.bodyMedium?.copyWith(
+      fontWeight: FontWeight.w600,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+
 class DetailInfoRow extends StatelessWidget {
-  const DetailInfoRow({super.key, required this.label, required this.value});
+  DetailInfoRow({super.key, required this.label, required String value})
+    : value = _ValueText(value),
+      extra = const [];
+
+  /// A row whose value comes with its own controls, such as the serial.
+  const DetailInfoRow.custom({
+    super.key,
+    required this.label,
+    required this.value,
+    this.extra = const [],
+  });
 
   final String label;
-  final String value;
+  final Widget value;
+
+  /// Buttons after the value; they wrap below it on large text.
+  final List<Widget> extra;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Space.xs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 2,
-            child: Text(label, style: theme.textTheme.bodyMedium),
-          ),
-          Expanded(
-            flex: 3,
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: theme.textTheme.bodyLarge,
-            ),
-          ),
-        ],
+    final labelText = Text(
+      label,
+      style: theme.textTheme.bodyMedium?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
       ),
+    );
+    final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: Space.xxxl),
+      child: stacked
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.sm),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  labelText,
+                  value,
+                  if (extra.isNotEmpty) Wrap(children: extra),
+                ],
+              ),
+            )
+          : Row(
+              children: [
+                labelText,
+                const SizedBox(width: Space.lg),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: value,
+                  ),
+                ),
+                ...extra,
+              ],
+            ),
+    );
+  }
+}
+
+class _ValueText extends StatelessWidget {
+  const _ValueText(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    textAlign: TextAlign.end,
+    style: detailValueStyle(Theme.of(context)),
+  );
+}
+
+/// Half-width tonal button under the warranty card (design 07).
+class DetailQuickAction extends StatelessWidget {
+  const DetailQuickAction({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return FilledButton.tonalIcon(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(52),
+        backgroundColor: scheme.primaryContainer,
+        foregroundColor: scheme.onPrimaryContainer,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(Radii.lg)),
+        ),
+      ),
+      onPressed: onPressed,
+      icon: Icon(icon, size: 20),
+      label: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
     );
   }
 }

@@ -9,11 +9,14 @@ import '../domain/warranty_status.dart';
   AppLocalizations l,
   WarrantyStatus status,
 ) => switch (status) {
-  WarrantyStatus.active => (icon: AppIcons.checkCircle, label: l.statusActive),
+  WarrantyStatus.active => (icon: AppIcons.shieldCheck, label: l.statusActive),
   WarrantyStatus.expiringSoon => (
-    icon: AppIcons.warningCircle,
+    icon: AppIcons.clock,
     label: l.statusExpiringSoon,
   ),
-  WarrantyStatus.expired => (icon: AppIcons.xCircle, label: l.statusExpired),
-  WarrantyStatus.none => (icon: AppIcons.minusCircle, label: l.statusNone),
+  WarrantyStatus.expired => (
+    icon: AppIcons.shieldSlash,
+    label: l.statusExpired,
+  ),
+  WarrantyStatus.none => (icon: AppIcons.question, label: l.statusNone),
 };

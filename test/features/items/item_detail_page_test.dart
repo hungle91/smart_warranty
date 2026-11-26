@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/features/items/presentation/item_serial_row.dart';
+import 'package:smart_warranty/features/items/presentation/item_detail_widgets.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
@@ -409,6 +411,28 @@ void main() {
       expect(find.text('893123'), findsOneWidget);
       expect(find.text('Mua cùng bếp từ'), findsOneWidget);
       expect(find.text('Ảnh & giấy tờ (2)'), findsOneWidget);
+    });
+
+    testWidgets('purchase and product facts share one card, no headings', (
+      tester,
+    ) async {
+      await pumpDetail(tester, [
+        item(purchase: DateTime.utc(2026, 1, 31), serial: 'SN-0001234'),
+      ]);
+      final card = find.byType(DetailInfoCard);
+      expect(card, findsOneWidget);
+      for (final text in ['31/01/2026', 'Điện Máy Xanh', 'HD-0098214']) {
+        expect(
+          find.descendant(of: card, matching: find.text(text)),
+          findsOneWidget,
+        );
+      }
+      expect(
+        find.descendant(of: card, matching: find.byType(SerialRow)),
+        findsOneWidget,
+      );
+      expect(find.text('Mua hàng'), findsNothing);
+      expect(find.text('Sản phẩm'), findsNothing);
     });
 
     testWidgets('empty sections are not drawn', (tester) async {

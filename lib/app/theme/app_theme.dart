@@ -54,7 +54,8 @@ ThemeData buildTheme(
       color: scheme.surfaceContainerLowest,
       surfaceTintColor: Colors.transparent,
       shadowColor: const Color(0x290F172A),
-      elevation: 1,
+      // design-tokens 3.3: no shadows in dark mode.
+      elevation: dark ? 0 : 1,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.lg)),
       ),
