@@ -20,13 +20,13 @@ class ProBadge extends StatelessWidget {
           vertical: Space.xs / 2,
         ),
         decoration: BoxDecoration(
-          color: scheme.secondaryContainer,
+          color: scheme.secondary,
           borderRadius: BorderRadius.circular(Radii.full),
         ),
         child: Text(
           'PRO',
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: scheme.onSecondaryContainer,
+            color: scheme.onSecondary,
             fontWeight: FontWeight.w700,
           ),
         ),

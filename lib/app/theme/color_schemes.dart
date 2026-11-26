@@ -10,6 +10,9 @@ const lightColorScheme = ColorScheme(
   onPrimaryContainer: Color(0xFF0B4F4A),
   secondary: Color(0xFFC2410C),
   onSecondary: Color(0xFFFFFFFF),
+  // M3 selected chips and the nav indicator use secondaryContainer; unset it falls back to orange secondary.
+  secondaryContainer: Color(0xFFE3F4F1),
+  onSecondaryContainer: Color(0xFF0B4F4A),
   error: Color(0xFFB91C1C),
   onError: Color(0xFFFFFFFF),
   surface: Color(0xFFF6FAF9),
@@ -30,6 +33,8 @@ const darkColorScheme = ColorScheme(
   onPrimaryContainer: Color(0xFFB5F3EA),
   secondary: Color(0xFFFDBA74),
   onSecondary: Color(0xFF2B1404),
+  secondaryContainer: Color(0xFF14352F),
+  onSecondaryContainer: Color(0xFFB5F3EA),
   error: Color(0xFFFCA5A5),
   onError: Color(0xFF3B1A1A),
   surface: Color(0xFF0B1514),
