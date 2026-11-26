@@ -2053,9 +2053,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get csvErrEmpty => 'Le fichier ne contient aucune ligne de données.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows lignes · $columns colonnes';
+  String csvFileSummary(int rows, int columns) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rows,
+      locale: localeName,
+      other: '$rows lignes',
+      one: '1 ligne',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      columns,
+      locale: localeName,
+      other: '$columns colonnes',
+      one: '1 colonne',
+    );
+    return '$_temp0 · $_temp1';
   }
+
+  @override
+  String get csvAutoDetected => 'détecté automatiquement';
 
   @override
   String get csvMapTitle =>
@@ -2068,18 +2083,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get csvMapUnrecognized => 'Non reconnu';
 
   @override
-  String csvMapSample(String sample) {
-    return 'p. ex. $sample';
-  }
+  String get csvMapFileColumn => 'Colonne du fichier';
 
   @override
   String get csvMapNameRequired => 'Associez une colonne à Nom pour continuer';
 
   @override
-  String get csvPreviewTitle => '3 premières lignes';
+  String get csvPreviewTitle => 'Aperçu de la première ligne';
 
   @override
-  String get csvImportAction => 'Importer';
+  String csvPreviewRow(int row) {
+    return 'Ligne $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importer $count lignes',
+      one: 'Importer 1 ligne',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get csvImportFailed => 'Importation impossible. Rien n’a été ajouté.';

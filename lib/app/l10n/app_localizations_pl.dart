@@ -2049,9 +2049,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get csvErrEmpty => 'W pliku nie ma wierszy z danymi.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · wiersze: $rows · kolumny: $columns';
+  String csvFileSummary(int rows, int columns) {
+    return 'Wiersze: $rows · kolumny: $columns';
   }
+
+  @override
+  String get csvAutoDetected => 'rozpoznano automatycznie';
 
   @override
   String get csvMapTitle => 'Dopasuj kolumny do pól Smart Warranty';
@@ -2063,19 +2066,31 @@ class AppLocalizationsPl extends AppLocalizations {
   String get csvMapUnrecognized => 'Nie rozpoznano';
 
   @override
-  String csvMapSample(String sample) {
-    return 'np. $sample';
-  }
+  String get csvMapFileColumn => 'Kolumna w pliku';
 
   @override
   String get csvMapNameRequired =>
       'Dopasuj kolumnę do pola Nazwa, aby kontynuować';
 
   @override
-  String get csvPreviewTitle => 'Pierwsze 3 wiersze';
+  String get csvPreviewTitle => 'Podgląd pierwszego wiersza';
 
   @override
-  String get csvImportAction => 'Importuj';
+  String csvPreviewRow(int row) {
+    return 'Wiersz $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importuj $count wierszy',
+      few: 'Importuj $count wiersze',
+      one: 'Importuj $count wiersz',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get csvImportFailed => 'Nie udało się zaimportować. Nic nie dodano.';

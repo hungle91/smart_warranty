@@ -1294,12 +1294,9 @@
   "csvErrTooLarge": "The file is larger than 5 MB.",
   "csvErrUnreadable": "The file could not be read.",
   "csvErrEmpty": "The file has no data rows.",
-  "csvFileSummary": "{name} · {rows} rows · {columns} columns",
+  "csvFileSummary": "{rows, plural, =1{1 row} other{{rows} rows}} · {columns, plural, =1{1 column} other{{columns} columns}}",
   "@csvFileSummary": {
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
       "rows": {
         "type": "int"
       },
@@ -1308,20 +1305,29 @@
       }
     }
   },
+  "csvAutoDetected": "detected automatically",
   "csvMapTitle": "Match columns to Smart Warranty fields",
   "csvMapSkip": "Skip",
   "csvMapUnrecognized": "Not recognised",
-  "csvMapSample": "e.g. {sample}",
-  "@csvMapSample": {
+  "csvMapFileColumn": "Column in file",
+  "csvMapNameRequired": "Match a column to Name to continue",
+  "csvPreviewTitle": "Preview of the first row",
+  "csvPreviewRow": "Row {row}",
+  "@csvPreviewRow": {
     "placeholders": {
-      "sample": {
-        "type": "String"
+      "row": {
+        "type": "int"
       }
     }
   },
-  "csvMapNameRequired": "Match a column to Name to continue",
-  "csvPreviewTitle": "First 3 rows",
-  "csvImportAction": "Import",
+  "csvImportRows": "{count, plural, =1{Import 1 row} other{Import {count} rows}}",
+  "@csvImportRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "csvImportFailed": "Could not import. Nothing was added.",
   "csvResultSummary": "Added {added} · Duplicates {duplicates} · Errors {invalid}",
   "@csvResultSummary": {

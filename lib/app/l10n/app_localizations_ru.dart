@@ -2045,9 +2045,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get csvErrEmpty => 'В файле нет строк с данными.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · строк: $rows · столбцов: $columns';
+  String csvFileSummary(int rows, int columns) {
+    return 'Строк: $rows · столбцов: $columns';
   }
+
+  @override
+  String get csvAutoDetected => 'распознано автоматически';
 
   @override
   String get csvMapTitle => 'Сопоставьте столбцы с полями Smart Warranty';
@@ -2059,19 +2062,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get csvMapUnrecognized => 'Не распознано';
 
   @override
-  String csvMapSample(String sample) {
-    return 'например: $sample';
-  }
+  String get csvMapFileColumn => 'Столбец в файле';
 
   @override
   String get csvMapNameRequired =>
       'Сопоставьте столбец с полем «Название», чтобы продолжить';
 
   @override
-  String get csvPreviewTitle => 'Первые 3 строки';
+  String get csvPreviewTitle => 'Предпросмотр первой строки';
 
   @override
-  String get csvImportAction => 'Импортировать';
+  String csvPreviewRow(int row) {
+    return 'Строка $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Импортировать $count строк',
+      few: 'Импортировать $count строки',
+      one: 'Импортировать $count строку',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get csvImportFailed =>

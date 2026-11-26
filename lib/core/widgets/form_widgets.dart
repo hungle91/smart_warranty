@@ -365,9 +365,13 @@ class PrimaryBar extends StatelessWidget {
     this.secondaryIcon,
     this.onSecondary,
     this.even = false,
+    this.above = const [],
   });
 
   final String label;
+
+  /// Hints or errors shown over the button (docked bar only).
+  final List<Widget> above;
   final bool saving;
 
   /// Null disables the button.
@@ -450,7 +454,20 @@ class PrimaryBar extends StatelessWidget {
         minimum: const EdgeInsets.only(bottom: 12),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: button,
+          child: above.isEmpty
+              ? button
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final w in above)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Space.sm),
+                        child: w,
+                      ),
+                    button,
+                  ],
+                ),
         ),
       ),
     );

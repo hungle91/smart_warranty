@@ -2053,9 +2053,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get csvErrEmpty => 'Die Datei enthält keine Datenzeilen.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows Zeilen · $columns Spalten';
+  String csvFileSummary(int rows, int columns) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rows,
+      locale: localeName,
+      other: '$rows Zeilen',
+      one: '1 Zeile',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      columns,
+      locale: localeName,
+      other: '$columns Spalten',
+      one: '1 Spalte',
+    );
+    return '$_temp0 · $_temp1';
   }
+
+  @override
+  String get csvAutoDetected => 'automatisch erkannt';
 
   @override
   String get csvMapTitle => 'Spalten den Feldern von Smart Warranty zuordnen';
@@ -2067,19 +2082,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get csvMapUnrecognized => 'Nicht erkannt';
 
   @override
-  String csvMapSample(String sample) {
-    return 'z. B. $sample';
-  }
+  String get csvMapFileColumn => 'Spalte in der Datei';
 
   @override
   String get csvMapNameRequired =>
       'Ordnen Sie dem Feld „Name“ eine Spalte zu, um fortzufahren';
 
   @override
-  String get csvPreviewTitle => 'Erste 3 Zeilen';
+  String get csvPreviewTitle => 'Vorschau der ersten Zeile';
 
   @override
-  String get csvImportAction => 'Importieren';
+  String csvPreviewRow(int row) {
+    return 'Zeile $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen importieren',
+      one: '1 Zeile importieren',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get csvImportFailed =>

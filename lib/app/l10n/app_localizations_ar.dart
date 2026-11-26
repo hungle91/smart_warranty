@@ -2057,9 +2057,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csvErrEmpty => 'لا يحتوي الملف على صفوف بيانات.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows صفوف · $columns أعمدة';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows صفوف · $columns أعمدة';
   }
+
+  @override
+  String get csvAutoDetected => 'تم التعرّف تلقائيًا';
 
   @override
   String get csvMapTitle => 'طابق الأعمدة مع حقول Smart Warranty';
@@ -2071,18 +2074,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csvMapUnrecognized => 'غير معروف';
 
   @override
-  String csvMapSample(String sample) {
-    return 'مثال: $sample';
-  }
+  String get csvMapFileColumn => 'العمود في الملف';
 
   @override
   String get csvMapNameRequired => 'طابق عمودًا مع الاسم للمتابعة';
 
   @override
-  String get csvPreviewTitle => 'أول 3 صفوف';
+  String get csvPreviewTitle => 'معاينة الصف الأول';
 
   @override
-  String get csvImportAction => 'استيراد';
+  String csvPreviewRow(int row) {
+    return 'الصف $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return 'استيراد الصفوف ($count)';
+  }
 
   @override
   String get csvImportFailed => 'تعذّر الاستيراد. لم تتم إضافة أي شيء.';

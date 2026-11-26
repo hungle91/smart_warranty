@@ -1942,9 +1942,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get csvErrEmpty => '文件中没有数据行。';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows 行 · $columns 列';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows 行 · $columns 列';
   }
+
+  @override
+  String get csvAutoDetected => '已自动识别';
 
   @override
   String get csvMapTitle => '将列匹配到 Smart Warranty 字段';
@@ -1956,18 +1959,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get csvMapUnrecognized => '无法识别';
 
   @override
-  String csvMapSample(String sample) {
-    return '例如：$sample';
-  }
+  String get csvMapFileColumn => '文件中的列';
 
   @override
   String get csvMapNameRequired => '请将某一列匹配到“名称”后继续';
 
   @override
-  String get csvPreviewTitle => '前 3 行';
+  String get csvPreviewTitle => '预览第一行';
 
   @override
-  String get csvImportAction => '导入';
+  String csvPreviewRow(int row) {
+    return '第 $row 行';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return '导入 $count 行';
+  }
 
   @override
   String get csvImportFailed => '无法导入。没有添加任何内容。';
@@ -4260,9 +4268,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get csvErrEmpty => '檔案中沒有資料列。';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows 列 · $columns 欄';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows 列 · $columns 欄';
   }
+
+  @override
+  String get csvAutoDetected => '已自動辨識';
 
   @override
   String get csvMapTitle => '將欄位對應到 Smart Warranty 的欄位';
@@ -4274,18 +4285,23 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get csvMapUnrecognized => '無法辨識';
 
   @override
-  String csvMapSample(String sample) {
-    return '例如：$sample';
-  }
+  String get csvMapFileColumn => '檔案中的欄';
 
   @override
   String get csvMapNameRequired => '請將某一欄對應到「名稱」才能繼續';
 
   @override
-  String get csvPreviewTitle => '前 3 列';
+  String get csvPreviewTitle => '預覽第一列';
 
   @override
-  String get csvImportAction => '匯入';
+  String csvPreviewRow(int row) {
+    return '第 $row 列';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return '匯入 $count 列';
+  }
 
   @override
   String get csvImportFailed => '無法匯入。未新增任何資料。';

@@ -591,7 +591,7 @@ Lỗi thường gặp:
 
 - Import:
   1. Chọn file → nhận dạng cột tự động.
-  2. Màn **ghép cột** dạng danh sách "Cột trong file → Trường Smart Warranty" (dropdown), preview 3 dòng đầu.
+  2. Màn **ghép cột** (mockup `16-csv-import`): thẻ tóm tắt tệp (số dòng, số cột, "đã nhận dạng tự động"); danh sách "Cột trong tệp → Trường Smart Warranty" (dropdown), mỗi cột kèm giá trị mẫu; preview dòng đầu tiên có nội dung (giá trị đã đọc như khi nhập, kèm lỗi nếu có); nút "Nhập N dòng".
   3. Kết quả: "Đã thêm 40 · Trùng 5 · Lỗi 2 [Xem dòng lỗi]".
 - Export (PRO): chọn dấu phân cách (`,` / `;`) → chia sẻ.
 

@@ -1972,9 +1972,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get csvErrEmpty => 'Tệp không có dòng dữ liệu nào.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows dòng · $columns cột';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows dòng · $columns cột';
   }
+
+  @override
+  String get csvAutoDetected => 'đã nhận dạng tự động';
 
   @override
   String get csvMapTitle => 'Ghép cột với trường của ứng dụng';
@@ -1986,18 +1989,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String get csvMapUnrecognized => 'Chưa nhận ra';
 
   @override
-  String csvMapSample(String sample) {
-    return 'Ví dụ: $sample';
-  }
+  String get csvMapFileColumn => 'Cột trong tệp';
 
   @override
   String get csvMapNameRequired => 'Hãy ghép một cột với Tên để tiếp tục';
 
   @override
-  String get csvPreviewTitle => '3 dòng đầu';
+  String get csvPreviewTitle => 'Xem trước dòng đầu';
 
   @override
-  String get csvImportAction => 'Nhập';
+  String csvPreviewRow(int row) {
+    return 'Dòng $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return 'Nhập $count dòng';
+  }
 
   @override
   String get csvImportFailed => 'Không nhập được. Chưa có món nào được thêm.';

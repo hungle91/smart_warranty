@@ -2000,9 +2000,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get csvErrEmpty => 'ไฟล์ไม่มีแถวข้อมูล';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows แถว · $columns คอลัมน์';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows แถว · $columns คอลัมน์';
   }
+
+  @override
+  String get csvAutoDetected => 'ตรวจพบอัตโนมัติ';
 
   @override
   String get csvMapTitle => 'จับคู่คอลัมน์กับช่องของ Smart Warranty';
@@ -2014,19 +2017,24 @@ class AppLocalizationsTh extends AppLocalizations {
   String get csvMapUnrecognized => 'ไม่รู้จัก';
 
   @override
-  String csvMapSample(String sample) {
-    return 'เช่น $sample';
-  }
+  String get csvMapFileColumn => 'คอลัมน์ในไฟล์';
 
   @override
   String get csvMapNameRequired =>
       'จับคู่คอลัมน์กับ \"ชื่อ\" เพื่อดำเนินการต่อ';
 
   @override
-  String get csvPreviewTitle => '3 แถวแรก';
+  String get csvPreviewTitle => 'ตัวอย่างแถวแรก';
 
   @override
-  String get csvImportAction => 'นำเข้า';
+  String csvPreviewRow(int row) {
+    return 'แถวที่ $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return 'นำเข้า $count แถว';
+  }
 
   @override
   String get csvImportFailed => 'นำเข้าไม่สำเร็จ ไม่มีการเพิ่มข้อมูล';

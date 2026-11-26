@@ -2007,9 +2007,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get csvErrEmpty => 'Dosyada veri satırı yok.';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows satır · $columns sütun';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows satır · $columns sütun';
   }
+
+  @override
+  String get csvAutoDetected => 'otomatik algılandı';
 
   @override
   String get csvMapTitle => 'Sütunları Smart Warranty alanlarıyla eşleştirin';
@@ -2021,19 +2024,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get csvMapUnrecognized => 'Tanınmadı';
 
   @override
-  String csvMapSample(String sample) {
-    return 'örn. $sample';
-  }
+  String get csvMapFileColumn => 'Dosyadaki sütun';
 
   @override
   String get csvMapNameRequired =>
       'Devam etmek için bir sütunu Ad ile eşleştirin';
 
   @override
-  String get csvPreviewTitle => 'İlk 3 satır';
+  String get csvPreviewTitle => 'İlk satırın önizlemesi';
 
   @override
-  String get csvImportAction => 'İçe aktar';
+  String csvPreviewRow(int row) {
+    return 'Satır $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return '$count satırı içe aktar';
+  }
 
   @override
   String get csvImportFailed => 'İçe aktarılamadı. Hiçbir şey eklenmedi.';

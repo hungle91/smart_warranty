@@ -2020,9 +2020,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get csvErrEmpty => 'फ़ाइल में डेटा की कोई पंक्ति नहीं है।';
 
   @override
-  String csvFileSummary(String name, int rows, int columns) {
-    return '$name · $rows पंक्तियां · $columns कॉलम';
+  String csvFileSummary(int rows, int columns) {
+    return '$rows पंक्तियां · $columns कॉलम';
   }
+
+  @override
+  String get csvAutoDetected => 'अपने आप पहचाना गया';
 
   @override
   String get csvMapTitle => 'कॉलम को Smart Warranty के फ़ील्ड से मिलाएं';
@@ -2034,19 +2037,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get csvMapUnrecognized => 'पहचाना नहीं गया';
 
   @override
-  String csvMapSample(String sample) {
-    return 'जैसे $sample';
-  }
+  String get csvMapFileColumn => 'फ़ाइल में कॉलम';
 
   @override
   String get csvMapNameRequired =>
       'आगे बढ़ने के लिए किसी कॉलम को नाम से मिलाएं';
 
   @override
-  String get csvPreviewTitle => 'पहली 3 पंक्तियां';
+  String get csvPreviewTitle => 'पहली पंक्ति का पूर्वावलोकन';
 
   @override
-  String get csvImportAction => 'इम्पोर्ट करें';
+  String csvPreviewRow(int row) {
+    return 'पंक्ति $row';
+  }
+
+  @override
+  String csvImportRows(int count) {
+    return '$count पंक्तियाँ आयात करें';
+  }
 
   @override
   String get csvImportFailed => 'इम्पोर्ट नहीं हो सका। कुछ भी नहीं जोड़ा गया।';
