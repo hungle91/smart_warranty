@@ -6,7 +6,10 @@ import '../../app/theme/spacing.dart';
 /// Small "PRO" pill next to a Premium feature. A lock icon would read as a
 /// punishment, so it is text only.
 class ProBadge extends StatelessWidget {
-  const ProBadge({super.key});
+  const ProBadge({super.key, this.inverted = false});
+
+  /// Swaps the colors for a badge that sits on a `secondary` surface.
+  final bool inverted;
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +23,13 @@ class ProBadge extends StatelessWidget {
           vertical: Space.xs / 2,
         ),
         decoration: BoxDecoration(
-          color: scheme.secondary,
+          color: inverted ? scheme.onSecondary : scheme.secondary,
           borderRadius: BorderRadius.circular(Radii.full),
         ),
         child: Text(
           'PRO',
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: scheme.onSecondary,
+            color: inverted ? scheme.secondary : scheme.onSecondary,
             fontWeight: FontWeight.w700,
           ),
         ),

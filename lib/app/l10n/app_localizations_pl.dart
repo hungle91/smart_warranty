@@ -815,6 +815,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tileValueNone => 'Brak jeszcze cen';
 
   @override
+  String get reportsTotalTitle => 'Łączna wartość kupionych rzeczy';
+
+  @override
   String get reportsAddPrice =>
       'Dodaj cenę zakupu, aby zobaczyć łączną wartość';
 
@@ -824,11 +827,20 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Gwarancje w czasie';
+  String get reportsTimelineTitle =>
+      'Gwarancje kończące się w ciągu 12 miesięcy';
 
   @override
-  String get reportsTimelineHint =>
-      'Przedmioty, których gwarancja kończy się w danym miesiącu, kolejne 12 miesięcy';
+  String reportsTimelinePeak(String month, int count) {
+    return 'Najwięcej: $month, liczba: $count';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'Żadna gwarancja nie kończy się w ciągu 12 miesięcy';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -849,7 +861,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'Według pokoju / kategorii';
+  String get reportsBreakdownTitle => 'Według pokoju';
 
   @override
   String get reportsFromV11 => 'Od wersji 1.1';

@@ -435,6 +435,7 @@
     }
   },
   "tileValueNone": "Chưa có giá",
+  "reportsTotalTitle": "Tổng giá trị đồ đã mua",
   "reportsAddPrice": "Thêm giá mua để thấy tổng giá trị",
   "reportsActive": "{count} còn bảo hành",
   "@reportsActive": {
@@ -444,8 +445,10 @@
       }
     }
   },
-  "reportsTimelineTitle": "Bảo hành theo thời gian",
-  "reportsTimelineHint": "Số đồ hết bảo hành mỗi tháng, 12 tháng tới",
+  "reportsTimelineTitle": "Hết bảo hành 12 tháng tới",
+  "reportsTimelinePeak": "Cao nhất: {month}, {count} món",
+  "reportsTimelineNone": "Không có đồ nào hết bảo hành trong 12 tháng tới",
+  "reportsMonthAxisPattern": "'T'M",
   "reportsChartSemantics": "Biểu đồ cột số đồ hết bảo hành trong 12 tháng tới. Bảng bên dưới liệt kê từng tháng.",
   "reportsTableToggle": "Xem dạng bảng",
   "reportsTableMonth": "Tháng",
@@ -461,7 +464,7 @@
       }
     }
   },
-  "reportsBreakdownTitle": "Theo phòng / danh mục",
+  "reportsBreakdownTitle": "Theo phòng",
   "reportsFromV11": "Từ v1.1",
   "reportsExportPdf": "Xuất báo cáo PDF cho bảo hiểm",
   "reportPdfTitle": "Báo cáo bảo hành cho bảo hiểm",

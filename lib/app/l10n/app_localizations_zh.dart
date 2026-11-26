@@ -769,6 +769,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tileValueNone => '还没有价格';
 
   @override
+  String get reportsTotalTitle => '已购物品总价值';
+
+  @override
   String get reportsAddPrice => '添加购买价格即可查看总价值';
 
   @override
@@ -777,10 +780,18 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => '保修走势';
+  String get reportsTimelineTitle => '未来 12 个月到期的保修';
 
   @override
-  String get reportsTimelineHint => '未来 12 个月每月保修到期的物品';
+  String reportsTimelinePeak(String month, int count) {
+    return '最多：$month，$count 件';
+  }
+
+  @override
+  String get reportsTimelineNone => '未来 12 个月内没有保修到期';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics => '未来 12 个月保修到期情况的柱状图。下方表格列出了每个月的数据。';
@@ -800,7 +811,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => '按房间 / 分类';
+  String get reportsBreakdownTitle => '按房间';
 
   @override
   String get reportsFromV11 => '自 v1.1 起';
@@ -2994,6 +3005,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get tileValueNone => '尚無價格';
 
   @override
+  String get reportsTotalTitle => '已購物品總價值';
+
+  @override
   String get reportsAddPrice => '新增購買價格即可查看總價值';
 
   @override
@@ -3002,10 +3016,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get reportsTimelineTitle => '保固時間軸';
+  String get reportsTimelineTitle => '未來 12 個月到期的保固';
 
   @override
-  String get reportsTimelineHint => '未來 12 個月內每月保固到期的物品';
+  String reportsTimelinePeak(String month, int count) {
+    return '最多：$month，$count 件';
+  }
+
+  @override
+  String get reportsTimelineNone => '未來 12 個月內沒有保固到期';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics => '未來 12 個月保固到期的長條圖。下方表格列出每個月份。';
@@ -3025,7 +3047,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get reportsBreakdownTitle => '依房間／分類';
+  String get reportsBreakdownTitle => '依房間';
 
   @override
   String get reportsFromV11 => '自 v1.1 起提供';

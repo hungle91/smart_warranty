@@ -831,6 +831,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tileValueNone => 'لا توجد أسعار بعد';
 
   @override
+  String get reportsTotalTitle => 'إجمالي قيمة المشتريات';
+
+  @override
   String get reportsAddPrice => 'أضف سعر الشراء لعرض القيمة الإجمالية';
 
   @override
@@ -839,11 +842,19 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'الضمان عبر الزمن';
+  String get reportsTimelineTitle =>
+      'الضمانات التي تنتهي خلال 12 شهرًا القادمة';
 
   @override
-  String get reportsTimelineHint =>
-      'الأغراض التي ينتهي ضمانها كل شهر، خلال الأشهر الـ12 القادمة';
+  String reportsTimelinePeak(String month, int count) {
+    return 'الأعلى: $month، العدد: $count';
+  }
+
+  @override
+  String get reportsTimelineNone => 'لا تنتهي أي ضمانات خلال 12 شهرًا القادمة';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -864,7 +875,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'حسب الغرفة / الفئة';
+  String get reportsBreakdownTitle => 'حسب الغرفة';
 
   @override
   String get reportsFromV11 => 'ابتداءً من الإصدار 1.1';

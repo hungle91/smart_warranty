@@ -796,6 +796,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tileValueNone => 'Ancora nessun prezzo';
 
   @override
+  String get reportsTotalTitle => 'Valore totale degli oggetti acquistati';
+
+  @override
   String get reportsAddPrice =>
       'Aggiungi un prezzo di acquisto per vedere il valore totale';
 
@@ -805,11 +808,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Garanzie nel tempo';
+  String get reportsTimelineTitle =>
+      'Garanzie in scadenza nei prossimi 12 mesi';
 
   @override
-  String get reportsTimelineHint =>
-      'Oggetti con garanzia in scadenza ogni mese, nei prossimi 12 mesi';
+  String reportsTimelinePeak(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti',
+      one: '1 oggetto',
+    );
+    return 'Picco: $month, $_temp0';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'Nessuna garanzia scade nei prossimi 12 mesi';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -830,7 +848,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'Per stanza / categoria';
+  String get reportsBreakdownTitle => 'Per stanza';
 
   @override
   String get reportsFromV11 => 'Dalla v1.1';

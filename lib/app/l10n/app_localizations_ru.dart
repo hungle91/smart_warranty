@@ -814,6 +814,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tileValueNone => 'Цен пока нет';
 
   @override
+  String get reportsTotalTitle => 'Общая стоимость покупок';
+
+  @override
   String get reportsAddPrice =>
       'Укажите цену покупки, чтобы увидеть общую стоимость';
 
@@ -823,11 +826,20 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Гарантии по времени';
+  String get reportsTimelineTitle =>
+      'Гарантии, истекающие в ближайшие 12 месяцев';
 
   @override
-  String get reportsTimelineHint =>
-      'Вещи, гарантия на которые заканчивается в каждом месяце, ближайшие 12 месяцев';
+  String reportsTimelinePeak(String month, int count) {
+    return 'Пик: $month, предметов: $count';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'В ближайшие 12 месяцев гарантии не истекают';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -848,7 +860,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'По комнатам / категориям';
+  String get reportsBreakdownTitle => 'По комнатам';
 
   @override
   String get reportsFromV11 => 'С версии 1.1';

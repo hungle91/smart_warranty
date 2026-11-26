@@ -792,6 +792,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tileValueNone => 'Henüz fiyat yok';
 
   @override
+  String get reportsTotalTitle => 'Satın alınan eşyaların toplam değeri';
+
+  @override
   String get reportsAddPrice =>
       'Toplam değeri görmek için satın alma fiyatı ekleyin';
 
@@ -801,11 +804,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Zaman içinde garanti';
+  String get reportsTimelineTitle => 'Önümüzdeki 12 ayda biten garantiler';
 
   @override
-  String get reportsTimelineHint =>
-      'Garantisi her ay biten eşyalar, sonraki 12 ay';
+  String reportsTimelinePeak(String month, int count) {
+    return 'En yüksek: $month, $count eşya';
+  }
+
+  @override
+  String get reportsTimelineNone => 'Önümüzdeki 12 ayda biten garanti yok';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -826,7 +836,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'Odaya / kategoriye göre';
+  String get reportsBreakdownTitle => 'Odaya göre';
 
   @override
   String get reportsFromV11 => '1.1 sürümünden itibaren';

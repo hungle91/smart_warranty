@@ -771,6 +771,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tileValueNone => '아직 가격이 없어요';
 
   @override
+  String get reportsTotalTitle => '구매한 물건의 총 가치';
+
+  @override
   String get reportsAddPrice => '구매 가격을 추가하면 총 금액을 볼 수 있어요';
 
   @override
@@ -779,10 +782,18 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => '보증 추이';
+  String get reportsTimelineTitle => '향후 12개월 내 보증 만료';
 
   @override
-  String get reportsTimelineHint => '앞으로 12개월 동안 매달 보증이 끝나는 물품';
+  String reportsTimelinePeak(String month, int count) {
+    return '최다: $month, $count개';
+  }
+
+  @override
+  String get reportsTimelineNone => '향후 12개월 내 만료되는 보증이 없습니다';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -803,7 +814,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => '방 / 카테고리별';
+  String get reportsBreakdownTitle => '방별';
 
   @override
   String get reportsFromV11 => 'v1.1부터';

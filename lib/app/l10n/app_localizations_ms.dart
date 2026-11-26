@@ -795,6 +795,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tileValueNone => 'Belum ada harga';
 
   @override
+  String get reportsTotalTitle => 'Jumlah nilai barang yang dibeli';
+
+  @override
   String get reportsAddPrice =>
       'Tambah harga pembelian untuk melihat jumlah nilai';
 
@@ -804,11 +807,19 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Waranti mengikut masa';
+  String get reportsTimelineTitle => 'Waranti tamat dalam 12 bulan akan datang';
 
   @override
-  String get reportsTimelineHint =>
-      'Item yang waranti tamat setiap bulan, 12 bulan akan datang';
+  String reportsTimelinePeak(String month, int count) {
+    return 'Tertinggi: $month, $count barang';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'Tiada waranti tamat dalam 12 bulan akan datang';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -829,7 +840,7 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'Mengikut bilik / kategori';
+  String get reportsBreakdownTitle => 'Mengikut bilik';
 
   @override
   String get reportsFromV11 => 'Mulai v1.1';

@@ -1429,6 +1429,12 @@ abstract class AppLocalizations {
   /// **'No prices yet'**
   String get tileValueNone;
 
+  /// No description provided for @reportsTotalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Total value of purchased items'**
+  String get reportsTotalTitle;
+
   /// No description provided for @reportsAddPrice.
   ///
   /// In en, this message translates to:
@@ -1444,14 +1450,26 @@ abstract class AppLocalizations {
   /// No description provided for @reportsTimelineTitle.
   ///
   /// In en, this message translates to:
-  /// **'Warranty over time'**
+  /// **'Warranties ending in the next 12 months'**
   String get reportsTimelineTitle;
 
-  /// No description provided for @reportsTimelineHint.
+  /// No description provided for @reportsTimelinePeak.
   ///
   /// In en, this message translates to:
-  /// **'Items whose warranty ends each month, next 12 months'**
-  String get reportsTimelineHint;
+  /// **'Peak: {month}, {count, plural, =1{1 item} other{{count} items}}'**
+  String reportsTimelinePeak(String month, int count);
+
+  /// No description provided for @reportsTimelineNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranties end in the next 12 months'**
+  String get reportsTimelineNone;
+
+  /// intl DateFormat pattern for the short month under each chart bar. Keep it about 3 characters wide.
+  ///
+  /// In en, this message translates to:
+  /// **'MMM'**
+  String get reportsMonthAxisPattern;
 
   /// No description provided for @reportsChartSemantics.
   ///
@@ -1486,7 +1504,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsBreakdownTitle.
   ///
   /// In en, this message translates to:
-  /// **'By room / category'**
+  /// **'By room'**
   String get reportsBreakdownTitle;
 
   /// No description provided for @reportsFromV11.

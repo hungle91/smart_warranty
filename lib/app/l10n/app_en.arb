@@ -449,6 +449,7 @@
     }
   },
   "tileValueNone": "No prices yet",
+  "reportsTotalTitle": "Total value of purchased items",
   "reportsAddPrice": "Add a purchase price to see total value",
   "reportsActive": "{count} under warranty",
   "@reportsActive": {
@@ -458,8 +459,23 @@
       }
     }
   },
-  "reportsTimelineTitle": "Warranty over time",
-  "reportsTimelineHint": "Items whose warranty ends each month, next 12 months",
+  "reportsTimelineTitle": "Warranties ending in the next 12 months",
+  "reportsTimelinePeak": "Peak: {month}, {count, plural, =1{1 item} other{{count} items}}",
+  "@reportsTimelinePeak": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsTimelineNone": "No warranties end in the next 12 months",
+  "reportsMonthAxisPattern": "MMM",
+  "@reportsMonthAxisPattern": {
+    "description": "intl DateFormat pattern for the short month under each chart bar. Keep it about 3 characters wide."
+  },
   "reportsChartSemantics": "Bar chart of warranty expiries over the next 12 months. The table below lists every month.",
   "reportsTableToggle": "View as table",
   "reportsTableMonth": "Month",
@@ -475,7 +491,7 @@
       }
     }
   },
-  "reportsBreakdownTitle": "By room / category",
+  "reportsBreakdownTitle": "By room",
   "reportsFromV11": "From v1.1",
   "reportsExportPdf": "Export insurance PDF report",
   "reportPdfTitle": "Warranty report for insurance",

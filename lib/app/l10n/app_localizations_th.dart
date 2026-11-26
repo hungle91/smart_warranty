@@ -789,6 +789,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tileValueNone => 'ยังไม่มีราคา';
 
   @override
+  String get reportsTotalTitle => 'มูลค่ารวมของที่ซื้อ';
+
+  @override
   String get reportsAddPrice => 'เพิ่มราคาซื้อเพื่อดูมูลค่ารวม';
 
   @override
@@ -797,11 +800,19 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'การรับประกันตามช่วงเวลา';
+  String get reportsTimelineTitle => 'การรับประกันที่หมดใน 12 เดือนข้างหน้า';
 
   @override
-  String get reportsTimelineHint =>
-      'สิ่งของที่หมดประกันในแต่ละเดือน 12 เดือนข้างหน้า';
+  String reportsTimelinePeak(String month, int count) {
+    return 'สูงสุด: $month, $count รายการ';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'ไม่มีการรับประกันที่หมดใน 12 เดือนข้างหน้า';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -822,7 +833,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'ตามห้อง / หมวดหมู่';
+  String get reportsBreakdownTitle => 'ตามห้อง';
 
   @override
   String get reportsFromV11 => 'ตั้งแต่ v1.1';

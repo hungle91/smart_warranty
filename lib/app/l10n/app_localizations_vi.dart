@@ -779,6 +779,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tileValueNone => 'Chưa có giá';
 
   @override
+  String get reportsTotalTitle => 'Tổng giá trị đồ đã mua';
+
+  @override
   String get reportsAddPrice => 'Thêm giá mua để thấy tổng giá trị';
 
   @override
@@ -787,11 +790,19 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Bảo hành theo thời gian';
+  String get reportsTimelineTitle => 'Hết bảo hành 12 tháng tới';
 
   @override
-  String get reportsTimelineHint =>
-      'Số đồ hết bảo hành mỗi tháng, 12 tháng tới';
+  String reportsTimelinePeak(String month, int count) {
+    return 'Cao nhất: $month, $count món';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'Không có đồ nào hết bảo hành trong 12 tháng tới';
+
+  @override
+  String get reportsMonthAxisPattern => '\'T\'M';
 
   @override
   String get reportsChartSemantics =>
@@ -812,7 +823,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'Theo phòng / danh mục';
+  String get reportsBreakdownTitle => 'Theo phòng';
 
   @override
   String get reportsFromV11 => 'Từ v1.1';

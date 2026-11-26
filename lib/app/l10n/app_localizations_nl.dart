@@ -796,6 +796,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tileValueNone => 'Nog geen prijzen';
 
   @override
+  String get reportsTotalTitle => 'Totale waarde van gekochte spullen';
+
+  @override
   String get reportsAddPrice =>
       'Voeg een aankoopprijs toe om de totale waarde te zien';
 
@@ -805,11 +808,26 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'Garantie in de tijd';
+  String get reportsTimelineTitle =>
+      'Garanties die aflopen in de komende 12 maanden';
 
   @override
-  String get reportsTimelineHint =>
-      'Items waarvan de garantie elke maand eindigt, komende 12 maanden';
+  String reportsTimelinePeak(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Piek: $month, $_temp0';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'Er lopen geen garanties af in de komende 12 maanden';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -830,7 +848,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'Per kamer / categorie';
+  String get reportsBreakdownTitle => 'Per kamer';
 
   @override
   String get reportsFromV11 => 'Vanaf v1.1';

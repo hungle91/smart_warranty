@@ -772,6 +772,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tileValueNone => '価格がまだありません';
 
   @override
+  String get reportsTotalTitle => '購入品の合計金額';
+
+  @override
   String get reportsAddPrice => '購入価格を追加すると合計金額が表示されます';
 
   @override
@@ -780,10 +783,18 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => '保証の推移';
+  String get reportsTimelineTitle => '今後12か月で保証が終わる品';
 
   @override
-  String get reportsTimelineHint => '今後12か月間に毎月保証が終了するアイテム数';
+  String reportsTimelinePeak(String month, int count) {
+    return '最多: $month、$count点';
+  }
+
+  @override
+  String get reportsTimelineNone => '今後12か月で保証が終わる品はありません';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics => '今後12か月間の保証期限の棒グラフです。各月の内訳は下の表に表示されます。';
@@ -803,7 +814,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => '部屋・カテゴリ別';
+  String get reportsBreakdownTitle => '部屋別';
 
   @override
   String get reportsFromV11 => 'v1.1 から';

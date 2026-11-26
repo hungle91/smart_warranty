@@ -22,13 +22,14 @@ ReportSnapshot _snapshot({
   int itemCount = 3,
   int activeCount = 2,
   List<CurrencyTotal> totals = const [],
+  int peak = 4,
 }) => ReportSnapshot(
   itemCount: itemCount,
   activeCount: activeCount,
   totals: totals,
   months: [
     for (var k = 0; k < 12; k++)
-      MonthCount(2026 + (5 + k) ~/ 12, (5 + k) % 12 + 1, k == 2 ? 4 : 0),
+      MonthCount(2026 + (5 + k) ~/ 12, (5 + k) % 12 + 1, k == 2 ? peak : 0),
   ],
 );
 
@@ -58,8 +59,7 @@ void main() {
       find.text('Add a purchase price to see total value'),
       findsOneWidget,
     );
-    expect(find.text('3 items'), findsOneWidget);
-    expect(find.text('2 under warranty'), findsOneWidget);
+    expect(find.text('3 items · 2 under warranty'), findsOneWidget);
   });
 
   testWidgets('one big total per currency', (tester) async {
@@ -77,11 +77,42 @@ void main() {
     expect(find.text('Add a purchase price to see total value'), findsNothing);
   });
 
+  testWidgets('timeline names the busiest month', (tester) async {
+    await _pump(tester, _snapshot());
+    expect(find.text('Peak: August, 4 items'), findsOneWidget);
+  });
+
+  testWidgets('timeline says so when nothing expires', (tester) async {
+    await _pump(tester, _snapshot(peak: 0));
+    expect(
+      find.text('No warranties end in the next 12 months'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('room card shows sample rooms with the v1.1 badge', (
+    tester,
+  ) async {
+    await _pump(tester, _snapshot());
+    expect(find.text('By room'), findsOneWidget);
+    expect(find.text('From v1.1'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNWidgets(4));
+  });
+
   testWidgets('table alternative has 12 month rows', (tester) async {
     await _pump(tester, _snapshot());
-    await tester.ensureVisible(find.text('View as table'));
+    await tester.scrollUntilVisible(
+      find.text('Export insurance PDF report'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('View as table'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byType(DataTable),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     final table = tester.widget<DataTable>(find.byType(DataTable));
     expect(table.rows.length, 12);
   });
@@ -89,7 +120,8 @@ void main() {
   testWidgets('no items shows the shared empty state only', (tester) async {
     await _pump(tester, _snapshot(itemCount: 0, activeCount: 0));
     expect(find.text('Start with your most expensive item'), findsOneWidget);
-    expect(find.text('Warranty over time'), findsNothing);
+    expect(find.text('Reports'), findsOneWidget);
+    expect(find.text('Warranties ending in the next 12 months'), findsNothing);
   });
 
   testWidgets('export button shows the PRO badge', (tester) async {
@@ -100,7 +132,6 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('PRO'), findsOneWidget);
-    expect(find.text('From v1.1'), findsOneWidget);
   });
 
   testWidgets('a failing report shows an error with a retry', (tester) async {

@@ -389,7 +389,7 @@ void main() {
         find.descendant(of: bar, matching: find.text('Báo cáo')),
       );
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppBar, 'Báo cáo'), findsOneWidget);
+      expect(find.text('Báo cáo'), findsNWidgets(2));
 
       await tester.tap(
         find.descendant(of: bar, matching: find.text('Trang chủ')),
@@ -422,7 +422,7 @@ void main() {
         find.descendant(of: bar, matching: find.text('Báo cáo')),
       );
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(AppBar, 'Báo cáo'), findsOneWidget);
+      expect(find.text('Báo cáo'), findsNWidgets(2));
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();

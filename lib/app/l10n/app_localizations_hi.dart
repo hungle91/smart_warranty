@@ -794,6 +794,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tileValueNone => 'अभी कोई कीमत नहीं है';
 
   @override
+  String get reportsTotalTitle => 'खरीदी गई चीज़ों का कुल मूल्य';
+
+  @override
   String get reportsAddPrice => 'कुल मूल्य देखने के लिए खरीद की कीमत जोड़ें';
 
   @override
@@ -802,11 +805,19 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get reportsTimelineTitle => 'समय के साथ वारंटी';
+  String get reportsTimelineTitle => 'अगले 12 महीनों में खत्म होने वाली वारंटी';
 
   @override
-  String get reportsTimelineHint =>
-      'अगले 12 महीनों में हर महीने जिन सामान की वारंटी समाप्त होती है';
+  String reportsTimelinePeak(String month, int count) {
+    return 'सबसे ज़्यादा: $month, $count चीज़ें';
+  }
+
+  @override
+  String get reportsTimelineNone =>
+      'अगले 12 महीनों में कोई वारंटी खत्म नहीं हो रही';
+
+  @override
+  String get reportsMonthAxisPattern => 'MMM';
 
   @override
   String get reportsChartSemantics =>
@@ -827,7 +838,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get reportsBreakdownTitle => 'कमरे / श्रेणी के अनुसार';
+  String get reportsBreakdownTitle => 'कमरे के अनुसार';
 
   @override
   String get reportsFromV11 => 'v1.1 से';
