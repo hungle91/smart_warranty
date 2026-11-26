@@ -23,6 +23,26 @@ flutter pub get
 flutter run --flavor dev --dart-define-from-file=env/dev.json
 ```
 
+### Run on an Android emulator
+
+No physical phone needed. There is no Windows desktop build: several plugins (ML Kit, `mobile_scanner`, `workmanager`, RevenueCat) are Android-only.
+
+1. Create an AVD in Android Studio (Device Manager), x86_64 system image. Enable Windows Hypervisor Platform for speed.
+2. List and launch it:
+
+   ```powershell
+   flutter emulators
+   flutter emulators --launch <emulator id>
+   ```
+
+3. Run the app (it picks the emulator if it is the only device; otherwise add `-d emulator-5554`):
+
+   ```powershell
+   flutter run --flavor dev --dart-define-from-file=env/dev.json
+   ```
+
+If the emulator shows only the status bar on a black screen, host GPU rendering is crashing. Switch to software rendering: set `hw.gpu.mode=swiftshader_indirect` in `%USERPROFILE%\.android\avd\<avd name>.avd\config.ini` (or Android Studio: Edit device → Graphics: Software), then cold boot. Camera scanning uses a virtual camera; fingerprint is simulated in the emulator's Extended Controls.
+
 Checks run by CI:
 
 ```powershell
