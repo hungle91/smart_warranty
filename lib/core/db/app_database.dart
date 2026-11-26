@@ -27,28 +27,57 @@ class AppDatabase extends _$AppDatabase {
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
-      if (from < 2) {
-        await m.createTable(attachments);
-        await m.createIndex(idxAttachmentsItemId);
-        await m.createIndex(idxAttachmentsDeletedAt);
+      // Drift reads the version before this runs and commits each statement
+      // on its own. The UI and a background isolate can both get here,
+      // and a kill mid-way would leave a half-migrated file, so the steps run
+      // in one write transaction against a version read inside it.
+      final timeout = await _intPragma('busy_timeout');
+      await customStatement('PRAGMA busy_timeout = 30000');
+      try {
+        await customStatement('BEGIN IMMEDIATE');
+      } finally {
+        await customStatement('PRAGMA busy_timeout = $timeout');
       }
-      if (from < 3) {
-        await m.addColumn(items, items.searchKey);
-        await m.addColumn(items, items.nameKey);
-        await reindexSearchKeys();
-      }
-      if (from < 4) {
-        await m.createTable(reminders);
-        await m.createIndex(idxRemindersItemId);
-      }
-      if (from < 5) {
-        await m.createTable(entitlementCache);
+      try {
+        final current = await _intPragma('user_version');
+        if (current < to) {
+          await _upgrade(m, current);
+          await customStatement('PRAGMA user_version = $to');
+        }
+        await customStatement('COMMIT');
+      } catch (_) {
+        await customStatement('ROLLBACK').catchError((_) {});
+        rethrow;
       }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  Future<int> _intPragma(String name) async =>
+      (await customSelect('PRAGMA $name').getSingle()).data.values.single
+          as int;
+
+  Future<void> _upgrade(Migrator m, int from) async {
+    if (from < 2) {
+      await m.createTable(attachments);
+      await m.createIndex(idxAttachmentsItemId);
+      await m.createIndex(idxAttachmentsDeletedAt);
+    }
+    if (from < 3) {
+      await m.addColumn(items, items.searchKey);
+      await m.addColumn(items, items.nameKey);
+      await reindexSearchKeys();
+    }
+    if (from < 4) {
+      await m.createTable(reminders);
+      await m.createIndex(idxRemindersItemId);
+    }
+    if (from < 5) {
+      await m.createTable(entitlementCache);
+    }
+  }
 
   /// Items are searched and sorted by keys derived from their text. The item
   /// repository keeps them up to date; anything that writes items some other
