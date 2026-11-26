@@ -1769,10 +1769,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupPasswordHide => 'Hide password';
 
   @override
-  String get backupPasswordHelp => 'At least 12 characters';
+  String get backupPasswordHelp => 'At least 8 characters';
 
   @override
-  String get backupPasswordTooShort => 'Use at least 12 characters';
+  String get backupPasswordTooShort => 'Use at least 8 characters';
 
   @override
   String get backupPasswordMismatch => 'Passwords do not match';

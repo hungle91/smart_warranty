@@ -567,7 +567,7 @@ frames: [len u32][ciphertext len + tag 16]   len ≤ 1 MiB
 end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 ```
 
-- Mật khẩu ≥ 12 ký tự, có thanh đo độ mạnh. **Không có cách khôi phục** nếu quên mật khẩu; UI phải nói rõ điều này.
+- Mật khẩu ≥ 8 ký tự, có thanh đo độ mạnh. **Không có cách khôi phục** nếu quên mật khẩu; UI phải nói rõ điều này.
 - **Không dùng DEK cục bộ** cho backup. Backup chỉ phụ thuộc mật khẩu, nên restore được trên máy mới.
 - Ghi theo stream (ZIP → cipher → file tạm `cache/backups/<…>.swbackup`), không giữ toàn bộ trong RAM. Chạy trong isolate. Sau đó người dùng chọn nơi lưu: `MainActivity` mở `ACTION_CREATE_DOCUMENT` và chép file tạm sang (channel `com.xocami.smart_warranty/storage`, method `saveToDocument`). File tạm bị xóa khi app khởi động (`BackupWriter.cleanDir`).
 - Giới hạn mềm 2 GB. Nếu lớn hơn, cảnh báo và cho chọn bỏ ảnh gốc, chỉ giữ thumbnail.
@@ -708,7 +708,7 @@ Route `go_router` (`lib/app/router.dart`):
 |---|---|
 | Đọc DB/file khi máy bị root hoặc bị trích xuất | Field + file mã hóa AES-GCM; DEK bọc Keystore |
 | Người khác cầm máy đang mở khóa | App Lock + `FLAG_SECURE` + ẩn tên trong notification |
-| Backup bị đánh cắp | PBKDF2 310k + AES-GCM; mật khẩu ≥ 12 ký tự |
+| Backup bị đánh cắp | PBKDF2 310k + AES-GCM; mật khẩu ≥ 8 ký tự |
 | Backup bị sửa hoặc cắt | AEAD theo frame + end frame + sha256 từng file |
 | CSV injection khi mở bằng Excel | Tiền tố `'` cho giá trị nguy hiểm |
 | Deep link độc hại | Chỉ scheme nội bộ; validate ID; không thực thi action ghi từ link |

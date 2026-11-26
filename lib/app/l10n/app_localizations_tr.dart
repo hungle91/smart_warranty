@@ -1760,10 +1760,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupPasswordHide => 'Parolayı gizle';
 
   @override
-  String get backupPasswordHelp => 'En az 12 karakter';
+  String get backupPasswordHelp => 'En az 8 karakter';
 
   @override
-  String get backupPasswordTooShort => 'En az 12 karakter kullanın';
+  String get backupPasswordTooShort => 'En az 8 karakter kullanın';
 
   @override
   String get backupPasswordMismatch => 'Parolalar eşleşmiyor';

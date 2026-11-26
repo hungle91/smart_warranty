@@ -1781,10 +1781,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get backupPasswordHide => 'Wachtwoord verbergen';
 
   @override
-  String get backupPasswordHelp => 'Minstens 12 tekens';
+  String get backupPasswordHelp => 'Minstens 8 tekens';
 
   @override
-  String get backupPasswordTooShort => 'Gebruik minstens 12 tekens';
+  String get backupPasswordTooShort => 'Gebruik minstens 8 tekens';
 
   @override
   String get backupPasswordMismatch => 'De wachtwoorden komen niet overeen';

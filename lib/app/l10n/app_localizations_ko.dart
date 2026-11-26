@@ -1717,10 +1717,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupPasswordHide => '비밀번호 숨기기';
 
   @override
-  String get backupPasswordHelp => '12자 이상';
+  String get backupPasswordHelp => '8자 이상';
 
   @override
-  String get backupPasswordTooShort => '12자 이상 입력해 주세요';
+  String get backupPasswordTooShort => '8자 이상 입력해 주세요';
 
   @override
   String get backupPasswordMismatch => '비밀번호가 일치하지 않아요';

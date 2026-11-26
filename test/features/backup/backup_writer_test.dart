@@ -190,8 +190,8 @@ void main() {
     expect(zip.findFile('files/f2'), isNull);
   });
 
-  test('a password under 12 characters is refused', () async {
-    final events = await run(writer(_Source()), password: 'short one');
+  test('a password under 8 characters is refused', () async {
+    final events = await run(writer(_Source()), password: 'short 1');
     final failed = events.single as BackupFailed;
     expect(failed.failure, isA<ValidationFailure>());
     expect((failed.failure as ValidationFailure).errors, [
@@ -200,10 +200,10 @@ void main() {
     expect(dir.existsSync() ? dir.listSync() : const [], isEmpty);
   });
 
-  test('twelve characters are enough, counted as characters', () async {
-    expect(checkBackupPassword('123456789012'), isNull);
-    expect(checkBackupPassword('mật khẩu của tôi'), isNull);
-    expect(checkBackupPassword('1234567890a'), isNotNull);
+  test('eight characters are enough, counted as characters', () async {
+    expect(checkBackupPassword('12345678'), isNull);
+    expect(checkBackupPassword('mật khẩu'), isNull);
+    expect(checkBackupPassword('1234567'), isNotNull);
   });
 
   test('a source that cannot be read fails the backup', () async {

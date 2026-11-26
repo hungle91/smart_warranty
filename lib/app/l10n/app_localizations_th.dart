@@ -1752,10 +1752,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get backupPasswordHide => 'ซ่อนรหัสผ่าน';
 
   @override
-  String get backupPasswordHelp => 'อย่างน้อย 12 ตัวอักษร';
+  String get backupPasswordHelp => 'อย่างน้อย 8 ตัวอักษร';
 
   @override
-  String get backupPasswordTooShort => 'ใช้อย่างน้อย 12 ตัวอักษร';
+  String get backupPasswordTooShort => 'ใช้อย่างน้อย 8 ตัวอักษร';
 
   @override
   String get backupPasswordMismatch => 'รหัสผ่านไม่ตรงกัน';

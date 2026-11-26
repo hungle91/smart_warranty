@@ -1800,10 +1800,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupPasswordHide => 'Ukryj hasło';
 
   @override
-  String get backupPasswordHelp => 'Co najmniej 12 znaków';
+  String get backupPasswordHelp => 'Co najmniej 8 znaków';
 
   @override
-  String get backupPasswordTooShort => 'Użyj co najmniej 12 znaków';
+  String get backupPasswordTooShort => 'Użyj co najmniej 8 znaków';
 
   @override
   String get backupPasswordMismatch => 'Hasła nie są takie same';

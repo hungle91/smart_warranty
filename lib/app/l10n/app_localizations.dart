@@ -3076,13 +3076,13 @@ abstract class AppLocalizations {
   /// No description provided for @backupPasswordHelp.
   ///
   /// In en, this message translates to:
-  /// **'At least 12 characters'**
+  /// **'At least 8 characters'**
   String get backupPasswordHelp;
 
   /// No description provided for @backupPasswordTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Use at least 12 characters'**
+  /// **'Use at least 8 characters'**
   String get backupPasswordTooShort;
 
   /// No description provided for @backupPasswordMismatch.

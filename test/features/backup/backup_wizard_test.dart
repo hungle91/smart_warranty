@@ -230,17 +230,17 @@ void main() {
     expect(find.text('What will be backed up?'), findsOneWidget);
   });
 
-  testWidgets('an 11 character password or a missing tick blocks step 3', (
+  testWidgets('a 7 character password or a missing tick blocks step 3', (
     tester,
   ) async {
     await pump(tester);
     await toPasswordStep(tester);
 
-    await fillPassword(tester, 'abcdefghijk');
-    expect(find.text('Use at least 12 characters'), findsOneWidget);
+    await fillPassword(tester, 'abcdefg');
+    expect(find.text('Use at least 8 characters'), findsOneWidget);
     expect(nextEnabled(tester), isFalse);
 
-    await fillPassword(tester, 'abcdefghijkl', acknowledge: false);
+    await fillPassword(tester, 'abcdefgh', acknowledge: false);
     expect(nextEnabled(tester), isTrue);
 
     await tester.tap(find.byType(CheckboxListTile));

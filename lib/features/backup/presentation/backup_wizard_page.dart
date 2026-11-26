@@ -390,15 +390,21 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
             enableSuggestions: false,
             autocorrect: false,
             onChanged: controller.setPassword,
-            decoration: InputDecoration(
-              helperText: l.backupPasswordHelp,
-              errorText: showTooShort ? l.backupPasswordTooShort : null,
-              suffixIcon: IconButton(
-                tooltip: _visible ? l.backupPasswordHide : l.backupPasswordShow,
-                icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
-                onPressed: () => setState(() => _visible = !_visible),
-              ),
-            ),
+            decoration:
+                boxDecoration(
+                  context,
+                  large: true,
+                  suffixIcon: IconButton(
+                    tooltip: _visible
+                        ? l.backupPasswordHide
+                        : l.backupPasswordShow,
+                    icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
+                    onPressed: () => setState(() => _visible = !_visible),
+                  ),
+                ).copyWith(
+                  helperText: l.backupPasswordHelp,
+                  errorText: showTooShort ? l.backupPasswordTooShort : null,
+                ),
           ),
         ),
         const SizedBox(height: Space.sm),
@@ -415,7 +421,7 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
             enableSuggestions: false,
             autocorrect: false,
             onChanged: controller.setConfirm,
-            decoration: InputDecoration(
+            decoration: boxDecoration(context, large: true).copyWith(
               errorText: showMismatch ? l.backupPasswordMismatch : null,
             ),
           ),

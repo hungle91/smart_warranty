@@ -1764,10 +1764,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get backupPasswordHide => 'Sembunyikan kata sandi';
 
   @override
-  String get backupPasswordHelp => 'Minimal 12 karakter';
+  String get backupPasswordHelp => 'Minimal 8 karakter';
 
   @override
-  String get backupPasswordTooShort => 'Gunakan minimal 12 karakter';
+  String get backupPasswordTooShort => 'Gunakan minimal 8 karakter';
 
   @override
   String get backupPasswordMismatch => 'Kata sandi tidak cocok';

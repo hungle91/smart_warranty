@@ -1718,10 +1718,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupPasswordHide => 'パスワードを非表示';
 
   @override
-  String get backupPasswordHelp => '12文字以上';
+  String get backupPasswordHelp => '8文字以上';
 
   @override
-  String get backupPasswordTooShort => '12文字以上で入力してください';
+  String get backupPasswordTooShort => '8文字以上で入力してください';
 
   @override
   String get backupPasswordMismatch => 'パスワードが一致しません';

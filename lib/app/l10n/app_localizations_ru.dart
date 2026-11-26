@@ -1798,10 +1798,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupPasswordHide => 'Скрыть пароль';
 
   @override
-  String get backupPasswordHelp => 'Не менее 12 символов';
+  String get backupPasswordHelp => 'Не менее 8 символов';
 
   @override
-  String get backupPasswordTooShort => 'Используйте не менее 12 символов';
+  String get backupPasswordTooShort => 'Используйте не менее 8 символов';
 
   @override
   String get backupPasswordMismatch => 'Пароли не совпадают';

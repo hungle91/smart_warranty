@@ -1779,10 +1779,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupPasswordHide => 'Ocultar senha';
 
   @override
-  String get backupPasswordHelp => 'Pelo menos 12 caracteres';
+  String get backupPasswordHelp => 'Pelo menos 8 caracteres';
 
   @override
-  String get backupPasswordTooShort => 'Use pelo menos 12 caracteres';
+  String get backupPasswordTooShort => 'Use pelo menos 8 caracteres';
 
   @override
   String get backupPasswordMismatch => 'As senhas não coincidem';

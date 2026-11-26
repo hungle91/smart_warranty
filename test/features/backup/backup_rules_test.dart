@@ -8,17 +8,18 @@ import 'package:smart_warranty/features/backup/domain/password_strength.dart';
 
 void main() {
   group('password strength', () {
-    test('under 12 characters is weak whatever it holds', () {
-      expect(passwordStrength('Aa1!Aa1!Aa1'), PasswordStrength.weak);
+    test('under 8 characters is weak whatever it holds', () {
+      expect(passwordStrength('Aa1!Aa1'), PasswordStrength.weak);
     });
 
-    test('12 or more characters of one kind is weak, two kinds is fair', () {
-      expect(passwordStrength('abcdefghijkl'), PasswordStrength.weak);
-      expect(passwordStrength('abcdefghijk1'), PasswordStrength.fair);
+    test('8 or more characters of one kind is weak, two kinds is fair', () {
+      expect(passwordStrength('abcdefgh'), PasswordStrength.weak);
+      expect(passwordStrength('abcdefg1'), PasswordStrength.fair);
+      expect(passwordStrength('Abcdefg1'), PasswordStrength.fair);
     });
 
-    test('16 characters over three kinds is strong', () {
-      expect(passwordStrength('Abcdefghijklmno1'), PasswordStrength.strong);
+    test('12 characters over three kinds is strong', () {
+      expect(passwordStrength('Abcdefghijk1'), PasswordStrength.strong);
     });
   });
 

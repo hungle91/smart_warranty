@@ -1724,10 +1724,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupPasswordHide => 'Ẩn mật khẩu';
 
   @override
-  String get backupPasswordHelp => 'Ít nhất 12 ký tự';
+  String get backupPasswordHelp => 'Ít nhất 8 ký tự';
 
   @override
-  String get backupPasswordTooShort => 'Dùng ít nhất 12 ký tự';
+  String get backupPasswordTooShort => 'Dùng ít nhất 8 ký tự';
 
   @override
   String get backupPasswordMismatch => 'Mật khẩu nhập lại không khớp';

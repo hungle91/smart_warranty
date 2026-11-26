@@ -1760,10 +1760,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get backupPasswordHide => 'पासवर्ड छिपाएं';
 
   @override
-  String get backupPasswordHelp => 'कम से कम 12 अक्षर';
+  String get backupPasswordHelp => 'कम से कम 8 अक्षर';
 
   @override
-  String get backupPasswordTooShort => 'कम से कम 12 अक्षर रखें';
+  String get backupPasswordTooShort => 'कम से कम 8 अक्षर रखें';
 
   @override
   String get backupPasswordMismatch => 'पासवर्ड मेल नहीं खाते';

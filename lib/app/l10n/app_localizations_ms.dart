@@ -1761,10 +1761,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backupPasswordHide => 'Sembunyikan kata laluan';
 
   @override
-  String get backupPasswordHelp => 'Sekurang-kurangnya 12 aksara';
+  String get backupPasswordHelp => 'Sekurang-kurangnya 8 aksara';
 
   @override
-  String get backupPasswordTooShort => 'Gunakan sekurang-kurangnya 12 aksara';
+  String get backupPasswordTooShort => 'Gunakan sekurang-kurangnya 8 aksara';
 
   @override
   String get backupPasswordMismatch => 'Kata laluan tidak sepadan';

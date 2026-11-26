@@ -1707,10 +1707,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPasswordHide => '隐藏密码';
 
   @override
-  String get backupPasswordHelp => '至少 12 个字符';
+  String get backupPasswordHelp => '至少 8 个字符';
 
   @override
-  String get backupPasswordTooShort => '请至少输入 12 个字符';
+  String get backupPasswordTooShort => '请至少输入 8 个字符';
 
   @override
   String get backupPasswordMismatch => '两次输入的密码不一致';
@@ -4012,10 +4012,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get backupPasswordHide => '隱藏密碼';
 
   @override
-  String get backupPasswordHelp => '至少 12 個字元';
+  String get backupPasswordHelp => '至少 8 個字元';
 
   @override
-  String get backupPasswordTooShort => '請至少使用 12 個字元';
+  String get backupPasswordTooShort => '請至少使用 8 個字元';
 
   @override
   String get backupPasswordMismatch => '密碼不一致';

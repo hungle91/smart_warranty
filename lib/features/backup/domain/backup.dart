@@ -4,7 +4,7 @@ import '../../../core/utils/result.dart';
 
 const backupFormat = 'smart-warranty-backup';
 const backupFormatVersion = 1;
-const backupMinPasswordLength = 12;
+const backupMinPasswordLength = 8;
 const backupSoftLimitBytes = 2 * 1024 * 1024 * 1024;
 const backupLastAtKey = 'last_backup_at';
 

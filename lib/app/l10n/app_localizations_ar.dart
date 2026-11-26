@@ -1806,10 +1806,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupPasswordHide => 'إخفاء كلمة المرور';
 
   @override
-  String get backupPasswordHelp => '12 حرفًا على الأقل';
+  String get backupPasswordHelp => '8 حرفًا على الأقل';
 
   @override
-  String get backupPasswordTooShort => 'استخدم 12 حرفًا على الأقل';
+  String get backupPasswordTooShort => 'استخدم 8 حرفًا على الأقل';
 
   @override
   String get backupPasswordMismatch => 'كلمتا المرور غير متطابقتين';
