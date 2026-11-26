@@ -157,11 +157,13 @@ final upcomingRemindersProvider = Provider.family<int, String>((ref, itemId) {
   final reminders = ref.watch(scheduledRemindersProvider).value;
   if (reminders == null) return 0;
   return buildReminderBoard(
-    [
-      for (final r in reminders)
-        if (r.reminder.itemId == itemId) r,
-    ],
-    today: toEpochDay(ref.watch(todayProvider)),
-    firstDayOfWeek: 1,
-  ).upcomingCount;
+        [
+          for (final r in reminders)
+            if (r.reminder.itemId == itemId) r,
+        ],
+        today: toEpochDay(ref.watch(todayProvider)),
+        firstDayOfWeek: 1,
+      ).upcoming
+      .expand((g) => g.entries)
+      .fold(0, (n, e) => n + 1 + e.laterDays.length);
 });
