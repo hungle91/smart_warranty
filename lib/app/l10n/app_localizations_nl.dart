@@ -1839,6 +1839,29 @@ class AppLocalizationsNl extends AppLocalizations {
       'Bewaar het bestand ergens anders dan op deze telefoon, zoals Google Drive of een computer. Raak je de telefoon kwijt, dan kun je toch herstellen.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count velden konden niet worden gelezen en zijn leeg gelaten',
+      one: '1 veld kon niet worden gelezen en is leeg gelaten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count bestanden konden niet worden gelezen en staan niet in de back-up',
+      one: '1 bestand kon niet worden gelezen en staat niet in de back-up',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupDone => 'Klaar';
 
   @override

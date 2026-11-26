@@ -1858,6 +1858,16 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przechowuj plik poza tym telefonem, np. na Dysku Google lub komputerze. Jeśli zgubisz telefon, nadal przywrócisz dane.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'Nie udało się odczytać pól, pozostawiono je puste: $count';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'Nie udało się odczytać plików, nie ma ich w kopii zapasowej: $count';
+  }
+
+  @override
   String get backupDone => 'Gotowe';
 
   @override

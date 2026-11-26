@@ -1775,6 +1775,16 @@ class AppLocalizationsJa extends AppLocalizations {
       'ファイルはこのスマホ以外の場所（Google Drive やパソコンなど）にも保存してください。スマホをなくしても復元できます。';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count件の項目を読み取れなかったため空欄にしました';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count件のファイルを読み取れなかったため、バックアップに含まれていません';
+  }
+
+  @override
   String get backupDone => '完了';
 
   @override

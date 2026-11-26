@@ -1847,6 +1847,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bewahren Sie die Datei nicht nur auf diesem Telefon auf, zum Beispiel in Google Drive oder auf einem Computer. Geht das Telefon verloren, können Sie trotzdem wiederherstellen.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Felder konnten nicht gelesen werden und bleiben leer',
+      one: '1 Feld konnte nicht gelesen werden und bleibt leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Dateien konnten nicht gelesen werden und fehlen in der Sicherung',
+      one: '1 Datei konnte nicht gelesen werden und fehlt in der Sicherung',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupDone => 'Fertig';
 
   @override

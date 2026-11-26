@@ -1810,6 +1810,16 @@ class AppLocalizationsTh extends AppLocalizations {
       'เก็บไฟล์ไว้ที่อื่นนอกจากโทรศัพท์เครื่องนี้ เช่น Google Drive หรือคอมพิวเตอร์ ถ้าโทรศัพท์หาย คุณก็ยังกู้คืนได้';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'อ่านช่องข้อมูลไม่ได้ $count ช่อง จึงเว้นว่างไว้';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'อ่านไฟล์ไม่ได้ $count ไฟล์ จึงไม่ได้อยู่ในข้อมูลสำรอง';
+  }
+
+  @override
   String get backupDone => 'เสร็จสิ้น';
 
   @override

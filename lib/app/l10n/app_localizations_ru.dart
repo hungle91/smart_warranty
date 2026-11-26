@@ -1856,6 +1856,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Храните файл не только на этом телефоне, например в Google Диске или на компьютере. Если потеряете телефон, всё равно сможете восстановить данные.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'Не удалось прочитать полей, они оставлены пустыми: $count';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'Не удалось прочитать файлов, их нет в резервной копии: $count';
+  }
+
+  @override
   String get backupDone => 'Готово';
 
   @override

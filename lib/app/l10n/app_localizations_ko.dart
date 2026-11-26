@@ -1774,6 +1774,16 @@ class AppLocalizationsKo extends AppLocalizations {
       '파일을 이 휴대폰 말고 다른 곳(Google Drive나 컴퓨터 등)에 보관하세요. 휴대폰을 잃어버려도 복원할 수 있어요.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '항목 $count개를 읽지 못해 비워 두었어요';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '파일 $count개를 읽지 못해 백업에 포함되지 않았어요';
+  }
+
+  @override
   String get backupDone => '완료';
 
   @override

@@ -627,7 +627,7 @@ sequenceDiagram
 - Một entitlement: `premium`. Gói: monthly, yearly (có trial 7 ngày), lifetime. Offering cấu hình trên dashboard RevenueCat.
 - `appUserId` ẩn danh, không gắn email.
 - Paywall tự xây bằng Flutter (đồng bộ design system). Có nút **Restore purchases** và link Terms/Privacy.
-- Offline: tin `entitlement_cache` tới `expires_at` + 3 ngày grace.
+- Offline: tin `entitlement_cache` tới `expires_at` + 3 ngày grace, trừ khi đồng hồ máy sớm hơn `updated_at` (lần ghi cache cuối) thì coi là Free tới khi online (ADR-11).
 - Server-side receipt validation do RevenueCat đảm nhiệm. App không có backend.
 
 ### 6.10. Support directory (v1.2)
@@ -832,6 +832,7 @@ Hướng v2.0 (chưa chốt):
 | ADR-08 | Free 25 item | 1 item (app_02) | Cho người dùng trải nghiệm đủ giá trị trước paywall (đề xuất, cần A/B test) |
 | ADR-09 | Không analytics, không crash reporting (đã gỡ Firebase) | Firebase Analytics/Crashlytics opt-in (app_01) | Opt-in cho ít dữ liệu và lệch; nhất quán privacy-first, bớt quyền và khai báo Data safety; crash xem qua Play vitals |
 | ADR-10 | Camera hệ thống cho ảnh thường; xin `CAMERA` chỉ khi bấm Quét, qua `CameraPermissionGate` | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
+| ADR-11 | Premium và giới hạn Free chỉ kiểm tra ở client: cache `entitlement_cache` có hiệu lực tới `expiresAt` + 3 ngày theo đồng hồ máy, trừ khi đồng hồ sớm hơn lần ghi cache cuối (`updatedAt`, giờ máy); không giới hạn thời gian offline; form thêm item cho qua khi gate lỗi (fail open) | Server xác thực / nguồn giờ tin cậy; giới hạn số ngày offline; fail closed | Local-first, không có server. Chấp nhận: máy root sửa SQLite, lùi đồng hồ vào khoảng giữa `updatedAt` và `expiresAt` (hoặc kéo dài grace 30 ngày của full backup) khi offline; RevenueCat ghi đè khi online. Ngược lại, nếu đồng hồ chạy nhanh lúc ghi cache rồi được chỉnh lại, người đã trả tiền thành Free khi offline tới lần online kế tiếp. Giới hạn offline sẽ hạ người mua gói năm xuống Free oan; fail closed khóa người dùng khi lỗi DB, trong khi tệ nhất chỉ là thêm item thứ 26 (audit #66) |
 
 ---
 

@@ -16,7 +16,12 @@ import 'package:smart_warranty/features/backup/domain/backup.dart';
 const _password = 'a long enough password';
 
 class _Source implements BackupSource {
-  _Source({this.files = const {}, this.thumbs = const {}, this.failRead});
+  _Source({
+    this.files = const {},
+    this.thumbs = const {},
+    this.failRead,
+    this.skippedFields = 0,
+  });
 
   final tables = const {
     'items': ['{"id":"a","serial":"SN-123"}'],
@@ -24,6 +29,7 @@ class _Source implements BackupSource {
   final Map<String, Uint8List> files;
   final Map<String, Uint8List> thumbs;
   final AppFailure? failRead;
+  final int skippedFields;
 
   @override
   Future<Result<BackupData>> read(BackupOptions options) async {
@@ -32,6 +38,7 @@ class _Source implements BackupSource {
       BackupData(
         schemaVersion: 5,
         tables: tables,
+        skippedFields: skippedFields,
         files: [
           if (options.includeFiles)
             for (final e in files.entries)
@@ -279,6 +286,11 @@ void main() {
     await job.cancel();
     await closed.future;
     expect(dir.listSync(), isEmpty);
+  });
+
+  test('fields the source could not read are reported', () async {
+    final events = await run(writer(_Source(skippedFields: 2)));
+    expect((events.last as BackupReady).skippedFields, 2);
   });
 
   test('a file that cannot be opened is skipped and counted', () async {

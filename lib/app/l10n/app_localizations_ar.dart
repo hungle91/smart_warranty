@@ -1864,6 +1864,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'احفظ الملف في مكان غير هذا الهاتف، مثل Google Drive أو جهاز كمبيوتر. إذا فقدت الهاتف، يمكنك الاستعادة.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'تعذّرت قراءة $count حقول فتُركت فارغة';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'تعذّرت قراءة $count ملفات وهي غير موجودة في النسخة الاحتياطية';
+  }
+
+  @override
   String get backupDone => 'تم';
 
   @override

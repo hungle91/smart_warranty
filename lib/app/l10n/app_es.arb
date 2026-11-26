@@ -527,6 +527,8 @@
   "backupLeave": "Salir",
   "backupDoneTitle": "Se guardaron {items} artículos",
   "backupDoneTip": "Guarde el archivo en otro lugar que no sea este teléfono, como Google Drive o un ordenador. Si pierde el teléfono, podrá restaurar igualmente.",
+  "backupDoneSkippedFields": "{count, plural, =1{No se pudo leer 1 campo y quedó vacío} other{No se pudieron leer {count} campos y quedaron vacíos}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{No se pudo leer 1 archivo y no está en la copia de seguridad} other{No se pudieron leer {count} archivos y no están en la copia de seguridad}}",
   "backupDone": "Listo",
   "backupFailedStorage": "No hay suficiente espacio libre para la copia de seguridad.",
   "backupFailedGeneric": "No se pudo crear la copia de seguridad.",

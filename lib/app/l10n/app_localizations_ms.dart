@@ -1820,6 +1820,16 @@ class AppLocalizationsMs extends AppLocalizations {
       'Simpan fail di tempat selain telefon ini, seperti Google Drive atau komputer. Jika telefon hilang, anda masih boleh memulihkan.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count medan tidak dapat dibaca dan dibiarkan kosong';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count fail tidak dapat dibaca dan tiada dalam sandaran';
+  }
+
+  @override
   String get backupDone => 'Selesai';
 
   @override

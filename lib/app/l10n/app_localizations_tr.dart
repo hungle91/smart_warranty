@@ -1818,6 +1818,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dosyayı bu telefondan başka bir yerde, örneğin Google Drive’da veya bir bilgisayarda saklayın. Telefonu kaybetseniz de geri yükleyebilirsiniz.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count alan okunamadı ve boş bırakıldı';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count dosya okunamadı ve yedekte yok';
+  }
+
+  @override
   String get backupDone => 'Tamam';
 
   @override

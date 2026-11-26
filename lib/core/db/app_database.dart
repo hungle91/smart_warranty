@@ -54,18 +54,37 @@ class AppDatabase extends _$AppDatabase {
   /// repository keeps them up to date; anything that writes items some other
   /// way (an import, a restore, a sync) has to call this afterwards. It also
   /// runs at startup as a safety net. Returns how many rows it had to fix.
+  ///
+  /// The v3 migration calls it too, so it reads only columns that exist from
+  /// v3 on: a full `select(items)` would ask for columns added later.
   Future<int> reindexSearchKeys() async {
+    final t = items;
+    final query = selectOnly(t)
+      ..addColumns([
+        t.id,
+        t.name,
+        t.brand,
+        t.model,
+        t.retailer,
+        t.searchKey,
+        t.nameKey,
+      ]);
     var fixed = 0;
-    for (final row in await select(items).get()) {
+    for (final row in await query.get()) {
+      final name = row.read(t.name)!;
       final searchKey = buildSearchKey(
-        row.name,
-        row.brand,
-        row.model,
-        row.retailer,
+        name,
+        row.read(t.brand),
+        row.read(t.model),
+        row.read(t.retailer),
       );
-      final nameKey = foldForSearch(row.name);
-      if (row.searchKey == searchKey && row.nameKey == nameKey) continue;
-      await (update(items)..where((t) => t.id.equals(row.id))).write(
+      final nameKey = foldForSearch(name);
+      if (row.read(t.searchKey) == searchKey &&
+          row.read(t.nameKey) == nameKey) {
+        continue;
+      }
+      final id = row.read(t.id)!;
+      await (update(t)..where((r) => r.id.equals(id))).write(
         ItemsCompanion(searchKey: Value(searchKey), nameKey: Value(nameKey)),
       );
       fixed++;

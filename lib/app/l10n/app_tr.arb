@@ -527,6 +527,8 @@
   "backupLeave": "Çık",
   "backupDoneTitle": "{items} eşya yedeklendi",
   "backupDoneTip": "Dosyayı bu telefondan başka bir yerde, örneğin Google Drive’da veya bir bilgisayarda saklayın. Telefonu kaybetseniz de geri yükleyebilirsiniz.",
+  "backupDoneSkippedFields": "{count} alan okunamadı ve boş bırakıldı",
+  "backupDoneSkippedFiles": "{count} dosya okunamadı ve yedekte yok",
   "backupDone": "Tamam",
   "backupFailedStorage": "Yedek için yeterli boş alan yok.",
   "backupFailedGeneric": "Yedek oluşturulamadı.",

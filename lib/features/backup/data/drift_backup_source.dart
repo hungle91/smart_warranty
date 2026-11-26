@@ -53,6 +53,7 @@ class DriftBackupSource implements BackupSource {
       final liveIds = {for (final i in items) i.id};
 
       final itemLines = <String>[];
+      var skippedFields = 0;
       for (final row in items) {
         final json = row.toJson()
           ..removeWhere((k, _) => _deviceItemColumns.contains(k));
@@ -72,10 +73,13 @@ class DriftBackupSource implements BackupSource {
             column,
             row.id,
           );
-          if (plain is! Ok<String>) {
-            return Err<BackupData>((plain as Err<String>).failure);
+          // One damaged field must not cost the user the whole backup.
+          if (plain is Ok<String>) {
+            json[name] = plain.value;
+          } else {
+            json[name] = null;
+            skippedFields++;
           }
-          json[name] = plain.value;
         }
         itemLines.add(jsonEncode(json));
       }
@@ -110,6 +114,7 @@ class DriftBackupSource implements BackupSource {
       return Ok(
         BackupData(
           schemaVersion: AppDatabase.latestSchemaVersion,
+          skippedFields: skippedFields,
           tables: {
             'items': itemLines,
             'categories': [

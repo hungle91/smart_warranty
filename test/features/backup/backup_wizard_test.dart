@@ -366,6 +366,35 @@ void main() {
     expect(find.text('24 items · 30 KB'), findsOneWidget);
   });
 
+  testWidgets('the done screen says what could not be read', (tester) async {
+    finish.results.add(const Ok('content://x'));
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    writer.jobs.single.controller.add(
+      const BackupReady('/tmp/b.swbackup', skippedFiles: 2, skippedFields: 1),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('1 field could not be read and was left empty'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining(
+        '2 files could not be read and are not in the backup',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a clean backup shows no skipped lines', (tester) async {
+    finish.results.add(const Ok('content://x'));
+    await pump(tester, entitlement: Entitlement.premium);
+    await runToSave(tester);
+    writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('could not be read'), findsNothing);
+  });
+
   testWidgets('backing out of the picker keeps the file for another try', (
     tester,
   ) async {

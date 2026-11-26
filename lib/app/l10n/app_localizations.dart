@@ -3175,6 +3175,18 @@ abstract class AppLocalizations {
   /// **'Keep the file somewhere other than this phone, such as Google Drive or a computer. If you lose the phone, you can still restore.'**
   String get backupDoneTip;
 
+  /// No description provided for @backupDoneSkippedFields.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 field could not be read and was left empty} other{{count} fields could not be read and were left empty}}'**
+  String backupDoneSkippedFields(int count);
+
+  /// No description provided for @backupDoneSkippedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file could not be read and is not in the backup} other{{count} files could not be read and are not in the backup}}'**
+  String backupDoneSkippedFiles(int count);
+
   /// No description provided for @backupDone.
   ///
   /// In en, this message translates to:

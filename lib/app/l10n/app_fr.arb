@@ -527,6 +527,8 @@
   "backupLeave": "Quitter",
   "backupDoneTitle": "{items} articles sauvegardés",
   "backupDoneTip": "Gardez le fichier ailleurs que sur ce téléphone, par exemple sur Google Drive ou un ordinateur. Si vous perdez le téléphone, vous pourrez quand même restaurer.",
+  "backupDoneSkippedFields": "{count, plural, =1{1 champ n’a pas pu être lu et est resté vide} other{{count} champs n’ont pas pu être lus et sont restés vides}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{1 fichier n’a pas pu être lu et n’est pas dans la sauvegarde} other{{count} fichiers n’ont pas pu être lus et ne sont pas dans la sauvegarde}}",
   "backupDone": "Terminé",
   "backupFailedStorage": "Espace libre insuffisant pour la sauvegarde.",
   "backupFailedGeneric": "La sauvegarde n’a pas pu être créée.",

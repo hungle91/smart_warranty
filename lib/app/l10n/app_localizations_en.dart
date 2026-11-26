@@ -1827,6 +1827,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Keep the file somewhere other than this phone, such as Google Drive or a computer. If you lose the phone, you can still restore.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fields could not be read and were left empty',
+      one: '1 field could not be read and was left empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files could not be read and are not in the backup',
+      one: '1 file could not be read and is not in the backup',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupDone => 'Done';
 
   @override

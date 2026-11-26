@@ -527,6 +527,8 @@
   "backupLeave": "Wyjdź",
   "backupDoneTitle": "Zapisano przedmiotów: {items}",
   "backupDoneTip": "Przechowuj plik poza tym telefonem, np. na Dysku Google lub komputerze. Jeśli zgubisz telefon, nadal przywrócisz dane.",
+  "backupDoneSkippedFields": "Nie udało się odczytać pól, pozostawiono je puste: {count}",
+  "backupDoneSkippedFiles": "Nie udało się odczytać plików, nie ma ich w kopii zapasowej: {count}",
   "backupDone": "Gotowe",
   "backupFailedStorage": "Za mało wolnego miejsca na kopię zapasową.",
   "backupFailedGeneric": "Nie udało się utworzyć kopii zapasowej.",

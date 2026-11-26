@@ -1143,6 +1143,22 @@
     }
   },
   "backupDoneTip": "Keep the file somewhere other than this phone, such as Google Drive or a computer. If you lose the phone, you can still restore.",
+  "backupDoneSkippedFields": "{count, plural, =1{1 field could not be read and was left empty} other{{count} fields could not be read and were left empty}}",
+  "@backupDoneSkippedFields": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupDoneSkippedFiles": "{count, plural, =1{1 file could not be read and is not in the backup} other{{count} files could not be read and are not in the backup}}",
+  "@backupDoneSkippedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupDone": "Done",
   "backupFailedStorage": "Not enough free space for the backup.",
   "backupFailedGeneric": "The backup could not be made.",

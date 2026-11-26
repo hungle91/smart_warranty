@@ -527,6 +527,8 @@
   "backupLeave": "离开",
   "backupDoneTitle": "已备份 {items} 件物品",
   "backupDoneTip": "请将文件保存在这部手机以外的地方，例如 Google 云端硬盘或电脑。即使手机丢失，也能恢复。",
+  "backupDoneSkippedFields": "有 {count} 个字段无法读取，已留空",
+  "backupDoneSkippedFiles": "有 {count} 个文件无法读取，未包含在备份中",
   "backupDone": "完成",
   "backupFailedStorage": "可用空间不足，无法备份。",
   "backupFailedGeneric": "无法创建备份。",

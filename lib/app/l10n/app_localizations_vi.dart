@@ -1782,6 +1782,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'Lưu tệp ở nơi khác điện thoại này, ví dụ Google Drive hoặc máy tính. Nếu mất máy, bạn vẫn khôi phục được.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count trường không đọc được nên để trống';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count tệp không đọc được nên không có trong bản sao lưu';
+  }
+
+  @override
   String get backupDone => 'Xong';
 
   @override

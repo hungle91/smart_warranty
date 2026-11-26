@@ -1823,6 +1823,16 @@ class AppLocalizationsId extends AppLocalizations {
       'Simpan file di tempat selain ponsel ini, misalnya Google Drive atau komputer. Jika ponsel hilang, Anda tetap bisa memulihkan.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count kolom tidak dapat dibaca dan dibiarkan kosong';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count file tidak dapat dibaca dan tidak ada di cadangan';
+  }
+
+  @override
   String get backupDone => 'Selesai';
 
   @override

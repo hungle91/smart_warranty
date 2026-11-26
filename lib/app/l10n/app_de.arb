@@ -527,6 +527,8 @@
   "backupLeave": "Verlassen",
   "backupDoneTitle": "{items} Gegenstände gesichert",
   "backupDoneTip": "Bewahren Sie die Datei nicht nur auf diesem Telefon auf, zum Beispiel in Google Drive oder auf einem Computer. Geht das Telefon verloren, können Sie trotzdem wiederherstellen.",
+  "backupDoneSkippedFields": "{count, plural, =1{1 Feld konnte nicht gelesen werden und bleibt leer} other{{count} Felder konnten nicht gelesen werden und bleiben leer}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{1 Datei konnte nicht gelesen werden und fehlt in der Sicherung} other{{count} Dateien konnten nicht gelesen werden und fehlen in der Sicherung}}",
   "backupDone": "Fertig",
   "backupFailedStorage": "Nicht genügend freier Speicherplatz für die Sicherung.",
   "backupFailedGeneric": "Die Sicherung konnte nicht erstellt werden.",

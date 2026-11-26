@@ -4,6 +4,7 @@ class PremiumSnapshot {
     this.productId,
     this.expiresAt,
     this.willRenew = false,
+    this.cachedAt,
   });
 
   final bool isPremium;
@@ -12,6 +13,9 @@ class PremiumSnapshot {
   /// Null for lifetime purchases.
   final DateTime? expiresAt;
   final bool willRenew;
+
+  /// Device time of the cache write; set only on a snapshot read back from it.
+  final DateTime? cachedAt;
 }
 
 enum PremiumPlan { monthly, yearly, lifetime }

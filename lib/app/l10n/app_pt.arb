@@ -527,6 +527,8 @@
   "backupLeave": "Sair",
   "backupDoneTitle": "Backup de {items} itens concluído",
   "backupDoneTip": "Guarde o arquivo em outro lugar além deste celular, como o Google Drive ou um computador. Se perder o celular, você ainda poderá restaurar.",
+  "backupDoneSkippedFields": "{count, plural, =1{1 campo não pôde ser lido e ficou vazio} other{{count} campos não puderam ser lidos e ficaram vazios}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{1 arquivo não pôde ser lido e não está no backup} other{{count} arquivos não puderam ser lidos e não estão no backup}}",
   "backupDone": "Concluir",
   "backupFailedStorage": "Espaço livre insuficiente para o backup.",
   "backupFailedGeneric": "Não foi possível fazer o backup.",

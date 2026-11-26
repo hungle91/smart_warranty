@@ -1818,6 +1818,28 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ाइल को इस फ़ोन के अलावा कहीं और रखें, जैसे Google Drive या कंप्यूटर। फ़ोन खो जाने पर भी आप पुनर्स्थापित कर सकेंगे।';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ील्ड पढ़े नहीं जा सके और खाली छोड़े गए',
+      one: '1 फ़ील्ड पढ़ा नहीं जा सका और खाली छोड़ा गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ाइलें पढ़ी नहीं जा सकीं और बैकअप में नहीं हैं',
+      one: '1 फ़ाइल पढ़ी नहीं जा सकी और बैकअप में नहीं है',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get backupDone => 'हो गया';
 
   @override

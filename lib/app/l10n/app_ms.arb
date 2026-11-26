@@ -527,6 +527,8 @@
   "backupLeave": "Keluar",
   "backupDoneTitle": "{items} item disandarkan",
   "backupDoneTip": "Simpan fail di tempat selain telefon ini, seperti Google Drive atau komputer. Jika telefon hilang, anda masih boleh memulihkan.",
+  "backupDoneSkippedFields": "{count} medan tidak dapat dibaca dan dibiarkan kosong",
+  "backupDoneSkippedFiles": "{count} fail tidak dapat dibaca dan tiada dalam sandaran",
   "backupDone": "Selesai",
   "backupFailedStorage": "Ruang kosong tidak mencukupi untuk sandaran.",
   "backupFailedGeneric": "Sandaran tidak dapat dibuat.",

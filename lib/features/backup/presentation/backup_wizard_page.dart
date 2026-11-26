@@ -613,6 +613,18 @@ class _Done extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
+        if (saved.skippedFields > 0 || saved.skippedFiles > 0) ...[
+          const SizedBox(height: Space.lg),
+          WarningCard(
+            tone: WarningTone.caution,
+            text: [
+              if (saved.skippedFields > 0)
+                l.backupDoneSkippedFields(saved.skippedFields),
+              if (saved.skippedFiles > 0)
+                l.backupDoneSkippedFiles(saved.skippedFiles),
+            ].join('\n'),
+          ),
+        ],
         const SizedBox(height: Space.xl),
         Card(
           margin: EdgeInsets.zero,

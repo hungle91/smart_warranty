@@ -353,6 +353,7 @@ class _Job implements BackupJob {
           _path!,
           skippedFiles: skipped,
           bytes: await File(_path!).length(),
+          skippedFields: data.skippedFields,
         ),
       );
     }
