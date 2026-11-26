@@ -295,6 +295,21 @@ void main() {
     expect(leftovers(), isEmpty);
   });
 
+  test('apply reports progress over the planned files', () async {
+    final washer = await source.add('Washer');
+    await source.attach('a1', washer.id, sampleJpg());
+    await source.attach('a2', washer.id, sampleJpg(w: 64, h: 48));
+    final session = await open(await backup(source));
+    final seen = <(int, int)>[];
+    final result = await service(target).apply(
+      session,
+      const RestoreOptions(),
+      (done, total) => seen.add((done, total)),
+    );
+    expect(result, isA<Ok<RestoreSummary>>());
+    expect(seen, [(0, 2), (1, 2), (2, 2)]);
+  });
+
   test(
     'a free backup restores all 60 items and lists the missing file',
     () async {
@@ -606,6 +621,49 @@ void main() {
       expect(summary.added, 1);
       expect(summary.skippedAttachments, 1);
       expect(await target.db.select(target.db.attachments).get(), isEmpty);
+    });
+
+    test('a file the processor rejects still counts as done', () async {
+      final junk = Uint8List.fromList(utf8.encode('not an image'));
+      final sha = await _sha(junk);
+      final f = await handmade(
+        {
+          'files': [
+            {
+              'id': 'a1',
+              'path': 'files/a1',
+              'sha256': sha,
+              'size': junk.length,
+            },
+          ],
+        },
+        {
+          'data/items.jsonl': itemLine('i1', {}),
+          'data/attachments.jsonl': utf8.encode(
+            jsonEncode({
+              'id': 'a1',
+              'itemId': 'i1',
+              'kind': 'PHOTO',
+              'mimeType': 'image/jpeg',
+              'fileName': 'a.jpg',
+              'sizeBytes': junk.length,
+              'sha256': sha,
+              'source': 'GALLERY',
+              'createdAt': 1,
+              'rev': 0,
+            }),
+          ),
+          'files/a1': junk,
+        },
+      );
+      final seen = <(int, int)>[];
+      final result = await service(target).apply(
+        await open(f),
+        const RestoreOptions(),
+        (done, total) => seen.add((done, total)),
+      );
+      expect((result as Ok<RestoreSummary>).value.skippedAttachments, 1);
+      expect(seen, [(0, 1), (1, 1)]);
     });
 
     test('rows of an older schema go through the migration steps', () async {

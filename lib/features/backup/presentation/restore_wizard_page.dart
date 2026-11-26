@@ -27,7 +27,7 @@ class RestoreWizardPage extends ConsumerWidget {
               RestoreStage.pick => _PickStep(state: state),
               RestoreStage.password => _PasswordStep(state: state),
               RestoreStage.preview => _PreviewStep(state: state),
-              RestoreStage.working => const _WorkingStep(),
+              RestoreStage.working => _WorkingStep(state: state),
               RestoreStage.done => _DoneStep(state: state),
             },
           ],
@@ -183,16 +183,31 @@ class _PreviewStep extends ConsumerWidget {
 }
 
 class _WorkingStep extends StatelessWidget {
-  const _WorkingStep();
+  const _WorkingStep({required this.state});
+
+  final RestoreWizardState state;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final progress = state.progress;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const CircularProgressIndicator(),
+        Text(l.restoring, textAlign: TextAlign.center),
         const SizedBox(height: Space.md),
-        Text(l.restoring),
+        LinearProgressIndicator(
+          value: progress == null || progress.total == 0
+              ? null
+              : progress.done / progress.total,
+        ),
+        if (progress != null && progress.total > 0) ...[
+          const SizedBox(height: Space.xs),
+          Text(
+            l.backupProgress(progress.done, progress.total),
+            textAlign: TextAlign.center,
+          ),
+        ],
       ],
     );
   }

@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
 
@@ -32,16 +34,18 @@ class RestoreService {
   final AppFailure? openFailure;
 
   /// Merges the backup into this phone's data and disposes [session].
+  /// [onProgress] hears how many of the planned files are handled so far.
   Future<Result<RestoreSummary>> apply(
     RestoreSession session, [
     RestoreOptions options = const RestoreOptions(),
+    void Function(int done, int total)? onProgress,
   ]) async {
     final written = <String>[];
     final storeValue = switch (store) {
       Ok(:final value) => value,
       Err() => null,
     };
-    final input = InputFileStream(session.zip.path);
+    final zip = session.zip.path;
     try {
       if (openFailure case final failure?) return Err(failure);
       final c = crypto;
@@ -53,26 +57,21 @@ class RestoreService {
               : (s as Err<AttachmentStore>).failure,
         );
       }
-      final archive = ZipDecoder().decodeStream(input);
       final plan = await _plan(session, options, c.value);
 
       var skippedAttachments = plan.skippedAttachments;
       final attachmentRows = <AttachmentsCompanion>[];
-      for (final a in plan.attachments) {
+      final total = plan.attachments.length;
+      for (final (i, a) in plan.attachments.indexed) {
+        onProgress?.call(i, total);
         final id = a['id'] as String;
-        final bytes = archive.findFile('files/$id')?.readBytes();
-        final processed = bytes == null
-            ? null
-            : await processor.process(Uint8List.fromList(bytes));
+        final bytes = await _readInWorker(zip, 'files/$id');
+        final processed = bytes == null ? null : await processor.process(bytes);
         if (bytes == null || processed is! Ok<ProcessedAttachment>) {
           skippedAttachments++;
           continue;
         }
-        final put = await s.value.put(
-          id,
-          Uint8List.fromList(bytes),
-          processed.value.thumbnail,
-        );
+        final put = await s.value.put(id, bytes, processed.value.thumbnail);
         if (put is Err<StoredFiles>) {
           await s.value.delete(written);
           return Err(put.failure);
@@ -88,6 +87,7 @@ class RestoreService {
         });
         attachmentRows.add(row.toCompanion(false));
       }
+      onProgress?.call(total, total);
 
       await db.transaction(() async {
         for (final r in plan.categories) {
@@ -145,7 +145,6 @@ class RestoreService {
             : UnknownFailure(e.toString()),
       );
     } finally {
-      input.closeSync();
       await session.dispose();
     }
   }
@@ -389,4 +388,19 @@ class _Plan {
   final int skippedAttachments;
   final List<RemindersCompanion> reminders;
   final List<SettingsCompanion> settings;
+}
+
+/// Unzips one entry on a worker isolate so the sync reads and the inflate
+/// stay off the UI thread. Top-level: a closure inside [RestoreService.apply]
+/// would share a context holding the database, which cannot cross isolates.
+Future<Uint8List?> _readInWorker(String zip, String name) =>
+    Isolate.run(() => _readEntry(zip, name));
+
+Uint8List? _readEntry(String zip, String name) {
+  final input = InputFileStream(zip);
+  try {
+    return ZipDecoder().decodeStream(input).findFile(name)?.readBytes();
+  } finally {
+    input.closeSync();
+  }
 }
