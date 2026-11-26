@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:cryptography/cryptography.dart';
 import 'package:path/path.dart' as p;
 
 import '../crypto/file_cipher.dart';
@@ -8,10 +10,13 @@ import '../utils/result.dart';
 import 'device_storage.dart';
 
 class StoredFiles {
-  const StoredFiles({required this.blobPath, this.thumbPath});
+  const StoredFiles({required this.blobPath, this.thumbPath, this.sha256});
 
   final String blobPath;
   final String? thumbPath;
+
+  /// Hex SHA-256 of the plain blob, set by [AttachmentStore.put].
+  final String? sha256;
 }
 
 /// Encrypted attachment files under [root]; paths handed out are relative to it.
@@ -52,9 +57,13 @@ class AttachmentStore {
         ? 'staging/$id.thumb.enc'
         : 'thumbs/$id.enc';
     try {
-      await _write(blobPath, id, blob);
-      if (thumb != null) await _write(thumbPath!, _thumbId(id), thumb);
-      return Ok(StoredFiles(blobPath: blobPath, thumbPath: thumbPath));
+      final sha256 = await _write(blobPath, id, blob, inWorker: true);
+      if (thumb != null) {
+        await _write(thumbPath!, _thumbId(id), thumb, inWorker: false);
+      }
+      return Ok(
+        StoredFiles(blobPath: blobPath, thumbPath: thumbPath, sha256: sha256),
+      );
     } catch (e) {
       await delete([blobPath, ?thumbPath]);
       return Err(_failure(e));
@@ -74,13 +83,12 @@ class AttachmentStore {
     }
   }
 
+  /// Decrypts on a worker isolate: a blob may be 25 MB of pure-Dart AES.
   Future<Result<Uint8List>> readBytes(String cipherId, String path) async {
+    final file = _file(path).path;
     try {
-      final out = BytesBuilder(copy: false);
-      await for (final c in cipher.decrypt(cipherId, _file(path).openRead())) {
-        out.add(c);
-      }
-      return Ok(out.takeBytes());
+      final c = await cipher.detached();
+      return Ok(await Isolate.run(() => _decryptFile(c, cipherId, file)));
     } catch (e) {
       return Err(_failure(e));
     }
@@ -90,8 +98,14 @@ class AttachmentStore {
   Stream<Uint8List> openRead(String cipherId, String path) =>
       cipher.decrypt(cipherId, _file(path).openRead());
 
-  Future<Result<Uint8List>> readThumbnail(String id, String path) =>
-      readBytes(_thumbId(id), path);
+  /// Thumbnails are small enough to decrypt without a worker.
+  Future<Result<Uint8List>> readThumbnail(String id, String path) async {
+    try {
+      return Ok(await _decryptFile(cipher, _thumbId(id), _file(path).path));
+    } catch (e) {
+      return Err(_failure(e));
+    }
+  }
 
   Future<Result<File>> readToCache(
     String cipherId,
@@ -104,14 +118,12 @@ class AttachmentStore {
         '$cipherId-${DateTime.now().microsecondsSinceEpoch}.$extension',
       ),
     );
+    final source = _file(path).path;
+    final out = target.path;
     try {
+      final c = await cipher.detached();
       await cache.create(recursive: true);
-      final sink = target.openWrite();
-      try {
-        await sink.addStream(cipher.decrypt(cipherId, _file(path).openRead()));
-      } finally {
-        await sink.close();
-      }
+      await Isolate.run(() => _decryptToFile(c, cipherId, source, out));
       return Ok(target);
     } catch (e) {
       await _deleteQuietly(target);
@@ -176,24 +188,33 @@ class AttachmentStore {
     await storage.syncDirectory(target.parent.path);
   }
 
-  Future<void> _write(String relative, String cipherId, Uint8List plain) async {
+  /// Encrypts [plain] into place and returns its hex SHA-256. The rename and
+  /// directory sync stay here: they go through a platform channel, which a
+  /// worker isolate cannot reach.
+  Future<String> _write(
+    String relative,
+    String cipherId,
+    Uint8List plain, {
+    required bool inWorker,
+  }) async {
     final target = _file(relative);
-    final tmp = File('${target.path}.tmp');
+    final tmp = '${target.path}.tmp';
     await target.parent.create(recursive: true);
     try {
-      final out = await tmp.open(mode: FileMode.write);
-      try {
-        await for (final chunk in cipher.encrypt(cipherId, plain)) {
-          await out.writeFrom(chunk);
-        }
-        await out.flush();
-      } finally {
-        await out.close();
+      final String sha256;
+      if (inWorker) {
+        final c = await cipher.detached();
+        sha256 = await Isolate.run(
+          () => _encryptToFile(c, cipherId, plain, tmp),
+        );
+      } else {
+        sha256 = await _encryptToFile(cipher, cipherId, plain, tmp);
       }
-      await tmp.rename(target.path);
+      await File(tmp).rename(target.path);
       await storage.syncDirectory(target.parent.path);
+      return sha256;
     } catch (_) {
-      await _deleteQuietly(tmp);
+      await _deleteQuietly(File(tmp));
       rethrow;
     }
   }
@@ -213,4 +234,50 @@ class AttachmentStore {
     PathNotFoundException() => NotFoundFailure(e.message),
     _ => UnknownFailure('$e'),
   };
+}
+
+Future<String> _encryptToFile(
+  FileCipher cipher,
+  String id,
+  Uint8List plain,
+  String path,
+) async {
+  final out = await File(path).open(mode: FileMode.write);
+  try {
+    await for (final chunk in cipher.encrypt(id, plain)) {
+      await out.writeFrom(chunk);
+    }
+    await out.flush();
+  } finally {
+    await out.close();
+  }
+  return (await Sha256().hash(plain)).bytes
+      .map((b) => b.toRadixString(16).padLeft(2, '0'))
+      .join();
+}
+
+Future<Uint8List> _decryptFile(
+  FileCipher cipher,
+  String id,
+  String path,
+) async {
+  final out = BytesBuilder(copy: false);
+  await for (final c in cipher.decrypt(id, File(path).openRead())) {
+    out.add(c);
+  }
+  return out.takeBytes();
+}
+
+Future<void> _decryptToFile(
+  FileCipher cipher,
+  String id,
+  String source,
+  String target,
+) async {
+  final sink = File(target).openWrite();
+  try {
+    await sink.addStream(cipher.decrypt(id, File(source).openRead()));
+  } finally {
+    await sink.close();
+  }
 }

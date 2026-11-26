@@ -25,6 +25,9 @@ class FailingCipher extends FileCipher {
   final bool Function(String id) failOn;
 
   @override
+  Future<FileCipher> detached() async => this;
+
+  @override
   Stream<Uint8List> encrypt(String id, Uint8List plain) async* {
     yield Uint8List.fromList([1, 2, 3]);
     if (failOn(id)) throw const FileSystemException('disk gone');
@@ -91,6 +94,33 @@ void main() {
     expect((back as Ok<Uint8List>).value, blob);
     final th = await store().readBytes('thumb:abc', stored.thumbPath!);
     expect((th as Ok<Uint8List>).value, thumb);
+  });
+
+  test('put reports the sha256 of the plain blob', () async {
+    final blob = bytes(200000);
+    final r = await store().put('abc', blob, bytes(5));
+    final expected = (await Sha256().hash(blob)).bytes
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
+    expect((r as Ok<StoredFiles>).value.sha256, expected);
+  });
+
+  test('a file encrypted on the caller isolate still reads back', () async {
+    final blob = bytes(150000);
+    final file = File(p.join(root.path, 'attachments', 'old.enc'))
+      ..createSync(recursive: true);
+    final sink = file.openWrite();
+    await sink.addStream(cipher.encrypt('old', blob));
+    await sink.close();
+
+    final back = await store().readBytes('old', 'attachments/old.enc');
+    expect((back as Ok<Uint8List>).value, blob);
+    final cached = await store().readToCache(
+      'old',
+      'attachments/old.enc',
+      'pdf',
+    );
+    expect((cached as Ok<File>).value.readAsBytesSync(), blob);
   });
 
   test('put syncs the parent directories after renaming', () async {

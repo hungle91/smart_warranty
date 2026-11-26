@@ -29,6 +29,13 @@ class FileCipher {
   final Future<SecretKey> Function() _keyOf;
   final _aes = AesGcm.with256bits();
 
+  /// A copy that holds the key bytes, safe to send to a worker isolate: the
+  /// closure that fetches the key may capture objects that cannot be sent.
+  Future<FileCipher> detached() async {
+    final key = SecretKeyData(await (await _keyOf()).extractBytes());
+    return FileCipher(() async => key);
+  }
+
   Stream<Uint8List> encrypt(String id, Uint8List plain) async* {
     final key = await _keyOf();
     yield Uint8List.fromList([
