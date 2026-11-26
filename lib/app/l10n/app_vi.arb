@@ -915,6 +915,8 @@
   "backupLeave": "Thoát",
   "backupDoneTitle": "Đã sao lưu {items} đồ",
   "backupDoneTip": "Hãy lưu thêm một bản ở nơi khác điện thoại này.",
+  "backupDoneSkippedFields": "{count} trường không đọc được nên để trống",
+  "backupDoneSkippedFiles": "{count} tệp không đọc được nên không có trong bản sao lưu",
   "backupDone": "Xong",
   "backupFailedStorage": "Không đủ dung lượng trống để sao lưu.",
   "backupFailedGeneric": "Không thể tạo bản sao lưu.",

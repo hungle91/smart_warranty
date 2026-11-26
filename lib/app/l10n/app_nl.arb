@@ -526,6 +526,8 @@
   "backupLeave": "Verlaten",
   "backupDoneTitle": "Back-up van {items} items gemaakt",
   "backupDoneTip": "Bewaar ook een kopie op een andere plek dan deze telefoon.",
+  "backupDoneSkippedFields": "{count, plural, =1{1 veld kon niet worden gelezen en is leeg gelaten} other{{count} velden konden niet worden gelezen en zijn leeg gelaten}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{1 bestand kon niet worden gelezen en staat niet in de back-up} other{{count} bestanden konden niet worden gelezen en staan niet in de back-up}}",
   "backupDone": "Klaar",
   "backupFailedStorage": "Niet genoeg vrije ruimte voor de back-up.",
   "backupFailedGeneric": "De back-up kon niet worden gemaakt.",

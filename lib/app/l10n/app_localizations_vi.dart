@@ -1776,6 +1776,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupDoneTip => 'Hãy lưu thêm một bản ở nơi khác điện thoại này.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return '$count trường không đọc được nên để trống';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return '$count tệp không đọc được nên không có trong bản sao lưu';
+  }
+
+  @override
   String get backupDone => 'Xong';
 
   @override

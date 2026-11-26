@@ -526,6 +526,8 @@
   "backupLeave": "Esci",
   "backupDoneTitle": "Backup di {items} oggetti completato",
   "backupDoneTip": "Conserva una copia anche in un posto diverso da questo telefono.",
+  "backupDoneSkippedFields": "{count, plural, =1{Impossibile leggere 1 campo, lasciato vuoto} other{Impossibile leggere {count} campi, lasciati vuoti}}",
+  "backupDoneSkippedFiles": "{count, plural, =1{Impossibile leggere 1 file, non è nel backup} other{Impossibile leggere {count} file, non sono nel backup}}",
   "backupDone": "Fine",
   "backupFailedStorage": "Spazio libero insufficiente per il backup.",
   "backupFailedGeneric": "Impossibile creare il backup.",

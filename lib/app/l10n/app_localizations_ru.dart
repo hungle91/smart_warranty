@@ -1842,6 +1842,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupDoneTip => 'Сохраните ещё одну копию не на этом телефоне.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'Не удалось прочитать полей, они оставлены пустыми: $count';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'Не удалось прочитать файлов, их нет в резервной копии: $count';
+  }
+
+  @override
   String get backupDone => 'Готово';
 
   @override

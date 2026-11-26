@@ -346,7 +346,13 @@ class _Job implements BackupJob {
     final result = await _inbox.next();
     if (_cancelled) return;
     if (result is BackupWritten) {
-      return _end(BackupReady(_path!, skippedFiles: skipped));
+      return _end(
+        BackupReady(
+          _path!,
+          skippedFiles: skipped,
+          skippedFields: data.skippedFields,
+        ),
+      );
     }
     return _failFrom(result);
   }

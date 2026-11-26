@@ -526,6 +526,8 @@
   "backupLeave": "Tinggalkan",
   "backupDoneTitle": "{items} barang dicadangkan",
   "backupDoneTip": "Simpan juga salinannya di tempat selain ponsel ini.",
+  "backupDoneSkippedFields": "{count} kolom tidak dapat dibaca dan dibiarkan kosong",
+  "backupDoneSkippedFiles": "{count} file tidak dapat dibaca dan tidak ada di cadangan",
   "backupDone": "Selesai",
   "backupFailedStorage": "Ruang kosong tidak cukup untuk cadangan.",
   "backupFailedGeneric": "Cadangan tidak dapat dibuat.",

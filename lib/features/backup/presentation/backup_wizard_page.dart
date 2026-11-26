@@ -282,6 +282,20 @@ class _SaveStep extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: Space.sm),
+          if (state.saved case final saved?) ...[
+            if (saved.skippedFields > 0)
+              Text(
+                l.backupDoneSkippedFields(saved.skippedFields),
+                textAlign: TextAlign.center,
+              ),
+            if (saved.skippedFiles > 0)
+              Text(
+                l.backupDoneSkippedFiles(saved.skippedFiles),
+                textAlign: TextAlign.center,
+              ),
+            if (saved.skippedFields > 0 || saved.skippedFiles > 0)
+              const SizedBox(height: Space.sm),
+          ],
           Text(l.backupDoneTip, textAlign: TextAlign.center),
           const SizedBox(height: Space.xl),
           FilledButton(

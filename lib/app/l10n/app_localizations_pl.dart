@@ -1845,6 +1845,16 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zachowaj też kopię w miejscu innym niż ten telefon.';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'Nie udało się odczytać pól, pozostawiono je puste: $count';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'Nie udało się odczytać plików, nie ma ich w kopii zapasowej: $count';
+  }
+
+  @override
   String get backupDone => 'Gotowe';
 
   @override

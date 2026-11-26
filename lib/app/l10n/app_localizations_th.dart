@@ -1805,6 +1805,16 @@ class AppLocalizationsTh extends AppLocalizations {
       'เก็บสำเนาไว้ที่อื่นนอกเหนือจากโทรศัพท์เครื่องนี้ด้วย';
 
   @override
+  String backupDoneSkippedFields(int count) {
+    return 'อ่านช่องข้อมูลไม่ได้ $count ช่อง จึงเว้นว่างไว้';
+  }
+
+  @override
+  String backupDoneSkippedFiles(int count) {
+    return 'อ่านไฟล์ไม่ได้ $count ไฟล์ จึงไม่ได้อยู่ในข้อมูลสำรอง';
+  }
+
+  @override
   String get backupDone => 'เสร็จสิ้น';
 
   @override

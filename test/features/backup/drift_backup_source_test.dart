@@ -200,6 +200,18 @@ void main() {
     );
   });
 
+  test('a field that cannot be decrypted is left empty and counted', () async {
+    final washer = await add('Washer', serial: 'SN-1', notes: 'kept');
+    await (db.update(db.items)..where((t) => t.id.equals(washer.id))).write(
+      ItemsCompanion(serialEnc: Value(Uint8List.fromList(List.filled(40, 3)))),
+    );
+    final data = await read();
+    final item = rows(data, 'items').single;
+    expect(item['serial'], isNull);
+    expect(item['notes'], 'kept');
+    expect(data.skippedFields, 1);
+  });
+
   test('a key that cannot be used fails the read', () async {
     final broken = DriftBackupSource(
       db,
