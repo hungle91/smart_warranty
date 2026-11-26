@@ -51,7 +51,9 @@ class BackupCipher {
   BackupCipher({this.iterations = defaultIterations, Random? random})
     : _random = random ?? Random.secure();
 
-  static const defaultIterations = 310000;
+  /// OWASP 2023 for PBKDF2-HMAC-SHA256. Older backups keep the count in
+  /// their header, so they still open.
+  static const defaultIterations = 600000;
   static const maxIterations = 10000000;
   static const frameSize = 64 * 1024;
   static const maxFrameLength = 1024 * 1024;

@@ -558,7 +558,7 @@ files/<attachmentId>   (bytes plaintext)
 ```text
 magic  "SWBK" 0x01          (5 B)
 kdf    0x01 = PBKDF2-HMAC-SHA256
-iter   u32 (mặc định 310000)
+iter   u32 (mặc định 600000; bản cũ 310000 vẫn đọc được)
 salt   16 B
 nonceP 8 B
 frames: [len u32][ciphertext len + tag 16]   len ≤ 1 MiB
@@ -708,7 +708,7 @@ Route `go_router` (`lib/app/router.dart`):
 |---|---|
 | Đọc DB/file khi máy bị root hoặc bị trích xuất | Field + file mã hóa AES-GCM; DEK bọc Keystore |
 | Người khác cầm máy đang mở khóa | App Lock + `FLAG_SECURE` + ẩn tên trong notification |
-| Backup bị đánh cắp | PBKDF2 310k + AES-GCM; mật khẩu ≥ 8 ký tự |
+| Backup bị đánh cắp | PBKDF2 600k + AES-GCM; mật khẩu ≥ 8 ký tự |
 | Backup bị sửa hoặc cắt | AEAD theo frame + end frame + sha256 từng file |
 | CSV injection khi mở bằng Excel | Tiền tố `'` cho giá trị nguy hiểm |
 | Deep link độc hại | Chỉ scheme nội bộ; validate ID; không thực thi action ghi từ link |

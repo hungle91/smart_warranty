@@ -57,7 +57,7 @@ Không tìm thấy lỗ hổng Critical. Nền tảng bảo mật tốt: mã hó
 | L8 | Low | Performance | `reindexSearchKeys` đọc mọi cột của mọi item mỗi lần mở app, update từng dòng ngoài transaction | `lib/core/db/app_database.dart:57` | Đã xác nhận |
 | L9 | Low | Bug tiềm ẩn | Action từ thông báo chạy ở isolate nền, UI đang mở không cập nhật đến khi resume | `lib/bootstrap.dart:136`, `lib/features/reminders/notification_background.dart:31` | Nghi ngờ |
 | L10 | Low | Bảo mật | Bản giải mã (attachment, PDF, ZIP restore) nằm trong cache đến lần mở app sau nếu process bị kill | `lib/core/files/attachment_store.dart:96`, `lib/bootstrap.dart:77` | Đã xác nhận |
-| L11 | Low | Bảo mật | PBKDF2 310 000 vòng, thấp hơn khuyến nghị OWASP hiện tại (600 000) | `lib/core/crypto/backup_cipher.dart:54` | Đã xác nhận |
+| L11 | Low | Bảo mật | PBKDF2 310 000 vòng, thấp hơn khuyến nghị OWASP hiện tại (600 000) | `lib/core/crypto/backup_cipher.dart:54` | Đã sửa: 600 000 vòng |
 | L12 | Low | Performance / Bug tiềm ẩn | Giới hạn decode 50 MP cho phép dùng vài trăm MB RAM, có thể OOM trên máy yếu | `lib/core/files/attachment_processor.dart:14` | Nghi ngờ |
 | I1 | Info | Công cụ | Warning analyzer trong test, dependency có bản patch | `test/features/items/home_overview_test.dart:94` | Đã xác nhận |
 
