@@ -336,14 +336,6 @@ void main() {
     expect((failure as ValidationFailure).errors, [BackupLimitError.tooLarge]);
     expect(dir.existsSync() ? dir.listSync() : const [], isEmpty);
   });
-
-  test('cleanDir empties the folder and ignores a missing one', () async {
-    await BackupWriter.cleanDir(dir);
-    await dir.create(recursive: true);
-    File('${dir.path}/a.swbackup').writeAsStringSync('x');
-    await BackupWriter.cleanDir(dir);
-    expect(dir.listSync(), isEmpty);
-  });
 }
 
 class _GatedSource extends _Source {

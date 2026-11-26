@@ -62,17 +62,6 @@ class BackupWriter {
     job._run();
     return job;
   }
-
-  static Future<void> cleanDir(Directory dir) async {
-    try {
-      if (!await dir.exists()) return;
-      await for (final e in dir.list()) {
-        await e.delete(recursive: true).catchError((_) => e);
-      }
-    } on FileSystemException {
-      return;
-    }
-  }
 }
 
 class _Job implements BackupJob {

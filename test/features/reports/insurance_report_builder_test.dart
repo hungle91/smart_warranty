@@ -275,13 +275,4 @@ void main() {
     expect(text, contains('Item 0'));
     expect(text, isNot(contains('Item 20')));
   });
-
-  test('cleanExports empties the folder and ignores a missing one', () async {
-    await InsuranceReportBuilder.cleanExports(exports);
-    await exports.create(recursive: true);
-    File('${exports.path}/a.pdf').writeAsStringSync('x');
-    File('${exports.path}/b.pdf.part').writeAsStringSync('x');
-    await InsuranceReportBuilder.cleanExports(exports);
-    expect(exports.listSync(), isEmpty);
-  });
 }

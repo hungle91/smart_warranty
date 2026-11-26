@@ -29,6 +29,7 @@ import 'core/env.dart';
 import 'core/error_stamp.dart';
 import 'core/files/attachment_store.dart';
 import 'core/files/device_storage.dart';
+import 'core/files/temp_dirs.dart';
 import 'core/providers.dart';
 import 'core/settings_store.dart';
 import 'core/utils/result.dart';
@@ -41,10 +42,8 @@ import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
-import 'features/backup/application/backup_writer.dart';
 import 'features/backup/providers.dart';
 import 'features/reminders/providers.dart';
-import 'features/reports/application/insurance_report_builder.dart';
 import 'features/reports/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
@@ -89,15 +88,7 @@ Future<void> bootstrap() async {
     return false;
   };
 
-  final exportsDir = Directory(
-    p.join((await getTemporaryDirectory()).path, 'exports'),
-  );
-  final backupDir = Directory(
-    p.join((await getTemporaryDirectory()).path, 'backups'),
-  );
-  final restoreDir = Directory(
-    p.join((await getTemporaryDirectory()).path, 'restore'),
-  );
+  final temp = await TempDirs.current();
   final Result<CryptoService> crypto = switch (key) {
     Ok(:final value) => Ok(CryptoService(value)),
     Err(:final failure) => Err(failure),
@@ -106,9 +97,7 @@ Future<void> bootstrap() async {
     Ok(:final value) => Ok(
       AttachmentStore(
         root: dir,
-        cache: Directory(
-          p.join((await getTemporaryDirectory()).path, 'attachment_cache'),
-        ),
+        cache: temp.attachmentCache,
         cipher: FileCipher(value.fileKey),
         storage: const PlatformDeviceStorage(),
       ),
@@ -205,11 +194,9 @@ Future<void> bootstrap() async {
   }
 
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await runAndRecordError(
-      () => InsuranceReportBuilder.cleanExports(exportsDir),
-    );
-    await runAndRecordError(() => BackupWriter.cleanDir(backupDir));
-    await runAndRecordError(() => BackupWriter.cleanDir(restoreDir));
+    for (final dir in temp.all) {
+      await runAndRecordError(() => cleanDir(dir));
+    }
   });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -248,9 +235,10 @@ Future<void> bootstrap() async {
       initialSettingsProvider.overrideWithValue(settings),
       cryptoServiceProvider.overrideWithValue(crypto),
       attachmentStoreProvider.overrideWithValue(attachmentStore),
-      reportExportsDirProvider.overrideWithValue(exportsDir),
-      backupDirProvider.overrideWithValue(backupDir),
-      restoreDirProvider.overrideWithValue(restoreDir),
+      tempDirsProvider.overrideWithValue(temp),
+      reportExportsDirProvider.overrideWithValue(temp.exports),
+      backupDirProvider.overrideWithValue(temp.backups),
+      restoreDirProvider.overrideWithValue(temp.restore),
       entitlementServiceProvider.overrideWithValue(entitlements),
       secureWindowProvider.overrideWithValue(secureWindow),
       linkOpenerProvider.overrideWithValue(openLink),

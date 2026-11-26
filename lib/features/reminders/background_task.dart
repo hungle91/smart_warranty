@@ -15,6 +15,7 @@ import '../../core/db/db_change_signal.dart';
 import '../../core/db/open_database.dart';
 import '../../core/files/attachment_store.dart';
 import '../../core/files/device_storage.dart';
+import '../../core/files/temp_dirs.dart';
 import '../../core/utils/result.dart';
 import '../items/application/item_use_cases.dart';
 import '../items/data/drift_item_repository.dart';
@@ -47,9 +48,12 @@ Future<void> registerDailyJob() async {
   );
 }
 
-/// Closes reminders whose time has passed, refreshes the scheduled
-/// notifications and removes items deleted more than 30 days ago.
+/// Removes stale temp copies, closes reminders whose time has passed,
+/// refreshes the scheduled notifications and removes items deleted more than
+/// 30 days ago.
 Future<void> runDailyJob() async {
+  final temp = await TempDirs.current();
+  await temp.cleanStale(DateTime.now());
   await initializeDateFormatting();
   final dir = await getApplicationDocumentsDirectory();
   final file = File(p.join(dir.path, 'db.sqlite'));
@@ -62,23 +66,25 @@ Future<void> runDailyJob() async {
       gateway: createNotificationGateway(db),
     ).run;
     await sync.syncAll();
-    await _purgeDeletedItems(db, dir);
+    await _purgeDeletedItems(db, dir, temp);
   } finally {
     await db.close();
     notifyDbChanged();
   }
 }
 
-Future<void> _purgeDeletedItems(AppDatabase db, Directory dir) async {
+Future<void> _purgeDeletedItems(
+  AppDatabase db,
+  Directory dir,
+  TempDirs temp,
+) async {
   final key = await KeyManager(const FlutterSecureStorage())
       .loadOrCreate(dbExists: true);
   if (key is! Ok<Uint8List>) return;
   final crypto = CryptoService(key.value);
   final store = AttachmentStore(
     root: dir,
-    cache: Directory(
-      p.join((await getTemporaryDirectory()).path, 'attachment_cache'),
-    ),
+    cache: temp.attachmentCache,
     cipher: FileCipher(crypto.fileKey),
     storage: const PlatformDeviceStorage(),
   );

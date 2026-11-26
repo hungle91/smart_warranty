@@ -85,17 +85,6 @@ class InsuranceReportBuilder implements ReportBuilder {
     return rasterizer.firstPage(pdf, dpi: dpi);
   }
 
-  static Future<void> cleanExports(Directory dir) async {
-    try {
-      if (!await dir.exists()) return;
-      await for (final e in dir.list()) {
-        await e.delete(recursive: true).catchError((_) => e);
-      }
-    } on FileSystemException {
-      return;
-    }
-  }
-
   Future<ReportRow> _rowOf(
     Item item,
     ReportOptions options,

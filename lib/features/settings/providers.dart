@@ -1,20 +1,15 @@
-import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:path/path.dart' as p;
 import 'package:workmanager/workmanager.dart';
 
 import '../../app/locale_resolver.dart';
 import '../../core/crypto/key_manager.dart';
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
-import '../backup/providers.dart';
 import '../reminders/background_task.dart';
-import '../reports/providers.dart';
 import 'application/data_wiper.dart';
 import 'application/diagnostics.dart';
 import 'application/feedback_mail.dart';
@@ -77,15 +72,9 @@ final appRestarterProvider = Provider<Future<void> Function()>(
 
 final dataWiperProvider = Provider<DataWiper>((ref) {
   final data = ref.watch(appDataDirProvider)!;
-  final restore = ref.watch(restoreDirProvider);
   return DataWiper(
     dataDir: data,
-    tempDirs: [
-      ref.watch(reportExportsDirProvider),
-      ref.watch(backupDirProvider),
-      restore,
-      Directory(p.join(restore.parent.path, 'attachment_cache')),
-    ],
+    tempDirs: ref.watch(tempDirsProvider).all,
     cancelNotifications: () => FlutterLocalNotificationsPlugin().cancelAll(),
     cancelDailyJob: () => Workmanager().cancelByUniqueName(dailyTaskName),
     closeDb: () => ref.read(appDatabaseProvider).close(),

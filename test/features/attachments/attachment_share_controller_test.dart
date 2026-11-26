@@ -8,6 +8,7 @@ import 'package:smart_warranty/core/crypto/crypto_service.dart';
 import 'package:smart_warranty/core/crypto/file_cipher.dart';
 import 'package:smart_warranty/core/files/attachment_store.dart';
 import 'package:smart_warranty/core/files/device_storage.dart';
+import 'package:smart_warranty/core/files/temp_dirs.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_share_controller.dart';
@@ -152,9 +153,9 @@ void main() {
     expect(await ctrl().share(attachment), isA<CryptoFailure>());
   });
 
-  test('the startup cleanup removes copies left by a crash', () async {
+  test('cleaning the cache removes copies left by a crash', () async {
     await ctrl().share(attachment);
-    await store.cleanupOnStart();
+    await cleanDir(store.cache);
     expect(cacheFiles(), isEmpty);
   });
 }

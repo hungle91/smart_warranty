@@ -172,11 +172,6 @@ class AttachmentStore {
     if (await staging.exists()) {
       await staging.delete(recursive: true).catchError((_) => staging);
     }
-    if (await cache.exists()) {
-      await for (final e in cache.list()) {
-        await e.delete(recursive: true).catchError((_) => e);
-      }
-    }
   }
 
   File _file(String relative) => File(p.join(root.path, relative));

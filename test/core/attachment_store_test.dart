@@ -210,14 +210,12 @@ void main() {
     expect(filesUnder(root), isEmpty);
   });
 
-  test('cleanup removes stale .tmp files and empties the cache', () async {
+  test('cleanup removes stale .tmp files', () async {
     final s = store();
     await s.put('abc', bytes(10), null);
     File(p.join(root.path, 'attachments', 'x.enc.tmp')).writeAsBytesSync([1]);
-    File(p.join(cache.path, 'old.pdf')).writeAsBytesSync([1]);
     await s.cleanupOnStart();
     expect(filesUnder(root), ['attachments${p.separator}abc.enc']);
-    expect(filesUnder(cache), isEmpty);
   });
   group('staging', () {
     test('putStaged writes only under staging/', () async {

@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'crypto/crypto_service.dart';
 import 'db/app_database.dart';
 import 'files/attachment_store.dart';
+import 'files/temp_dirs.dart';
 import 'settings_store.dart';
 import 'utils/clock.dart';
 import 'utils/result.dart';
@@ -22,6 +23,10 @@ final initialSettingsProvider = Provider<Map<String, String>>(
 );
 
 final attachmentStoreProvider = Provider<Result<AttachmentStore>>(
+  (ref) => throw UnimplementedError('override in bootstrap'),
+);
+
+final tempDirsProvider = Provider<TempDirs>(
   (ref) => throw UnimplementedError('override in bootstrap'),
 );
 
