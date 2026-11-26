@@ -1,0 +1,29 @@
+name: OSV scan
+
+# Checks pubspec.lock against the OSV vulnerability database. The weekly run
+# catches advisories published after the last change. A finding fails the job;
+# accept one only through IgnoredVulns in osv-scanner.toml, with a reason.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    permissions:
+      actions: read
+      contents: read
+      # Required by the reusable workflow; SARIF upload is off because code
+      # scanning needs Advanced Security on this private repo.
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+    with:
+      scan-args: |-
+        --lockfile=pubspec.lock
+      upload-sarif: false
+      fail-on-vuln: true
