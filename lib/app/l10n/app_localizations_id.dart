@@ -378,6 +378,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get quickAddOcrNone => 'Tidak ada sisa pindaian gratis bulan ini';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'Sisa $count';
+  }
+
+  @override
+  String get quickAddManualHint => 'Cukup ketik nama';
+
+  @override
   String get quickAddPickPhoto => 'Foto';
 
   @override

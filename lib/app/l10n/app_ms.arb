@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Pilih foto atau PDF",
   "quickAddOcrLeft": "{count, plural, =1{1 imbasan percuma lagi bulan ini} other{{count} imbasan percuma lagi bulan ini}}",
   "quickAddOcrNone": "Tiada imbasan percuma lagi bulan ini",
+  "quickAddOcrBadge": "Baki {count}",
+  "quickAddManualHint": "Hanya taip nama",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Letakkan resit di atas permukaan gelap dengan pencahayaan yang baik",

@@ -24,6 +24,10 @@ Future<void> showQuickAdd(BuildContext context) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
+  backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl)),
+  ),
   builder: (_) => const _QuickAddSheet(),
 );
 
@@ -138,6 +142,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final left = ref.watch(ocrFreeLeftProvider).value;
     return SafeArea(
       child: Padding(
@@ -151,43 +156,58 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.quickAddTitle, style: theme.textTheme.titleLarge),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.quickAddTitle,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: scheme.onSurfaceVariant,
+                  ),
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(l.actionClose),
+                ),
+              ],
+            ),
             const SizedBox(height: Space.md),
-            _Tile(
-              icon: AppIcons.receipt,
-              title: l.quickAddScanReceipt,
-              subtitle: l.quickAddScanReceiptHint,
-              note: switch (left) {
-                null => null,
-                0 => l.quickAddOcrNone,
-                final n => l.quickAddOcrLeft(n),
-              },
-              badge: left == 0,
-              recommended: true,
-              onTap: () => _once(_scan),
+            _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
+            const SizedBox(height: Space.md),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _Tile(
+                      icon: AppIcons.barcode,
+                      title: l.quickAddScanCode,
+                      subtitle: l.quickAddScanCodeHint,
+                      onTap: () => _once(_scanCode),
+                    ),
+                  ),
+                  const SizedBox(width: Space.md),
+                  Expanded(
+                    child: _Tile(
+                      icon: AppIcons.pencilSimple,
+                      title: l.quickAddManual,
+                      subtitle: l.quickAddManualHint,
+                      onTap: _manual,
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: Space.sm),
-            _Tile(
-              icon: AppIcons.barcode,
-              title: l.quickAddScanCode,
-              subtitle: l.quickAddScanCodeHint,
-              onTap: () => _once(_scanCode),
-            ),
-            const SizedBox(height: Space.sm),
-            _Tile(
-              icon: AppIcons.pencilSimple,
-              title: l.quickAddManual,
-              onTap: _manual,
-            ),
-            const SizedBox(height: Space.sm),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
+            Center(
               child: TextButton(
                 onPressed: () => _once(_chooseExisting),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(l.quickAddPickExisting),
+                    Flexible(child: Text(l.quickAddPickExisting)),
                     const SizedBox(width: Space.xs),
                     const Icon(AppIcons.caretRight, size: 16),
                   ],
@@ -201,61 +221,141 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   }
 }
 
+/// The recommended way in (design 04), with the free scans left.
+class _ScanReceiptTile extends StatelessWidget {
+  const _ScanReceiptTile({required this.left, required this.onTap});
+
+  /// Free scans left this month; null for Premium.
+  final int? left;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final text = theme.textTheme;
+    final onContainer = text.bodyMedium?.copyWith(
+      color: scheme.onPrimaryContainer,
+    );
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Radii.lg),
+      side: BorderSide(color: scheme.primary, width: 2),
+    );
+    return Material(
+      color: scheme.primaryContainer,
+      shape: shape,
+      child: InkWell(
+        customBorder: shape,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  borderRadius: BorderRadius.circular(Radii.md),
+                ),
+                child: Icon(AppIcons.scan, color: scheme.onPrimary),
+              ),
+              const SizedBox(width: Space.lg),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.quickAddScanReceipt,
+                      style: text.titleMedium?.copyWith(
+                        color: scheme.onPrimaryContainer,
+                      ),
+                    ),
+                    Text(l.quickAddScanReceiptHint, style: onContainer),
+                    if (left == 0) Text(l.quickAddOcrNone, style: onContainer),
+                  ],
+                ),
+              ),
+              const SizedBox(width: Space.sm),
+              switch (left) {
+                null => const SizedBox.shrink(),
+                0 => const ProBadge(),
+                final n => Semantics(
+                  label: l.quickAddOcrLeft(n),
+                  excludeSemantics: true,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.sm,
+                      vertical: Space.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(Radii.sm),
+                    ),
+                    child: Text(
+                      l.quickAddOcrBadge(n),
+                      style: text.labelMedium?.copyWith(
+                        color: scheme.secondary,
+                      ),
+                    ),
+                  ),
+                ),
+              },
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Tile extends StatelessWidget {
   const _Tile({
     required this.icon,
     required this.title,
+    required this.subtitle,
     required this.onTap,
-    this.subtitle,
-    this.note,
-    this.badge = false,
-    this.recommended = false,
   });
 
   final IconData icon;
   final String title;
-  final String? subtitle;
-  final String? note;
-  final bool badge;
-  final bool recommended;
+  final String subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Radii.lg),
+      side: BorderSide(color: scheme.outline),
+    );
     return Material(
-      color: scheme.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Radii.md),
-        side: BorderSide(
-          color: recommended ? scheme.primary : scheme.outlineVariant,
-          width: recommended ? 2 : 1,
-        ),
-      ),
+      color: scheme.surfaceContainerLowest,
+      shape: shape,
       child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.md),
+        customBorder: shape,
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Space.lg),
-          child: Row(
-            children: [
-              Icon(icon, color: scheme.primary),
-              const SizedBox(width: Space.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: theme.textTheme.titleMedium),
-                    if (subtitle != null)
-                      Text(subtitle!, style: theme.textTheme.bodyMedium),
-                    if (note != null)
-                      Text(note!, style: theme.textTheme.bodySmall),
-                  ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 96),
+          child: Padding(
+            padding: const EdgeInsets.all(Space.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, color: scheme.primary),
+                const SizedBox(height: Space.sm),
+                Text(title, style: theme.textTheme.titleMedium),
+                const SizedBox(height: Space.sm),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              if (badge) const ProBadge(),
-            ],
+              ],
+            ),
           ),
         ),
       ),

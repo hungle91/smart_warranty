@@ -287,6 +287,11 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const scan = IconData(
+    0xebb6,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+  );
   static const barcode = IconData(
     0xe0b8,
     fontFamily: 'PhosphorRegular',

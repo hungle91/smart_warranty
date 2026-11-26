@@ -805,6 +805,18 @@ abstract class AppLocalizations {
   /// **'No free scans left this month'**
   String get quickAddOcrNone;
 
+  /// No description provided for @quickAddOcrBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String quickAddOcrBadge(int count);
+
+  /// No description provided for @quickAddManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Just type a name'**
+  String get quickAddManualHint;
+
   /// No description provided for @quickAddPickPhoto.
   ///
   /// In en, this message translates to:

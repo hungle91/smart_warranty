@@ -382,6 +382,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddOcrNone => 'لا توجد عمليات مسح مجانية متبقية هذا الشهر';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'متبقٍ $count';
+  }
+
+  @override
+  String get quickAddManualHint => 'اكتب الاسم فقط';
+
+  @override
   String get quickAddPickPhoto => 'صورة';
 
   @override

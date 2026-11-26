@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Fotoğraf veya PDF seç",
   "quickAddOcrLeft": "{count, plural, one{Bu ay 1 ücretsiz tarama hakkı kaldı} other{Bu ay {count} ücretsiz tarama hakkı kaldı}}",
   "quickAddOcrNone": "Bu ay ücretsiz tarama hakkı kalmadı",
+  "quickAddOcrBadge": "{count} hak kaldı",
+  "quickAddManualHint": "Sadece adı yazın",
   "quickAddPickPhoto": "Fotoğraf",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Fişi koyu bir yüzeye, iyi ışıkta koyun",

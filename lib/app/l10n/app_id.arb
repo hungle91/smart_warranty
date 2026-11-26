@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Pilih foto atau PDF",
   "quickAddOcrLeft": "{count, plural, =1{Sisa 1 pindaian gratis bulan ini} other{Sisa {count} pindaian gratis bulan ini}}",
   "quickAddOcrNone": "Tidak ada sisa pindaian gratis bulan ini",
+  "quickAddOcrBadge": "Sisa {count}",
+  "quickAddManualHint": "Cukup ketik nama",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Letakkan struk di permukaan gelap dengan cahaya yang cukup",

@@ -118,6 +118,8 @@
   "quickAddPickExisting": "写真または PDF を選択",
   "quickAddOcrLeft": "{count, plural, other{今月はあと{count}回無料でスキャンできます}}",
   "quickAddOcrNone": "今月の無料スキャンは残っていません",
+  "quickAddOcrBadge": "残り{count}回",
+  "quickAddManualHint": "名前を入力するだけ",
   "quickAddPickPhoto": "写真",
   "quickAddPickPdf": "PDF",
   "receiptTip": "明るい場所で、暗い色の面にレシートを置いてください",

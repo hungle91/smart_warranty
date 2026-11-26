@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Wybierz zdjęcie lub PDF",
   "quickAddOcrLeft": "{count, plural, one{W tym miesiącu zostało {count} bezpłatne skanowanie} few{W tym miesiącu zostały {count} bezpłatne skanowania} many{W tym miesiącu zostało {count} bezpłatnych skanowań} other{W tym miesiącu zostało {count} bezpłatnego skanowania}}",
   "quickAddOcrNone": "W tym miesiącu nie zostało już bezpłatnych skanowań",
+  "quickAddOcrBadge": "Zostało {count}",
+  "quickAddManualHint": "Wpisz tylko nazwę",
   "quickAddPickPhoto": "Zdjęcie",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Połóż paragon na ciemnej powierzchni przy dobrym oświetleniu",

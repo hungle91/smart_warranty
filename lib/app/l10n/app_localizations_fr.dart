@@ -379,6 +379,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickAddOcrNone => 'Plus de scan gratuit ce mois-ci';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'Encore $count';
+  }
+
+  @override
+  String get quickAddManualHint => 'Saisissez juste le nom';
+
+  @override
   String get quickAddPickPhoto => 'Photo';
 
   @override

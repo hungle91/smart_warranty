@@ -118,6 +118,8 @@
   "quickAddPickExisting": "選擇相片或 PDF",
   "quickAddOcrLeft": "{count, plural, =1{本月還有 1 次免費掃描} other{本月還有 {count} 次免費掃描}}",
   "quickAddOcrNone": "本月已無免費掃描次數",
+  "quickAddOcrBadge": "剩 {count} 次",
+  "quickAddManualHint": "只需輸入名稱",
   "quickAddPickPhoto": "相片",
   "quickAddPickPdf": "PDF",
   "receiptTip": "請將收據放在深色桌面上，並確保光線充足",

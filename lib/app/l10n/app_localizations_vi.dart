@@ -372,6 +372,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickAddOcrNone => 'Hết lượt miễn phí tháng này';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'Còn $count lượt';
+  }
+
+  @override
+  String get quickAddManualHint => 'Chỉ cần nhập tên';
+
+  @override
   String get quickAddPickPhoto => 'Ảnh';
 
   @override

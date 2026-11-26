@@ -374,6 +374,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickAddOcrNone => 'เดือนนี้ไม่เหลือสิทธิ์สแกนฟรีแล้ว';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'เหลือ $count ครั้ง';
+  }
+
+  @override
+  String get quickAddManualHint => 'พิมพ์แค่ชื่อ';
+
+  @override
   String get quickAddPickPhoto => 'รูปภาพ';
 
   @override

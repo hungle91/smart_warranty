@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Choisir une photo ou un PDF",
   "quickAddOcrLeft": "{count, plural, =1{1 scan gratuit restant ce mois-ci} other{{count} scans gratuits restants ce mois-ci}}",
   "quickAddOcrNone": "Plus de scan gratuit ce mois-ci",
+  "quickAddOcrBadge": "Encore {count}",
+  "quickAddManualHint": "Saisissez juste le nom",
   "quickAddPickPhoto": "Photo",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Posez le reçu sur une surface sombre, avec un bon éclairage",

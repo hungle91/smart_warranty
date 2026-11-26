@@ -118,6 +118,8 @@
   "quickAddPickExisting": "اختيار صورة أو PDF",
   "quickAddOcrLeft": "{count, plural, zero{لا توجد عمليات مسح مجانية متبقية هذا الشهر} one{تبقّت عملية مسح مجانية واحدة هذا الشهر} two{تبقّت عمليتا مسح مجانيتان هذا الشهر} few{تبقّت {count} عمليات مسح مجانية هذا الشهر} many{تبقّت {count} عملية مسح مجانية هذا الشهر} other{تبقّت {count} عملية مسح مجانية هذا الشهر}}",
   "quickAddOcrNone": "لا توجد عمليات مسح مجانية متبقية هذا الشهر",
+  "quickAddOcrBadge": "متبقٍ {count}",
+  "quickAddManualHint": "اكتب الاسم فقط",
   "quickAddPickPhoto": "صورة",
   "quickAddPickPdf": "PDF",
   "receiptTip": "ضع الإيصال على سطح داكن في إضاءة جيدة",

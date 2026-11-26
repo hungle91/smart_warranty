@@ -381,6 +381,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickAddOcrNone => 'В этом месяце бесплатных сканов не осталось';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'Осталось $count';
+  }
+
+  @override
+  String get quickAddManualHint => 'Введите только название';
+
+  @override
   String get quickAddPickPhoto => 'Фото';
 
   @override

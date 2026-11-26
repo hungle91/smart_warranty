@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Foto oder PDF auswählen",
   "quickAddOcrLeft": "{count, plural, =1{1 kostenloser Scan diesen Monat übrig} other{{count} kostenlose Scans diesen Monat übrig}}",
   "quickAddOcrNone": "Keine kostenlosen Scans mehr in diesem Monat",
+  "quickAddOcrBadge": "Noch {count}",
+  "quickAddManualHint": "Nur den Namen eingeben",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Legen Sie den Beleg bei gutem Licht auf eine dunkle Fläche",

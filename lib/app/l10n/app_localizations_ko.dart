@@ -370,6 +370,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quickAddOcrNone => '이번 달 무료 스캔을 모두 사용했어요';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return '$count회 남음';
+  }
+
+  @override
+  String get quickAddManualHint => '이름만 입력하세요';
+
+  @override
   String get quickAddPickPhoto => '사진';
 
   @override

@@ -168,7 +168,8 @@ void main() {
       gateway.state = CameraPermission.granted;
       await openSheet(tester);
       await tapText(tester, 'Quét hóa đơn');
-      await tapText(tester, 'Đóng');
+      await tester.tap(inDialog('Đóng'));
+      await tester.pumpAndSettle();
       expect(backend.picker.requested, isEmpty);
       expect(find.text('Thêm đồ mới'), findsOneWidget);
     });
@@ -258,7 +259,8 @@ void main() {
         await openSheet(tester);
         await tapText(tester, 'Quét hóa đơn');
         await tapText(tester, 'Cho phép');
-        await tapText(tester, 'Đóng');
+        await tester.tap(inDialog('Đóng'));
+        await tester.pumpAndSettle();
         expect(find.text('Thêm đồ mới'), findsOneWidget);
 
         await tapText(tester, 'Quét hóa đơn');

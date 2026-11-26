@@ -118,6 +118,8 @@
   "quickAddPickExisting": "เลือกรูปภาพหรือ PDF",
   "quickAddOcrLeft": "{count, plural, =1{เดือนนี้เหลือสแกนฟรี 1 ครั้ง} other{เดือนนี้เหลือสแกนฟรี {count} ครั้ง}}",
   "quickAddOcrNone": "เดือนนี้ไม่เหลือสิทธิ์สแกนฟรีแล้ว",
+  "quickAddOcrBadge": "เหลือ {count} ครั้ง",
+  "quickAddManualHint": "พิมพ์แค่ชื่อ",
   "quickAddPickPhoto": "รูปภาพ",
   "quickAddPickPdf": "PDF",
   "receiptTip": "วางใบเสร็จบนพื้นผิวสีเข้มในที่ที่มีแสงสว่างเพียงพอ",

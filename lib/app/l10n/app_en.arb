@@ -153,6 +153,15 @@
     }
   },
   "quickAddOcrNone": "No free scans left this month",
+  "quickAddOcrBadge": "{count} left",
+  "@quickAddOcrBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickAddManualHint": "Just type a name",
   "quickAddPickPhoto": "Photo",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Place the receipt on a dark surface in good light",

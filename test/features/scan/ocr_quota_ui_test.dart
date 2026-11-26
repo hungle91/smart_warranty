@@ -134,13 +134,13 @@ void main() {
   group('Quick Add', () {
     testWidgets('Free shows how many scans are left', (tester) async {
       await pumpHome(tester, used: 1);
-      expect(find.text('Còn 9 lượt miễn phí tháng này'), findsOneWidget);
+      expect(find.text('Còn 9 lượt'), findsOneWidget);
       expect(find.byType(ProBadge), findsNothing);
     });
 
     testWidgets('a new month starts at 10', (tester) async {
       await pumpHome(tester);
-      expect(find.text('Còn 10 lượt miễn phí tháng này'), findsOneWidget);
+      expect(find.text('Còn 10 lượt'), findsOneWidget);
     });
 
     testWidgets('Premium shows no count', (tester) async {

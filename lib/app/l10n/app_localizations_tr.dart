@@ -376,6 +376,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickAddOcrNone => 'Bu ay ücretsiz tarama hakkı kalmadı';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return '$count hak kaldı';
+  }
+
+  @override
+  String get quickAddManualHint => 'Sadece adı yazın';
+
+  @override
   String get quickAddPickPhoto => 'Fotoğraf';
 
   @override

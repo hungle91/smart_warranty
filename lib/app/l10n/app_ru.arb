@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Выбрать фото или PDF",
   "quickAddOcrLeft": "{count, plural, one{В этом месяце остался {count} бесплатный скан} few{В этом месяце осталось {count} бесплатных скана} many{В этом месяце осталось {count} бесплатных сканов} other{В этом месяце осталось {count} бесплатного скана}}",
   "quickAddOcrNone": "В этом месяце бесплатных сканов не осталось",
+  "quickAddOcrBadge": "Осталось {count}",
+  "quickAddManualHint": "Введите только название",
   "quickAddPickPhoto": "Фото",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Положите чек на тёмную поверхность при хорошем освещении",

@@ -118,6 +118,8 @@
   "quickAddPickExisting": "फ़ोटो या PDF चुनें",
   "quickAddOcrLeft": "{count, plural, =1{इस महीने 1 मुफ़्त स्कैन बाकी है} other{इस महीने {count} मुफ़्त स्कैन बाकी हैं}}",
   "quickAddOcrNone": "इस महीने कोई मुफ़्त स्कैन बाकी नहीं है",
+  "quickAddOcrBadge": "{count} बाकी",
+  "quickAddManualHint": "बस नाम लिखें",
   "quickAddPickPhoto": "फ़ोटो",
   "quickAddPickPdf": "PDF",
   "receiptTip": "रसीद को अच्छी रोशनी में किसी गहरे रंग की सतह पर रखें",

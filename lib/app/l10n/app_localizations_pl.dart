@@ -382,6 +382,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'W tym miesiącu nie zostało już bezpłatnych skanowań';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return 'Zostało $count';
+  }
+
+  @override
+  String get quickAddManualHint => 'Wpisz tylko nazwę';
+
+  @override
   String get quickAddPickPhoto => 'Zdjęcie';
 
   @override

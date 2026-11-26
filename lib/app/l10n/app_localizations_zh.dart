@@ -369,6 +369,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickAddOcrNone => '本月的免费扫描次数已用完';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return '剩 $count 次';
+  }
+
+  @override
+  String get quickAddManualHint => '只需输入名称';
+
+  @override
   String get quickAddPickPhoto => '照片';
 
   @override
@@ -2570,6 +2578,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get quickAddOcrNone => '本月已無免費掃描次數';
+
+  @override
+  String quickAddOcrBadge(int count) {
+    return '剩 $count 次';
+  }
+
+  @override
+  String get quickAddManualHint => '只需輸入名稱';
 
   @override
   String get quickAddPickPhoto => '相片';

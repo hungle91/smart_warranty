@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Elegir una foto o un PDF",
   "quickAddOcrLeft": "{count, plural, =1{Queda 1 escaneo gratuito este mes} other{Quedan {count} escaneos gratuitos este mes}}",
   "quickAddOcrNone": "No quedan escaneos gratuitos este mes",
+  "quickAddOcrBadge": "Quedan {count}",
+  "quickAddManualHint": "Solo escribe el nombre",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Coloque el recibo sobre una superficie oscura y con buena luz",

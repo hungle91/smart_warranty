@@ -118,6 +118,8 @@
   "quickAddPickExisting": "Een foto of PDF kiezen",
   "quickAddOcrLeft": "{count, plural, =1{1 gratis scan over deze maand} other{{count} gratis scans over deze maand}}",
   "quickAddOcrNone": "Geen gratis scans meer over deze maand",
+  "quickAddOcrBadge": "Nog {count}",
+  "quickAddManualHint": "Typ alleen de naam",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
   "receiptTip": "Leg de bon op een donkere ondergrond bij goed licht",

@@ -370,6 +370,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickAddOcrNone => '今月の無料スキャンは残っていません';
 
   @override
+  String quickAddOcrBadge(int count) {
+    return '残り$count回';
+  }
+
+  @override
+  String get quickAddManualHint => '名前を入力するだけ';
+
+  @override
   String get quickAddPickPhoto => '写真';
 
   @override
