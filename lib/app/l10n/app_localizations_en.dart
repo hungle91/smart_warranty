@@ -2286,14 +2286,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionRetry => 'Try again';
 
   @override
-  String get unreadableTitle => 'Can\'t read the encrypted data';
+  String get unreadableTitle => 'Encryption key lost';
 
   @override
   String get unreadableBody =>
-      'The app\'s data may have been erased. Restore from a backup if you have one.';
+      'Serial numbers, invoice numbers, notes and attachments can no longer be read. Everything else can be kept.';
 
   @override
-  String get unreadableAction => 'Restore';
+  String get unreadableAction => 'Reset key';
+
+  @override
+  String get keyResetDialogTitle => 'Reset the encryption key?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Removed: serial numbers, invoice numbers, notes, attachments and drafts.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Kept: names, brands, models, purchase dates, prices, warranty dates, reminders, categories and rooms.';
+
+  @override
+  String get keyResetFailed => 'Could not reset the key. Try again.';
+
+  @override
+  String get keyResetBannerTitle => 'Encryption key was reset';
+
+  @override
+  String get keyResetBannerBody =>
+      'If you have a backup, restore it to get back serial numbers, notes and attachments.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count items got their serial numbers, notes and files back';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'Can\'t open your data';
+
+  @override
+  String get dbUnavailableBody =>
+      'Your data is still on this phone, but the app couldn\'t open it. Restart the app to try again.';
+
+  @override
+  String get dbUnavailableAction => 'Restart app';
 
   @override
   String get settingsLanguageTitle => 'Language';

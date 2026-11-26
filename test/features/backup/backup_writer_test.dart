@@ -94,6 +94,7 @@ void main() {
     BackupSource source, {
     DeviceStorage? storage,
     int iterations = 1000,
+    AppFailure? openFailure,
   }) => BackupWriter(
     source: source,
     dir: dir,
@@ -101,6 +102,7 @@ void main() {
     clock: () => DateTime.utc(2026, 6, 15, 10, 30),
     appVersion: '1.0.0',
     iterations: iterations,
+    openFailure: openFailure,
   );
 
   Future<List<BackupEvent>> run(
@@ -207,6 +209,23 @@ void main() {
     );
     expect((events.single as BackupFailed).failure, isA<CryptoFailure>());
   });
+
+  test(
+    'a database that failed to open is neither estimated nor backed up',
+    () async {
+      const failure = UnknownFailure('db open failed');
+      final w = writer(
+        _Source(files: {'f1': _bytes(100, 1)}),
+        openFailure: failure,
+      );
+
+      final estimate = await w.estimate(const BackupOptions());
+      expect((estimate as Err<BackupEstimate>).failure, same(failure));
+      final events = await run(w);
+      expect((events.single as BackupFailed).failure, same(failure));
+      expect(dir.existsSync() ? dir.listSync() : const [], isEmpty);
+    },
+  );
 
   test('too little free space reports storageFull', () async {
     final events = await run(

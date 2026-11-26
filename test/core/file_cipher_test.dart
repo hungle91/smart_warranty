@@ -139,4 +139,15 @@ void main() {
       );
     });
   });
+
+  test('a detached copy reads and writes with the same key', () async {
+    final plain = bytes(chunk * 2 + 5);
+    final copy = await cipher.detached();
+    final sealed = await seal('d', plain);
+    final out = BytesBuilder();
+    await for (final c in copy.decrypt('d', Stream.value(sealed))) {
+      out.add(c);
+    }
+    expect(out.toBytes(), plain);
+  });
 }

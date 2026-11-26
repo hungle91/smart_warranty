@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/utils/result.dart';
 import '../domain/restore.dart';
+import 'key_reset_notice.dart';
 import '../providers.dart';
 
 enum RestoreStage { pick, password, preview, working, done }
@@ -20,6 +21,7 @@ class RestoreWizardState {
     this.replaceIfNewer = false,
     this.summary,
     this.failure,
+    this.progress,
   });
 
   final RestoreStage stage;
@@ -34,6 +36,9 @@ class RestoreWizardState {
   final RestoreSummary? summary;
   final AppFailure? failure;
 
+  /// Files restored so far while [stage] is working.
+  final ({int done, int total})? progress;
+
   RestoreWizardState copyWith({
     RestoreStage? stage,
     String? fileName,
@@ -46,6 +51,8 @@ class RestoreWizardState {
     RestoreSummary? summary,
     AppFailure? failure,
     bool clearFailure = false,
+    ({int done, int total})? progress,
+    bool clearProgress = false,
   }) => RestoreWizardState(
     stage: stage ?? this.stage,
     fileName: fileName ?? this.fileName,
@@ -56,6 +63,7 @@ class RestoreWizardState {
     replaceIfNewer: replaceIfNewer ?? this.replaceIfNewer,
     summary: summary ?? this.summary,
     failure: clearFailure ? null : failure ?? this.failure,
+    progress: clearProgress ? null : progress ?? this.progress,
   );
 }
 
@@ -136,11 +144,18 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
     final session = _session;
     if (session == null) return;
     _session = null;
-    state = state.copyWith(stage: RestoreStage.working);
-    final result = await ref
-        .read(restoreServiceProvider)
-        .apply(session, RestoreOptions(replaceIfNewer: state.replaceIfNewer));
+    state = state.copyWith(stage: RestoreStage.working, clearProgress: true);
+    final result = await ref.read(restoreServiceProvider).apply(
+      session,
+      RestoreOptions(replaceIfNewer: state.replaceIfNewer),
+      (done, total) {
+        if (ref.mounted) {
+          state = state.copyWith(progress: (done: done, total: total));
+        }
+      },
+    );
     if (!ref.mounted) return;
+    if (result is Ok) ref.invalidate(keyResetNoticeProvider);
     state = switch (result) {
       Ok(:final value) => state.copyWith(
         stage: RestoreStage.done,

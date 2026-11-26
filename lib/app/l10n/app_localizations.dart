@@ -4012,20 +4012,80 @@ abstract class AppLocalizations {
   /// No description provided for @unreadableTitle.
   ///
   /// In en, this message translates to:
-  /// **'Can\'t read the encrypted data'**
+  /// **'Encryption key lost'**
   String get unreadableTitle;
 
   /// No description provided for @unreadableBody.
   ///
   /// In en, this message translates to:
-  /// **'The app\'s data may have been erased. Restore from a backup if you have one.'**
+  /// **'Serial numbers, invoice numbers, notes and attachments can no longer be read. Everything else can be kept.'**
   String get unreadableBody;
 
   /// No description provided for @unreadableAction.
   ///
   /// In en, this message translates to:
-  /// **'Restore'**
+  /// **'Reset key'**
   String get unreadableAction;
+
+  /// No description provided for @keyResetDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the encryption key?'**
+  String get keyResetDialogTitle;
+
+  /// No description provided for @keyResetDialogLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed: serial numbers, invoice numbers, notes, attachments and drafts.'**
+  String get keyResetDialogLost;
+
+  /// No description provided for @keyResetDialogKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept: names, brands, models, purchase dates, prices, warranty dates, reminders, categories and rooms.'**
+  String get keyResetDialogKept;
+
+  /// No description provided for @keyResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reset the key. Try again.'**
+  String get keyResetFailed;
+
+  /// No description provided for @keyResetBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encryption key was reset'**
+  String get keyResetBannerTitle;
+
+  /// No description provided for @keyResetBannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have a backup, restore it to get back serial numbers, notes and attachments.'**
+  String get keyResetBannerBody;
+
+  /// No description provided for @restoreDoneRepaired.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items got their serial numbers, notes and files back'**
+  String restoreDoneRepaired(int count);
+
+  /// No description provided for @dbUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open your data'**
+  String get dbUnavailableTitle;
+
+  /// No description provided for @dbUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is still on this phone, but the app couldn\'t open it. Restart the app to try again.'**
+  String get dbUnavailableBody;
+
+  /// No description provided for @dbUnavailableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart app'**
+  String get dbUnavailableAction;
 
   /// No description provided for @settingsLanguageTitle.
   ///

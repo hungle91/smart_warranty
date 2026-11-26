@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:cryptography/cryptography.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/files/attachment_processor.dart';
@@ -73,8 +72,8 @@ class StageAttachment {
       staged: true,
     );
     if (stored is Err<StoredFiles>) return Err(stored.failure);
+    final files = (stored as Ok<StoredFiles>).value;
 
-    final hash = await Sha256().hash(p.bytes);
     return Ok(
       StagedAttachment(
         id: id,
@@ -83,10 +82,8 @@ class StageAttachment {
         fileName: _cleanName(fileName),
         mimeType: p.mimeType,
         sizeBytes: p.bytes.length,
-        sha256: hash.bytes
-            .map((b) => b.toRadixString(16).padLeft(2, '0'))
-            .join(),
-        files: (stored as Ok<StoredFiles>).value,
+        sha256: files.sha256!,
+        files: files,
         thumbnail: p.thumbnail,
       ),
     );

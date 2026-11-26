@@ -2231,13 +2231,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionRetry => 'もう一度試す';
 
   @override
-  String get unreadableTitle => '暗号化データを読み取れません';
+  String get unreadableTitle => '暗号化キーが失われました';
 
   @override
-  String get unreadableBody => 'アプリのデータが消去された可能性があります。バックアップがあれば復元してください。';
+  String get unreadableBody =>
+      'シリアル番号、請求書番号、メモ、添付ファイルは読み取れなくなりました。それ以外のデータは残せます。';
 
   @override
-  String get unreadableAction => '復元';
+  String get unreadableAction => 'キーをリセット';
+
+  @override
+  String get keyResetDialogTitle => '暗号化キーをリセットしますか？';
+
+  @override
+  String get keyResetDialogLost => '削除されるもの: シリアル番号、請求書番号、メモ、添付ファイル、下書き。';
+
+  @override
+  String get keyResetDialogKept =>
+      '残るもの: 名前、ブランド、モデル、購入日、価格、保証期限、リマインダー、カテゴリ、部屋。';
+
+  @override
+  String get keyResetFailed => 'キーをリセットできませんでした。もう一度お試しください。';
+
+  @override
+  String get keyResetBannerTitle => '暗号化キーをリセットしました';
+
+  @override
+  String get keyResetBannerBody => 'バックアップがある場合は、復元するとシリアル番号、メモ、添付ファイルを取り戻せます。';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count 件のアイテムのシリアル番号、メモ、ファイルが戻りました';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'データを開けません';
+
+  @override
+  String get dbUnavailableBody =>
+      'データはこのスマートフォンに残っていますが、アプリで開けませんでした。アプリを再起動してもう一度お試しください。';
+
+  @override
+  String get dbUnavailableAction => 'アプリを再起動';
 
   @override
   String get settingsLanguageTitle => '言語';

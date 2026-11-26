@@ -1390,9 +1390,26 @@
   "wipeFailed": "Could not erase everything. Try again.",
   "wipeRetry": "Try again",
   "actionRetry": "Try again",
-  "unreadableTitle": "Can't read the encrypted data",
-  "unreadableBody": "The app's data may have been erased. Restore from a backup if you have one.",
-  "unreadableAction": "Restore",
+  "unreadableTitle": "Encryption key lost",
+  "unreadableBody": "Serial numbers, invoice numbers, notes and attachments can no longer be read. Everything else can be kept.",
+  "unreadableAction": "Reset key",
+  "keyResetDialogTitle": "Reset the encryption key?",
+  "keyResetDialogLost": "Removed: serial numbers, invoice numbers, notes, attachments and drafts.",
+  "keyResetDialogKept": "Kept: names, brands, models, purchase dates, prices, warranty dates, reminders, categories and rooms.",
+  "keyResetFailed": "Could not reset the key. Try again.",
+  "keyResetBannerTitle": "Encryption key was reset",
+  "keyResetBannerBody": "If you have a backup, restore it to get back serial numbers, notes and attachments.",
+  "restoreDoneRepaired": "{count} items got their serial numbers, notes and files back",
+  "@restoreDoneRepaired": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dbUnavailableTitle": "Can't open your data",
+  "dbUnavailableBody": "Your data is still on this phone, but the app couldn't open it. Restart the app to try again.",
+  "dbUnavailableAction": "Restart app",
   "settingsLanguageTitle": "Language",
   "settingsLanguageSystem": "System default"
 }

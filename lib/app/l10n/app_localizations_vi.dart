@@ -2245,14 +2245,50 @@ class AppLocalizationsVi extends AppLocalizations {
   String get actionRetry => 'Thử lại';
 
   @override
-  String get unreadableTitle => 'Không đọc được dữ liệu đã mã hóa';
+  String get unreadableTitle => 'Mất khóa mã hóa';
 
   @override
   String get unreadableBody =>
-      'Có thể dữ liệu ứng dụng đã bị xóa. Khôi phục từ bản sao lưu nếu có.';
+      'Không còn đọc được số serial, số hóa đơn, ghi chú và tệp đính kèm. Phần còn lại vẫn giữ được.';
 
   @override
-  String get unreadableAction => 'Khôi phục';
+  String get unreadableAction => 'Đặt lại khóa';
+
+  @override
+  String get keyResetDialogTitle => 'Đặt lại khóa mã hóa?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Sẽ bị xóa: số serial, số hóa đơn, ghi chú, tệp đính kèm và bản nháp.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Vẫn giữ: tên, hãng, model, ngày mua, giá, hạn bảo hành, nhắc hạn, danh mục và phòng.';
+
+  @override
+  String get keyResetFailed => 'Không đặt lại được khóa. Hãy thử lại.';
+
+  @override
+  String get keyResetBannerTitle => 'Đã đặt lại khóa mã hóa';
+
+  @override
+  String get keyResetBannerBody =>
+      'Nếu có bản sao lưu, hãy khôi phục để lấy lại số serial, ghi chú và tệp đính kèm.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count đồ đã lấy lại số serial, ghi chú và tệp';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'Không mở được dữ liệu';
+
+  @override
+  String get dbUnavailableBody =>
+      'Dữ liệu của bạn vẫn còn trên máy, nhưng ứng dụng chưa mở được. Khởi động lại ứng dụng để thử lại.';
+
+  @override
+  String get dbUnavailableAction => 'Khởi động lại ứng dụng';
 
   @override
   String get settingsLanguageTitle => 'Ngôn ngữ';

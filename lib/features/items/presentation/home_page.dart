@@ -10,7 +10,10 @@ import '../../../core/providers.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../backup/presentation/backup_reminder_banner.dart';
+import '../../backup/presentation/key_reset_banner.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
+import '../../settings/presentation/key_reset_dialog.dart';
+import '../../settings/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -69,6 +72,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
     final list = items.value;
     final unreadable = ref.watch(dataUnreadableProvider);
+    final openFailed = ref.watch(openFailureProvider) != null;
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
     final summary = ref.watch(summaryProvider).value;
     final attention = ref.watch(attentionItemsProvider).value ?? const [];
@@ -110,14 +114,34 @@ class _HomePageState extends ConsumerState<HomePage> {
         child: Column(
           children: [
             const HomeHeader(),
+            if (!unreadable)
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: Space.lg),
+                child: KeyResetBanner(),
+              ),
             Expanded(
               child: switch (list) {
+                // The stored data is likely intact and a restart may open
+                // it; a restore or key reset now would lose it.
+                _ when openFailed => EmptyState(
+                  icon: AppIcons.warningCircle,
+                  title: l.dbUnavailableTitle,
+                  description: l.dbUnavailableBody,
+                  action: FilledButton(
+                    onPressed: () => ref.read(appRestarterProvider)(),
+                    child: Text(l.dbUnavailableAction),
+                  ),
+                ),
                 _ when unreadable => EmptyState(
                   icon: AppIcons.lock,
                   title: l.unreadableTitle,
                   description: l.unreadableBody,
                   action: FilledButton(
-                    onPressed: () => context.push('/restore'),
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (_) => const KeyResetDialog(),
+                    ),
                     child: Text(l.unreadableAction),
                   ),
                 ),

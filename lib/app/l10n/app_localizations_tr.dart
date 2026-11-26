@@ -2286,14 +2286,50 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionRetry => 'Tekrar dene';
 
   @override
-  String get unreadableTitle => 'Şifreli veriler okunamıyor';
+  String get unreadableTitle => 'Şifreleme anahtarı kayboldu';
 
   @override
   String get unreadableBody =>
-      'Uygulama verileri silinmiş olabilir. Yedeğiniz varsa oradan geri yükleyin.';
+      'Seri numaraları, fatura numaraları, notlar ve ekler artık okunamıyor. Geri kalan her şey korunabilir.';
 
   @override
-  String get unreadableAction => 'Geri yükle';
+  String get unreadableAction => 'Anahtarı sıfırla';
+
+  @override
+  String get keyResetDialogTitle => 'Şifreleme anahtarı sıfırlansın mı?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Silinecekler: seri numaraları, fatura numaraları, notlar, ekler ve taslaklar.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Korunacaklar: adlar, markalar, modeller, satın alma tarihleri, fiyatlar, garanti tarihleri, hatırlatıcılar, kategoriler ve odalar.';
+
+  @override
+  String get keyResetFailed => 'Anahtar sıfırlanamadı. Tekrar deneyin.';
+
+  @override
+  String get keyResetBannerTitle => 'Şifreleme anahtarı sıfırlandı';
+
+  @override
+  String get keyResetBannerBody =>
+      'Yedeğiniz varsa seri numaralarını, notları ve ekleri geri almak için geri yükleyin.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count eşyanın seri numaraları, notları ve dosyaları geri geldi';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'Verileriniz açılamıyor';
+
+  @override
+  String get dbUnavailableBody =>
+      'Verileriniz hâlâ bu telefonda, ancak uygulama bunları açamadı. Tekrar denemek için uygulamayı yeniden başlatın.';
+
+  @override
+  String get dbUnavailableAction => 'Uygulamayı yeniden başlat';
 
   @override
   String get settingsLanguageTitle => 'Dil';

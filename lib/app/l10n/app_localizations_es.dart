@@ -2310,14 +2310,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get actionRetry => 'Intentar de nuevo';
 
   @override
-  String get unreadableTitle => 'No se pueden leer los datos cifrados';
+  String get unreadableTitle => 'Se perdió la clave de cifrado';
 
   @override
   String get unreadableBody =>
-      'Es posible que los datos de la aplicación se hayan borrado. Restaure una copia de seguridad si tiene una.';
+      'Los números de serie, números de factura, notas y adjuntos ya no se pueden leer. Todo lo demás se puede conservar.';
 
   @override
-  String get unreadableAction => 'Restaurar';
+  String get unreadableAction => 'Restablecer clave';
+
+  @override
+  String get keyResetDialogTitle => '¿Restablecer la clave de cifrado?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Se eliminarán: números de serie, números de factura, notas, adjuntos y borradores.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Se conservarán: nombres, marcas, modelos, fechas de compra, precios, fechas de garantía, recordatorios, categorías y habitaciones.';
+
+  @override
+  String get keyResetFailed =>
+      'No se pudo restablecer la clave. Inténtelo de nuevo.';
+
+  @override
+  String get keyResetBannerTitle => 'Se restableció la clave de cifrado';
+
+  @override
+  String get keyResetBannerBody =>
+      'Si tiene una copia de seguridad, restáurela para recuperar números de serie, notas y adjuntos.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count artículos recuperaron sus números de serie, notas y archivos';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'No se pueden abrir sus datos';
+
+  @override
+  String get dbUnavailableBody =>
+      'Sus datos siguen en este teléfono, pero la app no pudo abrirlos. Reinicie la app para volver a intentarlo.';
+
+  @override
+  String get dbUnavailableAction => 'Reiniciar la app';
 
   @override
   String get settingsLanguageTitle => 'Idioma';

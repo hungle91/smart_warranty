@@ -39,12 +39,16 @@ class RestoreSummary {
     required this.replaced,
     required this.skipped,
     required this.skippedAttachments,
+    this.repaired = 0,
   });
 
   final int added;
   final int replaced;
   final int skipped;
   final int skippedAttachments;
+
+  /// Items that lost their encrypted fields in a key reset and got them back.
+  final int repaired;
 }
 
 /// A decrypted, verified backup waiting to be applied. Holds a temp file:

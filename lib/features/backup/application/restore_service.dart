@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
 
@@ -5,6 +7,7 @@ import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/files/attachment_processor.dart';
 import '../../../core/files/attachment_store.dart';
+import '../../../core/settings_store.dart';
 import '../../../core/utils/result.dart';
 import '../../reminders/domain/reminder_sync.dart';
 import '../domain/backup.dart';
@@ -17,6 +20,7 @@ class RestoreService {
     required this.store,
     required this.processor,
     required this.reminders,
+    this.openFailure,
   });
 
   final AppDatabase db;
@@ -25,18 +29,25 @@ class RestoreService {
   final AttachmentProcessor processor;
   final ReminderSync reminders;
 
+  /// Set when the database or the keystore failed to open: [db] may be a
+  /// throwaway in-memory one, and a restore into it would vanish.
+  final AppFailure? openFailure;
+
   /// Merges the backup into this phone's data and disposes [session].
+  /// [onProgress] hears how many of the planned files are handled so far.
   Future<Result<RestoreSummary>> apply(
     RestoreSession session, [
     RestoreOptions options = const RestoreOptions(),
+    void Function(int done, int total)? onProgress,
   ]) async {
     final written = <String>[];
     final storeValue = switch (store) {
       Ok(:final value) => value,
       Err() => null,
     };
-    final input = InputFileStream(session.zip.path);
+    final zip = session.zip.path;
     try {
+      if (openFailure case final failure?) return Err(failure);
       final c = crypto;
       final s = store;
       if (c is! Ok<CryptoService> || s is! Ok<AttachmentStore>) {
@@ -46,26 +57,21 @@ class RestoreService {
               : (s as Err<AttachmentStore>).failure,
         );
       }
-      final archive = ZipDecoder().decodeStream(input);
       final plan = await _plan(session, options, c.value);
 
       var skippedAttachments = plan.skippedAttachments;
       final attachmentRows = <AttachmentsCompanion>[];
-      for (final a in plan.attachments) {
+      final total = plan.attachments.length;
+      for (final (i, a) in plan.attachments.indexed) {
+        onProgress?.call(i, total);
         final id = a['id'] as String;
-        final bytes = archive.findFile('files/$id')?.readBytes();
-        final processed = bytes == null
-            ? null
-            : await processor.process(Uint8List.fromList(bytes));
+        final bytes = await _readInWorker(zip, 'files/$id');
+        final processed = bytes == null ? null : await processor.process(bytes);
         if (bytes == null || processed is! Ok<ProcessedAttachment>) {
           skippedAttachments++;
           continue;
         }
-        final put = await s.value.put(
-          id,
-          Uint8List.fromList(bytes),
-          processed.value.thumbnail,
-        );
+        final put = await s.value.put(id, bytes, processed.value.thumbnail);
         if (put is Err<StoredFiles>) {
           await s.value.delete(written);
           return Err(put.failure);
@@ -81,6 +87,7 @@ class RestoreService {
         });
         attachmentRows.add(row.toCompanion(false));
       }
+      onProgress?.call(total, total);
 
       await db.transaction(() async {
         for (final r in plan.categories) {
@@ -95,6 +102,11 @@ class RestoreService {
         for (final r in plan.replacedItems) {
           await db.into(db.items).insertOnConflictUpdate(r);
         }
+        for (final r in plan.repairedItems) {
+          await (db.update(
+            db.items,
+          )..where((t) => t.id.equals(r.id.value))).write(r);
+        }
         for (final r in attachmentRows) {
           await db.into(db.attachments).insert(r);
         }
@@ -105,6 +117,9 @@ class RestoreService {
           await db.into(db.settings).insert(r);
         }
         await db.reindexSearchKeys();
+        await (db.delete(
+          db.settings,
+        )..where((t) => t.key.equals(keyResetNoticeKey))).go();
       });
       written.clear();
 
@@ -119,6 +134,7 @@ class RestoreService {
           replaced: plan.replacedItems.length,
           skipped: plan.skippedItems,
           skippedAttachments: skippedAttachments,
+          repaired: plan.repaired,
         ),
       );
     } on Object catch (e) {
@@ -129,7 +145,6 @@ class RestoreService {
             : UnknownFailure(e.toString()),
       );
     } finally {
-      input.closeSync();
       await session.dispose();
     }
   }
@@ -197,8 +212,13 @@ class RestoreService {
 
     final newItems = <ItemsCompanion>[];
     final replacedItems = <ItemsCompanion>[];
+    final repairedItems = <ItemsCompanion>[];
+    final repairable = <String>{};
     var skippedItems = 0;
     final itemIds = {...localItems.keys};
+    final keyResetAt = int.tryParse(
+      await SettingsStore(db).read(keyResetAtKey) ?? '',
+    );
     for (final j in t['items'] ?? const <Map<String, dynamic>>[]) {
       final id = j['id'] as String;
       final local = localItems[id];
@@ -208,12 +228,29 @@ class RestoreService {
           local.deletedAt == null &&
           (j['updatedAt'] as int) > local.updatedAt;
       if (local != null && !replace) {
-        skippedItems++;
+        // Emptied by a key reset and not edited since: the backup's values
+        // fill the fields back. Once filled, later restores leave them alone.
+        final lostInReset =
+            keyResetAt != null &&
+            local.deletedAt == null &&
+            local.updatedAt <= keyResetAt &&
+            local.serialEnc == null &&
+            local.invoiceNoEnc == null &&
+            local.notesEnc == null;
+        if (!lostInReset) {
+          skippedItems++;
+          continue;
+        }
+        repairable.add(id);
+        final enc = await _encrypted(crypto, id, j);
+        if ((enc.serialEnc.value ??
+                enc.invoiceNoEnc.value ??
+                enc.notesEnc.value) !=
+            null) {
+          repairedItems.add(enc.copyWith(id: Value(id)));
+        }
         continue;
       }
-      final serial = _text(j['serial']);
-      final invoiceNo = _text(j['invoiceNo']);
-      final notes = _text(j['notes']);
       final category = categoryMap[j['categoryId']] ?? j['categoryId'];
       final room = roomMap[j['roomId']] ?? j['roomId'];
       final row = ItemRow.fromJson({
@@ -222,38 +259,15 @@ class RestoreService {
         'roomId': localRooms.containsKey(room) ? room : null,
         if (replace) 'rev': local.rev + 1,
       });
+      final enc = await _encrypted(crypto, id, j);
       final companion = row
+          .toCompanion(false)
           .copyWith(
-            serialEnc: Value(
-              serial == null
-                  ? null
-                  : await crypto.encryptField(
-                      serial,
-                      'items',
-                      'serial_enc',
-                      id,
-                    ),
-            ),
-            serialHash: Value(
-              serial == null ? null : await crypto.serialHash(serial),
-            ),
-            invoiceNoEnc: Value(
-              invoiceNo == null
-                  ? null
-                  : await crypto.encryptField(
-                      invoiceNo,
-                      'items',
-                      'invoice_no_enc',
-                      id,
-                    ),
-            ),
-            notesEnc: Value(
-              notes == null
-                  ? null
-                  : await crypto.encryptField(notes, 'items', 'notes_enc', id),
-            ),
-          )
-          .toCompanion(false);
+            serialEnc: enc.serialEnc,
+            serialHash: enc.serialHash,
+            invoiceNoEnc: enc.invoiceNoEnc,
+            notesEnc: enc.notesEnc,
+          );
       (replace ? replacedItems : newItems).add(companion);
       itemIds.add(id);
     }
@@ -271,6 +285,12 @@ class RestoreService {
         skippedAttachments++;
       }
     }
+    final repaired = {
+      for (final r in repairedItems) r.id.value,
+      for (final a in attachments)
+        if (repairable.contains(a['itemId'])) a['itemId'] as String,
+    };
+    skippedItems += repairable.length - repaired.length;
 
     final reminders = <RemindersCompanion>[
       for (final j in t['reminders'] ?? const <Map<String, dynamic>>[])
@@ -290,11 +310,50 @@ class RestoreService {
       rooms: rooms,
       newItems: newItems,
       replacedItems: replacedItems,
+      repairedItems: repairedItems,
+      repaired: repaired.length,
       skippedItems: skippedItems,
       attachments: attachments,
       skippedAttachments: skippedAttachments,
       reminders: reminders,
       settings: settings,
+    );
+  }
+
+  /// The backup's plain serial, invoice number and notes, encrypted with
+  /// this phone's key.
+  static Future<ItemsCompanion> _encrypted(
+    CryptoService crypto,
+    String id,
+    Map<String, dynamic> j,
+  ) async {
+    final serial = _text(j['serial']);
+    final invoiceNo = _text(j['invoiceNo']);
+    final notes = _text(j['notes']);
+    return ItemsCompanion(
+      serialEnc: Value(
+        serial == null
+            ? null
+            : await crypto.encryptField(serial, 'items', 'serial_enc', id),
+      ),
+      serialHash: Value(
+        serial == null ? null : await crypto.serialHash(serial),
+      ),
+      invoiceNoEnc: Value(
+        invoiceNo == null
+            ? null
+            : await crypto.encryptField(
+                invoiceNo,
+                'items',
+                'invoice_no_enc',
+                id,
+              ),
+      ),
+      notesEnc: Value(
+        notes == null
+            ? null
+            : await crypto.encryptField(notes, 'items', 'notes_enc', id),
+      ),
     );
   }
 
@@ -307,6 +366,8 @@ class _Plan {
     required this.rooms,
     required this.newItems,
     required this.replacedItems,
+    required this.repairedItems,
+    required this.repaired,
     required this.skippedItems,
     required this.attachments,
     required this.skippedAttachments,
@@ -318,9 +379,28 @@ class _Plan {
   final List<RoomsCompanion> rooms;
   final List<ItemsCompanion> newItems;
   final List<ItemsCompanion> replacedItems;
+  final List<ItemsCompanion> repairedItems;
+
+  /// Items that got encrypted fields or files back after a key reset.
+  final int repaired;
   final int skippedItems;
   final List<Map<String, dynamic>> attachments;
   final int skippedAttachments;
   final List<RemindersCompanion> reminders;
   final List<SettingsCompanion> settings;
+}
+
+/// Unzips one entry on a worker isolate so the sync reads and the inflate
+/// stay off the UI thread. Top-level: a closure inside [RestoreService.apply]
+/// would share a context holding the database, which cannot cross isolates.
+Future<Uint8List?> _readInWorker(String zip, String name) =>
+    Isolate.run(() => _readEntry(zip, name));
+
+Uint8List? _readEntry(String zip, String name) {
+  final input = InputFileStream(zip);
+  try {
+    return ZipDecoder().decodeStream(input).findFile(name)?.readBytes();
+  } finally {
+    input.closeSync();
+  }
 }

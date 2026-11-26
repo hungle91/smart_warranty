@@ -60,6 +60,7 @@ class CsvImportService implements CsvImporter {
     required this.crypto,
     required this.reminders,
     required this.clock,
+    this.openFailure,
   });
 
   final AppDatabase db;
@@ -69,6 +70,10 @@ class CsvImportService implements CsvImporter {
   final Result<CryptoService> crypto;
   final ReminderSync reminders;
   final Clock clock;
+
+  /// Set when the database or the keystore failed to open: rows could go
+  /// into an in-memory stand-in and vanish on the next launch.
+  final AppFailure? openFailure;
 
   /// Adds the rows of [analysis] in one transaction; nothing is written if any
   /// step fails. [maxItems] is how many items may still be added, null for no
@@ -82,6 +87,7 @@ class CsvImportService implements CsvImporter {
     required String Function(Classifier) displayName,
     int? maxItems,
   }) async {
+    if (openFailure case final failure?) return Err(failure);
     final c = crypto;
     if (c is! Ok<CryptoService>) return Err((c as Err<CryptoService>).failure);
     try {

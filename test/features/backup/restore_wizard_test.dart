@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,12 +61,20 @@ class _Service implements RestoreService {
     RestoreSummary(added: 18, replaced: 0, skipped: 6, skippedAttachments: 2),
   );
 
+  /// When set, apply reports one of two files and waits for it.
+  Completer<void>? halfway;
+
   @override
   Future<Result<RestoreSummary>> apply(
     RestoreSession session, [
     RestoreOptions options = const RestoreOptions(),
+    void Function(int done, int total)? onProgress,
   ]) async {
     applied.add((session, options));
+    if (halfway case final h?) {
+      onProgress?.call(1, 2);
+      await h.future;
+    }
     return result;
   }
 
@@ -240,6 +249,26 @@ void main() {
     expect(find.text('Restored 18 items'), findsOneWidget);
     expect(find.text('6 items already here were skipped'), findsOneWidget);
     expect(find.text('2 files could not be restored'), findsOneWidget);
+  });
+
+  testWidgets('restoring shows how many files are done', (tester) async {
+    service.halfway = Completer();
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pump();
+
+    expect(find.text('1 of 2'), findsOneWidget);
+    final bar = tester.widget<LinearProgressIndicator>(
+      find.byType(LinearProgressIndicator),
+    );
+    expect(bar.value, 0.5);
+
+    service.halfway!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Restored 18 items'), findsOneWidget);
   });
 
   testWidgets('a failed restore says nothing changed', (tester) async {

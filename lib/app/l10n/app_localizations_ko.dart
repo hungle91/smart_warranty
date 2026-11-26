@@ -2231,13 +2231,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionRetry => '다시 시도';
 
   @override
-  String get unreadableTitle => '암호화된 데이터를 읽을 수 없어요';
+  String get unreadableTitle => '암호화 키를 잃어버렸습니다';
 
   @override
-  String get unreadableBody => '앱 데이터가 지워졌을 수 있어요. 백업이 있다면 복원해 주세요.';
+  String get unreadableBody =>
+      '일련번호, 송장 번호, 메모, 첨부 파일을 더 이상 읽을 수 없습니다. 나머지는 그대로 유지할 수 있습니다.';
 
   @override
-  String get unreadableAction => '복원';
+  String get unreadableAction => '키 재설정';
+
+  @override
+  String get keyResetDialogTitle => '암호화 키를 재설정할까요?';
+
+  @override
+  String get keyResetDialogLost => '삭제됨: 일련번호, 송장 번호, 메모, 첨부 파일, 임시 저장본.';
+
+  @override
+  String get keyResetDialogKept =>
+      '유지됨: 이름, 브랜드, 모델, 구매일, 가격, 보증 기간, 알림 일정, 카테고리, 방.';
+
+  @override
+  String get keyResetFailed => '키를 재설정하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get keyResetBannerTitle => '암호화 키를 재설정했습니다';
+
+  @override
+  String get keyResetBannerBody => '백업이 있다면 복원하여 일련번호, 메모, 첨부 파일을 되찾으세요.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '물품 $count개의 일련번호, 메모, 파일을 되찾았습니다';
+  }
+
+  @override
+  String get dbUnavailableTitle => '데이터를 열 수 없습니다';
+
+  @override
+  String get dbUnavailableBody =>
+      '데이터는 이 휴대전화에 그대로 있지만 앱에서 열지 못했습니다. 앱을 다시 시작하여 다시 시도하세요.';
+
+  @override
+  String get dbUnavailableAction => '앱 다시 시작';
 
   @override
   String get settingsLanguageTitle => '언어';

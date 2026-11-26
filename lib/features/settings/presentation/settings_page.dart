@@ -7,6 +7,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/env.dart';
+import '../../../core/providers.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../csv/presentation/csv_export_page.dart';
@@ -28,6 +29,8 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final days = ref.watch(expiringSoonDaysProvider);
+    // Until a restart opens the data, these would read or fill a stand-in.
+    final openFailed = ref.watch(openFailureProvider) != null;
     final reminders = ref.watch(reminderSettingsProvider);
     final reminderCtrl = ref.read(reminderSettingsProvider.notifier);
     return Scaffold(
@@ -108,22 +111,31 @@ class SettingsPage extends ConsumerWidget {
           ListTile(
             leading: const Icon(AppIcons.cloudArrowUp),
             title: Text(l.backupTitle),
-            subtitle: Text(l.backupSubtitle),
+            subtitle: Text(
+              openFailed ? l.dbUnavailableTitle : l.backupSubtitle,
+            ),
             trailing: const Icon(AppIcons.caretRight),
+            enabled: !openFailed,
             onTap: () => context.push('/backup'),
           ),
           ListTile(
             leading: const Icon(AppIcons.downloadSimple),
             title: Text(l.restoreTitle),
-            subtitle: Text(l.restoreSubtitle),
+            subtitle: Text(
+              openFailed ? l.dbUnavailableTitle : l.restoreSubtitle,
+            ),
             trailing: const Icon(AppIcons.caretRight),
+            enabled: !openFailed,
             onTap: () => context.push('/restore'),
           ),
           ListTile(
             leading: const Icon(AppIcons.uploadSimple),
             title: Text(l.csvImportTitle),
-            subtitle: Text(l.csvImportSubtitle),
+            subtitle: Text(
+              openFailed ? l.dbUnavailableTitle : l.csvImportSubtitle,
+            ),
             trailing: const Icon(AppIcons.caretRight),
+            enabled: !openFailed,
             onTap: () => context.push('/settings/csv-import'),
           ),
           ListTile(

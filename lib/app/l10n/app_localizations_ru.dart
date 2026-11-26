@@ -2317,14 +2317,50 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionRetry => 'Повторить';
 
   @override
-  String get unreadableTitle => 'Не удаётся прочитать зашифрованные данные';
+  String get unreadableTitle => 'Ключ шифрования утерян';
 
   @override
   String get unreadableBody =>
-      'Данные приложения могли быть стёрты. Если есть резервная копия, восстановите данные из неё.';
+      'Серийные номера, номера счетов, заметки и вложения больше нельзя прочитать. Всё остальное можно сохранить.';
 
   @override
-  String get unreadableAction => 'Восстановить';
+  String get unreadableAction => 'Сбросить ключ';
+
+  @override
+  String get keyResetDialogTitle => 'Сбросить ключ шифрования?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Будут удалены: серийные номера, номера счетов, заметки, вложения и черновики.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Сохранятся: названия, бренды, модели, даты покупки, цены, сроки гарантии, напоминания, категории и комнаты.';
+
+  @override
+  String get keyResetFailed => 'Не удалось сбросить ключ. Попробуйте ещё раз.';
+
+  @override
+  String get keyResetBannerTitle => 'Ключ шифрования сброшен';
+
+  @override
+  String get keyResetBannerBody =>
+      'Если у вас есть резервная копия, восстановите её, чтобы вернуть серийные номера, заметки и вложения.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return 'Вещей, получивших обратно серийные номера, заметки и файлы: $count';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'Не удаётся открыть данные';
+
+  @override
+  String get dbUnavailableBody =>
+      'Ваши данные по-прежнему на этом телефоне, но приложению не удалось их открыть. Перезапустите приложение, чтобы попробовать снова.';
+
+  @override
+  String get dbUnavailableAction => 'Перезапустить приложение';
 
   @override
   String get settingsLanguageTitle => 'Язык';

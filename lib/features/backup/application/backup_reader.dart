@@ -35,6 +35,31 @@ String _hex(List<int> bytes) =>
 Result<RestoreSession> _fail(RestoreError e) =>
     Err(ValidationFailure(e.name, [e]));
 
+class _Rejected implements Exception {
+  const _Rejected(this.error);
+
+  final RestoreError error;
+}
+
+/// What the worker learned from the archive; all of it can cross isolates.
+class _Inspected {
+  const _Inspected({
+    required this.tables,
+    required this.usable,
+    required this.missing,
+    required this.corrupted,
+    required this.attachmentsIncluded,
+    required this.thumbnailsOnly,
+  });
+
+  final BackupTables tables;
+  final Map<String, String> usable;
+  final List<String> missing;
+  final List<String> corrupted;
+  final bool attachmentsIncluded;
+  final bool thumbnailsOnly;
+}
+
 class BackupReader {
   BackupReader({
     required this.db,
@@ -51,10 +76,16 @@ class BackupReader {
     await dir.create(recursive: true);
     final zip = File(p.join(dir.path, '${const Uuid().v4()}.zip'));
     try {
-      await Isolate.run(() => _decryptToFile(backup.path, zip.path, password));
-      final result = await _inspect(zip);
-      if (result is Err) await _discard(zip);
-      return result;
+      final inspected = await _openInWorker(
+        backup.path,
+        zip.path,
+        password,
+        migrator,
+      );
+      return Ok(await _session(zip, inspected));
+    } on _Rejected catch (e) {
+      await _discard(zip);
+      return _fail(e.error);
     } on NotABackupException {
       await _discard(zip);
       return _fail(RestoreError.notABackup);
@@ -88,117 +119,138 @@ class BackupReader {
     }
   }
 
-  Future<Result<RestoreSession>> _inspect(File zip) async {
-    final input = InputFileStream(zip.path);
-    try {
-      final Archive archive;
-      try {
-        archive = ZipDecoder().decodeStream(input);
-      } on Object {
-        return _fail(RestoreError.notABackup);
-      }
-      final manifestFile = archive.findFile('manifest.json');
-      if (manifestFile == null) return _fail(RestoreError.notABackup);
-
-      final Map<String, dynamic> manifest;
-      try {
-        manifest = jsonDecode(
-          utf8.decode(manifestFile.readBytes()!),
-        ) as Map<String, dynamic>;
-      } on Object {
-        return _fail(RestoreError.corrupted);
-      }
-      if (manifest['format'] != backupFormat) {
-        return _fail(RestoreError.notABackup);
-      }
-      final formatVersion = manifest['formatVersion'];
-      final schemaVersion = manifest['schemaVersion'];
-      if (formatVersion is! int || schemaVersion is! int) {
-        return _fail(RestoreError.corrupted);
-      }
-      if (formatVersion > backupFormatVersion ||
-          schemaVersion > AppDatabase.latestSchemaVersion) {
-        return _fail(RestoreError.newerVersion);
-      }
-
-      final BackupTables tables;
-      final Map<String, Map<String, dynamic>> listed;
-      try {
-        tables = migrator.migrate(
-          _readTables(archive),
-          schemaVersion,
-          AppDatabase.latestSchemaVersion,
-        );
-        listed = {
-          for (final f in (manifest['files'] as List? ?? const []))
-            (f as Map<String, dynamic>)['id'] as String: f,
-        };
-      } on Object {
-        return _fail(RestoreError.corrupted);
-      }
-
-      final usable = <String, String>{};
-      final missing = <String>[];
-      final corrupted = <String>[];
-      for (final a in tables['attachments'] ?? const []) {
-        final id = a['id'] as String;
-        final entry = listed[id];
-        if (entry == null) {
-          missing.add(id);
-          continue;
-        }
-        final bytes = archive.findFile(entry['path'] as String)?.readBytes();
-        final hash = bytes == null
-            ? null
-            : _hex((await Sha256().hash(bytes)).bytes);
-        if (hash == null || hash != entry['sha256']) {
-          corrupted.add(id);
-        } else {
-          usable[id] = hash;
-        }
-      }
-
-      final local = {for (final r in await db.select(db.items).get()) r.id};
-      final ids = [for (final i in tables['items'] ?? const []) i['id']];
-      final existing = ids.where(local.contains).length;
-      final thumbnailsOnly = manifest['thumbnailsOnly'] == true;
-      return Ok(
-        RestoreSession(
-          zip: zip,
-          tables: tables,
-          usableFiles: usable,
-          thumbnailsOnly: thumbnailsOnly,
-          preview: RestorePreview(
-            newItems: ids.length - existing,
-            existingItems: existing,
-            missingFiles: missing,
-            corruptedFiles: corrupted,
-            attachmentsIncluded: manifest['attachmentsIncluded'] != false,
-            thumbnailsOnly: thumbnailsOnly,
-          ),
-        ),
-      );
-    } finally {
-      input.closeSync();
-    }
+  Future<RestoreSession> _session(File zip, _Inspected inspected) async {
+    final local = {for (final r in await db.select(db.items).get()) r.id};
+    final ids = [
+      for (final item in inspected.tables['items'] ?? const []) item['id'],
+    ];
+    final existing = ids.where(local.contains).length;
+    return RestoreSession(
+      zip: zip,
+      tables: inspected.tables,
+      usableFiles: inspected.usable,
+      thumbnailsOnly: inspected.thumbnailsOnly,
+      preview: RestorePreview(
+        newItems: ids.length - existing,
+        existingItems: existing,
+        missingFiles: inspected.missing,
+        corruptedFiles: inspected.corrupted,
+        attachmentsIncluded: inspected.attachmentsIncluded,
+        thumbnailsOnly: inspected.thumbnailsOnly,
+      ),
+    );
   }
+}
 
-  BackupTables _readTables(Archive archive) {
-    final tables = <String, List<Map<String, dynamic>>>{};
-    for (final f in archive.files) {
-      if (!f.isFile ||
-          !f.name.startsWith('data/') ||
-          !f.name.endsWith('.jsonl')) {
+/// Decrypts, unzips and hashes on a worker isolate: a backup may hold a
+/// gigabyte of files. Top-level so the closure carries only its arguments.
+Future<_Inspected> _openInWorker(
+  String backup,
+  String zip,
+  String password,
+  BackupMigrator migrator,
+) => Isolate.run(() async {
+  await _decryptToFile(backup, zip, password);
+  return _inspect(zip, migrator);
+});
+
+Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
+  final input = InputFileStream(zip);
+  try {
+    final Archive archive;
+    try {
+      archive = ZipDecoder().decodeStream(input);
+    } on Object {
+      throw const _Rejected(RestoreError.notABackup);
+    }
+    final manifestFile = archive.findFile('manifest.json');
+    if (manifestFile == null) throw const _Rejected(RestoreError.notABackup);
+
+    final Map<String, dynamic> manifest;
+    try {
+      manifest = jsonDecode(
+        utf8.decode(manifestFile.readBytes()!),
+      ) as Map<String, dynamic>;
+    } on Object {
+      throw const _Rejected(RestoreError.corrupted);
+    }
+    if (manifest['format'] != backupFormat) {
+      throw const _Rejected(RestoreError.notABackup);
+    }
+    final formatVersion = manifest['formatVersion'];
+    final schemaVersion = manifest['schemaVersion'];
+    if (formatVersion is! int || schemaVersion is! int) {
+      throw const _Rejected(RestoreError.corrupted);
+    }
+    if (formatVersion > backupFormatVersion ||
+        schemaVersion > AppDatabase.latestSchemaVersion) {
+      throw const _Rejected(RestoreError.newerVersion);
+    }
+
+    final BackupTables tables;
+    final Map<String, Map<String, dynamic>> listed;
+    try {
+      tables = migrator.migrate(
+        _readTables(archive),
+        schemaVersion,
+        AppDatabase.latestSchemaVersion,
+      );
+      listed = {
+        for (final f in (manifest['files'] as List? ?? const []))
+          (f as Map<String, dynamic>)['id'] as String: f,
+      };
+    } on Object {
+      throw const _Rejected(RestoreError.corrupted);
+    }
+
+    final usable = <String, String>{};
+    final missing = <String>[];
+    final corrupted = <String>[];
+    for (final a in tables['attachments'] ?? const []) {
+      final id = a['id'] as String;
+      final entry = listed[id];
+      if (entry == null) {
+        missing.add(id);
         continue;
       }
-      final name = f.name.substring(5, f.name.length - 6);
-      tables[name] = [
-        for (final line in const LineSplitter().convert(
-          utf8.decode(f.readBytes()!),
-        ))
-          if (line.trim().isNotEmpty) jsonDecode(line) as Map<String, dynamic>,
-      ];
+      final bytes = archive.findFile(entry['path'] as String)?.readBytes();
+      final hash = bytes == null
+          ? null
+          : _hex((await Sha256().hash(bytes)).bytes);
+      if (hash == null || hash != entry['sha256']) {
+        corrupted.add(id);
+      } else {
+        usable[id] = hash;
+      }
     }
-    return tables;
+    return _Inspected(
+      tables: tables,
+      usable: usable,
+      missing: missing,
+      corrupted: corrupted,
+      attachmentsIncluded: manifest['attachmentsIncluded'] != false,
+      thumbnailsOnly: manifest['thumbnailsOnly'] == true,
+    );
+  } finally {
+    input.closeSync();
   }
+}
+
+BackupTables _readTables(Archive archive) {
+  final tables = <String, List<Map<String, dynamic>>>{};
+  for (final f in archive.files) {
+    if (!f.isFile ||
+        !f.name.startsWith('data/') ||
+        !f.name.endsWith('.jsonl')) {
+      continue;
+    }
+    final name = f.name.substring(5, f.name.length - 6);
+    tables[name] = [
+      for (final line in const LineSplitter().convert(
+        utf8.decode(f.readBytes()!),
+      ))
+        if (line.trim().isNotEmpty) jsonDecode(line) as Map<String, dynamic>,
+    ];
+  }
+  return tables;
 }

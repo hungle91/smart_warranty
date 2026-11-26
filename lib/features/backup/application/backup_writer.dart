@@ -27,6 +27,7 @@ class BackupWriter {
     this.appVersion = 'dev',
     this.iterations = BackupCipher.defaultIterations,
     this.maxEntries = ZipStreamWriter.maxZipEntries,
+    this.openFailure,
   });
 
   static const _pieceSize = 64 * 1024;
@@ -40,14 +41,20 @@ class BackupWriter {
   final int iterations;
   final int maxEntries;
 
+  /// Set when the database or the keystore failed to open: a backup now would
+  /// look fine but hold nothing (the database is an in-memory stand-in).
+  final AppFailure? openFailure;
+
   /// Most bytes the sender has had in flight, to show it never runs ahead.
   var maxBytesInFlight = 0;
 
-  Future<Result<BackupEstimate>> estimate(BackupOptions options) async =>
-      switch (await source.read(options)) {
-        Ok(:final value) => Ok(estimateOf(value, options)),
-        Err(:final failure) => Err(failure),
-      };
+  Future<Result<BackupEstimate>> estimate(BackupOptions options) async {
+    if (openFailure case final failure?) return Err(failure);
+    return switch (await source.read(options)) {
+      Ok(:final value) => Ok(estimateOf(value, options)),
+      Err(:final failure) => Err(failure),
+    };
+  }
 
   BackupJob start(String password, BackupOptions options) {
     final job = _Job(this, password, options);
@@ -149,6 +156,7 @@ class _Job implements BackupJob {
 
   Future<void> _execute() async {
     final w = _writer;
+    if (w.openFailure case final failure?) return _end(BackupFailed(failure));
     final tooShort = checkBackupPassword(_password);
     if (tooShort != null) return _end(BackupFailed(tooShort));
 

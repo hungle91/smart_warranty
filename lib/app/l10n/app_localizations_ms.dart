@@ -2291,14 +2291,51 @@ class AppLocalizationsMs extends AppLocalizations {
   String get actionRetry => 'Cuba lagi';
 
   @override
-  String get unreadableTitle => 'Tidak dapat membaca data yang disulitkan';
+  String get unreadableTitle => 'Kunci penyulitan hilang';
 
   @override
   String get unreadableBody =>
-      'Data aplikasi mungkin telah dihapuskan. Pulihkan daripada sandaran jika anda ada.';
+      'Nombor siri, nombor invois, nota dan lampiran tidak lagi boleh dibaca. Selebihnya boleh dikekalkan.';
 
   @override
-  String get unreadableAction => 'Pulihkan';
+  String get unreadableAction => 'Tetapkan semula kunci';
+
+  @override
+  String get keyResetDialogTitle => 'Tetapkan semula kunci penyulitan?';
+
+  @override
+  String get keyResetDialogLost =>
+      'Akan dibuang: nombor siri, nombor invois, nota, lampiran dan draf.';
+
+  @override
+  String get keyResetDialogKept =>
+      'Dikekalkan: nama, jenama, model, tarikh pembelian, harga, tarikh waranti, peringatan, kategori dan bilik.';
+
+  @override
+  String get keyResetFailed =>
+      'Kunci tidak dapat ditetapkan semula. Cuba lagi.';
+
+  @override
+  String get keyResetBannerTitle => 'Kunci penyulitan telah ditetapkan semula';
+
+  @override
+  String get keyResetBannerBody =>
+      'Jika anda mempunyai sandaran, pulihkannya untuk mendapatkan semula nombor siri, nota dan lampiran.';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count item mendapat semula nombor siri, nota dan failnya';
+  }
+
+  @override
+  String get dbUnavailableTitle => 'Data anda tidak dapat dibuka';
+
+  @override
+  String get dbUnavailableBody =>
+      'Data anda masih ada dalam telefon ini, tetapi apl tidak dapat membukanya. Mulakan semula apl untuk mencuba lagi.';
+
+  @override
+  String get dbUnavailableAction => 'Mulakan semula apl';
 
   @override
   String get settingsLanguageTitle => 'Bahasa';

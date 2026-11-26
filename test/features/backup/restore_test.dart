@@ -15,6 +15,7 @@ import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/files/attachment_store.dart';
 import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
+import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
@@ -28,6 +29,7 @@ import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
+import 'package:smart_warranty/features/settings/application/key_reset.dart';
 
 import '../../support/attachment_fakes.dart';
 
@@ -224,12 +226,13 @@ void main() {
         migrator: migrator ?? const BackupMigrator(),
       );
 
-  RestoreService service(_Env env) => RestoreService(
+  RestoreService service(_Env env, {AppFailure? openFailure}) => RestoreService(
     db: env.db,
     crypto: Ok(env.crypto),
     store: Ok(env.store),
     processor: AttachmentProcessor(_NoPdf()),
     reminders: sync,
+    openFailure: openFailure,
   );
 
   Future<RestoreSession> open(File f, {BackupReader? r}) async =>
@@ -290,6 +293,21 @@ void main() {
     }
     expect(sync.syncAllCalls, 1);
     expect(leftovers(), isEmpty);
+  });
+
+  test('apply reports progress over the planned files', () async {
+    final washer = await source.add('Washer');
+    await source.attach('a1', washer.id, sampleJpg());
+    await source.attach('a2', washer.id, sampleJpg(w: 64, h: 48));
+    final session = await open(await backup(source));
+    final seen = <(int, int)>[];
+    final result = await service(target).apply(
+      session,
+      const RestoreOptions(),
+      (done, total) => seen.add((done, total)),
+    );
+    expect(result, isA<Ok<RestoreSummary>>());
+    expect(seen, [(0, 2), (1, 2), (2, 2)]);
   });
 
   test(
@@ -355,6 +373,57 @@ void main() {
     },
   );
 
+  test('after a key reset, untouched items get their encrypted fields and '
+      'files back; items edited since are left alone', () async {
+    final washer = await source.add(
+      'Washer',
+      serial: 'SN-9',
+      notes: 'bought at the mall',
+    );
+    await source.attach('a1', washer.id, sampleJpg());
+    final edited = await source.add('Kettle', serial: 'SN-K');
+    final file = await backup(source);
+    await restore(file);
+
+    now = now.add(const Duration(hours: 1));
+    await KeyReset(
+      db: target.db,
+      dataDir: Directory('${target.tmp.path}/files'),
+      replaceKey: () async {},
+      clock: () => now,
+    )();
+    now = now.add(const Duration(hours: 1));
+    await (target.db.update(
+      target.db.items,
+    )..where((t) => t.id.equals(edited.id))).write(
+      ItemsCompanion(
+        name: const Value('Kettle 2'),
+        updatedAt: Value(now.millisecondsSinceEpoch),
+      ),
+    );
+
+    final summary = await restore(file);
+    expect([summary.added, summary.replaced, summary.repaired], [0, 0, 1]);
+    expect(summary.skipped, 1);
+
+    final back = (await target.items.get(washer.id) as Ok<Item>).value;
+    expect(back.serial, 'SN-9');
+    expect(back.notes, 'bought at the mall');
+    expect(back.invoiceNo, 'INV-1');
+    final rows = await target.db.select(target.db.attachments).get();
+    expect(rows.map((r) => r.id), ['a1']);
+    final kept = (await target.items.get(edited.id) as Ok<Item>).value;
+    expect(kept.name, 'Kettle 2');
+    expect(kept.serial, isNull);
+    expect(
+      (await target.db.readSettings()).containsKey(keyResetNoticeKey),
+      isFalse,
+    );
+
+    final again = await restore(file);
+    expect([again.repaired, again.skipped], [0, 2]);
+  });
+
   test(
     'a failure while writing files leaves database and disk as they were',
     () async {
@@ -390,6 +459,27 @@ void main() {
       sync.failing = true;
       final summary = await restore(await backup(source));
       expect(summary.added, 1);
+    },
+  );
+
+  test(
+    'a database that failed to open is refused and the session disposed',
+    () async {
+      final washer = await source.add('Washer');
+      await source.attach('a1', washer.id, sampleJpg());
+      final file = await backup(source);
+      const failure = UnknownFailure('db open failed');
+
+      final result = await service(
+        target,
+        openFailure: failure,
+      ).apply(await open(file));
+
+      expect((result as Err<RestoreSummary>).failure, same(failure));
+      expect(await target.db.select(target.db.items).get(), isEmpty);
+      expect(await target.db.select(target.db.attachments).get(), isEmpty);
+      expect(sync.syncAllCalls, 0);
+      expect(leftovers(), isEmpty);
     },
   );
 
@@ -531,6 +621,49 @@ void main() {
       expect(summary.added, 1);
       expect(summary.skippedAttachments, 1);
       expect(await target.db.select(target.db.attachments).get(), isEmpty);
+    });
+
+    test('a file the processor rejects still counts as done', () async {
+      final junk = Uint8List.fromList(utf8.encode('not an image'));
+      final sha = await _sha(junk);
+      final f = await handmade(
+        {
+          'files': [
+            {
+              'id': 'a1',
+              'path': 'files/a1',
+              'sha256': sha,
+              'size': junk.length,
+            },
+          ],
+        },
+        {
+          'data/items.jsonl': itemLine('i1', {}),
+          'data/attachments.jsonl': utf8.encode(
+            jsonEncode({
+              'id': 'a1',
+              'itemId': 'i1',
+              'kind': 'PHOTO',
+              'mimeType': 'image/jpeg',
+              'fileName': 'a.jpg',
+              'sizeBytes': junk.length,
+              'sha256': sha,
+              'source': 'GALLERY',
+              'createdAt': 1,
+              'rev': 0,
+            }),
+          ),
+          'files/a1': junk,
+        },
+      );
+      final seen = <(int, int)>[];
+      final result = await service(target).apply(
+        await open(f),
+        const RestoreOptions(),
+        (done, total) => seen.add((done, total)),
+      );
+      expect((result as Ok<RestoreSummary>).value.skippedAttachments, 1);
+      expect(seen, [(0, 1), (1, 1)]);
     });
 
     test('rows of an older schema go through the migration steps', () async {

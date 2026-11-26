@@ -2216,13 +2216,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionRetry => '重试';
 
   @override
-  String get unreadableTitle => '无法读取加密数据';
+  String get unreadableTitle => '加密密钥已丢失';
 
   @override
-  String get unreadableBody => '应用数据可能已被清除。如果有备份，请从备份中恢复。';
+  String get unreadableBody => '序列号、发票号、备注和附件已无法读取。其他内容都可以保留。';
 
   @override
-  String get unreadableAction => '恢复';
+  String get unreadableAction => '重置密钥';
+
+  @override
+  String get keyResetDialogTitle => '要重置加密密钥吗？';
+
+  @override
+  String get keyResetDialogLost => '将删除：序列号、发票号、备注、附件和草稿。';
+
+  @override
+  String get keyResetDialogKept => '将保留：名称、品牌、型号、购买日期、价格、保修日期、提醒、分类和房间。';
+
+  @override
+  String get keyResetFailed => '无法重置密钥。请重试。';
+
+  @override
+  String get keyResetBannerTitle => '加密密钥已重置';
+
+  @override
+  String get keyResetBannerBody => '如果你有备份，请恢复备份以找回序列号、备注和附件。';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count 个物品已找回序列号、备注和文件';
+  }
+
+  @override
+  String get dbUnavailableTitle => '无法打开你的数据';
+
+  @override
+  String get dbUnavailableBody => '你的数据仍在这部手机上，但应用无法打开。请重启应用后重试。';
+
+  @override
+  String get dbUnavailableAction => '重启应用';
 
   @override
   String get settingsLanguageTitle => '语言';
@@ -4457,13 +4489,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get actionRetry => '再試一次';
 
   @override
-  String get unreadableTitle => '無法讀取加密資料';
+  String get unreadableTitle => '加密金鑰已遺失';
 
   @override
-  String get unreadableBody => 'App 的資料可能已被清除。如果有備份，請從備份還原。';
+  String get unreadableBody => '序號、發票號碼、備註和附件已無法讀取。其他內容都可以保留。';
 
   @override
-  String get unreadableAction => '還原';
+  String get unreadableAction => '重設金鑰';
+
+  @override
+  String get keyResetDialogTitle => '要重設加密金鑰嗎？';
+
+  @override
+  String get keyResetDialogLost => '將刪除：序號、發票號碼、備註、附件和草稿。';
+
+  @override
+  String get keyResetDialogKept => '將保留：名稱、品牌、型號、購買日期、價格、保固日期、提醒、分類和房間。';
+
+  @override
+  String get keyResetFailed => '無法重設金鑰。請再試一次。';
+
+  @override
+  String get keyResetBannerTitle => '加密金鑰已重設';
+
+  @override
+  String get keyResetBannerBody => '如果你有備份，請還原備份以找回序號、備註和附件。';
+
+  @override
+  String restoreDoneRepaired(int count) {
+    return '$count 個物品已找回序號、備註和檔案';
+  }
+
+  @override
+  String get dbUnavailableTitle => '無法開啟你的資料';
+
+  @override
+  String get dbUnavailableBody => '你的資料仍在這支手機上，但應用程式無法開啟。請重新啟動應用程式後再試一次。';
+
+  @override
+  String get dbUnavailableAction => '重新啟動應用程式';
 
   @override
   String get settingsLanguageTitle => '語言';

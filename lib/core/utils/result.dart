@@ -22,6 +22,12 @@ class CryptoFailure extends AppFailure {
   const CryptoFailure([super.message]);
 }
 
+/// The DEK is gone from storage while a database still exists, as opposed to
+/// a keystore that failed to answer, which a restart may fix.
+class KeyMissingFailure extends CryptoFailure {
+  const KeyMissingFailure([super.message]);
+}
+
 class PermissionDeniedFailure extends AppFailure {
   const PermissionDeniedFailure([super.message]);
 }
