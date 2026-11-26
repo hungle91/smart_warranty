@@ -81,6 +81,33 @@ void main() {
       expect(await service().loadCached(), Entitlement.free);
     });
 
+    test('a clock set back before the last online check is Free', () async {
+      await seed(expiresAt: now.add(const Duration(days: 10)));
+      now = now.subtract(const Duration(minutes: 1));
+      expect(await service().loadCached(), Entitlement.free);
+    });
+
+    test('the moment of the last online check still counts', () async {
+      await seed(expiresAt: now.add(const Duration(days: 10)));
+      expect(await service().loadCached(), Entitlement.premium);
+    });
+
+    test('live data wins over a clock set back', () async {
+      await seed(expiresAt: now.add(const Duration(days: 10)));
+      now = now.subtract(const Duration(days: 1));
+      final s = service();
+      await s.init();
+      expect(s.current, Entitlement.free);
+      gateway.emit(
+        PremiumSnapshot(
+          isPremium: true,
+          expiresAt: now.add(const Duration(days: 30)),
+        ),
+      );
+      await pumpEventQueue();
+      expect(s.current, Entitlement.premium);
+    });
+
     test('refresh drops Premium once the grace has passed', () async {
       await seed(expiresAt: now.add(const Duration(days: 1)));
       final s = service();
