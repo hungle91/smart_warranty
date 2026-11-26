@@ -13,6 +13,7 @@ import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/features/settings/application/data_wiper.dart';
 import 'package:smart_warranty/features/settings/application/diagnostics.dart';
 import 'package:smart_warranty/features/settings/presentation/settings_page.dart';
+import 'package:smart_warranty/features/settings/presentation/settings_group.dart';
 import 'package:smart_warranty/features/settings/providers.dart';
 
 import '../../support/fakes.dart';
@@ -122,9 +123,10 @@ void main() {
     }
   });
 
-  ListTile tile(WidgetTester tester, String title) => tester.widget<ListTile>(
-    find.ancestor(of: find.text(title), matching: find.byType(ListTile)),
-  );
+  SettingsRow tile(WidgetTester tester, String title) =>
+      tester.widget<SettingsRow>(
+        find.ancestor(of: find.text(title), matching: find.byType(SettingsRow)),
+      );
 
   const dbTiles = ['Back up', 'Restore', 'Import CSV'];
 

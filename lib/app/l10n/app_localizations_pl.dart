@@ -1601,10 +1601,34 @@ class AppLocalizationsPl extends AppLocalizations {
       'Telefon nie ma już blokady ekranu, więc blokada aplikacji została wyłączona. Ustaw blokadę ekranu, a potem włącz blokadę aplikacji ponownie w Ustawieniach.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Ulepsz';
 
   @override
-  String get settingsUpgrade => 'Przejdź na Premium';
+  String get settingsManageShort => 'Zarządzaj';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return 'Wykorzystano $used/$limit darmowych rzeczy';
+  }
+
+  @override
+  String get backupLastToday => 'Dzisiaj';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dnia temu',
+      many: '$count dni temu',
+      few: '$count dni temu',
+      one: '1 dzień temu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Nigdy';
 
   @override
   String get settingsPremiumActive => 'Premium jest aktywne';
@@ -1616,9 +1640,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Ważne do $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Zarządzaj w Google Play';
 
   @override
   String get settingsAppearanceSection => 'Wygląd';
@@ -1740,13 +1761,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get backupTitle => 'Kopia zapasowa';
 
   @override
-  String get backupSubtitle => 'Zapisz przedmioty w pliku';
-
-  @override
   String get restoreTitle => 'Przywracanie';
-
-  @override
-  String get restoreSubtitle => 'Przywróć przedmioty z kopii zapasowej';
 
   @override
   String get backupStepContent => 'Zawartość';
@@ -1972,13 +1987,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get csvImportTitle => 'Import CSV';
 
   @override
-  String get csvImportSubtitle => 'Dodaj przedmioty z arkusza';
-
-  @override
   String get csvExportTitle => 'Eksport CSV';
-
-  @override
-  String get csvExportSubtitle => 'Zapisz przedmioty jako arkusz';
 
   @override
   String get csvPickPrompt =>

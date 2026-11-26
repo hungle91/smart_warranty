@@ -9,12 +9,15 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../items/providers.dart';
 import '../../paywall/providers.dart';
 
 final _manageSubscriptionsUri = Uri.parse(
   'https://play.google.com/store/account/subscriptions',
 );
 
+/// Plan card at the top of Settings: free usage and Upgrade, or the active
+/// plan and Manage.
 class PremiumSection extends ConsumerWidget {
   const PremiumSection({super.key});
 
@@ -22,81 +25,96 @@ class PremiumSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final on = theme.colorScheme.onPrimaryContainer;
     final premium = ref.watch(entitlementProvider) == Entitlement.premium;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.lg,
-            Space.lg,
-            Space.lg,
-            Space.xs,
-          ),
-          child: Semantics(
-            header: true,
-            child: Text(
-              l.settingsPremiumSection,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
+    final used = ref.watch(itemsProvider).value?.length;
+    final String? detail;
+    if (premium) {
+      detail = _validity(context, ref);
+    } else {
+      detail = used == null
+          ? null
+          : l.settingsFreeUsage(used, FreeLimits.items);
+    }
+    return Material(
+      color: theme.colorScheme.primaryContainer,
+      borderRadius: BorderRadius.circular(Radii.xl),
+      clipBehavior: Clip.antiAlias,
+      child: Semantics(
+        button: true,
+        child: MergeSemantics(
+          child: InkWell(
+            onTap: premium
+                ? () => ref.read(urlOpenerProvider)(_manageSubscriptionsUri)
+                : () => openPaywall(context, null),
+            child: Padding(
+              padding: const EdgeInsets.all(Space.lg),
+              child: Row(
+                children: [
+                  Icon(AppIcons.shieldCheck, size: 32, color: on),
+                  const SizedBox(width: Space.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.paywallTitle,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: on,
+                          ),
+                        ),
+                        if (detail != null)
+                          Text(
+                            detail,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: on,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: Space.sm),
+                  Text(
+                    premium ? l.settingsManageShort : l.settingsUpgradeShort,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: on,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
         ),
-        if (premium) ...[
-          ListTile(
-            leading: const Icon(AppIcons.shieldCheck),
-            title: Text(l.settingsPremiumActive),
-            subtitle: _Validity(),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.arrowSquareOut),
-            title: Text(l.settingsManagePlay),
-            onTap: () => ref.read(urlOpenerProvider)(_manageSubscriptionsUri),
-          ),
-        ] else ...[
-          ListTile(
-            leading: const Icon(AppIcons.shieldCheck),
-            title: Text(l.settingsUpgrade),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => openPaywall(context, null),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.arrowClockwise),
-            title: Text(l.paywallRestore),
-            onTap: () async {
-              final messenger = ScaffoldMessenger.of(context);
-              final result = await ref.read(restorePremiumProvider)();
-              messenger.showSnackBar(
-                SnackBar(
-                  content: Text(switch (result) {
-                    RestoreResult.restored => l.restoreDone,
-                    RestoreResult.none => l.restoreNone,
-                    RestoreResult.failed => l.restoreFailed,
-                  }),
-                ),
-              );
-            },
-          ),
-        ],
-      ],
+      ),
     );
   }
-}
 
-class _Validity extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  String? _validity(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final status = ref.watch(premiumStatusProvider).value;
-    if (status == null) return const SizedBox.shrink();
+    if (status == null) return l.settingsPremiumActive;
     final end = status.expiresAt;
-    final text = end == null
+    return end == null
         ? l.settingsPremiumLifetime
         : l.settingsPremiumUntil(
             DateFormat.yMd(Localizations.localeOf(context).toString())
                 .format(end.toLocal()),
           );
-    return Text(text);
   }
+}
+
+Future<void> restorePurchases(BuildContext context, WidgetRef ref) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final result = await ref.read(restorePremiumProvider)();
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(switch (result) {
+        RestoreResult.restored => l.restoreDone,
+        RestoreResult.none => l.restoreNone,
+        RestoreResult.failed => l.restoreFailed,
+      }),
+    ),
+  );
 }

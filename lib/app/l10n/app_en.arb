@@ -1011,8 +1011,29 @@
   "lockOpenSecuritySettings": "Open security settings",
   "lockTurnedOffTitle": "App Lock turned off",
   "lockTurnedOffBody": "Your phone no longer has a screen lock, so App Lock was turned off. Set a screen lock, then turn App Lock on again in Settings.",
-  "settingsPremiumSection": "Premium",
-  "settingsUpgrade": "Upgrade to Premium",
+  "settingsUpgradeShort": "Upgrade",
+  "settingsManageShort": "Manage",
+  "settingsFreeUsage": "{used}/{limit} free items used",
+  "@settingsFreeUsage": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "backupLastToday": "Today",
+  "backupLastDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@backupLastDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupLastNever": "Never",
   "settingsPremiumActive": "Premium is active",
   "settingsPremiumLifetime": "Lifetime",
   "settingsPremiumUntil": "Valid until {date}",
@@ -1023,7 +1044,6 @@
       }
     }
   },
-  "settingsManagePlay": "Manage on Google Play",
   "settingsAppearanceSection": "Appearance",
   "settingsThemeTitle": "Theme",
   "themeSystem": "System",
@@ -1070,9 +1090,7 @@
   "currencySearchHint": "Search by currency code",
   "settingsDataSection": "Data",
   "backupTitle": "Back up",
-  "backupSubtitle": "Save your items to a file",
   "restoreTitle": "Restore",
-  "restoreSubtitle": "Bring items back from a backup",
   "backupStepContent": "Contents",
   "backupStepPassword": "Password",
   "backupStepSave": "Save",
@@ -1228,9 +1246,7 @@
   "backupBannerAction": "Back up",
   "backupBannerDismiss": "Dismiss",
   "csvImportTitle": "Import CSV",
-  "csvImportSubtitle": "Add items from a spreadsheet",
   "csvExportTitle": "Export CSV",
-  "csvExportSubtitle": "Save your items as a spreadsheet",
   "csvPickPrompt": "Choose a CSV file. Columns are matched for you, and you can adjust them next.",
   "csvPickAction": "Choose file",
   "csvErrTooLarge": "The file is larger than 5 MB.",

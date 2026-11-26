@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/locale_resolver.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../providers.dart';
+import 'settings_group.dart';
 
 class LanguageTile extends ConsumerWidget {
   const LanguageTile({super.key});
@@ -13,15 +14,12 @@ class LanguageTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final choice = ref.watch(localeChoiceProvider);
-    return ListTile(
-      leading: const Icon(AppIcons.globe),
-      title: Text(l.settingsLanguageTitle),
-      subtitle: Text(
-        choice == null
-            ? l.settingsLanguageSystem
-            : languageNames[choice] ?? choice,
-      ),
-      trailing: const Icon(AppIcons.caretRight),
+    return SettingsRow(
+      icon: AppIcons.globe,
+      title: l.settingsLanguageTitle,
+      value: choice == null
+          ? l.settingsLanguageSystem
+          : languageNames[choice] ?? choice,
       onTap: () => _pick(context, ref, choice),
     );
   }

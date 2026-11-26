@@ -7,6 +7,8 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/paywall/providers.dart';
 import 'package:smart_warranty/features/settings/presentation/premium_section.dart';
 
@@ -34,6 +36,11 @@ void main() {
         premiumStatusProvider.overrideWith((ref) async => status),
         restorePremiumProvider.overrideWithValue(() async => restore),
         urlOpenerProvider.overrideWithValue((u) async => opened?.add(u)),
+        itemsProvider.overrideWith(
+          (ref) => Stream.value([
+            for (var i = 0; i < 3; i++) Item(id: '$i', name: 'Item $i'),
+          ]),
+        ),
       ],
       child: MaterialApp(
         locale: const Locale('en'),
@@ -42,20 +49,37 @@ void main() {
           ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const Scaffold(
-          body: SingleChildScrollView(child: PremiumSection()),
+        home: Scaffold(
+          body: Column(
+            children: [
+              const PremiumSection(),
+              Consumer(
+                builder: (context, ref, _) => TextButton(
+                  onPressed: () => restorePurchases(context, ref),
+                  child: const Text('restore'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     ),
   );
 
-  testWidgets('Free sees upgrade and restore, and restore reports back', (
+  testWidgets('Free sees how many free items are used and Upgrade', (
     tester,
   ) async {
     await pump(tester, entitlement: Entitlement.free);
-    expect(find.text('Upgrade to Premium'), findsOneWidget);
-    expect(find.text('Premium is active'), findsNothing);
-    await tester.tap(find.text('Restore purchases'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Warranty Premium'), findsOneWidget);
+    expect(find.text('3/25 free items used'), findsOneWidget);
+    expect(find.text('Upgrade'), findsOneWidget);
+    expect(find.text('Manage'), findsNothing);
+  });
+
+  testWidgets('restore reports when nothing was found', (tester) async {
+    await pump(tester, entitlement: Entitlement.free);
+    await tester.tap(find.text('restore'));
     await tester.pumpAndSettle();
     expect(find.text('No purchase found to restore.'), findsOneWidget);
   });
@@ -66,12 +90,12 @@ void main() {
       entitlement: Entitlement.free,
       restore: RestoreResult.restored,
     );
-    await tester.tap(find.text('Restore purchases'));
+    await tester.tap(find.text('restore'));
     await tester.pumpAndSettle();
     expect(find.text('Premium restored.'), findsOneWidget);
   });
 
-  testWidgets('Premium shows its expiry and a Play management link', (
+  testWidgets('Premium shows its expiry and opens Play from Manage', (
     tester,
   ) async {
     final opened = <Uri>[];
@@ -85,10 +109,9 @@ void main() {
       opened: opened,
     );
     await tester.pumpAndSettle();
-    expect(find.text('Premium is active'), findsOneWidget);
     expect(find.textContaining('Valid until'), findsOneWidget);
-    expect(find.text('Upgrade to Premium'), findsNothing);
-    await tester.tap(find.text('Manage on Google Play'));
+    expect(find.text('Upgrade'), findsNothing);
+    await tester.tap(find.text('Manage'));
     expect(opened.single.host, 'play.google.com');
   });
 

@@ -1533,10 +1533,26 @@ class AppLocalizationsKo extends AppLocalizations {
       '휴대폰에 화면 잠금이 없어서 앱 잠금을 껐어요. 화면 잠금을 설정한 뒤 설정에서 앱 잠금을 다시 켜 주세요.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => '업그레이드';
 
   @override
-  String get settingsUpgrade => 'Premium으로 업그레이드';
+  String get settingsManageShort => '관리';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '무료 $used/$limit개 사용';
+  }
+
+  @override
+  String get backupLastToday => '오늘';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count일 전';
+  }
+
+  @override
+  String get backupLastNever => '없음';
 
   @override
   String get settingsPremiumActive => 'Premium 이용 중';
@@ -1548,9 +1564,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return '$date까지 이용 가능';
   }
-
-  @override
-  String get settingsManagePlay => 'Google Play에서 관리';
 
   @override
   String get settingsAppearanceSection => '화면';
@@ -1666,13 +1679,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupTitle => '백업';
 
   @override
-  String get backupSubtitle => '물품을 파일로 저장해요';
-
-  @override
   String get restoreTitle => '복원';
-
-  @override
-  String get restoreSubtitle => '백업에서 물품을 되돌려요';
 
   @override
   String get backupStepContent => '내용';
@@ -1890,13 +1897,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get csvImportTitle => 'CSV 가져오기';
 
   @override
-  String get csvImportSubtitle => '스프레드시트에서 물품을 추가해요';
-
-  @override
   String get csvExportTitle => 'CSV 내보내기';
-
-  @override
-  String get csvExportSubtitle => '물품을 스프레드시트로 저장해요';
 
   @override
   String get csvPickPrompt => 'CSV 파일을 선택하세요. 열은 자동으로 맞춰지며, 다음 화면에서 조정할 수 있어요.';

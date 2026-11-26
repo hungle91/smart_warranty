@@ -135,7 +135,9 @@ void main() {
     ) async {
       await pumpApp(tester);
       await openSettings(tester);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Dark'));
+      await tester.tap(find.text('Theme'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dark'));
       await tester.pumpAndSettle();
       expect(themeMode(tester), ThemeMode.dark);
       expect(store.written['theme_mode'], 'dark');

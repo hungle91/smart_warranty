@@ -1583,10 +1583,32 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il telefono non ha più un blocco schermo, quindi il blocco dell’app è stato disattivato. Imposta un blocco schermo, poi riattivalo nelle Impostazioni.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Aggiorna';
 
   @override
-  String get settingsUpgrade => 'Passa a Premium';
+  String get settingsManageShort => 'Gestisci';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit oggetti gratuiti usati';
+  }
+
+  @override
+  String get backupLastToday => 'Oggi';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni fa',
+      one: '1 giorno fa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Mai';
 
   @override
   String get settingsPremiumActive => 'Premium è attivo';
@@ -1598,9 +1620,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Valido fino al $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Gestisci su Google Play';
 
   @override
   String get settingsAppearanceSection => 'Aspetto';
@@ -1722,13 +1741,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get backupTitle => 'Backup';
 
   @override
-  String get backupSubtitle => 'Salva i tuoi oggetti in un file';
-
-  @override
   String get restoreTitle => 'Ripristina';
-
-  @override
-  String get restoreSubtitle => 'Recupera gli oggetti da un backup';
 
   @override
   String get backupStepContent => 'Contenuto';
@@ -1954,13 +1967,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get csvImportTitle => 'Importa CSV';
 
   @override
-  String get csvImportSubtitle => 'Aggiungi oggetti da un foglio di calcolo';
-
-  @override
   String get csvExportTitle => 'Esporta CSV';
-
-  @override
-  String get csvExportSubtitle => 'Salva i tuoi oggetti come foglio di calcolo';
 
   @override
   String get csvPickPrompt =>

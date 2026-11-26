@@ -191,6 +191,7 @@ class BackupWizardController extends Notifier<BackupWizardState> {
     switch (result) {
       case Ok(:final value) when value != null:
         _saved = true;
+        ref.invalidate(lastBackupAtProvider);
         state = state.copyWith(
           phase: SavePhase.done,
           password: '',

@@ -6,21 +6,22 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
 import '../../../core/env.dart';
 import '../../../core/providers.dart';
-import '../../../core/entitlements/providers.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../backup/providers.dart';
 import '../../csv/presentation/csv_export_page.dart';
-import '../../reminders/presentation/offsets_sheet.dart';
 import '../../lock/presentation/security_section.dart';
-import 'appearance_section.dart';
-import 'premium_section.dart';
-import 'danger_zone.dart';
-import 'legal_section.dart';
-import 'section_header.dart';
-import 'support_section.dart';
+import '../../reminders/presentation/offsets_sheet.dart';
 import '../../reminders/providers.dart';
 import '../../warranty/providers.dart';
+import 'appearance_section.dart';
+import 'danger_zone.dart';
+import 'legal_section.dart';
+import 'premium_section.dart';
+import 'settings_group.dart';
+import 'support_section.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -28,142 +29,114 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final days = ref.watch(expiringSoonDaysProvider);
-    // Until a restart opens the data, these would read or fill a stand-in.
-    final openFailed = ref.watch(openFailureProvider) != null;
-    final reminders = ref.watch(reminderSettingsProvider);
-    final reminderCtrl = ref.read(reminderSettingsProvider.notifier);
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsTitle)),
-      body: ListView(
-        children: [
-          const PremiumSection(),
-          SettingsSectionHeader(l.setRemSection),
-          SwitchListTile(
-            secondary: const Icon(AppIcons.bell),
-            title: Text(l.setRemEnabled),
-            value: reminders.enabled,
-            onChanged: reminderCtrl.setEnabled,
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            Space.lg,
+            20,
+            Space.lg,
+            Space.lg,
           ),
-          ListTile(
-            enabled: reminders.enabled,
-            leading: const Icon(AppIcons.calendarBlank),
-            title: Text(l.setRemOffsets),
-            subtitle: Text(offsetsText(l, reminders.offsets)),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () async {
-              final choice = await showOffsetsSheet(
-                context,
-                title: l.setRemOffsets,
-                current: reminders.offsets,
-              );
-              final offsets = choice?.offsets;
-              if (offsets != null) await reminderCtrl.setOffsets(offsets);
-            },
-          ),
-          ListTile(
-            enabled: reminders.enabled,
-            leading: const Icon(AppIcons.calendarBlank),
-            title: Text(l.setRemTime),
-            subtitle: Text(
-              MaterialLocalizations.of(context).formatTimeOfDay(
-                TimeOfDay(
-                  hour: reminders.timeOfDay ~/ 60,
-                  minute: reminders.timeOfDay % 60,
-                ),
-                alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(
-                  context,
-                ),
+          children: [
+            Semantics(
+              header: true,
+              namesRoute: true,
+              child: Text(
+                l.settingsTitle,
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () async {
-              final picked = await showTimePicker(
-                context: context,
-                initialTime: TimeOfDay(
-                  hour: reminders.timeOfDay ~/ 60,
-                  minute: reminders.timeOfDay % 60,
-                ),
-              );
-              if (picked != null) {
-                await reminderCtrl.setTimeOfDay(
-                  picked.hour * 60 + picked.minute,
-                );
-              }
-            },
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.calendarBlank),
-            title: Text(l.settingsExpiringTitle),
-            subtitle: Text(l.daysCount(days)),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => _pickThreshold(context, ref, days),
-          ),
-          const SecuritySection(),
-          const AppearanceSection(),
-          SettingsSectionHeader(l.settingsDataSection),
-          ListTile(
-            leading: const Icon(AppIcons.squaresFour),
-            title: Text(l.categoriesAndRooms),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/settings/categories-rooms'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.cloudArrowUp),
-            title: Text(l.backupTitle),
-            subtitle: Text(
-              openFailed ? l.dbUnavailableTitle : l.backupSubtitle,
-            ),
-            trailing: const Icon(AppIcons.caretRight),
-            enabled: !openFailed,
-            onTap: () => context.push('/backup'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.downloadSimple),
-            title: Text(l.restoreTitle),
-            subtitle: Text(
-              openFailed ? l.dbUnavailableTitle : l.restoreSubtitle,
-            ),
-            trailing: const Icon(AppIcons.caretRight),
-            enabled: !openFailed,
-            onTap: () => context.push('/restore'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.uploadSimple),
-            title: Text(l.csvImportTitle),
-            subtitle: Text(
-              openFailed ? l.dbUnavailableTitle : l.csvImportSubtitle,
-            ),
-            trailing: const Icon(AppIcons.caretRight),
-            enabled: !openFailed,
-            onTap: () => context.push('/settings/csv-import'),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.fileCsv),
-            title: Text(l.csvExportTitle),
-            subtitle: Text(l.csvExportSubtitle),
-            trailing: ref.watch(entitlementProvider) == Entitlement.free
-                ? const ProBadge()
-                : const Icon(AppIcons.caretRight),
-            onTap: () => openCsvExport(context, ref),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.trash),
-            title: Text(l.recentlyDeletedTitle),
-            trailing: const Icon(AppIcons.caretRight),
-            onTap: () => context.push('/settings/recently-deleted'),
-          ),
-          const SupportSection(),
-          const LegalSection(),
-          if (Env.isDevFlavor)
-            ListTile(
-              leading: const Icon(AppIcons.squaresFour),
-              title: Text(l.galleryTitle),
-              onTap: () => context.push('/design-gallery'),
-            ),
-          const DangerZone(),
-        ],
+            const SizedBox(height: Space.lg),
+            const PremiumSection(),
+            const _ReminderGroup(),
+            const SecuritySection(),
+            const AppearanceSection(),
+            const _DataGroup(),
+            const SupportSection(),
+            const LegalSection(),
+            if (Env.isDevFlavor)
+              SettingsGroup(
+                title: l.galleryTitle,
+                children: [
+                  SettingsRow(
+                    icon: AppIcons.squaresFour,
+                    title: l.galleryTitle,
+                    onTap: () => context.push('/design-gallery'),
+                  ),
+                ],
+              ),
+            const DangerZone(),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+class _ReminderGroup extends ConsumerWidget {
+  const _ReminderGroup();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final days = ref.watch(expiringSoonDaysProvider);
+    final reminders = ref.watch(reminderSettingsProvider);
+    final ctrl = ref.read(reminderSettingsProvider.notifier);
+    final time = TimeOfDay(
+      hour: reminders.timeOfDay ~/ 60,
+      minute: reminders.timeOfDay % 60,
+    );
+    return SettingsGroup(
+      title: l.setRemSection,
+      children: [
+        SettingsSwitchRow(
+          icon: AppIcons.bell,
+          title: l.setRemEnabled,
+          value: reminders.enabled,
+          onChanged: ctrl.setEnabled,
+        ),
+        SettingsRow(
+          enabled: reminders.enabled,
+          icon: AppIcons.clock,
+          title: l.setRemTime,
+          value: MaterialLocalizations.of(context).formatTimeOfDay(
+            time,
+            alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+          ),
+          onTap: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: time,
+            );
+            if (picked != null) {
+              await ctrl.setTimeOfDay(picked.hour * 60 + picked.minute);
+            }
+          },
+        ),
+        SettingsRow(
+          enabled: reminders.enabled,
+          icon: AppIcons.calendarBlank,
+          title: l.setRemOffsets,
+          value: offsetsText(l, reminders.offsets),
+          onTap: () async {
+            final choice = await showOffsetsSheet(
+              context,
+              title: l.setRemOffsets,
+              current: reminders.offsets,
+            );
+            final offsets = choice?.offsets;
+            if (offsets != null) await ctrl.setOffsets(offsets);
+          },
+        ),
+        SettingsRow(
+          icon: AppIcons.warningCircle,
+          title: l.settingsExpiringTitle,
+          value: l.daysCount(days),
+          onTap: () => _pickThreshold(context, ref, days),
+        ),
+      ],
     );
   }
 
@@ -222,4 +195,81 @@ class SettingsPage extends ConsumerWidget {
       await ref.read(expiringSoonDaysProvider.notifier).set(days);
     }
   }
+}
+
+class _DataGroup extends ConsumerWidget {
+  const _DataGroup();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final free = ref.watch(entitlementProvider) == Entitlement.free;
+    // Until a restart opens the data, these would read or fill a stand-in.
+    final openFailed = ref.watch(openFailureProvider) != null;
+    final unavailable = openFailed ? l.dbUnavailableTitle : null;
+    final last = ref.watch(lastBackupAtProvider);
+    return SettingsGroup(
+      title: l.settingsDataSection,
+      children: [
+        SettingsRow(
+          icon: AppIcons.cloudArrowUp,
+          title: l.backupTitle,
+          subtitle: unavailable,
+          enabled: !openFailed,
+          value: last.hasValue && !openFailed
+              ? backupAgeText(l, last.value, ref.read(clockProvider)())
+              : null,
+          onTap: () => context.push('/backup'),
+        ),
+        SettingsRow(
+          icon: AppIcons.downloadSimple,
+          title: l.restoreTitle,
+          subtitle: unavailable,
+          enabled: !openFailed,
+          onTap: () => context.push('/restore'),
+        ),
+        SettingsRow(
+          icon: AppIcons.uploadSimple,
+          title: l.csvImportTitle,
+          subtitle: unavailable,
+          enabled: !openFailed,
+          onTap: () => context.push('/settings/csv-import'),
+        ),
+        SettingsRow(
+          icon: AppIcons.fileCsv,
+          title: l.csvExportTitle,
+          trailing: free ? const ProBadge() : null,
+          onTap: () => openCsvExport(context, ref),
+        ),
+        SettingsRow(
+          icon: AppIcons.squaresFour,
+          title: l.categoriesAndRooms,
+          onTap: () => context.push('/settings/categories-rooms'),
+        ),
+        SettingsRow(
+          icon: AppIcons.trash,
+          title: l.recentlyDeletedTitle,
+          onTap: () => context.push('/settings/recently-deleted'),
+        ),
+        SettingsRow(
+          icon: AppIcons.arrowClockwise,
+          title: l.paywallRestore,
+          trailing: const SizedBox.shrink(),
+          onTap: () => restorePurchases(context, ref),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Today", "N days ago" or "Never", counted in calendar days.
+String backupAgeText(AppLocalizations l, DateTime? last, DateTime now) {
+  if (last == null) return l.backupLastNever;
+  DateTime day(DateTime t) {
+    final local = t.toLocal();
+    return DateTime.utc(local.year, local.month, local.day);
+  }
+
+  final days = day(now).difference(day(last)).inDays;
+  return days <= 0 ? l.backupLastToday : l.backupLastDaysAgo(days);
 }

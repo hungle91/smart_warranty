@@ -1590,10 +1590,32 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre téléphone n’a plus de verrouillage d’écran, le verrouillage de l’application a donc été désactivé. Définissez un verrouillage d’écran, puis réactivez-le dans les Réglages.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Améliorer';
 
   @override
-  String get settingsUpgrade => 'Passer à Premium';
+  String get settingsManageShort => 'Gérer';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit articles gratuits utilisés';
+  }
+
+  @override
+  String get backupLastToday => 'Aujourd’hui';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count jours',
+      one: 'il y a 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Jamais';
 
   @override
   String get settingsPremiumActive => 'Premium est actif';
@@ -1605,9 +1627,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Valable jusqu’au $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Gérer sur Google Play';
 
   @override
   String get settingsAppearanceSection => 'Apparence';
@@ -1730,13 +1749,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupTitle => 'Sauvegarder';
 
   @override
-  String get backupSubtitle => 'Enregistrer vos articles dans un fichier';
-
-  @override
   String get restoreTitle => 'Restaurer';
-
-  @override
-  String get restoreSubtitle => 'Récupérer vos articles depuis une sauvegarde';
 
   @override
   String get backupStepContent => 'Contenu';
@@ -1964,14 +1977,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get csvImportTitle => 'Importer un CSV';
 
   @override
-  String get csvImportSubtitle => 'Ajouter des articles depuis un tableur';
-
-  @override
   String get csvExportTitle => 'Exporter en CSV';
-
-  @override
-  String get csvExportSubtitle =>
-      'Enregistrer vos articles sous forme de tableur';
 
   @override
   String get csvPickPrompt =>

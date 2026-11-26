@@ -1535,10 +1535,26 @@ class AppLocalizationsJa extends AppLocalizations {
       '画面ロックが設定されていないため、アプリロックをオフにしました。画面ロックを設定してから、設定でアプリロックをもう一度オンにしてください。';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'アップグレード';
 
   @override
-  String get settingsUpgrade => 'Premium にアップグレード';
+  String get settingsManageShort => '管理';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '無料枠 $used/$limit 点使用中';
+  }
+
+  @override
+  String get backupLastToday => '今日';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count日前';
+  }
+
+  @override
+  String get backupLastNever => '未実施';
 
   @override
   String get settingsPremiumActive => 'Premium は有効です';
@@ -1550,9 +1566,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return '$dateまで有効';
   }
-
-  @override
-  String get settingsManagePlay => 'Google Play で管理';
 
   @override
   String get settingsAppearanceSection => '外観';
@@ -1667,13 +1680,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupTitle => 'バックアップ';
 
   @override
-  String get backupSubtitle => 'アイテムをファイルに保存します';
-
-  @override
   String get restoreTitle => '復元';
-
-  @override
-  String get restoreSubtitle => 'バックアップからアイテムを戻します';
 
   @override
   String get backupStepContent => '内容';
@@ -1891,13 +1898,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get csvImportTitle => 'CSV を読み込む';
 
   @override
-  String get csvImportSubtitle => 'スプレッドシートからアイテムを追加します';
-
-  @override
   String get csvExportTitle => 'CSV を書き出す';
-
-  @override
-  String get csvExportSubtitle => 'アイテムをスプレッドシートとして保存します';
 
   @override
   String get csvPickPrompt => 'CSV ファイルを選んでください。列は自動で対応付けられ、次の画面で調整できます。';

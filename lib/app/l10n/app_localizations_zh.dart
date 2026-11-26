@@ -1525,10 +1525,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockTurnedOffBody => '手机已没有屏幕锁，因此应用锁已关闭。请设置屏幕锁，然后在设置中重新开启应用锁。';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => '升级';
 
   @override
-  String get settingsUpgrade => '升级到 Premium';
+  String get settingsManageShort => '管理';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '已使用 $used/$limit 件免费额度';
+  }
+
+  @override
+  String get backupLastToday => '今天';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count 天前';
+  }
+
+  @override
+  String get backupLastNever => '从未';
 
   @override
   String get settingsPremiumActive => 'Premium 已生效';
@@ -1540,9 +1556,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return '有效期至 $date';
   }
-
-  @override
-  String get settingsManagePlay => '在 Google Play 中管理';
 
   @override
   String get settingsAppearanceSection => '外观';
@@ -1656,13 +1669,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupTitle => '备份';
 
   @override
-  String get backupSubtitle => '将物品保存为文件';
-
-  @override
   String get restoreTitle => '恢复';
-
-  @override
-  String get restoreSubtitle => '从备份中找回物品';
 
   @override
   String get backupStepContent => '内容';
@@ -1876,13 +1883,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get csvImportTitle => '导入 CSV';
 
   @override
-  String get csvImportSubtitle => '从电子表格添加物品';
-
-  @override
   String get csvExportTitle => '导出 CSV';
-
-  @override
-  String get csvExportSubtitle => '将物品保存为电子表格';
 
   @override
   String get csvPickPrompt => '请选择 CSV 文件。系统会自动匹配列，你可以在下一步调整。';
@@ -3798,10 +3799,26 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '手機已沒有螢幕鎖定，因此 App 鎖定已關閉。請設定螢幕鎖定，然後在設定中重新開啟 App 鎖定。';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => '升級';
 
   @override
-  String get settingsUpgrade => '升級至 Premium';
+  String get settingsManageShort => '管理';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '已使用 $used/$limit 件免費額度';
+  }
+
+  @override
+  String get backupLastToday => '今天';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count 天前';
+  }
+
+  @override
+  String get backupLastNever => '從未';
 
   @override
   String get settingsPremiumActive => 'Premium 已啟用';
@@ -3813,9 +3830,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String settingsPremiumUntil(String date) {
     return '有效期限至 $date';
   }
-
-  @override
-  String get settingsManagePlay => '在 Google Play 管理';
 
   @override
   String get settingsAppearanceSection => '外觀';
@@ -3929,13 +3943,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get backupTitle => '備份';
 
   @override
-  String get backupSubtitle => '將您的物品儲存為檔案';
-
-  @override
   String get restoreTitle => '還原';
-
-  @override
-  String get restoreSubtitle => '從備份還原物品';
 
   @override
   String get backupStepContent => '內容';
@@ -4149,13 +4157,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get csvImportTitle => '匯入 CSV';
 
   @override
-  String get csvImportSubtitle => '從試算表新增物品';
-
-  @override
   String get csvExportTitle => '匯出 CSV';
-
-  @override
-  String get csvExportSubtitle => '將您的物品儲存為試算表';
 
   @override
   String get csvPickPrompt => '請選擇 CSV 檔案。系統會自動對應欄位，您可在下一步調整。';

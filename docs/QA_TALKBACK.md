@@ -2,7 +2,7 @@
 
 > **Trạng thái: hoãn.** Chưa rà TalkBack trên máy thật. Sẽ làm khi hỗ trợ TalkBack được đầu tư sâu hơn (trước khi phát hành rộng hoặc khi có người dùng cần).
 > Đã có sẵn: test Semantics của `ItemCard`, test guideline a11y (tap target, nhãn, contrast) trên 6 màn, test contrast token. Phần còn thiếu là rà thủ công J1, J3 bên dưới và các việc đã biết:
-> - Chỉ màn khóa có `header`/`namesRoute`; các màn khác dựa vào `AppBar`, chưa kiểm focus tiêu đề sau khi đổi màn.
+> - Chỉ màn khóa và Cài đặt có `header`/`namesRoute`; các màn khác dựa vào `AppBar`, chưa kiểm focus tiêu đề sau khi đổi màn.
 > - Chưa test trạng thái selected/expanded ngoài các chip và hàng lọc ở Home.
 > - Chưa rà toàn bộ icon trang trí cạnh chữ bằng `ExcludeSemantics`.
 > - Design gallery dùng chuỗi cứng, chưa vào ARB.

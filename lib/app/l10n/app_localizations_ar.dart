@@ -1616,10 +1616,26 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يعد لهاتفك قفل شاشة، لذا تم إيقاف قفل التطبيق. عيّن قفل الشاشة ثم شغّل قفل التطبيق مجددًا من الإعدادات.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'ترقية';
 
   @override
-  String get settingsUpgrade => 'الترقية إلى Premium';
+  String get settingsManageShort => 'إدارة';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return 'تم استخدام $used/$limit من العناصر المجانية';
+  }
+
+  @override
+  String get backupLastToday => 'اليوم';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return 'منذ $count يوم';
+  }
+
+  @override
+  String get backupLastNever => 'أبدًا';
 
   @override
   String get settingsPremiumActive => 'Premium مفعّل';
@@ -1631,9 +1647,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'صالح حتى $date';
   }
-
-  @override
-  String get settingsManagePlay => 'الإدارة على Google Play';
 
   @override
   String get settingsAppearanceSection => 'المظهر';
@@ -1754,13 +1767,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get backupTitle => 'نسخ احتياطي';
 
   @override
-  String get backupSubtitle => 'احفظ أغراضك في ملف';
-
-  @override
   String get restoreTitle => 'استعادة';
-
-  @override
-  String get restoreSubtitle => 'استرجع الأغراض من نسخة احتياطية';
 
   @override
   String get backupStepContent => 'المحتوى';
@@ -1986,13 +1993,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csvImportTitle => 'استيراد CSV';
 
   @override
-  String get csvImportSubtitle => 'أضف أغراضًا من جدول بيانات';
-
-  @override
   String get csvExportTitle => 'تصدير CSV';
-
-  @override
-  String get csvExportSubtitle => 'احفظ أغراضك كجدول بيانات';
 
   @override
   String get csvPickPrompt =>

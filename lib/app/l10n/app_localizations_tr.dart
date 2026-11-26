@@ -1570,10 +1570,26 @@ class AppLocalizationsTr extends AppLocalizations {
       'Telefonunuzda artık ekran kilidi yok, bu yüzden uygulama kilidi kapatıldı. Bir ekran kilidi ayarlayın ve uygulama kilidini Ayarlar\'dan yeniden açın.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Yükselt';
 
   @override
-  String get settingsUpgrade => 'Premium’a geç';
+  String get settingsManageShort => 'Yönet';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit ücretsiz eşya kullanıldı';
+  }
+
+  @override
+  String get backupLastToday => 'Bugün';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    return '$count gün önce';
+  }
+
+  @override
+  String get backupLastNever => 'Hiç';
 
   @override
   String get settingsPremiumActive => 'Premium etkin';
@@ -1585,9 +1601,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Geçerlilik: $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Google Play’de yönet';
 
   @override
   String get settingsAppearanceSection => 'Görünüm';
@@ -1708,13 +1721,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupTitle => 'Yedekle';
 
   @override
-  String get backupSubtitle => 'Eşyalarınızı bir dosyaya kaydedin';
-
-  @override
   String get restoreTitle => 'Geri yükle';
-
-  @override
-  String get restoreSubtitle => 'Eşyaları bir yedekten geri getirin';
 
   @override
   String get backupStepContent => 'İçerik';
@@ -1938,13 +1945,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get csvImportTitle => 'CSV içe aktar';
 
   @override
-  String get csvImportSubtitle => 'Eşyaları bir tablodan ekleyin';
-
-  @override
   String get csvExportTitle => 'CSV dışa aktar';
-
-  @override
-  String get csvExportSubtitle => 'Eşyalarınızı tablo olarak kaydedin';
 
   @override
   String get csvPickPrompt =>

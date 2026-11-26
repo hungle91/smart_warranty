@@ -7,7 +7,7 @@ import '../../../core/legal_url.dart';
 import '../../../core/providers.dart';
 import '../../paywall/providers.dart';
 import '../application/diagnostics.dart';
-import 'section_header.dart';
+import 'settings_group.dart';
 import 'version_tile.dart';
 
 class LegalSection extends ConsumerWidget {
@@ -19,26 +19,29 @@ class LegalSection extends ConsumerWidget {
     final code = Localizations.localeOf(context).toString();
     void open(String base) =>
         ref.read(urlOpenerProvider)(Uri.parse(legalUrl(base, code)));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final external = Icon(
+      AppIcons.arrowSquareOut,
+      size: 20,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    return SettingsGroup(
+      title: l.settingsLegalSection,
       children: [
-        SettingsSectionHeader(l.settingsLegalSection),
-        ListTile(
-          leading: const Icon(AppIcons.shieldCheck),
-          title: Text(l.privacyPolicyTitle),
-          trailing: const Icon(AppIcons.arrowSquareOut),
+        SettingsRow(
+          icon: AppIcons.shieldCheck,
+          title: l.privacyPolicyTitle,
+          trailing: external,
           onTap: () => open(ref.read(privacyUrlProvider)),
         ),
-        ListTile(
-          leading: const Icon(AppIcons.fileText),
-          title: Text(l.termsTitle),
-          trailing: const Icon(AppIcons.arrowSquareOut),
+        SettingsRow(
+          icon: AppIcons.fileText,
+          title: l.termsTitle,
+          trailing: external,
           onTap: () => open(ref.read(termsUrlProvider)),
         ),
-        ListTile(
-          leading: const Icon(AppIcons.scales),
-          title: Text(l.licensesTitle),
-          trailing: const Icon(AppIcons.caretRight),
+        SettingsRow(
+          icon: AppIcons.scales,
+          title: l.licensesTitle,
           onTap: () => showLicensePage(
             context: context,
             applicationName: l.appTitle,

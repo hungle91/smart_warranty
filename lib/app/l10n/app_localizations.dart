@@ -2731,17 +2731,41 @@ abstract class AppLocalizations {
   /// **'Your phone no longer has a screen lock, so App Lock was turned off. Set a screen lock, then turn App Lock on again in Settings.'**
   String get lockTurnedOffBody;
 
-  /// No description provided for @settingsPremiumSection.
+  /// No description provided for @settingsUpgradeShort.
   ///
   /// In en, this message translates to:
-  /// **'Premium'**
-  String get settingsPremiumSection;
+  /// **'Upgrade'**
+  String get settingsUpgradeShort;
 
-  /// No description provided for @settingsUpgrade.
+  /// No description provided for @settingsManageShort.
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to Premium'**
-  String get settingsUpgrade;
+  /// **'Manage'**
+  String get settingsManageShort;
+
+  /// No description provided for @settingsFreeUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{used}/{limit} free items used'**
+  String settingsFreeUsage(int used, int limit);
+
+  /// No description provided for @backupLastToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get backupLastToday;
+
+  /// No description provided for @backupLastDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String backupLastDaysAgo(int count);
+
+  /// No description provided for @backupLastNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get backupLastNever;
 
   /// No description provided for @settingsPremiumActive.
   ///
@@ -2760,12 +2784,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valid until {date}'**
   String settingsPremiumUntil(String date);
-
-  /// No description provided for @settingsManagePlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage on Google Play'**
-  String get settingsManagePlay;
 
   /// No description provided for @settingsAppearanceSection.
   ///
@@ -2983,23 +3001,11 @@ abstract class AppLocalizations {
   /// **'Back up'**
   String get backupTitle;
 
-  /// No description provided for @backupSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Save your items to a file'**
-  String get backupSubtitle;
-
   /// No description provided for @restoreTitle.
   ///
   /// In en, this message translates to:
   /// **'Restore'**
   String get restoreTitle;
-
-  /// No description provided for @restoreSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bring items back from a backup'**
-  String get restoreSubtitle;
 
   /// No description provided for @backupStepContent.
   ///
@@ -3379,23 +3385,11 @@ abstract class AppLocalizations {
   /// **'Import CSV'**
   String get csvImportTitle;
 
-  /// No description provided for @csvImportSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add items from a spreadsheet'**
-  String get csvImportSubtitle;
-
   /// No description provided for @csvExportTitle.
   ///
   /// In en, this message translates to:
   /// **'Export CSV'**
   String get csvExportTitle;
-
-  /// No description provided for @csvExportSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Save your items as a spreadsheet'**
-  String get csvExportSubtitle;
 
   /// No description provided for @csvPickPrompt.
   ///

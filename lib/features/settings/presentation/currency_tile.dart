@@ -5,24 +5,19 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../core/default_currency.dart';
 import 'currency_picker.dart';
+import 'settings_group.dart';
 
 class CurrencyTile extends ConsumerWidget {
-  const CurrencyTile({super.key, this.hint});
-
-  /// Shown under the title; the current code then moves to the trailing side.
-  final String? hint;
+  const CurrencyTile({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final currency = ref.watch(defaultCurrencyProvider);
-    return ListTile(
-      leading: const Icon(AppIcons.currencyCircleDollar),
-      title: Text(l.settingsCurrencyTitle),
-      subtitle: Text(hint ?? currency),
-      trailing: hint == null
-          ? const Icon(AppIcons.caretRight)
-          : Text(currency, style: Theme.of(context).textTheme.titleMedium),
+    return SettingsRow(
+      icon: AppIcons.currencyCircleDollar,
+      title: l.settingsCurrencyTitle,
+      value: currency,
       onTap: () async {
         final code = await showCurrencyPicker(context, currency);
         if (code != null) {

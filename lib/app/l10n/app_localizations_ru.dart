@@ -1600,10 +1600,34 @@ class AppLocalizationsRu extends AppLocalizations {
       'На телефоне больше нет блокировки экрана, поэтому блокировка приложения отключена. Настройте блокировку экрана и снова включите блокировку приложения в настройках.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Улучшить';
 
   @override
-  String get settingsUpgrade => 'Перейти на Premium';
+  String get settingsManageShort => 'Управлять';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return 'Использовано $used/$limit бесплатных предметов';
+  }
+
+  @override
+  String get backupLastToday => 'Сегодня';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня назад',
+      many: '$count дней назад',
+      few: '$count дня назад',
+      one: '$count день назад',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Никогда';
 
   @override
   String get settingsPremiumActive => 'Premium активен';
@@ -1615,9 +1639,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Действует до $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Управление в Google Play';
 
   @override
   String get settingsAppearanceSection => 'Оформление';
@@ -1738,13 +1759,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupTitle => 'Резервное копирование';
 
   @override
-  String get backupSubtitle => 'Сохранить вещи в файл';
-
-  @override
   String get restoreTitle => 'Восстановление';
-
-  @override
-  String get restoreSubtitle => 'Вернуть вещи из резервной копии';
 
   @override
   String get backupStepContent => 'Содержимое';
@@ -1967,13 +1982,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get csvImportTitle => 'Импорт CSV';
 
   @override
-  String get csvImportSubtitle => 'Добавить вещи из таблицы';
-
-  @override
   String get csvExportTitle => 'Экспорт CSV';
-
-  @override
-  String get csvExportSubtitle => 'Сохранить вещи в виде таблицы';
 
   @override
   String get csvPickPrompt =>

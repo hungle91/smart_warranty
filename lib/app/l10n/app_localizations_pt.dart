@@ -1583,10 +1583,32 @@ class AppLocalizationsPt extends AppLocalizations {
       'Seu celular não tem mais bloqueio de tela, então o bloqueio do app foi desativado. Defina um bloqueio de tela e ative o bloqueio do app de novo em Configurações.';
 
   @override
-  String get settingsPremiumSection => 'Premium';
+  String get settingsUpgradeShort => 'Fazer upgrade';
 
   @override
-  String get settingsUpgrade => 'Assinar o Premium';
+  String get settingsManageShort => 'Gerenciar';
+
+  @override
+  String settingsFreeUsage(int used, int limit) {
+    return '$used/$limit itens gratuitos usados';
+  }
+
+  @override
+  String get backupLastToday => 'Hoje';
+
+  @override
+  String backupLastDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'há $count dias',
+      one: 'há 1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupLastNever => 'Nunca';
 
   @override
   String get settingsPremiumActive => 'O Premium está ativo';
@@ -1598,9 +1620,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String settingsPremiumUntil(String date) {
     return 'Válido até $date';
   }
-
-  @override
-  String get settingsManagePlay => 'Gerenciar no Google Play';
 
   @override
   String get settingsAppearanceSection => 'Aparência';
@@ -1721,13 +1740,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupTitle => 'Fazer backup';
 
   @override
-  String get backupSubtitle => 'Salve seus itens em um arquivo';
-
-  @override
   String get restoreTitle => 'Restaurar';
-
-  @override
-  String get restoreSubtitle => 'Recupere itens a partir de um backup';
 
   @override
   String get backupStepContent => 'Conteúdo';
@@ -1951,13 +1964,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get csvImportTitle => 'Importar CSV';
 
   @override
-  String get csvImportSubtitle => 'Adicione itens a partir de uma planilha';
-
-  @override
   String get csvExportTitle => 'Exportar CSV';
-
-  @override
-  String get csvExportSubtitle => 'Salve seus itens como planilha';
 
   @override
   String get csvPickPrompt =>
