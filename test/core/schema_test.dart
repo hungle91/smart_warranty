@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 
 import '../generated_migrations/schema.dart';
+import '../generated_migrations/schema_v1.dart' as v1;
 import '../generated_migrations/schema_v2.dart' as v2;
 
 void main() {
@@ -24,6 +25,25 @@ void main() {
     final db = AppDatabase(connection);
     addTearDown(db.close);
     await verifier.migrateAndValidate(db, 5);
+  });
+
+  test('v1 items keep their data and get search keys up to v5', () async {
+    final schema = await verifier.schemaAt(1);
+    final old = v1.DatabaseAtV1(schema.newConnection());
+    await old.customStatement(
+      "INSERT INTO items (id, name, brand, model, created_at, updated_at) "
+      "VALUES ('a', 'Máy Giặt', 'Toshiba', 'AW-9', 1, 2)",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 5);
+    final row = await db.select(db.items).getSingle();
+    expect(row.name, 'Máy Giặt');
+    expect(row.updatedAt, 2);
+    expect(row.searchKey, 'may giat toshiba aw-9');
+    expect(row.nameKey, 'may giat');
   });
 
   test('v2 to v3 gives existing items a search key', () async {
