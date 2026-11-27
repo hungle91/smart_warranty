@@ -2453,6 +2453,23 @@ class AppLocalizationsMs extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Pulihkan dan mulakan semula';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Fail data anda rosak dan tidak dapat dibuka. Fail itu kekal di telefon ini. Jika anda mempunyai fail sandaran, anda boleh memulihkan daripadanya.';
+
+  @override
+  String get dbBackupRestoreAction => 'Pulihkan daripada sandaran';
+
+  @override
+  String get dbBackupRestoreTitle => 'Pulihkan daripada sandaran?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Data yang rosak diketepikan, bukan dipadam. Aplikasi dimulakan semula dengan data kosong dan membuka Pulihkan, yang hanya mengembalikan kandungan sandaran anda. Sediakan fail .swbackup dan kata laluannya. Tetapan seperti bahasa, paparan dan kunci aplikasi perlu ditetapkan semula. Jika anda keluar dari Pulihkan, anda bermula dengan data kosong.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Teruskan dan mulakan semula';
+
+  @override
   String get settingsLanguageTitle => 'Bahasa';
 
   @override

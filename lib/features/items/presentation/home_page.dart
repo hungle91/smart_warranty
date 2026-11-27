@@ -247,9 +247,9 @@ class _OpenFailureState extends ConsumerWidget {
       DbOpenFailure(:final problem) => problem,
       _ => DbOpenProblem.transient,
     };
-    final restore = problem == DbOpenProblem.corrupt
-        ? ref.watch(snapshotRestoreProvider)
-        : null;
+    final corrupt = problem == DbOpenProblem.corrupt;
+    final restore = corrupt ? ref.watch(snapshotRestoreProvider) : null;
+    final freshStart = corrupt ? ref.watch(freshStartProvider) : null;
     final date = restore == null
         ? ''
         : formatDate(
@@ -258,12 +258,17 @@ class _OpenFailureState extends ConsumerWidget {
           );
     final restart = ref.read(appRestarterProvider);
 
-    Future<void> confirmRestore(SnapshotRestore restore) async {
+    Future<void> confirm(
+      String title,
+      String body,
+      String action,
+      Future<void> Function() request,
+    ) async {
       final ok = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(l.dbSnapshotRestoreTitle(date)),
-          content: Text(l.dbSnapshotRestoreBody(date)),
+          title: Text(title),
+          content: SingleChildScrollView(child: Text(body)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -271,15 +276,22 @@ class _OpenFailureState extends ConsumerWidget {
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(l.dbSnapshotRestoreConfirm),
+              child: Text(action),
             ),
           ],
         ),
       );
       if (ok != true) return;
-      await restore.request();
+      await request();
       await restart();
     }
+
+    void confirmBackup(Future<void> Function() request) => confirm(
+      l.dbBackupRestoreTitle,
+      l.dbBackupRestoreBody,
+      l.dbBackupRestoreConfirm,
+      request,
+    );
 
     return EmptyState(
       icon: AppIcons.warningCircle,
@@ -287,23 +299,43 @@ class _OpenFailureState extends ConsumerWidget {
       description: switch (problem) {
         DbOpenProblem.migration => l.dbMigrationFailedBody,
         _ when restore != null => l.dbCorruptBody(date),
+        _ when freshStart != null => l.dbCorruptNoCopyBody,
         _ => l.dbUnavailableBody,
       },
-      action: restore == null
-          ? FilledButton(onPressed: restart, child: Text(l.dbUnavailableAction))
-          : Column(
-              children: [
-                FilledButton(
-                  onPressed: () => confirmRestore(restore),
-                  child: Text(l.dbSnapshotRestoreAction),
+      action: switch ((restore, freshStart)) {
+        (null, null) => FilledButton(
+          onPressed: restart,
+          child: Text(l.dbUnavailableAction),
+        ),
+        (final restore, final freshStart) => Column(
+          children: [
+            if (restore != null)
+              FilledButton(
+                onPressed: () => confirm(
+                  l.dbSnapshotRestoreTitle(date),
+                  l.dbSnapshotRestoreBody(date),
+                  l.dbSnapshotRestoreConfirm,
+                  restore.request,
                 ),
-                const SizedBox(height: Space.sm),
-                TextButton(
-                  onPressed: restart,
-                  child: Text(l.dbUnavailableAction),
-                ),
-              ],
-            ),
+                child: Text(l.dbSnapshotRestoreAction),
+              )
+            else if (freshStart != null)
+              FilledButton(
+                onPressed: () => confirmBackup(freshStart),
+                child: Text(l.dbBackupRestoreAction),
+              ),
+            if (restore != null && freshStart != null) ...[
+              const SizedBox(height: Space.sm),
+              OutlinedButton(
+                onPressed: () => confirmBackup(freshStart),
+                child: Text(l.dbBackupRestoreAction),
+              ),
+            ],
+            const SizedBox(height: Space.sm),
+            TextButton(onPressed: restart, child: Text(l.dbUnavailableAction)),
+          ],
+        ),
+      },
     );
   }
 }

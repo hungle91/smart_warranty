@@ -2494,6 +2494,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Восстановить и перезапустить';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Файл данных повреждён и не открывается. Он остаётся на этом телефоне. Если у вас есть файл резервной копии, можно восстановить данные из него.';
+
+  @override
+  String get dbBackupRestoreAction => 'Восстановить из копии';
+
+  @override
+  String get dbBackupRestoreTitle => 'Восстановить из резервной копии?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Повреждённые данные будут отложены, а не удалены. Приложение перезапустится с пустыми данными и откроет Восстановление, которое вернёт только то, что есть в копии. Подготовьте файл .swbackup и пароль к нему. Такие настройки, как язык, оформление и блокировка приложения, придётся задать заново. Если выйти из Восстановления, вы начнёте с пустыми данными.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Продолжить и перезапустить';
+
+  @override
   String get settingsLanguageTitle => 'Язык';
 
   @override

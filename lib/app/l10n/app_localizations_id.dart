@@ -2454,6 +2454,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Pulihkan dan mulai ulang';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'File data Anda rusak dan tidak dapat dibuka. File tetap disimpan di ponsel ini. Jika Anda punya file cadangan, Anda dapat memulihkan darinya.';
+
+  @override
+  String get dbBackupRestoreAction => 'Pulihkan dari cadangan';
+
+  @override
+  String get dbBackupRestoreTitle => 'Pulihkan dari cadangan?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Data yang rusak disisihkan, tidak dihapus. Aplikasi dimulai ulang dengan data kosong dan membuka Pulihkan, yang hanya mengembalikan isi cadangan Anda. Siapkan file .swbackup dan kata sandinya. Pengaturan seperti bahasa, tampilan, dan kunci aplikasi perlu diatur ulang. Jika Anda keluar dari Pulihkan, Anda mulai dengan data kosong.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Lanjutkan dan mulai ulang';
+
+  @override
   String get settingsLanguageTitle => 'Bahasa';
 
   @override

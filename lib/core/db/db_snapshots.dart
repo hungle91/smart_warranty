@@ -97,6 +97,25 @@ class DbSnapshots {
   Future<void> requestRestore(File snapshot) =>
       _marker.writeAsString(_baseName(snapshot));
 
+  /// Asks the next start to move db.sqlite aside without a copy in its place,
+  /// so the app opens an empty file that a backup can be restored into.
+  Future<void> requestFreshStart() => _marker.writeAsString(_fresh);
+
+  /// Whether a file replaced by a restore is still kept aside. Files on disk
+  /// that only it knows of must not be swept as orphans meanwhile.
+  Future<bool> holdsFailedFile() async {
+    try {
+      final pattern = RegExp('^${RegExp.escape(_name)}\\.failed-\\d+\$');
+      await for (final entity in dbFile.parent.list()) {
+        if (entity is File && pattern.hasMatch(_baseName(entity))) return true;
+      }
+      return false;
+    } on Object catch (e, st) {
+      _log.warning('listing failed files failed', e, st);
+      return true;
+    }
+  }
+
   /// True from [requestRestore] until the swap is done: the marker stays until
   /// the copy exists, and the copy until it replaces db.sqlite. Background
   /// isolates must not open the file meanwhile.
@@ -106,12 +125,21 @@ class DbSnapshots {
   /// Never throws. Runs once per request: the marker is deleted before the
   /// swap, and on any error, so a restore that fails does not loop. The
   /// replaced file is kept aside as `failed-<ms>` and deleted like a
-  /// snapshot.
-  Future<void> applyPendingRestore(DateTime now) async {
+  /// snapshot. Returns true when a fresh start left no db.sqlite behind.
+  Future<bool> applyPendingRestore(DateTime now) async {
     final temp = _restoring;
     final journal = File('${dbFile.path}-journal');
     File? movedDb;
     File? movedJournal;
+    final failed = '${dbFile.path}.failed-${now.millisecondsSinceEpoch}';
+    Future<void> moveAside() async {
+      // A hot journal left next to the new file would be rolled into it.
+      if (await journal.exists()) {
+        movedJournal = await journal.rename('$failed-journal');
+      }
+      if (await dbFile.exists()) movedDb = await dbFile.rename(failed);
+    }
+
     try {
       // A full copy only waits as `.restoring` once db.sqlite is moved aside,
       // so a crash between the two renames is finished here. Without it the
@@ -123,8 +151,15 @@ class DbSnapshots {
           await temp.rename(dbFile.path);
         }
       }
-      if (!await _marker.exists()) return;
+      if (!await _marker.exists()) return false;
       final name = (await _marker.readAsString()).trim();
+      if (name == _fresh) {
+        // The marker keeps background isolates out until the file is gone;
+        // a crash before its delete repeats a move that has nothing left to do.
+        await moveAside();
+        await _marker.delete();
+        return true;
+      }
       if (!_snapshotName.hasMatch(name)) {
         throw FormatException('not a snapshot name', name);
       }
@@ -132,29 +167,29 @@ class DbSnapshots {
       await snapshot.copy(temp.path);
       await File('${snapshot.path}.tried').writeAsString('');
       await _marker.delete();
-      final failed = '${dbFile.path}.failed-${now.millisecondsSinceEpoch}';
-      // A hot journal left next to the snapshot would be rolled into it.
-      if (await journal.exists()) {
-        movedJournal = await journal.rename('$failed-journal');
-      }
-      if (await dbFile.exists()) movedDb = await dbFile.rename(failed);
+      await moveAside();
       await temp.rename(dbFile.path);
+      return false;
     } on Object catch (e, st) {
       _log.warning('db snapshot restore failed', e, st);
       try {
         if (await _marker.exists()) await _marker.delete();
         if (await temp.exists()) await temp.delete();
-        if (movedDb != null && !await dbFile.exists()) {
-          await movedDb.rename(dbFile.path);
+        if (movedDb case final moved? when !await dbFile.exists()) {
+          await moved.rename(dbFile.path);
         }
-        if (movedJournal != null && !await journal.exists()) {
-          await movedJournal.rename(journal.path);
+        if (movedJournal case final moved? when !await journal.exists()) {
+          await moved.rename(journal.path);
         }
       } on Object catch (e, st) {
         _log.warning('undoing a failed restore failed', e, st);
       }
+      return false;
     }
   }
+
+  /// Not a valid snapshot name, so the two requests cannot be confused.
+  static const _fresh = 'fresh';
 
   File get _marker => File('${dbFile.path}.restore');
 

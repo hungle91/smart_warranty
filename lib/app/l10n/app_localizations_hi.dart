@@ -2458,6 +2458,23 @@ class AppLocalizationsHi extends AppLocalizations {
       'पुनर्स्थापित करें और फिर से शुरू करें';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'आपकी डेटा फ़ाइल खराब हो गई है और खुल नहीं रही। फ़ाइल इसी फ़ोन पर रहती है। अगर आपके पास बैकअप फ़ाइल है, तो आप उससे पुनर्स्थापित कर सकते हैं।';
+
+  @override
+  String get dbBackupRestoreAction => 'बैकअप से पुनर्स्थापित करें';
+
+  @override
+  String get dbBackupRestoreTitle => 'बैकअप से पुनर्स्थापित करें?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'खराब डेटा अलग रखा जाता है, हटाया नहीं जाता। ऐप खाली डेटा के साथ फिर से शुरू होगा और पुनर्स्थापना खोलेगा, जो सिर्फ़ वही वापस लाता है जो आपके बैकअप में है। अपनी .swbackup फ़ाइल और उसका पासवर्ड तैयार रखें। भाषा, रूप-रंग और ऐप लॉक जैसी सेटिंग फिर से करनी होंगी। अगर आप पुनर्स्थापना छोड़ देते हैं, तो आप खाली डेटा से शुरू करेंगे।';
+
+  @override
+  String get dbBackupRestoreConfirm => 'जारी रखें और फिर से शुरू करें';
+
+  @override
   String get settingsLanguageTitle => 'भाषा';
 
   @override

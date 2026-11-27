@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "¿Restaurar la copia del {date}?",
   "dbSnapshotRestoreBody": "Se perderán los artículos y archivos añadidos después del {date}. La app se reiniciará después.",
   "dbSnapshotRestoreConfirm": "Restaurar y reiniciar",
+  "dbCorruptNoCopyBody": "Tu archivo de datos está dañado y no se puede abrir. Se conserva en este teléfono. Si tienes un archivo de copia de seguridad, puedes restaurar desde él.",
+  "dbBackupRestoreAction": "Restaurar desde una copia",
+  "dbBackupRestoreTitle": "¿Restaurar desde una copia de seguridad?",
+  "dbBackupRestoreBody": "Los datos dañados se guardan aparte, no se eliminan. La app se reinicia con datos vacíos y abre Restaurar, que solo recupera lo que contiene tu copia. Ten a mano tu archivo .swbackup y su contraseña. Ajustes como idioma, apariencia y bloqueo de la app deben configurarse de nuevo. Si sales de Restaurar, empiezas con datos vacíos.",
+  "dbBackupRestoreConfirm": "Continuar y reiniciar",
   "settingsLanguageTitle": "Idioma",
   "settingsLanguageSystem": "Predeterminado del sistema"
 }

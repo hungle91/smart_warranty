@@ -2445,6 +2445,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Geri yükle ve yeniden başlat';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Veri dosyanız bozuk ve açılamıyor. Dosya bu telefonda kalır. Bir yedek dosyanız varsa, oradan geri yükleyebilirsiniz.';
+
+  @override
+  String get dbBackupRestoreAction => 'Yedekten geri yükle';
+
+  @override
+  String get dbBackupRestoreTitle => 'Yedekten geri yüklensin mi?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Bozuk veriler silinmez, bir kenara ayrılır. Uygulama boş verilerle yeniden başlar ve yalnızca yedeğinizdekileri geri getiren Geri Yükle ekranını açar. .swbackup dosyanızı ve şifresini hazır bulundurun. Dil, görünüm ve uygulama kilidi gibi ayarların yeniden yapılması gerekir. Geri Yükle ekranından çıkarsanız boş verilerle başlarsınız.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Devam et ve yeniden başlat';
+
+  @override
   String get settingsLanguageTitle => 'Dil';
 
   @override

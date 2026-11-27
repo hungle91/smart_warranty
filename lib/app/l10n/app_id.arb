@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "Pulihkan salinan dari {date}?",
   "dbSnapshotRestoreBody": "Barang dan file yang ditambahkan setelah {date} akan hilang. Aplikasi akan dimulai ulang setelahnya.",
   "dbSnapshotRestoreConfirm": "Pulihkan dan mulai ulang",
+  "dbCorruptNoCopyBody": "File data Anda rusak dan tidak dapat dibuka. File tetap disimpan di ponsel ini. Jika Anda punya file cadangan, Anda dapat memulihkan darinya.",
+  "dbBackupRestoreAction": "Pulihkan dari cadangan",
+  "dbBackupRestoreTitle": "Pulihkan dari cadangan?",
+  "dbBackupRestoreBody": "Data yang rusak disisihkan, tidak dihapus. Aplikasi dimulai ulang dengan data kosong dan membuka Pulihkan, yang hanya mengembalikan isi cadangan Anda. Siapkan file .swbackup dan kata sandinya. Pengaturan seperti bahasa, tampilan, dan kunci aplikasi perlu diatur ulang. Jika Anda keluar dari Pulihkan, Anda mulai dengan data kosong.",
+  "dbBackupRestoreConfirm": "Lanjutkan dan mulai ulang",
   "settingsLanguageTitle": "Bahasa",
   "settingsLanguageSystem": "Default sistem"
 }

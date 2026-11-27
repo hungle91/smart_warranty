@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "Restaurer la copie du {date} ?",
   "dbSnapshotRestoreBody": "Les articles et fichiers ajoutés après le {date} seront perdus. L'application redémarrera ensuite.",
   "dbSnapshotRestoreConfirm": "Restaurer et redémarrer",
+  "dbCorruptNoCopyBody": "Votre fichier de données est endommagé et ne peut pas être ouvert. Il reste sur ce téléphone. Si vous avez un fichier de sauvegarde, vous pouvez restaurer à partir de celui-ci.",
+  "dbBackupRestoreAction": "Restaurer une sauvegarde",
+  "dbBackupRestoreTitle": "Restaurer depuis une sauvegarde ?",
+  "dbBackupRestoreBody": "Les données endommagées sont mises de côté, pas supprimées. L’app redémarre avec des données vides et ouvre Restaurer, qui ne récupère que le contenu de votre sauvegarde. Préparez votre fichier .swbackup et son mot de passe. Les réglages comme la langue, l’apparence et le verrouillage de l’app devront être redéfinis. Si vous quittez Restaurer, vous repartez avec des données vides.",
+  "dbBackupRestoreConfirm": "Continuer et redémarrer",
   "settingsLanguageTitle": "Langue",
   "settingsLanguageSystem": "Par défaut du système"
 }

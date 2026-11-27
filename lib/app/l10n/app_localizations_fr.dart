@@ -2511,6 +2511,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Restaurer et redémarrer';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Votre fichier de données est endommagé et ne peut pas être ouvert. Il reste sur ce téléphone. Si vous avez un fichier de sauvegarde, vous pouvez restaurer à partir de celui-ci.';
+
+  @override
+  String get dbBackupRestoreAction => 'Restaurer une sauvegarde';
+
+  @override
+  String get dbBackupRestoreTitle => 'Restaurer depuis une sauvegarde ?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Les données endommagées sont mises de côté, pas supprimées. L’app redémarre avec des données vides et ouvre Restaurer, qui ne récupère que le contenu de votre sauvegarde. Préparez votre fichier .swbackup et son mot de passe. Les réglages comme la langue, l’apparence et le verrouillage de l’app devront être redéfinis. Si vous quittez Restaurer, vous repartez avec des données vides.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continuer et redémarrer';
+
+  @override
   String get settingsLanguageTitle => 'Langue';
 
   @override

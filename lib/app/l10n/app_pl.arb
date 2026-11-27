@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "Przywrócić kopię z {date}?",
   "dbSnapshotRestoreBody": "Przedmioty i pliki dodane po {date} zostaną utracone. Aplikacja uruchomi się potem ponownie.",
   "dbSnapshotRestoreConfirm": "Przywróć i uruchom ponownie",
+  "dbCorruptNoCopyBody": "Plik danych jest uszkodzony i nie można go otworzyć. Pozostaje na tym telefonie. Jeśli masz plik kopii zapasowej, możesz z niego przywrócić dane.",
+  "dbBackupRestoreAction": "Przywróć z kopii zapasowej",
+  "dbBackupRestoreTitle": "Przywrócić z kopii zapasowej?",
+  "dbBackupRestoreBody": "Uszkodzone dane zostaną odłożone, nie usunięte. Aplikacja uruchomi się ponownie z pustymi danymi i otworzy Przywracanie, które odzyska tylko to, co zawiera kopia. Przygotuj plik .swbackup i jego hasło. Ustawienia takie jak język, wygląd i blokada aplikacji trzeba ustawić ponownie. Jeśli opuścisz Przywracanie, zaczniesz z pustymi danymi.",
+  "dbBackupRestoreConfirm": "Kontynuuj i uruchom ponownie",
   "settingsLanguageTitle": "Język",
   "settingsLanguageSystem": "Domyślny systemowy"
 }

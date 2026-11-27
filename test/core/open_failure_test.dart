@@ -70,5 +70,39 @@ void main() {
         );
       }
     });
+
+    test('a fresh start is offered only for a damaged file', () async {
+      final fresh = freshStartOf(corrupt, snapshots);
+      expect(fresh, isNotNull, reason: 'no snapshot needed');
+      await fresh!();
+      expect(await snapshots.restorePending(), isTrue);
+
+      for (final failure in [
+        null,
+        const DbOpenFailure(DbOpenProblem.migration),
+        const DbOpenFailure(DbOpenProblem.transient),
+        const CryptoFailure('keystore'),
+      ]) {
+        expect(freshStartOf(failure, snapshots), isNull, reason: '$failure');
+      }
+    });
+
+    test(
+      'orphans are swept only against the real file with nothing kept aside',
+      () async {
+        expect(await shouldSweepOrphans(null, snapshots), isTrue);
+        expect(
+          await shouldSweepOrphans(corrupt, snapshots),
+          isFalse,
+          reason: 'the stand-in database knows no file',
+        );
+        File('${dbFile.path}.failed-1').writeAsStringSync('old');
+        expect(
+          await shouldSweepOrphans(null, snapshots),
+          isFalse,
+          reason: 'the kept file may still point to them',
+        );
+      },
+    );
   });
 }

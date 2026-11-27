@@ -2503,6 +2503,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Ripristina e riavvia';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Il file dei dati è danneggiato e non può essere aperto. Resta su questo telefono. Se hai un file di backup, puoi ripristinare da quello.';
+
+  @override
+  String get dbBackupRestoreAction => 'Ripristina da un backup';
+
+  @override
+  String get dbBackupRestoreTitle => 'Ripristinare da un backup?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'I dati danneggiati vengono messi da parte, non eliminati. L’app si riavvia con dati vuoti e apre Ripristina, che recupera solo ciò che contiene il backup. Tieni pronti il file .swbackup e la sua password. Impostazioni come lingua, aspetto e blocco app vanno reimpostate. Se esci da Ripristina, inizi con dati vuoti.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continua e riavvia';
+
+  @override
   String get settingsLanguageTitle => 'Lingua';
 
   @override

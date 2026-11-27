@@ -2482,6 +2482,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Restore and restart';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Your data file is damaged and can\'t be opened. It stays on this phone. If you have a backup file, you can restore from it.';
+
+  @override
+  String get dbBackupRestoreAction => 'Restore from a backup';
+
+  @override
+  String get dbBackupRestoreTitle => 'Restore from a backup?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'The damaged data is set aside, not deleted. The app restarts with empty data and opens Restore, which brings back only what your backup holds. Have your .swbackup file and its password ready. Settings such as language, appearance and app lock need to be set again. If you leave Restore, you start with empty data.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continue and restart';
+
+  @override
   String get settingsLanguageTitle => 'Language';
 
   @override

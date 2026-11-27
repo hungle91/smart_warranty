@@ -2501,6 +2501,23 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Herstellen en opnieuw starten';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Je gegevensbestand is beschadigd en kan niet worden geopend. Het blijft op deze telefoon. Als je een back-upbestand hebt, kun je daaruit herstellen.';
+
+  @override
+  String get dbBackupRestoreAction => 'Herstellen uit back-up';
+
+  @override
+  String get dbBackupRestoreTitle => 'Herstellen uit een back-up?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'De beschadigde gegevens worden apart gezet, niet verwijderd. De app start opnieuw met lege gegevens en opent Herstellen, dat alleen terugzet wat je back-up bevat. Houd je .swbackup-bestand en het wachtwoord bij de hand. Instellingen zoals taal, weergave en app-vergrendeling moeten opnieuw worden ingesteld. Verlaat je Herstellen, dan begin je met lege gegevens.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Doorgaan en opnieuw starten';
+
+  @override
   String get settingsLanguageTitle => 'Taal';
 
   @override

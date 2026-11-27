@@ -2437,6 +2437,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'กู้คืนและเริ่มใหม่';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'ไฟล์ข้อมูลของคุณเสียหายและเปิดไม่ได้ ไฟล์ยังคงอยู่ในโทรศัพท์เครื่องนี้ หากคุณมีไฟล์สำรองข้อมูล คุณสามารถกู้คืนจากไฟล์นั้นได้';
+
+  @override
+  String get dbBackupRestoreAction => 'กู้คืนจากข้อมูลสำรอง';
+
+  @override
+  String get dbBackupRestoreTitle => 'กู้คืนจากข้อมูลสำรองไหม';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'ข้อมูลที่เสียหายจะถูกเก็บแยกไว้ ไม่ถูกลบ แอปจะเริ่มใหม่ด้วยข้อมูลว่างและเปิดหน้ากู้คืน ซึ่งจะนำกลับมาเฉพาะสิ่งที่อยู่ในข้อมูลสำรอง เตรียมไฟล์ .swbackup และรหัสผ่านไว้ให้พร้อม การตั้งค่าเช่น ภาษา รูปลักษณ์ และการล็อกแอป ต้องตั้งใหม่ หากออกจากหน้ากู้คืน คุณจะเริ่มต้นด้วยข้อมูลว่าง';
+
+  @override
+  String get dbBackupRestoreConfirm => 'ดำเนินการต่อและเริ่มใหม่';
+
+  @override
   String get settingsLanguageTitle => 'ภาษา';
 
   @override

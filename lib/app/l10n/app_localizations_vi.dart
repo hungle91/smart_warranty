@@ -2406,6 +2406,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Khôi phục và khởi động lại';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Tệp dữ liệu bị hỏng và không mở được. Tệp vẫn được giữ trên máy. Nếu có tệp sao lưu, bạn có thể khôi phục từ đó.';
+
+  @override
+  String get dbBackupRestoreAction => 'Khôi phục từ bản sao lưu';
+
+  @override
+  String get dbBackupRestoreTitle => 'Khôi phục từ bản sao lưu?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Dữ liệu hỏng được cất riêng, không bị xóa. Ứng dụng khởi động lại với dữ liệu trống và mở màn Khôi phục, chỉ lấy lại được những gì có trong bản sao lưu. Hãy chuẩn bị sẵn tệp .swbackup và mật khẩu của nó. Các cài đặt như ngôn ngữ, giao diện và khóa ứng dụng cần đặt lại. Nếu thoát màn Khôi phục, bạn sẽ bắt đầu với dữ liệu trống.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Tiếp tục và khởi động lại';
+
+  @override
   String get settingsLanguageTitle => 'Ngôn ngữ';
 
   @override

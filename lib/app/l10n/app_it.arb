@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "Ripristinare la copia del {date}?",
   "dbSnapshotRestoreBody": "Gli articoli e i file aggiunti dopo il {date} andranno persi. L'app verrà poi riavviata.",
   "dbSnapshotRestoreConfirm": "Ripristina e riavvia",
+  "dbCorruptNoCopyBody": "Il file dei dati è danneggiato e non può essere aperto. Resta su questo telefono. Se hai un file di backup, puoi ripristinare da quello.",
+  "dbBackupRestoreAction": "Ripristina da un backup",
+  "dbBackupRestoreTitle": "Ripristinare da un backup?",
+  "dbBackupRestoreBody": "I dati danneggiati vengono messi da parte, non eliminati. L’app si riavvia con dati vuoti e apre Ripristina, che recupera solo ciò che contiene il backup. Tieni pronti il file .swbackup e la sua password. Impostazioni come lingua, aspetto e blocco app vanno reimpostate. Se esci da Ripristina, inizi con dati vuoti.",
+  "dbBackupRestoreConfirm": "Continua e riavvia",
   "settingsLanguageTitle": "Lingua",
   "settingsLanguageSystem": "Predefinita di sistema"
 }

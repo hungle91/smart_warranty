@@ -38,6 +38,7 @@ import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
 import 'features/lock/data/platform_secure_window.dart';
 import 'features/lock/providers.dart';
+import 'features/onboarding/providers.dart';
 import 'features/settings/application/diagnostics.dart';
 import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
@@ -59,7 +60,7 @@ Future<void> bootstrap() async {
     dbFile,
     schemaVersion: AppDatabase.latestSchemaVersion,
   );
-  await snapshots.applyPendingRestore(DateTime.now());
+  final startedFresh = await snapshots.applyPendingRestore(DateTime.now());
   final dbExists = await dbFile.exists();
 
   final key = await KeyManager(const FlutterSecureStorage())
@@ -73,6 +74,8 @@ Future<void> bootstrap() async {
   Map<String, String> settings;
   try {
     await seedDefaults(db, DateTime.now);
+    // The user set the app up before the file was damaged.
+    if (startedFresh) await SettingsStore(db).write(onboardingDoneKey, 'true');
     settings = await db.readSettings();
   } catch (e) {
     await db.close().catchError((_) {});
@@ -214,6 +217,7 @@ Future<void> bootstrap() async {
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await runAndRecordError(value.cleanupOnStart);
+      if (!await shouldSweepOrphans(dbFailure, snapshots)) return;
       await runAndRecordError(
         SweepOrphanAttachments(
           DriftAttachmentRepository(db, DateTime.now),
@@ -228,6 +232,17 @@ Future<void> bootstrap() async {
   final snapshotRestore = await snapshotRestoreOf(dbFailure, snapshots);
 
   final openFailure = openFailureOf(dbFailure, key);
+  // Restore writes nothing while the app runs on the in-memory stand-in.
+  if (startedFresh && openFailure == null) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      try {
+        container.read(routerProvider).push('/restore');
+      } on Object catch (e) {
+        // Restore stays reachable from Settings.
+        recordAppError(e);
+      }
+    });
+  }
 
   const secureWindow = PlatformSecureWindow();
   if (settings[appLockEnabledKey] == 'true') await secureWindow.setSecure(true);
@@ -239,6 +254,7 @@ Future<void> bootstrap() async {
       rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
       openFailureProvider.overrideWithValue(openFailure),
       snapshotRestoreProvider.overrideWithValue(snapshotRestore),
+      freshStartProvider.overrideWithValue(freshStartOf(dbFailure, snapshots)),
       dataUnreadableProvider.overrideWithValue(
         openFailure != null || crypto is Err,
       ),
@@ -287,6 +303,22 @@ Future<SnapshotRestore?> snapshotRestoreOf(
   }
   return null;
 }
+
+/// An in-memory stand-in points to no file, and a file kept aside after a
+/// restore may point to files the open one does not.
+Future<bool> shouldSweepOrphans(
+  AppFailure? dbFailure,
+  DbSnapshots snapshots,
+) async => dbFailure == null && !await snapshots.holdsFailedFile();
+
+/// A damaged file can always be set aside for a backup, snapshot or not.
+Future<void> Function()? freshStartOf(
+  AppFailure? dbFailure,
+  DbSnapshots snapshots,
+) => switch (dbFailure) {
+  DbOpenFailure(problem: DbOpenProblem.corrupt) => snapshots.requestFreshStart,
+  _ => null,
+};
 
 class _ResumeObserver with WidgetsBindingObserver {
   _ResumeObserver(this._onResume);

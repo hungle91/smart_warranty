@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "要恢复 {date} 的副本吗？",
   "dbSnapshotRestoreBody": "{date} 之后添加的物品和文件将会丢失。之后应用会重新启动。",
   "dbSnapshotRestoreConfirm": "恢复并重新启动",
+  "dbCorruptNoCopyBody": "你的数据文件已损坏，无法打开。文件仍保留在这部手机上。如果你有备份文件，可以从备份中恢复。",
+  "dbBackupRestoreAction": "从备份恢复",
+  "dbBackupRestoreTitle": "要从备份恢复吗？",
+  "dbBackupRestoreBody": "损坏的数据会被单独保存，不会删除。应用将以空数据重新启动并打开恢复页面，只能找回备份中包含的内容。请准备好 .swbackup 文件及其密码。语言、外观和应用锁等设置需要重新设置。如果退出恢复页面，你将从空数据开始。",
+  "dbBackupRestoreConfirm": "继续并重新启动",
   "settingsLanguageTitle": "语言",
   "settingsLanguageSystem": "跟随系统"
 }

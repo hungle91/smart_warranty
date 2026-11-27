@@ -2385,6 +2385,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => '復元して再起動';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'データファイルが破損していて開けません。ファイルはこのスマートフォンに残っています。バックアップファイルがあれば、そこから復元できます。';
+
+  @override
+  String get dbBackupRestoreAction => 'バックアップから復元';
+
+  @override
+  String get dbBackupRestoreTitle => 'バックアップから復元しますか？';
+
+  @override
+  String get dbBackupRestoreBody =>
+      '破損したデータは削除されず、別に保管されます。アプリは空のデータで再起動し、復元画面を開きます。復元できるのはバックアップに含まれる内容だけです。.swbackup ファイルとそのパスワードを用意してください。言語、外観、アプリロックなどの設定はもう一度行う必要があります。復元画面を閉じると、空のデータで始まります。';
+
+  @override
+  String get dbBackupRestoreConfirm => '続行して再起動';
+
+  @override
   String get settingsLanguageTitle => '言語';
 
   @override

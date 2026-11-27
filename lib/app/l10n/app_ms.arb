@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "Pulihkan salinan dari {date}?",
   "dbSnapshotRestoreBody": "Item dan fail yang ditambah selepas {date} akan hilang. Apl akan dimulakan semula selepas itu.",
   "dbSnapshotRestoreConfirm": "Pulihkan dan mulakan semula",
+  "dbCorruptNoCopyBody": "Fail data anda rosak dan tidak dapat dibuka. Fail itu kekal di telefon ini. Jika anda mempunyai fail sandaran, anda boleh memulihkan daripadanya.",
+  "dbBackupRestoreAction": "Pulihkan daripada sandaran",
+  "dbBackupRestoreTitle": "Pulihkan daripada sandaran?",
+  "dbBackupRestoreBody": "Data yang rosak diketepikan, bukan dipadam. Aplikasi dimulakan semula dengan data kosong dan membuka Pulihkan, yang hanya mengembalikan kandungan sandaran anda. Sediakan fail .swbackup dan kata laluannya. Tetapan seperti bahasa, paparan dan kunci aplikasi perlu ditetapkan semula. Jika anda keluar dari Pulihkan, anda bermula dengan data kosong.",
+  "dbBackupRestoreConfirm": "Teruskan dan mulakan semula",
   "settingsLanguageTitle": "Bahasa",
   "settingsLanguageSystem": "Lalai sistem"
 }

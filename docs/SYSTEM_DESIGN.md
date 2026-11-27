@@ -340,10 +340,19 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
   - **transient**: `SQLITE_BUSY` 5, `LOCKED` 6, `IOERR` 10, `FULL` 13, `CANTOPEN` 14, hoặc lỗi không rõ. Home đề xuất khởi động lại.
   - **corrupt**: `CORRUPT` 11, `NOTADB` 26.
   - **migration**: file vẫn có `user_version` < latest (migration đã rollback). Home báo dữ liệu vẫn an toàn và chờ bản sửa. Không đề xuất khôi phục, vì snapshot giống hệt file hiện tại.
-- Khôi phục snapshot (chỉ áp dụng cho lỗi corrupt, khi còn snapshot chưa thử): Home đề xuất bản `pre-v<N>` có N lớn nhất, kèm xác nhận rằng dữ liệu thêm sau ngày chụp sẽ mất. Đồng ý thì ghi marker `db.sqlite.restore` và khởi động lại. Bootstrap hoán đổi file trước khi mở DB. Marker chỉ dùng một lần. Snapshot được đánh dấu `.tried`. File cũ (và `-journal` nếu có) được giữ lại thành `db.sqlite.failed-<ms>`, rồi bị xóa như snapshot sau 3 lần khởi động thành công. Attachment thêm sau ngày chụp sẽ thành mồ côi và bị sweep xóa.
+- Khôi phục snapshot (chỉ áp dụng cho lỗi corrupt, khi còn snapshot chưa thử): Home đề xuất bản `pre-v<N>` có N lớn nhất, kèm xác nhận rằng dữ liệu thêm sau ngày chụp sẽ mất. Đồng ý thì ghi marker `db.sqlite.restore` và khởi động lại. Bootstrap hoán đổi file trước khi mở DB. Marker chỉ dùng một lần. Snapshot được đánh dấu `.tried`. File cũ (và `-journal` nếu có) được giữ lại thành `db.sqlite.failed-<ms>`, rồi bị xóa như snapshot sau 3 lần khởi động thành công. Attachment thêm sau ngày chụp sẽ thành mồ côi và bị sweep xóa sau khi `failed-<ms>` bị xóa.
   - Marker chỉ bị xóa sau khi đã copy xong snapshot sang `db.sqlite.restoring`. Nhờ vậy, từ lúc yêu cầu đến lúc hoán đổi xong, trên đĩa luôn còn marker hoặc `.restoring`. Trong khoảng đó, isolate nền (job hằng ngày, action thông báo) mở DB qua `openDatabaseInBackground` và bỏ qua lượt chạy.
   - Nếu crash giữa hai lần đổi tên, lần khởi động sau sẽ thấy `.restoring` mà không có `db.sqlite`, và hoàn tất việc hoán đổi.
   - Ngày chụp là `mtime` của snapshot, được đặt bằng thời điểm chụp ngay sau khi copy.
+- Khôi phục từ bản sao lưu (lỗi corrupt, có hay không có snapshot, #82): Home có nút "Khôi phục từ bản sao lưu". Nút này là nút chính khi không còn snapshot chưa thử, nếu còn thì là nút phụ. Hộp thoại xác nhận nói rõ:
+  - Dữ liệu hỏng được cất riêng, không bị xóa.
+  - App bắt đầu với dữ liệu trống.
+  - Chỉ lấy lại được những gì có trong bản sao lưu.
+  - Cần có tệp `.swbackup` và mật khẩu của nó.
+  - Ngôn ngữ, giao diện, khóa ứng dụng phải đặt lại.
+
+  Đồng ý thì ghi marker `db.sqlite.restore` với nội dung `fresh` và khởi động lại. Bootstrap đổi tên `db.sqlite` (và `-journal`) thành `failed-<ms>` mà không copy gì vào chỗ đó, rồi mở một DB trống. DEK giữ nguyên. Bootstrap ghi `onboarding_done` vào DB trống và mở `/restore` một lần sau frame đầu. Wizard gộp bản sao lưu vào DB trống, mã hóa lại field và attachment bằng DEK hiện tại. Những setting không có trong bản sao lưu (`backupSettingKeys`) trở về mặc định. Nếu đổi tên lỗi, file được trả về chỗ cũ. Không có `.tried`, nên lần mở sau người dùng thử lại được.
+- Sweep attachment mồ côi không chạy khi DB đang là bản in-memory thay thế, vì bản này không trỏ tới file nào. Sweep cũng không chạy khi còn `db.sqlite.failed-*`, vì file đó có thể còn trỏ tới các attachment trên đĩa.
 
 ---
 

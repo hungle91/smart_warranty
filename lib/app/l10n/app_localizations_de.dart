@@ -2515,6 +2515,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Wiederherstellen und neu starten';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Deine Datendatei ist beschädigt und lässt sich nicht öffnen. Sie bleibt auf diesem Telefon. Wenn du eine Sicherungsdatei hast, kannst du daraus wiederherstellen.';
+
+  @override
+  String get dbBackupRestoreAction => 'Aus Sicherung wiederherstellen';
+
+  @override
+  String get dbBackupRestoreTitle => 'Aus einer Sicherung wiederherstellen?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Die beschädigten Daten werden beiseitegelegt, nicht gelöscht. Die App startet mit leeren Daten neu und öffnet die Wiederherstellung, die nur zurückholt, was deine Sicherung enthält. Halte deine .swbackup-Datei und ihr Passwort bereit. Einstellungen wie Sprache, Darstellung und App-Sperre müssen neu gesetzt werden. Wenn du die Wiederherstellung verlässt, startest du mit leeren Daten.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Weiter und neu starten';
+
+  @override
   String get settingsLanguageTitle => 'Sprache';
 
   @override

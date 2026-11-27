@@ -2498,6 +2498,23 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Przywróć i uruchom ponownie';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Plik danych jest uszkodzony i nie można go otworzyć. Pozostaje na tym telefonie. Jeśli masz plik kopii zapasowej, możesz z niego przywrócić dane.';
+
+  @override
+  String get dbBackupRestoreAction => 'Przywróć z kopii zapasowej';
+
+  @override
+  String get dbBackupRestoreTitle => 'Przywrócić z kopii zapasowej?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Uszkodzone dane zostaną odłożone, nie usunięte. Aplikacja uruchomi się ponownie z pustymi danymi i otworzy Przywracanie, które odzyska tylko to, co zawiera kopia. Przygotuj plik .swbackup i jego hasło. Ustawienia takie jak język, wygląd i blokada aplikacji trzeba ustawić ponownie. Jeśli opuścisz Przywracanie, zaczniesz z pustymi danymi.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Kontynuuj i uruchom ponownie';
+
+  @override
   String get settingsLanguageTitle => 'Język';
 
   @override

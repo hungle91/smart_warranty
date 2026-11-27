@@ -91,6 +91,7 @@ void main() {
     WidgetTester tester,
     AppFailure failure, {
     bool withSnapshot = false,
+    bool withFreshStart = false,
   }) async {
     final calls = <String>[];
     await tester.pumpWidget(
@@ -117,6 +118,10 @@ void main() {
                 takenAt: DateTime(2026, 11, 20),
                 request: () async => calls.add('restore'),
               ),
+            ),
+          if (withFreshStart)
+            freshStartProvider.overrideWithValue(
+              () async => calls.add('fresh'),
             ),
           appRestarterProvider.overrideWithValue(
             () async => calls.add('restart'),
@@ -178,6 +183,61 @@ void main() {
       await tester.tap(find.text('Restore and restart'));
       await tester.pumpAndSettle();
       expect(calls, ['restore', 'restart']);
+      expect(find.text('Restore from a backup'), findsNothing);
     },
   );
+
+  testWidgets('a damaged file with a snapshot also offers a backup', (
+    tester,
+  ) async {
+    final calls = await pumpOpenFailure(
+      tester,
+      const DbOpenFailure(DbOpenProblem.corrupt),
+      withSnapshot: true,
+      withFreshStart: true,
+    );
+    expect(find.text('Restore earlier copy'), findsOneWidget);
+    expect(find.text('Restore from a backup'), findsOneWidget);
+
+    await tester.tap(find.text('Restore from a backup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue and restart'));
+    await tester.pumpAndSettle();
+    expect(calls, ['fresh', 'restart']);
+  });
+
+  testWidgets('a damaged file without a snapshot sets it aside for a backup', (
+    tester,
+  ) async {
+    final calls = await pumpOpenFailure(
+      tester,
+      const DbOpenFailure(DbOpenProblem.corrupt),
+      withFreshStart: true,
+    );
+    expect(find.textContaining('damaged'), findsOneWidget);
+    expect(find.text('Restore earlier copy'), findsNothing);
+    expect(find.text('Restart app'), findsOneWidget);
+
+    await tester.tap(find.text('Restore from a backup'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('.swbackup'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(calls, isEmpty);
+
+    await tester.tap(find.text('Restore from a backup'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue and restart'));
+    await tester.pumpAndSettle();
+    expect(calls, ['fresh', 'restart']);
+  });
+
+  testWidgets('a failed migration never offers a backup', (tester) async {
+    await pumpOpenFailure(
+      tester,
+      const DbOpenFailure(DbOpenProblem.migration),
+      withFreshStart: true,
+    );
+    expect(find.text('Restore from a backup'), findsNothing);
+  });
 }

@@ -2499,6 +2499,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'Restaurar e reiniciar';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'Seu arquivo de dados está danificado e não pode ser aberto. Ele continua neste telefone. Se você tiver um arquivo de backup, pode restaurar a partir dele.';
+
+  @override
+  String get dbBackupRestoreAction => 'Restaurar de um backup';
+
+  @override
+  String get dbBackupRestoreTitle => 'Restaurar de um backup?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Os dados danificados são guardados à parte, não excluídos. O app reinicia com dados vazios e abre Restaurar, que recupera apenas o que o backup contém. Tenha em mãos o arquivo .swbackup e a senha dele. Configurações como idioma, aparência e bloqueio do app precisarão ser definidas de novo. Se você sair de Restaurar, começa com dados vazios.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continuar e reiniciar';
+
+  @override
   String get settingsLanguageTitle => 'Idioma';
 
   @override

@@ -706,6 +706,11 @@
   "dbSnapshotRestoreTitle": "Kopie vom {date} wiederherstellen?",
   "dbSnapshotRestoreBody": "Nach dem {date} hinzugefügte Artikel und Dateien gehen verloren. Die App startet danach neu.",
   "dbSnapshotRestoreConfirm": "Wiederherstellen und neu starten",
+  "dbCorruptNoCopyBody": "Deine Datendatei ist beschädigt und lässt sich nicht öffnen. Sie bleibt auf diesem Telefon. Wenn du eine Sicherungsdatei hast, kannst du daraus wiederherstellen.",
+  "dbBackupRestoreAction": "Aus Sicherung wiederherstellen",
+  "dbBackupRestoreTitle": "Aus einer Sicherung wiederherstellen?",
+  "dbBackupRestoreBody": "Die beschädigten Daten werden beiseitegelegt, nicht gelöscht. Die App startet mit leeren Daten neu und öffnet die Wiederherstellung, die nur zurückholt, was deine Sicherung enthält. Halte deine .swbackup-Datei und ihr Passwort bereit. Einstellungen wie Sprache, Darstellung und App-Sperre müssen neu gesetzt werden. Wenn du die Wiederherstellung verlässt, startest du mit leeren Daten.",
+  "dbBackupRestoreConfirm": "Weiter und neu starten",
   "settingsLanguageTitle": "Sprache",
   "settingsLanguageSystem": "Systemstandard"
 }

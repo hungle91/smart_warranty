@@ -2491,6 +2491,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => 'استعادة وإعادة التشغيل';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      'ملف بياناتك تالف ولا يمكن فتحه. يبقى الملف على هذا الهاتف. إذا كان لديك ملف نسخة احتياطية، يمكنك الاستعادة منه.';
+
+  @override
+  String get dbBackupRestoreAction => 'الاستعادة من نسخة احتياطية';
+
+  @override
+  String get dbBackupRestoreTitle => 'هل تريد الاستعادة من نسخة احتياطية؟';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'تُنقل البيانات التالفة جانبًا ولا تُحذف. يُعاد تشغيل التطبيق ببيانات فارغة ويفتح شاشة الاستعادة، التي لا تُرجع إلا ما في نسختك الاحتياطية. جهّز ملف .swbackup وكلمة المرور الخاصة به. يجب ضبط الإعدادات مثل اللغة والمظهر وقفل التطبيق من جديد. إذا غادرت شاشة الاستعادة، فستبدأ ببيانات فارغة.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'متابعة وإعادة التشغيل';
+
+  @override
   String get settingsLanguageTitle => 'اللغة';
 
   @override
