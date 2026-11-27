@@ -19,6 +19,8 @@ import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/csv/providers.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
+import 'package:smart_warranty/features/lock/providers.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -26,6 +28,7 @@ import 'attachment_fakes.dart';
 import 'entitlement_fakes.dart';
 import 'fakes.dart';
 import 'golden.dart';
+import 'lock_fakes.dart';
 
 /// The new-item form with fakes, shared by the golden and accessibility tests.
 Widget itemFormScreen({
@@ -119,3 +122,16 @@ Widget paywallScreen({Brightness brightness = Brightness.light}) {
     ),
   );
 }
+
+/// The lock screen after the user dismissed the system prompt.
+Widget lockScreen({Brightness brightness = Brightness.light}) => ProviderScope(
+  overrides: [
+    initialSettingsProvider.overrideWithValue(const {
+      'app_lock_enabled': 'true',
+    }),
+    settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+    authGatewayProvider.overrideWithValue(FakeAuthGateway()..result = false),
+    secureWindowProvider.overrideWithValue(FakeSecureWindow()),
+  ],
+  child: goldenApp(brightness: brightness, home: const LockScreen()),
+);

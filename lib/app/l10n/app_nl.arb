@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 minuut",
   "lockTimeout5m": "5 minuten",
   "lockScreenTitle": "Smart Warranty is vergrendeld",
+  "lockScreenBody": "Gebruik je vingerafdruk, gezicht of schermvergrendeling om te openen. De inhoud is verborgen in het scherm met recente apps.",
   "lockUnlock": "Ontgrendelen",
   "lockAuthReasonUnlock": "Smart Warranty ontgrendelen",
   "lockAuthReasonEnable": "Bevestig om app-vergrendeling aan te zetten",

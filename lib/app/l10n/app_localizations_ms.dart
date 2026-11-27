@@ -1532,6 +1532,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty dikunci';
 
   @override
+  String get lockScreenBody =>
+      'Gunakan cap jari, wajah atau kunci skrin untuk membuka. Kandungan disembunyikan daripada skrin apl terkini.';
+
+  @override
   String get lockUnlock => 'Buka kunci';
 
   @override

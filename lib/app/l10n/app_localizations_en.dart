@@ -1534,6 +1534,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty is locked';
 
   @override
+  String get lockScreenBody =>
+      'Use your fingerprint, face or screen lock to open. Content is hidden from the recent apps screen.';
+
+  @override
   String get lockUnlock => 'Unlock';
 
   @override

@@ -441,6 +441,7 @@
   "lockTimeout1m": "دقيقة واحدة",
   "lockTimeout5m": "5 دقائق",
   "lockScreenTitle": "Smart Warranty مقفل",
+  "lockScreenBody": "استخدم بصمة الإصبع أو الوجه أو قفل الشاشة للفتح. يُخفى المحتوى من شاشة التطبيقات الأخيرة.",
   "lockUnlock": "إلغاء القفل",
   "lockAuthReasonUnlock": "إلغاء قفل Smart Warranty",
   "lockAuthReasonEnable": "أكّد لتفعيل قفل التطبيق",

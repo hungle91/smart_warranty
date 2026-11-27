@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 分钟",
   "lockTimeout5m": "5 分钟",
   "lockScreenTitle": "Smart Warranty 已锁定",
+  "lockScreenBody": "使用指纹、面容或屏幕锁打开。内容不会显示在最近使用的应用界面中。",
   "lockUnlock": "解锁",
   "lockAuthReasonUnlock": "解锁 Smart Warranty",
   "lockAuthReasonEnable": "请验证身份以开启应用锁",

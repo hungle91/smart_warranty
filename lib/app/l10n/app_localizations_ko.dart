@@ -1494,6 +1494,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty가 잠겨 있어요';
 
   @override
+  String get lockScreenBody =>
+      '지문, 얼굴 또는 화면 잠금으로 잠금을 해제하세요. 최근 앱 화면에서는 내용이 숨겨집니다.';
+
+  @override
   String get lockUnlock => '잠금 해제';
 
   @override

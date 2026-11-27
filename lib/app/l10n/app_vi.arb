@@ -813,6 +813,7 @@
   "lockTimeout1m": "1 phút",
   "lockTimeout5m": "5 phút",
   "lockScreenTitle": "Smart Warranty đang khóa",
+  "lockScreenBody": "Dùng vân tay, khuôn mặt hoặc mã khóa màn hình để mở. Nội dung được ẩn khỏi màn hình đa nhiệm.",
   "lockUnlock": "Mở khóa",
   "lockAuthReasonUnlock": "Mở khóa Smart Warranty",
   "lockAuthReasonEnable": "Xác nhận để bật khóa ứng dụng",

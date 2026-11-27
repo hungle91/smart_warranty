@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 menit",
   "lockTimeout5m": "5 menit",
   "lockScreenTitle": "Smart Warranty terkunci",
+  "lockScreenBody": "Gunakan sidik jari, wajah, atau kunci layar untuk membuka. Konten disembunyikan dari layar aplikasi terbaru.",
   "lockUnlock": "Buka kunci",
   "lockAuthReasonUnlock": "Buka kunci Smart Warranty",
   "lockAuthReasonEnable": "Konfirmasi untuk mengaktifkan Kunci aplikasi",

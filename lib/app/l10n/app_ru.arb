@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 минуту",
   "lockTimeout5m": "5 минут",
   "lockScreenTitle": "Smart Warranty заблокирован",
+  "lockScreenBody": "Откройте с помощью отпечатка пальца, лица или блокировки экрана. Содержимое скрыто на экране недавних приложений.",
   "lockUnlock": "Разблокировать",
   "lockAuthReasonUnlock": "Разблокировать Smart Warranty",
   "lockAuthReasonEnable": "Подтвердите, чтобы включить блокировку приложения",

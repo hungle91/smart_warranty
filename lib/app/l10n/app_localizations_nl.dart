@@ -1543,6 +1543,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty is vergrendeld';
 
   @override
+  String get lockScreenBody =>
+      'Gebruik je vingerafdruk, gezicht of schermvergrendeling om te openen. De inhoud is verborgen in het scherm met recente apps.';
+
+  @override
   String get lockUnlock => 'Ontgrendelen';
 
   @override

@@ -2659,6 +2659,12 @@ abstract class AppLocalizations {
   /// **'Smart Warranty is locked'**
   String get lockScreenTitle;
 
+  /// No description provided for @lockScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint, face or screen lock to open. Content is hidden from the recent apps screen.'**
+  String get lockScreenBody;
+
   /// No description provided for @lockUnlock.
   ///
   /// In en, this message translates to:

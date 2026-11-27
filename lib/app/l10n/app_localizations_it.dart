@@ -1543,6 +1543,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty è bloccata';
 
   @override
+  String get lockScreenBody =>
+      'Usa l’impronta, il volto o il blocco schermo per aprire. Il contenuto è nascosto nella schermata delle app recenti.';
+
+  @override
   String get lockUnlock => 'Sblocca';
 
   @override

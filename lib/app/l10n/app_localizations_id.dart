@@ -1533,6 +1533,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty terkunci';
 
   @override
+  String get lockScreenBody =>
+      'Gunakan sidik jari, wajah, atau kunci layar untuk membuka. Konten disembunyikan dari layar aplikasi terbaru.';
+
+  @override
   String get lockUnlock => 'Buka kunci';
 
   @override

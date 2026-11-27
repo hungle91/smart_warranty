@@ -7,7 +7,6 @@ import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/onboarding/presentation/onboarding_page.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
-import 'package:smart_warranty/features/lock/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/providers.dart';
@@ -16,7 +15,6 @@ import 'package:smart_warranty/features/taxonomy/providers.dart';
 import 'support/fakes.dart';
 import 'support/golden.dart';
 import 'support/screens.dart';
-import 'support/lock_fakes.dart';
 import 'support/reminder_fakes.dart';
 
 void main() {
@@ -88,21 +86,7 @@ void main() {
   ) async {
     useGoldenSurface(tester);
     final handle = tester.ensureSemantics();
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          initialSettingsProvider.overrideWithValue(const {
-            'app_lock_enabled': 'true',
-          }),
-          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
-          authGatewayProvider.overrideWithValue(
-            FakeAuthGateway()..result = false,
-          ),
-          secureWindowProvider.overrideWithValue(FakeSecureWindow()),
-        ],
-        child: goldenApp(home: const LockScreen()),
-      ),
-    );
+    await tester.pumpWidget(lockScreen());
     await tester.pumpAndSettle();
     final title = AppLocalizations.of(tester.element(find.byType(LockScreen)))
         .lockScreenTitle;
@@ -229,6 +213,13 @@ void main() {
       testWidgets('paywall', (tester) async {
         useGoldenSurface(tester, size: const Size(420, 1100));
         await tester.pumpWidget(paywallScreen(brightness: brightness));
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+      });
+
+      testWidgets('lock screen', (tester) async {
+        useGoldenSurface(tester);
+        await tester.pumpWidget(lockScreen(brightness: brightness));
         await tester.pumpAndSettle();
         await expectAccessible(tester);
       });

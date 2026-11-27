@@ -441,6 +441,7 @@
   "lockTimeout1m": "1分",
   "lockTimeout5m": "5分",
   "lockScreenTitle": "Smart Warranty はロックされています",
+  "lockScreenBody": "指紋、顔、または画面ロックで開きます。最近使ったアプリの画面では内容が隠されます。",
   "lockUnlock": "ロック解除",
   "lockAuthReasonUnlock": "Smart Warranty のロックを解除",
   "lockAuthReasonEnable": "アプリロックをオンにするには認証してください",

@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 minute",
   "lockTimeout5m": "5 minutes",
   "lockScreenTitle": "Smart Warranty est verrouillé",
+  "lockScreenBody": "Utilisez votre empreinte, votre visage ou le verrouillage d’écran pour ouvrir. Le contenu est masqué dans l’écran des applications récentes.",
   "lockUnlock": "Déverrouiller",
   "lockAuthReasonUnlock": "Déverrouiller Smart Warranty",
   "lockAuthReasonEnable": "Confirmez pour activer le verrouillage de l’application",

@@ -1559,6 +1559,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty заблокирован';
 
   @override
+  String get lockScreenBody =>
+      'Откройте с помощью отпечатка пальца, лица или блокировки экрана. Содержимое скрыто на экране недавних приложений.';
+
+  @override
   String get lockUnlock => 'Разблокировать';
 
   @override

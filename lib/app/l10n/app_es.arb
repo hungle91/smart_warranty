@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 minuto",
   "lockTimeout5m": "5 minutos",
   "lockScreenTitle": "Smart Warranty está bloqueada",
+  "lockScreenBody": "Use su huella, su rostro o el bloqueo de pantalla para abrir. El contenido se oculta en la pantalla de aplicaciones recientes.",
   "lockUnlock": "Desbloquear",
   "lockAuthReasonUnlock": "Desbloquear Smart Warranty",
   "lockAuthReasonEnable": "Confirme para activar el bloqueo de la aplicación",

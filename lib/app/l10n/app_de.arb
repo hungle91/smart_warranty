@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 Minute",
   "lockTimeout5m": "5 Minuten",
   "lockScreenTitle": "Smart Warranty ist gesperrt",
+  "lockScreenBody": "Mit Fingerabdruck, Gesicht oder Bildschirmsperre öffnen. Der Inhalt ist in der Übersicht der letzten Apps ausgeblendet.",
   "lockUnlock": "Entsperren",
   "lockAuthReasonUnlock": "Smart Warranty entsperren",
   "lockAuthReasonEnable": "Bestätigen, um die App-Sperre einzuschalten",

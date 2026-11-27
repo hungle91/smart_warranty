@@ -1548,6 +1548,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty ist gesperrt';
 
   @override
+  String get lockScreenBody =>
+      'Mit Fingerabdruck, Gesicht oder Bildschirmsperre öffnen. Der Inhalt ist in der Übersicht der letzten Apps ausgeblendet.';
+
+  @override
   String get lockUnlock => 'Entsperren';
 
   @override

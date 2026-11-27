@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
+import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 
 import '../support/golden.dart';
@@ -171,6 +172,24 @@ void main() {
         await expectLater(
           find.byType(CsvImportPage),
           matchesGoldenFile(csvGolden),
+        );
+      },
+    );
+
+    final lockGolden = 'lock_screen_${brightness.name}.png';
+    testWidgets(
+      'lock screen ${brightness.name}',
+      // A new golden waits for its baseline from the Update goldens workflow.
+      skip:
+          _skip != null ||
+          (!_forced && !File('test/goldens/$lockGolden').existsSync()),
+      (tester) async {
+        useGoldenSurface(tester, size: const Size(390, 844));
+        await tester.pumpWidget(lockScreen(brightness: brightness));
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(LockScreen),
+          matchesGoldenFile(lockGolden),
         );
       },
     );

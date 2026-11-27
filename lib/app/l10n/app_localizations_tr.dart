@@ -1530,6 +1530,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty kilitli';
 
   @override
+  String get lockScreenBody =>
+      'Açmak için parmak izinizi, yüzünüzü veya ekran kilidini kullanın. İçerik son uygulamalar ekranında gizlenir.';
+
+  @override
   String get lockUnlock => 'Kilidi aç';
 
   @override

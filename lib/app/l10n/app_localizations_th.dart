@@ -1523,6 +1523,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty ถูกล็อกอยู่';
 
   @override
+  String get lockScreenBody =>
+      'ใช้ลายนิ้วมือ ใบหน้า หรือล็อกหน้าจอเพื่อเปิด เนื้อหาจะถูกซ่อนจากหน้าจอแอปล่าสุด';
+
+  @override
   String get lockUnlock => 'ปลดล็อก';
 
   @override

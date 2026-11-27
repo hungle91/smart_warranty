@@ -1548,6 +1548,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty est verrouillé';
 
   @override
+  String get lockScreenBody =>
+      'Utilisez votre empreinte, votre visage ou le verrouillage d’écran pour ouvrir. Le contenu est masqué dans l’écran des applications récentes.';
+
+  @override
   String get lockUnlock => 'Déverrouiller';
 
   @override

@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 dakika",
   "lockTimeout5m": "5 dakika",
   "lockScreenTitle": "Smart Warranty kilitli",
+  "lockScreenBody": "Açmak için parmak izinizi, yüzünüzü veya ekran kilidini kullanın. İçerik son uygulamalar ekranında gizlenir.",
   "lockUnlock": "Kilidi aç",
   "lockAuthReasonUnlock": "Smart Warranty kilidini aç",
   "lockAuthReasonEnable": "Uygulama kilidini açmak için onaylayın",

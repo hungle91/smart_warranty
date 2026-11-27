@@ -999,6 +999,7 @@
   "lockTimeout1m": "1 minute",
   "lockTimeout5m": "5 minutes",
   "lockScreenTitle": "Smart Warranty is locked",
+  "lockScreenBody": "Use your fingerprint, face or screen lock to open. Content is hidden from the recent apps screen.",
   "lockUnlock": "Unlock",
   "lockAuthReasonUnlock": "Unlock Smart Warranty",
   "lockAuthReasonEnable": "Confirm to turn on App Lock",

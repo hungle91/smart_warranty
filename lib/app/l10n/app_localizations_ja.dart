@@ -1496,6 +1496,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty はロックされています';
 
   @override
+  String get lockScreenBody => '指紋、顔、または画面ロックで開きます。最近使ったアプリの画面では内容が隠されます。';
+
+  @override
   String get lockUnlock => 'ロック解除';
 
   @override

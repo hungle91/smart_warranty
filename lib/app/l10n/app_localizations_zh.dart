@@ -1489,6 +1489,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty 已锁定';
 
   @override
+  String get lockScreenBody => '使用指纹、面容或屏幕锁打开。内容不会显示在最近使用的应用界面中。';
+
+  @override
   String get lockUnlock => '解锁';
 
   @override
@@ -3811,6 +3814,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get lockScreenTitle => 'Smart Warranty 已鎖定';
+
+  @override
+  String get lockScreenBody => '使用指紋、臉部或螢幕鎖定開啟。內容不會顯示在最近使用的應用程式畫面中。';
 
   @override
   String get lockUnlock => '解鎖';

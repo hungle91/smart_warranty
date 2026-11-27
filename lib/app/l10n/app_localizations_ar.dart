@@ -1577,6 +1577,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty مقفل';
 
   @override
+  String get lockScreenBody =>
+      'استخدم بصمة الإصبع أو الوجه أو قفل الشاشة للفتح. يُخفى المحتوى من شاشة التطبيقات الأخيرة.';
+
+  @override
   String get lockUnlock => 'إلغاء القفل';
 
   @override

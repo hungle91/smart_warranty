@@ -441,6 +441,7 @@
   "lockTimeout1m": "1분",
   "lockTimeout5m": "5분",
   "lockScreenTitle": "Smart Warranty가 잠겨 있어요",
+  "lockScreenBody": "지문, 얼굴 또는 화면 잠금으로 잠금을 해제하세요. 최근 앱 화면에서는 내용이 숨겨집니다.",
   "lockUnlock": "잠금 해제",
   "lockAuthReasonUnlock": "Smart Warranty 잠금 해제",
   "lockAuthReasonEnable": "앱 잠금을 켜려면 인증해 주세요",

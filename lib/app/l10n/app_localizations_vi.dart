@@ -1495,6 +1495,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lockScreenTitle => 'Smart Warranty đang khóa';
 
   @override
+  String get lockScreenBody =>
+      'Dùng vân tay, khuôn mặt hoặc mã khóa màn hình để mở. Nội dung được ẩn khỏi màn hình đa nhiệm.';
+
+  @override
   String get lockUnlock => 'Mở khóa';
 
   @override

@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../providers.dart';
+import 'lock_badge.dart';
 
 class LockScreen extends ConsumerStatefulWidget {
   const LockScreen({super.key});
@@ -56,32 +57,74 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(Space.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  AppIcons.lock,
-                  size: 56,
-                  color: theme.colorScheme.primary,
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            // Scrolls only when large text no longer fits the screen.
+            child: CustomScrollView(
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.xl,
+                      vertical: Space.xxl,
+                    ),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const LockBadge(),
+                              const SizedBox(height: Space.lg),
+                              Semantics(
+                                header: true,
+                                namesRoute: true,
+                                child: Text(
+                                  l.lockScreenTitle,
+                                  style: theme.textTheme.headlineSmall,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                              const SizedBox(height: Space.lg),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 280,
+                                ),
+                                child: Text(
+                                  l.lockScreenBody,
+                                  style: theme.textTheme.bodyLarge?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: Space.xl),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(56),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(Radii.lg),
+                              ),
+                            ),
+                            icon: const Icon(AppIcons.fingerprint, size: 20),
+                            label: Text(l.lockUnlock),
+                            onPressed: _unlock,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: Space.lg),
-              Semantics(
-                header: true,
-                namesRoute: true,
-                child: Text(
-                  l.lockScreenTitle,
-                  style: theme.textTheme.titleLarge,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const SizedBox(height: Space.xl),
-              FilledButton(onPressed: _unlock, child: Text(l.lockUnlock)),
-            ],
+              ],
+            ),
           ),
         ),
       ),

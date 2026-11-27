@@ -441,6 +441,7 @@
   "lockTimeout1m": "1 นาที",
   "lockTimeout5m": "5 นาที",
   "lockScreenTitle": "Smart Warranty ถูกล็อกอยู่",
+  "lockScreenBody": "ใช้ลายนิ้วมือ ใบหน้า หรือล็อกหน้าจอเพื่อเปิด เนื้อหาจะถูกซ่อนจากหน้าจอแอปล่าสุด",
   "lockUnlock": "ปลดล็อก",
   "lockAuthReasonUnlock": "ปลดล็อก Smart Warranty",
   "lockAuthReasonEnable": "ยืนยันเพื่อเปิดการล็อกแอป",

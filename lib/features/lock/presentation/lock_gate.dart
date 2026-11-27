@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/phosphor_icons.dart';
 import '../providers.dart';
+import 'lock_badge.dart';
 import 'lock_screen.dart';
 import 'screen_lock_dialog.dart';
 
@@ -89,11 +89,7 @@ class _PrivacyCover extends StatelessWidget {
     return ColoredBox(
       key: const Key('privacy-cover'),
       color: scheme.surface,
-      child: Center(
-        child: ExcludeSemantics(
-          child: Icon(AppIcons.shield, size: 56, color: scheme.primary),
-        ),
-      ),
+      child: const Center(child: LockBadge()),
     );
   }
 }

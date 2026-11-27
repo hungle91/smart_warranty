@@ -609,14 +609,15 @@ Lỗi thường gặp:
 
 ### 8.14. Khóa ứng dụng
 
-- Màn khóa: logo + "Smart Warranty đang khóa" + [Mở khóa] (tự gọi biometric khi xuất hiện). Nội dung phía sau bị che hoàn toàn; `FLAG_SECURE` bật.
+- Màn khóa (mockup `17-app-lock`): biểu tượng khiên có ổ khóa trong vòng tròn `primaryContainer` + "Smart Warranty đang khóa" (`headlineSmall`) + mô tả "Dùng vân tay, khuôn mặt hoặc mã khóa màn hình để mở. Nội dung được ẩn khỏi màn hình đa nhiệm." (`bodyLarge`, `onSurfaceVariant`) + nút [Mở khóa] full-width ở đáy (cao 56, icon vân tay). Màn tự gọi prompt hệ thống khi xuất hiện. Nội dung phía sau bị che hoàn toàn và `FLAG_SECURE` bật.
+- Prompt hệ thống nhận cả sinh trắc học lẫn mã khóa màn hình (máy không có sinh trắc học thì vào thẳng ô nhập mã). Vì vậy màn khóa chỉ có một nút, không có link "Dùng mã khóa màn hình" như mockup: `local_auth` không có chế độ chỉ dùng mã máy, nên link đó sẽ mở lại đúng prompt của nút chính.
 - Bật trong Settings:
   1. Xác thực một lần.
   2. Giải thích: "Thông báo sẽ không hiện tên đồ vật khi khóa đang bật".
   3. Chọn thời gian tự khóa: Ngay lập tức · 1 phút · 5 phút.
 - Thiết bị chưa có khóa màn hình: giải thích và nút [Mở cài đặt bảo mật].
 - Khóa màn hình bị gỡ sau khi đã bật khóa ứng dụng: lần mở khóa kế tiếp tự tắt khóa ứng dụng và hiện hộp thoại "Đã tắt khóa ứng dụng" ("Điện thoại không còn khóa màn hình nên khóa ứng dụng đã được tắt. Hãy đặt khóa màn hình rồi bật lại trong Cài đặt.").
-- Khi app rời màn hình (mở recent apps, kéo thanh thông báo) và khóa đang bật: lớp che (nền + biểu tượng khiên) phủ ngay, để nội dung không lộ trước khi màn khóa hiện ra.
+- Khi app rời màn hình (mở recent apps, kéo thanh thông báo) và khóa đang bật: lớp che (nền + cùng biểu tượng khiên của màn khóa) phủ ngay, để nội dung không lộ trước khi màn khóa hiện ra.
 
 ### 8.15. Premium (paywall)
 

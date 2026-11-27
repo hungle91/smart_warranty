@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/notification_links.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/lock/application/lock_ports.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_gate.dart';
@@ -134,6 +135,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(auth.reasons, hasLength(2));
     expect(content, findsOneWidget);
+  });
+
+  testWidgets('the lock screen explains itself and offers one way in', (
+    tester,
+  ) async {
+    await pump(tester, authResult: false);
+    expect(
+      find.text(
+        'Dùng vân tay, khuôn mặt hoặc mã khóa màn hình để mở. '
+        'Nội dung được ẩn khỏi màn hình đa nhiệm.',
+      ),
+      findsOneWidget,
+    );
+    final unlock = find.widgetWithText(FilledButton, 'Mở khóa');
+    expect(unlock, findsOneWidget);
+    expect(
+      find.descendant(of: unlock, matching: find.byIcon(AppIcons.fingerprint)),
+      findsOneWidget,
+    );
+    expect(find.byType(TextButton), findsNothing);
   });
 
   testWidgets('a refusal keeps the lock on and explains nothing', (
