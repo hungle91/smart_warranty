@@ -693,6 +693,12 @@
   "dbUnavailableTitle": "Data anda tidak dapat dibuka",
   "dbUnavailableBody": "Data anda masih ada dalam telefon ini, tetapi apl tidak dapat membukanya. Mulakan semula apl untuk mencuba lagi.",
   "dbUnavailableAction": "Mulakan semula apl",
+  "dbMigrationFailedBody": "Kemas kini ini tidak dapat membuka data anda. Data anda masih selamat dalam telefon ini. Kemas kini apl sekali lagi apabila pembetulan tersedia.",
+  "dbCorruptBody": "Fail data anda rosak. Salinan dari {date}, dibuat sebelum kemas kini terakhir, masih ada dalam telefon ini.",
+  "dbSnapshotRestoreAction": "Pulihkan salinan terdahulu",
+  "dbSnapshotRestoreTitle": "Pulihkan salinan dari {date}?",
+  "dbSnapshotRestoreBody": "Item dan fail yang ditambah selepas {date} akan hilang. Apl akan dimulakan semula selepas itu.",
+  "dbSnapshotRestoreConfirm": "Pulihkan dan mulakan semula",
   "settingsLanguageTitle": "Bahasa",
   "settingsLanguageSystem": "Lalai sistem"
 }

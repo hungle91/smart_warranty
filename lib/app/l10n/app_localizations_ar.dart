@@ -2438,6 +2438,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dbUnavailableAction => 'إعادة تشغيل التطبيق';
 
   @override
+  String get dbMigrationFailedBody =>
+      'تعذّر على هذا التحديث فتح بياناتك. بياناتك لا تزال آمنة على هذا الهاتف. حدّث التطبيق مرة أخرى عند توفر إصلاح.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'ملف بياناتك تالف. لا تزال نسخة من $date، أُنشئت قبل آخر تحديث، على هذا الهاتف.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'استعادة النسخة السابقة';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'استعادة النسخة من $date؟';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'ستُفقد العناصر والملفات المضافة بعد $date. سيُعاد تشغيل التطبيق بعد ذلك.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'استعادة وإعادة التشغيل';
+
+  @override
   String get settingsLanguageTitle => 'اللغة';
 
   @override

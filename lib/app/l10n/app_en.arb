@@ -1476,6 +1476,33 @@
   "dbUnavailableTitle": "Can't open your data",
   "dbUnavailableBody": "Your data is still on this phone, but the app couldn't open it. Restart the app to try again.",
   "dbUnavailableAction": "Restart app",
+  "dbMigrationFailedBody": "This update couldn't open your data. Your data is still safe on this phone. Update the app again when a fix is available.",
+  "dbCorruptBody": "Your data file is damaged. A copy from {date}, made before the last update, is still on this phone.",
+  "@dbCorruptBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSnapshotRestoreAction": "Restore earlier copy",
+  "dbSnapshotRestoreTitle": "Restore the copy from {date}?",
+  "@dbSnapshotRestoreTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSnapshotRestoreBody": "Items and files added after {date} will be lost. The app restarts afterwards.",
+  "@dbSnapshotRestoreBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSnapshotRestoreConfirm": "Restore and restart",
   "settingsLanguageTitle": "Language",
   "settingsLanguageSystem": "System default"
 }

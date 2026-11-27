@@ -4171,6 +4171,42 @@ abstract class AppLocalizations {
   /// **'Restart app'**
   String get dbUnavailableAction;
 
+  /// No description provided for @dbMigrationFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This update couldn\'t open your data. Your data is still safe on this phone. Update the app again when a fix is available.'**
+  String get dbMigrationFailedBody;
+
+  /// No description provided for @dbCorruptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data file is damaged. A copy from {date}, made before the last update, is still on this phone.'**
+  String dbCorruptBody(String date);
+
+  /// No description provided for @dbSnapshotRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore earlier copy'**
+  String get dbSnapshotRestoreAction;
+
+  /// No description provided for @dbSnapshotRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the copy from {date}?'**
+  String dbSnapshotRestoreTitle(String date);
+
+  /// No description provided for @dbSnapshotRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items and files added after {date} will be lost. The app restarts afterwards.'**
+  String dbSnapshotRestoreBody(String date);
+
+  /// No description provided for @dbSnapshotRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore and restart'**
+  String get dbSnapshotRestoreConfirm;
+
   /// No description provided for @settingsLanguageTitle.
   ///
   /// In en, this message translates to:

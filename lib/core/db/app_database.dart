@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
-import 'package:drift/isolate.dart' show DriftRemoteException;
-import 'package:sqlite3/sqlite3.dart' show SqliteException;
+import 'package:sqlite3/sqlite3.dart' show SqlError;
 
 import '../utils/text_fold.dart';
+import 'db_open_problem.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -69,10 +69,8 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
-  static bool _isBusy(Object e) {
-    final cause = e is DriftRemoteException ? e.remoteCause : e;
-    return cause is SqliteException && cause.resultCode == 5;
-  }
+  static bool _isBusy(Object e) =>
+      sqliteCauseOf(e)?.resultCode == SqlError.SQLITE_BUSY;
 
   Future<int> _intPragma(String name) async =>
       (await customSelect('PRAGMA $name').getSingle()).data.values.single

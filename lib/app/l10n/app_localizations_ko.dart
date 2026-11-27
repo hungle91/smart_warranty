@@ -2333,6 +2333,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dbUnavailableAction => '앱 다시 시작';
 
   @override
+  String get dbMigrationFailedBody =>
+      '이번 업데이트에서 데이터를 열지 못했습니다. 데이터는 이 휴대폰에 안전하게 남아 있습니다. 수정 버전이 나오면 앱을 다시 업데이트하세요.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return '데이터 파일이 손상되었습니다. 마지막 업데이트 전에 만든 $date 사본이 이 휴대폰에 남아 있습니다.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => '이전 사본 복원';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return '$date 사본을 복원할까요?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return '$date 이후에 추가한 항목과 파일은 사라집니다. 그 후 앱이 다시 시작됩니다.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => '복원 후 다시 시작';
+
+  @override
   String get settingsLanguageTitle => '언어';
 
   @override

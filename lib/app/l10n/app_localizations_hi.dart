@@ -2403,6 +2403,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dbUnavailableAction => 'ऐप रीस्टार्ट करें';
 
   @override
+  String get dbMigrationFailedBody =>
+      'यह अपडेट आपका डेटा नहीं खोल सका। आपका डेटा इस फ़ोन पर अब भी सुरक्षित है। सुधार उपलब्ध होने पर ऐप को फिर से अपडेट करें।';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'आपकी डेटा फ़ाइल खराब हो गई है। पिछले अपडेट से पहले बनी $date की एक कॉपी अब भी इस फ़ोन पर है।';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'पिछली कॉपी पुनर्स्थापित करें';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return '$date की कॉपी पुनर्स्थापित करें?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return '$date के बाद जोड़े गए आइटम और फ़ाइलें खो जाएँगी। इसके बाद ऐप फिर से शुरू होगा।';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm =>
+      'पुनर्स्थापित करें और फिर से शुरू करें';
+
+  @override
   String get settingsLanguageTitle => 'भाषा';
 
   @override

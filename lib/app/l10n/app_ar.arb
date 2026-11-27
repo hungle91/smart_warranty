@@ -693,6 +693,12 @@
   "dbUnavailableTitle": "تعذّر فتح بياناتك",
   "dbUnavailableBody": "لا تزال بياناتك على هذا الهاتف، لكن التطبيق لم يتمكن من فتحها. أعد تشغيل التطبيق للمحاولة مرة أخرى.",
   "dbUnavailableAction": "إعادة تشغيل التطبيق",
+  "dbMigrationFailedBody": "تعذّر على هذا التحديث فتح بياناتك. بياناتك لا تزال آمنة على هذا الهاتف. حدّث التطبيق مرة أخرى عند توفر إصلاح.",
+  "dbCorruptBody": "ملف بياناتك تالف. لا تزال نسخة من {date}، أُنشئت قبل آخر تحديث، على هذا الهاتف.",
+  "dbSnapshotRestoreAction": "استعادة النسخة السابقة",
+  "dbSnapshotRestoreTitle": "استعادة النسخة من {date}؟",
+  "dbSnapshotRestoreBody": "ستُفقد العناصر والملفات المضافة بعد {date}. سيُعاد تشغيل التطبيق بعد ذلك.",
+  "dbSnapshotRestoreConfirm": "استعادة وإعادة التشغيل",
   "settingsLanguageTitle": "اللغة",
   "settingsLanguageSystem": "افتراضي النظام"
 }

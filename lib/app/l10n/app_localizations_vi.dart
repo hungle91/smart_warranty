@@ -2352,6 +2352,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dbUnavailableAction => 'Khởi động lại ứng dụng';
 
   @override
+  String get dbMigrationFailedBody =>
+      'Bản cập nhật này chưa mở được dữ liệu của bạn. Dữ liệu vẫn an toàn trên máy. Hãy cập nhật ứng dụng khi có bản sửa.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'Tệp dữ liệu bị hỏng. Trên máy vẫn còn bản sao ngày $date, tạo trước lần cập nhật gần nhất.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Khôi phục bản sao trước đó';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'Khôi phục bản sao ngày $date?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'Sản phẩm và tệp thêm sau ngày $date sẽ mất. Ứng dụng sẽ khởi động lại sau đó.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Khôi phục và khởi động lại';
+
+  @override
   String get settingsLanguageTitle => 'Ngôn ngữ';
 
   @override

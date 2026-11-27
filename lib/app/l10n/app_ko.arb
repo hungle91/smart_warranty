@@ -693,6 +693,12 @@
   "dbUnavailableTitle": "데이터를 열 수 없습니다",
   "dbUnavailableBody": "데이터는 이 휴대전화에 그대로 있지만 앱에서 열지 못했습니다. 앱을 다시 시작하여 다시 시도하세요.",
   "dbUnavailableAction": "앱 다시 시작",
+  "dbMigrationFailedBody": "이번 업데이트에서 데이터를 열지 못했습니다. 데이터는 이 휴대폰에 안전하게 남아 있습니다. 수정 버전이 나오면 앱을 다시 업데이트하세요.",
+  "dbCorruptBody": "데이터 파일이 손상되었습니다. 마지막 업데이트 전에 만든 {date} 사본이 이 휴대폰에 남아 있습니다.",
+  "dbSnapshotRestoreAction": "이전 사본 복원",
+  "dbSnapshotRestoreTitle": "{date} 사본을 복원할까요?",
+  "dbSnapshotRestoreBody": "{date} 이후에 추가한 항목과 파일은 사라집니다. 그 후 앱이 다시 시작됩니다.",
+  "dbSnapshotRestoreConfirm": "복원 후 다시 시작",
   "settingsLanguageTitle": "언어",
   "settingsLanguageSystem": "시스템 기본값"
 }

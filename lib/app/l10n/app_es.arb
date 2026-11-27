@@ -693,6 +693,12 @@
   "dbUnavailableTitle": "No se pueden abrir sus datos",
   "dbUnavailableBody": "Sus datos siguen en este teléfono, pero la app no pudo abrirlos. Reinicie la app para volver a intentarlo.",
   "dbUnavailableAction": "Reiniciar la app",
+  "dbMigrationFailedBody": "Esta actualización no pudo abrir tus datos. Tus datos siguen seguros en este teléfono. Vuelve a actualizar la app cuando haya una corrección.",
+  "dbCorruptBody": "Tu archivo de datos está dañado. Una copia del {date}, hecha antes de la última actualización, sigue en este teléfono.",
+  "dbSnapshotRestoreAction": "Restaurar copia anterior",
+  "dbSnapshotRestoreTitle": "¿Restaurar la copia del {date}?",
+  "dbSnapshotRestoreBody": "Se perderán los artículos y archivos añadidos después del {date}. La app se reiniciará después.",
+  "dbSnapshotRestoreConfirm": "Restaurar y reiniciar",
   "settingsLanguageTitle": "Idioma",
   "settingsLanguageSystem": "Predeterminado del sistema"
 }

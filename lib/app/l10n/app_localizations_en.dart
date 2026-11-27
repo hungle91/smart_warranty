@@ -2427,6 +2427,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dbUnavailableAction => 'Restart app';
 
   @override
+  String get dbMigrationFailedBody =>
+      'This update couldn\'t open your data. Your data is still safe on this phone. Update the app again when a fix is available.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'Your data file is damaged. A copy from $date, made before the last update, is still on this phone.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Restore earlier copy';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'Restore the copy from $date?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'Items and files added after $date will be lost. The app restarts afterwards.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Restore and restart';
+
+  @override
   String get settingsLanguageTitle => 'Language';
 
   @override

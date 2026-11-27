@@ -2391,6 +2391,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dbUnavailableAction => 'Uygulamayı yeniden başlat';
 
   @override
+  String get dbMigrationFailedBody =>
+      'Bu güncelleme verilerinizi açamadı. Verileriniz bu telefonda hâlâ güvende. Düzeltme yayınlandığında uygulamayı yeniden güncelleyin.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'Veri dosyanız bozuk. Son güncellemeden önce oluşturulan $date tarihli bir kopya hâlâ bu telefonda.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Önceki kopyayı geri yükle';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return '$date tarihli kopya geri yüklensin mi?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return '$date sonrasında eklenen öğeler ve dosyalar kaybolacak. Uygulama ardından yeniden başlar.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Geri yükle ve yeniden başlat';
+
+  @override
   String get settingsLanguageTitle => 'Dil';
 
   @override

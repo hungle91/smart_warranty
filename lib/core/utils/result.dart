@@ -45,6 +45,15 @@ class UnknownFailure extends AppFailure {
   const UnknownFailure([super.message]);
 }
 
+/// Design section 4.4. A transient problem may clear on a restart, a
+/// migration one needs a fixed app version, a corrupt file needs a snapshot.
+enum DbOpenProblem { transient, corrupt, migration }
+
+class DbOpenFailure extends UnknownFailure {
+  const DbOpenFailure(this.problem, [super.message]);
+  final DbOpenProblem problem;
+}
+
 sealed class Result<T> {
   const Result();
 }

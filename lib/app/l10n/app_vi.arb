@@ -1136,6 +1136,33 @@
   "dbUnavailableTitle": "Không mở được dữ liệu",
   "dbUnavailableBody": "Dữ liệu của bạn vẫn còn trên máy, nhưng ứng dụng chưa mở được. Khởi động lại ứng dụng để thử lại.",
   "dbUnavailableAction": "Khởi động lại ứng dụng",
+  "dbMigrationFailedBody": "Bản cập nhật này chưa mở được dữ liệu của bạn. Dữ liệu vẫn an toàn trên máy. Hãy cập nhật ứng dụng khi có bản sửa.",
+  "dbCorruptBody": "Tệp dữ liệu bị hỏng. Trên máy vẫn còn bản sao ngày {date}, tạo trước lần cập nhật gần nhất.",
+  "@dbCorruptBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSnapshotRestoreAction": "Khôi phục bản sao trước đó",
+  "dbSnapshotRestoreTitle": "Khôi phục bản sao ngày {date}?",
+  "@dbSnapshotRestoreTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSnapshotRestoreBody": "Sản phẩm và tệp thêm sau ngày {date} sẽ mất. Ứng dụng sẽ khởi động lại sau đó.",
+  "@dbSnapshotRestoreBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dbSnapshotRestoreConfirm": "Khôi phục và khởi động lại",
   "settingsLanguageTitle": "Ngôn ngữ",
   "settingsLanguageSystem": "Theo hệ thống"
 }
