@@ -53,9 +53,8 @@ class AppDatabase extends _$AppDatabase {
 
   static const migrationLockWait = Duration(seconds: 30);
 
-  /// Waits for the write lock on the clock. SQLite's own busy wait counts
-  /// one-second sleeps without measuring them, and on Linux and Android
-  /// builds those sleeps can end early, turning 30 s into a third of one.
+  /// Waits for the write lock longer than `installBusyWait` does, since a
+  /// migration may queue behind another isolate's whole write.
   Future<void> _beginImmediate() async {
     final waited = Stopwatch()..start();
     while (true) {

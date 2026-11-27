@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:drift/native.dart';
 
 import 'app_database.dart';
+import 'busy_wait.dart';
 import 'db_snapshots.dart';
 
 /// The UI isolate and the background job both write this file, so a locked
@@ -27,9 +28,6 @@ Future<AppDatabase> openDatabaseFile(File file) async {
     schemaVersion: AppDatabase.latestSchemaVersion,
   ).takeBeforeMigration();
   return AppDatabase(
-    NativeDatabase.createInBackground(
-      file,
-      setup: (db) => db.execute('PRAGMA busy_timeout = 5000'),
-    ),
+    NativeDatabase.createInBackground(file, setup: installBusyWait),
   );
 }

@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:logging/logging.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+import 'busy_wait.dart';
+
 final _log = Logger('DbSnapshots');
 
 /// Design section 4.4. N in `db.sqlite.pre-v<N>` is the version being left.
@@ -183,7 +185,7 @@ class DbSnapshots {
   int _readVersion() {
     final db = sqlite3.open(dbFile.path);
     try {
-      db.execute('PRAGMA busy_timeout = 5000');
+      installBusyWait(db);
       return db.select('PRAGMA user_version').single.values.single as int;
     } finally {
       db.close();
