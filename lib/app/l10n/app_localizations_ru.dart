@@ -863,7 +863,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reportsBreakdownTitle => 'По комнатам';
 
   @override
-  String get reportsFromV11 => 'С версии 1.1';
+  String get benefitBreakdown =>
+      'Распределение стоимости по комнатам и категориям';
+
+  @override
+  String get reportsBreakdownByCategory => 'По категориям';
+
+  @override
+  String get reportsNoRoom => 'Без комнаты';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Другие ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'Не учтено: $items в других валютах';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Узнайте стоимость каждой комнаты с Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Экспорт PDF-отчёта для страховой';

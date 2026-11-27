@@ -853,7 +853,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportsBreakdownTitle => 'Nach Raum';
 
   @override
-  String get reportsFromV11 => 'Ab v1.1';
+  String get benefitBreakdown => 'Wertaufteilung nach Raum und Kategorie';
+
+  @override
+  String get reportsBreakdownByCategory => 'Nach Kategorie';
+
+  @override
+  String get reportsNoRoom => 'Kein Raum';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Weitere ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items in anderen Währungen nicht enthalten';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Mit Premium sehen, was jeder Raum wert ist';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'PDF-Bericht für die Versicherung exportieren';

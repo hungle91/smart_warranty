@@ -826,7 +826,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reportsBreakdownTitle => 'Theo phòng';
 
   @override
-  String get reportsFromV11 => 'Từ v1.1';
+  String get benefitBreakdown => 'Phân bổ giá trị theo phòng và danh mục';
+
+  @override
+  String get reportsBreakdownByCategory => 'Theo danh mục';
+
+  @override
+  String get reportsNoRoom => 'Chưa có phòng';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Khác ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'Không tính $items ở tiền tệ khác';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'Xem giá trị từng phòng với Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Xuất báo cáo PDF cho bảo hiểm';

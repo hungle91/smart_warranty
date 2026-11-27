@@ -1507,11 +1507,47 @@ abstract class AppLocalizations {
   /// **'By room'**
   String get reportsBreakdownTitle;
 
-  /// No description provided for @reportsFromV11.
+  /// No description provided for @benefitBreakdown.
   ///
   /// In en, this message translates to:
-  /// **'From v1.1'**
-  String get reportsFromV11;
+  /// **'Value breakdown by room and category'**
+  String get benefitBreakdown;
+
+  /// No description provided for @reportsBreakdownByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get reportsBreakdownByCategory;
+
+  /// No description provided for @reportsNoRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'No room'**
+  String get reportsNoRoom;
+
+  /// No description provided for @reportsBreakdownRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Other ({count})'**
+  String reportsBreakdownRest(int count);
+
+  /// items is tileItems, e.g. "3 items".
+  ///
+  /// In en, this message translates to:
+  /// **'{items} in other currencies not included'**
+  String reportsBreakdownOtherCurrency(String items);
+
+  /// No description provided for @reportsBreakdownLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'See what each room is worth with Premium'**
+  String get reportsBreakdownLocked;
+
+  /// TalkBack label of one bar. amount is the full price, items is tileItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount}, {items}'**
+  String reportsBreakdownRow(String name, String amount, String items);
 
   /// No description provided for @reportsExportPdf.
   ///

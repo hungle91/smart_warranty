@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/crypto/crypto_service.dart';
@@ -12,6 +13,7 @@ import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/reports/data/drift_report_repository.dart';
 import 'package:smart_warranty/features/reports/domain/report.dart';
+import 'package:smart_warranty/features/taxonomy/data/seed_defaults.dart';
 
 void main() {
   late AppDatabase db;
@@ -36,11 +38,15 @@ void main() {
     String name = 'A',
     Money? price,
     DateTime? warrantyEnd,
+    String? roomId,
+    String? categoryId,
   }) async => (await save(
     Item(
       id: '',
       name: name,
       price: price,
+      roomId: roomId,
+      categoryId: categoryId,
       purchaseDate: DateTime.utc(2026, 1, 1),
       warranty: warrantyEnd == null ? null : WarrantyUntil(warrantyEnd),
     ),
@@ -113,5 +119,58 @@ void main() {
     expect(r.itemCount, 0);
     expect(r.activeCount, 0);
     expect(r.totals, isEmpty);
+  });
+  test('value per room and per category, by id and currency', () async {
+    await seedDefaults(db, () => now);
+    await db
+        .into(db.rooms)
+        .insert(
+          RoomsCompanion.insert(
+            id: 'r1',
+            name: const Value('Studio'),
+            iconKey: 'house',
+            createdAt: 0,
+          ),
+        );
+    await add(
+      name: 'tv',
+      price: const Money(900, 'VND'),
+      roomId: 'sys_room_living',
+      categoryId: 'sys_cat_television',
+    );
+    await add(
+      name: 'sofa',
+      price: const Money(100, 'VND'),
+      roomId: 'sys_room_living',
+    );
+    await add(name: 'desk', price: const Money(50, 'USD'), roomId: 'r1');
+    await add(name: 'lamp', price: const Money(7, 'VND'));
+    await add(name: 'free', roomId: 'r1');
+    final gone = await add(
+      name: 'gone',
+      price: const Money(5, 'VND'),
+      roomId: 'r1',
+    );
+    await items.softDelete(gone.id);
+
+    String key(GroupTotal g) =>
+        '${g.id}|${g.name}|${g.currency}|${g.minor}|${g.count}';
+    final r = await load();
+    expect(
+      r.rooms.map(key),
+      unorderedEquals([
+        'sys_room_living|null|VND|1000|2',
+        'r1|Studio|USD|50|1',
+        'null|null|VND|7|1',
+      ]),
+    );
+    expect(
+      r.categories.map(key),
+      unorderedEquals([
+        'sys_cat_television|null|VND|900|1',
+        'null|null|VND|107|2',
+        'null|null|USD|50|1',
+      ]),
+    );
   });
 }

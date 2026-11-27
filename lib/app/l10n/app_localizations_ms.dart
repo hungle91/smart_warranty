@@ -843,7 +843,32 @@ class AppLocalizationsMs extends AppLocalizations {
   String get reportsBreakdownTitle => 'Mengikut bilik';
 
   @override
-  String get reportsFromV11 => 'Mulai v1.1';
+  String get benefitBreakdown => 'Pecahan nilai mengikut bilik dan kategori';
+
+  @override
+  String get reportsBreakdownByCategory => 'Mengikut kategori';
+
+  @override
+  String get reportsNoRoom => 'Tiada bilik';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Lain-lain ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items dalam mata wang lain tidak dikira';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Lihat nilai setiap bilik dengan Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Eksport laporan PDF insurans';

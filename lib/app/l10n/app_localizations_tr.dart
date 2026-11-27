@@ -839,7 +839,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reportsBreakdownTitle => 'Odaya göre';
 
   @override
-  String get reportsFromV11 => '1.1 sürümünden itibaren';
+  String get benefitBreakdown => 'Odaya ve kategoriye göre değer dağılımı';
+
+  @override
+  String get reportsBreakdownByCategory => 'Kategoriye göre';
+
+  @override
+  String get reportsNoRoom => 'Odasız';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Diğer ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'Başka para birimlerindeki $items dahil değil';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'Premium ile her odanın değerini görün';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Sigorta için PDF raporu dışa aktar';

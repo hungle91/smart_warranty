@@ -844,7 +844,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsBreakdownTitle => 'By room';
 
   @override
-  String get reportsFromV11 => 'From v1.1';
+  String get benefitBreakdown => 'Value breakdown by room and category';
+
+  @override
+  String get reportsBreakdownByCategory => 'By category';
+
+  @override
+  String get reportsNoRoom => 'No room';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Other ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items in other currencies not included';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'See what each room is worth with Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Export insurance PDF report';

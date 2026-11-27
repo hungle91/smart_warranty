@@ -851,7 +851,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportsBreakdownTitle => 'Per stanza';
 
   @override
-  String get reportsFromV11 => 'Dalla v1.1';
+  String get benefitBreakdown =>
+      'Ripartizione del valore per stanza e categoria';
+
+  @override
+  String get reportsBreakdownByCategory => 'Per categoria';
+
+  @override
+  String get reportsNoRoom => 'Nessuna stanza';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Altre ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items in altre valute non inclusi';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Scopri quanto vale ogni stanza con Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Esporta report PDF per l’assicurazione';

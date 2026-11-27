@@ -836,7 +836,31 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reportsBreakdownTitle => 'ตามห้อง';
 
   @override
-  String get reportsFromV11 => 'ตั้งแต่ v1.1';
+  String get benefitBreakdown => 'การแบ่งมูลค่าตามห้องและหมวดหมู่';
+
+  @override
+  String get reportsBreakdownByCategory => 'ตามหมวดหมู่';
+
+  @override
+  String get reportsNoRoom => 'ไม่มีห้อง';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'อื่นๆ ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'ไม่รวม $items ที่เป็นสกุลเงินอื่น';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'ดูมูลค่าของแต่ละห้องด้วย Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'ส่งออกรายงาน PDF สำหรับประกันภัย';

@@ -850,7 +850,32 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reportsBreakdownTitle => 'Por cômodo';
 
   @override
-  String get reportsFromV11 => 'A partir da v1.1';
+  String get benefitBreakdown => 'Divisão do valor por cômodo e categoria';
+
+  @override
+  String get reportsBreakdownByCategory => 'Por categoria';
+
+  @override
+  String get reportsNoRoom => 'Sem cômodo';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Outros ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items em outras moedas não incluídos';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Veja quanto vale cada cômodo com o Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Exportar relatório PDF para seguro';

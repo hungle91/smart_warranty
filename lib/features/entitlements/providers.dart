@@ -8,6 +8,16 @@ import '../attachments/attachment_repository_provider.dart';
 import '../attachments/domain/attachment.dart';
 import '../items/providers.dart';
 
+/// Read on every build, so it needs no async context.
+final valueBreakdownAllowedProvider = Provider<bool>(
+  (ref) => const FeatureGate().check(
+    const ValueBreakdown(),
+    FeatureGateContext(
+      isPremium: ref.watch(entitlementProvider) == Entitlement.premium,
+    ),
+  ) is Allowed,
+);
+
 typedef GateCheck = Future<GateResult> Function(
   Feature feature, {
   String? itemId,

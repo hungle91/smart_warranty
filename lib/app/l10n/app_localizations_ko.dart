@@ -817,7 +817,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportsBreakdownTitle => '방별';
 
   @override
-  String get reportsFromV11 => 'v1.1부터';
+  String get benefitBreakdown => '방별·카테고리별 금액 분포';
+
+  @override
+  String get reportsBreakdownByCategory => '카테고리별';
+
+  @override
+  String get reportsNoRoom => '방 없음';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return '기타 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '다른 통화의 $items는 포함되지 않음';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'Premium으로 방마다 가치를 확인하세요';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => '보험용 PDF 리포트 내보내기';

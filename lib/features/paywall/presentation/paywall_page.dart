@@ -190,6 +190,7 @@ String _benefitText(AppLocalizations l, Benefit b) => switch (b) {
   Benefit.ocr => l.benefitOcr,
   Benefit.attachments => l.benefitAttachments,
   Benefit.csv => l.benefitCsv,
+  Benefit.breakdown => l.benefitBreakdown,
 };
 
 String _priceLine(AppLocalizations l, PremiumPackage p) => switch (p.plan) {

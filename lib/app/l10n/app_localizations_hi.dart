@@ -841,7 +841,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reportsBreakdownTitle => 'कमरे के अनुसार';
 
   @override
-  String get reportsFromV11 => 'v1.1 से';
+  String get benefitBreakdown => 'कमरे और श्रेणी के अनुसार मूल्य का बँटवारा';
+
+  @override
+  String get reportsBreakdownByCategory => 'श्रेणी के अनुसार';
+
+  @override
+  String get reportsNoRoom => 'बिना कमरा';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'अन्य ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'अन्य मुद्राओं वाले $items शामिल नहीं';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Premium के साथ देखें कि हर कमरे की कीमत कितनी है';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'बीमा के लिए PDF रिपोर्ट एक्सपोर्ट करें';

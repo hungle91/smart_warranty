@@ -62,6 +62,13 @@ class DriftReportRepository implements ReportRepository {
     }
 
     return ReportSnapshot(
+      rooms: await _groups(i.roomId, _db.rooms, _db.rooms.id, _db.rooms.name),
+      categories: await _groups(
+        i.categoryId,
+        _db.categories,
+        _db.categories.id,
+        _db.categories.name,
+      ),
       itemCount: counts.read(count) ?? 0,
       activeCount: counts.read(active) ?? 0,
       totals: [
@@ -73,6 +80,37 @@ class DriftReportRepository implements ReportRepository {
           _month(DateTime.utc(today.year, today.month + k), perMonth),
       ],
     );
+  }
+
+  Future<List<GroupTotal>> _groups(
+    GeneratedColumn<String> key,
+    TableInfo<Table, Object?> table,
+    GeneratedColumn<String> id,
+    GeneratedColumn<String> name,
+  ) async {
+    final i = _db.items;
+    final sum = i.priceMinor.sum();
+    final count = i.id.count();
+    final rows =
+        await (_db.selectOnly(i).join([leftOuterJoin(table, id.equalsExp(key))])
+              ..addColumns([key, name, i.currency, sum, count])
+              ..where(
+                i.deletedAt.isNull() &
+                    i.priceMinor.isNotNull() &
+                    i.currency.isNotNull(),
+              )
+              ..groupBy([key, i.currency]))
+            .get();
+    return [
+      for (final r in rows)
+        GroupTotal(
+          id: r.read(key),
+          name: r.read(name),
+          currency: r.read(i.currency)!,
+          minor: r.read(sum) ?? 0,
+          count: r.read(count) ?? 0,
+        ),
+    ];
   }
 
   MonthCount _month(DateTime m, Map<int, int> perMonth) =>

@@ -853,7 +853,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsBreakdownTitle => 'Par pièce';
 
   @override
-  String get reportsFromV11 => 'À partir de la v1.1';
+  String get benefitBreakdown =>
+      'Répartition de la valeur par pièce et catégorie';
+
+  @override
+  String get reportsBreakdownByCategory => 'Par catégorie';
+
+  @override
+  String get reportsNoRoom => 'Sans pièce';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Autres ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items dans d’autres devises non inclus';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Voyez la valeur de chaque pièce avec Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name : $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Exporter le rapport PDF pour l’assurance';

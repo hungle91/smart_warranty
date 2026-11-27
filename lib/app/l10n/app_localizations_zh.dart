@@ -814,7 +814,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportsBreakdownTitle => '按房间';
 
   @override
-  String get reportsFromV11 => '自 v1.1 起';
+  String get benefitBreakdown => '按房间和分类的价值分布';
+
+  @override
+  String get reportsBreakdownByCategory => '按分类';
+
+  @override
+  String get reportsNoRoom => '无房间';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return '其他 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '未计入其他货币的 $items';
+  }
+
+  @override
+  String get reportsBreakdownLocked => '升级 Premium 查看每个房间的价值';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name：$amount，$items';
+  }
 
   @override
   String get reportsExportPdf => '导出保险用 PDF 报告';
@@ -3166,7 +3190,31 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get reportsBreakdownTitle => '依房間';
 
   @override
-  String get reportsFromV11 => '自 v1.1 起提供';
+  String get benefitBreakdown => '依房間與分類的價值分布';
+
+  @override
+  String get reportsBreakdownByCategory => '依分類';
+
+  @override
+  String get reportsNoRoom => '無房間';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return '其他 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '未計入其他貨幣的 $items';
+  }
+
+  @override
+  String get reportsBreakdownLocked => '升級 Premium 查看每個房間的價值';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name：$amount，$items';
+  }
 
   @override
   String get reportsExportPdf => '匯出保險用 PDF 報告';

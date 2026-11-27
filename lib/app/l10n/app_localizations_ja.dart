@@ -817,7 +817,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportsBreakdownTitle => '部屋別';
 
   @override
-  String get reportsFromV11 => 'v1.1 から';
+  String get benefitBreakdown => '部屋別・カテゴリ別の金額内訳';
+
+  @override
+  String get reportsBreakdownByCategory => 'カテゴリ別';
+
+  @override
+  String get reportsNoRoom => '部屋なし';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'その他 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '他の通貨の$itemsは含まれません';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'Premium で部屋ごとの金額を確認';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount、$items';
+  }
 
   @override
   String get reportsExportPdf => '保険用 PDF レポートを書き出す';

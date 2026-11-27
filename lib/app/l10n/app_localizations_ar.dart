@@ -878,7 +878,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportsBreakdownTitle => 'حسب الغرفة';
 
   @override
-  String get reportsFromV11 => 'ابتداءً من الإصدار 1.1';
+  String get benefitBreakdown => 'توزيع القيمة حسب الغرفة والفئة';
+
+  @override
+  String get reportsBreakdownByCategory => 'حسب الفئة';
+
+  @override
+  String get reportsNoRoom => 'بدون غرفة';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'أخرى ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'لا يشمل $items بعملات أخرى';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'اعرف قيمة كل غرفة مع Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount، $items';
+  }
 
   @override
   String get reportsExportPdf => 'تصدير تقرير PDF للتأمين';

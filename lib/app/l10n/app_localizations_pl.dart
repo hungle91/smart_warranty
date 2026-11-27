@@ -864,7 +864,32 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reportsBreakdownTitle => 'Według pokoju';
 
   @override
-  String get reportsFromV11 => 'Od wersji 1.1';
+  String get benefitBreakdown => 'Podział wartości według pokoju i kategorii';
+
+  @override
+  String get reportsBreakdownByCategory => 'Według kategorii';
+
+  @override
+  String get reportsNoRoom => 'Bez pokoju';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Inne ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'Nie uwzględniono: $items w innych walutach';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Zobacz wartość każdego pokoju w Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Eksportuj raport PDF dla ubezpieczyciela';

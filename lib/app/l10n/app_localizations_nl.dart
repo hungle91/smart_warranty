@@ -851,7 +851,32 @@ class AppLocalizationsNl extends AppLocalizations {
   String get reportsBreakdownTitle => 'Per kamer';
 
   @override
-  String get reportsFromV11 => 'Vanaf v1.1';
+  String get benefitBreakdown => 'Waardeverdeling per kamer en categorie';
+
+  @override
+  String get reportsBreakdownByCategory => 'Per categorie';
+
+  @override
+  String get reportsNoRoom => 'Geen kamer';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Overige ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items in andere valuta niet meegeteld';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Zie met Premium wat elke kamer waard is';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'PDF-rapport voor verzekering exporteren';
