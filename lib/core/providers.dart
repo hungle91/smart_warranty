@@ -65,3 +65,16 @@ final dataUnreadableProvider = Provider<bool>((ref) => false);
 /// is likely intact and a restart may open it; until then, writes would go to
 /// a stand-in (an in-memory database) or fail.
 final openFailureProvider = Provider<AppFailure?>((ref) => null);
+
+/// Offered when the database file is damaged and a copy from before the last
+/// update is still on the phone (design section 4.4).
+class SnapshotRestore {
+  const SnapshotRestore({required this.takenAt, required this.request});
+
+  final DateTime takenAt;
+
+  /// Swaps the copy in on the next start; the caller restarts the app.
+  final Future<void> Function() request;
+}
+
+final snapshotRestoreProvider = Provider<SnapshotRestore?>((ref) => null);

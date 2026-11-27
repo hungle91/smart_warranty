@@ -7,6 +7,8 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
+import '../../../core/utils/money_format.dart';
+import '../../../core/utils/result.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../backup/presentation/backup_reminder_banner.dart';
@@ -72,7 +74,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
     final list = items.value;
     final unreadable = ref.watch(dataUnreadableProvider);
-    final openFailed = ref.watch(openFailureProvider) != null;
+    final openFailure = ref.watch(openFailureProvider);
+    final openFailed = openFailure != null;
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
     final summary = ref.watch(summaryProvider).value;
     final attention = ref.watch(attentionItemsProvider).value ?? const [];
@@ -123,15 +126,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               child: switch (list) {
                 // The stored data is likely intact and a restart may open
                 // it; a restore or key reset now would lose it.
-                _ when openFailed => EmptyState(
-                  icon: AppIcons.warningCircle,
-                  title: l.dbUnavailableTitle,
-                  description: l.dbUnavailableBody,
-                  action: FilledButton(
-                    onPressed: () => ref.read(appRestarterProvider)(),
-                    child: Text(l.dbUnavailableAction),
-                  ),
-                ),
+                _ when openFailed => _OpenFailureState(failure: openFailure),
                 _ when unreadable => EmptyState(
                   icon: AppIcons.lock,
                   title: l.unreadableTitle,
@@ -238,4 +233,77 @@ class _HomePageState extends ConsumerState<HomePage> {
   Map<String, Classifier> _byId(AsyncValue<List<Classifier>> value) => {
     for (final c in value.value ?? const <Classifier>[]) c.id: c,
   };
+}
+
+class _OpenFailureState extends ConsumerWidget {
+  const _OpenFailureState({required this.failure});
+
+  final AppFailure failure;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final problem = switch (failure) {
+      DbOpenFailure(:final problem) => problem,
+      _ => DbOpenProblem.transient,
+    };
+    final restore = problem == DbOpenProblem.corrupt
+        ? ref.watch(snapshotRestoreProvider)
+        : null;
+    final date = restore == null
+        ? ''
+        : formatDate(
+            restore.takenAt,
+            Localizations.localeOf(context).toString(),
+          );
+    final restart = ref.read(appRestarterProvider);
+
+    Future<void> confirmRestore(SnapshotRestore restore) async {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l.dbSnapshotRestoreTitle(date)),
+          content: Text(l.dbSnapshotRestoreBody(date)),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l.actionCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l.dbSnapshotRestoreConfirm),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+      await restore.request();
+      await restart();
+    }
+
+    return EmptyState(
+      icon: AppIcons.warningCircle,
+      title: l.dbUnavailableTitle,
+      description: switch (problem) {
+        DbOpenProblem.migration => l.dbMigrationFailedBody,
+        _ when restore != null => l.dbCorruptBody(date),
+        _ => l.dbUnavailableBody,
+      },
+      action: restore == null
+          ? FilledButton(onPressed: restart, child: Text(l.dbUnavailableAction))
+          : Column(
+              children: [
+                FilledButton(
+                  onPressed: () => confirmRestore(restore),
+                  child: Text(l.dbSnapshotRestoreAction),
+                ),
+                const SizedBox(height: Space.sm),
+                TextButton(
+                  onPressed: restart,
+                  child: Text(l.dbUnavailableAction),
+                ),
+              ],
+            ),
+    );
+  }
 }

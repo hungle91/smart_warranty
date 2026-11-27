@@ -2332,6 +2332,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dbUnavailableAction => 'アプリを再起動';
 
   @override
+  String get dbMigrationFailedBody =>
+      'このアップデートではデータを開けませんでした。データはこの端末に安全に残っています。修正版が出たらアプリを再度アップデートしてください。';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'データファイルが破損しています。前回のアップデート前に作成された $date のコピーがこの端末に残っています。';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => '以前のコピーを復元';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return '$date のコピーを復元しますか？';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return '$date 以降に追加したアイテムとファイルは失われます。その後アプリが再起動します。';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => '復元して再起動';
+
+  @override
   String get settingsLanguageTitle => '言語';
 
   @override

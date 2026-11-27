@@ -19,6 +19,7 @@ import 'core/crypto/file_cipher.dart';
 import 'core/crypto/key_manager.dart';
 import 'core/db/app_database.dart';
 import 'core/db/db_change_signal.dart';
+import 'core/db/db_open_problem.dart';
 import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
 import 'core/entitlements/entitlement_cache_store.dart';
@@ -54,6 +55,11 @@ Future<void> bootstrap() async {
 
   final dir = await getApplicationDocumentsDirectory();
   final dbFile = File(p.join(dir.path, 'db.sqlite'));
+  final snapshots = DbSnapshots(
+    dbFile,
+    schemaVersion: AppDatabase.latestSchemaVersion,
+  );
+  await snapshots.applyPendingRestore(DateTime.now());
   final dbExists = await dbFile.exists();
 
   final key = await KeyManager(const FlutterSecureStorage())
@@ -69,8 +75,15 @@ Future<void> bootstrap() async {
     await seedDefaults(db, DateTime.now);
     settings = await db.readSettings();
   } catch (e) {
-    dbFailure = UnknownFailure('db open failed: $e');
     await db.close().catchError((_) {});
+    dbFailure = DbOpenFailure(
+      classifyOpenError(
+        e,
+        fileVersion: readUserVersion(dbFile),
+        latest: AppDatabase.latestSchemaVersion,
+      ),
+      'db open failed: $e',
+    );
     db = AppDatabase(NativeDatabase.memory());
     await seedDefaults(db, DateTime.now);
     settings = {};
@@ -211,11 +224,16 @@ Future<void> bootstrap() async {
     });
   }
 
+  SnapshotRestore? snapshotRestore;
   if (dbFailure == null) {
-    await DbSnapshots(
-      dbFile,
-      schemaVersion: AppDatabase.latestSchemaVersion,
-    ).recordSuccessfulStart();
+    await snapshots.recordSuccessfulStart();
+  } else if (dbFailure case DbOpenFailure(problem: DbOpenProblem.corrupt)) {
+    if (await snapshots.restorable() case final found?) {
+      snapshotRestore = SnapshotRestore(
+        takenAt: found.takenAt,
+        request: () => snapshots.requestRestore(found.file),
+      );
+    }
   }
 
   final openFailure = openFailureOf(dbFailure, key);
@@ -229,6 +247,7 @@ Future<void> bootstrap() async {
       reminderSyncProvider.overrideWithValue(reminderSync),
       rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
       openFailureProvider.overrideWithValue(openFailure),
+      snapshotRestoreProvider.overrideWithValue(snapshotRestore),
       dataUnreadableProvider.overrideWithValue(
         openFailure != null || crypto is Err,
       ),

@@ -336,6 +336,11 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 - UI isolate và isolate nền có thể cùng mở DB sau khi cập nhật app. Vì vậy các bước migration chạy trong một transaction `BEGIN IMMEDIATE` (chờ lock tối đa 30 s), đọc lại `user_version` bên trong transaction; isolate đến sau thấy version đã mới thì bỏ qua. Lỗi giữa chừng thì rollback. Bước migration chỉ đọc các cột có từ version của nó (`selectOnly`), không dùng query theo schema hiện tại.
 - Không bao giờ drop cột có dữ liệu trong migration tự động. Muốn bỏ cột: tạo bảng mới → copy dữ liệu → rename.
 - Chụp DB trước migration: lưu bản sao `db.sqlite.pre-v<N>` (đã mã hóa field sẵn). Bản sao bị xóa sau khi app khởi động thành công 3 lần.
+- Khi mở DB lỗi, bootstrap phân loại lỗi (`classifyOpenError`, `lib/core/db/db_open_problem.dart`) thành `DbOpenFailure`:
+  - **transient**: `SQLITE_BUSY` 5, `LOCKED` 6, `IOERR` 10, `FULL` 13, `CANTOPEN` 14, hoặc lỗi không rõ. Home đề xuất khởi động lại.
+  - **corrupt**: `CORRUPT` 11, `NOTADB` 26.
+  - **migration**: file vẫn có `user_version` < latest (migration đã rollback). Home báo dữ liệu vẫn an toàn và chờ bản sửa. Không đề xuất khôi phục, vì snapshot giống hệt file hiện tại.
+- Khôi phục snapshot (chỉ áp dụng cho lỗi corrupt, khi còn snapshot chưa thử): Home đề xuất bản `pre-v<N>` có N lớn nhất, kèm xác nhận rằng dữ liệu thêm sau ngày chụp sẽ mất. Đồng ý thì ghi marker `db.sqlite.restore` và khởi động lại. Bootstrap hoán đổi file trước khi mở DB. Marker chỉ dùng một lần. Snapshot được đánh dấu `.tried`. File cũ (và `-journal` nếu có) được giữ lại thành `db.sqlite.failed-<ms>`, rồi bị xóa như snapshot sau 3 lần khởi động thành công. Attachment thêm sau ngày chụp sẽ thành mồ côi và bị sweep xóa.
 
 ---
 

@@ -87,42 +87,97 @@ void main() {
     expect([resets, restarts], [1, 1]);
   });
 
+  Future<List<String>> pumpOpenFailure(
+    WidgetTester tester,
+    AppFailure failure, {
+    bool withSnapshot = false,
+  }) async {
+    final calls = <String>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...reminderOverrides(FakeReminderStore()),
+          itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          initialSettingsProvider.overrideWithValue(const {
+            'onboarding_done': 'true',
+          }),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+          // The key is lost too: the open failure still wins.
+          dataUnreadableProvider.overrideWithValue(true),
+          cryptoServiceProvider.overrideWithValue(
+            const Err(CryptoFailure('no key')),
+          ),
+          openFailureProvider.overrideWithValue(failure),
+          if (withSnapshot)
+            snapshotRestoreProvider.overrideWithValue(
+              SnapshotRestore(
+                takenAt: DateTime(2026, 11, 20),
+                request: () async => calls.add('restore'),
+              ),
+            ),
+          appRestarterProvider.overrideWithValue(
+            () async => calls.add('restart'),
+          ),
+        ],
+        child: const SmartWarrantyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    return calls;
+  }
+
   testWidgets(
     'a database that failed to open offers a restart, not a restore',
     (tester) async {
-      var restarts = 0;
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            ...reminderOverrides(FakeReminderStore()),
-            itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
-            initialSettingsProvider.overrideWithValue(const {
-              'onboarding_done': 'true',
-            }),
-            settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
-            classifierRepositoryProvider.overrideWith(
-              (ref, kind) => FakeClassifierRepo(),
-            ),
-            // The key is lost too: the open failure still wins.
-            dataUnreadableProvider.overrideWithValue(true),
-            cryptoServiceProvider.overrideWithValue(
-              const Err(CryptoFailure('no key')),
-            ),
-            openFailureProvider.overrideWithValue(
-              const UnknownFailure('db open failed'),
-            ),
-            appRestarterProvider.overrideWithValue(() async => restarts++),
-          ],
-          child: const SmartWarrantyApp(),
-        ),
+      final calls = await pumpOpenFailure(
+        tester,
+        const UnknownFailure('db open failed'),
       );
-      await tester.pumpAndSettle();
       expect(find.text("Can't open your data"), findsOneWidget);
       expect(find.text("Can't read the encrypted data"), findsNothing);
       expect(find.text('Restore'), findsNothing);
+      expect(find.text('Restore earlier copy'), findsNothing);
 
       await tester.tap(find.text('Restart app'));
-      expect(restarts, 1);
+      expect(calls, ['restart']);
+    },
+  );
+
+  testWidgets('a failed migration says the data is safe', (tester) async {
+    await pumpOpenFailure(
+      tester,
+      const DbOpenFailure(DbOpenProblem.migration),
+      withSnapshot: true,
+    );
+    expect(find.textContaining('This update'), findsOneWidget);
+    expect(find.text('Restore earlier copy'), findsNothing);
+    expect(find.text('Restart app'), findsOneWidget);
+  });
+
+  testWidgets(
+    'a damaged file with a snapshot restores it after a confirmation',
+    (tester) async {
+      final calls = await pumpOpenFailure(
+        tester,
+        const DbOpenFailure(DbOpenProblem.corrupt),
+        withSnapshot: true,
+      );
+      expect(find.textContaining('11/20/2026'), findsOneWidget);
+
+      await tester.tap(find.text('Restore earlier copy'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(calls, isEmpty);
+
+      await tester.tap(find.text('Restore earlier copy'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Restore and restart'));
+      await tester.pumpAndSettle();
+      expect(calls, ['restore', 'restart']);
     },
   );
 }

@@ -173,6 +173,143 @@ void main() {
     expect(File(launchesPath(3)).readAsStringSync(), '2');
   });
 
+  group('restore', () {
+    final now = DateTime.utc(2026, 11, 27, 10);
+    final failedName = 'db.sqlite.failed-${now.millisecondsSinceEpoch}';
+
+    String readMarker(String path) {
+      final db = sqlite3.open(path);
+      try {
+        return db.select('SELECT v FROM t').single['v'] as String;
+      } finally {
+        db.close();
+      }
+    }
+
+    test('offers the newest snapshot not yet tried', () async {
+      createDb(3);
+      File(snapshotPath(2)).writeAsStringSync('v2');
+      File(snapshotPath(4)).writeAsStringSync('v4');
+      File('${snapshotPath(4)}.tried').writeAsStringSync('');
+
+      final found = await snapshots(schemaVersion: 5).restorable();
+
+      expect(found!.version, 2);
+      expect(found.file.path, snapshotPath(2));
+    });
+
+    test('offers nothing without a snapshot', () async {
+      createDb(3);
+      expect(await snapshots().restorable(), isNull);
+    });
+
+    test(
+      'swaps the snapshot in on the next start and keeps the old file',
+      () async {
+        createDb(3, marker: 'snap');
+        final s = snapshots();
+        await s.takeBeforeMigration();
+        dbFile.writeAsStringSync('damaged');
+        File('${dbFile.path}-journal').writeAsStringSync('hot journal');
+
+        await s.requestRestore(File(snapshotPath(3)));
+        await s.applyPendingRestore(now);
+
+        expect(readMarker(dbFile.path), 'snap');
+        expect(readMarker(snapshotPath(3)), 'snap');
+        expect(
+          File(p.join(dir.path, failedName)).readAsStringSync(),
+          'damaged',
+        );
+        expect(
+          File(p.join(dir.path, '$failedName-journal')).readAsStringSync(),
+          'hot journal',
+        );
+        expect(File('${dbFile.path}-journal').existsSync(), isFalse);
+        expect(await s.restorable(), isNull, reason: 'tried once');
+      },
+    );
+
+    test('runs once: the marker is gone after the swap', () async {
+      createDb(3, marker: 'snap');
+      final s = snapshots();
+      await s.takeBeforeMigration();
+      await s.requestRestore(File(snapshotPath(3)));
+      await s.applyPendingRestore(now);
+
+      await s.applyPendingRestore(now.add(const Duration(minutes: 1)));
+
+      expect(names().where((n) => n.contains('failed-')), [failedName]);
+    });
+
+    test('finishes a swap that a crash cut off between the renames', () async {
+      createDb(3, marker: 'snap');
+      File('${dbFile.path}.restoring')
+          .writeAsBytesSync(dbFile.readAsBytesSync());
+      dbFile.renameSync('${dbFile.path}.failed-1');
+
+      await snapshots().applyPendingRestore(now);
+
+      expect(readMarker(dbFile.path), 'snap');
+      expect(File('${dbFile.path}.restoring').existsSync(), isFalse);
+    });
+
+    test('drops a copy that a crash cut off before the swap', () async {
+      createDb(3);
+      File('${dbFile.path}.restoring').writeAsStringSync('partial');
+
+      await snapshots().applyPendingRestore(now);
+
+      expect(names(), ['db.sqlite']);
+    });
+
+    test('does nothing without a marker', () async {
+      createDb(3);
+      await snapshots().applyPendingRestore(now);
+      expect(names(), ['db.sqlite']);
+    });
+
+    test('ignores a marker that names something else', () async {
+      createDb(3);
+      File('${dbFile.path}.restore').writeAsStringSync('../elsewhere');
+
+      await snapshots().applyPendingRestore(now);
+
+      expect(names(), ['db.sqlite']);
+      expect(warnings(), hasLength(1));
+    });
+
+    test(
+      'a failed copy keeps the current file and is logged, not thrown',
+      () async {
+        createDb(3);
+        Directory(snapshotPath(3)).createSync();
+        File('${dbFile.path}.restore').writeAsStringSync('db.sqlite.pre-v3');
+
+        await snapshots().applyPendingRestore(now);
+
+        expect(readMarker(dbFile.path), 'a');
+        expect(names().where((n) => n.contains('failed-')), isEmpty);
+        expect(warnings(), hasLength(1));
+      },
+    );
+
+    test('the kept file is deleted after 3 successful starts', () async {
+      createDb(3);
+      final s = snapshots();
+      await s.takeBeforeMigration();
+      await s.requestRestore(File(snapshotPath(3)));
+      await s.applyPendingRestore(now);
+      File(p.join(dir.path, '$failedName-journal')).writeAsStringSync('j');
+
+      for (var i = 0; i < 3; i++) {
+        await s.recordSuccessfulStart();
+      }
+
+      expect(names(), ['db.sqlite']);
+    });
+  });
+
   test('a failed migration keeps the snapshot and its count', () async {
     createDb(3);
     final s = snapshots();

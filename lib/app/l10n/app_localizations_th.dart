@@ -2384,6 +2384,31 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dbUnavailableAction => 'รีสตาร์ทแอป';
 
   @override
+  String get dbMigrationFailedBody =>
+      'การอัปเดตนี้เปิดข้อมูลของคุณไม่ได้ ข้อมูลของคุณยังปลอดภัยอยู่ในโทรศัพท์เครื่องนี้ โปรดอัปเดตแอปอีกครั้งเมื่อมีการแก้ไข';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'ไฟล์ข้อมูลของคุณเสียหาย ยังมีสำเนาจากวันที่ $date ที่สร้างไว้ก่อนการอัปเดตครั้งล่าสุดอยู่ในโทรศัพท์เครื่องนี้';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'กู้คืนสำเนาก่อนหน้า';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'กู้คืนสำเนาจากวันที่ $date ไหม';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'รายการและไฟล์ที่เพิ่มหลังวันที่ $date จะหายไป จากนั้นแอปจะเริ่มใหม่';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'กู้คืนและเริ่มใหม่';
+
+  @override
   String get settingsLanguageTitle => 'ภาษา';
 
   @override

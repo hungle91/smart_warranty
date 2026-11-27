@@ -2438,6 +2438,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dbUnavailableAction => 'Перезапустить приложение';
 
   @override
+  String get dbMigrationFailedBody =>
+      'Это обновление не смогло открыть ваши данные. Данные по-прежнему в безопасности на этом телефоне. Обновите приложение снова, когда выйдет исправление.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'Файл данных повреждён. Копия от $date, сделанная до последнего обновления, всё ещё есть на этом телефоне.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Восстановить прежнюю копию';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'Восстановить копию от $date?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'Предметы и файлы, добавленные после $date, будут потеряны. Затем приложение перезапустится.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Восстановить и перезапустить';
+
+  @override
   String get settingsLanguageTitle => 'Язык';
 
   @override

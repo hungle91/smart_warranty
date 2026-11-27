@@ -2446,6 +2446,31 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dbUnavailableAction => 'App opnieuw starten';
 
   @override
+  String get dbMigrationFailedBody =>
+      'Deze update kon je gegevens niet openen. Je gegevens staan nog veilig op deze telefoon. Werk de app opnieuw bij zodra er een oplossing is.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'Je gegevensbestand is beschadigd. Een kopie van $date, gemaakt vóór de laatste update, staat nog op deze telefoon.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Eerdere kopie herstellen';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'Kopie van $date herstellen?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'Items en bestanden die na $date zijn toegevoegd, gaan verloren. De app start daarna opnieuw.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Herstellen en opnieuw starten';
+
+  @override
   String get settingsLanguageTitle => 'Taal';
 
   @override

@@ -2398,6 +2398,31 @@ class AppLocalizationsMs extends AppLocalizations {
   String get dbUnavailableAction => 'Mulakan semula apl';
 
   @override
+  String get dbMigrationFailedBody =>
+      'Kemas kini ini tidak dapat membuka data anda. Data anda masih selamat dalam telefon ini. Kemas kini apl sekali lagi apabila pembetulan tersedia.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'Fail data anda rosak. Salinan dari $date, dibuat sebelum kemas kini terakhir, masih ada dalam telefon ini.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Pulihkan salinan terdahulu';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'Pulihkan salinan dari $date?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'Item dan fail yang ditambah selepas $date akan hilang. Apl akan dimulakan semula selepas itu.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Pulihkan dan mulakan semula';
+
+  @override
   String get settingsLanguageTitle => 'Bahasa';
 
   @override

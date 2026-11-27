@@ -693,6 +693,12 @@
   "dbUnavailableTitle": "データを開けません",
   "dbUnavailableBody": "データはこのスマートフォンに残っていますが、アプリで開けませんでした。アプリを再起動してもう一度お試しください。",
   "dbUnavailableAction": "アプリを再起動",
+  "dbMigrationFailedBody": "このアップデートではデータを開けませんでした。データはこの端末に安全に残っています。修正版が出たらアプリを再度アップデートしてください。",
+  "dbCorruptBody": "データファイルが破損しています。前回のアップデート前に作成された {date} のコピーがこの端末に残っています。",
+  "dbSnapshotRestoreAction": "以前のコピーを復元",
+  "dbSnapshotRestoreTitle": "{date} のコピーを復元しますか？",
+  "dbSnapshotRestoreBody": "{date} 以降に追加したアイテムとファイルは失われます。その後アプリが再起動します。",
+  "dbSnapshotRestoreConfirm": "復元して再起動",
   "settingsLanguageTitle": "言語",
   "settingsLanguageSystem": "システムのデフォルト"
 }

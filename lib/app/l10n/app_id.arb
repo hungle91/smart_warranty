@@ -693,6 +693,12 @@
   "dbUnavailableTitle": "Data Anda tidak dapat dibuka",
   "dbUnavailableBody": "Data Anda masih ada di ponsel ini, tetapi aplikasi tidak dapat membukanya. Mulai ulang aplikasi untuk mencoba lagi.",
   "dbUnavailableAction": "Mulai ulang aplikasi",
+  "dbMigrationFailedBody": "Pembaruan ini tidak dapat membuka data Anda. Data Anda masih aman di ponsel ini. Perbarui aplikasi lagi saat perbaikan tersedia.",
+  "dbCorruptBody": "File data Anda rusak. Salinan dari {date}, dibuat sebelum pembaruan terakhir, masih ada di ponsel ini.",
+  "dbSnapshotRestoreAction": "Pulihkan salinan sebelumnya",
+  "dbSnapshotRestoreTitle": "Pulihkan salinan dari {date}?",
+  "dbSnapshotRestoreBody": "Barang dan file yang ditambahkan setelah {date} akan hilang. Aplikasi akan dimulai ulang setelahnya.",
+  "dbSnapshotRestoreConfirm": "Pulihkan dan mulai ulang",
   "settingsLanguageTitle": "Bahasa",
   "settingsLanguageSystem": "Default sistem"
 }

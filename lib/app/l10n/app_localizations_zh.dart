@@ -2313,6 +2313,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dbUnavailableAction => '重启应用';
 
   @override
+  String get dbMigrationFailedBody =>
+      '此次更新无法打开你的数据。你的数据仍安全地保存在这部手机上。修复版本发布后请再次更新应用。';
+
+  @override
+  String dbCorruptBody(String date) {
+    return '你的数据文件已损坏。手机上仍有一份 $date 的副本，是在上次更新前创建的。';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => '恢复之前的副本';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return '要恢复 $date 的副本吗？';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return '$date 之后添加的物品和文件将会丢失。之后应用会重新启动。';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => '恢复并重新启动';
+
+  @override
   String get settingsLanguageTitle => '语言';
 
   @override
@@ -4640,6 +4665,31 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get dbUnavailableAction => '重新啟動應用程式';
+
+  @override
+  String get dbMigrationFailedBody =>
+      '此次更新無法開啟你的資料。你的資料仍安全地保存在這支手機上。修正版本推出後請再次更新應用程式。';
+
+  @override
+  String dbCorruptBody(String date) {
+    return '你的資料檔已損毀。手機上仍有一份 $date 的副本，是在上次更新前建立的。';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => '還原先前的副本';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return '要還原 $date 的副本嗎？';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return '$date 之後新增的物品和檔案將會遺失。之後應用程式會重新啟動。';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => '還原並重新啟動';
 
   @override
   String get settingsLanguageTitle => '語言';

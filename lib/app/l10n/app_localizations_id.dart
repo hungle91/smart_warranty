@@ -2399,6 +2399,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get dbUnavailableAction => 'Mulai ulang aplikasi';
 
   @override
+  String get dbMigrationFailedBody =>
+      'Pembaruan ini tidak dapat membuka data Anda. Data Anda masih aman di ponsel ini. Perbarui aplikasi lagi saat perbaikan tersedia.';
+
+  @override
+  String dbCorruptBody(String date) {
+    return 'File data Anda rusak. Salinan dari $date, dibuat sebelum pembaruan terakhir, masih ada di ponsel ini.';
+  }
+
+  @override
+  String get dbSnapshotRestoreAction => 'Pulihkan salinan sebelumnya';
+
+  @override
+  String dbSnapshotRestoreTitle(String date) {
+    return 'Pulihkan salinan dari $date?';
+  }
+
+  @override
+  String dbSnapshotRestoreBody(String date) {
+    return 'Barang dan file yang ditambahkan setelah $date akan hilang. Aplikasi akan dimulai ulang setelahnya.';
+  }
+
+  @override
+  String get dbSnapshotRestoreConfirm => 'Pulihkan dan mulai ulang';
+
+  @override
   String get settingsLanguageTitle => 'Bahasa';
 
   @override

@@ -40,17 +40,22 @@ class DbSnapshots {
   }
 
   /// The count lives in a sidecar file because a failed migration leaves the
-  /// app on an in-memory database.
+  /// app on an in-memory database. Files kept aside by a restore count too.
   Future<void> recordSuccessfulStart() async {
     try {
-      final pattern = RegExp('^${RegExp.escape(_name)}\\.pre-v\\d+\$');
+      final pattern = RegExp(
+        '^${RegExp.escape(_name)}\\.(pre-v\\d+|failed-\\d+)\$',
+      );
       await for (final entity in dbFile.parent.list()) {
         if (entity is! File || !pattern.hasMatch(_baseName(entity))) continue;
         final counter = File('${entity.path}.launches');
         final count = await _readCount(counter) + 1;
         if (count >= keepForLaunches) {
           await entity.delete();
-          if (await counter.exists()) await counter.delete();
+          for (final suffix in ['.launches', '.tried', '-journal']) {
+            final sidecar = File('${entity.path}$suffix');
+            if (await sidecar.exists()) await sidecar.delete();
+          }
         } else {
           await counter.writeAsString('$count');
         }
@@ -59,6 +64,91 @@ class DbSnapshots {
       _log.warning('db snapshot cleanup failed', e, st);
     }
   }
+
+  /// The newest snapshot a damaged database can be replaced with. One that a
+  /// restore already used is not offered again.
+  Future<({File file, int version, DateTime takenAt})?> restorable() async {
+    try {
+      ({File file, int version, DateTime takenAt})? best;
+      await for (final entity in dbFile.parent.list()) {
+        final match = _snapshotName.firstMatch(_baseName(entity));
+        if (entity is! File || match == null) continue;
+        if (await File('${entity.path}.tried').exists()) continue;
+        final version = int.parse(match.group(1)!);
+        if (best != null && best.version >= version) continue;
+        best = (
+          file: entity,
+          version: version,
+          takenAt: await entity.lastModified(),
+        );
+      }
+      return best;
+    } on Object catch (e, st) {
+      _log.warning('listing snapshots failed', e, st);
+      return null;
+    }
+  }
+
+  /// The swap happens in [applyPendingRestore] on the next start, before
+  /// anything in the app opens the file.
+  Future<void> requestRestore(File snapshot) =>
+      _marker.writeAsString(_baseName(snapshot));
+
+  /// Never throws. Runs once per request: the marker goes first, so a restore
+  /// that fails or crashes does not loop. The replaced file is kept aside as
+  /// `failed-<ms>` and deleted like a snapshot.
+  Future<void> applyPendingRestore(DateTime now) async {
+    final temp = File('${dbFile.path}.restoring');
+    final journal = File('${dbFile.path}-journal');
+    File? movedDb;
+    File? movedJournal;
+    try {
+      // A full copy only waits as `.restoring` once db.sqlite is moved aside,
+      // so a crash between the two renames is finished here. Without it the
+      // app would start empty and later delete the kept file.
+      if (await temp.exists()) {
+        if (await dbFile.exists()) {
+          await temp.delete();
+        } else {
+          await temp.rename(dbFile.path);
+        }
+      }
+      if (!await _marker.exists()) return;
+      final name = (await _marker.readAsString()).trim();
+      await _marker.delete();
+      if (!_snapshotName.hasMatch(name)) {
+        throw FormatException('not a snapshot name', name);
+      }
+      final snapshot = File('${dbFile.parent.path}/$name');
+      await snapshot.copy(temp.path);
+      await File('${snapshot.path}.tried').writeAsString('');
+      final failed = '${dbFile.path}.failed-${now.millisecondsSinceEpoch}';
+      // A hot journal left next to the snapshot would be rolled into it.
+      if (await journal.exists()) {
+        movedJournal = await journal.rename('$failed-journal');
+      }
+      if (await dbFile.exists()) movedDb = await dbFile.rename(failed);
+      await temp.rename(dbFile.path);
+    } on Object catch (e, st) {
+      _log.warning('db snapshot restore failed', e, st);
+      try {
+        if (await temp.exists()) await temp.delete();
+        if (movedDb != null && !await dbFile.exists()) {
+          await movedDb.rename(dbFile.path);
+        }
+        if (movedJournal != null && !await journal.exists()) {
+          await movedJournal.rename(journal.path);
+        }
+      } on Object catch (e, st) {
+        _log.warning('undoing a failed restore failed', e, st);
+      }
+    }
+  }
+
+  File get _marker => File('${dbFile.path}.restore');
+
+  RegExp get _snapshotName =>
+      RegExp('^${RegExp.escape(_name)}\\.pre-v(\\d+)\$');
 
   String get _name => _baseName(dbFile);
 
