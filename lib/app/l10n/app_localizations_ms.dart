@@ -1750,6 +1750,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Sandaran ini melebihi 2 GB. Simpan imej kecil sahaja untuk mengecilkannya.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Sandaran ini masih melebihi 2 GB kerana resit dan dokumen kekal asal.';
+
+  @override
   String get backupContinue => 'Teruskan';
 
   @override
@@ -1874,7 +1878,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Fail lebih kecil, kira-kira $size. Resit juga disimpan sebagai imej kecil sahaja.';
+    return 'Fail lebih kecil, kira-kira $size. Resit kekal dalam saiz penuh.';
   }
 
   @override
@@ -1943,7 +1947,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get restoreNoFiles => 'Sandaran ini tiada foto atau resit.';
 
   @override
-  String get restoreThumbsOnly => 'Sandaran ini hanya menyimpan imej kecil.';
+  String get restoreThumbsOnly =>
+      'Sesetengah foto dalam sandaran ini hanya imej kecil.';
 
   @override
   String get restoreUpdateExisting =>

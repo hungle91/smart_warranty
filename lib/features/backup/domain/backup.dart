@@ -37,8 +37,9 @@ class BackupOptions {
   /// Free backups leave the attachment files out.
   final bool includeFiles;
 
-  /// Keep the thumbnail instead of the original image, to make the file
-  /// smaller. Ignored when [includeFiles] is false.
+  /// Keep the thumbnail instead of the original for plain photos, to make the
+  /// file smaller. Receipts and documents always keep the original, as proof
+  /// for a warranty claim. Ignored when [includeFiles] is false.
   final bool thumbnailsOnly;
 }
 
@@ -48,7 +49,11 @@ class BackupFileRef {
     required this.size,
     required this.blobPath,
     this.thumbPath,
+    this.thumbnail = false,
   });
+
+  /// Whether the backup holds the thumbnail rather than the original.
+  final bool thumbnail;
 
   final String id;
 
@@ -99,8 +104,9 @@ class BackupEstimate {
 abstract interface class BackupSource {
   Future<Result<BackupData>> read(BackupOptions options);
 
-  /// Bytes of one attachment (or its thumbnail), in pieces.
-  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options);
+  /// Bytes of one attachment, or its thumbnail when [BackupFileRef.thumbnail]
+  /// says so, in pieces.
+  Stream<List<int>> openFile(BackupFileRef file);
 }
 
 sealed class BackupEvent {

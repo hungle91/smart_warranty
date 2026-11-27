@@ -31,7 +31,6 @@ class _Session extends RestoreSession {
         zip: File('/tmp/none.zip'),
         tables: const {},
         usableFiles: const {},
-        thumbnailsOnly: false,
         preview: preview,
       );
 
@@ -98,7 +97,7 @@ _Session _session({
     missingFiles: missing,
     corruptedFiles: const [],
     attachmentsIncluded: attachments,
-    thumbnailsOnly: thumbs,
+    hasThumbnails: thumbs,
   ),
 );
 

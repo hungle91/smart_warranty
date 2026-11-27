@@ -1769,6 +1769,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta copia de seguridad supera los 2 GB. Conserve solo las miniaturas para reducirla.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Esta copia sigue superando los 2 GB porque los recibos y documentos conservan sus originales.';
+
+  @override
   String get backupContinue => 'Continuar';
 
   @override
@@ -1906,7 +1910,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Archivo más pequeño, unos $size. Los recibos también se guardan solo como miniatura.';
+    return 'Archivo más pequeño, unos $size. Los recibos se guardan completos.';
   }
 
   @override
@@ -1978,7 +1982,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get restoreThumbsOnly =>
-      'Esta copia de seguridad solo conserva miniaturas.';
+      'Algunas fotos de esta copia son solo miniaturas.';
 
   @override
   String get restoreUpdateExisting =>

@@ -3049,6 +3049,12 @@ abstract class AppLocalizations {
   /// **'This backup is over 2 GB. Keep thumbnails only to make it smaller.'**
   String get backupTooLarge;
 
+  /// No description provided for @backupTooLargeThumbs.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is still over 2 GB because receipts and documents keep their originals.'**
+  String get backupTooLargeThumbs;
+
   /// No description provided for @backupContinue.
   ///
   /// In en, this message translates to:
@@ -3268,7 +3274,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupThumbsOnlyBody.
   ///
   /// In en, this message translates to:
-  /// **'Smaller file, about {size}. Receipts are also kept as thumbnails only.'**
+  /// **'Smaller file, about {size}. Receipts stay in full.'**
   String backupThumbsOnlyBody(String size);
 
   /// No description provided for @backupEncryptedNote.
@@ -3376,7 +3382,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreThumbsOnly.
   ///
   /// In en, this message translates to:
-  /// **'This backup keeps thumbnails only.'**
+  /// **'Some photos in this backup are thumbnails only.'**
   String get restoreThumbsOnly;
 
   /// No description provided for @restoreUpdateExisting.

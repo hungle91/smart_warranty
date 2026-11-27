@@ -1777,6 +1777,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sicherung ist größer als 2 GB. Behalten Sie nur Vorschaubilder, um sie zu verkleinern.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Diese Sicherung ist immer noch größer als 2 GB, weil Belege und Dokumente im Original bleiben.';
+
+  @override
   String get backupContinue => 'Weiter';
 
   @override
@@ -1915,7 +1919,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Kleinere Datei, etwa $size. Auch Belege werden nur als Vorschaubild gespeichert.';
+    return 'Kleinere Datei, etwa $size. Belege bleiben in voller Größe.';
   }
 
   @override
@@ -1985,7 +1989,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sicherung enthält keine Fotos oder Belege.';
 
   @override
-  String get restoreThumbsOnly => 'Diese Sicherung enthält nur Vorschaubilder.';
+  String get restoreThumbsOnly =>
+      'Einige Fotos in dieser Sicherung sind nur Vorschaubilder.';
 
   @override
   String get restoreUpdateExisting =>

@@ -1706,6 +1706,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupTooLarge => '이 백업이 2GB를 넘어요. 썸네일만 저장하면 크기를 줄일 수 있어요.';
 
   @override
+  String get backupTooLargeThumbs => '영수증과 문서는 원본을 유지하므로 이 백업은 여전히 2GB를 넘어요.';
+
+  @override
   String get backupContinue => '계속';
 
   @override
@@ -1827,7 +1830,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return '파일이 더 작아져 약 $size이에요. 영수증도 썸네일로만 저장돼요.';
+    return '파일이 작아져요(약 $size). 영수증은 원본 그대로 보관돼요.';
   }
 
   @override
@@ -1892,7 +1895,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoreNoFiles => '이 백업에는 사진이나 영수증이 없어요.';
 
   @override
-  String get restoreThumbsOnly => '이 백업에는 썸네일만 들어 있어요.';
+  String get restoreThumbsOnly => '이 백업의 일부 사진은 썸네일만 있어요.';
 
   @override
   String get restoreUpdateExisting => '백업이 더 최신이면 이미 있는 물품을 업데이트';

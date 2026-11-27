@@ -60,6 +60,8 @@ class _Job implements BackupJob {
 class _Writer implements BackupWriter {
   final starts = <(String, BackupOptions)>[];
   final jobs = <_Job>[];
+  var fullBytes = 180 * 1024 * 1024;
+  var thumbBytes = 20 * 1024 * 1024;
 
   @override
   Future<Result<BackupEstimate>> estimate(BackupOptions options) async => Ok(
@@ -69,8 +71,8 @@ class _Writer implements BackupWriter {
       bytes: !options.includeFiles
           ? 30 * 1024
           : options.thumbnailsOnly
-          ? 20 * 1024 * 1024
-          : 180 * 1024 * 1024,
+          ? thumbBytes
+          : fullBytes,
     ),
   );
 
@@ -297,9 +299,7 @@ void main() {
     await pump(tester, entitlement: Entitlement.premium);
     expect(find.text('~180'), findsOneWidget);
     expect(
-      find.text(
-        'Smaller file, about 20 MB. Receipts are also kept as thumbnails only.',
-      ),
+      find.text('Smaller file, about 20 MB. Receipts stay in full.'),
       findsOneWidget,
     );
     await tester.tap(find.byType(Checkbox));
@@ -310,6 +310,30 @@ void main() {
     await tester.tap(next());
     await tester.pump();
     expect(writer.starts.single.$2.thumbnailsOnly, isTrue);
+  });
+
+  testWidgets('over 2 GB warns, and still warns with thumbnails if receipts '
+      'keep it large', (tester) async {
+    writer
+      ..fullBytes = backupSoftLimitBytes + 1
+      ..thumbBytes = backupSoftLimitBytes + 1;
+    await pump(tester, entitlement: Entitlement.premium);
+    expect(find.textContaining('Keep thumbnails only to'), findsOneWidget);
+
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Keep thumbnails only to'), findsNothing);
+    expect(find.textContaining('still over 2 GB'), findsOneWidget);
+  });
+
+  testWidgets('thumbnails that bring it under 2 GB clear the warning', (
+    tester,
+  ) async {
+    writer.fullBytes = backupSoftLimitBytes + 1;
+    await pump(tester, entitlement: Entitlement.premium);
+    await tester.tap(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2 GB'), findsNothing);
   });
 
   Future<void> runToSave(WidgetTester tester) async {

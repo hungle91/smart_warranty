@@ -1789,6 +1789,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ta kopia ma ponad 2 GB. Zachowaj tylko miniatury, aby była mniejsza.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Ta kopia nadal przekracza 2 GB, bo paragony i dokumenty zachowują oryginały.';
+
+  @override
   String get backupContinue => 'Dalej';
 
   @override
@@ -1912,7 +1916,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Mniejszy plik, około $size. Paragony też zostaną zapisane tylko jako miniatury.';
+    return 'Mniejszy plik, około $size. Paragony zostają w pełnej wersji.';
   }
 
   @override
@@ -1982,7 +1986,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get restoreNoFiles => 'Ta kopia nie zawiera zdjęć ani paragonów.';
 
   @override
-  String get restoreThumbsOnly => 'Ta kopia zawiera tylko miniatury.';
+  String get restoreThumbsOnly =>
+      'Niektóre zdjęcia w tej kopii to tylko miniatury.';
 
   @override
   String get restoreUpdateExisting =>

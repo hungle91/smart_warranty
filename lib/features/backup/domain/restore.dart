@@ -19,7 +19,7 @@ class RestorePreview {
     required this.missingFiles,
     required this.corruptedFiles,
     required this.attachmentsIncluded,
-    required this.thumbnailsOnly,
+    required this.hasThumbnails,
   });
 
   final int newItems;
@@ -30,7 +30,9 @@ class RestorePreview {
 
   final List<String> corruptedFiles;
   final bool attachmentsIncluded;
-  final bool thumbnailsOnly;
+
+  /// Some files are thumbnails rather than originals (design section 6.6).
+  final bool hasThumbnails;
 }
 
 class RestoreSummary {
@@ -58,7 +60,6 @@ class RestoreSession {
     required this.zip,
     required this.tables,
     required this.usableFiles,
-    required this.thumbnailsOnly,
     required this.preview,
   });
 
@@ -67,7 +68,6 @@ class RestoreSession {
   final Map<String, List<Map<String, dynamic>>> tables;
 
   final Map<String, String> usableFiles;
-  final bool thumbnailsOnly;
   final RestorePreview preview;
 
   Future<void> dispose() async {

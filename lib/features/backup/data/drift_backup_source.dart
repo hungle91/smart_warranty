@@ -5,6 +5,7 @@ import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/files/attachment_store.dart';
 import '../../../core/utils/result.dart';
+import '../../attachments/domain/attachment.dart';
 import '../domain/backup.dart';
 
 const _thumbEstimateBytes = 64 * 1024;
@@ -13,8 +14,7 @@ BackupEstimate estimateOf(BackupData data, BackupOptions options) {
   final bytes = options.includeFiles
       ? data.files.fold<int>(
           0,
-          (sum, f) =>
-              sum + (options.thumbnailsOnly ? _thumbEstimateBytes : f.size),
+          (sum, f) => sum + (f.thumbnail ? _thumbEstimateBytes : f.size),
         )
       : 0;
   return BackupEstimate(
@@ -100,13 +100,17 @@ class DriftBackupSource implements BackupSource {
       final files = <BackupFileRef>[];
       if (options.includeFiles) {
         for (final a in attachments) {
-          if (options.thumbnailsOnly && a.thumbPath == null) continue;
           files.add(
             BackupFileRef(
               id: a.id,
               size: a.sizeBytes,
               blobPath: a.blobPath,
               thumbPath: a.thumbPath,
+              thumbnail:
+                  options.thumbnailsOnly &&
+                  a.thumbPath != null &&
+                  a.kind == AttachmentKind.photo.code &&
+                  a.mimeType.startsWith('image/'),
             ),
           );
         }
@@ -143,12 +147,12 @@ class DriftBackupSource implements BackupSource {
   }
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options) async* {
+  Stream<List<int>> openFile(BackupFileRef file) async* {
     final store = _store;
     if (store is! Ok<AttachmentStore>) {
       throw StateError('attachment store unavailable');
     }
-    if (options.thumbnailsOnly) {
+    if (file.thumbnail) {
       final thumb = await store.value.readThumbnail(file.id, file.thumbPath!);
       if (thumb is! Ok<Uint8List>) {
         throw StateError('thumbnail unreadable: ${file.id}');

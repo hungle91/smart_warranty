@@ -164,7 +164,7 @@ class _PreviewStep extends ConsumerWidget {
         if (!preview.attachmentsIncluded) ...[
           const SizedBox(height: Space.sm),
           Text(l.restoreNoFiles),
-        ] else if (preview.thumbnailsOnly) ...[
+        ] else if (preview.hasThumbnails) ...[
           const SizedBox(height: Space.sm),
           Text(l.restoreThumbsOnly),
         ],

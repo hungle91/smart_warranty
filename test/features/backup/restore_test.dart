@@ -155,8 +155,19 @@ class _Env {
         ),
       )) as Ok<Item>).value;
 
-  Future<void> attach(String id, String itemId, Uint8List bytes) async {
-    final put = await store.put(id, bytes, Uint8List.fromList([1, 2, 3]));
+  Future<void> attach(
+    String id,
+    String itemId,
+    Uint8List bytes, {
+    Uint8List? thumb,
+    String kind = 'PHOTO',
+    String mimeType = 'image/jpeg',
+  }) async {
+    final put = await store.put(
+      id,
+      bytes,
+      thumb ?? Uint8List.fromList([1, 2, 3]),
+    );
     final stored = (put as Ok<StoredFiles>).value;
     await db
         .into(db.attachments)
@@ -164,8 +175,8 @@ class _Env {
           AttachmentsCompanion.insert(
             id: id,
             itemId: itemId,
-            kind: 'PHOTO',
-            mimeType: 'image/jpeg',
+            kind: kind,
+            mimeType: mimeType,
             fileName: '$id.jpg',
             blobPath: stored.blobPath,
             thumbPath: Value(stored.thumbPath),
@@ -293,6 +304,79 @@ void main() {
     }
     expect(sync.syncAllCalls, 1);
     expect(leftovers(), isEmpty);
+  });
+
+  test('thumbnails only restores photos as thumbnails and receipts in full, '
+      'with size, hash and type taken from the restored bytes', () async {
+    final washer = await source.add('Washer');
+    final thumb = sampleJpg(w: 32, h: 32);
+    final receipt = sampleJpg(w: 640, h: 480);
+    final mislabelled = sampleJpg(w: 64, h: 64);
+    await source.attach('photo', washer.id, sampleJpg(), thumb: thumb);
+    await source.attach(
+      'receipt',
+      washer.id,
+      receipt,
+      thumb: thumb,
+      kind: 'RECEIPT',
+    );
+    // A PDF that older backups wrote as its JPEG thumbnail.
+    await source.attach(
+      'legacy',
+      washer.id,
+      mislabelled,
+      thumb: thumb,
+      mimeType: 'application/pdf',
+    );
+
+    final file = await backup(
+      source,
+      options: const BackupOptions(thumbnailsOnly: true),
+    );
+    final session = await open(file);
+    expect(session.preview.hasThumbnails, isTrue);
+    await session.dispose();
+    await restore(file);
+
+    final rows = {
+      for (final r in await target.db.select(target.db.attachments).get())
+        r.id: r,
+    };
+    final expected = {
+      'photo': thumb,
+      'receipt': receipt,
+      'legacy': mislabelled,
+    };
+    for (final MapEntry(key: id, value: bytes) in expected.entries) {
+      final r = rows[id]!;
+      final read = await target.store.readBytes(id, r.blobPath);
+      expect((read as Ok<Uint8List>).value, bytes, reason: id);
+      expect(r.sizeBytes, bytes.length, reason: id);
+      expect(r.sha256, await _sha(bytes), reason: id);
+      expect(r.mimeType, 'image/jpeg', reason: id);
+    }
+  });
+
+  test('a full backup has no thumbnails', () async {
+    final washer = await source.add('Washer');
+    await source.attach('a1', washer.id, sampleJpg());
+    final session = await open(await backup(source));
+    expect(session.preview.hasThumbnails, isFalse);
+    await session.dispose();
+  });
+
+  test('a file entry without its own flag follows the old global one', () {
+    expect(isThumbnailEntry({'id': 'a'}, {'thumbnailsOnly': true}), isTrue);
+    expect(isThumbnailEntry({'id': 'a'}, {'thumbnailsOnly': false}), isFalse);
+    expect(isThumbnailEntry({'id': 'a'}, {}), isFalse);
+    expect(
+      isThumbnailEntry({'thumbnail': false}, {'thumbnailsOnly': true}),
+      isFalse,
+    );
+    expect(
+      isThumbnailEntry({'thumbnail': true}, {'thumbnailsOnly': false}),
+      isTrue,
+    );
   });
 
   test('apply reports progress over the planned files', () async {

@@ -1749,6 +1749,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह बैकअप 2 GB से बड़ा है। इसे छोटा करने के लिए केवल थंबनेल रखें।';
 
   @override
+  String get backupTooLargeThumbs =>
+      'यह बैकअप अब भी 2 GB से बड़ा है, क्योंकि रसीदें और दस्तावेज़ मूल रूप में रहते हैं।';
+
+  @override
   String get backupContinue => 'आगे बढ़ें';
 
   @override
@@ -1883,7 +1887,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'छोटी फ़ाइल, लगभग $size। रसीदें भी सिर्फ़ थंबनेल के रूप में रहेंगी।';
+    return 'छोटी फ़ाइल, लगभग $size। रसीदें पूरी गुणवत्ता में रहती हैं।';
   }
 
   @override
@@ -1952,7 +1956,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get restoreNoFiles => 'इस बैकअप में कोई फ़ोटो या रसीद नहीं है।';
 
   @override
-  String get restoreThumbsOnly => 'इस बैकअप में केवल थंबनेल हैं।';
+  String get restoreThumbsOnly => 'इस बैकअप की कुछ फ़ोटो केवल थंबनेल हैं।';
 
   @override
   String get restoreUpdateExisting =>

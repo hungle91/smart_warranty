@@ -1787,6 +1787,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Копия больше 2 ГБ. Оставьте только миниатюры, чтобы уменьшить её.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Эта копия всё ещё больше 2 ГБ, потому что чеки и документы сохраняются в оригинале.';
+
+  @override
   String get backupContinue => 'Далее';
 
   @override
@@ -1909,7 +1913,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Файл меньше, около $size. Чеки тоже сохранятся только как миниатюры.';
+    return 'Файл меньше, около $size. Чеки сохраняются полностью.';
   }
 
   @override
@@ -1978,7 +1982,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get restoreNoFiles => 'В этой копии нет фото и чеков.';
 
   @override
-  String get restoreThumbsOnly => 'В этой копии только миниатюры.';
+  String get restoreThumbsOnly =>
+      'Некоторые фото в этой копии — только миниатюры.';
 
   @override
   String get restoreUpdateExisting =>

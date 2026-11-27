@@ -1758,6 +1758,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This backup is over 2 GB. Keep thumbnails only to make it smaller.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'This backup is still over 2 GB because receipts and documents keep their originals.';
+
+  @override
   String get backupContinue => 'Continue';
 
   @override
@@ -1892,7 +1896,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Smaller file, about $size. Receipts are also kept as thumbnails only.';
+    return 'Smaller file, about $size. Receipts stay in full.';
   }
 
   @override
@@ -1961,7 +1965,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreNoFiles => 'This backup has no photos or receipts.';
 
   @override
-  String get restoreThumbsOnly => 'This backup keeps thumbnails only.';
+  String get restoreThumbsOnly =>
+      'Some photos in this backup are thumbnails only.';
 
   @override
   String get restoreUpdateExisting =>

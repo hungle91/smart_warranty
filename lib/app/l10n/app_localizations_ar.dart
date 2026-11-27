@@ -1795,6 +1795,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تتجاوز هذه النسخة الاحتياطية 2 غيغابايت. احتفظ بالصور المصغرة فقط لتقليل حجمها.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'لا تزال هذه النسخة الاحتياطية أكبر من 2 غيغابايت لأن الإيصالات والمستندات تحتفظ بأصولها.';
+
+  @override
   String get backupContinue => 'متابعة';
 
   @override
@@ -1918,7 +1922,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'ملف أصغر، حوالي $size. الإيصالات أيضًا تُحفظ كصور مصغرة فقط.';
+    return 'ملف أصغر، حوالي $size. تبقى الإيصالات بحجمها الكامل.';
   }
 
   @override
@@ -1990,7 +1994,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get restoreThumbsOnly =>
-      'تحتفظ هذه النسخة الاحتياطية بالصور المصغرة فقط.';
+      'بعض الصور في هذه النسخة الاحتياطية مصغّرة فقط.';
 
   @override
   String get restoreUpdateExisting =>

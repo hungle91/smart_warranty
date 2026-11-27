@@ -1768,6 +1768,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Este backup tem mais de 2 GB. Mantenha apenas miniaturas para reduzi-lo.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Este backup ainda passa de 2 GB porque recibos e documentos mantêm os originais.';
+
+  @override
   String get backupContinue => 'Continuar';
 
   @override
@@ -1902,7 +1906,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Arquivo menor, cerca de $size. Os recibos também ficam só como miniatura.';
+    return 'Arquivo menor, cerca de $size. Os recibos ficam completos.';
   }
 
   @override
@@ -1971,7 +1975,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get restoreNoFiles => 'Este backup não tem fotos nem recibos.';
 
   @override
-  String get restoreThumbsOnly => 'Este backup contém apenas miniaturas.';
+  String get restoreThumbsOnly =>
+      'Algumas fotos deste backup são apenas miniaturas.';
 
   @override
   String get restoreUpdateExisting =>

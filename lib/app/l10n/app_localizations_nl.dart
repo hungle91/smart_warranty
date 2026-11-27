@@ -1770,6 +1770,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Deze back-up is groter dan 2 GB. Bewaar alleen miniaturen om hem kleiner te maken.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Deze back-up is nog steeds groter dan 2 GB, omdat bonnen en documenten hun origineel houden.';
+
+  @override
   String get backupContinue => 'Doorgaan';
 
   @override
@@ -1905,7 +1909,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Kleiner bestand, ongeveer $size. Bonnen worden ook alleen als miniatuur bewaard.';
+    return 'Kleiner bestand, ongeveer $size. Bonnen blijven volledig.';
   }
 
   @override
@@ -1974,7 +1978,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get restoreNoFiles => 'Deze back-up bevat geen foto’s of bonnen.';
 
   @override
-  String get restoreThumbsOnly => 'Deze back-up bevat alleen miniaturen.';
+  String get restoreThumbsOnly =>
+      'Sommige foto\'s in deze back-up zijn alleen miniaturen.';
 
   @override
   String get restoreUpdateExisting =>

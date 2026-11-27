@@ -1777,6 +1777,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette sauvegarde dépasse 2 Go. Conservez uniquement les miniatures pour l’alléger.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Cette sauvegarde dépasse toujours 2 Go, car les reçus et documents gardent leurs originaux.';
+
+  @override
   String get backupContinue => 'Continuer';
 
   @override
@@ -1913,7 +1917,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Fichier plus léger, environ $size. Les reçus sont aussi gardés en miniature seulement.';
+    return 'Fichier plus petit, environ $size. Les reçus restent en taille réelle.';
   }
 
   @override
@@ -1986,7 +1990,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get restoreThumbsOnly =>
-      'Cette sauvegarde ne conserve que les miniatures.';
+      'Certaines photos de cette sauvegarde ne sont que des miniatures.';
 
   @override
   String get restoreUpdateExisting =>

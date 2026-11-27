@@ -57,7 +57,7 @@ class _Inspected {
     required this.missing,
     required this.corrupted,
     required this.attachmentsIncluded,
-    required this.thumbnailsOnly,
+    required this.hasThumbnails,
   });
 
   final BackupTables tables;
@@ -65,7 +65,7 @@ class _Inspected {
   final List<String> missing;
   final List<String> corrupted;
   final bool attachmentsIncluded;
-  final bool thumbnailsOnly;
+  final bool hasThumbnails;
 }
 
 class BackupReader {
@@ -137,14 +137,13 @@ class BackupReader {
       zip: zip,
       tables: inspected.tables,
       usableFiles: inspected.usable,
-      thumbnailsOnly: inspected.thumbnailsOnly,
       preview: RestorePreview(
         newItems: ids.length - existing,
         existingItems: existing,
         missingFiles: inspected.missing,
         corruptedFiles: inspected.corrupted,
         attachmentsIncluded: inspected.attachmentsIncluded,
-        thumbnailsOnly: inspected.thumbnailsOnly,
+        hasThumbnails: inspected.hasThumbnails,
       ),
     );
   }
@@ -240,12 +239,19 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
       missing: missing,
       corrupted: corrupted,
       attachmentsIncluded: manifest['attachmentsIncluded'] != false,
-      thumbnailsOnly: manifest['thumbnailsOnly'] == true,
+      hasThumbnails: listed.values.any((f) => isThumbnailEntry(f, manifest)),
     );
   } finally {
     input.closeSync();
   }
 }
+
+/// Whether a manifest file entry holds a thumbnail rather than the original.
+/// Older backups had only the global flag, which then covered every file.
+bool isThumbnailEntry(
+  Map<String, dynamic> entry,
+  Map<String, dynamic> manifest,
+) => (entry['thumbnail'] ?? manifest['thumbnailsOnly']) == true;
 
 BackupTables _readTables(Archive archive) {
   final tables = <String, List<Map<String, dynamic>>>{};

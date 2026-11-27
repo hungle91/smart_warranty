@@ -1105,6 +1105,7 @@
   },
   "backupThumbsOnly": "Keep thumbnails only",
   "backupTooLarge": "This backup is over 2 GB. Keep thumbnails only to make it smaller.",
+  "backupTooLargeThumbs": "This backup is still over 2 GB because receipts and documents keep their originals.",
   "backupContinue": "Continue",
   "backupPasswordLabel": "Password",
   "backupPasswordConfirm": "Confirm password",
@@ -1179,7 +1180,7 @@
       }
     }
   },
-  "backupThumbsOnlyBody": "Smaller file, about {size}. Receipts are also kept as thumbnails only.",
+  "backupThumbsOnlyBody": "Smaller file, about {size}. Receipts stay in full.",
   "@backupThumbsOnlyBody": {
     "placeholders": {
       "size": {
@@ -1247,7 +1248,7 @@
     }
   },
   "restoreNoFiles": "This backup has no photos or receipts.",
-  "restoreThumbsOnly": "This backup keeps thumbnails only.",
+  "restoreThumbsOnly": "Some photos in this backup are thumbnails only.",
   "restoreUpdateExisting": "Update items I already have if the backup is newer",
   "restoreAction": "Restore",
   "restoring": "Restoring…",

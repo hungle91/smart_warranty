@@ -1753,6 +1753,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Cadangan ini lebih dari 2 GB. Simpan thumbnail saja agar lebih kecil.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Cadangan ini masih lebih dari 2 GB karena struk dan dokumen tetap disimpan aslinya.';
+
+  @override
   String get backupContinue => 'Lanjut';
 
   @override
@@ -1876,7 +1880,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'File lebih kecil, sekitar $size. Struk juga hanya disimpan sebagai gambar mini.';
+    return 'File lebih kecil, sekitar $size. Struk tetap dalam ukuran penuh.';
   }
 
   @override
@@ -1945,7 +1949,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get restoreNoFiles => 'Cadangan ini tidak berisi foto atau struk.';
 
   @override
-  String get restoreThumbsOnly => 'Cadangan ini hanya menyimpan thumbnail.';
+  String get restoreThumbsOnly =>
+      'Beberapa foto di cadangan ini hanya berupa thumbnail.';
 
   @override
   String get restoreUpdateExisting =>

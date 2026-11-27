@@ -1713,6 +1713,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bản sao lưu này lớn hơn 2 GB. Hãy chỉ giữ ảnh thu nhỏ để file nhỏ hơn.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Bản sao lưu này vẫn lớn hơn 2 GB vì hóa đơn và tài liệu giữ nguyên bản.';
+
+  @override
   String get backupContinue => 'Tiếp tục';
 
   @override
@@ -1835,7 +1839,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Tệp nhỏ hơn, còn khoảng $size. Hóa đơn cũng chỉ còn ảnh thu nhỏ.';
+    return 'Tệp nhỏ hơn, còn khoảng $size. Hóa đơn vẫn giữ nguyên bản.';
   }
 
   @override
@@ -1905,7 +1909,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get restoreNoFiles => 'Bản sao lưu không gồm ảnh và hóa đơn.';
 
   @override
-  String get restoreThumbsOnly => 'Bản sao lưu này chỉ giữ ảnh thu nhỏ.';
+  String get restoreThumbsOnly =>
+      'Một số ảnh trong bản sao lưu này chỉ còn ảnh thu nhỏ.';
 
   @override
   String get restoreUpdateExisting =>

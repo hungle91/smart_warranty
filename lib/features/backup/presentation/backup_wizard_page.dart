@@ -265,9 +265,14 @@ class _ContentStep extends ConsumerWidget {
             value: state.thumbnailsOnly,
             onChanged: (v) => controller.setThumbnailsOnly(v ?? false),
           ),
-          if (estimate.exceedsSoftLimit && !state.thumbnailsOnly) ...[
+          if (state.exceedsSoftLimit) ...[
             const SizedBox(height: Space.lg),
-            WarningCard(tone: WarningTone.caution, text: l.backupTooLarge),
+            WarningCard(
+              tone: WarningTone.caution,
+              text: state.thumbnailsOnly
+                  ? l.backupTooLargeThumbs
+                  : l.backupTooLarge,
+            ),
           ],
         ] else if (estimate.files > 0)
           WarningCard(

@@ -1741,6 +1741,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'ข้อมูลสำรองนี้ใหญ่กว่า 2 GB เก็บเฉพาะภาพย่อเพื่อให้เล็กลง';
 
   @override
+  String get backupTooLargeThumbs =>
+      'ข้อมูลสำรองนี้ยังใหญ่กว่า 2 GB เพราะใบเสร็จและเอกสารยังเก็บเป็นต้นฉบับ';
+
+  @override
   String get backupContinue => 'ต่อไป';
 
   @override
@@ -1863,7 +1867,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'ไฟล์เล็กลง ประมาณ $size ใบเสร็จจะเหลือเพียงภาพย่อเช่นกัน';
+    return 'ไฟล์เล็กลง ประมาณ $size ใบเสร็จยังคงเป็นต้นฉบับ';
   }
 
   @override
@@ -1933,7 +1937,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get restoreNoFiles => 'ข้อมูลสำรองนี้ไม่มีรูปภาพหรือใบเสร็จ';
 
   @override
-  String get restoreThumbsOnly => 'ข้อมูลสำรองนี้เก็บเฉพาะภาพย่อ';
+  String get restoreThumbsOnly => 'รูปบางรูปในข้อมูลสำรองนี้เป็นเพียงภาพย่อ';
 
   @override
   String get restoreUpdateExisting =>

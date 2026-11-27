@@ -1695,6 +1695,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupTooLarge => '此备份超过 2 GB。仅保留缩略图可以让它变小。';
 
   @override
+  String get backupTooLargeThumbs => '由于收据和文档保留原件，此备份仍超过 2 GB。';
+
+  @override
   String get backupContinue => '继续';
 
   @override
@@ -1814,7 +1817,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return '文件更小，约 $size。收据也只保留缩略图。';
+    return '文件更小，约 $size。收据保留原件。';
   }
 
   @override
@@ -1877,7 +1880,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restoreNoFiles => '此备份不含照片或收据。';
 
   @override
-  String get restoreThumbsOnly => '此备份仅保留了缩略图。';
+  String get restoreThumbsOnly => '此备份中的部分照片仅为缩略图。';
 
   @override
   String get restoreUpdateExisting => '如果备份更新，则更新我已有的物品';
@@ -4049,6 +4052,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get backupTooLarge => '此備份超過 2 GB。請只保留縮圖以縮小檔案。';
 
   @override
+  String get backupTooLargeThumbs => '由於收據和文件保留原檔，此備份仍超過 2 GB。';
+
+  @override
   String get backupContinue => '繼續';
 
   @override
@@ -4168,7 +4174,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return '檔案更小，約 $size。收據也只保留縮圖。';
+    return '檔案更小，約 $size。收據保留原檔。';
   }
 
   @override
@@ -4231,7 +4237,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get restoreNoFiles => '此備份不含相片或收據。';
 
   @override
-  String get restoreThumbsOnly => '此備份只保留縮圖。';
+  String get restoreThumbsOnly => '此備份中的部分照片僅為縮圖。';
 
   @override
   String get restoreUpdateExisting => '若備份較新，更新我已有的物品';

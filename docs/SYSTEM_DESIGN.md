@@ -584,7 +584,11 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 - **Không dùng DEK cục bộ** cho backup. Backup chỉ phụ thuộc mật khẩu, nên restore được trên máy mới.
 - Ghi theo stream (ZIP → cipher → file tạm `cache/backups/<…>.swbackup`), không giữ toàn bộ trong RAM. Chạy trong isolate. Sau đó người dùng chọn nơi lưu: `MainActivity` mở `ACTION_CREATE_DOCUMENT` và chép file tạm sang (channel `com.xocami.smart_warranty/storage`, method `saveToDocument`). File tạm được giữ đến khi rời wizard (để nút Chia sẻ dùng), và bị dọn khi app khởi động hoặc trong job hằng ngày nếu cũ hơn 1 giờ (`TempDirs`, §6.1).
 - Gặp field mã hóa không đọc được thì ghi field đó là rỗng và báo số field bị bỏ, không chặn cả bản backup.
-- Giới hạn mềm 2 GB. Nếu lớn hơn, cảnh báo và cho chọn bỏ ảnh gốc, chỉ giữ thumbnail.
+- Giới hạn mềm 2 GB. Nếu lớn hơn, cảnh báo và cho chọn bỏ ảnh gốc, chỉ giữ thumbnail. Cảnh báo dựa trên ước lượng của lựa chọn đang chọn, nên vẫn có thể hiện khi đã chọn thumbnail.
+- "Chỉ giữ ảnh thu nhỏ" chỉ áp dụng cho ảnh thường: tệp phải có `kind = PHOTO`, `mime_type` là `image/*` và có thumbnail. Hóa đơn, giấy tờ, PDF và tệp không có thumbnail luôn giữ bản gốc, vì đó là bằng chứng khi đi bảo hành.
+  - Mỗi entry trong `manifest.files` có cờ `thumbnail`.
+  - Cờ toàn cục `thumbnailsOnly` nghĩa là "có ít nhất một thumbnail", để bản app cũ vẫn đọc được. Bản sao lưu cũ chỉ có cờ toàn cục, khi đó cờ áp cho mọi tệp.
+  - Khi restore, `size_bytes`, `sha256` và `mime_type` lấy từ bytes được khôi phục.
 
 **Restore (merge):**
 

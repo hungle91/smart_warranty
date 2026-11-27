@@ -42,21 +42,21 @@ class _Source implements BackupSource {
         files: [
           if (options.includeFiles)
             for (final e in files.entries)
-              if (!options.thumbnailsOnly || thumbs.containsKey(e.key))
-                BackupFileRef(
-                  id: e.key,
-                  size: e.value.length,
-                  blobPath: 'x',
-                  thumbPath: thumbs.containsKey(e.key) ? 't' : null,
-                ),
+              BackupFileRef(
+                id: e.key,
+                size: e.value.length,
+                blobPath: 'x',
+                thumbPath: thumbs.containsKey(e.key) ? 't' : null,
+                thumbnail: options.thumbnailsOnly && thumbs.containsKey(e.key),
+              ),
         ],
       ),
     );
   }
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options) async* {
-    final bytes = options.thumbnailsOnly ? thumbs[file.id]! : files[file.id]!;
+  Stream<List<int>> openFile(BackupFileRef file) async* {
+    final bytes = file.thumbnail ? thumbs[file.id]! : files[file.id]!;
     for (var i = 0; i < bytes.length; i += 50000) {
       yield bytes.sublist(i, min(i + 50000, bytes.length));
     }
@@ -159,6 +159,7 @@ void main() {
         expect(listed[e.key]['sha256'], await _sha(e.value));
         expect(listed[e.key]['size'], e.value.length);
         expect(listed[e.key]['path'], 'files/${e.key}');
+        expect(listed[e.key]['thumbnail'], isFalse);
       }
       expect(
         utf8.decode(zip.findFile('data/items.jsonl')!.content),
@@ -178,7 +179,7 @@ void main() {
     expect(manifest(zip)['files'], isEmpty);
   });
 
-  test('thumbnails only swaps the originals for thumbnails', () async {
+  test('thumbnails only marks each file it shrank in the manifest', () async {
     final thumb = _bytes(300, 9);
     final events = await run(
       writer(
@@ -192,9 +193,22 @@ void main() {
     final zip = await open(events.last as BackupReady);
     final m = manifest(zip);
     expect(m['thumbnailsOnly'], isTrue);
-    expect([for (final f in m['files']) f['id']], ['f1']);
+    expect(
+      {for (final f in m['files']) f['id']: f['thumbnail']},
+      {'f1': true, 'f2': false},
+    );
     expect(zip.findFile('files/f1')!.content, thumb);
-    expect(zip.findFile('files/f2'), isNull);
+    expect(zip.findFile('files/f2')!.content, _bytes(5000, 2));
+  });
+
+  test('thumbnails only with nothing to shrink says no thumbnails', () async {
+    final events = await run(
+      writer(_Source(files: {'f1': _bytes(5000, 1)})),
+      options: const BackupOptions(thumbnailsOnly: true),
+    );
+    final m = manifest(await open(events.last as BackupReady));
+    expect(m['thumbnailsOnly'], isFalse);
+    expect(m['files'].single['thumbnail'], isFalse);
   });
 
   test('a password under 8 characters is refused', () async {
@@ -345,10 +359,10 @@ class _GatedSource extends _Source {
   final started = Completer<void>();
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options) async* {
+  Stream<List<int>> openFile(BackupFileRef file) async* {
     if (!started.isCompleted) started.complete();
     await gate.future;
-    yield* super.openFile(file, options);
+    yield* super.openFile(file);
   }
 }
 
@@ -370,7 +384,7 @@ class _BigSource implements BackupSource {
   );
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options) async* {
+  Stream<List<int>> openFile(BackupFileRef file) async* {
     final piece = Uint8List(64 * 1024)..fillRange(0, 64 * 1024, 7);
     for (var sent = 0; sent < file.size; sent += piece.length) {
       yield piece;
@@ -389,10 +403,10 @@ class _FlakySource extends _Source {
   final Set<String> breakMidway;
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file, BackupOptions options) async* {
+  Stream<List<int>> openFile(BackupFileRef file) async* {
     if (unreadable.contains(file.id)) throw const FileSystemException('gone');
     var n = 0;
-    await for (final piece in super.openFile(file, options)) {
+    await for (final piece in super.openFile(file)) {
       yield piece;
       if (breakMidway.contains(file.id) && ++n == 1) {
         throw const FileSystemException('disk error');

@@ -293,7 +293,7 @@ class _Job implements BackupJob {
       var size = 0;
       final ok = await entry(
         'files/${file.id}',
-        w.source.openFile(file, _options),
+        w.source.openFile(file),
         skipUnreadable: true,
         onBytes: (piece) {
           hash.add(piece);
@@ -311,6 +311,7 @@ class _Job implements BackupJob {
         'path': 'files/${file.id}',
         'sha256': _hex((await hash.hash()).bytes),
         'size': size,
+        'thumbnail': file.thumbnail,
       });
     }
 
@@ -322,7 +323,9 @@ class _Job implements BackupJob {
       'createdAt': now.toUtc().toIso8601String(),
       'counts': data.counts,
       'attachmentsIncluded': _options.includeFiles,
-      'thumbnailsOnly': _options.includeFiles && _options.thumbnailsOnly,
+      // Each file says whether it is a thumbnail; this summary is what app
+      // versions before the per-file flag read.
+      'thumbnailsOnly': manifestFiles.any((f) => f['thumbnail'] == true),
       'files': manifestFiles,
     };
     final wrote = await entry(

@@ -82,8 +82,12 @@ class RestoreService {
           ...a,
           'blobPath': stored.blobPath,
           'thumbPath': stored.thumbPath,
-          if (session.thumbnailsOnly) 'sizeBytes': bytes.length,
-          if (session.thumbnailsOnly) 'sha256': session.usableFiles[id],
+          // The file may be a thumbnail, or an old backup's thumbnail of a
+          // PDF: describe what was stored. The hash was checked against
+          // these bytes when the backup was opened.
+          'sizeBytes': bytes.length,
+          'sha256': session.usableFiles[id],
+          'mimeType': processed.value.mimeType,
         });
         attachmentRows.add(row.toCompanion(false));
       }

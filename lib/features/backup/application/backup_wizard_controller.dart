@@ -69,6 +69,9 @@ class BackupWizardState {
       ? thumbBytes ?? estimate!.bytes
       : estimate!.bytes;
 
+  /// Receipts keep their originals, so thumbnails alone may not be enough.
+  bool get exceedsSoftLimit => (bytes ?? 0) > backupSoftLimitBytes;
+
   BackupWizardState copyWith({
     BackupStage? stage,
     bool? full,

@@ -74,6 +74,8 @@ void main() {
     required Uint8List bytes,
     Uint8List? thumb,
     bool deleted = false,
+    String kind = 'PHOTO',
+    String mimeType = 'image/jpeg',
   }) async {
     final stored =
         ((await store.put(id, bytes, thumb)) as Ok<StoredFiles>).value;
@@ -83,8 +85,8 @@ void main() {
           AttachmentsCompanion.insert(
             id: id,
             itemId: itemId,
-            kind: 'PHOTO',
-            mimeType: 'image/jpeg',
+            kind: kind,
+            mimeType: mimeType,
             fileName: '$id.jpg',
             blobPath: stored.blobPath,
             thumbPath: Value(stored.thumbPath),
@@ -149,28 +151,57 @@ void main() {
     await attach('a1', live.id, bytes: bytes);
     final data = await read();
     final out = BytesBuilder();
-    await for (final c in source.openFile(
-      data.files.single,
-      const BackupOptions(),
-    )) {
+    await for (final c in source.openFile(data.files.single)) {
       out.add(c);
     }
     expect(out.takeBytes(), bytes);
+    expect(data.files.single.thumbnail, isFalse);
   });
 
-  test('thumbnails only keeps just the thumbnails', () async {
+  test('thumbnails only shrinks photos and keeps receipts, PDFs and files '
+      'without a thumbnail', () async {
     final live = await add('Live');
     final thumb = Uint8List.fromList([9, 9, 9]);
-    await attach('a1', live.id, bytes: Uint8List(1000), thumb: thumb);
-    await attach('a2', live.id, bytes: Uint8List(1000));
+    Uint8List original(int seed) => Uint8List.fromList(List.filled(1000, seed));
+    await attach('photo', live.id, bytes: original(1), thumb: thumb);
+    await attach(
+      'receipt',
+      live.id,
+      bytes: original(2),
+      thumb: thumb,
+      kind: 'RECEIPT',
+    );
+    await attach(
+      'pdf',
+      live.id,
+      bytes: original(3),
+      thumb: thumb,
+      mimeType: 'application/pdf',
+    );
+    await attach('bare', live.id, bytes: original(4));
     const options = BackupOptions(thumbnailsOnly: true);
+
     final data = await read(options);
-    expect([for (final f in data.files) f.id], ['a1']);
-    final out = BytesBuilder();
-    await for (final c in source.openFile(data.files.single, options)) {
-      out.add(c);
+
+    final byId = {for (final f in data.files) f.id: f};
+    expect(byId.keys, unorderedEquals(['photo', 'receipt', 'pdf', 'bare']));
+    expect(
+      {for (final f in data.files) f.id: f.thumbnail},
+      {'photo': true, 'receipt': false, 'pdf': false, 'bare': false},
+    );
+    Future<List<int>> bytesOf(String id) async {
+      final out = BytesBuilder();
+      await for (final c in source.openFile(byId[id]!)) {
+        out.add(c);
+      }
+      return out.takeBytes();
     }
-    expect(out.takeBytes(), thumb);
+
+    expect(await bytesOf('photo'), thumb);
+    expect(await bytesOf('receipt'), original(2));
+    expect(await bytesOf('pdf'), original(3));
+    expect(await bytesOf('bare'), original(4));
+    expect(estimateOf(data, options).bytes, 64 * 1024 + 3 * 1000);
   });
 
   test('without files nothing is listed and the estimate is zero', () async {

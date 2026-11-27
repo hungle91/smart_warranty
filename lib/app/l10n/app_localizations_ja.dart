@@ -1706,6 +1706,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupTooLarge => 'このバックアップは2 GBを超えています。サムネイルのみ保存すると小さくなります。';
 
   @override
+  String get backupTooLargeThumbs =>
+      'レシートと書類は元のまま保存されるため、このバックアップはまだ 2 GB を超えています。';
+
+  @override
   String get backupContinue => '続ける';
 
   @override
@@ -1827,7 +1831,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'ファイルが小さくなり、約$sizeです。レシートもサムネイルのみになります。';
+    return 'ファイルが小さくなります（約 $size）。レシートは元のまま保存されます。';
   }
 
   @override
@@ -1892,7 +1896,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get restoreNoFiles => 'このバックアップには写真やレシートが含まれていません。';
 
   @override
-  String get restoreThumbsOnly => 'このバックアップにはサムネイルのみが含まれています。';
+  String get restoreThumbsOnly => 'このバックアップの一部の写真はサムネイルのみです。';
 
   @override
   String get restoreUpdateExisting => 'バックアップの方が新しい場合、登録済みのアイテムを更新する';

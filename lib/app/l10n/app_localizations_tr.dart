@@ -1749,6 +1749,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu yedek 2 GB’tan büyük. Küçültmek için yalnızca küçük resimleri tutun.';
 
   @override
+  String get backupTooLargeThumbs =>
+      'Fişler ve belgeler orijinal kaldığı için bu yedek hâlâ 2 GB\'tan büyük.';
+
+  @override
   String get backupContinue => 'Devam';
 
   @override
@@ -1871,7 +1875,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String backupThumbsOnlyBody(String size) {
-    return 'Daha küçük dosya, yaklaşık $size. Fişler de yalnızca küçük resim olarak tutulur.';
+    return 'Daha küçük dosya, yaklaşık $size. Fişler tam boyutta kalır.';
   }
 
   @override
@@ -1940,7 +1944,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restoreNoFiles => 'Bu yedekte fotoğraf veya fiş yok.';
 
   @override
-  String get restoreThumbsOnly => 'Bu yedekte yalnızca küçük resimler var.';
+  String get restoreThumbsOnly =>
+      'Bu yedekteki bazı fotoğraflar yalnızca küçük resimdir.';
 
   @override
   String get restoreUpdateExisting =>
