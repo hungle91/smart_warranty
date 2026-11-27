@@ -31,7 +31,7 @@ const jsonld = JSON.stringify({
 write("index.html", fill(read("src/index.src.html")).replaceAll("{{SITE}}", site).replace("{{JSONLD}}", jsonld));
 
 function md(src) {
-  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/support@xocami\.com/g, "<!--email_off-->support@xocami.com<!--/email_off-->");
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/support@xocami\.com/g, '<a href="mailto:support@xocami.com"><!--email_off-->support@xocami.com<!--/email_off--></a>');
   const out = []; let list = null;
   const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
   for (const line of src.split(/\r?\n/)) {
