@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thêm đồ (mở rộng)</title>
+<title>Add item (expanded)</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
@@ -14,57 +14,57 @@ a{color:inherit;text-decoration:none}
 <body>
 <div style="--bg:#F6FAF9;--card:#FFFFFF;--cont:#EEF4F3;--on:#0F172A;--onv:#475569;--pri:#0F766E;--onpri:#FFFFFF;--pc:#E3F4F1;--onpc:#0B4F4A;--out:#6B7F7C;--ov:#CBD5D3;--err:#B91C1C;--okt:#166534; position:relative; width:390px; height:1870px; overflow:hidden; background:var(--bg); color:var(--on); font-family:'Be Vietnam Pro',Roboto,sans-serif; font-size:16px">
   <div style="display:flex; align-items:center; gap:4px; padding:8px 8px 0">
-    <a href="03-home.html" aria-label="Đóng" style="width:48px; height:48px; display:flex; align-items:center; justify-content:center">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <a href="03-home.html" aria-label="Close" style="width:48px; height:48px; display:flex; align-items:center; justify-content:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
     </a>
-    <h1 style="margin:0; font-size:22px; line-height:28px; font-weight:600">Thêm đồ</h1>
+    <h1 style="margin:0; font-size:22px; line-height:28px; font-weight:600">Add item</h1>
   </div>
 
   <div style="padding:8px 16px 0; display:flex; flex-direction:column; gap:16px">
     <div style="display:flex; gap:8px">
-      <div style="width:64px; height:64px; border-radius:12px; background:var(--pc); color:var(--pri); display:flex; align-items:center; justify-content:center" role="img" aria-label="Ảnh đã chọn">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v11H3zM8 21h8"/></svg>
+      <div style="width:64px; height:64px; border-radius:12px; background:var(--pc); color:var(--pri); display:flex; align-items:center; justify-content:center" role="img" aria-label="Selected photo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v11H3zM8 21h8"></path></svg>
       </div>
-      <a href="#" style="min-height:64px; padding:0 14px; border-radius:12px; border:1px dashed var(--out); display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pri)">+ Ảnh</a>
-      <a href="#" style="min-height:64px; padding:0 14px; border-radius:12px; border:1px dashed var(--out); display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pri)">+ Hóa đơn</a>
+      <a href="#" style="min-height:64px; padding:0 14px; border-radius:12px; border:1px dashed var(--out); display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pri)">+ Photo</a>
+      <a href="#" style="min-height:64px; padding:0 14px; border-radius:12px; border:1px dashed var(--out); display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--pri)">+ Receipt</a>
     </div>
 
     <label style="display:block">
-      <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Tên đồ <span style="color:var(--err)">*</span> <span style="font-weight:400; color:var(--onv)">(bắt buộc)</span></span>
-      <input type="text" value="Máy lạnh Daikin" style="width:100%; height:56px; border-radius:12px; border:2px solid var(--pri); background:var(--cont); padding:0 16px; font:inherit; color:var(--on)">
+      <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Item name <span style="color:var(--err)">*</span> <span style="font-weight:400; color:var(--onv)">(required)</span></span>
+      <input type="text" value="Daikin air conditioner" style="width:100%; height:56px; border-radius:12px; border:2px solid var(--pri); background:var(--cont); padding:0 16px; font:inherit; color:var(--on)">
     </label>
 
     <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px">
       <label style="display:block">
-        <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Danh mục</span>
-        <span style="height:56px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 16px; display:flex; align-items:center; justify-content:space-between; font-size:16px">Điện lạnh <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Category</span>
+        <span style="height:56px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 16px; display:flex; align-items:center; justify-content:space-between; font-size:16px">Cooling <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
       </label>
       <label style="display:block">
-        <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Phòng</span>
-        <span style="height:56px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 16px; display:flex; align-items:center; justify-content:space-between; font-size:16px">Phòng ngủ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span style="display:block; font-size:14px; font-weight:600; margin-bottom:6px">Room</span>
+        <span style="height:56px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 16px; display:flex; align-items:center; justify-content:space-between; font-size:16px">Bedroom <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
       </label>
     </div>
 
     <div style="background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
-      <h2 style="margin:0; font-size:16px; font-weight:600">Mua hàng</h2>
-      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Ngày mua</span>
-        <span style="position:relative; display:block"><input type="text" value="12/11/2026" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on); padding-right:44px">
-          <span style="position:absolute; right:12px; top:0; height:48px; display:flex; align-items:center; color:var(--onv)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></span></label>
+      <h2 style="margin:0; font-size:16px; font-weight:600">Purchase</h2>
+      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Purchase date</span>
+        <span style="position:relative; display:block"><input type="text" value="Nov 12, 2026" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on); padding-right:44px">
+          <span style="position:absolute; right:12px; top:0; height:48px; display:flex; align-items:center; color:var(--onv)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span></span></label>
       <div style="display:grid; grid-template-columns:minmax(0, 1fr) 104px; gap:12px">
-        <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Giá</span>
-          <input type="text" inputmode="decimal" value="14.990.000" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on); font-variant-numeric:tabular-nums"></label>
-        <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Tiền tệ</span>
-          <span style="height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:600">VND <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
+        <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Price</span>
+          <input type="text" inputmode="decimal" value="14,990,000" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on); font-variant-numeric:tabular-nums"></label>
+        <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Currency</span>
+          <span style="height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:600">VND <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
       </div>
-      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Nơi mua</span>
-          <input type="text" value="Điện Máy Xanh" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label>
+      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Retailer</span>
+          <input type="text" value="Best Electronics" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label>
     </div>
 
     <div style="background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
-      <h2 style="margin:0; font-size:16px; font-weight:600">Bảo hành</h2>
+      <h2 style="margin:0; font-size:16px; font-weight:600">Warranty</h2>
       <div style="display:flex; border:1px solid var(--out); border-radius:24px; overflow:hidden">
-        <span style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:14px; font-weight:600; background:var(--pc); color:var(--onpc); border-right:1px solid var(--out)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Số tháng</span>
-        <span style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600">Ngày hết hạn</span>
+        <span style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:14px; font-weight:600; background:var(--pc); color:var(--onpc); border-right:1px solid var(--out)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Months</span>
+        <span style="flex:1; height:44px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600">Expiry date</span>
       </div>
       <div style="display:flex; gap:8px">
         
@@ -77,46 +77,46 @@ a{color:inherit;text-decoration:none}
           <span style="height:40px; min-width:48px; padding:0 14px; display:flex; align-items:center; justify-content:center; border-radius:12px; font-size:14px; font-weight:600;border:1px solid var(--out);">36</span>
         
       </div>
-      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Số tháng</span>
+      <label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Months</span>
           <input type="text" value="24" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on); font-variant-numeric:tabular-nums"></label>
       <div style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--okt); font-weight:600">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
-        <span>Hết hạn 12/11/2028</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"></path></svg>
+        <span>Expires Nov 12, 2028</span>
       </div>
     </div>
 
     <div style="background:var(--card); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:4px; box-shadow:0 1px 2px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.06)">
-      <h2 style="margin:0 0 4px; font-size:16px; font-weight:600">Nhắc hạn</h2>
+      <h2 style="margin:0 0 4px; font-size:16px; font-weight:600">Reminders</h2>
       <div style="display:flex; align-items:center; gap:12px; min-height:48px">
-        <label for="rem" style="flex:1; font-size:16px">Nhắc hạn cho đồ này</label>
+        <label for="rem" style="flex:1; font-size:16px">Remind me about this warranty</label>
         <span style="position:relative; width:52px; height:32px; flex:none">
-          <input id="rem" type="checkbox" checked aria-label="Nhắc hạn cho đồ này" style="position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer">
+          <input id="rem" type="checkbox" checked="" aria-label="Remind me about this warranty" style="position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer">
           <span style="position:absolute; inset:0; border-radius:16px; background:var(--pri)"></span>
           <span style="position:absolute; left:24px; top:4px; width:24px; height:24px; border-radius:12px; background:var(--onpri)"></span>
         </span>
       </div>
       <div style="display:flex; align-items:center; gap:12px; min-height:48px">
-        <span style="flex:1; font-size:14px; color:var(--onv)">Nhắc trước: 30, 7, 0 ngày</span>
-        <a href="#" aria-label="Sửa mốc nhắc" style="width:48px; height:48px; display:flex; align-items:center; justify-content:center; margin:-4px -8px -4px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></a>
+        <span style="flex:1; font-size:14px; color:var(--onv)">Remind: 30, 7, 0 days before</span>
+        <a href="#" aria-label="Edit reminder days" style="width:48px; height:48px; display:flex; align-items:center; justify-content:center; margin:-4px -8px -4px 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></a>
       </div>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:0">
-      <a href="06-item-form.html" aria-expanded="true" style="min-height:52px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; border-top:1px solid var(--ov)">Chi tiết sản phẩm <span style="color:var(--onv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></a>
-      <div style="display:flex; flex-direction:column; gap:12px; padding:4px 0 16px"><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Hãng</span>
+      <a href="06-item-form.html" aria-expanded="true" style="min-height:52px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; border-top:1px solid var(--ov)">Product details <span style="color:var(--onv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span></a>
+      <div style="display:flex; flex-direction:column; gap:12px; padding:4px 0 16px"><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Brand</span>
           <input type="text" value="Daikin" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Model</span>
-          <input type="text" value="FTKF35XVMV" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Số serial</span>
-          <input type="text" value="SN-4821-0937" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Mã vạch</span>
+          <input type="text" value="FTKF35XVMV" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Serial number</span>
+          <input type="text" value="SN-4821-0937" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Barcode</span>
           <input type="text" value="8934567890123" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label></div>
-      <a href="06-item-form.html" aria-expanded="true" style="min-height:52px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; border-top:1px solid var(--ov)">Hóa đơn &amp; ghi chú <span style="color:var(--onv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></a>
-      <div style="display:flex; flex-direction:column; gap:12px; padding:4px 0 16px"><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Số hóa đơn</span>
-          <input type="text" value="HD-0012345" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Ghi chú</span>
-          <textarea style="width:100%; height:96px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:12px; font:inherit; color:var(--on); resize:none">Lắp ngày 15/11, thợ hẹn vệ sinh sau 6 tháng.</textarea></label></div>
+      <a href="06-item-form.html" aria-expanded="true" style="min-height:52px; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:600; border-top:1px solid var(--ov)">Receipt &amp; notes <span style="color:var(--onv)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span></a>
+      <div style="display:flex; flex-direction:column; gap:12px; padding:4px 0 16px"><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Invoice number</span>
+          <input type="text" value="HD-0012345" style="width:100%; height:48px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:0 12px; font:inherit; color:var(--on)"></label><label style="display:block"><span style="display:block; font-size:12px; font-weight:600; color:var(--onv); margin-bottom:4px">Notes</span>
+          <textarea style="width:100%; height:96px; border-radius:12px; border:1px solid var(--out); background:var(--cont); padding:12px; font:inherit; color:var(--on); resize:none">Installed Nov 15. Technician will clean it in 6 months.</textarea></label></div>
     </div>
   </div>
 
   <div style="position:absolute; left:0; right:0; bottom:0; padding:12px 16px 24px; background:var(--cont); box-shadow:0 -4px 16px rgba(15,23,42,.10)">
-    <a href="07-item-detail.html" style="height:56px; border-radius:16px; background:var(--pri); color:var(--onpri); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:600">Lưu</a>
+    <a href="07-item-detail.html" style="height:56px; border-radius:16px; background:var(--pri); color:var(--onpri); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:600">Save</a>
   </div>
 </div>
 </body>
