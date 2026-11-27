@@ -29,6 +29,9 @@ class DbSnapshots {
       );
       try {
         await dbFile.copy(temp.path);
+        // restorable() reports this as the date the snapshot was taken, so
+        // it must not depend on whether copy keeps the source's time.
+        await temp.setLastModified(DateTime.now());
         await temp.rename(target.path);
       } on Object {
         if (await temp.exists()) await temp.delete();
@@ -94,11 +97,18 @@ class DbSnapshots {
   Future<void> requestRestore(File snapshot) =>
       _marker.writeAsString(_baseName(snapshot));
 
-  /// Never throws. Runs once per request: the marker goes first, so a restore
-  /// that fails or crashes does not loop. The replaced file is kept aside as
-  /// `failed-<ms>` and deleted like a snapshot.
+  /// True from [requestRestore] until the swap is done: the marker stays until
+  /// the copy exists, and the copy until it replaces db.sqlite. Background
+  /// isolates must not open the file meanwhile.
+  Future<bool> restorePending() async =>
+      await _marker.exists() || await _restoring.exists();
+
+  /// Never throws. Runs once per request: the marker is deleted before the
+  /// swap, and on any error, so a restore that fails does not loop. The
+  /// replaced file is kept aside as `failed-<ms>` and deleted like a
+  /// snapshot.
   Future<void> applyPendingRestore(DateTime now) async {
-    final temp = File('${dbFile.path}.restoring');
+    final temp = _restoring;
     final journal = File('${dbFile.path}-journal');
     File? movedDb;
     File? movedJournal;
@@ -115,13 +125,13 @@ class DbSnapshots {
       }
       if (!await _marker.exists()) return;
       final name = (await _marker.readAsString()).trim();
-      await _marker.delete();
       if (!_snapshotName.hasMatch(name)) {
         throw FormatException('not a snapshot name', name);
       }
       final snapshot = File('${dbFile.parent.path}/$name');
       await snapshot.copy(temp.path);
       await File('${snapshot.path}.tried').writeAsString('');
+      await _marker.delete();
       final failed = '${dbFile.path}.failed-${now.millisecondsSinceEpoch}';
       // A hot journal left next to the snapshot would be rolled into it.
       if (await journal.exists()) {
@@ -132,6 +142,7 @@ class DbSnapshots {
     } on Object catch (e, st) {
       _log.warning('db snapshot restore failed', e, st);
       try {
+        if (await _marker.exists()) await _marker.delete();
         if (await temp.exists()) await temp.delete();
         if (movedDb != null && !await dbFile.exists()) {
           await movedDb.rename(dbFile.path);
@@ -146,6 +157,8 @@ class DbSnapshots {
   }
 
   File get _marker => File('${dbFile.path}.restore');
+
+  File get _restoring => File('${dbFile.path}.restoring');
 
   RegExp get _snapshotName =>
       RegExp('^${RegExp.escape(_name)}\\.pre-v(\\d+)\$');

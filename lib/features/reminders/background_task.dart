@@ -57,8 +57,8 @@ Future<void> runDailyJob() async {
   await initializeDateFormatting();
   final dir = await getApplicationDocumentsDirectory();
   final file = File(p.join(dir.path, 'db.sqlite'));
-  if (!await file.exists()) return;
-  final db = await openDatabaseFile(file);
+  final db = await openDatabaseInBackground(file);
+  if (db == null) return;
   try {
     final sync = DriftReminderSync(db, DateTime.now);
     sync.onSynced = buildNotificationScheduler(

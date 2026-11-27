@@ -224,17 +224,8 @@ Future<void> bootstrap() async {
     });
   }
 
-  SnapshotRestore? snapshotRestore;
-  if (dbFailure == null) {
-    await snapshots.recordSuccessfulStart();
-  } else if (dbFailure case DbOpenFailure(problem: DbOpenProblem.corrupt)) {
-    if (await snapshots.restorable() case final found?) {
-      snapshotRestore = SnapshotRestore(
-        takenAt: found.takenAt,
-        request: () => snapshots.requestRestore(found.file),
-      );
-    }
-  }
+  if (dbFailure == null) await snapshots.recordSuccessfulStart();
+  final snapshotRestore = await snapshotRestoreOf(dbFailure, snapshots);
 
   final openFailure = openFailureOf(dbFailure, key);
 
@@ -279,6 +270,23 @@ AppFailure? openFailureOf(AppFailure? dbFailure, Result<Object?> key) =>
       Err(:final failure) when failure is! KeyMissingFailure => failure,
       _ => null,
     };
+
+/// Only a damaged file is worth replacing: a failed migration rolled back, so
+/// its snapshot holds the same data and would fail the same way.
+Future<SnapshotRestore?> snapshotRestoreOf(
+  AppFailure? dbFailure,
+  DbSnapshots snapshots,
+) async {
+  if (dbFailure case DbOpenFailure(problem: DbOpenProblem.corrupt)) {
+    if (await snapshots.restorable() case final found?) {
+      return SnapshotRestore(
+        takenAt: found.takenAt,
+        request: () => snapshots.requestRestore(found.file),
+      );
+    }
+  }
+  return null;
+}
 
 class _ResumeObserver with WidgetsBindingObserver {
   _ResumeObserver(this._onResume);

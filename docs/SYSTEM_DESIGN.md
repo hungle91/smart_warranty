@@ -341,6 +341,9 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
   - **corrupt**: `CORRUPT` 11, `NOTADB` 26.
   - **migration**: file vẫn có `user_version` < latest (migration đã rollback). Home báo dữ liệu vẫn an toàn và chờ bản sửa. Không đề xuất khôi phục, vì snapshot giống hệt file hiện tại.
 - Khôi phục snapshot (chỉ áp dụng cho lỗi corrupt, khi còn snapshot chưa thử): Home đề xuất bản `pre-v<N>` có N lớn nhất, kèm xác nhận rằng dữ liệu thêm sau ngày chụp sẽ mất. Đồng ý thì ghi marker `db.sqlite.restore` và khởi động lại. Bootstrap hoán đổi file trước khi mở DB. Marker chỉ dùng một lần. Snapshot được đánh dấu `.tried`. File cũ (và `-journal` nếu có) được giữ lại thành `db.sqlite.failed-<ms>`, rồi bị xóa như snapshot sau 3 lần khởi động thành công. Attachment thêm sau ngày chụp sẽ thành mồ côi và bị sweep xóa.
+  - Marker chỉ bị xóa sau khi đã copy xong snapshot sang `db.sqlite.restoring`. Nhờ vậy, từ lúc yêu cầu đến lúc hoán đổi xong, trên đĩa luôn còn marker hoặc `.restoring`. Trong khoảng đó, isolate nền (job hằng ngày, action thông báo) mở DB qua `openDatabaseInBackground` và bỏ qua lượt chạy.
+  - Nếu crash giữa hai lần đổi tên, lần khởi động sau sẽ thấy `.restoring` mà không có `db.sqlite`, và hoàn tất việc hoán đổi.
+  - Ngày chụp là `mtime` của snapshot, được đặt bằng thời điểm chụp ngay sau khi copy.
 
 ---
 

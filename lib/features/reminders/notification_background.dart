@@ -37,8 +37,8 @@ Future<void> notificationBackgroundHandler(
   await initializeDateFormatting();
   final dir = await getApplicationDocumentsDirectory();
   final file = File(p.join(dir.path, 'db.sqlite'));
-  if (!await file.exists()) return;
-  final db = await openDatabaseFile(file);
+  final db = await openDatabaseInBackground(file);
+  if (db == null) return;
   try {
     final sync = DriftReminderSync(db, DateTime.now);
     final scheduler = buildNotificationScheduler(

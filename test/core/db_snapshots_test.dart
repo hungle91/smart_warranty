@@ -60,6 +60,16 @@ void main() {
     },
   );
 
+  test('dates the snapshot when it is taken, not by the source file', () async {
+    createDb(3);
+    dbFile.setLastModifiedSync(DateTime(2020));
+    final before = DateTime.now().subtract(const Duration(seconds: 2));
+
+    await snapshots().takeBeforeMigration();
+
+    expect(File(snapshotPath(3)).lastModifiedSync().isAfter(before), isTrue);
+  });
+
   test('does nothing on a fresh install', () async {
     await snapshots().takeBeforeMigration();
 
@@ -227,6 +237,7 @@ void main() {
         );
         expect(File('${dbFile.path}-journal').existsSync(), isFalse);
         expect(await s.restorable(), isNull, reason: 'tried once');
+        expect(await s.restorePending(), isFalse);
       },
     );
 
