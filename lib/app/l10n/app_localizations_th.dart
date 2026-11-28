@@ -836,7 +836,31 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reportsBreakdownTitle => 'ตามห้อง';
 
   @override
-  String get reportsFromV11 => 'ตั้งแต่ v1.1';
+  String get benefitBreakdown => 'การแบ่งมูลค่าตามห้องและหมวดหมู่';
+
+  @override
+  String get reportsBreakdownByCategory => 'ตามหมวดหมู่';
+
+  @override
+  String get reportsNoRoom => 'ไม่มีห้อง';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'อื่นๆ ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'ไม่รวม $items ที่เป็นสกุลเงินอื่น';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'ดูมูลค่าของแต่ละห้องด้วย Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'ส่งออกรายงาน PDF สำหรับประกันภัย';
@@ -2411,6 +2435,23 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'กู้คืนและเริ่มใหม่';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'ไฟล์ข้อมูลของคุณเสียหายและเปิดไม่ได้ ไฟล์ยังคงอยู่ในโทรศัพท์เครื่องนี้ หากคุณมีไฟล์สำรองข้อมูล คุณสามารถกู้คืนจากไฟล์นั้นได้';
+
+  @override
+  String get dbBackupRestoreAction => 'กู้คืนจากข้อมูลสำรอง';
+
+  @override
+  String get dbBackupRestoreTitle => 'กู้คืนจากข้อมูลสำรองไหม';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'ข้อมูลที่เสียหายจะถูกเก็บแยกไว้ ไม่ถูกลบ แอปจะเริ่มใหม่ด้วยข้อมูลว่างและเปิดหน้ากู้คืน ซึ่งจะนำกลับมาเฉพาะสิ่งที่อยู่ในข้อมูลสำรอง เตรียมไฟล์ .swbackup และรหัสผ่านไว้ให้พร้อม การตั้งค่าเช่น ภาษา รูปลักษณ์ และการล็อกแอป ต้องตั้งใหม่ หากออกจากหน้ากู้คืน คุณจะเริ่มต้นด้วยข้อมูลว่าง';
+
+  @override
+  String get dbBackupRestoreConfirm => 'ดำเนินการต่อและเริ่มใหม่';
 
   @override
   String get settingsLanguageTitle => 'ภาษา';

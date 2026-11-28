@@ -1,3 +1,6 @@
+import 'dart:math';
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -6,11 +9,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../entitlements/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../items/application/home_query.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
+import '../../taxonomy/domain/classifier.dart';
+import '../../taxonomy/presentation/classifier_display.dart';
 import '../domain/report.dart';
 import '../providers.dart';
 
@@ -82,7 +91,7 @@ class _Content extends StatelessWidget {
       children: [
         _ValueCard(report: report),
         const SizedBox(height: Space.lg),
-        _RoomCard(currency: report.totals.firstOrNull?.currency ?? 'VND'),
+        _BreakdownCard(report: report),
         const SizedBox(height: Space.lg),
         _TimelineCard(months: report.months),
         const SizedBox(height: Space.lg),
@@ -145,30 +154,32 @@ class _ValueCard extends StatelessWidget {
 
 typedef _Room = (String Function(AppLocalizations), num);
 
-// shortcut: sample amounts until the room breakdown query lands (v1.1, FR-19);
-// then show real per-room totals and add a TalkBack table.
+/// What a Free user sees behind the blur: made-up rooms, never their data.
 final List<_Room> _sampleRooms = [
-  ((l) => l.roomLiving, 22900000),
-  ((l) => l.roomOffice, 18500000),
-  ((l) => l.roomKitchen, 10200000),
-  ((l) => l.roomBedroom, 6800000),
+  ((l) => l.roomLiving, 2290),
+  ((l) => l.roomOffice, 1850),
+  ((l) => l.roomKitchen, 1020),
+  ((l) => l.roomBedroom, 680),
 ];
 
-class _RoomCard extends StatelessWidget {
-  const _RoomCard({required this.currency});
+class _BreakdownCard extends ConsumerStatefulWidget {
+  const _BreakdownCard({required this.report});
 
-  final String currency;
+  final ReportSnapshot report;
+
+  @override
+  ConsumerState<_BreakdownCard> createState() => _BreakdownCardState();
+}
+
+class _BreakdownCardState extends ConsumerState<_BreakdownCard> {
+  var _kind = ClassifierKind.room;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final money = NumberFormat.compactSimpleCurrency(
-      locale: Localizations.localeOf(context).toString(),
-      name: currency,
-    );
-    final widest = _sampleRooms.first.$2;
+    final allowed = ref.watch(valueBreakdownAllowedProvider);
+    final primary = ref.watch(primaryCurrencyProvider);
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -179,68 +190,230 @@ class _RoomCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    l.reportsBreakdownTitle,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Space.sm,
-                    vertical: Space.xs / 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: scheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(Radii.sm),
-                  ),
-                  child: Text(
-                    l.reportsFromV11,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      _kind == ClassifierKind.room
+                          ? l.reportsBreakdownTitle
+                          : l.reportsBreakdownByCategory,
+                      style: theme.textTheme.titleMedium,
                     ),
                   ),
                 ),
+                if (!allowed) const ProBadge(),
               ],
             ),
             const SizedBox(height: Space.md),
-            ExcludeSemantics(
-              child: Column(
-                children: [
-                  for (final (i, (name, amount)) in _sampleRooms.indexed) ...[
-                    if (i > 0) const SizedBox(height: Space.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            name(l),
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        ),
-                        Text(
-                          money.format(amount),
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            fontFeatures: _tabular,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: Space.xs),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(Radii.full),
-                      child: LinearProgressIndicator(
-                        value: amount / widest,
-                        minHeight: 10,
-                        color: scheme.primary,
-                        backgroundColor: scheme.surfaceContainer,
-                      ),
-                    ),
-                  ],
+            if (!allowed)
+              _LockedBreakdown(currency: primary)
+            else ...[
+              SegmentedButton<ClassifierKind>(
+                segments: [
+                  ButtonSegment(
+                    value: ClassifierKind.room,
+                    label: Text(l.fieldRoom),
+                  ),
+                  ButtonSegment(
+                    value: ClassifierKind.category,
+                    label: Text(l.fieldCategory),
+                  ),
                 ],
+                selected: {_kind},
+                showSelectedIcon: false,
+                onSelectionChanged: (s) => setState(() => _kind = s.single),
+              ),
+              const SizedBox(height: Space.md),
+              _BreakdownBars(
+                kind: _kind,
+                breakdown: valueBreakdown(
+                  _kind == ClassifierKind.room
+                      ? widget.report.rooms
+                      : widget.report.categories,
+                  primary,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BreakdownBars extends StatelessWidget {
+  const _BreakdownBars({required this.kind, required this.breakdown});
+
+  final ClassifierKind kind;
+  final Breakdown breakdown;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final currency = breakdown.currency;
+    if (currency == null || breakdown.bars.isEmpty) {
+      return Text(l.reportsAddPrice, style: theme.textTheme.bodyMedium);
+    }
+    final locale = Localizations.localeOf(context).toString();
+    final scale = pow(10, currencyDigits[currency] ?? 2);
+    final compact = NumberFormat.compactSimpleCurrency(
+      locale: locale,
+      name: currency,
+    );
+    final widest = breakdown.bars.map((b) => b.minor).reduce(max);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, bar) in breakdown.bars.indexed) ...[
+          if (i > 0) const SizedBox(height: Space.md),
+          _row(l, bar, currency, locale, compact, scale, widest),
+        ],
+        if (breakdown.otherCurrencyItems > 0) ...[
+          const SizedBox(height: Space.md),
+          Text(
+            l.reportsBreakdownOtherCurrency(
+              l.tileItems(breakdown.otherCurrencyItems),
+            ),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _row(
+    AppLocalizations l,
+    BreakdownBar bar,
+    String currency,
+    String locale,
+    NumberFormat compact,
+    num scale,
+    int widest,
+  ) {
+    final name = switch (bar) {
+      GroupBar(:final id, :final name) => classifierNameOf(l, id, name),
+      RestBar(:final groups) => l.reportsBreakdownRest(groups),
+      UnassignedBar() =>
+        kind == ClassifierKind.room ? l.reportsNoRoom : l.uncategorized,
+    };
+    return Semantics(
+      container: true,
+      label: l.reportsBreakdownRow(
+        name,
+        formatPrice(bar.minor, currency, locale),
+        l.tileItems(bar.count),
+      ),
+      child: ExcludeSemantics(
+        child: _BarRow(
+          name: name,
+          amount: compact.format(bar.minor / scale),
+          fraction: widest <= 0 ? 0 : bar.minor / widest,
+          muted: bar is UnassignedBar,
+        ),
+      ),
+    );
+  }
+}
+
+class _LockedBreakdown extends StatelessWidget {
+  const _LockedBreakdown({required this.currency});
+
+  final String currency;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final money = NumberFormat.compactSimpleCurrency(
+      locale: Localizations.localeOf(context).toString(),
+      name: currency,
+    );
+    final widest = _sampleRooms.first.$2;
+    // Sized for a major-unit currency; VND prices run about 10,000 times higher.
+    final scale = currency == 'VND' ? 10000 : 1;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        ExcludeSemantics(
+          child: ImageFiltered(
+            imageFilter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+            child: Column(
+              children: [
+                for (final (i, (name, amount)) in _sampleRooms.indexed) ...[
+                  if (i > 0) const SizedBox(height: Space.md),
+                  _BarRow(
+                    name: name(l),
+                    amount: money.format(amount * scale),
+                    fraction: amount / widest,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l.reportsBreakdownLocked,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall,
+            ),
+            const SizedBox(height: Space.sm),
+            FilledButton.tonal(
+              onPressed: () => openPaywall(context, BlockReason.valueBreakdown),
+              child: Text(l.paywallCardAction),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _BarRow extends StatelessWidget {
+  const _BarRow({
+    required this.name,
+    required this.amount,
+    required this.fraction,
+    this.muted = false,
+  });
+
+  final String name;
+  final String amount;
+  final double fraction;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(name, style: theme.textTheme.bodyMedium)),
+            Text(
+              amount,
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontFeatures: _tabular,
               ),
             ),
           ],
         ),
-      ),
+        const SizedBox(height: Space.xs),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(Radii.full),
+          child: LinearProgressIndicator(
+            value: fraction,
+            minHeight: 10,
+            color: muted ? scheme.outline : scheme.primary,
+            backgroundColor: scheme.surfaceContainer,
+          ),
+        ),
+      ],
     );
   }
 }

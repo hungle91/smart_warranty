@@ -851,7 +851,32 @@ class AppLocalizationsNl extends AppLocalizations {
   String get reportsBreakdownTitle => 'Per kamer';
 
   @override
-  String get reportsFromV11 => 'Vanaf v1.1';
+  String get benefitBreakdown => 'Waardeverdeling per kamer en categorie';
+
+  @override
+  String get reportsBreakdownByCategory => 'Per categorie';
+
+  @override
+  String get reportsNoRoom => 'Geen kamer';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Overige ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items in andere valuta niet meegeteld';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Zie met Premium wat elke kamer waard is';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'PDF-rapport voor verzekering exporteren';
@@ -2474,6 +2499,23 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Herstellen en opnieuw starten';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Je gegevensbestand is beschadigd en kan niet worden geopend. Het blijft op deze telefoon. Als je een back-upbestand hebt, kun je daaruit herstellen.';
+
+  @override
+  String get dbBackupRestoreAction => 'Herstellen uit back-up';
+
+  @override
+  String get dbBackupRestoreTitle => 'Herstellen uit een back-up?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'De beschadigde gegevens worden apart gezet, niet verwijderd. De app start opnieuw met lege gegevens en opent Herstellen, dat alleen terugzet wat je back-up bevat. Houd je .swbackup-bestand en het wachtwoord bij de hand. Instellingen zoals taal, weergave en app-vergrendeling moeten opnieuw worden ingesteld. Verlaat je Herstellen, dan begin je met lege gegevens.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Doorgaan en opnieuw starten';
 
   @override
   String get settingsLanguageTitle => 'Taal';

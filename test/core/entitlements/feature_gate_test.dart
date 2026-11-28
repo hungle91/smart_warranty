@@ -122,6 +122,7 @@ void main() {
       blocked(const FullBackup(), free(), BlockReason.backupFull);
       blocked(const PdfReport(), free(), BlockReason.pdfReport);
       blocked(const CsvExport(), free(), BlockReason.csvExport);
+      blocked(const ValueBreakdown(), free(), BlockReason.valueBreakdown);
     });
 
     test('a lapsed Premium keeps full backup for 30 days', () {
@@ -135,6 +136,7 @@ void main() {
       allowed(const FullBackup(), lapsed(30));
       blocked(const FullBackup(), lapsed(40), BlockReason.backupFull);
       blocked(const PdfReport(), lapsed(10), BlockReason.pdfReport);
+      blocked(const ValueBreakdown(), lapsed(10), BlockReason.valueBreakdown);
       blocked(const FullBackup(), free(), BlockReason.backupFull);
     });
 
@@ -154,6 +156,7 @@ void main() {
         FullBackup(),
         PdfReport(),
         CsvExport(),
+        ValueBreakdown(),
         EnableAppLock(),
         DisableAppLock(),
       ]) {

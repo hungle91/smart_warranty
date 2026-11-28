@@ -850,7 +850,32 @@ class AppLocalizationsPt extends AppLocalizations {
   String get reportsBreakdownTitle => 'Por cômodo';
 
   @override
-  String get reportsFromV11 => 'A partir da v1.1';
+  String get benefitBreakdown => 'Divisão do valor por cômodo e categoria';
+
+  @override
+  String get reportsBreakdownByCategory => 'Por categoria';
+
+  @override
+  String get reportsNoRoom => 'Sem cômodo';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Outros ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items em outras moedas não incluídos';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Veja quanto vale cada cômodo com o Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Exportar relatório PDF para seguro';
@@ -2472,6 +2497,23 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Restaurar e reiniciar';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Seu arquivo de dados está danificado e não pode ser aberto. Ele continua neste telefone. Se você tiver um arquivo de backup, pode restaurar a partir dele.';
+
+  @override
+  String get dbBackupRestoreAction => 'Restaurar de um backup';
+
+  @override
+  String get dbBackupRestoreTitle => 'Restaurar de um backup?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Os dados danificados são guardados à parte, não excluídos. O app reinicia com dados vazios e abre Restaurar, que recupera apenas o que o backup contém. Tenha em mãos o arquivo .swbackup e a senha dele. Configurações como idioma, aparência e bloqueio do app precisarão ser definidas de novo. Se você sair de Restaurar, começa com dados vazios.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continuar e reiniciar';
 
   @override
   String get settingsLanguageTitle => 'Idioma';

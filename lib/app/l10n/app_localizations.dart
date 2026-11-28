@@ -1507,11 +1507,47 @@ abstract class AppLocalizations {
   /// **'By room'**
   String get reportsBreakdownTitle;
 
-  /// No description provided for @reportsFromV11.
+  /// No description provided for @benefitBreakdown.
   ///
   /// In en, this message translates to:
-  /// **'From v1.1'**
-  String get reportsFromV11;
+  /// **'Value breakdown by room and category'**
+  String get benefitBreakdown;
+
+  /// No description provided for @reportsBreakdownByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get reportsBreakdownByCategory;
+
+  /// No description provided for @reportsNoRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'No room'**
+  String get reportsNoRoom;
+
+  /// No description provided for @reportsBreakdownRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Other ({count})'**
+  String reportsBreakdownRest(int count);
+
+  /// items is tileItems, e.g. "3 items".
+  ///
+  /// In en, this message translates to:
+  /// **'{items} in other currencies not included'**
+  String reportsBreakdownOtherCurrency(String items);
+
+  /// No description provided for @reportsBreakdownLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'See what each room is worth with Premium'**
+  String get reportsBreakdownLocked;
+
+  /// TalkBack label of one bar. amount is the full price, items is tileItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount}, {items}'**
+  String reportsBreakdownRow(String name, String amount, String items);
 
   /// No description provided for @reportsExportPdf.
   ///
@@ -4212,6 +4248,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore and restart'**
   String get dbSnapshotRestoreConfirm;
+
+  /// No description provided for @dbCorruptNoCopyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data file is damaged and can\'t be opened. It stays on this phone. If you have a backup file, you can restore from it.'**
+  String get dbCorruptNoCopyBody;
+
+  /// No description provided for @dbBackupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get dbBackupRestoreAction;
+
+  /// No description provided for @dbBackupRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup?'**
+  String get dbBackupRestoreTitle;
+
+  /// No description provided for @dbBackupRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The damaged data is set aside, not deleted. The app restarts with empty data and opens Restore, which brings back only what your backup holds. Have your .swbackup file and its password ready. Settings such as language, appearance and app lock need to be set again. If you leave Restore, you start with empty data.'**
+  String get dbBackupRestoreBody;
+
+  /// No description provided for @dbBackupRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue and restart'**
+  String get dbBackupRestoreConfirm;
 
   /// No description provided for @settingsLanguageTitle.
   ///

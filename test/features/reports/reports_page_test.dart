@@ -3,10 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/reports/domain/report.dart';
 import 'package:smart_warranty/features/reports/presentation/reports_page.dart';
 import 'package:smart_warranty/features/reports/providers.dart';
+import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 
 class _FakeReports implements ReportRepository {
   _FakeReports(this.snapshot);
@@ -18,25 +22,47 @@ class _FakeReports implements ReportRepository {
       Stream.value(snapshot);
 }
 
+class _Entitlement extends EntitlementNotifier {
+  _Entitlement(this.value);
+
+  final Entitlement value;
+
+  @override
+  Entitlement build() => value;
+}
+
+GroupTotal _g(String? id, int minor, {String currency = 'VND', int n = 1}) =>
+    GroupTotal(id: id, name: id, currency: currency, minor: minor, count: n);
+
 ReportSnapshot _snapshot({
   int itemCount = 3,
   int activeCount = 2,
   List<CurrencyTotal> totals = const [],
   int peak = 4,
+  List<GroupTotal> rooms = const [],
+  List<GroupTotal> categories = const [],
 }) => ReportSnapshot(
   itemCount: itemCount,
   activeCount: activeCount,
   totals: totals,
+  rooms: rooms,
+  categories: categories,
   months: [
     for (var k = 0; k < 12; k++)
       MonthCount(2026 + (5 + k) ~/ 12, (5 + k) % 12 + 1, k == 2 ? peak : 0),
   ],
 );
 
-Future<void> _pump(WidgetTester tester, ReportSnapshot snapshot) async {
+Future<void> _pump(
+  WidgetTester tester,
+  ReportSnapshot snapshot, {
+  Entitlement entitlement = Entitlement.free,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        entitlementProvider.overrideWith(() => _Entitlement(entitlement)),
+        primaryCurrencyProvider.overrideWithValue('VND'),
         reportRepositoryProvider.overrideWithValue(_FakeReports(snapshot)),
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 6, 15)),
       ],
@@ -90,13 +116,83 @@ void main() {
     );
   });
 
-  testWidgets('room card shows sample rooms with the v1.1 badge', (
+  testWidgets('Free sees a locked sample with PRO and a paywall button', (
     tester,
   ) async {
-    await _pump(tester, _snapshot());
+    await _pump(tester, _snapshot(rooms: [_g('secret', 123456789)]));
     expect(find.text('By room'), findsOneWidget);
-    expect(find.text('From v1.1'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsNWidgets(4));
+    expect(find.text('PRO'), findsOneWidget);
+    expect(
+      find.text('See what each room is worth with Premium'),
+      findsOneWidget,
+    );
+    expect(find.text('See Premium'), findsOneWidget);
+    expect(find.text('secret'), findsNothing);
+    expect(find.byType(SegmentedButton<ClassifierKind>), findsNothing);
+  });
+
+  testWidgets('Premium sees real rooms, top five, rest, unassigned last', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _snapshot(
+        rooms: [
+          for (var i = 1; i <= 7; i++) _g('Room $i', i * 1000000),
+          _g(null, 500000, n: 2),
+          _g('Abroad', 9900, currency: 'USD', n: 3),
+        ],
+      ),
+      entitlement: Entitlement.premium,
+    );
+    expect(find.text('PRO'), findsNothing);
+    expect(find.text('Room 7'), findsOneWidget);
+    expect(find.text('Room 3'), findsOneWidget);
+    expect(find.text('Room 2'), findsNothing);
+    expect(find.text('Other (2)'), findsOneWidget);
+    expect(find.text('No room'), findsOneWidget);
+    expect(
+      find.text('3 items in other currencies not included'),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel(RegExp(r'^No room: .*500,000.*, 2 items$')),
+      findsOneWidget,
+    );
+    final labels = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data)
+        .toList();
+    expect(labels.indexOf('Room 7'), lessThan(labels.indexOf('Room 6')));
+    expect(labels.indexOf('Other (2)'), lessThan(labels.indexOf('No room')));
+  });
+
+  testWidgets('Premium switches to categories', (tester) async {
+    await _pump(
+      tester,
+      _snapshot(rooms: [_g('Kitchen', 100)], categories: [_g(null, 100)]),
+      entitlement: Entitlement.premium,
+    );
+    expect(find.text('Kitchen'), findsOneWidget);
+    await tester.tap(find.text('Category'));
+    await tester.pumpAndSettle();
+    expect(find.text('By category'), findsOneWidget);
+    expect(find.text('Uncategorized'), findsOneWidget);
+    expect(find.text('Kitchen'), findsNothing);
+  });
+
+  testWidgets('Premium with no priced item asks for a price', (tester) async {
+    await _pump(tester, _snapshot(), entitlement: Entitlement.premium);
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('By room'),
+          matching: find.byType(Card),
+        ),
+        matching: find.text('Add a purchase price to see total value'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('table alternative has 12 month rows', (tester) async {
@@ -124,8 +220,10 @@ void main() {
     expect(find.text('Warranties ending in the next 12 months'), findsNothing);
   });
 
-  testWidgets('export button shows the PRO badge', (tester) async {
-    await _pump(tester, _snapshot());
+  testWidgets('export button shows the PRO badge (Premium: no card badge)', (
+    tester,
+  ) async {
+    await _pump(tester, _snapshot(), entitlement: Entitlement.premium);
     await tester.scrollUntilVisible(
       find.text('Export insurance PDF report'),
       200,

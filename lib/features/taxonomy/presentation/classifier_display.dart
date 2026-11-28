@@ -6,10 +6,13 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
 import '../domain/classifier.dart';
 
-String classifierDisplayName(AppLocalizations l, Classifier c) {
-  final name = c.name;
+String classifierDisplayName(AppLocalizations l, Classifier c) =>
+    classifierNameOf(l, c.id, c.name);
+
+/// [name] is the stored name; null means the localized default for [id].
+String classifierNameOf(AppLocalizations l, String id, String? name) {
   if (name != null) return name;
-  return switch (c.id) {
+  return switch (id) {
     'sys_cat_television' => l.catTelevision,
     'sys_cat_mobile' => l.catMobile,
     'sys_cat_laptop' => l.catLaptop,

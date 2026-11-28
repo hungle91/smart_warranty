@@ -78,3 +78,8 @@ class SnapshotRestore {
 }
 
 final snapshotRestoreProvider = Provider<SnapshotRestore?>((ref) => null);
+
+/// Offered when the database file is damaged: moves it aside on the next
+/// start so a backup can be restored into an empty file (design section 4.4).
+/// The caller restarts the app.
+final freshStartProvider = Provider<Future<void> Function()?>((ref) => null);

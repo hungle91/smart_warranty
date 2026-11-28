@@ -851,7 +851,33 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportsBreakdownTitle => 'Per stanza';
 
   @override
-  String get reportsFromV11 => 'Dalla v1.1';
+  String get benefitBreakdown =>
+      'Ripartizione del valore per stanza e categoria';
+
+  @override
+  String get reportsBreakdownByCategory => 'Per categoria';
+
+  @override
+  String get reportsNoRoom => 'Nessuna stanza';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Altre ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items in altre valute non inclusi';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Scopri quanto vale ogni stanza con Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Esporta report PDF per l’assicurazione';
@@ -2475,6 +2501,23 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Ripristina e riavvia';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Il file dei dati è danneggiato e non può essere aperto. Resta su questo telefono. Se hai un file di backup, puoi ripristinare da quello.';
+
+  @override
+  String get dbBackupRestoreAction => 'Ripristina da un backup';
+
+  @override
+  String get dbBackupRestoreTitle => 'Ripristinare da un backup?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'I dati danneggiati vengono messi da parte, non eliminati. L’app si riavvia con dati vuoti e apre Ripristina, che recupera solo ciò che contiene il backup. Tieni pronti il file .swbackup e la sua password. Impostazioni come lingua, aspetto e blocco app vanno reimpostate. Se esci da Ripristina, inizi con dati vuoti.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continua e riavvia';
 
   @override
   String get settingsLanguageTitle => 'Lingua';

@@ -465,7 +465,13 @@
     }
   },
   "reportsBreakdownTitle": "Theo phòng",
-  "reportsFromV11": "Từ v1.1",
+  "benefitBreakdown": "Phân bổ giá trị theo phòng và danh mục",
+  "reportsBreakdownByCategory": "Theo danh mục",
+  "reportsNoRoom": "Chưa có phòng",
+  "reportsBreakdownRest": "Khác ({count})",
+  "reportsBreakdownOtherCurrency": "Không tính {items} ở tiền tệ khác",
+  "reportsBreakdownLocked": "Xem giá trị từng phòng với Premium",
+  "reportsBreakdownRow": "{name}: {amount}, {items}",
   "reportsExportPdf": "Xuất báo cáo PDF cho bảo hiểm",
   "reportPdfTitle": "Báo cáo bảo hành cho bảo hiểm",
   "reportPdfGenerated": "Tạo ngày {date}",
@@ -1164,6 +1170,11 @@
     }
   },
   "dbSnapshotRestoreConfirm": "Khôi phục và khởi động lại",
+  "dbCorruptNoCopyBody": "Tệp dữ liệu bị hỏng và không mở được. Tệp vẫn được giữ trên máy. Nếu có tệp sao lưu, bạn có thể khôi phục từ đó.",
+  "dbBackupRestoreAction": "Khôi phục từ bản sao lưu",
+  "dbBackupRestoreTitle": "Khôi phục từ bản sao lưu?",
+  "dbBackupRestoreBody": "Dữ liệu hỏng được cất riêng, không bị xóa. Ứng dụng khởi động lại với dữ liệu trống và mở màn Khôi phục, chỉ lấy lại được những gì có trong bản sao lưu. Hãy chuẩn bị sẵn tệp .swbackup và mật khẩu của nó. Các cài đặt như ngôn ngữ, giao diện và khóa ứng dụng cần đặt lại. Nếu thoát màn Khôi phục, bạn sẽ bắt đầu với dữ liệu trống.",
+  "dbBackupRestoreConfirm": "Tiếp tục và khởi động lại",
   "settingsLanguageTitle": "Ngôn ngữ",
   "settingsLanguageSystem": "Theo hệ thống"
 }

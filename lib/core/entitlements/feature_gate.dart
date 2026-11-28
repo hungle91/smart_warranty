@@ -15,7 +15,8 @@ enum BlockReason {
   backupFull('backup_full'),
   pdfReport('pdf_report'),
   csvExport('csv_export'),
-  appLock('app_lock');
+  appLock('app_lock'),
+  valueBreakdown('value_breakdown');
 
   const BlockReason(this.code);
   final String code;
@@ -55,6 +56,11 @@ class PdfReport extends Feature {
 
 class CsvExport extends Feature {
   const CsvExport();
+}
+
+/// Value per room or category on the Reports tab (FR-19).
+class ValueBreakdown extends Feature {
+  const ValueBreakdown();
 }
 
 class EnableAppLock extends Feature {
@@ -126,6 +132,7 @@ class FeatureGate {
             : const Blocked(BlockReason.backupFull),
       PdfReport() => const Blocked(BlockReason.pdfReport),
       CsvExport() => const Blocked(BlockReason.csvExport),
+      ValueBreakdown() => const Blocked(BlockReason.valueBreakdown),
       EnableAppLock() =>
         c.appLockEnabled ? const Allowed() : const Blocked(BlockReason.appLock),
       DisableAppLock() => const Allowed(),

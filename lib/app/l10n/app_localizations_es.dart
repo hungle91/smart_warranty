@@ -851,7 +851,33 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportsBreakdownTitle => 'Por habitación';
 
   @override
-  String get reportsFromV11 => 'Desde la v1.1';
+  String get benefitBreakdown =>
+      'Desglose del valor por habitación y categoría';
+
+  @override
+  String get reportsBreakdownByCategory => 'Por categoría';
+
+  @override
+  String get reportsNoRoom => 'Sin habitación';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Otras ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'No incluye $items en otras monedas';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Mira cuánto vale cada habitación con Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Exportar informe PDF para el seguro';
@@ -2480,6 +2506,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Restaurar y reiniciar';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Tu archivo de datos está dañado y no se puede abrir. Se conserva en este teléfono. Si tienes un archivo de copia de seguridad, puedes restaurar desde él.';
+
+  @override
+  String get dbBackupRestoreAction => 'Restaurar desde una copia';
+
+  @override
+  String get dbBackupRestoreTitle => '¿Restaurar desde una copia de seguridad?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Los datos dañados se guardan aparte, no se eliminan. La app se reinicia con datos vacíos y abre Restaurar, que solo recupera lo que contiene tu copia. Ten a mano tu archivo .swbackup y su contraseña. Ajustes como idioma, apariencia y bloqueo de la app deben configurarse de nuevo. Si sales de Restaurar, empiezas con datos vacíos.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continuar y reiniciar';
 
   @override
   String get settingsLanguageTitle => 'Idioma';

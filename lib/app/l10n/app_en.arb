@@ -492,7 +492,42 @@
     }
   },
   "reportsBreakdownTitle": "By room",
-  "reportsFromV11": "From v1.1",
+  "benefitBreakdown": "Value breakdown by room and category",
+  "reportsBreakdownByCategory": "By category",
+  "reportsNoRoom": "No room",
+  "reportsBreakdownRest": "Other ({count})",
+  "@reportsBreakdownRest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsBreakdownOtherCurrency": "{items} in other currencies not included",
+  "@reportsBreakdownOtherCurrency": {
+    "description": "items is tileItems, e.g. \"3 items\".",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsBreakdownLocked": "See what each room is worth with Premium",
+  "reportsBreakdownRow": "{name}: {amount}, {items}",
+  "@reportsBreakdownRow": {
+    "description": "TalkBack label of one bar. amount is the full price, items is tileItems.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
   "reportsExportPdf": "Export insurance PDF report",
   "reportPdfTitle": "Warranty report for insurance",
   "reportPdfGenerated": "Generated on {date}",
@@ -1504,6 +1539,11 @@
     }
   },
   "dbSnapshotRestoreConfirm": "Restore and restart",
+  "dbCorruptNoCopyBody": "Your data file is damaged and can't be opened. It stays on this phone. If you have a backup file, you can restore from it.",
+  "dbBackupRestoreAction": "Restore from a backup",
+  "dbBackupRestoreTitle": "Restore from a backup?",
+  "dbBackupRestoreBody": "The damaged data is set aside, not deleted. The app restarts with empty data and opens Restore, which brings back only what your backup holds. Have your .swbackup file and its password ready. Settings such as language, appearance and app lock need to be set again. If you leave Restore, you start with empty data.",
+  "dbBackupRestoreConfirm": "Continue and restart",
   "settingsLanguageTitle": "Language",
   "settingsLanguageSystem": "System default"
 }

@@ -814,7 +814,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportsBreakdownTitle => '按房间';
 
   @override
-  String get reportsFromV11 => '自 v1.1 起';
+  String get benefitBreakdown => '按房间和分类的价值分布';
+
+  @override
+  String get reportsBreakdownByCategory => '按分类';
+
+  @override
+  String get reportsNoRoom => '无房间';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return '其他 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '未计入其他货币的 $items';
+  }
+
+  @override
+  String get reportsBreakdownLocked => '升级 Premium 查看每个房间的价值';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name：$amount，$items';
+  }
 
   @override
   String get reportsExportPdf => '导出保险用 PDF 报告';
@@ -2341,6 +2365,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dbSnapshotRestoreConfirm => '恢复并重新启动';
 
   @override
+  String get dbCorruptNoCopyBody =>
+      '你的数据文件已损坏，无法打开。文件仍保留在这部手机上。如果你有备份文件，可以从备份中恢复。';
+
+  @override
+  String get dbBackupRestoreAction => '从备份恢复';
+
+  @override
+  String get dbBackupRestoreTitle => '要从备份恢复吗？';
+
+  @override
+  String get dbBackupRestoreBody =>
+      '损坏的数据会被单独保存，不会删除。应用将以空数据重新启动并打开恢复页面，只能找回备份中包含的内容。请准备好 .swbackup 文件及其密码。语言、外观和应用锁等设置需要重新设置。如果退出恢复页面，你将从空数据开始。';
+
+  @override
+  String get dbBackupRestoreConfirm => '继续并重新启动';
+
+  @override
   String get settingsLanguageTitle => '语言';
 
   @override
@@ -3166,7 +3207,31 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get reportsBreakdownTitle => '依房間';
 
   @override
-  String get reportsFromV11 => '自 v1.1 起提供';
+  String get benefitBreakdown => '依房間與分類的價值分布';
+
+  @override
+  String get reportsBreakdownByCategory => '依分類';
+
+  @override
+  String get reportsNoRoom => '無房間';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return '其他 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '未計入其他貨幣的 $items';
+  }
+
+  @override
+  String get reportsBreakdownLocked => '升級 Premium 查看每個房間的價值';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name：$amount，$items';
+  }
 
   @override
   String get reportsExportPdf => '匯出保險用 PDF 報告';
@@ -4696,6 +4761,23 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get dbSnapshotRestoreConfirm => '還原並重新啟動';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      '你的資料檔案已損毀，無法開啟。檔案仍保留在這支手機上。如果你有備份檔案，可以從備份還原。';
+
+  @override
+  String get dbBackupRestoreAction => '從備份還原';
+
+  @override
+  String get dbBackupRestoreTitle => '要從備份還原嗎？';
+
+  @override
+  String get dbBackupRestoreBody =>
+      '損毀的資料會另外保存，不會刪除。應用程式將以空白資料重新啟動並開啟還原頁面，只能找回備份中包含的內容。請準備好 .swbackup 檔案及其密碼。語言、外觀和應用程式鎖定等設定需要重新設定。如果離開還原頁面，你將從空白資料開始。';
+
+  @override
+  String get dbBackupRestoreConfirm => '繼續並重新啟動';
 
   @override
   String get settingsLanguageTitle => '語言';

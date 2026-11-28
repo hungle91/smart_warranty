@@ -1,6 +1,15 @@
 import '../../../core/entitlements/feature_gate.dart';
 
-enum Benefit { items, pdfReport, backup, appLock, ocr, attachments, csv }
+enum Benefit {
+  items,
+  pdfReport,
+  backup,
+  appLock,
+  ocr,
+  attachments,
+  csv,
+  breakdown,
+}
 
 const _defaultBenefits = [
   Benefit.pdfReport,
@@ -18,6 +27,7 @@ Benefit _forReason(BlockReason reason) => switch (reason) {
   BlockReason.pdfReport => Benefit.pdfReport,
   BlockReason.csvExport => Benefit.csv,
   BlockReason.appLock => Benefit.appLock,
+  BlockReason.valueBreakdown => Benefit.breakdown,
 };
 
 /// The benefit behind the reason that opened the paywall comes first.

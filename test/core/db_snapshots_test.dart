@@ -319,6 +319,93 @@ void main() {
 
       expect(names(), ['db.sqlite']);
     });
+
+    test('a snapshot swap is not reported as a fresh start', () async {
+      createDb(3);
+      final s = snapshots();
+      await s.takeBeforeMigration();
+      await s.requestRestore(File(snapshotPath(3)));
+
+      expect(await s.applyPendingRestore(now), isFalse);
+    });
+  });
+
+  group('fresh start', () {
+    final now = DateTime.utc(2026, 11, 27, 10);
+    final failedName = 'db.sqlite.failed-${now.millisecondsSinceEpoch}';
+
+    test('moves the damaged file and its journal aside, once', () async {
+      dbFile.writeAsStringSync('damaged');
+      File('${dbFile.path}-journal').writeAsStringSync('hot journal');
+      final s = snapshots();
+
+      await s.requestFreshStart();
+      expect(await s.restorePending(), isTrue);
+      expect(await s.applyPendingRestore(now), isTrue);
+
+      expect(dbFile.existsSync(), isFalse);
+      expect(File(p.join(dir.path, failedName)).readAsStringSync(), 'damaged');
+      expect(
+        File(p.join(dir.path, '$failedName-journal')).readAsStringSync(),
+        'hot journal',
+      );
+      expect(await s.restorePending(), isFalse);
+      expect(await s.applyPendingRestore(now), isFalse);
+    });
+
+    test(
+      'a crash after the move but before the marker delete is harmless',
+      () async {
+        dbFile.writeAsStringSync('damaged');
+        final s = snapshots();
+        await s.requestFreshStart();
+        dbFile.renameSync(p.join(dir.path, 'db.sqlite.failed-1'));
+
+        expect(await s.applyPendingRestore(now), isTrue);
+
+        expect(names(), ['db.sqlite.failed-1']);
+      },
+    );
+
+    test(
+      'puts the file back when the move fails, and can be asked again',
+      () async {
+        dbFile.writeAsStringSync('damaged');
+        File('${dbFile.path}-journal').writeAsStringSync('hot journal');
+        Directory(p.join(dir.path, failedName)).createSync();
+        final s = snapshots();
+
+        await s.requestFreshStart();
+        expect(await s.applyPendingRestore(now), isFalse);
+
+        expect(dbFile.readAsStringSync(), 'damaged');
+        expect(
+          File('${dbFile.path}-journal').readAsStringSync(),
+          'hot journal',
+        );
+        expect(await s.restorePending(), isFalse);
+        expect(warnings(), hasLength(1));
+      },
+    );
+
+    test(
+      'a kept failed file holds the orphan sweep until it is deleted',
+      () async {
+        createDb(3);
+        final s = snapshots();
+        await s.takeBeforeMigration();
+        expect(await s.holdsFailedFile(), isFalse, reason: 'a snapshot is not');
+
+        await s.requestFreshStart();
+        await s.applyPendingRestore(now);
+        expect(await s.holdsFailedFile(), isTrue);
+
+        for (var i = 0; i < 3; i++) {
+          await s.recordSuccessfulStart();
+        }
+        expect(await s.holdsFailedFile(), isFalse);
+      },
+    );
   });
 
   test('a failed migration keeps the snapshot and its count', () async {

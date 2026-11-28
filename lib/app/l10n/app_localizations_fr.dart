@@ -853,7 +853,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportsBreakdownTitle => 'Par pièce';
 
   @override
-  String get reportsFromV11 => 'À partir de la v1.1';
+  String get benefitBreakdown =>
+      'Répartition de la valeur par pièce et catégorie';
+
+  @override
+  String get reportsBreakdownByCategory => 'Par catégorie';
+
+  @override
+  String get reportsNoRoom => 'Sans pièce';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Autres ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items dans d’autres devises non inclus';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Voyez la valeur de chaque pièce avec Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name : $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Exporter le rapport PDF pour l’assurance';
@@ -2483,6 +2509,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Restaurer et redémarrer';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Votre fichier de données est endommagé et ne peut pas être ouvert. Il reste sur ce téléphone. Si vous avez un fichier de sauvegarde, vous pouvez restaurer à partir de celui-ci.';
+
+  @override
+  String get dbBackupRestoreAction => 'Restaurer une sauvegarde';
+
+  @override
+  String get dbBackupRestoreTitle => 'Restaurer depuis une sauvegarde ?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Les données endommagées sont mises de côté, pas supprimées. L’app redémarre avec des données vides et ouvre Restaurer, qui ne récupère que le contenu de votre sauvegarde. Préparez votre fichier .swbackup et son mot de passe. Les réglages comme la langue, l’apparence et le verrouillage de l’app devront être redéfinis. Si vous quittez Restaurer, vous repartez avec des données vides.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Continuer et redémarrer';
 
   @override
   String get settingsLanguageTitle => 'Langue';

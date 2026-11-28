@@ -843,7 +843,32 @@ class AppLocalizationsMs extends AppLocalizations {
   String get reportsBreakdownTitle => 'Mengikut bilik';
 
   @override
-  String get reportsFromV11 => 'Mulai v1.1';
+  String get benefitBreakdown => 'Pecahan nilai mengikut bilik dan kategori';
+
+  @override
+  String get reportsBreakdownByCategory => 'Mengikut kategori';
+
+  @override
+  String get reportsNoRoom => 'Tiada bilik';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Lain-lain ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '$items dalam mata wang lain tidak dikira';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Lihat nilai setiap bilik dengan Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Eksport laporan PDF insurans';
@@ -2426,6 +2451,23 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Pulihkan dan mulakan semula';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Fail data anda rosak dan tidak dapat dibuka. Fail itu kekal di telefon ini. Jika anda mempunyai fail sandaran, anda boleh memulihkan daripadanya.';
+
+  @override
+  String get dbBackupRestoreAction => 'Pulihkan daripada sandaran';
+
+  @override
+  String get dbBackupRestoreTitle => 'Pulihkan daripada sandaran?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Data yang rosak diketepikan, bukan dipadam. Aplikasi dimulakan semula dengan data kosong dan membuka Pulihkan, yang hanya mengembalikan kandungan sandaran anda. Sediakan fail .swbackup dan kata laluannya. Tetapan seperti bahasa, paparan dan kunci aplikasi perlu ditetapkan semula. Jika anda keluar dari Pulihkan, anda bermula dengan data kosong.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Teruskan dan mulakan semula';
 
   @override
   String get settingsLanguageTitle => 'Bahasa';

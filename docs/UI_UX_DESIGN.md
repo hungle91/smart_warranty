@@ -554,7 +554,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 MVP gồm: Tổng giá trị, Bảo hành theo thời gian, CTA xuất PDF. Phân bổ theo phòng/danh mục thêm ở v1.1 (FR-19, Premium).
 
 - Thẻ **Tổng giá trị** (số lớn, theo tiền tệ), số đồ, số đồ còn bảo hành.
-- **Phân bổ theo phòng / danh mục** (v1.1): horizontal bar chart (dễ đọc label dài, không dùng pie khi > 5 nhóm). Mỗi bar có nhãn giá trị trực tiếp và bảng thay thế cho TalkBack (`data-table`).
+- **Phân bổ theo phòng / danh mục** (v1.1, Premium): horizontal bar chart (dễ đọc label dài, không dùng pie). Nút chuyển Phòng | Danh mục. Chỉ một tiền tệ (tiền tệ chính, không quy đổi), dòng ghi chú số đồ ở tiền tệ khác. Top 5 theo giá trị, phần còn lại gộp "Khác (n)", nhóm "Chưa có phòng" / "Chưa phân loại" luôn cuối, màu trung tính. Mỗi bar có nhãn giá trị rút gọn; TalkBack đọc tên, số tiền đầy đủ và số đồ của từng bar. Free: bản mẫu làm mờ + PRO + "Xem Premium" (issue #79).
 - **Bảo hành theo thời gian**: timeline 12 tháng tới, đếm số đồ hết hạn mỗi tháng.
 - CTA **"Xuất báo cáo PDF cho bảo hiểm"** (PRO). Màn tùy chọn:
   - Phạm vi: tất cả / theo phòng / theo danh mục / theo trạng thái.

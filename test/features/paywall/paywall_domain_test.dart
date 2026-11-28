@@ -37,6 +37,7 @@ void main() {
         Benefit.attachments,
       );
       expect(benefitsFor(BlockReason.csvExport).first, Benefit.csv);
+      expect(benefitsFor(BlockReason.valueBreakdown).first, Benefit.breakdown);
     });
   });
 

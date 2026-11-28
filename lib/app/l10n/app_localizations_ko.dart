@@ -817,7 +817,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportsBreakdownTitle => '방별';
 
   @override
-  String get reportsFromV11 => 'v1.1부터';
+  String get benefitBreakdown => '방별·카테고리별 금액 분포';
+
+  @override
+  String get reportsBreakdownByCategory => '카테고리별';
+
+  @override
+  String get reportsNoRoom => '방 없음';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return '기타 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '다른 통화의 $items는 포함되지 않음';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'Premium으로 방마다 가치를 확인하세요';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => '보험용 PDF 리포트 내보내기';
@@ -2359,6 +2383,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => '복원 후 다시 시작';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      '데이터 파일이 손상되어 열 수 없습니다. 파일은 이 휴대폰에 그대로 남아 있습니다. 백업 파일이 있다면 그 파일에서 복원할 수 있습니다.';
+
+  @override
+  String get dbBackupRestoreAction => '백업에서 복원';
+
+  @override
+  String get dbBackupRestoreTitle => '백업에서 복원할까요?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      '손상된 데이터는 삭제되지 않고 따로 보관됩니다. 앱이 빈 데이터로 다시 시작되고 복원 화면이 열리며, 백업에 있는 내용만 되돌릴 수 있습니다. .swbackup 파일과 비밀번호를 준비하세요. 언어, 화면 모드, 앱 잠금 같은 설정은 다시 지정해야 합니다. 복원 화면을 나가면 빈 데이터로 시작합니다.';
+
+  @override
+  String get dbBackupRestoreConfirm => '계속하고 다시 시작';
 
   @override
   String get settingsLanguageTitle => '언어';

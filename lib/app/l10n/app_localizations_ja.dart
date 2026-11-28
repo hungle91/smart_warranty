@@ -817,7 +817,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportsBreakdownTitle => '部屋別';
 
   @override
-  String get reportsFromV11 => 'v1.1 から';
+  String get benefitBreakdown => '部屋別・カテゴリ別の金額内訳';
+
+  @override
+  String get reportsBreakdownByCategory => 'カテゴリ別';
+
+  @override
+  String get reportsNoRoom => '部屋なし';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'その他 ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return '他の通貨の$itemsは含まれません';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'Premium で部屋ごとの金額を確認';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount、$items';
+  }
 
   @override
   String get reportsExportPdf => '保険用 PDF レポートを書き出す';
@@ -2359,6 +2383,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => '復元して再起動';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'データファイルが破損していて開けません。ファイルはこのスマートフォンに残っています。バックアップファイルがあれば、そこから復元できます。';
+
+  @override
+  String get dbBackupRestoreAction => 'バックアップから復元';
+
+  @override
+  String get dbBackupRestoreTitle => 'バックアップから復元しますか？';
+
+  @override
+  String get dbBackupRestoreBody =>
+      '破損したデータは削除されず、別に保管されます。アプリは空のデータで再起動し、復元画面を開きます。復元できるのはバックアップに含まれる内容だけです。.swbackup ファイルとそのパスワードを用意してください。言語、外観、アプリロックなどの設定はもう一度行う必要があります。復元画面を閉じると、空のデータで始まります。';
+
+  @override
+  String get dbBackupRestoreConfirm => '続行して再起動';
 
   @override
   String get settingsLanguageTitle => '言語';

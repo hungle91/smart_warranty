@@ -864,7 +864,32 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reportsBreakdownTitle => 'Według pokoju';
 
   @override
-  String get reportsFromV11 => 'Od wersji 1.1';
+  String get benefitBreakdown => 'Podział wartości według pokoju i kategorii';
+
+  @override
+  String get reportsBreakdownByCategory => 'Według kategorii';
+
+  @override
+  String get reportsNoRoom => 'Bez pokoju';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Inne ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'Nie uwzględniono: $items w innych walutach';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Zobacz wartość każdego pokoju w Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Eksportuj raport PDF dla ubezpieczyciela';
@@ -2471,6 +2496,23 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Przywróć i uruchom ponownie';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Plik danych jest uszkodzony i nie można go otworzyć. Pozostaje na tym telefonie. Jeśli masz plik kopii zapasowej, możesz z niego przywrócić dane.';
+
+  @override
+  String get dbBackupRestoreAction => 'Przywróć z kopii zapasowej';
+
+  @override
+  String get dbBackupRestoreTitle => 'Przywrócić z kopii zapasowej?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Uszkodzone dane zostaną odłożone, nie usunięte. Aplikacja uruchomi się ponownie z pustymi danymi i otworzy Przywracanie, które odzyska tylko to, co zawiera kopia. Przygotuj plik .swbackup i jego hasło. Ustawienia takie jak język, wygląd i blokada aplikacji trzeba ustawić ponownie. Jeśli opuścisz Przywracanie, zaczniesz z pustymi danymi.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Kontynuuj i uruchom ponownie';
 
   @override
   String get settingsLanguageTitle => 'Język';

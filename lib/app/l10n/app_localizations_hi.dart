@@ -841,7 +841,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reportsBreakdownTitle => 'कमरे के अनुसार';
 
   @override
-  String get reportsFromV11 => 'v1.1 से';
+  String get benefitBreakdown => 'कमरे और श्रेणी के अनुसार मूल्य का बँटवारा';
+
+  @override
+  String get reportsBreakdownByCategory => 'श्रेणी के अनुसार';
+
+  @override
+  String get reportsNoRoom => 'बिना कमरा';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'अन्य ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'अन्य मुद्राओं वाले $items शामिल नहीं';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Premium के साथ देखें कि हर कमरे की कीमत कितनी है';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'बीमा के लिए PDF रिपोर्ट एक्सपोर्ट करें';
@@ -2431,6 +2456,23 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get dbSnapshotRestoreConfirm =>
       'पुनर्स्थापित करें और फिर से शुरू करें';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'आपकी डेटा फ़ाइल खराब हो गई है और खुल नहीं रही। फ़ाइल इसी फ़ोन पर रहती है। अगर आपके पास बैकअप फ़ाइल है, तो आप उससे पुनर्स्थापित कर सकते हैं।';
+
+  @override
+  String get dbBackupRestoreAction => 'बैकअप से पुनर्स्थापित करें';
+
+  @override
+  String get dbBackupRestoreTitle => 'बैकअप से पुनर्स्थापित करें?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'खराब डेटा अलग रखा जाता है, हटाया नहीं जाता। ऐप खाली डेटा के साथ फिर से शुरू होगा और पुनर्स्थापना खोलेगा, जो सिर्फ़ वही वापस लाता है जो आपके बैकअप में है। अपनी .swbackup फ़ाइल और उसका पासवर्ड तैयार रखें। भाषा, रूप-रंग और ऐप लॉक जैसी सेटिंग फिर से करनी होंगी। अगर आप पुनर्स्थापना छोड़ देते हैं, तो आप खाली डेटा से शुरू करेंगे।';
+
+  @override
+  String get dbBackupRestoreConfirm => 'जारी रखें और फिर से शुरू करें';
 
   @override
   String get settingsLanguageTitle => 'भाषा';

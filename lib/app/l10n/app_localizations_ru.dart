@@ -863,7 +863,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reportsBreakdownTitle => 'По комнатам';
 
   @override
-  String get reportsFromV11 => 'С версии 1.1';
+  String get benefitBreakdown =>
+      'Распределение стоимости по комнатам и категориям';
+
+  @override
+  String get reportsBreakdownByCategory => 'По категориям';
+
+  @override
+  String get reportsNoRoom => 'Без комнаты';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'Другие ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'Не учтено: $items в других валютах';
+  }
+
+  @override
+  String get reportsBreakdownLocked =>
+      'Узнайте стоимость каждой комнаты с Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount, $items';
+  }
 
   @override
   String get reportsExportPdf => 'Экспорт PDF-отчёта для страховой';
@@ -2466,6 +2492,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'Восстановить и перезапустить';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'Файл данных повреждён и не открывается. Он остаётся на этом телефоне. Если у вас есть файл резервной копии, можно восстановить данные из него.';
+
+  @override
+  String get dbBackupRestoreAction => 'Восстановить из копии';
+
+  @override
+  String get dbBackupRestoreTitle => 'Восстановить из резервной копии?';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'Повреждённые данные будут отложены, а не удалены. Приложение перезапустится с пустыми данными и откроет Восстановление, которое вернёт только то, что есть в копии. Подготовьте файл .swbackup и пароль к нему. Такие настройки, как язык, оформление и блокировка приложения, придётся задать заново. Если выйти из Восстановления, вы начнёте с пустыми данными.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'Продолжить и перезапустить';
 
   @override
   String get settingsLanguageTitle => 'Язык';

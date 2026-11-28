@@ -878,7 +878,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportsBreakdownTitle => 'حسب الغرفة';
 
   @override
-  String get reportsFromV11 => 'ابتداءً من الإصدار 1.1';
+  String get benefitBreakdown => 'توزيع القيمة حسب الغرفة والفئة';
+
+  @override
+  String get reportsBreakdownByCategory => 'حسب الفئة';
+
+  @override
+  String get reportsNoRoom => 'بدون غرفة';
+
+  @override
+  String reportsBreakdownRest(int count) {
+    return 'أخرى ($count)';
+  }
+
+  @override
+  String reportsBreakdownOtherCurrency(String items) {
+    return 'لا يشمل $items بعملات أخرى';
+  }
+
+  @override
+  String get reportsBreakdownLocked => 'اعرف قيمة كل غرفة مع Premium';
+
+  @override
+  String reportsBreakdownRow(String name, String amount, String items) {
+    return '$name: $amount، $items';
+  }
 
   @override
   String get reportsExportPdf => 'تصدير تقرير PDF للتأمين';
@@ -2465,6 +2489,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dbSnapshotRestoreConfirm => 'استعادة وإعادة التشغيل';
+
+  @override
+  String get dbCorruptNoCopyBody =>
+      'ملف بياناتك تالف ولا يمكن فتحه. يبقى الملف على هذا الهاتف. إذا كان لديك ملف نسخة احتياطية، يمكنك الاستعادة منه.';
+
+  @override
+  String get dbBackupRestoreAction => 'الاستعادة من نسخة احتياطية';
+
+  @override
+  String get dbBackupRestoreTitle => 'هل تريد الاستعادة من نسخة احتياطية؟';
+
+  @override
+  String get dbBackupRestoreBody =>
+      'تُنقل البيانات التالفة جانبًا ولا تُحذف. يُعاد تشغيل التطبيق ببيانات فارغة ويفتح شاشة الاستعادة، التي لا تُرجع إلا ما في نسختك الاحتياطية. جهّز ملف .swbackup وكلمة المرور الخاصة به. يجب ضبط الإعدادات مثل اللغة والمظهر وقفل التطبيق من جديد. إذا غادرت شاشة الاستعادة، فستبدأ ببيانات فارغة.';
+
+  @override
+  String get dbBackupRestoreConfirm => 'متابعة وإعادة التشغيل';
 
   @override
   String get settingsLanguageTitle => 'اللغة';
