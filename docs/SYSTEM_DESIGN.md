@@ -317,7 +317,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 **`service_providers`** (v1.1): `id`, `item_id`, `name`, `phone`, `email`, `website`, `address`, `notes`.
 
-**`support_contacts`** (v1.2, cache từ CDN): `id`, `brand_key`, `country`, `support_url`, `phone`, `email`, `verified_on`, `source_version`.
+**Support directory cache** (v1.2): không phải bảng DB. File trong app support dir `support/<COUNTRY>.json` + `.json.sig` + `.meta` (`etag`, `fetched_at`), kiểm chữ ký lại mỗi lần đọc; không vào `.swbackup`/CSV (§6.10).
 
 **`household_members`** (v1.2): `id`, `name`, `role`, `created_at`.
 
@@ -662,9 +662,12 @@ sequenceDiagram
 
 - Nguồn: file JSON tĩnh trên CDN (`/support/v1/<country>.json`), được ký **Ed25519**. App kiểm tra chữ ký bằng public key nhúng sẵn trước khi dùng.
 - Nội dung mỗi entry: `brand_key`, `aliases[]`, `support_url` (bắt buộc `https`), `phone[]`, `email`, `verified_on`.
-- Tải khi người dùng mở màn Support (không tải ngầm); cache 30 ngày; có ETag.
+- Tải khi người dùng mở màn Support (không tải ngầm); cache 30 ngày; có ETag. Payload `{"format":1,"country","version","entries"}`: từ chối file sai chữ ký, lệch `country`, hoặc `version` nhỏ hơn bản cache (chống rollback). Tải lỗi thì giữ bản cũ.
+- Quốc gia: region của locale thiết bị, đổi được trong màn Support (setting `support_country`); chỉ các nước trong `supportedSupportCountries`.
+- Khớp `items.brand` với `brand_key`/`aliases` sau `foldForSearch`, bằng tuyệt đối.
+- Ký và xoay khóa: `docs/SUPPORT_DIRECTORY.md`.
 - Thay thế cách scrape HTML của app_01/K17. Lý do: dữ liệu ổn định, kiểm duyệt được, không phụ thuộc cấu trúc website hãng.
-- Các action `tel:`, `mailto:`, mở website (`url_launcher`) phải kiểm tra định dạng trước, theo các regex của app_01/K16.
+- Các action `tel:`, `mailto:`, mở website (`url_launcher`) phải kiểm tra định dạng trước (regex trong `lib/features/support_directory/domain/support_directory.dart`; app_01/K16 không có regex dùng được).
 
 ### 6.11. Share intent (v1.1)
 

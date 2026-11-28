@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "破損したデータは削除されず、別に保管されます。アプリは空のデータで再起動し、復元画面を開きます。復元できるのはバックアップに含まれる内容だけです。.swbackup ファイルとそのパスワードを用意してください。言語、外観、アプリロックなどの設定はもう一度行う必要があります。復元画面を閉じると、空のデータで始まります。",
   "dbBackupRestoreConfirm": "続行して再起動",
   "settingsLanguageTitle": "言語",
-  "settingsLanguageSystem": "システムのデフォルト"
+  "settingsLanguageSystem": "システムのデフォルト",
+  "supportTitle": "メーカーサポート",
+  "supportCall": "保証窓口に電話",
+  "supportCallNumber": "{phone} に電話",
+  "supportWebsite": "ウェブサイト",
+  "supportEmailAction": "メールを送信",
+  "supportVerifiedOn": "{date} に確認済み",
+  "supportSource": "Smart Warranty サポート窓口一覧（{date} 更新）",
+  "supportStale": "新しい版を取得できませんでした。保存済みのデータを表示しています。",
+  "supportNoBrand": "{brand} のサポート情報はまだありません。",
+  "supportNotPublished": "この国のサポート窓口一覧はまだありません。",
+  "supportOffline": "サポート窓口一覧を読み込めませんでした。接続を確認して再試行してください。",
+  "supportCountry": "国",
+  "supportCountryUnsupported": "お住まいの国ではサポート窓口一覧をまだ利用できません。",
+  "supportChooseCountry": "国を選択",
+  "supportCountryVN": "ベトナム"
 }

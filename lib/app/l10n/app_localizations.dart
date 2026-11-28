@@ -4290,6 +4290,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System default'**
   String get settingsLanguageSystem;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand support'**
+  String get supportTitle;
+
+  /// No description provided for @supportCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call for warranty'**
+  String get supportCall;
+
+  /// No description provided for @supportCallNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {phone}'**
+  String supportCallNumber(String phone);
+
+  /// No description provided for @supportWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get supportWebsite;
+
+  /// No description provided for @supportEmailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send email'**
+  String get supportEmailAction;
+
+  /// No description provided for @supportVerifiedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified on {date}'**
+  String supportVerifiedOn(String date);
+
+  /// No description provided for @supportSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty support directory, updated {date}'**
+  String supportSource(String date);
+
+  /// No description provided for @supportStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get a newer version. Showing saved data.'**
+  String get supportStale;
+
+  /// No description provided for @supportNoBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'No support details for {brand} yet.'**
+  String supportNoBrand(String brand);
+
+  /// No description provided for @supportNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'No support directory for this country yet.'**
+  String get supportNotPublished;
+
+  /// No description provided for @supportOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the support directory. Check your connection and try again.'**
+  String get supportOffline;
+
+  /// No description provided for @supportCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get supportCountry;
+
+  /// No description provided for @supportCountryUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'The support directory isn\'t available for your country yet.'**
+  String get supportCountryUnsupported;
+
+  /// No description provided for @supportChooseCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose country'**
+  String get supportChooseCountry;
+
+  /// No description provided for @supportCountryVN.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnam'**
+  String get supportCountryVN;
 }
 
 class _AppLocalizationsDelegate

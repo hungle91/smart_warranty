@@ -2522,4 +2522,60 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Systeemstandaard';
+
+  @override
+  String get supportTitle => 'Merkondersteuning';
+
+  @override
+  String get supportCall => 'Bellen voor garantie';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '$phone bellen';
+  }
+
+  @override
+  String get supportWebsite => 'Website';
+
+  @override
+  String get supportEmailAction => 'E-mail sturen';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Gecontroleerd op $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty-supportoverzicht, bijgewerkt op $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Kon geen nieuwere versie ophalen. Opgeslagen gegevens worden getoond.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Nog geen supportgegevens voor $brand.';
+  }
+
+  @override
+  String get supportNotPublished => 'Nog geen supportoverzicht voor dit land.';
+
+  @override
+  String get supportOffline =>
+      'Kon het supportoverzicht niet laden. Controleer de verbinding en probeer het opnieuw.';
+
+  @override
+  String get supportCountry => 'Land';
+
+  @override
+  String get supportCountryUnsupported =>
+      'Het supportoverzicht is nog niet beschikbaar voor jouw land.';
+
+  @override
+  String get supportChooseCountry => 'Land kiezen';
+
+  @override
+  String get supportCountryVN => 'Vietnam';
 }

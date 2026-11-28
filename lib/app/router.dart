@@ -25,6 +25,7 @@ import '../features/reports/presentation/report_export_page.dart';
 import '../features/reports/presentation/reports_page.dart';
 import '../features/settings/presentation/diagnostics_page.dart';
 import '../features/settings/presentation/settings_page.dart';
+import '../features/support_directory/presentation/support_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
 import 'shell/app_shell.dart';
 
@@ -168,6 +169,11 @@ GoRouter createRouter({
       path: '/item/:id',
       builder: (context, state) =>
           ItemDetailPage(itemId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/item/:id/support',
+      builder: (context, state) =>
+          SupportPage(itemId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/item/:id/edit',

@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Smart Warranty** · En vigueur et mise à jour le : 2026-11-25 · Version 1.0
+**Smart Warranty** · En vigueur et mise à jour le : 2026-11-28 · Version 1.1
 
 Ce document est une traduction. La version originale est l'anglais, qui prévaut en cas de divergence.
 
@@ -24,6 +24,8 @@ L'Application traite les données que vous saisissez ou capturez, toutes sur vot
 
 Appareil photo : utilisé uniquement lorsque vous scannez un ticket ou un code-barres. La reconnaissance de texte (OCR) et la lecture des codes-barres s'exécutent sur votre appareil. Les images ne sont envoyées ni à nous ni à un tiers.
 
+Assistance de la marque : uniquement lorsque vous ouvrez l'assistance de la marque d'un objet, l'Application télécharge l'annuaire d'assistance public de votre pays depuis notre site (smart-warranty.xocami.com). La requête contient le code de votre pays et, comme toute requête web, votre adresse IP. Elle ne contient ni vos objets ni aucune autre donnée de l'Application. Notre hébergeur peut conserver des journaux d'accès standard.
+
 ## 4. Stockage et protection
 
 Les données sont stockées localement. Les champs sensibles et les fichiers joints sont chiffrés avec une clé protégée par Android Keystore. Vous pouvez activer le verrouillage de l'Application (biométrie ou identifiants de l'appareil). L'Application désactive la sauvegarde cloud d'Android : la sauvegarde système ne copie donc pas vos données vers les serveurs de Google.
@@ -44,7 +46,7 @@ Les fichiers de sauvegarde (`.swbackup`), les fichiers CSV et les rapports PDF n
 - Appareil photo : scanner les tickets et les codes-barres.
 - Notifications : rappels de garantie et d'entretien.
 - Exécution après redémarrage de l'appareil : rétablir les rappels programmés.
-- Internet et état du réseau : vérifier les achats.
+- Internet et état du réseau : vérifier les achats ; téléchargement de l'annuaire d'assistance lorsque vous ouvrez l'assistance de la marque.
 
 ## 8. Conservation et suppression
 

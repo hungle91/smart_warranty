@@ -2474,4 +2474,61 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Lalai sistem';
+
+  @override
+  String get supportTitle => 'Sokongan jenama';
+
+  @override
+  String get supportCall => 'Hubungi untuk waranti';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Hubungi $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Laman web';
+
+  @override
+  String get supportEmailAction => 'Hantar e-mel';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Disahkan pada $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Direktori sokongan Smart Warranty, dikemas kini $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Tidak dapat versi lebih baharu. Memaparkan data yang disimpan.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Belum ada maklumat sokongan untuk $brand.';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'Belum ada direktori sokongan untuk negara ini.';
+
+  @override
+  String get supportOffline =>
+      'Direktori sokongan tidak dapat dimuatkan. Semak sambungan dan cuba lagi.';
+
+  @override
+  String get supportCountry => 'Negara';
+
+  @override
+  String get supportCountryUnsupported =>
+      'Direktori sokongan belum tersedia untuk negara anda.';
+
+  @override
+  String get supportChooseCountry => 'Pilih negara';
+
+  @override
+  String get supportCountryVN => 'Vietnam';
 }

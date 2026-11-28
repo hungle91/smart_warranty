@@ -13,7 +13,7 @@ hoặc `allowBackup` khác `"false"`. Khi thêm plugin native, xem quyền nó k
 
 | Quyền | Nguồn | Lý do |
 |---|---|---|
-| `INTERNET` | khai báo trong manifest | RevenueCat, kiểm tra hạn dùng thử |
+| `INTERNET` | khai báo trong manifest | RevenueCat, kiểm tra hạn dùng thử; tải danh bạ Hỗ trợ hãng (`/support/v1/<COUNTRY>.json`) chỉ khi người dùng mở màn đó |
 | `ACCESS_NETWORK_STATE` | khai báo trong manifest | RevenueCat và SDK mạng |
 | `POST_NOTIFICATIONS` | `flutter_local_notifications` | Nhắc hạn bảo hành (Android 13+, chỉ xin một lần qua màn mồi ngay sau khi lưu đồ đầu tiên có bảo hành) |
 | `RECEIVE_BOOT_COMPLETED` | khai báo trong manifest | Lên lịch lại thông báo sau khi khởi động máy |

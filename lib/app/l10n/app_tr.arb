@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Bozuk veriler silinmez, bir kenara ayrılır. Uygulama boş verilerle yeniden başlar ve yalnızca yedeğinizdekileri geri getiren Geri Yükle ekranını açar. .swbackup dosyanızı ve şifresini hazır bulundurun. Dil, görünüm ve uygulama kilidi gibi ayarların yeniden yapılması gerekir. Geri Yükle ekranından çıkarsanız boş verilerle başlarsınız.",
   "dbBackupRestoreConfirm": "Devam et ve yeniden başlat",
   "settingsLanguageTitle": "Dil",
-  "settingsLanguageSystem": "Sistem varsayılanı"
+  "settingsLanguageSystem": "Sistem varsayılanı",
+  "supportTitle": "Marka desteği",
+  "supportCall": "Garanti için ara",
+  "supportCallNumber": "{phone} numarasını ara",
+  "supportWebsite": "Web sitesi",
+  "supportEmailAction": "E-posta gönder",
+  "supportVerifiedOn": "{date} tarihinde doğrulandı",
+  "supportSource": "Smart Warranty destek rehberi, {date} tarihinde güncellendi",
+  "supportStale": "Daha yeni sürüm alınamadı. Kayıtlı veriler gösteriliyor.",
+  "supportNoBrand": "{brand} için henüz destek bilgisi yok.",
+  "supportNotPublished": "Bu ülke için henüz destek rehberi yok.",
+  "supportOffline": "Destek rehberi yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "supportCountry": "Ülke",
+  "supportCountryUnsupported": "Destek rehberi henüz ülkende kullanılamıyor.",
+  "supportChooseCountry": "Ülke seç",
+  "supportCountryVN": "Vietnam"
 }

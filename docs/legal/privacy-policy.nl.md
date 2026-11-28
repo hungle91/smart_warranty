@@ -1,6 +1,6 @@
 # Privacybeleid
 
-**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-11-25 · Versie 1.0
+**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-11-28 · Versie 1.1
 
 Dit is een vertaling. De oorspronkelijke versie is het Engels en heeft voorrang bij verschillen.
 
@@ -24,6 +24,8 @@ De App verwerkt gegevens die je invoert of vastlegt, allemaal op je apparaat:
 
 Camera: alleen gebruikt wanneer je een bon of barcode scant. Tekstherkenning (OCR) en het lezen van barcodes gebeuren op je apparaat. Beelden worden niet naar ons of naar een derde partij verzonden.
 
+Merkondersteuning: alleen wanneer je Merkondersteuning voor een item opent, downloadt de App het openbare supportoverzicht voor jouw land van onze website (smart-warranty.xocami.com). Het verzoek bevat je landcode en, zoals elk webverzoek, je IP-adres. Het bevat geen items of andere gegevens uit de App. Onze webhost kan standaard toegangslogs bewaren.
+
 ## 4. Opslag en bescherming
 
 Gegevens worden lokaal opgeslagen. Gevoelige velden en bijlagen worden versleuteld met een sleutel die door de Android Keystore wordt beschermd. Je kunt de App-vergrendeling inschakelen (biometrie of apparaatgegevens). De App schakelt de Android-cloudback-up uit, dus de systeemback-up kopieert je gegevens niet naar Google-servers.
@@ -44,7 +46,7 @@ Back-upbestanden (`.swbackup`), CSV-bestanden en pdf-rapporten worden alleen gem
 - Camera: bonnetjes en barcodes scannen.
 - Meldingen: herinneringen voor garantie en onderhoud.
 - Uitvoeren na herstart van het apparaat: geplande herinneringen herstellen.
-- Internet en netwerkstatus: aankopen controleren.
+- Internet en netwerkstatus: aankopen controleren; het supportoverzicht downloaden wanneer je Merkondersteuning opent.
 
 ## 8. Bewaring en verwijdering
 

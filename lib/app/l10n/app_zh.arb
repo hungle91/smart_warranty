@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "损坏的数据会被单独保存，不会删除。应用将以空数据重新启动并打开恢复页面，只能找回备份中包含的内容。请准备好 .swbackup 文件及其密码。语言、外观和应用锁等设置需要重新设置。如果退出恢复页面，你将从空数据开始。",
   "dbBackupRestoreConfirm": "继续并重新启动",
   "settingsLanguageTitle": "语言",
-  "settingsLanguageSystem": "跟随系统"
+  "settingsLanguageSystem": "跟随系统",
+  "supportTitle": "品牌售后",
+  "supportCall": "拨打保修电话",
+  "supportCallNumber": "拨打 {phone}",
+  "supportWebsite": "网站",
+  "supportEmailAction": "发送邮件",
+  "supportVerifiedOn": "核实于 {date}",
+  "supportSource": "Smart Warranty 售后目录，更新于 {date}",
+  "supportStale": "无法获取新版本，正在显示已保存的数据。",
+  "supportNoBrand": "暂无 {brand} 的售后信息。",
+  "supportNotPublished": "暂无该国家/地区的售后目录。",
+  "supportOffline": "无法加载售后目录。请检查网络后重试。",
+  "supportCountry": "国家/地区",
+  "supportCountryUnsupported": "你所在的国家/地区暂未提供售后目录。",
+  "supportChooseCountry": "选择国家/地区",
+  "supportCountryVN": "越南"
 }

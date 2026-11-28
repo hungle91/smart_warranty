@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Data yang rusak disisihkan, tidak dihapus. Aplikasi dimulai ulang dengan data kosong dan membuka Pulihkan, yang hanya mengembalikan isi cadangan Anda. Siapkan file .swbackup dan kata sandinya. Pengaturan seperti bahasa, tampilan, dan kunci aplikasi perlu diatur ulang. Jika Anda keluar dari Pulihkan, Anda mulai dengan data kosong.",
   "dbBackupRestoreConfirm": "Lanjutkan dan mulai ulang",
   "settingsLanguageTitle": "Bahasa",
-  "settingsLanguageSystem": "Default sistem"
+  "settingsLanguageSystem": "Default sistem",
+  "supportTitle": "Dukungan merek",
+  "supportCall": "Hubungi untuk garansi",
+  "supportCallNumber": "Hubungi {phone}",
+  "supportWebsite": "Situs web",
+  "supportEmailAction": "Kirim email",
+  "supportVerifiedOn": "Diverifikasi pada {date}",
+  "supportSource": "Direktori dukungan Smart Warranty, diperbarui {date}",
+  "supportStale": "Tidak bisa mendapatkan versi terbaru. Menampilkan data tersimpan.",
+  "supportNoBrand": "Belum ada info dukungan untuk {brand}.",
+  "supportNotPublished": "Belum ada direktori dukungan untuk negara ini.",
+  "supportOffline": "Direktori dukungan tidak bisa dimuat. Periksa koneksi lalu coba lagi.",
+  "supportCountry": "Negara",
+  "supportCountryUnsupported": "Direktori dukungan belum tersedia untuk negara Anda.",
+  "supportChooseCountry": "Pilih negara",
+  "supportCountryVN": "Vietnam"
 }

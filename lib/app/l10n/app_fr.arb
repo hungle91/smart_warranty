@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Les données endommagées sont mises de côté, pas supprimées. L’app redémarre avec des données vides et ouvre Restaurer, qui ne récupère que le contenu de votre sauvegarde. Préparez votre fichier .swbackup et son mot de passe. Les réglages comme la langue, l’apparence et le verrouillage de l’app devront être redéfinis. Si vous quittez Restaurer, vous repartez avec des données vides.",
   "dbBackupRestoreConfirm": "Continuer et redémarrer",
   "settingsLanguageTitle": "Langue",
-  "settingsLanguageSystem": "Par défaut du système"
+  "settingsLanguageSystem": "Par défaut du système",
+  "supportTitle": "Assistance de la marque",
+  "supportCall": "Appeler pour la garantie",
+  "supportCallNumber": "Appeler le {phone}",
+  "supportWebsite": "Site web",
+  "supportEmailAction": "Envoyer un e-mail",
+  "supportVerifiedOn": "Vérifié le {date}",
+  "supportSource": "Annuaire d'assistance Smart Warranty, mis à jour le {date}",
+  "supportStale": "Impossible d'obtenir une version plus récente. Données enregistrées affichées.",
+  "supportNoBrand": "Pas encore d'informations d'assistance pour {brand}.",
+  "supportNotPublished": "Pas encore d'annuaire d'assistance pour ce pays.",
+  "supportOffline": "Impossible de charger l'annuaire d'assistance. Vérifiez la connexion et réessayez.",
+  "supportCountry": "Pays",
+  "supportCountryUnsupported": "L'annuaire d'assistance n'est pas encore disponible dans votre pays.",
+  "supportChooseCountry": "Choisir le pays",
+  "supportCountryVN": "Viêt Nam"
 }

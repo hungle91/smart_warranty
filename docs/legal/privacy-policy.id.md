@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-11-25 · Versi 1.0
+**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-11-28 · Versi 1.1
 
 Ini adalah terjemahan. Versi aslinya adalah bahasa Inggris, yang berlaku jika ada perbedaan.
 
@@ -24,6 +24,8 @@ Aplikasi menangani data yang Anda masukkan atau ambil, seluruhnya di perangkat A
 
 Kamera: hanya digunakan saat Anda memindai struk atau barcode. Pengenalan teks (OCR) dan pembacaan barcode berjalan di perangkat Anda. Gambar tidak dikirim kepada kami maupun pihak ketiga mana pun.
 
+Dukungan merek: hanya saat Anda membuka Dukungan merek untuk suatu barang, Aplikasi mengunduh direktori dukungan publik untuk negara Anda dari situs web kami (smart-warranty.xocami.com). Permintaan berisi kode negara Anda dan, seperti permintaan web lainnya, alamat IP Anda. Permintaan tidak berisi barang Anda atau data lain dari Aplikasi. Penyedia hosting kami dapat menyimpan log akses standar.
+
 ## 4. Penyimpanan dan perlindungan
 
 Data disimpan secara lokal. Kolom sensitif dan berkas lampiran dienkripsi dengan kunci yang dilindungi Android Keystore. Anda dapat mengaktifkan Kunci Aplikasi (biometrik atau kredensial perangkat). Aplikasi menonaktifkan pencadangan cloud Android, sehingga pencadangan sistem tidak menyalin data Anda ke server Google.
@@ -44,7 +46,7 @@ Berkas cadangan (`.swbackup`), berkas CSV, dan laporan PDF hanya dibuat saat And
 - Kamera: memindai struk dan barcode.
 - Notifikasi: pengingat garansi dan perawatan.
 - Berjalan setelah perangkat dimulai ulang: memulihkan pengingat terjadwal.
-- Internet dan status jaringan: memverifikasi pembelian.
+- Internet dan status jaringan: memverifikasi pembelian; mengunduh direktori dukungan merek saat Anda membuka Dukungan merek.
 
 ## 8. Penyimpanan dan penghapusan
 

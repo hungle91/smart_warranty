@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "ข้อมูลที่เสียหายจะถูกเก็บแยกไว้ ไม่ถูกลบ แอปจะเริ่มใหม่ด้วยข้อมูลว่างและเปิดหน้ากู้คืน ซึ่งจะนำกลับมาเฉพาะสิ่งที่อยู่ในข้อมูลสำรอง เตรียมไฟล์ .swbackup และรหัสผ่านไว้ให้พร้อม การตั้งค่าเช่น ภาษา รูปลักษณ์ และการล็อกแอป ต้องตั้งใหม่ หากออกจากหน้ากู้คืน คุณจะเริ่มต้นด้วยข้อมูลว่าง",
   "dbBackupRestoreConfirm": "ดำเนินการต่อและเริ่มใหม่",
   "settingsLanguageTitle": "ภาษา",
-  "settingsLanguageSystem": "ค่าเริ่มต้นของระบบ"
+  "settingsLanguageSystem": "ค่าเริ่มต้นของระบบ",
+  "supportTitle": "ฝ่ายสนับสนุนของแบรนด์",
+  "supportCall": "โทรเรื่องประกัน",
+  "supportCallNumber": "โทร {phone}",
+  "supportWebsite": "เว็บไซต์",
+  "supportEmailAction": "ส่งอีเมล",
+  "supportVerifiedOn": "ตรวจสอบเมื่อ {date}",
+  "supportSource": "สมุดรายชื่อฝ่ายสนับสนุน Smart Warranty อัปเดตเมื่อ {date}",
+  "supportStale": "ไม่สามารถรับเวอร์ชันใหม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้",
+  "supportNoBrand": "ยังไม่มีข้อมูลฝ่ายสนับสนุนของ {brand}",
+  "supportNotPublished": "ยังไม่มีสมุดรายชื่อฝ่ายสนับสนุนสำหรับประเทศนี้",
+  "supportOffline": "โหลดสมุดรายชื่อฝ่ายสนับสนุนไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+  "supportCountry": "ประเทศ",
+  "supportCountryUnsupported": "สมุดรายชื่อฝ่ายสนับสนุนยังไม่พร้อมใช้งานในประเทศของคุณ",
+  "supportChooseCountry": "เลือกประเทศ",
+  "supportCountryVN": "เวียดนาม"
 }

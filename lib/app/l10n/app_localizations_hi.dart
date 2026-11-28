@@ -2479,4 +2479,61 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'सिस्टम डिफ़ॉल्ट';
+
+  @override
+  String get supportTitle => 'ब्रांड सहायता';
+
+  @override
+  String get supportCall => 'वारंटी के लिए कॉल करें';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '$phone पर कॉल करें';
+  }
+
+  @override
+  String get supportWebsite => 'वेबसाइट';
+
+  @override
+  String get supportEmailAction => 'ईमेल भेजें';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return '$date को सत्यापित';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty सहायता निर्देशिका, $date को अपडेट की गई';
+  }
+
+  @override
+  String get supportStale =>
+      'नया संस्करण नहीं मिल सका। सहेजा गया डेटा दिखाया जा रहा है।';
+
+  @override
+  String supportNoBrand(String brand) {
+    return '$brand के लिए अभी कोई सहायता जानकारी नहीं है।';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'इस देश के लिए अभी कोई सहायता निर्देशिका नहीं है।';
+
+  @override
+  String get supportOffline =>
+      'सहायता निर्देशिका लोड नहीं हो सकी। कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get supportCountry => 'देश';
+
+  @override
+  String get supportCountryUnsupported =>
+      'सहायता निर्देशिका अभी आपके देश के लिए उपलब्ध नहीं है।';
+
+  @override
+  String get supportChooseCountry => 'देश चुनें';
+
+  @override
+  String get supportCountryVN => 'वियतनाम';
 }

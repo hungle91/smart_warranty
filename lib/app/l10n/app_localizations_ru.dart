@@ -2515,4 +2515,61 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Как в системе';
+
+  @override
+  String get supportTitle => 'Поддержка бренда';
+
+  @override
+  String get supportCall => 'Позвонить по гарантии';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Позвонить $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Сайт';
+
+  @override
+  String get supportEmailAction => 'Написать письмо';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Проверено $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Справочник поддержки Smart Warranty, обновлён $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Не удалось получить новую версию. Показаны сохранённые данные.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Пока нет данных поддержки для $brand.';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'Для этой страны справочника поддержки пока нет.';
+
+  @override
+  String get supportOffline =>
+      'Не удалось загрузить справочник поддержки. Проверьте подключение и повторите попытку.';
+
+  @override
+  String get supportCountry => 'Страна';
+
+  @override
+  String get supportCountryUnsupported =>
+      'Справочник поддержки пока недоступен в вашей стране.';
+
+  @override
+  String get supportChooseCountry => 'Выбрать страну';
+
+  @override
+  String get supportCountryVN => 'Вьетнам';
 }

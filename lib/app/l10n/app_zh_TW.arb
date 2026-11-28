@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "損毀的資料會另外保存，不會刪除。應用程式將以空白資料重新啟動並開啟還原頁面，只能找回備份中包含的內容。請準備好 .swbackup 檔案及其密碼。語言、外觀和應用程式鎖定等設定需要重新設定。如果離開還原頁面，你將從空白資料開始。",
   "dbBackupRestoreConfirm": "繼續並重新啟動",
   "settingsLanguageTitle": "語言",
-  "settingsLanguageSystem": "跟隨系統"
+  "settingsLanguageSystem": "跟隨系統",
+  "supportTitle": "品牌售後服務",
+  "supportCall": "撥打保固電話",
+  "supportCallNumber": "撥打 {phone}",
+  "supportWebsite": "網站",
+  "supportEmailAction": "傳送電子郵件",
+  "supportVerifiedOn": "已於 {date} 核實",
+  "supportSource": "Smart Warranty 售後服務目錄，更新於 {date}",
+  "supportStale": "無法取得新版本，正在顯示已儲存的資料。",
+  "supportNoBrand": "尚無 {brand} 的售後服務資訊。",
+  "supportNotPublished": "尚無此國家/地區的售後服務目錄。",
+  "supportOffline": "無法載入售後服務目錄。請檢查網路連線後再試一次。",
+  "supportCountry": "國家/地區",
+  "supportCountryUnsupported": "你所在的國家/地區尚未提供售後服務目錄。",
+  "supportChooseCountry": "選擇國家/地區",
+  "supportCountryVN": "越南"
 }

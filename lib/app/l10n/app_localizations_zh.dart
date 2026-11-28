@@ -2386,6 +2386,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => '跟随系统';
+
+  @override
+  String get supportTitle => '品牌售后';
+
+  @override
+  String get supportCall => '拨打保修电话';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '拨打 $phone';
+  }
+
+  @override
+  String get supportWebsite => '网站';
+
+  @override
+  String get supportEmailAction => '发送邮件';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return '核实于 $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty 售后目录，更新于 $date';
+  }
+
+  @override
+  String get supportStale => '无法获取新版本，正在显示已保存的数据。';
+
+  @override
+  String supportNoBrand(String brand) {
+    return '暂无 $brand 的售后信息。';
+  }
+
+  @override
+  String get supportNotPublished => '暂无该国家/地区的售后目录。';
+
+  @override
+  String get supportOffline => '无法加载售后目录。请检查网络后重试。';
+
+  @override
+  String get supportCountry => '国家/地区';
+
+  @override
+  String get supportCountryUnsupported => '你所在的国家/地区暂未提供售后目录。';
+
+  @override
+  String get supportChooseCountry => '选择国家/地区';
+
+  @override
+  String get supportCountryVN => '越南';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4784,4 +4837,57 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get settingsLanguageSystem => '跟隨系統';
+
+  @override
+  String get supportTitle => '品牌售後服務';
+
+  @override
+  String get supportCall => '撥打保固電話';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '撥打 $phone';
+  }
+
+  @override
+  String get supportWebsite => '網站';
+
+  @override
+  String get supportEmailAction => '傳送電子郵件';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return '已於 $date 核實';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty 售後服務目錄，更新於 $date';
+  }
+
+  @override
+  String get supportStale => '無法取得新版本，正在顯示已儲存的資料。';
+
+  @override
+  String supportNoBrand(String brand) {
+    return '尚無 $brand 的售後服務資訊。';
+  }
+
+  @override
+  String get supportNotPublished => '尚無此國家/地區的售後服務目錄。';
+
+  @override
+  String get supportOffline => '無法載入售後服務目錄。請檢查網路連線後再試一次。';
+
+  @override
+  String get supportCountry => '國家/地區';
+
+  @override
+  String get supportCountryUnsupported => '你所在的國家/地區尚未提供售後服務目錄。';
+
+  @override
+  String get supportChooseCountry => '選擇國家/地區';
+
+  @override
+  String get supportCountryVN => '越南';
 }

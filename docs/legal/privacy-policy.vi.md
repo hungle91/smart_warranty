@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư
 
-**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 25/11/2026 · Phiên bản 1.0
+**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 28/11/2026 · Phiên bản 1.1
 
 Bản gốc là tiếng Anh. Nếu bản dịch khác bản gốc, bản tiếng Anh được ưu tiên.
 
@@ -24,6 +24,8 @@ Smart Warranty ("Ứng dụng") do Xocami Studio, Việt Nam ("chúng tôi") ph�
 
 Camera: chỉ dùng khi bạn quét hóa đơn hoặc mã vạch. Nhận dạng chữ (OCR) và đọc mã vạch chạy ngay trên thiết bị. Hình ảnh không được gửi cho chúng tôi hay bên thứ ba nào.
 
+Hỗ trợ hãng: chỉ khi bạn mở màn Hỗ trợ hãng của một món đồ, Ứng dụng mới tải danh bạ hỗ trợ công khai cho quốc gia của bạn từ website của chúng tôi (smart-warranty.xocami.com). Yêu cầu này chứa mã quốc gia và, như mọi yêu cầu web, địa chỉ IP của bạn. Yêu cầu không chứa đồ của bạn hay dữ liệu nào khác trong Ứng dụng. Nhà cung cấp hosting có thể lưu nhật ký truy cập thông thường.
+
 ## 4. Lưu trữ và bảo vệ
 
 Dữ liệu lưu cục bộ. Các trường nhạy cảm và tệp đính kèm được mã hóa bằng khóa do Android Keystore bảo vệ. Bạn có thể bật Khóa ứng dụng (sinh trắc học hoặc khóa thiết bị). Ứng dụng tắt sao lưu đám mây của Android, nên hệ thống không sao chép dữ liệu lên máy chủ Google.
@@ -44,7 +46,7 @@ Tệp sao lưu (`.swbackup`), tệp CSV và báo cáo PDF chỉ được tạo k
 - Camera: quét hóa đơn và mã vạch.
 - Thông báo: nhắc bảo hành và bảo dưỡng.
 - Chạy sau khi khởi động lại máy: khôi phục lời nhắc đã lên lịch.
-- Internet và trạng thái mạng: xác thực mua hàng.
+- Internet và trạng thái mạng: xác thực mua hàng; tải danh bạ hỗ trợ hãng khi bạn mở màn Hỗ trợ hãng.
 
 ## 8. Lưu giữ và xóa dữ liệu
 

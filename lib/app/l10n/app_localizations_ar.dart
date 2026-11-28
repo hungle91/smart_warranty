@@ -2512,4 +2512,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'افتراضي النظام';
+
+  @override
+  String get supportTitle => 'دعم العلامة التجارية';
+
+  @override
+  String get supportCall => 'اتصل بشأن الضمان';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'اتصل بـ $phone';
+  }
+
+  @override
+  String get supportWebsite => 'الموقع الإلكتروني';
+
+  @override
+  String get supportEmailAction => 'إرسال بريد إلكتروني';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'تم التحقق في $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'دليل دعم Smart Warranty، تم التحديث في $date';
+  }
+
+  @override
+  String get supportStale =>
+      'تعذر الحصول على إصدار أحدث. يتم عرض البيانات المحفوظة.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'لا توجد تفاصيل دعم لـ $brand حتى الآن.';
+  }
+
+  @override
+  String get supportNotPublished => 'لا يوجد دليل دعم لهذا البلد حتى الآن.';
+
+  @override
+  String get supportOffline =>
+      'تعذر تحميل دليل الدعم. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get supportCountry => 'البلد';
+
+  @override
+  String get supportCountryUnsupported => 'دليل الدعم غير متاح لبلدك حتى الآن.';
+
+  @override
+  String get supportChooseCountry => 'اختر البلد';
+
+  @override
+  String get supportCountryVN => 'فيتنام';
 }

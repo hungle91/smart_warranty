@@ -21,6 +21,8 @@ import '../../attachments/presentation/attachment_strip.dart';
 import '../../attachments/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../reminders/providers.dart';
+import '../../support_directory/domain/support_directory.dart';
+import '../../support_directory/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -109,6 +111,14 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     )[item.roomId];
     final theme = Theme.of(context);
     final adding = ref.watch(itemAttachmentAdderProvider(item.id));
+    final showSupport = ref.watch(supportEnabledProvider) && _has(item.brand);
+    final hotline = showSupport
+        ? ref
+              .watch(cachedSupportContactProvider(item.brand!))
+              .value
+              ?.phones
+              .firstOrNull
+        : null;
 
     final subtitle = [
       for (final s in [
@@ -194,20 +204,41 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             locale: locale,
             onAddWarranty: () => context.push('/item/${item.id}/edit'),
           ),
-          if (receipt != null) ...[
+          if (receipt != null || hotline != null) ...[
             const SizedBox(height: Space.lg),
             Row(
               children: [
-                Expanded(
-                  child: DetailQuickAction(
-                    icon: AppIcons.receipt,
-                    label: l.openInvoice,
-                    onPressed: () => context.push('/attachment/${receipt.id}'),
+                if (receipt == null)
+                  const Spacer()
+                else
+                  Expanded(
+                    child: DetailQuickAction(
+                      icon: AppIcons.receipt,
+                      label: l.openInvoice,
+                      onPressed: () =>
+                          context.push('/attachment/${receipt.id}'),
+                    ),
                   ),
-                ),
                 const SizedBox(width: Space.md),
-                // Room for "Call for warranty" once support contacts exist (UI_UX_DESIGN 8.7).
-                const Spacer(),
+                if (hotline == null)
+                  const Spacer()
+                else
+                  Expanded(
+                    child: DetailQuickAction(
+                      icon: AppIcons.phone,
+                      label: l.supportCall,
+                      onPressed: () async {
+                        final messenger = ScaffoldMessenger.of(context);
+                        if (!await ref.read(urlLauncherProvider)(
+                          telUri(hotline),
+                        )) {
+                          messenger.showSnackBar(
+                            SnackBar(content: Text(l.errGeneric)),
+                          );
+                        }
+                      },
+                    ),
+                  ),
               ],
             ),
           ],
@@ -258,6 +289,13 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                 ),
                 onTap: () => context.go('/reminders?item=${item.id}'),
               ),
+              if (showSupport)
+                ListTile(
+                  leading: const Icon(AppIcons.headset),
+                  title: Text(l.supportTitle),
+                  trailing: const Icon(AppIcons.caretRight),
+                  onTap: () => context.push('/item/${item.id}/support'),
+                ),
             ],
           ),
           if (_has(item.notes)) ...[

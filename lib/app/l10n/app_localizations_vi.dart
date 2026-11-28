@@ -2427,4 +2427,60 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Theo hệ thống';
+
+  @override
+  String get supportTitle => 'Hỗ trợ hãng';
+
+  @override
+  String get supportCall => 'Gọi bảo hành';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Gọi $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Trang web';
+
+  @override
+  String get supportEmailAction => 'Gửi email';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Xác minh ngày $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Danh bạ hỗ trợ Smart Warranty, cập nhật ngày $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Không tải được bản mới. Đang hiện dữ liệu đã lưu.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Chưa có thông tin hỗ trợ cho $brand.';
+  }
+
+  @override
+  String get supportNotPublished => 'Chưa có danh bạ hỗ trợ cho quốc gia này.';
+
+  @override
+  String get supportOffline =>
+      'Không tải được danh bạ hỗ trợ. Kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get supportCountry => 'Quốc gia';
+
+  @override
+  String get supportCountryUnsupported =>
+      'Danh bạ hỗ trợ chưa có cho quốc gia của bạn.';
+
+  @override
+  String get supportChooseCountry => 'Chọn quốc gia';
+
+  @override
+  String get supportCountryVN => 'Việt Nam';
 }

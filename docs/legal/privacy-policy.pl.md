@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-**Smart Warranty** · Obowiązuje i zaktualizowana: 2026-11-25 · Wersja 1.0
+**Smart Warranty** · Obowiązuje i zaktualizowana: 2026-11-28 · Wersja 1.1
 
 To jest tłumaczenie. Wersją oryginalną jest angielska i to ona ma pierwszeństwo w razie rozbieżności.
 
@@ -24,6 +24,8 @@ Aplikacja przetwarza dane, które wpisujesz lub rejestrujesz; wszystkie znajduj�
 
 Aparat: używany tylko wtedy, gdy skanujesz paragon lub kod kreskowy. Rozpoznawanie tekstu (OCR) i odczyt kodów kreskowych działają na Twoim urządzeniu. Obrazy nie są wysyłane do nas ani do żadnej strony trzeciej.
 
+Wsparcie producenta: tylko gdy otworzysz Wsparcie producenta dla przedmiotu, Aplikacja pobiera publiczny katalog wsparcia dla Twojego kraju z naszej strony (smart-warranty.xocami.com). Żądanie zawiera kod Twojego kraju oraz, jak każde żądanie sieciowe, Twój adres IP. Nie zawiera Twoich przedmiotów ani innych danych z Aplikacji. Nasz dostawca hostingu może przechowywać standardowe logi dostępu.
+
 ## 4. Przechowywanie i ochrona
 
 Dane są przechowywane lokalnie. Pola wrażliwe i pliki załączników są szyfrowane kluczem chronionym przez Android Keystore. Możesz włączyć blokadę Aplikacji (biometria lub dane uwierzytelniające urządzenia). Aplikacja wyłącza kopię zapasową w chmurze Androida, więc systemowa kopia nie przesyła Twoich danych na serwery Google.
@@ -44,7 +46,7 @@ Pliki kopii zapasowej (`.swbackup`), pliki CSV i raporty PDF powstają tylko na 
 - Aparat: skanowanie paragonów i kodów kreskowych.
 - Powiadomienia: przypomnienia o gwarancji i konserwacji.
 - Uruchamianie po restarcie urządzenia: przywracanie zaplanowanych przypomnień.
-- Internet i stan sieci: weryfikacja zakupów.
+- Internet i stan sieci: weryfikacja zakupów; pobieranie katalogu wsparcia po otwarciu Wsparcia producenta.
 
 ## 8. Przechowywanie i usuwanie
 

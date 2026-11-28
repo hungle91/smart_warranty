@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "I dati danneggiati vengono messi da parte, non eliminati. L’app si riavvia con dati vuoti e apre Ripristina, che recupera solo ciò che contiene il backup. Tieni pronti il file .swbackup e la sua password. Impostazioni come lingua, aspetto e blocco app vanno reimpostate. Se esci da Ripristina, inizi con dati vuoti.",
   "dbBackupRestoreConfirm": "Continua e riavvia",
   "settingsLanguageTitle": "Lingua",
-  "settingsLanguageSystem": "Predefinita di sistema"
+  "settingsLanguageSystem": "Predefinita di sistema",
+  "supportTitle": "Assistenza del marchio",
+  "supportCall": "Chiama per la garanzia",
+  "supportCallNumber": "Chiama il {phone}",
+  "supportWebsite": "Sito web",
+  "supportEmailAction": "Invia email",
+  "supportVerifiedOn": "Verificato il {date}",
+  "supportSource": "Elenco assistenza Smart Warranty, aggiornato il {date}",
+  "supportStale": "Impossibile ottenere una versione più recente. Vengono mostrati i dati salvati.",
+  "supportNoBrand": "Nessun dato di assistenza per {brand}.",
+  "supportNotPublished": "Nessun elenco di assistenza per questo paese.",
+  "supportOffline": "Impossibile caricare l'elenco di assistenza. Controlla la connessione e riprova.",
+  "supportCountry": "Paese",
+  "supportCountryUnsupported": "L'elenco di assistenza non è ancora disponibile nel tuo paese.",
+  "supportChooseCountry": "Scegli paese",
+  "supportCountryVN": "Vietnam"
 }

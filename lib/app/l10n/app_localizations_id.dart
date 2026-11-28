@@ -2475,4 +2475,61 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Default sistem';
+
+  @override
+  String get supportTitle => 'Dukungan merek';
+
+  @override
+  String get supportCall => 'Hubungi untuk garansi';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Hubungi $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Situs web';
+
+  @override
+  String get supportEmailAction => 'Kirim email';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Diverifikasi pada $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Direktori dukungan Smart Warranty, diperbarui $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Tidak bisa mendapatkan versi terbaru. Menampilkan data tersimpan.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Belum ada info dukungan untuk $brand.';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'Belum ada direktori dukungan untuk negara ini.';
+
+  @override
+  String get supportOffline =>
+      'Direktori dukungan tidak bisa dimuat. Periksa koneksi lalu coba lagi.';
+
+  @override
+  String get supportCountry => 'Negara';
+
+  @override
+  String get supportCountryUnsupported =>
+      'Direktori dukungan belum tersedia untuk negara Anda.';
+
+  @override
+  String get supportChooseCountry => 'Pilih negara';
+
+  @override
+  String get supportCountryVN => 'Vietnam';
 }
