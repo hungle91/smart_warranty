@@ -725,7 +725,7 @@
   "supportNotPublished": "Nog geen supportoverzicht voor dit land.",
   "supportOffline": "Kon het supportoverzicht niet laden. Controleer de verbinding en probeer het opnieuw.",
   "supportCountry": "Land",
-  "supportCountryUnsupported": "Het supportoverzicht is nog niet beschikbaar voor jouw land.",
-  "supportChooseCountry": "Land kiezen",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Kies je land om merkondersteuning te zien.",
+  "supportCountrySearch": "Land zoeken",
+  "supportChooseCountry": "Land kiezen"
 }

@@ -725,7 +725,7 @@
   "supportNotPublished": "Aún no hay directorio de soporte para este país.",
   "supportOffline": "No se pudo cargar el directorio de soporte. Comprueba la conexión e inténtalo de nuevo.",
   "supportCountry": "País",
-  "supportCountryUnsupported": "El directorio de soporte aún no está disponible para tu país.",
-  "supportChooseCountry": "Elegir país",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Elige tu país para ver el soporte de la marca.",
+  "supportCountrySearch": "Buscar país",
+  "supportChooseCountry": "Elegir país"
 }

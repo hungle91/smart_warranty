@@ -2514,12 +2514,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get supportCountry => 'Ülke';
 
   @override
-  String get supportCountryUnsupported =>
-      'Destek rehberi henüz ülkende kullanılamıyor.';
+  String get supportCountryNeeded => 'Marka desteğini görmek için ülkeni seç.';
+
+  @override
+  String get supportCountrySearch => 'Ülke ara';
 
   @override
   String get supportChooseCountry => 'Ülke seç';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

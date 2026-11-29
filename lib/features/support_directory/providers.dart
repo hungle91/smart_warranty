@@ -63,9 +63,7 @@ final supportLookupProvider = FutureProvider.autoDispose
 final cachedSupportContactProvider = FutureProvider.autoDispose
     .family<SupportContact?, String>((ref, brand) async {
       final country = ref.watch(supportCountryProvider);
-      if (!ref.watch(supportEnabledProvider) ||
-          country == null ||
-          !supportedSupportCountries.contains(country)) {
+      if (!ref.watch(supportEnabledProvider) || country == null) {
         return null;
       }
       return ref.watch(supportLoaderProvider).cachedContact(country, brand);

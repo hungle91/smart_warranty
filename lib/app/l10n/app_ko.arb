@@ -725,7 +725,7 @@
   "supportNotPublished": "이 국가의 지원 연락처가 아직 없습니다.",
   "supportOffline": "지원 연락처를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
   "supportCountry": "국가",
-  "supportCountryUnsupported": "지원 연락처를 아직 해당 국가에서 사용할 수 없습니다.",
-  "supportChooseCountry": "국가 선택",
-  "supportCountryVN": "베트남"
+  "supportCountryNeeded": "브랜드 지원을 보려면 국가를 선택하세요.",
+  "supportCountrySearch": "국가 검색",
+  "supportChooseCountry": "국가 선택"
 }

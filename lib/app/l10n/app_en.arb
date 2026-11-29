@@ -1586,7 +1586,7 @@
   "supportNotPublished": "No support directory for this country yet.",
   "supportOffline": "Couldn't load the support directory. Check your connection and try again.",
   "supportCountry": "Country",
-  "supportCountryUnsupported": "The support directory isn't available for your country yet.",
-  "supportChooseCountry": "Choose country",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Choose your country to see brand support.",
+  "supportCountrySearch": "Search country",
+  "supportChooseCountry": "Choose country"
 }

@@ -2432,13 +2432,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportCountry => '国家/地区';
 
   @override
-  String get supportCountryUnsupported => '你所在的国家/地区暂未提供售后目录。';
+  String get supportCountryNeeded => '选择你所在的国家/地区以查看品牌售后。';
+
+  @override
+  String get supportCountrySearch => '搜索国家/地区';
 
   @override
   String get supportChooseCountry => '选择国家/地区';
-
-  @override
-  String get supportCountryVN => '越南';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4883,11 +4883,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get supportCountry => '國家/地區';
 
   @override
-  String get supportCountryUnsupported => '你所在的國家/地區尚未提供售後服務目錄。';
+  String get supportCountryNeeded => '選擇你所在的國家/地區以查看品牌售後服務。';
+
+  @override
+  String get supportCountrySearch => '搜尋國家/地區';
 
   @override
   String get supportChooseCountry => '選擇國家/地區';
-
-  @override
-  String get supportCountryVN => '越南';
 }

@@ -725,7 +725,7 @@
   "supportNotPublished": "Pas encore d'annuaire d'assistance pour ce pays.",
   "supportOffline": "Impossible de charger l'annuaire d'assistance. Vérifiez la connexion et réessayez.",
   "supportCountry": "Pays",
-  "supportCountryUnsupported": "L'annuaire d'assistance n'est pas encore disponible dans votre pays.",
-  "supportChooseCountry": "Choisir le pays",
-  "supportCountryVN": "Viêt Nam"
+  "supportCountryNeeded": "Choisissez votre pays pour voir l'assistance de la marque.",
+  "supportCountrySearch": "Rechercher un pays",
+  "supportChooseCountry": "Choisir le pays"
 }

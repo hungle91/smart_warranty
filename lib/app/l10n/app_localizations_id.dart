@@ -2524,12 +2524,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get supportCountry => 'Negara';
 
   @override
-  String get supportCountryUnsupported =>
-      'Direktori dukungan belum tersedia untuk negara Anda.';
+  String get supportCountryNeeded =>
+      'Pilih negara Anda untuk melihat dukungan merek.';
+
+  @override
+  String get supportCountrySearch => 'Cari negara';
 
   @override
   String get supportChooseCountry => 'Pilih negara';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

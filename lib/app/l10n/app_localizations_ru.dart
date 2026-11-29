@@ -2564,12 +2564,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportCountry => 'Страна';
 
   @override
-  String get supportCountryUnsupported =>
-      'Справочник поддержки пока недоступен в вашей стране.';
+  String get supportCountryNeeded =>
+      'Выберите страну, чтобы увидеть поддержку бренда.';
+
+  @override
+  String get supportCountrySearch => 'Поиск страны';
 
   @override
   String get supportChooseCountry => 'Выбрать страну';
-
-  @override
-  String get supportCountryVN => 'Вьетнам';
 }

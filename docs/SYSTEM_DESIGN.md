@@ -663,7 +663,7 @@ sequenceDiagram
 - Nguồn: file JSON tĩnh trên CDN (`/support/v1/<country>.json`), được ký **Ed25519**. App kiểm tra chữ ký bằng public key nhúng sẵn trước khi dùng.
 - Nội dung mỗi entry: `brand_key`, `aliases[]`, `support_url` (bắt buộc `https`), `phone[]`, `email`, `verified_on`.
 - Tải khi người dùng mở màn Support (không tải ngầm); cache 30 ngày; có ETag. Payload `{"format":1,"country","version","entries"}`: từ chối file sai chữ ký, lệch `country`, hoặc `version` nhỏ hơn bản cache (chống rollback). Tải lỗi thì giữ bản cũ.
-- Quốc gia: region của locale thiết bị, đổi được trong màn Support (setting `support_country`); chỉ các nước trong `supportedSupportCountries`.
+- Quốc gia: region của locale thiết bị, đổi được trong màn Support (setting `support_country`). Picker liệt kê mọi nước ISO (tên tiếng Anh + tên bản địa, `countries.dart`); nước chưa có file thì server trả 404. Thêm nước chỉ cần thêm file, không cần bản app mới. Thị trường chính: US, châu Âu.
 - Khớp `items.brand` với `brand_key`/`aliases` sau `foldForSearch`, bằng tuyệt đối.
 - Ký và xoay khóa: `docs/SUPPORT_DIRECTORY.md`.
 - Thay thế cách scrape HTML của app_01/K17. Lý do: dữ liệu ổn định, kiểm duyệt được, không phụ thuộc cấu trúc website hãng.

@@ -725,7 +725,7 @@
   "supportNotPublished": "Bu ülke için henüz destek rehberi yok.",
   "supportOffline": "Destek rehberi yüklenemedi. Bağlantını kontrol edip tekrar dene.",
   "supportCountry": "Ülke",
-  "supportCountryUnsupported": "Destek rehberi henüz ülkende kullanılamıyor.",
-  "supportChooseCountry": "Ülke seç",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Marka desteğini görmek için ülkeni seç.",
+  "supportCountrySearch": "Ülke ara",
+  "supportChooseCountry": "Ülke seç"
 }

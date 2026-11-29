@@ -725,7 +725,7 @@
   "supportNotPublished": "Belum ada direktori sokongan untuk negara ini.",
   "supportOffline": "Direktori sokongan tidak dapat dimuatkan. Semak sambungan dan cuba lagi.",
   "supportCountry": "Negara",
-  "supportCountryUnsupported": "Direktori sokongan belum tersedia untuk negara anda.",
-  "supportChooseCountry": "Pilih negara",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Pilih negara anda untuk melihat sokongan jenama.",
+  "supportCountrySearch": "Cari negara",
+  "supportChooseCountry": "Pilih negara"
 }

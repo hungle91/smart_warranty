@@ -725,7 +725,7 @@
   "supportNotPublished": "Для этой страны справочника поддержки пока нет.",
   "supportOffline": "Не удалось загрузить справочник поддержки. Проверьте подключение и повторите попытку.",
   "supportCountry": "Страна",
-  "supportCountryUnsupported": "Справочник поддержки пока недоступен в вашей стране.",
-  "supportChooseCountry": "Выбрать страну",
-  "supportCountryVN": "Вьетнам"
+  "supportCountryNeeded": "Выберите страну, чтобы увидеть поддержку бренда.",
+  "supportCountrySearch": "Поиск страны",
+  "supportChooseCountry": "Выбрать страну"
 }

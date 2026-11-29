@@ -2585,12 +2585,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get supportCountry => 'Land';
 
   @override
-  String get supportCountryUnsupported =>
-      'Das Support-Verzeichnis ist für dein Land noch nicht verfügbar.';
+  String get supportCountryNeeded =>
+      'Wähle dein Land, um den Herstellersupport zu sehen.';
+
+  @override
+  String get supportCountrySearch => 'Land suchen';
 
   @override
   String get supportChooseCountry => 'Land wählen';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

@@ -725,7 +725,7 @@
   "supportNotPublished": "暂无该国家/地区的售后目录。",
   "supportOffline": "无法加载售后目录。请检查网络后重试。",
   "supportCountry": "国家/地区",
-  "supportCountryUnsupported": "你所在的国家/地区暂未提供售后目录。",
-  "supportChooseCountry": "选择国家/地区",
-  "supportCountryVN": "越南"
+  "supportCountryNeeded": "选择你所在的国家/地区以查看品牌售后。",
+  "supportCountrySearch": "搜索国家/地区",
+  "supportChooseCountry": "选择国家/地区"
 }

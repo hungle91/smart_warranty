@@ -10,6 +10,7 @@ import 'dart:io';
 
 import 'package:cryptography/cryptography.dart';
 import 'package:smart_warranty/features/support_directory/data/ed25519_check.dart';
+import 'package:smart_warranty/features/support_directory/domain/countries.dart';
 import 'package:smart_warranty/features/support_directory/domain/support_directory.dart';
 
 Future<void> main(List<String> args) async {
@@ -69,10 +70,17 @@ Future<void> main(List<String> args) async {
 /// The app drops a bad entry silently; here every entry must be usable.
 List<String> checkSupportFile(String path, List<int> bytes) {
   final country = path.replaceAll('\\', '/').split('/').last.split('.').first;
+  if (supportCountryByCode(country) == null) {
+    return [
+      '$path: $country is not in supportCountries, the app never asks for it',
+    ];
+  }
   final dir = parseSupportDirectory(bytes, country: country);
   if (dir == null) return ['$path: not a format 1 file for $country'];
   final raw = (jsonDecode(utf8.decode(bytes)) as Map)['entries'] as List;
   return [
+    // Served empty, it would read as "no details for this brand" everywhere.
+    if (raw.isEmpty) '$path: no entries; publish a country only with data',
     if (raw.length != dir.entries.length)
       '$path: ${raw.length - dir.entries.length} invalid entries',
   ];

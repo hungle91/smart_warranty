@@ -12,6 +12,7 @@ import '../../items/providers.dart';
 import '../application/support_loader.dart';
 import '../domain/support_directory.dart';
 import '../providers.dart';
+import 'support_country_picker.dart';
 
 /// Brand support (UI_UX_DESIGN 8.17, design section 6.10). The only screen
 /// that downloads the directory.
@@ -26,8 +27,6 @@ class SupportPage extends ConsumerWidget {
     final items = ref.watch(itemsProvider).value;
     final brand = items?.where((i) => i.id == itemId).firstOrNull?.brand;
     final country = ref.watch(supportCountryProvider);
-    final supported =
-        country != null && supportedSupportCountries.contains(country);
     return Scaffold(
       appBar: AppBar(
         title: Text(l.supportTitle),
@@ -39,10 +38,10 @@ class SupportPage extends ConsumerWidget {
           ),
         ],
       ),
-      body: !supported
+      body: country == null
           ? EmptyState(
               icon: AppIcons.globe,
-              title: l.supportCountryUnsupported,
+              title: l.supportCountryNeeded,
               action: FilledButton.tonal(
                 onPressed: () => _pickCountry(context, ref),
                 child: Text(l.supportChooseCountry),
@@ -55,32 +54,15 @@ class SupportPage extends ConsumerWidget {
   }
 
   Future<void> _pickCountry(BuildContext context, WidgetRef ref) async {
-    final l = AppLocalizations.of(context);
-    final current = ref.read(supportCountryProvider);
-    final picked = await showDialog<String>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(l.supportChooseCountry),
-        children: [
-          for (final c in supportedSupportCountries)
-            ListTile(
-              selected: c == current,
-              title: Text(countryName(l, c)),
-              onTap: () => Navigator.pop(context, c),
-            ),
-        ],
-      ),
+    final picked = await showSupportCountryPicker(
+      context,
+      ref.read(supportCountryProvider),
     );
     if (picked != null) {
       await ref.read(supportCountryProvider.notifier).set(picked);
     }
   }
 }
-
-String countryName(AppLocalizations l, String code) => switch (code) {
-  'VN' => l.supportCountryVN,
-  _ => code,
-};
 
 class _Lookup extends ConsumerWidget {
   const _Lookup({required this.country, required this.brand});

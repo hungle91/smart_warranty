@@ -1,10 +1,7 @@
 import 'dart:convert';
 
 import '../../../core/utils/text_fold.dart';
-
-/// Countries with a published directory (design section 6.10). A new country
-/// ships with an app update, together with its name in the ARB files.
-const supportedSupportCountries = ['VN'];
+import 'countries.dart';
 
 const supportCacheMaxAge = Duration(days: 30);
 
@@ -132,7 +129,8 @@ DateTime? _date(Object? value) {
 String? supportCountryOf(String localeTag) {
   final parts = localeTag.split(RegExp('[_-]'));
   final region = parts.length > 1 ? parts.last : '';
-  return _region.hasMatch(region) ? region.toUpperCase() : null;
+  if (!_region.hasMatch(region)) return null;
+  return supportCountryByCode(region.toUpperCase())?.code;
 }
 
 Uri telUri(String phone) =>

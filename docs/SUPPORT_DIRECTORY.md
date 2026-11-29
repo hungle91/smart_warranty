@@ -9,6 +9,22 @@ Thiết kế: `SYSTEM_DESIGN.md` §6.10, ADR-07. Code: `lib/features/support_dir
 - App kiểm chữ ký Ed25519 bằng `SUPPORT_PUBKEY` (trong `env/*.json`) trước khi dùng, và kiểm lại mỗi lần đọc cache. File sai chữ ký, sai quốc gia hoặc có `version` nhỏ hơn bản đang lưu bị bỏ qua.
 - Cache 30 ngày (file trong app support dir, không vào backup/CSV). Hết hạn thì tải lại có gửi `If-None-Match`. Tải lỗi thì vẫn hiện bản cũ.
 - Tính năng **ẩn** cho tới khi `env/*.json` có cả `SUPPORT_CDN_BASE` lẫn `SUPPORT_PUBKEY`.
+- Quốc gia: người dùng tự chọn trong màn Hỗ trợ (setting `support_country`), nếu chưa chọn thì lấy region của locale hệ thống điện thoại (`de_DE` ra `DE`; GPS hay SIM không được dùng). Picker liệt kê mọi nước ISO trong `lib/features/support_directory/domain/countries.dart`. Nước chưa có file thì server trả 404 và app báo "Chưa có danh bạ cho quốc gia này". **Thêm nước chỉ cần thêm file, không cần ra bản app mới.**
+
+## Thị trường
+
+Thị trường chính là Mỹ và châu Âu. Thứ tự đề xuất:
+
+1. Ra mắt: **US, GB, DE** (và VN).
+2. Tiếp theo: **FR, IT, ES, NL**.
+3. Sau đó: theo số người dùng từng nước trong Play Console.
+
+Mỗi nước nên có khoảng 30–50 hãng gia dụng phổ biến ở nước đó, ví dụ:
+
+- Mỹ: Whirlpool, GE Appliances, Samsung, LG, Apple, Dyson, KitchenAid, Frigidaire, Maytag.
+- Châu Âu: Bosch, Siemens, Miele, Philips, Electrolux, AEG, De'Longhi, Samsung, LG, Dyson.
+
+Một số sai còn tệ hơn không có số: chỉ thêm nước khi kiểm chứng được và giữ được việc kiểm tra lại hằng năm.
 
 ## Định dạng file
 
@@ -38,11 +54,15 @@ Thiết kế: `SYSTEM_DESIGN.md` §6.10, ADR-07. Code: `lib/features/support_dir
 | `brand_key` | Tên hãng. App so khớp **bằng tuyệt đối** sau khi bỏ dấu, chữ hoa và khoảng trắng thừa: "LG" không khớp "LG Electronics". |
 | `aliases` | Tùy chọn. Các biến thể tên hãng người dùng hay gõ. |
 | `support_url` | Bắt buộc, phải `https://`. |
-| `phone` | Danh sách số; số đầu tiên là hotline chính (nút "Gọi bảo hành"). Chỉ gồm chữ số, khoảng trắng, `.`, `-`, `()` và `+` ở đầu. |
+| `phone` | Danh sách số; số đầu tiên là hotline chính (nút "Gọi bảo hành"). Chỉ gồm chữ số, khoảng trắng, `.`, `-`, `()` và `+` ở đầu. Số chữ kiểu Mỹ (`1-800-SAMSUNG`) phải đổi sang chữ số (`1-800-726-7864`). |
 | `email` | Tùy chọn, có thể bỏ hẳn. |
-| `verified_on` | Ngày bạn tự gọi thử hoặc kiểm tra trên trang chính hãng, dạng `YYYY-MM-DD`. App hiện ngày này cho người dùng, nên chỉ ghi số đã kiểm tra thật. |
+| `verified_on` | Ngày đã kiểm tra, dạng `YYYY-MM-DD`: gọi thử (VN), hoặc đối chiếu trên **trang hỗ trợ chính hãng của đúng nước đó** (US, châu Âu). App hiện ngày này cho người dùng, nên chỉ ghi số đã kiểm tra thật. |
+
+Hãng chỉ có trang hỗ trợ chung cho cả EU thì vẫn thêm entry vào file của từng nước, dùng chung `support_url`.
 
 App bỏ qua entry sai mà không báo; lệnh `sign` (bước 4) thì từ chối ký nếu có entry sai, nên lỗi được bắt trước khi lên server.
+
+**Không đưa lên server file chưa có entry nào.** Thư mục `support/v1/` được deploy nguyên vẹn. File rỗng mà đã ký thì người dùng nước đó thấy "Chưa có thông tin hỗ trợ cho <hãng>" với mọi hãng. File rỗng chưa ký thì app báo lỗi tải. Không có file thì app báo đúng "Chưa có danh bạ cho quốc gia này". Vì vậy chỉ tạo file khi đã có dữ liệu; lệnh `sign` từ chối file rỗng.
 
 ## Thiết lập lần đầu (làm theo thứ tự)
 
@@ -73,7 +93,7 @@ Trong `env/dev.json` và `env/prod.json`, thay `"SUPPORT_PUBKEY": ""` bằng gi�
 
 ### Bước 3. Soạn dữ liệu
 
-Sửa `web/IntroductionPage/support/v1/VN.json` theo mục "Định dạng file". Với mỗi hãng: tự gọi thử hotline hoặc đối chiếu trang hỗ trợ chính hãng, rồi ghi ngày kiểm tra vào `verified_on`.
+Với mỗi nước ra mắt, tạo `web/IntroductionPage/support/v1/<XX>.json` (`US.json`, `GB.json`, `DE.json`, `VN.json`) theo mục "Định dạng file", với `"country": "<XX>"` trùng tên file. Với mỗi hãng: gọi thử hotline (VN) hoặc đối chiếu trang hỗ trợ chính hãng của đúng nước đó, rồi ghi ngày kiểm tra vào `verified_on`.
 
 ### Bước 4. Ký file
 
@@ -83,8 +103,10 @@ Nhập private key bằng `Read-Host`, để khóa không bị lưu vào lịch 
 $env:SUPPORT_SIGNING_KEY = Read-Host 'Private key'
 ```
 
+Ký từng file (lặp lại lệnh cho `GB.json`, `DE.json`, `VN.json`):
+
 ```powershell
-dart run tool/support_signing.dart sign web/IntroductionPage/support/v1/VN.json
+dart run tool/support_signing.dart sign web/IntroductionPage/support/v1/US.json
 ```
 
 Ký xong thì xóa khóa khỏi phiên terminal:
@@ -93,7 +115,7 @@ Ký xong thì xóa khóa khỏi phiên terminal:
 Remove-Item Env:SUPPORT_SIGNING_KEY
 ```
 
-Nếu có entry sai, lệnh `sign` in lỗi và không ký; sửa file rồi chạy lại. Ký xong sẽ có thêm `VN.json.sig` cạnh `VN.json`.
+Nếu có entry sai, file rỗng, hoặc tên file không phải mã quốc gia hợp lệ, lệnh `sign` in lỗi và không ký; sửa file rồi chạy lại. Ký xong mỗi file `<XX>.json` có thêm `<XX>.json.sig` bên cạnh.
 
 Kiểm tra giống như CI:
 
@@ -105,27 +127,35 @@ Kết quả đúng: `support directory OK`. Nếu in `SUPPORT_PUBKEY is empty ..
 
 ### Bước 5. Commit và deploy
 
-1. Commit `env/dev.json`, `env/prod.json`, `VN.json` và `VN.json.sig`, rồi merge vào `main`. CI chạy `verify`; file sửa mà quên ký lại sẽ làm CI đỏ.
-2. Deploy landing như bình thường (publish directory là `web/IntroductionPage`), hai file sẽ nằm ở `/support/v1/`.
+1. Commit `env/dev.json`, `env/prod.json` và mọi cặp `<XX>.json` + `<XX>.json.sig`, rồi merge vào `main`. CI chạy `verify`; file sửa mà quên ký lại sẽ làm CI đỏ.
+2. Deploy landing như bình thường (publish directory là `web/IntroductionPage`), các file sẽ nằm ở `/support/v1/`.
 
 ### Bước 6. Kiểm tra trên server
+
+Làm cho từng nước; ví dụ dưới đây là `US`.
 
 File phải trả `200`, và nên có header `ETag`:
 
 ```powershell
-curl.exe -sI https://smart-warranty.xocami.com/support/v1/VN.json
+curl.exe -sI https://smart-warranty.xocami.com/support/v1/US.json
 ```
 
 File chữ ký phải in ra một chuỗi base64:
 
 ```powershell
-curl.exe -s https://smart-warranty.xocami.com/support/v1/VN.json.sig
+curl.exe -s https://smart-warranty.xocami.com/support/v1/US.json.sig
 ```
 
 Thử ETag: thay `<etag>` bằng giá trị header `ETag` vừa thấy (giữ nguyên dấu ngoặc kép). Kết quả nên là `304`:
 
 ```powershell
-curl.exe -sI -H 'If-None-Match: <etag>' https://smart-warranty.xocami.com/support/v1/VN.json
+curl.exe -sI -H 'If-None-Match: <etag>' https://smart-warranty.xocami.com/support/v1/US.json
+```
+
+Một nước chưa có file (ví dụ `FR`) phải trả `404`:
+
+```powershell
+curl.exe -sI https://smart-warranty.xocami.com/support/v1/FR.json
 ```
 
 Host không trả ETag thì app vẫn chạy, chỉ là mỗi lần làm mới (30 ngày một lần) tải lại cả file.
@@ -143,6 +173,9 @@ Kiểm tra lần lượt:
 3. Món đồ có hãng không nằm trong file: màn Hỗ trợ báo "Chưa có thông tin hỗ trợ cho …".
 4. Bật chế độ máy bay rồi mở lại màn Hỗ trợ: vẫn hiện dữ liệu đã lưu.
 5. Gỡ app, cài lại, vẫn để chế độ máy bay, mở màn Hỗ trợ: báo không tải được và có nút "Thử lại".
+6. Bấm biểu tượng 🌐 trên màn Hỗ trợ, tìm "germany" hoặc "deutsch", chọn Deutschland: app tải `DE.json`.
+7. Chọn một nước chưa có file (ví dụ France): app báo "Chưa có danh bạ cho quốc gia này".
+8. Đổi ngôn ngữ/vùng của điện thoại sang English (United States), xóa dữ liệu app rồi mở lại: màn Hỗ trợ tự chọn US.
 
 ### Bước 8. Play Console và bản dịch
 
@@ -161,20 +194,20 @@ node web/IntroductionPage/tools/build.mjs
 
 ## Mỗi lần cập nhật dữ liệu
 
-1. Sửa `VN.json`, **tăng `version` thêm 1**, cập nhật `verified_on` của các entry đã kiểm tra lại.
-2. Ký lại (bước 4) và chạy `verify`.
+1. Sửa file của nước đó, **tăng `version` thêm 1**, cập nhật `verified_on` của các entry đã kiểm tra lại.
+2. Ký lại file đó (bước 4) và chạy `verify`.
 3. Commit cả `.json` và `.json.sig`, deploy landing.
 
-App đang có cache sẽ nhận bản mới khi cache quá 30 ngày và người dùng mở màn Hỗ trợ.
+App đang có cache sẽ nhận bản mới khi cache quá 30 ngày và người dùng mở màn Hỗ trợ. Nên kiểm tra lại toàn bộ mỗi nước ít nhất mỗi năm một lần.
 
 ## Thêm quốc gia mới
 
-Cần ra bản app mới:
+**Không cần ra bản app mới.** Picker đã liệt kê mọi nước ISO.
 
-1. Tạo `web/IntroductionPage/support/v1/<XX>.json` (với `"country": "<XX>"`), ký như bước 4.
-2. Thêm `'<XX>'` vào `supportedSupportCountries` trong `lib/features/support_directory/domain/support_directory.dart`.
-3. Thêm chuỗi `supportCountry<XX>` (tên nước) vào 20 file ARB và thêm nhánh tương ứng trong `countryName` (`lib/features/support_directory/presentation/support_page.dart`).
-4. Ra bản app mới. Bản cũ không thấy quốc gia mới.
+1. Tạo `web/IntroductionPage/support/v1/<XX>.json` với `"country": "<XX>"`, `"version": 1` và đủ dữ liệu (không đưa file rỗng lên).
+2. Ký (bước 4), chạy `verify`, commit, deploy (bước 5), kiểm tra bằng `curl` (bước 6).
+
+Người dùng ở nước đó sẽ thấy dữ liệu ngay lần mở màn Hỗ trợ tiếp theo.
 
 ## Mất hoặc lộ private key
 
