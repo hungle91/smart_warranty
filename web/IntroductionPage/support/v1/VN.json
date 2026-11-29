@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "country": "VN",
+  "version": 1,
+  "entries": [
+    {
+      "brand_key": "samsung",
+      "aliases": ["Samsung Electronics"],
+      "support_url": "https://www.samsung.com/vn/support/contact/",
+      "phone": ["1800-588-889"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "lg",
+      "aliases": ["LG Electronics"],
+      "support_url": "https://www.lg.com/vn/support/",
+      "phone": ["1800-1503"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "panasonic",
+      "support_url": "https://www.panasonic.com/vn/support.html",
+      "phone": ["1800 1593"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "toshiba",
+      "support_url": "https://www.toshiba-lifestyle.com/vn/support",
+      "phone": ["1800 1529"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "daikin",
+      "support_url": "https://www.daikin.com.vn/lien-he",
+      "phone": ["1800 6777"],
+      "email": "contactcenter@daikin.com.vn",
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "sharp",
+      "support_url": "https://vn.sharp/lien-he",
+      "phone": ["1-800-1599"],
+      "email": "callcenter@svn.sharp-world.com",
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "electrolux",
+      "support_url": "https://www.electrolux.vn/ho-tro/",
+      "phone": ["1800 588 899"],
+      "email": "vncare@electrolux.com",
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "xiaomi",
+      "aliases": ["Mi"],
+      "support_url": "https://www.mi.com/vn/support/warranty/",
+      "phone": ["1800 400 410"],
+      "email": "service.vn@support.mi.com",
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "apple",
+      "support_url": "https://support.apple.com/vi-vn/106932",
+      "phone": ["1800 1127"],
+      "verified_on": "2026-11-29"
+    }
+  ]
+}

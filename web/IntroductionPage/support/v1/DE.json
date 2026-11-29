@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "country": "DE",
+  "version": 1,
+  "entries": [
+    {
+      "brand_key": "bosch",
+      "support_url": "https://www.bosch-home.com/de/service/kontakt-und-information",
+      "phone": ["089 69 339 339", "0911 70 440 040"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "siemens",
+      "support_url": "https://www.siemens-home.bsh-group.com/de/kundendienst/kontakt",
+      "phone": ["089 21 751 751", "0911 70 440 044"],
+      "email": "siemens-info-line@bshg.com",
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "miele",
+      "support_url": "https://www.miele.de/cs/service/ansprechpartner-11",
+      "phone": ["05241 22 44 666"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "aeg",
+      "support_url": "https://www.aeg.de/support/kontakt/",
+      "phone": ["0911 323 2110", "0911 323 2525"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "lg",
+      "aliases": ["LG Electronics"],
+      "support_url": "https://www.lg.com/de/support/kontaktieren-sie-uns/",
+      "phone": ["+49 6196 7883000"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "dyson",
+      "support_url": "https://www.dyson.de/support/contact-us",
+      "phone": ["+49 221 58609959"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "apple",
+      "support_url": "https://support.apple.com/de-de/106932",
+      "phone": ["0800 6645 451"],
+      "verified_on": "2026-11-29"
+    }
+  ]
+}
