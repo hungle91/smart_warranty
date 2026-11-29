@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "country": "GB",
+  "version": 1,
+  "entries": [
+    {
+      "brand_key": "lg",
+      "aliases": ["LG Electronics"],
+      "support_url": "https://www.lg.com/uk/support/contact-us",
+      "phone": ["0344 847 5454"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "bosch",
+      "support_url": "https://www.bosch-home.co.uk/customer-service/contact-us",
+      "phone": ["0344 892 8979"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "siemens",
+      "support_url": "https://www.siemens-home.bsh-group.com/uk/customer-service/contact",
+      "phone": ["0344 892 8999"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "hotpoint",
+      "support_url": "https://www.hotpoint.co.uk/contact-us",
+      "phone": ["0808 281 7829"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "beko",
+      "support_url": "https://www.beko.co.uk/contact-us",
+      "phone": ["0333 207 9710"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "miele",
+      "support_url": "https://www.miele.co.uk/cs/service/contact-11",
+      "phone": ["0330 160 6600"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "dyson",
+      "support_url": "https://www.dyson.co.uk/support/contact-us",
+      "phone": ["0800 298 0298"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "apple",
+      "support_url": "https://support.apple.com/en-gb/106932",
+      "phone": ["0800 107 6285"],
+      "verified_on": "2026-11-29"
+    }
+  ]
+}

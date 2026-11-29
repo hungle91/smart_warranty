@@ -725,7 +725,7 @@
   "supportNotPublished": "Nessun elenco di assistenza per questo paese.",
   "supportOffline": "Impossibile caricare l'elenco di assistenza. Controlla la connessione e riprova.",
   "supportCountry": "Paese",
-  "supportCountryUnsupported": "L'elenco di assistenza non è ancora disponibile nel tuo paese.",
-  "supportChooseCountry": "Scegli paese",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Scegli il tuo paese per vedere l'assistenza del marchio.",
+  "supportCountrySearch": "Cerca paese",
+  "supportChooseCountry": "Scegli paese"
 }

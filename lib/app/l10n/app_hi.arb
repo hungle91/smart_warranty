@@ -725,7 +725,7 @@
   "supportNotPublished": "इस देश के लिए अभी कोई सहायता निर्देशिका नहीं है।",
   "supportOffline": "सहायता निर्देशिका लोड नहीं हो सकी। कनेक्शन जाँचें और फिर कोशिश करें।",
   "supportCountry": "देश",
-  "supportCountryUnsupported": "सहायता निर्देशिका अभी आपके देश के लिए उपलब्ध नहीं है।",
-  "supportChooseCountry": "देश चुनें",
-  "supportCountryVN": "वियतनाम"
+  "supportCountryNeeded": "ब्रांड सहायता देखने के लिए अपना देश चुनें।",
+  "supportCountrySearch": "देश खोजें",
+  "supportChooseCountry": "देश चुनें"
 }

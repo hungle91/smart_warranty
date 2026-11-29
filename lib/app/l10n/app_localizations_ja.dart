@@ -2452,11 +2452,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get supportCountry => '国';
 
   @override
-  String get supportCountryUnsupported => 'お住まいの国ではサポート窓口一覧をまだ利用できません。';
+  String get supportCountryNeeded => 'メーカーサポートを表示するには国を選択してください。';
+
+  @override
+  String get supportCountrySearch => '国を検索';
 
   @override
   String get supportChooseCountry => '国を選択';
-
-  @override
-  String get supportCountryVN => 'ベトナム';
 }

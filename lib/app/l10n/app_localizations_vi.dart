@@ -2475,12 +2475,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get supportCountry => 'Quốc gia';
 
   @override
-  String get supportCountryUnsupported =>
-      'Danh bạ hỗ trợ chưa có cho quốc gia của bạn.';
+  String get supportCountryNeeded =>
+      'Chọn quốc gia của bạn để xem hỗ trợ hãng.';
+
+  @override
+  String get supportCountrySearch => 'Tìm quốc gia';
 
   @override
   String get supportChooseCountry => 'Chọn quốc gia';
-
-  @override
-  String get supportCountryVN => 'Việt Nam';
 }

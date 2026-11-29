@@ -2552,12 +2552,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportCountry => 'Country';
 
   @override
-  String get supportCountryUnsupported =>
-      'The support directory isn\'t available for your country yet.';
+  String get supportCountryNeeded =>
+      'Choose your country to see brand support.';
+
+  @override
+  String get supportCountrySearch => 'Search country';
 
   @override
   String get supportChooseCountry => 'Choose country';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

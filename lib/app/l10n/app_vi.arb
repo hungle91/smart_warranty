@@ -1189,7 +1189,7 @@
   "supportNotPublished": "Chưa có danh bạ hỗ trợ cho quốc gia này.",
   "supportOffline": "Không tải được danh bạ hỗ trợ. Kiểm tra kết nối rồi thử lại.",
   "supportCountry": "Quốc gia",
-  "supportCountryUnsupported": "Danh bạ hỗ trợ chưa có cho quốc gia của bạn.",
-  "supportChooseCountry": "Chọn quốc gia",
-  "supportCountryVN": "Việt Nam"
+  "supportCountryNeeded": "Chọn quốc gia của bạn để xem hỗ trợ hãng.",
+  "supportCountrySearch": "Tìm quốc gia",
+  "supportChooseCountry": "Chọn quốc gia"
 }

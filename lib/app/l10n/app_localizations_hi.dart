@@ -2528,12 +2528,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get supportCountry => 'देश';
 
   @override
-  String get supportCountryUnsupported =>
-      'सहायता निर्देशिका अभी आपके देश के लिए उपलब्ध नहीं है।';
+  String get supportCountryNeeded =>
+      'ब्रांड सहायता देखने के लिए अपना देश चुनें।';
+
+  @override
+  String get supportCountrySearch => 'देश खोजें';
 
   @override
   String get supportChooseCountry => 'देश चुनें';
-
-  @override
-  String get supportCountryVN => 'वियतनाम';
 }

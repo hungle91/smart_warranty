@@ -725,7 +725,7 @@
   "supportNotPublished": "لا يوجد دليل دعم لهذا البلد حتى الآن.",
   "supportOffline": "تعذر تحميل دليل الدعم. تحقق من اتصالك وحاول مرة أخرى.",
   "supportCountry": "البلد",
-  "supportCountryUnsupported": "دليل الدعم غير متاح لبلدك حتى الآن.",
-  "supportChooseCountry": "اختر البلد",
-  "supportCountryVN": "فيتنام"
+  "supportCountryNeeded": "اختر بلدك لعرض دعم العلامة التجارية.",
+  "supportCountrySearch": "ابحث عن بلد",
+  "supportChooseCountry": "اختر البلد"
 }

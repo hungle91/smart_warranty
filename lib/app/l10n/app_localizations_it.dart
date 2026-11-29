@@ -2573,12 +2573,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supportCountry => 'Paese';
 
   @override
-  String get supportCountryUnsupported =>
-      'L\'elenco di assistenza non è ancora disponibile nel tuo paese.';
+  String get supportCountryNeeded =>
+      'Scegli il tuo paese per vedere l\'assistenza del marchio.';
+
+  @override
+  String get supportCountrySearch => 'Cerca paese';
 
   @override
   String get supportChooseCountry => 'Scegli paese';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

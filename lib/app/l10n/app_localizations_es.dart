@@ -2578,12 +2578,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supportCountry => 'País';
 
   @override
-  String get supportCountryUnsupported =>
-      'El directorio de soporte aún no está disponible para tu país.';
+  String get supportCountryNeeded =>
+      'Elige tu país para ver el soporte de la marca.';
+
+  @override
+  String get supportCountrySearch => 'Buscar país';
 
   @override
   String get supportChooseCountry => 'Elegir país';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

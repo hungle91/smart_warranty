@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "country": "US",
+  "version": 1,
+  "entries": [
+    {
+      "brand_key": "samsung",
+      "aliases": ["Samsung Electronics"],
+      "support_url": "https://www.samsung.com/us/support/contact/",
+      "phone": ["1-800-726-7864"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "lg",
+      "aliases": ["LG Electronics"],
+      "support_url": "https://www.lg.com/us/support/contact",
+      "phone": ["1-800-243-0000"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "whirlpool",
+      "support_url": "https://www.whirlpool.com/services/contact-us.html",
+      "phone": ["1-866-698-2538"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "ge appliances",
+      "aliases": ["GE", "General Electric"],
+      "support_url": "https://www.geappliances.com/ge/service-and-support/contact.htm",
+      "phone": ["1-800-626-2005", "1-800-432-2737"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "apple",
+      "support_url": "https://support.apple.com/en-us/106932",
+      "phone": ["1-800-275-2273"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "dyson",
+      "support_url": "https://www.dyson.com/support/contact-us",
+      "phone": ["1-866-693-9766"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "kitchenaid",
+      "aliases": ["Kitchen Aid"],
+      "support_url": "https://www.kitchenaid.com/resources/contact-us.html",
+      "phone": ["1-800-422-1230", "1-800-541-6390"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "maytag",
+      "support_url": "https://www.maytag.com/services/contact-us.html",
+      "phone": ["1-800-344-1274"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "frigidaire",
+      "support_url": "https://www.frigidaire.com/en/contact-us",
+      "phone": ["1-800-374-4432"],
+      "verified_on": "2026-11-29"
+    },
+    {
+      "brand_key": "bosch",
+      "support_url": "https://www.bosch-home.com/us/en",
+      "phone": ["1-800-944-2904", "1-800-701-5231"],
+      "verified_on": "2026-11-29"
+    }
+  ]
+}

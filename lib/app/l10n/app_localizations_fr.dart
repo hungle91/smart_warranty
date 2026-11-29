@@ -2581,12 +2581,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supportCountry => 'Pays';
 
   @override
-  String get supportCountryUnsupported =>
-      'L\'annuaire d\'assistance n\'est pas encore disponible dans votre pays.';
+  String get supportCountryNeeded =>
+      'Choisissez votre pays pour voir l\'assistance de la marque.';
+
+  @override
+  String get supportCountrySearch => 'Rechercher un pays';
 
   @override
   String get supportChooseCountry => 'Choisir le pays';
-
-  @override
-  String get supportCountryVN => 'Viêt Nam';
 }

@@ -4363,23 +4363,23 @@ abstract class AppLocalizations {
   /// **'Country'**
   String get supportCountry;
 
-  /// No description provided for @supportCountryUnsupported.
+  /// No description provided for @supportCountryNeeded.
   ///
   /// In en, this message translates to:
-  /// **'The support directory isn\'t available for your country yet.'**
-  String get supportCountryUnsupported;
+  /// **'Choose your country to see brand support.'**
+  String get supportCountryNeeded;
+
+  /// No description provided for @supportCountrySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country'**
+  String get supportCountrySearch;
 
   /// No description provided for @supportChooseCountry.
   ///
   /// In en, this message translates to:
   /// **'Choose country'**
   String get supportChooseCountry;
-
-  /// No description provided for @supportCountryVN.
-  ///
-  /// In en, this message translates to:
-  /// **'Vietnam'**
-  String get supportCountryVN;
 }
 
 class _AppLocalizationsDelegate

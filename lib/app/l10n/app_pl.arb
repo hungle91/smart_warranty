@@ -725,7 +725,7 @@
   "supportNotPublished": "Brak katalogu wsparcia dla tego kraju.",
   "supportOffline": "Nie udało się wczytać katalogu wsparcia. Sprawdź połączenie i spróbuj ponownie.",
   "supportCountry": "Kraj",
-  "supportCountryUnsupported": "Katalog wsparcia nie jest jeszcze dostępny w Twoim kraju.",
-  "supportChooseCountry": "Wybierz kraj",
-  "supportCountryVN": "Wietnam"
+  "supportCountryNeeded": "Wybierz kraj, aby zobaczyć wsparcie producenta.",
+  "supportCountrySearch": "Szukaj kraju",
+  "supportChooseCountry": "Wybierz kraj"
 }

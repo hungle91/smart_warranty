@@ -2570,12 +2570,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get supportCountry => 'Land';
 
   @override
-  String get supportCountryUnsupported =>
-      'Het supportoverzicht is nog niet beschikbaar voor jouw land.';
+  String get supportCountryNeeded =>
+      'Kies je land om merkondersteuning te zien.';
+
+  @override
+  String get supportCountrySearch => 'Land zoeken';
 
   @override
   String get supportChooseCountry => 'Land kiezen';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

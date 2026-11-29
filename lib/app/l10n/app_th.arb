@@ -725,7 +725,7 @@
   "supportNotPublished": "ยังไม่มีสมุดรายชื่อฝ่ายสนับสนุนสำหรับประเทศนี้",
   "supportOffline": "โหลดสมุดรายชื่อฝ่ายสนับสนุนไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "supportCountry": "ประเทศ",
-  "supportCountryUnsupported": "สมุดรายชื่อฝ่ายสนับสนุนยังไม่พร้อมใช้งานในประเทศของคุณ",
-  "supportChooseCountry": "เลือกประเทศ",
-  "supportCountryVN": "เวียดนาม"
+  "supportCountryNeeded": "เลือกประเทศของคุณเพื่อดูฝ่ายสนับสนุนของแบรนด์",
+  "supportCountrySearch": "ค้นหาประเทศ",
+  "supportChooseCountry": "เลือกประเทศ"
 }

@@ -2507,12 +2507,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get supportCountry => 'ประเทศ';
 
   @override
-  String get supportCountryUnsupported =>
-      'สมุดรายชื่อฝ่ายสนับสนุนยังไม่พร้อมใช้งานในประเทศของคุณ';
+  String get supportCountryNeeded =>
+      'เลือกประเทศของคุณเพื่อดูฝ่ายสนับสนุนของแบรนด์';
+
+  @override
+  String get supportCountrySearch => 'ค้นหาประเทศ';
 
   @override
   String get supportChooseCountry => 'เลือกประเทศ';
-
-  @override
-  String get supportCountryVN => 'เวียดนาม';
 }

@@ -725,7 +725,7 @@
   "supportNotPublished": "Noch kein Support-Verzeichnis für dieses Land.",
   "supportOffline": "Support-Verzeichnis konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.",
   "supportCountry": "Land",
-  "supportCountryUnsupported": "Das Support-Verzeichnis ist für dein Land noch nicht verfügbar.",
-  "supportChooseCountry": "Land wählen",
-  "supportCountryVN": "Vietnam"
+  "supportCountryNeeded": "Wähle dein Land, um den Herstellersupport zu sehen.",
+  "supportCountrySearch": "Land suchen",
+  "supportChooseCountry": "Land wählen"
 }

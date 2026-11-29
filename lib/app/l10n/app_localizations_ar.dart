@@ -2560,11 +2560,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportCountry => 'البلد';
 
   @override
-  String get supportCountryUnsupported => 'دليل الدعم غير متاح لبلدك حتى الآن.';
+  String get supportCountryNeeded => 'اختر بلدك لعرض دعم العلامة التجارية.';
+
+  @override
+  String get supportCountrySearch => 'ابحث عن بلد';
 
   @override
   String get supportChooseCountry => 'اختر البلد';
-
-  @override
-  String get supportCountryVN => 'فيتنام';
 }

@@ -2523,12 +2523,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get supportCountry => 'Negara';
 
   @override
-  String get supportCountryUnsupported =>
-      'Direktori sokongan belum tersedia untuk negara anda.';
+  String get supportCountryNeeded =>
+      'Pilih negara anda untuk melihat sokongan jenama.';
+
+  @override
+  String get supportCountrySearch => 'Cari negara';
 
   @override
   String get supportChooseCountry => 'Pilih negara';
-
-  @override
-  String get supportCountryVN => 'Vietnam';
 }

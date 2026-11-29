@@ -2452,11 +2452,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportCountry => '국가';
 
   @override
-  String get supportCountryUnsupported => '지원 연락처를 아직 해당 국가에서 사용할 수 없습니다.';
+  String get supportCountryNeeded => '브랜드 지원을 보려면 국가를 선택하세요.';
+
+  @override
+  String get supportCountrySearch => '국가 검색';
 
   @override
   String get supportChooseCountry => '국가 선택';
-
-  @override
-  String get supportCountryVN => '베트남';
 }

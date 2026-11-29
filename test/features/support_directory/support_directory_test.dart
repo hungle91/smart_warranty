@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/features/support_directory/domain/countries.dart';
 import 'package:smart_warranty/features/support_directory/domain/support_directory.dart';
 
 Map<String, Object?> entry([Map<String, Object?> overrides = const {}]) => {
@@ -134,5 +135,33 @@ void main() {
     expect(supportCountryOf('zh_Hant_TW'), 'TW');
     expect(supportCountryOf('en'), isNull);
     expect(supportCountryOf('es_419'), isNull);
+    expect(supportCountryOf('en_ZZ'), isNull);
+  });
+
+  group('countries', () {
+    test('codes are unique ISO-style pairs with names', () {
+      final codes = supportCountries.map((c) => c.code).toList();
+      expect(codes.toSet().length, codes.length);
+      for (final c in supportCountries) {
+        expect(c.code, matches(RegExp(r'^[A-Z]{2}$')));
+        expect(c.english.trim(), isNotEmpty);
+        expect(c.native.trim(), isNotEmpty);
+      }
+      for (final code in ['US', 'GB', 'DE', 'FR', 'VN']) {
+        expect(supportCountryByCode(code), isNotNull, reason: code);
+      }
+    });
+
+    test('search matches code, English or native name, accent-free', () {
+      List<String> codes(String q) =>
+          searchSupportCountries(q).map((c) => c.code).toList();
+      expect(codes('de'), contains('DE'));
+      expect(codes('germany'), ['DE']);
+      expect(codes('deutsch'), ['DE']);
+      expect(codes('viet nam'), ['VN']);
+      expect(codes('osterreich'), ['AT']);
+      expect(codes(''), hasLength(supportCountries.length));
+      expect(codes('zzzz'), isEmpty);
+    });
   });
 }

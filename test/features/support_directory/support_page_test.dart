@@ -129,13 +129,49 @@ void main() {
     );
   });
 
-  testWidgets('an unsupported device country asks to pick one', (tester) async {
-    await pump(tester, device: 'en_US');
+  testWidgets('a locale without a region asks for a country', (tester) async {
+    await pump(tester, device: 'en');
     expect(find.text('Gọi 1800 1503'), findsNothing);
     await tester.tap(find.text('Chọn quốc gia'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'viet');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Việt Nam'));
     await tester.pumpAndSettle();
     expect(find.text('Gọi 1800 1503'), findsOneWidget);
+  });
+
+  testWidgets('any listed country is looked up, without an app update', (
+    tester,
+  ) async {
+    final asked = <String>[];
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          itemsProvider.overrideWith(
+            (ref) => Stream.value([
+              Item(id: 'i1', name: 'Kühlschrank', brand: 'Bosch'),
+            ]),
+          ),
+          initialSettingsProvider.overrideWithValue(const {}),
+          deviceLocaleProvider.overrideWithValue('de_DE'),
+          supportLookupProvider.overrideWith((ref, country) async {
+            asked.add(country);
+            return const SupportNotPublished();
+          }),
+        ],
+        child: MaterialApp(
+          locale: const Locale('vi'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const SupportPage(itemId: 'i1'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(asked, ['DE']);
   });
 }
