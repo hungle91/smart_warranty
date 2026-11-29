@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Uszkodzone dane zostaną odłożone, nie usunięte. Aplikacja uruchomi się ponownie z pustymi danymi i otworzy Przywracanie, które odzyska tylko to, co zawiera kopia. Przygotuj plik .swbackup i jego hasło. Ustawienia takie jak język, wygląd i blokada aplikacji trzeba ustawić ponownie. Jeśli opuścisz Przywracanie, zaczniesz z pustymi danymi.",
   "dbBackupRestoreConfirm": "Kontynuuj i uruchom ponownie",
   "settingsLanguageTitle": "Język",
-  "settingsLanguageSystem": "Domyślny systemowy"
+  "settingsLanguageSystem": "Domyślny systemowy",
+  "supportTitle": "Wsparcie producenta",
+  "supportCall": "Zadzwoń w sprawie gwarancji",
+  "supportCallNumber": "Zadzwoń pod {phone}",
+  "supportWebsite": "Strona internetowa",
+  "supportEmailAction": "Wyślij e-mail",
+  "supportVerifiedOn": "Zweryfikowano {date}",
+  "supportSource": "Katalog wsparcia Smart Warranty, zaktualizowano {date}",
+  "supportStale": "Nie udało się pobrać nowszej wersji. Wyświetlane są zapisane dane.",
+  "supportNoBrand": "Brak danych wsparcia dla {brand}.",
+  "supportNotPublished": "Brak katalogu wsparcia dla tego kraju.",
+  "supportOffline": "Nie udało się wczytać katalogu wsparcia. Sprawdź połączenie i spróbuj ponownie.",
+  "supportCountry": "Kraj",
+  "supportCountryUnsupported": "Katalog wsparcia nie jest jeszcze dostępny w Twoim kraju.",
+  "supportChooseCountry": "Wybierz kraj",
+  "supportCountryVN": "Wietnam"
 }

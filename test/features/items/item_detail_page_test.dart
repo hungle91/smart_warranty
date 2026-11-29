@@ -22,6 +22,8 @@ import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
+import 'package:smart_warranty/features/support_directory/domain/support_directory.dart';
+import 'package:smart_warranty/features/support_directory/providers.dart';
 
 import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
@@ -78,6 +80,7 @@ void main() {
   late FakeAttachmentBackend attachments;
   late List<String> shared;
   late List<String> clipboard;
+  final launched = <Uri>[];
 
   Future<void> pumpDetail(
     WidgetTester tester,
@@ -91,6 +94,8 @@ void main() {
     FakeReminderStore? reminders,
     double textScale = 1,
     Size size = const Size(800, 2400),
+    bool support = false,
+    SupportContact? contact,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -153,6 +158,11 @@ void main() {
               Scaffold(body: Text('edit ${state.pathParameters['id']}')),
         ),
         GoRoute(
+          path: '/item/:id/support',
+          builder: (context, state) =>
+              Scaffold(body: Text('support ${state.pathParameters['id']}')),
+        ),
+        GoRoute(
           path: '/attachment/:id',
           builder: (context, state) =>
               Scaffold(body: Text('viewer ${state.pathParameters['id']}')),
@@ -172,6 +182,12 @@ void main() {
           ),
           initialSettingsProvider.overrideWithValue(const {}),
           clockProvider.overrideWithValue(() => today),
+          supportEnabledProvider.overrideWithValue(support),
+          cachedSupportContactProvider.overrideWith((ref, _) async => contact),
+          urlLauncherProvider.overrideWithValue((uri) async {
+            launched.add(uri);
+            return true;
+          }),
           textSharerProvider.overrideWithValue(
             (text) async => shared.add(text),
           ),
@@ -285,6 +301,42 @@ void main() {
         },
       );
       expect(find.text('Mở hóa đơn'), findsNothing);
+    });
+  });
+
+  group('brand support', () {
+    final lg = SupportContact(
+      brandKey: 'lg',
+      aliases: const [],
+      supportUrl: Uri.parse('https://www.lg.com/vn/support'),
+      phones: const ['1800 1503', '028 3925 3456'],
+      email: null,
+      verifiedOn: DateTime.utc(2026, 11, 1),
+    );
+
+    testWidgets('is hidden when the directory is off', (tester) async {
+      await pumpDetail(tester, [item()], contact: lg);
+      expect(find.text('Hỗ trợ hãng'), findsNothing);
+      expect(find.text('Gọi bảo hành'), findsNothing);
+    });
+
+    testWidgets(
+      'opens Brand support; no call button without a cached hotline',
+      (tester) async {
+        await pumpDetail(tester, [item()], support: true);
+        expect(find.text('Gọi bảo hành'), findsNothing);
+        await tester.tap(find.text('Hỗ trợ hãng'));
+        await tester.pumpAndSettle();
+        expect(find.text('support i1'), findsOneWidget);
+      },
+    );
+
+    testWidgets('calls the first cached number', (tester) async {
+      launched.clear();
+      await pumpDetail(tester, [item()], support: true, contact: lg);
+      await tester.tap(find.widgetWithText(FilledButton, 'Gọi bảo hành'));
+      await tester.pump();
+      expect(launched, [Uri.parse('tel:18001503')]);
     });
   });
 

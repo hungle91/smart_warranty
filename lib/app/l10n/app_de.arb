@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Die beschädigten Daten werden beiseitegelegt, nicht gelöscht. Die App startet mit leeren Daten neu und öffnet die Wiederherstellung, die nur zurückholt, was deine Sicherung enthält. Halte deine .swbackup-Datei und ihr Passwort bereit. Einstellungen wie Sprache, Darstellung und App-Sperre müssen neu gesetzt werden. Wenn du die Wiederherstellung verlässt, startest du mit leeren Daten.",
   "dbBackupRestoreConfirm": "Weiter und neu starten",
   "settingsLanguageTitle": "Sprache",
-  "settingsLanguageSystem": "Systemstandard"
+  "settingsLanguageSystem": "Systemstandard",
+  "supportTitle": "Herstellersupport",
+  "supportCall": "Garantie anrufen",
+  "supportCallNumber": "{phone} anrufen",
+  "supportWebsite": "Website",
+  "supportEmailAction": "E-Mail senden",
+  "supportVerifiedOn": "Geprüft am {date}",
+  "supportSource": "Smart Warranty Support-Verzeichnis, aktualisiert am {date}",
+  "supportStale": "Keine neuere Version erhalten. Gespeicherte Daten werden angezeigt.",
+  "supportNoBrand": "Noch keine Supportdaten für {brand}.",
+  "supportNotPublished": "Noch kein Support-Verzeichnis für dieses Land.",
+  "supportOffline": "Support-Verzeichnis konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.",
+  "supportCountry": "Land",
+  "supportCountryUnsupported": "Das Support-Verzeichnis ist für dein Land noch nicht verfügbar.",
+  "supportChooseCountry": "Land wählen",
+  "supportCountryVN": "Vietnam"
 }

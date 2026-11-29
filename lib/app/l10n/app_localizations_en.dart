@@ -2503,4 +2503,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'System default';
+
+  @override
+  String get supportTitle => 'Brand support';
+
+  @override
+  String get supportCall => 'Call for warranty';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Website';
+
+  @override
+  String get supportEmailAction => 'Send email';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Verified on $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty support directory, updated $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Couldn\'t get a newer version. Showing saved data.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'No support details for $brand yet.';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'No support directory for this country yet.';
+
+  @override
+  String get supportOffline =>
+      'Couldn\'t load the support directory. Check your connection and try again.';
+
+  @override
+  String get supportCountry => 'Country';
+
+  @override
+  String get supportCountryUnsupported =>
+      'The support directory isn\'t available for your country yet.';
+
+  @override
+  String get supportChooseCountry => 'Choose country';
+
+  @override
+  String get supportCountryVN => 'Vietnam';
 }

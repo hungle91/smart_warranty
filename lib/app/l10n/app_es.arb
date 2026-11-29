@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Los datos dañados se guardan aparte, no se eliminan. La app se reinicia con datos vacíos y abre Restaurar, que solo recupera lo que contiene tu copia. Ten a mano tu archivo .swbackup y su contraseña. Ajustes como idioma, apariencia y bloqueo de la app deben configurarse de nuevo. Si sales de Restaurar, empiezas con datos vacíos.",
   "dbBackupRestoreConfirm": "Continuar y reiniciar",
   "settingsLanguageTitle": "Idioma",
-  "settingsLanguageSystem": "Predeterminado del sistema"
+  "settingsLanguageSystem": "Predeterminado del sistema",
+  "supportTitle": "Soporte de la marca",
+  "supportCall": "Llamar por garantía",
+  "supportCallNumber": "Llamar al {phone}",
+  "supportWebsite": "Sitio web",
+  "supportEmailAction": "Enviar correo",
+  "supportVerifiedOn": "Verificado el {date}",
+  "supportSource": "Directorio de soporte de Smart Warranty, actualizado el {date}",
+  "supportStale": "No se pudo obtener una versión más reciente. Se muestran los datos guardados.",
+  "supportNoBrand": "Aún no hay datos de soporte para {brand}.",
+  "supportNotPublished": "Aún no hay directorio de soporte para este país.",
+  "supportOffline": "No se pudo cargar el directorio de soporte. Comprueba la conexión e inténtalo de nuevo.",
+  "supportCountry": "País",
+  "supportCountryUnsupported": "El directorio de soporte aún no está disponible para tu país.",
+  "supportChooseCountry": "Elegir país",
+  "supportCountryVN": "Vietnam"
 }

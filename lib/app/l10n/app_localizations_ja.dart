@@ -2406,4 +2406,57 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'システムのデフォルト';
+
+  @override
+  String get supportTitle => 'メーカーサポート';
+
+  @override
+  String get supportCall => '保証窓口に電話';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '$phone に電話';
+  }
+
+  @override
+  String get supportWebsite => 'ウェブサイト';
+
+  @override
+  String get supportEmailAction => 'メールを送信';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return '$date に確認済み';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty サポート窓口一覧（$date 更新）';
+  }
+
+  @override
+  String get supportStale => '新しい版を取得できませんでした。保存済みのデータを表示しています。';
+
+  @override
+  String supportNoBrand(String brand) {
+    return '$brand のサポート情報はまだありません。';
+  }
+
+  @override
+  String get supportNotPublished => 'この国のサポート窓口一覧はまだありません。';
+
+  @override
+  String get supportOffline => 'サポート窓口一覧を読み込めませんでした。接続を確認して再試行してください。';
+
+  @override
+  String get supportCountry => '国';
+
+  @override
+  String get supportCountryUnsupported => 'お住まいの国ではサポート窓口一覧をまだ利用できません。';
+
+  @override
+  String get supportChooseCountry => '国を選択';
+
+  @override
+  String get supportCountryVN => 'ベトナム';
 }

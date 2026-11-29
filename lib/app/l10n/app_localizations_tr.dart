@@ -2466,4 +2466,60 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Sistem varsayılanı';
+
+  @override
+  String get supportTitle => 'Marka desteği';
+
+  @override
+  String get supportCall => 'Garanti için ara';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '$phone numarasını ara';
+  }
+
+  @override
+  String get supportWebsite => 'Web sitesi';
+
+  @override
+  String get supportEmailAction => 'E-posta gönder';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return '$date tarihinde doğrulandı';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty destek rehberi, $date tarihinde güncellendi';
+  }
+
+  @override
+  String get supportStale =>
+      'Daha yeni sürüm alınamadı. Kayıtlı veriler gösteriliyor.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return '$brand için henüz destek bilgisi yok.';
+  }
+
+  @override
+  String get supportNotPublished => 'Bu ülke için henüz destek rehberi yok.';
+
+  @override
+  String get supportOffline =>
+      'Destek rehberi yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get supportCountry => 'Ülke';
+
+  @override
+  String get supportCountryUnsupported =>
+      'Destek rehberi henüz ülkende kullanılamıyor.';
+
+  @override
+  String get supportChooseCountry => 'Ülke seç';
+
+  @override
+  String get supportCountryVN => 'Vietnam';
 }

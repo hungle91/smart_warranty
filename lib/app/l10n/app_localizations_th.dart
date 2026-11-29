@@ -2458,4 +2458,61 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'ค่าเริ่มต้นของระบบ';
+
+  @override
+  String get supportTitle => 'ฝ่ายสนับสนุนของแบรนด์';
+
+  @override
+  String get supportCall => 'โทรเรื่องประกัน';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'โทร $phone';
+  }
+
+  @override
+  String get supportWebsite => 'เว็บไซต์';
+
+  @override
+  String get supportEmailAction => 'ส่งอีเมล';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'ตรวจสอบเมื่อ $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'สมุดรายชื่อฝ่ายสนับสนุน Smart Warranty อัปเดตเมื่อ $date';
+  }
+
+  @override
+  String get supportStale =>
+      'ไม่สามารถรับเวอร์ชันใหม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'ยังไม่มีข้อมูลฝ่ายสนับสนุนของ $brand';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'ยังไม่มีสมุดรายชื่อฝ่ายสนับสนุนสำหรับประเทศนี้';
+
+  @override
+  String get supportOffline =>
+      'โหลดสมุดรายชื่อฝ่ายสนับสนุนไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
+
+  @override
+  String get supportCountry => 'ประเทศ';
+
+  @override
+  String get supportCountryUnsupported =>
+      'สมุดรายชื่อฝ่ายสนับสนุนยังไม่พร้อมใช้งานในประเทศของคุณ';
+
+  @override
+  String get supportChooseCountry => 'เลือกประเทศ';
+
+  @override
+  String get supportCountryVN => 'เวียดนาม';
 }

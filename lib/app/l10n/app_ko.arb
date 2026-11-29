@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "손상된 데이터는 삭제되지 않고 따로 보관됩니다. 앱이 빈 데이터로 다시 시작되고 복원 화면이 열리며, 백업에 있는 내용만 되돌릴 수 있습니다. .swbackup 파일과 비밀번호를 준비하세요. 언어, 화면 모드, 앱 잠금 같은 설정은 다시 지정해야 합니다. 복원 화면을 나가면 빈 데이터로 시작합니다.",
   "dbBackupRestoreConfirm": "계속하고 다시 시작",
   "settingsLanguageTitle": "언어",
-  "settingsLanguageSystem": "시스템 기본값"
+  "settingsLanguageSystem": "시스템 기본값",
+  "supportTitle": "브랜드 지원",
+  "supportCall": "보증 문의 전화",
+  "supportCallNumber": "{phone}에 전화",
+  "supportWebsite": "웹사이트",
+  "supportEmailAction": "이메일 보내기",
+  "supportVerifiedOn": "{date} 확인됨",
+  "supportSource": "Smart Warranty 지원 연락처, {date} 업데이트",
+  "supportStale": "새 버전을 받지 못했습니다. 저장된 데이터를 표시합니다.",
+  "supportNoBrand": "{brand}의 지원 정보가 아직 없습니다.",
+  "supportNotPublished": "이 국가의 지원 연락처가 아직 없습니다.",
+  "supportOffline": "지원 연락처를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+  "supportCountry": "국가",
+  "supportCountryUnsupported": "지원 연락처를 아직 해당 국가에서 사용할 수 없습니다.",
+  "supportChooseCountry": "국가 선택",
+  "supportCountryVN": "베트남"
 }

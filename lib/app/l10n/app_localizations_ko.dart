@@ -2406,4 +2406,57 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => '시스템 기본값';
+
+  @override
+  String get supportTitle => '브랜드 지원';
+
+  @override
+  String get supportCall => '보증 문의 전화';
+
+  @override
+  String supportCallNumber(String phone) {
+    return '$phone에 전화';
+  }
+
+  @override
+  String get supportWebsite => '웹사이트';
+
+  @override
+  String get supportEmailAction => '이메일 보내기';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return '$date 확인됨';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Smart Warranty 지원 연락처, $date 업데이트';
+  }
+
+  @override
+  String get supportStale => '새 버전을 받지 못했습니다. 저장된 데이터를 표시합니다.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return '$brand의 지원 정보가 아직 없습니다.';
+  }
+
+  @override
+  String get supportNotPublished => '이 국가의 지원 연락처가 아직 없습니다.';
+
+  @override
+  String get supportOffline => '지원 연락처를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get supportCountry => '국가';
+
+  @override
+  String get supportCountryUnsupported => '지원 연락처를 아직 해당 국가에서 사용할 수 없습니다.';
+
+  @override
+  String get supportChooseCountry => '국가 선택';
+
+  @override
+  String get supportCountryVN => '베트남';
 }

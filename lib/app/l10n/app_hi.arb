@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "खराब डेटा अलग रखा जाता है, हटाया नहीं जाता। ऐप खाली डेटा के साथ फिर से शुरू होगा और पुनर्स्थापना खोलेगा, जो सिर्फ़ वही वापस लाता है जो आपके बैकअप में है। अपनी .swbackup फ़ाइल और उसका पासवर्ड तैयार रखें। भाषा, रूप-रंग और ऐप लॉक जैसी सेटिंग फिर से करनी होंगी। अगर आप पुनर्स्थापना छोड़ देते हैं, तो आप खाली डेटा से शुरू करेंगे।",
   "dbBackupRestoreConfirm": "जारी रखें और फिर से शुरू करें",
   "settingsLanguageTitle": "भाषा",
-  "settingsLanguageSystem": "सिस्टम डिफ़ॉल्ट"
+  "settingsLanguageSystem": "सिस्टम डिफ़ॉल्ट",
+  "supportTitle": "ब्रांड सहायता",
+  "supportCall": "वारंटी के लिए कॉल करें",
+  "supportCallNumber": "{phone} पर कॉल करें",
+  "supportWebsite": "वेबसाइट",
+  "supportEmailAction": "ईमेल भेजें",
+  "supportVerifiedOn": "{date} को सत्यापित",
+  "supportSource": "Smart Warranty सहायता निर्देशिका, {date} को अपडेट की गई",
+  "supportStale": "नया संस्करण नहीं मिल सका। सहेजा गया डेटा दिखाया जा रहा है।",
+  "supportNoBrand": "{brand} के लिए अभी कोई सहायता जानकारी नहीं है।",
+  "supportNotPublished": "इस देश के लिए अभी कोई सहायता निर्देशिका नहीं है।",
+  "supportOffline": "सहायता निर्देशिका लोड नहीं हो सकी। कनेक्शन जाँचें और फिर कोशिश करें।",
+  "supportCountry": "देश",
+  "supportCountryUnsupported": "सहायता निर्देशिका अभी आपके देश के लिए उपलब्ध नहीं है।",
+  "supportChooseCountry": "देश चुनें",
+  "supportCountryVN": "वियतनाम"
 }

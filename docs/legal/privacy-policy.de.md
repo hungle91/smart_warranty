@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-11-25 · Version 1.0
+**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-11-28 · Version 1.1
 
 Dies ist eine Übersetzung. Die Originalfassung ist die englische; sie hat bei Abweichungen Vorrang.
 
@@ -24,6 +24,8 @@ Die App verarbeitet Daten, die Sie eingeben oder aufnehmen, alle auf Ihrem Gerä
 
 Kamera: wird nur verwendet, wenn Sie einen Beleg oder Barcode scannen. Texterkennung (OCR) und Barcode-Lesen laufen auf Ihrem Gerät. Bilder werden weder an uns noch an Dritte gesendet.
 
+Herstellersupport: Nur wenn du für einen Gegenstand den Herstellersupport öffnest, lädt die App das öffentliche Support-Verzeichnis für dein Land von unserer Website (smart-warranty.xocami.com). Die Anfrage enthält deinen Ländercode und, wie jede Web-Anfrage, deine IP-Adresse. Sie enthält weder deine Gegenstände noch andere Daten aus der App. Unser Webhoster kann übliche Zugriffsprotokolle speichern.
+
 ## 4. Speicherung und Schutz
 
 Die Daten werden lokal gespeichert. Sensible Felder und Anhänge werden mit einem Schlüssel verschlüsselt, der durch den Android Keystore geschützt ist. Sie können die App-Sperre aktivieren (Biometrie oder Gerätezugangsdaten). Die App deaktiviert das Android-Cloud-Backup, sodass das System-Backup Ihre Daten nicht auf Google-Server kopiert.
@@ -44,7 +46,7 @@ Sicherungsdateien (`.swbackup`), CSV-Dateien und PDF-Berichte werden nur auf Ihr
 - Kamera: Belege und Barcodes scannen.
 - Benachrichtigungen: Garantie- und Wartungserinnerungen.
 - Ausführung nach Geräteneustart: geplante Erinnerungen wiederherstellen.
-- Internet und Netzwerkstatus: Käufe prüfen.
+- Internet und Netzwerkstatus: Käufe prüfen; Laden des Support-Verzeichnisses, wenn du den Herstellersupport öffnest.
 
 ## 8. Speicherdauer und Löschung
 

@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "تُنقل البيانات التالفة جانبًا ولا تُحذف. يُعاد تشغيل التطبيق ببيانات فارغة ويفتح شاشة الاستعادة، التي لا تُرجع إلا ما في نسختك الاحتياطية. جهّز ملف .swbackup وكلمة المرور الخاصة به. يجب ضبط الإعدادات مثل اللغة والمظهر وقفل التطبيق من جديد. إذا غادرت شاشة الاستعادة، فستبدأ ببيانات فارغة.",
   "dbBackupRestoreConfirm": "متابعة وإعادة التشغيل",
   "settingsLanguageTitle": "اللغة",
-  "settingsLanguageSystem": "افتراضي النظام"
+  "settingsLanguageSystem": "افتراضي النظام",
+  "supportTitle": "دعم العلامة التجارية",
+  "supportCall": "اتصل بشأن الضمان",
+  "supportCallNumber": "اتصل بـ {phone}",
+  "supportWebsite": "الموقع الإلكتروني",
+  "supportEmailAction": "إرسال بريد إلكتروني",
+  "supportVerifiedOn": "تم التحقق في {date}",
+  "supportSource": "دليل دعم Smart Warranty، تم التحديث في {date}",
+  "supportStale": "تعذر الحصول على إصدار أحدث. يتم عرض البيانات المحفوظة.",
+  "supportNoBrand": "لا توجد تفاصيل دعم لـ {brand} حتى الآن.",
+  "supportNotPublished": "لا يوجد دليل دعم لهذا البلد حتى الآن.",
+  "supportOffline": "تعذر تحميل دليل الدعم. تحقق من اتصالك وحاول مرة أخرى.",
+  "supportCountry": "البلد",
+  "supportCountryUnsupported": "دليل الدعم غير متاح لبلدك حتى الآن.",
+  "supportChooseCountry": "اختر البلد",
+  "supportCountryVN": "فيتنام"
 }

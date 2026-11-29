@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-11-25 · Versão 1.0
+**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-11-28 · Versão 1.1
 
 Esta é uma tradução. A versão original é a inglesa, que prevalece em caso de divergência.
 
@@ -24,6 +24,8 @@ O App trata os dados que você insere ou captura, todos no seu dispositivo:
 
 Câmera: usada apenas quando você escaneia um recibo ou código de barras. O reconhecimento de texto (OCR) e a leitura de códigos de barras rodam no seu dispositivo. As imagens não são enviadas a nós nem a terceiros.
 
+Suporte da marca: somente quando você abre o Suporte da marca de um item, o App baixa o diretório público de suporte do seu país do nosso site (smart-warranty.xocami.com). A solicitação contém o código do seu país e, como qualquer solicitação web, seu endereço IP. Ela não contém seus itens nem outros dados do App. Nosso provedor de hospedagem pode manter registros de acesso padrão.
+
 ## 4. Armazenamento e proteção
 
 Os dados são armazenados localmente. Campos sensíveis e arquivos anexos são criptografados com uma chave protegida pelo Android Keystore. Você pode ativar o Bloqueio do App (biometria ou credencial do dispositivo). O App desativa o backup em nuvem do Android, então o backup do sistema não copia seus dados para servidores do Google.
@@ -44,7 +46,7 @@ Arquivos de backup (`.swbackup`), arquivos CSV e relatórios em PDF só são cri
 - Câmera: escanear recibos e códigos de barras.
 - Notificações: lembretes de garantia e manutenção.
 - Execução após reiniciar o dispositivo: restaurar os lembretes agendados.
-- Internet e estado da rede: verificar compras.
+- Internet e estado da rede: verificar compras; download do diretório de suporte quando você abre o Suporte da marca.
 
 ## 8. Retenção e exclusão
 

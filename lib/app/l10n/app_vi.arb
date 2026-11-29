@@ -1176,5 +1176,20 @@
   "dbBackupRestoreBody": "Dữ liệu hỏng được cất riêng, không bị xóa. Ứng dụng khởi động lại với dữ liệu trống và mở màn Khôi phục, chỉ lấy lại được những gì có trong bản sao lưu. Hãy chuẩn bị sẵn tệp .swbackup và mật khẩu của nó. Các cài đặt như ngôn ngữ, giao diện và khóa ứng dụng cần đặt lại. Nếu thoát màn Khôi phục, bạn sẽ bắt đầu với dữ liệu trống.",
   "dbBackupRestoreConfirm": "Tiếp tục và khởi động lại",
   "settingsLanguageTitle": "Ngôn ngữ",
-  "settingsLanguageSystem": "Theo hệ thống"
+  "settingsLanguageSystem": "Theo hệ thống",
+  "supportTitle": "Hỗ trợ hãng",
+  "supportCall": "Gọi bảo hành",
+  "supportCallNumber": "Gọi {phone}",
+  "supportWebsite": "Trang web",
+  "supportEmailAction": "Gửi email",
+  "supportVerifiedOn": "Xác minh ngày {date}",
+  "supportSource": "Danh bạ hỗ trợ Smart Warranty, cập nhật ngày {date}",
+  "supportStale": "Không tải được bản mới. Đang hiện dữ liệu đã lưu.",
+  "supportNoBrand": "Chưa có thông tin hỗ trợ cho {brand}.",
+  "supportNotPublished": "Chưa có danh bạ hỗ trợ cho quốc gia này.",
+  "supportOffline": "Không tải được danh bạ hỗ trợ. Kiểm tra kết nối rồi thử lại.",
+  "supportCountry": "Quốc gia",
+  "supportCountryUnsupported": "Danh bạ hỗ trợ chưa có cho quốc gia của bạn.",
+  "supportChooseCountry": "Chọn quốc gia",
+  "supportCountryVN": "Việt Nam"
 }

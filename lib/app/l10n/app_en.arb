@@ -1545,5 +1545,48 @@
   "dbBackupRestoreBody": "The damaged data is set aside, not deleted. The app restarts with empty data and opens Restore, which brings back only what your backup holds. Have your .swbackup file and its password ready. Settings such as language, appearance and app lock need to be set again. If you leave Restore, you start with empty data.",
   "dbBackupRestoreConfirm": "Continue and restart",
   "settingsLanguageTitle": "Language",
-  "settingsLanguageSystem": "System default"
+  "settingsLanguageSystem": "System default",
+  "supportTitle": "Brand support",
+  "supportCall": "Call for warranty",
+  "supportCallNumber": "Call {phone}",
+  "@supportCallNumber": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "supportWebsite": "Website",
+  "supportEmailAction": "Send email",
+  "supportVerifiedOn": "Verified on {date}",
+  "@supportVerifiedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supportSource": "Smart Warranty support directory, updated {date}",
+  "@supportSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "supportStale": "Couldn't get a newer version. Showing saved data.",
+  "supportNoBrand": "No support details for {brand} yet.",
+  "@supportNoBrand": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "supportNotPublished": "No support directory for this country yet.",
+  "supportOffline": "Couldn't load the support directory. Check your connection and try again.",
+  "supportCountry": "Country",
+  "supportCountryUnsupported": "The support directory isn't available for your country yet.",
+  "supportChooseCountry": "Choose country",
+  "supportCountryVN": "Vietnam"
 }

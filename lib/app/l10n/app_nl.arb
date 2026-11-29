@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "De beschadigde gegevens worden apart gezet, niet verwijderd. De app start opnieuw met lege gegevens en opent Herstellen, dat alleen terugzet wat je back-up bevat. Houd je .swbackup-bestand en het wachtwoord bij de hand. Instellingen zoals taal, weergave en app-vergrendeling moeten opnieuw worden ingesteld. Verlaat je Herstellen, dan begin je met lege gegevens.",
   "dbBackupRestoreConfirm": "Doorgaan en opnieuw starten",
   "settingsLanguageTitle": "Taal",
-  "settingsLanguageSystem": "Systeemstandaard"
+  "settingsLanguageSystem": "Systeemstandaard",
+  "supportTitle": "Merkondersteuning",
+  "supportCall": "Bellen voor garantie",
+  "supportCallNumber": "{phone} bellen",
+  "supportWebsite": "Website",
+  "supportEmailAction": "E-mail sturen",
+  "supportVerifiedOn": "Gecontroleerd op {date}",
+  "supportSource": "Smart Warranty-supportoverzicht, bijgewerkt op {date}",
+  "supportStale": "Kon geen nieuwere versie ophalen. Opgeslagen gegevens worden getoond.",
+  "supportNoBrand": "Nog geen supportgegevens voor {brand}.",
+  "supportNotPublished": "Nog geen supportoverzicht voor dit land.",
+  "supportOffline": "Kon het supportoverzicht niet laden. Controleer de verbinding en probeer het opnieuw.",
+  "supportCountry": "Land",
+  "supportCountryUnsupported": "Het supportoverzicht is nog niet beschikbaar voor jouw land.",
+  "supportChooseCountry": "Land kiezen",
+  "supportCountryVN": "Vietnam"
 }

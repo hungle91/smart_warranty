@@ -2529,4 +2529,61 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Predeterminado del sistema';
+
+  @override
+  String get supportTitle => 'Soporte de la marca';
+
+  @override
+  String get supportCall => 'Llamar por garantía';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Llamar al $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Sitio web';
+
+  @override
+  String get supportEmailAction => 'Enviar correo';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Verificado el $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Directorio de soporte de Smart Warranty, actualizado el $date';
+  }
+
+  @override
+  String get supportStale =>
+      'No se pudo obtener una versión más reciente. Se muestran los datos guardados.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Aún no hay datos de soporte para $brand.';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'Aún no hay directorio de soporte para este país.';
+
+  @override
+  String get supportOffline =>
+      'No se pudo cargar el directorio de soporte. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get supportCountry => 'País';
+
+  @override
+  String get supportCountryUnsupported =>
+      'El directorio de soporte aún no está disponible para tu país.';
+
+  @override
+  String get supportChooseCountry => 'Elegir país';
+
+  @override
+  String get supportCountryVN => 'Vietnam';
 }

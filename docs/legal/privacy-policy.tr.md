@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-11-25 · Sürüm 1.0
+**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-11-28 · Sürüm 1.1
 
 Bu bir çeviridir. Orijinal sürüm İngilizcedir; tutarsızlık halinde İngilizce sürüm geçerlidir.
 
@@ -24,6 +24,8 @@ Uygulama, girdiğiniz veya yakaladığınız verileri işler; hepsi cihazınızd
 
 Kamera: yalnızca bir fiş veya barkod taradığınızda kullanılır. Metin tanıma (OCR) ve barkod okuma cihazınızda çalışır. Görüntüler bize veya herhangi bir üçüncü tarafa gönderilmez.
 
+Marka desteği: Uygulama, yalnızca bir eşya için Marka desteğini açtığında ülkenin herkese açık destek rehberini web sitemizden (smart-warranty.xocami.com) indirir. İstek, ülke kodunu ve her web isteğinde olduğu gibi IP adresini içerir. Eşyalarını veya Uygulamadaki başka bir veriyi içermez. Barındırma sağlayıcımız standart erişim kayıtlarını tutabilir.
+
 ## 4. Saklama ve koruma
 
 Veriler yerel olarak saklanır. Hassas alanlar ve ek dosyalar, Android Keystore tarafından korunan bir anahtarla şifrelenir. Uygulama Kilidi'ni (biyometri veya cihaz kimlik bilgisi) açabilirsiniz. Uygulama Android bulut yedeklemesini kapatır; bu nedenle sistem yedeği verilerinizi Google sunucularına kopyalamaz.
@@ -44,7 +46,7 @@ Yedek dosyaları (`.swbackup`), CSV dosyaları ve PDF raporlar yalnızca siz ist
 - Kamera: fiş ve barkod tarama.
 - Bildirimler: garanti ve bakım hatırlatıcıları.
 - Cihaz yeniden başladıktan sonra çalışma: zamanlanmış hatırlatıcıları geri yükleme.
-- İnternet ve ağ durumu: satın almaları doğrulama.
+- İnternet ve ağ durumu: satın almaları doğrulama; Marka desteğini açtığında destek rehberinin indirilmesi.
 
 ## 8. Saklama süresi ve silme
 

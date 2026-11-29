@@ -31,6 +31,8 @@ jobs:
       - run: flutter pub get
       - run: dart format --set-exit-if-changed .
       - run: dart analyze
+      - name: Support directory signatures
+        run: dart run tool/support_signing.dart verify web/IntroductionPage/support/v1 env/prod.json
       - run: flutter test --coverage
       - name: Domain coverage gate
         run: dart run tool/check_domain_coverage.dart coverage/lcov.info 90

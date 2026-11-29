@@ -712,5 +712,20 @@
   "dbBackupRestoreBody": "Повреждённые данные будут отложены, а не удалены. Приложение перезапустится с пустыми данными и откроет Восстановление, которое вернёт только то, что есть в копии. Подготовьте файл .swbackup и пароль к нему. Такие настройки, как язык, оформление и блокировка приложения, придётся задать заново. Если выйти из Восстановления, вы начнёте с пустыми данными.",
   "dbBackupRestoreConfirm": "Продолжить и перезапустить",
   "settingsLanguageTitle": "Язык",
-  "settingsLanguageSystem": "Как в системе"
+  "settingsLanguageSystem": "Как в системе",
+  "supportTitle": "Поддержка бренда",
+  "supportCall": "Позвонить по гарантии",
+  "supportCallNumber": "Позвонить {phone}",
+  "supportWebsite": "Сайт",
+  "supportEmailAction": "Написать письмо",
+  "supportVerifiedOn": "Проверено {date}",
+  "supportSource": "Справочник поддержки Smart Warranty, обновлён {date}",
+  "supportStale": "Не удалось получить новую версию. Показаны сохранённые данные.",
+  "supportNoBrand": "Пока нет данных поддержки для {brand}.",
+  "supportNotPublished": "Для этой страны справочника поддержки пока нет.",
+  "supportOffline": "Не удалось загрузить справочник поддержки. Проверьте подключение и повторите попытку.",
+  "supportCountry": "Страна",
+  "supportCountryUnsupported": "Справочник поддержки пока недоступен в вашей стране.",
+  "supportChooseCountry": "Выбрать страну",
+  "supportCountryVN": "Вьетнам"
 }

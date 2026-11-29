@@ -2532,4 +2532,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'Par défaut du système';
+
+  @override
+  String get supportTitle => 'Assistance de la marque';
+
+  @override
+  String get supportCall => 'Appeler pour la garantie';
+
+  @override
+  String supportCallNumber(String phone) {
+    return 'Appeler le $phone';
+  }
+
+  @override
+  String get supportWebsite => 'Site web';
+
+  @override
+  String get supportEmailAction => 'Envoyer un e-mail';
+
+  @override
+  String supportVerifiedOn(String date) {
+    return 'Vérifié le $date';
+  }
+
+  @override
+  String supportSource(String date) {
+    return 'Annuaire d\'assistance Smart Warranty, mis à jour le $date';
+  }
+
+  @override
+  String get supportStale =>
+      'Impossible d\'obtenir une version plus récente. Données enregistrées affichées.';
+
+  @override
+  String supportNoBrand(String brand) {
+    return 'Pas encore d\'informations d\'assistance pour $brand.';
+  }
+
+  @override
+  String get supportNotPublished =>
+      'Pas encore d\'annuaire d\'assistance pour ce pays.';
+
+  @override
+  String get supportOffline =>
+      'Impossible de charger l\'annuaire d\'assistance. Vérifiez la connexion et réessayez.';
+
+  @override
+  String get supportCountry => 'Pays';
+
+  @override
+  String get supportCountryUnsupported =>
+      'L\'annuaire d\'assistance n\'est pas encore disponible dans votre pays.';
+
+  @override
+  String get supportChooseCountry => 'Choisir le pays';
+
+  @override
+  String get supportCountryVN => 'Viêt Nam';
 }
