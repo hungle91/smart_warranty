@@ -2084,12 +2084,6 @@ abstract class AppLocalizations {
   /// **'Warranty reminders: off'**
   String get detailRemOff;
 
-  /// No description provided for @remFilterClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all reminders'**
-  String get remFilterClear;
-
   /// No description provided for @remBannerOff.
   ///
   /// In en, this message translates to:

@@ -1192,9 +1192,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get detailRemOff => 'การเตือนการรับประกัน: ปิด';
 
   @override
-  String get remFilterClear => 'แสดงการเตือนทั้งหมด';
-
-  @override
   String get remBannerOff => 'การแจ้งเตือนปิดอยู่';
 
   @override

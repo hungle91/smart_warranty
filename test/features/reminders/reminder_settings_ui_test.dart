@@ -262,10 +262,17 @@ void main() {
         routes: [
           GoRoute(
             path: '/reminders',
-            builder: (context, state) => RemindersPage(
-              key: ValueKey(state.uri.queryParameters['item']),
-              itemId: state.uri.queryParameters['item'],
-            ),
+            builder: (context, state) => const RemindersPage(),
+          ),
+          GoRoute(
+            path: '/item/:id/reminders',
+            builder: (context, state) =>
+                RemindersPage(itemId: state.pathParameters['id']),
+          ),
+          GoRoute(
+            path: '/item/:id',
+            builder: (context, state) =>
+                Text('detail ${state.pathParameters['id']}'),
           ),
         ],
       );
@@ -313,25 +320,30 @@ void main() {
       expect(find.text('Notifications are off'), findsNothing);
     });
 
-    testWidgets('an item filter limits the list and can be cleared', (
+    Finder card(String name) => find.descendant(
+      of: find.byType(ReminderCard),
+      matching: find.text(name),
+    );
+
+    testWidgets('the item page lists only its reminders under an app bar', (
       tester,
     ) async {
       await pumpTab(tester, [
         reminder('Washer'),
         reminder('Fridge'),
-      ], location: '/reminders?item=Washer');
-      Finder card(String name) => find.descendant(
-        of: find.byType(ReminderCard),
-        matching: find.text(name),
-      );
+      ], location: '/item/Washer/reminders');
       expect(card('Washer'), findsOneWidget);
       expect(card('Fridge'), findsNothing);
-      expect(find.widgetWithText(InputChip, 'Washer'), findsOneWidget);
-
-      await tester.tap(find.byTooltip('Show all reminders'));
-      await tester.pumpAndSettle();
-      expect(card('Fridge'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Washer')),
+        findsOneWidget,
+      );
       expect(find.byType(InputChip), findsNothing);
+
+      expect(
+        tester.widget<ReminderCard>(find.byType(ReminderCard)).onTap,
+        isNull,
+      );
     });
   });
 }

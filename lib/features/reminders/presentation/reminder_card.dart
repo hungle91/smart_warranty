@@ -25,7 +25,7 @@ class ReminderCard extends StatelessWidget {
     super.key,
     required this.entry,
     required this.overdue,
-    required this.onTap,
+    this.onTap,
     this.onDone,
     this.onSnooze,
     this.onEdit,
@@ -34,7 +34,7 @@ class ReminderCard extends StatelessWidget {
 
   final ReminderEntry entry;
   final bool overdue;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   /// Null on a card that is only shown, such as one in the Done list.
   final Future<bool> Function()? onDone;

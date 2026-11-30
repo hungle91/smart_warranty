@@ -344,7 +344,6 @@
   "formRemOffsets": "Ingatkan sebelum: {value} hari",
   "detailRemRow": "Peringatan ({count} akan datang)",
   "detailRemOff": "Peringatan waranti: mati",
-  "remFilterClear": "Tunjukkan semua peringatan",
   "remBannerOff": "Pemberitahuan dimatikan",
   "remBannerEnable": "Hidupkan",
   "primerTitle": "Dapatkan peringatan tepat pada masanya",

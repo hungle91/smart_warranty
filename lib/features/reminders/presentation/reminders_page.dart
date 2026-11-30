@@ -23,7 +23,7 @@ enum _Segment { upcoming, overdue, done }
 class RemindersPage extends ConsumerStatefulWidget {
   const RemindersPage({super.key, this.itemId});
 
-  /// Shows the reminders of this item only.
+  /// Shows the reminders of this item only, as a page pushed over its detail.
   final String? itemId;
 
   @override
@@ -141,13 +141,14 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
   }
 
   Widget _card(ReminderEntry entry, {required bool actionable}) {
-    final itemId = entry.reminder.itemId;
+    final entryItemId = entry.reminder.itemId;
     return ReminderCard(
       entry: entry,
       overdue: _segment == _Segment.overdue,
-      onTap: () {
-        if (itemId != null) context.push('/item/$itemId');
-      },
+      // On an item's own list the detail is the page below, one Back away.
+      onTap: entryItemId == null || widget.itemId != null
+          ? null
+          : () => context.push('/item/$entryItemId'),
       onDone: actionable ? () => _done(entry) : null,
       onSnooze: actionable ? () => _snooze(entry) : null,
       onEdit: actionable && entry.isCustom
@@ -254,50 +255,70 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       };
     }
 
+    final add = IconButton.filledTonal(
+      tooltip: l.remAdd,
+      iconSize: 24,
+      constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+      style: IconButton.styleFrom(
+        backgroundColor: theme.colorScheme.surfaceContainer,
+        foregroundColor: theme.colorScheme.onSurface,
+      ),
+      icon: const Icon(AppIcons.plus),
+      onPressed: () => context.push(
+        itemId == null
+            ? '/reminder/new'
+            : '/reminder/new?item=${Uri.encodeQueryComponent(itemId)}',
+      ),
+    );
+
     return Scaffold(
+      appBar: itemId == null
+          ? null
+          : AppBar(
+              title: Text(
+                all
+                        ?.where((r) => r.reminder.itemId == itemId)
+                        .firstOrNull
+                        ?.itemName ??
+                    switch (ref.watch(itemProvider(itemId)).value) {
+                      Ok(:final value) => value.name,
+                      _ => l.navReminders,
+                    },
+              ),
+              actions: [
+                add,
+                const SizedBox(width: Space.sm),
+              ],
+            ),
       body: SafeArea(
-        bottom: false,
+        // In the tab the NavigationBar already keeps the list clear of the
+        // system bar.
+        bottom: itemId != null,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                Space.lg,
-                20,
-                Space.lg,
-                0,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        l.navReminders,
-                        style: theme.textTheme.headlineSmall,
+            if (itemId == null)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  Space.lg,
+                  20,
+                  Space.lg,
+                  0,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          l.navReminders,
+                          style: theme.textTheme.headlineSmall,
+                        ),
                       ),
                     ),
-                  ),
-                  IconButton.filledTonal(
-                    tooltip: l.remAdd,
-                    iconSize: 24,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 48,
-                      height: 48,
-                    ),
-                    style: IconButton.styleFrom(
-                      backgroundColor: theme.colorScheme.surfaceContainer,
-                      foregroundColor: theme.colorScheme.onSurface,
-                    ),
-                    icon: const Icon(AppIcons.plus),
-                    onPressed: () => context.push(
-                      itemId == null
-                          ? '/reminder/new'
-                          : '/reminder/new?item=${Uri.encodeQueryComponent(itemId)}',
-                    ),
-                  ),
-                ],
+                    add,
+                  ],
+                ),
               ),
-            ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
                 Space.lg,
@@ -340,27 +361,6 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
             if (!notificationsOn && (all?.isNotEmpty ?? false))
               _NotificationsOffBanner(
                 onEnable: ref.read(notificationPermissionProvider).openSettings,
-              ),
-            if (itemId != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: InputChip(
-                    label: Text(
-                      all
-                              ?.where((r) => r.reminder.itemId == itemId)
-                              .firstOrNull
-                              ?.itemName ??
-                          switch (ref.watch(itemProvider(itemId)).value) {
-                            Ok(:final value) => value.name,
-                            _ => '',
-                          },
-                    ),
-                    deleteButtonTooltipMessage: l.remFilterClear,
-                    onDeleted: () => context.go('/reminders'),
-                  ),
-                ),
               ),
             Expanded(child: body),
           ],

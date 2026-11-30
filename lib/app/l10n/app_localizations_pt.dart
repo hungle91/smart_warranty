@@ -1209,9 +1209,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailRemOff => 'Lembretes de garantia: desativados';
 
   @override
-  String get remFilterClear => 'Mostrar todos os lembretes';
-
-  @override
   String get remBannerOff => 'As notificações estão desativadas';
 
   @override

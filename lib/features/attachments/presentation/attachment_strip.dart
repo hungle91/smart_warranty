@@ -15,6 +15,7 @@ import '../domain/attachment.dart';
 import '../domain/attachment_picker.dart';
 import '../providers.dart';
 import 'attachment_labels.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 const _tileSize = 64.0;
 
@@ -109,9 +110,8 @@ class AttachmentStrip extends ConsumerWidget {
 Future<(AttachmentKind, PickSource)?> showAddAttachmentSheet(
   BuildContext context,
   AttachmentKind initial,
-) => showModalBottomSheet<(AttachmentKind, PickSource)>(
+) => showAppSheet<(AttachmentKind, PickSource)>(
   context: context,
-  showDragHandle: true,
   builder: (_) => _AddSheet(initial: initial),
 );
 

@@ -344,7 +344,6 @@
   "formRemOffsets": "Herinner van tevoren: {value} dagen",
   "detailRemRow": "Herinneringen ({count} aankomend)",
   "detailRemOff": "Garantieherinneringen: uit",
-  "remFilterClear": "Alle herinneringen tonen",
   "remBannerOff": "Meldingen staan uit",
   "remBannerEnable": "Aanzetten",
   "primerTitle": "Word op tijd herinnerd",

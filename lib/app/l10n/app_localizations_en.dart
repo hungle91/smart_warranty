@@ -1208,9 +1208,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailRemOff => 'Warranty reminders: off';
 
   @override
-  String get remFilterClear => 'Show all reminders';
-
-  @override
   String get remBannerOff => 'Notifications are off';
 
   @override

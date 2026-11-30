@@ -1213,9 +1213,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get detailRemOff => 'Garantie-Erinnerungen: aus';
 
   @override
-  String get remFilterClear => 'Alle Erinnerungen anzeigen';
-
-  @override
   String get remBannerOff => 'Benachrichtigungen sind ausgeschaltet';
 
   @override

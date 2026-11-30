@@ -344,7 +344,6 @@
   "formRemOffsets": "Rappeler avant : {value} jours",
   "detailRemRow": "Rappels ({count} à venir)",
   "detailRemOff": "Rappels de garantie : désactivés",
-  "remFilterClear": "Afficher tous les rappels",
   "remBannerOff": "Les notifications sont désactivées",
   "remBannerEnable": "Activer",
   "primerTitle": "Soyez prévenu à temps",

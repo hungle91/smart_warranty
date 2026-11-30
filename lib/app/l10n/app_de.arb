@@ -344,7 +344,6 @@
   "formRemOffsets": "Erinnern vorher: {value} Tage",
   "detailRemRow": "Erinnerungen ({count} anstehend)",
   "detailRemOff": "Garantie-Erinnerungen: aus",
-  "remFilterClear": "Alle Erinnerungen anzeigen",
   "remBannerOff": "Benachrichtigungen sind ausgeschaltet",
   "remBannerEnable": "Einschalten",
   "primerTitle": "Rechtzeitig erinnert werden",

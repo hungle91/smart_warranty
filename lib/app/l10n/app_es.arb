@@ -344,7 +344,6 @@
   "formRemOffsets": "Recordar antes: {value} días",
   "detailRemRow": "Recordatorios ({count} próximos)",
   "detailRemOff": "Recordatorios de garantía: desactivados",
-  "remFilterClear": "Mostrar todos los recordatorios",
   "remBannerOff": "Las notificaciones están desactivadas",
   "remBannerEnable": "Activar",
   "primerTitle": "Reciba avisos a tiempo",

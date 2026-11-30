@@ -344,7 +344,6 @@
   "formRemOffsets": "التذكير قبل: {value} يومًا",
   "detailRemRow": "التذكيرات ({count} قادمة)",
   "detailRemOff": "تذكيرات الضمان: متوقفة",
-  "remFilterClear": "عرض كل التذكيرات",
   "remBannerOff": "الإشعارات متوقفة",
   "remBannerEnable": "تفعيل",
   "primerTitle": "احصل على التذكير في الوقت المناسب",

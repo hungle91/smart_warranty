@@ -287,7 +287,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                   onPressed: () =>
                       context.push('/reminder/new?item=${item.id}'),
                 ),
-                onTap: () => context.go('/reminders?item=${item.id}'),
+                onTap: () => context.push('/item/${item.id}/reminders'),
               ),
               if (showSupport)
                 ListTile(

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
 import '../domain/reminder_settings.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 String offsetChipLabel(AppLocalizations l, int days) =>
     days == 0 ? l.remOffsetOnDay : l.daysCount(days);
@@ -25,9 +26,8 @@ Future<OffsetsChoice?> showOffsetsSheet(
   required List<int> current,
   List<int>? defaults,
   bool usesDefault = false,
-}) => showModalBottomSheet<OffsetsChoice>(
+}) => showAppSheet<OffsetsChoice>(
   context: context,
-  showDragHandle: true,
   isScrollControlled: true,
   builder: (_) => _OffsetsSheet(
     title: title,

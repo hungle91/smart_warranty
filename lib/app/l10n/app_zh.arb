@@ -344,7 +344,6 @@
   "formRemOffsets": "提前提醒：{value} 天",
   "detailRemRow": "提醒（{count} 条待办）",
   "detailRemOff": "保修提醒：已关闭",
-  "remFilterClear": "显示所有提醒",
   "remBannerOff": "通知已关闭",
   "remBannerEnable": "开启",
   "primerTitle": "及时收到提醒",

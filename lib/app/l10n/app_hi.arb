@@ -344,7 +344,6 @@
   "formRemOffsets": "पहले याद दिलाएं: {value} दिन",
   "detailRemRow": "रिमाइंडर ({count} आगामी)",
   "detailRemOff": "वारंटी रिमाइंडर: बंद",
-  "remFilterClear": "सभी रिमाइंडर दिखाएं",
   "remBannerOff": "सूचनाएं बंद हैं",
   "remBannerEnable": "चालू करें",
   "primerTitle": "समय पर याद दिलवाएं",

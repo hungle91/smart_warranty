@@ -147,10 +147,9 @@ void main() {
           ),
         ),
         GoRoute(
-          path: '/reminders',
-          builder: (context, state) => Scaffold(
-            body: Text('reminders ${state.uri.queryParameters['item']}'),
-          ),
+          path: '/item/:id/reminders',
+          builder: (context, state) =>
+              Scaffold(body: Text('reminders ${state.pathParameters['id']}')),
         ),
         GoRoute(
           path: '/item/:id/edit',
@@ -231,7 +230,7 @@ void main() {
       warrantyEnd: toEpochDay(end),
     );
 
-    testWidgets('shows the upcoming count and opens the filtered tab', (
+    testWidgets('shows the upcoming count and opens the item reminders', (
       tester,
     ) async {
       await pumpDetail(

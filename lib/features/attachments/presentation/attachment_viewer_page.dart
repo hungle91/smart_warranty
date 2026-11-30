@@ -14,6 +14,7 @@ import '../domain/attachment.dart';
 import '../providers.dart';
 import 'attachment_labels.dart';
 import 'attachment_pages.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 const _kinds = [
   AttachmentKind.photo,
@@ -279,10 +280,9 @@ class _Actions extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final change = ref.read(changeAttachmentKindProvider);
-    final kind = await showModalBottomSheet<AttachmentKind>(
+    final kind = await showAppSheet<AttachmentKind>(
       context: context,
-      showDragHandle: true,
-      builder: (_) => SafeArea(
+      builder: (sheet) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -301,7 +301,7 @@ class _Actions extends ConsumerWidget {
                 trailing: k == attachment.kind
                     ? const Icon(AppIcons.checkCircle)
                     : null,
-                onTap: () => Navigator.pop(context, k),
+                onTap: () => Navigator.pop(sheet, k),
               ),
           ],
         ),

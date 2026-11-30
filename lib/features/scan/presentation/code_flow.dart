@@ -11,6 +11,7 @@ import '../../items/presentation/item_error_text.dart';
 import '../../items/providers.dart';
 import '../domain/serial_from_code.dart';
 import '../providers.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 enum _MatchAction { open, addNew }
 
@@ -33,7 +34,7 @@ Future<bool> handleCode(
           .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
       return false;
     case Ok(value: final Item item):
-      final action = await showModalBottomSheet<_MatchAction>(
+      final action = await showAppSheet<_MatchAction>(
         context: context,
         builder: (_) => _MatchSheet(item: item),
       );

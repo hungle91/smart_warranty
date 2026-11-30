@@ -14,6 +14,7 @@ import '../../warranty/presentation/remaining_text.dart';
 import '../../warranty/presentation/status_badge.dart';
 import '../../warranty/presentation/status_presentation.dart';
 import '../domain/item.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 String itemHeroTag(String id) => 'item-hero-$id';
 
@@ -45,24 +46,21 @@ class ItemCard extends StatelessWidget {
 
   Future<void> _showActions(BuildContext context) async {
     final l = AppLocalizations.of(context);
-    final action = await showModalBottomSheet<ItemAction>(
+    final action = await showAppSheet<ItemAction>(
       context: context,
-      // The tab navigator sits under the shell's NavigationBar and snackbars.
-      useRootNavigator: true,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
+      builder: (sheet) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
               leading: const Icon(AppIcons.pencilSimple),
               title: Text(l.actionEdit),
-              onTap: () => Navigator.pop(context, ItemAction.edit),
+              onTap: () => Navigator.pop(sheet, ItemAction.edit),
             ),
             ListTile(
               leading: const Icon(AppIcons.trash),
               title: Text(l.actionDelete),
-              onTap: () => Navigator.pop(context, ItemAction.delete),
+              onTap: () => Navigator.pop(sheet, ItemAction.delete),
             ),
           ],
         ),

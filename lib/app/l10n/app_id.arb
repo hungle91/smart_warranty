@@ -344,7 +344,6 @@
   "formRemOffsets": "Ingatkan sebelumnya: {value} hari",
   "detailRemRow": "Pengingat ({count} mendatang)",
   "detailRemOff": "Pengingat garansi: mati",
-  "remFilterClear": "Tampilkan semua pengingat",
   "remBannerOff": "Notifikasi dimatikan",
   "remBannerEnable": "Aktifkan",
   "primerTitle": "Dapatkan pengingat tepat waktu",

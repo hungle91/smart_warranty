@@ -23,6 +23,7 @@ import 'legal_section.dart';
 import 'premium_section.dart';
 import 'settings_group.dart';
 import 'support_section.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -147,10 +148,9 @@ class _ReminderGroup extends ConsumerWidget {
     int current,
   ) async {
     final l = AppLocalizations.of(context);
-    final days = await showModalBottomSheet<int>(
+    final days = await showAppSheet<int>(
       context: context,
-      showDragHandle: true,
-      builder: (_) => SafeArea(
+      builder: (sheet) => SafeArea(
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(
             Space.lg,
@@ -183,7 +183,7 @@ class _ReminderGroup extends ConsumerWidget {
                     ChoiceChip(
                       label: Text(l.daysCount(n)),
                       selected: n == current,
-                      onSelected: (_) => Navigator.pop(context, n),
+                      onSelected: (_) => Navigator.pop(sheet, n),
                     ),
                 ],
               ),

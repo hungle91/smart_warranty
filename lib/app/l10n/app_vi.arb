@@ -629,7 +629,6 @@
   "formRemOffsets": "Nhắc trước: {value} ngày",
   "detailRemRow": "Nhắc hạn ({count} sắp tới)",
   "detailRemOff": "Nhắc hạn bảo hành: Đã tắt",
-  "remFilterClear": "Xem tất cả nhắc hạn",
   "remBannerOff": "Thông báo đang tắt",
   "remBannerEnable": "Bật lại",
   "primerTitle": "Nhận nhắc đúng lúc",

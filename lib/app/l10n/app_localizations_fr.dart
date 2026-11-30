@@ -1214,9 +1214,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get detailRemOff => 'Rappels de garantie : désactivés';
 
   @override
-  String get remFilterClear => 'Afficher tous les rappels';
-
-  @override
   String get remBannerOff => 'Les notifications sont désactivées';
 
   @override

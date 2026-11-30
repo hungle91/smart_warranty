@@ -344,7 +344,6 @@
   "formRemOffsets": "เตือนล่วงหน้า: {value} วัน",
   "detailRemRow": "การเตือน (ที่จะถึง {count} รายการ)",
   "detailRemOff": "การเตือนการรับประกัน: ปิด",
-  "remFilterClear": "แสดงการเตือนทั้งหมด",
   "remBannerOff": "การแจ้งเตือนปิดอยู่",
   "remBannerEnable": "เปิด",
   "primerTitle": "รับการเตือนทันเวลา",
