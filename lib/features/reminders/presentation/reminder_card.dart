@@ -30,11 +30,9 @@ class ReminderCard extends StatelessWidget {
     this.onSnooze,
     this.onEdit,
     this.onDelete,
-    this.expiringSoonDays = defaultExpiringSoonDays,
   });
 
   final ReminderEntry entry;
-  final int expiringSoonDays;
   final bool overdue;
   final VoidCallback onTap;
 
@@ -54,16 +52,9 @@ class ReminderCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final name = entry.source.itemName;
     final title = entry.isCustom ? entry.reminder.title : name;
-    final end = entry.source.warrantyEnd;
-    String day(int epochDay) =>
-        DateFormat.yMd(locale).format(fromEpochDay(epochDay));
-    final warranty = end == null
-        ? null
-        : warrantyInfoOf(
-            fromEpochDay(end),
-            fromEpochDay(end - entry.daysLeft),
-            expiringSoonDays: expiringSoonDays,
-          );
+    final warranty = entry.warranty;
+    String formatDate(DateTime d) => DateFormat.yMd(locale).format(d);
+    String formatDay(int epochDay) => formatDate(fromEpochDay(epochDay));
     final time = MaterialLocalizations.of(context).formatTimeOfDay(
       TimeOfDay(
         hour: entry.reminder.timeOfDay ~/ 60,
@@ -71,22 +62,21 @@ class ReminderCard extends StatelessWidget {
       ),
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
     );
-    final warrantyText = warranty == null
+    final warrantyText = warranty?.end == null
         ? null
-        : '${remainingText(l, remainingTimeOf(warranty))} · '
-              '${l.remExpiresOn(day(end!))}';
+        : '${remainingText(l, remainingTimeOf(warranty!))} · '
+              '${l.remExpiresOn(formatDate(warranty.end!))}';
     final fireText = entry.reminder.status == ReminderStatus.done
         ? null
         : overdue
-        ? l.remLastAt(day(entry.fireDay), time)
-        : l.remNextAt(day(entry.fireDay), time);
+        ? l.remLastAt(formatDay(entry.fireDay), time)
+        : l.remNextAt(formatDay(entry.fireDay), time);
     final snoozeLabel = entry.snoozeLabel;
     final done = onDone;
     final snooze = onSnooze;
 
-    final tone = overdue
-        ? status.expired
-        : !entry.isCustom && warranty?.status == WarrantyStatus.expired
+    // Overdue shows through the icon and "Reminded" line; color is the warranty.
+    final tone = !entry.isCustom && warranty?.status == WarrantyStatus.expired
         ? status.expired
         : !entry.isCustom && warranty?.status == WarrantyStatus.expiringSoon
         ? status.expiringSoon
@@ -96,7 +86,7 @@ class ReminderCard extends StatelessWidget {
           );
     final laterText = entry.laterDays.isEmpty || isComfort(context)
         ? null
-        : l.remNextDates(entry.laterDays.map(day).join(' · '));
+        : l.remNextDates(entry.laterDays.map(formatDay).join(' · '));
     final secondary = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -163,7 +153,7 @@ class ReminderCard extends StatelessWidget {
                             Text(
                               [
                                 name,
-                                day(entry.fireDay),
+                                formatDay(entry.fireDay),
                                 time,
                                 if (entry.reminder.repeatDays > 0)
                                   l.remRepeatsEvery(entry.reminder.repeatDays),

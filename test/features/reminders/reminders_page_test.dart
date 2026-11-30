@@ -161,7 +161,7 @@ void main() {
     ]);
     expect(find.text('Upcoming (1)'), findsOneWidget);
     expect(find.text('Washer'), findsOneWidget);
-    expect(find.textContaining('Next reminders:'), findsOneWidget);
+    expect(find.textContaining('Later reminders:'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Done'), findsOneWidget);
   });
 

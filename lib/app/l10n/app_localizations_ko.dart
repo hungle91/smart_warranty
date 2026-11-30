@@ -1071,7 +1071,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return '다음 알림: $dates';
+    return '이후 알림 일정: $dates';
   }
 
   @override
@@ -1081,12 +1081,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String remNextAt(String date, String time) {
-    return '다음 알림: $date, $time';
+    return '다음 알림 일정: $date, $time';
   }
 
   @override
   String remLastAt(String date, String time) {
-    return '알림 보냄: $date, $time';
+    return '지난 알림 일정: $date, $time';
   }
 
   @override

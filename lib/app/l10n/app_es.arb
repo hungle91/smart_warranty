@@ -317,7 +317,7 @@
   "remGroupThisWeek": "Esta semana",
   "remGroupThisMonth": "Este mes",
   "remGroupLater": "Más adelante",
-  "remNextDates": "Próximos recordatorios: {dates}",
+  "remNextDates": "Recordatorios posteriores: {dates}",
   "remExpiresOn": "Fin: {date}",
   "remNextAt": "Próximo recordatorio: {date}, {time}",
   "remLastAt": "Recordado: {date}, {time}",

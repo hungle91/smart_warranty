@@ -317,7 +317,7 @@
   "remGroupThisWeek": "今週",
   "remGroupThisMonth": "今月",
   "remGroupLater": "それ以降",
-  "remNextDates": "次のリマインダー: {dates}",
+  "remNextDates": "以降のリマインダー: {dates}",
   "remExpiresOn": "{date}に終了",
   "remNextAt": "次のリマインダー: {date} {time}",
   "remLastAt": "リマインド済み: {date} {time}",

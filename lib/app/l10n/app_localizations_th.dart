@@ -1091,7 +1091,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'การเตือนครั้งถัดไป: $dates';
+    return 'การเตือนครั้งต่อ ๆ ไป: $dates';
   }
 
   @override

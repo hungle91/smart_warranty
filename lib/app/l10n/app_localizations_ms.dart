@@ -1100,7 +1100,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Peringatan seterusnya: $dates';
+    return 'Peringatan kemudian: $dates';
   }
 
   @override

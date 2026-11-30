@@ -317,7 +317,7 @@
   "remGroupThisWeek": "Bu hafta",
   "remGroupThisMonth": "Bu ay",
   "remGroupLater": "Daha sonra",
-  "remNextDates": "Sonraki hatırlatmalar: {dates}",
+  "remNextDates": "Diğer hatırlatmalar: {dates}",
   "remExpiresOn": "Bitiş: {date}",
   "remNextAt": "Sonraki hatırlatma: {date}, {time}",
   "remLastAt": "Hatırlatıldı: {date}, {time}",

@@ -1,4 +1,5 @@
 import '../../items/domain/dates.dart';
+import '../../warranty/domain/warranty_status.dart';
 import 'notification_plan.dart';
 import 'reminder.dart';
 import 'reminder_actions.dart';
@@ -11,7 +12,7 @@ class ReminderEntry {
   const ReminderEntry({
     required this.source,
     required this.fireDay,
-    required this.daysLeft,
+    required this.warranty,
     required this.snoozeLabel,
     required this.laterDays,
   });
@@ -21,9 +22,9 @@ class ReminderEntry {
   /// Epoch day the reminder is due, or the day it was snoozed to.
   final int fireDay;
 
-  /// Days of warranty left counted from today, as on Home. Notifications count
-  /// from [fireDay] instead, since that is the day they show.
-  final int daysLeft;
+  /// Warranty status counted from today, as on Home. Null without a warranty
+  /// end. Notifications count from [fireDay] instead, the day they show.
+  final WarrantyInfo? warranty;
 
   /// Null when the reminder cannot be snoozed any further.
   final SnoozeLabel? snoozeLabel;
@@ -61,6 +62,7 @@ ReminderBoard buildReminderBoard(
   List<ScheduledReminder> reminders, {
   required int today,
   required int firstDayOfWeek,
+  int expiringSoonDays = defaultExpiringSoonDays,
 }) {
   final weekday = (today + 4) % 7;
   final weekStart = today - (weekday - firstDayOfWeek + 7) % 7;
@@ -73,13 +75,18 @@ ReminderBoard buildReminderBoard(
     final fireDay = r.snoozedUntil ?? r.dueDate;
     final end = s.warrantyEnd;
     final from = fireDay > today ? fireDay : today;
-    final left = end == null ? 0 : end - today;
     final custom = r.type == ReminderType.custom;
     final canSnooze = custom || (end != null && r.dueDate < end && from < end);
     return ReminderEntry(
       source: s,
       fireDay: fireDay,
-      daysLeft: left,
+      warranty: end == null
+          ? null
+          : warrantyInfoOf(
+              fromEpochDay(end),
+              date,
+              expiringSoonDays: expiringSoonDays,
+            ),
       laterDays: <int>[],
       snoozeLabel: !canSnooze
           ? null

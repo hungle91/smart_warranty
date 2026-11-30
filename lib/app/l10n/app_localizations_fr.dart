@@ -1112,7 +1112,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Prochains rappels : $dates';
+    return 'Rappels suivants : $dates';
   }
 
   @override

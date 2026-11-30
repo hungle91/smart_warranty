@@ -317,7 +317,7 @@
   "remGroupThisWeek": "इस सप्ताह",
   "remGroupThisMonth": "इस महीने",
   "remGroupLater": "बाद में",
-  "remNextDates": "अगले रिमाइंडर: {dates}",
+  "remNextDates": "बाद के रिमाइंडर: {dates}",
   "remExpiresOn": "समाप्ति {date}",
   "remNextAt": "अगला रिमाइंडर: {date}, {time}",
   "remLastAt": "रिमाइंडर भेजा गया: {date}, {time}",

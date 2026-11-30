@@ -537,7 +537,8 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 │ │   Hết hạn 20/12/2026     │ │
 │ │   Nhắc lần tới:          │ │
 │ │   13/12/2026, 09:00      │ │
-│ │   Nhắc tiếp: 20/12/2026  │ │
+│ │   Các lần nhắc sau:      │ │
+│ │   20/12/2026             │ │
 │ │ [Đã xong] [Hoãn 7 ngày]  │ │
 │ └─────────────────────────┘ │
 │ Tháng 12                     │
@@ -548,8 +549,8 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Nhóm theo: Hôm nay · Tuần này · Tháng này · Sau đó.
 - Vuốt phải = Đã xong, vuốt trái = Hoãn 7 ngày. Luôn có nút tương ứng hiển thị sẵn (`swipe-clarity`, `gesture-alternative`).
 - Hoãn không vượt hạn bảo hành. Còn ≤ 7 ngày: nút đổi thành "Hoãn đến ngày cuối". Mốc ngày cuối không có nút Hoãn.
-- Card nhắc bảo hành: tiêu đề là tên đồ. Dòng 2 là thời gian còn lại tính từ hôm nay, cùng chữ và cách làm tròn như Trang chủ, kèm ngày hết hạn ("Còn 3 tháng · Hết hạn 15/3/2027"). Dòng 3 là ngày giờ của mốc gần nhất ("Nhắc lần tới: 13/12/2026, 09:00"); ở "Quá hạn" đổi thành "Đã nhắc: …", ở "Đã xong" bỏ dòng này. Màu theo trạng thái bảo hành như Trang chủ (ngưỡng "Sắp hết" trong Cài đặt). Ngày luôn có năm.
-- Mỗi đồ chỉ hiện 1 card trong "Sắp tới": card lấy mốc gần nhất cho dòng "Nhắc lần tới", dòng nhỏ bên dưới liệt kê các mốc còn lại ("Nhắc tiếp: 19/11/2026 · 26/11/2026"; Comfort View ẩn dòng này). Nút và vuốt chỉ tác động lên mốc gần nhất; "Đã xong" xong thì card chuyển sang mốc kế tiếp. Số "Sắp tới N" đếm số đồ. Nhắc tùy chỉnh không gộp. Mốc sau đến thì mốc trước tự đóng (không vào "Đã xong"), nên "Quá hạn" không chồng nhiều nhắc của cùng một đồ. Tab "Đã xong" giữ mỗi mốc một dòng.
+- Card nhắc bảo hành: tiêu đề là tên đồ. Dòng 2 là thời gian còn lại tính từ hôm nay, cùng chữ và cách làm tròn như Trang chủ, kèm ngày hết hạn ("Còn 3 tháng · Hết hạn 15/3/2027"). Dòng 3 là ngày giờ của mốc gần nhất ("Nhắc lần tới: 13/12/2026, 09:00"); ở "Quá hạn" đổi thành "Đã nhắc: …" kèm icon cảnh báo, ở "Đã xong" bỏ dòng này. Màu theo trạng thái bảo hành như Trang chủ (ngưỡng "Sắp hết" trong Cài đặt), ở mọi tab kể cả "Quá hạn"; nhắc tùy chỉnh dùng màu trung tính. Ngày luôn có năm.
+- Mỗi đồ chỉ hiện 1 card trong "Sắp tới": card lấy mốc gần nhất cho dòng "Nhắc lần tới", dòng nhỏ bên dưới liệt kê các mốc còn lại ("Các lần nhắc sau: 19/11/2026 · 26/11/2026"; Comfort View ẩn dòng này). Nút và vuốt chỉ tác động lên mốc gần nhất; "Đã xong" xong thì card chuyển sang mốc kế tiếp. Số "Sắp tới N" đếm số đồ. Nhắc tùy chỉnh không gộp. Mốc sau đến thì mốc trước tự đóng (không vào "Đã xong"), nên "Quá hạn" không chồng nhiều nhắc của cùng một đồ. Tab "Đã xong" giữ mỗi mốc một dòng.
 - "Đã xong" chỉ đóng nhắc đó; các mốc sau vẫn nhắc. Muốn dừng hẳn: toggle "Nhắc hạn" trong đồ.
 - Sửa hạn bảo hành thì các mốc nhắc được mở lại theo hạn mới.
 - Empty: "Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!"

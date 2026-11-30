@@ -317,7 +317,7 @@
   "remGroupThisWeek": "สัปดาห์นี้",
   "remGroupThisMonth": "เดือนนี้",
   "remGroupLater": "ภายหลัง",
-  "remNextDates": "การเตือนครั้งถัดไป: {dates}",
+  "remNextDates": "การเตือนครั้งต่อ ๆ ไป: {dates}",
   "remExpiresOn": "หมดอายุ {date}",
   "remNextAt": "การเตือนครั้งถัดไป: {date} {time}",
   "remLastAt": "เตือนแล้ว: {date} {time}",

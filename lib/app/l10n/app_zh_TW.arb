@@ -317,7 +317,7 @@
   "remGroupThisWeek": "本週",
   "remGroupThisMonth": "本月",
   "remGroupLater": "之後",
-  "remNextDates": "後續提醒：{dates}",
+  "remNextDates": "之後的提醒：{dates}",
   "remExpiresOn": "保固到期：{date}",
   "remNextAt": "下次提醒：{date} {time}",
   "remLastAt": "已提醒：{date} {time}",

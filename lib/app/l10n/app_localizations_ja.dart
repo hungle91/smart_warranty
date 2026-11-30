@@ -1071,7 +1071,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return '次のリマインダー: $dates';
+    return '以降のリマインダー: $dates';
   }
 
   @override

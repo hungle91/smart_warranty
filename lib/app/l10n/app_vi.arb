@@ -609,7 +609,7 @@
   "remGroupThisWeek": "Tuần này",
   "remGroupThisMonth": "Tháng này",
   "remGroupLater": "Sau đó",
-  "remNextDates": "Nhắc tiếp: {dates}",
+  "remNextDates": "Các lần nhắc sau: {dates}",
   "remExpiresOn": "Hết hạn {date}",
   "remNextAt": "Nhắc lần tới: {date}, {time}",
   "remLastAt": "Đã nhắc: {date}, {time}",

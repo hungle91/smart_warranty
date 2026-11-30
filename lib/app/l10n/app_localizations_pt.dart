@@ -1107,7 +1107,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Próximos lembretes: $dates';
+    return 'Lembretes seguintes: $dates';
   }
 
   @override

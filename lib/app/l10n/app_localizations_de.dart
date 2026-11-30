@@ -1111,7 +1111,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Nächste Erinnerungen: $dates';
+    return 'Spätere Erinnerungen: $dates';
   }
 
   @override

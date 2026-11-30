@@ -1123,7 +1123,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Следующие напоминания: $dates';
+    return 'Последующие напоминания: $dates';
   }
 
   @override

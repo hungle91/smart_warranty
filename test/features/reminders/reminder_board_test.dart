@@ -4,6 +4,7 @@ import 'package:smart_warranty/features/reminders/domain/notification_plan.dart'
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_actions.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_board.dart';
+import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 
 void main() {
   final created = DateTime.utc(2026, 1, 1);
@@ -118,7 +119,7 @@ void main() {
     final b = board([reminder('a', due: today, offset: 3)]);
     final e = b.upcoming.single.entries.single;
     expect(e.snoozeLabel, SnoozeLabel.untilLastDay);
-    expect(e.daysLeft, 3);
+    expect(e.warranty!.daysLeft, 3);
   });
 
   test('more than 7 days left offers a 7 day snooze', () {
@@ -133,15 +134,41 @@ void main() {
 
   test('overdue days left count from today', () {
     final b = board([reminder('a', due: today - 1, offset: 7)]);
-    expect(b.overdue.single.daysLeft, 6);
+    expect(b.overdue.single.warranty!.daysLeft, 6);
   });
 
   test('upcoming days left count from today, not from the reminder day', () {
     final b = board([reminder('a', due: today + 13, offset: 7)]);
     final e = b.upcoming.single.entries.single;
-    expect(e.daysLeft, 20);
+    expect(e.warranty!.daysLeft, 20);
     expect(e.fireDay, today + 13);
     expect(e.snoozeLabel, SnoozeLabel.sevenDays);
+  });
+
+  test('a reminder without a warranty end has no warranty info', () {
+    final s = reminder('a', due: today + 2, type: ReminderType.custom);
+    final b = board([
+      ScheduledReminder(reminder: s.reminder, itemName: 'a', warrantyEnd: null),
+    ]);
+    expect(b.upcoming.single.entries.single.warranty, isNull);
+  });
+
+  test('warranty status follows the expiring-soon setting', () {
+    final rs = [reminder('a', due: today + 13, offset: 7)];
+    expect(
+      board(rs).upcoming.single.entries.single.warranty!.status,
+      WarrantyStatus.expiringSoon,
+    );
+    final strict = buildReminderBoard(
+      rs,
+      today: today,
+      firstDayOfWeek: monday,
+      expiringSoonDays: 14,
+    );
+    expect(
+      strict.upcoming.single.entries.single.warranty!.status,
+      WarrantyStatus.active,
+    );
   });
 
   test('snoozed days left count from today and keep the snoozed day', () {
@@ -149,7 +176,7 @@ void main() {
       reminder('a', due: today - 2, offset: 27, snoozedUntil: today + 5),
     ]);
     final e = b.upcoming.single.entries.single;
-    expect(e.daysLeft, 25);
+    expect(e.warranty!.daysLeft, 25);
     expect(e.fireDay, today + 5);
     expect(e.snoozeLabel, SnoozeLabel.sevenDays);
   });

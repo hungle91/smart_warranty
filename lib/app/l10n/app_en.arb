@@ -737,7 +737,7 @@
   "remGroupThisWeek": "This week",
   "remGroupThisMonth": "This month",
   "remGroupLater": "Later",
-  "remNextDates": "Next reminders: {dates}",
+  "remNextDates": "Later reminders: {dates}",
   "@remNextDates": {
     "placeholders": {
       "dates": {

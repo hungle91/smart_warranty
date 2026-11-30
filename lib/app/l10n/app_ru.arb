@@ -317,7 +317,7 @@
   "remGroupThisWeek": "На этой неделе",
   "remGroupThisMonth": "В этом месяце",
   "remGroupLater": "Позже",
-  "remNextDates": "Следующие напоминания: {dates}",
+  "remNextDates": "Последующие напоминания: {dates}",
   "remExpiresOn": "Окончание: {date}",
   "remNextAt": "Следующее напоминание: {date}, {time}",
   "remLastAt": "Напомнили: {date}, {time}",

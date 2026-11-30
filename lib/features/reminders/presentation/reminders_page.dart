@@ -145,7 +145,6 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     return ReminderCard(
       entry: entry,
       overdue: _segment == _Segment.overdue,
-      expiringSoonDays: ref.watch(expiringSoonDaysProvider),
       onTap: () {
         if (itemId != null) context.push('/item/$itemId');
       },
@@ -198,6 +197,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
             today: toEpochDay(ref.watch(todayProvider)),
             firstDayOfWeek: MaterialLocalizations.of(context)
                 .firstDayOfWeekIndex,
+            expiringSoonDays: ref.watch(expiringSoonDaysProvider),
           );
 
     Widget body;

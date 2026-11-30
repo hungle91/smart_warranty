@@ -1108,7 +1108,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Volgende herinneringen: $dates';
+    return 'Latere herinneringen: $dates';
   }
 
   @override

@@ -1100,7 +1100,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String remNextDates(String dates) {
-    return 'Pengingat berikutnya: $dates';
+    return 'Pengingat selanjutnya: $dates';
   }
 
   @override

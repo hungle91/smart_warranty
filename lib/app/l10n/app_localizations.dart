@@ -1918,7 +1918,7 @@ abstract class AppLocalizations {
   /// No description provided for @remNextDates.
   ///
   /// In en, this message translates to:
-  /// **'Next reminders: {dates}'**
+  /// **'Later reminders: {dates}'**
   String remNextDates(String dates);
 
   /// No description provided for @remExpiresOn.

@@ -3,6 +3,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/app/theme/status_colors.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
@@ -22,11 +23,13 @@ void main() {
     required int end,
     int? snoozedUntil,
     ReminderStatus status = ReminderStatus.open,
+    ReminderType type = ReminderType.warrantyAuto,
   }) => ScheduledReminder(
     reminder: Reminder(
       id: 'warranty:$name:${end - due}',
       itemId: name,
-      type: ReminderType.warrantyAuto,
+      type: type,
+      title: name,
       dueDate: due,
       status: status,
       snoozedUntil: snoozedUntil,
@@ -96,7 +99,7 @@ void main() {
     expect(find.text('Tivi QLED'), findsOneWidget);
     expect(find.text('Còn 20 ngày · Hết hạn 20/12/2026'), findsOneWidget);
     expect(find.text('Nhắc lần tới: 13/12/2026, 09:00'), findsOneWidget);
-    expect(find.text('Nhắc tiếp: 20/12/2026'), findsOneWidget);
+    expect(find.text('Các lần nhắc sau: 20/12/2026'), findsOneWidget);
     expect(iconColor(tester), StatusColors.light.expiringSoon.fg);
 
     await pumpCard(tester, entries['Điện thoại']!);
@@ -149,6 +152,40 @@ void main() {
     await pumpCard(tester, b.overdue.single, overdue: true);
     expect(find.text('Còn 5 ngày · Hết hạn 5/12/2026'), findsOneWidget);
     expect(find.text('Đã nhắc: 28/11/2026, 09:00'), findsOneWidget);
+    expect(iconColor(tester), StatusColors.light.expiringSoon.fg);
+  });
+
+  testWidgets('an overdue reminder takes its color from the warranty', (
+    tester,
+  ) async {
+    final b = board([
+      reminder('Tủ lạnh', due: today - 2, end: fridgeEnd),
+      reminder('Quạt', due: today - 3, end: today - 1),
+    ]);
+    final byName = {for (final e in b.overdue) e.source.itemName: e};
+
+    await pumpCard(tester, byName['Tủ lạnh']!, overdue: true);
+    expect(find.byIcon(AppIcons.warningCircle), findsOneWidget);
+    expect(iconColor(tester), isNot(StatusColors.light.expired.fg));
+    expect(iconColor(tester), isNot(StatusColors.light.expiringSoon.fg));
+
+    await pumpCard(tester, byName['Quạt']!, overdue: true);
+    expect(iconColor(tester), StatusColors.light.expired.fg);
+  });
+
+  testWidgets('an overdue custom reminder stays neutral', (tester) async {
+    final b = board([
+      reminder(
+        'Vệ sinh máy lạnh',
+        due: today - 2,
+        end: today - 1,
+        type: ReminderType.custom,
+      ),
+    ]);
+    await pumpCard(tester, b.overdue.single, overdue: true);
+    expect(find.byIcon(AppIcons.warningCircle), findsOneWidget);
+    expect(iconColor(tester), isNot(StatusColors.light.expired.fg));
+    expect(iconColor(tester), isNot(StatusColors.light.expiringSoon.fg));
   });
 
   testWidgets('a done reminder has no reminder time', (tester) async {
@@ -173,6 +210,6 @@ void main() {
     ]);
     await pumpCard(tester, b.upcoming.single.entries.single, comfort: true);
     expect(find.text('Nhắc lần tới: 13/12/2026, 09:00'), findsOneWidget);
-    expect(find.textContaining('Nhắc tiếp'), findsNothing);
+    expect(find.textContaining('Các lần nhắc sau'), findsNothing);
   });
 }

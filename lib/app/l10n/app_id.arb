@@ -317,7 +317,7 @@
   "remGroupThisWeek": "Minggu ini",
   "remGroupThisMonth": "Bulan ini",
   "remGroupLater": "Nanti",
-  "remNextDates": "Pengingat berikutnya: {dates}",
+  "remNextDates": "Pengingat selanjutnya: {dates}",
   "remExpiresOn": "Berakhir {date}",
   "remNextAt": "Pengingat berikutnya: {date}, {time}",
   "remLastAt": "Diingatkan: {date}, {time}",

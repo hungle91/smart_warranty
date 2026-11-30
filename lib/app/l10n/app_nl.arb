@@ -317,7 +317,7 @@
   "remGroupThisWeek": "Deze week",
   "remGroupThisMonth": "Deze maand",
   "remGroupLater": "Later",
-  "remNextDates": "Volgende herinneringen: {dates}",
+  "remNextDates": "Latere herinneringen: {dates}",
   "remExpiresOn": "Einde: {date}",
   "remNextAt": "Volgende herinnering: {date}, {time}",
   "remLastAt": "Herinnerd: {date}, {time}",

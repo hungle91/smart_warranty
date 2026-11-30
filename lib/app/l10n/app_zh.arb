@@ -317,7 +317,7 @@
   "remGroupThisWeek": "本周",
   "remGroupThisMonth": "本月",
   "remGroupLater": "更晚",
-  "remNextDates": "后续提醒：{dates}",
+  "remNextDates": "之后的提醒：{dates}",
   "remExpiresOn": "保修结束：{date}",
   "remNextAt": "下次提醒：{date} {time}",
   "remLastAt": "已提醒：{date} {time}",
