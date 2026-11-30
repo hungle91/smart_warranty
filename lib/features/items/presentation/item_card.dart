@@ -79,7 +79,8 @@ class ItemCard extends StatelessWidget {
     final brand = item.brand;
     final comfort = isComfort(context);
     final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
-    final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
+    final nameLines =
+        MediaQuery.textScalerOf(context).scale(1) >= comfortTextFactor ? 3 : 2;
     final remaining = remainingText(l, remainingTimeOf(info));
     final statusLabel = statusPresentation(l, info.status).label;
     final label = [
@@ -113,6 +114,7 @@ class ItemCard extends StatelessWidget {
               vertical: 10,
             ),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 motionHero(
                   context,
@@ -137,27 +139,33 @@ class ItemCard extends StatelessWidget {
                     children: [
                       Text(
                         item.name,
-                        maxLines: stacked ? 2 : 1,
+                        maxLines: nameLines,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleMedium,
                       ),
-                      if (!comfort && parts.isNotEmpty)
-                        Text(
-                          parts.join(' · '),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                      if (stacked) ...[const SizedBox(height: Space.xs), badge],
+                      const SizedBox(height: Space.xs),
+                      // Brand and room drop to their own line, then get cut,
+                      // before the badge loses any of the time left.
+                      Wrap(
+                        spacing: Space.sm,
+                        runSpacing: Space.xs,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          badge,
+                          if (!comfort && parts.isNotEmpty)
+                            Text(
+                              parts.join(' · '),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
-                if (!stacked) ...[
-                  const SizedBox(width: Space.sm),
-                  Flexible(child: badge),
-                ],
               ],
             ),
           ),

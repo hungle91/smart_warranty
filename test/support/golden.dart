@@ -8,6 +8,16 @@ import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/comfort.dart';
 
+/// Names that the old card layout cut at 360 dp (#91).
+const longItemNames = [
+  'Máy lạnh 1.5 HP Inverter Daikin',
+  'Tivi QLED 55 inch Samsung',
+  'Máy giặt cửa trước LG 9 kg',
+  'Tủ lạnh Inverter Panasonic 322 L',
+  'Laptop ThinkPad X1 Carbon Gen 12',
+  'Nồi chiên không dầu Philips 6.2 L',
+];
+
 /// Loads every font in the app's manifest, so text is real glyphs and not blocks.
 Future<void> loadAppFonts() async {
   final manifest =

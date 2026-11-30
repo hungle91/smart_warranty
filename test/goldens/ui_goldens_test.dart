@@ -7,9 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
+import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 
 import '../support/golden.dart';
 import '../support/screens.dart';
@@ -31,7 +35,7 @@ final _skip = _forced
     : null;
 
 String _name(Brightness b, [double scale = 1]) =>
-    '${b.name}${scale == 1 ? '' : '_x${scale.toStringAsFixed(0)}'}';
+    '${b.name}${scale == 1 ? '' : '_x${scale == scale.roundToDouble() ? scale.toStringAsFixed(0) : scale}'}';
 
 void main() {
   setUpAll(setUpGoldens);
@@ -73,7 +77,7 @@ void main() {
 
   group('ItemCard x 4 statuses', () {
     for (final brightness in Brightness.values) {
-      for (final scale in [1.0, 2.0]) {
+      for (final scale in [1.0, 1.3, 2.0]) {
         testWidgets(_name(brightness, scale), skip: _skip != null, (
           tester,
         ) async {
@@ -82,7 +86,7 @@ void main() {
             GalleryItemCards(today: _today),
             brightness: brightness,
             scale: scale,
-            size: Size(420, scale == 1 ? 700 : 1500),
+            size: Size(360, 700 * scale),
           );
           await expectLater(
             shot(),
@@ -90,6 +94,30 @@ void main() {
           );
         });
       }
+    }
+  });
+
+  group('ItemCard long names at 360 dp', () {
+    for (final (suffix, scale, comfort) in [
+      ('', 1.0, false),
+      ('_x1.3', 1.3, false),
+      ('_x2', 2.0, false),
+      ('_comfort', 1.0, true),
+    ]) {
+      testWidgets('light$suffix', skip: _skip != null, (tester) async {
+        await pump(
+          tester,
+          const _LongNameCards(),
+          brightness: Brightness.light,
+          scale: scale,
+          comfort: comfort,
+          size: Size(360, 900 * scale),
+        );
+        await expectLater(
+          shot(),
+          matchesGoldenFile('item_card_long_light$suffix.png'),
+        );
+      });
     }
   });
 
@@ -128,7 +156,7 @@ void main() {
         ),
         brightness: brightness,
         comfort: true,
-        size: const Size(420, 1400),
+        size: const Size(360, 1600),
       );
       await expectLater(
         shot(),
@@ -205,5 +233,47 @@ void main() {
         matchesGoldenFile('paywall_${brightness.name}.png'),
       );
     });
+  }
+}
+
+class _LongNameCards extends StatelessWidget {
+  const _LongNameCards();
+
+  @override
+  Widget build(BuildContext context) {
+    final today = DateTime.utc(2026, 6, 15);
+    // One of each status, starting with the longest badge text.
+    final ends = [
+      DateTime.utc(2024, 1, 10),
+      DateTime.utc(2028, 12, 1),
+      DateTime.utc(2026, 6, 27),
+      null,
+    ];
+    final items = [
+      for (final (i, name) in longItemNames.indexed)
+        Item(
+          id: 'long-$i',
+          name: name,
+          brand: 'Panasonic',
+          warranty: switch (ends[i % ends.length]) {
+            final end? => WarrantyUntil(end),
+            null => null,
+          },
+        ),
+    ];
+    return Column(
+      children: [
+        for (final item in items)
+          ItemCard(
+            item: item,
+            roomName: 'Phòng khách',
+            categoryIconKey: null,
+            info: warrantyInfoOf(item.warrantyEnd, today),
+            hero: false,
+            onTap: () {},
+            onAction: (_) {},
+          ),
+      ],
+    );
   }
 }
