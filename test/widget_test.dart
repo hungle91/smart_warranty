@@ -37,6 +37,43 @@ void main() {
     expect(find.text('Reminders'), findsOneWidget);
   });
 
+  testWidgets('Quick Add covers the bottom bar until it closes', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...reminderOverrides(FakeReminderStore()),
+          itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          initialSettingsProvider.overrideWithValue(const {
+            'onboarding_done': 'true',
+          }),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+        ],
+        child: const SmartWarrantyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Add item'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add an item'), findsOneWidget);
+
+    final barrier = tester.getRect(find.byType(ModalBarrier).last);
+    final bar = tester.getRect(find.byType(NavigationBar));
+    expect(
+      barrier.contains(bar.topLeft) && barrier.contains(bar.center),
+      isTrue,
+    );
+
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add an item'), findsNothing);
+    expect(find.text('Start with your most expensive item'), findsOneWidget);
+  });
+
   testWidgets('a lost key offers a reset that keeps the plain data', (
     tester,
   ) async {

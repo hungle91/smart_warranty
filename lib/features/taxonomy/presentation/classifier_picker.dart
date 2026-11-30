@@ -10,16 +10,16 @@ import '../domain/classifier_choice.dart';
 import '../providers.dart';
 import 'classifier_dialogs.dart';
 import 'classifier_display.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 Future<ClassifierChoice?> showClassifierPicker(
   BuildContext context, {
   required ClassifierKind kind,
   ClassifierChoice selected = ClassifierChoice.unassigned,
   bool forFilter = false,
-}) => showModalBottomSheet<ClassifierChoice>(
+}) => showAppSheet<ClassifierChoice>(
   context: context,
   isScrollControlled: true,
-  useSafeArea: true,
   builder: (_) => ClassifierPickerSheet(
     kind: kind,
     selected: selected,

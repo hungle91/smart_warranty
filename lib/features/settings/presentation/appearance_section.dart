@@ -10,6 +10,7 @@ import 'comfort_preview.dart';
 import 'currency_tile.dart';
 import 'language_tile.dart';
 import 'settings_group.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 class AppearanceSection extends ConsumerWidget {
   const AppearanceSection({super.key});
@@ -68,9 +69,8 @@ class AppearanceSection extends ConsumerWidget {
     BuildContext context,
     Map<AppThemeMode, String> labels,
     AppThemeMode current,
-  ) => showModalBottomSheet<AppThemeMode>(
+  ) => showAppSheet<AppThemeMode>(
     context: context,
-    showDragHandle: true,
     builder: (sheet) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,

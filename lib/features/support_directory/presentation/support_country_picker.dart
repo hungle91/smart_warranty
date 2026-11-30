@@ -4,15 +4,15 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../domain/countries.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 /// Returns the chosen ISO code, or null when dismissed.
 Future<String?> showSupportCountryPicker(
   BuildContext context,
   String? current,
-) => showModalBottomSheet<String>(
+) => showAppSheet<String>(
   context: context,
   isScrollControlled: true,
-  showDragHandle: true,
   builder: (_) => _CountrySheet(current: current),
 );
 

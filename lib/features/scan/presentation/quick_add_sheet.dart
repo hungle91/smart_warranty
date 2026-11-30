@@ -17,13 +17,13 @@ import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'capture_source.dart';
 import 'code_camera.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 final _log = Logger('QuickAdd');
 
-Future<void> showQuickAdd(BuildContext context) => showModalBottomSheet<void>(
+Future<void> showQuickAdd(BuildContext context) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
-  showDragHandle: true,
   backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
   shape: const RoundedRectangleBorder(
     borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl)),
@@ -84,7 +84,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     final l = AppLocalizations.of(context);
     final ocr = await _scanGate() is Allowed;
     if (!mounted) return;
-    final source = await showModalBottomSheet<PickSource>(
+    final source = await showAppSheet<PickSource>(
       context: context,
       builder: (context) => SafeArea(
         child: Column(

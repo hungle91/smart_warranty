@@ -16,6 +16,7 @@ import '../application/csv_import_controller.dart';
 import '../domain/csv_fields.dart';
 import '../domain/csv_row_parser.dart';
 import 'csv_labels.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 final _bigButton = FilledButton.styleFrom(
   minimumSize: const Size.fromHeight(56),
@@ -190,7 +191,7 @@ class CsvImportPage extends ConsumerWidget {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton(
-            onPressed: () => showModalBottomSheet<void>(
+            onPressed: () => showAppSheet<void>(
               context: context,
               isScrollControlled: true,
               builder: (_) => _ErrorRows(rows: r.invalid),

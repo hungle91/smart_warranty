@@ -4,13 +4,13 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/currencies.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 /// Returns the chosen code, or null when dismissed. Common currencies come first.
 Future<String?> showCurrencyPicker(BuildContext context, String current) =>
-    showModalBottomSheet<String>(
+    showAppSheet<String>(
       context: context,
       isScrollControlled: true,
-      showDragHandle: true,
       builder: (_) => _CurrencySheet(current: current),
     );
 

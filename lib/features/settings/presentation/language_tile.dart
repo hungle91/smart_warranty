@@ -6,6 +6,7 @@ import '../../../app/locale_resolver.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../providers.dart';
 import 'settings_group.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 class LanguageTile extends ConsumerWidget {
   const LanguageTile({super.key});
@@ -37,9 +38,8 @@ class LanguageTile extends ConsumerWidget {
       for (final t in appLocaleTags)
         if (supported.contains(t)) t,
     ];
-    final picked = await showModalBottomSheet<String>(
+    final picked = await showAppSheet<String>(
       context: context,
-      showDragHandle: true,
       isScrollControlled: true,
       builder: (_) => SafeArea(
         child: ListView(

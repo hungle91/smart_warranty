@@ -12,6 +12,7 @@ import '../application/lock_controller.dart';
 import '../application/lock_ports.dart';
 import '../providers.dart';
 import 'screen_lock_dialog.dart';
+import '../../../core/widgets/app_sheet.dart';
 
 const _timeouts = [0, 60, 300];
 
@@ -110,9 +111,8 @@ Future<int?> _pickTimeout(
   required int current,
 }) {
   final l = AppLocalizations.of(context);
-  return showModalBottomSheet<int>(
+  return showAppSheet<int>(
     context: context,
-    showDragHandle: true,
     builder: (sheet) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
