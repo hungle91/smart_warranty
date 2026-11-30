@@ -306,10 +306,12 @@ class DriftItemRepository implements ItemRepository {
         SortMode.expiry => [
           (t) => OrderingTerm.asc(
             CustomExpression<int>(
-              'CASE WHEN warranty_end IS NULL THEN 3 '
-              'WHEN warranty_end > ${today + soonDays} THEN 2 '
-              'WHEN warranty_end >= ${today - attentionGraceDays} THEN 0 '
-              'ELSE 4 END',
+              'CASE WHEN warranty_end IS NULL THEN ${ExpiryGroup.noDate.index} '
+              'WHEN warranty_end > ${today + soonDays} '
+              'THEN ${ExpiryGroup.active.index} '
+              'WHEN warranty_end >= ${today - attentionGraceDays} '
+              'THEN ${ExpiryGroup.attention.index} '
+              'ELSE ${ExpiryGroup.expired.index} END',
             ),
           ),
           (t) => OrderingTerm.asc(t.warrantyEnd.isSmallerThanValue(today)),

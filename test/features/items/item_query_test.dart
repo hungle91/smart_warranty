@@ -263,6 +263,19 @@ void main() {
       );
     });
 
+    test('a status filter keeps the order within its group', () async {
+      expect(
+        await names(
+          q(status: StatusFilter.expiringSoon, sort: SortMode.expiry),
+        ),
+        ['ends tomorrow', 'soon', 'threshold'],
+      );
+      expect(
+        await names(q(status: StatusFilter.active, sort: SortMode.expiry)),
+        ['beyond'],
+      );
+    });
+
     test('the name order is untouched', () async {
       expect(await names(q(sort: SortMode.name)), [
         'beyond',

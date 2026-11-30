@@ -385,10 +385,29 @@ void main() {
     testWidgets('a group without items has no heading', (tester) async {
       await pumpHome(
         tester,
-        list: [item('c', 'Quạt', end: DateTime.utc(2028, 1, 1))],
+        list: [
+          item('c', 'Quạt', end: DateTime.utc(2028, 1, 1)),
+          item('n', 'Không hạn'),
+        ],
       );
       expect(header('Còn dài hạn'), findsOneWidget);
       expect(header('Cần chú ý'), findsNothing);
+    });
+
+    testWidgets('a single group needs no heading', (tester) async {
+      await pumpHome(tester, list: mixed);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Còn dài hạn'));
+      await tester.pumpAndSettle();
+      expect(row('c'), findsOneWidget);
+      expect(header('Còn dài hạn'), findsNothing);
+    });
+
+    testWidgets('expired items split into recent and older', (tester) async {
+      await pumpHome(tester, list: mixed);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Đã hết'));
+      await tester.pumpAndSettle();
+      expect(header('Cần chú ý'), findsOneWidget);
+      expect(header('Đã hết'), findsOneWidget);
     });
 
     testWidgets('another sort order has no headings', (tester) async {
@@ -437,6 +456,21 @@ void main() {
     testWidgets('an item card shows on the first screen', (tester) async {
       await pumpHome(tester, list: many, size: phone);
       expect(onScreen(tester, find.byType(ItemCard).first), isTrue);
+      expect(tester.getSize(card()).height, lessThanOrEqualTo(176));
+    });
+
+    testWidgets('a tile with nothing to show cannot empty the list', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        list: [item('c', 'Quạt', end: DateTime.utc(2028, 1, 1))],
+        size: phone,
+      );
+      await tester.tap(legend('Đã hết'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.status, StatusFilter.all);
+      expect(card(), findsOneWidget);
     });
 
     testWidgets('a tile brings the filtered results into view', (tester) async {

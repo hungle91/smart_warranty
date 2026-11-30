@@ -103,23 +103,24 @@ class _HomePageState extends ConsumerState<HomePage> {
         list != null &&
         list.isNotEmpty &&
         summary != null;
-    // Headers say why a just-expired item comes before ones still covered.
+    // Headers say why a just-expired item comes before ones still covered;
+    // a single group, as under most status filters, needs none.
+    final groups = query.sort == SortMode.expiry && list != null
+        ? [for (final item in list) _groupOf(item, query)]
+        : const <ExpiryGroup>[];
+    final headed = groups.toSet().length > 1;
     final rows = <Object>[
       if (list != null)
         for (final (i, item) in list.indexed) ...[
-          if (query.sort == SortMode.expiry)
-            if (_groupOf(item, query) case final g
-                when i == 0 || g != _groupOf(list[i - 1], query))
-              g,
+          if (headed && (i == 0 || groups[i] != groups[i - 1])) groups[i],
           item,
         ],
     ];
 
-    Widget card(Item item, {Key? key, bool hero = true}) {
+    Widget card(Item item) {
       final room = rooms[item.roomId];
       return ItemCard(
-        key: key ?? ValueKey(item.id),
-        hero: hero,
+        key: ValueKey(item.id),
         item: item,
         roomName: room == null ? null : classifierDisplayName(l, room),
         categoryIconKey: categories[item.categoryId]?.iconKey,

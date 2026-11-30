@@ -9,7 +9,13 @@ import '../application/home_query.dart';
 import '../domain/item_query.dart';
 import '../../warranty/presentation/warranty_ring.dart';
 
-typedef _Status = (String, int, Color, StatusTone, StatusFilter);
+typedef _Status = ({
+  String label,
+  int count,
+  Color dot,
+  StatusTone tone,
+  StatusFilter value,
+});
 
 /// Short, so the list starts on the first screen (#92): one line, a small
 /// ring and three status tiles that filter the list.
@@ -53,34 +59,36 @@ class OverviewCard extends ConsumerWidget {
 
     final statuses = <_Status>[
       (
-        l.overviewLegendActive,
-        summary.active,
-        colors.ringActive,
-        colors.active,
-        StatusFilter.active,
+        label: l.overviewLegendActive,
+        count: summary.active,
+        dot: colors.ringActive,
+        tone: colors.active,
+        value: StatusFilter.active,
       ),
       (
-        l.statusExpiringSoon,
-        summary.expiringSoon,
-        colors.ringExpiring,
-        colors.expiringSoon,
-        StatusFilter.expiringSoon,
+        label: l.statusExpiringSoon,
+        count: summary.expiringSoon,
+        dot: colors.ringExpiring,
+        tone: colors.expiringSoon,
+        value: StatusFilter.expiringSoon,
       ),
       (
-        l.statusExpired,
-        summary.expired,
-        colors.ringExpired,
-        colors.expired,
-        StatusFilter.expired,
+        label: l.statusExpired,
+        count: summary.expired,
+        dot: colors.ringExpired,
+        tone: colors.expired,
+        value: StatusFilter.expired,
       ),
     ];
     Widget status(_Status s, {required bool asRow}) {
-      final (label, count, dot, tone, value) = s;
+      final (:label, :count, :dot, :tone, :value) = s;
+      final selected = activeStatus == value;
       return _StatusTarget(
-        selected: activeStatus == value,
+        selected: selected,
         selectedColor: tone.bg,
         semanticsLabel: l.overviewRowSemantics(label, count),
-        onTap: () => _toggle(filters, value),
+        // An empty result would hide this card and the way back with it.
+        onTap: count == 0 && !selected ? null : () => _toggle(filters, value),
         child: asRow
             ? _StatusRow(label: label, count: count, dot: dot)
             : _StatusTile(label: label, count: count, dot: dot),
@@ -167,7 +175,7 @@ class _StatusTarget extends StatelessWidget {
   final bool selected;
   final Color selectedColor;
   final String semanticsLabel;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget child;
 
   @override
