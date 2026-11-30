@@ -86,19 +86,19 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     if (!mounted) return;
     final source = await showAppSheet<PickSource>(
       context: context,
-      builder: (context) => SafeArea(
+      builder: (sheet) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
               leading: const Icon(AppIcons.image),
               title: Text(l.quickAddPickPhoto),
-              onTap: () => Navigator.of(context).pop(PickSource.gallery),
+              onTap: () => Navigator.of(sheet).pop(PickSource.gallery),
             ),
             ListTile(
               leading: const Icon(AppIcons.filePdf),
               title: Text(l.quickAddPickPdf),
-              onTap: () => Navigator.of(context).pop(PickSource.pdf),
+              onTap: () => Navigator.of(sheet).pop(PickSource.pdf),
             ),
           ],
         ),
