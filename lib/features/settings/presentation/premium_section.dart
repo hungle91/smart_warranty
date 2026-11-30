@@ -40,9 +40,9 @@ class PremiumSection extends ConsumerWidget {
       color: theme.colorScheme.primaryContainer,
       borderRadius: BorderRadius.circular(Radii.xl),
       clipBehavior: Clip.antiAlias,
-      child: Semantics(
-        button: true,
-        child: MergeSemantics(
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
           child: InkWell(
             onTap: premium
                 ? () => ref.read(urlOpenerProvider)(_manageSubscriptionsUri)

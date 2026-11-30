@@ -145,6 +145,28 @@ void main() {
       expect(reschedules, 1);
     });
 
+    testWidgets(
+      'while the lock is off, Lock after is the disabled one, not its header',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        await pump(tester);
+        expect(
+          tester.getSemantics(find.bySemanticsLabel(RegExp('^Tự khóa sau'))),
+          isSemantics(
+            isButton: true,
+            hasEnabledState: true,
+            isEnabled: false,
+            hasTapAction: false,
+          ),
+        );
+        expect(
+          tester.getSemantics(find.text('Bảo mật')),
+          isSemantics(isHeader: true, hasEnabledState: false),
+        );
+        handle.dispose();
+      },
+    );
+
     testWidgets('the default timeout is one minute', (tester) async {
       await pump(tester);
       await tapSwitch(tester);

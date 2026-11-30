@@ -245,13 +245,15 @@ class AttachmentGridTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final label = attachmentKindLabel(l, attachment.kind);
+    void open() => context.push('/attachment/${attachment.id}');
     return Semantics(
       button: true,
       label: '$label, ${attachment.fileName}',
+      onTap: open,
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(Radii.md),
-        onTap: () => context.push('/attachment/${attachment.id}'),
+        onTap: open,
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -304,6 +306,7 @@ class AddFileTile extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
+      onTap: onTap,
       excludeSemantics: true,
       child: Material(
         color: Colors.transparent,

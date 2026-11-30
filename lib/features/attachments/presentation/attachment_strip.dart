@@ -274,6 +274,7 @@ class _AddButton extends StatelessWidget {
       child: Semantics(
         button: true,
         label: label,
+        onTap: onPressed,
         child: ExcludeSemantics(
           child: InkWell(
             borderRadius: BorderRadius.circular(Radii.md),

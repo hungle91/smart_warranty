@@ -77,6 +77,19 @@ void main() {
     expect(find.text('Manage'), findsNothing);
   });
 
+  testWidgets('the card is one button TalkBack can tap', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester, entitlement: Entitlement.free);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(
+        find.bySemanticsLabel(RegExp('^Smart Warranty Premium')),
+      ),
+      isSemantics(isButton: true, hasTapAction: true),
+    );
+    handle.dispose();
+  });
+
   testWidgets('restore reports when nothing was found', (tester) async {
     await pump(tester, entitlement: Entitlement.free);
     await tester.tap(find.text('restore'));

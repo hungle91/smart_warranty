@@ -96,6 +96,7 @@ void main() {
     Size size = const Size(800, 2400),
     bool support = false,
     SupportContact? contact,
+    bool comfort = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -193,7 +194,7 @@ void main() {
         ],
         child: MaterialApp.router(
           locale: Locale(locale),
-          theme: buildTheme(Brightness.light),
+          theme: buildTheme(Brightness.light, comfort: comfort),
           localizationsDelegates: [
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
@@ -528,6 +529,32 @@ void main() {
       await tester.tap(find.text('Ảnh'));
       await tester.pumpAndSettle();
       expect(find.text('viewer p1'), findsOneWidget);
+    });
+
+    testWidgets('a file and the add button can be tapped by TalkBack', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+        comfort: true,
+      );
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(RegExp('^Ảnh, p1'))),
+        isSemantics(isButton: true, hasTapAction: true),
+      );
+      final add = tester.getSemantics(find.bySemanticsLabel('Thêm tệp'));
+      expect(add, isSemantics(isButton: true, hasTapAction: true));
+      expect(add.label, isNot(contains('Ảnh & giấy tờ')));
+      expect(
+        tester.getSemantics(find.text('Ảnh & giấy tờ (1)')).label,
+        'Ảnh & giấy tờ (1)',
+      );
+      handle.dispose();
     });
 
     testWidgets('an item the list has not emitted yet is still shown', (

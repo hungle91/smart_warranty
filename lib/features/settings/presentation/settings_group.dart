@@ -96,10 +96,10 @@ class SettingsRow extends StatelessWidget {
     final text = theme.textTheme;
     return Opacity(
       opacity: enabled ? 1 : 0.38,
-      child: Semantics(
-        button: true,
-        enabled: enabled,
-        child: MergeSemantics(
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          enabled: enabled,
           child: InkWell(
             onTap: enabled ? onTap : null,
             child: ConstrainedBox(

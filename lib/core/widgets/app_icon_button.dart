@@ -21,9 +21,12 @@ class AppIconButton extends StatelessWidget {
       return IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed);
     }
     return Semantics(
+      // Its own node, or a title next to it is read as part of the button.
+      container: true,
       button: true,
       enabled: onPressed != null,
       label: label,
+      onTap: onPressed,
       excludeSemantics: true,
       child: InkWell(
         onTap: onPressed,
