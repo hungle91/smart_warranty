@@ -17,6 +17,23 @@ Widget fieldError(BuildContext context, String text) {
   );
 }
 
+/// Scrolls the field under [key] into view, then focuses it. The form must
+/// build every field (no lazy list), or [key] has no context to scroll to.
+Future<void> revealField(
+  BuildContext context,
+  GlobalKey key,
+  FocusNode? focus,
+) async {
+  final target = key.currentContext;
+  if (target == null) return;
+  await Scrollable.ensureVisible(
+    target,
+    alignment: 0.1,
+    duration: motionDuration(context, const Duration(milliseconds: 250)),
+  );
+  if (target.mounted) focus?.requestFocus();
+}
+
 /// Filled input box used with a [LabeledField] (design 06-item-form: 48 dp
 /// fields, 56 dp when [large]).
 InputDecoration boxDecoration(
@@ -182,9 +199,11 @@ class MoneyField extends StatelessWidget {
     this.error,
     this.currencyLabel,
     this.boxed = false,
+    this.focusNode,
   });
 
   final TextEditingController controller;
+  final FocusNode? focusNode;
   final String label;
   final String currency;
   final ValueChanged<String> onCurrencyChanged;
@@ -206,6 +225,7 @@ class MoneyField extends StatelessWidget {
       },
       child: TextField(
         controller: controller,
+        focusNode: focusNode,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textInputAction: TextInputAction.next,
         inputFormatters: [
@@ -290,10 +310,14 @@ class DateField extends StatelessWidget {
     this.lastDate,
     this.error,
     this.boxed = false,
+    this.focusNode,
   });
 
   final String label;
   final DateTime? value;
+
+  /// Focusing it does not open the picker.
+  final FocusNode? focusNode;
   final String locale;
   final ValueChanged<DateTime?> onChanged;
   final String clearTooltip;
@@ -331,6 +355,7 @@ class DateField extends StatelessWidget {
             onPressed: () => onChanged(null),
           );
     final box = InkWell(
+      focusNode: focusNode,
       borderRadius: boxed ? BorderRadius.circular(Radii.md) : null,
       onTap: () => _pick(context),
       child: InputDecorator(

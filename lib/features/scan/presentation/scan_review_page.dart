@@ -41,7 +41,21 @@ class ScanReviewPage extends ConsumerStatefulWidget {
 }
 
 class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
+  /// On-screen order; the first error in it is the one revealed.
+  static const _fields = [
+    ItemField.brand,
+    ItemField.model,
+    ItemField.purchaseDate,
+    ItemField.price,
+    ItemField.invoiceNo,
+    ItemField.serial,
+    ItemField.retailer,
+    ItemField.name,
+  ];
+
   final _text = <ItemField, TextEditingController>{};
+  final _keys = {for (final f in _fields) f: GlobalKey()};
+  final _focus = {for (final f in _fields) f: FocusNode()};
   ScanReviewArgs? _args;
   var _finishing = false;
 
@@ -74,6 +88,9 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
   void dispose() {
     for (final c in _text.values) {
       c.dispose();
+    }
+    for (final f in _focus.values) {
+      f.dispose();
     }
     super.dispose();
   }
@@ -157,7 +174,17 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
           );
         }
       case SubmitInvalid(:final firstField):
-        final error = _form.visibleErrors[firstField];
+        final errors = _form.visibleErrors;
+        final first = _fields.firstWhere(
+          errors.containsKey,
+          orElse: () => firstField,
+        );
+        final key = _keys[first];
+        // After the rebuild that shows the error, so its line is measured too.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && key != null) revealField(context, key, _focus[first]);
+        });
+        final error = errors[first];
         if (error != null) {
           SemanticsService.sendAnnouncement(
             View.of(context),
@@ -210,19 +237,26 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.scanReviewTitle)),
-      body: ListView(
+      // Not a lazy ListView: revealField needs every field built.
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(Space.lg),
-        children: [
-          _ReceiptImage(
-            image: review.image,
-            thumbnail: strip.staged.isEmpty
-                ? null
-                : strip.staged.last.thumbnail,
-            reading: reading,
-          ),
-          const SizedBox(height: Space.md),
-          if (reading) const _Skeleton() else ..._body(l, view, review, errors),
-        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _ReceiptImage(
+              image: review.image,
+              thumbnail: strip.staged.isEmpty
+                  ? null
+                  : strip.staged.last.thumbnail,
+              reading: reading,
+            ),
+            const SizedBox(height: Space.md),
+            if (reading)
+              const _Skeleton()
+            else
+              ..._body(l, view, review, errors),
+          ],
+        ),
       ),
       bottomNavigationBar: reading || review.phase == ScanPhase.empty
           ? null
@@ -289,17 +323,20 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       final o => '$o',
     };
 
-    Widget row(Widget field, ReceiptField kind) {
+    Widget row(ItemField f, Widget field, ReceiptField kind) {
       final p = proposalOf(kind);
-      return _FieldRow(
-        found: review.filled.contains(kind),
-        proposalText: p == null ? null : l.scanReceiptSays(show(p)),
-        onUse: p == null
-            ? null
-            : () => ref
-                  .read(scanReviewProvider(_args!).notifier)
-                  .acceptProposal(p),
-        child: field,
+      return KeyedSubtree(
+        key: _keys[f],
+        child: _FieldRow(
+          found: review.filled.contains(kind),
+          proposalText: p == null ? null : l.scanReceiptSays(show(p)),
+          onUse: p == null
+              ? null
+              : () => ref
+                    .read(scanReviewProvider(_args!).notifier)
+                    .acceptProposal(p),
+          child: field,
+        ),
       );
     }
 
@@ -312,8 +349,10 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     }) {
       final e = errors[field];
       return row(
+        field,
         TextField(
           controller: _text[field],
+          focusNode: _focus[field],
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: required ? null : label,
@@ -355,7 +394,9 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       ),
       gap,
       row(
+        ItemField.purchaseDate,
         DateField(
+          focusNode: _focus[ItemField.purchaseDate],
           label: l.fieldPurchaseDate,
           value: v.purchaseDate,
           locale: locale,
@@ -371,7 +412,9 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       ),
       gap,
       row(
+        ItemField.price,
         MoneyField(
+          focusNode: _focus[ItemField.price],
           controller: _text[ItemField.price]!,
           label: l.fieldPrice,
           currency: v.currency,

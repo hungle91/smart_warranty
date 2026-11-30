@@ -57,8 +57,9 @@ void main() {
     Completer<void>? gate,
     PdfRasterizer? pdf,
     FakeSettingsStore? store,
+    Size size = const Size(800, 2400),
   }) async {
-    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     backend = FakeAttachmentBackend();
@@ -174,6 +175,59 @@ void main() {
     expect(saved.brand, 'Samsung');
     expect(saved.name, 'Tivi Samsung');
     expect(backend.applied.single.$4, [AttachmentKind.receipt]);
+  });
+
+  group('saving with an error off screen', () {
+    const phone = Size(400, 800);
+
+    bool focused(WidgetTester tester, Finder f) => tester
+        .widget<EditableText>(
+          find.descendant(of: f, matching: find.byType(EditableText)),
+        )
+        .focusNode
+        .hasFocus;
+
+    testWidgets('an empty name scrolls into view with its error and focus', (
+      tester,
+    ) async {
+      await pumpReview(tester, size: phone);
+      await tester.ensureVisible(field('Tên đồ *'));
+      await tester.enterText(field('Tên đồ *'), '');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      Scrollable.of(tester.element(field('Tên đồ *'))).position.jumpTo(0);
+      await tester.pumpAndSettle();
+      expect(field('Tên đồ *').hitTestable(), findsNothing);
+
+      await tester.tap(find.text('Lưu'));
+      await tester.pumpAndSettle();
+
+      expect(field('Tên đồ *').hitTestable(), findsOneWidget);
+      expect(find.text('Cần nhập tên').hitTestable(), findsOneWidget);
+      expect(focused(tester, field('Tên đồ *')), isTrue);
+      expect(repo.created, isEmpty);
+    });
+
+    testWidgets('the first error on screen wins, not the first in the form', (
+      tester,
+    ) async {
+      await pumpReview(tester, size: phone);
+      await tester.ensureVisible(field('Giá'));
+      await tester.enterText(field('Giá'), '--');
+      // Name comes first in the form's field order but last on this screen.
+      await tester.ensureVisible(field('Tên đồ *'));
+      await tester.enterText(field('Tên đồ *'), '');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Lưu'));
+      await tester.pumpAndSettle();
+
+      expect(field('Giá').hitTestable(), findsOneWidget);
+      expect(focused(tester, field('Giá')), isTrue);
+      expect(focused(tester, field('Tên đồ *')), isFalse);
+      expect(repo.created, isEmpty);
+    });
   });
 
   testWidgets('an empty read says so and still keeps the receipt photo', (

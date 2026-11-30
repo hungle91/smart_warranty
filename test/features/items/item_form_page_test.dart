@@ -45,6 +45,7 @@ void main() {
     FakeAttachmentBackend? backend,
     double textScale = 1,
     Size size = const Size(800, 2400),
+    bool disableAnimations = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -75,8 +76,10 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(textScale),
+              disableAnimations: disableAnimations,
+            ),
             child: child!,
           ),
           home: Builder(
@@ -162,6 +165,65 @@ void main() {
     expect(find.text('Quá dài (tối đa 80 ký tự)'), findsOneWidget);
     expect(repo.created, isEmpty);
     await flushDraftTimer(tester);
+  });
+
+  group('saving from the bottom of a long form', () {
+    const phone = Size(400, 800);
+
+    Future<void> scrollToBottom(WidgetTester tester) async {
+      for (final section in ['Chi tiết sản phẩm', 'Hóa đơn & ghi chú']) {
+        await tester.dragUntilVisible(
+          find.text(section),
+          find.byType(Scrollable).first,
+          const Offset(0, -200),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(section));
+        await tester.pumpAndSettle();
+      }
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(field('Tên đồ').hitTestable(), findsNothing);
+    }
+
+    bool focused(WidgetTester tester, String label) => tester
+        .widget<EditableText>(
+          find.descendant(
+            of: field(label),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .focusNode
+        .hasFocus;
+
+    testWidgets('an empty name scrolls into view with its error and focus', (
+      tester,
+    ) async {
+      await openForm(tester, size: phone);
+      await scrollToBottom(tester);
+
+      await tapSave(tester);
+
+      expect(field('Tên đồ').hitTestable(), findsOneWidget);
+      expect(find.text('Cần nhập tên').hitTestable(), findsOneWidget);
+      expect(focused(tester, 'Tên đồ'), isTrue);
+      expect(repo.created, isEmpty);
+    });
+
+    testWidgets('reduce motion shortens the scroll to the error', (
+      tester,
+    ) async {
+      await openForm(tester, size: phone, disableAnimations: true);
+      await scrollToBottom(tester);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 110));
+
+      expect(field('Tên đồ').hitTestable(), findsOneWidget);
+      await tester.pumpAndSettle();
+    });
   });
 
   testWidgets('leaving with changes asks to discard; keep editing stays', (
