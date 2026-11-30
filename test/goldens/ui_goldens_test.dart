@@ -98,13 +98,15 @@ void main() {
   });
 
   group('ItemCard long names at 360 dp', () {
-    for (final (suffix, scale, comfort) in [
-      ('', 1.0, false),
-      ('_x1.3', 1.3, false),
-      ('_x2', 2.0, false),
-      ('_comfort', 1.0, true),
+    for (final (scale, comfort) in [
+      (1.0, false),
+      (1.3, false),
+      (2.0, false),
+      (1.0, true),
     ]) {
-      testWidgets('light$suffix', skip: _skip != null, (tester) async {
+      final shotName =
+          '${_name(Brightness.light, scale)}${comfort ? '_comfort' : ''}';
+      testWidgets(shotName, skip: _skip != null, (tester) async {
         await pump(
           tester,
           const _LongNameCards(),
@@ -115,7 +117,7 @@ void main() {
         );
         await expectLater(
           shot(),
-          matchesGoldenFile('item_card_long_light$suffix.png'),
+          matchesGoldenFile('item_card_long_$shotName.png'),
         );
       });
     }
