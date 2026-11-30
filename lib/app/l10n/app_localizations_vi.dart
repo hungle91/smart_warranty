@@ -1074,23 +1074,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remGroupLater => 'Sau đó';
 
   @override
-  String remTitleDays(String name, int days) {
-    return 'Bảo hành $name hết hạn sau $days ngày';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return 'Bảo hành $name hết hạn hôm nay';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'Ngày cuối bảo hành: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'Nhắc tiếp: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'Hết hạn $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'Nhắc lần tới: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'Đã nhắc: $date, $time';
   }
 
   @override
@@ -1133,11 +1133,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'Vuốt phải để đánh dấu xong';
-
-  @override
-  String remTitleEnded(String name) {
-    return 'Bảo hành $name đã hết hạn';
-  }
 
   @override
   String get setRemSection => 'Nhắc hạn';

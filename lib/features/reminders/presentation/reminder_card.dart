@@ -2,10 +2,15 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../items/domain/dates.dart';
+import '../../warranty/domain/remaining_time.dart';
+import '../../warranty/domain/warranty_status.dart';
+import '../../warranty/presentation/remaining_text.dart';
+import '../domain/reminder.dart';
 import '../domain/reminder_actions.dart';
 import '../domain/reminder_board.dart';
 
@@ -25,9 +30,11 @@ class ReminderCard extends StatelessWidget {
     this.onSnooze,
     this.onEdit,
     this.onDelete,
+    this.expiringSoonDays = defaultExpiringSoonDays,
   });
 
   final ReminderEntry entry;
+  final int expiringSoonDays;
   final bool overdue;
   final VoidCallback onTap;
 
@@ -46,14 +53,17 @@ class ReminderCard extends StatelessWidget {
     final status = theme.extension<StatusColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final name = entry.source.itemName;
-    final title = entry.isCustom
-        ? entry.reminder.title
-        : entry.daysLeft < 0
-        ? l.remTitleEnded(name)
-        : entry.daysLeft == 0
-        ? l.remTitleToday(name)
-        : l.remTitleDays(name, entry.daysLeft);
+    final title = entry.isCustom ? entry.reminder.title : name;
     final end = entry.source.warrantyEnd;
+    String day(int epochDay) =>
+        DateFormat.yMd(locale).format(fromEpochDay(epochDay));
+    final warranty = end == null
+        ? null
+        : warrantyInfoOf(
+            fromEpochDay(end),
+            fromEpochDay(end - entry.daysLeft),
+            expiringSoonDays: expiringSoonDays,
+          );
     final time = MaterialLocalizations.of(context).formatTimeOfDay(
       TimeOfDay(
         hour: entry.reminder.timeOfDay ~/ 60,
@@ -61,31 +71,35 @@ class ReminderCard extends StatelessWidget {
       ),
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
     );
-    final endText = end == null
+    final warrantyText = warranty == null
         ? null
-        : l.remEndsOn(
-            '${DateFormat.EEEE(locale).format(fromEpochDay(end))}, '
-            '${DateFormat.Md(locale).format(fromEpochDay(end))}',
-          );
+        : '${remainingText(l, remainingTimeOf(warranty))} · '
+              '${l.remExpiresOn(day(end!))}';
+    final fireText = entry.reminder.status == ReminderStatus.done
+        ? null
+        : overdue
+        ? l.remLastAt(day(entry.fireDay), time)
+        : l.remNextAt(day(entry.fireDay), time);
     final snoozeLabel = entry.snoozeLabel;
     final done = onDone;
     final snooze = onSnooze;
 
     final tone = overdue
         ? status.expired
-        : !entry.isCustom && entry.daysLeft <= snoozeDays
+        : !entry.isCustom && warranty?.status == WarrantyStatus.expired
+        ? status.expired
+        : !entry.isCustom && warranty?.status == WarrantyStatus.expiringSoon
         ? status.expiringSoon
         : StatusTone(
             theme.colorScheme.onPrimaryContainer,
             theme.colorScheme.primaryContainer,
           );
-    final laterText = entry.laterDays.isEmpty
+    final laterText = entry.laterDays.isEmpty || isComfort(context)
         ? null
-        : l.remNextDates(
-            entry.laterDays
-                .map((d) => DateFormat.Md(locale).format(fromEpochDay(d)))
-                .join(' · '),
-          );
+        : l.remNextDates(entry.laterDays.map(day).join(' · '));
+    final secondary = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
 
     final card = Container(
       margin: const EdgeInsets.symmetric(vertical: Space.xs),
@@ -145,33 +159,29 @@ class ReminderCard extends StatelessWidget {
                         children: [
                           Text(title, style: theme.textTheme.titleMedium),
                           const SizedBox(height: Space.xs),
-                          Text(
-                            entry.isCustom
-                                ? [
-                                    name,
-                                    '${DateFormat.EEEE(locale).format(fromEpochDay(entry.fireDay))}, '
-                                        '${DateFormat.Md(locale).format(fromEpochDay(entry.fireDay))}',
-                                    time,
-                                    if (entry.reminder.repeatDays > 0)
-                                      l.remRepeatsEvery(
-                                        entry.reminder.repeatDays,
-                                      ),
-                                  ].join(' · ')
-                                : [?endText, time].join(' · '),
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                          if (laterText != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: Space.xs),
-                              child: Text(
-                                laterText,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                          if (entry.isCustom)
+                            Text(
+                              [
+                                name,
+                                day(entry.fireDay),
+                                time,
+                                if (entry.reminder.repeatDays > 0)
+                                  l.remRepeatsEvery(entry.reminder.repeatDays),
+                              ].join(' · '),
+                              style: secondary,
+                            )
+                          else
+                            for (final (i, line) in [
+                              ?warrantyText,
+                              ?fireText,
+                              ?laterText,
+                            ].indexed)
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  top: i == 0 ? 0 : Space.xs,
                                 ),
+                                child: Text(line, style: secondary),
                               ),
-                            ),
                         ],
                       ),
                     ),

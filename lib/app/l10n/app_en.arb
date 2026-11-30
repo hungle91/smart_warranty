@@ -737,37 +737,40 @@
   "remGroupThisWeek": "This week",
   "remGroupThisMonth": "This month",
   "remGroupLater": "Later",
-  "remTitleDays": "{name} warranty ends in {days, plural, =1{1 day} other{{days} days}}",
-  "@remTitleDays": {
+  "remNextDates": "Next reminders: {dates}",
+  "@remNextDates": {
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "remTitleToday": "{name} warranty ends today",
-  "@remTitleToday": {
-    "placeholders": {
-      "name": {
+      "dates": {
         "type": "String"
       }
     }
   },
-  "remEndsOn": "Warranty ends: {date}",
-  "@remEndsOn": {
+  "remExpiresOn": "End date: {date}",
+  "@remExpiresOn": {
     "placeholders": {
       "date": {
         "type": "String"
       }
     }
   },
-  "remNextDates": "Next reminders: {dates}",
-  "@remNextDates": {
+  "remNextAt": "Next reminder: {date}, {time}",
+  "@remNextAt": {
     "placeholders": {
-      "dates": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remLastAt": "Reminded: {date}, {time}",
+  "@remLastAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
         "type": "String"
       }
     }
@@ -798,14 +801,6 @@
     }
   },
   "remSwipeDone": "Swipe right to mark as done",
-  "remTitleEnded": "{name} warranty has ended",
-  "@remTitleEnded": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "setRemSection": "Reminders",
   "setRemEnabled": "Warranty reminders",
   "setRemOffsets": "Default reminder days",

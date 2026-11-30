@@ -1094,29 +1094,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remGroupLater => 'Daha sonra';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days gün',
-      one: '1 gün',
-    );
-    return '$name garantisi $_temp0 sonra bitiyor';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return '$name garantisi bugün bitiyor';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'Garanti bitişi: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'Sonraki hatırlatmalar: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'Bitiş: $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'Sonraki hatırlatma: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'Hatırlatıldı: $date, $time';
   }
 
   @override
@@ -1159,11 +1153,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'Tamamlandı olarak işaretlemek için sağa kaydırın';
-
-  @override
-  String remTitleEnded(String name) {
-    return '$name garantisi sona erdi';
-  }
 
   @override
   String get setRemSection => 'Hatırlatıcılar';

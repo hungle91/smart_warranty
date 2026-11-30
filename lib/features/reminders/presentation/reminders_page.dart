@@ -12,6 +12,7 @@ import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
+import '../../warranty/providers.dart';
 import '../domain/reminder_actions.dart';
 import '../domain/reminder_board.dart';
 import '../providers.dart';
@@ -144,6 +145,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     return ReminderCard(
       entry: entry,
       overdue: _segment == _Segment.overdue,
+      expiringSoonDays: ref.watch(expiringSoonDaysProvider),
       onTap: () {
         if (itemId != null) context.push('/item/$itemId');
       },

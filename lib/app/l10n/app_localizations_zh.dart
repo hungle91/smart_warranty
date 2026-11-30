@@ -1067,28 +1067,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remGroupLater => '更晚';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: ' $days 天',
-    );
-    return '$name 的保修将在$_temp0后结束';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return '$name 的保修今天结束';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return '保修结束日期：$date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return '后续提醒：$dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return '保修结束：$date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return '下次提醒：$date $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return '已提醒：$date $time';
   }
 
   @override
@@ -1130,11 +1125,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get remSwipeDone => '向右滑动可标记为完成';
-
-  @override
-  String remTitleEnded(String name) {
-    return '$name 的保修已结束';
-  }
 
   @override
   String get setRemSection => '提醒';
@@ -3514,29 +3504,23 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remGroupLater => '之後';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days 天',
-      one: '1 天',
-    );
-    return '$name 的保固將於 $_temp0後到期';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return '$name 的保固今天到期';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return '保固到期日：$date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return '後續提醒：$dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return '保固到期：$date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return '下次提醒：$date $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return '已提醒：$date $time';
   }
 
   @override
@@ -3578,11 +3562,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get remSwipeDone => '向右滑動即可標示為完成';
-
-  @override
-  String remTitleEnded(String name) {
-    return '$name 的保固已結束';
-  }
 
   @override
   String get setRemSection => '提醒';

@@ -1070,28 +1070,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get remGroupLater => 'それ以降';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days日後',
-    );
-    return '$nameの保証は$_temp0に終了します';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return '$nameの保証は今日終了します';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return '保証終了日：$date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return '次のリマインダー: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return '$dateに終了';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return '次のリマインダー: $date $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'リマインド済み: $date $time';
   }
 
   @override
@@ -1133,11 +1128,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get remSwipeDone => '右にスワイプして完了にします';
-
-  @override
-  String remTitleEnded(String name) {
-    return '$nameの保証は終了しました';
-  }
 
   @override
   String get setRemSection => 'リマインダー';

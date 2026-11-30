@@ -1097,29 +1097,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get remGroupLater => 'बाद में';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days दिन',
-      one: '1 दिन',
-    );
-    return '$name की वारंटी $_temp0 में समाप्त होगी';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return '$name की वारंटी आज समाप्त होगी';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'वारंटी समाप्ति: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'अगले रिमाइंडर: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'समाप्ति $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'अगला रिमाइंडर: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'रिमाइंडर भेजा गया: $date, $time';
   }
 
   @override
@@ -1162,11 +1156,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'पूरा चिह्नित करने के लिए दाईं ओर स्वाइप करें';
-
-  @override
-  String remTitleEnded(String name) {
-    return '$name की वारंटी समाप्त हो गई है';
-  }
 
   @override
   String get setRemSection => 'रिमाइंडर';

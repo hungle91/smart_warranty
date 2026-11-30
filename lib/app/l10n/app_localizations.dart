@@ -1915,29 +1915,29 @@ abstract class AppLocalizations {
   /// **'Later'**
   String get remGroupLater;
 
-  /// No description provided for @remTitleDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} warranty ends in {days, plural, =1{1 day} other{{days} days}}'**
-  String remTitleDays(String name, int days);
-
-  /// No description provided for @remTitleToday.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} warranty ends today'**
-  String remTitleToday(String name);
-
-  /// No description provided for @remEndsOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Warranty ends: {date}'**
-  String remEndsOn(String date);
-
   /// No description provided for @remNextDates.
   ///
   /// In en, this message translates to:
   /// **'Next reminders: {dates}'**
   String remNextDates(String dates);
+
+  /// No description provided for @remExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'End date: {date}'**
+  String remExpiresOn(String date);
+
+  /// No description provided for @remNextAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminder: {date}, {time}'**
+  String remNextAt(String date, String time);
+
+  /// No description provided for @remLastAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded: {date}, {time}'**
+  String remLastAt(String date, String time);
 
   /// No description provided for @remConfirmDoneTitle.
   ///
@@ -2010,12 +2010,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swipe right to mark as done'**
   String get remSwipeDone;
-
-  /// No description provided for @remTitleEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} warranty has ended'**
-  String remTitleEnded(String name);
 
   /// No description provided for @setRemSection.
   ///

@@ -1070,28 +1070,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get remGroupLater => '나중';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days일 뒤',
-    );
-    return '$name 보증이 $_temp0 끝나요';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return '$name 보증이 오늘 끝나요';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return '보증 종료일: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return '다음 알림: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return '$date 종료';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return '다음 알림: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return '알림 보냄: $date, $time';
   }
 
   @override
@@ -1133,11 +1128,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get remSwipeDone => '오른쪽으로 밀어 완료로 표시하세요';
-
-  @override
-  String remTitleEnded(String name) {
-    return '$name 보증이 끝났어요';
-  }
 
   @override
   String get setRemSection => '알림 일정';

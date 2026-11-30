@@ -136,6 +136,24 @@ void main() {
     expect(b.overdue.single.daysLeft, 6);
   });
 
+  test('upcoming days left count from today, not from the reminder day', () {
+    final b = board([reminder('a', due: today + 13, offset: 7)]);
+    final e = b.upcoming.single.entries.single;
+    expect(e.daysLeft, 20);
+    expect(e.fireDay, today + 13);
+    expect(e.snoozeLabel, SnoozeLabel.sevenDays);
+  });
+
+  test('snoozed days left count from today and keep the snoozed day', () {
+    final b = board([
+      reminder('a', due: today - 2, offset: 27, snoozedUntil: today + 5),
+    ]);
+    final e = b.upcoming.single.entries.single;
+    expect(e.daysLeft, 25);
+    expect(e.fireDay, today + 5);
+    expect(e.snoozeLabel, SnoozeLabel.sevenDays);
+  });
+
   test('the badge counts overdue plus due today', () {
     final b = board([
       reminder('a', due: today - 3),

@@ -1,0 +1,178 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/status_colors.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_board.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminder_card.dart';
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+
+  final today = toEpochDay(DateTime.utc(2026, 11, 30));
+  final created = DateTime.utc(2026, 1, 1);
+
+  ScheduledReminder reminder(
+    String name, {
+    required int due,
+    required int end,
+    int? snoozedUntil,
+    ReminderStatus status = ReminderStatus.open,
+  }) => ScheduledReminder(
+    reminder: Reminder(
+      id: 'warranty:$name:${end - due}',
+      itemId: name,
+      type: ReminderType.warrantyAuto,
+      dueDate: due,
+      status: status,
+      snoozedUntil: snoozedUntil,
+      notificationId: 1,
+      createdAt: created,
+      updatedAt: created,
+    ),
+    itemName: name,
+    warrantyEnd: end,
+  );
+
+  ReminderBoard board(List<ScheduledReminder> rs) =>
+      buildReminderBoard(rs, today: today, firstDayOfWeek: 1);
+
+  Future<void> pumpCard(
+    WidgetTester tester,
+    ReminderEntry entry, {
+    bool overdue = false,
+    bool comfort = false,
+  }) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.light, comfort: comfort),
+        locale: const Locale('vi'),
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ReminderCard(entry: entry, overdue: overdue, onTap: () {}),
+        ),
+      ),
+    );
+  }
+
+  Color iconColor(WidgetTester tester) => tester
+      .widget<Icon>(
+        find
+            .descendant(
+              of: find.byType(ReminderCard),
+              matching: find.byType(Icon),
+            )
+            .first,
+      )
+      .color!;
+
+  final tvEnd = toEpochDay(DateTime.utc(2026, 12, 20));
+  final phoneEnd = toEpochDay(DateTime.utc(2026, 12, 25));
+  final fridgeEnd = toEpochDay(DateTime.utc(2027, 3, 15));
+
+  testWidgets('time left counts from today, as on Home', (tester) async {
+    final b = board([
+      reminder('Tivi QLED', due: tvEnd - 7, end: tvEnd),
+      reminder('Tivi QLED', due: tvEnd, end: tvEnd),
+      reminder('Điện thoại', due: phoneEnd - 7, end: phoneEnd),
+      reminder('Tủ lạnh', due: fridgeEnd - 30, end: fridgeEnd),
+    ]);
+    final entries = {
+      for (final e in b.upcoming.expand((g) => g.entries)) e.source.itemName: e,
+    };
+
+    await pumpCard(tester, entries['Tivi QLED']!);
+    expect(find.text('Tivi QLED'), findsOneWidget);
+    expect(find.text('Còn 20 ngày · Hết hạn 20/12/2026'), findsOneWidget);
+    expect(find.text('Nhắc lần tới: 13/12/2026, 09:00'), findsOneWidget);
+    expect(find.text('Nhắc tiếp: 20/12/2026'), findsOneWidget);
+    expect(iconColor(tester), StatusColors.light.expiringSoon.fg);
+
+    await pumpCard(tester, entries['Điện thoại']!);
+    expect(find.text('Còn 25 ngày · Hết hạn 25/12/2026'), findsOneWidget);
+    expect(find.text('Nhắc lần tới: 18/12/2026, 09:00'), findsOneWidget);
+
+    await pumpCard(tester, entries['Tủ lạnh']!);
+    expect(find.text('Còn 3 tháng · Hết hạn 15/3/2027'), findsOneWidget);
+    expect(find.text('Nhắc lần tới: 13/2/2027, 09:00'), findsOneWidget);
+    expect(iconColor(tester), isNot(StatusColors.light.expiringSoon.fg));
+  });
+
+  testWidgets('a snoozed reminder shows the day it was snoozed to', (
+    tester,
+  ) async {
+    final b = board([
+      reminder(
+        'Tivi QLED',
+        due: today - 1,
+        end: tvEnd,
+        snoozedUntil: today + 6,
+      ),
+    ]);
+    await pumpCard(tester, b.upcoming.single.entries.single);
+    expect(find.text('Còn 20 ngày · Hết hạn 20/12/2026'), findsOneWidget);
+    expect(find.text('Nhắc lần tới: 6/12/2026, 09:00'), findsOneWidget);
+  });
+
+  testWidgets('a reminder due today shows today as the next reminder', (
+    tester,
+  ) async {
+    final b = board([reminder('Tivi QLED', due: today, end: today + 7)]);
+    await pumpCard(tester, b.upcoming.single.entries.single);
+    expect(find.text('Còn 7 ngày · Hết hạn 7/12/2026'), findsOneWidget);
+    expect(find.text('Nhắc lần tới: 30/11/2026, 09:00'), findsOneWidget);
+  });
+
+  testWidgets('the last day says so, as on Home', (tester) async {
+    final b = board([reminder('Tivi QLED', due: today, end: today)]);
+    await pumpCard(tester, b.upcoming.single.entries.single);
+    expect(
+      find.text('Hôm nay là ngày cuối bảo hành · Hết hạn 30/11/2026'),
+      findsOneWidget,
+    );
+    expect(iconColor(tester), StatusColors.light.expiringSoon.fg);
+  });
+
+  testWidgets('an overdue reminder shows when it was due', (tester) async {
+    final b = board([reminder('Tivi QLED', due: today - 2, end: today + 5)]);
+    await pumpCard(tester, b.overdue.single, overdue: true);
+    expect(find.text('Còn 5 ngày · Hết hạn 5/12/2026'), findsOneWidget);
+    expect(find.text('Đã nhắc: 28/11/2026, 09:00'), findsOneWidget);
+  });
+
+  testWidgets('a done reminder has no reminder time', (tester) async {
+    final b = board([
+      reminder(
+        'Tivi QLED',
+        due: tvEnd - 7,
+        end: tvEnd,
+        status: ReminderStatus.done,
+      ),
+    ]);
+    await pumpCard(tester, b.done.single);
+    expect(find.text('Còn 20 ngày · Hết hạn 20/12/2026'), findsOneWidget);
+    expect(find.textContaining('Nhắc lần tới'), findsNothing);
+    expect(find.textContaining('Đã nhắc'), findsNothing);
+  });
+
+  testWidgets('Comfort View drops the later reminder days', (tester) async {
+    final b = board([
+      reminder('Tivi QLED', due: tvEnd - 7, end: tvEnd),
+      reminder('Tivi QLED', due: tvEnd, end: tvEnd),
+    ]);
+    await pumpCard(tester, b.upcoming.single.entries.single, comfort: true);
+    expect(find.text('Nhắc lần tới: 13/12/2026, 09:00'), findsOneWidget);
+    expect(find.textContaining('Nhắc tiếp'), findsNothing);
+  });
+}

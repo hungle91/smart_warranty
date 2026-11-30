@@ -14,6 +14,7 @@ import 'package:smart_warranty/features/reminders/domain/notification_plan.dart'
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
 import 'package:smart_warranty/features/reminders/presentation/notification_primer.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminder_card.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/features/settings/presentation/settings_page.dart';
@@ -273,6 +274,7 @@ void main() {
           overrides: [
             ...reminderOverrides(FakeReminderStore(reminders)),
             clockProvider.overrideWithValue(() => now),
+            initialSettingsProvider.overrideWithValue(const {}),
             notificationPermissionProvider.overrideWithValue(permission),
           ],
           child: MaterialApp.router(
@@ -318,13 +320,17 @@ void main() {
         reminder('Washer'),
         reminder('Fridge'),
       ], location: '/reminders?item=Washer');
-      expect(find.textContaining('Washer warranty'), findsOneWidget);
-      expect(find.textContaining('Fridge warranty'), findsNothing);
+      Finder card(String name) => find.descendant(
+        of: find.byType(ReminderCard),
+        matching: find.text(name),
+      );
+      expect(card('Washer'), findsOneWidget);
+      expect(card('Fridge'), findsNothing);
       expect(find.widgetWithText(InputChip, 'Washer'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Show all reminders'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Fridge warranty'), findsOneWidget);
+      expect(card('Fridge'), findsOneWidget);
       expect(find.byType(InputChip), findsNothing);
     });
   });

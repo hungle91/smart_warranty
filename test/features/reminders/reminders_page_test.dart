@@ -91,6 +91,7 @@ void main() {
         overrides: [
           ...reminderOverrides(store, reschedule: () async => rescheduled++),
           clockProvider.overrideWithValue(() => now),
+          initialSettingsProvider.overrideWithValue(const {}),
         ],
         child: MaterialApp.router(
           locale: Locale(locale),
@@ -116,11 +117,11 @@ void main() {
     tester,
   ) async {
     await pumpPage(tester, [
-      reminder('Today', due: today, offset: 5),
-      reminder('Week', due: today + 3, offset: 10),
-      reminder('Month', due: today + 9, offset: 10),
-      reminder('Later', due: today + 40, offset: 10),
-      reminder('Late', due: today - 2, offset: 5),
+      reminder('Tv', due: today, offset: 5),
+      reminder('Fan', due: today + 3, offset: 10),
+      reminder('Oven', due: today + 9, offset: 10),
+      reminder('Lamp', due: today + 40, offset: 10),
+      reminder('Kettle', due: today - 2, offset: 5),
       reminder('Closed', due: today, status: ReminderStatus.done),
       reminder('Auto closed', due: today, status: ReminderStatus.dismissed),
     ]);
@@ -130,26 +131,25 @@ void main() {
     expect(find.text('This week'), findsOneWidget);
     expect(find.text('This month'), findsOneWidget);
     expect(find.text('Later'), findsOneWidget);
-    expect(find.textContaining('Late warranty'), findsNothing);
-    expect(find.textContaining('Auto closed'), findsNothing);
+    expect(find.text('Kettle'), findsNothing);
+    expect(find.text('Auto closed'), findsNothing);
 
     await tester.tap(find.text('Overdue (1)'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Late warranty'), findsOneWidget);
+    expect(find.text('Kettle'), findsOneWidget);
 
     await tester.tap(find.text('Done').first);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Closed warranty'), findsOneWidget);
+    expect(find.text('Closed'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Done'), findsNothing);
   });
 
-  testWidgets('the card shows the title, the end date and the time', (
-    tester,
-  ) async {
+  testWidgets('the card shows the name, time left from today and the next '
+      'reminder', (tester) async {
     await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 7)]);
-    expect(find.text('Washer warranty ends in 7 days'), findsOneWidget);
-    expect(find.textContaining('Warranty ends: Thursday'), findsOneWidget);
-    expect(find.textContaining('9:00 AM'), findsOneWidget);
+    expect(find.text('Washer'), findsOneWidget);
+    expect(find.text('8 days left · End date: 11/26/2026'), findsOneWidget);
+    expect(find.text('Next reminder: 11/19/2026, 9:00 AM'), findsOneWidget);
   });
 
   testWidgets('several open reminders of one item show as one card', (
@@ -160,7 +160,7 @@ void main() {
       reminder('Washer', due: today + 8, offset: 0),
     ]);
     expect(find.text('Upcoming (1)'), findsOneWidget);
-    expect(find.textContaining('Washer warranty ends'), findsOneWidget);
+    expect(find.text('Washer'), findsOneWidget);
     expect(find.textContaining('Next reminders:'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Done'), findsOneWidget);
   });
@@ -183,13 +183,10 @@ void main() {
     await pumpPage(tester, [reminder('Washer', due: today)]);
     expect(find.text('Snooze 7 days'), findsNothing);
     expect(find.text('Snooze to last day'), findsNothing);
-    await tester.drag(
-      find.text('Washer warranty ends today'),
-      const Offset(-600, 0),
-    );
+    await tester.drag(find.text('Washer'), const Offset(-600, 0));
     await tester.pumpAndSettle();
     expect(store.saves, 0);
-    expect(find.text('Washer warranty ends today'), findsOneWidget);
+    expect(find.text('Washer'), findsOneWidget);
   });
 
   testWidgets('Done moves the reminder to Done and Undo brings it back', (
@@ -231,10 +228,7 @@ void main() {
       reminder('Washer', due: today + 1, offset: 7),
       reminder('Fridge', due: today + 2, offset: 30),
     ]);
-    await tester.drag(
-      find.text('Washer warranty ends in 7 days'),
-      const Offset(600, 0),
-    );
+    await tester.drag(find.text('Washer'), const Offset(600, 0));
     await tester.pumpAndSettle();
     await confirmDialog(tester);
     expect(
@@ -242,10 +236,7 @@ void main() {
       ReminderStatus.done,
     );
 
-    await tester.drag(
-      find.text('Fridge warranty ends in 30 days'),
-      const Offset(-600, 0),
-    );
+    await tester.drag(find.text('Fridge'), const Offset(-600, 0));
     await tester.pumpAndSettle();
     await confirmDialog(tester);
     expect(store.byId('warranty:Fridge:30').reminder.snoozedUntil, today + 7);
@@ -281,18 +272,21 @@ void main() {
 
   testWidgets('tapping a card opens the item', (tester) async {
     await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 7)]);
-    await tester.tap(find.text('Washer warranty ends in 7 days'));
+    await tester.tap(find.text('Washer'));
     await tester.pumpAndSettle();
     expect(find.text('detail Washer'), findsOneWidget);
   });
 
-  testWidgets('a reminder past the warranty end says the warranty ended', (
+  testWidgets('a reminder past the warranty end says it expired', (
     tester,
   ) async {
     await pumpPage(tester, [reminder('Washer', due: today - 1)]);
     await tester.tap(find.text('Overdue (1)'));
     await tester.pumpAndSettle();
-    expect(find.text('Washer warranty has ended'), findsOneWidget);
+    expect(
+      find.text('Expired yesterday · End date: 11/17/2026'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the tab badge counts overdue plus due today', (tester) async {

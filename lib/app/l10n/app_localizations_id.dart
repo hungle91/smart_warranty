@@ -1099,29 +1099,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get remGroupLater => 'Nanti';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days hari',
-      one: '1 hari',
-    );
-    return 'Garansi $name berakhir dalam $_temp0';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return 'Garansi $name berakhir hari ini';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'Garansi berakhir: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'Pengingat berikutnya: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'Berakhir $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'Pengingat berikutnya: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'Diingatkan: $date, $time';
   }
 
   @override
@@ -1164,11 +1158,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'Geser ke kanan untuk menandai selesai';
-
-  @override
-  String remTitleEnded(String name) {
-    return 'Garansi $name telah berakhir';
-  }
 
   @override
   String get setRemSection => 'Pengingat';

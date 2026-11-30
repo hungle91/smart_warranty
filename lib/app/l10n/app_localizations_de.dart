@@ -1110,29 +1110,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get remGroupLater => 'Später';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days Tagen',
-      one: '1 Tag',
-    );
-    return 'Garantie für $name endet in $_temp0';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return 'Garantie für $name endet heute';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'Garantie endet: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'Nächste Erinnerungen: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'Ende: $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'Nächste Erinnerung: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'Letzte Erinnerung: $date, $time';
   }
 
   @override
@@ -1176,11 +1170,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get remSwipeDone =>
       'Nach rechts wischen, um als erledigt zu markieren';
-
-  @override
-  String remTitleEnded(String name) {
-    return 'Garantie für $name ist abgelaufen';
-  }
 
   @override
   String get setRemSection => 'Erinnerungen';

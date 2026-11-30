@@ -21,7 +21,8 @@ class ReminderEntry {
   /// Epoch day the reminder is due, or the day it was snoozed to.
   final int fireDay;
 
-  /// Days of warranty left, counted from the later of today and [fireDay].
+  /// Days of warranty left counted from today, as on Home. Notifications count
+  /// from [fireDay] instead, since that is the day they show.
   final int daysLeft;
 
   /// Null when the reminder cannot be snoozed any further.
@@ -72,7 +73,7 @@ ReminderBoard buildReminderBoard(
     final fireDay = r.snoozedUntil ?? r.dueDate;
     final end = s.warrantyEnd;
     final from = fireDay > today ? fireDay : today;
-    final left = end == null ? 0 : end - from;
+    final left = end == null ? 0 : end - today;
     final custom = r.type == ReminderType.custom;
     final canSnooze = custom || (end != null && r.dueDate < end && from < end);
     return ReminderEntry(

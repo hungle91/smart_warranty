@@ -1122,31 +1122,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remGroupLater => 'Позже';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days дня',
-      many: '$days дней',
-      few: '$days дня',
-      one: '$days день',
-    );
-    return 'Гарантия на «$name» закончится через $_temp0';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return 'Гарантия на «$name» заканчивается сегодня';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'Гарантия заканчивается: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'Следующие напоминания: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'Окончание: $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'Следующее напоминание: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'Напомнили: $date, $time';
   }
 
   @override
@@ -1189,11 +1181,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'Смахните вправо, чтобы отметить выполненным';
-
-  @override
-  String remTitleEnded(String name) {
-    return 'Гарантия на «$name» закончилась';
-  }
 
   @override
   String get setRemSection => 'Напоминания';

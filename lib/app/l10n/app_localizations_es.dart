@@ -1108,29 +1108,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get remGroupLater => 'Más adelante';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days días',
-      one: '1 día',
-    );
-    return 'La garantía de $name termina en $_temp0';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return 'La garantía de $name termina hoy';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'La garantía termina: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'Próximos recordatorios: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'Fin: $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'Próximo recordatorio: $date, $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'Recordado: $date, $time';
   }
 
   @override
@@ -1173,11 +1167,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'Deslice a la derecha para marcar como hecho';
-
-  @override
-  String remTitleEnded(String name) {
-    return 'La garantía de $name ha terminado';
-  }
 
   @override
   String get setRemSection => 'Recordatorios';

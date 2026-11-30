@@ -1090,29 +1090,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String get remGroupLater => 'ภายหลัง';
 
   @override
-  String remTitleDays(String name, int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days วัน',
-      one: '1 วัน',
-    );
-    return 'การรับประกัน $name จะหมดใน $_temp0';
-  }
-
-  @override
-  String remTitleToday(String name) {
-    return 'การรับประกัน $name หมดอายุวันนี้';
-  }
-
-  @override
-  String remEndsOn(String date) {
-    return 'การรับประกันสิ้นสุด: $date';
-  }
-
-  @override
   String remNextDates(String dates) {
     return 'การเตือนครั้งถัดไป: $dates';
+  }
+
+  @override
+  String remExpiresOn(String date) {
+    return 'หมดอายุ $date';
+  }
+
+  @override
+  String remNextAt(String date, String time) {
+    return 'การเตือนครั้งถัดไป: $date $time';
+  }
+
+  @override
+  String remLastAt(String date, String time) {
+    return 'เตือนแล้ว: $date $time';
   }
 
   @override
@@ -1155,11 +1149,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get remSwipeDone => 'ปัดไปทางขวาเพื่อทำเครื่องหมายว่าเสร็จแล้ว';
-
-  @override
-  String remTitleEnded(String name) {
-    return 'การรับประกัน $name สิ้นสุดแล้ว';
-  }
 
   @override
   String get setRemSection => 'การเตือน';
