@@ -30,6 +30,9 @@ class ItemSummary {
   /// Items with a warranty date: what the overview ring divides up.
   int get tracked => active + expiringSoon + expired;
 
+  /// Still covered, expiring soon included: what Reports counts too.
+  int get inWarranty => active + expiringSoon;
+
   /// One total per currency with priced items, ordered by [orderCurrencyTotals].
   final List<CurrencyTotal> values;
 }

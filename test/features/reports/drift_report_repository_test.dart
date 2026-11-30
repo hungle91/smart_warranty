@@ -99,6 +99,33 @@ void main() {
   });
 
   test(
+    'Reports and the Home summary count the same items in warranty',
+    () async {
+      for (var i = 0; i < 4; i++) {
+        await add(name: 'long $i', warrantyEnd: DateTime.utc(2028, 1, 1));
+      }
+      for (var i = 0; i < 3; i++) {
+        await add(name: 'soon $i', warrantyEnd: DateTime.utc(2026, 6, 25));
+      }
+      for (var i = 0; i < 2; i++) {
+        await add(name: 'gone $i', warrantyEnd: DateTime.utc(2026, 1, 1));
+      }
+      await add(name: 'none');
+      final home = await items
+          .watchSummary(
+            today: now,
+            expiringSoonDays: 30,
+            primaryCurrency: 'VND',
+          )
+          .first;
+      expect((home.active, home.expiringSoon, home.expired), (4, 3, 2));
+      expect(home.inWarranty, 7);
+      expect(home.tracked, 9);
+      expect((await load()).activeCount, 7);
+    },
+  );
+
+  test(
     'totals per currency, largest first, deleted and unpriced out',
     () async {
       await add(name: 'a', price: const Money(1000000, 'VND'));

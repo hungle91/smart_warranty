@@ -407,15 +407,25 @@
   "overviewTitle": "Warranty overview",
   "overviewSubtitle": "All your warranties in one place",
   "ringCaption": "in warranty",
-  "overviewRingSemantics": "{percent}% of items in warranty: {active} active, {soon} expiring soon, {expired} expired",
+  "overviewRingSemantics": "{percent}% of dated items in warranty, {inWarranty} of {tracked}: {active} with plenty of time left, {soon} expiring soon, {expired} expired",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },
+      "inWarranty": { "type": "int" },
+      "tracked": { "type": "int" },
       "active": { "type": "int" },
       "soon": { "type": "int" },
       "expired": { "type": "int" }
     }
   },
+  "overviewScope": "{tracked, plural, =1{{inWarranty} of 1 dated item in warranty} other{{inWarranty} of {tracked} dated items in warranty}}",
+  "@overviewScope": {
+    "placeholders": {
+      "inWarranty": { "type": "int" },
+      "tracked": { "type": "int" }
+    }
+  },
+  "overviewLegendActive": "Plenty of time left",
   "overviewRowSemantics": "{status}: {count}, tap to filter",
   "@overviewRowSemantics": {
     "placeholders": {

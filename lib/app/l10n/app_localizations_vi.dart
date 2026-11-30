@@ -730,12 +730,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String get overviewSubtitle => 'Mọi bảo hành của bạn trong một chỗ';
 
   @override
-  String get ringCaption => 'còn hạn';
+  String get ringCaption => 'còn bảo hành';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% đồ còn bảo hành: $active còn hạn, $soon sắp hết, $expired đã hết';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '$percent% đồ có hạn còn bảo hành, $inWarranty trên $tracked: $active còn dài hạn, $soon sắp hết, $expired đã hết';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '$inWarranty/$tracked đồ có hạn còn bảo hành';
+  }
+
+  @override
+  String get overviewLegendActive => 'Còn dài hạn';
 
   @override
   String overviewRowSemantics(String status, int count) {

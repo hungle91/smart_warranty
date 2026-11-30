@@ -37,7 +37,8 @@ class OverviewCard extends ConsumerWidget {
     final filters = ref.read(homeFiltersProvider.notifier);
     final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
     final tracked = summary.tracked;
-    final percent = tracked == 0 ? 0 : (summary.active * 100 / tracked).round();
+    final inWarranty = summary.inWarranty;
+    final percent = tracked == 0 ? 0 : (inWarranty * 100 / tracked).round();
 
     final heading = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,11 +47,14 @@ class OverviewCard extends ConsumerWidget {
           header: true,
           child: Text(l.overviewTitle, style: theme.textTheme.titleLarge),
         ),
-        if (!isComfort(context))
+        // The scope says what the percentage counts, so Comfort keeps it.
+        if (tracked > 0 || !isComfort(context))
           Padding(
             padding: const EdgeInsets.only(top: 2),
             child: Text(
-              l.overviewSubtitle,
+              tracked > 0
+                  ? l.overviewScope(inWarranty, tracked)
+                  : l.overviewSubtitle,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -66,6 +70,8 @@ class OverviewCard extends ConsumerWidget {
       caption: l.ringCaption,
       semanticsLabel: l.overviewRingSemantics(
         percent,
+        inWarranty,
+        tracked,
         summary.active,
         summary.expiringSoon,
         summary.expired,
@@ -115,7 +121,7 @@ class OverviewCard extends ConsumerWidget {
             if (tracked > 0) ...[
               const SizedBox(height: Space.md),
               legend(
-                l.statusActive,
+                l.overviewLegendActive,
                 summary.active,
                 colors.ringActive,
                 colors.active,

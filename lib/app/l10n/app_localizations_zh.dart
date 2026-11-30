@@ -723,9 +723,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ringCaption => '在保';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% 的物品在保:$active 件有效、$soon 件即将到期、$expired 件已过期';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '有日期的物品中 $percent% 在保（$tracked 件中 $inWarranty 件）：$active 件时间充裕、$soon 件即将到期、$expired 件已过期';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '有日期的 $tracked 件中 $inWarranty 件在保';
+  }
+
+  @override
+  String get overviewLegendActive => '时间充裕';
 
   @override
   String overviewRowSemantics(String status, int count) {
@@ -3159,9 +3174,24 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get ringCaption => '保固中';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% 的物品在保固中:$active 件有效、$soon 件即將到期、$expired 件已過期';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '有日期的物品中 $percent% 在保固中（$tracked 件中 $inWarranty 件）：$active 件時間充裕、$soon 件即將到期、$expired 件已過期';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '有日期的 $tracked 件中 $inWarranty 件在保固中';
+  }
+
+  @override
+  String get overviewLegendActive => '時間充裕';
 
   @override
   String overviewRowSemantics(String status, int count) {

@@ -215,7 +215,9 @@
   "overviewTitle": "보증 현황",
   "overviewSubtitle": "모든 보증을 한곳에서",
   "ringCaption": "보증 중",
-  "overviewRingSemantics": "{percent}%가 보증 중: 유효 {active}개, 곧 만료 {soon}개, 만료 {expired}개",
+  "overviewRingSemantics": "기한이 있는 항목의 {percent}%가 보증 중({tracked}개 중 {inWarranty}개): 여유 있음 {active}개, 곧 만료 {soon}개, 만료 {expired}개",
+  "overviewScope": "기한이 있는 {tracked}개 중 {inWarranty}개 보증 중",
+  "overviewLegendActive": "여유 있음",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

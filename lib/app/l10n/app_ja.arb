@@ -215,7 +215,9 @@
   "overviewTitle": "保証の概要",
   "overviewSubtitle": "すべての保証をひとつの場所で",
   "ringCaption": "保証期間内",
-  "overviewRingSemantics": "{percent}% が保証期間内: 有効 {active} 件、まもなく終了 {soon} 件、終了 {expired} 件",
+  "overviewRingSemantics": "期限のある品目の {percent}% が保証期間内（{tracked} 件中 {inWarranty} 件）: 余裕あり {active} 件、まもなく終了 {soon} 件、終了 {expired} 件",
+  "overviewScope": "期限のある {tracked} 件中 {inWarranty} 件が保証期間内",
+  "overviewLegendActive": "余裕あり",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

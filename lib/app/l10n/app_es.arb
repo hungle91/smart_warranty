@@ -215,7 +215,9 @@
   "overviewTitle": "Resumen de garantías",
   "overviewSubtitle": "Todas tus garantías en un solo lugar",
   "ringCaption": "en garantía",
-  "overviewRingSemantics": "{percent}% de los artículos en garantía: {active} vigentes, {soon} por vencer, {expired} vencidas",
+  "overviewRingSemantics": "{percent}% de los artículos con fecha en garantía, {inWarranty} de {tracked}: {active} con tiempo de sobra, {soon} por vencer, {expired} vencidas",
+  "overviewScope": "En garantía: {inWarranty} de {tracked} con fecha",
+  "overviewLegendActive": "Con tiempo de sobra",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

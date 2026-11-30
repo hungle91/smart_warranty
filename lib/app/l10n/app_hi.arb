@@ -215,7 +215,9 @@
   "overviewTitle": "वारंटी का अवलोकन",
   "overviewSubtitle": "आपकी सभी वारंटी एक ही जगह",
   "ringCaption": "वारंटी में",
-  "overviewRingSemantics": "{percent}% वस्तुएँ वारंटी में: {active} चालू, {soon} जल्द समाप्त, {expired} समाप्त",
+  "overviewRingSemantics": "तारीख वाली वस्तुओं में से {percent}% वारंटी में, {tracked} में से {inWarranty}: {active} में काफ़ी समय बाकी, {soon} जल्द समाप्त, {expired} समाप्त",
+  "overviewScope": "वारंटी में: तारीख वाली {tracked} में से {inWarranty}",
+  "overviewLegendActive": "काफ़ी समय बाकी",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

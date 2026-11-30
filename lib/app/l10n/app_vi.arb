@@ -392,8 +392,10 @@
   "seeAll": "Xem tất cả",
   "overviewTitle": "Tổng quan bảo hành",
   "overviewSubtitle": "Mọi bảo hành của bạn trong một chỗ",
-  "ringCaption": "còn hạn",
-  "overviewRingSemantics": "{percent}% đồ còn bảo hành: {active} còn hạn, {soon} sắp hết, {expired} đã hết",
+  "ringCaption": "còn bảo hành",
+  "overviewRingSemantics": "{percent}% đồ có hạn còn bảo hành, {inWarranty} trên {tracked}: {active} còn dài hạn, {soon} sắp hết, {expired} đã hết",
+  "overviewScope": "{inWarranty}/{tracked} đồ có hạn còn bảo hành",
+  "overviewLegendActive": "Còn dài hạn",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

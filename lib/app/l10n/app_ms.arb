@@ -215,7 +215,9 @@
   "overviewTitle": "Ringkasan waranti",
   "overviewSubtitle": "Semua waranti anda di satu tempat",
   "ringCaption": "dalam waranti",
-  "overviewRingSemantics": "{percent}% item dalam waranti: {active} aktif, {soon} hampir tamat, {expired} tamat",
+  "overviewRingSemantics": "{percent}% item bertarikh dalam waranti, {inWarranty} daripada {tracked}: {active} masih lama, {soon} hampir tamat, {expired} tamat",
+  "overviewScope": "{inWarranty} daripada {tracked} item bertarikh dalam waranti",
+  "overviewLegendActive": "Masih lama",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

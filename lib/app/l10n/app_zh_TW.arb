@@ -215,7 +215,9 @@
   "overviewTitle": "保固總覽",
   "overviewSubtitle": "你的所有保固,一處查看",
   "ringCaption": "保固中",
-  "overviewRingSemantics": "{percent}% 的物品在保固中:{active} 件有效、{soon} 件即將到期、{expired} 件已過期",
+  "overviewRingSemantics": "有日期的物品中 {percent}% 在保固中（{tracked} 件中 {inWarranty} 件）：{active} 件時間充裕、{soon} 件即將到期、{expired} 件已過期",
+  "overviewScope": "有日期的 {tracked} 件中 {inWarranty} 件在保固中",
+  "overviewLegendActive": "時間充裕",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

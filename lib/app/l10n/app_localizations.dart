@@ -1390,8 +1390,27 @@ abstract class AppLocalizations {
   /// No description provided for @overviewRingSemantics.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% of items in warranty: {active} active, {soon} expiring soon, {expired} expired'**
-  String overviewRingSemantics(int percent, int active, int soon, int expired);
+  /// **'{percent}% of dated items in warranty, {inWarranty} of {tracked}: {active} with plenty of time left, {soon} expiring soon, {expired} expired'**
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  );
+
+  /// No description provided for @overviewScope.
+  ///
+  /// In en, this message translates to:
+  /// **'{tracked, plural, =1{{inWarranty} of 1 dated item in warranty} other{{inWarranty} of {tracked} dated items in warranty}}'**
+  String overviewScope(int inWarranty, int tracked);
+
+  /// No description provided for @overviewLegendActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Plenty of time left'**
+  String get overviewLegendActive;
 
   /// No description provided for @overviewRowSemantics.
   ///

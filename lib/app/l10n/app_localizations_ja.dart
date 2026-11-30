@@ -726,9 +726,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ringCaption => '保証期間内';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% が保証期間内: 有効 $active 件、まもなく終了 $soon 件、終了 $expired 件';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '期限のある品目の $percent% が保証期間内（$tracked 件中 $inWarranty 件）: 余裕あり $active 件、まもなく終了 $soon 件、終了 $expired 件';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '期限のある $tracked 件中 $inWarranty 件が保証期間内';
+  }
+
+  @override
+  String get overviewLegendActive => '余裕あり';
 
   @override
   String overviewRowSemantics(String status, int count) {

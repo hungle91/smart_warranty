@@ -746,9 +746,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ringCaption => 'em garantia';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% dos itens em garantia: $active ativas, $soon a expirar, $expired expiradas';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '$percent% dos itens com data em garantia, $inWarranty de $tracked: $active com bastante tempo, $soon a expirar, $expired expiradas';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return 'Em garantia: $inWarranty de $tracked com data';
+  }
+
+  @override
+  String get overviewLegendActive => 'Com bastante tempo';
 
   @override
   String overviewRowSemantics(String status, int count) {

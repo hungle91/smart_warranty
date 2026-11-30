@@ -770,9 +770,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ringCaption => 'ضمان ساري';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent٪ من العناصر ضمانها ساري: $active ساري، $soon ينتهي قريبًا، $expired منتهٍ';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '$percent٪ من العناصر ذات التاريخ ضمانها ساري، $inWarranty من $tracked: $active أمامه وقت طويل، $soon ينتهي قريبًا، $expired منتهٍ';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return 'ضمانها ساري: $inWarranty من $tracked ذات تاريخ';
+  }
+
+  @override
+  String get overviewLegendActive => 'أمامه وقت طويل';
 
   @override
   String overviewRowSemantics(String status, int count) {

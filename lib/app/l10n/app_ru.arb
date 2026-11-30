@@ -215,7 +215,9 @@
   "overviewTitle": "Обзор гарантий",
   "overviewSubtitle": "Все ваши гарантии в одном месте",
   "ringCaption": "на гарантии",
-  "overviewRingSemantics": "{percent}% вещей на гарантии: {active} действует, {soon} скоро истекает, {expired} истекла",
+  "overviewRingSemantics": "{percent}% вещей с датой на гарантии, {inWarranty} из {tracked}: {active} ещё долго, {soon} скоро истекает, {expired} истекла",
+  "overviewScope": "На гарантии: {inWarranty} из {tracked} с датой",
+  "overviewLegendActive": "Ещё долго",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

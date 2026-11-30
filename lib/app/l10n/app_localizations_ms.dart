@@ -746,9 +746,24 @@ class AppLocalizationsMs extends AppLocalizations {
   String get ringCaption => 'dalam waranti';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% item dalam waranti: $active aktif, $soon hampir tamat, $expired tamat';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '$percent% item bertarikh dalam waranti, $inWarranty daripada $tracked: $active masih lama, $soon hampir tamat, $expired tamat';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '$inWarranty daripada $tracked item bertarikh dalam waranti';
+  }
+
+  @override
+  String get overviewLegendActive => 'Masih lama';
 
   @override
   String overviewRowSemantics(String status, int count) {

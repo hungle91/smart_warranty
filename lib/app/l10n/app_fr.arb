@@ -215,7 +215,9 @@
   "overviewTitle": "Aperçu des garanties",
   "overviewSubtitle": "Toutes vos garanties au même endroit",
   "ringCaption": "sous garantie",
-  "overviewRingSemantics": "{percent} % des articles sous garantie : {active} en cours, {soon} bientôt expirées, {expired} expirées",
+  "overviewRingSemantics": "{percent} % des articles datés sous garantie, {inWarranty} sur {tracked} : {active} encore longtemps, {soon} bientôt expirées, {expired} expirées",
+  "overviewScope": "Sous garantie : {inWarranty} sur {tracked} avec date",
+  "overviewLegendActive": "Encore longtemps",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

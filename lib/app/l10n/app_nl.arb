@@ -215,7 +215,9 @@
   "overviewTitle": "Garantieoverzicht",
   "overviewSubtitle": "Al je garanties op één plek",
   "ringCaption": "onder garantie",
-  "overviewRingSemantics": "{percent}% van de items onder garantie: {active} geldig, {soon} verloopt binnenkort, {expired} verlopen",
+  "overviewRingSemantics": "{percent}% van de items met datum onder garantie, {inWarranty} van {tracked}: {active} nog lang geldig, {soon} verloopt binnenkort, {expired} verlopen",
+  "overviewScope": "Onder garantie: {inWarranty} van {tracked} met datum",
+  "overviewLegendActive": "Nog lang geldig",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

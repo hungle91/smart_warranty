@@ -743,9 +743,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ringCaption => 'garantide';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return 'Eşyaların %$percent kadarı garantide: $active geçerli, $soon yakında bitecek, $expired bitti';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return 'Tarihli eşyaların %$percent kadarı garantide, $tracked eşyadan $inWarranty: $active uzun süre geçerli, $soon yakında bitecek, $expired bitti';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return 'Tarihli $tracked eşyadan $inWarranty tanesi garantide';
+  }
+
+  @override
+  String get overviewLegendActive => 'Uzun süre geçerli';
 
   @override
   String overviewRowSemantics(String status, int count) {

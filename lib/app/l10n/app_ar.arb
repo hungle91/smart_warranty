@@ -215,7 +215,9 @@
   "overviewTitle": "نظرة عامة على الضمان",
   "overviewSubtitle": "كل ضماناتك في مكان واحد",
   "ringCaption": "ضمان ساري",
-  "overviewRingSemantics": "{percent}٪ من العناصر ضمانها ساري: {active} ساري، {soon} ينتهي قريبًا، {expired} منتهٍ",
+  "overviewRingSemantics": "{percent}٪ من العناصر ذات التاريخ ضمانها ساري، {inWarranty} من {tracked}: {active} أمامه وقت طويل، {soon} ينتهي قريبًا، {expired} منتهٍ",
+  "overviewScope": "ضمانها ساري: {inWarranty} من {tracked} ذات تاريخ",
+  "overviewLegendActive": "أمامه وقت طويل",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

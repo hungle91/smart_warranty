@@ -51,6 +51,7 @@ void main() {
     List<Item>? list,
     Map<String, String> saved = const {},
     double textScale = 1,
+    bool comfort = false,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -72,7 +73,7 @@ void main() {
       ProviderScope(
         overrides: overrides,
         child: MaterialApp.router(
-          theme: buildTheme(Brightness.light),
+          theme: buildTheme(Brightness.light, comfort: comfort),
           locale: const Locale('vi'),
           localizationsDelegates: [
             AppLocalizations.delegate,
@@ -118,8 +119,8 @@ void main() {
     ) async {
       await pumpHome(tester);
       expect(find.text('Tổng quan bảo hành'), findsOneWidget);
-      expect(find.text('33%'), findsOneWidget);
-      expect(legendCount(tester, 'Còn bảo hành'), '1');
+      expect(find.text('67%'), findsOneWidget);
+      expect(legendCount(tester, 'Còn dài hạn'), '1');
       expect(legendCount(tester, 'Sắp hết'), '1');
       expect(legendCount(tester, 'Đã hết'), '1');
       expect(find.text('4 đồ vật'), findsOneWidget);
@@ -154,11 +155,11 @@ void main() {
       expect(find.text('+ 2 tiền tệ khác'), findsOneWidget);
     });
 
-    testWidgets('tapping "Còn bảo hành" lists exactly those items', (
+    testWidgets('tapping "Còn dài hạn" lists exactly those items', (
       tester,
     ) async {
       await pumpHome(tester);
-      await tester.tap(legend('Còn bảo hành'));
+      await tester.tap(legend('Còn dài hạn'));
       await tester.pumpAndSettle();
       expect(repo.queries.last.status, StatusFilter.active);
       expect(row('c'), findsOneWidget);
@@ -291,8 +292,56 @@ void main() {
     ) async {
       await pumpHome(tester, list: [item('d', 'Điện thoại')]);
       expect(find.byType(WarrantyRing), findsNothing);
-      expect(find.text('Còn bảo hành'), findsNothing);
+      expect(find.text('Còn dài hạn'), findsNothing);
+      expect(find.text('Mọi bảo hành của bạn trong một chỗ'), findsOneWidget);
+      expect(find.textContaining('đồ có hạn'), findsNothing);
       expect(find.textContaining('1 đồ vật'), findsOneWidget);
+    });
+
+    group('counts expiring soon as in warranty, like Reports (#90)', () {
+      final mix = [
+        for (var i = 0; i < 4; i++)
+          item('a$i', 'Dài hạn $i', end: DateTime.utc(2028, 1, 1)),
+        for (var i = 0; i < 3; i++)
+          item('s$i', 'Sắp hết $i', end: DateTime.utc(2026, 6, 25)),
+        for (var i = 0; i < 2; i++)
+          item('x$i', 'Đã hết $i', end: DateTime.utc(2026, 1, 1)),
+        item('n', 'Không hạn'),
+      ];
+
+      testWidgets('ring, scope line and legend agree on 7 of 9', (
+        tester,
+      ) async {
+        await pumpHome(tester, list: mix);
+        expect(find.text('78%'), findsOneWidget);
+        expect(
+          find.descendant(of: card(), matching: find.text('còn bảo hành')),
+          findsOneWidget,
+        );
+        expect(find.text('7/9 đồ có hạn còn bảo hành'), findsOneWidget);
+        expect(find.text('Mọi bảo hành của bạn trong một chỗ'), findsNothing);
+        expect(legendCount(tester, 'Còn dài hạn'), '4');
+        expect(legendCount(tester, 'Sắp hết'), '3');
+        expect(legendCount(tester, 'Đã hết'), '2');
+      });
+
+      testWidgets('the screen reader hears the same numbers', (tester) async {
+        final handle = tester.ensureSemantics();
+        await pumpHome(tester, list: mix);
+        expect(
+          find.bySemanticsLabel(
+            '78% đồ có hạn còn bảo hành, 7 trên 9: '
+            '4 còn dài hạn, 3 sắp hết, 2 đã hết',
+          ),
+          findsOneWidget,
+        );
+        handle.dispose();
+      });
+
+      testWidgets('the scope line stays in Comfort View', (tester) async {
+        await pumpHome(tester, list: mix, comfort: true);
+        expect(find.text('7/9 đồ có hạn còn bảo hành'), findsOneWidget);
+      });
     });
 
     testWidgets('is not shown without any item', (tester) async {
@@ -312,7 +361,8 @@ void main() {
       await pumpHome(tester);
       expect(
         find.bySemanticsLabel(
-          '33% đồ còn bảo hành: 1 còn hạn, 1 sắp hết, 1 đã hết',
+          '67% đồ có hạn còn bảo hành, 2 trên 3: '
+          '1 còn dài hạn, 1 sắp hết, 1 đã hết',
         ),
         findsOneWidget,
       );

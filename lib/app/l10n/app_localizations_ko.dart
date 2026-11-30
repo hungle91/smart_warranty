@@ -725,9 +725,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ringCaption => '보증 중';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent%가 보증 중: 유효 $active개, 곧 만료 $soon개, 만료 $expired개';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '기한이 있는 항목의 $percent%가 보증 중($tracked개 중 $inWarranty개): 여유 있음 $active개, 곧 만료 $soon개, 만료 $expired개';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '기한이 있는 $tracked개 중 $inWarranty개 보증 중';
+  }
+
+  @override
+  String get overviewLegendActive => '여유 있음';
 
   @override
   String overviewRowSemantics(String status, int count) {

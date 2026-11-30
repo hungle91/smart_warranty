@@ -215,7 +215,9 @@
   "overviewTitle": "Przegląd gwarancji",
   "overviewSubtitle": "Wszystkie Twoje gwarancje w jednym miejscu",
   "ringCaption": "na gwarancji",
-  "overviewRingSemantics": "{percent}% przedmiotów na gwarancji: {active} aktywnych, {soon} wkrótce wygasa, {expired} wygasło",
+  "overviewRingSemantics": "{percent}% przedmiotów z datą na gwarancji, {inWarranty} z {tracked}: {active} jeszcze długo, {soon} wkrótce wygasa, {expired} wygasło",
+  "overviewScope": "Na gwarancji: {inWarranty} z {tracked} z datą",
+  "overviewLegendActive": "Jeszcze długo",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

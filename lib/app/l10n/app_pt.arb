@@ -215,7 +215,9 @@
   "overviewTitle": "Resumo das garantias",
   "overviewSubtitle": "Todas as suas garantias num só lugar",
   "ringCaption": "em garantia",
-  "overviewRingSemantics": "{percent}% dos itens em garantia: {active} ativas, {soon} a expirar, {expired} expiradas",
+  "overviewRingSemantics": "{percent}% dos itens com data em garantia, {inWarranty} de {tracked}: {active} com bastante tempo, {soon} a expirar, {expired} expiradas",
+  "overviewScope": "Em garantia: {inWarranty} de {tracked} com data",
+  "overviewLegendActive": "Com bastante tempo",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

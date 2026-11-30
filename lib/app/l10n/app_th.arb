@@ -215,7 +215,9 @@
   "overviewTitle": "ภาพรวมการรับประกัน",
   "overviewSubtitle": "การรับประกันทั้งหมดของคุณในที่เดียว",
   "ringCaption": "ในประกัน",
-  "overviewRingSemantics": "{percent}% ของรายการอยู่ในประกัน: {active} ยังคุ้มครอง, {soon} ใกล้หมด, {expired} หมดแล้ว",
+  "overviewRingSemantics": "{percent}% ของรายการที่มีวันหมดอยู่ในประกัน, {inWarranty} จาก {tracked}: {active} ยังอีกนาน, {soon} ใกล้หมด, {expired} หมดแล้ว",
+  "overviewScope": "{inWarranty} จาก {tracked} รายการที่มีวันหมดอยู่ในประกัน",
+  "overviewLegendActive": "ยังอีกนาน",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },

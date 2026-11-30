@@ -740,9 +740,24 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ringCaption => 'ในประกัน';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% ของรายการอยู่ในประกัน: $active ยังคุ้มครอง, $soon ใกล้หมด, $expired หมดแล้ว';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '$percent% ของรายการที่มีวันหมดอยู่ในประกัน, $inWarranty จาก $tracked: $active ยังอีกนาน, $soon ใกล้หมด, $expired หมดแล้ว';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return '$inWarranty จาก $tracked รายการที่มีวันหมดอยู่ในประกัน';
+  }
+
+  @override
+  String get overviewLegendActive => 'ยังอีกนาน';
 
   @override
   String overviewRowSemantics(String status, int count) {

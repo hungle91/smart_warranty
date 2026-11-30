@@ -759,9 +759,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ringCaption => 'на гарантии';
 
   @override
-  String overviewRingSemantics(int percent, int active, int soon, int expired) {
-    return '$percent% вещей на гарантии: $active действует, $soon скоро истекает, $expired истекла';
+  String overviewRingSemantics(
+    int percent,
+    int inWarranty,
+    int tracked,
+    int active,
+    int soon,
+    int expired,
+  ) {
+    return '$percent% вещей с датой на гарантии, $inWarranty из $tracked: $active ещё долго, $soon скоро истекает, $expired истекла';
   }
+
+  @override
+  String overviewScope(int inWarranty, int tracked) {
+    return 'На гарантии: $inWarranty из $tracked с датой';
+  }
+
+  @override
+  String get overviewLegendActive => 'Ещё долго';
 
   @override
   String overviewRowSemantics(String status, int count) {

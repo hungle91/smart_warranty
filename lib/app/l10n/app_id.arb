@@ -215,7 +215,9 @@
   "overviewTitle": "Ringkasan garansi",
   "overviewSubtitle": "Semua garansi Anda di satu tempat",
   "ringCaption": "masih garansi",
-  "overviewRingSemantics": "{percent}% barang masih bergaransi: {active} aktif, {soon} segera habis, {expired} habis",
+  "overviewRingSemantics": "{percent}% barang bertanggal masih bergaransi, {inWarranty} dari {tracked}: {active} masih lama, {soon} segera habis, {expired} habis",
+  "overviewScope": "{inWarranty} dari {tracked} barang bertanggal masih bergaransi",
+  "overviewLegendActive": "Masih lama",
   "@overviewRingSemantics": {
     "placeholders": {
       "percent": { "type": "int" },
