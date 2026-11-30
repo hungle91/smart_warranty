@@ -1293,6 +1293,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanReviewTitle => 'ตรวจสอบรายละเอียด';
 
   @override
+  String get scanDiscardTitle => 'ละทิ้งข้อมูลที่สแกนหรือไม่';
+
+  @override
   String get scanReading => 'กำลังอ่านใบเสร็จ…';
 
   @override

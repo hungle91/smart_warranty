@@ -1271,6 +1271,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanReviewTitle => 'Kiểm tra thông tin';
 
   @override
+  String get scanDiscardTitle => 'Bỏ thông tin đã quét?';
+
+  @override
   String get scanReading => 'Đang đọc hóa đơn…';
 
   @override

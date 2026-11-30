@@ -1301,6 +1301,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanReviewTitle => 'विवरण जांचें';
 
   @override
+  String get scanDiscardTitle => 'स्कैन की गई जानकारी छोड़ें?';
+
+  @override
   String get scanReading => 'रसीद पढ़ी जा रही है…';
 
   @override

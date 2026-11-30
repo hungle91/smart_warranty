@@ -375,6 +375,7 @@
   "remErrPast": "Kies vandaag of een latere datum",
   "remErrRepeat": "Gebruik een getal van 1 tot 365",
   "scanReviewTitle": "Gegevens controleren",
+  "scanDiscardTitle": "Gescande gegevens verwerpen?",
   "scanReading": "Bon wordt gelezen…",
   "scanFoundCount": "{count} gegevens gevonden",
   "scanFromReceipt": "Van de bon",

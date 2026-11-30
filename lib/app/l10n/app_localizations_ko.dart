@@ -1270,6 +1270,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanReviewTitle => '내용 확인';
 
   @override
+  String get scanDiscardTitle => '스캔한 정보를 버릴까요?';
+
+  @override
   String get scanReading => '영수증을 읽는 중…';
 
   @override

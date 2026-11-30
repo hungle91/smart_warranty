@@ -1311,6 +1311,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanReviewTitle => 'Gegevens controleren';
 
   @override
+  String get scanDiscardTitle => 'Gescande gegevens verwerpen?';
+
+  @override
   String get scanReading => 'Bon wordt gelezen…';
 
   @override

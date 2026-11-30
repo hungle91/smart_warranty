@@ -375,6 +375,7 @@
   "remErrPast": "오늘 또는 이후 날짜를 선택해 주세요",
   "remErrRepeat": "1~365 사이의 숫자를 입력해 주세요",
   "scanReviewTitle": "내용 확인",
+  "scanDiscardTitle": "스캔한 정보를 버릴까요?",
   "scanReading": "영수증을 읽는 중…",
   "scanFoundCount": "정보 {count}개를 찾았어요",
   "scanFromReceipt": "영수증에서",

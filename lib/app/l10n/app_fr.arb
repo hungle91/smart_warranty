@@ -375,6 +375,7 @@
   "remErrPast": "Choisissez aujourd’hui ou une date ultérieure",
   "remErrRepeat": "Utilisez un nombre de 1 à 365",
   "scanReviewTitle": "Vérifier les détails",
+  "scanDiscardTitle": "Abandonner les informations numérisées ?",
   "scanReading": "Lecture du reçu…",
   "scanFoundCount": "{count} informations trouvées",
   "scanFromReceipt": "Depuis le reçu",

@@ -1343,6 +1343,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanReviewTitle => 'مراجعة التفاصيل';
 
   @override
+  String get scanDiscardTitle => 'تجاهل البيانات الممسوحة؟';
+
+  @override
   String get scanReading => 'جارٍ قراءة الإيصال…';
 
   @override

@@ -145,6 +145,33 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     context.pushReplacement('/item/new?source=scan');
   }
 
+  Future<void> _confirmDiscard() async {
+    // Once saved, _save attaches the photo and closes the page itself.
+    final view = ref.read(itemFormProvider(_args!.form));
+    if (view.saving || view.saved) return;
+    final l = AppLocalizations.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text(l.scanDiscardTitle),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.discardConfirm),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l.discardKeepEditing),
+          ),
+        ],
+      ),
+    );
+    if (discard == true) {
+      await _form.discardDraft();
+      if (mounted) Navigator.of(context).pop();
+    }
+  }
+
   Future<void> _save() async {
     if (_finishing) return;
     final outcome = await _form.submit();
@@ -235,58 +262,66 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     final errors = _form.visibleErrors;
     final reading = review.phase == ScanPhase.reading;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.scanReviewTitle)),
-      // Not a lazy ListView: revealField needs every field built.
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(Space.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _ReceiptImage(
-              image: review.image,
-              thumbnail: strip.staged.isEmpty
-                  ? null
-                  : strip.staged.last.thumbnail,
-              reading: reading,
-            ),
-            const SizedBox(height: Space.md),
-            if (reading)
-              const _Skeleton()
-            else
-              ..._body(l, view, review, errors),
-          ],
+    // The page always holds a picked receipt, so leaving always asks. Save
+    // leaves through Navigator.pop, which PopScope does not block.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmDiscard();
+      },
+      child: Scaffold(
+        appBar: AppBar(title: Text(l.scanReviewTitle)),
+        // Not a lazy ListView: revealField needs every field built.
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(Space.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _ReceiptImage(
+                image: review.image,
+                thumbnail: strip.staged.isEmpty
+                    ? null
+                    : strip.staged.last.thumbnail,
+                reading: reading,
+              ),
+              const SizedBox(height: Space.md),
+              if (reading)
+                const _Skeleton()
+              else
+                ..._body(l, view, review, errors),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: reading || review.phase == ScanPhase.empty
-          ? null
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(Space.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    PrimaryBar(
-                      label: l.actionSave,
-                      saving: view.saving,
-                      onPressed: _save,
-                    ),
-                    TextButton(
-                      onPressed: _openForm,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(l.scanMoreDetails),
-                          const SizedBox(width: Space.xs),
-                          const Icon(AppIcons.caretRight, size: 16),
-                        ],
+        bottomNavigationBar: reading || review.phase == ScanPhase.empty
+            ? null
+            : SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.lg),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      PrimaryBar(
+                        label: l.actionSave,
+                        saving: view.saving,
+                        onPressed: _save,
                       ),
-                    ),
-                  ],
+                      TextButton(
+                        onPressed: _openForm,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(l.scanMoreDetails),
+                            const SizedBox(width: Space.xs),
+                            const Icon(AppIcons.caretRight, size: 16),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+      ),
     );
   }
 

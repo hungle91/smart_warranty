@@ -375,6 +375,7 @@
   "remErrPast": "Wählen Sie heute oder ein späteres Datum",
   "remErrRepeat": "Verwenden Sie eine Zahl von 1 bis 365",
   "scanReviewTitle": "Details prüfen",
+  "scanDiscardTitle": "Gescannte Angaben verwerfen?",
   "scanReading": "Beleg wird gelesen…",
   "scanFoundCount": "{count} Angaben gefunden",
   "scanFromReceipt": "Vom Beleg",

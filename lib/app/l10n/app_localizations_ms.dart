@@ -1303,6 +1303,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanReviewTitle => 'Semak butiran';
 
   @override
+  String get scanDiscardTitle => 'Buang maklumat yang diimbas?';
+
+  @override
   String get scanReading => 'Membaca resit…';
 
   @override

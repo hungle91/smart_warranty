@@ -375,6 +375,7 @@
   "remErrPast": "Wybierz dzisiejszą lub późniejszą datę",
   "remErrRepeat": "Wpisz liczbę od 1 do 365",
   "scanReviewTitle": "Sprawdź dane",
+  "scanDiscardTitle": "Odrzucić zeskanowane dane?",
   "scanReading": "Odczytywanie paragonu…",
   "scanFoundCount": "Znaleziono danych: {count}",
   "scanFromReceipt": "Z paragonu",

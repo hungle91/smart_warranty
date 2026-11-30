@@ -47,6 +47,7 @@ void main() {
   late FakeOcrGateway ocr;
   late FakeUsageReporter reporter;
   late FakeCameraPermissionGateway camera;
+  late FakeDraftStore drafts;
   late ProviderContainer container;
 
   Future<void> pumpReview(
@@ -70,10 +71,11 @@ void main() {
       ..gate = gate;
     reporter = FakeUsageReporter();
     camera = FakeCameraPermissionGateway()..state = CameraPermission.granted;
+    drafts = FakeDraftStore();
     final overrides = <Override>[
       ...backend.overrides,
       itemRepositoryProvider.overrideWithValue(repo),
-      draftStoreProvider.overrideWithValue(FakeDraftStore()),
+      draftStoreProvider.overrideWithValue(drafts),
       classifierRepositoryProvider.overrideWith(
         (ref, kind) => FakeClassifierRepo(),
       ),
@@ -288,19 +290,108 @@ void main() {
     expect(find.text('Đã tìm thấy 5 thông tin'), findsOneWidget);
   });
 
-  testWidgets('leaving while the receipt is being read reports nothing', (
-    tester,
-  ) async {
-    final gate = Completer<void>();
-    await pumpReview(tester, gate: gate);
-    GoRouter.of(tester.element(find.byType(ScanReviewPage))).pop();
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(ScanReviewPage), findsNothing);
-    gate.complete();
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(reporter.reports, isEmpty);
+  group('Back', () {
+    const title = 'Bỏ thông tin đã quét?';
+    final discard = find.widgetWithText(TextButton, 'Bỏ');
+
+    Future<void> back(WidgetTester tester) async {
+      await tester.tap(find.byType(BackButton));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    testWidgets('while reading asks, and Discard leaves without a charge', (
+      tester,
+    ) async {
+      final gate = Completer<void>();
+      await pumpReview(tester, gate: gate);
+      await back(tester);
+      expect(find.text(title), findsOneWidget);
+      await tester.tap(discard);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(ScanReviewPage), findsNothing);
+      gate.complete();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(reporter.reports, isEmpty);
+    });
+
+    testWidgets('after reading asks, and Keep editing keeps everything', (
+      tester,
+    ) async {
+      await pumpReview(tester);
+      await back(tester);
+      expect(find.text(title), findsOneWidget);
+      await tester.tap(find.text('Tiếp tục sửa'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ScanReviewPage), findsOneWidget);
+      expect(find.text('QA55Q60D'), findsOneWidget);
+      expect(
+        container.read(attachmentStripProvider(null)).staged,
+        hasLength(1),
+      );
+      expect(backend.discarded, isEmpty);
+      expect(reporter.reports, [true]);
+    });
+
+    testWidgets('after an edit, Discard clears the draft and the photo', (
+      tester,
+    ) async {
+      await pumpReview(tester);
+      await tester.enterText(field('Model'), 'QA65Q60D');
+      await tester.pump(const Duration(seconds: 2));
+      expect(drafts.drafts['new']?.model, 'QA65Q60D');
+      await back(tester);
+      await tester.tap(discard);
+      await tester.pumpAndSettle();
+      expect(find.byType(ScanReviewPage), findsNothing);
+      expect(drafts.drafts, isEmpty);
+      expect(backend.discarded, hasLength(1));
+      expect(reporter.reports, [true]);
+    });
+
+    testWidgets('after Save leaves without asking', (tester) async {
+      await pumpReview(tester);
+      await tester.enterText(field('Tên đồ *'), 'Tivi Samsung');
+      await tester.tap(find.text('Lưu'));
+      await tester.pumpAndSettle();
+      expect(repo.created, hasLength(1));
+      expect(find.text(title), findsNothing);
+      expect(find.byType(ScanReviewPage), findsNothing);
+    });
+
+    testWidgets('while the photo is attached after Save is ignored', (
+      tester,
+    ) async {
+      await pumpReview(tester);
+      backend.applyGate = Completer<void>();
+      await tester.enterText(field('Tên đồ *'), 'Tivi Samsung');
+      await tester.tap(find.text('Lưu'));
+      await tester.pump();
+      await back(tester);
+      expect(find.text(title), findsNothing);
+      expect(find.byType(ScanReviewPage), findsOneWidget);
+      expect(backend.discarded, isEmpty);
+      backend.applyGate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ScanReviewPage), findsNothing);
+      expect(backend.applied, hasLength(1));
+    });
+
+    // Why the manual form offered no draft after leaving a scan (#89).
+    testWidgets('closing the page any way drops the new-item draft', (
+      tester,
+    ) async {
+      await pumpReview(tester);
+      await tester.enterText(field('Model'), 'QA65Q60D');
+      await tester.pump(const Duration(seconds: 2));
+      expect(drafts.drafts, contains('new'));
+      Navigator.of(tester.element(find.byType(ScanReviewPage))).pop();
+      await tester.pumpAndSettle();
+      expect(find.byType(ScanReviewPage), findsNothing);
+      expect(drafts.drafts, isEmpty);
+    });
   });
 
   testWidgets('a different reading of a filled field is offered, then used', (

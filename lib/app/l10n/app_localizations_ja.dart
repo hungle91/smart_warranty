@@ -1270,6 +1270,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanReviewTitle => '内容を確認';
 
   @override
+  String get scanDiscardTitle => '読み取った内容を破棄しますか？';
+
+  @override
   String get scanReading => 'レシートを読み取っています…';
 
   @override

@@ -1266,6 +1266,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanReviewTitle => '核对信息';
 
   @override
+  String get scanDiscardTitle => '放弃扫描的信息？';
+
+  @override
   String get scanReading => '正在识别收据…';
 
   @override
@@ -3702,6 +3705,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scanReviewTitle => '檢查詳細資料';
+
+  @override
+  String get scanDiscardTitle => '要捨棄掃描的資訊嗎？';
 
   @override
   String get scanReading => '正在讀取收據…';

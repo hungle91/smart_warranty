@@ -375,6 +375,7 @@
   "remErrPast": "Выберите сегодняшнюю или более позднюю дату",
   "remErrRepeat": "Введите число от 1 до 365",
   "scanReviewTitle": "Проверьте данные",
+  "scanDiscardTitle": "Отменить отсканированные данные?",
   "scanReading": "Читаем чек…",
   "scanFoundCount": "Найдено данных: {count}",
   "scanFromReceipt": "Из чека",

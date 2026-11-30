@@ -1315,6 +1315,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanReviewTitle => 'Details prüfen';
 
   @override
+  String get scanDiscardTitle => 'Gescannte Angaben verwerfen?';
+
+  @override
   String get scanReading => 'Beleg wird gelesen…';
 
   @override

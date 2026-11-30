@@ -375,6 +375,7 @@
   "remErrPast": "Elija hoy o una fecha posterior",
   "remErrRepeat": "Use un número del 1 al 365",
   "scanReviewTitle": "Revisar detalles",
+  "scanDiscardTitle": "¿Descartar los datos escaneados?",
   "scanReading": "Leyendo el recibo…",
   "scanFoundCount": "Se encontraron {count} datos",
   "scanFromReceipt": "Del recibo",

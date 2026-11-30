@@ -1328,6 +1328,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanReviewTitle => 'Проверьте данные';
 
   @override
+  String get scanDiscardTitle => 'Отменить отсканированные данные?';
+
+  @override
   String get scanReading => 'Читаем чек…';
 
   @override

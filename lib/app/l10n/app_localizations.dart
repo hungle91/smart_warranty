@@ -2263,6 +2263,12 @@ abstract class AppLocalizations {
   /// **'Review details'**
   String get scanReviewTitle;
 
+  /// No description provided for @scanDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard scanned details?'**
+  String get scanDiscardTitle;
+
   /// No description provided for @scanReading.
   ///
   /// In en, this message translates to:

@@ -1328,6 +1328,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scanReviewTitle => 'Sprawdź dane';
 
   @override
+  String get scanDiscardTitle => 'Odrzucić zeskanowane dane?';
+
+  @override
   String get scanReading => 'Odczytywanie paragonu…';
 
   @override

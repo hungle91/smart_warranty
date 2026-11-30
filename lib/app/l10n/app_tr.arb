@@ -375,6 +375,7 @@
   "remErrPast": "Bugünü veya sonraki bir tarihi seçin",
   "remErrRepeat": "1 ile 365 arasında bir sayı girin",
   "scanReviewTitle": "Bilgileri gözden geçirin",
+  "scanDiscardTitle": "Taranan bilgiler silinsin mi?",
   "scanReading": "Fiş okunuyor…",
   "scanFoundCount": "{count} bilgi bulundu",
   "scanFromReceipt": "Fişten",

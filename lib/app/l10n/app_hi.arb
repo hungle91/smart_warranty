@@ -375,6 +375,7 @@
   "remErrPast": "आज या उसके बाद की तारीख चुनें",
   "remErrRepeat": "1 से 365 के बीच की संख्या दर्ज करें",
   "scanReviewTitle": "विवरण जांचें",
+  "scanDiscardTitle": "स्कैन की गई जानकारी छोड़ें?",
   "scanReading": "रसीद पढ़ी जा रही है…",
   "scanFoundCount": "{count} विवरण मिले",
   "scanFromReceipt": "रसीद से",

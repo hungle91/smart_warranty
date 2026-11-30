@@ -375,6 +375,7 @@
   "remErrPast": "اختر اليوم أو تاريخًا لاحقًا",
   "remErrRepeat": "استخدم رقمًا من 1 إلى 365",
   "scanReviewTitle": "مراجعة التفاصيل",
+  "scanDiscardTitle": "تجاهل البيانات الممسوحة؟",
   "scanReading": "جارٍ قراءة الإيصال…",
   "scanFoundCount": "تم العثور على {count} تفاصيل",
   "scanFromReceipt": "من الإيصال",

@@ -375,6 +375,7 @@
   "remErrPast": "Pilih hari ini atau tarikh selepasnya",
   "remErrRepeat": "Gunakan nombor dari 1 hingga 365",
   "scanReviewTitle": "Semak butiran",
+  "scanDiscardTitle": "Buang maklumat yang diimbas?",
   "scanReading": "Membaca resit…",
   "scanFoundCount": "{count} butiran ditemui",
   "scanFromReceipt": "Daripada resit",

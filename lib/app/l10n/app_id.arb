@@ -375,6 +375,7 @@
   "remErrPast": "Pilih hari ini atau tanggal setelahnya",
   "remErrRepeat": "Gunakan angka 1 sampai 365",
   "scanReviewTitle": "Periksa detail",
+  "scanDiscardTitle": "Buang info hasil pindaian?",
   "scanReading": "Membaca struk…",
   "scanFoundCount": "Ditemukan {count} detail",
   "scanFromReceipt": "Dari struk",

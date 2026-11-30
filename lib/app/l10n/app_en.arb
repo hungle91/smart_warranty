@@ -871,6 +871,7 @@
   "remErrPast": "Choose today or a later date",
   "remErrRepeat": "Use a number from 1 to 365",
   "scanReviewTitle": "Review details",
+  "scanDiscardTitle": "Discard scanned details?",
   "scanReading": "Reading the receipt…",
   "scanFoundCount": "Found {count} details",
   "scanFromReceipt": "From receipt",

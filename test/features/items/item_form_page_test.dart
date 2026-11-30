@@ -677,6 +677,28 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets('closing while photos are attached after Save is ignored', (
+      tester,
+    ) async {
+      await openForm(tester);
+      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await type(tester, 'Tên đồ', 'Tủ lạnh');
+      attachments.applyGate = Completer<void>();
+      await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
+      await tester.pump();
+      await tester.tap(find.byIcon(AppIcons.x));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Bỏ thay đổi?'), findsNothing);
+      expect(find.byType(ItemFormPage), findsOneWidget);
+      expect(attachments.discarded, isEmpty);
+      attachments.applyGate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ItemFormPage), findsNothing);
+      expect(find.text('open'), findsOneWidget);
+      expect(attachments.applied, hasLength(1));
+    });
   });
 
   group('semantics', () {

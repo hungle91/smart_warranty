@@ -375,6 +375,7 @@
   "remErrPast": "今日以降の日付を選んでください",
   "remErrRepeat": "1〜365の数字を入力してください",
   "scanReviewTitle": "内容を確認",
+  "scanDiscardTitle": "読み取った内容を破棄しますか？",
   "scanReading": "レシートを読み取っています…",
   "scanFoundCount": "{count}件の情報が見つかりました",
   "scanFromReceipt": "レシートから",

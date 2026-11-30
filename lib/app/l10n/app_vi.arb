@@ -667,6 +667,7 @@
   "remErrPast": "Chọn hôm nay hoặc ngày sau",
   "remErrRepeat": "Nhập số từ 1 đến 365",
   "scanReviewTitle": "Kiểm tra thông tin",
+  "scanDiscardTitle": "Bỏ thông tin đã quét?",
   "scanReading": "Đang đọc hóa đơn…",
   "scanFoundCount": "Đã tìm thấy {count} thông tin",
   "scanFromReceipt": "Từ hóa đơn",

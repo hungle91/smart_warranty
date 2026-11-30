@@ -375,6 +375,7 @@
   "remErrPast": "請選擇今天或之後的日期",
   "remErrRepeat": "請輸入 1 至 365 的數字",
   "scanReviewTitle": "檢查詳細資料",
+  "scanDiscardTitle": "要捨棄掃描的資訊嗎？",
   "scanReading": "正在讀取收據…",
   "scanFoundCount": "找到 {count} 項資料",
   "scanFromReceipt": "來自收據",

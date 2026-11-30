@@ -1311,6 +1311,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanReviewTitle => 'Revisar detalhes';
 
   @override
+  String get scanDiscardTitle => 'Descartar os dados digitalizados?';
+
+  @override
   String get scanReading => 'Lendo o recibo…';
 
   @override

@@ -1303,6 +1303,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanReviewTitle => 'Periksa detail';
 
   @override
+  String get scanDiscardTitle => 'Buang info hasil pindaian?';
+
+  @override
   String get scanReading => 'Membaca struk…';
 
   @override

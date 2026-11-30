@@ -146,6 +146,7 @@ class _FakeApply implements ApplyAttachmentChanges {
       removeIds.toList(),
       [for (final a in add) a.kind],
     ));
+    await backend.applyGate?.future;
     return backend.applyFailures;
   }
 
@@ -179,6 +180,7 @@ class FakeAttachmentBackend {
   final images = <String, Uint8List>{};
   AppFailure? stageFailure;
   AppFailure? addFailure;
+  Completer<void>? applyGate;
   int applyFailures = 0;
 
   List<Override> get overrides => [

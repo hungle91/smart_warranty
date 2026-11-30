@@ -1298,6 +1298,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanReviewTitle => 'Bilgileri gözden geçirin';
 
   @override
+  String get scanDiscardTitle => 'Taranan bilgiler silinsin mi?';
+
+  @override
   String get scanReading => 'Fiş okunuyor…';
 
   @override

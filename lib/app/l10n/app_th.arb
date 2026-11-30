@@ -375,6 +375,7 @@
   "remErrPast": "เลือกวันนี้หรือวันที่หลังจากนี้",
   "remErrRepeat": "ใช้ตัวเลขตั้งแต่ 1 ถึง 365",
   "scanReviewTitle": "ตรวจสอบรายละเอียด",
+  "scanDiscardTitle": "ละทิ้งข้อมูลที่สแกนหรือไม่",
   "scanReading": "กำลังอ่านใบเสร็จ…",
   "scanFoundCount": "พบ {count} รายละเอียด",
   "scanFromReceipt": "จากใบเสร็จ",

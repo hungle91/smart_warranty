@@ -375,6 +375,7 @@
   "remErrPast": "请选择今天或之后的日期",
   "remErrRepeat": "请输入 1 到 365 之间的数字",
   "scanReviewTitle": "核对信息",
+  "scanDiscardTitle": "放弃扫描的信息？",
   "scanReading": "正在识别收据…",
   "scanFoundCount": "识别到 {count} 项信息",
   "scanFromReceipt": "来自收据",

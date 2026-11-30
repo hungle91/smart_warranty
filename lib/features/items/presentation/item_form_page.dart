@@ -347,7 +347,9 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   }
 
   Future<void> _confirmDiscard() async {
-    if (ref.read(itemFormProvider(_args)).saving) return;
+    // Once saved, _save attaches the photos and closes the page itself.
+    final view = ref.read(itemFormProvider(_args));
+    if (view.saving || view.saved) return;
     final l = AppLocalizations.of(context);
     final discard = await showDialog<bool>(
       context: context,
@@ -519,7 +521,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         scheme.primary;
 
     return PopScope(
-      canPop: view.saved || (!view.dirty && !strip.hasChanges && !view.saving),
+      canPop: !view.saved && !view.dirty && !strip.hasChanges && !view.saving,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmDiscard();
       },
