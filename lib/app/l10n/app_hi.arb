@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "\"जल्द समाप्त होगी\" की सीमा",
   "settingsExpiringHint": "जिन सामान की वारंटी इतने दिनों के भीतर समाप्त होती है, उन्हें जल्द समाप्त होने वाला माना जाता है।",
   "attentionTitle": "ध्यान देने योग्य",
-  "seeAll": "सभी देखें",
-  "overviewTitle": "वारंटी का अवलोकन",
   "overviewSubtitle": "आपकी सभी वारंटी एक ही जगह",
   "ringCaption": "वारंटी में",
   "overviewRingSemantics": "तारीख वाली वस्तुओं में से {percent}% वारंटी में, {tracked} में से {inWarranty}: {active} में काफ़ी समय बाकी, {soon} जल्द समाप्त, {expired} समाप्त",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "कुल मूल्य",
   "daysCount": "{count, plural, =1{1 दिन} other{{count} दिन}}",
   "tileItems": "{count, plural, =1{1 सामान} other{{count} सामान}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 अन्य मुद्रा} other{{count} अन्य मुद्राएं}}",
-  "tileValueNone": "अभी कोई कीमत नहीं है",
   "reportsTotalTitle": "खरीदी गई चीज़ों का कुल मूल्य",
   "reportsAddPrice": "कुल मूल्य देखने के लिए खरीद की कीमत जोड़ें",
   "reportsActive": "{count} वारंटी में",

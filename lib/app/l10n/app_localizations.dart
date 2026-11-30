@@ -1363,18 +1363,6 @@ abstract class AppLocalizations {
   /// **'Needs attention'**
   String get attentionTitle;
 
-  /// No description provided for @seeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get seeAll;
-
-  /// No description provided for @overviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Warranty overview'**
-  String get overviewTitle;
-
   /// No description provided for @overviewSubtitle.
   ///
   /// In en, this message translates to:
@@ -1418,12 +1406,6 @@ abstract class AppLocalizations {
   /// **'{status}: {count}, tap to filter'**
   String overviewRowSemantics(String status, int count);
 
-  /// No description provided for @tileValueLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Total value'**
-  String get tileValueLabel;
-
   /// No description provided for @daysCount.
   ///
   /// In en, this message translates to:
@@ -1435,18 +1417,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item} other{{count} items}}'**
   String tileItems(int count);
-
-  /// No description provided for @tileOtherCurrencies.
-  ///
-  /// In en, this message translates to:
-  /// **'+ {count, plural, =1{1 other currency} other{{count} other currencies}}'**
-  String tileOtherCurrencies(int count);
-
-  /// No description provided for @tileValueNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No prices yet'**
-  String get tileValueNone;
 
   /// No description provided for @reportsTotalTitle.
   ///

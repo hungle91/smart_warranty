@@ -714,12 +714,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attentionTitle => '要確認';
 
   @override
-  String get seeAll => 'すべて表示';
-
-  @override
-  String get overviewTitle => '保証の概要';
-
-  @override
   String get overviewSubtitle => 'すべての保証をひとつの場所で';
 
   @override
@@ -751,9 +745,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => '合計金額';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -772,19 +763,6 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '他の通貨$count種類',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => '価格がまだありません';
 
   @override
   String get reportsTotalTitle => '購入品の合計金額';

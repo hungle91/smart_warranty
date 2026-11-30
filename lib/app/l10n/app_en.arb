@@ -403,8 +403,6 @@
   "settingsExpiringTitle": "Threshold for \"Expiring soon\"",
   "settingsExpiringHint": "Items whose warranty ends within this many days count as expiring soon.",
   "attentionTitle": "Needs attention",
-  "seeAll": "See all",
-  "overviewTitle": "Warranty overview",
   "overviewSubtitle": "All your warranties in one place",
   "ringCaption": "in warranty",
   "overviewRingSemantics": "{percent}% of dated items in warranty, {inWarranty} of {tracked}: {active} with plenty of time left, {soon} expiring soon, {expired} expired",
@@ -433,7 +431,6 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Total value",
   "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
   "@daysCount": {
     "placeholders": {
@@ -450,15 +447,6 @@
       }
     }
   },
-  "tileOtherCurrencies": "+ {count, plural, =1{1 other currency} other{{count} other currencies}}",
-  "@tileOtherCurrencies": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileValueNone": "No prices yet",
   "reportsTotalTitle": "Total value of purchased items",
   "reportsAddPrice": "Add a purchase price to see total value",
   "reportsActive": "{count} under warranty",

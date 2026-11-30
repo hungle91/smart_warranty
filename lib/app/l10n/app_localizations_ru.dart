@@ -747,12 +747,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get attentionTitle => 'Требует внимания';
 
   @override
-  String get seeAll => 'Показать все';
-
-  @override
-  String get overviewTitle => 'Обзор гарантий';
-
-  @override
   String get overviewSubtitle => 'Все ваши гарантии в одном месте';
 
   @override
@@ -784,9 +778,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Общая стоимость';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -811,22 +802,6 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'ещё $count валюты',
-      many: 'ещё $count валют',
-      few: 'ещё $count валюты',
-      one: 'ещё $count валюта',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'Цен пока нет';
 
   @override
   String get reportsTotalTitle => 'Общая стоимость покупок';

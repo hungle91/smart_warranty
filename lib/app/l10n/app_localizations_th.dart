@@ -728,12 +728,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get attentionTitle => 'ควรตรวจสอบ';
 
   @override
-  String get seeAll => 'ดูทั้งหมด';
-
-  @override
-  String get overviewTitle => 'ภาพรวมการรับประกัน';
-
-  @override
   String get overviewSubtitle => 'การรับประกันทั้งหมดของคุณในที่เดียว';
 
   @override
@@ -765,9 +759,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'มูลค่ารวม';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -788,20 +779,6 @@ class AppLocalizationsTh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'สกุลเงินอื่น $count สกุล',
-      one: 'สกุลเงินอื่น 1 สกุล',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'ยังไม่มีราคา';
 
   @override
   String get reportsTotalTitle => 'มูลค่ารวมของที่ซื้อ';

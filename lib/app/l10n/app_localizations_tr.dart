@@ -731,12 +731,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get attentionTitle => 'Dikkat gerektirenler';
 
   @override
-  String get seeAll => 'Tümünü gör';
-
-  @override
-  String get overviewTitle => 'Garanti özeti';
-
-  @override
   String get overviewSubtitle => 'Tüm garantileriniz tek yerde';
 
   @override
@@ -768,9 +762,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Toplam değer';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -791,20 +782,6 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count diğer para birimi',
-      one: '1 diğer para birimi',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'Henüz fiyat yok';
 
   @override
   String get reportsTotalTitle => 'Satın alınan eşyaların toplam değeri';

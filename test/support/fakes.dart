@@ -6,6 +6,7 @@ import 'package:smart_warranty/features/items/application/item_draft_store.dart'
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/core/utils/text_fold.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/item_repository.dart';
@@ -121,10 +122,6 @@ class FakeItemRepo implements ItemRepository {
         StatusFilter.active => info.status == WarrantyStatus.active,
         StatusFilter.expiringSoon => info.status == WarrantyStatus.expiringSoon,
         StatusFilter.expired => info.status == WarrantyStatus.expired,
-        StatusFilter.attention =>
-          info.status == WarrantyStatus.expiringSoon ||
-              (info.status == WarrantyStatus.expired &&
-                  info.daysLeft! >= -attentionGraceDays),
       };
       bool classifierOk(ClassifierChoice f, String? id) =>
           !f.narrows || f.id == id;
@@ -136,23 +133,21 @@ class FakeItemRepo implements ItemRepository {
     return watchAll().map((items) {
       final found = items.where(matches).toList();
       if (q.sort == SortMode.expiry) {
+        ExpiryGroup group(Item i) =>
+            expiryGroupOf(i.warrantyEnd, q.today, q.expiringSoonDays);
+        // Soonest end first; once expired, the latest first.
+        int key(Item i) {
+          final days = toEpochDay(i.warrantyEnd!) - toEpochDay(q.today);
+          return days >= 0 ? days : 100000 - days;
+        }
+
         found.sort((a, b) {
-          final x = a.warrantyEnd;
-          final y = b.warrantyEnd;
-          if (x == null || y == null) {
-            return x == null ? (y == null ? 0 : 1) : -1;
-          }
-          if (q.status == StatusFilter.attention) {
-            final xDone = x.isBefore(q.today);
-            final yDone = y.isBefore(q.today);
-            if (xDone != yDone) return xDone ? 1 : -1;
-            return xDone ? y.compareTo(x) : x.compareTo(y);
-          }
-          return x.compareTo(y);
+          final g = group(a).index - group(b).index;
+          if (g != 0 || a.warrantyEnd == null) return g;
+          return key(a) - key(b);
         });
       }
-      final limit = q.limit;
-      return limit == null ? found : found.take(limit).toList();
+      return found;
     });
   }
 

@@ -721,12 +721,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get attentionTitle => 'Cần chú ý';
 
   @override
-  String get seeAll => 'Xem tất cả';
-
-  @override
-  String get overviewTitle => 'Tổng quan bảo hành';
-
-  @override
   String get overviewSubtitle => 'Mọi bảo hành của bạn trong một chỗ';
 
   @override
@@ -758,9 +752,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Tổng giá trị';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -779,19 +770,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tiền tệ khác',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'Chưa có giá';
 
   @override
   String get reportsTotalTitle => 'Tổng giá trị đồ đã mua';

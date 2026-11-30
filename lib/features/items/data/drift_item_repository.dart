@@ -214,9 +214,9 @@ class DriftItemRepository implements ItemRepository {
             _classifierClause(t.categoryId, q.category) &
             _classifierClause(t.roomId, q.room);
       })
-      ..orderBy(_ordering(q.sort, q.primaryCurrency, q.status, today));
-    final limit = q.limit;
-    if (limit != null) query.limit(limit);
+      ..orderBy(
+        _ordering(q.sort, q.primaryCurrency, today, q.expiringSoonDays),
+      );
     yield* query.watch().asyncMap(_toItems);
   }
 
@@ -277,10 +277,6 @@ class DriftItemRepository implements ItemRepository {
       today,
       today + soonDays,
     ),
-    StatusFilter.attention => t.warrantyEnd.isBetweenValues(
-      today - attentionGraceDays,
-      today + soonDays,
-    ),
   };
 
   Expression<bool> _classifierClause(
@@ -297,16 +293,27 @@ class DriftItemRepository implements ItemRepository {
   List<OrderingTerm Function($ItemsTable)> _ordering(
     SortMode sort,
     String primaryCurrency,
-    StatusFilter status,
     int today,
+    int soonDays,
   ) {
     OrderingTerm nullsLast(Expression<Object> column) =>
         OrderingTerm.asc(column.isNull());
     final lead = <OrderingTerm Function($ItemsTable)>[
       ...switch (sort) {
-        SortMode.expiry when status == StatusFilter.attention => [
-          // Items still under warranty first, soonest end first; then the
-          // expired ones, the most recently expired first.
+        // The groups of ExpiryGroup, in order: needs attention (expiring soon,
+        // then expired within the grace period), in warranty, no date, long
+        // expired. Within a group: soonest end first, latest expired first.
+        SortMode.expiry => [
+          (t) => OrderingTerm.asc(
+            CustomExpression<int>(
+              'CASE WHEN warranty_end IS NULL THEN ${ExpiryGroup.noDate.index} '
+              'WHEN warranty_end > ${today + soonDays} '
+              'THEN ${ExpiryGroup.active.index} '
+              'WHEN warranty_end >= ${today - attentionGraceDays} '
+              'THEN ${ExpiryGroup.attention.index} '
+              'ELSE ${ExpiryGroup.expired.index} END',
+            ),
+          ),
           (t) => OrderingTerm.asc(t.warrantyEnd.isSmallerThanValue(today)),
           (t) => OrderingTerm.asc(
             CustomExpression<int>(
@@ -314,10 +321,6 @@ class DriftItemRepository implements ItemRepository {
               'ELSE -warranty_end END',
             ),
           ),
-        ],
-        SortMode.expiry => [
-          (t) => nullsLast(t.warrantyEnd),
-          (t) => OrderingTerm.asc(t.warrantyEnd),
         ],
         SortMode.name => [(t) => OrderingTerm.asc(t.nameKey)],
         SortMode.purchaseDate => [

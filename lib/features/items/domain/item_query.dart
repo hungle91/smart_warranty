@@ -1,16 +1,30 @@
 import '../../taxonomy/domain/classifier_choice.dart';
+import 'dates.dart';
 
-enum StatusFilter {
-  all,
-  active,
-  expiringSoon,
-  expired,
+enum StatusFilter { all, active, expiringSoon, expired }
 
+/// How long an expired item still counts as needing attention.
+const attentionGraceDays = 30;
+
+/// The groups of the expiry order, in the order they are listed.
+enum ExpiryGroup {
   /// Expiring soon, or expired within the last [attentionGraceDays] days.
   attention,
+  active,
+  noDate,
+
+  /// Expired more than [attentionGraceDays] days ago.
+  expired,
 }
 
-const attentionGraceDays = 30;
+/// Mirrors the SQL of the expiry order in the item repository.
+ExpiryGroup expiryGroupOf(DateTime? end, DateTime today, int soonDays) {
+  if (end == null) return ExpiryGroup.noDate;
+  final days = toEpochDay(end) - toEpochDay(today);
+  if (days > soonDays) return ExpiryGroup.active;
+  if (days >= -attentionGraceDays) return ExpiryGroup.attention;
+  return ExpiryGroup.expired;
+}
 
 /// Counts for the home overview, computed over every item that is not deleted.
 class ItemSummary {
@@ -85,7 +99,6 @@ class ItemQuery {
     this.category = ClassifierChoice.any,
     this.room = ClassifierChoice.any,
     this.sort = SortMode.expiry,
-    this.limit,
   });
 
   final DateTime today;
@@ -96,7 +109,6 @@ class ItemQuery {
   final ClassifierChoice category;
   final ClassifierChoice room;
   final SortMode sort;
-  final int? limit;
 
   bool get isFiltered =>
       text.trim().isNotEmpty ||
@@ -114,8 +126,7 @@ class ItemQuery {
       other.status == status &&
       other.category == category &&
       other.room == room &&
-      other.sort == sort &&
-      other.limit == limit;
+      other.sort == sort;
 
   @override
   int get hashCode => Object.hash(
@@ -127,6 +138,5 @@ class ItemQuery {
     category,
     room,
     sort,
-    limit,
   );
 }

@@ -11,7 +11,9 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/presentation/home_filter_bar.dart';
 import 'package:smart_warranty/features/items/presentation/home_overview.dart';
+import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/warranty/presentation/warranty_ring.dart';
@@ -19,6 +21,7 @@ import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
+import '../../support/golden.dart' show loadAppFonts;
 
 Item item(
   String id,
@@ -52,8 +55,9 @@ void main() {
     Map<String, String> saved = const {},
     double textScale = 1,
     bool comfort = false,
+    Size size = const Size(800, 2400),
   }) async {
-    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repo = FakeItemRepo(items: list ?? items);
@@ -93,66 +97,40 @@ void main() {
   }
 
   Finder row(String id) => find.byKey(ValueKey(id));
-  Finder sectionTitle() => find.descendant(
-    of: find.byType(AttentionSection),
-    matching: find.text('Cần chú ý'),
-  );
-
-  Finder attentionRow(String id) => find.byKey(ValueKey('attention-$id'));
-
   Finder card() => find.byType(OverviewCard);
   Finder legend(String label) =>
       find.descendant(of: card(), matching: find.text(label));
+
+  /// The count shown on the tile (or row) with this label.
   String legendCount(WidgetTester tester, String label) {
-    final row = find.ancestor(of: legend(label), matching: find.byType(Row));
+    final target = find.ancestor(
+      of: legend(label),
+      matching: find.byType(InkWell),
+    );
     return tester
         .widgetList<Text>(
-          find.descendant(of: row.first, matching: find.byType(Text)),
+          find.descendant(of: target.first, matching: find.byType(Text)),
         )
-        .last
-        .data!;
+        .map((t) => t.data!)
+        .firstWhere((t) => t != label);
   }
 
   group('overview card', () {
-    testWidgets('shows the ring, the counts and the total value', (
+    testWidgets('shows the scope line, a small ring and the counts', (
       tester,
     ) async {
       await pumpHome(tester);
-      expect(find.text('Tổng quan bảo hành'), findsOneWidget);
-      expect(find.text('67%'), findsOneWidget);
+      expect(find.text('2/3 đồ có hạn còn bảo hành'), findsOneWidget);
+      expect(tester.getSize(find.byType(WarrantyRing)).height, 48);
       expect(legendCount(tester, 'Còn dài hạn'), '1');
       expect(legendCount(tester, 'Sắp hết'), '1');
       expect(legendCount(tester, 'Đã hết'), '1');
-      expect(find.text('4 đồ vật'), findsOneWidget);
-      expect(find.text('Tổng giá trị 58,4 tr ₫'), findsOneWidget);
-      expect(find.textContaining(RegExp(r'^Tổng giá trị .*1')), findsOne);
-      expect(find.textContaining('tiền tệ khác'), findsNothing);
     });
 
-    testWidgets('shows one line per currency, the user\'s own first', (
-      tester,
-    ) async {
+    testWidgets('leaves the total value to the reports tab', (tester) async {
       await pumpHome(tester);
-      final lines = tester
-          .widgetList<Text>(find.textContaining('Tổng giá trị'))
-          .map((t) => t.textSpan!.toPlainText())
-          .toList();
-      expect(lines, hasLength(2));
-      expect(lines.first, contains('₫'));
-    });
-
-    testWidgets('folds the currencies past three into one note', (
-      tester,
-    ) async {
-      await pumpHome(
-        tester,
-        list: [
-          for (final (i, c) in ['VND', 'USD', 'EUR', 'JPY', 'GBP'].indexed)
-            item('$i', 'Đồ $i', price: 1000, currency: c),
-        ],
-      );
-      expect(find.textContaining('Tổng giá trị'), findsNWidgets(3));
-      expect(find.text('+ 2 tiền tệ khác'), findsOneWidget);
+      expect(find.textContaining('Tổng giá trị'), findsNothing);
+      expect(find.textContaining('Báo cáo ›'), findsNothing);
     });
 
     testWidgets('tapping "Còn dài hạn" lists exactly those items', (
@@ -165,6 +143,26 @@ void main() {
       expect(row('c'), findsOneWidget);
       expect(row('a'), findsNothing);
       expect(row('b'), findsNothing);
+    });
+
+    testWidgets('a tile and its chip share one filter', (tester) async {
+      await pumpHome(tester);
+      ChoiceChip chip(String label) =>
+          tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label));
+
+      await tester.tap(legend('Còn dài hạn'));
+      await tester.pumpAndSettle();
+      expect(chip('Còn dài hạn').selected, isTrue);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Sắp hết'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.status, StatusFilter.expiringSoon);
+      final material = tester.widget<Material>(
+        find
+            .ancestor(of: legend('Sắp hết'), matching: find.byType(Material))
+            .first,
+      );
+      expect(material.color, isNot(Colors.transparent));
     });
 
     testWidgets('tapping "Sắp hết" lists exactly those items', (tester) async {
@@ -191,7 +189,7 @@ void main() {
       expect(row('a'), findsNothing);
     });
 
-    testWidgets('stays visible with a status filter, the tapped row marked', (
+    testWidgets('stays visible with a status filter, the tapped tile marked', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -210,7 +208,7 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('tapping the marked row again shows everything', (
+    testWidgets('tapping the marked tile again shows everything', (
       tester,
     ) async {
       await pumpHome(tester);
@@ -224,7 +222,7 @@ void main() {
       expect(row('c'), findsOneWidget);
     });
 
-    testWidgets('switching rows replaces the status', (tester) async {
+    testWidgets('switching tiles replaces the status', (tester) async {
       await pumpHome(tester);
       await tester.tap(legend('Sắp hết'));
       await tester.pumpAndSettle();
@@ -249,53 +247,14 @@ void main() {
       expect(card(), findsOneWidget);
     });
 
-    testWidgets('the attention section gives way to a status filter', (
-      tester,
-    ) async {
-      await pumpHome(tester);
-      expect(sectionTitle(), findsOneWidget);
-      await tester.tap(legend('Đã hết'));
-      await tester.pumpAndSettle();
-      expect(sectionTitle(), findsNothing);
-    });
-
-    testWidgets('"Báo cáo" opens the reports tab', (tester) async {
-      await pumpHome(tester);
-      await tester.tap(find.text('Báo cáo ›'));
-      await tester.pumpAndSettle();
-      expect(card(), findsNothing);
-      expect(find.byType(NavigationBar), findsOneWidget);
-    });
-
-    testWidgets('says so when no item has a price', (tester) async {
-      await pumpHome(
-        tester,
-        list: [item('c', 'Quạt', end: DateTime.utc(2028, 1, 1))],
-      );
-      expect(find.textContaining('Chưa có giá'), findsOneWidget);
-      expect(find.textContaining('0 ₫'), findsNothing);
-    });
-
-    testWidgets('shows the total when only another currency has prices', (
-      tester,
-    ) async {
-      await pumpHome(
-        tester,
-        list: [item('d', 'Điện thoại', price: 1000, currency: 'USD')],
-      );
-      expect(find.textContaining('Chưa có giá'), findsNothing);
-      expect(find.textContaining(RegExp(r'^Tổng giá trị .*1')), findsOne);
-    });
-
     testWidgets('drops the ring when no item has a warranty date', (
       tester,
     ) async {
       await pumpHome(tester, list: [item('d', 'Điện thoại')]);
       expect(find.byType(WarrantyRing), findsNothing);
-      expect(find.text('Còn dài hạn'), findsNothing);
+      expect(legend('Còn dài hạn'), findsNothing);
       expect(find.text('Mọi bảo hành của bạn trong một chỗ'), findsOneWidget);
       expect(find.textContaining('đồ có hạn'), findsNothing);
-      expect(find.textContaining('1 đồ vật'), findsOneWidget);
     });
 
     group('counts expiring soon as in warranty, like Reports (#90)', () {
@@ -309,15 +268,8 @@ void main() {
         item('n', 'Không hạn'),
       ];
 
-      testWidgets('ring, scope line and legend agree on 7 of 9', (
-        tester,
-      ) async {
+      testWidgets('scope line and tiles agree on 7 of 9', (tester) async {
         await pumpHome(tester, list: mix);
-        expect(find.text('78%'), findsOneWidget);
-        expect(
-          find.descendant(of: card(), matching: find.text('còn bảo hành')),
-          findsOneWidget,
-        );
         expect(find.text('7/9 đồ có hạn còn bảo hành'), findsOneWidget);
         expect(find.text('Mọi bảo hành của bạn trong một chỗ'), findsNothing);
         expect(legendCount(tester, 'Còn dài hạn'), '4');
@@ -349,11 +301,23 @@ void main() {
       expect(card(), findsNothing);
     });
 
-    testWidgets('stacks and still fits at a large text size', (tester) async {
+    testWidgets('large text turns the tiles into rows that still fit', (
+      tester,
+    ) async {
       await pumpHome(tester, textScale: 2);
-      expect(find.text('Tổng quan bảo hành'), findsOneWidget);
-      expect(legend('Sắp hết'), findsOneWidget);
+      final active = tester.getRect(legend('Còn dài hạn'));
+      final soon = tester.getRect(legend('Sắp hết'));
+      expect(soon.top, greaterThan(active.bottom));
+      expect(legendCount(tester, 'Sắp hết'), '1');
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Comfort View uses rows too', (tester) async {
+      // The app scales the text by 1.3 in Comfort View; this harness does not.
+      await pumpHome(tester, comfort: true, textScale: 1.3);
+      final active = tester.getRect(legend('Còn dài hạn'));
+      final soon = tester.getRect(legend('Sắp hết'));
+      expect(soon.top, greaterThan(active.bottom));
     });
 
     testWidgets('reads out in full to a screen reader', (tester) async {
@@ -367,75 +331,156 @@ void main() {
         findsOneWidget,
       );
       expect(find.bySemanticsLabel('Sắp hết: 1, nhấn để lọc'), findsOneWidget);
+      expect(
+        tester
+            .getSemantics(find.text('2/3 đồ có hạn còn bảo hành'))
+            .flagsCollection
+            .isHeader,
+        isTrue,
+      );
       handle.dispose();
     });
   });
 
-  group('needs attention', () {
-    testWidgets('lists the items expiring soon or just expired', (
+  group('expiry groups', () {
+    final mixed = [
+      item('o', 'Hết lâu', end: DateTime.utc(2026, 1, 1)),
+      item('c', 'Quạt', end: DateTime.utc(2028, 1, 1)),
+      item('n', 'Không hạn'),
+      item('r', 'Vừa hết', end: DateTime.utc(2026, 6, 1)),
+      item('a', 'Tủ lạnh', end: DateTime.utc(2026, 6, 25)),
+    ];
+    Finder header(String title) => find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          w.properties.header == true &&
+          w.child is Text &&
+          (w.child! as Text).data == title,
+    );
+
+    testWidgets('one list, each item once, under its group heading', (
+      tester,
+    ) async {
+      await pumpHome(tester, list: mixed);
+      for (final id in ['o', 'c', 'n', 'r', 'a']) {
+        expect(row(id), findsOneWidget);
+      }
+      double top(Finder f) => tester.getTopLeft(f).dy;
+      final order = [
+        header('Cần chú ý'),
+        row('a'),
+        row('r'),
+        header('Còn dài hạn'),
+        row('c'),
+        header('Chưa có thông tin'),
+        row('n'),
+        header('Đã hết'),
+        row('o'),
+      ];
+      for (var i = 1; i < order.length; i++) {
+        expect(top(order[i]), greaterThan(top(order[i - 1])), reason: '$i');
+      }
+    });
+
+    testWidgets('a group without items has no heading', (tester) async {
+      await pumpHome(
+        tester,
+        list: [
+          item('c', 'Quạt', end: DateTime.utc(2028, 1, 1)),
+          item('n', 'Không hạn'),
+        ],
+      );
+      expect(header('Còn dài hạn'), findsOneWidget);
+      expect(header('Cần chú ý'), findsNothing);
+    });
+
+    testWidgets('a single group needs no heading', (tester) async {
+      await pumpHome(tester, list: mixed);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Còn dài hạn'));
+      await tester.pumpAndSettle();
+      expect(row('c'), findsOneWidget);
+      expect(header('Còn dài hạn'), findsNothing);
+    });
+
+    testWidgets('expired items split into recent and older', (tester) async {
+      await pumpHome(tester, list: mixed);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Đã hết'));
+      await tester.pumpAndSettle();
+      expect(header('Cần chú ý'), findsOneWidget);
+      expect(header('Đã hết'), findsOneWidget);
+    });
+
+    testWidgets('another sort order has no headings', (tester) async {
+      await pumpHome(tester, list: mixed, saved: {'sort_mode': 'name'});
+      expect(header('Cần chú ý'), findsNothing);
+      expect(header('Đã hết'), findsNothing);
+    });
+
+    testWidgets('the headings are headings for screen readers', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpHome(tester, list: mixed);
+      expect(
+        tester
+            .getSemantics(
+              find.descendant(
+                of: header('Cần chú ý'),
+                matching: find.text('Cần chú ý'),
+              ),
+            )
+            .flagsCollection
+            .isHeader,
+        isTrue,
+      );
+      handle.dispose();
+    });
+  });
+
+  group('at 360 x 803 dp (#92)', () {
+    setUpAll(loadAppFonts);
+    const phone = Size(360, 803);
+    final many = [
+      for (var i = 0; i < 6; i++)
+        item('a$i', 'Dài hạn $i', end: DateTime.utc(2028, 1, 1 + i)),
+      for (var i = 0; i < 2; i++)
+        item('s$i', 'Sắp hết $i', end: DateTime.utc(2026, 6, 20 + i)),
+      for (var i = 0; i < 8; i++)
+        item('x$i', 'Đã hết $i', end: DateTime.utc(2025, 1, 1 + i)),
+    ];
+
+    bool onScreen(WidgetTester tester, Finder f) {
+      final bar = tester.getTopLeft(find.byType(NavigationBar)).dy;
+      final rect = tester.getRect(f);
+      return rect.top >= 0 && rect.bottom <= bar;
+    }
+
+    testWidgets('an item card shows on the first screen', (tester) async {
+      await pumpHome(tester, list: many, size: phone);
+      expect(onScreen(tester, find.byType(ItemCard).first), isTrue);
+      expect(tester.getSize(card()).height, lessThanOrEqualTo(176));
+    });
+
+    testWidgets('a tile with nothing to show cannot empty the list', (
       tester,
     ) async {
       await pumpHome(
         tester,
-        list: [
-          item('a', 'Tủ lạnh', end: DateTime.utc(2026, 6, 25)),
-          item('r', 'Vừa hết', end: DateTime.utc(2026, 6, 1)),
-          item('o', 'Hết lâu', end: DateTime.utc(2026, 1, 1)),
-          item('c', 'Quạt', end: DateTime.utc(2028, 1, 1)),
-        ],
-      );
-      expect(sectionTitle(), findsOneWidget);
-      expect(attentionRow('r'), findsOneWidget);
-      expect(attentionRow('a'), findsOneWidget);
-      expect(attentionRow('o'), findsNothing);
-      expect(attentionRow('c'), findsNothing);
-      expect(
-        tester.getTopLeft(attentionRow('a')).dy,
-        lessThan(tester.getTopLeft(attentionRow('r')).dy),
-      );
-    });
-
-    testWidgets('shows at most three', (tester) async {
-      await pumpHome(
-        tester,
-        list: [
-          for (var i = 1; i <= 5; i++)
-            item('s$i', 'Đồ $i', end: DateTime.utc(2026, 6, 15 + i)),
-        ],
-      );
-      expect(
-        find.byWidgetPredicate((w) => w.key.toString().contains('attention-')),
-        findsNWidgets(3),
-      );
-      expect(attentionRow('s1'), findsOneWidget);
-      expect(attentionRow('s4'), findsNothing);
-    });
-
-    testWidgets('is absent when nothing needs attention', (tester) async {
-      await pumpHome(
-        tester,
         list: [item('c', 'Quạt', end: DateTime.utc(2028, 1, 1))],
+        size: phone,
       );
-      expect(sectionTitle(), findsNothing);
-      expect(find.text('Xem tất cả'), findsNothing);
-    });
-
-    testWidgets('"Xem tất cả" opens the reminders tab', (tester) async {
-      await pumpHome(tester);
-      await tester.tap(find.text('Xem tất cả'));
+      await tester.tap(legend('Đã hết'));
       await tester.pumpAndSettle();
-      expect(card(), findsNothing);
-      expect(find.text('Nhắc hạn'), findsWidgets);
+      expect(repo.queries.last.status, StatusFilter.all);
+      expect(card(), findsOneWidget);
     });
 
-    testWidgets('has a heading for screen readers', (tester) async {
-      final handle = tester.ensureSemantics();
-      await pumpHome(tester);
-      expect(
-        tester.getSemantics(sectionTitle()).flagsCollection.isHeader,
-        isTrue,
-      );
-      handle.dispose();
+    testWidgets('a tile brings the filtered results into view', (tester) async {
+      await pumpHome(tester, list: many, size: phone);
+      await tester.tap(legend('Đã hết'));
+      await tester.pumpAndSettle();
+      expect(onScreen(tester, find.byType(HomeFilterChips)), isTrue);
+      expect(onScreen(tester, row('x7')), isTrue);
+      final chip = tester.getRect(find.widgetWithText(ChoiceChip, 'Đã hết'));
+      expect(chip.right, lessThanOrEqualTo(phone.width));
     });
   });
 
@@ -470,7 +515,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(legendCount(tester, 'Sắp hết'), '0');
       expect(repo.queries.last.expiringSoonDays, 7);
-      expect(sectionTitle(), findsNothing);
+      expect(find.text('Cần chú ý'), findsNothing);
     });
 
     testWidgets('a wider threshold brings more items in', (tester) async {

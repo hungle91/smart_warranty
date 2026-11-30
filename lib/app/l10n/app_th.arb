@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "เกณฑ์ของ \"ใกล้หมดประกัน\"",
   "settingsExpiringHint": "สิ่งของที่หมดประกันภายในจำนวนวันนี้จะนับเป็นใกล้หมดประกัน",
   "attentionTitle": "ควรตรวจสอบ",
-  "seeAll": "ดูทั้งหมด",
-  "overviewTitle": "ภาพรวมการรับประกัน",
   "overviewSubtitle": "การรับประกันทั้งหมดของคุณในที่เดียว",
   "ringCaption": "ในประกัน",
   "overviewRingSemantics": "{percent}% ของรายการที่มีวันหมดอยู่ในประกัน, {inWarranty} จาก {tracked}: {active} ยังอีกนาน, {soon} ใกล้หมด, {expired} หมดแล้ว",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "มูลค่ารวม",
   "daysCount": "{count, plural, =1{1 วัน} other{{count} วัน}}",
   "tileItems": "{count, plural, =1{1 รายการ} other{{count} รายการ}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{สกุลเงินอื่น 1 สกุล} other{สกุลเงินอื่น {count} สกุล}}",
-  "tileValueNone": "ยังไม่มีราคา",
   "reportsTotalTitle": "มูลค่ารวมของที่ซื้อ",
   "reportsAddPrice": "เพิ่มราคาซื้อเพื่อดูมูลค่ารวม",
   "reportsActive": "อยู่ในประกัน {count} รายการ",

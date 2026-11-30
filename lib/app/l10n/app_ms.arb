@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Ambang untuk \"Hampir tamat\"",
   "settingsExpiringHint": "Item yang waranti tamat dalam bilangan hari ini dikira hampir tamat.",
   "attentionTitle": "Perlu perhatian",
-  "seeAll": "Lihat semua",
-  "overviewTitle": "Ringkasan waranti",
   "overviewSubtitle": "Semua waranti anda di satu tempat",
   "ringCaption": "dalam waranti",
   "overviewRingSemantics": "{percent}% item bertarikh dalam waranti, {inWarranty} daripada {tracked}: {active} masih lama, {soon} hampir tamat, {expired} tamat",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Jumlah nilai",
   "daysCount": "{count, plural, =1{1 hari} other{{count} hari}}",
   "tileItems": "{count, plural, =1{1 item} other{{count} item}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 mata wang lain} other{{count} mata wang lain}}",
-  "tileValueNone": "Belum ada harga",
   "reportsTotalTitle": "Jumlah nilai barang yang dibeli",
   "reportsAddPrice": "Tambah harga pembelian untuk melihat jumlah nilai",
   "reportsActive": "{count} dalam waranti",

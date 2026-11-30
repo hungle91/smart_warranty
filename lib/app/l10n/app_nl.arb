@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Drempel voor \"Verloopt binnenkort\"",
   "settingsExpiringHint": "Items waarvan de garantie binnen dit aantal dagen eindigt, tellen als binnenkort verlopend.",
   "attentionTitle": "Aandacht nodig",
-  "seeAll": "Alles bekijken",
-  "overviewTitle": "Garantieoverzicht",
   "overviewSubtitle": "Al je garanties op één plek",
   "ringCaption": "onder garantie",
   "overviewRingSemantics": "{percent}% van de items met datum onder garantie, {inWarranty} van {tracked}: {active} nog lang geldig, {soon} verloopt binnenkort, {expired} verlopen",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Totale waarde",
   "daysCount": "{count, plural, =1{1 dag} other{{count} dagen}}",
   "tileItems": "{count, plural, =1{1 item} other{{count} items}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 andere valuta} other{{count} andere valuta’s}}",
-  "tileValueNone": "Nog geen prijzen",
   "reportsTotalTitle": "Totale waarde van gekochte spullen",
   "reportsAddPrice": "Voeg een aankoopprijs toe om de totale waarde te zien",
   "reportsActive": "{count} onder garantie",

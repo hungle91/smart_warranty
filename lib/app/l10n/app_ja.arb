@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "「まもなく期限」のしきい値",
   "settingsExpiringHint": "保証の期限まで指定した日数以内のアイテムを「まもなく期限」として扱います。",
   "attentionTitle": "要確認",
-  "seeAll": "すべて表示",
-  "overviewTitle": "保証の概要",
   "overviewSubtitle": "すべての保証をひとつの場所で",
   "ringCaption": "保証期間内",
   "overviewRingSemantics": "期限のある品目の {percent}% が保証期間内（{tracked} 件中 {inWarranty} 件）: 余裕あり {active} 件、まもなく終了 {soon} 件、終了 {expired} 件",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "合計金額",
   "daysCount": "{count, plural, other{{count}日}}",
   "tileItems": "{count, plural, other{{count}件}}",
-  "tileOtherCurrencies": "+ {count, plural, other{他の通貨{count}種類}}",
-  "tileValueNone": "価格がまだありません",
   "reportsTotalTitle": "購入品の合計金額",
   "reportsAddPrice": "購入価格を追加すると合計金額が表示されます",
   "reportsActive": "保証期間内 {count}件",

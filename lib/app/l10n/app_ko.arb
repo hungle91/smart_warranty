@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "\"곧 만료\" 기준",
   "settingsExpiringHint": "보증 만료까지 이 일수 이내로 남은 물품은 곧 만료로 표시돼요.",
   "attentionTitle": "확인이 필요해요",
-  "seeAll": "모두 보기",
-  "overviewTitle": "보증 현황",
   "overviewSubtitle": "모든 보증을 한곳에서",
   "ringCaption": "보증 중",
   "overviewRingSemantics": "기한이 있는 항목의 {percent}%가 보증 중({tracked}개 중 {inWarranty}개): 여유 있음 {active}개, 곧 만료 {soon}개, 만료 {expired}개",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "총 금액",
   "daysCount": "{count, plural, other{{count}일}}",
   "tileItems": "{count, plural, other{{count}개}}",
-  "tileOtherCurrencies": "+ {count, plural, other{다른 통화 {count}개}}",
-  "tileValueNone": "아직 가격이 없어요",
   "reportsTotalTitle": "구매한 물건의 총 가치",
   "reportsAddPrice": "구매 가격을 추가하면 총 금액을 볼 수 있어요",
   "reportsActive": "보증 중 {count}개",

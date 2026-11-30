@@ -731,12 +731,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attentionTitle => 'Needs attention';
 
   @override
-  String get seeAll => 'See all';
-
-  @override
-  String get overviewTitle => 'Warranty overview';
-
-  @override
   String get overviewSubtitle => 'All your warranties in one place';
 
   @override
@@ -774,9 +768,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Total value';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -797,20 +788,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count other currencies',
-      one: '1 other currency',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'No prices yet';
 
   @override
   String get reportsTotalTitle => 'Total value of purchased items';

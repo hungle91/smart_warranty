@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "“Yakında bitiyor” eşiği",
   "settingsExpiringHint": "Garantisi bu kadar gün içinde biten eşyalar yakında bitiyor sayılır.",
   "attentionTitle": "Dikkat gerektirenler",
-  "seeAll": "Tümünü gör",
-  "overviewTitle": "Garanti özeti",
   "overviewSubtitle": "Tüm garantileriniz tek yerde",
   "ringCaption": "garantide",
   "overviewRingSemantics": "Tarihli eşyaların %{percent} kadarı garantide, {tracked} eşyadan {inWarranty}: {active} uzun süre geçerli, {soon} yakında bitecek, {expired} bitti",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Toplam değer",
   "daysCount": "{count, plural, one{1 gün} other{{count} gün}}",
   "tileItems": "{count, plural, one{1 eşya} other{{count} eşya}}",
-  "tileOtherCurrencies": "+ {count, plural, one{1 diğer para birimi} other{{count} diğer para birimi}}",
-  "tileValueNone": "Henüz fiyat yok",
   "reportsTotalTitle": "Satın alınan eşyaların toplam değeri",
   "reportsAddPrice": "Toplam değeri görmek için satın alma fiyatı ekleyin",
   "reportsActive": "Garantili: {count}",

@@ -734,12 +734,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get attentionTitle => 'Perlu perhatian';
 
   @override
-  String get seeAll => 'Lihat semua';
-
-  @override
-  String get overviewTitle => 'Ringkasan waranti';
-
-  @override
   String get overviewSubtitle => 'Semua waranti anda di satu tempat';
 
   @override
@@ -771,9 +765,6 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Jumlah nilai';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -794,20 +785,6 @@ class AppLocalizationsMs extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mata wang lain',
-      one: '1 mata wang lain',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'Belum ada harga';
 
   @override
   String get reportsTotalTitle => 'Jumlah nilai barang yang dibeli';

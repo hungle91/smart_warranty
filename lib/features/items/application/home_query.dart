@@ -20,7 +20,6 @@ class HomeFilters {
     this.room = ClassifierChoice.any,
     this.sort = SortMode.expiry,
     this.clears = 0,
-    this.restoreSort,
   });
 
   final String text;
@@ -33,10 +32,6 @@ class HomeFilters {
   /// still waiting for its debounce.
   final int clears;
 
-  /// The user's own sort while the "needs attention" list borrows the
-  /// default one, so it matches the preview; given back afterwards.
-  final SortMode? restoreSort;
-
   HomeFilters copyWith({
     String? text,
     StatusFilter? status,
@@ -44,7 +39,6 @@ class HomeFilters {
     ClassifierChoice? room,
     SortMode? sort,
     int? clears,
-    bool dropRestoreSort = false,
   }) => HomeFilters(
     text: text ?? this.text,
     status: status ?? this.status,
@@ -52,7 +46,6 @@ class HomeFilters {
     room: room ?? this.room,
     sort: sort ?? this.sort,
     clears: clears ?? this.clears,
-    restoreSort: dropRestoreSort ? null : restoreSort,
   );
 }
 
@@ -73,28 +66,7 @@ class HomeFiltersController extends Notifier<HomeFilters> {
 
   void setText(String text) => state = state.copyWith(text: text);
 
-  void setStatus(StatusFilter status) {
-    var sort = state.sort;
-    var restore = state.restoreSort;
-    if (status == StatusFilter.attention) {
-      if (sort != SortMode.expiry) {
-        restore ??= sort;
-        sort = SortMode.expiry;
-      }
-    } else if (restore != null) {
-      sort = restore;
-      restore = null;
-    }
-    state = HomeFilters(
-      text: state.text,
-      status: status,
-      category: state.category,
-      room: state.room,
-      sort: sort,
-      clears: state.clears,
-      restoreSort: restore,
-    );
-  }
+  void setStatus(StatusFilter status) => state = state.copyWith(status: status);
 
   void setCategory(ClassifierChoice filter) =>
       state = state.copyWith(category: filter);
@@ -102,7 +74,7 @@ class HomeFiltersController extends Notifier<HomeFilters> {
   void setRoom(ClassifierChoice filter) => state = state.copyWith(room: filter);
 
   Future<void> setSort(SortMode sort) async {
-    state = state.copyWith(sort: sort, dropRestoreSort: true);
+    state = state.copyWith(sort: sort);
     try {
       await ref.read(settingsStoreProvider).write(sortSettingKey, sort.code);
     } on Object {
@@ -113,17 +85,14 @@ class HomeFiltersController extends Notifier<HomeFilters> {
   /// Shows exactly what a summary tile counts: that status, nothing else.
   void showStatus(StatusFilter status) {
     state = HomeFilters(
+      status: status,
       sort: state.sort,
-      restoreSort: state.restoreSort,
       clears: state.clears + 1,
     );
-    setStatus(status);
   }
 
-  void clearFilters() => state = HomeFilters(
-    sort: state.restoreSort ?? state.sort,
-    clears: state.clears + 1,
-  );
+  void clearFilters() =>
+      state = HomeFilters(sort: state.sort, clears: state.clears + 1);
 }
 
 /// Today's date. It moves on at midnight while the app is open and when the
@@ -202,21 +171,5 @@ final summaryProvider = StreamProvider.autoDispose<ItemSummary>(
         today: ref.watch(todayProvider),
         expiringSoonDays: ref.watch(expiringSoonDaysProvider),
         primaryCurrency: ref.watch(primaryCurrencyProvider),
-      ),
-);
-
-const attentionPreviewCount = 3;
-
-final attentionItemsProvider = StreamProvider.autoDispose<List<Item>>(
-  (ref) => ref
-      .watch(itemRepositoryProvider)
-      .watchList(
-        ItemQuery(
-          today: ref.watch(todayProvider),
-          expiringSoonDays: ref.watch(expiringSoonDaysProvider),
-          primaryCurrency: ref.watch(primaryCurrencyProvider),
-          status: StatusFilter.attention,
-          limit: attentionPreviewCount,
-        ),
       ),
 );
