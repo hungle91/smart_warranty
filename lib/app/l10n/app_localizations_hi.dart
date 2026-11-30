@@ -733,12 +733,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get attentionTitle => 'ध्यान देने योग्य';
 
   @override
-  String get seeAll => 'सभी देखें';
-
-  @override
-  String get overviewTitle => 'वारंटी का अवलोकन';
-
-  @override
   String get overviewSubtitle => 'आपकी सभी वारंटी एक ही जगह';
 
   @override
@@ -770,9 +764,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'कुल मूल्य';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -793,20 +784,6 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count अन्य मुद्राएं',
-      one: '1 अन्य मुद्रा',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'अभी कोई कीमत नहीं है';
 
   @override
   String get reportsTotalTitle => 'खरीदी गई चीज़ों का कुल मूल्य';

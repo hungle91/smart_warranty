@@ -735,12 +735,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get attentionTitle => 'Richiede attenzione';
 
   @override
-  String get seeAll => 'Vedi tutti';
-
-  @override
-  String get overviewTitle => 'Panoramica garanzie';
-
-  @override
   String get overviewSubtitle => 'Tutte le tue garanzie in un unico posto';
 
   @override
@@ -772,9 +766,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Valore totale';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -795,20 +786,6 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count altre valute',
-      one: '1 altra valuta',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'Ancora nessun prezzo';
 
   @override
   String get reportsTotalTitle => 'Valore totale degli oggetti acquistati';

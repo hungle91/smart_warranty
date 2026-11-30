@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Limite para \"Vence em breve\"",
   "settingsExpiringHint": "Itens cuja garantia termina dentro deste número de dias são considerados como vencendo em breve.",
   "attentionTitle": "Precisa de atenção",
-  "seeAll": "Ver tudo",
-  "overviewTitle": "Resumo das garantias",
   "overviewSubtitle": "Todas as suas garantias num só lugar",
   "ringCaption": "em garantia",
   "overviewRingSemantics": "{percent}% dos itens com data em garantia, {inWarranty} de {tracked}: {active} com bastante tempo, {soon} a expirar, {expired} expiradas",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Valor total",
   "daysCount": "{count, plural, =1{1 dia} other{{count} dias}}",
   "tileItems": "{count, plural, =1{1 item} other{{count} itens}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 outra moeda} other{{count} outras moedas}}",
-  "tileValueNone": "Ainda sem preços",
   "reportsTotalTitle": "Valor total dos itens comprados",
   "reportsAddPrice": "Adicione o preço de compra para ver o valor total",
   "reportsActive": "{count} na garantia",

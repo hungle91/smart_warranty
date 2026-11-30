@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "“即将到期”的天数阈值",
   "settingsExpiringHint": "保修在此天数内到期的物品会被视为即将到期。",
   "attentionTitle": "需要留意",
-  "seeAll": "查看全部",
-  "overviewTitle": "保修概览",
   "overviewSubtitle": "你的所有保修,一处查看",
   "ringCaption": "在保",
   "overviewRingSemantics": "有日期的物品中 {percent}% 在保（{tracked} 件中 {inWarranty} 件）：{active} 件时间充裕、{soon} 件即将到期、{expired} 件已过期",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "总价值",
   "daysCount": "{count, plural, other{{count} 天}}",
   "tileItems": "{count, plural, other{{count} 件}}",
-  "tileOtherCurrencies": "+ {count, plural, other{另外 {count} 种货币}}",
-  "tileValueNone": "还没有价格",
   "reportsTotalTitle": "已购物品总价值",
   "reportsAddPrice": "添加购买价格即可查看总价值",
   "reportsActive": "{count} 件在保修中",

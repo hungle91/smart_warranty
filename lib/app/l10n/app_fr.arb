@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Seuil pour « Expire bientôt »",
   "settingsExpiringHint": "Les articles dont la garantie se termine dans ce nombre de jours sont considérés comme expirant bientôt.",
   "attentionTitle": "À surveiller",
-  "seeAll": "Tout voir",
-  "overviewTitle": "Aperçu des garanties",
   "overviewSubtitle": "Toutes vos garanties au même endroit",
   "ringCaption": "sous garantie",
   "overviewRingSemantics": "{percent} % des articles datés sous garantie, {inWarranty} sur {tracked} : {active} encore longtemps, {soon} bientôt expirées, {expired} expirées",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Valeur totale",
   "daysCount": "{count, plural, =1{1 jour} other{{count} jours}}",
   "tileItems": "{count, plural, =1{1 article} other{{count} articles}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 autre devise} other{{count} autres devises}}",
-  "tileValueNone": "Aucun prix pour le moment",
   "reportsTotalTitle": "Valeur totale des articles achetés",
   "reportsAddPrice": "Ajoutez un prix d’achat pour voir la valeur totale",
   "reportsActive": "{count} sous garantie",

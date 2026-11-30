@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Soglia per \"In scadenza\"",
   "settingsExpiringHint": "Gli oggetti con garanzia in scadenza entro questo numero di giorni risultano in scadenza.",
   "attentionTitle": "Richiede attenzione",
-  "seeAll": "Vedi tutti",
-  "overviewTitle": "Panoramica garanzie",
   "overviewSubtitle": "Tutte le tue garanzie in un unico posto",
   "ringCaption": "in garanzia",
   "overviewRingSemantics": "{percent}% degli oggetti con data in garanzia, {inWarranty} su {tracked}: {active} ancora a lungo, {soon} in scadenza, {expired} scadute",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Valore totale",
   "daysCount": "{count, plural, =1{1 giorno} other{{count} giorni}}",
   "tileItems": "{count, plural, =1{1 oggetto} other{{count} oggetti}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 altra valuta} other{{count} altre valute}}",
-  "tileValueNone": "Ancora nessun prezzo",
   "reportsTotalTitle": "Valore totale degli oggetti acquistati",
   "reportsAddPrice": "Aggiungi un prezzo di acquisto per vedere il valore totale",
   "reportsActive": "{count} in garanzia",

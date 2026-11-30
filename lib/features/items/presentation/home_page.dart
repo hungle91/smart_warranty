@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
@@ -22,6 +23,7 @@ import '../../taxonomy/providers.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../application/home_query.dart';
 import '../domain/item.dart';
+import '../domain/item_query.dart';
 import '../providers.dart';
 import 'home_empty_state.dart';
 import 'home_filter_bar.dart';
@@ -39,6 +41,19 @@ class HomePage extends ConsumerStatefulWidget {
 
 class _HomePageState extends ConsumerState<HomePage> {
   var _fabExtended = true;
+  final _chipsKey = GlobalKey();
+
+  /// After a tile in the overview filters the list, the results start right
+  /// below the chips, which may be off screen on a short phone.
+  void _showResults() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final target = _chipsKey.currentContext;
+    if (target == null || !target.mounted) return;
+    Scrollable.ensureVisible(
+      target,
+      duration: motionDuration(context, const Duration(milliseconds: 300)),
+      curve: Curves.easeOutCubic,
+    );
+  });
 
   bool _onScroll(ScrollNotification n) {
     final next = switch (n) {
@@ -78,7 +93,6 @@ class _HomePageState extends ConsumerState<HomePage> {
     final openFailed = openFailure != null;
     final showBar = list != null && (list.isNotEmpty || query.isFiltered);
     final summary = ref.watch(summaryProvider).value;
-    final attention = ref.watch(attentionItemsProvider).value ?? const [];
     final filters = ref.watch(homeFiltersProvider);
     final narrowedBeyondStatus =
         filters.text.trim().isNotEmpty ||
@@ -89,6 +103,17 @@ class _HomePageState extends ConsumerState<HomePage> {
         list != null &&
         list.isNotEmpty &&
         summary != null;
+    // Headers say why a just-expired item comes before ones still covered.
+    final rows = <Object>[
+      if (list != null)
+        for (final (i, item) in list.indexed) ...[
+          if (query.sort == SortMode.expiry)
+            if (_groupOf(item, query) case final g
+                when i == 0 || g != _groupOf(list[i - 1], query))
+              g,
+          item,
+        ],
+    ];
 
     Widget card(Item item, {Key? key, bool hero = true}) {
       final room = rooms[item.roomId];
@@ -165,9 +190,17 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   16,
                                   96,
                                 ),
-                                itemCount: list.length + 1,
+                                itemCount: rows.length + 1,
                                 itemBuilder: (context, i) {
-                                  if (i > 0) return card(list[i - 1]);
+                                  if (i > 0) {
+                                    return switch (rows[i - 1]) {
+                                      final Item item => card(item),
+                                      final ExpiryGroup group => _GroupHeader(
+                                        _groupTitle(l, group),
+                                      ),
+                                      _ => const SizedBox.shrink(),
+                                    };
+                                  }
                                   return Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -176,23 +209,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                                         OverviewCard(
                                           summary: summary,
                                           activeStatus: query.status,
+                                          onStatusPicked: _showResults,
                                         ),
                                         const BackupReminderBanner(),
                                         const SizedBox(height: Space.sm),
-                                        AttentionSection(
-                                          items: query.isFiltered
-                                              ? const []
-                                              : attention,
-                                          card: (item) => card(
-                                            item,
-                                            key: ValueKey(
-                                              'attention-${item.id}',
-                                            ),
-                                            hero: false,
-                                          ),
-                                        ),
                                       ],
-                                      const HomeFilterChips(),
+                                      HomeFilterChips(key: _chipsKey),
                                       const SizedBox(height: Space.sm),
                                     ],
                                   );
@@ -233,6 +255,32 @@ class _HomePageState extends ConsumerState<HomePage> {
   Map<String, Classifier> _byId(AsyncValue<List<Classifier>> value) => {
     for (final c in value.value ?? const <Classifier>[]) c.id: c,
   };
+
+  static ExpiryGroup _groupOf(Item item, ItemQuery q) =>
+      expiryGroupOf(item.warrantyEnd, q.today, q.expiringSoonDays);
+
+  static String _groupTitle(AppLocalizations l, ExpiryGroup group) =>
+      switch (group) {
+        ExpiryGroup.attention => l.attentionTitle,
+        ExpiryGroup.active => l.overviewLegendActive,
+        ExpiryGroup.noDate => l.statusNone,
+        ExpiryGroup.expired => l.statusExpired,
+      };
+}
+
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: Space.md, bottom: Space.xs),
+    child: Semantics(
+      header: true,
+      child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+    ),
+  );
 }
 
 class _OpenFailureState extends ConsumerWidget {

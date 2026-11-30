@@ -711,12 +711,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attentionTitle => '需要留意';
 
   @override
-  String get seeAll => '查看全部';
-
-  @override
-  String get overviewTitle => '保修概览';
-
-  @override
   String get overviewSubtitle => '你的所有保修,一处查看';
 
   @override
@@ -748,9 +742,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => '总价值';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -769,19 +760,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '另外 $count 种货币',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => '还没有价格';
 
   @override
   String get reportsTotalTitle => '已购物品总价值';
@@ -3162,12 +3140,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get attentionTitle => '需要注意';
 
   @override
-  String get seeAll => '查看全部';
-
-  @override
-  String get overviewTitle => '保固總覽';
-
-  @override
   String get overviewSubtitle => '你的所有保固,一處查看';
 
   @override
@@ -3199,9 +3171,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get tileValueLabel => '總價值';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3222,20 +3191,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 種其他幣別',
-      one: '1 種其他幣別',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => '尚無價格';
 
   @override
   String get reportsTotalTitle => '已購物品總價值';

@@ -59,33 +59,38 @@ class WarrantyRing extends StatelessWidget {
           ),
           child: SizedBox.square(
             dimension: size,
-            child: Center(
-              child: SizedBox(
-                width: size - 2 * strokeWidth - 16,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        centerText,
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          fontSize: 28,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+            // A small ring leaves the numbers to the text beside it.
+            child: centerText.isEmpty
+                ? null
+                : Center(
+                    child: SizedBox(
+                      width: size - 2 * strokeWidth - 16,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              centerText,
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                fontSize: 28,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                            Text(
+                              caption,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                fontWeight: FontWeight.w400,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      Text(
-                        caption,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w400,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            ),
           ),
         ),
       ),

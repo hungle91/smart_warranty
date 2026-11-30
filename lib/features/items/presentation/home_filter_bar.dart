@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../taxonomy/domain/classifier.dart';
@@ -119,6 +120,11 @@ class HomeFilterChips extends ConsumerWidget {
             current: filters.status,
           ),
           _StatusChip(
+            label: l.overviewLegendActive,
+            value: StatusFilter.active,
+            current: filters.status,
+          ),
+          _StatusChip(
             label: l.statusExpiringSoon,
             value: StatusFilter.expiringSoon,
             current: filters.status,
@@ -147,7 +153,7 @@ class HomeFilterChips extends ConsumerWidget {
   }
 }
 
-class _StatusChip extends ConsumerWidget {
+class _StatusChip extends ConsumerStatefulWidget {
   const _StatusChip({
     required this.label,
     required this.value,
@@ -159,13 +165,34 @@ class _StatusChip extends ConsumerWidget {
   final StatusFilter current;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Padding(
+  ConsumerState<_StatusChip> createState() => _StatusChipState();
+}
+
+class _StatusChipState extends ConsumerState<_StatusChip> {
+  /// A filter set from the overview can pick a chip scrolled off the row.
+  @override
+  void didUpdateWidget(_StatusChip old) {
+    super.didUpdateWidget(old);
+    if (widget.current != widget.value || old.current == widget.value) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final box = context.findRenderObject();
+      if (!mounted || box == null) return;
+      Scrollable.of(context, axis: Axis.horizontal).position.ensureVisible(
+        box,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: motionDuration(context, const Duration(milliseconds: 200)),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsetsDirectional.only(end: Space.sm),
     child: ChoiceChip(
-      label: Text(label),
-      selected: current == value,
+      label: Text(widget.label),
+      selected: widget.current == widget.value,
       onSelected: (_) =>
-          ref.read(homeFiltersProvider.notifier).setStatus(value),
+          ref.read(homeFiltersProvider.notifier).setStatus(widget.value),
     ),
   );
 }

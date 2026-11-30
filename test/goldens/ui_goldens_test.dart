@@ -3,12 +3,16 @@ library;
 
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/presentation/home_overview.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
@@ -120,6 +124,44 @@ void main() {
           matchesGoldenFile('item_card_long_$shotName.png'),
         );
       });
+    }
+  });
+
+  group('OverviewCard at 360 dp', () {
+    for (final brightness in Brightness.values) {
+      for (final (scale, comfort) in [
+        (1.0, false),
+        (2.0, false),
+        (1.0, true),
+      ]) {
+        final shotName =
+            '${_name(brightness, scale)}${comfort ? '_comfort' : ''}';
+        testWidgets(shotName, skip: _skip != null, (tester) async {
+          await pump(
+            tester,
+            ProviderScope(
+              overrides: [initialSettingsProvider.overrideWithValue(const {})],
+              child: const OverviewCard(
+                summary: ItemSummary(
+                  total: 10,
+                  active: 5,
+                  expiringSoon: 2,
+                  expired: 2,
+                ),
+                activeStatus: StatusFilter.expiringSoon,
+              ),
+            ),
+            brightness: brightness,
+            scale: scale,
+            comfort: comfort,
+            size: Size(360, 400 * scale),
+          );
+          await expectLater(
+            shot(),
+            matchesGoldenFile('overview_card_$shotName.png'),
+          );
+        });
+      }
     }
   });
 

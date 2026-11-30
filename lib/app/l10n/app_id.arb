@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Batas \"Segera berakhir\"",
   "settingsExpiringHint": "Barang yang garansinya berakhir dalam jumlah hari ini dihitung sebagai segera berakhir.",
   "attentionTitle": "Perlu perhatian",
-  "seeAll": "Lihat semua",
-  "overviewTitle": "Ringkasan garansi",
   "overviewSubtitle": "Semua garansi Anda di satu tempat",
   "ringCaption": "masih garansi",
   "overviewRingSemantics": "{percent}% barang bertanggal masih bergaransi, {inWarranty} dari {tracked}: {active} masih lama, {soon} segera habis, {expired} habis",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Total nilai",
   "daysCount": "{count, plural, =1{1 hari} other{{count} hari}}",
   "tileItems": "{count, plural, =1{1 barang} other{{count} barang}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 mata uang lain} other{{count} mata uang lain}}",
-  "tileValueNone": "Belum ada harga",
   "reportsTotalTitle": "Total nilai barang yang dibeli",
   "reportsAddPrice": "Tambahkan harga pembelian untuk melihat total nilai",
   "reportsActive": "{count} dalam garansi",

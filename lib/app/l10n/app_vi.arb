@@ -389,8 +389,6 @@
   "settingsExpiringTitle": "Ngưỡng \"Sắp hết\"",
   "settingsExpiringHint": "Đồ có bảo hành kết thúc trong số ngày này được tính là sắp hết.",
   "attentionTitle": "Cần chú ý",
-  "seeAll": "Xem tất cả",
-  "overviewTitle": "Tổng quan bảo hành",
   "overviewSubtitle": "Mọi bảo hành của bạn trong một chỗ",
   "ringCaption": "còn bảo hành",
   "overviewRingSemantics": "{percent}% đồ có hạn còn bảo hành, {inWarranty} trên {tracked}: {active} còn dài hạn, {soon} sắp hết, {expired} đã hết",
@@ -411,7 +409,6 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Tổng giá trị",
   "daysCount": "{count, plural, other{{count} ngày}}",
   "@daysCount": {
     "placeholders": {
@@ -428,15 +425,6 @@
       }
     }
   },
-  "tileOtherCurrencies": "+ {count, plural, other{{count} tiền tệ khác}}",
-  "@tileOtherCurrencies": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "tileValueNone": "Chưa có giá",
   "reportsTotalTitle": "Tổng giá trị đồ đã mua",
   "reportsAddPrice": "Thêm giá mua để thấy tổng giá trị",
   "reportsActive": "{count} còn bảo hành",

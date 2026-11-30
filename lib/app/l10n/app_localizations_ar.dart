@@ -758,12 +758,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attentionTitle => 'تحتاج إلى انتباه';
 
   @override
-  String get seeAll => 'عرض الكل';
-
-  @override
-  String get overviewTitle => 'نظرة عامة على الضمان';
-
-  @override
   String get overviewSubtitle => 'كل ضماناتك في مكان واحد';
 
   @override
@@ -795,9 +789,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'القيمة الإجمالية';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -826,24 +817,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count عملة أخرى',
-      many: '$count عملة أخرى',
-      few: '$count عملات أخرى',
-      two: 'عملتان أخريان',
-      one: 'عملة أخرى',
-      zero: 'لا عملات أخرى',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'لا توجد أسعار بعد';
 
   @override
   String get reportsTotalTitle => 'إجمالي قيمة المشتريات';

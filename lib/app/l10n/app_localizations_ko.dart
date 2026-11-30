@@ -713,12 +713,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attentionTitle => '확인이 필요해요';
 
   @override
-  String get seeAll => '모두 보기';
-
-  @override
-  String get overviewTitle => '보증 현황';
-
-  @override
   String get overviewSubtitle => '모든 보증을 한곳에서';
 
   @override
@@ -750,9 +744,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => '총 금액';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -771,19 +762,6 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '다른 통화 $count개',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => '아직 가격이 없어요';
 
   @override
   String get reportsTotalTitle => '구매한 물건의 총 가치';

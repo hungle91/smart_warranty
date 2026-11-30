@@ -735,12 +735,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get attentionTitle => 'Aandacht nodig';
 
   @override
-  String get seeAll => 'Alles bekijken';
-
-  @override
-  String get overviewTitle => 'Garantieoverzicht';
-
-  @override
   String get overviewSubtitle => 'Al je garanties op één plek';
 
   @override
@@ -772,9 +766,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get tileValueLabel => 'Totale waarde';
-
-  @override
   String daysCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -795,20 +786,6 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String tileOtherCurrencies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count andere valuta’s',
-      one: '1 andere valuta',
-    );
-    return '+ $_temp0';
-  }
-
-  @override
-  String get tileValueNone => 'Nog geen prijzen';
 
   @override
   String get reportsTotalTitle => 'Totale waarde van gekochte spullen';

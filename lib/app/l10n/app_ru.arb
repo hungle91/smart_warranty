@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Порог для «Скоро истекает»",
   "settingsExpiringHint": "Вещи, гарантия на которые закончится в течение этого числа дней, считаются скоро истекающими.",
   "attentionTitle": "Требует внимания",
-  "seeAll": "Показать все",
-  "overviewTitle": "Обзор гарантий",
   "overviewSubtitle": "Все ваши гарантии в одном месте",
   "ringCaption": "на гарантии",
   "overviewRingSemantics": "{percent}% вещей с датой на гарантии, {inWarranty} из {tracked}: {active} ещё долго, {soon} скоро истекает, {expired} истекла",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Общая стоимость",
   "daysCount": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
   "tileItems": "{count, plural, one{{count} вещь} few{{count} вещи} many{{count} вещей} other{{count} вещи}}",
-  "tileOtherCurrencies": "+ {count, plural, one{ещё {count} валюта} few{ещё {count} валюты} many{ещё {count} валют} other{ещё {count} валюты}}",
-  "tileValueNone": "Цен пока нет",
   "reportsTotalTitle": "Общая стоимость покупок",
   "reportsAddPrice": "Укажите цену покупки, чтобы увидеть общую стоимость",
   "reportsActive": "На гарантии: {count}",

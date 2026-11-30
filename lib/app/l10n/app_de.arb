@@ -211,8 +211,6 @@
   "settingsExpiringTitle": "Schwelle für „Läuft bald ab“",
   "settingsExpiringHint": "Gegenstände, deren Garantie innerhalb dieser Tage endet, gelten als bald ablaufend.",
   "attentionTitle": "Braucht Aufmerksamkeit",
-  "seeAll": "Alle anzeigen",
-  "overviewTitle": "Garantieübersicht",
   "overviewSubtitle": "Alle Ihre Garantien an einem Ort",
   "ringCaption": "in Garantie",
   "overviewRingSemantics": "{percent} % der Gegenstände mit Datum in Garantie, {inWarranty} von {tracked}: {active} noch lange gültig, {soon} laufen bald ab, {expired} abgelaufen",
@@ -233,11 +231,8 @@
       "count": { "type": "int" }
     }
   },
-  "tileValueLabel": "Gesamtwert",
   "daysCount": "{count, plural, =1{1 Tag} other{{count} Tage}}",
   "tileItems": "{count, plural, =1{1 Gegenstand} other{{count} Gegenstände}}",
-  "tileOtherCurrencies": "+ {count, plural, =1{1 weitere Währung} other{{count} weitere Währungen}}",
-  "tileValueNone": "Noch keine Preise",
   "reportsTotalTitle": "Gesamtwert der gekauften Gegenstände",
   "reportsAddPrice": "Fügen Sie einen Kaufpreis hinzu, um den Gesamtwert zu sehen",
   "reportsActive": "{count} in Garantie",

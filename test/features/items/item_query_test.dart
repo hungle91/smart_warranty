@@ -79,12 +79,10 @@ void main() {
     SortMode sort = SortMode.name,
     int soonDays = 30,
     String primary = 'VND',
-    int? limit,
   }) => ItemQuery(
     today: today,
     expiringSoonDays: soonDays,
     primaryCurrency: primary,
-    limit: limit,
     text: text,
     status: status,
     category: category,
@@ -196,7 +194,19 @@ void main() {
     });
   });
 
-  group('needs attention', () {
+  test('expiryGroupOf matches the groups of the expiry order', () {
+    ExpiryGroup g(DateTime? end, [int soon = 30]) =>
+        expiryGroupOf(end, today, soon);
+    expect(g(null), ExpiryGroup.noDate);
+    expect(g(d(2026, 7, 16)), ExpiryGroup.active);
+    expect(g(d(2026, 7, 15)), ExpiryGroup.attention);
+    expect(g(d(2026, 7, 15), 7), ExpiryGroup.active);
+    expect(g(d(2026, 6, 15)), ExpiryGroup.attention);
+    expect(g(d(2026, 5, 16)), ExpiryGroup.attention);
+    expect(g(d(2026, 5, 15)), ExpiryGroup.expired);
+  });
+
+  group('expiry order', () {
     setUp(() async {
       await add('soon', warrantyEnd: d(2026, 6, 20));
       await add('threshold', warrantyEnd: d(2026, 7, 15));
@@ -204,74 +214,68 @@ void main() {
       await add('just expired', warrantyEnd: d(2026, 6, 1));
       await add('grace edge', warrantyEnd: d(2026, 5, 16));
       await add('long expired', warrantyEnd: d(2026, 5, 15));
+      await add('older expired', warrantyEnd: d(2024, 1, 1));
       await add('no warranty');
+      await add('ends tomorrow', warrantyEnd: d(2026, 6, 16));
+      await add('expired yesterday', warrantyEnd: d(2026, 6, 14));
     });
 
-    test('covers items expiring soon and expired within 30 days', () async {
+    test('needs attention, then in warranty, no date, long expired', () async {
+      expect(await names(q(sort: SortMode.expiry)), [
+        'ends tomorrow',
+        'soon',
+        'threshold',
+        'expired yesterday',
+        'just expired',
+        'grace edge',
+        'beyond',
+        'no warranty',
+        'long expired',
+        'older expired',
+      ]);
+    });
+
+    test('the expiring-soon threshold moves items between groups', () async {
+      expect(await names(q(sort: SortMode.expiry, soonDays: 7)), [
+        'ends tomorrow',
+        'soon',
+        'expired yesterday',
+        'just expired',
+        'grace edge',
+        'threshold',
+        'beyond',
+        'no warranty',
+        'long expired',
+        'older expired',
+      ]);
+    });
+
+    test('expired items list the latest first', () async {
       expect(
-        await names(q(status: StatusFilter.attention, sort: SortMode.expiry)),
-        ['soon', 'threshold', 'just expired', 'grace edge'],
-      );
-    });
-
-    test(
-      'lists items about to expire first, then the latest expired',
-      () async {
-        await add('ends tomorrow', warrantyEnd: d(2026, 6, 16));
-        await add('expired yesterday', warrantyEnd: d(2026, 6, 14));
-        final order = await names(
-          q(status: StatusFilter.attention, sort: SortMode.expiry),
-        );
-        expect(order, [
-          'ends tomorrow',
-          'soon',
-          'threshold',
+        await names(q(status: StatusFilter.expired, sort: SortMode.expiry)),
+        [
           'expired yesterday',
           'just expired',
           'grace edge',
-        ]);
-      },
-    );
-
-    test('three expired items do not push out one expiring tomorrow', () async {
-      await add('ends tomorrow', warrantyEnd: d(2026, 6, 16));
-      await add('e1', warrantyEnd: d(2026, 6, 14));
-      await add('e2', warrantyEnd: d(2026, 6, 13));
-      await add('e3', warrantyEnd: d(2026, 6, 12));
-      final first = await repo
-          .watchList(
-            q(status: StatusFilter.attention, sort: SortMode.expiry, limit: 3),
-          )
-          .first;
-      expect(first.map((i) => i.name), contains('ends tomorrow'));
-    });
-
-    test('another sort order still applies to the attention list', () async {
-      expect(
-        await names(q(status: StatusFilter.attention, sort: SortMode.name)),
-        ['grace edge', 'just expired', 'soon', 'threshold'],
+          'long expired',
+          'older expired',
+        ],
       );
     });
 
-    test('follows the threshold', () async {
-      expect(
-        await names(
-          q(status: StatusFilter.attention, sort: SortMode.expiry, soonDays: 7),
-        ),
-        ['soon', 'just expired', 'grace edge'],
-      );
-    });
-
-    test('a limit keeps the first few in order', () async {
-      final three = await repo
-          .watchList(
-            q(status: StatusFilter.attention, sort: SortMode.expiry, limit: 3),
-          )
-          .first;
-      expect(
-        [for (final i in three) i.name],
-        ['soon', 'threshold', 'just expired'],
-      );
+    test('the name order is untouched', () async {
+      expect(await names(q(sort: SortMode.name)), [
+        'beyond',
+        'ends tomorrow',
+        'expired yesterday',
+        'grace edge',
+        'just expired',
+        'long expired',
+        'no warranty',
+        'older expired',
+        'soon',
+        'threshold',
+      ]);
     });
   });
 

@@ -130,7 +130,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  ItemQuery lastQuery() => repo.queries.lastWhere((q) => q.limit == null);
+  ItemQuery lastQuery() => repo.queries.last;
 
   Finder row(String id) => find.byKey(ValueKey(id));
 
