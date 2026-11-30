@@ -166,13 +166,13 @@ void main() {
     expect(fab(), findsOneWidget);
   });
 
-  testWidgets('long names are limited to one line', (tester) async {
+  testWidgets('long names are limited to two lines', (tester) async {
     await pumpHome(
       tester,
       items: [Item(id: 'l', name: 'Rất dài ' * 40)],
     );
     final text = tester.widget<Text>(find.textContaining('Rất dài').first);
-    expect(text.maxLines, 1);
+    expect(text.maxLines, 2);
     expect(text.overflow, TextOverflow.ellipsis);
   });
 
