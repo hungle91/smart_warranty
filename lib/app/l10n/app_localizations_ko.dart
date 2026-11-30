@@ -1171,9 +1171,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get detailRemOff => '보증 알림: 꺼짐';
 
   @override
-  String get remFilterClear => '모든 알림 일정 보기';
-
-  @override
   String get remBannerOff => '알림이 꺼져 있어요';
 
   @override

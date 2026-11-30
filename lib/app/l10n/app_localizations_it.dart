@@ -1211,9 +1211,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get detailRemOff => 'Promemoria di garanzia: disattivati';
 
   @override
-  String get remFilterClear => 'Mostra tutti i promemoria';
-
-  @override
   String get remBannerOff => 'Le notifiche sono disattivate';
 
   @override

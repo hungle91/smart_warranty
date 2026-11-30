@@ -1222,9 +1222,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailRemOff => 'Напоминания о гарантии: выключены';
 
   @override
-  String get remFilterClear => 'Показать все напоминания';
-
-  @override
   String get remBannerOff => 'Уведомления выключены';
 
   @override

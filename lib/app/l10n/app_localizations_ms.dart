@@ -1201,9 +1201,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get detailRemOff => 'Peringatan waranti: mati';
 
   @override
-  String get remFilterClear => 'Tunjukkan semua peringatan';
-
-  @override
   String get remBannerOff => 'Pemberitahuan dimatikan';
 
   @override

@@ -344,7 +344,6 @@
   "formRemOffsets": "Ricordamelo prima: {value} giorni",
   "detailRemRow": "Promemoria ({count} in arrivo)",
   "detailRemOff": "Promemoria di garanzia: disattivati",
-  "remFilterClear": "Mostra tutti i promemoria",
   "remBannerOff": "Le notifiche sono disattivate",
   "remBannerEnable": "Attiva",
   "primerTitle": "Ricevi un avviso in tempo",

@@ -1176,9 +1176,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get detailRemOff => 'Nhắc hạn bảo hành: Đã tắt';
 
   @override
-  String get remFilterClear => 'Xem tất cả nhắc hạn';
-
-  @override
   String get remBannerOff => 'Thông báo đang tắt';
 
   @override

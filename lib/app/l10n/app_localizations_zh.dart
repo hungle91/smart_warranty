@@ -1168,9 +1168,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailRemOff => '保修提醒：已关闭';
 
   @override
-  String get remFilterClear => '显示所有提醒';
-
-  @override
   String get remBannerOff => '通知已关闭';
 
   @override
@@ -3598,9 +3595,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get detailRemOff => '保固提醒：已關閉';
-
-  @override
-  String get remFilterClear => '顯示所有提醒';
 
   @override
   String get remBannerOff => '通知已關閉';

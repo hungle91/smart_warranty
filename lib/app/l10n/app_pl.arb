@@ -344,7 +344,6 @@
   "formRemOffsets": "Przypomnij wcześniej: {value} dni",
   "detailRemRow": "Przypomnienia (nadchodzących: {count})",
   "detailRemOff": "Przypomnienia o gwarancji: wyłączone",
-  "remFilterClear": "Pokaż wszystkie przypomnienia",
   "remBannerOff": "Powiadomienia są wyłączone",
   "remBannerEnable": "Włącz",
   "primerTitle": "Otrzymuj przypomnienia na czas",

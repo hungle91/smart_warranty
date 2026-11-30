@@ -1234,9 +1234,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get detailRemOff => 'تذكيرات الضمان: متوقفة';
 
   @override
-  String get remFilterClear => 'عرض كل التذكيرات';
-
-  @override
   String get remBannerOff => 'الإشعارات متوقفة';
 
   @override

@@ -1209,9 +1209,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get detailRemOff => 'Garantieherinneringen: uit';
 
   @override
-  String get remFilterClear => 'Alle herinneringen tonen';
-
-  @override
   String get remBannerOff => 'Meldingen staan uit';
 
   @override

@@ -1196,9 +1196,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get detailRemOff => 'Garanti hatırlatıcıları: kapalı';
 
   @override
-  String get remFilterClear => 'Tüm hatırlatıcıları göster';
-
-  @override
   String get remBannerOff => 'Bildirimler kapalı';
 
   @override

@@ -1210,9 +1210,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailRemOff => 'Recordatorios de garantía: desactivados';
 
   @override
-  String get remFilterClear => 'Mostrar todos los recordatorios';
-
-  @override
   String get remBannerOff => 'Las notificaciones están desactivadas';
 
   @override

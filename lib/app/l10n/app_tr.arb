@@ -344,7 +344,6 @@
   "formRemOffsets": "Şu kadar önce hatırlat: {value} gün",
   "detailRemRow": "Hatırlatıcılar (yaklaşan: {count})",
   "detailRemOff": "Garanti hatırlatıcıları: kapalı",
-  "remFilterClear": "Tüm hatırlatıcıları göster",
   "remBannerOff": "Bildirimler kapalı",
   "remBannerEnable": "Aç",
   "primerTitle": "Zamanında hatırlatma alın",

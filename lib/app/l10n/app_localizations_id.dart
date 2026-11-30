@@ -1201,9 +1201,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get detailRemOff => 'Pengingat garansi: mati';
 
   @override
-  String get remFilterClear => 'Tampilkan semua pengingat';
-
-  @override
   String get remBannerOff => 'Notifikasi dimatikan';
 
   @override

@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart' show Listenable, ValueKey, ValueNotifier;
+import 'package:flutter/widgets.dart' show Listenable, ValueNotifier;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -80,10 +80,7 @@ GoRouter createRouter({
           routes: [
             GoRoute(
               path: '/reminders',
-              builder: (context, state) => RemindersPage(
-                key: ValueKey(state.uri.queryParameters['item']),
-                itemId: state.uri.queryParameters['item'],
-              ),
+              builder: (context, state) => const RemindersPage(),
             ),
           ],
         ),
@@ -169,6 +166,11 @@ GoRouter createRouter({
       path: '/item/:id',
       builder: (context, state) =>
           ItemDetailPage(itemId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/item/:id/reminders',
+      builder: (context, state) =>
+          RemindersPage(itemId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/item/:id/support',

@@ -344,7 +344,6 @@
   "formRemOffsets": "Lembrar antes: {value} dias",
   "detailRemRow": "Lembretes ({count} próximos)",
   "detailRemOff": "Lembretes de garantia: desativados",
-  "remFilterClear": "Mostrar todos os lembretes",
   "remBannerOff": "As notificações estão desativadas",
   "remBannerEnable": "Ativar",
   "primerTitle": "Seja lembrado a tempo",

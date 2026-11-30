@@ -344,7 +344,6 @@
   "formRemOffsets": "알림 시점: {value}일 전",
   "detailRemRow": "알림 일정 (예정 {count}개)",
   "detailRemOff": "보증 알림: 꺼짐",
-  "remFilterClear": "모든 알림 일정 보기",
   "remBannerOff": "알림이 꺼져 있어요",
   "remBannerEnable": "켜기",
   "primerTitle": "제때 알림을 받아 보세요",

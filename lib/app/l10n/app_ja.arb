@@ -344,7 +344,6 @@
   "formRemOffsets": "通知タイミング：{value}日前",
   "detailRemRow": "リマインダー（予定{count}件）",
   "detailRemOff": "保証のリマインダー：オフ",
-  "remFilterClear": "すべてのリマインダーを表示",
   "remBannerOff": "通知がオフです",
   "remBannerEnable": "オンにする",
   "primerTitle": "期限前にお知らせします",

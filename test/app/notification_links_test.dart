@@ -12,6 +12,7 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/presentation/home_page.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../support/attachment_fakes.dart';
@@ -93,6 +94,42 @@ void main() {
     await pumpApp(tester);
     await open(tester, 'sw://item/$id', exists: false);
     expect(location(), '/');
+  });
+
+  testWidgets('item reminders open over the detail, Back returns to it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(tester);
+    router.push('/item/$id');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reminders (0 upcoming)'));
+    await tester.pumpAndSettle();
+    expect(find.byType(RemindersPage), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('Tủ lạnh LG'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(RemindersPage), findsNothing);
+    expect(find.byType(ItemDetailPage), findsOneWidget);
+  });
+
+  testWidgets('the reminders tab ignores an item filter in the link', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    router.go('/reminders?item=$id');
+    await tester.pumpAndSettle();
+    final page = tester.widget<RemindersPage>(find.byType(RemindersPage));
+    expect(page.itemId, isNull);
   });
 
   testWidgets('the reminders payload opens the reminders tab', (tester) async {

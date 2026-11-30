@@ -1171,9 +1171,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get detailRemOff => '保証のリマインダー：オフ';
 
   @override
-  String get remFilterClear => 'すべてのリマインダーを表示';
-
-  @override
   String get remBannerOff => '通知がオフです';
 
   @override

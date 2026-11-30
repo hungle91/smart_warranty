@@ -1222,9 +1222,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get detailRemOff => 'Przypomnienia o gwarancji: wyłączone';
 
   @override
-  String get remFilterClear => 'Pokaż wszystkie przypomnienia';
-
-  @override
   String get remBannerOff => 'Powiadomienia są wyłączone';
 
   @override

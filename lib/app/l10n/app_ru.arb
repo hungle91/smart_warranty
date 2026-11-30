@@ -344,7 +344,6 @@
   "formRemOffsets": "Напомнить за: {value} дн.",
   "detailRemRow": "Напоминания (предстоящих: {count})",
   "detailRemOff": "Напоминания о гарантии: выключены",
-  "remFilterClear": "Показать все напоминания",
   "remBannerOff": "Уведомления выключены",
   "remBannerEnable": "Включить",
   "primerTitle": "Получайте напоминания вовремя",

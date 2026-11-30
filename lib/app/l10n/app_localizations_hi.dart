@@ -1199,9 +1199,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get detailRemOff => 'वारंटी रिमाइंडर: बंद';
 
   @override
-  String get remFilterClear => 'सभी रिमाइंडर दिखाएं';
-
-  @override
   String get remBannerOff => 'सूचनाएं बंद हैं';
 
   @override
