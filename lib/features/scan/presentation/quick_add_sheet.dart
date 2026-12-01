@@ -144,19 +144,27 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final left = ref.watch(ocrFreeLeftProvider).value;
+    final large = _largeText(context);
+    final scanCode = _Tile(
+      icon: AppIcons.barcode,
+      title: l.quickAddScanCode,
+      subtitle: l.quickAddScanCodeHint,
+      onTap: () => _once(_scanCode),
+    );
+    final manual = _Tile(
+      icon: AppIcons.pencilSimple,
+      title: l.quickAddManual,
+      subtitle: l.quickAddManualHint,
+      onTap: _manual,
+    );
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          Space.lg,
-          0,
-          Space.lg,
-          Space.lg,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+            child: Row(
               children: [
                 Expanded(
                   child: Text(
@@ -173,53 +181,64 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: Space.md),
-            _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
-            const SizedBox(height: Space.md),
-            IntrinsicHeight(
-              child: Row(
+          ),
+          const SizedBox(height: Space.md),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.lg,
+                0,
+                Space.lg,
+                Space.lg,
+              ),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: _Tile(
-                      icon: AppIcons.barcode,
-                      title: l.quickAddScanCode,
-                      subtitle: l.quickAddScanCodeHint,
-                      onTap: () => _once(_scanCode),
+                  _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
+                  const SizedBox(height: Space.md),
+                  if (large) ...[
+                    scanCode,
+                    const SizedBox(height: Space.md),
+                    manual,
+                  ] else
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(child: scanCode),
+                          const SizedBox(width: Space.md),
+                          Expanded(child: manual),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: Space.md),
-                  Expanded(
-                    child: _Tile(
-                      icon: AppIcons.pencilSimple,
-                      title: l.quickAddManual,
-                      subtitle: l.quickAddManualHint,
-                      onTap: _manual,
+                  const SizedBox(height: Space.sm),
+                  Center(
+                    child: TextButton(
+                      onPressed: () => _once(_chooseExisting),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(child: Text(l.quickAddPickExisting)),
+                          const SizedBox(width: Space.xs),
+                          const Icon(AppIcons.caretRight, size: 16),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: Space.sm),
-            Center(
-              child: TextButton(
-                onPressed: () => _once(_chooseExisting),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: Text(l.quickAddPickExisting)),
-                    const SizedBox(width: Space.xs),
-                    const Icon(AppIcons.caretRight, size: 16),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
+
+/// From 130% text the side-by-side tiles and the trailing badge run out of
+/// width, so they stack.
+bool _largeText(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(1) >= 1.3;
 
 /// The recommended way in (design 04), with the free scans left.
 class _ScanReceiptTile extends StatelessWidget {
@@ -242,6 +261,29 @@ class _ScanReceiptTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(Radii.lg),
       side: BorderSide(color: scheme.primary, width: 2),
     );
+    final large = _largeText(context);
+    final badge = switch (left) {
+      null => null,
+      0 => const ProBadge(),
+      final n => Semantics(
+        label: l.quickAddOcrLeft(n),
+        excludeSemantics: true,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.sm,
+            vertical: Space.xs,
+          ),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(Radii.sm),
+          ),
+          child: Text(
+            l.quickAddOcrBadge(n),
+            style: text.labelMedium?.copyWith(color: scheme.secondary),
+          ),
+        ),
+      ),
+    };
     return Material(
       color: scheme.primaryContainer,
       shape: shape,
@@ -274,34 +316,17 @@ class _ScanReceiptTile extends StatelessWidget {
                     ),
                     Text(l.quickAddScanReceiptHint, style: onContainer),
                     if (left == 0) Text(l.quickAddOcrNone, style: onContainer),
+                    if (large && badge != null) ...[
+                      const SizedBox(height: Space.xs),
+                      badge,
+                    ],
                   ],
                 ),
               ),
-              const SizedBox(width: Space.sm),
-              switch (left) {
-                null => const SizedBox.shrink(),
-                0 => const ProBadge(),
-                final n => Semantics(
-                  label: l.quickAddOcrLeft(n),
-                  excludeSemantics: true,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: Space.sm,
-                      vertical: Space.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainerLowest,
-                      borderRadius: BorderRadius.circular(Radii.sm),
-                    ),
-                    child: Text(
-                      l.quickAddOcrBadge(n),
-                      style: text.labelMedium?.copyWith(
-                        color: scheme.secondary,
-                      ),
-                    ),
-                  ),
-                ),
-              },
+              if (!large && badge != null) ...[
+                const SizedBox(width: Space.sm),
+                badge,
+              ],
             ],
           ),
         ),

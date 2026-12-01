@@ -35,8 +35,9 @@ void main() {
   Future<void> pumpHome(
     WidgetTester tester, {
     List<Item> items = const [fridge],
+    Size size = const Size(800, 1600),
   }) async {
-    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     backend = FakeAttachmentBackend();
@@ -134,6 +135,38 @@ void main() {
       expect(nameField(), findsOneWidget);
       expect(strip(tester).staged, isEmpty);
       expect(backend.picker.requested, isEmpty);
+    });
+
+    testWidgets('fits a 360 dp phone with 200% text', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpHome(tester, size: const Size(360, 640));
+      await openSheet(tester);
+      expect(tester.takeException(), isNull);
+
+      final scanCode = tester.getTopLeft(find.text('Quét mã'));
+      final manual = tester.getTopLeft(find.text('Nhập tay'));
+      expect(manual.dy, greaterThan(scanCode.dy));
+      expect(
+        tester.getTopLeft(find.text('Còn 10 lượt')).dy,
+        greaterThan(tester.getTopLeft(find.text('Tự điền tên, ngày, giá')).dy),
+      );
+
+      final pickExisting = find.text('Chọn ảnh/PDF có sẵn');
+      await tester.scrollUntilVisible(
+        pickExisting,
+        100,
+        scrollable: find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(find.text('Thêm đồ mới').hitTestable(), findsOneWidget);
+      expect(find.text('Đóng').hitTestable(), findsOneWidget);
+
+      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
+      expect(find.text('Ảnh'), findsOneWidget);
+      expect(find.text('PDF'), findsOneWidget);
     });
   });
 
