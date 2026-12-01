@@ -234,7 +234,10 @@ void main() {
       ),
     ]);
 
-    Future<ClassifierChoice? Function()> open(WidgetTester tester) async {
+    Future<ClassifierChoice? Function()> open(
+      WidgetTester tester, {
+      ClassifierChoice selected = ClassifierChoice.unassigned,
+    }) async {
       tester.view.physicalSize = const Size(800, 1800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -247,6 +250,7 @@ void main() {
                 onPressed: () async => result = await showClassifierPicker(
                   context,
                   kind: ClassifierKind.category,
+                  selected: selected,
                 ),
                 child: const Text('open'),
               ),
@@ -280,6 +284,38 @@ void main() {
       await tester.enterText(find.byType(TextField), 'zzz');
       await tester.pumpAndSettle();
       expect(find.text('Không có kết quả'), findsOneWidget);
+    });
+
+    testWidgets('the current pick is marked by a check and in semantics', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await open(tester, selected: ClassifierChoice.only('c1'));
+      expect(find.text('Danh mục'), findsOneWidget);
+      final picked = find.ancestor(
+        of: find.text('Đồ cổ'),
+        matching: find.byType(ListTile),
+      );
+      expect(
+        find.descendant(of: picked, matching: find.byIcon(AppIcons.check)),
+        findsOneWidget,
+      );
+      expect(find.byIcon(AppIcons.check), findsOneWidget);
+      expect(
+        tester.getSemantics(picked),
+        matchesSemantics(
+          label: 'Đồ cổ',
+          isSelected: true,
+          hasSelectedState: true,
+          isButton: true,
+          isEnabled: true,
+          hasEnabledState: true,
+          isFocusable: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+        ),
+      );
+      handle.dispose();
     });
 
     testWidgets('selecting an item returns its id', (tester) async {

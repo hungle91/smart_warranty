@@ -150,45 +150,33 @@ class _ReminderGroup extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final days = await showAppSheet<int>(
       context: context,
-      builder: (sheet) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.lg,
-            0,
-            Space.lg,
-            Space.lg,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l.settingsExpiringTitle,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: Space.xs),
-              Text(
-                l.settingsExpiringHint,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: Space.lg),
-              Wrap(
-                spacing: Space.sm,
-                runSpacing: Space.sm,
-                children: [
-                  for (final n in {
-                    ...ExpiringSoonDaysController.options,
-                    current,
-                  }.toList()..sort())
-                    ChoiceChip(
-                      label: Text(l.daysCount(n)),
-                      selected: n == current,
-                      onSelected: (_) => Navigator.pop(sheet, n),
-                    ),
-                ],
-              ),
-            ],
-          ),
+      title: l.settingsExpiringTitle,
+      builder: (sheet) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.settingsExpiringHint,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: Space.lg),
+            Wrap(
+              spacing: Space.sm,
+              runSpacing: Space.sm,
+              children: [
+                for (final n in {
+                  ...ExpiringSoonDaysController.options,
+                  current,
+                }.toList()..sort())
+                  ChoiceChip(
+                    label: Text(l.daysCount(n)),
+                    selected: n == current,
+                    onSelected: (_) => Navigator.pop(sheet, n),
+                  ),
+              ],
+            ),
+          ],
         ),
       ),
     );

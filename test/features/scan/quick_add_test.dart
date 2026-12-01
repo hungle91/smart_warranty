@@ -162,7 +162,7 @@ void main() {
         ),
       );
       expect(find.text('Thêm đồ mới').hitTestable(), findsOneWidget);
-      expect(find.text('Đóng').hitTestable(), findsOneWidget);
+      expect(find.byTooltip('Đóng').hitTestable(), findsOneWidget);
 
       await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       expect(find.text('Ảnh'), findsOneWidget);

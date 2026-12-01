@@ -282,29 +282,20 @@ class _Actions extends ConsumerWidget {
     final change = ref.read(changeAttachmentKindProvider);
     final kind = await showAppSheet<AttachmentKind>(
       context: context,
-      builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-              child: Text(
-                l.viewerChangeKindTitle,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+      title: l.viewerChangeKindTitle,
+      builder: (sheet) => ListView(
+        shrinkWrap: true,
+        children: [
+          for (final k in _kinds)
+            ListTile(
+              title: Text(attachmentKindLabel(l, k)),
+              selected: k == attachment.kind,
+              trailing: k == attachment.kind
+                  ? const Icon(AppIcons.check)
+                  : null,
+              onTap: () => Navigator.pop(sheet, k),
             ),
-            for (final k in _kinds)
-              ListTile(
-                title: Text(attachmentKindLabel(l, k)),
-                selected: k == attachment.kind,
-                trailing: k == attachment.kind
-                    ? const Icon(AppIcons.checkCircle)
-                    : null,
-                onTap: () => Navigator.pop(sheet, k),
-              ),
-          ],
-        ),
+        ],
       ),
     );
     if (kind == null || kind == attachment.kind) return;

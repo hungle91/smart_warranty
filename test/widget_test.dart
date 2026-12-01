@@ -68,7 +68,7 @@ void main() {
       isTrue,
     );
 
-    await tester.tap(find.text('Close'));
+    await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(find.text('Add an item'), findsNothing);
     expect(find.text('Start with your most expensive item'), findsOneWidget);
