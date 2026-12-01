@@ -2030,7 +2030,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get restoreFailedStorage =>
-      'Nicht genügend freier Speicherplatz zum Wiederherstellen.';
+      'Nicht genügend freier Speicherplatz zum Wiederherstellen. Geben Sie Speicherplatz auf diesem Telefon frei und versuchen Sie es erneut. Ihre Daten wurden nicht geändert.';
+
+  @override
+  String get restoreRetryNote =>
+      'Die letzte Wiederherstellung wurde nicht abgeschlossen. Ihre Daten wurden nicht geändert. Geben Sie das Passwort ein, um es erneut zu versuchen.';
+
+  @override
+  String get restoreChooseOther => 'Andere Datei auswählen';
 
   @override
   String get backupBannerTitle => 'Sichern Sie Ihre Gegenstände';

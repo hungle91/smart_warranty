@@ -2020,7 +2020,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get restoreFailedStorage =>
-      'Spazio libero insufficiente per il ripristino.';
+      'Spazio libero insufficiente per il ripristino. Libera spazio su questo telefono, poi riprova. I tuoi dati non sono stati modificati.';
+
+  @override
+  String get restoreRetryNote =>
+      'L’ultimo ripristino non è stato completato. I tuoi dati non sono stati modificati. Inserisci la password per riprovare.';
+
+  @override
+  String get restoreChooseOther => 'Scegli un altro file';
 
   @override
   String get backupBannerTitle => 'Fai il backup dei tuoi oggetti';

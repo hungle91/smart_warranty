@@ -1996,7 +1996,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restoreFailedStorage =>
-      'पुनर्स्थापित करने के लिए पर्याप्त खाली जगह नहीं है।';
+      'पुनर्स्थापित करने के लिए पर्याप्त खाली जगह नहीं है। इस फ़ोन पर जगह खाली करें, फिर दोबारा कोशिश करें। आपका डेटा नहीं बदला।';
+
+  @override
+  String get restoreRetryNote =>
+      'पिछली पुनर्स्थापना पूरी नहीं हुई। आपका डेटा नहीं बदला। दोबारा कोशिश करने के लिए पासवर्ड दर्ज करें।';
+
+  @override
+  String get restoreChooseOther => 'दूसरी फ़ाइल चुनें';
 
   @override
   String get backupBannerTitle => 'अपने सामान का बैकअप लें';

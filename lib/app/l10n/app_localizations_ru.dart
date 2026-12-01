@@ -2019,7 +2019,15 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'Недостаточно места для восстановления.';
+  String get restoreFailedStorage =>
+      'Недостаточно места для восстановления. Освободите место на этом телефоне и повторите попытку. Ваши данные не изменены.';
+
+  @override
+  String get restoreRetryNote =>
+      'Последнее восстановление не завершилось. Ваши данные не изменены. Введите пароль, чтобы повторить попытку.';
+
+  @override
+  String get restoreChooseOther => 'Выбрать другой файл';
 
   @override
   String get backupBannerTitle => 'Сохраните свои вещи';

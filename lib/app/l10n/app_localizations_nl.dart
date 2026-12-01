@@ -2019,7 +2019,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get restoreFailedStorage =>
-      'Niet genoeg vrije ruimte om te herstellen.';
+      'Niet genoeg vrije ruimte om te herstellen. Maak ruimte vrij op deze telefoon en probeer het opnieuw. Je gegevens zijn niet gewijzigd.';
+
+  @override
+  String get restoreRetryNote =>
+      'Het laatste herstel is niet voltooid. Je gegevens zijn niet gewijzigd. Voer het wachtwoord in om het opnieuw te proberen.';
+
+  @override
+  String get restoreChooseOther => 'Ander bestand kiezen';
 
   @override
   String get backupBannerTitle => 'Maak een back-up van je items';
