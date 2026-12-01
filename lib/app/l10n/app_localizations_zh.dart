@@ -1416,13 +1416,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return '$days 天后收费 $price。可随时在 Google Play 取消。';
+    return '$days 天试用结束后，将按 $price 自动续订，直到你取消。可随时在 Google Play 取消。';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return '免费试用结束后收费 $price。可随时在 Google Play 取消。';
+    return '免费试用结束后，将按 $price 自动续订，直到你取消。可随时在 Google Play 取消。';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price。自动续订，直到你取消。可随时在 Google Play 取消。';
+  }
+
+  @override
+  String get paywallLifetimeTerms => '一次性付款，不会自动续订。';
 
   @override
   String get paywallClose => '关闭';
@@ -3852,13 +3860,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return '$days 天後收費 $price。可隨時在 Google Play 取消。';
+    return '$days 天試用結束後，將以 $price 自動續訂，直到你取消。可隨時在 Google Play 取消。';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return '免費試用結束後收費 $price。可隨時在 Google Play 取消。';
+    return '免費試用結束後，將以 $price 自動續訂，直到你取消。可隨時在 Google Play 取消。';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price。自動續訂，直到你取消。可隨時在 Google Play 取消。';
+  }
+
+  @override
+  String get paywallLifetimeTerms => '一次付款，不會自動續訂。';
 
   @override
   String get paywallClose => '關閉';

@@ -1479,13 +1479,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'Через $days дн. — $price. Отмена в любой момент в Google Play.';
+    return 'После $days дн. пробного периода подписка продлевается автоматически за $price, пока вы её не отмените. Отмена в любой момент в Google Play.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'После пробного периода — $price. Отмена в любой момент в Google Play.';
+    return 'После пробного периода подписка продлевается автоматически за $price, пока вы её не отмените. Отмена в любой момент в Google Play.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. Продлевается автоматически, пока вы не отмените. Отмена в любой момент в Google Play.';
+  }
+
+  @override
+  String get paywallLifetimeTerms =>
+      'Разовый платёж, без автоматического продления.';
 
   @override
   String get paywallClose => 'Закрыть';

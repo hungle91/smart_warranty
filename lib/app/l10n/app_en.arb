@@ -978,7 +978,7 @@
   },
   "paywallCtaTrial": "Try free",
   "paywallCtaBuy": "Buy",
-  "paywallTrialTermsDays": "After {days} days, {price}. Cancel anytime on Google Play.",
+  "paywallTrialTermsDays": "After the {days}-day trial, renews automatically at {price} until you cancel. Cancel anytime on Google Play.",
   "@paywallTrialTermsDays": {
     "placeholders": {
       "days": {
@@ -989,7 +989,7 @@
       }
     }
   },
-  "paywallTrialTerms": "After the free trial, {price}. Cancel anytime on Google Play.",
+  "paywallTrialTerms": "After the free trial, renews automatically at {price} until you cancel. Cancel anytime on Google Play.",
   "@paywallTrialTerms": {
     "placeholders": {
       "price": {
@@ -997,6 +997,15 @@
       }
     }
   },
+  "paywallRenewTerms": "{price}. Renews automatically until you cancel. Cancel anytime on Google Play.",
+  "@paywallRenewTerms": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallLifetimeTerms": "One-time payment, no automatic renewal.",
   "paywallClose": "Close",
   "paywallRestore": "Restore purchases",
   "paywallTerms": "Terms",

@@ -189,19 +189,79 @@ void main() {
     expect(buy('Dùng thử miễn phí 7 ngày'), findsOneWidget);
     expect(
       find.text(
-        'Sau 7 ngày, 299.000 ₫/năm. Hủy bất cứ lúc nào trên Google Play.',
+        'Sau 7 ngày dùng thử, tự động gia hạn với giá 299.000 ₫/năm cho đến '
+        'khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.',
       ),
       findsOneWidget,
     );
   });
 
-  testWidgets('a plan without a trial offers Buy and no trial terms', (
+  testWidgets('a trial without a day count still states the renewal', (
+    tester,
+  ) async {
+    gateway.packages = [
+      const PremiumPackage(
+        plan: PremiumPlan.yearly,
+        priceText: '299.000 ₫',
+        priceAmount: 299000,
+        hasTrial: true,
+      ),
+    ];
+    await open(tester);
+    expect(
+      find.text(
+        'Sau thời gian dùng thử, tự động gia hạn với giá 299.000 ₫/năm cho '
+        'đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a monthly plan without a trial states price, renewal, cancel', (
     tester,
   ) async {
     await open(tester);
     await tester.tap(find.text('Gói tháng'));
     await tester.pump();
     expect(buy('Mua'), findsOneWidget);
+    expect(
+      find.text(
+        '39.000 ₫/tháng. Tự động gia hạn cho đến khi bạn hủy. '
+        'Hủy bất cứ lúc nào trên Google Play.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a yearly plan without a trial states price, renewal, cancel', (
+    tester,
+  ) async {
+    gateway.packages = [
+      const PremiumPackage(
+        plan: PremiumPlan.yearly,
+        priceText: '299.000 ₫',
+        priceAmount: 299000,
+        hasTrial: false,
+      ),
+    ];
+    await open(tester);
+    expect(
+      find.text(
+        '299.000 ₫/năm. Tự động gia hạn cho đến khi bạn hủy. '
+        'Hủy bất cứ lúc nào trên Google Play.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('lifetime says it is a one-time payment', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Trọn đời'));
+    await tester.pump();
+    expect(
+      find.text('Thanh toán một lần, không tự động gia hạn.'),
+      findsOneWidget,
+    );
     expect(find.textContaining('Hủy bất cứ lúc nào'), findsNothing);
   });
 

@@ -1464,13 +1464,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'Na $days dagen $price. Op elk moment opzegbaar via Google Play.';
+    return 'Na $days dagen proefperiode automatisch verlengd voor $price tot je opzegt. Op elk moment opzegbaar via Google Play.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'Na de gratis proefperiode $price. Op elk moment opzegbaar via Google Play.';
+    return 'Na de gratis proefperiode automatisch verlengd voor $price tot je opzegt. Op elk moment opzegbaar via Google Play.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. Wordt automatisch verlengd tot je opzegt. Op elk moment opzegbaar via Google Play.';
+  }
+
+  @override
+  String get paywallLifetimeTerms =>
+      'Eenmalige betaling, geen automatische verlenging.';
 
   @override
   String get paywallClose => 'Sluiten';

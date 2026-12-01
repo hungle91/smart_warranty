@@ -1446,13 +1446,21 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'หลังจาก $days วัน คิดค่าบริการ $price ยกเลิกได้ทุกเมื่อบน Google Play';
+    return 'หลังทดลองใช้ $days วัน จะต่ออายุอัตโนมัติในราคา $price จนกว่าคุณจะยกเลิก ยกเลิกได้ทุกเมื่อบน Google Play';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'หลังช่วงทดลองใช้ฟรี คิดค่าบริการ $price ยกเลิกได้ทุกเมื่อบน Google Play';
+    return 'หลังช่วงทดลองใช้ฟรี จะต่ออายุอัตโนมัติในราคา $price จนกว่าคุณจะยกเลิก ยกเลิกได้ทุกเมื่อบน Google Play';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price ต่ออายุอัตโนมัติจนกว่าคุณจะยกเลิก ยกเลิกได้ทุกเมื่อบน Google Play';
+  }
+
+  @override
+  String get paywallLifetimeTerms => 'ชำระครั้งเดียว ไม่มีการต่ออายุอัตโนมัติ';
 
   @override
   String get paywallClose => 'ปิด';

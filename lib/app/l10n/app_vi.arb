@@ -766,7 +766,7 @@
   },
   "paywallCtaTrial": "Dùng thử miễn phí",
   "paywallCtaBuy": "Mua",
-  "paywallTrialTermsDays": "Sau {days} ngày, {price}. Hủy bất cứ lúc nào trên Google Play.",
+  "paywallTrialTermsDays": "Sau {days} ngày dùng thử, tự động gia hạn với giá {price} cho đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.",
   "@paywallTrialTermsDays": {
     "placeholders": {
       "days": {
@@ -777,7 +777,7 @@
       }
     }
   },
-  "paywallTrialTerms": "Sau thời gian dùng thử, {price}. Hủy bất cứ lúc nào trên Google Play.",
+  "paywallTrialTerms": "Sau thời gian dùng thử, tự động gia hạn với giá {price} cho đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.",
   "@paywallTrialTerms": {
     "placeholders": {
       "price": {
@@ -785,6 +785,15 @@
       }
     }
   },
+  "paywallRenewTerms": "{price}. Tự động gia hạn cho đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.",
+  "@paywallRenewTerms": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallLifetimeTerms": "Thanh toán một lần, không tự động gia hạn.",
   "paywallClose": "Đóng",
   "paywallRestore": "Khôi phục giao dịch",
   "paywallTerms": "Điều khoản",

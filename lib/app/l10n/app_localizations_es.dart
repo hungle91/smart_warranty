@@ -1466,13 +1466,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'Después de $days días, $price. Cancele cuando quiera en Google Play.';
+    return 'Tras $days días de prueba, se renueva automáticamente por $price hasta que cancele. Cancele cuando quiera en Google Play.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'Tras la prueba gratuita, $price. Cancele cuando quiera en Google Play.';
+    return 'Tras la prueba gratuita, se renueva automáticamente por $price hasta que cancele. Cancele cuando quiera en Google Play.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. Se renueva automáticamente hasta que cancele. Cancele cuando quiera en Google Play.';
+  }
+
+  @override
+  String get paywallLifetimeTerms => 'Pago único, sin renovación automática.';
 
   @override
   String get paywallClose => 'Cerrar';

@@ -1420,13 +1420,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return '$days일 후 $price이 결제돼요. Google Play에서 언제든 해지할 수 있어요.';
+    return '$days일 체험 후 해지할 때까지 $price에 자동 갱신돼요. Google Play에서 언제든 해지할 수 있어요.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return '무료 체험이 끝나면 $price이 결제돼요. Google Play에서 언제든 해지할 수 있어요.';
+    return '무료 체험이 끝나면 해지할 때까지 $price에 자동 갱신돼요. Google Play에서 언제든 해지할 수 있어요.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. 해지할 때까지 자동 갱신돼요. Google Play에서 언제든 해지할 수 있어요.';
+  }
+
+  @override
+  String get paywallLifetimeTerms => '한 번만 결제하며 자동 갱신되지 않아요.';
 
   @override
   String get paywallClose => '닫기';
