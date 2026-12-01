@@ -297,6 +297,72 @@ void main() {
     expect(width(), extended);
   });
 
+  bool fabExtended(WidgetTester tester) =>
+      tester.widget<FloatingActionButton>(fab()).isExtended;
+
+  testWidgets('steady scrolling down keeps the FAB collapsed', (tester) async {
+    await pumpHome(
+      tester,
+      items: [for (var i = 0; i < 60; i++) Item(id: 'i$i', name: 'Đồ số $i')],
+    );
+    final seen = <bool>[];
+    for (var swipe = 0; swipe < 6; swipe++) {
+      final g = await tester.startGesture(const Offset(400, 1000));
+      for (var step = 0; step < 15; step++) {
+        await g.moveBy(const Offset(0, -20));
+        await tester.pump(const Duration(milliseconds: 16));
+        seen.add(fabExtended(tester));
+      }
+      await g.up();
+      await tester.pumpAndSettle();
+      seen.add(fabExtended(tester));
+    }
+    expect(seen.skipWhile((e) => e), everyElement(isFalse));
+  });
+
+  testWidgets(
+    'a finger wobbling back a pixel mid-drag keeps the FAB collapsed',
+    (tester) async {
+      await pumpHome(
+        tester,
+        items: [for (var i = 0; i < 60; i++) Item(id: 'i$i', name: 'Đồ số $i')],
+      );
+      final g = await tester.startGesture(const Offset(400, 1000));
+      for (final dy in const <double>[-40, -40, -40, 1, -40, -40]) {
+        await g.moveBy(Offset(0, dy));
+        await tester.pump(const Duration(milliseconds: 16));
+        if (dy < 0 && fabExtended(tester)) continue;
+        expect(fabExtended(tester), isFalse, reason: 'after moving $dy');
+      }
+      await g.up();
+      await tester.pumpAndSettle();
+      expect(fabExtended(tester), isFalse);
+    },
+  );
+
+  testWidgets('scrolling the filter chips mid-list keeps the FAB collapsed', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      size: const Size(360, 1600),
+      items: [for (var i = 0; i < 60; i++) Item(id: 'i$i', name: 'Đồ số $i')],
+    );
+    await tester.drag(find.byType(ListView), const Offset(0, -100));
+    await tester.pumpAndSettle();
+    expect(fabExtended(tester), isFalse);
+
+    final chips = find.byWidgetPredicate(
+      (w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal,
+    );
+    expect(chips, findsOneWidget);
+    await tester.drag(chips, const Offset(-200, 0));
+    await tester.pumpAndSettle();
+    await tester.drag(chips, const Offset(200, 0));
+    await tester.pumpAndSettle();
+    expect(fabExtended(tester), isFalse);
+  });
+
   testWidgets('the last card is not hidden behind the FAB', (tester) async {
     await pumpHome(
       tester,

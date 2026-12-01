@@ -1,4 +1,4 @@
-import 'package:flutter/rendering.dart' show ScrollDirection;
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,6 +41,9 @@ class HomePage extends ConsumerStatefulWidget {
 
 class _HomePageState extends ConsumerState<HomePage> {
   var _fabExtended = true;
+
+  /// Drag distance in the current direction; negative is towards the top.
+  var _dragTravel = 0.0;
   final _chipsKey = GlobalKey();
 
   /// After a tile in the overview filters the list, the results start right
@@ -55,15 +58,19 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
   });
 
+  /// Only the list's own drags count: the chip row scrolls sideways inside it,
+  /// and a finger wobbling back a pixel mid-drag is not a change of direction.
   bool _onScroll(ScrollNotification n) {
-    final next = switch (n) {
-      UserScrollNotification(:final direction) => switch (direction) {
-        ScrollDirection.reverse => false,
-        ScrollDirection.forward => true,
-        ScrollDirection.idle => _fabExtended,
-      },
-      _ => n.metrics.pixels <= 0 ? true : _fabExtended,
-    };
+    if (n.depth != 0) return false;
+    var next = _fabExtended;
+    if (n.metrics.pixels <= 0) {
+      next = true;
+      _dragTravel = 0;
+    } else if (n is ScrollUpdateNotification && n.dragDetails != null) {
+      final delta = n.scrollDelta ?? 0;
+      _dragTravel = delta * _dragTravel < 0 ? delta : _dragTravel + delta;
+      if (_dragTravel.abs() >= kTouchSlop) next = _dragTravel < 0;
+    }
     if (next != _fabExtended) setState(() => _fabExtended = next);
     return false;
   }
