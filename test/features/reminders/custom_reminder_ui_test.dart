@@ -89,7 +89,10 @@ void main() {
           clockProvider.overrideWithValue(DateTime.now),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
-              items: [Item(id: 'i1', name: 'Washer')],
+              items: [
+                Item(id: 'i1', name: 'Washer'),
+                Item(id: 'i2', name: 'Dryer'),
+              ],
             ),
           ),
           initialSettingsProvider.overrideWithValue(const {}),
@@ -251,5 +254,155 @@ void main() {
     expect(find.text('Clean the filter'), findsOneWidget);
     expect(find.byIcon(AppIcons.dotsThreeVertical), findsNothing);
     expect(find.widgetWithText(FilledButton, 'Done'), findsNothing);
+  });
+
+  group('leaving the form', () {
+    Future<void> openNew(WidgetTester tester) async {
+      await pumpTab(tester, const []);
+      await tester.tap(find.byTooltip('Add reminder'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> openEdit(WidgetTester tester) async {
+      await pumpTab(tester, [custom('c1', due: today + 3)]);
+      await tester.tap(find.byIcon(AppIcons.dotsThreeVertical));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Edit'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> back(WidgetTester tester) async {
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+
+    Finder titleField() => find.widgetWithText(TextField, 'Title');
+
+    bool titleFocused(WidgetTester tester) => tester
+        .widget<EditableText>(
+          find.descendant(
+            of: titleField(),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .focusNode
+        .hasFocus;
+
+    testWidgets('new: Back with nothing entered leaves at once', (
+      tester,
+    ) async {
+      await openNew(tester);
+      await back(tester);
+      expect(find.text('New reminder'), findsNothing);
+      expect(find.text('Discard changes?'), findsNothing);
+    });
+
+    testWidgets('new: Back after typing asks; keep editing stays', (
+      tester,
+    ) async {
+      await openNew(tester);
+      await tester.enterText(titleField(), 'Clean the filter');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      await back(tester);
+      expect(find.text('Discard changes?'), findsOneWidget);
+
+      await tester.tap(find.text('Keep editing'));
+      await tester.pumpAndSettle();
+      expect(find.text('New reminder'), findsOneWidget);
+      expect(find.text('Clean the filter'), findsOneWidget);
+
+      await back(tester);
+      await tester.tap(find.text('Discard'));
+      await tester.pumpAndSettle();
+      expect(find.text('New reminder'), findsNothing);
+      expect(store.saves, 0);
+    });
+
+    testWidgets('new: a failed save focuses the first field in error', (
+      tester,
+    ) async {
+      await openNew(tester);
+      await tester.tap(find.byType(DropdownMenu<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Washer').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter a title'), findsOneWidget);
+      expect(titleFocused(tester), isTrue);
+    });
+
+    testWidgets('edit: Back without changes leaves at once', (tester) async {
+      await openEdit(tester);
+      await back(tester);
+      expect(find.text('Edit reminder'), findsNothing);
+      expect(find.text('Discard changes?'), findsNothing);
+    });
+
+    final changes = <String, Future<void> Function(WidgetTester)>{
+      'item': (tester) async {
+        await tester.tap(find.byType(DropdownMenu<String>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Dryer').last);
+        await tester.pumpAndSettle();
+      },
+      'title': (tester) async {
+        await tester.enterText(titleField(), 'Replace it');
+        await tester.pump();
+      },
+      'date': (tester) async {
+        await tester.tap(find.byTooltip('Clear date'));
+        await tester.pumpAndSettle();
+      },
+      'time': (tester) async {
+        await tester.tap(find.text('Time'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.keyboard_outlined));
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find
+              .descendant(
+                of: find.byType(Dialog),
+                matching: find.byType(TextField),
+              )
+              .first,
+          '7',
+        );
+        await tester.tap(find.text('OK'));
+        await tester.pumpAndSettle();
+      },
+      'repeat': (tester) async {
+        await tester.tap(find.text('Every n days'));
+        await tester.pump();
+        await tester.enterText(
+          find.widgetWithText(TextField, 'Days between reminders'),
+          '30',
+        );
+        await tester.pump();
+      },
+    };
+    for (final MapEntry(key: field, value: change) in changes.entries) {
+      testWidgets('edit: Back after changing the $field asks', (tester) async {
+        await openEdit(tester);
+        await change(tester);
+        await back(tester);
+        expect(find.text('Discard changes?'), findsOneWidget);
+      });
+    }
+
+    testWidgets('edit: a failed save focuses the first field in error', (
+      tester,
+    ) async {
+      await openEdit(tester);
+      await tester.enterText(titleField(), '');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      expect(titleFocused(tester), isFalse);
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter a title'), findsOneWidget);
+      expect(titleFocused(tester), isTrue);
+    });
   });
 }
