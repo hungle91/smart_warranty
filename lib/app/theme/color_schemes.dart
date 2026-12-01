@@ -20,6 +20,9 @@ const lightColorScheme = ColorScheme(
   onSurfaceVariant: Color(0xFF475569),
   surfaceContainerLowest: Color(0xFFFFFFFF),
   surfaceContainer: Color(0xFFEEF4F3),
+  // Dialogs, pickers and sheets; light keeps them white and lifts them with e3.
+  surfaceContainerHigh: Color(0xFFFFFFFF),
+  surfaceContainerHighest: Color(0xFFE3ECEA),
   outline: Color(0xFF6B7F7C),
   outlineVariant: Color(0xFFCBD5D3),
   scrim: Color(0x660F172A),
@@ -42,6 +45,9 @@ const darkColorScheme = ColorScheme(
   onSurfaceVariant: Color(0xFF9FB3B0),
   surfaceContainerLowest: Color(0xFF13201F),
   surfaceContainer: Color(0xFF1A2B29),
+  // Unset, dialogs, pickers and sheets fall back to surface and vanish into the scrim.
+  surfaceContainerHigh: Color(0xFF223533),
+  surfaceContainerHighest: Color(0xFF2C4340),
   outline: Color(0xFF6E8C88),
   outlineVariant: Color(0xFF2A3D3B),
   scrim: Color(0x660F172A),

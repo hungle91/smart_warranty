@@ -23,13 +23,15 @@ Các token đánh dấu **(mockup)** được thêm khi vẽ mockup; `UI_UX_DESI
 | `surface` / `background` | `#F6FAF9` | Nền app |
 | `surfaceContainerLowest` | `#FFFFFF` | Card |
 | `surfaceContainer` | `#EEF4F3` | Bottom bar, nền ô nhập, nền track |
+| `surfaceContainerHigh` | `#FFFFFF` | Dialog, date/time picker, bottom sheet (nâng bằng `e3`) |
+| `surfaceContainerHighest` | `#E3ECEA` | Mặt đồng hồ time picker (`primary` 4.55:1) |
 | `onSurface` | `#0F172A` | Chữ chính (16.97:1) |
 | `onSurfaceVariant` | `#475569` | Chữ phụ, label (7.2:1) |
 | `outline` | `#6B7F7C` | Viền input, viền nút outline (4.24:1) |
 | `outlineVariant` | `#CBD5D3` | Divider, chỉ để phân cách |
 | `error` | `#B91C1C` | Lỗi, xóa, nút hủy dữ liệu |
 | `onError` | `#FFFFFF` | Chữ/icon trên `error` |
-| `scrim` | `#0F172A` @ 40% | Nền modal, bottom sheet |
+| `scrim` | `#0F172A` @ 40% | Lớp phủ sau dialog, picker, bottom sheet (đặt qua `barrierColor`, mặc định Flutter là đen 54%) |
 
 ### 1.2. Dark
 
@@ -46,13 +48,15 @@ Giảm bão hòa, không đảo màu. Phân lớp bằng màu `surfaceContainer*
 | `surface` / `background` | `#0B1514` | Chữ `#E6F2F0`: 16.19:1 |
 | `surfaceContainerLowest` | `#13201F` | Card (14.61:1) |
 | `surfaceContainer` | `#1A2B29` | **(mockup)** bottom bar, ô nhập |
+| `surfaceContainerHigh` | `#223533` | Dialog, date/time picker, bottom sheet. Chữ chính 11.28:1, chữ phụ 5.88:1 |
+| `surfaceContainerHighest` | `#2C4340` | Mặt đồng hồ time picker. Chữ chính 9.24:1, chữ phụ 4.81:1 |
 | `onSurface` | `#E6F2F0` | |
 | `onSurfaceVariant` | `#9FB3B0` | 7.61:1 |
 | `outline` | `#6E8C88` | 4.6:1 |
 | `outlineVariant` | `#2A3D3B` | Divider |
 | `error` | `#FCA5A5` | |
 | `onError` | `#3B1A1A` | Chữ/icon trên `error` |
-| `scrim` | `#0F172A` @ 40% | Giống light |
+| `scrim` | `#0F172A` @ 40% | Giống light. `outline` trên card đã phủ: 4.75:1 |
 
 ### 1.3. Trạng thái bảo hành (`StatusColors`)
 
@@ -149,7 +153,7 @@ Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.
 | `e2` | `0 4 16 rgba(15,23,42,.10)` | Thanh dính, FAB |
 | `e3` | `0 8 32 rgba(15,23,42,.16)` | Bottom sheet, dialog |
 
-Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`.
+Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialog, picker và bottom sheet ở dark có thêm viền 1 dp `outline` (3.55:1 với nền hộp thoại) để tách khỏi lớp phủ.
 
 ### 3.4. Kích thước tương tác và icon
 

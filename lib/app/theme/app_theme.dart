@@ -42,6 +42,8 @@ ThemeData buildTheme(
     ],
   );
   final target = comfort ? const Size.square(comfortTouchTarget) : null;
+  // 6 is the M3 dialog elevation, the closest Material shadow to e3.
+  final modalElevation = dark ? 0.0 : 6.0;
   return base.copyWith(
     textTheme: base.textTheme
         .merge(textTheme)
@@ -53,12 +55,48 @@ ThemeData buildTheme(
     cardTheme: CardThemeData(
       color: scheme.surfaceContainerLowest,
       surfaceTintColor: Colors.transparent,
-      shadowColor: const Color(0x290F172A),
+      shadowColor: _shadow,
       // design-tokens 3.3: no shadows in dark mode.
       elevation: dark ? 0 : 1,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(Radii.lg)),
       ),
+    ),
+    // design-tokens 3.3: modals are lifted by e3 in light and by an outline in
+    // dark. The barrier is set because ColorScheme.scrim does not reach it.
+    dialogTheme: DialogThemeData(
+      backgroundColor: scheme.surfaceContainerHigh,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: _shadow,
+      elevation: modalElevation,
+      shape: _modalShape(scheme, dark, BorderRadius.circular(Radii.xl)),
+      barrierColor: scheme.scrim,
+    ),
+    datePickerTheme: DatePickerThemeData(
+      backgroundColor: scheme.surfaceContainerHigh,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: _shadow,
+      elevation: modalElevation,
+      shape: _modalShape(scheme, dark, BorderRadius.circular(Radii.xl)),
+    ),
+    timePickerTheme: TimePickerThemeData(
+      backgroundColor: scheme.surfaceContainerHigh,
+      elevation: modalElevation,
+      shape: _modalShape(scheme, dark, BorderRadius.circular(Radii.xl)),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: scheme.surfaceContainerHigh,
+      modalBackgroundColor: scheme.surfaceContainerHigh,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: _shadow,
+      elevation: modalElevation,
+      modalElevation: modalElevation,
+      shape: _modalShape(
+        scheme,
+        dark,
+        const BorderRadius.vertical(top: Radius.circular(Radii.xl)),
+      ),
+      modalBarrierColor: scheme.scrim,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: scheme.primary,
@@ -72,6 +110,17 @@ ThemeData buildTheme(
     ),
   );
 }
+
+const _shadow = Color(0x290F172A);
+
+ShapeBorder _modalShape(
+  ColorScheme scheme,
+  bool dark,
+  BorderRadiusGeometry radius,
+) => RoundedRectangleBorder(
+  borderRadius: radius,
+  side: dark ? BorderSide(color: scheme.outline) : BorderSide.none,
+);
 
 FilledButtonThemeData _filled(Size? min) => FilledButtonThemeData(
   style: min == null ? null : FilledButton.styleFrom(minimumSize: min),

@@ -38,6 +38,15 @@ List<Pair> textPairs(ColorScheme s, StatusColors status) => [
   ('primary/surface', s.primary, s.surface),
   ('primary/primaryContainer', s.primary, s.primaryContainer),
   ('error/surface', s.error, s.surface),
+  for (final (name, bg) in [
+    ('dialog', s.surfaceContainerHigh),
+    ('dial', s.surfaceContainerHighest),
+  ]) ...[
+    ('onSurface/$name', s.onSurface, bg),
+    ('onSurfaceVariant/$name', s.onSurfaceVariant, bg),
+    ('primary/$name', s.primary, bg),
+    ('error/$name', s.error, bg),
+  ],
   ('active', status.active.fg, status.active.bg),
   ('expiringSoon', status.expiringSoon.fg, status.expiringSoon.bg),
   ('expired', status.expired.fg, status.expired.bg),
@@ -86,4 +95,24 @@ void main() {
       }
     });
   }
+
+  group('dark dialogs and sheets', () {
+    const s = darkColorScheme;
+
+    test('stand apart from the page', () {
+      expect(s.surfaceContainerHigh, isNot(s.surface));
+      expect(s.surfaceContainerHighest, isNot(s.surfaceContainerHigh));
+    });
+
+    test('the border is at least 3:1 on the dialog and the dimmed card', () {
+      final dimmedCard = Color.alphaBlend(s.scrim, s.surfaceContainerLowest);
+      for (final bg in [s.surfaceContainerHigh, dimmedCard]) {
+        expect(
+          contrast(s.outline, bg),
+          greaterThanOrEqualTo(3),
+          reason: 'outline on $bg = ${contrast(s.outline, bg)}',
+        );
+      }
+    });
+  });
 }
