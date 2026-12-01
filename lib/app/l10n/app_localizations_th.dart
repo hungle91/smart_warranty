@@ -594,6 +594,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get attachErrCorrupt => 'ไม่สามารถอ่านไฟล์นี้ได้';
 
   @override
+  String get attachErrNotFound => 'ไม่พบไฟล์';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2361,6 +2364,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get actionRetry => 'ลองอีกครั้ง';
+
+  @override
+  String get actionGoBack => 'ย้อนกลับ';
 
   @override
   String get unreadableTitle => 'คีย์เข้ารหัสสูญหาย';

@@ -8,6 +8,7 @@ import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -51,11 +52,11 @@ class RecentlyDeletedPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.recentlyDeletedTitle)),
       body: list == null
-          ? Center(
-              child: items.hasError
-                  ? Text(l.errGeneric)
-                  : const CircularProgressIndicator(),
-            )
+          ? items.hasError
+                ? ErrorState(
+                    onRetry: () => ref.invalidate(deletedItemsProvider),
+                  )
+                : const Center(child: CircularProgressIndicator())
           : list.isEmpty
           ? EmptyState(
               icon: AppIcons.trash,

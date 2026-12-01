@@ -599,6 +599,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get attachErrCorrupt => 'यह फ़ाइल पढ़ी नहीं जा सकी।';
 
   @override
+  String get attachErrNotFound => 'फ़ाइल नहीं मिली।';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2381,6 +2384,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get actionRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get actionGoBack => 'वापस जाएं';
 
   @override
   String get unreadableTitle => 'एन्क्रिप्शन कुंजी खो गई';

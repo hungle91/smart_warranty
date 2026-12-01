@@ -111,7 +111,10 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         final item =
             list.where((i) => i.id == widget.itemId).firstOrNull ?? _fetched();
         return item == null
-            ? _Message(text: l.loadErrNotFound)
+            ? Scaffold(
+                appBar: AppBar(),
+                body: DeadEndState(message: l.loadErrNotFound),
+              )
             : _content(context, item);
       },
     );
@@ -457,16 +460,4 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
   };
 
   bool _has(String? s) => s != null && s.isNotEmpty;
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(),
-    body: Center(child: Text(text)),
-  );
 }

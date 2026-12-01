@@ -222,6 +222,8 @@ class ReportExportController extends Notifier<ReportExportState> {
       )
       .first;
 
+  void retryPreview() => _schedulePreview(immediately: true);
+
   void _schedulePreview({bool immediately = false}) {
     _debounce?.cancel();
     state = state.copyWith(previewLoading: true, previewFailed: false);

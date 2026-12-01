@@ -600,6 +600,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get attachErrCorrupt => 'Dit bestand kon niet worden gelezen.';
 
   @override
+  String get attachErrNotFound => 'Bestand niet gevonden.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2423,6 +2426,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get actionRetry => 'Opnieuw proberen';
+
+  @override
+  String get actionGoBack => 'Terug';
 
   @override
   String get unreadableTitle => 'Versleutelingssleutel kwijt';

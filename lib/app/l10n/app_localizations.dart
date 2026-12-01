@@ -1147,6 +1147,12 @@ abstract class AppLocalizations {
   /// **'This file could not be read.'**
   String get attachErrCorrupt;
 
+  /// No description provided for @attachErrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'File not found.'**
+  String get attachErrNotFound;
+
   /// No description provided for @attachPartialFail.
   ///
   /// In en, this message translates to:
@@ -4141,6 +4147,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get actionRetry;
+
+  /// No description provided for @actionGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get actionGoBack;
 
   /// No description provided for @unreadableTitle.
   ///

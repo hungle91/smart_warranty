@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/widgets/error_state.dart';
 import '../application/diagnostics.dart';
 
 String formatBytes(int bytes, [String? locale]) {
@@ -32,7 +33,8 @@ class DiagnosticsPage extends ConsumerWidget {
       appBar: AppBar(title: Text(l.diagnosticsTitle)),
       body: data.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(child: Text(l.diagnosticsNone)),
+        error: (_, _) =>
+            ErrorState(onRetry: () => ref.invalidate(diagnosticsProvider)),
         data: (d) {
           Widget errorTile(String title, ErrorStamp? error) => ListTile(
             title: Text(title),

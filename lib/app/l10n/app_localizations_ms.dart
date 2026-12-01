@@ -600,6 +600,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get attachErrCorrupt => 'Fail ini tidak dapat dibaca.';
 
   @override
+  String get attachErrNotFound => 'Fail tidak ditemui.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2376,6 +2379,9 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get actionRetry => 'Cuba lagi';
+
+  @override
+  String get actionGoBack => 'Kembali';
 
   @override
   String get unreadableTitle => 'Kunci penyulitan hilang';

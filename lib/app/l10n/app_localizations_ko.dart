@@ -582,6 +582,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attachErrCorrupt => '이 파일을 읽을 수 없어요.';
 
   @override
+  String get attachErrNotFound => '파일을 찾을 수 없습니다.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2313,6 +2316,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get actionRetry => '다시 시도';
+
+  @override
+  String get actionGoBack => '돌아가기';
 
   @override
   String get unreadableTitle => '암호화 키를 잃어버렸습니다';

@@ -152,7 +152,10 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
             style: Theme.of(context).textTheme.titleSmall,
           ),
           const SizedBox(height: Space.sm),
-          _Preview(state: s),
+          _Preview(
+            state: s,
+            onRetry: ref.read(reportExportProvider.notifier).retryPreview,
+          ),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -269,9 +272,10 @@ class _ClassifierDropdown extends ConsumerWidget {
 }
 
 class _Preview extends StatelessWidget {
-  const _Preview({required this.state});
+  const _Preview({required this.state, required this.onRetry});
 
   final ReportExportState state;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -297,7 +301,22 @@ class _Preview extends StatelessWidget {
         ],
       );
     } else if (state.previewFailed) {
-      body = Center(child: Text(l.reportPreviewFailed));
+      body = Center(
+        child: Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l.reportPreviewFailed, textAlign: TextAlign.center),
+              const SizedBox(height: Space.md),
+              FilledButton.tonal(
+                onPressed: onRetry,
+                child: Text(l.actionRetry),
+              ),
+            ],
+          ),
+        ),
+      );
     } else {
       body = const Center(child: CircularProgressIndicator());
     }

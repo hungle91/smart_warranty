@@ -19,6 +19,7 @@ import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -59,14 +60,18 @@ class ItemFormPage extends ConsumerWidget {
             appBar: AppBar(),
             body: const Center(child: CircularProgressIndicator()),
           ),
-          error: (_, _) => _LoadError(message: l.errGeneric),
+          error: (_, _) => _LoadError(
+            child: ErrorState(onRetry: () => ref.invalidate(itemProvider(id))),
+          ),
           data: (result) => switch (result) {
             Ok(:final value) => ItemFormBody(base: value),
             Err(:final failure) => _LoadError(
-              message: switch (failure) {
-                CryptoFailure() => l.loadErrCrypto,
-                NotFoundFailure() => l.loadErrNotFound,
-                _ => l.errGeneric,
+              child: switch (failure) {
+                CryptoFailure() => DeadEndState(message: l.loadErrCrypto),
+                NotFoundFailure() => DeadEndState(message: l.loadErrNotFound),
+                _ => ErrorState(
+                  onRetry: () => ref.invalidate(itemProvider(id)),
+                ),
               },
             ),
           },
@@ -143,17 +148,12 @@ class _NewItemGateState extends ConsumerState<_NewItemGate> {
 }
 
 class _LoadError extends StatelessWidget {
-  const _LoadError({required this.message});
+  const _LoadError({required this.child});
 
-  final String message;
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(),
-    body: Center(
-      child: Padding(padding: const EdgeInsets.all(24), child: Text(message)),
-    ),
-  );
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(), body: child);
 }
 
 class ItemFormBody extends ConsumerStatefulWidget {

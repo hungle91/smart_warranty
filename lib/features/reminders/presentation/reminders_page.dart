@@ -8,6 +8,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
@@ -204,7 +205,9 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     Widget body;
     if (board == null) {
       body = async.hasError
-          ? Center(child: Text(l.errGeneric))
+          ? ErrorState(
+              onRetry: () => ref.invalidate(scheduledRemindersProvider),
+            )
           : const Center(child: CircularProgressIndicator());
     } else {
       body = switch (_segment) {
