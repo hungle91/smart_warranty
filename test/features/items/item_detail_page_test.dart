@@ -729,6 +729,52 @@ void main() {
     });
   });
 
+  testWidgets('the AppBar shows the name once the title scrolls away', (
+    tester,
+  ) async {
+    await pumpDetail(tester, [item()], size: const Size(360, 640));
+    final inAppBar = find.descendant(
+      of: find.byType(AppBar),
+      matching: find.text('Tủ lạnh LG'),
+    );
+    expect(inAppBar, findsNothing);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(inAppBar, findsOneWidget);
+
+    await tester.drag(find.byType(ListView), const Offset(0, 600));
+    await tester.pumpAndSettle();
+    expect(inAppBar, findsNothing);
+  });
+
+  testWidgets('a longer name without scrolling rechecks the AppBar title', (
+    tester,
+  ) async {
+    await pumpDetail(tester, [item()], size: const Size(360, 640));
+    final title = find.descendant(
+      of: find.byType(ListView),
+      matching: find.text('Tủ lạnh LG'),
+    );
+    final appBarBottom = tester.getBottomLeft(find.byType(AppBar)).dy;
+    final past = tester.getBottomLeft(title).dy - appBarBottom + 1;
+    await tester.drag(find.byType(ListView), Offset(0, -past));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.byType(Text)),
+      findsOneWidget,
+    );
+
+    final long = 'Tủ lạnh LG ${'rất dài ' * 20}';
+    await repo.update(item(name: long));
+    await tester.pumpAndSettle();
+    expect(find.text(long), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.byType(Text)),
+      findsNothing,
+    );
+  });
+
   testWidgets('text at 200% does not overflow', (tester) async {
     await pumpDetail(
       tester,

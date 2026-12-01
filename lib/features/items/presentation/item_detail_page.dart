@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +51,46 @@ class ItemDetailPage extends ConsumerStatefulWidget {
 
 class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
   Item? _leaving;
+  final _titleKey = GlobalKey();
+  final _scroll = ScrollController();
+  bool _titleHidden = false;
+  double? _titleEndOffset;
+  bool _checkQueued = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_queueTitleCheck);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Measured after layout, on scroll and on every rebuild (an edited name or
+  /// text scale moves the title): during a scroll the title may be stale or
+  /// already dropped by the list, so its bottom edge is kept as a scroll offset.
+  void _queueTitleCheck() {
+    if (_checkQueued) return;
+    _checkQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkQueued = false;
+      if (!mounted || !_scroll.hasClients) return;
+      final title = _titleKey.currentContext?.findRenderObject();
+      if (title is RenderBox && title.attached) {
+        _titleEndOffset =
+            RenderAbstractViewport.of(title)
+                .getOffsetToReveal(title, 0)
+                .offset +
+            title.size.height;
+      }
+      final bottom = _titleEndOffset;
+      final hidden = bottom == null || _scroll.offset >= bottom;
+      if (hidden != _titleHidden) setState(() => _titleHidden = hidden);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +127,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
   }
 
   Widget _content(BuildContext context, Item item) {
+    _queueTitleCheck();
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final today = dateOnly(ref.watch(clockProvider)());
@@ -149,6 +191,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
 
     return Scaffold(
       appBar: AppBar(
+        title: _titleHidden
+            ? Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis)
+            : null,
         actions: [
           AppIconButton(
             label: l.actionEdit,
@@ -181,6 +226,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         ],
       ),
       body: ListView(
+        controller: _scroll,
         padding: const EdgeInsets.all(Space.lg),
         children: [
           DetailHero(
@@ -189,7 +235,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             categoryIconKey: category?.iconKey,
           ),
           const SizedBox(height: Space.lg),
-          Text(item.name, style: theme.textTheme.titleLarge),
+          Text(item.name, key: _titleKey, style: theme.textTheme.titleLarge),
           if (subtitle.isNotEmpty)
             Text(
               subtitle,
