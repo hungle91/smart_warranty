@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
@@ -160,10 +161,7 @@ class DetailInfoRow extends StatelessWidget {
         color: theme.colorScheme.onSurfaceVariant,
       ),
     );
-    // The slack absorbs Android reporting 130% as the float 1.2999999.
-    final stacked =
-        MediaQuery.textScalerOf(context).scale(1) + 0.01 >=
-        (extra.isEmpty ? 1.5 : 1.3);
+    final stacked = textScaleAtLeast(context, extra.isEmpty ? 1.5 : 1.3);
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: Space.xxxl),
       child: DefaultTextStyle.merge(

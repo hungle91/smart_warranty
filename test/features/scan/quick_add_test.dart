@@ -168,6 +168,19 @@ void main() {
       expect(find.text('Ảnh'), findsOneWidget);
       expect(find.text('PDF'), findsOneWidget);
     });
+
+    testWidgets('stacks at Android 130% text, reported as 1.2999999', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.2999999;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpHome(tester, size: const Size(360, 640));
+      await openSheet(tester);
+      expect(
+        tester.getTopLeft(find.text('Nhập tay')).dy,
+        greaterThan(tester.getTopLeft(find.text('Quét mã')).dy),
+      );
+    });
   });
 
   group('scan a receipt', () {

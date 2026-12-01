@@ -23,6 +23,10 @@ class ComfortMode extends ThemeExtension<ComfortMode> {
 bool isComfort(BuildContext context) =>
     Theme.of(context).extension<ComfortMode>()?.enabled ?? false;
 
+/// The slack absorbs Android reporting its 130% setting as the float 1.2999999.
+bool textScaleAtLeast(BuildContext context, double scale) =>
+    MediaQuery.textScalerOf(context).scale(1) + 0.01 >= scale;
+
 /// System scale times 1.3, never above the largest system scale.
 TextScaler comfortTextScaler(TextScaler system) {
   final scale = system.scale(14) / 14;
