@@ -144,12 +144,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         onPressed: () => _buy(chosen.plan),
                       ),
                       const SizedBox(height: Space.sm),
-                      if (chosen.hasTrial)
-                        Text(
-                          _trialTerms(l, chosen),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall,
-                        ),
+                      Text(
+                        _terms(l, chosen),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall,
+                      ),
                     ],
                     const SizedBox(height: Space.sm),
                     Wrap(
@@ -199,8 +198,10 @@ String _priceLine(AppLocalizations l, PremiumPackage p) => switch (p.plan) {
   PremiumPlan.lifetime => p.priceText,
 };
 
-String _trialTerms(AppLocalizations l, PremiumPackage p) {
+String _terms(AppLocalizations l, PremiumPackage p) {
+  if (p.plan == PremiumPlan.lifetime) return l.paywallLifetimeTerms;
   final price = _priceLine(l, p);
+  if (!p.hasTrial) return l.paywallRenewTerms(price);
   final days = p.trialDays;
   return days == null
       ? l.paywallTrialTerms(price)

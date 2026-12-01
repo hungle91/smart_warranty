@@ -1422,13 +1422,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return '$days日後は$priceです。Google Play でいつでも解約できます。';
+    return '$days日間のトライアル後、解約するまで$priceで自動更新されます。Google Play でいつでも解約できます。';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return '無料トライアル終了後は$priceです。Google Play でいつでも解約できます。';
+    return '無料トライアル終了後、解約するまで$priceで自動更新されます。Google Play でいつでも解約できます。';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price。解約するまで自動更新されます。Google Play でいつでも解約できます。';
+  }
+
+  @override
+  String get paywallLifetimeTerms => '1回限りのお支払いで、自動更新はありません。';
 
   @override
   String get paywallClose => '閉じる';

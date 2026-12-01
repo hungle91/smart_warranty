@@ -1479,13 +1479,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'Po $days dniach: $price. Możesz zrezygnować w dowolnej chwili w Google Play.';
+    return 'Po $days dniach okresu próbnego subskrypcja odnawia się automatycznie za $price, dopóki nie zrezygnujesz. Możesz zrezygnować w dowolnej chwili w Google Play.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'Po okresie próbnym: $price. Możesz zrezygnować w dowolnej chwili w Google Play.';
+    return 'Po okresie próbnym subskrypcja odnawia się automatycznie za $price, dopóki nie zrezygnujesz. Możesz zrezygnować w dowolnej chwili w Google Play.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. Odnawia się automatycznie, dopóki nie zrezygnujesz. Możesz zrezygnować w dowolnej chwili w Google Play.';
+  }
+
+  @override
+  String get paywallLifetimeTerms =>
+      'Płatność jednorazowa, bez automatycznego odnawiania.';
 
   @override
   String get paywallClose => 'Zamknij';

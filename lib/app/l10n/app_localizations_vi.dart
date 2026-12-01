@@ -1424,13 +1424,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'Sau $days ngày, $price. Hủy bất cứ lúc nào trên Google Play.';
+    return 'Sau $days ngày dùng thử, tự động gia hạn với giá $price cho đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'Sau thời gian dùng thử, $price. Hủy bất cứ lúc nào trên Google Play.';
+    return 'Sau thời gian dùng thử, tự động gia hạn với giá $price cho đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. Tự động gia hạn cho đến khi bạn hủy. Hủy bất cứ lúc nào trên Google Play.';
+  }
+
+  @override
+  String get paywallLifetimeTerms =>
+      'Thanh toán một lần, không tự động gia hạn.';
 
   @override
   String get paywallClose => 'Đóng';

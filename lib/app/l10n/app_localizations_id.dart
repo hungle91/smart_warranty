@@ -1457,13 +1457,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String paywallTrialTermsDays(int days, String price) {
-    return 'Setelah $days hari, $price. Batalkan kapan saja di Google Play.';
+    return 'Setelah uji coba $days hari, diperpanjang otomatis seharga $price sampai Anda membatalkan. Batalkan kapan saja di Google Play.';
   }
 
   @override
   String paywallTrialTerms(String price) {
-    return 'Setelah uji coba gratis, $price. Batalkan kapan saja di Google Play.';
+    return 'Setelah uji coba gratis, diperpanjang otomatis seharga $price sampai Anda membatalkan. Batalkan kapan saja di Google Play.';
   }
+
+  @override
+  String paywallRenewTerms(String price) {
+    return '$price. Diperpanjang otomatis sampai Anda membatalkan. Batalkan kapan saja di Google Play.';
+  }
+
+  @override
+  String get paywallLifetimeTerms =>
+      'Pembayaran sekali, tanpa perpanjangan otomatis.';
 
   @override
   String get paywallClose => 'Tutup';

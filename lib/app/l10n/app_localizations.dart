@@ -2531,14 +2531,26 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTrialTermsDays.
   ///
   /// In en, this message translates to:
-  /// **'After {days} days, {price}. Cancel anytime on Google Play.'**
+  /// **'After the {days}-day trial, renews automatically at {price} until you cancel. Cancel anytime on Google Play.'**
   String paywallTrialTermsDays(int days, String price);
 
   /// No description provided for @paywallTrialTerms.
   ///
   /// In en, this message translates to:
-  /// **'After the free trial, {price}. Cancel anytime on Google Play.'**
+  /// **'After the free trial, renews automatically at {price} until you cancel. Cancel anytime on Google Play.'**
   String paywallTrialTerms(String price);
+
+  /// No description provided for @paywallRenewTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}. Renews automatically until you cancel. Cancel anytime on Google Play.'**
+  String paywallRenewTerms(String price);
+
+  /// No description provided for @paywallLifetimeTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time payment, no automatic renewal.'**
+  String get paywallLifetimeTerms;
 
   /// No description provided for @paywallClose.
   ///
