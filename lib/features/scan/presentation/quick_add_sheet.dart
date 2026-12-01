@@ -25,6 +25,7 @@ final _log = Logger('QuickAdd');
 Future<void> showQuickAdd(BuildContext context) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
+  title: AppLocalizations.of(context).quickAddTitle,
   builder: (_) => const _QuickAddSheet(),
 );
 
@@ -83,22 +84,21 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     if (!mounted) return;
     final source = await showAppSheet<PickSource>(
       context: context,
-      builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(AppIcons.image),
-              title: Text(l.quickAddPickPhoto),
-              onTap: () => Navigator.of(sheet).pop(PickSource.gallery),
-            ),
-            ListTile(
-              leading: const Icon(AppIcons.filePdf),
-              title: Text(l.quickAddPickPdf),
-              onTap: () => Navigator.of(sheet).pop(PickSource.pdf),
-            ),
-          ],
-        ),
+      title: l.quickAddPickExisting,
+      builder: (sheet) => ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            leading: const Icon(AppIcons.image),
+            title: Text(l.quickAddPickPhoto),
+            onTap: () => Navigator.of(sheet).pop(PickSource.gallery),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.filePdf),
+            title: Text(l.quickAddPickPdf),
+            onTap: () => Navigator.of(sheet).pop(PickSource.pdf),
+          ),
+        ],
       ),
     );
     if (source != null && mounted) await _pick(source, ocr: ocr);
@@ -138,8 +138,6 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final left = ref.watch(ocrFreeLeftProvider).value;
     final large = _largeText(context);
     final scanCode = _Tile(
@@ -154,74 +152,43 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
       subtitle: l.quickAddManualHint,
       onTap: _manual,
     );
-    return SafeArea(
+    return SingleChildScrollView(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        Space.lg,
+        Space.sm,
+        Space.lg,
+        0,
+      ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l.quickAddTitle,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(
-                    foregroundColor: scheme.onSurfaceVariant,
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l.actionClose),
-                ),
-              ],
-            ),
-          ),
+          _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
           const SizedBox(height: Space.md),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                Space.lg,
-                0,
-                Space.lg,
-                Space.lg,
-              ),
-              child: Column(
+          if (large) ...[
+            scanCode,
+            const SizedBox(height: Space.md),
+            manual,
+          ] else
+            IntrinsicHeight(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
-                  const SizedBox(height: Space.md),
-                  if (large) ...[
-                    scanCode,
-                    const SizedBox(height: Space.md),
-                    manual,
-                  ] else
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(child: scanCode),
-                          const SizedBox(width: Space.md),
-                          Expanded(child: manual),
-                        ],
-                      ),
-                    ),
-                  const SizedBox(height: Space.sm),
-                  Center(
-                    child: TextButton(
-                      onPressed: () => _once(_chooseExisting),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Flexible(child: Text(l.quickAddPickExisting)),
-                          const SizedBox(width: Space.xs),
-                          const Icon(AppIcons.caretRight, size: 16),
-                        ],
-                      ),
-                    ),
-                  ),
+                  Expanded(child: scanCode),
+                  const SizedBox(width: Space.md),
+                  Expanded(child: manual),
+                ],
+              ),
+            ),
+          const SizedBox(height: Space.sm),
+          Center(
+            child: TextButton(
+              onPressed: () => _once(_chooseExisting),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(child: Text(l.quickAddPickExisting)),
+                  const SizedBox(width: Space.xs),
+                  const Icon(AppIcons.caretRight, size: 16),
                 ],
               ),
             ),

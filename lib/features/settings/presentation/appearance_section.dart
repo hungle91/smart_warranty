@@ -71,19 +71,18 @@ class AppearanceSection extends ConsumerWidget {
     AppThemeMode current,
   ) => showAppSheet<AppThemeMode>(
     context: context,
-    builder: (sheet) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final e in labels.entries)
-            ListTile(
-              title: Text(e.value),
-              selected: e.key == current,
-              trailing: e.key == current ? const Icon(AppIcons.check) : null,
-              onTap: () => Navigator.of(sheet).pop(e.key),
-            ),
-        ],
-      ),
+    title: AppLocalizations.of(context).settingsThemeTitle,
+    builder: (sheet) => ListView(
+      shrinkWrap: true,
+      children: [
+        for (final e in labels.entries)
+          ListTile(
+            title: Text(e.value),
+            selected: e.key == current,
+            trailing: e.key == current ? const Icon(AppIcons.check) : null,
+            onTap: () => Navigator.of(sheet).pop(e.key),
+          ),
+      ],
     ),
   );
 }

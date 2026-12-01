@@ -41,23 +41,22 @@ class LanguageTile extends ConsumerWidget {
     final picked = await showAppSheet<String>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
+      title: l.settingsLanguageTitle,
+      builder: (_) => ListView(
+        shrinkWrap: true,
+        children: [
+          _Option(
+            label: l.settingsLanguageSystem,
+            selected: current == null,
+            value: '',
+          ),
+          for (final t in tags)
             _Option(
-              label: l.settingsLanguageSystem,
-              selected: current == null,
-              value: '',
+              label: languageNames[t] ?? t,
+              selected: current == t,
+              value: t,
             ),
-            for (final t in tags)
-              _Option(
-                label: languageNames[t] ?? t,
-                selected: current == t,
-                value: t,
-              ),
-          ],
-        ),
+        ],
       ),
     );
     if (picked == null) return;

@@ -190,6 +190,7 @@ class CsvImportPage extends ConsumerWidget {
             onPressed: () => showAppSheet<void>(
               context: context,
               isScrollControlled: true,
+              title: l.csvErrorsTitle,
               builder: (_) => _ErrorRows(rows: r.invalid),
             ),
             child: Text(l.csvViewErrors),
@@ -446,31 +447,25 @@ class _ErrorRows extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final lines = [for (final r in rows) csvErrorRowText(l, r)];
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(Space.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l.csvErrorsTitle,
-              style: Theme.of(context).textTheme.titleMedium,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Flexible(
+            child: ListView(
+              shrinkWrap: true,
+              children: [for (final line in lines) Text(line)],
             ),
-            const SizedBox(height: Space.sm),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                children: [for (final line in lines) Text(line)],
-              ),
-            ),
-            const SizedBox(height: Space.md),
-            FilledButton(
-              onPressed: () => ref.read(textSharerProvider)(lines.join('\n')),
-              child: Text(l.csvShareErrors),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: Space.md),
+          FilledButton(
+            style: primaryActionStyle,
+            onPressed: () => ref.read(textSharerProvider)(lines.join('\n')),
+            child: Text(l.csvShareErrors),
+          ),
+        ],
       ),
     );
   }

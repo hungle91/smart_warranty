@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/widgets/app_sheet.dart';
 
@@ -10,8 +11,11 @@ final openers = <String, Opener>{
     context: context,
     builder: (_) => const AlertDialog(content: Text('modal')),
   ),
-  'sheet': (context) =>
-      showAppSheet<void>(context: context, builder: (_) => const Text('modal')),
+  'sheet': (context) => showAppSheet<void>(
+    context: context,
+    title: 'Sheet',
+    builder: (_) => const Text('modal'),
+  ),
   'date picker': (context) => showDatePicker(
     context: context,
     firstDate: DateTime(2020),
@@ -59,6 +63,8 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: theme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
               builder: (context) => Scaffold(
                 body: TextButton(

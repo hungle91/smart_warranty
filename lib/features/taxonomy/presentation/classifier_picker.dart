@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
@@ -20,6 +21,9 @@ Future<ClassifierChoice?> showClassifierPicker(
 }) => showAppSheet<ClassifierChoice>(
   context: context,
   isScrollControlled: true,
+  title: kind == ClassifierKind.category
+      ? AppLocalizations.of(context).fieldCategory
+      : AppLocalizations.of(context).fieldRoom,
   builder: (_) => ClassifierPickerSheet(
     kind: kind,
     selected: selected,
@@ -84,59 +88,61 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
     final list = (items.value ?? const <Classifier>[])
         .where((c) => classifierDisplayName(l, c).toLowerCase().contains(q))
         .toList();
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: l.searchHint,
-                prefixIcon: const Icon(AppIcons.magnifyingGlass),
-              ),
-              onChanged: (v) => setState(() => _query = v),
+    Widget? check(ClassifierChoice choice) =>
+        widget.selected == choice ? const Icon(AppIcons.check) : null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: TextField(
+            decoration: InputDecoration(
+              hintText: l.searchHint,
+              prefixIcon: const Icon(AppIcons.magnifyingGlass),
             ),
+            onChanged: (v) => setState(() => _query = v),
           ),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                if (q.isEmpty && widget.forFilter)
-                  ListTile(
-                    title: Text(l.filterAll),
-                    selected: widget.selected == ClassifierChoice.any,
-                    onTap: () => Navigator.pop(context, ClassifierChoice.any),
-                  ),
-                if (q.isEmpty)
-                  ListTile(
-                    title: Text(l.uncategorized),
-                    selected: widget.selected == ClassifierChoice.unassigned,
-                    onTap: () =>
-                        Navigator.pop(context, ClassifierChoice.unassigned),
-                  ),
-                for (final c in list)
-                  ListTile(
-                    leading: Icon(classifierIcon(c.iconKey)),
-                    title: Text(classifierDisplayName(l, c)),
-                    selected: widget.selected == ClassifierChoice.only(c.id),
-                    onTap: () =>
-                        Navigator.pop(context, ClassifierChoice.only(c.id)),
-                  ),
-                if (q.isNotEmpty && list.isEmpty)
-                  ListTile(title: Text(l.noResults)),
-              ],
-            ),
+        ),
+        Flexible(
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              if (q.isEmpty && widget.forFilter)
+                ListTile(
+                  title: Text(l.filterAll),
+                  selected: widget.selected == ClassifierChoice.any,
+                  trailing: check(ClassifierChoice.any),
+                  onTap: () => Navigator.pop(context, ClassifierChoice.any),
+                ),
+              if (q.isEmpty)
+                ListTile(
+                  title: Text(l.uncategorized),
+                  selected: widget.selected == ClassifierChoice.unassigned,
+                  trailing: check(ClassifierChoice.unassigned),
+                  onTap: () =>
+                      Navigator.pop(context, ClassifierChoice.unassigned),
+                ),
+              for (final c in list)
+                ListTile(
+                  leading: Icon(classifierIcon(c.iconKey)),
+                  title: Text(classifierDisplayName(l, c)),
+                  selected: widget.selected == ClassifierChoice.only(c.id),
+                  trailing: check(ClassifierChoice.only(c.id)),
+                  onTap: () =>
+                      Navigator.pop(context, ClassifierChoice.only(c.id)),
+                ),
+              if (q.isNotEmpty && list.isEmpty)
+                ListTile(title: Text(l.noResults)),
+            ],
           ),
-          if (!widget.forFilter)
-            ListTile(
-              leading: const Icon(AppIcons.plus),
-              title: Text(l.createNew),
-              onTap: _create,
-            ),
-        ],
-      ),
+        ),
+        if (!widget.forFilter)
+          ListTile(
+            leading: const Icon(AppIcons.plus),
+            title: Text(l.createNew),
+            onTap: _create,
+          ),
+      ],
     );
   }
 }

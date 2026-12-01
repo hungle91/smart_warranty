@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../domain/reminder_settings.dart';
 import '../../../core/widgets/app_sheet.dart';
@@ -29,8 +30,8 @@ Future<OffsetsChoice?> showOffsetsSheet(
 }) => showAppSheet<OffsetsChoice>(
   context: context,
   isScrollControlled: true,
+  title: title,
   builder: (_) => _OffsetsSheet(
-    title: title,
     current: current,
     defaults: defaults,
     usesDefault: usesDefault,
@@ -39,13 +40,11 @@ Future<OffsetsChoice?> showOffsetsSheet(
 
 class _OffsetsSheet extends StatefulWidget {
   const _OffsetsSheet({
-    required this.title,
     required this.current,
     required this.defaults,
     required this.usesDefault,
   });
 
-  final String title;
   final List<int> current;
   final List<int>? defaults;
   final bool usesDefault;
@@ -64,76 +63,79 @@ class _OffsetsSheetState extends State<_OffsetsSheet> {
     final theme = Theme.of(context);
     final canPickDefault = widget.defaults != null;
     final valid = _useDefault || _chosen.isNotEmpty;
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          Space.lg,
-          0,
-          Space.lg,
-          Space.lg,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: Space.xs),
-            Text(l.remOffsetsSheetHint, style: theme.textTheme.bodyMedium),
-            if (canPickDefault)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.remOffsetsUseDefault),
-                value: _useDefault,
-                onChanged: (v) => setState(() => _useDefault = v),
-              ),
-            const SizedBox(height: Space.md),
-            Wrap(
-              spacing: Space.sm,
-              runSpacing: Space.sm,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Flexible(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final n in ReminderSettings.offsetChoices)
-                  FilterChip(
-                    label: Text(offsetChipLabel(l, n)),
-                    selected: _useDefault
-                        ? widget.defaults!.contains(n)
-                        : _chosen.contains(n),
-                    onSelected: _useDefault
-                        ? null
-                        : (on) => setState(
-                            () => on ? _chosen.add(n) : _chosen.remove(n),
-                          ),
+                Text(l.remOffsetsSheetHint, style: theme.textTheme.bodyMedium),
+                if (canPickDefault)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.remOffsetsUseDefault),
+                    value: _useDefault,
+                    onChanged: (v) => setState(() => _useDefault = v),
                   ),
+                const SizedBox(height: Space.md),
+                Wrap(
+                  spacing: Space.sm,
+                  runSpacing: Space.sm,
+                  children: [
+                    for (final n in ReminderSettings.offsetChoices)
+                      FilterChip(
+                        label: Text(offsetChipLabel(l, n)),
+                        selected: _useDefault
+                            ? widget.defaults!.contains(n)
+                            : _chosen.contains(n),
+                        onSelected: _useDefault
+                            ? null
+                            : (on) => setState(
+                                () => on ? _chosen.add(n) : _chosen.remove(n),
+                              ),
+                      ),
+                  ],
+                ),
+                if (!valid) ...[
+                  const SizedBox(height: Space.sm),
+                  Text(
+                    l.remOffsetsNeedOne,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.error,
+                    ),
+                  ),
+                ],
               ],
             ),
-            if (!valid) ...[
-              const SizedBox(height: Space.sm),
-              Text(
-                l.remOffsetsNeedOne,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
-            ],
-            const SizedBox(height: Space.lg),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton(
-                onPressed: valid
-                    ? () => Navigator.pop(
-                        context,
-                        OffsetsChoice(
-                          _useDefault
-                              ? null
-                              : ([..._chosen]..sort((a, b) => b.compareTo(a))),
-                        ),
-                      )
-                    : null,
-                child: Text(l.actionSave),
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            Space.lg,
+            Space.lg,
+            Space.lg,
+            0,
+          ),
+          child: FilledButton(
+            style: primaryActionStyle,
+            onPressed: valid
+                ? () => Navigator.pop(
+                    context,
+                    OffsetsChoice(
+                      _useDefault
+                          ? null
+                          : ([..._chosen]..sort((a, b) => b.compareTo(a))),
+                    ),
+                  )
+                : null,
+            child: Text(l.actionSave),
+          ),
+        ),
+      ],
     );
   }
 }

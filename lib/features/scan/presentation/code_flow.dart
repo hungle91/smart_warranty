@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/spacing.dart';
 import '../../../core/default_currency.dart';
 import '../../../core/utils/result.dart';
 import '../../items/application/item_form_state.dart';
@@ -36,6 +37,7 @@ Future<bool> handleCode(
     case Ok(value: final Item item):
       final action = await showAppSheet<_MatchAction>(
         context: context,
+        title: l.codeMatchTitle(item.name),
         builder: (_) => _MatchSheet(item: item),
       );
       if (!context.mounted) return false;
@@ -73,29 +75,26 @@ class _MatchSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l.codeMatchTitle(item.name),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(_MatchAction.open),
-              child: Text(l.codeOpen),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(_MatchAction.addNew),
-              child: Text(l.codeAddNew),
-            ),
-          ],
-        ),
+    return SingleChildScrollView(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        Space.lg,
+        Space.sm,
+        Space.lg,
+        0,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(_MatchAction.open),
+            child: Text(l.codeOpen),
+          ),
+          const SizedBox(height: Space.sm),
+          OutlinedButton(
+            onPressed: () => Navigator.of(context).pop(_MatchAction.addNew),
+            child: Text(l.codeAddNew),
+          ),
+        ],
       ),
     );
   }

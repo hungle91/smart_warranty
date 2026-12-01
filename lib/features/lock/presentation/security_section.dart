@@ -113,18 +113,18 @@ Future<int?> _pickTimeout(
   final l = AppLocalizations.of(context);
   return showAppSheet<int>(
     context: context,
-    builder: (sheet) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final s in _timeouts)
-            ListTile(
-              title: Text(_timeoutLabel(l, s)),
-              trailing: s == current ? const Icon(AppIcons.check) : null,
-              onTap: () => Navigator.of(sheet).pop(s),
-            ),
-        ],
-      ),
+    title: title,
+    builder: (sheet) => ListView(
+      shrinkWrap: true,
+      children: [
+        for (final s in _timeouts)
+          ListTile(
+            title: Text(_timeoutLabel(l, s)),
+            selected: s == current,
+            trailing: s == current ? const Icon(AppIcons.check) : null,
+            onTap: () => Navigator.of(sheet).pop(s),
+          ),
+      ],
     ),
   );
 }

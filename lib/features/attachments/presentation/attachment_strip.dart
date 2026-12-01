@@ -112,6 +112,7 @@ Future<(AttachmentKind, PickSource)?> showAddAttachmentSheet(
   AttachmentKind initial,
 ) => showAppSheet<(AttachmentKind, PickSource)>(
   context: context,
+  title: AppLocalizations.of(context).attachSheetTitle,
   builder: (_) => _AddSheet(initial: initial),
 );
 
@@ -354,9 +355,8 @@ class _AddSheetState extends State<_AddSheet> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return SafeArea(
+    return SingleChildScrollView(
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(

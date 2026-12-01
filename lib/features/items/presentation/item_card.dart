@@ -48,22 +48,21 @@ class ItemCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final action = await showAppSheet<ItemAction>(
       context: context,
-      builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(AppIcons.pencilSimple),
-              title: Text(l.actionEdit),
-              onTap: () => Navigator.pop(sheet, ItemAction.edit),
-            ),
-            ListTile(
-              leading: const Icon(AppIcons.trash),
-              title: Text(l.actionDelete),
-              onTap: () => Navigator.pop(sheet, ItemAction.delete),
-            ),
-          ],
-        ),
+      title: item.name,
+      builder: (sheet) => ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            leading: const Icon(AppIcons.pencilSimple),
+            title: Text(l.actionEdit),
+            onTap: () => Navigator.pop(sheet, ItemAction.edit),
+          ),
+          ListTile(
+            leading: const Icon(AppIcons.trash),
+            title: Text(l.actionDelete),
+            onTap: () => Navigator.pop(sheet, ItemAction.delete),
+          ),
+        ],
       ),
     );
     if (action != null) onAction(action);
