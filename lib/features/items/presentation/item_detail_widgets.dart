@@ -224,12 +224,8 @@ class DetailQuickAction extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return FilledButton.tonalIcon(
       style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(52),
         backgroundColor: scheme.primaryContainer,
         foregroundColor: scheme.onPrimaryContainer,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(Radii.lg)),
-        ),
       ),
       onPressed: onPressed,
       icon: Icon(icon, size: 20),

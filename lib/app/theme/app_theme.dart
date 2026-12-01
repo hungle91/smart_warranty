@@ -42,14 +42,24 @@ ThemeData buildTheme(
     ],
   );
   final target = comfort ? const Size.square(comfortTouchTarget) : null;
+  final button = ButtonStyle(
+    minimumSize: WidgetStatePropertyAll(
+      Size(64, comfort ? comfortTouchTarget : 48),
+    ),
+    shape: const WidgetStatePropertyAll(
+      RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Radii.md)),
+      ),
+    ),
+  );
   // 6 is the M3 dialog elevation, the closest Material shadow to e3.
   final modalElevation = dark ? 0.0 : 6.0;
   return base.copyWith(
     textTheme: base.textTheme
         .merge(textTheme)
         .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface),
-    filledButtonTheme: _filled(target),
-    outlinedButtonTheme: _outlined(target),
+    filledButtonTheme: FilledButtonThemeData(style: button),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: button),
     textButtonTheme: _text(target),
     // Card is the "card" token; the M3 default (surfaceContainerLow) is unset and would fall back to the page color.
     cardTheme: CardThemeData(
@@ -113,6 +123,18 @@ ThemeData buildTheme(
 
 const _shadow = Color(0x290F172A);
 
+/// The main action at the bottom of a screen: 56 dp, radius 16. Buttons in
+/// content get 48 dp, radius 12 from the theme. The infinite minimum width
+/// needs a bounded parent (full-width `SizedBox`, `Expanded`, stretched column).
+const primaryActionStyle = ButtonStyle(
+  minimumSize: WidgetStatePropertyAll(Size.fromHeight(56)),
+  shape: WidgetStatePropertyAll(
+    RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(Radii.lg)),
+    ),
+  ),
+);
+
 ShapeBorder _modalShape(
   ColorScheme scheme,
   bool dark,
@@ -120,14 +142,6 @@ ShapeBorder _modalShape(
 ) => RoundedRectangleBorder(
   borderRadius: radius,
   side: dark ? BorderSide(color: scheme.outline) : BorderSide.none,
-);
-
-FilledButtonThemeData _filled(Size? min) => FilledButtonThemeData(
-  style: min == null ? null : FilledButton.styleFrom(minimumSize: min),
-);
-
-OutlinedButtonThemeData _outlined(Size? min) => OutlinedButtonThemeData(
-  style: min == null ? null : OutlinedButton.styleFrom(minimumSize: min),
 );
 
 TextButtonThemeData _text(Size? min) => TextButtonThemeData(

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
@@ -149,9 +150,7 @@ class _Ready extends ConsumerWidget {
         const SizedBox(height: Space.lg),
         if (phones.isNotEmpty) ...[
           FilledButton.icon(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(56),
-            ),
+            style: primaryActionStyle,
             onPressed: () => launch(telUri(phones.first)),
             icon: const Icon(AppIcons.phone),
             label: Text(l.supportCallNumber(phones.first)),

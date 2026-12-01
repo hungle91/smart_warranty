@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/motion.dart';
 import '../../app/theme/phosphor_icons.dart';
+import '../../app/theme/app_theme.dart';
 import '../../app/theme/spacing.dart';
 import '../utils/money_format.dart';
 
@@ -402,7 +403,7 @@ class PrimaryBar extends StatelessWidget {
   /// Null disables the button.
   final VoidCallback? onPressed;
 
-  /// Design 06 bar: container fill, e2 shadow (light only), 56 dp button.
+  /// Design 06 bar: container fill, e2 shadow (light only).
   final bool docked;
 
   /// Optional outlined button before the main one (docked bar only).
@@ -415,14 +416,10 @@ class PrimaryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shape = docked
-        ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.lg))
-        : null;
     Widget button = SizedBox(
       width: double.infinity,
-      height: docked ? 56 : null,
       child: FilledButton(
-        style: docked ? FilledButton.styleFrom(shape: shape) : null,
+        style: primaryActionStyle,
         onPressed: saving ? null : onPressed,
         child: saving
             ? const SizedBox(
@@ -434,14 +431,11 @@ class PrimaryBar extends StatelessWidget {
       ),
     );
     if (docked && secondaryLabel != null) {
-      final secondary = SizedBox(
-        height: 56,
-        child: OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(shape: shape),
-          onPressed: onSecondary,
-          icon: secondaryIcon == null ? null : Icon(secondaryIcon, size: 20),
-          label: Text(secondaryLabel!),
-        ),
+      final secondary = OutlinedButton.icon(
+        style: primaryActionStyle,
+        onPressed: onSecondary,
+        icon: secondaryIcon == null ? null : Icon(secondaryIcon, size: 20),
+        label: Text(secondaryLabel!),
       );
       button = Row(
         children: [

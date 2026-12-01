@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/money_format.dart';
@@ -17,11 +18,6 @@ import '../domain/csv_fields.dart';
 import '../domain/csv_row_parser.dart';
 import 'csv_labels.dart';
 import '../../../core/widgets/app_sheet.dart';
-
-final _bigButton = FilledButton.styleFrom(
-  minimumSize: const Size.fromHeight(56),
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.lg)),
-);
 
 Widget _errorLine(BuildContext context, String text) => DefaultTextStyle.merge(
   style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -95,7 +91,7 @@ class CsvImportPage extends ConsumerWidget {
         ),
       const SizedBox(height: Space.xl),
       FilledButton(
-        style: _bigButton,
+        style: primaryActionStyle,
         onPressed: ref.read(csvImportProvider.notifier).pickFile,
         child: Text(l.csvPickAction),
       ),
@@ -202,7 +198,7 @@ class CsvImportPage extends ConsumerWidget {
       ],
       const SizedBox(height: Space.xl),
       FilledButton(
-        style: _bigButton,
+        style: primaryActionStyle,
         onPressed: () => context.pop(),
         child: Text(l.csvDone),
       ),

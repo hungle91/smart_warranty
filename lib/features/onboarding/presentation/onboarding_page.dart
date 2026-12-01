@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/themed_svg.dart';
 import '../providers.dart';
@@ -112,12 +113,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Radii.lg),
-                      ),
-                    ),
+                    style: primaryActionStyle,
                     onPressed: onSetup ? _finish : () => _go(_page + 1),
                     child: Text(
                       onSetup ? l.onboardingStart : l.onboardingContinue,
