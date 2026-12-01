@@ -16,6 +16,7 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/discard_dialog.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -149,24 +150,8 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     // Once saved, _save attaches the photo and closes the page itself.
     final view = ref.read(itemFormProvider(_args!.form));
     if (view.saving || view.saved) return;
-    final l = AppLocalizations.of(context);
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: Text(l.scanDiscardTitle),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l.discardConfirm),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l.discardKeepEditing),
-          ),
-        ],
-      ),
-    );
-    if (discard == true) {
+    final title = AppLocalizations.of(context).scanDiscardTitle;
+    if (await confirmDiscard(context, title: title)) {
       await _form.discardDraft();
       if (mounted) Navigator.of(context).pop();
     }
