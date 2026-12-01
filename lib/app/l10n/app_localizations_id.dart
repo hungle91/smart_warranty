@@ -1990,7 +1990,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get restoreFailedStorage =>
-      'Ruang kosong tidak cukup untuk memulihkan.';
+      'Ruang kosong tidak cukup untuk memulihkan. Kosongkan ruang di ponsel ini, lalu coba lagi. Data Anda tidak berubah.';
+
+  @override
+  String get restoreRetryNote =>
+      'Pemulihan terakhir belum selesai. Data Anda tidak berubah. Masukkan kata sandi untuk mencoba lagi.';
+
+  @override
+  String get restoreChooseOther => 'Pilih file lain';
 
   @override
   String get backupBannerTitle => 'Cadangkan barang Anda';

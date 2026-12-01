@@ -1955,7 +1955,15 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'Không đủ dung lượng trống để khôi phục.';
+  String get restoreFailedStorage =>
+      'Không đủ dung lượng trống để khôi phục. Hãy giải phóng bộ nhớ trên điện thoại rồi thử lại. Dữ liệu của bạn không bị thay đổi.';
+
+  @override
+  String get restoreRetryNote =>
+      'Lần khôi phục trước chưa hoàn tất. Dữ liệu của bạn không bị thay đổi. Nhập mật khẩu để thử lại.';
+
+  @override
+  String get restoreChooseOther => 'Chọn tệp khác';
 
   @override
   String get backupBannerTitle => 'Hãy sao lưu đồ của bạn';

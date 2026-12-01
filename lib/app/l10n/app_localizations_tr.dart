@@ -1983,7 +1983,15 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'Geri yüklemek için yeterli boş alan yok.';
+  String get restoreFailedStorage =>
+      'Geri yüklemek için yeterli boş alan yok. Bu telefonda yer açın ve tekrar deneyin. Verileriniz değişmedi.';
+
+  @override
+  String get restoreRetryNote =>
+      'Son geri yükleme tamamlanmadı. Verileriniz değişmedi. Tekrar denemek için şifreyi girin.';
+
+  @override
+  String get restoreChooseOther => 'Başka dosya seç';
 
   @override
   String get backupBannerTitle => 'Eşyalarınızı yedekleyin';

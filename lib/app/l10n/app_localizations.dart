@@ -3449,8 +3449,20 @@ abstract class AppLocalizations {
   /// No description provided for @restoreFailedStorage.
   ///
   /// In en, this message translates to:
-  /// **'Not enough free space to restore.'**
+  /// **'Not enough free space to restore. Free up space on this phone, then try again. Your data was not changed.'**
   String get restoreFailedStorage;
+
+  /// No description provided for @restoreRetryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The last restore did not finish. Your data was not changed. Enter the password to try again.'**
+  String get restoreRetryNote;
+
+  /// No description provided for @restoreChooseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get restoreChooseOther;
 
   /// No description provided for @backupBannerTitle.
   ///

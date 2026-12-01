@@ -1975,7 +1975,15 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'พื้นที่ว่างไม่พอสำหรับการกู้คืน';
+  String get restoreFailedStorage =>
+      'พื้นที่ว่างไม่พอสำหรับการกู้คืน เพิ่มพื้นที่ว่างในโทรศัพท์เครื่องนี้ แล้วลองอีกครั้ง ข้อมูลของคุณไม่ถูกเปลี่ยนแปลง';
+
+  @override
+  String get restoreRetryNote =>
+      'การกู้คืนครั้งล่าสุดไม่เสร็จสมบูรณ์ ข้อมูลของคุณไม่ถูกเปลี่ยนแปลง ป้อนรหัสผ่านเพื่อลองอีกครั้ง';
+
+  @override
+  String get restoreChooseOther => 'เลือกไฟล์อื่น';
 
   @override
   String get backupBannerTitle => 'สำรองข้อมูลรายการสิ่งของของคุณ';

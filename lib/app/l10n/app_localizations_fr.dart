@@ -2030,7 +2030,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'Espace libre insuffisant pour restaurer.';
+  String get restoreFailedStorage =>
+      'Espace libre insuffisant pour restaurer. Libérez de l’espace sur ce téléphone, puis réessayez. Vos données n’ont pas été modifiées.';
+
+  @override
+  String get restoreRetryNote =>
+      'La dernière restauration n’a pas abouti. Vos données n’ont pas été modifiées. Saisissez le mot de passe pour réessayer.';
+
+  @override
+  String get restoreChooseOther => 'Choisir un autre fichier';
 
   @override
   String get backupBannerTitle => 'Sauvegardez vos articles';

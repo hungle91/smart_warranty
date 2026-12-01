@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
 import 'package:smart_warranty/features/backup/application/restore_service.dart';
@@ -105,11 +106,13 @@ void main() {
   late _Picker picker;
   late _Reader reader;
   late _Service service;
+  late bool openFailed;
 
   setUp(() {
     picker = _Picker();
     reader = _Reader();
     service = _Service();
+    openFailed = false;
   });
 
   Future<void> pump(WidgetTester tester) async {
@@ -137,6 +140,9 @@ void main() {
           backupFilePickerProvider.overrideWithValue(picker),
           backupReaderProvider.overrideWithValue(reader),
           restoreServiceProvider.overrideWithValue(service),
+          openFailureProvider.overrideWithValue(
+            openFailed ? const UnknownFailure('db') : null,
+          ),
         ],
         child: MaterialApp.router(
           locale: const Locale('en'),
@@ -282,6 +288,109 @@ void main() {
       find.text('The restore failed. Your data was not changed.'),
       findsOneWidget,
     );
+  });
+
+  Future<void> failRestore(WidgetTester tester, AppFailure failure) async {
+    service.result = Err(failure);
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pumpAndSettle();
+  }
+
+  const storageText =
+      'Not enough free space to restore. Free up space on this phone, then try again. Your data was not changed.';
+  const retryNote =
+      'The last restore did not finish. Your data was not changed. Enter the password to try again.';
+
+  group('after a failed restore', () {
+    testWidgets('Try again asks for the password again, without restoring', (
+      tester,
+    ) async {
+      await failRestore(tester, const UnknownFailure('boom'));
+      expect(find.widgetWithText(OutlinedButton, 'Close'), findsOneWidget);
+
+      reader.results.add(Ok(_session()));
+      await tester.tap(find.widgetWithText(FilledButton, 'Try again'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('restore-password')), findsOneWidget);
+      expect(find.textContaining('family.swbackup'), findsOneWidget);
+      expect(find.text(retryNote), findsOneWidget);
+      expect(service.applied, hasLength(1));
+      expect(picker.picks, 1);
+
+      await enter(tester, 'whatever long');
+      expect(reader.passwords, hasLength(2));
+      expect(find.text(retryNote), findsNothing);
+      expect(service.applied, hasLength(1));
+    });
+
+    testWidgets('Close leaves the wizard', (tester) async {
+      await failRestore(tester, const UnknownFailure('boom'));
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('open'), findsOneWidget);
+    });
+
+    testWidgets('no space says to free some, then Try again', (tester) async {
+      await failRestore(tester, const StorageFullFailure('full'));
+      expect(find.text(storageText), findsOneWidget);
+      expect(find.widgetWithText(OutlinedButton, 'Close'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Try again'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('restore-password')), findsOneWidget);
+      expect(find.text(storageText), findsOneWidget);
+    });
+
+    testWidgets('a damaged backup offers another file instead', (tester) async {
+      await failRestore(
+        tester,
+        const ValidationFailure('corrupted', [RestoreError.corrupted]),
+      );
+      expect(
+        find.text(
+          'The backup file is damaged or incomplete. Nothing on this phone was changed.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Try again'), findsNothing);
+      await tester.tap(find.text('Choose another file'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('restore-password')), findsNothing);
+      await choose(tester);
+      expect(picker.picks, 2);
+      expect(find.byKey(const Key('restore-password')), findsOneWidget);
+    });
+
+    testWidgets('a database that did not open only offers Close', (
+      tester,
+    ) async {
+      openFailed = true;
+      await failRestore(tester, const UnknownFailure('db'));
+      expect(find.text('Try again'), findsNothing);
+      expect(find.text('Choose another file'), findsNothing);
+      expect(find.text('Close'), findsOneWidget);
+    });
+  });
+
+  testWidgets('no space while opening keeps the file and the password step', (
+    tester,
+  ) async {
+    reader.results
+      ..add(const Err(StorageFullFailure('full')))
+      ..add(Ok(_session()));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    expect(find.byKey(const Key('restore-password')), findsOneWidget);
+    expect(find.text(storageText), findsOneWidget);
+
+    await enter(tester, 'whatever long');
+    expect(picker.picks, 1);
+    expect(find.widgetWithText(FilledButton, 'Restore'), findsOneWidget);
+    expect(find.text(storageText), findsNothing);
   });
 
   testWidgets('leaving at the preview throws the opened backup away', (

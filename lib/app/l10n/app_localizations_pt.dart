@@ -2016,7 +2016,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get restoreFailedStorage =>
-      'Espaço livre insuficiente para restaurar.';
+      'Espaço livre insuficiente para restaurar. Libere espaço neste telefone e tente novamente. Seus dados não foram alterados.';
+
+  @override
+  String get restoreRetryNote =>
+      'A última restauração não terminou. Seus dados não foram alterados. Digite a senha para tentar novamente.';
+
+  @override
+  String get restoreChooseOther => 'Escolher outro arquivo';
 
   @override
   String get backupBannerTitle => 'Faça backup dos seus itens';

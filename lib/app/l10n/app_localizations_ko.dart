@@ -1934,7 +1934,15 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => '복원할 저장 공간이 부족해요.';
+  String get restoreFailedStorage =>
+      '복원할 저장 공간이 부족해요. 이 휴대전화의 저장 공간을 확보한 뒤 다시 시도하세요. 데이터는 변경되지 않았어요.';
+
+  @override
+  String get restoreRetryNote =>
+      '지난 복원이 완료되지 않았어요. 데이터는 변경되지 않았어요. 다시 시도하려면 비밀번호를 입력하세요.';
+
+  @override
+  String get restoreChooseOther => '다른 파일 선택';
 
   @override
   String get backupBannerTitle => '물품을 백업하세요';

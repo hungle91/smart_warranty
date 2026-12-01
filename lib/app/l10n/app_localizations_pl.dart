@@ -2022,7 +2022,15 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'Za mało wolnego miejsca na przywrócenie.';
+  String get restoreFailedStorage =>
+      'Za mało wolnego miejsca na przywrócenie. Zwolnij miejsce na tym telefonie i spróbuj ponownie. Twoje dane nie zostały zmienione.';
+
+  @override
+  String get restoreRetryNote =>
+      'Ostatnie przywracanie nie zostało ukończone. Twoje dane nie zostały zmienione. Wpisz hasło, aby spróbować ponownie.';
+
+  @override
+  String get restoreChooseOther => 'Wybierz inny plik';
 
   @override
   String get backupBannerTitle => 'Zrób kopię zapasową przedmiotów';

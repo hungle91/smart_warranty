@@ -2011,7 +2011,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'Not enough free space to restore.';
+  String get restoreFailedStorage =>
+      'Not enough free space to restore. Free up space on this phone, then try again. Your data was not changed.';
+
+  @override
+  String get restoreRetryNote =>
+      'The last restore did not finish. Your data was not changed. Enter the password to try again.';
+
+  @override
+  String get restoreChooseOther => 'Choose another file';
 
   @override
   String get backupBannerTitle => 'Back up your items';

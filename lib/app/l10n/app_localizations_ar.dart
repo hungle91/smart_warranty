@@ -2024,7 +2024,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => 'مساحة التخزين غير كافية للاستعادة.';
+  String get restoreFailedStorage =>
+      'مساحة التخزين غير كافية للاستعادة. أفرغ مساحة على هذا الهاتف ثم حاول مرة أخرى. لم تتغير بياناتك.';
+
+  @override
+  String get restoreRetryNote =>
+      'لم تكتمل الاستعادة السابقة. لم تتغير بياناتك. أدخل كلمة المرور للمحاولة مرة أخرى.';
+
+  @override
+  String get restoreChooseOther => 'اختيار ملف آخر';
 
   @override
   String get backupBannerTitle => 'انسخ أغراضك احتياطيًا';

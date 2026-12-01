@@ -1919,7 +1919,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => '可用空间不足，无法恢复。';
+  String get restoreFailedStorage => '可用空间不足，无法恢复。请先释放这部手机上的空间，然后重试。你的数据没有被更改。';
+
+  @override
+  String get restoreRetryNote => '上次恢复没有完成。你的数据没有被更改。输入密码即可重试。';
+
+  @override
+  String get restoreChooseOther => '选择其他文件';
 
   @override
   String get backupBannerTitle => '备份你的物品';
@@ -4351,7 +4357,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get restoreFailedStorage => '可用空間不足，無法還原。';
+  String get restoreFailedStorage => '可用空間不足，無法還原。請先釋出這支手機上的空間，然後重試。您的資料未被變更。';
+
+  @override
+  String get restoreRetryNote => '上次還原沒有完成。您的資料未被變更。輸入密碼即可重試。';
+
+  @override
+  String get restoreChooseOther => '選擇其他檔案';
 
   @override
   String get backupBannerTitle => '備份您的物品';

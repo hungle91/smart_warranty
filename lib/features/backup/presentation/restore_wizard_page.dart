@@ -102,6 +102,14 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (state.failure != null) ...[
+          WarningCard(
+            text: isStorageFull(state.failure)
+                ? l.restoreFailedStorage
+                : l.restoreRetryNote,
+          ),
+          const SizedBox(height: Space.lg),
+        ],
         Text(l.restorePasswordPrompt(state.fileName ?? '')),
         const SizedBox(height: Space.lg),
         TextField(
@@ -213,30 +221,49 @@ class _WorkingStep extends StatelessWidget {
   }
 }
 
-class _DoneStep extends StatelessWidget {
+class _DoneStep extends ConsumerWidget {
   const _DoneStep({required this.state});
 
   final RestoreWizardState state;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final summary = state.summary;
     if (summary == null) {
+      final controller = ref.read(restoreWizardProvider.notifier);
+      final recovery = state.recovery ?? RestoreRecovery.none;
+      void close() => context.pop();
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           WarningCard(
             text: isStorageFull(state.failure)
                 ? l.restoreFailedStorage
+                : recovery == RestoreRecovery.chooseOther
+                ? _fileErrorText(l, state.fileError ?? RestoreError.corrupted)
                 : l.restoreFailed,
           ),
           const SizedBox(height: Space.xl),
-          FilledButton(
-            onPressed: () => context.pop(),
-            child: Text(l.backupDone),
-          ),
+          switch (recovery) {
+            RestoreRecovery.retry => FilledButton(
+              onPressed: controller.retry,
+              child: Text(l.actionRetry),
+            ),
+            RestoreRecovery.chooseOther => FilledButton(
+              onPressed: controller.chooseOther,
+              child: Text(l.restoreChooseOther),
+            ),
+            RestoreRecovery.none => FilledButton(
+              onPressed: close,
+              child: Text(l.actionClose),
+            ),
+          },
+          if (recovery != RestoreRecovery.none) ...[
+            const SizedBox(height: Space.sm),
+            OutlinedButton(onPressed: close, child: Text(l.actionClose)),
+          ],
         ],
       );
     }

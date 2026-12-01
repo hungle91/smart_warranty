@@ -1935,7 +1935,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get restoreFailedStorage => '復元に必要な空き容量が足りません。';
+  String get restoreFailedStorage =>
+      '復元に必要な空き容量が足りません。このスマートフォンの空き容量を増やしてから、もう一度お試しください。データは変更されていません。';
+
+  @override
+  String get restoreRetryNote =>
+      '前回の復元は完了しませんでした。データは変更されていません。もう一度試すにはパスワードを入力してください。';
+
+  @override
+  String get restoreChooseOther => '別のファイルを選択';
 
   @override
   String get backupBannerTitle => 'アイテムをバックアップしましょう';
