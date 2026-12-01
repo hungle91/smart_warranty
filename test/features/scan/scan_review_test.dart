@@ -27,6 +27,7 @@ import 'package:smart_warranty/features/scan/presentation/scan_review_page.dart'
 import 'package:smart_warranty/features/scan/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
+import '../../support/finders.dart';
 import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
 import '../../support/receipt_loader.dart';
@@ -140,7 +141,7 @@ void main() {
         : await tester.pump(const Duration(milliseconds: 500));
   }
 
-  Finder field(String label) => find.widgetWithText(TextField, label);
+  Finder field(String label) => labeledTextField(label);
 
   testWidgets('fields read from the receipt carry the "from receipt" mark', (
     tester,
@@ -169,7 +170,7 @@ void main() {
   testWidgets('an edited field is what Save hands to SaveItem', (tester) async {
     await pumpReview(tester);
     await tester.enterText(field('Model'), 'QA65Q60D');
-    await tester.enterText(field('Tên đồ *'), 'Tivi Samsung');
+    await tester.enterText(field('Tên đồ'), 'Tivi Samsung');
     await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
     final saved = repo.created.single;
@@ -193,20 +194,20 @@ void main() {
       tester,
     ) async {
       await pumpReview(tester, size: phone);
-      await tester.ensureVisible(field('Tên đồ *'));
-      await tester.enterText(field('Tên đồ *'), '');
+      await tester.ensureVisible(field('Tên đồ'));
+      await tester.enterText(field('Tên đồ'), '');
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
-      Scrollable.of(tester.element(field('Tên đồ *'))).position.jumpTo(0);
+      Scrollable.of(tester.element(field('Tên đồ'))).position.jumpTo(0);
       await tester.pumpAndSettle();
-      expect(field('Tên đồ *').hitTestable(), findsNothing);
+      expect(field('Tên đồ').hitTestable(), findsNothing);
 
       await tester.tap(find.text('Lưu'));
       await tester.pumpAndSettle();
 
-      expect(field('Tên đồ *').hitTestable(), findsOneWidget);
+      expect(field('Tên đồ').hitTestable(), findsOneWidget);
       expect(find.text('Cần nhập tên').hitTestable(), findsOneWidget);
-      expect(focused(tester, field('Tên đồ *')), isTrue);
+      expect(focused(tester, field('Tên đồ')), isTrue);
       expect(repo.created, isEmpty);
     });
 
@@ -217,8 +218,8 @@ void main() {
       await tester.ensureVisible(field('Giá'));
       await tester.enterText(field('Giá'), '--');
       // Name comes first in the form's field order but last on this screen.
-      await tester.ensureVisible(field('Tên đồ *'));
-      await tester.enterText(field('Tên đồ *'), '');
+      await tester.ensureVisible(field('Tên đồ'));
+      await tester.enterText(field('Tên đồ'), '');
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
 
@@ -227,7 +228,7 @@ void main() {
 
       expect(field('Giá').hitTestable(), findsOneWidget);
       expect(focused(tester, field('Giá')), isTrue);
-      expect(focused(tester, field('Tên đồ *')), isFalse);
+      expect(focused(tester, field('Tên đồ')), isFalse);
       expect(repo.created, isEmpty);
     });
   });
@@ -353,7 +354,7 @@ void main() {
 
     testWidgets('after Save leaves without asking', (tester) async {
       await pumpReview(tester);
-      await tester.enterText(field('Tên đồ *'), 'Tivi Samsung');
+      await tester.enterText(field('Tên đồ'), 'Tivi Samsung');
       await tester.tap(find.text('Lưu'));
       await tester.pumpAndSettle();
       expect(repo.created, hasLength(1));
@@ -366,7 +367,7 @@ void main() {
     ) async {
       await pumpReview(tester);
       backend.applyGate = Completer<void>();
-      await tester.enterText(field('Tên đồ *'), 'Tivi Samsung');
+      await tester.enterText(field('Tên đồ'), 'Tivi Samsung');
       await tester.tap(find.text('Lưu'));
       await tester.pump();
       await back(tester);

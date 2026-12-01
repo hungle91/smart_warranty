@@ -370,18 +370,20 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       final e = errors[field];
       return row(
         field,
-        TextField(
-          controller: _text[field],
-          focusNode: _focus[field],
-          textInputAction: TextInputAction.next,
-          decoration: InputDecoration(
-            labelText: required ? null : label,
-            label: required ? Text('$label *', semanticsLabel: label) : null,
-            hintText: l.scanTapToEnter,
-            errorText: e == null ? null : itemErrorText(l, e),
+        LabeledField(
+          label: label,
+          requiredHint: required ? l.requiredMark : null,
+          child: TextField(
+            controller: _text[field],
+            focusNode: _focus[field],
+            textInputAction: TextInputAction.next,
+            decoration: boxDecoration(context).copyWith(
+              hintText: l.scanTapToEnter,
+              errorText: e == null ? null : itemErrorText(l, e),
+            ),
+            onChanged: (t) => form.update((x) => apply(x, t)),
+            onEditingComplete: () => form.touch(field),
           ),
-          onChanged: (t) => form.update((x) => apply(x, t)),
-          onEditingComplete: () => form.touch(field),
         ),
         kind,
       );

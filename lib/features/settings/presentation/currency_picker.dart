@@ -5,6 +5,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/currencies.dart';
 import '../../../core/widgets/app_sheet.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 /// Returns the chosen code, or null when dismissed. Common currencies come first.
 Future<String?> showCurrencyPicker(BuildContext context, String current) =>
@@ -48,10 +49,7 @@ class _CurrencySheetState extends State<_CurrencySheet> {
               Space.lg,
             ),
             child: TextField(
-              decoration: InputDecoration(
-                labelText: l.currencySearchHint,
-                prefixIcon: const Icon(AppIcons.magnifyingGlass),
-              ),
+              decoration: searchDecoration(context, l.currencySearchHint),
               textCapitalization: TextCapitalization.characters,
               onChanged: (v) => setState(() => _query = v),
             ),

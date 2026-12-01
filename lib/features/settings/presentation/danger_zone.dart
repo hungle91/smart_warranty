@@ -8,6 +8,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/utils/text_fold.dart';
 import '../providers.dart';
 import 'settings_group.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 class DangerZone extends StatelessWidget {
   const DangerZone({super.key});
@@ -93,12 +94,15 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
             children: [
               Text(l.wipeDialogBody),
               const SizedBox(height: Space.lg),
-              TextField(
-                controller: _controller,
-                enabled: !_running,
-                autocorrect: false,
-                decoration: InputDecoration(labelText: l.wipeTypePrompt(word)),
-                onChanged: (_) => setState(() {}),
+              LabeledField(
+                label: l.wipeTypePrompt(word),
+                child: TextField(
+                  controller: _controller,
+                  enabled: !_running,
+                  autocorrect: false,
+                  decoration: boxDecoration(context),
+                  onChanged: (_) => setState(() {}),
+                ),
               ),
               if (_running) ...[
                 const SizedBox(height: Space.lg),

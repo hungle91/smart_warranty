@@ -579,7 +579,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                     key: _keys[ItemField.purchaseDate],
                     child: DateField(
                       focusNode: _focus[ItemField.purchaseDate],
-                      boxed: true,
                       label: l.fieldPurchaseDate,
                       value: v.purchaseDate,
                       locale: _locale,
@@ -596,7 +595,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                     key: _keys[ItemField.price],
                     child: MoneyField(
                       focusNode: _focus[ItemField.price],
-                      boxed: true,
                       controller: _text[ItemField.price]!,
                       label: l.fieldPrice,
                       currencyLabel: l.currencyPickerTitle,
@@ -702,7 +700,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                       key: _keys[ItemField.warrantyEnd],
                       child: DateField(
                         focusNode: _focus[ItemField.warrantyEnd],
-                        boxed: true,
                         label: l.fieldExpiryDate,
                         value: v.untilDate,
                         locale: _locale,

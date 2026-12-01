@@ -35,34 +35,38 @@ Future<void> revealField(
   if (target.mounted) focus?.requestFocus();
 }
 
-/// Filled input box used with a [LabeledField] (design 06-item-form: 48 dp
-/// fields, 56 dp when [large]).
+/// The field box comes from the theme's `inputDecorationTheme`; this only
+/// sizes it for a [LabeledField] (design 06-item-form: 48 dp fields, 56 dp
+/// when [large]).
 InputDecoration boxDecoration(
   BuildContext context, {
   bool large = false,
   Widget? error,
   Widget? suffixIcon,
   String? suffixText,
-}) {
+}) => InputDecoration(
+  contentPadding: EdgeInsets.all(large ? 16 : 12),
+  error: error,
+  suffixIcon: suffixIcon,
+  suffixText: suffixText,
+);
+
+/// Search fields are the deliberate exception to the form box: a pill with a
+/// magnifier and a hint instead of a label, like the Home search bar.
+InputDecoration searchDecoration(BuildContext context, String hint) {
   final c = Theme.of(context).colorScheme;
-  OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(Radii.md),
-    borderSide: BorderSide(color: color, width: width),
-  );
-  final pad = large ? 16.0 : 12.0;
+  OutlineInputBorder border(Color color, [double width = 1]) =>
+      OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(Radii.full)),
+        borderSide: BorderSide(color: color, width: width),
+      );
   return InputDecoration(
-    isDense: true,
-    filled: true,
-    fillColor: c.surfaceContainer,
-    contentPadding: EdgeInsets.symmetric(horizontal: pad, vertical: pad),
-    border: border(c.outline, 1),
-    enabledBorder: border(c.outline, 1),
+    hintText: hint,
+    prefixIcon: const Icon(AppIcons.magnifyingGlass),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    border: border(c.outline),
+    enabledBorder: border(c.outline),
     focusedBorder: border(c.primary, 2),
-    errorBorder: border(c.error, 1),
-    focusedErrorBorder: border(c.error, 2),
-    error: error,
-    suffixIcon: suffixIcon,
-    suffixText: suffixText,
   );
 }
 
@@ -84,6 +88,9 @@ class LabeledField extends StatelessWidget {
   final Widget child;
   final bool large;
   final String? requiredHint;
+
+  /// Off for a child with its own controls (a menu with an expand button),
+  /// so they stay separate nodes.
   final bool mergeSemantics;
 
   /// Keeps the label's space but paints nothing, to align with a neighbour.
@@ -103,11 +110,14 @@ class LabeledField extends StatelessWidget {
           )
         : child;
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: EdgeInsets.only(bottom: large ? 6 : 4),
+          // Without the merge, the visible label is what names the field.
           child: ExcludeSemantics(
+            excluding: mergeSemantics || hideLabel,
             child: Opacity(
               opacity: hideLabel ? 0 : 1,
               child: Text.rich(
@@ -199,7 +209,6 @@ class MoneyField extends StatelessWidget {
     required this.onBlur,
     this.error,
     this.currencyLabel,
-    this.boxed = false,
     this.focusNode,
   });
 
@@ -212,11 +221,8 @@ class MoneyField extends StatelessWidget {
   final VoidCallback onBlur;
   final Widget? error;
 
-  /// Semantics label of the currency picker when [boxed].
+  /// Semantics label of the currency picker.
   final String? currencyLabel;
-
-  /// Label above the box instead of a floating label.
-  final bool boxed;
 
   @override
   Widget build(BuildContext context) {
@@ -232,34 +238,21 @@ class MoneyField extends StatelessWidget {
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
         ],
-        style: boxed
-            ? const TextStyle(fontFeatures: [FontFeature.tabularFigures()])
-            : null,
-        decoration: boxed
-            ? boxDecoration(context, error: error)
-            : InputDecoration(labelText: label, error: error),
+        style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
+        decoration: boxDecoration(context, error: error),
         onChanged: onChanged,
       ),
     );
     final picker = DropdownButtonFormField<String>(
       key: ValueKey(currency),
       initialValue: currency,
-      isExpanded: boxed,
-      iconSize: boxed ? 20 : 24,
-      decoration: boxed
-          ? boxDecoration(context).copyWith(
-              contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                12,
-                12,
-                6,
-                12,
-              ),
-            )
-          : null,
-      style: boxed
-          ? Theme.of(context).textTheme.bodyLarge!
-                .copyWith(fontWeight: FontWeight.w600)
-          : null,
+      isExpanded: true,
+      iconSize: 20,
+      decoration: boxDecoration(context).copyWith(
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(12, 12, 6, 12),
+      ),
+      style: Theme.of(context).textTheme.bodyLarge!
+          .copyWith(fontWeight: FontWeight.w600),
       items: [
         for (final c in currencyDigits.keys)
           DropdownMenuItem(value: c, child: Text(c)),
@@ -269,16 +262,6 @@ class MoneyField extends StatelessWidget {
       },
     );
     final width = MediaQuery.textScalerOf(context).scale(104);
-    if (!boxed) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: price),
-          const SizedBox(width: 8),
-          SizedBox(width: width, child: picker),
-        ],
-      );
-    }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -310,7 +293,6 @@ class DateField extends StatelessWidget {
     required this.clearTooltip,
     this.lastDate,
     this.error,
-    this.boxed = false,
     this.focusNode,
   });
 
@@ -324,9 +306,6 @@ class DateField extends StatelessWidget {
   final String clearTooltip;
   final DateTime? lastDate;
   final Widget? error;
-
-  /// Label above the box instead of a floating label.
-  final bool boxed;
 
   Future<void> _pick(BuildContext context) async {
     final now = DateTime.now();
@@ -357,26 +336,18 @@ class DateField extends StatelessWidget {
           );
     final box = InkWell(
       focusNode: focusNode,
-      borderRadius: boxed ? BorderRadius.circular(Radii.md) : null,
+      borderRadius: BorderRadius.circular(Radii.md),
       onTap: () => _pick(context),
       child: InputDecorator(
         isEmpty: date == null,
-        decoration: boxed
-            ? boxDecoration(context, error: error, suffixIcon: suffix)
-            : InputDecoration(
-                labelText: label,
-                error: error,
-                suffixIcon: suffix,
-              ),
+        decoration: boxDecoration(context, error: error, suffixIcon: suffix),
         child: Text(
           date == null ? '' : formatDate(date, locale),
-          style: boxed
-              ? const TextStyle(fontFeatures: [FontFeature.tabularFigures()])
-              : null,
+          style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
         ),
       ),
     );
-    return boxed ? LabeledField(label: label, child: box) : box;
+    return LabeledField(label: label, child: box);
   }
 }
 
