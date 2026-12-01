@@ -18,6 +18,7 @@ import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/offsets_sheet.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_dialogs.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 
@@ -250,6 +251,28 @@ void main() {
       },
     );
 
+    final reminderGolden = 'reminder_form_errors_${brightness.name}.png';
+    testWidgets(
+      'reminder form with errors ${brightness.name}',
+      // A new golden waits for its baseline from the Update goldens workflow.
+      skip:
+          _skip != null ||
+          (!_forced && !File('test/goldens/$reminderGolden').existsSync()),
+      (tester) async {
+        useGoldenSurface(tester, size: const Size(420, 900));
+        await tester.pumpWidget(
+          reminderFormScreen(brightness: brightness, now: _today),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(ReminderFormPage),
+          matchesGoldenFile(reminderGolden),
+        );
+      },
+    );
+
     final lockGolden = 'lock_screen_${brightness.name}.png';
     testWidgets(
       'lock screen ${brightness.name}',
@@ -274,6 +297,17 @@ void main() {
         (context) => showDialog<bool>(
           context: context,
           builder: (_) => const DeleteClassifierDialog(name: 'Bếp', count: 3),
+        ),
+      ),
+      (
+        'name_dialog',
+        (context) => showDialog<bool>(
+          context: context,
+          builder: (_) => ClassifierNameDialog(
+            title: 'Đổi tên danh mục',
+            initial: 'Bếp',
+            submit: (_) async => null,
+          ),
         ),
       ),
       (

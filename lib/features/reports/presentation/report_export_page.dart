@@ -17,6 +17,7 @@ import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
 import '../application/report_export_controller.dart';
 import '../application/report_strings.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 class ReportExportPage extends ConsumerStatefulWidget {
   const ReportExportPage({super.key});
@@ -140,11 +141,14 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
             onChanged: _controller.setMaskSerial,
           ),
           const SizedBox(height: Space.sm),
-          TextField(
-            controller: _owner,
-            maxLength: reportOwnerNameMaxLength,
-            decoration: InputDecoration(labelText: l.reportOptOwner),
-            onChanged: _controller.setOwnerName,
+          LabeledField(
+            label: l.reportOptOwner,
+            child: TextField(
+              controller: _owner,
+              maxLength: reportOwnerNameMaxLength,
+              decoration: boxDecoration(context),
+              onChanged: _controller.setOwnerName,
+            ),
           ),
           const SizedBox(height: Space.md),
           Text(

@@ -11,6 +11,7 @@ import '../providers.dart';
 import 'classifier_dialogs.dart';
 import 'classifier_display.dart';
 import '../../../core/widgets/app_sheet.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 Future<ClassifierChoice?> showClassifierPicker(
   BuildContext context, {
@@ -92,10 +93,7 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
-              decoration: InputDecoration(
-                hintText: l.searchHint,
-                prefixIcon: const Icon(AppIcons.magnifyingGlass),
-              ),
+              decoration: searchDecoration(context, l.searchHint),
               onChanged: (v) => setState(() => _query = v),
             ),
           ),

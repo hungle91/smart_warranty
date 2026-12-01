@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 class DeleteClassifierDialog extends StatelessWidget {
   const DeleteClassifierDialog({
@@ -85,12 +86,15 @@ class _ClassifierNameDialogState extends State<ClassifierNameDialog> {
     final l = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(widget.title),
-      content: TextField(
-        controller: _controller,
-        autofocus: true,
-        textCapitalization: TextCapitalization.sentences,
-        decoration: InputDecoration(labelText: l.nameLabel, errorText: _error),
-        onSubmitted: (_) => _busy ? null : _save(),
+      content: LabeledField(
+        label: l.nameLabel,
+        child: TextField(
+          controller: _controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: boxDecoration(context).copyWith(errorText: _error),
+          onSubmitted: (_) => _busy ? null : _save(),
+        ),
       ),
       actions: [
         TextButton(

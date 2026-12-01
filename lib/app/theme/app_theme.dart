@@ -61,6 +61,7 @@ ThemeData buildTheme(
     filledButtonTheme: FilledButtonThemeData(style: button),
     outlinedButtonTheme: OutlinedButtonThemeData(style: button),
     textButtonTheme: _text(target),
+    inputDecorationTheme: _input(scheme),
     // The M3 default tints a scrolled AppBar with primary; a neutral step keeps the cue.
     appBarTheme: AppBarThemeData(
       backgroundColor: WidgetStateColor.resolveWith(
@@ -131,6 +132,33 @@ ThemeData buildTheme(
 }
 
 const _shadow = Color(0x290F172A);
+
+/// One field style for every form (design 06-item-form). The fill is the card
+/// color so an enabled field does not read as locked; disabled takes the
+/// darker step.
+InputDecorationThemeData _input(ColorScheme scheme) {
+  OutlineInputBorder border(Color color, [double width = 1]) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+        borderSide: BorderSide(color: color, width: width),
+      );
+  return InputDecorationThemeData(
+    isDense: true,
+    filled: true,
+    fillColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.disabled)
+          ? scheme.surfaceContainer
+          : scheme.surfaceContainerLowest,
+    ),
+    contentPadding: const EdgeInsets.all(12),
+    border: border(scheme.outline),
+    enabledBorder: border(scheme.outline),
+    disabledBorder: border(scheme.outlineVariant),
+    focusedBorder: border(scheme.primary, 2),
+    errorBorder: border(scheme.error),
+    focusedErrorBorder: border(scheme.error, 2),
+  );
+}
 
 /// The main action at the bottom of a screen: 56 dp, radius 16. Buttons in
 /// content get 48 dp, radius 12 from the theme. The infinite minimum width

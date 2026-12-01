@@ -16,6 +16,7 @@ import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 
+import '../../support/finders.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
 
@@ -124,20 +125,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Washer').last);
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Title'),
-      'Clean the filter',
-    );
+    await tester.enterText(labeledTextField('Title'), 'Clean the filter');
     await tester.tap(find.byType(DateField));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Every n days'));
     await tester.pump();
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Days between reminders'),
-      '90',
-    );
+    await tester.enterText(labeledTextField('Days between reminders'), '90');
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
 
@@ -191,10 +186,7 @@ void main() {
     await tester.tap(find.text('Edit'));
     await tester.pumpAndSettle();
     expect(find.text('Edit reminder'), findsOneWidget);
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Title'),
-      'Replace the filter',
-    );
+    await tester.enterText(labeledTextField('Title'), 'Replace the filter');
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
     expect(store.all.single.reminder.title, 'Replace the filter');
@@ -276,7 +268,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Finder titleField() => find.widgetWithText(TextField, 'Title');
+    Finder titleField() => labeledTextField('Title');
 
     bool titleFocused(WidgetTester tester) => tester
         .widget<EditableText>(
@@ -376,7 +368,7 @@ void main() {
         await tester.tap(find.text('Every n days'));
         await tester.pump();
         await tester.enterText(
-          find.widgetWithText(TextField, 'Days between reminders'),
+          labeledTextField('Days between reminders'),
           '30',
         );
         await tester.pump();

@@ -5,6 +5,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../domain/countries.dart';
 import '../../../core/widgets/app_sheet.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 /// Returns the chosen ISO code, or null when dismissed.
 Future<String?> showSupportCountryPicker(
@@ -49,10 +50,7 @@ class _CountrySheetState extends State<_CountrySheet> {
             Padding(
               padding: const EdgeInsets.all(Space.lg),
               child: TextField(
-                decoration: InputDecoration(
-                  labelText: l.supportCountrySearch,
-                  prefixIcon: const Icon(AppIcons.magnifyingGlass),
-                ),
+                decoration: searchDecoration(context, l.supportCountrySearch),
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),

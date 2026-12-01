@@ -246,34 +246,39 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
             : ListView(
                 padding: const EdgeInsets.all(Space.lg),
                 children: [
-                  DropdownMenu<String>(
-                    key: _keys[_Field.item],
-                    focusNode: _focus[_Field.item],
-                    expandedInsets: EdgeInsets.zero,
-                    label: Text(l.remFieldItem),
-                    initialSelection: _itemId,
-                    errorText: errorOf({CustomReminderError.itemRequired}),
-                    dropdownMenuEntries: [
-                      for (final i in items)
-                        DropdownMenuEntry(value: i.id, label: i.name),
-                    ],
-                    onSelected: (id) => setState(() => _itemId = id),
+                  LabeledField(
+                    label: l.remFieldItem,
+                    mergeSemantics: false,
+                    child: DropdownMenu<String>(
+                      key: _keys[_Field.item],
+                      focusNode: _focus[_Field.item],
+                      expandedInsets: EdgeInsets.zero,
+                      initialSelection: _itemId,
+                      errorText: errorOf({CustomReminderError.itemRequired}),
+                      dropdownMenuEntries: [
+                        for (final i in items)
+                          DropdownMenuEntry(value: i.id, label: i.name),
+                      ],
+                      onSelected: (id) => setState(() => _itemId = id),
+                    ),
                   ),
                   const SizedBox(height: Space.lg),
-                  TextField(
-                    key: _keys[_Field.title],
-                    focusNode: _focus[_Field.title],
-                    controller: _title,
-                    maxLength: customTitleMax,
-                    textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: l.remFieldTitle,
-                      errorText: errorOf({
-                        CustomReminderError.titleRequired,
-                        CustomReminderError.titleTooLong,
-                      }),
+                  LabeledField(
+                    label: l.remFieldTitle,
+                    child: TextField(
+                      key: _keys[_Field.title],
+                      focusNode: _focus[_Field.title],
+                      controller: _title,
+                      maxLength: customTitleMax,
+                      textCapitalization: TextCapitalization.sentences,
+                      decoration: boxDecoration(context).copyWith(
+                        errorText: errorOf({
+                          CustomReminderError.titleRequired,
+                          CustomReminderError.titleTooLong,
+                        }),
+                      ),
+                      onChanged: (_) => setState(() {}),
                     ),
-                    onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: Space.md),
                   DateField(
@@ -316,22 +321,24 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                   ),
                   if (_repeats) ...[
                     const SizedBox(height: Space.md),
-                    TextField(
-                      key: _keys[_Field.repeat],
-                      focusNode: _focus[_Field.repeat],
-                      controller: _repeatDays,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      decoration: InputDecoration(
-                        labelText: l.remRepeatDaysField,
-                        errorText: errorOf({
-                          CustomReminderError.repeatOutOfRange,
-                        }),
+                    LabeledField(
+                      label: l.remRepeatDaysField,
+                      child: TextField(
+                        key: _keys[_Field.repeat],
+                        focusNode: _focus[_Field.repeat],
+                        controller: _repeatDays,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        decoration: boxDecoration(context).copyWith(
+                          errorText: errorOf({
+                            CustomReminderError.repeatOutOfRange,
+                          }),
+                        ),
+                        onChanged: (_) => setState(() {}),
                       ),
-                      onChanged: (_) => setState(() {}),
                     ),
                   ],
                   const SizedBox(height: Space.xl),

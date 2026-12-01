@@ -9,6 +9,7 @@ import '../../../app/theme/spacing.dart';
 import '../application/restore_wizard_controller.dart';
 import '../domain/restore.dart';
 import 'backup_widgets.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 class RestoreWizardPage extends ConsumerWidget {
   const RestoreWizardPage({super.key});
@@ -114,22 +115,33 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
         ],
         Text(l.restorePasswordPrompt(state.fileName ?? '')),
         const SizedBox(height: Space.lg),
-        TextField(
-          key: const Key('restore-password'),
-          controller: _password,
-          obscureText: !_visible,
-          autofillHints: const [AutofillHints.password],
-          enableSuggestions: false,
-          autocorrect: false,
-          onSubmitted: controller.open,
-          decoration: InputDecoration(
-            labelText: l.backupPasswordLabel,
-            errorText: state.wrongPassword ? l.restoreWrongPassword : null,
-            suffixIcon: IconButton(
-              tooltip: _visible ? l.backupPasswordHide : l.backupPasswordShow,
-              icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
-              onPressed: () => setState(() => _visible = !_visible),
-            ),
+        LabeledField(
+          large: true,
+          label: l.backupPasswordLabel,
+          child: TextField(
+            key: const Key('restore-password'),
+            controller: _password,
+            obscureText: !_visible,
+            autofillHints: const [AutofillHints.password],
+            enableSuggestions: false,
+            autocorrect: false,
+            onSubmitted: controller.open,
+            decoration:
+                boxDecoration(
+                  context,
+                  large: true,
+                  suffixIcon: IconButton(
+                    tooltip: _visible
+                        ? l.backupPasswordHide
+                        : l.backupPasswordShow,
+                    icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
+                    onPressed: () => setState(() => _visible = !_visible),
+                  ),
+                ).copyWith(
+                  errorText: state.wrongPassword
+                      ? l.restoreWrongPassword
+                      : null,
+                ),
           ),
         ),
         const SizedBox(height: Space.xl),

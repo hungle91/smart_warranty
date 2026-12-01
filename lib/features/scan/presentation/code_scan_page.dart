@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
 import '../providers.dart';
 import 'code_flow.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 const _maxCodeLength = 64;
 
@@ -127,13 +128,16 @@ class _ManualCodeDialogState extends State<_ManualCodeDialog> {
     final l = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(l.codeManual),
-      content: TextField(
-        controller: _text,
-        autofocus: true,
-        maxLength: _maxCodeLength,
-        decoration: InputDecoration(labelText: l.codeManualLabel),
-        onChanged: (_) => setState(() {}),
-        onSubmitted: (_) => _submit(),
+      content: LabeledField(
+        label: l.codeManualLabel,
+        child: TextField(
+          controller: _text,
+          autofocus: true,
+          maxLength: _maxCodeLength,
+          decoration: boxDecoration(context),
+          onChanged: (_) => setState(() {}),
+          onSubmitted: (_) => _submit(),
+        ),
       ),
       actions: [
         TextButton(

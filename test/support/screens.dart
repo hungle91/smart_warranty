@@ -21,7 +21,9 @@ import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/lock/providers.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import 'attachment_fakes.dart';
@@ -29,6 +31,7 @@ import 'entitlement_fakes.dart';
 import 'fakes.dart';
 import 'golden.dart';
 import 'lock_fakes.dart';
+import 'reminder_fakes.dart';
 
 /// The new-item form with fakes, shared by the golden and accessibility tests.
 Widget itemFormScreen({
@@ -122,6 +125,27 @@ Widget paywallScreen({Brightness brightness = Brightness.light}) {
     ),
   );
 }
+
+/// A new custom reminder for one item; tap "Lưu" to show the errors.
+Widget reminderFormScreen({
+  Brightness brightness = Brightness.light,
+  required DateTime now,
+}) => ProviderScope(
+  overrides: [
+    ...reminderOverrides(FakeReminderStore()),
+    itemRepositoryProvider.overrideWithValue(
+      FakeItemRepo(
+        items: [Item(id: 'i1', name: 'Máy giặt LG')],
+      ),
+    ),
+    initialSettingsProvider.overrideWithValue(const {}),
+    clockProvider.overrideWithValue(() => now),
+  ],
+  child: goldenApp(
+    brightness: brightness,
+    home: const ReminderFormPage(itemId: 'i1'),
+  ),
+);
 
 /// The lock screen after the user dismissed the system prompt.
 Widget lockScreen({Brightness brightness = Brightness.light}) => ProviderScope(

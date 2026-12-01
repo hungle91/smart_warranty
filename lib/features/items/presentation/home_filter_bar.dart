@@ -80,7 +80,7 @@ class _HomeSearchBarState extends ConsumerState<HomeSearchBar> {
           theme.colorScheme.surfaceContainerLowest,
         ),
         side: WidgetStatePropertyAll(
-          BorderSide(color: theme.colorScheme.outlineVariant),
+          BorderSide(color: theme.colorScheme.outline),
         ),
         shape: const WidgetStatePropertyAll(StadiumBorder()),
         controller: _text,
