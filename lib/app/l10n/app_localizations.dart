@@ -1928,18 +1928,6 @@ abstract class AppLocalizations {
   /// **'Reminded: {date}, {time}'**
   String remLastAt(String date, String time);
 
-  /// No description provided for @remConfirmDoneTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as done?'**
-  String get remConfirmDoneTitle;
-
-  /// No description provided for @remConfirmSnoozeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Snooze this reminder?'**
-  String get remConfirmSnoozeTitle;
-
   /// No description provided for @remDoneMilestoneSnack.
   ///
   /// In en, this message translates to:

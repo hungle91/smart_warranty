@@ -318,8 +318,6 @@
   "remExpiresOn": "{date} 종료",
   "remNextAt": "다음 알림 일정: {date}, {time}",
   "remLastAt": "지난 알림 일정: {date}, {time}",
-  "remConfirmDoneTitle": "완료로 표시할까요?",
-  "remConfirmSnoozeTitle": "이 알림을 미룰까요?",
   "remDoneMilestoneSnack": "완료로 표시했어요 ({milestone})",
   "remActionDone": "완료",
   "remDoneSnack": "완료로 표시했어요",

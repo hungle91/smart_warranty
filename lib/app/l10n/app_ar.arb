@@ -318,8 +318,6 @@
   "remExpiresOn": "تاريخ الانتهاء: {date}",
   "remNextAt": "التذكير التالي: {date}، {time}",
   "remLastAt": "آخر تذكير: {date}، {time}",
-  "remConfirmDoneTitle": "وضع علامة كمكتمل؟",
-  "remConfirmSnoozeTitle": "تأجيل هذا التذكير؟",
   "remDoneMilestoneSnack": "تم وضع علامة كمكتمل ({milestone})",
   "remActionDone": "تم",
   "remDoneSnack": "تم وضع علامة الإنجاز",

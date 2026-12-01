@@ -318,8 +318,6 @@
   "remExpiresOn": "Bitiş: {date}",
   "remNextAt": "Sonraki hatırlatma: {date}, {time}",
   "remLastAt": "Hatırlatıldı: {date}, {time}",
-  "remConfirmDoneTitle": "Tamamlandı olarak işaretlensin mi?",
-  "remConfirmSnoozeTitle": "Bu hatırlatma ertelensin mi?",
   "remDoneMilestoneSnack": "Tamamlandı olarak işaretlendi ({milestone})",
   "remActionDone": "Tamam",
   "remDoneSnack": "Tamamlandı olarak işaretlendi",

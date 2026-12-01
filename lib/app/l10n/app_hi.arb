@@ -318,8 +318,6 @@
   "remExpiresOn": "समाप्ति {date}",
   "remNextAt": "अगला रिमाइंडर: {date}, {time}",
   "remLastAt": "रिमाइंडर भेजा गया: {date}, {time}",
-  "remConfirmDoneTitle": "पूरा हुआ चिह्नित करें?",
-  "remConfirmSnoozeTitle": "इस रिमाइंडर को स्थगित करें?",
   "remDoneMilestoneSnack": "पूरा हुआ चिह्नित किया ({milestone})",
   "remActionDone": "हो गया",
   "remDoneSnack": "पूरा हुआ चिह्नित किया गया",

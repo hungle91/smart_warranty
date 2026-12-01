@@ -1083,12 +1083,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get remConfirmDoneTitle => '완료로 표시할까요?';
-
-  @override
-  String get remConfirmSnoozeTitle => '이 알림을 미룰까요?';
-
-  @override
   String remDoneMilestoneSnack(String milestone) {
     return '완료로 표시했어요 ($milestone)';
   }

@@ -230,6 +230,11 @@ class ReminderCard extends StatelessWidget {
       direction: entry.canSnooze
           ? DismissDirection.horizontal
           : DismissDirection.startToEnd,
+      // Above the 0.4 default so a diagonal scroll does not fire an action.
+      dismissThresholds: const {
+        DismissDirection.startToEnd: 0.6,
+        DismissDirection.endToStart: 0.6,
+      },
       confirmDismiss: (direction) async {
         await (direction == DismissDirection.startToEnd ? done() : snooze());
         return false;

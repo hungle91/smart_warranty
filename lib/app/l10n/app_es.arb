@@ -318,8 +318,6 @@
   "remExpiresOn": "Fin: {date}",
   "remNextAt": "Próximo recordatorio: {date}, {time}",
   "remLastAt": "Recordado: {date}, {time}",
-  "remConfirmDoneTitle": "¿Marcar como hecho?",
-  "remConfirmSnoozeTitle": "¿Posponer este recordatorio?",
   "remDoneMilestoneSnack": "Marcado como hecho ({milestone})",
   "remActionDone": "Hecho",
   "remDoneSnack": "Marcado como hecho",

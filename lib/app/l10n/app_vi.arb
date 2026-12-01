@@ -603,8 +603,6 @@
   "remExpiresOn": "Hết hạn {date}",
   "remNextAt": "Nhắc lần tới: {date}, {time}",
   "remLastAt": "Đã nhắc: {date}, {time}",
-  "remConfirmDoneTitle": "Đánh dấu đã xong?",
-  "remConfirmSnoozeTitle": "Hoãn nhắc này?",
   "remDoneMilestoneSnack": "Đã đánh dấu xong ({milestone})",
   "remActionDone": "Đã xong",
   "remDoneSnack": "Đã đánh dấu xong",

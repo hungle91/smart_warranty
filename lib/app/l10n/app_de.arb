@@ -318,8 +318,6 @@
   "remExpiresOn": "Ende: {date}",
   "remNextAt": "Nächste Erinnerung: {date}, {time}",
   "remLastAt": "Letzte Erinnerung: {date}, {time}",
-  "remConfirmDoneTitle": "Als erledigt markieren?",
-  "remConfirmSnoozeTitle": "Diese Erinnerung verschieben?",
   "remDoneMilestoneSnack": "Als erledigt markiert ({milestone})",
   "remActionDone": "Erledigt",
   "remDoneSnack": "Als erledigt markiert",

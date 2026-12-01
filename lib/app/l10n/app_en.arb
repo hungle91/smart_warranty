@@ -773,8 +773,6 @@
       }
     }
   },
-  "remConfirmDoneTitle": "Mark as done?",
-  "remConfirmSnoozeTitle": "Snooze this reminder?",
   "remDoneMilestoneSnack": "Marked as done ({milestone})",
   "@remDoneMilestoneSnack": {
     "placeholders": {

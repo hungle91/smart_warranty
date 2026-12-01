@@ -318,8 +318,6 @@
   "remExpiresOn": "Koniec: {date}",
   "remNextAt": "Następne przypomnienie: {date}, {time}",
   "remLastAt": "Przypomniano: {date}, {time}",
-  "remConfirmDoneTitle": "Oznaczyć jako zrobione?",
-  "remConfirmSnoozeTitle": "Odłożyć to przypomnienie?",
   "remDoneMilestoneSnack": "Oznaczono jako zrobione ({milestone})",
   "remActionDone": "Gotowe",
   "remDoneSnack": "Oznaczono jako wykonane",

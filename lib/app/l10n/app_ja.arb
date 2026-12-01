@@ -318,8 +318,6 @@
   "remExpiresOn": "{date}に終了",
   "remNextAt": "次のリマインダー: {date} {time}",
   "remLastAt": "リマインド済み: {date} {time}",
-  "remConfirmDoneTitle": "完了にしますか？",
-  "remConfirmSnoozeTitle": "このリマインダーを延期しますか？",
   "remDoneMilestoneSnack": "完了にしました（{milestone}）",
   "remActionDone": "完了",
   "remDoneSnack": "完了にしました",

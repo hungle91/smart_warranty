@@ -318,8 +318,6 @@
   "remExpiresOn": "Окончание: {date}",
   "remNextAt": "Следующее напоминание: {date}, {time}",
   "remLastAt": "Напомнили: {date}, {time}",
-  "remConfirmDoneTitle": "Отметить как выполненное?",
-  "remConfirmSnoozeTitle": "Отложить это напоминание?",
   "remDoneMilestoneSnack": "Отмечено как выполненное ({milestone})",
   "remActionDone": "Готово",
   "remDoneSnack": "Отмечено как выполненное",
