@@ -198,12 +198,6 @@ class ReminderCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(44),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(Radii.md),
-                            ),
-                          ),
                           onPressed: done,
                           child: Text(l.remActionDone),
                         ),
@@ -212,12 +206,6 @@ class ReminderCard extends StatelessWidget {
                         const SizedBox(width: Space.sm),
                         Expanded(
                           child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size.fromHeight(44),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(Radii.md),
-                              ),
-                            ),
                             onPressed: snooze,
                             child: Text(
                               snoozeLabelText(l, snoozeLabel),

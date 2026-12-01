@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../entitlements/providers.dart';
@@ -569,14 +570,10 @@ class _ExportButton extends StatelessWidget {
     return FilledButton(
       onPressed: () => context.push('/reports/export'),
       style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(56),
         backgroundColor: scheme.secondary,
         foregroundColor: scheme.onSecondary,
         textStyle: theme.textTheme.titleMedium,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.lg),
-        ),
-      ),
+      ).merge(primaryActionStyle),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/result.dart';
@@ -83,6 +84,7 @@ class _CsvExportPageState extends ConsumerState<CsvExportPage> {
           Text(l.csvExportHint, style: theme.textTheme.bodySmall),
           const SizedBox(height: Space.xl),
           FilledButton(
+            style: primaryActionStyle,
             onPressed: _busy ? null : _export,
             child: Text(l.csvExportAction),
           ),

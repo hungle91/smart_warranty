@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/widgets/themed_svg.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
@@ -42,12 +43,7 @@ class HomeEmptyState extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Radii.lg),
-                  ),
-                ),
+                style: primaryActionStyle,
                 icon: const Icon(AppIcons.plus),
                 label: Text(l.emptyHomeAction),
                 onPressed: () => showQuickAdd(context),

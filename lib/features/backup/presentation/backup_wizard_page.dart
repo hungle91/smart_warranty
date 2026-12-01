@@ -282,10 +282,6 @@ class _ContentStep extends ConsumerWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: theme.colorScheme.secondary,
                 foregroundColor: theme.colorScheme.onSecondary,
-                minimumSize: const Size(0, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Radii.md),
-                ),
               ),
               onPressed: () async {
                 final premium = await openPaywall(

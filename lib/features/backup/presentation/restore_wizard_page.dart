@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../application/restore_wizard_controller.dart';
 import '../domain/restore.dart';
@@ -67,6 +68,7 @@ class _PickStep extends ConsumerWidget {
         Text(l.restoreChoosePrompt),
         const SizedBox(height: Space.xl),
         FilledButton(
+          style: primaryActionStyle,
           onPressed: ref.read(restoreWizardProvider.notifier).pickFile,
           child: Text(l.restoreChooseFile),
         ),
@@ -184,7 +186,11 @@ class _PreviewStep extends ConsumerWidget {
           onChanged: controller.setReplaceIfNewer,
         ),
         const SizedBox(height: Space.xl),
-        FilledButton(onPressed: controller.apply, child: Text(l.restoreAction)),
+        FilledButton(
+          style: primaryActionStyle,
+          onPressed: controller.apply,
+          child: Text(l.restoreAction),
+        ),
       ],
     );
   }
@@ -248,21 +254,28 @@ class _DoneStep extends ConsumerWidget {
           const SizedBox(height: Space.xl),
           switch (recovery) {
             RestoreRecovery.retry => FilledButton(
+              style: primaryActionStyle,
               onPressed: controller.retry,
               child: Text(l.actionRetry),
             ),
             RestoreRecovery.chooseOther => FilledButton(
+              style: primaryActionStyle,
               onPressed: controller.chooseOther,
               child: Text(l.restoreChooseOther),
             ),
             RestoreRecovery.none => FilledButton(
+              style: primaryActionStyle,
               onPressed: close,
               child: Text(l.actionClose),
             ),
           },
           if (recovery != RestoreRecovery.none) ...[
             const SizedBox(height: Space.sm),
-            OutlinedButton(onPressed: close, child: Text(l.actionClose)),
+            OutlinedButton(
+              style: primaryActionStyle,
+              onPressed: close,
+              child: Text(l.actionClose),
+            ),
           ],
         ],
       );
@@ -282,7 +295,11 @@ class _DoneStep extends ConsumerWidget {
         if (summary.skippedAttachments > 0)
           Text(l.restoreDoneFiles(summary.skippedAttachments)),
         const SizedBox(height: Space.xl),
-        FilledButton(onPressed: () => context.pop(), child: Text(l.backupDone)),
+        FilledButton(
+          style: primaryActionStyle,
+          onPressed: () => context.pop(),
+          child: Text(l.backupDone),
+        ),
       ],
     );
   }

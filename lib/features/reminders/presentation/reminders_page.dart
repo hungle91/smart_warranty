@@ -331,7 +331,6 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                 child: SegmentedButton<_Segment>(
                   showSelectedIcon: false,
                   style: SegmentedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(44),
                     side: BorderSide(color: theme.colorScheme.outline),
                     selectedBackgroundColor: theme.colorScheme.primaryContainer,
                     selectedForegroundColor:
@@ -412,7 +411,6 @@ class _NotificationsOffBanner extends StatelessWidget {
               ),
               TextButton(
                 style: TextButton.styleFrom(
-                  minimumSize: const Size(48, 44),
                   foregroundColor: status.expiringSoon.fg,
                   textStyle: const TextStyle(
                     fontWeight: FontWeight.w700,

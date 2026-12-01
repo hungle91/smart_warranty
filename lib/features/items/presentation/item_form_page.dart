@@ -625,16 +625,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                 children: [
                   SegmentedButton<WarrantyMode>(
                     expandedInsets: EdgeInsets.zero,
-                    style:
-                        SegmentedButton.styleFrom(
-                          selectedBackgroundColor: scheme.primaryContainer,
-                          selectedForegroundColor: scheme.onPrimaryContainer,
-                          side: BorderSide(color: scheme.outline),
-                        ).copyWith(
-                          minimumSize: const WidgetStatePropertyAll(
-                            Size.fromHeight(44),
-                          ),
-                        ),
+                    style: SegmentedButton.styleFrom(
+                      selectedBackgroundColor: scheme.primaryContainer,
+                      selectedForegroundColor: scheme.onPrimaryContainer,
+                      side: BorderSide(color: scheme.outline),
+                    ),
                     segments: [
                       ButtonSegment(
                         value: WarrantyMode.months,
