@@ -66,6 +66,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     if (n.metrics.pixels <= 0) {
       next = true;
       _dragTravel = 0;
+    } else if (n is ScrollEndNotification) {
+      _dragTravel = 0;
     } else if (n is ScrollUpdateNotification && n.dragDetails != null) {
       final delta = n.scrollDelta ?? 0;
       _dragTravel = delta * _dragTravel < 0 ? delta : _dragTravel + delta;
