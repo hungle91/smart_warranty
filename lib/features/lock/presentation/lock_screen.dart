@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../providers.dart';
 import 'lock_badge.dart';
@@ -108,12 +109,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: FilledButton.icon(
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size.fromHeight(56),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(Radii.lg),
-                              ),
-                            ),
+                            style: primaryActionStyle,
                             icon: const Icon(AppIcons.fingerprint, size: 20),
                             label: Text(l.lockUnlock),
                             onPressed: _unlock,

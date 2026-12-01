@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/discard_dialog.dart';
@@ -335,6 +336,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                   ],
                   const SizedBox(height: Space.xl),
                   FilledButton(
+                    style: primaryActionStyle,
                     onPressed: _saving ? null : _save,
                     child: Text(l.actionSave),
                   ),

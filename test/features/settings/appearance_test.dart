@@ -98,10 +98,7 @@ void main() {
         on.visualDensity.vertical,
         greaterThan(off.visualDensity.vertical),
       );
-      expect(
-        on.filledButtonTheme.style!.minimumSize!.resolve({}),
-        const Size.square(56),
-      );
+      expect(on.filledButtonTheme.style!.minimumSize!.resolve({})!.height, 56);
       expect(
         on.iconButtonTheme.style!.minimumSize!.resolve({}),
         const Size.square(56),

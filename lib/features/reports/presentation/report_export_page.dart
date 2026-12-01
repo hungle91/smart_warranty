@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/locale_resolver.dart';
+import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
@@ -158,6 +159,7 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
         child: Padding(
           padding: const EdgeInsets.all(Space.lg),
           child: FilledButton.icon(
+            style: primaryActionStyle,
             onPressed: s.itemCount == 0 || s.progress != null ? null : _export,
             icon: isFree ? const ProBadge() : null,
             label: Text(l.reportExportAction),
