@@ -40,6 +40,7 @@ NOTE some useful commands:
 - Shut down the emulator: `adb emu kill`
 - Check devices: `adb devices`
 - Start a specific emulator: `emulator -avd Pixel_8_API_35`
+- Wipe data: `emulator -avd <ten_avd> -wipe-data`
 
 3. Run the app (it picks the emulator if it is the only device; otherwise add `-d emulator-5554`):
 
