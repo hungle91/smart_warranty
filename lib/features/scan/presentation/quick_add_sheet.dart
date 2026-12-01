@@ -4,6 +4,7 @@ import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
@@ -237,8 +238,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
 
 /// From 130% text the side-by-side tiles and the trailing badge run out of
 /// width, so they stack.
-bool _largeText(BuildContext context) =>
-    MediaQuery.textScalerOf(context).scale(1) >= 1.3;
+bool _largeText(BuildContext context) => textScaleAtLeast(context, 1.3);
 
 /// The recommended way in (design 04), with the free scans left.
 class _ScanReceiptTile extends StatelessWidget {

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
@@ -113,6 +114,7 @@ class DetailInfoCard extends StatelessWidget {
     child: Padding(
       padding: padding,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final (i, row) in rows.indexed) ...[
             if (i > 0) const Divider(height: 1),
@@ -146,7 +148,8 @@ class DetailInfoRow extends StatelessWidget {
   final String label;
   final Widget value;
 
-  /// Buttons after the value; they wrap below it on large text.
+  /// Buttons after the value; they move below it from 130% text, earlier than
+  /// plain rows, so they never squeeze the value onto two lines.
   final List<Widget> extra;
 
   @override
@@ -158,34 +161,37 @@ class DetailInfoRow extends StatelessWidget {
         color: theme.colorScheme.onSurfaceVariant,
       ),
     );
-    final stacked = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
+    final stacked = textScaleAtLeast(context, extra.isEmpty ? 1.5 : 1.3);
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: Space.xxxl),
-      child: stacked
-          ? Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.sm),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      child: DefaultTextStyle.merge(
+        textAlign: stacked ? TextAlign.start : TextAlign.end,
+        child: stacked
+            ? Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.sm),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    labelText,
+                    value,
+                    if (extra.isNotEmpty) Wrap(children: extra),
+                  ],
+                ),
+              )
+            : Row(
                 children: [
                   labelText,
-                  value,
-                  if (extra.isNotEmpty) Wrap(children: extra),
+                  const SizedBox(width: Space.lg),
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: value,
+                    ),
+                  ),
+                  ...extra,
                 ],
               ),
-            )
-          : Row(
-              children: [
-                labelText,
-                const SizedBox(width: Space.lg),
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: value,
-                  ),
-                ),
-                ...extra,
-              ],
-            ),
+      ),
     );
   }
 }
@@ -196,11 +202,8 @@ class _ValueText extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    textAlign: TextAlign.end,
-    style: detailValueStyle(Theme.of(context)),
-  );
+  Widget build(BuildContext context) =>
+      Text(text, style: detailValueStyle(Theme.of(context)));
 }
 
 /// Half-width tonal button under the warranty card (design 07).

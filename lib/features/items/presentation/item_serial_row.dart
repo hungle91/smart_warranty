@@ -33,7 +33,6 @@ class SerialRowState extends State<SerialRow> {
       label: l.fieldSerial,
       value: Text(
         _shown ? widget.serial : maskSerial(widget.serial),
-        textAlign: TextAlign.end,
         style: detailValueStyle(Theme.of(context)),
       ),
       extra: [
