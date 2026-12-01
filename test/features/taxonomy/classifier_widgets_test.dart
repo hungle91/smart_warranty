@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/comfort.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
@@ -17,9 +19,11 @@ Widget host(
   Widget child, {
   String locale = 'vi',
   List<Override> overrides = const [],
+  ThemeData? theme,
 }) => ProviderScope(
   overrides: overrides,
   child: MaterialApp(
+    theme: theme,
     locale: Locale(locale),
     localizationsDelegates: [
       AppLocalizations.delegate,
@@ -31,6 +35,75 @@ Widget host(
 );
 
 void main() {
+  for (final comfort in [false, true]) {
+    testWidgets('the FAB never covers the last row menu (comfort: $comfort)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      if (comfort) {
+        tester.platformDispatcher.textScaleFactorTestValue = comfortTextFactor;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      }
+      final repo = _FakeRepo([
+        for (var i = 0; i < 12; i++)
+          Classifier(
+            id: 'c$i',
+            name: 'Mục $i',
+            iconKey: 'package',
+            isSystem: false,
+            isHidden: false,
+            sortOrder: i,
+          ),
+        const Classifier(
+          id: 'new-id',
+          name: 'Vừa tạo',
+          iconKey: 'package',
+          isSystem: false,
+          isHidden: false,
+          sortOrder: 99,
+        ),
+      ]);
+      await tester.pumpWidget(
+        host(
+          const ClassifierManagementPage(),
+          theme: buildTheme(Brightness.light, comfort: comfort),
+          overrides: [
+            classifierRepositoryProvider.overrideWith((ref, kind) => repo),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final menu = find.descendant(
+        of: find.widgetWithText(ListTile, 'Vừa tạo'),
+        matching: find.byIcon(AppIcons.dotsThreeVertical),
+      );
+      final list = find.byType(ListView).first;
+      await tester.scrollUntilVisible(
+        menu,
+        200,
+        scrollable: find.descendant(
+          of: list,
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.drag(list, const Offset(0, -2000));
+      await tester.pumpAndSettle();
+
+      final fab = tester.getRect(find.byType(FloatingActionButton).first);
+      final button = tester.getRect(
+        find.ancestor(of: menu, matching: find.byType(IconButton)),
+      );
+      expect(button.overlaps(fab), isFalse);
+      expect(menu.hitTestable(), findsOneWidget);
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      expect(find.text('Đổi tên'), findsOneWidget);
+    });
+  }
+
   group('DeleteClassifierDialog', () {
     testWidgets('shows the number of affected items (vi)', (tester) async {
       await tester.pumpWidget(

@@ -189,7 +189,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   16,
                                   8,
                                   16,
-                                  96,
+                                  Space.fabClearance,
                                 ),
                                 itemCount: rows.length + 1,
                                 itemBuilder: (context, i) {
