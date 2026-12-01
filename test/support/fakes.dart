@@ -55,6 +55,11 @@ class FakeItemRepo implements ItemRepository {
   @override
   Future<Result<Item>> update(Item item) async {
     updated.add(item);
+    final i = _items.indexWhere((e) => e.id == item.id);
+    if (i >= 0) {
+      _items[i] = item;
+      _changes.add(null);
+    }
     return Ok(item);
   }
 

@@ -51,6 +51,15 @@ ThemeData buildTheme(
     filledButtonTheme: _filled(target),
     outlinedButtonTheme: _outlined(target),
     textButtonTheme: _text(target),
+    // The M3 default tints a scrolled AppBar with primary; a neutral step keeps the cue.
+    appBarTheme: AppBarThemeData(
+      backgroundColor: WidgetStateColor.resolveWith(
+        (states) => states.contains(WidgetState.scrolledUnder)
+            ? scheme.surfaceContainer
+            : scheme.surface,
+      ),
+      surfaceTintColor: Colors.transparent,
+    ),
     // Card is the "card" token; the M3 default (surfaceContainerLow) is unset and would fall back to the page color.
     cardTheme: CardThemeData(
       color: scheme.surfaceContainerLowest,
