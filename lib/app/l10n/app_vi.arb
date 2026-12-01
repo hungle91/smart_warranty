@@ -269,6 +269,7 @@
   "attachErrTooLarge": "Tệp quá lớn (tối đa 25 MB).",
   "attachErrUnsupported": "Chỉ nhận ảnh JPEG, PNG, WebP hoặc PDF.",
   "attachErrCorrupt": "Không đọc được tệp này.",
+  "attachErrNotFound": "Không tìm thấy tệp.",
   "attachPartialFail": "{count, plural, other{Đã lưu đồ, nhưng {count} tệp chưa gắn được.}}",
   "@attachPartialFail": {
     "placeholders": {
@@ -1128,6 +1129,7 @@
   "wipeFailed": "Không xóa hết được. Hãy thử lại.",
   "wipeRetry": "Thử lại",
   "actionRetry": "Thử lại",
+  "actionGoBack": "Quay lại",
   "unreadableTitle": "Mất khóa mã hóa",
   "unreadableBody": "Không còn đọc được số serial, số hóa đơn, ghi chú và tệp đính kèm. Phần còn lại vẫn giữ được.",
   "unreadableAction": "Đặt lại khóa",

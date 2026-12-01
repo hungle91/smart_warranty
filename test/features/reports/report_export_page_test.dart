@@ -58,6 +58,7 @@ class _FakeBuilder implements ReportBuilder {
   final previews = <(List<Item>, ReportOptions)>[];
   final starts = <(List<Item>, ReportOptions)>[];
   final jobs = <_FakeJob>[];
+  bool failPreview = false;
 
   @override
   Future<Uint8List?> renderFirstPage(
@@ -66,6 +67,7 @@ class _FakeBuilder implements ReportBuilder {
     ReportStrings strings,
   ) async {
     previews.add((items, options));
+    if (failPreview) throw StateError('render');
     final r = png;
     return r;
   }
@@ -227,6 +229,21 @@ void main() {
     await settle(tester);
     expect(find.byType(Image), findsOneWidget);
     expect(builder.starts, isEmpty);
+  });
+
+  testWidgets('a failed preview offers Try again, which renders it', (
+    tester,
+  ) async {
+    builder.failPreview = true;
+    await pump(tester);
+    expect(find.text('The preview could not be shown'), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
+
+    builder.failPreview = false;
+    await tester.tap(find.text('Try again'));
+    await settle(tester);
+    expect(find.text('The preview could not be shown'), findsNothing);
+    expect(find.byType(Image), findsOneWidget);
   });
 
   testWidgets('buying on the paywall carries on with the export', (

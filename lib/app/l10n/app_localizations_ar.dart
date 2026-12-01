@@ -620,6 +620,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachErrCorrupt => 'تعذّرت قراءة هذا الملف.';
 
   @override
+  String get attachErrNotFound => 'لم يتم العثور على الملف.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2401,6 +2404,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionRetry => 'حاول مرة أخرى';
+
+  @override
+  String get actionGoBack => 'رجوع';
 
   @override
   String get unreadableTitle => 'فُقد مفتاح التشفير';

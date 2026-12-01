@@ -600,6 +600,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get attachErrCorrupt => 'File ini tidak dapat dibaca.';
 
   @override
+  String get attachErrNotFound => 'File tidak ditemukan.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2372,6 +2375,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get actionRetry => 'Coba lagi';
+
+  @override
+  String get actionGoBack => 'Kembali';
 
   @override
   String get unreadableTitle => 'Kunci enkripsi hilang';

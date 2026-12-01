@@ -588,6 +588,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get attachErrCorrupt => 'Không đọc được tệp này.';
 
   @override
+  String get attachErrNotFound => 'Không tìm thấy tệp.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2332,6 +2335,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get actionRetry => 'Thử lại';
+
+  @override
+  String get actionGoBack => 'Quay lại';
 
   @override
   String get unreadableTitle => 'Mất khóa mã hóa';

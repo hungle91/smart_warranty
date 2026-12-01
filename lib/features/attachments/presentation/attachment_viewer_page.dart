@@ -4,10 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/viewer_colors.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/undo_delete.dart';
 import '../application/attachment_share_controller.dart';
 import '../domain/attachment.dart';
@@ -34,10 +37,14 @@ class AttachmentViewerPage extends ConsumerWidget {
     final found = ref.watch(attachmentByIdProvider(attachmentId));
     return found.when(
       loading: () => const _Frame(child: CircularProgressIndicator()),
-      error: (_, _) => _Frame(child: Text(l.errGeneric)),
+      error: (_, _) => _Frame(
+        child: ErrorState(
+          onRetry: () => ref.invalidate(attachmentByIdProvider(attachmentId)),
+        ),
+      ),
       data: (result) => switch (result) {
         Ok(:final value) => _Viewer(initial: value),
-        Err() => _Frame(child: Text(l.loadErrNotFound)),
+        Err() => _Frame(child: DeadEndState(message: l.attachErrNotFound)),
       },
     );
   }
@@ -56,10 +63,14 @@ class _Frame extends StatelessWidget {
       foregroundColor: ViewerColors.text,
       systemOverlayStyle: SystemUiOverlayStyle.light,
     ),
-    body: Center(
-      child: DefaultTextStyle.merge(
-        style: const TextStyle(color: ViewerColors.text),
-        child: child,
+    // The viewer stays dark in a light app theme (design-tokens.md 1.5).
+    body: Theme(
+      data: buildTheme(Brightness.dark, comfort: isComfort(context)),
+      child: Center(
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(color: ViewerColors.text),
+          child: child,
+        ),
       ),
     ),
   );
@@ -134,7 +145,12 @@ class _ViewerState extends ConsumerState<_Viewer> {
     final list = ref.watch(itemAttachmentsProvider(widget.initial.itemId));
     return list.when(
       loading: () => const _Frame(child: CircularProgressIndicator()),
-      error: (_, _) => _Frame(child: Text(l.errGeneric)),
+      error: (_, _) => _Frame(
+        child: ErrorState(
+          onRetry: () =>
+              ref.invalidate(itemAttachmentsProvider(widget.initial.itemId)),
+        ),
+      ),
       data: (attachments) {
         _sync(attachments);
         final controller = _controller;

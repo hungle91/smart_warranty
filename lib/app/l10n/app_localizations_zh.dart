@@ -580,6 +580,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attachErrCorrupt => '无法读取此文件。';
 
   @override
+  String get attachErrNotFound => '找不到文件。';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2290,6 +2293,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionRetry => '重试';
 
   @override
+  String get actionGoBack => '返回';
+
+  @override
   String get unreadableTitle => '加密密钥已丢失';
 
   @override
@@ -3011,6 +3017,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get attachErrCorrupt => '無法讀取此檔案。';
+
+  @override
+  String get attachErrNotFound => '找不到檔案。';
 
   @override
   String attachPartialFail(int count) {
@@ -4728,6 +4737,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get actionRetry => '再試一次';
+
+  @override
+  String get actionGoBack => '返回';
 
   @override
   String get unreadableTitle => '加密金鑰已遺失';

@@ -283,6 +283,7 @@
   "attachErrTooLarge": "This file is too large (25 MB maximum).",
   "attachErrUnsupported": "Only JPEG, PNG, WebP and PDF files are supported.",
   "attachErrCorrupt": "This file could not be read.",
+  "attachErrNotFound": "File not found.",
   "attachPartialFail": "{count, plural, =1{Item saved, but 1 file could not be attached.} other{Item saved, but {count} files could not be attached.}}",
   "@attachPartialFail": {
     "placeholders": {
@@ -1494,6 +1495,7 @@
   "wipeFailed": "Could not erase everything. Try again.",
   "wipeRetry": "Try again",
   "actionRetry": "Try again",
+  "actionGoBack": "Go back",
   "unreadableTitle": "Encryption key lost",
   "unreadableBody": "Serial numbers, invoice numbers, notes and attachments can no longer be read. Everything else can be kept.",
   "unreadableAction": "Reset key",

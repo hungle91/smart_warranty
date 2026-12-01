@@ -602,6 +602,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attachErrCorrupt => 'Diese Datei konnte nicht gelesen werden.';
 
   @override
+  String get attachErrNotFound => 'Datei nicht gefunden.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2431,6 +2434,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get actionRetry => 'Erneut versuchen';
+
+  @override
+  String get actionGoBack => 'Zurück';
 
   @override
   String get unreadableTitle => 'Verschlüsselungsschlüssel verloren';

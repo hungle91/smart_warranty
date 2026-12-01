@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n/app_localizations.dart';
@@ -18,6 +19,27 @@ class ErrorState extends StatelessWidget {
       action: FilledButton.tonal(
         onPressed: onRetry,
         child: Text(l.actionRetry),
+      ),
+    );
+  }
+}
+
+/// For content that is gone or cannot be read, where trying again won't help.
+/// Opened from a notification the stack can be empty, so it falls back to Home.
+class DeadEndState extends StatelessWidget {
+  const DeadEndState({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return EmptyState(
+      icon: AppIcons.warningCircle,
+      title: message,
+      action: FilledButton.tonal(
+        onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+        child: Text(l.actionGoBack),
       ),
     );
   }

@@ -597,6 +597,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get attachErrCorrupt => 'Bu dosya okunamadı.';
 
   @override
+  String get attachErrNotFound => 'Dosya bulunamadı.';
+
+  @override
   String attachPartialFail(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2364,6 +2367,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionRetry => 'Tekrar dene';
+
+  @override
+  String get actionGoBack => 'Geri dön';
 
   @override
   String get unreadableTitle => 'Şifreleme anahtarı kayboldu';
