@@ -17,6 +17,8 @@ import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
+import 'package:smart_warranty/features/reminders/presentation/offsets_sheet.dart';
+import 'package:smart_warranty/features/taxonomy/presentation/classifier_dialogs.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 
 import '../support/golden.dart';
@@ -265,6 +267,57 @@ void main() {
         );
       },
     );
+
+    for (final (kind, open) in <(String, void Function(BuildContext))>[
+      (
+        'dialog',
+        (context) => showDialog<bool>(
+          context: context,
+          builder: (_) => const DeleteClassifierDialog(name: 'Bếp', count: 3),
+        ),
+      ),
+      (
+        'sheet',
+        (context) => showOffsetsSheet(
+          context,
+          title: 'Nhắc trước',
+          current: const [30, 7, 0],
+        ),
+      ),
+    ]) {
+      final modalGolden = 'modal_${kind}_${brightness.name}.png';
+      testWidgets(
+        '$kind over cards ${brightness.name}',
+        // A new golden waits for its baseline from the Update goldens workflow.
+        skip:
+            _skip != null ||
+            (!_forced && !File('test/goldens/$modalGolden').existsSync()),
+        (tester) async {
+          await pump(
+            tester,
+            Builder(
+              builder: (context) => Column(
+                children: [
+                  TextButton(
+                    onPressed: () => open(context),
+                    child: const Text('open'),
+                  ),
+                  GalleryItemCards(today: _today),
+                ],
+              ),
+            ),
+            brightness: brightness,
+            size: const Size(420, 900),
+          );
+          await tester.tap(find.text('open'));
+          await tester.pumpAndSettle();
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile(modalGolden),
+          );
+        },
+      );
+    }
 
     testWidgets('paywall ${brightness.name}', skip: _skip != null, (
       tester,

@@ -303,7 +303,7 @@ class _Preview extends StatelessWidget {
       label: l.reportPreviewTitle,
       child: Card(
         margin: EdgeInsets.zero,
-        color: theme.colorScheme.surfaceContainerLow,
+        color: theme.colorScheme.surfaceContainer,
         child: AspectRatio(aspectRatio: 210 / 297, child: body),
       ),
     );

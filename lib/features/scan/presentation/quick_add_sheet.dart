@@ -25,10 +25,6 @@ final _log = Logger('QuickAdd');
 Future<void> showQuickAdd(BuildContext context) => showAppSheet<void>(
   context: context,
   isScrollControlled: true,
-  backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl)),
-  ),
   builder: (_) => const _QuickAddSheet(),
 );
 
