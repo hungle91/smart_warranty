@@ -199,13 +199,6 @@ void main() {
       await pumpTab(tester, [custom('c1', due: today + 1, repeat: 30)]);
       await tester.tap(find.widgetWithText(FilledButton, 'Done'));
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.descendant(
-          of: find.byType(AlertDialog),
-          matching: find.byType(FilledButton),
-        ),
-      );
-      await tester.pumpAndSettle();
       final all = store.all.map((r) => r.reminder).toList();
       expect(all.length, 2);
       expect(all.where((r) => r.status == ReminderStatus.done).length, 1);
@@ -224,13 +217,6 @@ void main() {
   testWidgets('snoozing a custom reminder moves it a week on', (tester) async {
     await pumpTab(tester, [custom('c1', due: today + 1)]);
     await tester.tap(find.text('Snooze 7 days'));
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.byType(FilledButton),
-      ),
-    );
     await tester.pumpAndSettle();
     expect(store.all.single.reminder.snoozedUntil, today + 7);
   });

@@ -318,8 +318,6 @@
   "remExpiresOn": "Berakhir {date}",
   "remNextAt": "Pengingat berikutnya: {date}, {time}",
   "remLastAt": "Diingatkan: {date}, {time}",
-  "remConfirmDoneTitle": "Tandai selesai?",
-  "remConfirmSnoozeTitle": "Tunda pengingat ini?",
   "remDoneMilestoneSnack": "Ditandai selesai ({milestone})",
   "remActionDone": "Selesai",
   "remDoneSnack": "Ditandai selesai",

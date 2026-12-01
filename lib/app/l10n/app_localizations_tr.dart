@@ -1106,12 +1106,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get remConfirmDoneTitle => 'Tamamlandı olarak işaretlensin mi?';
-
-  @override
-  String get remConfirmSnoozeTitle => 'Bu hatırlatma ertelensin mi?';
-
-  @override
   String remDoneMilestoneSnack(String milestone) {
     return 'Tamamlandı olarak işaretlendi ($milestone)';
   }

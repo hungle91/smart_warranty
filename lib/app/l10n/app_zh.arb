@@ -318,8 +318,6 @@
   "remExpiresOn": "保修结束：{date}",
   "remNextAt": "下次提醒：{date} {time}",
   "remLastAt": "已提醒：{date} {time}",
-  "remConfirmDoneTitle": "标记为已完成？",
-  "remConfirmSnoozeTitle": "推迟此提醒？",
   "remDoneMilestoneSnack": "已标记为完成（{milestone}）",
   "remActionDone": "完成",
   "remDoneSnack": "已标记为完成",

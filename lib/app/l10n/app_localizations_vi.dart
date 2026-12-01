@@ -1087,12 +1087,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get remConfirmDoneTitle => 'Đánh dấu đã xong?';
-
-  @override
-  String get remConfirmSnoozeTitle => 'Hoãn nhắc này?';
-
-  @override
   String remDoneMilestoneSnack(String milestone) {
     return 'Đã đánh dấu xong ($milestone)';
   }

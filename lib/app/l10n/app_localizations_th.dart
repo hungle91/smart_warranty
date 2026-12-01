@@ -1102,12 +1102,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get remConfirmDoneTitle => 'ทำเครื่องหมายว่าเสร็จแล้ว?';
-
-  @override
-  String get remConfirmSnoozeTitle => 'เลื่อนการเตือนนี้?';
-
-  @override
   String remDoneMilestoneSnack(String milestone) {
     return 'ทำเครื่องหมายว่าเสร็จแล้ว ($milestone)';
   }

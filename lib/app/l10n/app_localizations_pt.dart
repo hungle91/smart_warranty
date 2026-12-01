@@ -1118,12 +1118,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get remConfirmDoneTitle => 'Marcar como concluído?';
-
-  @override
-  String get remConfirmSnoozeTitle => 'Adiar este lembrete?';
-
-  @override
   String remDoneMilestoneSnack(String milestone) {
     return 'Marcado como concluído ($milestone)';
   }

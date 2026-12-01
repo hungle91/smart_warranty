@@ -318,8 +318,6 @@
   "remExpiresOn": "Fim: {date}",
   "remNextAt": "Próximo lembrete: {date}, {time}",
   "remLastAt": "Lembrado: {date}, {time}",
-  "remConfirmDoneTitle": "Marcar como concluído?",
-  "remConfirmSnoozeTitle": "Adiar este lembrete?",
   "remDoneMilestoneSnack": "Marcado como concluído ({milestone})",
   "remActionDone": "Concluir",
   "remDoneSnack": "Marcado como concluído",

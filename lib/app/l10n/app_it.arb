@@ -318,8 +318,6 @@
   "remExpiresOn": "Scadenza: {date}",
   "remNextAt": "Prossimo promemoria: {date}, {time}",
   "remLastAt": "Promemoria inviato: {date}, {time}",
-  "remConfirmDoneTitle": "Segnare come fatto?",
-  "remConfirmSnoozeTitle": "Posticipare questo promemoria?",
   "remDoneMilestoneSnack": "Segnato come fatto ({milestone})",
   "remActionDone": "Fatto",
   "remDoneSnack": "Segnato come completato",

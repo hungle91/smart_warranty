@@ -318,8 +318,6 @@
   "remExpiresOn": "Einde: {date}",
   "remNextAt": "Volgende herinnering: {date}, {time}",
   "remLastAt": "Herinnerd: {date}, {time}",
-  "remConfirmDoneTitle": "Markeren als gedaan?",
-  "remConfirmSnoozeTitle": "Deze herinnering uitstellen?",
   "remDoneMilestoneSnack": "Gemarkeerd als gedaan ({milestone})",
   "remActionDone": "Klaar",
   "remDoneSnack": "Gemarkeerd als klaar",

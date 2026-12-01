@@ -318,8 +318,6 @@
   "remExpiresOn": "Fin : {date}",
   "remNextAt": "Prochain rappel : {date}, {time}",
   "remLastAt": "Rappel envoyé : {date}, {time}",
-  "remConfirmDoneTitle": "Marquer comme terminé ?",
-  "remConfirmSnoozeTitle": "Reporter ce rappel ?",
   "remDoneMilestoneSnack": "Marqué comme terminé ({milestone})",
   "remActionDone": "Terminé",
   "remDoneSnack": "Marqué comme terminé",
