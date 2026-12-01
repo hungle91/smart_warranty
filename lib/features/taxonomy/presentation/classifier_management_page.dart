@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/widgets/error_state.dart';
@@ -53,6 +54,7 @@ class ClassifierTab extends ConsumerWidget {
     return Scaffold(
       body: items.when(
         data: (list) => ListView(
+          padding: const EdgeInsets.only(bottom: Space.fabClearance),
           children: [
             for (final c in list)
               ListTile(
