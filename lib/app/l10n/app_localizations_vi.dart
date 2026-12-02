@@ -433,7 +433,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get recentlyDeletedTitle => 'Đã xóa gần đây';
 
   @override
-  String get recentlyDeletedEmpty => 'Chưa có Đồ nào bị xóa';
+  String get recentlyDeletedEmpty => 'Chưa có đồ nào bị xóa';
 
   @override
   String get recentlyDeletedNote =>
@@ -661,8 +661,8 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tệp được mã hóa trên máy. Khi chia sẻ, một bản sao giải mã sẽ được gửi đi.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1238,7 +1238,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remRepeatNone => 'Không lặp';
 
   @override
-  String get remRepeatEveryN => 'Mỗi n ngày';
+  String get remRepeatEveryN => 'Lặp theo số ngày';
 
   @override
   String get remRepeatDaysField => 'Số ngày giữa các lần';
@@ -1789,6 +1789,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backupPasswordSaved => 'Tôi đã lưu mật khẩu ở nơi an toàn';
 
   @override
+  String get backupNotEstimated => 'Chưa ước tính';
+
+  @override
+  String get backupMissingLength => 'Nhập mật khẩu từ 8 ký tự trở lên.';
+
+  @override
+  String get backupMissingConfirm => 'Nhập lại đúng mật khẩu.';
+
+  @override
+  String get backupMissingTick => 'Đánh dấu ô xác nhận đã lưu mật khẩu.';
+
+  @override
   String get backupSaving => 'Đang tạo bản sao lưu…';
 
   @override
@@ -2124,7 +2136,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get csvFieldModel => 'Mẫu';
 
   @override
-  String get csvFieldSerial => 'Số sê-ri';
+  String get csvFieldSerial => 'Số serial';
 
   @override
   String get csvFieldBarcode => 'Mã vạch';

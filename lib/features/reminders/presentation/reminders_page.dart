@@ -265,6 +265,8 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                   0,
                 ),
                 child: Row(
+                  // Keeps the title level with the other tabs' titles.
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Semantics(

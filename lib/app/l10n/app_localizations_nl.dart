@@ -675,8 +675,8 @@ class AppLocalizationsNl extends AppLocalizations {
       'Bestanden zijn op dit apparaat versleuteld. Bij het delen wordt een ontsleutelde kopie verzonden.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1277,7 +1277,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get remRepeatNone => 'Herhaalt niet';
 
   @override
-  String get remRepeatEveryN => 'Elke n dagen';
+  String get remRepeatEveryN => 'Aantal dagen';
 
   @override
   String get remRepeatDaysField => 'Dagen tussen herinneringen';
@@ -1838,6 +1838,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'Ik heb het wachtwoord veilig bewaard';
+
+  @override
+  String get backupNotEstimated => 'Niet geschat';
+
+  @override
+  String get backupMissingLength =>
+      'Voer een wachtwoord van minstens 8 tekens in.';
+
+  @override
+  String get backupMissingConfirm => 'Voer hetzelfde wachtwoord nogmaals in.';
+
+  @override
+  String get backupMissingTick =>
+      'Vink het vakje aan als u het wachtwoord hebt bewaard.';
 
   @override
   String get backupSaving => 'Back-up wordt gemaakt…';

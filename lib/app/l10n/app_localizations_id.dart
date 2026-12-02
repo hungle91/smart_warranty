@@ -674,8 +674,8 @@ class AppLocalizationsId extends AppLocalizations {
       'File dienkripsi di perangkat ini. Saat dibagikan, salinan yang sudah didekripsi akan dikirim.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1269,7 +1269,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get remRepeatNone => 'Tidak berulang';
 
   @override
-  String get remRepeatEveryN => 'Setiap n hari';
+  String get remRepeatEveryN => 'Interval hari';
 
   @override
   String get remRepeatDaysField => 'Jarak hari antar pengingat';
@@ -1822,6 +1822,19 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get backupPasswordSaved =>
       'Saya sudah menyimpan kata sandi di tempat aman';
+
+  @override
+  String get backupNotEstimated => 'Belum diperkirakan';
+
+  @override
+  String get backupMissingLength => 'Masukkan kata sandi minimal 8 karakter.';
+
+  @override
+  String get backupMissingConfirm => 'Masukkan lagi kata sandi yang sama.';
+
+  @override
+  String get backupMissingTick =>
+      'Centang kotak setelah Anda menyimpan kata sandi.';
 
   @override
   String get backupSaving => 'Membuat cadangan…';

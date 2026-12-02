@@ -370,7 +370,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 
 ```text
 ┌─────────────────────────────┐
-│ Chào buổi sáng, Lan     (⚙) │  headlineSmall + avatar/nút settings ẩn
+│ Chào buổi sáng, Lan         │  headlineSmall; Cài đặt chỉ ở thanh dưới
 │ ┌─────────────────────────┐ │
 │ │ 🔍 Tìm đồ, hãng, serial… │ │  SearchBar
 │ └─────────────────────────┘ │

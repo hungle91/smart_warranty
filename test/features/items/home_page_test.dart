@@ -123,15 +123,11 @@ void main() {
     expect(nameField(), findsOneWidget);
   });
 
-  testWidgets('header shows the date and greeting and opens Settings', (
-    tester,
-  ) async {
+  testWidgets('header shows the date and greeting', (tester) async {
     await pumpHome(tester);
     expect(find.text('Chào buổi sáng'), findsOneWidget);
     expect(find.text('Thứ Hai, 15/6'), findsOneWidget);
-    await tester.tap(find.byTooltip('Cài đặt').first);
-    await tester.pumpAndSettle();
-    expect(find.text('Chào buổi sáng'), findsNothing);
+    expect(find.byTooltip('Cài đặt'), findsNothing);
   });
 
   test('greeting follows the hour of the day', () {

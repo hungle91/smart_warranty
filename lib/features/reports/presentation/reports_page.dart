@@ -296,8 +296,7 @@ class _BreakdownBars extends StatelessWidget {
     final name = switch (bar) {
       GroupBar(:final id, :final name) => classifierNameOf(l, id, name),
       RestBar(:final groups) => l.reportsBreakdownRest(groups),
-      UnassignedBar() =>
-        kind == ClassifierKind.room ? l.reportsNoRoom : l.uncategorized,
+      UnassignedBar() => unassignedLabel(l, kind),
     };
     return Semantics(
       container: true,

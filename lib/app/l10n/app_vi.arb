@@ -171,7 +171,7 @@
   "actionUndo": "Hoàn tác",
   "actionRestore": "Khôi phục",
   "recentlyDeletedTitle": "Đã xóa gần đây",
-  "recentlyDeletedEmpty": "Chưa có Đồ nào bị xóa",
+  "recentlyDeletedEmpty": "Chưa có đồ nào bị xóa",
   "recentlyDeletedNote": "Đồ đã xóa được giữ 30 ngày để bạn khôi phục.",
   "deletedMeta": "Đã xóa {date} · Còn {count, plural, other{{count} ngày}}",
   "@deletedMeta": {
@@ -309,7 +309,7 @@
   "viewerActionChangeKind": "Đổi loại",
   "viewerChangeKindTitle": "Đổi loại tệp",
   "viewerEncryptedNote": "Tệp được mã hóa trên máy. Khi chia sẻ, một bản sao giải mã sẽ được gửi đi.",
-  "viewerCounter": "{index}/{total} · {kind}",
+  "viewerCounter": "{index}/{total} · {name}",
   "@viewerCounter": {
     "placeholders": {
       "index": {
@@ -318,7 +318,7 @@
       "total": {
         "type": "int"
       },
-      "kind": {
+      "name": {
         "type": "String"
       }
     }
@@ -647,7 +647,7 @@
   "remFieldTime": "Giờ",
   "remFieldRepeat": "Lặp lại",
   "remRepeatNone": "Không lặp",
-  "remRepeatEveryN": "Mỗi n ngày",
+  "remRepeatEveryN": "Lặp theo số ngày",
   "remRepeatDaysField": "Số ngày giữa các lần",
   "remErrItem": "Chọn một đồ",
   "remErrTitle": "Nhập tiêu đề",
@@ -915,6 +915,10 @@
   "backupStrengthStrong": "Mạnh",
   "backupPasswordWarning": "Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn.",
   "backupPasswordSaved": "Tôi đã lưu mật khẩu ở nơi an toàn",
+  "backupNotEstimated": "Chưa ước tính",
+  "backupMissingLength": "Nhập mật khẩu từ 8 ký tự trở lên.",
+  "backupMissingConfirm": "Nhập lại đúng mật khẩu.",
+  "backupMissingTick": "Đánh dấu ô xác nhận đã lưu mật khẩu.",
   "backupSaving": "Đang tạo bản sao lưu…",
   "backupProgress": "{done} / {total}",
   "backupPicking": "Chọn nơi lưu tệp",
@@ -1062,7 +1066,7 @@
   "csvFieldRoom": "Phòng",
   "csvFieldBrand": "Hãng",
   "csvFieldModel": "Mẫu",
-  "csvFieldSerial": "Số sê-ri",
+  "csvFieldSerial": "Số serial",
   "csvFieldBarcode": "Mã vạch",
   "csvFieldPurchaseDate": "Ngày mua",
   "csvFieldPrice": "Giá",

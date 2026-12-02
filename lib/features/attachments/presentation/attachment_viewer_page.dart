@@ -164,16 +164,25 @@ class _ViewerState extends ConsumerState<_Viewer> {
             backgroundColor: ViewerColors.background,
             foregroundColor: ViewerColors.text,
             systemOverlayStyle: SystemUiOverlayStyle.light,
+            // AppBar caps title text at 1.34x; the two lines grow with it.
+            toolbarHeight: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.34)
+                .scale(kToolbarHeight),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(current.fileName, overflow: TextOverflow.ellipsis),
+                Text(
+                  attachmentKindLabel(l, current.kind),
+                  overflow: TextOverflow.ellipsis,
+                ),
                 Text(
                   l.viewerCounter(
                     _index + 1,
                     attachments.length,
-                    attachmentKindLabel(l, current.kind),
+                    current.fileName,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: ViewerColors.mutedText),
                 ),
@@ -254,28 +263,32 @@ class _Actions extends ConsumerWidget {
       foregroundColor: ViewerColors.text,
       disabledForegroundColor: ViewerColors.text.withValues(alpha: 0.38),
     );
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        TextButton.icon(
-          style: style,
-          onPressed: readable ? () => _share(context, ref) : null,
-          icon: const Icon(AppIcons.shareNetwork),
-          label: Text(l.viewerActionShare),
-        ),
-        TextButton.icon(
-          style: style,
-          onPressed: () => _changeKind(context, ref),
-          icon: const Icon(AppIcons.tag),
-          label: Text(l.viewerActionChangeKind),
-        ),
-        TextButton.icon(
-          style: TextButton.styleFrom(foregroundColor: ViewerColors.danger),
-          onPressed: () => _delete(context, ref),
-          icon: const Icon(AppIcons.trash),
-          label: Text(l.actionDelete),
-        ),
-      ],
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceEvenly,
+        spacing: Space.sm,
+        children: [
+          TextButton.icon(
+            style: style,
+            onPressed: readable ? () => _share(context, ref) : null,
+            icon: const Icon(AppIcons.shareNetwork),
+            label: Text(l.viewerActionShare),
+          ),
+          TextButton.icon(
+            style: style,
+            onPressed: () => _changeKind(context, ref),
+            icon: const Icon(AppIcons.tag),
+            label: Text(l.viewerActionChangeKind),
+          ),
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: ViewerColors.danger),
+            onPressed: () => _delete(context, ref),
+            icon: const Icon(AppIcons.trash),
+            label: Text(l.actionDelete),
+          ),
+        ],
+      ),
     );
   }
 

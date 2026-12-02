@@ -6,6 +6,9 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
 import '../domain/classifier.dart';
 
+String unassignedLabel(AppLocalizations l, ClassifierKind kind) =>
+    kind == ClassifierKind.room ? l.reportsNoRoom : l.uncategorized;
+
 String classifierDisplayName(AppLocalizations l, Classifier c) =>
     classifierNameOf(l, c.id, c.name);
 

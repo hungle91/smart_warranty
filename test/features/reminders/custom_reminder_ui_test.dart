@@ -130,7 +130,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Every n days'));
+    await tester.tap(find.text('Every few days'));
     await tester.pump();
     await tester.enterText(labeledTextField('Days between reminders'), '90');
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
@@ -353,7 +353,7 @@ void main() {
         await tester.pumpAndSettle();
       },
       'repeat': (tester) async {
-        await tester.tap(find.text('Every n days'));
+        await tester.tap(find.text('Every few days'));
         await tester.pump();
         await tester.enterText(
           labeledTextField('Days between reminders'),

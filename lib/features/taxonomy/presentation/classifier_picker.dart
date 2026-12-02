@@ -114,7 +114,7 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
                 ),
               if (q.isEmpty)
                 ListTile(
-                  title: Text(l.uncategorized),
+                  title: Text(unassignedLabel(l, widget.kind)),
                   selected: widget.selected == ClassifierChoice.unassigned,
                   trailing: check(ClassifierChoice.unassigned),
                   onTap: () =>

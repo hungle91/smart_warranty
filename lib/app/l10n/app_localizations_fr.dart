@@ -677,8 +677,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les fichiers sont chiffrés sur cet appareil. Lors d’un partage, une copie déchiffrée est envoyée.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1282,7 +1282,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remRepeatNone => 'Ne se répète pas';
 
   @override
-  String get remRepeatEveryN => 'Tous les n jours';
+  String get remRepeatEveryN => 'Intervalle en jours';
 
   @override
   String get remRepeatDaysField => 'Jours entre les rappels';
@@ -1846,6 +1846,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'J’ai gardé le mot de passe en lieu sûr';
+
+  @override
+  String get backupNotEstimated => 'Non estimé';
+
+  @override
+  String get backupMissingLength =>
+      'Saisissez un mot de passe d’au moins 8 caractères.';
+
+  @override
+  String get backupMissingConfirm =>
+      'Saisissez à nouveau le même mot de passe.';
+
+  @override
+  String get backupMissingTick =>
+      'Cochez la case après avoir conservé le mot de passe.';
 
   @override
   String get backupSaving => 'Création de la sauvegarde…';

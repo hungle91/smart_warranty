@@ -385,17 +385,19 @@ void main() {
       },
     );
     await type(tester, 'Tên đồ', 'Tivi phòng khách');
-    expect(find.text('Chưa phân loại'), findsNWidgets(2));
+    expect(find.text('Chưa phân loại'), findsOneWidget);
+    expect(find.text('Chưa có phòng'), findsOneWidget);
 
-    await tester.tap(find.text('Chưa phân loại').first);
+    await tester.tap(find.text('Chưa phân loại'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tivi'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chưa phân loại'));
+    await tester.tap(find.text('Chưa có phòng'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Phòng khách'));
     await tester.pumpAndSettle();
     expect(find.text('Chưa phân loại'), findsNothing);
+    expect(find.text('Chưa có phòng'), findsNothing);
 
     await tapSave(tester);
     expect(repo.created.single.categoryId, 'sys_cat_television');

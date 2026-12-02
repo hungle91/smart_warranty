@@ -7,6 +7,8 @@ import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
+import 'package:smart_warranty/features/reports/presentation/reports_page.dart';
 import 'package:smart_warranty/features/settings/presentation/settings_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -64,6 +66,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(widthOf(tester, ItemFormPage), 720);
     expect(tester.getCenter(find.byType(ItemFormPage)).dx, 640);
+  });
+
+  testWidgets('tab titles line up and Settings has one way in', (tester) async {
+    final router = await pumpApp(tester, const Size(400, 800));
+    expect(find.byTooltip('Settings'), findsNothing);
+    final tops = <String, double>{};
+    for (final (path, page, title) in [
+      ('/reminders', RemindersPage, 'Reminders'),
+      ('/reports', ReportsPage, 'Reports'),
+      ('/settings', SettingsPage, 'Settings'),
+    ]) {
+      router.go(path);
+      await tester.pumpAndSettle();
+      tops[title] = tester
+          .getTopLeft(
+            find.descendant(of: find.byType(page), matching: find.text(title)),
+          )
+          .dy;
+    }
+    expect(tops.values.toSet(), hasLength(1), reason: '$tops');
   });
 
   testWidgets('side insets are not padded twice in landscape', (tester) async {

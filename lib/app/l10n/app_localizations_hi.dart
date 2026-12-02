@@ -673,8 +673,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ाइलें इस डिवाइस पर एन्क्रिप्ट रहती हैं। शेयर करने पर डिक्रिप्ट की हुई कॉपी भेजी जाती है।';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1267,7 +1267,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get remRepeatNone => 'दोहराएं नहीं';
 
   @override
-  String get remRepeatEveryN => 'हर n दिन में';
+  String get remRepeatEveryN => 'दिनों के अनुसार';
 
   @override
   String get remRepeatDaysField => 'रिमाइंडर के बीच के दिन';
@@ -1817,6 +1817,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'मैंने पासवर्ड सुरक्षित जगह पर रख लिया है';
+
+  @override
+  String get backupNotEstimated => 'अनुमान नहीं';
+
+  @override
+  String get backupMissingLength => 'कम से कम 8 अक्षरों का पासवर्ड डालें।';
+
+  @override
+  String get backupMissingConfirm => 'वही पासवर्ड दोबारा डालें।';
+
+  @override
+  String get backupMissingTick =>
+      'पासवर्ड सहेज लेने के बाद बॉक्स पर निशान लगाएं।';
 
   @override
   String get backupSaving => 'बैकअप बन रहा है…';

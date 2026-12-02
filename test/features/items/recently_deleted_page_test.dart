@@ -114,7 +114,7 @@ void main() {
     await tester.tap(find.text('Khôi phục'));
     await tester.pumpAndSettle();
     expect(find.text('Đã khôi phục $fridgeName'), findsOneWidget);
-    expect(find.text('Chưa có Đồ nào bị xóa'), findsOneWidget);
+    expect(find.text('Chưa có đồ nào bị xóa'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 6));
     await tester.tap(find.text('Trang chủ'));
@@ -128,7 +128,7 @@ void main() {
     await pumpApp(tester, items: [fridge]);
     await openRecentlyDeleted(tester);
 
-    expect(find.text('Chưa có Đồ nào bị xóa'), findsOneWidget);
+    expect(find.text('Chưa có đồ nào bị xóa'), findsOneWidget);
     expect(
       find.text('Đồ đã xóa được giữ 30 ngày để bạn khôi phục.'),
       findsOneWidget,

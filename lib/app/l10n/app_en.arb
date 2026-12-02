@@ -337,7 +337,7 @@
   "viewerActionChangeKind": "Change type",
   "viewerChangeKindTitle": "Change file type",
   "viewerEncryptedNote": "Files are encrypted on this device. When you share, a decrypted copy is sent.",
-  "viewerCounter": "{index}/{total} · {kind}",
+  "viewerCounter": "{index}/{total} · {name}",
   "@viewerCounter": {
     "placeholders": {
       "index": {
@@ -346,7 +346,7 @@
       "total": {
         "type": "int"
       },
-      "kind": {
+      "name": {
         "type": "String"
       }
     }
@@ -873,7 +873,7 @@
   "remFieldTime": "Time",
   "remFieldRepeat": "Repeat",
   "remRepeatNone": "Does not repeat",
-  "remRepeatEveryN": "Every n days",
+  "remRepeatEveryN": "Every few days",
   "remRepeatDaysField": "Days between reminders",
   "remErrItem": "Choose an item",
   "remErrTitle": "Enter a title",
@@ -1172,6 +1172,10 @@
   "backupStrengthStrong": "Strong",
   "backupPasswordWarning": "Smart Warranty cannot recover this password. Keep it somewhere safe.",
   "backupPasswordSaved": "I have saved the password somewhere safe",
+  "backupNotEstimated": "Not estimated",
+  "backupMissingLength": "Enter a password of at least 8 characters.",
+  "backupMissingConfirm": "Enter the same password again.",
+  "backupMissingTick": "Tick the box once you have saved the password.",
   "backupSaving": "Making the backup…",
   "backupProgress": "{done} of {total}",
   "@backupProgress": {

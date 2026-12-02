@@ -655,8 +655,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerEncryptedNote => 'ファイルはこの端末で暗号化されています。共有すると、復号したコピーが送信されます。';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1237,7 +1237,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get remRepeatNone => '繰り返さない';
 
   @override
-  String get remRepeatEveryN => 'n日ごと';
+  String get remRepeatEveryN => '日数指定';
 
   @override
   String get remRepeatDaysField => 'リマインダーの間隔（日）';
@@ -1773,6 +1773,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'パスワードを安全な場所に保管しました';
+
+  @override
+  String get backupNotEstimated => '未計算';
+
+  @override
+  String get backupMissingLength => '8文字以上のパスワードを入力してください。';
+
+  @override
+  String get backupMissingConfirm => '同じパスワードをもう一度入力してください。';
+
+  @override
+  String get backupMissingTick => 'パスワードを保管したらチェックを入れてください。';
 
   @override
   String get backupSaving => 'バックアップを作成しています…';

@@ -1264,8 +1264,8 @@ abstract class AppLocalizations {
   /// No description provided for @viewerCounter.
   ///
   /// In en, this message translates to:
-  /// **'{index}/{total} · {kind}'**
-  String viewerCounter(int index, int total, String kind);
+  /// **'{index}/{total} · {name}'**
+  String viewerCounter(int index, int total, String name);
 
   /// No description provided for @viewerPdfPageOpen.
   ///
@@ -2195,7 +2195,7 @@ abstract class AppLocalizations {
   /// No description provided for @remRepeatEveryN.
   ///
   /// In en, this message translates to:
-  /// **'Every n days'**
+  /// **'Every few days'**
   String get remRepeatEveryN;
 
   /// No description provided for @remRepeatDaysField.
@@ -3175,6 +3175,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I have saved the password somewhere safe'**
   String get backupPasswordSaved;
+
+  /// No description provided for @backupNotEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not estimated'**
+  String get backupNotEstimated;
+
+  /// No description provided for @backupMissingLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a password of at least 8 characters.'**
+  String get backupMissingLength;
+
+  /// No description provided for @backupMissingConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the same password again.'**
+  String get backupMissingConfirm;
+
+  /// No description provided for @backupMissingTick.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box once you have saved the password.'**
+  String get backupMissingTick;
 
   /// No description provided for @backupSaving.
   ///

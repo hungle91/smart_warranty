@@ -687,8 +687,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Файлы зашифрованы на этом устройстве. При отправке передаётся расшифрованная копия.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1292,7 +1292,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remRepeatNone => 'Не повторять';
 
   @override
-  String get remRepeatEveryN => 'Каждые N дней';
+  String get remRepeatEveryN => 'По дням';
 
   @override
   String get remRepeatDaysField => 'Дней между напоминаниями';
@@ -1852,6 +1852,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'Я сохранил пароль в надёжном месте';
+
+  @override
+  String get backupNotEstimated => 'Не оценено';
+
+  @override
+  String get backupMissingLength => 'Введите пароль не короче 8 символов.';
+
+  @override
+  String get backupMissingConfirm => 'Введите тот же пароль ещё раз.';
+
+  @override
+  String get backupMissingTick => 'Установите флажок, когда сохраните пароль.';
 
   @override
   String get backupSaving => 'Создаём резервную копию…';

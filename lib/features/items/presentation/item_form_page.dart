@@ -902,7 +902,7 @@ class _ClassifierField extends ConsumerWidget {
     final all = ref.watch(classifiersProvider((kind, true))).value ?? const [];
     final match = all.where((c) => c.id == selectedId).firstOrNull;
     final text = match == null
-        ? l.uncategorized
+        ? unassignedLabel(l, kind)
         : classifierDisplayName(l, match);
     return LabeledField(
       label: label,

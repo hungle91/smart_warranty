@@ -671,8 +671,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Files are encrypted on this device. When you share, a decrypted copy is sent.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1276,7 +1276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remRepeatNone => 'Does not repeat';
 
   @override
-  String get remRepeatEveryN => 'Every n days';
+  String get remRepeatEveryN => 'Every few days';
 
   @override
   String get remRepeatDaysField => 'Days between reminders';
@@ -1831,6 +1831,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'I have saved the password somewhere safe';
+
+  @override
+  String get backupNotEstimated => 'Not estimated';
+
+  @override
+  String get backupMissingLength =>
+      'Enter a password of at least 8 characters.';
+
+  @override
+  String get backupMissingConfirm => 'Enter the same password again.';
+
+  @override
+  String get backupMissingTick =>
+      'Tick the box once you have saved the password.';
 
   @override
   String get backupSaving => 'Making the backup…';

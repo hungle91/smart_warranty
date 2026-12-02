@@ -671,8 +671,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dosyalar bu cihazda şifrelenir. Paylaştığınızda şifresi çözülmüş bir kopya gönderilir.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1264,7 +1264,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remRepeatNone => 'Tekrarlanmaz';
 
   @override
-  String get remRepeatEveryN => 'Her n günde bir';
+  String get remRepeatEveryN => 'Gün aralığı';
 
   @override
   String get remRepeatDaysField => 'Hatırlatıcılar arası gün sayısı';
@@ -1816,6 +1816,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'Parolayı güvenli bir yerde sakladım';
+
+  @override
+  String get backupNotEstimated => 'Tahmin edilmedi';
+
+  @override
+  String get backupMissingLength => 'En az 8 karakterli bir parola girin.';
+
+  @override
+  String get backupMissingConfirm => 'Aynı parolayı tekrar girin.';
+
+  @override
+  String get backupMissingTick =>
+      'Parolayı sakladıktan sonra kutuyu işaretleyin.';
 
   @override
   String get backupSaving => 'Yedek oluşturuluyor…';

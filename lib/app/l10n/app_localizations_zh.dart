@@ -652,8 +652,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerEncryptedNote => '文件在此设备上已加密。分享时会发送解密后的副本。';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1233,7 +1233,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remRepeatNone => '不重复';
 
   @override
-  String get remRepeatEveryN => '每 n 天';
+  String get remRepeatEveryN => '按天数';
 
   @override
   String get remRepeatDaysField => '提醒间隔天数';
@@ -1760,6 +1760,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => '我已将密码保存在安全的地方';
+
+  @override
+  String get backupNotEstimated => '未估算';
+
+  @override
+  String get backupMissingLength => '请输入至少 8 个字符的密码。';
+
+  @override
+  String get backupMissingConfirm => '请再次输入相同的密码。';
+
+  @override
+  String get backupMissingTick => '保存好密码后，请勾选确认框。';
 
   @override
   String get backupSaving => '正在创建备份…';
@@ -3105,8 +3117,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get viewerEncryptedNote => '檔案已在此裝置上加密。分享時會傳送解密後的副本。';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -3690,7 +3702,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remRepeatNone => '不重複';
 
   @override
-  String get remRepeatEveryN => '每 n 天';
+  String get remRepeatEveryN => '依天數';
 
   @override
   String get remRepeatDaysField => '提醒間隔天數';
@@ -4219,6 +4231,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get backupPasswordSaved => '我已將密碼存放在安全的地方';
+
+  @override
+  String get backupNotEstimated => '未估算';
+
+  @override
+  String get backupMissingLength => '請輸入至少 8 個字元的密碼。';
+
+  @override
+  String get backupMissingConfirm => '請再次輸入相同的密碼。';
+
+  @override
+  String get backupMissingTick => '保存好密碼後，請勾選確認方塊。';
 
   @override
   String get backupSaving => '正在建立備份…';

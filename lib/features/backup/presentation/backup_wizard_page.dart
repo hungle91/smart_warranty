@@ -105,6 +105,7 @@ class BackupWizardPage extends ConsumerWidget {
         _ => PrimaryBar(
           docked: true,
           saving: false,
+          outlined: true,
           label: l.actionCancel,
           onPressed: () => _confirmStop(context, ref),
         ),
@@ -185,7 +186,8 @@ class _ContentStep extends ConsumerWidget {
     final full = state.full!;
     final locale = Localizations.localeOf(context).toString();
     final bytes = state.bytes;
-    final size = bytes == null ? null : formatSize(bytes, locale);
+    // Zero means nothing was counted (database rows never are), not "empty".
+    final size = bytes == null || bytes == 0 ? null : formatSize(bytes, locale);
     final last = ref.watch(lastBackupAtProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -209,7 +211,7 @@ class _ContentStep extends ConsumerWidget {
                     // "180 MB" splits into the number and its unit.
                     _Stat(
                       value: size == null ? '—' : '~${size.split(' ').first}',
-                      label: size?.split(' ').last ?? 'MB',
+                      label: size?.split(' ').last ?? l.backupNotEstimated,
                     ),
                   ],
                 ),
@@ -248,7 +250,7 @@ class _ContentStep extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Space.lg),
-        if (full) ...[
+        if (full && estimate.files > 0) ...[
           CheckboxListTile(
             controlAffinity: ListTileControlAffinity.leading,
             contentPadding: const EdgeInsets.symmetric(horizontal: Space.sm),
@@ -274,7 +276,7 @@ class _ContentStep extends ConsumerWidget {
                   : l.backupTooLarge,
             ),
           ],
-        ] else if (estimate.files > 0)
+        ] else if (!full && estimate.files > 0)
           WarningCard(
             tone: WarningTone.caution,
             text: l.backupFreeWarning(estimate.files),
@@ -435,6 +437,21 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           value: state.acknowledged,
           onChanged: (v) => controller.setAcknowledged(v ?? false),
         ),
+        for (final missing in [
+          if (!state.passwordLongEnough) l.backupMissingLength,
+          if (state.confirm.isEmpty || !state.passwordsMatch)
+            l.backupMissingConfirm,
+          if (!state.acknowledged) l.backupMissingTick,
+        ])
+          Padding(
+            padding: const EdgeInsets.only(top: Space.xs),
+            child: Text(
+              missing,
+              style: theme.textTheme.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
       ],
     );
   }

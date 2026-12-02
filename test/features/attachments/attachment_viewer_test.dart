@@ -90,8 +90,9 @@ void main() {
     List<Attachment>? files,
     int pdfPages = 3,
     Set<String> broken = const {},
+    Size size = const Size(800, 1600),
   }) async {
-    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repo = FakeAttachmentRepository(files ?? three);
@@ -149,24 +150,38 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('the title fits at 200% text on a narrow phone', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(tester, size: const Size(360, 800));
+    expect(tester.takeException(), isNull);
+    final bar = tester.getRect(find.byType(AppBar));
+    for (final text in ['Hóa đơn', '2/3 · a2.jpg']) {
+      final rect = tester.getRect(find.text(text));
+      expect(rect.top, greaterThanOrEqualTo(bar.top), reason: text);
+      expect(rect.bottom, lessThanOrEqualTo(bar.bottom), reason: text);
+    }
+  });
+
   group('paging', () {
     testWidgets('opens on the tapped file, not the first', (tester) async {
       await open(tester);
-      expect(find.text('a2.jpg'), findsOneWidget);
-      expect(find.text('2/3 · Hóa đơn'), findsOneWidget);
+      expect(find.text('Hóa đơn'), findsOneWidget);
+      expect(find.text('2/3 · a2.jpg'), findsOneWidget);
     });
 
     testWidgets('swiping moves to the next file', (tester) async {
       await open(tester);
       await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.text('a3.pdf'), findsOneWidget);
-      expect(find.text('3/3 · HDSD'), findsOneWidget);
+      expect(find.text('HDSD'), findsOneWidget);
+      expect(find.text('3/3 · a3.pdf'), findsOneWidget);
       await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
       await tester.pumpAndSettle();
       await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.text('1/3 · Ảnh'), findsOneWidget);
+      expect(find.text('Ảnh'), findsOneWidget);
+      expect(find.text('1/3 · a1.jpg'), findsOneWidget);
     });
 
     testWidgets('a zoomed image does not page away', (tester) async {
@@ -179,14 +194,16 @@ void main() {
       await tester.pump();
       await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.text('2/3 · Hóa đơn'), findsOneWidget);
+      expect(find.text('Hóa đơn'), findsOneWidget);
+      expect(find.text('2/3 · a2.jpg'), findsOneWidget);
 
       viewer.transformationController!.value = Matrix4.identity();
       viewer.onInteractionEnd!(ScaleEndDetails());
       await tester.pump();
       await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.text('3/3 · HDSD'), findsOneWidget);
+      expect(find.text('HDSD'), findsOneWidget);
+      expect(find.text('3/3 · a3.pdf'), findsOneWidget);
     });
 
     testWidgets('deleting a zoomed file does not lock the next one', (
@@ -202,10 +219,12 @@ void main() {
 
       await tester.tap(find.text('Xóa'));
       await tester.pumpAndSettle();
-      expect(find.text('2/2 · HDSD'), findsOneWidget);
+      expect(find.text('HDSD'), findsOneWidget);
+      expect(find.text('2/2 · a3.pdf'), findsOneWidget);
       await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.text('1/2 · Ảnh'), findsOneWidget);
+      expect(find.text('Ảnh'), findsOneWidget);
+      expect(find.text('1/2 · a1.jpg'), findsOneWidget);
     });
 
     testWidgets('shows the encryption note', (tester) async {
@@ -230,7 +249,8 @@ void main() {
         repo.all.firstWhere((a) => a.id == 'a2').kind,
         AttachmentKind.warrantyCard,
       );
-      expect(find.text('2/3 · Phiếu bảo hành'), findsOneWidget);
+      expect(find.text('Phiếu bảo hành'), findsOneWidget);
+      expect(find.text('2/3 · a2.jpg'), findsOneWidget);
     });
 
     testWidgets('picking the current kind changes nothing', (tester) async {
@@ -256,13 +276,14 @@ void main() {
       await tester.tap(find.text('Xóa'));
       await tester.pumpAndSettle();
       expect(repo.live('i1').map((a) => a.id), ['a1', 'a3']);
-      expect(find.text('a3.pdf'), findsOneWidget);
-      expect(find.text('2/2 · HDSD'), findsOneWidget);
+      expect(find.text('HDSD'), findsOneWidget);
+      expect(find.text('2/2 · a3.pdf'), findsOneWidget);
 
       await tester.tap(find.text('Hoàn tác'));
       await tester.pumpAndSettle();
       expect(repo.live('i1').map((a) => a.id), ['a1', 'a2', 'a3']);
-      expect(find.text('3/3 · HDSD'), findsOneWidget);
+      expect(find.text('HDSD'), findsOneWidget);
+      expect(find.text('3/3 · a3.pdf'), findsOneWidget);
     });
 
     testWidgets('deleting the only file closes the viewer', (tester) async {
@@ -390,7 +411,8 @@ void main() {
 
       await tester.fling(find.byType(PageView), const Offset(500, 0), 1500);
       await tester.pumpAndSettle();
-      expect(find.text('3/3 · HDSD'), findsOneWidget);
+      expect(find.text('HDSD'), findsOneWidget);
+      expect(find.text('3/3 · a3.pdf'), findsOneWidget);
     });
 
     testWidgets('the counter follows the scroll position', (tester) async {

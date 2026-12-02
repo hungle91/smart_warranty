@@ -674,8 +674,8 @@ class AppLocalizationsMs extends AppLocalizations {
       'Fail disulitkan pada peranti ini. Apabila anda berkongsi, salinan yang dinyahsulit dihantar.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1269,7 +1269,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get remRepeatNone => 'Tidak berulang';
 
   @override
-  String get remRepeatEveryN => 'Setiap n hari';
+  String get remRepeatEveryN => 'Selang hari';
 
   @override
   String get remRepeatDaysField => 'Hari antara peringatan';
@@ -1819,6 +1819,20 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get backupPasswordSaved =>
       'Saya telah menyimpan kata laluan di tempat selamat';
+
+  @override
+  String get backupNotEstimated => 'Belum dianggar';
+
+  @override
+  String get backupMissingLength =>
+      'Masukkan kata laluan sekurang-kurangnya 8 aksara.';
+
+  @override
+  String get backupMissingConfirm => 'Masukkan semula kata laluan yang sama.';
+
+  @override
+  String get backupMissingTick =>
+      'Tandakan kotak selepas anda menyimpan kata laluan.';
 
   @override
   String get backupSaving => 'Membuat sandaran…';

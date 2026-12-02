@@ -1,10 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 
@@ -35,37 +33,21 @@ class HomeHeader extends ConsumerWidget {
         Space.lg,
         Space.sm,
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  date,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    homeGreeting(l, now),
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                ),
-              ],
+          Text(
+            date,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(width: Space.md),
-          IconButton(
-            tooltip: l.settingsTitle,
-            style: IconButton.styleFrom(
-              backgroundColor: theme.colorScheme.surfaceContainer,
-              foregroundColor: theme.colorScheme.onSurface,
+          Semantics(
+            header: true,
+            child: Text(
+              homeGreeting(l, now),
+              style: theme.textTheme.headlineSmall,
             ),
-            icon: const Icon(AppIcons.slidersHorizontal),
-            onPressed: () => context.go('/settings'),
           ),
         ],
       ),

@@ -230,10 +230,10 @@ void main() {
       await tester.ensureVisible(find.widgetWithText(FilterChip, 'Phòng'));
       await tester.tap(find.widgetWithText(FilterChip, 'Phòng'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Chưa phân loại'));
+      await tester.tap(find.text('Chưa có phòng'));
       await tester.pumpAndSettle();
       expect(lastQuery().room, ClassifierChoice.unassigned);
-      expect(find.widgetWithText(FilterChip, 'Chưa phân loại'), findsOneWidget);
+      expect(find.widgetWithText(FilterChip, 'Chưa có phòng'), findsOneWidget);
       expect(row('c'), findsOneWidget);
       expect(row('a'), findsNothing);
     });

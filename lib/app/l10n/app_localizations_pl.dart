@@ -688,8 +688,8 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pliki są szyfrowane na tym urządzeniu. Podczas udostępniania wysyłana jest odszyfrowana kopia.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1292,7 +1292,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get remRepeatNone => 'Nie powtarzaj';
 
   @override
-  String get remRepeatEveryN => 'Co n dni';
+  String get remRepeatEveryN => 'Co kilka dni';
 
   @override
   String get remRepeatDaysField => 'Dni między przypomnieniami';
@@ -1853,6 +1853,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'Zapisałem hasło w bezpiecznym miejscu';
+
+  @override
+  String get backupNotEstimated => 'Nie oszacowano';
+
+  @override
+  String get backupMissingLength =>
+      'Wpisz hasło o długości co najmniej 8 znaków.';
+
+  @override
+  String get backupMissingConfirm => 'Wpisz ponownie to samo hasło.';
+
+  @override
+  String get backupMissingTick => 'Zaznacz pole po zapisaniu hasła.';
 
   @override
   String get backupSaving => 'Tworzenie kopii zapasowej…';

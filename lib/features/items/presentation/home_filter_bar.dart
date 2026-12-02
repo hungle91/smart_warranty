@@ -212,7 +212,7 @@ class _ClassifierChip extends ConsumerWidget {
 
   String? _selectedName(AppLocalizations l, List<Classifier>? all) {
     if (!filter.narrows) return null;
-    if (filter.id == null) return l.uncategorized;
+    if (filter.id == null) return unassignedLabel(l, kind);
     final match = all?.where((c) => c.id == filter.id).firstOrNull;
     return match == null ? label : classifierDisplayName(l, match);
   }

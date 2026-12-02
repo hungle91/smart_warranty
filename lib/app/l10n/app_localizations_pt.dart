@@ -674,8 +674,8 @@ class AppLocalizationsPt extends AppLocalizations {
       'Os arquivos são criptografados neste dispositivo. Ao compartilhar, uma cópia descriptografada é enviada.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1277,7 +1277,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get remRepeatNone => 'Não repete';
 
   @override
-  String get remRepeatEveryN => 'A cada n dias';
+  String get remRepeatEveryN => 'Intervalo em dias';
 
   @override
   String get remRepeatDaysField => 'Dias entre os lembretes';
@@ -1836,6 +1836,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'Guardei a senha em um lugar seguro';
+
+  @override
+  String get backupNotEstimated => 'Não estimado';
+
+  @override
+  String get backupMissingLength =>
+      'Digite uma senha com pelo menos 8 caracteres.';
+
+  @override
+  String get backupMissingConfirm => 'Digite a mesma senha novamente.';
+
+  @override
+  String get backupMissingTick => 'Marque a caixa depois de guardar a senha.';
 
   @override
   String get backupSaving => 'Criando o backup…';

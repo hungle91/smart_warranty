@@ -668,8 +668,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไฟล์ถูกเข้ารหัสบนอุปกรณ์นี้ เมื่อแชร์ จะส่งสำเนาที่ถอดรหัสแล้ว';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1259,7 +1259,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get remRepeatNone => 'ไม่ทำซ้ำ';
 
   @override
-  String get remRepeatEveryN => 'ทุก n วัน';
+  String get remRepeatEveryN => 'ตามจำนวนวัน';
 
   @override
   String get remRepeatDaysField => 'จำนวนวันระหว่างการเตือน';
@@ -1807,6 +1807,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'ฉันเก็บรหัสผ่านไว้ในที่ปลอดภัยแล้ว';
+
+  @override
+  String get backupNotEstimated => 'ยังไม่ได้ประมาณ';
+
+  @override
+  String get backupMissingLength => 'ป้อนรหัสผ่านอย่างน้อย 8 ตัวอักษร';
+
+  @override
+  String get backupMissingConfirm => 'ป้อนรหัสผ่านเดิมอีกครั้ง';
+
+  @override
+  String get backupMissingTick => 'ทำเครื่องหมายในช่องเมื่อเก็บรหัสผ่านแล้ว';
 
   @override
   String get backupSaving => 'กำลังสำรองข้อมูล…';

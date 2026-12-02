@@ -62,6 +62,7 @@ class _Writer implements BackupWriter {
   final jobs = <_Job>[];
   var fullBytes = 180 * 1024 * 1024;
   var thumbBytes = 20 * 1024 * 1024;
+  var freeBytes = 30 * 1024;
 
   @override
   Future<Result<BackupEstimate>> estimate(BackupOptions options) async => Ok(
@@ -69,7 +70,7 @@ class _Writer implements BackupWriter {
       items: 24,
       files: options.includeFiles ? 61 : 0,
       bytes: !options.includeFiles
-          ? 30 * 1024
+          ? freeBytes
           : options.thumbnailsOnly
           ? thumbBytes
           : fullBytes,
@@ -213,6 +214,35 @@ void main() {
     expect(find.text('Last backup: 12 days ago'), findsOneWidget);
     await toPasswordStep(tester);
     expect(find.byKey(const Key('backup-password')), findsOneWidget);
+  });
+
+  testWidgets('a size with nothing counted says it was not estimated', (
+    tester,
+  ) async {
+    writer.freeBytes = 0;
+    await pump(tester);
+    expect(find.textContaining('~0'), findsNothing);
+    expect(find.text('Not estimated'), findsOneWidget);
+  });
+
+  testWidgets('a blocked Continue says what is still missing', (tester) async {
+    await pump(tester);
+    await toPasswordStep(tester);
+    const length = 'Enter a password of at least 8 characters.';
+    const confirm = 'Enter the same password again.';
+    const tick = 'Tick the box once you have saved the password.';
+    expect(find.text(length), findsOneWidget);
+    expect(find.text(confirm), findsOneWidget);
+    expect(find.text(tick), findsOneWidget);
+
+    await fillPassword(tester, 'abcdefgh', acknowledge: false);
+    expect(find.text(length), findsNothing);
+    expect(find.text(confirm), findsNothing);
+    expect(find.text(tick), findsOneWidget);
+
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+    expect(find.text(tick), findsNothing);
   });
 
   testWidgets('See Premium opens the paywall', (tester) async {
@@ -456,7 +486,7 @@ void main() {
   ) async {
     await pump(tester, entitlement: Entitlement.premium);
     await runToSave(tester);
-    await tester.tap(find.text('Cancel'));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Cancel'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Stop the backup?'), findsOneWidget);
     await tester.tap(find.text('Stop'));

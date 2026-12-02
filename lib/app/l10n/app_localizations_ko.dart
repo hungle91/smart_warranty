@@ -654,8 +654,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerEncryptedNote => '파일은 이 기기에서 암호화돼요. 공유하면 복호화된 사본이 전송돼요.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1237,7 +1237,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get remRepeatNone => '반복 안 함';
 
   @override
-  String get remRepeatEveryN => 'n일마다';
+  String get remRepeatEveryN => '일수 반복';
 
   @override
   String get remRepeatDaysField => '알림 간격(일)';
@@ -1772,6 +1772,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => '비밀번호를 안전한 곳에 저장했어요';
+
+  @override
+  String get backupNotEstimated => '추정 안 됨';
+
+  @override
+  String get backupMissingLength => '8자 이상의 비밀번호를 입력하세요.';
+
+  @override
+  String get backupMissingConfirm => '같은 비밀번호를 다시 입력하세요.';
+
+  @override
+  String get backupMissingTick => '비밀번호를 보관한 후 확인란을 선택하세요.';
 
   @override
   String get backupSaving => '백업을 만드는 중…';

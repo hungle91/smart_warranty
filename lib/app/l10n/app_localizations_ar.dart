@@ -698,8 +698,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'الملفات مشفرة على هذا الجهاز. عند المشاركة تُرسل نسخة غير مشفرة.';
 
   @override
-  String viewerCounter(int index, int total, String kind) {
-    return '$index/$total · $kind';
+  String viewerCounter(int index, int total, String name) {
+    return '$index/$total · $name';
   }
 
   @override
@@ -1305,7 +1305,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remRepeatNone => 'بدون تكرار';
 
   @override
-  String get remRepeatEveryN => 'كل n يوم';
+  String get remRepeatEveryN => 'بعدد الأيام';
 
   @override
   String get remRepeatDaysField => 'الأيام بين التذكيرات';
@@ -1853,6 +1853,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupPasswordSaved => 'لقد حفظت كلمة المرور في مكان آمن';
+
+  @override
+  String get backupNotEstimated => 'لم يُقدَّر';
+
+  @override
+  String get backupMissingLength => 'أدخل كلمة مرور من 8 أحرف على الأقل.';
+
+  @override
+  String get backupMissingConfirm => 'أدخل كلمة المرور نفسها مرة أخرى.';
+
+  @override
+  String get backupMissingTick => 'حدد المربع بعد حفظ كلمة المرور.';
 
   @override
   String get backupSaving => 'جارٍ إنشاء النسخة الاحتياطية…';

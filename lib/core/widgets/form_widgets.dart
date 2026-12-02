@@ -358,6 +358,7 @@ class PrimaryBar extends StatelessWidget {
     required this.saving,
     required this.onPressed,
     this.docked = false,
+    this.outlined = false,
     this.secondaryLabel,
     this.secondaryIcon,
     this.onSecondary,
@@ -370,6 +371,9 @@ class PrimaryBar extends StatelessWidget {
   /// Hints or errors shown over the button (docked bar only).
   final List<Widget> above;
   final bool saving;
+
+  /// For a way out, such as cancelling running work.
+  final bool outlined;
 
   /// Null disables the button.
   final VoidCallback? onPressed;
@@ -387,19 +391,27 @@ class PrimaryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final onTap = saving ? null : onPressed;
+    final child = saving
+        ? const SizedBox(
+            height: 20,
+            width: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : Text(label);
     Widget button = SizedBox(
       width: double.infinity,
-      child: FilledButton(
-        style: primaryActionStyle,
-        onPressed: saving ? null : onPressed,
-        child: saving
-            ? const SizedBox(
-                height: 20,
-                width: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : Text(label),
-      ),
+      child: outlined
+          ? OutlinedButton(
+              style: primaryActionStyle,
+              onPressed: onTap,
+              child: child,
+            )
+          : FilledButton(
+              style: primaryActionStyle,
+              onPressed: onTap,
+              child: child,
+            ),
     );
     if (docked && secondaryLabel != null) {
       final secondary = OutlinedButton.icon(
