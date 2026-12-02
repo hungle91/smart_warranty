@@ -1520,6 +1520,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il ripristino non è riuscito. I tuoi dati non sono stati modificati.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Impossibile ripristinare gli acquisti. Controlla la connessione e riprova.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

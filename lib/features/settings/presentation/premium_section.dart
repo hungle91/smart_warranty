@@ -36,7 +36,7 @@ class PremiumSection extends ConsumerWidget {
           ? null
           : l.settingsFreeUsage(used, FreeLimits.items);
     }
-    return Material(
+    final card = Material(
       color: theme.colorScheme.primaryContainer,
       borderRadius: BorderRadius.circular(Radii.xl),
       clipBehavior: Clip.antiAlias,
@@ -88,6 +88,19 @@ class PremiumSection extends ConsumerWidget {
         ),
       ),
     );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        card,
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: () => restorePurchases(context, ref),
+            child: Text(l.paywallRestore),
+          ),
+        ),
+      ],
+    );
   }
 
   String? _validity(BuildContext context, WidgetRef ref) {
@@ -113,7 +126,7 @@ Future<void> restorePurchases(BuildContext context, WidgetRef ref) async {
       content: Text(switch (result) {
         RestoreResult.restored => l.restoreDone,
         RestoreResult.none => l.restoreNone,
-        RestoreResult.failed => l.restoreFailed,
+        RestoreResult.failed => l.purchaseRestoreFailed,
       }),
     ),
   );

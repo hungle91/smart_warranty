@@ -123,6 +123,18 @@ void main() {
     }
   });
 
+  testWidgets('Restore purchases sits with Premium, not under Data', (
+    tester,
+  ) async {
+    await pump(tester);
+    final restore = find.text('Restore purchases');
+    expect(restore, findsOneWidget);
+    expect(
+      tester.getTopLeft(restore).dy,
+      lessThan(tester.getTopLeft(find.text('Reminders').first).dy),
+    );
+  });
+
   SettingsRow tile(WidgetTester tester, String title) =>
       tester.widget<SettingsRow>(
         find.ancestor(of: find.text(title), matching: find.byType(SettingsRow)),

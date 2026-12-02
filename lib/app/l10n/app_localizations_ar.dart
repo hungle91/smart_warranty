@@ -1543,6 +1543,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restoreFailed => 'فشلت الاستعادة. لم تتغير بياناتك.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'تعذّرت استعادة المشتريات. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -1525,6 +1525,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La restauration a échoué. Vos données n’ont pas été modifiées.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Impossible de restaurer les achats. Vérifiez votre connexion et réessayez.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

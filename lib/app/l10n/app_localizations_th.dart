@@ -1497,6 +1497,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get restoreFailed => 'กู้คืนไม่สำเร็จ ข้อมูลของคุณไม่ถูกเปลี่ยนแปลง';
 
   @override
+  String get purchaseRestoreFailed =>
+      'กู้คืนการซื้อไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

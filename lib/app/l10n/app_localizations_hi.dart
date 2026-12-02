@@ -1507,6 +1507,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get restoreFailed => 'पुनर्स्थापना विफल रही। आपका डेटा नहीं बदला।';
 
   @override
+  String get purchaseRestoreFailed =>
+      'खरीदारी पुनर्स्थापित नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

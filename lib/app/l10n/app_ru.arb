@@ -433,6 +433,7 @@
   "restoreDone": "Premium восстановлен.",
   "restoreNone": "Покупок для восстановления не найдено.",
   "restoreFailed": "Не удалось восстановить. Ваши данные не изменены.",
+  "purchaseRestoreFailed": "Не удалось восстановить покупки. Проверьте подключение и повторите попытку.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Узнать о Premium",
   "itemsLimitTitle": "Использовано бесплатных вещей: {limit}/{limit}",

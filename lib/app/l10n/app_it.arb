@@ -433,6 +433,7 @@
   "restoreDone": "Premium ripristinato.",
   "restoreNone": "Nessun acquisto da ripristinare.",
   "restoreFailed": "Il ripristino non è riuscito. I tuoi dati non sono stati modificati.",
+  "purchaseRestoreFailed": "Impossibile ripristinare gli acquisti. Controlla la connessione e riprova.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Scopri Premium",
   "itemsLimitTitle": "Hai usato {limit}/{limit} oggetti gratuiti",

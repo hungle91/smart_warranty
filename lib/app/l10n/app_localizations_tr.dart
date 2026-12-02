@@ -1505,6 +1505,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Geri yükleme başarısız oldu. Verileriniz değişmedi.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Satın alımlar geri yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -433,6 +433,7 @@
   "restoreDone": "Premium wiederhergestellt.",
   "restoreNone": "Kein Kauf zum Wiederherstellen gefunden.",
   "restoreFailed": "Die Wiederherstellung ist fehlgeschlagen. Ihre Daten wurden nicht geändert.",
+  "purchaseRestoreFailed": "Käufe konnten nicht wiederhergestellt werden. Prüfe deine Verbindung und versuche es erneut.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Premium ansehen",
   "itemsLimitTitle": "Sie haben {limit}/{limit} kostenlose Gegenstände verwendet",

@@ -433,6 +433,7 @@
   "restoreDone": "تمت استعادة Premium.",
   "restoreNone": "لم يتم العثور على عملية شراء لاستعادتها.",
   "restoreFailed": "فشلت الاستعادة. لم تتغير بياناتك.",
+  "purchaseRestoreFailed": "تعذّرت استعادة المشتريات. تحقق من اتصالك وحاول مرة أخرى.",
   "premiumLabel": "Premium",
   "paywallCardAction": "عرض Premium",
   "itemsLimitTitle": "استخدمت {limit}/{limit} من الأغراض المجانية",

@@ -433,6 +433,7 @@
   "restoreDone": "Premium을 복원했어요.",
   "restoreNone": "복원할 구매 내역이 없어요.",
   "restoreFailed": "복원하지 못했어요. 데이터는 변경되지 않았어요.",
+  "purchaseRestoreFailed": "구매 내역을 복원하지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Premium 보기",
   "itemsLimitTitle": "무료 물품 {limit}/{limit}개를 모두 사용했어요",

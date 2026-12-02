@@ -1524,6 +1524,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Wiederherstellung ist fehlgeschlagen. Ihre Daten wurden nicht geändert.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Käufe konnten nicht wiederhergestellt werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

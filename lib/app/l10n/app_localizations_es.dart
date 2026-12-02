@@ -1518,6 +1518,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La restauración falló. Sus datos no se modificaron.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'No se pudieron restaurar las compras. Comprueba tu conexión e inténtalo de nuevo.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

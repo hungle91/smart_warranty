@@ -1519,6 +1519,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Herstellen mislukt. Je gegevens zijn niet gewijzigd.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Aankopen konden niet worden hersteld. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

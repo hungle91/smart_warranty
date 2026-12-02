@@ -240,12 +240,6 @@ class _DataGroup extends ConsumerWidget {
           title: l.recentlyDeletedTitle,
           onTap: () => context.push('/settings/recently-deleted'),
         ),
-        SettingsRow(
-          icon: AppIcons.arrowClockwise,
-          title: l.paywallRestore,
-          trailing: const SizedBox.shrink(),
-          onTap: () => restorePurchases(context, ref),
-        ),
       ],
     );
   }

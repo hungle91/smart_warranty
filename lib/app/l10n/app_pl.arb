@@ -433,6 +433,7 @@
   "restoreDone": "Przywrócono Premium.",
   "restoreNone": "Nie znaleziono zakupu do przywrócenia.",
   "restoreFailed": "Przywracanie się nie powiodło. Twoje dane nie zostały zmienione.",
+  "purchaseRestoreFailed": "Nie udało się przywrócić zakupów. Sprawdź połączenie i spróbuj ponownie.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Zobacz Premium",
   "itemsLimitTitle": "Wykorzystano bezpłatne przedmioty: {limit}/{limit}",

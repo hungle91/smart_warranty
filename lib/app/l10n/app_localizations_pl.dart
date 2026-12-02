@@ -1533,6 +1533,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przywracanie się nie powiodło. Twoje dane nie zostały zmienione.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Nie udało się przywrócić zakupów. Sprawdź połączenie i spróbuj ponownie.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

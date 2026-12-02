@@ -73,7 +73,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       case RestoreResult.none:
         _say(l.restoreNone);
       case RestoreResult.failed:
-        _say(l.restoreFailed);
+        _say(l.purchaseRestoreFailed);
     }
   }
 

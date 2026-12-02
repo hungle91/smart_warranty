@@ -1477,6 +1477,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khôi phục không thành công. Dữ liệu của bạn không bị thay đổi.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Không khôi phục được giao dịch. Kiểm tra kết nối rồi thử lại.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

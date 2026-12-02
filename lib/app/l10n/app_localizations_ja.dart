@@ -1472,6 +1472,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get restoreFailed => '復元に失敗しました。データは変更されていません。';
 
   @override
+  String get purchaseRestoreFailed => '購入を復元できませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

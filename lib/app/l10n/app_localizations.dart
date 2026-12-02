@@ -2618,6 +2618,12 @@ abstract class AppLocalizations {
   /// **'The restore failed. Your data was not changed.'**
   String get restoreFailed;
 
+  /// No description provided for @purchaseRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore purchases. Check your connection and try again.'**
+  String get purchaseRestoreFailed;
+
   /// No description provided for @premiumLabel.
   ///
   /// In en, this message translates to:

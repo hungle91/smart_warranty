@@ -1509,6 +1509,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get restoreFailed => 'Pemulihan gagal. Data Anda tidak berubah.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Pembelian tidak dapat dipulihkan. Periksa koneksi Anda dan coba lagi.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

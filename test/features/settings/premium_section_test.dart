@@ -49,19 +49,7 @@ void main() {
           ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: Column(
-            children: [
-              const PremiumSection(),
-              Consumer(
-                builder: (context, ref, _) => TextButton(
-                  onPressed: () => restorePurchases(context, ref),
-                  child: const Text('restore'),
-                ),
-              ),
-            ],
-          ),
-        ),
+        home: Scaffold(body: const PremiumSection()),
       ),
     ),
   );
@@ -92,9 +80,23 @@ void main() {
 
   testWidgets('restore reports when nothing was found', (tester) async {
     await pump(tester, entitlement: Entitlement.free);
-    await tester.tap(find.text('restore'));
+    await tester.tap(find.text('Restore purchases'));
     await tester.pumpAndSettle();
     expect(find.text('No purchase found to restore.'), findsOneWidget);
+  });
+
+  testWidgets('a failed restore blames the purchase, not the data', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      entitlement: Entitlement.free,
+      restore: RestoreResult.failed,
+    );
+    await tester.tap(find.text('Restore purchases'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Couldn't restore purchases"), findsOneWidget);
+    expect(find.textContaining('Your data was not changed'), findsNothing);
   });
 
   testWidgets('a restored purchase is confirmed', (tester) async {
@@ -103,7 +105,7 @@ void main() {
       entitlement: Entitlement.free,
       restore: RestoreResult.restored,
     );
-    await tester.tap(find.text('restore'));
+    await tester.tap(find.text('Restore purchases'));
     await tester.pumpAndSettle();
     expect(find.text('Premium restored.'), findsOneWidget);
   });

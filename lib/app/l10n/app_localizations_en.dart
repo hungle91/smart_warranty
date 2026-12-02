@@ -1515,6 +1515,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreFailed => 'The restore failed. Your data was not changed.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Couldn\'t restore purchases. Check your connection and try again.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

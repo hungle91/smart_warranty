@@ -433,6 +433,7 @@
   "restoreDone": "Premium を復元しました。",
   "restoreNone": "復元できる購入が見つかりません。",
   "restoreFailed": "復元に失敗しました。データは変更されていません。",
+  "purchaseRestoreFailed": "購入を復元できませんでした。接続を確認して、もう一度お試しください。",
   "premiumLabel": "Premium",
   "paywallCardAction": "Premium を見る",
   "itemsLimitTitle": "無料枠のアイテム{limit}/{limit}件を使い切りました",

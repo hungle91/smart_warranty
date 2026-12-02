@@ -433,6 +433,7 @@
   "restoreDone": "Premium restaurado.",
   "restoreNone": "Nenhuma compra encontrada para restaurar.",
   "restoreFailed": "A restauração falhou. Seus dados não foram alterados.",
+  "purchaseRestoreFailed": "Não foi possível restaurar as compras. Verifique sua conexão e tente novamente.",
   "premiumLabel": "Premium",
   "paywallCardAction": "Ver Premium",
   "itemsLimitTitle": "Você usou {limit}/{limit} itens grátis",

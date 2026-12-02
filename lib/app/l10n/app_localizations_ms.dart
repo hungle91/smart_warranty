@@ -1508,6 +1508,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get restoreFailed => 'Pemulihan gagal. Data anda tidak diubah.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Pembelian tidak dapat dipulihkan. Semak sambungan anda dan cuba lagi.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

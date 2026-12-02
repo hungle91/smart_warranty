@@ -1532,6 +1532,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось восстановить. Ваши данные не изменены.';
 
   @override
+  String get purchaseRestoreFailed =>
+      'Не удалось восстановить покупки. Проверьте подключение и повторите попытку.';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override
