@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
+import 'package:smart_warranty/core/widgets/app_icon_button.dart';
 
 import '../../support/golden.dart';
 import '../../support/screens.dart';
@@ -40,5 +42,30 @@ void main() {
         );
       });
     }
+  }
+
+  for (final scale in [1.0, 1.3, 1.5, 2.0]) {
+    testWidgets('comfort app bar action fits at scale $scale', (tester) async {
+      useGoldenSurface(tester, size: const Size(360, 800));
+      await tester.pumpWidget(
+        goldenApp(
+          comfort: true,
+          textScale: scale,
+          locale: const Locale('en'),
+          home: Scaffold(
+            appBar: AppBar(
+              actions: [
+                AppIconButton(
+                  icon: AppIcons.x,
+                  label: 'Close',
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
   }
 }

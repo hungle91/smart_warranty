@@ -519,9 +519,11 @@ class _FieldRow extends StatelessWidget {
                       children: [
                         const Icon(AppIcons.sparkle, size: 16),
                         const SizedBox(width: Space.xs),
-                        Text(
-                          l.scanFromReceipt,
-                          style: theme.textTheme.labelLarge,
+                        Flexible(
+                          child: Text(
+                            l.scanFromReceipt,
+                            style: theme.textTheme.labelLarge,
+                          ),
                         ),
                       ],
                     ),

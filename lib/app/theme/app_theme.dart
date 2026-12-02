@@ -74,6 +74,8 @@ ThemeData buildTheme(
     inputDecorationTheme: _input(scheme),
     // The M3 default tints a scrolled AppBar with primary; a neutral step keeps the cue.
     appBarTheme: AppBarThemeData(
+      // Room for an icon over its label at the largest text scale.
+      toolbarHeight: comfort ? 72 : null,
       backgroundColor: WidgetStateColor.resolveWith(
         (states) => states.contains(WidgetState.scrolledUnder)
             ? scheme.surfaceContainer

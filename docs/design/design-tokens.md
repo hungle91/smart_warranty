@@ -110,7 +110,7 @@ Tối thiểu 14 sp cho chữ phụ, 16 sp cho body. Hỗ trợ text scale hệ 
 | `titleMedium` | 16 / 24 | 600 | Tên item trong list, tiêu đề card |
 | `bodyLarge` | 16 / 24 | 400 | Nội dung, input |
 | `bodyMedium` | 14 / 20 | 400 | Mô tả phụ, metadata |
-| `labelLarge` | 14 / 20 | 600 | Nút |
+| `labelLarge` | 14 / 20 | 600 | Nút, nhãn ô nhập, nhãn ngắn trong thẻ |
 | `labelMedium` | 12 / 16 | 600 | Badge, chip (luôn kèm icon) |
 | `bodySmall` | 14 / 20 | 400 | Chú thích, điều khoản, lỗi và gợi ý của ô nhập (thay mặc định 12 của Material) |
 | `labelSmall` | 12 / 16 | 500 | Badge ngắn, nhãn trục |
