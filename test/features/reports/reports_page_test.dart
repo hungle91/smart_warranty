@@ -57,6 +57,8 @@ Future<void> _pump(
   WidgetTester tester,
   ReportSnapshot snapshot, {
   Entitlement entitlement = Entitlement.free,
+  double textScale = 1,
+  Brightness brightness = Brightness.light,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -67,8 +69,13 @@ Future<void> _pump(
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 6, 15)),
       ],
       child: MaterialApp(
-        theme: buildTheme(Brightness.light),
+        theme: buildTheme(brightness),
         locale: const Locale('en'),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const ReportsPage(),
@@ -130,6 +137,30 @@ void main() {
     expect(find.text('secret'), findsNothing);
     expect(find.byType(SegmentedButton<ClassifierKind>), findsNothing);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    for (final brightness in Brightness.values) {
+      testWidgets('locked text and button sit below the sample at ${scale}x, '
+          '${brightness.name}', (tester) async {
+        tester.view.physicalSize = const Size(400, 2400);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await _pump(
+          tester,
+          _snapshot(rooms: [_g('secret', 123456789)]),
+          textScale: scale,
+          brightness: brightness,
+        );
+        final sample = tester.getRect(find.byType(ImageFiltered));
+        final label = tester.getRect(
+          find.text('See what each room is worth with Premium'),
+        );
+        final button = tester.getRect(find.text('See Premium'));
+        expect(label.top, greaterThanOrEqualTo(sample.bottom));
+        expect(button.top, greaterThanOrEqualTo(label.bottom));
+      });
+    }
+  }
 
   testWidgets('Premium sees real rooms, top five, rest, unassigned last', (
     tester,

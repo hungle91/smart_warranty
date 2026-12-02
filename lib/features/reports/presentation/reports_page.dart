@@ -334,8 +334,8 @@ class _LockedBreakdown extends StatelessWidget {
     final widest = _sampleRooms.first.$2;
     // Sized for a major-unit currency; VND prices run about 10,000 times higher.
     final scale = currency == 'VND' ? 10000 : 1;
-    return Stack(
-      alignment: Alignment.center,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ExcludeSemantics(
           child: ImageFiltered(
@@ -354,20 +354,18 @@ class _LockedBreakdown extends StatelessWidget {
             ),
           ),
         ),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l.reportsBreakdownLocked,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleSmall,
-            ),
-            const SizedBox(height: Space.sm),
-            FilledButton.tonal(
-              onPressed: () => openPaywall(context, BlockReason.valueBreakdown),
-              child: Text(l.paywallCardAction),
-            ),
-          ],
+        const SizedBox(height: Space.lg),
+        Text(
+          l.reportsBreakdownLocked,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleSmall,
+        ),
+        const SizedBox(height: Space.sm),
+        Center(
+          child: FilledButton.tonal(
+            onPressed: () => openPaywall(context, BlockReason.valueBreakdown),
+            child: Text(l.paywallCardAction),
+          ),
         ),
       ],
     );
