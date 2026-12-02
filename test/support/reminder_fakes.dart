@@ -84,13 +84,13 @@ List<Override> reminderOverrides(
 class FakeNotificationPermission implements NotificationPermission {
   FakeNotificationPermission(this.enabled);
 
-  final bool enabled;
+  final bool? enabled;
 
   @override
-  Future<bool> isEnabled() async => enabled;
+  Future<bool?> isEnabled() async => enabled;
 
   @override
-  Future<bool> request() async => enabled;
+  Future<bool> request() async => enabled ?? false;
 
   @override
   Future<void> openSettings() async {}

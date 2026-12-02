@@ -371,6 +371,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
             context,
             ref,
             item,
+            isNew: widget.base == null,
             attach: () => ref
                 .read(attachmentStripProvider(widget.base?.id).notifier)
                 .apply(item.id),

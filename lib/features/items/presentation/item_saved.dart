@@ -10,13 +10,15 @@ import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/providers.dart';
 import '../domain/item.dart';
 
-/// Attaches the files of a saved item, closes its form, then reports it.
+/// Attaches the files of a saved item, closes its form, then reports it. A new
+/// item's form gives way to its detail page (design section 13.1).
 /// Everything the report needs is taken before the first await, so it still
 /// shows if the form is gone by then.
 Future<void> finishItemSave(
   BuildContext context,
   WidgetRef ref,
   Item item, {
+  required bool isNew,
   required Future<int> Function() attach,
 }) async {
   final l = AppLocalizations.of(context);
@@ -41,9 +43,17 @@ Future<void> finishItemSave(
       ];
     });
   }
-  if (context.mounted) navigator.pop();
-
   final path = '/item/${item.id}';
+  var onItemPage = false;
+  if (context.mounted) {
+    if (isNew && router != null) {
+      router.pushReplacement(path);
+      onItemPage = true;
+    } else {
+      navigator.pop();
+      onItemPage = router?.state.uri.path == path;
+    }
+  }
   showSavedSnackBar(
     messenger,
     [
@@ -51,8 +61,8 @@ Future<void> finishItemSave(
       next,
       if (failedFiles > 0) l.attachPartialFail(failedFiles),
     ],
-    // No button when the item's own page is what the form closed back to.
-    action: router == null || router.state.uri.path == path
+    // No button when the item's own page is already showing.
+    action: router == null || onItemPage
         ? null
         : SnackBarAction(
             label: l.notifActionView,

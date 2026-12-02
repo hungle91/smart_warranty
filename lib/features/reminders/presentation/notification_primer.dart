@@ -22,7 +22,7 @@ Future<void> maybeShowNotificationPrimer(
   }
   final flag = ref.read(notificationPrimerProvider.notifier);
   final permission = ref.read(notificationPermissionProvider);
-  if (await permission.isEnabled()) {
+  if (await permission.isEnabled() ?? true) {
     await flag.markDone();
     return;
   }

@@ -123,7 +123,8 @@ class NotificationsEnabledController extends Notifier<bool>
 
   Future<void> refresh() async {
     final enabled = await ref.read(notificationPermissionProvider).isEnabled();
-    if (ref.mounted) state = enabled;
+    // Unknown reads as enabled, so a broken platform call never nags.
+    if (ref.mounted) state = enabled ?? true;
   }
 
   @override

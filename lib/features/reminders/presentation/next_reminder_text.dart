@@ -9,7 +9,7 @@ import '../domain/reminder.dart';
 import '../providers.dart';
 
 /// "Next reminder: …" for the earliest of [reminders] still to fire, or null
-/// when none will: reminders are off or notifications are blocked.
+/// when none will: reminders are off, or notifications are blocked or unknown.
 Future<String?> nextReminderText(
   BuildContext context,
   WidgetRef ref,
@@ -38,5 +38,5 @@ Future<String?> nextReminderText(
     alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
   );
   final allowed = await permission.isEnabled();
-  return allowed ? l.remNextAt(date, time) : null;
+  return allowed == true ? l.remNextAt(date, time) : null;
 }

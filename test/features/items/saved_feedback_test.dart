@@ -26,7 +26,7 @@ void main() {
   Future<void> saveForm(
     WidgetTester tester, {
     Item? existing,
-    bool notificationsAllowed = true,
+    bool? notificationsAllowed = true,
     Map<String, String> settings = const {},
     int attachmentFailures = 0,
     bool fromDetail = false,
@@ -121,9 +121,19 @@ void main() {
     warranty: const WarrantyMonths(12),
   );
 
-  testWidgets('a new item is announced and View opens it', (tester) async {
+  testWidgets('a new item opens its detail page and is announced', (
+    tester,
+  ) async {
     await saveForm(tester);
+    expect(find.textContaining('detail '), findsOneWidget);
+    expect(find.byType(ItemFormPage), findsNothing);
     expect(find.text('Saved Fridge'), findsOneWidget);
+    expect(find.text('View'), findsNothing);
+  });
+
+  testWidgets('an edit closes back and View opens the item', (tester) async {
+    await saveForm(tester, existing: warranted);
+    expect(find.textContaining('detail '), findsNothing);
     await tester.tap(find.text('View'));
     await tester.pumpAndSettle();
     expect(find.textContaining('detail '), findsOneWidget);
@@ -145,6 +155,13 @@ void main() {
     await saveForm(tester, existing: warranted, notificationsAllowed: false);
     expect(find.text('Saved Washer'), findsOneWidget);
     expect(find.textContaining('Next reminder'), findsNothing);
+  });
+
+  testWidgets('no reminder is promised when permission is unknown', (
+    tester,
+  ) async {
+    await saveForm(tester, existing: warranted, notificationsAllowed: null);
+    expect(find.text('Saved Washer'), findsOneWidget);
   });
 
   testWidgets('no reminder is promised when reminders are off', (tester) async {

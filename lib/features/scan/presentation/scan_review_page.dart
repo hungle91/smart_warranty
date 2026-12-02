@@ -170,6 +170,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
             context,
             ref,
             item,
+            isNew: true,
             attach: () =>
                 ref.read(attachmentStripProvider(null).notifier).apply(item.id),
           );
