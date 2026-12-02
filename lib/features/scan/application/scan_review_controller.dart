@@ -30,15 +30,15 @@ class ScanReviewState {
   final AppFailure? stageFailure;
   final ScanPhase phase;
 
-  /// Fields filled from a receipt and not yet replaced; they keep the
-  /// "from receipt" mark.
-  final Set<ReceiptField> filled;
+  /// What each receipt field held right after it was filled; the "from
+  /// receipt" mark shows only while the form still holds that value.
+  final Map<ReceiptField, Object> filled;
   final List<FieldProposal> proposals;
 
   ScanReviewState copyWith({
     PickedInput? image,
     ScanPhase? phase,
-    Set<ReceiptField>? filled,
+    Map<ReceiptField, Object>? filled,
     List<FieldProposal>? proposals,
     AppFailure? stageFailure,
   }) => ScanReviewState(
@@ -130,7 +130,7 @@ class ScanReviewController extends Notifier<ScanReviewState> {
           .read(ocrUsageReporterProvider)
           .report(filled: merge.filled.isNotEmpty);
     }
-    final filled = {...state.filled, ...merge.filled};
+    final filled = {...state.filled, ..._valuesOf(merge.filled)};
     state = state.copyWith(
       phase: filled.isEmpty && merge.proposals.isEmpty
           ? ScanPhase.empty
@@ -159,6 +159,11 @@ class ScanReviewController extends Notifier<ScanReviewState> {
     return out;
   }
 
+  Map<ReceiptField, Object> _valuesOf(Iterable<ReceiptField> fields) {
+    final v = ref.read(itemFormProvider(args.form)).values;
+    return {for (final f in fields) f: receiptValueOf(f, v)};
+  }
+
   ItemFormValues _withPrice(ItemFormValues v, Money price) => v.copyWith(
     priceText: formatMinor(price.minor, price.currency, args.form.locale),
     currency: price.currency,
@@ -185,7 +190,22 @@ class ScanReviewController extends Notifier<ScanReviewState> {
         for (final p in state.proposals)
           if (p != proposal) p,
       ],
-      filled: {...state.filled, proposal.field},
+      filled: {
+        ...state.filled,
+        ..._valuesOf([proposal.field]),
+      },
     );
   }
 }
+
+/// The form's current value for [field], comparable with `==`.
+Object receiptValueOf(ReceiptField field, ItemFormValues v) => switch (field) {
+  ReceiptField.name => v.name,
+  ReceiptField.brand => v.brand,
+  ReceiptField.model => v.model,
+  ReceiptField.serial => v.serial,
+  ReceiptField.invoiceNo => v.invoiceNo,
+  ReceiptField.retailer => v.retailer,
+  ReceiptField.purchaseDate => v.purchaseDate ?? '',
+  ReceiptField.price => (v.priceText, v.currency),
+};

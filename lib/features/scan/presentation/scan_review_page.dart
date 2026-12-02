@@ -44,14 +44,14 @@ class ScanReviewPage extends ConsumerStatefulWidget {
 class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
   /// On-screen order; the first error in it is the one revealed.
   static const _fields = [
-    ItemField.brand,
-    ItemField.model,
+    ItemField.name,
     ItemField.purchaseDate,
     ItemField.price,
+    ItemField.brand,
+    ItemField.model,
     ItemField.invoiceNo,
     ItemField.serial,
     ItemField.retailer,
-    ItemField.name,
   ];
 
   final _text = <ItemField, TextEditingController>{};
@@ -329,7 +329,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       return KeyedSubtree(
         key: _keys[f],
         child: _FieldRow(
-          found: review.filled.contains(kind),
+          found: review.filled[kind] == receiptValueOf(kind, v),
           proposalText: p == null ? null : l.scanReceiptSays(show(p)),
           onUse: p == null
               ? null
@@ -383,17 +383,36 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       ),
       gap,
       text(
-        ItemField.brand,
-        ReceiptField.brand,
-        l.fieldBrand,
-        (x, t) => x.copyWith(brand: t),
+        ItemField.name,
+        ReceiptField.name,
+        l.fieldName,
+        (x, t) => x.copyWith(name: t),
+        required: true,
       ),
       gap,
-      text(
-        ItemField.model,
-        ReceiptField.model,
-        l.fieldModel,
-        (x, t) => x.copyWith(model: t),
+      Text(l.sectionWarranty, style: Theme.of(context).textTheme.titleSmall),
+      const SizedBox(height: Space.sm),
+      Wrap(
+        spacing: Space.sm,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final n in _monthChips)
+            ChoiceChip(
+              label: Text('$n'),
+              selected: v.mode == WarrantyMode.months && v.monthsText == '$n',
+              onSelected: (selected) {
+                HapticFeedback.lightImpact();
+                final months = selected ? '$n' : '';
+                _text[ItemField.warrantyMonths]!.text = months;
+                form.update(
+                  (x) =>
+                      x.copyWith(mode: WarrantyMode.months, monthsText: months),
+                );
+                if (selected) form.touch(ItemField.purchaseDate);
+              },
+            ),
+          Text(l.monthsSuffix),
+        ],
       ),
       gap,
       row(
@@ -433,6 +452,20 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       ),
       gap,
       text(
+        ItemField.brand,
+        ReceiptField.brand,
+        l.fieldBrand,
+        (x, t) => x.copyWith(brand: t),
+      ),
+      gap,
+      text(
+        ItemField.model,
+        ReceiptField.model,
+        l.fieldModel,
+        (x, t) => x.copyWith(model: t),
+      ),
+      gap,
+      text(
         ItemField.invoiceNo,
         ReceiptField.invoiceNo,
         l.fieldInvoiceNo,
@@ -451,39 +484,6 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
         ReceiptField.retailer,
         l.fieldRetailer,
         (x, t) => x.copyWith(retailer: t),
-      ),
-      gap,
-      text(
-        ItemField.name,
-        ReceiptField.name,
-        l.fieldName,
-        (x, t) => x.copyWith(name: t),
-        required: true,
-      ),
-      gap,
-      Text(l.sectionWarranty, style: Theme.of(context).textTheme.titleSmall),
-      const SizedBox(height: Space.sm),
-      Wrap(
-        spacing: Space.sm,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          for (final n in _monthChips)
-            ChoiceChip(
-              label: Text('$n'),
-              selected: v.mode == WarrantyMode.months && v.monthsText == '$n',
-              onSelected: (selected) {
-                HapticFeedback.lightImpact();
-                final months = selected ? '$n' : '';
-                _text[ItemField.warrantyMonths]!.text = months;
-                form.update(
-                  (x) =>
-                      x.copyWith(mode: WarrantyMode.months, monthsText: months),
-                );
-                if (selected) form.touch(ItemField.purchaseDate);
-              },
-            ),
-          Text(l.monthsSuffix),
-        ],
       ),
     ];
   }

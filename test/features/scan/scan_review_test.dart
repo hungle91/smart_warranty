@@ -153,6 +153,38 @@ void main() {
     expect(reporter.reports, [true]);
   });
 
+  testWidgets('the required name comes before the optional fields', (
+    tester,
+  ) async {
+    await pumpReview(tester);
+    double top(Finder f) => tester.getTopLeft(f).dy;
+    final name = top(field('Tên đồ'));
+    expect(name, lessThan(top(find.text('Bảo hành'))));
+    expect(name, lessThan(top(find.text('Ngày mua'))));
+    expect(name, lessThan(top(field('Model'))));
+    expect(name, lessThan(top(field('Hãng'))));
+    expect(name, lessThan(top(field('Giá'))));
+  });
+
+  testWidgets('the "from receipt" mark goes when the value is edited or '
+      'cleared, and returns when it matches again', (tester) async {
+    await pumpReview(tester);
+    expect(find.text('Từ hóa đơn'), findsNWidgets(5));
+
+    await tester.enterText(field('Model'), 'QA65Q60D');
+    await tester.pump();
+    expect(find.text('Từ hóa đơn'), findsNWidgets(4));
+
+    await tester.enterText(field('Model'), '');
+    await tester.pump();
+    expect(find.text('Từ hóa đơn'), findsNWidgets(4));
+
+    await tester.enterText(field('Model'), 'QA55Q60D');
+    await tester.pump();
+    expect(find.text('Từ hóa đơn'), findsNWidgets(5));
+    expect(find.text('Đã tìm thấy 5 thông tin'), findsOneWidget);
+  });
+
   testWidgets('a scan that fills fields costs one free scan', (tester) async {
     final store = FakeSettingsStore();
     await pumpReview(tester, store: store);
@@ -181,7 +213,7 @@ void main() {
   });
 
   group('saving with an error off screen', () {
-    const phone = Size(400, 800);
+    const phone = Size(400, 560);
 
     bool focused(WidgetTester tester, Finder f) => tester
         .widget<EditableText>(
@@ -190,16 +222,22 @@ void main() {
         .focusNode
         .hasFocus;
 
+    Future<void> scrollToEnd(WidgetTester tester) async {
+      final position = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position;
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pumpAndSettle();
+    }
+
     testWidgets('an empty name scrolls into view with its error and focus', (
       tester,
     ) async {
       await pumpReview(tester, size: phone);
-      await tester.ensureVisible(field('Tên đồ'));
       await tester.enterText(field('Tên đồ'), '');
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
-      Scrollable.of(tester.element(field('Tên đồ'))).position.jumpTo(0);
-      await tester.pumpAndSettle();
+      await scrollToEnd(tester);
       expect(field('Tên đồ').hitTestable(), findsNothing);
 
       await tester.tap(find.text('Lưu'));
@@ -211,24 +249,20 @@ void main() {
       expect(repo.created, isEmpty);
     });
 
-    testWidgets('the first error on screen wins, not the first in the form', (
-      tester,
-    ) async {
+    testWidgets('the first error in on-screen order wins', (tester) async {
       await pumpReview(tester, size: phone);
-      await tester.ensureVisible(field('Giá'));
       await tester.enterText(field('Giá'), '--');
-      // Name comes first in the form's field order but last on this screen.
-      await tester.ensureVisible(field('Tên đồ'));
       await tester.enterText(field('Tên đồ'), '');
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
+      await scrollToEnd(tester);
 
       await tester.tap(find.text('Lưu'));
       await tester.pumpAndSettle();
 
-      expect(field('Giá').hitTestable(), findsOneWidget);
-      expect(focused(tester, field('Giá')), isTrue);
-      expect(focused(tester, field('Tên đồ')), isFalse);
+      expect(field('Tên đồ').hitTestable(), findsOneWidget);
+      expect(focused(tester, field('Tên đồ')), isTrue);
+      expect(focused(tester, field('Giá')), isFalse);
       expect(repo.created, isEmpty);
     });
   });
