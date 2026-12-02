@@ -44,8 +44,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// A form or reading page. Full-bleed pages (camera, attachment viewer) use
-/// [GoRoute] directly; the tabs are limited by [AppShell].
+/// A form or reading page. Full-bleed pages (camera, attachment viewer) and the
+/// dev gallery use [GoRoute] directly; the tabs are limited by [AppShell].
 GoRoute _reading({
   required String path,
   required GoRouterWidgetBuilder builder,

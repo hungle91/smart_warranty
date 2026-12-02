@@ -101,6 +101,8 @@ ThemeData buildTheme(
       elevation: modalElevation,
       shape: _modalShape(scheme, dark, BorderRadius.circular(Radii.xl)),
       barrierColor: scheme.scrim,
+      // Flutter sets no maximum, so text dialogs would span a tablet.
+      constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
     ),
     datePickerTheme: DatePickerThemeData(
       backgroundColor: scheme.surfaceContainerHigh,

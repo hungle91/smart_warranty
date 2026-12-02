@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/widgets/reading_width.dart';
 import '../providers.dart';
 import 'lock_badge.dart';
 
@@ -61,7 +62,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
+            constraints: const BoxConstraints(maxWidth: ReadingWidth.maxWidth),
             // Scrolls only when large text no longer fits the screen.
             child: CustomScrollView(
               slivers: [

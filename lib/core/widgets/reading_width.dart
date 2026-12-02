@@ -12,10 +12,16 @@ class ReadingWidth extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ColoredBox(
     color: Theme.of(context).scaffoldBackgroundColor,
-    child: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: maxWidth),
-        child: child,
+    // Takes the side insets here, or the page would pad for a cutout that the
+    // margin beside it already clears.
+    child: SafeArea(
+      top: false,
+      bottom: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: maxWidth),
+          child: child,
+        ),
       ),
     ),
   );

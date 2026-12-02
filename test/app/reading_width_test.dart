@@ -66,6 +66,15 @@ void main() {
     expect(tester.getCenter(find.byType(ItemFormPage)).dx, 640);
   });
 
+  testWidgets('side insets are not padded twice in landscape', (tester) async {
+    tester.view.padding = const FakeViewPadding(left: 50);
+    final router = await pumpApp(tester, const Size(900, 400));
+    router.push('/item/new');
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(ItemFormPage));
+    expect(MediaQuery.paddingOf(context).left, 0);
+  });
+
   testWidgets('a phone keeps the full width', (tester) async {
     final router = await pumpApp(tester, const Size(400, 800));
     router.push('/item/new');
