@@ -438,7 +438,8 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           onChanged: (v) => controller.setAcknowledged(v ?? false),
         ),
         for (final missing in [
-          if (!state.passwordLongEnough) l.backupMissingLength,
+          // A short password already shows this under its field.
+          if (!state.passwordLongEnough && !showTooShort) l.backupMissingLength,
           if (state.confirm.isEmpty || !state.passwordsMatch)
             l.backupMissingConfirm,
           if (!state.acknowledged) l.backupMissingTick,

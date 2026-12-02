@@ -69,7 +69,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final free = ref.watch(entitlementProvider) == Entitlement.free;
     final onSetup = _page == steps.length;
     final (noteIcon, note) = onSetup
-        ? (AppIcons.slidersHorizontal, l.quickSetupNote)
+        ? (AppIcons.gear, l.quickSetupNote)
         : (steps[_page].$4, steps[_page].$5);
     return PopScope(
       canPop: _page == 0,

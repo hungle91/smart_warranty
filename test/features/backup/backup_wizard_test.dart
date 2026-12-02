@@ -235,6 +235,10 @@ void main() {
     expect(find.text(confirm), findsOneWidget);
     expect(find.text(tick), findsOneWidget);
 
+    await fillPassword(tester, 'abc', acknowledge: false);
+    expect(find.text(length), findsNothing);
+    expect(find.text('Use at least 8 characters'), findsOneWidget);
+
     await fillPassword(tester, 'abcdefgh', acknowledge: false);
     expect(find.text(length), findsNothing);
     expect(find.text(confirm), findsNothing);
