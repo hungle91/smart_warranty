@@ -279,32 +279,13 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
         ),
         bottomNavigationBar: reading || review.phase == ScanPhase.empty
             ? null
-            : SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.lg),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      PrimaryBar(
-                        label: l.actionSave,
-                        saving: view.saving,
-                        onPressed: _save,
-                      ),
-                      TextButton(
-                        onPressed: _openForm,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(l.scanMoreDetails),
-                            const SizedBox(width: Space.xs),
-                            const Icon(AppIcons.caretRight, size: 16),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+            : PrimaryBar(
+                docked: true,
+                label: l.actionSave,
+                saving: view.saving,
+                onPressed: _save,
+                secondaryLabel: l.scanMoreDetails,
+                onSecondary: _openForm,
               ),
       ),
     );
