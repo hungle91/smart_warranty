@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -48,6 +49,11 @@ class HomeEmptyState extends StatelessWidget {
                 label: Text(l.emptyHomeAction),
                 onPressed: () => showQuickAdd(context),
               ),
+            ),
+            const SizedBox(height: Space.sm),
+            TextButton(
+              onPressed: () => context.push('/restore'),
+              child: Text(l.restoreBackupAction),
             ),
           ],
         ),

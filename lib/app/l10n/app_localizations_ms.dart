@@ -1512,6 +1512,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pembelian tidak dapat dipulihkan. Semak sambungan anda dan cuba lagi.';
 
   @override
+  String get restoreBackupAction => 'Pulihkan sandaran';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -6,6 +6,8 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/pro_badge.dart';
+import '../../../core/entitlements/providers.dart' show entitlementProvider;
 import '../../entitlements/providers.dart';
 import '../../settings/presentation/settings_group.dart';
 import '../application/lock_controller.dart';
@@ -29,12 +31,14 @@ class SecuritySection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final lock = ref.watch(lockControllerProvider);
+    final free = ref.watch(entitlementProvider) == Entitlement.free;
     return SettingsGroup(
       title: l.settingsSecuritySection,
       children: [
         SettingsSwitchRow(
           icon: AppIcons.lock,
           title: l.lockSettingTitle,
+          badge: free ? const ProBadge() : null,
           value: lock.enabled,
           onChanged: (on) =>
               on ? _enable(context, ref) : _disable(context, ref),

@@ -434,6 +434,7 @@
   "restoreNone": "Geen aankoop gevonden om te herstellen.",
   "restoreFailed": "Herstellen mislukt. Je gegevens zijn niet gewijzigd.",
   "purchaseRestoreFailed": "Aankopen konden niet worden hersteld. Controleer je verbinding en probeer het opnieuw.",
+  "restoreBackupAction": "Back-up herstellen",
   "premiumLabel": "Premium",
   "paywallCardAction": "Premium bekijken",
   "itemsLimitTitle": "Je hebt {limit}/{limit} gratis items gebruikt",

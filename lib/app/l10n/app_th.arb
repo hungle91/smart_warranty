@@ -434,6 +434,7 @@
   "restoreNone": "ไม่พบการซื้อที่จะกู้คืน",
   "restoreFailed": "กู้คืนไม่สำเร็จ ข้อมูลของคุณไม่ถูกเปลี่ยนแปลง",
   "purchaseRestoreFailed": "กู้คืนการซื้อไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+  "restoreBackupAction": "กู้คืนข้อมูลสำรอง",
   "premiumLabel": "Premium",
   "paywallCardAction": "ดู Premium",
   "itemsLimitTitle": "คุณใช้รายการสิ่งของฟรีครบ {limit}/{limit} แล้ว",

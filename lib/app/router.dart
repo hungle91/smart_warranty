@@ -51,7 +51,9 @@ GoRouter createRouter({
   redirect: (context, state) {
     final done = onboardingDone?.call() ?? true;
     final onOnboarding = state.matchedLocation == '/onboarding';
-    if (!done && !onOnboarding) return '/onboarding';
+    // A new phone restores a backup before it has any reason to finish setup.
+    final onRestore = state.matchedLocation == '/restore';
+    if (!done && !onOnboarding && !onRestore) return '/onboarding';
     if (done && onOnboarding) return '/';
     return null;
   },

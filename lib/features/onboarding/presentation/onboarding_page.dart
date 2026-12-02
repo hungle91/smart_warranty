@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -6,6 +7,9 @@ import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
+import '../../../core/widgets/pro_badge.dart';
 import '../../../core/widgets/themed_svg.dart';
 import '../providers.dart';
 import 'quick_setup.dart';
@@ -62,6 +66,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         l.onboardingStep3Note,
       ),
     ];
+    ref.listen(onboardingDoneProvider, (_, done) {
+      if (done) context.go('/');
+    });
+    final free = ref.watch(entitlementProvider) == Entitlement.free;
     final onSetup = _page == steps.length;
     final (noteIcon, note) = onSetup
         ? (AppIcons.slidersHorizontal, l.quickSetupNote)
@@ -120,8 +128,17 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     ),
                   ),
                 ),
+                if (onSetup)
+                  TextButton(
+                    onPressed: () => context.push('/restore'),
+                    child: Text(l.restoreBackupAction),
+                  ),
                 const SizedBox(height: Space.lg),
-                _Note(icon: noteIcon, text: note),
+                _Note(
+                  icon: noteIcon,
+                  text: note,
+                  badge: _page == 2 && free ? const ProBadge() : null,
+                ),
               ],
             ),
           ),
@@ -174,10 +191,11 @@ class _Dots extends StatelessWidget {
 }
 
 class _Note extends StatelessWidget {
-  const _Note({required this.icon, required this.text});
+  const _Note({required this.icon, required this.text, this.badge});
 
   final IconData icon;
   final String text;
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -200,6 +218,7 @@ class _Note extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(color: color),
           ),
         ),
+        if (badge != null) ...[const SizedBox(width: Space.sm), badge!],
       ],
     );
   }

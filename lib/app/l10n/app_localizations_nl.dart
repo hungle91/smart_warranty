@@ -1523,6 +1523,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Aankopen konden niet worden hersteld. Controleer je verbinding en probeer het opnieuw.';
 
   @override
+  String get restoreBackupAction => 'Back-up herstellen';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

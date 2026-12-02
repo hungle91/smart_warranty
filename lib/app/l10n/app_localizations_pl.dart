@@ -1537,6 +1537,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się przywrócić zakupów. Sprawdź połączenie i spróbuj ponownie.';
 
   @override
+  String get restoreBackupAction => 'Przywróć kopię zapasową';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

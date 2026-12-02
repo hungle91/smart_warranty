@@ -434,6 +434,7 @@
   "restoreNone": "未找到可恢复的购买记录。",
   "restoreFailed": "恢复失败。你的数据没有被更改。",
   "purchaseRestoreFailed": "无法恢复购买记录。请检查网络连接后重试。",
+  "restoreBackupAction": "恢复备份",
   "premiumLabel": "Premium",
   "paywallCardAction": "了解 Premium",
   "itemsLimitTitle": "你已用完 {limit}/{limit} 件免费物品额度",

@@ -806,6 +806,7 @@
   "restoreNone": "Không tìm thấy giao dịch để khôi phục.",
   "restoreFailed": "Khôi phục không thành công. Dữ liệu của bạn không bị thay đổi.",
   "purchaseRestoreFailed": "Không khôi phục được giao dịch. Kiểm tra kết nối rồi thử lại.",
+  "restoreBackupAction": "Khôi phục bản sao lưu",
   "premiumLabel": "Premium",
   "paywallCardAction": "Xem Premium",
   "itemsLimitTitle": "Bạn đã dùng {limit}/{limit} đồ miễn phí",

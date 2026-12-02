@@ -1481,6 +1481,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không khôi phục được giao dịch. Kiểm tra kết nối rồi thử lại.';
 
   @override
+  String get restoreBackupAction => 'Khôi phục bản sao lưu';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

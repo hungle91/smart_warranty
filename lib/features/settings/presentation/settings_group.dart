@@ -170,11 +170,13 @@ class SettingsSwitchRow extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.subtitle,
+    this.badge,
   });
 
   final IconData icon;
   final String title;
   final String? subtitle;
+  final Widget? badge;
   final bool value;
   final ValueChanged<bool>? onChanged;
 
@@ -183,7 +185,16 @@ class SettingsSwitchRow extends StatelessWidget {
     final theme = Theme.of(context);
     return SwitchListTile(
       secondary: Icon(icon, color: theme.colorScheme.primary),
-      title: Text(title, style: theme.textTheme.bodyLarge),
+      title: badge == null
+          ? Text(title, style: theme.textTheme.bodyLarge)
+          : Wrap(
+              spacing: Space.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(title, style: theme.textTheme.bodyLarge),
+                badge!,
+              ],
+            ),
       subtitle: subtitle == null
           ? null
           : Text(

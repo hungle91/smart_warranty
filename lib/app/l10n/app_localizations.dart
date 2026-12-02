@@ -2624,6 +2624,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t restore purchases. Check your connection and try again.'**
   String get purchaseRestoreFailed;
 
+  /// No description provided for @restoreBackupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore a backup'**
+  String get restoreBackupAction;
+
   /// No description provided for @premiumLabel.
   ///
   /// In en, this message translates to:

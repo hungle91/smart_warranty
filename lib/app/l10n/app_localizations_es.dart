@@ -1522,6 +1522,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron restaurar las compras. Comprueba tu conexión e inténtalo de nuevo.';
 
   @override
+  String get restoreBackupAction => 'Restaurar una copia de seguridad';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

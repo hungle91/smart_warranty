@@ -1473,6 +1473,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get purchaseRestoreFailed => '구매 내역을 복원하지 못했어요. 연결을 확인하고 다시 시도해 주세요.';
 
   @override
+  String get restoreBackupAction => '백업 복원';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -1469,6 +1469,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get purchaseRestoreFailed => '无法恢复购买记录。请检查网络连接后重试。';
 
   @override
+  String get restoreBackupAction => '恢复备份';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override
@@ -3914,6 +3917,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get purchaseRestoreFailed => '無法還原購買項目。請檢查網路連線後再試一次。';
+
+  @override
+  String get restoreBackupAction => '還原備份';
 
   @override
   String get premiumLabel => 'Premium';

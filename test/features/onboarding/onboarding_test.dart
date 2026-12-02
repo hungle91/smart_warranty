@@ -139,6 +139,43 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
+  testWidgets('quick setup offers a backup; opening it and leaving does not '
+      'finish onboarding', (tester) async {
+    await pumpApp(tester);
+    for (var i = 0; i < 3; i++) {
+      await tapButton(tester, 'Continue');
+    }
+    expect(find.text('Restore a backup'), findsOneWidget);
+    await tester.tap(find.text('Restore a backup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose file'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Quick setup'), findsOneWidget);
+    expect(store.written['onboarding_done'], isNull);
+  });
+
+  testWidgets('the empty Home offers a backup below Add item', (tester) async {
+    await pumpApp(tester, saved: {'onboarding_done': 'true'});
+    final add = tester.getTopLeft(find.text('Add item'));
+    final restore = tester.getTopLeft(find.text('Restore a backup'));
+    expect(restore.dy, greaterThan(add.dy));
+    expect(find.widgetWithText(FilledButton, 'Add item'), findsOneWidget);
+    await tester.tap(find.text('Restore a backup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose file'), findsOneWidget);
+  });
+
+  testWidgets('the lock note on step 3 says it is Premium', (tester) async {
+    await pumpApp(tester);
+    await tapButton(tester, 'Continue');
+    await tapButton(tester, 'Continue');
+    expect(find.text('Lock the app with fingerprint or face'), findsOneWidget);
+    expect(find.text('PRO'), findsOneWidget);
+  });
+
   testWidgets('Back returns to the previous step', (tester) async {
     await pumpApp(tester);
     await tapButton(tester, 'Continue');

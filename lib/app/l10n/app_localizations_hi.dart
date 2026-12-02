@@ -1511,6 +1511,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'खरीदारी पुनर्स्थापित नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।';
 
   @override
+  String get restoreBackupAction => 'बैकअप पुनर्स्थापित करें';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

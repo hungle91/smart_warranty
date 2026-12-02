@@ -1501,6 +1501,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'กู้คืนการซื้อไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง';
 
   @override
+  String get restoreBackupAction => 'กู้คืนข้อมูลสำรอง';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

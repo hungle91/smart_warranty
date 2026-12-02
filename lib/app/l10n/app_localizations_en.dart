@@ -1519,6 +1519,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t restore purchases. Check your connection and try again.';
 
   @override
+  String get restoreBackupAction => 'Restore a backup';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -434,6 +434,7 @@
   "restoreNone": "Nenhuma compra encontrada para restaurar.",
   "restoreFailed": "A restauração falhou. Seus dados não foram alterados.",
   "purchaseRestoreFailed": "Não foi possível restaurar as compras. Verifique sua conexão e tente novamente.",
+  "restoreBackupAction": "Restaurar um backup",
   "premiumLabel": "Premium",
   "paywallCardAction": "Ver Premium",
   "itemsLimitTitle": "Você usou {limit}/{limit} itens grátis",

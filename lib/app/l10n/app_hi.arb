@@ -434,6 +434,7 @@
   "restoreNone": "पुनर्स्थापित करने के लिए कोई खरीदारी नहीं मिली।",
   "restoreFailed": "पुनर्स्थापना विफल रही। आपका डेटा नहीं बदला।",
   "purchaseRestoreFailed": "खरीदारी पुनर्स्थापित नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+  "restoreBackupAction": "बैकअप पुनर्स्थापित करें",
   "premiumLabel": "Premium",
   "paywallCardAction": "Premium देखें",
   "itemsLimitTitle": "आपने {limit}/{limit} मुफ़्त सामान इस्तेमाल कर लिए हैं",

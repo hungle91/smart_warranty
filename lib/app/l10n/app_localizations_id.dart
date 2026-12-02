@@ -1513,6 +1513,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Pembelian tidak dapat dipulihkan. Periksa koneksi Anda dan coba lagi.';
 
   @override
+  String get restoreBackupAction => 'Pulihkan cadangan';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

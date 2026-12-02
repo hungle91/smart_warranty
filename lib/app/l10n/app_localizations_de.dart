@@ -1528,6 +1528,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Käufe konnten nicht wiederhergestellt werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
+  String get restoreBackupAction => 'Backup wiederherstellen';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -1529,6 +1529,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de restaurer les achats. Vérifiez votre connexion et réessayez.';
 
   @override
+  String get restoreBackupAction => 'Restaurer une sauvegarde';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

@@ -1509,6 +1509,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Satın alımlar geri yüklenemedi. Bağlantını kontrol edip tekrar dene.';
 
   @override
+  String get restoreBackupAction => 'Yedeği geri yükle';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

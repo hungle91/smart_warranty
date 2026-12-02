@@ -1018,6 +1018,7 @@
   "restoreNone": "No purchase found to restore.",
   "restoreFailed": "The restore failed. Your data was not changed.",
   "purchaseRestoreFailed": "Couldn't restore purchases. Check your connection and try again.",
+  "restoreBackupAction": "Restore a backup",
   "premiumLabel": "Premium",
   "paywallCardAction": "See Premium",
   "itemsLimitTitle": "You've used {limit}/{limit} free items",

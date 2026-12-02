@@ -434,6 +434,7 @@
   "restoreNone": "Tiada pembelian ditemui untuk dipulihkan.",
   "restoreFailed": "Pemulihan gagal. Data anda tidak diubah.",
   "purchaseRestoreFailed": "Pembelian tidak dapat dipulihkan. Semak sambungan anda dan cuba lagi.",
+  "restoreBackupAction": "Pulihkan sandaran",
   "premiumLabel": "Premium",
   "paywallCardAction": "Lihat Premium",
   "itemsLimitTitle": "Anda telah menggunakan {limit}/{limit} item percuma",

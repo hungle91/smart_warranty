@@ -135,6 +135,20 @@ void main() {
     );
   });
 
+  testWidgets('App Lock carries the PRO badge for Free', (tester) async {
+    await pump(tester);
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('App Lock'),
+          matching: find.byType(SwitchListTile),
+        ),
+        matching: find.text('PRO'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   SettingsRow tile(WidgetTester tester, String title) =>
       tester.widget<SettingsRow>(
         find.ancestor(of: find.text(title), matching: find.byType(SettingsRow)),

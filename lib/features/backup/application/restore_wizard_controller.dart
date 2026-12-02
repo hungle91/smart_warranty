@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../core/providers.dart';
 import '../../../core/utils/result.dart';
+import '../../onboarding/providers.dart';
 import '../domain/restore.dart';
 import 'key_reset_notice.dart';
 import '../providers.dart';
@@ -180,7 +181,13 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
       },
     );
     if (!ref.mounted) return;
-    if (result is Ok) ref.invalidate(keyResetNoticeProvider);
+    if (result is Ok) {
+      ref.invalidate(keyResetNoticeProvider);
+      if (!ref.read(onboardingDoneProvider)) {
+        await ref.read(onboardingDoneProvider.notifier).complete();
+        if (!ref.mounted) return;
+      }
+    }
     state = switch (result) {
       Ok(:final value) => state.copyWith(
         stage: RestoreStage.done,

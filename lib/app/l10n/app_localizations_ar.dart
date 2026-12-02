@@ -1547,6 +1547,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّرت استعادة المشتريات. تحقق من اتصالك وحاول مرة أخرى.';
 
   @override
+  String get restoreBackupAction => 'استعادة نسخة احتياطية';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

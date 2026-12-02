@@ -1524,6 +1524,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile ripristinare gli acquisti. Controlla la connessione e riprova.';
 
   @override
+  String get restoreBackupAction => 'Ripristina un backup';
+
+  @override
   String get premiumLabel => 'Premium';
 
   @override

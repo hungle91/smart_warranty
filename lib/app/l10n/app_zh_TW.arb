@@ -434,6 +434,7 @@
   "restoreNone": "找不到可還原的購買項目。",
   "restoreFailed": "還原失敗。您的資料未被變更。",
   "purchaseRestoreFailed": "無法還原購買項目。請檢查網路連線後再試一次。",
+  "restoreBackupAction": "還原備份",
   "premiumLabel": "Premium",
   "paywallCardAction": "查看 Premium",
   "itemsLimitTitle": "您已使用 {limit}/{limit} 件免費物品額度",

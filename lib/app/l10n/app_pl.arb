@@ -434,6 +434,7 @@
   "restoreNone": "Nie znaleziono zakupu do przywrócenia.",
   "restoreFailed": "Przywracanie się nie powiodło. Twoje dane nie zostały zmienione.",
   "purchaseRestoreFailed": "Nie udało się przywrócić zakupów. Sprawdź połączenie i spróbuj ponownie.",
+  "restoreBackupAction": "Przywróć kopię zapasową",
   "premiumLabel": "Premium",
   "paywallCardAction": "Zobacz Premium",
   "itemsLimitTitle": "Wykorzystano bezpłatne przedmioty: {limit}/{limit}",

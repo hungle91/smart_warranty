@@ -434,6 +434,7 @@
   "restoreNone": "Geri yüklenecek satın alma bulunamadı.",
   "restoreFailed": "Geri yükleme başarısız oldu. Verileriniz değişmedi.",
   "purchaseRestoreFailed": "Satın alımlar geri yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "restoreBackupAction": "Yedeği geri yükle",
   "premiumLabel": "Premium",
   "paywallCardAction": "Premium’u gör",
   "itemsLimitTitle": "Ücretsiz eşya hakkınızın {limit}/{limit} kısmını kullandınız",

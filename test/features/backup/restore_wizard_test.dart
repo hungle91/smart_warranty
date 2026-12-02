@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/default_currency.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
@@ -14,6 +15,8 @@ import 'package:smart_warranty/features/backup/application/restore_service.dart'
 import 'package:smart_warranty/features/backup/domain/restore.dart';
 import 'package:smart_warranty/features/backup/presentation/restore_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
+
+import '../../support/fakes.dart';
 
 class _Picker implements BackupFilePicker {
   Result<File?> next = Ok(File('/tmp/family.swbackup'));
@@ -107,8 +110,10 @@ void main() {
   late _Reader reader;
   late _Service service;
   late bool openFailed;
+  late FakeSettingsStore store;
 
   setUp(() {
+    store = FakeSettingsStore();
     picker = _Picker();
     reader = _Reader();
     service = _Service();
@@ -140,6 +145,9 @@ void main() {
           backupFilePickerProvider.overrideWithValue(picker),
           backupReaderProvider.overrideWithValue(reader),
           restoreServiceProvider.overrideWithValue(service),
+          initialSettingsProvider.overrideWithValue(const {}),
+          settingsStoreProvider.overrideWithValue(store),
+          deviceLocaleProvider.overrideWithValue('en_US'),
           openFailureProvider.overrideWithValue(
             openFailed ? const UnknownFailure('db') : null,
           ),
@@ -274,6 +282,29 @@ void main() {
     service.halfway!.complete();
     await tester.pumpAndSettle();
     expect(find.text('Restored 18 items'), findsOneWidget);
+  });
+
+  testWidgets('a restore on a fresh install finishes onboarding', (
+    tester,
+  ) async {
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pumpAndSettle();
+    expect(store.written['onboarding_done'], 'true');
+  });
+
+  testWidgets('a failed restore does not finish onboarding', (tester) async {
+    service.result = const Err(UnknownFailure('boom'));
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pumpAndSettle();
+    expect(store.written['onboarding_done'], isNull);
   });
 
   testWidgets('a failed restore says nothing changed', (tester) async {
