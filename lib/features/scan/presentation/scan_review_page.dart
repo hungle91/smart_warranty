@@ -521,7 +521,7 @@ class _FieldRow extends StatelessWidget {
                         const SizedBox(width: Space.xs),
                         Text(
                           l.scanFromReceipt,
-                          style: theme.textTheme.labelSmall,
+                          style: theme.textTheme.labelLarge,
                         ),
                       ],
                     ),

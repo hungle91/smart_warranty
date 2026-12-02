@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -58,6 +60,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final width = min(MediaQuery.sizeOf(context).width, ReadingWidth.maxWidth);
+    // Keeps the body text about 280 dp wide.
+    final bodyInset = max(0.0, (width - 2 * Space.xl - 280) / 2);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -91,9 +96,11 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                                 ),
                               ),
                               const SizedBox(height: Space.lg),
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 280,
+                              // Padding, not a max width: intrinsic height
+                              // ignores a max width and large text overflows.
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: bodyInset,
                                 ),
                                 child: Text(
                                   l.lockScreenBody,

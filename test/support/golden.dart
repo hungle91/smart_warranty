@@ -40,7 +40,9 @@ Future<void> setUpGoldens() async {
 Widget goldenApp({
   required Widget home,
   Brightness brightness = Brightness.light,
-  double textScale = 1,
+
+  /// Null keeps the platform text scale.
+  double? textScale,
   bool comfort = false,
   Locale locale = const Locale('vi'),
 }) => MaterialApp(
@@ -52,14 +54,18 @@ Widget goldenApp({
     ...GlobalMaterialLocalizations.delegates,
   ],
   supportedLocales: AppLocalizations.supportedLocales,
-  builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(context).copyWith(
-      textScaler: comfort
-          ? comfortTextScaler(TextScaler.linear(textScale))
-          : TextScaler.linear(textScale),
-    ),
-    child: child!,
-  ),
+  builder: (context, child) {
+    final media = MediaQuery.of(context);
+    final system = textScale == null
+        ? media.textScaler
+        : TextScaler.linear(textScale);
+    return MediaQuery(
+      data: media.copyWith(
+        textScaler: comfort ? comfortTextScaler(system) : system,
+      ),
+      child: child!,
+    );
+  },
   home: home,
 );
 

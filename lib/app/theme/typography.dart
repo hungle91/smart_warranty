@@ -39,6 +39,17 @@ const textTheme = TextTheme(
     height: 20 / 14,
     fontWeight: FontWeight.w600,
   ),
+  // Material's defaults are 12 and 11 sp, below the 14 sp floor for content.
+  bodySmall: TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w400,
+  ),
+  labelSmall: TextStyle(
+    fontSize: 12,
+    height: 16 / 12,
+    fontWeight: FontWeight.w500,
+  ),
   labelMedium: TextStyle(
     fontSize: 12,
     height: 16 / 12,

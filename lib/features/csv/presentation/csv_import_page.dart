@@ -357,7 +357,7 @@ class _PreviewCard extends StatelessWidget {
                 const SizedBox(width: Space.sm),
                 Text(
                   l.csvPreviewRow(preview.row),
-                  style: theme.textTheme.labelMedium?.copyWith(
+                  style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),

@@ -255,7 +255,7 @@ class _StatusTile extends StatelessWidget {
                 Flexible(
                   child: Text(
                     label,
-                    style: theme.textTheme.labelMedium?.copyWith(
+                    style: theme.textTheme.labelLarge?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),

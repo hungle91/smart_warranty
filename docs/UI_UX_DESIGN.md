@@ -166,6 +166,10 @@ Font: **Be Vietnam Pro** (Google Fonts, đóng gói vào asset, không tải run
 | `bodyMedium` | 14 / 20 | 400 | Mô tả phụ, metadata |
 | `labelLarge` | 14 / 20 | 600 | Nút |
 | `labelMedium` | 12 / 16 | 600 | Badge, chip (luôn kèm icon; không dùng cho câu dài) |
+| `bodySmall` | 14 / 20 | 400 | Chú thích, điều khoản, lỗi và gợi ý của ô nhập (thay mặc định 12 của Material) |
+| `labelSmall` | 12 / 16 | 500 | Badge ngắn, nhãn trục |
+
+12 sp chỉ dùng cho badge ngắn và nhãn trục. Ngoại lệ: nhãn thanh điều hướng dưới giữ 12 sp để 4 nhãn không bị ngắt dòng.
 
 Ngoại lệ: cụm "Còn 1 năm 11 tháng" ở Chi tiết đồ dùng 20 / 28 để không xuống dòng trên màn 360 dp. Be Vietnam Pro đóng gói thêm Medium 500.
 

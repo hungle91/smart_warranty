@@ -93,7 +93,7 @@ class QuickSetup extends ConsumerWidget {
                     const SizedBox(height: Space.md),
                     Text(
                       l.quickSetupPreview,
-                      style: theme.textTheme.labelMedium?.copyWith(
+                      style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),

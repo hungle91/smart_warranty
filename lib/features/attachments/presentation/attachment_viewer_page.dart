@@ -174,7 +174,7 @@ class _ViewerState extends ConsumerState<_Viewer> {
                     attachments.length,
                     attachmentKindLabel(l, current.kind),
                   ),
-                  style: Theme.of(context).textTheme.labelMedium
+                  style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: ViewerColors.mutedText),
                 ),
               ],

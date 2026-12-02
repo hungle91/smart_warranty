@@ -102,7 +102,7 @@ class LabeledField extends StatelessWidget {
     final scheme = theme.colorScheme;
     final base = large
         ? theme.textTheme.labelLarge!
-        : theme.textTheme.labelMedium!.copyWith(color: scheme.onSurfaceVariant);
+        : theme.textTheme.labelLarge!.copyWith(color: scheme.onSurfaceVariant);
     final hint = requiredHint;
     final field = mergeSemantics
         ? MergeSemantics(
