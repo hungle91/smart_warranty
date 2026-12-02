@@ -18,8 +18,13 @@ class RestoreWizardPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(restoreWizardProvider);
+    final goesHome =
+        state.stage == RestoreStage.done && state.finishedOnboarding;
     return PopScope(
-      canPop: state.stage != RestoreStage.working,
+      canPop: state.stage != RestoreStage.working && !goesHome,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && goesHome) context.go('/');
+      },
       child: Scaffold(
         appBar: AppBar(title: Text(l.restoreTitle)),
         body: ListView(
@@ -309,7 +314,8 @@ class _DoneStep extends ConsumerWidget {
         const SizedBox(height: Space.xl),
         FilledButton(
           style: primaryActionStyle,
-          onPressed: () => context.pop(),
+          onPressed: () =>
+              state.finishedOnboarding ? context.go('/') : context.pop(),
           child: Text(l.backupDone),
         ),
       ],

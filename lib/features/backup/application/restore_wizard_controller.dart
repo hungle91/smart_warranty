@@ -37,6 +37,7 @@ class RestoreWizardState {
     this.failure,
     this.progress,
     this.recovery,
+    this.finishedOnboarding = false,
   });
 
   final RestoreStage stage;
@@ -57,6 +58,9 @@ class RestoreWizardState {
   /// Set with [failure] when a restore failed at the done step.
   final RestoreRecovery? recovery;
 
+  /// This restore completed onboarding, so leaving goes Home, not back to it.
+  final bool finishedOnboarding;
+
   RestoreWizardState copyWith({
     RestoreStage? stage,
     String? fileName,
@@ -73,6 +77,7 @@ class RestoreWizardState {
     bool clearProgress = false,
     RestoreRecovery? recovery,
     bool clearRecovery = false,
+    bool? finishedOnboarding,
   }) => RestoreWizardState(
     stage: stage ?? this.stage,
     fileName: fileName ?? this.fileName,
@@ -85,6 +90,7 @@ class RestoreWizardState {
     failure: clearFailure ? null : failure ?? this.failure,
     progress: clearProgress ? null : progress ?? this.progress,
     recovery: clearRecovery ? null : recovery ?? this.recovery,
+    finishedOnboarding: finishedOnboarding ?? this.finishedOnboarding,
   );
 }
 
@@ -181,17 +187,20 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
       },
     );
     if (!ref.mounted) return;
+    var finishedOnboarding = false;
     if (result is Ok) {
       ref.invalidate(keyResetNoticeProvider);
       if (!ref.read(onboardingDoneProvider)) {
         await ref.read(onboardingDoneProvider.notifier).complete();
         if (!ref.mounted) return;
+        finishedOnboarding = true;
       }
     }
     state = switch (result) {
       Ok(:final value) => state.copyWith(
         stage: RestoreStage.done,
         summary: value,
+        finishedOnboarding: finishedOnboarding,
       ),
       Err(:final failure) => state.copyWith(
         stage: RestoreStage.done,

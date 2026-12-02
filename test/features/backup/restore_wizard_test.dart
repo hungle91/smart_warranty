@@ -16,6 +16,8 @@ import 'package:smart_warranty/features/backup/domain/restore.dart';
 import 'package:smart_warranty/features/backup/presentation/restore_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
 
+import 'package:smart_warranty/features/onboarding/presentation/onboarding_page.dart';
+
 import '../../support/fakes.dart';
 
 class _Picker implements BackupFilePicker {
@@ -120,7 +122,7 @@ void main() {
     openFailed = false;
   });
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(WidgetTester tester, {bool fromOnboarding = false}) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -129,12 +131,14 @@ void main() {
       routes: [
         GoRoute(
           path: '/',
-          builder: (context, _) => Scaffold(
-            body: TextButton(
-              onPressed: () => context.push('/restore'),
-              child: const Text('open'),
-            ),
-          ),
+          builder: (context, _) => fromOnboarding
+              ? const OnboardingPage()
+              : Scaffold(
+                  body: TextButton(
+                    onPressed: () => context.push('/restore'),
+                    child: const Text('open'),
+                  ),
+                ),
         ),
         GoRoute(path: '/restore', builder: (_, _) => const RestoreWizardPage()),
       ],
@@ -161,7 +165,15 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('open'));
+    if (fromOnboarding) {
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text('Restore a backup'));
+    } else {
+      await tester.tap(find.text('open'));
+    }
     await tester.pumpAndSettle();
   }
 
@@ -293,6 +305,23 @@ void main() {
     await enter(tester, 'whatever long');
     await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
     await tester.pumpAndSettle();
+    expect(store.written['onboarding_done'], 'true');
+  });
+
+  testWidgets('from onboarding, the result stays until Done, which goes Home', (
+    tester,
+  ) async {
+    reader.results.add(Ok(_session()));
+    await pump(tester, fromOnboarding: true);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Restored 18 items'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Restored 18 items'), findsNothing);
     expect(store.written['onboarding_done'], 'true');
   });
 

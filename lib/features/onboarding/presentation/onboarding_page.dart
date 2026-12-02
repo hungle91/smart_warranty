@@ -66,9 +66,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         l.onboardingStep3Note,
       ),
     ];
-    ref.listen(onboardingDoneProvider, (_, done) {
-      if (done) context.go('/');
-    });
     final free = ref.watch(entitlementProvider) == Entitlement.free;
     final onSetup = _page == steps.length;
     final (noteIcon, note) = onSetup
