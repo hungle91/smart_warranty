@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/entitlements/feature_gate.dart';
 import '../core/env.dart';
+import '../core/widgets/reading_width.dart';
 import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/backup/presentation/backup_wizard_page.dart';
 import '../features/backup/presentation/restore_wizard_page.dart';
@@ -43,6 +44,16 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
+/// A form or reading page. Full-bleed pages (camera, attachment viewer) use
+/// [GoRoute] directly; the tabs are limited by [AppShell].
+GoRoute _reading({
+  required String path,
+  required GoRouterWidgetBuilder builder,
+}) => GoRoute(
+  path: path,
+  builder: (context, state) => ReadingWidth(child: builder(context, state)),
+);
+
 GoRouter createRouter({
   bool Function()? onboardingDone,
   Listenable? refreshListenable,
@@ -58,15 +69,15 @@ GoRouter createRouter({
     return null;
   },
   routes: [
-    GoRoute(
+    _reading(
       path: '/onboarding',
       builder: (context, state) => const OnboardingPage(),
     ),
-    GoRoute(
+    _reading(
       path: '/backup',
       builder: (context, state) => const BackupWizardPage(),
     ),
-    GoRoute(
+    _reading(
       path: '/restore',
       builder: (context, state) => const RestoreWizardPage(),
     ),
@@ -131,27 +142,27 @@ GoRouter createRouter({
         path: '/design-gallery',
         builder: (context, state) => const DesignGalleryPage(),
       ),
-    GoRoute(
+    _reading(
       path: '/reports/export',
       builder: (context, state) => const ReportExportPage(),
     ),
-    GoRoute(
+    _reading(
       path: '/paywall',
       builder: (context, state) => PaywallPage(
         reason: BlockReason.fromCode(state.uri.queryParameters['reason']),
       ),
     ),
-    GoRoute(
+    _reading(
       path: '/reminder/new',
       builder: (context, state) =>
           ReminderFormPage(itemId: state.uri.queryParameters['item']),
     ),
-    GoRoute(
+    _reading(
       path: '/reminder/:id/edit',
       builder: (context, state) =>
           ReminderFormPage(reminderId: state.pathParameters['id']),
     ),
-    GoRoute(
+    _reading(
       path: '/item/new',
       builder: (context, state) =>
           ItemFormPage(fromScan: state.uri.queryParameters['source'] == 'scan'),
@@ -160,26 +171,26 @@ GoRouter createRouter({
       path: '/item/scan-code',
       builder: (context, state) => const CodeScanPage(),
     ),
-    GoRoute(
+    _reading(
       path: '/item/scan-review',
       builder: (context, state) => const ScanReviewPage(),
     ),
-    GoRoute(
+    _reading(
       path: '/item/:id',
       builder: (context, state) =>
           ItemDetailPage(itemId: state.pathParameters['id']!),
     ),
-    GoRoute(
+    _reading(
       path: '/item/:id/reminders',
       builder: (context, state) =>
           RemindersPage(itemId: state.pathParameters['id']!),
     ),
-    GoRoute(
+    _reading(
       path: '/item/:id/support',
       builder: (context, state) =>
           SupportPage(itemId: state.pathParameters['id']!),
     ),
-    GoRoute(
+    _reading(
       path: '/item/:id/edit',
       builder: (context, state) =>
           ItemFormPage(itemId: state.pathParameters['id']),

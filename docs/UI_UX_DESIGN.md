@@ -689,6 +689,8 @@ Nhóm (list M3, mỗi nhóm một tiêu đề):
 
 Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom` đủ cho FAB + bottom bar để nội dung cuối không bị che.
 
+**Trạng thái triển khai (issue #119):** mới làm giai đoạn đầu. Form và trang đọc rộng tối đa 720 dp, căn giữa (`ReadingWidth`); thanh điều hướng dưới, camera và trình xem tệp vẫn tràn màn. **Chưa làm:** `NavigationRail`, lề 24 dp, lưới 2 cột, list–detail 2 cột và form trong dialog/pane. Các phần này chỉ làm sau khi chốt phạm vi và thử trên tablet, kể cả quy tắc `NavigationRail` ở §5.
+
 ---
 
 ## 10. Notification UI
