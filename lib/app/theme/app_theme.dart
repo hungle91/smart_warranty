@@ -33,8 +33,18 @@ ThemeData buildTheme(
     visualDensity: comfort
         ? const VisualDensity(horizontal: 1, vertical: 2)
         : VisualDensity.standard,
-    navigationBarTheme: const NavigationBarThemeData(
+    navigationBarTheme: NavigationBarThemeData(
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return TextStyle(
+          fontSize: 12,
+          height: 16 / 12,
+          letterSpacing: 0.5,
+          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+          color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
+        );
+      }),
     ),
     extensions: [
       dark ? StatusColors.dark : StatusColors.light,

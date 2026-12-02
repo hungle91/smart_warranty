@@ -29,25 +29,22 @@ class AppShell extends ConsumerWidget {
           destinations: [
             NavigationDestination(
               icon: const Icon(AppIcons.house),
+              selectedIcon: const Icon(AppIcons.houseFill),
               label: l.homeTitle,
             ),
             NavigationDestination(
-              icon: Semantics(
-                label: attention > 0 ? l.remBadgeLabel(attention) : null,
-                child: Badge(
-                  isLabelVisible: attention > 0,
-                  label: Text('$attention'),
-                  child: const Icon(AppIcons.bell),
-                ),
-              ),
+              icon: _bell(l, attention, AppIcons.bell),
+              selectedIcon: _bell(l, attention, AppIcons.bellFill),
               label: l.navReminders,
             ),
             NavigationDestination(
               icon: const Icon(AppIcons.chartBar),
+              selectedIcon: const Icon(AppIcons.chartBarFill),
               label: l.navReports,
             ),
             NavigationDestination(
               icon: const Icon(AppIcons.gear),
+              selectedIcon: const Icon(AppIcons.gearFill),
               label: l.settingsTitle,
             ),
           ],
@@ -55,4 +52,13 @@ class AppShell extends ConsumerWidget {
       ),
     );
   }
+
+  Widget _bell(AppLocalizations l, int attention, IconData icon) => Semantics(
+    label: attention > 0 ? l.remBadgeLabel(attention) : null,
+    child: Badge(
+      isLabelVisible: attention > 0,
+      label: Text('$attention'),
+      child: Icon(icon),
+    ),
+  );
 }

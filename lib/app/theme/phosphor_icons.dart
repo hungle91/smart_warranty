@@ -5,6 +5,30 @@ import 'package:material_ui/material_ui.dart';
 /// and codepoints are reused here; add icons by copying from the package's
 /// `phosphor_icons_regular.dart`. Drop this file once the package is fixed.
 abstract final class AppIcons {
+  static const bellFill = IconData(
+    0xe0ce,
+    fontFamily: 'PhosphorFill',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const chartBarFill = IconData(
+    0xe150,
+    fontFamily: 'PhosphorFill',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const gearFill = IconData(
+    0xe270,
+    fontFamily: 'PhosphorFill',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const houseFill = IconData(
+    0xe2c2,
+    fontFamily: 'PhosphorFill',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const armchair = IconData(
     0xe012,
     fontFamily: 'PhosphorRegular',
