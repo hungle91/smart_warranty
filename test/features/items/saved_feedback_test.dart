@@ -6,10 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/core/default_currency.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -27,6 +30,7 @@ void main() {
     Map<String, String> settings = const {},
     int attachmentFailures = 0,
     bool fromDetail = false,
+    ReminderStatus status = ReminderStatus.open,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -51,6 +55,26 @@ void main() {
       ProviderScope(
         overrides: [
           ...attachments.overrides,
+          ...reminderOverrides(
+            FakeReminderStore([
+              if (existing != null)
+                ScheduledReminder(
+                  reminder: Reminder(
+                    id: 'warranty:i1:30',
+                    itemId: 'i1',
+                    type: ReminderType.warrantyAuto,
+                    dueDate: toEpochDay(DateTime(2027, 5, 2)),
+                    status: status,
+                    timeOfDay: 540,
+                    notificationId: 1,
+                    createdAt: DateTime(2026),
+                    updatedAt: DateTime(2026),
+                  ),
+                  itemName: 'Washer',
+                  warrantyEnd: null,
+                ),
+            ]),
+          ),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(existing: existing),
           ),
@@ -109,7 +133,6 @@ void main() {
     tester,
   ) async {
     await saveForm(tester, existing: warranted);
-    // 12 months from 2026-06-01, 30 days before the end.
     expect(
       find.textContaining('Saved Washer\nNext reminder: 5/2/2027'),
       findsOneWidget,
@@ -132,6 +155,11 @@ void main() {
     );
     expect(find.text('Saved Washer'), findsOneWidget);
     expect(find.textContaining('Next reminder'), findsNothing);
+  });
+
+  testWidgets('a reminder already done is not promised', (tester) async {
+    await saveForm(tester, existing: warranted, status: ReminderStatus.done);
+    expect(find.text('Saved Washer'), findsOneWidget);
   });
 
   testWidgets('no View when the form closes back to that item', (tester) async {

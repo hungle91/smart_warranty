@@ -4,46 +4,42 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../core/providers.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
-import '../../reminders/domain/reminder_planner.dart';
 import '../../reminders/presentation/next_reminder_text.dart';
 import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/providers.dart';
-import '../domain/dates.dart';
 import '../domain/item.dart';
 
-/// Closes a form whose item and attachments are written, then reports it.
+/// Attaches the files of a saved item, closes its form, then reports it.
+/// Everything the report needs is taken before the first await, so it still
+/// shows if the form is gone by then.
 Future<void> finishItemSave(
   BuildContext context,
   WidgetRef ref,
   Item item, {
-  required int failedFiles,
+  required Future<int> Function() attach,
 }) async {
   final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final navigator = Navigator.of(context);
   final router = GoRouter.maybeOf(context);
+  final failedFiles = await attach();
   String? next;
   if (context.mounted) {
     HapticFeedback.mediumImpact();
     await maybeShowNotificationPrimer(context, ref, item);
   }
   if (context.mounted) {
-    final settings = ref.read(reminderSettingsProvider);
-    final now = ref.read(clockProvider)();
-    final end = item.warrantyEnd;
-    final plan = planWarrantyReminders(
-      itemId: item.id,
-      warrantyEnd: end == null ? null : toEpochDay(end),
-      offsets: item.reminderOffsetsOverride ?? settings.offsets,
-      enabled: item.remindersEnabled,
-      timeOfDay: settings.timeOfDay,
-      today: toEpochDay(now),
-      now: now,
-      existing: const [],
-    );
-    next = await nextReminderText(context, ref, plan.upserts, now);
+    next = await nextReminderText(context, ref, () async {
+      final stored = await ref
+          .read(reminderStoreProvider)
+          .watchReminders()
+          .first;
+      return [
+        for (final r in stored)
+          if (r.reminder.itemId == item.id) r.reminder,
+      ];
+    });
   }
   if (context.mounted) navigator.pop();
 

@@ -178,9 +178,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
       messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
     } else {
       final next = mounted
-          ? await nextReminderText(context, ref, [
-              saved,
-            ], ref.read(clockProvider)())
+          ? await nextReminderText(context, ref, () async => [saved])
           : null;
       showSavedSnackBar(messenger, [l.savedNamed(saved.title), next]);
     }

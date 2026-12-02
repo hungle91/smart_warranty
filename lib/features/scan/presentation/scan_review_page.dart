@@ -165,16 +165,16 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     switch (outcome) {
       case SubmitDone(:final item):
         _finishing = true;
-        final int failed;
         try {
-          failed = await ref
-              .read(attachmentStripProvider(null).notifier)
-              .apply(item.id);
+          await finishItemSave(
+            context,
+            ref,
+            item,
+            attach: () =>
+                ref.read(attachmentStripProvider(null).notifier).apply(item.id),
+          );
         } finally {
           _finishing = false;
-        }
-        if (mounted) {
-          await finishItemSave(context, ref, item, failedFiles: failed);
         }
       case SubmitInvalid(:final firstField):
         final errors = _form.visibleErrors;

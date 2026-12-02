@@ -366,16 +366,17 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     switch (outcome) {
       case SubmitDone(:final item):
         _finishing = true;
-        final int failed;
         try {
-          failed = await ref
-              .read(attachmentStripProvider(widget.base?.id).notifier)
-              .apply(item.id);
+          await finishItemSave(
+            context,
+            ref,
+            item,
+            attach: () => ref
+                .read(attachmentStripProvider(widget.base?.id).notifier)
+                .apply(item.id),
+          );
         } finally {
           _finishing = false;
-        }
-        if (mounted) {
-          await finishItemSave(context, ref, item, failedFiles: failed);
         }
       case SubmitInvalid(:final firstField):
         _reveal(firstField);

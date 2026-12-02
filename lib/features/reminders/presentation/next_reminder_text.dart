@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/providers.dart';
 import '../domain/notification_plan.dart';
 import '../domain/reminder.dart';
 import '../providers.dart';
@@ -12,14 +13,23 @@ import '../providers.dart';
 Future<String?> nextReminderText(
   BuildContext context,
   WidgetRef ref,
-  Iterable<Reminder> reminders,
-  DateTime now,
+  Future<Iterable<Reminder>> Function() load,
 ) async {
+  if (!ref.read(reminderSettingsProvider).enabled) return null;
+  final now = ref.read(clockProvider)();
+  final permission = ref.read(notificationPermissionProvider);
+  final Iterable<Reminder> reminders;
+  try {
+    reminders = await load();
+  } on Object {
+    // The save already succeeded; only this line is left out.
+    return null;
+  }
   final times = [
     for (final r in reminders)
       if (r.isOpen && fireTimeOf(r).isAfter(now)) fireTimeOf(r),
   ]..sort();
-  if (times.isEmpty || !ref.read(reminderSettingsProvider).enabled) return null;
+  if (times.isEmpty || !context.mounted) return null;
   final l = AppLocalizations.of(context);
   final date = DateFormat.yMd(Localizations.localeOf(context).toString())
       .format(times.first);
@@ -27,6 +37,6 @@ Future<String?> nextReminderText(
     TimeOfDay.fromDateTime(times.first),
     alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
   );
-  final allowed = await ref.read(notificationPermissionProvider).isEnabled();
+  final allowed = await permission.isEnabled();
   return allowed ? l.remNextAt(date, time) : null;
 }
