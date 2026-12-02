@@ -273,6 +273,66 @@ void main() {
     });
   });
 
+  group('hero and quick action', () {
+    testWidgets('without a photo it is a short way to add one', (tester) async {
+      await pumpDetail(tester, [item()]);
+      expect(tester.getSize(find.byType(DetailHero)).height, 80);
+      await tester.tap(find.text('+ Ảnh'));
+      await tester.pumpAndSettle();
+      expect(find.text('Loại tệp'), findsOneWidget);
+    });
+
+    testWidgets('the add-photo row fits the 48 dp box a Hero starts from', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Center(
+              child: SizedBox.square(
+                dimension: 48,
+                child: DetailHero(
+                  itemId: 'i1',
+                  photo: null,
+                  categoryIconKey: null,
+                  onAddPhoto: () {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('tapping the photo opens the viewer', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+        images: {'p1': sampleJpg(w: 160, h: 90)},
+      );
+      await tester.tap(find.byType(DetailHero));
+      await tester.pumpAndSettle();
+      expect(find.text('viewer p1'), findsOneWidget);
+    });
+
+    testWidgets('a single quick action takes the whole row', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('r1', AttachmentKind.receipt, pdf: true)],
+        },
+      );
+      expect(tester.getSize(find.byType(DetailQuickAction)).width, 800 - 32);
+    });
+  });
+
   group('receipt button', () {
     testWidgets('shows when the item has a receipt and opens it', (
       tester,
@@ -544,7 +604,8 @@ void main() {
         comfort: true,
       );
       expect(
-        tester.getSemantics(find.bySemanticsLabel(RegExp('^Ảnh, p1'))),
+        // The hero comes first, the grid tile second; both open the file.
+        tester.getSemantics(find.bySemanticsLabel(RegExp('^Ảnh, p1')).last),
         isSemantics(isButton: true, hasTapAction: true),
       );
       final add = tester.getSemantics(find.bySemanticsLabel('Thêm tệp'));

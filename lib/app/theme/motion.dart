@@ -1,5 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Durations and curves of design 4.4; pass durations through [motionDuration].
+abstract final class Motion {
+  static const fast = Duration(milliseconds: 120);
+  static const base = Duration(milliseconds: 220);
+  static const page = Duration(milliseconds: 300);
+  static const fastCurve = Curves.easeOut;
+  static const curve = Curves.easeOutCubic;
+}
+
 const _reducedMax = Duration(milliseconds: 100);
 
 bool reduceMotion(BuildContext context) =>

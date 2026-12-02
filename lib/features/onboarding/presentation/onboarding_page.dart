@@ -33,8 +33,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   void _go(int page) => _controller.animateToPage(
     page,
-    duration: motionDuration(context, const Duration(milliseconds: 300)),
-    curve: Curves.easeOutCubic,
+    duration: motionDuration(context, Motion.page),
+    curve: Motion.curve,
   );
 
   Future<void> _finish() =>
@@ -159,7 +159,7 @@ class _Dots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final duration = motionDuration(context, const Duration(milliseconds: 120));
+    final duration = motionDuration(context, Motion.fast);
     return Semantics(
       label: label,
       excludeSemantics: true,
@@ -171,7 +171,7 @@ class _Dots extends StatelessWidget {
             for (var i = 0; i < count; i++)
               AnimatedContainer(
                 duration: duration,
-                curve: Curves.easeOut,
+                curve: Motion.fastCurve,
                 width: i == current ? Space.xl : Space.sm,
                 height: Space.sm,
                 margin: const EdgeInsets.symmetric(horizontal: Space.xs),

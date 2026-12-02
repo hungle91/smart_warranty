@@ -42,7 +42,9 @@ void main() {
 
   Future<void> pump(
     WidgetTester tester, {
-    String brand = 'LG',
+    String? brand = 'LG',
+    bool deleted = false,
+    bool comfort = false,
     String device = 'vi_VN',
     Map<String, String> settings = const {},
     SupportLookup? lookup,
@@ -52,8 +54,9 @@ void main() {
       ProviderScope(
         overrides: [
           itemsProvider.overrideWith(
-            (ref) =>
-                Stream.value([Item(id: 'i1', name: 'Tủ lạnh', brand: brand)]),
+            (ref) => Stream.value([
+              if (!deleted) Item(id: 'i1', name: 'Tủ lạnh', brand: brand),
+            ]),
           ),
           initialSettingsProvider.overrideWithValue(settings),
           deviceLocaleProvider.overrideWithValue(device),
@@ -68,7 +71,7 @@ void main() {
         ],
         child: MaterialApp(
           locale: const Locale('vi'),
-          theme: buildTheme(Brightness.light),
+          theme: buildTheme(Brightness.light, comfort: comfort),
           localizationsDelegates: [
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
@@ -97,6 +100,30 @@ void main() {
       Uri.parse('https://www.lg.com/vn/support'),
       Uri.parse('mailto:cs@lg.com'),
     ]);
+  });
+
+  testWidgets('a deleted item says so instead of loading forever', (
+    tester,
+  ) async {
+    await pump(tester, deleted: true);
+    expect(find.text('Không tìm thấy đồ.'), findsOneWidget);
+    expect(find.text('Quay lại'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets('an item without a brand says so', (tester) async {
+    await pump(tester, brand: null);
+    expect(find.text('Đồ này chưa có hãng.'), findsOneWidget);
+    expect(find.text('Quay lại'), findsOneWidget);
+  });
+
+  testWidgets('the country label keeps 16 dp from the edge in Comfort View', (
+    tester,
+  ) async {
+    await pump(tester, comfort: true);
+    final label = tester.getRect(find.text('Quốc gia'));
+    final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
+    expect(width - label.right, greaterThanOrEqualTo(16));
   });
 
   testWidgets('says when the brand is not listed', (tester) async {

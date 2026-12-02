@@ -1147,14 +1147,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get remSnoozedToLastDay => 'Pospuesto al último día';
 
   @override
-  String get remEmptyUpcoming =>
-      'No hay nada que recordarle en los próximos 30 días. ¡Está al día!';
+  String get remEmptyUpcoming => 'No hay recordatorios próximos';
 
   @override
-  String get remEmptyOverdue => 'No hay recordatorios vencidos.';
+  String get remEmptyUpcomingBody =>
+      'Aquí aparecen los recordatorios de garantía y los suyos.';
 
   @override
-  String get remEmptyDone => 'Aún no hay recordatorios completados.';
+  String get remEmptyOverdue => 'No hay recordatorios vencidos';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Aquí aparecen los recordatorios vencidos sin completar.';
+
+  @override
+  String get remEmptyDone => 'No hay recordatorios completados';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Aquí aparecen los recordatorios que marque como hechos.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2584,6 +2595,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get supportStale =>
       'No se pudo obtener una versión más reciente. Se muestran los datos guardados.';
+
+  @override
+  String get supportNeedsBrand => 'Este artículo aún no tiene marca.';
 
   @override
   String supportNoBrand(String brand) {

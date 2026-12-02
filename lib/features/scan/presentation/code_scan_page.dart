@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -61,7 +60,6 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
   Future<void> _onCode(String code) async {
     if (_handling) return;
     _handling = true;
-    HapticFeedback.mediumImpact();
     var navigated = false;
     try {
       navigated = await handleCode(context, ref, code);

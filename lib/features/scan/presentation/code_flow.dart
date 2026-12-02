@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,6 +30,8 @@ Future<bool> handleCode(
   final l = AppLocalizations.of(context);
   final found = await ref.read(itemRepositoryProvider).findByBarcode(trimmed);
   if (!context.mounted) return false;
+  // A failed lookup is not a successful scan, so it does not vibrate.
+  if (found is Ok) HapticFeedback.mediumImpact();
   switch (found) {
     case Err(:final failure):
       ScaffoldMessenger.of(context)

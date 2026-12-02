@@ -1159,14 +1159,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get remSnoozedToLastDay => 'Odłożono do ostatniego dnia';
 
   @override
-  String get remEmptyUpcoming =>
-      'W ciągu 30 najbliższych dni nie ma o czym przypominać. Wszystko pod kontrolą!';
+  String get remEmptyUpcoming => 'Brak nadchodzących przypomnień';
 
   @override
-  String get remEmptyOverdue => 'Brak zaległych przypomnień.';
+  String get remEmptyUpcomingBody =>
+      'Tu pojawią się przypomnienia o gwarancji i własne.';
 
   @override
-  String get remEmptyDone => 'Brak jeszcze wykonanych przypomnień.';
+  String get remEmptyOverdue => 'Brak zaległych przypomnień';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Tu pojawią się przypomnienia po terminie, które nie zostały wykonane.';
+
+  @override
+  String get remEmptyDone => 'Brak wykonanych przypomnień';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Tu pojawią się przypomnienia oznaczone jako wykonane.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2571,6 +2582,9 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get supportStale =>
       'Nie udało się pobrać nowszej wersji. Wyświetlane są zapisane dane.';
+
+  @override
+  String get supportNeedsBrand => 'Ten przedmiot nie ma jeszcze marki.';
 
   @override
   String supportNoBrand(String brand) {

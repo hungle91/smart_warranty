@@ -1136,14 +1136,24 @@ class AppLocalizationsHi extends AppLocalizations {
   String get remSnoozedToLastDay => 'आखिरी दिन तक टाला गया';
 
   @override
-  String get remEmptyUpcoming =>
-      'अगले 30 दिनों में याद दिलाने के लिए कुछ नहीं है। आप सब कुछ संभाले हुए हैं!';
+  String get remEmptyUpcoming => 'कोई आगामी रिमाइंडर नहीं';
 
   @override
-  String get remEmptyOverdue => 'कोई बीता हुआ रिमाइंडर नहीं है।';
+  String get remEmptyUpcomingBody =>
+      'वारंटी और आपके बनाए रिमाइंडर यहाँ दिखेंगे।';
 
   @override
-  String get remEmptyDone => 'अभी कोई रिमाइंडर पूरा नहीं हुआ है।';
+  String get remEmptyOverdue => 'कोई बीता हुआ रिमाइंडर नहीं';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'तारीख निकल चुके अधूरे रिमाइंडर यहाँ दिखेंगे।';
+
+  @override
+  String get remEmptyDone => 'कोई पूरा हुआ रिमाइंडर नहीं';
+
+  @override
+  String get remEmptyDoneBody => 'पूरा चिह्नित किए गए रिमाइंडर यहाँ दिखेंगे।';
 
   @override
   String remBadgeLabel(int count) {
@@ -2534,6 +2544,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get supportStale =>
       'नया संस्करण नहीं मिल सका। सहेजा गया डेटा दिखाया जा रहा है।';
+
+  @override
+  String get supportNeedsBrand => 'इस सामान का ब्रांड अभी नहीं भरा गया है।';
 
   @override
   String supportNoBrand(String brand) {

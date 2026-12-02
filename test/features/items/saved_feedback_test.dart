@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -183,6 +184,28 @@ void main() {
     await saveForm(tester, existing: warranted, fromDetail: true);
     expect(find.textContaining('Saved Washer'), findsOneWidget);
     expect(find.text('View'), findsNothing);
+  });
+
+  testWidgets('only a complete save vibrates', (tester) async {
+    final buzzes = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') buzzes.add(call.arguments);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await saveForm(tester, attachmentFailures: 1);
+    expect(buzzes, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+    await saveForm(tester);
+    expect(buzzes, ['HapticFeedbackType.mediumImpact']);
   });
 
   testWidgets('failed files share the same message', (tester) async {

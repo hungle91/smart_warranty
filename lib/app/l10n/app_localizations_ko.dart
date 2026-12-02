@@ -1110,13 +1110,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get remSnoozedToLastDay => '마지막 날로 미뤘어요';
 
   @override
-  String get remEmptyUpcoming => '앞으로 30일 동안 알릴 내용이 없어요. 잘 관리하고 계세요!';
+  String get remEmptyUpcoming => '예정된 알림 일정이 없어요';
 
   @override
-  String get remEmptyOverdue => '기한이 지난 알림 일정이 없어요.';
+  String get remEmptyUpcomingBody => '보증 및 직접 만든 알림 일정이 여기에 표시돼요.';
 
   @override
-  String get remEmptyDone => '완료한 알림 일정이 아직 없어요.';
+  String get remEmptyOverdue => '지난 알림 일정이 없어요';
+
+  @override
+  String get remEmptyOverdueBody => '기한이 지났지만 완료하지 않은 알림 일정이 여기에 표시돼요.';
+
+  @override
+  String get remEmptyDone => '완료한 알림 일정이 없어요';
+
+  @override
+  String get remEmptyDoneBody => '완료로 표시한 알림 일정이 여기에 표시돼요.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2460,6 +2469,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get supportStale => '새 버전을 받지 못했습니다. 저장된 데이터를 표시합니다.';
+
+  @override
+  String get supportNeedsBrand => '이 물품에는 브랜드가 없어요.';
 
   @override
   String supportNoBrand(String brand) {

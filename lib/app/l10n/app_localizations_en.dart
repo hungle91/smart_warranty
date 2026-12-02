@@ -1145,14 +1145,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remSnoozedToLastDay => 'Snoozed to the last day';
 
   @override
-  String get remEmptyUpcoming =>
-      'Nothing to remind you of in the next 30 days. You are on top of it!';
+  String get remEmptyUpcoming => 'No upcoming reminders';
 
   @override
-  String get remEmptyOverdue => 'No overdue reminders.';
+  String get remEmptyUpcomingBody =>
+      'Warranty and custom reminders appear here.';
 
   @override
-  String get remEmptyDone => 'No completed reminders yet.';
+  String get remEmptyOverdue => 'No overdue reminders';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Reminders past their date that are not done appear here.';
+
+  @override
+  String get remEmptyDone => 'No completed reminders';
+
+  @override
+  String get remEmptyDoneBody => 'Reminders you mark as done appear here.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2565,6 +2575,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supportStale =>
       'Couldn\'t get a newer version. Showing saved data.';
+
+  @override
+  String get supportNeedsBrand => 'This item has no brand yet.';
 
   @override
   String supportNoBrand(String brand) {

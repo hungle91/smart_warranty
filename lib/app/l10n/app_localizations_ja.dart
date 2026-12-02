@@ -1110,13 +1110,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get remSnoozedToLastDay => '最終日までスヌーズしました';
 
   @override
-  String get remEmptyUpcoming => '今後30日間にお知らせする予定はありません。順調です！';
+  String get remEmptyUpcoming => '今後のリマインダーはありません';
 
   @override
-  String get remEmptyOverdue => '期限を過ぎたリマインダーはありません。';
+  String get remEmptyUpcomingBody => '保証とカスタムのリマインダーがここに表示されます。';
 
   @override
-  String get remEmptyDone => '完了したリマインダーはまだありません。';
+  String get remEmptyOverdue => '期限切れのリマインダーはありません';
+
+  @override
+  String get remEmptyOverdueBody => '期日を過ぎて未完了のリマインダーがここに表示されます。';
+
+  @override
+  String get remEmptyDone => '完了したリマインダーはありません';
+
+  @override
+  String get remEmptyDoneBody => '完了にしたリマインダーがここに表示されます。';
 
   @override
   String remBadgeLabel(int count) {
@@ -2460,6 +2469,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get supportStale => '新しい版を取得できませんでした。保存済みのデータを表示しています。';
+
+  @override
+  String get supportNeedsBrand => 'このアイテムにはブランドがありません。';
 
   @override
   String supportNoBrand(String brand) {

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -82,10 +83,37 @@ void main() {
     await tapText(tester, 'Quét mã');
   }
 
+  List<Object?> recordHaptics(WidgetTester tester) {
+    final calls = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') calls.add(call.arguments);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    return calls;
+  }
+
   Finder field(String label) => labeledTextField(label);
 
   String textOf(WidgetTester tester, String label) =>
       tester.widget<TextField>(field(label)).controller!.text;
+
+  testWidgets('a code that was looked up vibrates once', (tester) async {
+    scanned = '8935001234567';
+    final buzzes = recordHaptics(tester);
+    await pumpHome(tester);
+    await openScanner(tester);
+    await tapText(tester, 'fake-scan');
+    expect(buzzes, ['HapticFeedbackType.mediumImpact']);
+  });
 
   testWidgets('a code that matches an item offers to open it', (tester) async {
     scanned = ' 8930000000011 ';

@@ -180,7 +180,8 @@ class _StatusChipState extends ConsumerState<_StatusChip> {
       Scrollable.of(context, axis: Axis.horizontal).position.ensureVisible(
         box,
         alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-        duration: motionDuration(context, const Duration(milliseconds: 200)),
+        duration: motionDuration(context, Motion.base),
+        curve: Motion.curve,
       );
     });
   }

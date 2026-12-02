@@ -1114,14 +1114,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remSnoozedToLastDay => 'Đã hoãn đến ngày cuối';
 
   @override
-  String get remEmptyUpcoming =>
-      'Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!';
+  String get remEmptyUpcoming => 'Chưa có nhắc sắp tới';
 
   @override
-  String get remEmptyOverdue => 'Không có nhắc nào quá hạn.';
+  String get remEmptyUpcomingBody =>
+      'Nhắc bảo hành và nhắc tự tạo sẽ hiện ở đây.';
 
   @override
-  String get remEmptyDone => 'Chưa có nhắc nào hoàn thành.';
+  String get remEmptyOverdue => 'Không có nhắc quá hạn';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Nhắc đã quá hạn mà chưa xong sẽ hiện ở đây.';
+
+  @override
+  String get remEmptyDone => 'Chưa có nhắc hoàn thành';
+
+  @override
+  String get remEmptyDoneBody => 'Nhắc bạn đánh dấu đã xong sẽ hiện ở đây.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2489,6 +2499,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get supportStale =>
       'Không tải được bản mới. Đang hiện dữ liệu đã lưu.';
+
+  @override
+  String get supportNeedsBrand => 'Đồ này chưa có hãng.';
 
   @override
   String supportNoBrand(String brand) {

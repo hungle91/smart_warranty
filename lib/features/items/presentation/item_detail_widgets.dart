@@ -21,11 +21,17 @@ class DetailHero extends ConsumerWidget {
     required this.itemId,
     required this.photo,
     required this.categoryIconKey,
+    required this.onAddPhoto,
+    this.loading = false,
   });
 
   final String itemId;
   final Attachment? photo;
   final String? categoryIconKey;
+  final VoidCallback onAddPhoto;
+
+  /// The files are not listed yet, so there may still be a photo.
+  final bool loading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,38 +41,76 @@ class DetailHero extends ConsumerWidget {
     final bytes = image?.value;
     final showIcon =
         bytes == null && (a == null || (image != null && !image.isLoading));
-    final placeholder = ColoredBox(
-      color: showIcon
-          ? theme.colorScheme.primaryContainer
-          : theme.colorScheme.surfaceContainerHighest,
-      child: showIcon
-          ? Center(
-              child: Icon(
-                classifierIcon(categoryIconKey ?? customCategoryIconKey),
-                size: 64,
-                color: theme.colorScheme.primary,
-              ),
-            )
-          : null,
+    final l = AppLocalizations.of(context);
+    final icon = Icon(
+      classifierIcon(categoryIconKey ?? customCategoryIconKey),
+      size: a == null ? 32 : 64,
+      color: theme.colorScheme.primary,
     );
+    final Widget child;
+    if (a == null && loading) {
+      return const SizedBox(height: 80);
+    }
+    if (a == null) {
+      // No photo: a short row that adds one, not a tall decoration.
+      child = ConstrainedBox(
+        constraints: const BoxConstraints(
+          minHeight: 80,
+          minWidth: double.infinity,
+        ),
+        // Scales down while the Hero flies out of a 48 dp list thumbnail.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              icon,
+              const SizedBox(width: Space.md),
+              Text(
+                l.attachAddPhoto,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    } else if (showIcon) {
+      child = SizedBox(
+        height: 140,
+        width: double.infinity,
+        child: Center(child: icon),
+      );
+    } else {
+      // A photo, or one still loading, keeps 16:9 so the page does not jump.
+      child = AspectRatio(
+        aspectRatio: 16 / 9,
+        child: bytes == null
+            ? null
+            : Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true),
+      );
+    }
+    void open() => context.push('/attachment/${a!.id}');
+    final onTap = a == null ? onAddPhoto : open;
     return motionHero(
       context,
       tag: itemHeroTag(itemId),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(Radii.xl),
-        // A photo, or one still loading, keeps 16:9 so the page does not jump.
-        child: showIcon
-            ? SizedBox(height: 140, width: double.infinity, child: placeholder)
-            : AspectRatio(
-                aspectRatio: 16 / 9,
-                child: bytes != null
-                    ? Image.memory(
-                        bytes,
-                        fit: BoxFit.cover,
-                        gaplessPlayback: true,
-                      )
-                    : placeholder,
-              ),
+      child: Semantics(
+        button: true,
+        label: a == null
+            ? l.attachAddPhoto
+            : '${attachmentKindLabel(l, a.kind)}, ${a.fileName}',
+        onTap: onTap,
+        excludeSemantics: true,
+        child: Material(
+          color: showIcon
+              ? theme.colorScheme.primaryContainer
+              : theme.colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(Radii.xl),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(onTap: onTap, child: child),
+        ),
       ),
     );
   }
@@ -206,7 +250,7 @@ class _ValueText extends StatelessWidget {
       Text(text, style: detailValueStyle(Theme.of(context)));
 }
 
-/// Half-width tonal button under the warranty card (design 07).
+/// Tonal button under the warranty card; two share the row (design 07).
 class DetailQuickAction extends StatelessWidget {
   const DetailQuickAction({
     super.key,

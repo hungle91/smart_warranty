@@ -1973,20 +1973,38 @@ abstract class AppLocalizations {
   /// No description provided for @remEmptyUpcoming.
   ///
   /// In en, this message translates to:
-  /// **'Nothing to remind you of in the next 30 days. You are on top of it!'**
+  /// **'No upcoming reminders'**
   String get remEmptyUpcoming;
+
+  /// No description provided for @remEmptyUpcomingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty and custom reminders appear here.'**
+  String get remEmptyUpcomingBody;
 
   /// No description provided for @remEmptyOverdue.
   ///
   /// In en, this message translates to:
-  /// **'No overdue reminders.'**
+  /// **'No overdue reminders'**
   String get remEmptyOverdue;
+
+  /// No description provided for @remEmptyOverdueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders past their date that are not done appear here.'**
+  String get remEmptyOverdueBody;
 
   /// No description provided for @remEmptyDone.
   ///
   /// In en, this message translates to:
-  /// **'No completed reminders yet.'**
+  /// **'No completed reminders'**
   String get remEmptyDone;
+
+  /// No description provided for @remEmptyDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders you mark as done appear here.'**
+  String get remEmptyDoneBody;
 
   /// No description provided for @remBadgeLabel.
   ///
@@ -4387,6 +4405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t get a newer version. Showing saved data.'**
   String get supportStale;
+
+  /// No description provided for @supportNeedsBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'This item has no brand yet.'**
+  String get supportNeedsBrand;
 
   /// No description provided for @supportNoBrand.
   ///

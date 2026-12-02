@@ -1148,14 +1148,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get remSnoozedToLastDay => 'Posticipato all’ultimo giorno';
 
   @override
-  String get remEmptyUpcoming =>
-      'Niente da ricordare nei prossimi 30 giorni. Sei in regola!';
+  String get remEmptyUpcoming => 'Nessun promemoria in arrivo';
 
   @override
-  String get remEmptyOverdue => 'Nessun promemoria in ritardo.';
+  String get remEmptyUpcomingBody =>
+      'Qui compaiono i promemoria di garanzia e personalizzati.';
 
   @override
-  String get remEmptyDone => 'Ancora nessun promemoria completato.';
+  String get remEmptyOverdue => 'Nessun promemoria scaduto';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Qui compaiono i promemoria scaduti non completati.';
+
+  @override
+  String get remEmptyDone => 'Nessun promemoria completato';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Qui compaiono i promemoria segnati come fatti.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2580,6 +2591,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get supportStale =>
       'Impossibile ottenere una versione più recente. Vengono mostrati i dati salvati.';
+
+  @override
+  String get supportNeedsBrand => 'Questo oggetto non ha ancora una marca.';
 
   @override
   String supportNoBrand(String brand) {

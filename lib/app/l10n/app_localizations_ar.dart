@@ -1171,14 +1171,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remSnoozedToLastDay => 'تم التأجيل إلى آخر يوم';
 
   @override
-  String get remEmptyUpcoming =>
-      'لا شيء لتذكيرك به خلال الـ30 يومًا القادمة. أنت على اطلاع تام!';
+  String get remEmptyUpcoming => 'لا توجد تذكيرات قادمة';
 
   @override
-  String get remEmptyOverdue => 'لا توجد تذكيرات متأخرة.';
+  String get remEmptyUpcomingBody =>
+      'تظهر هنا تذكيرات الضمان والتذكيرات المخصصة.';
 
   @override
-  String get remEmptyDone => 'لا توجد تذكيرات منجزة بعد.';
+  String get remEmptyOverdue => 'لا توجد تذكيرات متأخرة';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'تظهر هنا التذكيرات التي فات موعدها ولم تكتمل.';
+
+  @override
+  String get remEmptyDone => 'لا توجد تذكيرات مكتملة';
+
+  @override
+  String get remEmptyDoneBody => 'تظهر هنا التذكيرات التي تحددها كمنجزة.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2558,6 +2568,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get supportStale =>
       'تعذر الحصول على إصدار أحدث. يتم عرض البيانات المحفوظة.';
+
+  @override
+  String get supportNeedsBrand => 'لا توجد علامة تجارية لهذا الغرض بعد.';
 
   @override
   String supportNoBrand(String brand) {

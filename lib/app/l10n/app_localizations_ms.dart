@@ -1138,14 +1138,25 @@ class AppLocalizationsMs extends AppLocalizations {
   String get remSnoozedToLastDay => 'Ditunda ke hari terakhir';
 
   @override
-  String get remEmptyUpcoming =>
-      'Tiada apa-apa untuk diingatkan dalam 30 hari akan datang. Semuanya terkawal!';
+  String get remEmptyUpcoming => 'Tiada peringatan akan datang';
 
   @override
-  String get remEmptyOverdue => 'Tiada peringatan tertunggak.';
+  String get remEmptyUpcomingBody =>
+      'Peringatan waranti dan tersuai dipaparkan di sini.';
 
   @override
-  String get remEmptyDone => 'Belum ada peringatan yang selesai.';
+  String get remEmptyOverdue => 'Tiada peringatan tertunggak';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Peringatan yang sudah lepas tarikh tetapi belum selesai dipaparkan di sini.';
+
+  @override
+  String get remEmptyDone => 'Tiada peringatan selesai';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Peringatan yang anda tandakan selesai dipaparkan di sini.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2530,6 +2541,9 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get supportStale =>
       'Tidak dapat versi lebih baharu. Memaparkan data yang disimpan.';
+
+  @override
+  String get supportNeedsBrand => 'Item ini belum ada jenama.';
 
   @override
   String supportNoBrand(String brand) {

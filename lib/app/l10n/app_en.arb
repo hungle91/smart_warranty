@@ -801,9 +801,12 @@
   "remDoneSnack": "Marked as done",
   "remSnoozedSevenDays": "Snoozed for 7 days",
   "remSnoozedToLastDay": "Snoozed to the last day",
-  "remEmptyUpcoming": "Nothing to remind you of in the next 30 days. You are on top of it!",
-  "remEmptyOverdue": "No overdue reminders.",
-  "remEmptyDone": "No completed reminders yet.",
+  "remEmptyUpcoming": "No upcoming reminders",
+  "remEmptyUpcomingBody": "Warranty and custom reminders appear here.",
+  "remEmptyOverdue": "No overdue reminders",
+  "remEmptyOverdueBody": "Reminders past their date that are not done appear here.",
+  "remEmptyDone": "No completed reminders",
+  "remEmptyDoneBody": "Reminders you mark as done appear here.",
   "remBadgeLabel": "{count} reminders need attention",
   "@remBadgeLabel": {
     "placeholders": {
@@ -1600,6 +1603,7 @@
     }
   },
   "supportStale": "Couldn't get a newer version. Showing saved data.",
+  "supportNeedsBrand": "This item has no brand yet.",
   "supportNoBrand": "No support details for {brand} yet.",
   "@supportNoBrand": {
     "placeholders": {

@@ -53,8 +53,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     if (target == null || !target.mounted) return;
     Scrollable.ensureVisible(
       target,
-      duration: motionDuration(context, const Duration(milliseconds: 300)),
-      curve: Curves.easeOutCubic,
+      duration: motionDuration(context, Motion.page),
+      curve: Motion.curve,
     );
   });
 

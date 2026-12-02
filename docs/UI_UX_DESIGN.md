@@ -196,7 +196,7 @@ Quy tắc:
 |---|---|---|---|
 | `motion.fast` | 120 ms | `easeOut` | Pressed state, toggle, checkbox |
 | `motion.base` | 220 ms | `Curves.easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip chọn, crossfade |
-| `motion.page` | 300 ms | M3 `emphasized` | Chuyển màn (shared axis), bottom sheet |
+| `motion.page` | 300 ms | `easeOutCubic` | Chuyển màn (shared axis), bottom sheet |
 | `motion.hero` | 350 ms | `emphasizedDecelerate` | Ảnh item: list → detail (Hero) |
 | `motion.stagger` | 40 ms/item, tối đa 8 item | `easeOutCubic` | List lần đầu hiển thị |
 
@@ -208,7 +208,7 @@ Quy tắc:
 
 **Haptic** (`HapticFeedback`):
 - `lightImpact`: chọn chip, đánh dấu Done.
-- `mediumImpact`: lưu thành công, quét được mã.
+- `mediumImpact`: lưu thành công (không rung khi có tệp đính kèm thất bại), tra được mã đã quét.
 - `heavyImpact`: chỉ dùng trước hành động xóa vĩnh viễn.
 
 ### 4.5. Ánh xạ sang Flutter
@@ -498,6 +498,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 ┌─────────────────────────────┐
 │ ←                    ✎   ⋮  │
 │ [ ảnh chính 16:9, Hero ]     │
+│  (chưa có ảnh: hàng "+ Ảnh" 80 dp)
 │ Tivi Samsung 55"             │  titleLarge
 │ Samsung · QA55Q60D           │
 │ ┌─────────────────────────┐ │
@@ -557,7 +558,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Mỗi đồ chỉ hiện 1 card trong "Sắp tới": card lấy mốc gần nhất cho dòng "Nhắc lần tới", dòng nhỏ bên dưới liệt kê các mốc còn lại ("Các lần nhắc sau: 19/11/2026 · 26/11/2026"; Comfort View ẩn dòng này). Nút và vuốt chỉ tác động lên mốc gần nhất; "Đã xong" xong thì card chuyển sang mốc kế tiếp. Số "Sắp tới N" đếm số đồ. Nhắc tùy chỉnh không gộp. Mốc sau đến thì mốc trước tự đóng (không vào "Đã xong"), nên "Quá hạn" không chồng nhiều nhắc của cùng một đồ. Tab "Đã xong" giữ mỗi mốc một dòng.
 - "Đã xong" chỉ đóng nhắc đó; các mốc sau vẫn nhắc. Muốn dừng hẳn: toggle "Nhắc hạn" trong đồ.
 - Sửa hạn bảo hành thì các mốc nhắc được mở lại theo hạn mới.
-- Empty: "Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!"
+- Empty: mỗi tab có tiêu đề ngắn và mô tả đúng phạm vi: sắp tới ("Chưa có nhắc sắp tới"), quá hạn ("Không có nhắc quá hạn"), đã xong ("Chưa có nhắc hoàn thành").
 
 ### 8.10. Báo cáo
 
@@ -612,7 +613,7 @@ Lỗi thường gặp:
 | Trang chủ (chưa có đồ) | Bắt đầu với món đồ đắt nhất | Chụp hóa đơn – chúng tôi sẽ tự điền phần còn lại | [Quét hóa đơn] · Nhập tay |
 | Tìm kiếm không có kết quả | Không tìm thấy "‹từ khóa›" | Thử tên khác hoặc bỏ bớt bộ lọc | [Xóa bộ lọc] |
 | Item không có ảnh | Chưa có ảnh hay hóa đơn | Hóa đơn là bằng chứng khi đi bảo hành | [Thêm hóa đơn] |
-| Nhắc hạn trống | Không có gì cần nhắc | Không có hạn nào trong 30 ngày tới | — |
+| Nhắc hạn trống | Chưa có nhắc sắp tới | Nhắc bảo hành và nhắc tự tạo sẽ hiện ở đây | — |
 | Báo cáo trống | Chưa có dữ liệu để báo cáo | Thêm giá mua để thấy tổng giá trị tài sản | [Thêm đồ] |
 | Mất khóa mã hóa (DB còn, DEK mất) | Mất khóa mã hóa | Không còn đọc được số serial, số hóa đơn, ghi chú và tệp đính kèm. Phần còn lại vẫn giữ được. | [Đặt lại khóa] → hộp thoại liệt kê phần bị xóa và phần giữ lại; sau đó banner gợi ý khôi phục từ bản sao lưu |
 | Không mở được dữ liệu (DB lỗi, đang chạy tạm trong RAM) | Không mở được dữ liệu | Dữ liệu của bạn vẫn còn trên máy, nhưng ứng dụng chưa mở được. Khởi động lại ứng dụng để thử lại. | [Khởi động lại ứng dụng]; sao lưu, khôi phục và nhập CSV bị khóa |
@@ -670,6 +671,8 @@ Nhóm (list M3, mỗi nhóm một tiêu đề):
 8. **Vùng nguy hiểm** (tách riêng, cuối trang, chữ đỏ) – Xóa toàn bộ dữ liệu. Dialog xác nhận yêu cầu gõ "XÓA". Nhắc rằng file sao lưu đã xuất vẫn còn.
 
 ### 8.17. Màn v1.1 – v1.2 (tóm tắt)
+
+Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo kèm nút quay lại.
 
 | Màn | Thiết kế |
 |---|---|

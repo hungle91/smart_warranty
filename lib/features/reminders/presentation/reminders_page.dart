@@ -170,7 +170,11 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       body = switch (_segment) {
         _Segment.upcoming =>
           board.upcoming.isEmpty
-              ? EmptyState(icon: AppIcons.bell, title: l.remEmptyUpcoming)
+              ? EmptyState(
+                  icon: AppIcons.bell,
+                  title: l.remEmptyUpcoming,
+                  description: l.remEmptyUpcomingBody,
+                )
               : ListView(
                   padding: const EdgeInsets.all(Space.lg),
                   children: [
@@ -196,7 +200,11 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                 ),
         _Segment.overdue =>
           board.overdue.isEmpty
-              ? EmptyState(icon: AppIcons.checkCircle, title: l.remEmptyOverdue)
+              ? EmptyState(
+                  icon: AppIcons.checkCircle,
+                  title: l.remEmptyOverdue,
+                  description: l.remEmptyOverdueBody,
+                )
               : ListView(
                   padding: const EdgeInsets.all(Space.lg),
                   children: [
@@ -205,7 +213,11 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                 ),
         _Segment.done =>
           board.done.isEmpty
-              ? EmptyState(icon: AppIcons.bell, title: l.remEmptyDone)
+              ? EmptyState(
+                  icon: AppIcons.bell,
+                  title: l.remEmptyDone,
+                  description: l.remEmptyDoneBody,
+                )
               : ListView(
                   padding: const EdgeInsets.all(Space.lg),
                   children: [

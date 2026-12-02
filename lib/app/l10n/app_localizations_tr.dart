@@ -1133,14 +1133,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remSnoozedToLastDay => 'Son güne ertelendi';
 
   @override
-  String get remEmptyUpcoming =>
-      'Önümüzdeki 30 günde hatırlatılacak bir şey yok. Her şey yolunda!';
+  String get remEmptyUpcoming => 'Yaklaşan hatırlatıcı yok';
 
   @override
-  String get remEmptyOverdue => 'Geciken hatırlatıcı yok.';
+  String get remEmptyUpcomingBody =>
+      'Garanti ve özel hatırlatıcılar burada görünür.';
 
   @override
-  String get remEmptyDone => 'Henüz tamamlanan hatırlatıcı yok.';
+  String get remEmptyOverdue => 'Geciken hatırlatıcı yok';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Tarihi geçmiş ve tamamlanmamış hatırlatıcılar burada görünür.';
+
+  @override
+  String get remEmptyDone => 'Tamamlanan hatırlatıcı yok';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Tamamlandı olarak işaretlediğiniz hatırlatıcılar burada görünür.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2522,6 +2533,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get supportStale =>
       'Daha yeni sürüm alınamadı. Kayıtlı veriler gösteriliyor.';
+
+  @override
+  String get supportNeedsBrand => 'Bu eşyanın henüz markası yok.';
 
   @override
   String supportNoBrand(String brand) {

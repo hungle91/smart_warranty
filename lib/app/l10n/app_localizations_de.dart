@@ -1149,14 +1149,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get remSnoozedToLastDay => 'Auf den letzten Tag verschoben';
 
   @override
-  String get remEmptyUpcoming =>
-      'In den nächsten 30 Tagen gibt es nichts, woran wir Sie erinnern müssen. Alles im Griff!';
+  String get remEmptyUpcoming => 'Keine anstehenden Erinnerungen';
 
   @override
-  String get remEmptyOverdue => 'Keine überfälligen Erinnerungen.';
+  String get remEmptyUpcomingBody =>
+      'Garantie- und eigene Erinnerungen erscheinen hier.';
 
   @override
-  String get remEmptyDone => 'Noch keine erledigten Erinnerungen.';
+  String get remEmptyOverdue => 'Keine überfälligen Erinnerungen';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Überfällige, nicht erledigte Erinnerungen erscheinen hier.';
+
+  @override
+  String get remEmptyDone => 'Keine erledigten Erinnerungen';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Als erledigt markierte Erinnerungen erscheinen hier.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2592,6 +2603,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supportStale =>
       'Keine neuere Version erhalten. Gespeicherte Daten werden angezeigt.';
+
+  @override
+  String get supportNeedsBrand => 'Dieser Gegenstand hat noch keine Marke.';
 
   @override
   String supportNoBrand(String brand) {

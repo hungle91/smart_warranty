@@ -1146,14 +1146,25 @@ class AppLocalizationsNl extends AppLocalizations {
   String get remSnoozedToLastDay => 'Uitgesteld tot de laatste dag';
 
   @override
-  String get remEmptyUpcoming =>
-      'Niets om aan te herinneren de komende 30 dagen. Je bent helemaal bij!';
+  String get remEmptyUpcoming => 'Geen komende herinneringen';
 
   @override
-  String get remEmptyOverdue => 'Geen herinneringen die te laat zijn.';
+  String get remEmptyUpcomingBody =>
+      'Garantie- en eigen herinneringen verschijnen hier.';
 
   @override
-  String get remEmptyDone => 'Nog geen afgeronde herinneringen.';
+  String get remEmptyOverdue => 'Geen herinneringen te laat';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Herinneringen die te laat zijn en niet afgerond, verschijnen hier.';
+
+  @override
+  String get remEmptyDone => 'Geen afgeronde herinneringen';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Herinneringen die je als gedaan markeert, verschijnen hier.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2578,6 +2589,9 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get supportStale =>
       'Kon geen nieuwere versie ophalen. Opgeslagen gegevens worden getoond.';
+
+  @override
+  String get supportNeedsBrand => 'Dit item heeft nog geen merk.';
 
   @override
   String supportNoBrand(String brand) {

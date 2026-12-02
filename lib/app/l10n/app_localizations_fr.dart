@@ -1150,14 +1150,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remSnoozedToLastDay => 'Reporté au dernier jour';
 
   @override
-  String get remEmptyUpcoming =>
-      'Rien à vous rappeler dans les 30 prochains jours. Vous êtes à jour !';
+  String get remEmptyUpcoming => 'Aucun rappel à venir';
 
   @override
-  String get remEmptyOverdue => 'Aucun rappel en retard.';
+  String get remEmptyUpcomingBody =>
+      'Les rappels de garantie et personnalisés s’affichent ici.';
 
   @override
-  String get remEmptyDone => 'Aucun rappel terminé pour le moment.';
+  String get remEmptyOverdue => 'Aucun rappel en retard';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Les rappels en retard non terminés s’affichent ici.';
+
+  @override
+  String get remEmptyDone => 'Aucun rappel terminé';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Les rappels marqués comme faits s’affichent ici.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2590,6 +2601,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get supportStale =>
       'Impossible d\'obtenir une version plus récente. Données enregistrées affichées.';
+
+  @override
+  String get supportNeedsBrand => 'Cet article n’a pas encore de marque.';
 
   @override
   String supportNoBrand(String brand) {

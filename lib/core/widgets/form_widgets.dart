@@ -30,7 +30,8 @@ Future<void> revealField(
   await Scrollable.ensureVisible(
     target,
     alignment: 0.1,
-    duration: motionDuration(context, const Duration(milliseconds: 250)),
+    duration: motionDuration(context, Motion.base),
+    curve: Motion.curve,
   );
   if (target.mounted) focus?.requestFocus();
 }
@@ -511,8 +512,8 @@ class CollapsibleSection extends StatelessWidget {
           ),
         ),
         AnimatedSize(
-          duration: motionDuration(context, const Duration(milliseconds: 220)),
-          curve: Curves.easeOutCubic,
+          duration: motionDuration(context, Motion.base),
+          curve: Motion.curve,
           alignment: Alignment.topCenter,
           child: expanded
               ? Padding(

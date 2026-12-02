@@ -1159,14 +1159,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remSnoozedToLastDay => 'Отложено до последнего дня';
 
   @override
-  String get remEmptyUpcoming =>
-      'В ближайшие 30 дней напоминать не о чем. Всё под контролем!';
+  String get remEmptyUpcoming => 'Нет предстоящих напоминаний';
 
   @override
-  String get remEmptyOverdue => 'Просроченных напоминаний нет.';
+  String get remEmptyUpcomingBody =>
+      'Здесь появятся напоминания о гарантии и ваши собственные.';
 
   @override
-  String get remEmptyDone => 'Выполненных напоминаний пока нет.';
+  String get remEmptyOverdue => 'Нет просроченных напоминаний';
+
+  @override
+  String get remEmptyOverdueBody =>
+      'Здесь появятся просроченные и не выполненные напоминания.';
+
+  @override
+  String get remEmptyDone => 'Нет выполненных напоминаний';
+
+  @override
+  String get remEmptyDoneBody =>
+      'Здесь появятся напоминания, отмеченные выполненными.';
 
   @override
   String remBadgeLabel(int count) {
@@ -2566,6 +2577,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get supportStale =>
       'Не удалось получить новую версию. Показаны сохранённые данные.';
+
+  @override
+  String get supportNeedsBrand => 'У этой вещи пока не указан бренд.';
 
   @override
   String supportNoBrand(String brand) {

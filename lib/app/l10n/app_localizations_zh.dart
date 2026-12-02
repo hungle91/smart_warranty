@@ -1107,13 +1107,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remSnoozedToLastDay => '已推迟到最后一天';
 
   @override
-  String get remEmptyUpcoming => '未来 30 天没有需要提醒的内容。一切尽在掌握！';
+  String get remEmptyUpcoming => '暂无即将到来的提醒';
 
   @override
-  String get remEmptyOverdue => '没有已逾期的提醒。';
+  String get remEmptyUpcomingBody => '保修提醒和自定义提醒会显示在这里。';
 
   @override
-  String get remEmptyDone => '还没有已完成的提醒。';
+  String get remEmptyOverdue => '没有过期的提醒';
+
+  @override
+  String get remEmptyOverdueBody => '已过期但未完成的提醒会显示在这里。';
+
+  @override
+  String get remEmptyDone => '暂无已完成的提醒';
+
+  @override
+  String get remEmptyDoneBody => '你标记为完成的提醒会显示在这里。';
 
   @override
   String remBadgeLabel(int count) {
@@ -2440,6 +2449,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportStale => '无法获取新版本，正在显示已保存的数据。';
 
   @override
+  String get supportNeedsBrand => '此物品还没有品牌。';
+
+  @override
   String supportNoBrand(String brand) {
     return '暂无 $brand 的售后信息。';
   }
@@ -3575,13 +3587,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get remSnoozedToLastDay => '已延後到最後一天';
 
   @override
-  String get remEmptyUpcoming => '未來 30 天沒有需要提醒的事項。一切盡在掌握！';
+  String get remEmptyUpcoming => '尚無即將到來的提醒';
 
   @override
-  String get remEmptyOverdue => '沒有逾期的提醒。';
+  String get remEmptyUpcomingBody => '保固提醒和自訂提醒會顯示在這裡。';
 
   @override
-  String get remEmptyDone => '尚無已完成的提醒。';
+  String get remEmptyOverdue => '沒有逾期的提醒';
+
+  @override
+  String get remEmptyOverdueBody => '已逾期但未完成的提醒會顯示在這裡。';
+
+  @override
+  String get remEmptyDone => '尚無已完成的提醒';
+
+  @override
+  String get remEmptyDoneBody => '你標記為完成的提醒會顯示在這裡。';
 
   @override
   String remBadgeLabel(int count) {
@@ -4909,6 +4930,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get supportStale => '無法取得新版本，正在顯示已儲存的資料。';
+
+  @override
+  String get supportNeedsBrand => '此物品尚未填寫品牌。';
 
   @override
   String supportNoBrand(String brand) {

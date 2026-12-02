@@ -242,18 +242,26 @@ void main() {
 
   testWidgets('the empty states use the agreed wording', (tester) async {
     await pumpPage(tester, const [], locale: 'vi');
+    expect(find.text('Chưa có nhắc sắp tới'), findsOneWidget);
     expect(
-      find.text(
-        'Không có gì cần nhắc trong 30 ngày tới. Bạn đang kiểm soát tốt!',
-      ),
+      find.text('Nhắc bảo hành và nhắc tự tạo sẽ hiện ở đây.'),
       findsOneWidget,
     );
+    expect(find.textContaining('30 ngày'), findsNothing);
     await tester.tap(find.text('Quá hạn (0)'));
     await tester.pumpAndSettle();
-    expect(find.text('Không có nhắc nào quá hạn.'), findsOneWidget);
+    expect(find.text('Không có nhắc quá hạn'), findsOneWidget);
+    expect(
+      find.text('Nhắc đã quá hạn mà chưa xong sẽ hiện ở đây.'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Đã xong'));
     await tester.pumpAndSettle();
-    expect(find.text('Chưa có nhắc nào hoàn thành.'), findsOneWidget);
+    expect(find.text('Chưa có nhắc hoàn thành'), findsOneWidget);
+    expect(
+      find.text('Nhắc bạn đánh dấu đã xong sẽ hiện ở đây.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('tapping a card opens the item', (tester) async {

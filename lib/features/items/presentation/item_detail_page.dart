@@ -139,9 +139,8 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       today,
       expiringSoonDays: ref.watch(expiringSoonDaysProvider),
     );
-    final attachments =
-        ref.watch(itemAttachmentsProvider(item.id)).value ??
-        const <Attachment>[];
+    final listed = ref.watch(itemAttachmentsProvider(item.id)).value;
+    final attachments = listed ?? const <Attachment>[];
     final photo = attachments
         .where((a) => a.kind == AttachmentKind.photo && !a.isPdf)
         .firstOrNull;
@@ -236,6 +235,8 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             itemId: item.id,
             photo: photo,
             categoryIconKey: category?.iconKey,
+            onAddPhoto: () => _addFile(item),
+            loading: listed == null,
           ),
           const SizedBox(height: Space.lg),
           Text(item.name, key: _titleKey, style: theme.textTheme.titleLarge),
@@ -257,9 +258,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             const SizedBox(height: Space.lg),
             Row(
               children: [
-                if (receipt == null)
-                  const Spacer()
-                else
+                if (receipt != null)
                   Expanded(
                     child: DetailQuickAction(
                       icon: AppIcons.receipt,
@@ -268,10 +267,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                           context.push('/attachment/${receipt.id}'),
                     ),
                   ),
-                const SizedBox(width: Space.md),
-                if (hotline == null)
-                  const Spacer()
-                else
+                if (receipt != null && hotline != null)
+                  const SizedBox(width: Space.md),
+                if (hotline != null)
                   Expanded(
                     child: DetailQuickAction(
                       icon: AppIcons.phone,

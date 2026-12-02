@@ -9,6 +9,7 @@ import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../items/providers.dart';
 import '../application/support_loader.dart';
 import '../domain/support_directory.dart';
@@ -25,8 +26,9 @@ class SupportPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final items = ref.watch(itemsProvider).value;
-    final brand = items?.where((i) => i.id == itemId).firstOrNull?.brand;
+    final items = ref.watch(itemsProvider);
+    final item = items.value?.where((i) => i.id == itemId).firstOrNull;
+    final brand = item?.brand?.trim();
     final country = ref.watch(supportCountryProvider);
     return Scaffold(
       appBar: AppBar(
@@ -37,9 +39,18 @@ class SupportPage extends ConsumerWidget {
             icon: AppIcons.globe,
             onPressed: () => _pickCountry(context, ref),
           ),
+          const SizedBox(width: Space.lg),
         ],
       ),
-      body: country == null
+      body: items.hasError
+          ? ErrorState(onRetry: () => ref.invalidate(itemsProvider))
+          : !items.hasValue
+          ? const Center(child: CircularProgressIndicator())
+          : item == null
+          ? DeadEndState(message: l.loadErrNotFound)
+          : brand == null || brand.isEmpty
+          ? DeadEndState(message: l.supportNeedsBrand)
+          : country == null
           ? EmptyState(
               icon: AppIcons.globe,
               title: l.supportCountryNeeded,
@@ -48,8 +59,6 @@ class SupportPage extends ConsumerWidget {
                 child: Text(l.supportChooseCountry),
               ),
             )
-          : brand == null
-          ? const Center(child: CircularProgressIndicator())
           : _Lookup(country: country, brand: brand),
     );
   }

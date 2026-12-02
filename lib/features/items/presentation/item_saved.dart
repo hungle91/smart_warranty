@@ -28,7 +28,7 @@ Future<void> finishItemSave(
   final failedFiles = await attach();
   String? next;
   if (context.mounted) {
-    HapticFeedback.mediumImpact();
+    if (failedFiles == 0) HapticFeedback.mediumImpact();
     await maybeShowNotificationPrimer(context, ref, item);
   }
   if (context.mounted) {

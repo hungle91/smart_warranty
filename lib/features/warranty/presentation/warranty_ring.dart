@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/status_colors.dart';
 
-const ringSweepDuration = Duration(milliseconds: 300);
+const ringSweepDuration = Motion.page;
 
 /// Segmented donut of the warranty statuses (design section 8.2). The
 /// caller supplies the centre text and the spoken label, since the segments
@@ -44,7 +44,7 @@ class WarrantyRing extends StatelessWidget {
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
         duration: motionDuration(context, ringSweepDuration),
-        curve: Curves.easeOutCubic,
+        curve: Motion.curve,
         builder: (context, progress, _) => CustomPaint(
           size: Size.square(size),
           painter: _RingPainter(

@@ -1129,14 +1129,25 @@ class AppLocalizationsTh extends AppLocalizations {
   String get remSnoozedToLastDay => 'เลื่อนไปวันสุดท้ายแล้ว';
 
   @override
-  String get remEmptyUpcoming =>
-      'ไม่มีสิ่งที่ต้องเตือนใน 30 วันข้างหน้า คุณจัดการได้เรียบร้อยแล้ว!';
+  String get remEmptyUpcoming => 'ยังไม่มีการเตือนที่จะถึง';
+
+  @override
+  String get remEmptyUpcomingBody =>
+      'การเตือนประกันและที่คุณสร้างเองจะแสดงที่นี่';
 
   @override
   String get remEmptyOverdue => 'ไม่มีการเตือนที่เกินกำหนด';
 
   @override
+  String get remEmptyOverdueBody =>
+      'การเตือนที่เกินกำหนดและยังไม่เสร็จจะแสดงที่นี่';
+
+  @override
   String get remEmptyDone => 'ยังไม่มีการเตือนที่เสร็จแล้ว';
+
+  @override
+  String get remEmptyDoneBody =>
+      'การเตือนที่คุณทำเครื่องหมายว่าเสร็จจะแสดงที่นี่';
 
   @override
   String remBadgeLabel(int count) {
@@ -2512,6 +2523,9 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get supportStale =>
       'ไม่สามารถรับเวอร์ชันใหม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้';
+
+  @override
+  String get supportNeedsBrand => 'รายการนี้ยังไม่มียี่ห้อ';
 
   @override
   String supportNoBrand(String brand) {
