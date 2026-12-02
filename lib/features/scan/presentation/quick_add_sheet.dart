@@ -17,7 +17,6 @@ import '../../entitlements/providers.dart';
 import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'capture_source.dart';
-import 'code_camera.dart';
 import '../../../core/widgets/app_sheet.dart';
 
 final _log = Logger('QuickAdd');
@@ -72,8 +71,6 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
 
   Future<void> _scanCode() async {
     final router = GoRouter.of(context);
-    final ok = await ensureCodeCamera(context, _gate);
-    if (!ok || !mounted) return;
     Navigator.of(context).pop();
     router.push('/item/scan-code');
   }

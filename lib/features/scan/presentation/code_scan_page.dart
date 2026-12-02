@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
+import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'code_flow.dart';
 import '../../../core/widgets/form_widgets.dart';
 
 const _maxCodeLength = 64;
+const _scrim = Color(0x8C000000);
 
 class CodeScanPage extends ConsumerStatefulWidget {
   const CodeScanPage({super.key});
@@ -17,8 +19,42 @@ class CodeScanPage extends ConsumerStatefulWidget {
   ConsumerState<CodeScanPage> createState() => _CodeScanPageState();
 }
 
-class _CodeScanPageState extends ConsumerState<CodeScanPage> {
+class _CodeScanPageState extends ConsumerState<CodeScanPage>
+    with WidgetsBindingObserver {
   var _handling = false;
+  CameraAccess? _access;
+  var _refused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _checkAccess();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _checkAccess();
+  }
+
+  Future<void> _checkAccess() async {
+    final access = await ref.read(cameraPermissionGateProvider).check();
+    if (mounted) setState(() => _access = access);
+  }
+
+  Future<void> _allow() async {
+    final gate = ref.read(cameraPermissionGateProvider);
+    final result = await gate.request();
+    if (!mounted) return;
+    _refused = result != CameraRequestResult.granted;
+    await _checkAccess();
+  }
 
   /// One code at a time: the camera keeps firing while the sheet is open.
   Future<void> _onCode(String code) async {
@@ -48,6 +84,8 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
+    final access = _access;
+    final camera = access == CameraAccess.granted;
     return Scaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
@@ -55,48 +93,119 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage> {
         title: Text(l.codeScanTitle),
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [_scrim, Color(0x00000000)],
+            ),
+          ),
+        ),
       ),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          ref.watch(codeCameraBuilderProvider)(_onCode),
-          IgnorePointer(
-            child: Center(
-              child: Container(
-                width: 260,
-                height: 260,
-                decoration: BoxDecoration(
-                  border: Border.all(color: scheme.primary, width: 3),
-                  borderRadius: BorderRadius.circular(Radii.lg),
+          if (camera) ref.watch(codeCameraBuilderProvider)(_onCode),
+          if (camera)
+            IgnorePointer(
+              child: Center(
+                child: Container(
+                  width: 260,
+                  height: 260,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: scheme.primary, width: 3),
+                    borderRadius: BorderRadius.circular(Radii.lg),
+                  ),
                 ),
               ),
             ),
-          ),
+          if (access != null && !camera)
+            _NoCamera(
+              blocked: access == CameraAccess.blocked,
+              refused: _refused,
+              onAllow: _allow,
+              onSettings: () =>
+                  ref.read(cameraPermissionGateProvider).openSettings(),
+            ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(Space.lg),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      l.codeScanHint,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyLarge
-                          ?.copyWith(color: Colors.white),
+            child: ColoredBox(
+              color: _scrim,
+              child: SizedBox(
+                width: double.infinity,
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.lg),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (camera) ...[
+                          Text(
+                            l.codeScanHint,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(color: Colors.white),
+                          ),
+                          const SizedBox(height: Space.md),
+                        ],
+                        FilledButton.tonal(
+                          onPressed: _manual,
+                          child: Text(l.codeManual),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: Space.md),
-                    FilledButton.tonal(
-                      onPressed: _manual,
-                      child: Text(l.codeManual),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _NoCamera extends StatelessWidget {
+  const _NoCamera({
+    required this.blocked,
+    required this.refused,
+    required this.onAllow,
+    required this.onSettings,
+  });
+
+  final bool blocked;
+  final bool refused;
+  final VoidCallback onAllow;
+  final VoidCallback onSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final text = blocked
+        ? l.codeBlockedBody
+        : refused
+        ? l.codeDeniedBody
+        : l.codePrimerBody;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(Space.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(color: Colors.white),
+            ),
+            const SizedBox(height: Space.lg),
+            FilledButton(
+              onPressed: blocked ? onSettings : onAllow,
+              child: Text(blocked ? l.openSettings : l.cameraAllow),
+            ),
+          ],
+        ),
       ),
     );
   }

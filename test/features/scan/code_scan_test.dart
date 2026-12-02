@@ -162,7 +162,7 @@ void main() {
     expect(confirm.onPressed, isNull);
   });
 
-  testWidgets('a blocked camera explains itself and opens no scanner', (
+  testWidgets('a blocked camera explains itself and still takes a typed code', (
     tester,
   ) async {
     scanned = '';
@@ -171,5 +171,47 @@ void main() {
     await openScanner(tester);
     expect(find.textContaining('Quyền camera đang bị tắt'), findsOneWidget);
     expect(find.text('fake-scan'), findsNothing);
+
+    await tapText(tester, 'Mở cài đặt');
+    expect(gateway.settingsOpened, 1);
+
+    await tapText(tester, 'Nhập mã thủ công');
+    await tester.enterText(find.byType(TextField), '8930000000011');
+    await tester.pump();
+    await tapText(tester, 'Mở');
+    expect(find.text('Bạn đã lưu Tủ lạnh LG'), findsOneWidget);
+  });
+
+  testWidgets('before asking, the manual entry is already there', (
+    tester,
+  ) async {
+    scanned = '';
+    await pumpHome(tester);
+    gateway.state = CameraPermission.denied;
+    await openScanner(tester);
+    expect(gateway.requests, 0);
+    expect(find.text('Nhập mã thủ công'), findsOneWidget);
+    expect(find.text('fake-scan'), findsNothing);
+  });
+
+  testWidgets('allowing the camera opens the scanner', (tester) async {
+    scanned = '';
+    await pumpHome(tester);
+    gateway.state = CameraPermission.denied;
+    await openScanner(tester);
+    await tapText(tester, 'Cho phép');
+    expect(gateway.requests, 1);
+    expect(find.text('fake-scan'), findsOneWidget);
+  });
+
+  testWidgets('refusing the request keeps the manual entry', (tester) async {
+    scanned = '';
+    await pumpHome(tester);
+    gateway.state = CameraPermission.denied;
+    gateway.onRequest = CameraPermission.denied;
+    await openScanner(tester);
+    await tapText(tester, 'Cho phép');
+    expect(find.textContaining('Chưa có quyền camera'), findsOneWidget);
+    expect(find.text('Nhập mã thủ công'), findsOneWidget);
   });
 }
