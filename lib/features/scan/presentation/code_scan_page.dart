@@ -8,6 +8,7 @@ import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'code_flow.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/reading_width.dart';
 
 const _maxCodeLength = 64;
 const _scrim = Color(0x8C000000);
@@ -188,7 +189,8 @@ class _NoCamera extends StatelessWidget {
         ? l.codeDeniedBody
         : l.codePrimerBody;
     return Center(
-      child: Padding(
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: ReadingWidth.maxWidth),
         padding: const EdgeInsets.all(Space.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
