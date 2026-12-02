@@ -62,8 +62,6 @@ void main() {
   });
 
   test('counts items by warranty end month, month edges included', () async {
-    await add(name: 'early', warrantyEnd: DateTime.utc(2026, 6, 1));
-    await add(name: 'past-this-month', warrantyEnd: DateTime.utc(2026, 6, 10));
     await add(name: 'last-day', warrantyEnd: DateTime.utc(2026, 6, 30));
     await add(name: 'next-first', warrantyEnd: DateTime.utc(2026, 7, 1));
     await add(name: 'year-end', warrantyEnd: DateTime.utc(2026, 12, 31));
@@ -72,12 +70,28 @@ void main() {
     await add(name: 'before', warrantyEnd: DateTime.utc(2026, 5, 31));
     final r = await load();
     final m = {for (final c in r.months) c.year * 100 + c.month: c.count};
-    expect(m[202606], 3);
+    expect(m[202606], 1);
     expect(m[202607], 1);
     expect(m[202612], 1);
     expect(m[202705], 1);
-    expect(r.months.fold(0, (a, b) => a + b.count), 6);
+    expect(r.months.fold(0, (a, b) => a + b.count), 4);
   });
+
+  test(
+    'this month counts from today: before is out, today and after in',
+    () async {
+      await add(name: 'before', warrantyEnd: DateTime.utc(2026, 6, 14));
+      await add(name: 'first', warrantyEnd: DateTime.utc(2026, 6, 1));
+      await add(name: 'today', warrantyEnd: DateTime.utc(2026, 6, 15));
+      await add(name: 'after', warrantyEnd: DateTime.utc(2026, 6, 16));
+      await add(name: 'next', warrantyEnd: DateTime.utc(2026, 7, 2));
+      final r = await load();
+      final m = {for (final c in r.months) c.year * 100 + c.month: c.count};
+      expect(m[202606], 2);
+      expect(m[202607], 1);
+      expect(r.months.fold(0, (a, b) => a + b.count), 3);
+    },
+  );
 
   test('deleted items and items without warranty skip the timeline', () async {
     final gone = await add(name: 'gone', warrantyEnd: DateTime.utc(2026, 8, 1));

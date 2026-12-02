@@ -42,14 +42,13 @@ class DriftReportRepository implements ReportRepository {
               ..orderBy([OrderingTerm.desc(sum)]))
             .get();
 
-    final first = DateTime.utc(today.year, today.month);
     final end = DateTime.utc(today.year, today.month + reportMonths);
     final ends =
         await (_db.selectOnly(i)
               ..addColumns([i.warrantyEnd])
               ..where(
                 i.deletedAt.isNull() &
-                    i.warrantyEnd.isBiggerOrEqualValue(toEpochDay(first)) &
+                    i.warrantyEnd.isBiggerOrEqualValue(day) &
                     i.warrantyEnd.isSmallerThanValue(toEpochDay(end)),
               ))
             .map((r) => r.read(i.warrantyEnd)!)
