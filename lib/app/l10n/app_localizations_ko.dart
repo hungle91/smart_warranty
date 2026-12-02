@@ -601,6 +601,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionShareInfo => '정보 공유';
 
   @override
+  String savedNamed(String name) {
+    return '$name 저장됨';
+  }
+
+  @override
   String get itemDuplicated => '물품을 복제했어요';
 
   @override

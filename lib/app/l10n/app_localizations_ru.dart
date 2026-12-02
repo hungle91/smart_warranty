@@ -633,6 +633,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionShareInfo => 'Поделиться данными';
 
   @override
+  String savedNamed(String name) {
+    return 'Сохранено: $name';
+  }
+
+  @override
   String get itemDuplicated => 'Вещь продублирована';
 
   @override

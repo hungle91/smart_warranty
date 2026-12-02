@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:smart_warranty/features/reminders/domain/notification_permission.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_ports.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
@@ -79,3 +80,18 @@ List<Override> reminderOverrides(
   reminderStoreProvider.overrideWithValue(store),
   rescheduleNotificationsProvider.overrideWithValue(reschedule ?? () async {}),
 ];
+
+class FakeNotificationPermission implements NotificationPermission {
+  FakeNotificationPermission(this.enabled);
+
+  final bool enabled;
+
+  @override
+  Future<bool> isEnabled() async => enabled;
+
+  @override
+  Future<bool> request() async => enabled;
+
+  @override
+  Future<void> openSettings() async {}
+}

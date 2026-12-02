@@ -621,6 +621,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get actionShareInfo => 'Condividi informazioni';
 
   @override
+  String savedNamed(String name) {
+    return '$name salvato';
+  }
+
+  @override
   String get itemDuplicated => 'Oggetto duplicato';
 
   @override

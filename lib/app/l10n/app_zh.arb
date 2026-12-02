@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, other{物品已保存，但有 {count} 个文件未能添加。}}",
   "actionDuplicate": "复制",
   "actionShareInfo": "分享信息",
+  "savedNamed": "已保存{name}",
   "itemDuplicated": "已复制物品",
   "openInvoice": "打开收据",
   "addWarrantyInfo": "添加保修",

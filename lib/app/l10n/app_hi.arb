@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{सामान सहेज लिया गया, लेकिन 1 फ़ाइल अटैच नहीं हो सकी।} other{सामान सहेज लिया गया, लेकिन {count} फ़ाइलें अटैच नहीं हो सकीं।}}",
   "actionDuplicate": "डुप्लिकेट करें",
   "actionShareInfo": "जानकारी शेयर करें",
+  "savedNamed": "{name} सहेजा गया",
   "itemDuplicated": "सामान डुप्लिकेट किया गया",
   "openInvoice": "रसीद खोलें",
   "addWarrantyInfo": "वारंटी जोड़ें",

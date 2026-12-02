@@ -620,6 +620,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionShareInfo => 'Bagikan info';
 
   @override
+  String savedNamed(String name) {
+    return '$name disimpan';
+  }
+
+  @override
   String get itemDuplicated => 'Barang digandakan';
 
   @override

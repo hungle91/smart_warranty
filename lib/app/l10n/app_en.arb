@@ -294,6 +294,14 @@
   },
   "actionDuplicate": "Duplicate",
   "actionShareInfo": "Share info",
+  "savedNamed": "Saved {name}",
+  "@savedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "itemDuplicated": "Item duplicated",
   "openInvoice": "Open receipt",
   "addWarrantyInfo": "Add warranty",

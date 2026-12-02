@@ -634,6 +634,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get actionShareInfo => 'Udostępnij dane';
 
   @override
+  String savedNamed(String name) {
+    return 'Zapisano: $name';
+  }
+
+  @override
   String get itemDuplicated => 'Przedmiot zduplikowano';
 
   @override

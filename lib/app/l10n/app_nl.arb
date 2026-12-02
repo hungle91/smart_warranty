@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{Item opgeslagen, maar 1 bestand kon niet worden bijgevoegd.} other{Item opgeslagen, maar {count} bestanden konden niet worden bijgevoegd.}}",
   "actionDuplicate": "Dupliceren",
   "actionShareInfo": "Gegevens delen",
+  "savedNamed": "{name} opgeslagen",
   "itemDuplicated": "Item gedupliceerd",
   "openInvoice": "Bon openen",
   "addWarrantyInfo": "Garantie toevoegen",

@@ -280,6 +280,7 @@
   },
   "actionDuplicate": "Nhân bản",
   "actionShareInfo": "Chia sẻ thông tin",
+  "savedNamed": "Đã lưu {name}",
   "itemDuplicated": "Đã nhân bản",
   "openInvoice": "Mở hóa đơn",
   "addWarrantyInfo": "Thêm bảo hành",

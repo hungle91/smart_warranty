@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, one{Przedmiot zapisano, ale nie udało się dołączyć {count} pliku.} few{Przedmiot zapisano, ale nie udało się dołączyć {count} plików.} many{Przedmiot zapisano, ale nie udało się dołączyć {count} plików.} other{Przedmiot zapisano, ale nie udało się dołączyć {count} pliku.}}",
   "actionDuplicate": "Duplikuj",
   "actionShareInfo": "Udostępnij dane",
+  "savedNamed": "Zapisano: {name}",
   "itemDuplicated": "Przedmiot zduplikowano",
   "openInvoice": "Otwórz paragon",
   "addWarrantyInfo": "Dodaj gwarancję",

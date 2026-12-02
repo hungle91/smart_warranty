@@ -1171,6 +1171,12 @@ abstract class AppLocalizations {
   /// **'Share info'**
   String get actionShareInfo;
 
+  /// No description provided for @savedNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {name}'**
+  String savedNamed(String name);
+
   /// No description provided for @itemDuplicated.
   ///
   /// In en, this message translates to:

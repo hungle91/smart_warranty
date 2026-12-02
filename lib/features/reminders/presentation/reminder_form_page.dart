@@ -9,11 +9,13 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
 import '../domain/custom_reminder.dart';
 import '../domain/reminder.dart';
 import '../providers.dart';
+import 'next_reminder_text.dart';
 
 /// What a save would write; Back asks only when it differs from the start.
 typedef _Values = ({
@@ -160,7 +162,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
     setState(() => _saving = true);
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final failed = AppLocalizations.of(context).errGeneric;
+    final l = AppLocalizations.of(context);
     final saved = await ref
         .read(reminderControllerProvider)
         .saveCustom(
@@ -172,7 +174,16 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
           repeatDays: _repeatValue,
         );
     // Deleted meanwhile, e.g. from a notification: nothing left to edit.
-    if (saved == null) messenger.showSnackBar(SnackBar(content: Text(failed)));
+    if (saved == null) {
+      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+    } else {
+      final next = mounted
+          ? await nextReminderText(context, ref, [
+              saved,
+            ], ref.read(clockProvider)())
+          : null;
+      showSavedSnackBar(messenger, [l.savedNamed(saved.title), next]);
+    }
     if (mounted) navigator.pop();
   }
 

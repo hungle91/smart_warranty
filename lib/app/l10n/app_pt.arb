@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{Item salvo, mas 1 arquivo não pôde ser anexado.} other{Item salvo, mas {count} arquivos não puderam ser anexados.}}",
   "actionDuplicate": "Duplicar",
   "actionShareInfo": "Compartilhar informações",
+  "savedNamed": "{name} salvo",
   "itemDuplicated": "Item duplicado",
   "openInvoice": "Abrir recibo",
   "addWarrantyInfo": "Adicionar garantia",

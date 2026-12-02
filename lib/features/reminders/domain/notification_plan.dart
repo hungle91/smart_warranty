@@ -65,6 +65,17 @@ class PlannedNotification {
 
 const remindersPayload = 'sw://reminders';
 
+DateTime fireTimeOf(Reminder reminder) {
+  final date = fromEpochDay(reminder.snoozedUntil ?? reminder.dueDate);
+  return DateTime(
+    date.year,
+    date.month,
+    date.day,
+    reminder.timeOfDay ~/ 60,
+    reminder.timeOfDay % 60,
+  );
+}
+
 /// What to schedule for the open reminders (design section 6.3): the nearest
 /// [limit] reminders from [now] on, with reminders firing on the same day
 /// merged into one notification.
@@ -80,14 +91,7 @@ List<PlannedNotification> planNotifications({
     final r = s.reminder;
     if (!r.isOpen) continue;
     final day = r.snoozedUntil ?? r.dueDate;
-    final date = fromEpochDay(day);
-    final fireAt = DateTime(
-      date.year,
-      date.month,
-      date.day,
-      r.timeOfDay ~/ 60,
-      r.timeOfDay % 60,
-    );
+    final fireAt = fireTimeOf(r);
     if (fireAt.isAfter(now)) due.add((source: s, fireAt: fireAt, day: day));
   }
   due.sort((a, b) {

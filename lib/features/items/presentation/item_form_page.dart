@@ -10,22 +10,21 @@ import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
-import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/default_currency.dart';
+import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
-import '../../../core/widgets/form_widgets.dart';
-import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/paywall_card.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/presentation/attachment_strip.dart';
 import '../../entitlements/providers.dart';
-import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/presentation/offsets_sheet.dart';
 import '../../reminders/providers.dart';
 import '../../scan/application/scan_handoff.dart';
@@ -41,6 +40,7 @@ import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../providers.dart';
 import 'item_error_text.dart';
+import 'item_saved.dart';
 
 class ItemFormPage extends ConsumerWidget {
   const ItemFormPage({super.key, this.itemId, this.fromScan = false});
@@ -366,8 +366,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     switch (outcome) {
       case SubmitDone(:final item):
         _finishing = true;
-        final messenger = ScaffoldMessenger.of(context);
-        final navigator = Navigator.of(context);
         final int failed;
         try {
           failed = await ref
@@ -377,14 +375,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
           _finishing = false;
         }
         if (mounted) {
-          HapticFeedback.mediumImpact();
-          await maybeShowNotificationPrimer(context, ref, item);
-        }
-        if (mounted) navigator.pop();
-        if (failed > 0) {
-          messenger.showSnackBar(
-            SnackBar(content: Text(l.attachPartialFail(failed))),
-          );
+          await finishItemSave(context, ref, item, failedFiles: failed);
         }
       case SubmitInvalid(:final firstField):
         _reveal(firstField);

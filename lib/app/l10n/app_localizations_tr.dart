@@ -617,6 +617,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionShareInfo => 'Bilgileri paylaş';
 
   @override
+  String savedNamed(String name) {
+    return '$name kaydedildi';
+  }
+
+  @override
   String get itemDuplicated => 'Eşyanın kopyası oluşturuldu';
 
   @override

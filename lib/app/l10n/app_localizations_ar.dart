@@ -644,6 +644,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionShareInfo => 'مشاركة المعلومات';
 
   @override
+  String savedNamed(String name) {
+    return 'تم حفظ $name';
+  }
+
+  @override
   String get itemDuplicated => 'تم تكرار الغرض';
 
   @override

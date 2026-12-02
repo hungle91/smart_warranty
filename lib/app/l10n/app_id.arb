@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{Barang disimpan, tetapi 1 file tidak dapat dilampirkan.} other{Barang disimpan, tetapi {count} file tidak dapat dilampirkan.}}",
   "actionDuplicate": "Gandakan",
   "actionShareInfo": "Bagikan info",
+  "savedNamed": "{name} disimpan",
   "itemDuplicated": "Barang digandakan",
   "openInvoice": "Buka struk",
   "addWarrantyInfo": "Tambah garansi",

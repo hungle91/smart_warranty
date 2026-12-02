@@ -602,6 +602,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionShareInfo => '情報を共有';
 
   @override
+  String savedNamed(String name) {
+    return '$nameを保存しました';
+  }
+
+  @override
   String get itemDuplicated => 'アイテムを複製しました';
 
   @override

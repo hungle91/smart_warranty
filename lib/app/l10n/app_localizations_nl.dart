@@ -621,6 +621,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get actionShareInfo => 'Gegevens delen';
 
   @override
+  String savedNamed(String name) {
+    return '$name opgeslagen';
+  }
+
+  @override
   String get itemDuplicated => 'Item gedupliceerd';
 
   @override

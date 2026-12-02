@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/semantics.dart' show SemanticsAction;
 import 'package:flutter/services.dart' show SystemChannels;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -10,8 +9,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
-import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/default_currency.dart';
+import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
@@ -673,7 +672,7 @@ void main() {
       await tapSave(tester);
       expect(repo.created, hasLength(1));
       expect(
-        find.text('Đã lưu đồ, nhưng 2 tệp chưa gắn được.'),
+        find.text('Đã lưu Tủ lạnh\nĐã lưu đồ, nhưng 2 tệp chưa gắn được.'),
         findsOneWidget,
       );
     });

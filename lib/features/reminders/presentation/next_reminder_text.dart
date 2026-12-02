@@ -1,0 +1,32 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../domain/notification_plan.dart';
+import '../domain/reminder.dart';
+import '../providers.dart';
+
+/// "Next reminder: …" for the earliest of [reminders] still to fire, or null
+/// when none will: reminders are off or notifications are blocked.
+Future<String?> nextReminderText(
+  BuildContext context,
+  WidgetRef ref,
+  Iterable<Reminder> reminders,
+  DateTime now,
+) async {
+  final times = [
+    for (final r in reminders)
+      if (r.isOpen && fireTimeOf(r).isAfter(now)) fireTimeOf(r),
+  ]..sort();
+  if (times.isEmpty || !ref.read(reminderSettingsProvider).enabled) return null;
+  final l = AppLocalizations.of(context);
+  final date = DateFormat.yMd(Localizations.localeOf(context).toString())
+      .format(times.first);
+  final time = MaterialLocalizations.of(context).formatTimeOfDay(
+    TimeOfDay.fromDateTime(times.first),
+    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+  );
+  final allowed = await ref.read(notificationPermissionProvider).isEnabled();
+  return allowed ? l.remNextAt(date, time) : null;
+}

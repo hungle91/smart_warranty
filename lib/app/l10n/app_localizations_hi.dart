@@ -619,6 +619,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get actionShareInfo => 'जानकारी शेयर करें';
 
   @override
+  String savedNamed(String name) {
+    return '$name सहेजा गया';
+  }
+
+  @override
   String get itemDuplicated => 'सामान डुप्लिकेट किया गया';
 
   @override

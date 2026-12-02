@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, one{Eşya kaydedildi ancak 1 dosya eklenemedi.} other{Eşya kaydedildi ancak {count} dosya eklenemedi.}}",
   "actionDuplicate": "Kopyasını oluştur",
   "actionShareInfo": "Bilgileri paylaş",
+  "savedNamed": "{name} kaydedildi",
   "itemDuplicated": "Eşyanın kopyası oluşturuldu",
   "openInvoice": "Fişi aç",
   "addWarrantyInfo": "Garanti ekle",

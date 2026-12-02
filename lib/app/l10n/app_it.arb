@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{Oggetto salvato, ma 1 file non è stato allegato.} other{Oggetto salvato, ma {count} file non sono stati allegati.}}",
   "actionDuplicate": "Duplica",
   "actionShareInfo": "Condividi informazioni",
+  "savedNamed": "{name} salvato",
   "itemDuplicated": "Oggetto duplicato",
   "openInvoice": "Apri ricevuta",
   "addWarrantyInfo": "Aggiungi garanzia",

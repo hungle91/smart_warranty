@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{Gegenstand gespeichert, aber 1 Datei konnte nicht angehängt werden.} other{Gegenstand gespeichert, aber {count} Dateien konnten nicht angehängt werden.}}",
   "actionDuplicate": "Duplizieren",
   "actionShareInfo": "Infos teilen",
+  "savedNamed": "{name} gespeichert",
   "itemDuplicated": "Gegenstand dupliziert",
   "openInvoice": "Beleg öffnen",
   "addWarrantyInfo": "Garantie hinzufügen",

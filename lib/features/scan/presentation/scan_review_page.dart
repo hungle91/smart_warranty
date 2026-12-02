@@ -9,14 +9,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
-import '../../../core/files/attachment_processor.dart';
 import '../../../core/default_currency.dart';
+import '../../../core/files/attachment_processor.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
-import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/utils/result.dart';
-import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
+import '../../../core/widgets/form_widgets.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -26,7 +26,7 @@ import '../../items/domain/dates.dart';
 import '../../items/domain/item_validation.dart';
 import '../../items/domain/money.dart';
 import '../../items/presentation/item_error_text.dart';
-import '../../reminders/presentation/notification_primer.dart';
+import '../../items/presentation/item_saved.dart';
 import '../application/scan_review_controller.dart';
 import '../domain/form_merger.dart';
 import '../providers.dart';
@@ -165,8 +165,6 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     switch (outcome) {
       case SubmitDone(:final item):
         _finishing = true;
-        final messenger = ScaffoldMessenger.of(context);
-        final navigator = Navigator.of(context);
         final int failed;
         try {
           failed = await ref
@@ -176,14 +174,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
           _finishing = false;
         }
         if (mounted) {
-          HapticFeedback.mediumImpact();
-          await maybeShowNotificationPrimer(context, ref, item);
-        }
-        if (mounted) navigator.pop();
-        if (failed > 0) {
-          messenger.showSnackBar(
-            SnackBar(content: Text(l.attachPartialFail(failed))),
-          );
+          await finishItemSave(context, ref, item, failedFiles: failed);
         }
       case SubmitInvalid(:final firstField):
         final errors = _form.visibleErrors;

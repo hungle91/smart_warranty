@@ -599,6 +599,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionShareInfo => '分享信息';
 
   @override
+  String savedNamed(String name) {
+    return '已保存$name';
+  }
+
+  @override
   String get itemDuplicated => '已复制物品';
 
   @override
@@ -3043,6 +3048,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get actionShareInfo => '分享資訊';
+
+  @override
+  String savedNamed(String name) {
+    return '已儲存$name';
+  }
 
   @override
   String get itemDuplicated => '已複製物品';

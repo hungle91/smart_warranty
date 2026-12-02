@@ -16,8 +16,8 @@ import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 
-import '../../support/finders.dart';
 import '../../support/fakes.dart';
+import '../../support/finders.dart';
 import '../../support/reminder_fakes.dart';
 
 void main() {
@@ -144,6 +144,7 @@ void main() {
     expect(saved.repeatDays, 90);
     expect(rescheduled, 1);
 
+    expect(find.textContaining('Saved Clean the filter'), findsOneWidget);
     expect(find.text('Upcoming (1)'), findsOneWidget);
     expect(find.text('Today'), findsOneWidget);
     expect(find.text('Clean the filter'), findsOneWidget);

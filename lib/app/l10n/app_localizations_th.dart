@@ -614,6 +614,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get actionShareInfo => 'แชร์ข้อมูล';
 
   @override
+  String savedNamed(String name) {
+    return 'บันทึก $name แล้ว';
+  }
+
+  @override
   String get itemDuplicated => 'ทำสำเนารายการสิ่งของแล้ว';
 
   @override

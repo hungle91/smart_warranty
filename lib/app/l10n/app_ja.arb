@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, other{アイテムを保存しましたが、{count}件のファイルを添付できませんでした。}}",
   "actionDuplicate": "複製",
   "actionShareInfo": "情報を共有",
+  "savedNamed": "{name}を保存しました",
   "itemDuplicated": "アイテムを複製しました",
   "openInvoice": "レシートを開く",
   "addWarrantyInfo": "保証を追加",

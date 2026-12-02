@@ -620,6 +620,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get actionShareInfo => 'Kongsi maklumat';
 
   @override
+  String savedNamed(String name) {
+    return '$name disimpan';
+  }
+
+  @override
   String get itemDuplicated => 'Item digandakan';
 
   @override

@@ -623,6 +623,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionShareInfo => 'Partager les infos';
 
   @override
+  String savedNamed(String name) {
+    return '$name enregistré';
+  }
+
+  @override
   String get itemDuplicated => 'Article dupliqué';
 
   @override

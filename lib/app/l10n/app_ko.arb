@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, other{물품은 저장했지만 파일 {count}개를 첨부하지 못했어요.}}",
   "actionDuplicate": "복제",
   "actionShareInfo": "정보 공유",
+  "savedNamed": "{name} 저장됨",
   "itemDuplicated": "물품을 복제했어요",
   "openInvoice": "영수증 열기",
   "addWarrantyInfo": "보증 추가",

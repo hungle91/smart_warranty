@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{บันทึกรายการสิ่งของแล้ว แต่แนบไฟล์ไม่สำเร็จ 1 ไฟล์} other{บันทึกรายการสิ่งของแล้ว แต่แนบไฟล์ไม่สำเร็จ {count} ไฟล์}}",
   "actionDuplicate": "ทำสำเนา",
   "actionShareInfo": "แชร์ข้อมูล",
+  "savedNamed": "บันทึก {name} แล้ว",
   "itemDuplicated": "ทำสำเนารายการสิ่งของแล้ว",
   "openInvoice": "เปิดใบเสร็จ",
   "addWarrantyInfo": "เพิ่มการรับประกัน",

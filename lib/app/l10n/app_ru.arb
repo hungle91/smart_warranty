@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, one{Вещь сохранена, но {count} файл не удалось прикрепить.} few{Вещь сохранена, но {count} файла не удалось прикрепить.} many{Вещь сохранена, но {count} файлов не удалось прикрепить.} other{Вещь сохранена, но {count} файла не удалось прикрепить.}}",
   "actionDuplicate": "Дублировать",
   "actionShareInfo": "Поделиться данными",
+  "savedNamed": "Сохранено: {name}",
   "itemDuplicated": "Вещь продублирована",
   "openInvoice": "Открыть чек",
   "addWarrantyInfo": "Добавить гарантию",

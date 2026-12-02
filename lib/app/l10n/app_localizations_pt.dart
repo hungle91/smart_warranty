@@ -620,6 +620,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get actionShareInfo => 'Compartilhar informações';
 
   @override
+  String savedNamed(String name) {
+    return '$name salvo';
+  }
+
+  @override
   String get itemDuplicated => 'Item duplicado';
 
   @override

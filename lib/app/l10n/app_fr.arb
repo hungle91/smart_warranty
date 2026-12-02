@@ -179,6 +179,7 @@
   "attachPartialFail": "{count, plural, =1{Article enregistré, mais 1 fichier n’a pas pu être joint.} other{Article enregistré, mais {count} fichiers n’ont pas pu être joints.}}",
   "actionDuplicate": "Dupliquer",
   "actionShareInfo": "Partager les infos",
+  "savedNamed": "{name} enregistré",
   "itemDuplicated": "Article dupliqué",
   "openInvoice": "Ouvrir le reçu",
   "addWarrantyInfo": "Ajouter une garantie",

@@ -607,6 +607,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get actionShareInfo => 'Chia sẻ thông tin';
 
   @override
+  String savedNamed(String name) {
+    return 'Đã lưu $name';
+  }
+
+  @override
   String get itemDuplicated => 'Đã nhân bản';
 
   @override
