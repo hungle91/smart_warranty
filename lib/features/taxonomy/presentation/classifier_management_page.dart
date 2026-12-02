@@ -62,6 +62,7 @@ class ClassifierTab extends ConsumerWidget {
                 title: Text(classifierDisplayName(l, c)),
                 subtitle: c.isHidden ? Text(l.hiddenBadge) : null,
                 trailing: PopupMenuButton<_Action>(
+                  tooltip: l.menuActionsFor(classifierDisplayName(l, c)),
                   icon: const Icon(AppIcons.dotsThreeVertical),
                   onSelected: (a) => _onAction(context, ref, c, a),
                   itemBuilder: (_) => [

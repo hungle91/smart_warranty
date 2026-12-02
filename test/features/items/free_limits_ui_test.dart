@@ -209,7 +209,7 @@ void main() {
 
   group('duplicate', () {
     Future<void> tapDuplicate(WidgetTester tester) async {
-      await tester.tap(find.byTooltip('Thêm thao tác'));
+      await tester.tap(find.byTooltip(RegExp('^Thao tác cho ')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Nhân bản'));
       await tester.pumpAndSettle();

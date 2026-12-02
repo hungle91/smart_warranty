@@ -201,7 +201,7 @@
     }
   },
   "actionEdit": "Sửa",
-  "itemMenuTooltip": "Thêm thao tác",
+  "menuActionsFor": "Thao tác cho {name}",
   "statusActive": "Còn bảo hành",
   "statusExpiringSoon": "Sắp hết",
   "statusExpired": "Đã hết",

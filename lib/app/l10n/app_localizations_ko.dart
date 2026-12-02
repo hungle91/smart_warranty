@@ -458,7 +458,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionEdit => '수정';
 
   @override
-  String get itemMenuTooltip => '더보기';
+  String menuActionsFor(String name) {
+    return '$name 작업';
+  }
 
   @override
   String get statusActive => '보증 중';

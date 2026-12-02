@@ -471,7 +471,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get actionEdit => 'Sunting';
 
   @override
-  String get itemMenuTooltip => 'Tindakan lain';
+  String menuActionsFor(String name) {
+    return 'Tindakan untuk $name';
+  }
 
   @override
   String get statusActive => 'Dalam waranti';

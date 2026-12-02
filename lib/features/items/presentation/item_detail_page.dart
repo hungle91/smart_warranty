@@ -204,7 +204,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             onPressed: () => context.push('/item/${item.id}/edit'),
           ),
           PopupMenuButton<_MenuAction>(
-            tooltip: l.itemMenuTooltip,
+            tooltip: l.menuActionsFor(item.name),
             icon: const Icon(AppIcons.dotsThreeVertical),
             onSelected: (a) => _onMenu(a, item, locale, today),
             itemBuilder: (_) => [

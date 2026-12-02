@@ -178,7 +178,7 @@ class _Tile extends StatelessWidget {
                 top: 0,
                 end: 0,
                 child: PopupMenuButton<void>(
-                  tooltip: l.attachRemove,
+                  tooltip: l.menuActionsFor(fileName),
                   padding: EdgeInsets.zero,
                   iconSize: 20,
                   icon: const Icon(AppIcons.dotsThreeVertical),

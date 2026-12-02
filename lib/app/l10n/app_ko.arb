@@ -142,7 +142,7 @@
   "itemRestored": "{name}을(를) 복원했어요",
   "restoreItemSemantics": "{name} 복원",
   "actionEdit": "수정",
-  "itemMenuTooltip": "더보기",
+  "menuActionsFor": "{name} 작업",
   "statusActive": "보증 중",
   "statusExpiringSoon": "곧 만료",
   "statusExpired": "보증 만료",

@@ -476,7 +476,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionEdit => 'Изменить';
 
   @override
-  String get itemMenuTooltip => 'Ещё';
+  String menuActionsFor(String name) {
+    return 'Действия: $name';
+  }
 
   @override
   String get statusActive => 'На гарантии';

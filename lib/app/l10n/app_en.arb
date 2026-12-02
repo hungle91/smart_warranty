@@ -215,7 +215,14 @@
     }
   },
   "actionEdit": "Edit",
-  "itemMenuTooltip": "More actions",
+  "menuActionsFor": "Actions for {name}",
+  "@menuActionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "statusActive": "In warranty",
   "statusExpiringSoon": "Expiring soon",
   "statusExpired": "Expired",

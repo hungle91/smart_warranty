@@ -471,7 +471,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionEdit => 'Ubah';
 
   @override
-  String get itemMenuTooltip => 'Tindakan lainnya';
+  String menuActionsFor(String name) {
+    return 'Tindakan untuk $name';
+  }
 
   @override
   String get statusActive => 'Dalam garansi';

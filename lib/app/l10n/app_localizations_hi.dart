@@ -470,7 +470,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get actionEdit => 'संपादित करें';
 
   @override
-  String get itemMenuTooltip => 'और विकल्प';
+  String menuActionsFor(String name) {
+    return '$name के लिए विकल्प';
+  }
 
   @override
   String get statusActive => 'वारंटी में';

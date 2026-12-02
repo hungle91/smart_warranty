@@ -177,6 +177,7 @@ class ReminderCard extends StatelessWidget {
                     ),
                     if (onEdit != null && onDelete != null)
                       PopupMenuButton<bool>(
+                        tooltip: l.menuActionsFor(title),
                         icon: const Icon(AppIcons.dotsThreeVertical),
                         onSelected: (edit) => edit ? onEdit!() : onDelete!(),
                         itemBuilder: (context) => [

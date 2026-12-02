@@ -459,7 +459,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionEdit => '編集';
 
   @override
-  String get itemMenuTooltip => 'その他の操作';
+  String menuActionsFor(String name) {
+    return '$nameの操作';
+  }
 
   @override
   String get statusActive => '保証期間内';

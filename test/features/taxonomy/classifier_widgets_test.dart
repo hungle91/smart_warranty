@@ -186,6 +186,46 @@ void main() {
     expect(repo.deleted, ['c1']);
   });
 
+  testWidgets('each row menu is labelled with its item name', (tester) async {
+    final handle = tester.ensureSemantics();
+    final repo = _FakeRepo(const [
+      Classifier(
+        id: 'c1',
+        name: 'Đồ cổ',
+        iconKey: 'package',
+        isSystem: false,
+        isHidden: false,
+        sortOrder: 0,
+      ),
+    ]);
+    await tester.pumpWidget(
+      host(
+        const ClassifierManagementPage(),
+        overrides: [
+          classifierRepositoryProvider.overrideWith((ref, kind) => repo),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Thao tác cho Đồ cổ'), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('the delete button uses the error color pair', (tester) async {
+    final theme = buildTheme(Brightness.light);
+    await tester.pumpWidget(
+      host(const DeleteClassifierDialog(name: 'X', count: 0), theme: theme),
+    );
+    final material = tester.widget<Material>(
+      find.descendant(
+        of: find.byType(FilledButton),
+        matching: find.byType(Material),
+      ),
+    );
+    expect(material.color, theme.colorScheme.error);
+    expect(material.textStyle!.color, theme.colorScheme.onError);
+  });
+
   testWidgets('system items have no delete action', (tester) async {
     tester.view.physicalSize = const Size(800, 1800);
     tester.view.devicePixelRatio = 1;

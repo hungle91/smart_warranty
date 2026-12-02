@@ -456,7 +456,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionEdit => '编辑';
 
   @override
-  String get itemMenuTooltip => '更多操作';
+  String menuActionsFor(String name) {
+    return '$name的操作';
+  }
 
   @override
   String get statusActive => '保修中';
@@ -2903,7 +2905,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get actionEdit => '編輯';
 
   @override
-  String get itemMenuTooltip => '更多操作';
+  String menuActionsFor(String name) {
+    return '$name的操作';
+  }
 
   @override
   String get statusActive => '保固中';

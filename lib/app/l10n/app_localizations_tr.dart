@@ -468,7 +468,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionEdit => 'Düzenle';
 
   @override
-  String get itemMenuTooltip => 'Diğer işlemler';
+  String menuActionsFor(String name) {
+    return '$name için işlemler';
+  }
 
   @override
   String get statusActive => 'Garantili';

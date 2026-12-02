@@ -142,7 +142,7 @@
   "itemRestored": "{name} dipulihkan",
   "restoreItemSemantics": "Pulihkan {name}",
   "actionEdit": "Sunting",
-  "itemMenuTooltip": "Tindakan lain",
+  "menuActionsFor": "Tindakan untuk {name}",
   "statusActive": "Dalam waranti",
   "statusExpiringSoon": "Hampir tamat",
   "statusExpired": "Tamat",

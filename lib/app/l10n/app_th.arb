@@ -142,7 +142,7 @@
   "itemRestored": "กู้คืน {name} แล้ว",
   "restoreItemSemantics": "กู้คืน {name}",
   "actionEdit": "แก้ไข",
-  "itemMenuTooltip": "การดำเนินการเพิ่มเติม",
+  "menuActionsFor": "การดำเนินการสำหรับ {name}",
   "statusActive": "อยู่ในประกัน",
   "statusExpiringSoon": "ใกล้หมดประกัน",
   "statusExpired": "หมดประกัน",

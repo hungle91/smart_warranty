@@ -142,7 +142,7 @@
   "itemRestored": "{name} restauré",
   "restoreItemSemantics": "Restaurer {name}",
   "actionEdit": "Modifier",
-  "itemMenuTooltip": "Plus d’actions",
+  "menuActionsFor": "Actions pour {name}",
   "statusActive": "Sous garantie",
   "statusExpiringSoon": "Expire bientôt",
   "statusExpired": "Garantie expirée",

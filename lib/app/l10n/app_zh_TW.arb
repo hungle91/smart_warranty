@@ -142,7 +142,7 @@
   "itemRestored": "已還原 {name}",
   "restoreItemSemantics": "還原 {name}",
   "actionEdit": "編輯",
-  "itemMenuTooltip": "更多操作",
+  "menuActionsFor": "{name}的操作",
   "statusActive": "保固中",
   "statusExpiringSoon": "即將到期",
   "statusExpired": "已過期",

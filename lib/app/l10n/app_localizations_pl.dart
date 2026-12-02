@@ -477,7 +477,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get actionEdit => 'Edytuj';
 
   @override
-  String get itemMenuTooltip => 'Więcej działań';
+  String menuActionsFor(String name) {
+    return 'Działania: $name';
+  }
 
   @override
   String get statusActive => 'Na gwarancji';

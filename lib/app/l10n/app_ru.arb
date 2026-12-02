@@ -142,7 +142,7 @@
   "itemRestored": "Восстановлено: {name}",
   "restoreItemSemantics": "Восстановить: {name}",
   "actionEdit": "Изменить",
-  "itemMenuTooltip": "Ещё",
+  "menuActionsFor": "Действия: {name}",
   "statusActive": "На гарантии",
   "statusExpiringSoon": "Скоро истекает",
   "statusExpired": "Истекла",

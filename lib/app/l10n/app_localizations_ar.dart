@@ -478,7 +478,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionEdit => 'تعديل';
 
   @override
-  String get itemMenuTooltip => 'المزيد من الإجراءات';
+  String menuActionsFor(String name) {
+    return 'إجراءات $name';
+  }
 
   @override
   String get statusActive => 'ضمن الضمان';

@@ -949,11 +949,11 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get actionEdit;
 
-  /// No description provided for @itemMenuTooltip.
+  /// No description provided for @menuActionsFor.
   ///
   /// In en, this message translates to:
-  /// **'More actions'**
-  String get itemMenuTooltip;
+  /// **'Actions for {name}'**
+  String menuActionsFor(String name);
 
   /// No description provided for @statusActive.
   ///

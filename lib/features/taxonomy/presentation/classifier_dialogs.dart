@@ -16,6 +16,7 @@ class DeleteClassifierDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
     return AlertDialog(
       title: Text(l.deleteTitle(name)),
       content: Text(l.deleteConfirmBody(count)),
@@ -25,6 +26,10 @@ class DeleteClassifierDialog extends StatelessWidget {
           child: Text(l.actionCancel),
         ),
         FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: scheme.error,
+            foregroundColor: scheme.onError,
+          ),
           onPressed: () => Navigator.pop(context, true),
           child: Text(l.actionDelete),
         ),

@@ -463,7 +463,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get actionEdit => 'Sửa';
 
   @override
-  String get itemMenuTooltip => 'Thêm thao tác';
+  String menuActionsFor(String name) {
+    return 'Thao tác cho $name';
+  }
 
   @override
   String get statusActive => 'Còn bảo hành';

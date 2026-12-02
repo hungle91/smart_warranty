@@ -142,7 +142,7 @@
   "itemRestored": "تمت استعادة {name}",
   "restoreItemSemantics": "استعادة {name}",
   "actionEdit": "تعديل",
-  "itemMenuTooltip": "المزيد من الإجراءات",
+  "menuActionsFor": "إجراءات {name}",
   "statusActive": "ضمن الضمان",
   "statusExpiringSoon": "ينتهي قريبًا",
   "statusExpired": "منتهي",

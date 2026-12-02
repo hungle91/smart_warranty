@@ -466,7 +466,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get actionEdit => 'แก้ไข';
 
   @override
-  String get itemMenuTooltip => 'การดำเนินการเพิ่มเติม';
+  String menuActionsFor(String name) {
+    return 'การดำเนินการสำหรับ $name';
+  }
 
   @override
   String get statusActive => 'อยู่ในประกัน';

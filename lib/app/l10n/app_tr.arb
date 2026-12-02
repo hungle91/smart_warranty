@@ -142,7 +142,7 @@
   "itemRestored": "{name} geri yüklendi",
   "restoreItemSemantics": "{name} öğesini geri yükle",
   "actionEdit": "Düzenle",
-  "itemMenuTooltip": "Diğer işlemler",
+  "menuActionsFor": "{name} için işlemler",
   "statusActive": "Garantili",
   "statusExpiringSoon": "Yakında bitiyor",
   "statusExpired": "Bitti",

@@ -142,7 +142,7 @@
   "itemRestored": "已恢复 {name}",
   "restoreItemSemantics": "恢复 {name}",
   "actionEdit": "编辑",
-  "itemMenuTooltip": "更多操作",
+  "menuActionsFor": "{name}的操作",
   "statusActive": "保修中",
   "statusExpiringSoon": "即将到期",
   "statusExpired": "保修已过期",
