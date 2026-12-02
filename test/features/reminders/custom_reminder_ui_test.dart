@@ -165,6 +165,7 @@ void main() {
 
   testWidgets('deleting a reminder can be undone', (tester) async {
     await pumpTab(tester, [custom('c1', due: today + 3)]);
+    expect(find.byTooltip('Actions for Clean the filter'), findsOneWidget);
     await tester.tap(find.byIcon(AppIcons.dotsThreeVertical));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));

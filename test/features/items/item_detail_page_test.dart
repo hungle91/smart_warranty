@@ -603,7 +603,7 @@ void main() {
 
   group('menu', () {
     Future<void> openMenu(WidgetTester tester, String entry) async {
-      await tester.tap(find.byTooltip(RegExp('^Thao tác cho ')));
+      await tester.tap(find.byTooltip('Thao tác cho Tủ lạnh LG'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(entry));
       await tester.pumpAndSettle();

@@ -647,6 +647,7 @@ void main() {
       final tile = find.byKey(const ValueKey('existing-a1'));
       expect(tile, findsOneWidget);
       expect(find.byIcon(AppIcons.filePdf), findsOneWidget);
+      expect(find.byTooltip('Thao tác cho bill.pdf'), findsOneWidget);
 
       await tester.tap(
         find.descendant(of: tile, matching: find.byType(PopupMenuButton<void>)),
