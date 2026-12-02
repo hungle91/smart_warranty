@@ -207,7 +207,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byTooltip('Thao tác cho Đồ cổ'), findsOneWidget);
+    expect(
+      tester.getSemantics(find.byIcon(AppIcons.dotsThreeVertical)).tooltip,
+      'Thao tác cho Đồ cổ',
+    );
     handle.dispose();
   });
 
