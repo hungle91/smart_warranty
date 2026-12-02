@@ -128,6 +128,8 @@ void main() {
     expect(find.text('Chào buổi sáng'), findsOneWidget);
     expect(find.text('Thứ Hai, 15/6'), findsOneWidget);
     expect(find.byTooltip('Cài đặt'), findsNothing);
+    // 800 dp window: 40 dp reading-width margin plus the 16 dp padding.
+    expect(tester.getTopLeft(find.text('Chào buổi sáng')).dx, 56);
   });
 
   test('greeting follows the hour of the day', () {

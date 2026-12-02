@@ -34,7 +34,8 @@ class HomeHeader extends ConsumerWidget {
         Space.sm,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        // Stretch keeps the text at the start; a shrunk column gets centred.
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             date,
