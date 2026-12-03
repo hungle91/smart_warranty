@@ -107,3 +107,8 @@ jobs:
           name: debug-symbols
           path: build/symbols
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-debug-symbols
+          path: build/app/outputs/native-debug-symbols/prodRelease/native-debug-symbols.zip
+          if-no-files-found: error

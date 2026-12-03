@@ -813,7 +813,7 @@ Golden UI chỉ so trên Linux (CI); ở nơi khác hoặc khi `test/goldens/` c
 
 - Flavors: `dev` (RevenueCat sandbox; `applicationIdSuffix .dev`, tên "Smart Warranty Dev"), `prod`. Mọi lệnh chạy/build Android cần `--flavor`.
 - Cấu hình bằng `--dart-define-from-file=env/<flavor>.json`: `REVENUECAT_API_KEY`, `SUPPORT_CDN_BASE`, `SUPPORT_PUBKEY`, `TERMS_URL`, `PRIVACY_URL` (đọc qua `lib/core/env.dart`; hiện để trống). Đây là public key/SDK key, không phải secret server. Flavor đọc qua `appFlavor` (`Env.isDevFlavor`).
-- R8/obfuscation: `--obfuscate --split-debug-info=build/symbols`. CI lưu `build/symbols` thành artifact `debug-symbols`.
+- R8/obfuscation: `--obfuscate --split-debug-info=build/symbols`. CI lưu `build/symbols` thành artifact `debug-symbols`. Native `.so` (libflutter, libdartjni...) được strip trong `.aab`; `android/app/build.gradle.kts` đặt `ndk { debugSymbolLevel = "FULL" }` cho release để AGP sinh `native-debug-symbols.zip`, CI lưu thành artifact `native-debug-symbols`. Khi phát hành `.aab` lên Play Console, tải kèm `native-debug-symbols.zip` (và `build/symbols` cho Dart) để xử lý cảnh báo về debug symbols.
 - CI (`.github/workflows/ci.yml`, Flutter 3.50.1, JDK 21):
   1. `dart format --set-exit-if-changed`
   2. `dart analyze`
