@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
@@ -304,7 +305,16 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                 width: double.infinity,
                 child: SegmentedButton<_Segment>(
                   showSelectedIcon: false,
+                  direction: textScaleAtLeast(context, 1.3)
+                      ? Axis.vertical
+                      : Axis.horizontal,
                   style: SegmentedButton.styleFrom(
+                    // The default pill clips the corners of stacked segments.
+                    shape: textScaleAtLeast(context, 1.3)
+                        ? RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(Radii.lg),
+                          )
+                        : null,
                     side: BorderSide(color: theme.colorScheme.outline),
                     selectedBackgroundColor: theme.colorScheme.primaryContainer,
                     selectedForegroundColor:
@@ -353,6 +363,29 @@ class _NotificationsOffBanner extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final status = theme.extension<StatusColors>()!;
+    final message = [
+      ExcludeSemantics(
+        child: Icon(AppIcons.warningCircle, color: status.expiringSoon.fg),
+      ),
+      const SizedBox(width: Space.sm),
+      Expanded(
+        child: Text(
+          l.remBannerOff,
+          style: TextStyle(color: status.expiringSoon.fg),
+        ),
+      ),
+    ];
+    final enable = TextButton(
+      style: TextButton.styleFrom(
+        foregroundColor: status.expiringSoon.fg,
+        textStyle: const TextStyle(
+          fontWeight: FontWeight.w700,
+          decoration: TextDecoration.underline,
+        ),
+      ),
+      onPressed: onEnable,
+      child: Text(l.remBannerEnable),
+    );
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         Space.lg,
@@ -368,34 +401,18 @@ class _NotificationsOffBanner extends StatelessWidget {
             horizontal: Space.md,
             vertical: Space.sm,
           ),
-          child: Row(
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  AppIcons.warningCircle,
-                  color: status.expiringSoon.fg,
-                ),
-              ),
-              const SizedBox(width: Space.sm),
-              Expanded(
-                child: Text(
-                  l.remBannerOff,
-                  style: TextStyle(color: status.expiringSoon.fg),
-                ),
-              ),
-              TextButton(
-                style: TextButton.styleFrom(
-                  foregroundColor: status.expiringSoon.fg,
-                  textStyle: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-                onPressed: onEnable,
-                child: Text(l.remBannerEnable),
-              ),
-            ],
-          ),
+          child: textScaleAtLeast(context, 1.3)
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(children: message),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: enable,
+                    ),
+                  ],
+                )
+              : Row(children: [...message, enable]),
         ),
       ),
     );

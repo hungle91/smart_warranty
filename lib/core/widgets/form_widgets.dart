@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/theme/comfort.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/phosphor_icons.dart';
 import '../../app/theme/app_theme.dart';
@@ -424,13 +425,24 @@ class PrimaryBar extends StatelessWidget {
         icon: secondaryIcon == null ? null : Icon(secondaryIcon, size: 20),
         label: Text(secondaryLabel!),
       );
-      button = Row(
-        children: [
-          Expanded(child: secondary),
-          const SizedBox(width: Space.md),
-          Expanded(flex: even ? 1 : 2, child: button),
-        ],
-      );
+      // Side by side, large text breaks the labels inside a word.
+      button = textScaleAtLeast(context, 1.3)
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                button,
+                const SizedBox(height: Space.sm),
+                secondary,
+              ],
+            )
+          : Row(
+              children: [
+                Expanded(child: secondary),
+                const SizedBox(width: Space.md),
+                Expanded(flex: even ? 1 : 2, child: button),
+              ],
+            );
     }
     if (!docked) {
       return Material(

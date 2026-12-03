@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
@@ -201,20 +202,15 @@ class _ContentStep extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _Stat(value: '${estimate.items}', label: l.backupStatItems),
-                    const SizedBox(width: Space.sm),
-                    _Stat(value: '${estimate.files}', label: l.backupStatFiles),
-                    const SizedBox(width: Space.sm),
-                    // "180 MB" splits into the number and its unit.
-                    _Stat(
-                      value: size == null ? '—' : '~${size.split(' ').first}',
-                      label: size?.split(' ').last ?? l.backupNotEstimated,
-                    ),
-                  ],
-                ),
+                _StatGroup([
+                  _Stat(value: '${estimate.items}', label: l.backupStatItems),
+                  _Stat(value: '${estimate.files}', label: l.backupStatFiles),
+                  // "180 MB" splits into the number and its unit.
+                  _Stat(
+                    value: size == null ? '—' : '~${size.split(' ').first}',
+                    label: size?.split(' ').last ?? l.backupNotEstimated,
+                  ),
+                ]),
                 if (last.hasValue) ...[
                   const SizedBox(height: Space.lg),
                   Divider(height: 1, color: theme.colorScheme.outlineVariant),
@@ -302,6 +298,25 @@ class _ContentStep extends ConsumerWidget {
   }
 }
 
+/// Three columns, or one when large text would break their words.
+class _StatGroup extends StatelessWidget {
+  const _StatGroup(this.stats);
+
+  final List<Widget> stats;
+
+  @override
+  Widget build(BuildContext context) {
+    if (textScaleAtLeast(context, 1.3)) {
+      return Column(spacing: Space.md, children: stats);
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.sm,
+      children: [for (final stat in stats) Expanded(child: stat)],
+    );
+  }
+}
+
 class _Stat extends StatelessWidget {
   const _Stat({required this.value, required this.label});
 
@@ -311,26 +326,24 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Expanded(
-      child: MergeSemantics(
-        child: Column(
-          children: [
-            Text(
-              value,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.headlineSmall!.copyWith(
-                fontFeatures: _tabular,
-              ),
+    return MergeSemantics(
+      child: Column(
+        children: [
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall!.copyWith(
+              fontFeatures: _tabular,
             ),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium!.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+          ),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium!.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
