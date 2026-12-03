@@ -750,5 +750,8 @@
   "csvViewItems": "Zobacz przedmioty",
   "csvExporting": "Eksportowanie…",
   "paywallLoading": "Wczytywanie planów…",
-  "lockTimeoutNeedsLock": "Włącz blokadę aplikacji, aby ustawić ten czas"
+  "lockTimeoutNeedsLock": "Włącz blokadę aplikacji, aby ustawić ten czas",
+  "reportsEmptyTitle": "Brak danych do raportów",
+  "reportsEmptyBody": "Dodaj przedmioty i ich ceny, aby zobaczyć łączną wartość i terminy końca gwarancji.",
+  "csvPickHint": "Kolumna z nazwą jest wymagana. Przed zapisaniem zobaczysz podgląd."
 }

@@ -4525,6 +4525,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn on App Lock to set this time'**
   String get lockTimeoutNeedsLock;
+
+  /// No description provided for @reportsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No report data yet'**
+  String get reportsEmptyTitle;
+
+  /// No description provided for @reportsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items and their prices to see total value and when warranties end.'**
+  String get reportsEmptyBody;
+
+  /// No description provided for @csvPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The name column is required. You will see a preview before anything is saved.'**
+  String get csvPickHint;
 }
 
 class _AppLocalizationsDelegate

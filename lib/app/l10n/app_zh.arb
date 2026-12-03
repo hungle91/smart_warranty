@@ -750,5 +750,8 @@
   "csvViewItems": "查看物品",
   "csvExporting": "正在导出…",
   "paywallLoading": "正在加载套餐…",
-  "lockTimeoutNeedsLock": "开启应用锁后才能设置此时间"
+  "lockTimeoutNeedsLock": "开启应用锁后才能设置此时间",
+  "reportsEmptyTitle": "暂无报告数据",
+  "reportsEmptyBody": "添加物品及价格，即可查看总价值和保修到期时间。",
+  "csvPickHint": "名称列为必填。保存前会先显示预览。"
 }

@@ -2505,6 +2505,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => '开启应用锁后才能设置此时间';
+
+  @override
+  String get reportsEmptyTitle => '暂无报告数据';
+
+  @override
+  String get reportsEmptyBody => '添加物品及价格，即可查看总价值和保修到期时间。';
+
+  @override
+  String get csvPickHint => '名称列为必填。保存前会先显示预览。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5020,4 +5029,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get lockTimeoutNeedsLock => '開啟 App 鎖定後才能設定此時間';
+
+  @override
+  String get reportsEmptyTitle => '尚無報告資料';
+
+  @override
+  String get reportsEmptyBody => '新增物品與價格，即可查看總價值與保固到期時間。';
+
+  @override
+  String get csvPickHint => '名稱欄為必填。儲存前會先顯示預覽。';
 }

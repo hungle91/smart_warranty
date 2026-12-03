@@ -59,9 +59,9 @@ class ReportsPage extends ConsumerWidget {
               child: report.when(
                 data: (r) => r.itemCount == 0
                     ? EmptyState(
-                        icon: AppIcons.package,
-                        title: l.emptyHomeTitle,
-                        description: l.emptyHomeBody,
+                        icon: AppIcons.chartBar,
+                        title: l.reportsEmptyTitle,
+                        description: l.reportsEmptyBody,
                         action: FilledButton(
                           onPressed: () => showQuickAdd(context),
                           child: Text(l.emptyHomeAction),

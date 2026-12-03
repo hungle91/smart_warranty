@@ -750,5 +750,8 @@
   "csvViewItems": "查看物品",
   "csvExporting": "匯出中…",
   "paywallLoading": "方案載入中…",
-  "lockTimeoutNeedsLock": "開啟 App 鎖定後才能設定此時間"
+  "lockTimeoutNeedsLock": "開啟 App 鎖定後才能設定此時間",
+  "reportsEmptyTitle": "尚無報告資料",
+  "reportsEmptyBody": "新增物品與價格，即可查看總價值與保固到期時間。",
+  "csvPickHint": "名稱欄為必填。儲存前會先顯示預覽。"
 }

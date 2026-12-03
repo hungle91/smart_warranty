@@ -750,5 +750,8 @@
   "csvViewItems": "Lihat item",
   "csvExporting": "Mengeksport…",
   "paywallLoading": "Memuatkan pelan…",
-  "lockTimeoutNeedsLock": "Hidupkan kunci aplikasi untuk menetapkan masa ini"
+  "lockTimeoutNeedsLock": "Hidupkan kunci aplikasi untuk menetapkan masa ini",
+  "reportsEmptyTitle": "Belum ada data laporan",
+  "reportsEmptyBody": "Tambah item dan harganya untuk melihat jumlah nilai dan bila waranti tamat.",
+  "csvPickHint": "Lajur nama diperlukan. Anda akan melihat pratonton sebelum apa-apa disimpan."
 }

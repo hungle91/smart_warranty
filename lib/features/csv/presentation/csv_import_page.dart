@@ -81,6 +81,8 @@ class CsvImportPage extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     return [
       Text(l.csvPickPrompt),
+      const SizedBox(height: Space.sm),
+      Text(l.csvPickHint),
       if (s.fileError != null)
         Padding(
           padding: const EdgeInsets.only(top: Space.md),

@@ -2666,4 +2666,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'App-Sperre aktivieren, um diese Zeit festzulegen';
+
+  @override
+  String get reportsEmptyTitle => 'Noch keine Berichtsdaten';
+
+  @override
+  String get reportsEmptyBody =>
+      'Füge Gegenstände mit Preis hinzu, um den Gesamtwert und das Ende der Garantien zu sehen.';
+
+  @override
+  String get csvPickHint =>
+      'Die Namensspalte ist erforderlich. Vor dem Speichern siehst du eine Vorschau.';
 }

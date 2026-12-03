@@ -306,6 +306,11 @@ void main() {
     expect(find.text('The file has no data rows.'), findsNothing);
   });
 
+  testWidgets('the first step says what the file needs', (tester) async {
+    await pump(tester);
+    expect(find.textContaining('name column is required'), findsOneWidget);
+  });
+
   testWidgets('closing the file dialog is not an error', (tester) async {
     picker.next = const Ok(null);
     await pump(tester);

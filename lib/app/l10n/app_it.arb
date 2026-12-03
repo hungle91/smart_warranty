@@ -750,5 +750,8 @@
   "csvViewItems": "Vedi oggetti",
   "csvExporting": "Esportazione…",
   "paywallLoading": "Caricamento dei piani…",
-  "lockTimeoutNeedsLock": "Attiva il blocco dell’app per impostare questo tempo"
+  "lockTimeoutNeedsLock": "Attiva il blocco dell’app per impostare questo tempo",
+  "reportsEmptyTitle": "Ancora nessun dato per i report",
+  "reportsEmptyBody": "Aggiungi oggetti con il prezzo per vedere il valore totale e la scadenza delle garanzie.",
+  "csvPickHint": "La colonna del nome è obbligatoria. Vedrai un’anteprima prima di salvare."
 }

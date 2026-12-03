@@ -2636,4 +2636,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => 'Turn on App Lock to set this time';
+
+  @override
+  String get reportsEmptyTitle => 'No report data yet';
+
+  @override
+  String get reportsEmptyBody =>
+      'Add items and their prices to see total value and when warranties end.';
+
+  @override
+  String get csvPickHint =>
+      'The name column is required. You will see a preview before anything is saved.';
 }

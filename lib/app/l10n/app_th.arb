@@ -750,5 +750,8 @@
   "csvViewItems": "ดูรายการ",
   "csvExporting": "กำลังส่งออก…",
   "paywallLoading": "กำลังโหลดแพ็กเกจ…",
-  "lockTimeoutNeedsLock": "เปิดล็อกแอปเพื่อตั้งเวลานี้"
+  "lockTimeoutNeedsLock": "เปิดล็อกแอปเพื่อตั้งเวลานี้",
+  "reportsEmptyTitle": "ยังไม่มีข้อมูลรายงาน",
+  "reportsEmptyBody": "เพิ่มรายการและราคาเพื่อดูมูลค่ารวมและวันหมดประกัน",
+  "csvPickHint": "ต้องมีคอลัมน์ชื่อ คุณจะเห็นตัวอย่างก่อนบันทึกข้อมูลใด ๆ"
 }

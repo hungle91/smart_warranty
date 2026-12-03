@@ -2627,4 +2627,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => 'فعّل قفل التطبيق لتحديد هذا الوقت';
+
+  @override
+  String get reportsEmptyTitle => 'لا توجد بيانات للتقارير بعد';
+
+  @override
+  String get reportsEmptyBody =>
+      'أضف الأغراض وأسعارها لعرض القيمة الإجمالية ومواعيد انتهاء الضمان.';
+
+  @override
+  String get csvPickHint => 'عمود الاسم مطلوب. ستظهر لك معاينة قبل حفظ أي شيء.';
 }

@@ -750,5 +750,8 @@
   "csvViewItems": "Ver artículos",
   "csvExporting": "Exportando…",
   "paywallLoading": "Cargando planes…",
-  "lockTimeoutNeedsLock": "Activa el bloqueo de la aplicación para elegir este tiempo"
+  "lockTimeoutNeedsLock": "Activa el bloqueo de la aplicación para elegir este tiempo",
+  "reportsEmptyTitle": "Aún no hay datos para informes",
+  "reportsEmptyBody": "Añade artículos y sus precios para ver el valor total y cuándo terminan las garantías.",
+  "csvPickHint": "La columna del nombre es obligatoria. Verás una vista previa antes de guardar nada."
 }

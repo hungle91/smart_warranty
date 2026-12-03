@@ -15,6 +15,7 @@ import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reports/application/report_export_controller.dart';
 import 'package:smart_warranty/features/reports/domain/insurance_report.dart';
@@ -290,6 +291,20 @@ void main() {
     expect(builder.jobs.single.cancelled, isTrue);
     expect(shared, isEmpty);
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('the status scope offers the items with time left', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Status'));
+    await settle(tester);
+    await tester.tap(find.byType(DropdownButtonFormField<StatusFilter>));
+    await settle(tester);
+    await tester.tap(find.text('Plenty of time left').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await settle(tester);
+    expect(find.text('Plenty of time left'), findsOneWidget);
   });
 
   testWidgets('changing scope and options reaches the builder', (tester) async {

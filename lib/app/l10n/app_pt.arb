@@ -750,5 +750,8 @@
   "csvViewItems": "Ver itens",
   "csvExporting": "Exportando…",
   "paywallLoading": "Carregando planos…",
-  "lockTimeoutNeedsLock": "Ative o bloqueio do app para definir esse tempo"
+  "lockTimeoutNeedsLock": "Ative o bloqueio do app para definir esse tempo",
+  "reportsEmptyTitle": "Ainda sem dados para relatórios",
+  "reportsEmptyBody": "Adicione itens e seus preços para ver o valor total e quando as garantias terminam.",
+  "csvPickHint": "A coluna do nome é obrigatória. Você verá uma prévia antes de salvar."
 }

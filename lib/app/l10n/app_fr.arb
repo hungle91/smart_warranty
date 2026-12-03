@@ -750,5 +750,8 @@
   "csvViewItems": "Voir les articles",
   "csvExporting": "Exportation…",
   "paywallLoading": "Chargement des offres…",
-  "lockTimeoutNeedsLock": "Activez le verrouillage de l’application pour choisir ce délai"
+  "lockTimeoutNeedsLock": "Activez le verrouillage de l’application pour choisir ce délai",
+  "reportsEmptyTitle": "Pas encore de données",
+  "reportsEmptyBody": "Ajoutez des articles et leur prix pour voir la valeur totale et la fin des garanties.",
+  "csvPickHint": "La colonne du nom est obligatoire. Un aperçu s’affiche avant tout enregistrement."
 }

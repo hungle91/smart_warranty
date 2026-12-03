@@ -1603,5 +1603,8 @@
   "csvViewItems": "View items",
   "csvExporting": "Exporting…",
   "paywallLoading": "Loading plans…",
-  "lockTimeoutNeedsLock": "Turn on App Lock to set this time"
+  "lockTimeoutNeedsLock": "Turn on App Lock to set this time",
+  "reportsEmptyTitle": "No report data yet",
+  "reportsEmptyBody": "Add items and their prices to see total value and when warranties end.",
+  "csvPickHint": "The name column is required. You will see a preview before anything is saved."
 }
