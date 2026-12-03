@@ -2033,11 +2033,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette sauvegarde a été créée par une version plus récente de l’application. Mettez l’application à jour et réessayez.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added nouveaux articles · $existing déjà présents (ignorés) · $missing photos manquantes';
-  }
-
-  @override
   String get restoreNoFiles =>
       'Cette sauvegarde ne contient ni photos ni reçus.';
 
@@ -2178,11 +2173,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'Importation impossible. Rien n’a été ajouté.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Ajoutés $added · Doublons $duplicates · Erreurs $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2630,4 +2620,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Choisir le pays';
+
+  @override
+  String get restoreStepFile => 'Fichier';
+
+  @override
+  String get restoreStepReview => 'Vérification';
+
+  @override
+  String get restorePreviewNew => 'Nouveaux articles';
+
+  @override
+  String get restorePreviewExisting => 'Déjà présents';
+
+  @override
+  String get restorePreviewMissing => 'Fichiers manquants ou endommagés';
+
+  @override
+  String get restorePreviewKept => 'Conservés tels quels';
+
+  @override
+  String get restorePreviewUpdated =>
+      'Mis à jour si la sauvegarde est plus récente';
+
+  @override
+  String get csvResultAdded => 'Ajoutés';
+
+  @override
+  String get csvResultDuplicates => 'Doublons';
+
+  @override
+  String get csvResultErrors => 'Erreurs';
+
+  @override
+  String get csvViewItems => 'Voir les articles';
+
+  @override
+  String get csvExporting => 'Exportation…';
+
+  @override
+  String get paywallLoading => 'Chargement des offres…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Activez le verrouillage de l’application pour choisir ce délai';
 }

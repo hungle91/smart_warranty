@@ -83,10 +83,16 @@ class _CsvExportPageState extends ConsumerState<CsvExportPage> {
           const SizedBox(height: Space.sm),
           Text(l.csvExportHint, style: theme.textTheme.bodySmall),
           const SizedBox(height: Space.xl),
-          FilledButton(
+          FilledButton.icon(
             style: primaryActionStyle,
             onPressed: _busy ? null : _export,
-            child: Text(l.csvExportAction),
+            icon: _busy
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : null,
+            label: Text(_busy ? l.csvExporting : l.csvExportAction),
           ),
         ],
       ),

@@ -270,4 +270,11 @@ void main() {
       expect(store.written['lock_timeout_sec'], '0');
     });
   });
+
+  testWidgets('the auto-lock row says why it is off', (tester) async {
+    await pump(tester);
+    expect(find.text('Bật khóa ứng dụng để chọn thời gian'), findsOneWidget);
+    await pump(tester, lockOn: true);
+    expect(find.text('Bật khóa ứng dụng để chọn thời gian'), findsNothing);
+  });
 }

@@ -332,7 +332,18 @@ void main() {
     await pump(tester, shared: shared);
     await choose(tester);
     await tapImport(tester);
-    expect(find.text('Added 40 · Duplicates 5 · Errors 2'), findsOneWidget);
+    for (final (label, count) in [
+      ('Added', '40'),
+      ('Duplicates', '5'),
+      ('Errors', '2'),
+    ]) {
+      final row = find.widgetWithText(ListTile, label);
+      expect(
+        find.descendant(of: row, matching: find.text(count)),
+        findsOneWidget,
+      );
+    }
+    expect(find.text('View items'), findsOneWidget);
 
     await tester.tap(find.text('View error rows'));
     await tester.pumpAndSettle();
@@ -354,7 +365,13 @@ void main() {
     await choose(tester);
     await tapImport(tester);
     expect(importer.calls.single.maxItems, 5);
-    expect(find.text('Added 5 · Duplicates 0 · Errors 0'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.widgetWithText(ListTile, 'Added'),
+        matching: find.text('5'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('5 more items need Premium'), findsOneWidget);
   });
 

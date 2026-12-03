@@ -20,16 +20,37 @@ class RestoreWizardPage extends ConsumerWidget {
     final state = ref.watch(restoreWizardProvider);
     final goesHome =
         state.stage == RestoreStage.done && state.finishedOnboarding;
+    // While the file is opening, Back leaves the wizard as before.
+    final stepsBack =
+        !state.opening &&
+        (state.stage == RestoreStage.password ||
+            state.stage == RestoreStage.preview);
+    final step = switch (state.stage) {
+      RestoreStage.pick => (1, l.restoreStepFile),
+      RestoreStage.password => (2, l.backupPasswordLabel),
+      RestoreStage.preview => (3, l.restoreStepReview),
+      RestoreStage.working => (4, l.restoreAction),
+      RestoreStage.done => null,
+    };
     return PopScope(
-      canPop: state.stage != RestoreStage.working && !goesHome,
+      canPop: !stepsBack && state.stage != RestoreStage.working && !goesHome,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && goesHome) context.go('/');
+        if (didPop) return;
+        if (goesHome) {
+          context.go('/');
+        } else if (stepsBack) {
+          ref.read(restoreWizardProvider.notifier).back();
+        }
       },
       child: Scaffold(
         appBar: AppBar(title: Text(l.restoreTitle)),
         body: ListView(
           padding: const EdgeInsets.all(Space.lg),
           children: [
+            if (step != null) ...[
+              StepProgress(current: step.$1, total: 4, label: step.$2),
+              const SizedBox(height: Space.lg),
+            ],
             switch (state.stage) {
               RestoreStage.pick => _PickStep(state: state),
               RestoreStage.password => _PasswordStep(state: state),
@@ -180,13 +201,23 @@ class _PreviewStep extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l.restorePreviewCounts(
-            preview.newItems,
-            preview.existingItems,
-            missing,
-          ),
-          style: Theme.of(context).textTheme.titleLarge,
+        _CountRow(
+          icon: AppIcons.plus,
+          label: l.restorePreviewNew,
+          count: preview.newItems,
+        ),
+        _CountRow(
+          icon: AppIcons.checkCircle,
+          label: l.restorePreviewExisting,
+          count: preview.existingItems,
+          note: state.replaceIfNewer
+              ? l.restorePreviewUpdated
+              : l.restorePreviewKept,
+        ),
+        _CountRow(
+          icon: AppIcons.warning,
+          label: l.restorePreviewMissing,
+          count: missing,
         ),
         if (!preview.attachmentsIncluded) ...[
           const SizedBox(height: Space.sm),
@@ -211,6 +242,31 @@ class _PreviewStep extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _CountRow extends StatelessWidget {
+  const _CountRow({
+    required this.icon,
+    required this.label,
+    required this.count,
+    this.note,
+  });
+
+  final IconData icon;
+  final String label;
+  final int count;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(icon),
+      title: Text(label),
+      subtitle: note == null ? null : Text(note!),
+      trailing: Text('$count', style: Theme.of(context).textTheme.titleLarge),
+    ),
+  );
 }
 
 class _WorkingStep extends StatelessWidget {

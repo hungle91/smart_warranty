@@ -1293,20 +1293,6 @@
   "restoreErrCorrupted": "The backup file is damaged or incomplete. Nothing on this phone was changed.",
   "restoreErrNotBackup": "This is not a Smart Warranty backup.",
   "restoreErrNewer": "This backup was made by a newer version of the app. Update the app and try again.",
-  "restorePreviewCounts": "{added} new items · {existing} already here (skipped) · {missing} photos missing",
-  "@restorePreviewCounts": {
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "existing": {
-        "type": "int"
-      },
-      "missing": {
-        "type": "int"
-      }
-    }
-  },
   "restoreNoFiles": "This backup has no photos or receipts.",
   "restoreThumbsOnly": "Some photos in this backup are thumbnails only.",
   "restoreUpdateExisting": "Update items I already have if the backup is newer",
@@ -1393,20 +1379,6 @@
     }
   },
   "csvImportFailed": "Could not import. Nothing was added.",
-  "csvResultSummary": "Added {added} · Duplicates {duplicates} · Errors {invalid}",
-  "@csvResultSummary": {
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "duplicates": {
-        "type": "int"
-      },
-      "invalid": {
-        "type": "int"
-      }
-    }
-  },
   "csvOverLimitTitle": "{count} more items need Premium",
   "@csvOverLimitTitle": {
     "placeholders": {
@@ -1617,5 +1589,19 @@
   "supportCountry": "Country",
   "supportCountryNeeded": "Choose your country to see brand support.",
   "supportCountrySearch": "Search country",
-  "supportChooseCountry": "Choose country"
+  "supportChooseCountry": "Choose country",
+  "restoreStepFile": "File",
+  "restoreStepReview": "Review",
+  "restorePreviewNew": "New items",
+  "restorePreviewExisting": "Already here",
+  "restorePreviewMissing": "Missing or damaged files",
+  "restorePreviewKept": "Kept as they are",
+  "restorePreviewUpdated": "Updated if the backup is newer",
+  "csvResultAdded": "Added",
+  "csvResultDuplicates": "Duplicates",
+  "csvResultErrors": "Errors",
+  "csvViewItems": "View items",
+  "csvExporting": "Exporting…",
+  "paywallLoading": "Loading plans…",
+  "lockTimeoutNeedsLock": "Turn on App Lock to set this time"
 }

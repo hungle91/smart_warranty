@@ -1976,11 +1976,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'ข้อมูลสำรองนี้สร้างโดยแอปเวอร์ชันที่ใหม่กว่า อัปเดตแอปแล้วลองอีกครั้ง';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return 'รายการใหม่ $added รายการ · มีอยู่แล้ว $existing รายการ (ข้าม) · รูปภาพหายไป $missing รูป';
-  }
-
-  @override
   String get restoreNoFiles => 'ข้อมูลสำรองนี้ไม่มีรูปภาพหรือใบเสร็จ';
 
   @override
@@ -2101,11 +2096,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'นำเข้าไม่สำเร็จ ไม่มีการเพิ่มข้อมูล';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'เพิ่ม $added · ซ้ำ $duplicates · ผิดพลาด $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2552,4 +2542,46 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'เลือกประเทศ';
+
+  @override
+  String get restoreStepFile => 'ไฟล์';
+
+  @override
+  String get restoreStepReview => 'ตรวจสอบ';
+
+  @override
+  String get restorePreviewNew => 'รายการใหม่';
+
+  @override
+  String get restorePreviewExisting => 'มีอยู่แล้ว';
+
+  @override
+  String get restorePreviewMissing => 'ไฟล์ที่หายไปหรือเสียหาย';
+
+  @override
+  String get restorePreviewKept => 'คงไว้ตามเดิม';
+
+  @override
+  String get restorePreviewUpdated => 'อัปเดตหากข้อมูลสำรองใหม่กว่า';
+
+  @override
+  String get csvResultAdded => 'เพิ่มแล้ว';
+
+  @override
+  String get csvResultDuplicates => 'ซ้ำ';
+
+  @override
+  String get csvResultErrors => 'ข้อผิดพลาด';
+
+  @override
+  String get csvViewItems => 'ดูรายการ';
+
+  @override
+  String get csvExporting => 'กำลังส่งออก…';
+
+  @override
+  String get paywallLoading => 'กำลังโหลดแพ็กเกจ…';
+
+  @override
+  String get lockTimeoutNeedsLock => 'เปิดล็อกแอปเพื่อตั้งเวลานี้';
 }

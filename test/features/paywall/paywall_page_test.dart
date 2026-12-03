@@ -60,6 +60,7 @@ void main() {
     String? reason = 'ocr_limit',
     String terms = '',
     String privacy = '',
+    bool settle = true,
   }) async {
     tester.view.physicalSize = const Size(800, 1800);
     tester.view.devicePixelRatio = 1;
@@ -114,7 +115,12 @@ void main() {
       ),
     );
     await tester.tap(find.text('open'));
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump();
+      await tester.pump();
+    }
   }
 
   double top(WidgetTester tester, String text) =>
@@ -384,5 +390,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(tester.getSize(find.byType(ListView)).height, greaterThan(200));
+  });
+
+  testWidgets('says that the plans are loading', (tester) async {
+    final gate = gateway.offeringGate = Completer<void>();
+    await open(tester, settle: false);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Đang tải các gói…'), findsOneWidget);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Đang tải các gói…'), findsNothing);
   });
 }

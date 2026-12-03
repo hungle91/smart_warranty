@@ -15,6 +15,8 @@ import 'package:smart_warranty/features/taxonomy/presentation/classifier_picker.
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_management_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
+import '../../support/fakes.dart';
+
 Widget host(
   Widget child, {
   String locale = 'vi',
@@ -33,6 +35,28 @@ Widget host(
     home: child,
   ),
 );
+
+class _FailingRepo extends FakeClassifierRepo {
+  _FailingRepo()
+    : super(const [
+        Classifier(
+          id: 'c1',
+          name: 'Đồ cổ',
+          iconKey: 'package',
+          isSystem: false,
+          isHidden: false,
+          sortOrder: 0,
+        ),
+      ]);
+
+  @override
+  Future<Result<void>> delete(String id) async =>
+      const Err(UnknownFailure('db'));
+
+  @override
+  Future<Result<void>> setHidden(String id, {required bool hidden}) async =>
+      const Err(UnknownFailure('db'));
+}
 
 void main() {
   for (final comfort in [false, true]) {
@@ -130,6 +154,31 @@ void main() {
       expect(find.text('Không có đồ nào bị ảnh hưởng.'), findsOneWidget);
     });
   });
+
+  for (final action in ['Ẩn', 'Xóa']) {
+    testWidgets('a failed "$action" is reported', (tester) async {
+      await tester.pumpWidget(
+        host(
+          const ClassifierManagementPage(),
+          overrides: [
+            classifierRepositoryProvider.overrideWith(
+              (ref, kind) => _FailingRepo(),
+            ),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(AppIcons.dotsThreeVertical));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+      if (action == 'Xóa') {
+        await tester.tap(find.widgetWithText(FilledButton, 'Xóa'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(SnackBar), findsOneWidget);
+    });
+  }
 
   testWidgets('management page: delete confirm shows affected item count', (
     tester,

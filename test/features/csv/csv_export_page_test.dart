@@ -186,4 +186,13 @@ void main() {
     await _settle(tester);
     expect(exporter.delimiters, [',']);
   });
+
+  testWidgets('a running export says so', (tester) async {
+    await pump(tester, entitlement: Entitlement.premium);
+    await tester.tap(find.text('Export').last);
+    await tester.pump();
+    expect(find.text('Exporting…'), findsOneWidget);
+    await _settle(tester);
+    expect(find.text('Exporting…'), findsNothing);
+  });
 }

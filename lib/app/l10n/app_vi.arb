@@ -961,7 +961,6 @@
   "restoreErrCorrupted": "Tệp sao lưu bị hỏng hoặc không đầy đủ. Không có dữ liệu nào bị thay đổi.",
   "restoreErrNotBackup": "Đây không phải tệp sao lưu của Smart Warranty.",
   "restoreErrNewer": "Bản sao lưu này được tạo bởi phiên bản app mới hơn. Hãy cập nhật app rồi thử lại.",
-  "restorePreviewCounts": "{added} đồ mới · {existing} đồ đã có (bỏ qua) · {missing} ảnh bị thiếu",
   "restoreNoFiles": "Bản sao lưu không gồm ảnh và hóa đơn.",
   "restoreThumbsOnly": "Một số ảnh trong bản sao lưu này chỉ còn ảnh thu nhỏ.",
   "restoreUpdateExisting": "Cập nhật đồ đã có nếu bản sao lưu mới hơn",
@@ -1020,20 +1019,6 @@
     }
   },
   "csvImportFailed": "Không nhập được. Chưa có món nào được thêm.",
-  "csvResultSummary": "Đã thêm {added} · Trùng {duplicates} · Lỗi {invalid}",
-  "@csvResultSummary": {
-    "placeholders": {
-      "added": {
-        "type": "int"
-      },
-      "duplicates": {
-        "type": "int"
-      },
-      "invalid": {
-        "type": "int"
-      }
-    }
-  },
   "csvOverLimitTitle": "Còn {count} món cần Premium",
   "@csvOverLimitTitle": {
     "placeholders": {
@@ -1202,5 +1187,19 @@
   "supportCountry": "Quốc gia",
   "supportCountryNeeded": "Chọn quốc gia của bạn để xem hỗ trợ hãng.",
   "supportCountrySearch": "Tìm quốc gia",
-  "supportChooseCountry": "Chọn quốc gia"
+  "supportChooseCountry": "Chọn quốc gia",
+  "restoreStepFile": "Tệp",
+  "restoreStepReview": "Kiểm tra",
+  "restorePreviewNew": "Đồ mới",
+  "restorePreviewExisting": "Đã có",
+  "restorePreviewMissing": "Tệp thiếu hoặc hỏng",
+  "restorePreviewKept": "Giữ nguyên",
+  "restorePreviewUpdated": "Cập nhật nếu bản sao lưu mới hơn",
+  "csvResultAdded": "Đã thêm",
+  "csvResultDuplicates": "Trùng",
+  "csvResultErrors": "Lỗi",
+  "csvViewItems": "Xem đồ",
+  "csvExporting": "Đang xuất…",
+  "paywallLoading": "Đang tải các gói…",
+  "lockTimeoutNeedsLock": "Bật khóa ứng dụng để chọn thời gian"
 }

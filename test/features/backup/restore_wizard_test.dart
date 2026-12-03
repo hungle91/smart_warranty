@@ -204,10 +204,7 @@ void main() {
 
     await enter(tester, 'right password');
     expect(reader.passwords, ['nope', 'right password']);
-    expect(
-      find.text('18 new items · 6 already here (skipped) · 2 photos missing'),
-      findsOneWidget,
-    );
+    expect(find.text('New items'), findsOneWidget);
   });
 
   testWidgets('a damaged file says so and goes back to choosing', (
@@ -465,5 +462,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(session.disposed, isTrue);
     expect(service.applied, isEmpty);
+  });
+
+  testWidgets('the steps and the preview rows are shown', (tester) async {
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    expect(find.text('Step 1 of 4 · File'), findsOneWidget);
+    await choose(tester);
+    expect(find.text('Step 2 of 4 · Password'), findsOneWidget);
+    await enter(tester, 'whatever long');
+    expect(find.text('Step 3 of 4 · Review'), findsOneWidget);
+    for (final (label, count) in [
+      ('New items', '18'),
+      ('Already here', '6'),
+      ('Missing or damaged files', '2'),
+    ]) {
+      final row = find.widgetWithText(ListTile, label);
+      expect(
+        find.descendant(of: row, matching: find.text(count)),
+        findsOneWidget,
+      );
+    }
+    expect(find.text('Kept as they are'), findsOneWidget);
+  });
+
+  testWidgets('Back goes one step at a time and drops what that step held', (
+    tester,
+  ) async {
+    final session = _session();
+    reader.results.add(Ok(session));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(session.disposed, isTrue);
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('restore-password')),
+    );
+    expect(field.controller!.text, isEmpty);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Choose file'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsOneWidget);
   });
 }

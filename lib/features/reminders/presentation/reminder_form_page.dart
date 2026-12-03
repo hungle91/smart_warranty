@@ -295,6 +295,10 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                     focusNode: _focus[_Field.date],
                     label: l.remFieldDate,
                     value: _date,
+                    // An old reminder must still open on its own date.
+                    firstDate: _isNew
+                        ? DateUtils.dateOnly(ref.read(clockProvider)())
+                        : null,
                     locale: locale,
                     clearTooltip: l.clearDate,
                     error: dateError == null

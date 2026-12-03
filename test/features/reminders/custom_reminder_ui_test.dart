@@ -385,4 +385,16 @@ void main() {
       expect(titleFocused(tester), isTrue);
     });
   });
+
+  testWidgets('a new reminder cannot be dated before today', (tester) async {
+    await pumpTab(tester, const []);
+    await tester.tap(find.byTooltip('Add reminder'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DateField));
+    await tester.pumpAndSettle();
+    final picker = tester.widget<DatePickerDialog>(
+      find.byType(DatePickerDialog),
+    );
+    expect(picker.firstDate, DateUtils.dateOnly(DateTime.now()));
+  });
 }

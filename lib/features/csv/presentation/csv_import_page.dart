@@ -170,10 +170,22 @@ class CsvImportPage extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final r = s.result!;
     return [
-      Text(
-        l.csvResultSummary(r.imported, r.duplicates, r.invalid.length),
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
+      for (final (icon, label, count) in [
+        (AppIcons.checkCircle, l.csvResultAdded, r.imported),
+        (AppIcons.copy, l.csvResultDuplicates, r.duplicates),
+        (AppIcons.warningCircle, l.csvResultErrors, r.invalid.length),
+      ])
+        MergeSemantics(
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(icon),
+            title: Text(label),
+            trailing: Text(
+              '$count',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+        ),
       if (r.overLimit > 0) ...[
         const SizedBox(height: Space.lg),
         PaywallCard(
@@ -199,6 +211,12 @@ class CsvImportPage extends ConsumerWidget {
       ],
       const SizedBox(height: Space.xl),
       FilledButton(
+        style: primaryActionStyle,
+        onPressed: () => context.go('/'),
+        child: Text(l.csvViewItems),
+      ),
+      const SizedBox(height: Space.sm),
+      OutlinedButton(
         style: primaryActionStyle,
         onPressed: () => context.pop(),
         child: Text(l.csvDone),

@@ -2022,11 +2022,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من التطبيق. حدّث التطبيق وحاول مرة أخرى.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added أغراض جديدة · $existing موجودة بالفعل (تم تخطيها) · $missing صور مفقودة';
-  }
-
-  @override
   String get restoreNoFiles =>
       'لا تحتوي هذه النسخة الاحتياطية على صور أو إيصالات.';
 
@@ -2148,11 +2143,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'تعذّر الاستيراد. لم تتم إضافة أي شيء.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'تمت إضافة $added · مكرر $duplicates · أخطاء $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2595,4 +2585,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'اختر البلد';
+
+  @override
+  String get restoreStepFile => 'الملف';
+
+  @override
+  String get restoreStepReview => 'المراجعة';
+
+  @override
+  String get restorePreviewNew => 'أغراض جديدة';
+
+  @override
+  String get restorePreviewExisting => 'موجودة بالفعل';
+
+  @override
+  String get restorePreviewMissing => 'ملفات مفقودة أو تالفة';
+
+  @override
+  String get restorePreviewKept => 'تبقى كما هي';
+
+  @override
+  String get restorePreviewUpdated => 'تُحدَّث إذا كانت النسخة الاحتياطية أحدث';
+
+  @override
+  String get csvResultAdded => 'تمت إضافتها';
+
+  @override
+  String get csvResultDuplicates => 'مكررة';
+
+  @override
+  String get csvResultErrors => 'أخطاء';
+
+  @override
+  String get csvViewItems => 'عرض الأغراض';
+
+  @override
+  String get csvExporting => 'جارٍ التصدير…';
+
+  @override
+  String get paywallLoading => 'جارٍ تحميل الخطط…';
+
+  @override
+  String get lockTimeoutNeedsLock => 'فعّل قفل التطبيق لتحديد هذا الوقت';
 }
