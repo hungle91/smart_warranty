@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
@@ -115,19 +116,27 @@ class _DeletedTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final brand = item.brand;
     final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
+    final stacked = textScaleAtLeast(context, 1.3);
+    final details = Text(
+      [if (parts.isNotEmpty) parts.join(' · '), meta].join('\n'),
+    );
+    final restore = Semantics(
+      button: true,
+      label: l.restoreItemSemantics(item.name),
+      excludeSemantics: true,
+      onTap: onRestore,
+      child: TextButton(onPressed: onRestore, child: Text(l.actionRestore)),
+    );
     return ListTile(
       isThreeLine: parts.isNotEmpty,
       title: Text(item.name),
-      subtitle: Text(
-        [if (parts.isNotEmpty) parts.join(' · '), meta].join('\n'),
-      ),
-      trailing: Semantics(
-        button: true,
-        label: l.restoreItemSemantics(item.name),
-        excludeSemantics: true,
-        onTap: onRestore,
-        child: TextButton(onPressed: onRestore, child: Text(l.actionRestore)),
-      ),
+      subtitle: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [details, restore],
+            )
+          : details,
+      trailing: stacked ? null : restore,
     );
   }
 }

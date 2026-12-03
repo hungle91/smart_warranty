@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -287,5 +288,37 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(calls, 2);
+  });
+
+  testWidgets('breakdown amounts stay on one line at 360 dp and 200%', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pump(
+      tester,
+      _snapshot(
+        totals: const [CurrencyTotal('VND', 1499000000)],
+        rooms: [_g('Phòng khách và bếp', 1499000000)],
+      ),
+      entitlement: Entitlement.premium,
+      textScale: 2,
+    );
+    expect(tester.takeException(), isNull);
+    for (final e in find.textContaining('₫').evaluate()) {
+      final box = e.renderObject! as RenderParagraph;
+      final lines = box.getBoxesForSelection(
+        TextSelection(
+          baseOffset: 0,
+          extentOffset: box.text.toPlainText().length,
+        ),
+      );
+      expect(
+        lines.map((b) => b.top).toSet(),
+        hasLength(1),
+        reason: box.text.toPlainText(),
+      );
+    }
   });
 }

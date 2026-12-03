@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
@@ -90,6 +91,52 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final chosen = packages == null ? null : _selected(packages);
     final terms = ref.watch(termsUrlProvider);
     final privacy = ref.watch(privacyUrlProvider);
+    final scrollFooter = textScaleAtLeast(context, 1.3);
+    final footer = Padding(
+      // Inside the list, which already insets the sides.
+      padding: EdgeInsets.symmetric(
+        vertical: Space.lg,
+        horizontal: scrollFooter ? 0 : Space.lg,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (chosen != null) ...[
+            _BuyButton(
+              package: chosen,
+              busy: _busy,
+              onPressed: () => _buy(chosen.plan),
+            ),
+            const SizedBox(height: Space.sm),
+            Text(
+              _terms(l, chosen),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+          const SizedBox(height: Space.sm),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                onPressed: _busy ? null : _restore,
+                child: Text(l.paywallRestore),
+              ),
+              if (terms.isNotEmpty)
+                TextButton(
+                  onPressed: _busy ? null : () => _open(terms),
+                  child: Text(l.paywallTerms),
+                ),
+              if (privacy.isNotEmpty)
+                TextButton(
+                  onPressed: _busy ? null : () => _open(privacy),
+                  child: Text(l.paywallPrivacy),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
@@ -130,50 +177,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         busy: _busy,
                         onSelect: (p) => setState(() => _plan = p),
                       ),
+                    if (scrollFooter) footer,
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(Space.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (chosen != null) ...[
-                      _BuyButton(
-                        package: chosen,
-                        busy: _busy,
-                        onPressed: () => _buy(chosen.plan),
-                      ),
-                      const SizedBox(height: Space.sm),
-                      Text(
-                        _terms(l, chosen),
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                    const SizedBox(height: Space.sm),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      children: [
-                        TextButton(
-                          onPressed: _busy ? null : _restore,
-                          child: Text(l.paywallRestore),
-                        ),
-                        if (terms.isNotEmpty)
-                          TextButton(
-                            onPressed: _busy ? null : () => _open(terms),
-                            child: Text(l.paywallTerms),
-                          ),
-                        if (privacy.isNotEmpty)
-                          TextButton(
-                            onPressed: _busy ? null : () => _open(privacy),
-                            child: Text(l.paywallPrivacy),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+              if (!scrollFooter) footer,
             ],
           ),
         ),

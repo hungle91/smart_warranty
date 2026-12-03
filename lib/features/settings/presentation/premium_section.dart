@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
@@ -36,6 +37,14 @@ class PremiumSection extends ConsumerWidget {
           ? null
           : l.settingsFreeUsage(used, FreeLimits.items);
     }
+    final stacked = textScaleAtLeast(context, 1.3);
+    final action = Text(
+      premium ? l.settingsManageShort : l.settingsUpgradeShort,
+      style: theme.textTheme.labelLarge?.copyWith(
+        color: on,
+        fontWeight: FontWeight.w700,
+      ),
+    );
     final card = Material(
       color: theme.colorScheme.primaryContainer,
       borderRadius: BorderRadius.circular(Radii.xl),
@@ -70,17 +79,14 @@ class PremiumSection extends ConsumerWidget {
                               color: on,
                             ),
                           ),
+                        if (stacked) ...[
+                          const SizedBox(height: Space.sm),
+                          action,
+                        ],
                       ],
                     ),
                   ),
-                  const SizedBox(width: Space.sm),
-                  Text(
-                    premium ? l.settingsManageShort : l.settingsUpgradeShort,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: on,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  if (!stacked) ...[const SizedBox(width: Space.sm), action],
                 ],
               ),
             ),

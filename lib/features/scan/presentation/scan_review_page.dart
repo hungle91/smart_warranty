@@ -579,16 +579,26 @@ class _ReceiptImage extends StatelessWidget {
             child: picture,
           ),
           Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const CircularProgressIndicator(),
-                const SizedBox(height: Space.sm),
-                Text(
-                  l.scanReading,
-                  style: Theme.of(context).textTheme.titleMedium,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface
+                    .withValues(alpha: 0.85),
+                borderRadius: BorderRadius.circular(Radii.md),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.md),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: Space.sm),
+                    Text(
+                      l.scanReading,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ],

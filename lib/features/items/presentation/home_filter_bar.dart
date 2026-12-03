@@ -110,6 +110,7 @@ class HomeFilterChips extends ConsumerWidget {
     final filters = ref.watch(homeFiltersProvider);
     final controller = ref.read(homeFiltersProvider.notifier);
     return SingleChildScrollView(
+      key: const PageStorageKey('home-chips'),
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.lg),
       child: Row(

@@ -143,6 +143,24 @@ void main() {
 
   Finder field(String label) => labeledTextField(label);
 
+  testWidgets('the reading text has a backing over the receipt', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    await pumpReview(tester, gate: gate);
+    final backing = tester
+        .widgetList<DecoratedBox>(
+          find.ancestor(
+            of: find.byType(CircularProgressIndicator),
+            matching: find.byType(DecoratedBox),
+          ),
+        )
+        .map((b) => (b.decoration as BoxDecoration).color?.a ?? 0);
+    expect(backing.first, greaterThan(0.8));
+    gate.complete();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('fields read from the receipt carry the "from receipt" mark', (
     tester,
   ) async {

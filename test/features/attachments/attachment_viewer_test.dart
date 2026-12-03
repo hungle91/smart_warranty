@@ -454,4 +454,11 @@ void main() {
       handle.dispose();
     });
   });
+
+  testWidgets('actions and title fit at 360 dp with 200% text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(tester, size: const Size(360, 640));
+    expect(tester.takeException(), isNull);
+  });
 }
