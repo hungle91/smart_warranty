@@ -1041,13 +1041,19 @@ class _ClassifierField extends ConsumerWidget {
           );
           if (pick != null) onPicked(pick.id);
         },
+        // Half a card is narrow: a suffixIcon would reserve 48 dp of it, so
+        // the caret sits in the row and a long name wraps instead of clipping.
         child: InputDecorator(
-          decoration: boxDecoration(
-            context,
-            large: true,
-            suffixIcon: const Icon(AppIcons.caretDown, size: 20),
+          decoration: boxDecoration(context, large: true).copyWith(
+            contentPadding: const EdgeInsetsDirectional.fromSTEB(12, 16, 8, 16),
           ),
-          child: Text(text, overflow: TextOverflow.ellipsis),
+          child: Row(
+            children: [
+              Expanded(child: Text(text)),
+              const SizedBox(width: Space.xs),
+              const Icon(AppIcons.caretDown, size: 20),
+            ],
+          ),
         ),
       ),
     );
