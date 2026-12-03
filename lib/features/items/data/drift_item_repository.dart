@@ -136,7 +136,10 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
-  Future<Result<Item?>> findByBarcode(String code) async {
+  Future<Result<Item?>> findByBarcode(
+    String code, {
+    String? excludingId,
+  }) async {
     final wanted = code.trim();
     if (wanted.isEmpty) return const Ok(null);
     final crypto = _crypto;
@@ -144,6 +147,7 @@ class DriftItemRepository implements ItemRepository {
     final row =
         await (_db.select(_db.items)
               ..where((t) => t.barcode.equals(wanted) & t.deletedAt.isNull())
+              ..where((t) => t.id.equals(excludingId ?? '').not())
               ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
               ..limit(1))
             .getSingleOrNull();

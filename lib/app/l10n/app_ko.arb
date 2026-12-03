@@ -391,7 +391,6 @@
   "codeManualLabel": "코드",
   "codeFlashTooltip": "플래시",
   "codeMatchTitle": "{name}은(는) 이미 저장되어 있어요",
-  "codeOpen": "열기",
   "codeUseAsSerial": "일련번호로 사용할까요?",
   "codeUseAsSerialBody": "이 코드는 일련번호처럼 보여요: {serial}",
   "codeNotSerial": "아니요",

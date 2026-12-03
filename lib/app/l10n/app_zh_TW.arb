@@ -391,7 +391,6 @@
   "codeManualLabel": "代碼",
   "codeFlashTooltip": "閃光燈",
   "codeMatchTitle": "您已儲存過 {name}",
-  "codeOpen": "開啟",
   "codeUseAsSerial": "要用作序號嗎？",
   "codeUseAsSerialBody": "此代碼看起來像序號：{serial}",
   "codeNotSerial": "不要",

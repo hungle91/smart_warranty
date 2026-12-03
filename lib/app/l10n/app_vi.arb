@@ -690,7 +690,6 @@
   "codeManualLabel": "Mã",
   "codeFlashTooltip": "Đèn flash",
   "codeMatchTitle": "Bạn đã lưu {name}",
-  "codeOpen": "Mở",
   "codeUseAsSerial": "Dùng làm số serial?",
   "codeUseAsSerialBody": "Mã này giống số serial: {serial}",
   "codeNotSerial": "Không",

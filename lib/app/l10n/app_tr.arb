@@ -391,7 +391,6 @@
   "codeManualLabel": "Kod",
   "codeFlashTooltip": "Flaş",
   "codeMatchTitle": "{name} zaten kayıtlı",
-  "codeOpen": "Aç",
   "codeUseAsSerial": "Seri numarası olarak kullanılsın mı?",
   "codeUseAsSerialBody": "Kod bir seri numarasına benziyor: {serial}",
   "codeNotSerial": "Hayır",

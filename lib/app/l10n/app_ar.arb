@@ -391,7 +391,6 @@
   "codeManualLabel": "الرمز",
   "codeFlashTooltip": "الفلاش",
   "codeMatchTitle": "لقد حفظت {name} من قبل",
-  "codeOpen": "فتح",
   "codeUseAsSerial": "استخدامه كرقم تسلسلي؟",
   "codeUseAsSerialBody": "يبدو الرمز كرقم تسلسلي: {serial}",
   "codeNotSerial": "لا",

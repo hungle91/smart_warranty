@@ -391,7 +391,6 @@
   "codeManualLabel": "Código",
   "codeFlashTooltip": "Flash",
   "codeMatchTitle": "Você já salvou {name}",
-  "codeOpen": "Abrir",
   "codeUseAsSerial": "Usar como número de série?",
   "codeUseAsSerialBody": "O código parece um número de série: {serial}",
   "codeNotSerial": "Não",

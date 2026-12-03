@@ -1365,9 +1365,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Buka';
-
-  @override
   String get codeUseAsSerial => 'Gunakan sebagai nomor seri?';
 
   @override

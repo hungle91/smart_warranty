@@ -1333,9 +1333,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Mở';
-
-  @override
   String get codeUseAsSerial => 'Dùng làm số serial?';
 
   @override

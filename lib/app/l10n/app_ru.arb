@@ -391,7 +391,6 @@
   "codeManualLabel": "Код",
   "codeFlashTooltip": "Вспышка",
   "codeMatchTitle": "Вы уже сохранили: {name}",
-  "codeOpen": "Открыть",
   "codeUseAsSerial": "Использовать как серийный номер?",
   "codeUseAsSerialBody": "Код похож на серийный номер: {serial}",
   "codeNotSerial": "Нет",

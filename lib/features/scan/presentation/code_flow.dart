@@ -23,7 +23,9 @@ Future<String?> resolveScannedCode(
   required Future<void> Function() beforeLeaving,
 }) async {
   final l = AppLocalizations.of(context);
-  final found = await ref.read(itemRepositoryProvider).findByBarcode(code);
+  final found = await ref
+      .read(itemRepositoryProvider)
+      .findByBarcode(code, excludingId: selfId);
   if (!context.mounted) return null;
   // A failed lookup is not a successful scan, so it does not vibrate.
   if (found is Ok) HapticFeedback.mediumImpact();
@@ -31,8 +33,9 @@ Future<String?> resolveScannedCode(
     case Err(:final failure):
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
-      return null;
-    case Ok(value: final Item item) when item.id != selfId:
+      // The duplicate check failed, but the scanned code is still wanted.
+      return code;
+    case Ok(value: final Item item):
       final action = await showAppSheet<_MatchAction>(
         context: context,
         title: l.codeMatchTitle(item.name),

@@ -1379,9 +1379,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Ouvrir';
-
-  @override
   String get codeUseAsSerial => 'Utiliser comme numéro de série ?';
 
   @override

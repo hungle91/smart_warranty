@@ -1360,9 +1360,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Aç';
-
-  @override
   String get codeUseAsSerial => 'Seri numarası olarak kullanılsın mı?';
 
   @override

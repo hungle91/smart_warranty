@@ -2366,12 +2366,6 @@ abstract class AppLocalizations {
   /// **'You already saved {name}'**
   String codeMatchTitle(String name);
 
-  /// No description provided for @codeOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get codeOpen;
-
   /// No description provided for @codeUseAsSerial.
   ///
   /// In en, this message translates to:

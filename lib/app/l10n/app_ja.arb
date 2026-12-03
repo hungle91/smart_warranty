@@ -391,7 +391,6 @@
   "codeManualLabel": "コード",
   "codeFlashTooltip": "フラッシュ",
   "codeMatchTitle": "{name}はすでに保存されています",
-  "codeOpen": "開く",
   "codeUseAsSerial": "シリアル番号として使用しますか？",
   "codeUseAsSerialBody": "このコードはシリアル番号のようです：{serial}",
   "codeNotSerial": "いいえ",

@@ -64,8 +64,14 @@ class FakeItemRepo implements ItemRepository {
   }
 
   @override
-  Future<Result<Item?>> findByBarcode(String code) async =>
-      Ok(live.where((i) => i.barcode == code.trim()).lastOrNull);
+  Future<Result<Item?>> findByBarcode(
+    String code, {
+    String? excludingId,
+  }) async => Ok(
+    live
+        .where((i) => i.barcode == code.trim() && i.id != excludingId)
+        .lastOrNull,
+  );
 
   @override
   Future<Result<Item>> get(String id) async {

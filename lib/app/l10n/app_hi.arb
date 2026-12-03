@@ -391,7 +391,6 @@
   "codeManualLabel": "कोड",
   "codeFlashTooltip": "फ़्लैश",
   "codeMatchTitle": "आपने {name} पहले ही सहेजा है",
-  "codeOpen": "खोलें",
   "codeUseAsSerial": "सीरियल नंबर के रूप में उपयोग करें?",
   "codeUseAsSerialBody": "यह कोड सीरियल नंबर जैसा दिखता है: {serial}",
   "codeNotSerial": "नहीं",

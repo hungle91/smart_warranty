@@ -277,7 +277,7 @@ void main() {
       await goStep(tester, 3);
       await type(tester, 'Hãng', 'LG');
 
-      await tester.tap(find.byType(BackButton));
+      await tester.tap(find.byIcon(AppIcons.arrowLeft));
       await tester.pumpAndSettle();
       expect(field('Giá'), findsOneWidget);
       await tester.binding.handlePopRoute();

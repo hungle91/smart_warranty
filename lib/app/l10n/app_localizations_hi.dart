@@ -1362,9 +1362,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'खोलें';
-
-  @override
   String get codeUseAsSerial => 'सीरियल नंबर के रूप में उपयोग करें?';
 
   @override

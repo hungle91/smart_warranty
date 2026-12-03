@@ -1355,9 +1355,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'เปิด';
-
-  @override
   String get codeUseAsSerial => 'ใช้เป็นหมายเลขซีเรียลหรือไม่';
 
   @override

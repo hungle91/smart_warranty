@@ -1330,9 +1330,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => '開く';
-
-  @override
   String get codeUseAsSerial => 'シリアル番号として使用しますか？';
 
   @override

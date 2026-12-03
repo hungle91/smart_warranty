@@ -916,7 +916,6 @@
   "codeManualLabel": "Code",
   "codeFlashTooltip": "Flash",
   "codeMatchTitle": "You already saved {name}",
-  "codeOpen": "Open",
   "codeUseAsSerial": "Use as serial number?",
   "codeUseAsSerialBody": "The code looks like a serial number: {serial}",
   "codeNotSerial": "No",

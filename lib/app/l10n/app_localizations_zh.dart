@@ -1326,9 +1326,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => '打开';
-
-  @override
   String get codeUseAsSerial => '用作序列号？';
 
   @override
@@ -3852,9 +3849,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String codeMatchTitle(String name) {
     return '您已儲存過 $name';
   }
-
-  @override
-  String get codeOpen => '開啟';
 
   @override
   String get codeUseAsSerial => '要用作序號嗎？';

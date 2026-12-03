@@ -391,7 +391,6 @@
   "codeManualLabel": "Kode",
   "codeFlashTooltip": "Lampu kilat",
   "codeMatchTitle": "Anda sudah menyimpan {name}",
-  "codeOpen": "Buka",
   "codeUseAsSerial": "Gunakan sebagai nomor seri?",
   "codeUseAsSerialBody": "Kode ini tampak seperti nomor seri: {serial}",
   "codeNotSerial": "Tidak",

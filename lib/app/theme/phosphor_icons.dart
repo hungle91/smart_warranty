@@ -340,6 +340,12 @@ abstract final class AppIcons {
     fontFamily: 'PhosphorRegular',
     fontPackage: 'phosphor_flutter',
   );
+  static const arrowLeft = IconData(
+    0xe058,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const barcode = IconData(
     0xe0b8,
     fontFamily: 'PhosphorRegular',

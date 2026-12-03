@@ -30,7 +30,7 @@ abstract interface class ItemRepository {
   Future<int> countLive();
 
   /// The newest live item whose barcode equals [code] after trimming.
-  Future<Result<Item?>> findByBarcode(String code);
+  Future<Result<Item?>> findByBarcode(String code, {String? excludingId});
 
   /// Items deleted within [deletedItemRetention], most recently deleted first.
   Stream<List<Item>> watchDeleted();

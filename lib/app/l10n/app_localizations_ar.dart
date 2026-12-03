@@ -1400,9 +1400,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'فتح';
-
-  @override
   String get codeUseAsSerial => 'استخدامه كرقم تسلسلي؟';
 
   @override

@@ -391,7 +391,6 @@
   "codeManualLabel": "Kod",
   "codeFlashTooltip": "Lampa błyskowa",
   "codeMatchTitle": "Masz już zapisane: {name}",
-  "codeOpen": "Otwórz",
   "codeUseAsSerial": "Użyć jako numeru seryjnego?",
   "codeUseAsSerialBody": "Kod wygląda jak numer seryjny: {serial}",
   "codeNotSerial": "Nie",

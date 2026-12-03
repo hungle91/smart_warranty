@@ -1365,9 +1365,6 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Buka';
-
-  @override
   String get codeUseAsSerial => 'Guna sebagai nombor siri?';
 
   @override

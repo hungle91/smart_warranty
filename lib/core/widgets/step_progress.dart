@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n/app_localizations.dart';
+import '../../app/theme/comfort.dart';
 
 /// Segmented bar over "‹current› of ‹total› · ‹label›". With [onStep] each
 /// segment is a button that jumps to its step.
@@ -40,7 +41,7 @@ class StepProgress extends StatelessWidget {
     final bars = Row(
       children: [
         for (var i = 1; i <= total; i++) ...[
-          if (i > 1) const SizedBox(width: 6),
+          if (i > 1) SizedBox(width: jump == null ? 6 : 8),
           Expanded(
             child: jump == null
                 ? bar(i)
@@ -52,7 +53,10 @@ class StepProgress extends StatelessWidget {
                     child: InkWell(
                       key: ValueKey('step-$i'),
                       onTap: () => jump(i),
-                      child: SizedBox(height: 48, child: Center(child: bar(i))),
+                      child: SizedBox(
+                        height: isComfort(context) ? comfortTouchTarget : 48,
+                        child: Center(child: bar(i)),
+                      ),
                     ),
                   ),
           ),
@@ -76,6 +80,8 @@ class StepProgress extends StatelessWidget {
     return Semantics(
       label: text,
       explicitChildNodes: jump != null,
+      // Reads the new step aloud after "next" or "back".
+      liveRegion: jump != null,
       child: column,
     );
   }

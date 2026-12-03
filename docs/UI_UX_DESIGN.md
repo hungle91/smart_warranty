@@ -16,7 +16,7 @@ Mục tiêu thiết kế: **dễ dùng, thân thiện, hiện đại**. Đây l�
 | P1 | **Một việc chính mỗi màn hình** | Mỗi màn chỉ có 1 CTA chính, hành động phụ nhẹ hơn | Home: FAB "Thêm đồ". Form: nút "Lưu" cố định ở đáy |
 | P2 | **Chụp trước, gõ sau** | Mọi luồng thêm đồ bắt đầu bằng camera/scan; chỉ bắt buộc nhập tên | Quick Add sheet: Quét hóa đơn · Chọn ảnh/PDF · Nhập tay |
 | P3 | **Hạn bảo hành là nhân vật chính** | Trạng thái và số ngày còn lại luôn thấy được, luôn có icon + chữ, không chỉ màu | Badge "Còn 12 ngày" màu cam + icon đồng hồ |
-| P4 | **Tiết lộ dần** | Form chỉ hiện trường cơ bản; chi tiết gom vào section thu gọn | "Thêm chi tiết sản phẩm ▸" (brand, model, serial…) |
+| P4 | **Tiết lộ dần** | Mỗi lúc chỉ hiện một nhóm trường; chi tiết để ở bước sau (Thêm) hoặc section thu gọn (Sửa) | Wizard 3 bước (§8.6); "Chi tiết sản phẩm ▸" khi sửa |
 | P5 | **Riêng tư nhìn thấy được** | Nói rõ dữ liệu nằm trên máy và được mã hóa, đúng lúc người dùng cần biết | Onboarding màn 3, màn Backup, serial ẩn `••••1234` |
 | P6 | **Không bao giờ mất dữ liệu** | Xóa có Undo; rời form chưa lưu phải xác nhận; backup có wizard | Snackbar "Đã xóa · Hoàn tác" 5 giây |
 | P7 | **Ai cũng dùng được** | Contrast AA, chữ phóng 200% không vỡ, chế độ Comfort View cho người lớn tuổi | Học từ Comfort View của KeepSure |

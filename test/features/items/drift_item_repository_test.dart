@@ -294,6 +294,10 @@ void main() {
       now = now.add(const Duration(days: 1));
       final newer = ok(await save(draft(name: 'Mới').copyWith(barcode: 'X-2')));
       expect(ok(await repo.findByBarcode('X-2'))?.id, newer.id);
+      expect(
+        ok(await repo.findByBarcode('X-2', excludingId: newer.id))?.id,
+        isNot(anyOf(isNull, newer.id)),
+      );
     });
 
     test('an empty code matches nothing', () async {

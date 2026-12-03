@@ -1388,9 +1388,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Открыть';
-
-  @override
   String get codeUseAsSerial => 'Использовать как серийный номер?';
 
   @override

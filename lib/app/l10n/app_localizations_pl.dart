@@ -1388,9 +1388,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Otwórz';
-
-  @override
   String get codeUseAsSerial => 'Użyć jako numeru seryjnego?';
 
   @override

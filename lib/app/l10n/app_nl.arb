@@ -391,7 +391,6 @@
   "codeManualLabel": "Code",
   "codeFlashTooltip": "Flits",
   "codeMatchTitle": "Je hebt {name} al opgeslagen",
-  "codeOpen": "Openen",
   "codeUseAsSerial": "Gebruiken als serienummer?",
   "codeUseAsSerialBody": "De code lijkt op een serienummer: {serial}",
   "codeNotSerial": "Nee",

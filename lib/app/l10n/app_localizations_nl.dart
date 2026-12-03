@@ -1373,9 +1373,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => 'Openen';
-
-  @override
   String get codeUseAsSerial => 'Gebruiken als serienummer?';
 
   @override

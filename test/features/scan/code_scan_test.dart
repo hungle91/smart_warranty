@@ -152,6 +152,25 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('a camera hit under the manual dialog is ignored', (
+    tester,
+  ) async {
+    scanned = '8935001234567';
+    await pumpHome(tester);
+    await openScanner(tester);
+    final camera = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, 'fake-scan'),
+    );
+    await tapText(tester, 'Nhập mã thủ công');
+    camera.onPressed!();
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tapText(tester, 'Hủy');
+    await tapText(tester, 'fake-scan');
+    expect(textOf(tester, 'Mã vạch'), '8935001234567');
+    await tester.pump(const Duration(seconds: 2));
+  });
+
   testWidgets('a new numeric code fills the barcode', (tester) async {
     scanned = '8935001234567';
     await pumpHome(tester);

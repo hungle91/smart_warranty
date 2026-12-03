@@ -185,6 +185,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   final _scroll = ScrollController();
   var _detailsOpen = false;
   var _finishing = false;
+  var _scanning = false;
   var _step = 0;
 
   /// Adding is split into steps; editing stays one page.
@@ -242,7 +243,18 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     );
   }
 
+  /// A second tap would push a second scanner.
   Future<void> _scanCode() async {
+    if (_scanning) return;
+    _scanning = true;
+    try {
+      await _scanIntoForm();
+    } finally {
+      _scanning = false;
+    }
+  }
+
+  Future<void> _scanIntoForm() async {
     final scanned = await context.push<String>('/item/scan-code');
     if (scanned == null || !mounted) return;
     final code = await resolveScannedCode(
@@ -831,7 +843,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         appBar: AppBar(
           leadingWidth: isComfort(context) ? 80 : null,
           leading: _step > 0
-              ? BackButton(onPressed: () => Navigator.of(context).maybePop())
+              ? AppIconButton(
+                  label: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: AppIcons.arrowLeft,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                )
               : AppIconButton(
                   label: l.closeTooltip,
                   icon: AppIcons.x,
@@ -877,7 +893,8 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         bottomNavigationBar: PrimaryBar(
           docked: true,
           label: next ? l.wizardNext : l.actionSave,
-          saving: saving,
+          // Moving between steps does not wait for photos to be processed.
+          saving: next ? view.saving : saving,
           onPressed: next ? () => _goStep(_step + 1) : _save,
           secondaryLabel: next ? l.actionSave : null,
           onSecondary: saving ? null : _save,

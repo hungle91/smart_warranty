@@ -391,7 +391,6 @@
   "codeManualLabel": "Kod",
   "codeFlashTooltip": "Denyar",
   "codeMatchTitle": "Anda sudah menyimpan {name}",
-  "codeOpen": "Buka",
   "codeUseAsSerial": "Guna sebagai nombor siri?",
   "codeUseAsSerialBody": "Kod ini kelihatan seperti nombor siri: {serial}",
   "codeNotSerial": "Tidak",

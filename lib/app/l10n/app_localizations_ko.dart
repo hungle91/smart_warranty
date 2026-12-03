@@ -1330,9 +1330,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get codeOpen => '열기';
-
-  @override
   String get codeUseAsSerial => '일련번호로 사용할까요?';
 
   @override

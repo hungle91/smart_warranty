@@ -60,7 +60,10 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
   /// animation and the camera keeps detecting, so later codes are ignored.
   void _onCode(String code) {
     final trimmed = code.trim();
-    if (_handling || trimmed.isEmpty) return;
+    // The camera keeps running under the manual dialog; popping then would
+    // close the dialog instead of this page.
+    final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
+    if (_handling || covered || trimmed.isEmpty) return;
     _handling = true;
     context.pop(trimmed);
   }
