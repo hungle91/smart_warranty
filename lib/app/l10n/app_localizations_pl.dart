@@ -2024,11 +2024,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ta kopia została utworzona w nowszej wersji aplikacji. Zaktualizuj aplikację i spróbuj ponownie.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return 'Nowe przedmioty: $added · już są (pominięte): $existing · brakujące zdjęcia: $missing';
-  }
-
-  @override
   String get restoreNoFiles => 'Ta kopia nie zawiera zdjęć ani paragonów.';
 
   @override
@@ -2157,11 +2152,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'Nie udało się zaimportować. Nic nie dodano.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Dodano: $added · duplikaty: $duplicates · błędy: $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2610,4 +2600,47 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Wybierz kraj';
+
+  @override
+  String get restoreStepFile => 'Plik';
+
+  @override
+  String get restoreStepReview => 'Przegląd';
+
+  @override
+  String get restorePreviewNew => 'Nowe przedmioty';
+
+  @override
+  String get restorePreviewExisting => 'Już istnieją';
+
+  @override
+  String get restorePreviewMissing => 'Brakujące lub uszkodzone pliki';
+
+  @override
+  String get restorePreviewKept => 'Pozostają bez zmian';
+
+  @override
+  String get restorePreviewUpdated => 'Aktualizowane, jeśli kopia jest nowsza';
+
+  @override
+  String get csvResultAdded => 'Dodane';
+
+  @override
+  String get csvResultDuplicates => 'Duplikaty';
+
+  @override
+  String get csvResultErrors => 'Błędy';
+
+  @override
+  String get csvViewItems => 'Zobacz przedmioty';
+
+  @override
+  String get csvExporting => 'Eksportowanie…';
+
+  @override
+  String get paywallLoading => 'Wczytywanie planów…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Włącz blokadę aplikacji, aby ustawić ten czas';
 }

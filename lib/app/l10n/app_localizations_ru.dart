@@ -2020,11 +2020,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Эта копия создана более новой версией приложения. Обновите приложение и повторите попытку.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return 'Новых вещей: $added · уже есть (пропущено): $existing · нет фото: $missing';
-  }
-
-  @override
   String get restoreNoFiles => 'В этой копии нет фото и чеков.';
 
   @override
@@ -2154,11 +2149,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get csvImportFailed =>
       'Не удалось импортировать. Ничего не добавлено.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Добавлено: $added · дубликатов: $duplicates · ошибок: $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2606,4 +2596,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Выбрать страну';
+
+  @override
+  String get restoreStepFile => 'Файл';
+
+  @override
+  String get restoreStepReview => 'Проверка';
+
+  @override
+  String get restorePreviewNew => 'Новые вещи';
+
+  @override
+  String get restorePreviewExisting => 'Уже есть';
+
+  @override
+  String get restorePreviewMissing => 'Отсутствующие или повреждённые файлы';
+
+  @override
+  String get restorePreviewKept => 'Останутся без изменений';
+
+  @override
+  String get restorePreviewUpdated => 'Обновятся, если копия новее';
+
+  @override
+  String get csvResultAdded => 'Добавлено';
+
+  @override
+  String get csvResultDuplicates => 'Дубликаты';
+
+  @override
+  String get csvResultErrors => 'Ошибки';
+
+  @override
+  String get csvViewItems => 'Посмотреть вещи';
+
+  @override
+  String get csvExporting => 'Экспорт…';
+
+  @override
+  String get paywallLoading => 'Загрузка тарифов…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Включите блокировку приложения, чтобы задать это время';
 }

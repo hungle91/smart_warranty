@@ -1991,11 +1991,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Cadangan ini dibuat oleh aplikasi versi lebih baru. Perbarui aplikasi lalu coba lagi.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added barang baru · $existing sudah ada (dilewati) · $missing foto hilang';
-  }
-
-  @override
   String get restoreNoFiles => 'Cadangan ini tidak berisi foto atau struk.';
 
   @override
@@ -2118,11 +2113,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get csvImportFailed =>
       'Tidak dapat mengimpor. Tidak ada yang ditambahkan.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Ditambahkan $added · Duplikat $duplicates · Galat $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2570,4 +2560,47 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Pilih negara';
+
+  @override
+  String get restoreStepFile => 'File';
+
+  @override
+  String get restoreStepReview => 'Tinjau';
+
+  @override
+  String get restorePreviewNew => 'Barang baru';
+
+  @override
+  String get restorePreviewExisting => 'Sudah ada';
+
+  @override
+  String get restorePreviewMissing => 'File hilang atau rusak';
+
+  @override
+  String get restorePreviewKept => 'Dibiarkan apa adanya';
+
+  @override
+  String get restorePreviewUpdated => 'Diperbarui jika cadangan lebih baru';
+
+  @override
+  String get csvResultAdded => 'Ditambahkan';
+
+  @override
+  String get csvResultDuplicates => 'Duplikat';
+
+  @override
+  String get csvResultErrors => 'Kesalahan';
+
+  @override
+  String get csvViewItems => 'Lihat barang';
+
+  @override
+  String get csvExporting => 'Mengekspor…';
+
+  @override
+  String get paywallLoading => 'Memuat paket…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Aktifkan kunci aplikasi untuk mengatur waktu ini';
 }

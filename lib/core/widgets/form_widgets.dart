@@ -292,6 +292,7 @@ class DateField extends StatelessWidget {
     required this.locale,
     required this.onChanged,
     required this.clearTooltip,
+    this.firstDate,
     this.lastDate,
     this.error,
     this.focusNode,
@@ -305,19 +306,21 @@ class DateField extends StatelessWidget {
   final String locale;
   final ValueChanged<DateTime?> onChanged;
   final String clearTooltip;
+  final DateTime? firstDate;
   final DateTime? lastDate;
   final Widget? error;
 
   Future<void> _pick(BuildContext context) async {
     final now = DateTime.now();
+    final first = firstDate ?? DateTime(1990);
     final last = lastDate ?? DateTime(2100);
-    final initial =
-        value ??
-        (now.isAfter(last) ? last : DateTime(now.year, now.month, now.day));
+    var initial = value ?? DateTime(now.year, now.month, now.day);
+    if (initial.isAfter(last)) initial = last;
+    if (initial.isBefore(first)) initial = first;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
-      firstDate: DateTime(1990),
+      firstDate: first,
       lastDate: last,
     );
     if (picked != null) {

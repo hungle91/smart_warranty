@@ -2031,11 +2031,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sicherung wurde mit einer neueren Version der App erstellt. Aktualisieren Sie die App und versuchen Sie es erneut.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added neue Gegenstände · $existing bereits vorhanden (übersprungen) · $missing Fotos fehlen';
-  }
-
-  @override
   String get restoreNoFiles =>
       'Diese Sicherung enthält keine Fotos oder Belege.';
 
@@ -2177,11 +2172,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get csvImportFailed =>
       'Import nicht möglich. Es wurde nichts hinzugefügt.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Hinzugefügt $added · Duplikate $duplicates · Fehler $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2632,4 +2622,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Land wählen';
+
+  @override
+  String get restoreStepFile => 'Datei';
+
+  @override
+  String get restoreStepReview => 'Prüfen';
+
+  @override
+  String get restorePreviewNew => 'Neue Gegenstände';
+
+  @override
+  String get restorePreviewExisting => 'Bereits vorhanden';
+
+  @override
+  String get restorePreviewMissing => 'Fehlende oder beschädigte Dateien';
+
+  @override
+  String get restorePreviewKept => 'Bleiben unverändert';
+
+  @override
+  String get restorePreviewUpdated =>
+      'Werden aktualisiert, wenn die Sicherung neuer ist';
+
+  @override
+  String get csvResultAdded => 'Hinzugefügt';
+
+  @override
+  String get csvResultDuplicates => 'Duplikate';
+
+  @override
+  String get csvResultErrors => 'Fehler';
+
+  @override
+  String get csvViewItems => 'Gegenstände ansehen';
+
+  @override
+  String get csvExporting => 'Wird exportiert…';
+
+  @override
+  String get paywallLoading => 'Tarife werden geladen…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'App-Sperre aktivieren, um diese Zeit festzulegen';
 }

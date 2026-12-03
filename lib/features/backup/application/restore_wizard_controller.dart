@@ -226,6 +226,24 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
     clearProgress: true,
   );
 
+  /// One step back, dropping what the step being left holds.
+  Future<void> back() async {
+    switch (state.stage) {
+      case RestoreStage.preview:
+        final session = _session;
+        _session = null;
+        state = RestoreWizardState(
+          stage: RestoreStage.password,
+          fileName: state.fileName,
+        );
+        await session?.dispose();
+      case RestoreStage.password:
+        chooseOther();
+      case RestoreStage.pick || RestoreStage.working || RestoreStage.done:
+        break;
+    }
+  }
+
   void chooseOther() {
     _file = null;
     state = const RestoreWizardState();

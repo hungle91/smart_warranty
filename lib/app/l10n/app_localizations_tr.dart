@@ -1985,11 +1985,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu yedek uygulamanın daha yeni bir sürümüyle oluşturulmuş. Uygulamayı güncelleyip tekrar deneyin.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added yeni eşya · $existing zaten var (atlanacak) · $missing fotoğraf eksik';
-  }
-
-  @override
   String get restoreNoFiles => 'Bu yedekte fotoğraf veya fiş yok.';
 
   @override
@@ -2111,11 +2106,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'İçe aktarılamadı. Hiçbir şey eklenmedi.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Eklenen: $added · Yinelenen: $duplicates · Hatalı: $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2560,4 +2550,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Ülke seç';
+
+  @override
+  String get restoreStepFile => 'Dosya';
+
+  @override
+  String get restoreStepReview => 'İnceleme';
+
+  @override
+  String get restorePreviewNew => 'Yeni eşyalar';
+
+  @override
+  String get restorePreviewExisting => 'Zaten var';
+
+  @override
+  String get restorePreviewMissing => 'Eksik veya bozuk dosyalar';
+
+  @override
+  String get restorePreviewKept => 'Olduğu gibi kalır';
+
+  @override
+  String get restorePreviewUpdated => 'Yedek daha yeniyse güncellenir';
+
+  @override
+  String get csvResultAdded => 'Eklendi';
+
+  @override
+  String get csvResultDuplicates => 'Yinelenenler';
+
+  @override
+  String get csvResultErrors => 'Hatalar';
+
+  @override
+  String get csvViewItems => 'Eşyaları gör';
+
+  @override
+  String get csvExporting => 'Dışa aktarılıyor…';
+
+  @override
+  String get paywallLoading => 'Planlar yükleniyor…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Bu süreyi ayarlamak için uygulama kilidini açın';
 }

@@ -61,6 +61,15 @@ class SecuritySection extends ConsumerWidget {
             }
           },
         ),
+        if (!lock.enabled)
+          // Outside the row, which is faded while it is off.
+          Padding(
+            padding: const EdgeInsets.all(Space.lg),
+            child: Text(
+              l.lockTimeoutNeedsLock,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
       ],
     );
   }

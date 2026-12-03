@@ -2021,11 +2021,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Deze back-up is gemaakt met een nieuwere versie van de app. Werk de app bij en probeer het opnieuw.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added nieuwe items · $existing al aanwezig (overgeslagen) · $missing foto’s ontbreken';
-  }
-
-  @override
   String get restoreNoFiles => 'Deze back-up bevat geen foto’s of bonnen.';
 
   @override
@@ -2164,11 +2159,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'Importeren mislukt. Er is niets toegevoegd.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Toegevoegd $added · Dubbel $duplicates · Fouten $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2617,4 +2607,47 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Land kiezen';
+
+  @override
+  String get restoreStepFile => 'Bestand';
+
+  @override
+  String get restoreStepReview => 'Controleren';
+
+  @override
+  String get restorePreviewNew => 'Nieuwe items';
+
+  @override
+  String get restorePreviewExisting => 'Al aanwezig';
+
+  @override
+  String get restorePreviewMissing => 'Ontbrekende of beschadigde bestanden';
+
+  @override
+  String get restorePreviewKept => 'Blijven ongewijzigd';
+
+  @override
+  String get restorePreviewUpdated => 'Bijgewerkt als de back-up nieuwer is';
+
+  @override
+  String get csvResultAdded => 'Toegevoegd';
+
+  @override
+  String get csvResultDuplicates => 'Dubbele';
+
+  @override
+  String get csvResultErrors => 'Fouten';
+
+  @override
+  String get csvViewItems => 'Items bekijken';
+
+  @override
+  String get csvExporting => 'Exporteren…';
+
+  @override
+  String get paywallLoading => 'Abonnementen laden…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Zet app-vergrendeling aan om deze tijd in te stellen';
 }

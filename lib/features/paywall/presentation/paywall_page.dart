@@ -162,9 +162,15 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       _BenefitRow(text: _benefitText(l, b)),
                     const SizedBox(height: Space.lg),
                     if (offerings.isLoading)
-                      const Padding(
-                        padding: EdgeInsets.all(Space.xl),
-                        child: Center(child: CircularProgressIndicator()),
+                      Padding(
+                        padding: const EdgeInsets.all(Space.xl),
+                        child: Column(
+                          children: [
+                            const CircularProgressIndicator(),
+                            const SizedBox(height: Space.md),
+                            Text(l.paywallLoading, textAlign: TextAlign.center),
+                          ],
+                        ),
                       )
                     else if (packages == null)
                       _OfferingError(

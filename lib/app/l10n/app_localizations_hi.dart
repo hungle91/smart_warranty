@@ -1997,11 +1997,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह बैकअप ऐप के नए संस्करण से बनाया गया था। ऐप अपडेट करके फिर से कोशिश करें।';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added नए सामान · $existing पहले से मौजूद (छोड़े गए) · $missing फ़ोटो गायब';
-  }
-
-  @override
   String get restoreNoFiles => 'इस बैकअप में कोई फ़ोटो या रसीद नहीं है।';
 
   @override
@@ -2122,11 +2117,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'इम्पोर्ट नहीं हो सका। कुछ भी नहीं जोड़ा गया।';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'जोड़े गए $added · डुप्लिकेट $duplicates · त्रुटियां $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2573,4 +2563,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'देश चुनें';
+
+  @override
+  String get restoreStepFile => 'फ़ाइल';
+
+  @override
+  String get restoreStepReview => 'जाँच';
+
+  @override
+  String get restorePreviewNew => 'नए सामान';
+
+  @override
+  String get restorePreviewExisting => 'पहले से मौजूद';
+
+  @override
+  String get restorePreviewMissing => 'गायब या खराब फ़ाइलें';
+
+  @override
+  String get restorePreviewKept => 'जैसे हैं वैसे रहेंगे';
+
+  @override
+  String get restorePreviewUpdated => 'बैकअप नया होने पर अपडेट होंगे';
+
+  @override
+  String get csvResultAdded => 'जोड़े गए';
+
+  @override
+  String get csvResultDuplicates => 'डुप्लिकेट';
+
+  @override
+  String get csvResultErrors => 'त्रुटियाँ';
+
+  @override
+  String get csvViewItems => 'सामान देखें';
+
+  @override
+  String get csvExporting => 'एक्सपोर्ट हो रहा है…';
+
+  @override
+  String get paywallLoading => 'प्लान लोड हो रहे हैं…';
+
+  @override
+  String get lockTimeoutNeedsLock => 'यह समय चुनने के लिए ऐप लॉक चालू करें';
 }

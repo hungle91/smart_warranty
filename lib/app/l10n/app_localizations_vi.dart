@@ -1955,11 +1955,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bản sao lưu này được tạo bởi phiên bản app mới hơn. Hãy cập nhật app rồi thử lại.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added đồ mới · $existing đồ đã có (bỏ qua) · $missing ảnh bị thiếu';
-  }
-
-  @override
   String get restoreNoFiles => 'Bản sao lưu không gồm ảnh và hóa đơn.';
 
   @override
@@ -2080,11 +2075,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'Không nhập được. Chưa có món nào được thêm.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Đã thêm $added · Trùng $duplicates · Lỗi $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2527,4 +2517,46 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Chọn quốc gia';
+
+  @override
+  String get restoreStepFile => 'Tệp';
+
+  @override
+  String get restoreStepReview => 'Kiểm tra';
+
+  @override
+  String get restorePreviewNew => 'Đồ mới';
+
+  @override
+  String get restorePreviewExisting => 'Đã có';
+
+  @override
+  String get restorePreviewMissing => 'Tệp thiếu hoặc hỏng';
+
+  @override
+  String get restorePreviewKept => 'Giữ nguyên';
+
+  @override
+  String get restorePreviewUpdated => 'Cập nhật nếu bản sao lưu mới hơn';
+
+  @override
+  String get csvResultAdded => 'Đã thêm';
+
+  @override
+  String get csvResultDuplicates => 'Trùng';
+
+  @override
+  String get csvResultErrors => 'Lỗi';
+
+  @override
+  String get csvViewItems => 'Xem đồ';
+
+  @override
+  String get csvExporting => 'Đang xuất…';
+
+  @override
+  String get paywallLoading => 'Đang tải các gói…';
+
+  @override
+  String get lockTimeoutNeedsLock => 'Bật khóa ứng dụng để chọn thời gian';
 }

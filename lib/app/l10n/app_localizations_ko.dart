@@ -1933,11 +1933,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 백업은 더 최신 버전의 앱에서 만들어졌어요. 앱을 업데이트한 뒤 다시 시도해 주세요.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '새 물품 $added개 · 이미 있음 $existing개(건너뜀) · 사진 $missing개 누락';
-  }
-
-  @override
   String get restoreNoFiles => '이 백업에는 사진이나 영수증이 없어요.';
 
   @override
@@ -2055,11 +2050,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get csvImportFailed => '가져올 수 없어요. 아무것도 추가되지 않았어요.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return '추가 $added · 중복 $duplicates · 오류 $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2495,4 +2485,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get supportChooseCountry => '국가 선택';
+
+  @override
+  String get restoreStepFile => '파일';
+
+  @override
+  String get restoreStepReview => '검토';
+
+  @override
+  String get restorePreviewNew => '새 물품';
+
+  @override
+  String get restorePreviewExisting => '이미 있음';
+
+  @override
+  String get restorePreviewMissing => '없거나 손상된 파일';
+
+  @override
+  String get restorePreviewKept => '그대로 유지';
+
+  @override
+  String get restorePreviewUpdated => '백업이 더 최신이면 업데이트';
+
+  @override
+  String get csvResultAdded => '추가됨';
+
+  @override
+  String get csvResultDuplicates => '중복';
+
+  @override
+  String get csvResultErrors => '오류';
+
+  @override
+  String get csvViewItems => '물품 보기';
+
+  @override
+  String get csvExporting => '내보내는 중…';
+
+  @override
+  String get paywallLoading => '요금제 불러오는 중…';
+
+  @override
+  String get lockTimeoutNeedsLock => '이 시간을 설정하려면 앱 잠금을 켜세요';
 }

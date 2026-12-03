@@ -1934,11 +1934,6 @@ class AppLocalizationsJa extends AppLocalizations {
       'このバックアップは新しいバージョンのアプリで作成されました。アプリを更新してからもう一度お試しください。';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '新規$added件 · 登録済み$existing件（スキップ） · 写真$missing件が不足';
-  }
-
-  @override
   String get restoreNoFiles => 'このバックアップには写真やレシートが含まれていません。';
 
   @override
@@ -2056,11 +2051,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get csvImportFailed => '読み込めませんでした。何も追加されていません。';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return '追加 $added · 重複 $duplicates · エラー $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2495,4 +2485,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get supportChooseCountry => '国を選択';
+
+  @override
+  String get restoreStepFile => 'ファイル';
+
+  @override
+  String get restoreStepReview => '確認';
+
+  @override
+  String get restorePreviewNew => '新しいアイテム';
+
+  @override
+  String get restorePreviewExisting => '登録済み';
+
+  @override
+  String get restorePreviewMissing => '不足または破損したファイル';
+
+  @override
+  String get restorePreviewKept => 'そのまま残します';
+
+  @override
+  String get restorePreviewUpdated => 'バックアップの方が新しい場合は更新します';
+
+  @override
+  String get csvResultAdded => '追加';
+
+  @override
+  String get csvResultDuplicates => '重複';
+
+  @override
+  String get csvResultErrors => 'エラー';
+
+  @override
+  String get csvViewItems => 'アイテムを見る';
+
+  @override
+  String get csvExporting => '書き出し中…';
+
+  @override
+  String get paywallLoading => 'プランを読み込み中…';
+
+  @override
+  String get lockTimeoutNeedsLock => 'この時間を設定するにはアプリロックをオンにしてください';
 }

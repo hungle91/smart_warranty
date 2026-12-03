@@ -84,6 +84,8 @@ void main() {
     await tester.tap(find.text('Cài đặt'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Đã xóa gần đây'), 300);
+    await tester.ensureVisible(find.text('Đã xóa gần đây'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Đã xóa gần đây'));
     await tester.pumpAndSettle();
   }

@@ -3452,12 +3452,6 @@ abstract class AppLocalizations {
   /// **'This backup was made by a newer version of the app. Update the app and try again.'**
   String get restoreErrNewer;
 
-  /// No description provided for @restorePreviewCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{added} new items · {existing} already here (skipped) · {missing} photos missing'**
-  String restorePreviewCounts(int added, int existing, int missing);
-
   /// No description provided for @restoreNoFiles.
   ///
   /// In en, this message translates to:
@@ -3661,12 +3655,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not import. Nothing was added.'**
   String get csvImportFailed;
-
-  /// No description provided for @csvResultSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'Added {added} · Duplicates {duplicates} · Errors {invalid}'**
-  String csvResultSummary(int added, int duplicates, int invalid);
 
   /// No description provided for @csvOverLimitTitle.
   ///
@@ -4453,6 +4441,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose country'**
   String get supportChooseCountry;
+
+  /// No description provided for @restoreStepFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get restoreStepFile;
+
+  /// No description provided for @restoreStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get restoreStepReview;
+
+  /// No description provided for @restorePreviewNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New items'**
+  String get restorePreviewNew;
+
+  /// No description provided for @restorePreviewExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Already here'**
+  String get restorePreviewExisting;
+
+  /// No description provided for @restorePreviewMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing or damaged files'**
+  String get restorePreviewMissing;
+
+  /// No description provided for @restorePreviewKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as they are'**
+  String get restorePreviewKept;
+
+  /// No description provided for @restorePreviewUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated if the backup is newer'**
+  String get restorePreviewUpdated;
+
+  /// No description provided for @csvResultAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get csvResultAdded;
+
+  /// No description provided for @csvResultDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicates'**
+  String get csvResultDuplicates;
+
+  /// No description provided for @csvResultErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get csvResultErrors;
+
+  /// No description provided for @csvViewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'View items'**
+  String get csvViewItems;
+
+  /// No description provided for @csvExporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting…'**
+  String get csvExporting;
+
+  /// No description provided for @paywallLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading plans…'**
+  String get paywallLoading;
+
+  /// No description provided for @lockTimeoutNeedsLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on App Lock to set this time'**
+  String get lockTimeoutNeedsLock;
 }
 
 class _AppLocalizationsDelegate

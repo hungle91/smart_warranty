@@ -5,6 +5,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/utils/result.dart';
 import '../../../core/widgets/error_state.dart';
 import '../domain/classifier.dart';
 import '../providers.dart';
@@ -123,6 +124,13 @@ class ClassifierTab extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final manage = ref.read(manageClassifierProvider(kind));
     final name = classifierDisplayName(l, c);
+    final messenger = ScaffoldMessenger.of(context);
+    void report(Result<void> result) {
+      if (result is Err) {
+        messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+      }
+    }
+
     switch (action) {
       case _Action.rename:
         await showDialog<bool>(
@@ -137,7 +145,7 @@ class ClassifierTab extends ConsumerWidget {
           ),
         );
       case _Action.toggleHidden:
-        await manage.setHidden(c.id, hidden: !c.isHidden);
+        report(await manage.setHidden(c.id, hidden: !c.isHidden));
       case _Action.delete:
         final count = await manage.countAffectedItems(c.id);
         if (!context.mounted) return;
@@ -145,7 +153,7 @@ class ClassifierTab extends ConsumerWidget {
           context: context,
           builder: (_) => DeleteClassifierDialog(name: name, count: count),
         );
-        if (confirmed == true) await manage.delete(c.id);
+        if (confirmed == true) report(await manage.delete(c.id));
     }
   }
 }

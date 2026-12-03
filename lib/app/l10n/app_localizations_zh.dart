@@ -1918,11 +1918,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restoreErrNewer => '此备份由更新版本的应用创建。请更新应用后重试。';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '新增 $added 件 · 已存在 $existing 件（跳过） · 缺少 $missing 张照片';
-  }
-
-  @override
   String get restoreNoFiles => '此备份不含照片或收据。';
 
   @override
@@ -2037,11 +2032,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get csvImportFailed => '无法导入。没有添加任何内容。';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return '已添加 $added · 重复 $duplicates · 错误 $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2473,6 +2463,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get supportChooseCountry => '选择国家/地区';
+
+  @override
+  String get restoreStepFile => '文件';
+
+  @override
+  String get restoreStepReview => '核对';
+
+  @override
+  String get restorePreviewNew => '新物品';
+
+  @override
+  String get restorePreviewExisting => '已有';
+
+  @override
+  String get restorePreviewMissing => '缺失或损坏的文件';
+
+  @override
+  String get restorePreviewKept => '保持不变';
+
+  @override
+  String get restorePreviewUpdated => '若备份更新则更新';
+
+  @override
+  String get csvResultAdded => '已添加';
+
+  @override
+  String get csvResultDuplicates => '重复';
+
+  @override
+  String get csvResultErrors => '错误';
+
+  @override
+  String get csvViewItems => '查看物品';
+
+  @override
+  String get csvExporting => '正在导出…';
+
+  @override
+  String get paywallLoading => '正在加载套餐…';
+
+  @override
+  String get lockTimeoutNeedsLock => '开启应用锁后才能设置此时间';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4401,11 +4433,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get restoreErrNewer => '此備份由較新版本的 App 建立。請更新 App 後再試一次。';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added 件新物品 · $existing 件已存在（略過）· $missing 張相片遺失';
-  }
-
-  @override
   String get restoreNoFiles => '此備份不含相片或收據。';
 
   @override
@@ -4520,11 +4547,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get csvImportFailed => '無法匯入。未新增任何資料。';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return '已新增 $added · 重複 $duplicates · 錯誤 $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -4956,4 +4978,46 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get supportChooseCountry => '選擇國家/地區';
+
+  @override
+  String get restoreStepFile => '檔案';
+
+  @override
+  String get restoreStepReview => '檢查';
+
+  @override
+  String get restorePreviewNew => '新物品';
+
+  @override
+  String get restorePreviewExisting => '已有';
+
+  @override
+  String get restorePreviewMissing => '遺失或損壞的檔案';
+
+  @override
+  String get restorePreviewKept => '維持不變';
+
+  @override
+  String get restorePreviewUpdated => '若備份較新則更新';
+
+  @override
+  String get csvResultAdded => '已新增';
+
+  @override
+  String get csvResultDuplicates => '重複';
+
+  @override
+  String get csvResultErrors => '錯誤';
+
+  @override
+  String get csvViewItems => '查看物品';
+
+  @override
+  String get csvExporting => '匯出中…';
+
+  @override
+  String get paywallLoading => '方案載入中…';
+
+  @override
+  String get lockTimeoutNeedsLock => '開啟 App 鎖定後才能設定此時間';
 }

@@ -2023,11 +2023,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta copia de seguridad la creó una versión más reciente de la aplicación. Actualice la aplicación e inténtelo de nuevo.';
 
   @override
-  String restorePreviewCounts(int added, int existing, int missing) {
-    return '$added artículos nuevos · $existing ya están aquí (omitidos) · faltan $missing fotos';
-  }
-
-  @override
   String get restoreNoFiles =>
       'Esta copia de seguridad no tiene fotos ni recibos.';
 
@@ -2169,11 +2164,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get csvImportFailed => 'No se pudo importar. No se añadió nada.';
-
-  @override
-  String csvResultSummary(int added, int duplicates, int invalid) {
-    return 'Añadidos $added · Duplicados $duplicates · Errores $invalid';
-  }
 
   @override
   String csvOverLimitTitle(int count) {
@@ -2624,4 +2614,48 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get supportChooseCountry => 'Elegir país';
+
+  @override
+  String get restoreStepFile => 'Archivo';
+
+  @override
+  String get restoreStepReview => 'Revisar';
+
+  @override
+  String get restorePreviewNew => 'Artículos nuevos';
+
+  @override
+  String get restorePreviewExisting => 'Ya existentes';
+
+  @override
+  String get restorePreviewMissing => 'Archivos que faltan o están dañados';
+
+  @override
+  String get restorePreviewKept => 'Se mantienen igual';
+
+  @override
+  String get restorePreviewUpdated =>
+      'Se actualizan si la copia de seguridad es más reciente';
+
+  @override
+  String get csvResultAdded => 'Añadidos';
+
+  @override
+  String get csvResultDuplicates => 'Duplicados';
+
+  @override
+  String get csvResultErrors => 'Errores';
+
+  @override
+  String get csvViewItems => 'Ver artículos';
+
+  @override
+  String get csvExporting => 'Exportando…';
+
+  @override
+  String get paywallLoading => 'Cargando planes…';
+
+  @override
+  String get lockTimeoutNeedsLock =>
+      'Activa el bloqueo de la aplicación para elegir este tiempo';
 }
