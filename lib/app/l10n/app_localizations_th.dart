@@ -2584,4 +2584,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => 'เปิดล็อกแอปเพื่อตั้งเวลานี้';
+
+  @override
+  String get reportsEmptyTitle => 'ยังไม่มีข้อมูลรายงาน';
+
+  @override
+  String get reportsEmptyBody =>
+      'เพิ่มรายการและราคาเพื่อดูมูลค่ารวมและวันหมดประกัน';
+
+  @override
+  String get csvPickHint =>
+      'ต้องมีคอลัมน์ชื่อ คุณจะเห็นตัวอย่างก่อนบันทึกข้อมูลใด ๆ';
 }

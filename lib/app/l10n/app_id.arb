@@ -750,5 +750,8 @@
   "csvViewItems": "Lihat barang",
   "csvExporting": "Mengekspor…",
   "paywallLoading": "Memuat paket…",
-  "lockTimeoutNeedsLock": "Aktifkan kunci aplikasi untuk mengatur waktu ini"
+  "lockTimeoutNeedsLock": "Aktifkan kunci aplikasi untuk mengatur waktu ini",
+  "reportsEmptyTitle": "Belum ada data laporan",
+  "reportsEmptyBody": "Tambahkan barang beserta harganya untuk melihat nilai total dan kapan garansi berakhir.",
+  "csvPickHint": "Kolom nama wajib ada. Anda akan melihat pratinjau sebelum apa pun disimpan."
 }

@@ -750,5 +750,8 @@
   "csvViewItems": "عرض الأغراض",
   "csvExporting": "جارٍ التصدير…",
   "paywallLoading": "جارٍ تحميل الخطط…",
-  "lockTimeoutNeedsLock": "فعّل قفل التطبيق لتحديد هذا الوقت"
+  "lockTimeoutNeedsLock": "فعّل قفل التطبيق لتحديد هذا الوقت",
+  "reportsEmptyTitle": "لا توجد بيانات للتقارير بعد",
+  "reportsEmptyBody": "أضف الأغراض وأسعارها لعرض القيمة الإجمالية ومواعيد انتهاء الضمان.",
+  "csvPickHint": "عمود الاسم مطلوب. ستظهر لك معاينة قبل حفظ أي شيء."
 }

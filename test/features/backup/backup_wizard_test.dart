@@ -18,6 +18,8 @@ import 'package:smart_warranty/features/backup/domain/backup.dart';
 import 'package:smart_warranty/features/backup/presentation/backup_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
 
+import '../../support/golden.dart' show loadAppFonts;
+import '../../support/word_breaks.dart';
 import '../../support/fakes.dart';
 
 final _now = DateTime.utc(2026, 6, 15, 9);
@@ -513,5 +515,20 @@ void main() {
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('backup-password')), findsOneWidget);
+  });
+
+  // Last: the real fonts stay loaded for the rest of the file.
+  group('large text', () {
+    setUpAll(loadAppFonts);
+
+    testWidgets('no word is split at 360 dp with large text', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pump(tester);
+      tester.view.physicalSize = const Size(360, 2400);
+      tester.view.devicePixelRatio = 1;
+      await tester.pumpAndSettle();
+      expect(brokenWords(tester, find.byType(Scaffold).last), isEmpty);
+    });
   });
 }

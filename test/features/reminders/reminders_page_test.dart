@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/app/app.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
@@ -14,6 +15,8 @@ import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
+import '../../support/golden.dart' show loadAppFonts;
+import '../../support/word_breaks.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
 
@@ -60,6 +63,7 @@ void main() {
     String locale = 'en',
     double textScale = 1,
     Size size = const Size(800, 2400),
+    bool? notifications,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -80,6 +84,10 @@ void main() {
       ProviderScope(
         overrides: [
           ...reminderOverrides(store, reschedule: () async => rescheduled++),
+          if (notifications != null)
+            notificationPermissionProvider.overrideWithValue(
+              FakeNotificationPermission(notifications),
+            ),
           clockProvider.overrideWithValue(() => now),
           initialSettingsProvider.overrideWithValue(const {}),
         ],
@@ -329,5 +337,24 @@ void main() {
     await tester.tap(find.textContaining('Overdue'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  // Last: the real fonts stay loaded for the rest of the file.
+  group('large text', () {
+    setUpAll(loadAppFonts);
+
+    testWidgets('segments and banner keep words whole at large text', (
+      tester,
+    ) async {
+      await pumpPage(
+        tester,
+        [reminder('Tv', due: today + 3, offset: 5)],
+        textScale: 2,
+        size: const Size(360, 2400),
+        notifications: false,
+      );
+      expect(find.text('Turn on'), findsOneWidget);
+      expect(brokenWords(tester, find.byType(Scaffold).first), isEmpty);
+    });
   });
 }

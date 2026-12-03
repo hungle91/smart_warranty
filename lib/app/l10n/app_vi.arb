@@ -1201,5 +1201,8 @@
   "csvViewItems": "Xem đồ",
   "csvExporting": "Đang xuất…",
   "paywallLoading": "Đang tải các gói…",
-  "lockTimeoutNeedsLock": "Bật khóa ứng dụng để chọn thời gian"
+  "lockTimeoutNeedsLock": "Bật khóa ứng dụng để chọn thời gian",
+  "reportsEmptyTitle": "Chưa có dữ liệu báo cáo",
+  "reportsEmptyBody": "Thêm đồ và giá mua để xem tổng giá trị và thời điểm hết bảo hành.",
+  "csvPickHint": "Cột tên là bắt buộc. Bạn sẽ được xem trước, chưa lưu gì ngay."
 }

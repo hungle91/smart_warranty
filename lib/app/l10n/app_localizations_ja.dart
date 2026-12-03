@@ -2527,4 +2527,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => 'この時間を設定するにはアプリロックをオンにしてください';
+
+  @override
+  String get reportsEmptyTitle => 'レポートのデータがまだありません';
+
+  @override
+  String get reportsEmptyBody => 'アイテムと価格を追加すると、合計金額と保証の終了時期を確認できます。';
+
+  @override
+  String get csvPickHint => '名前の列は必須です。保存する前にプレビューを確認できます。';
 }

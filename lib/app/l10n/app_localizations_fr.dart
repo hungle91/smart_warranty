@@ -2664,4 +2664,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'Activez le verrouillage de l’application pour choisir ce délai';
+
+  @override
+  String get reportsEmptyTitle => 'Pas encore de données';
+
+  @override
+  String get reportsEmptyBody =>
+      'Ajoutez des articles et leur prix pour voir la valeur totale et la fin des garanties.';
+
+  @override
+  String get csvPickHint =>
+      'La colonne du nom est obligatoire. Un aperçu s’affiche avant tout enregistrement.';
 }

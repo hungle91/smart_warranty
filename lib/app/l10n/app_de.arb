@@ -750,5 +750,8 @@
   "csvViewItems": "Gegenstände ansehen",
   "csvExporting": "Wird exportiert…",
   "paywallLoading": "Tarife werden geladen…",
-  "lockTimeoutNeedsLock": "App-Sperre aktivieren, um diese Zeit festzulegen"
+  "lockTimeoutNeedsLock": "App-Sperre aktivieren, um diese Zeit festzulegen",
+  "reportsEmptyTitle": "Noch keine Berichtsdaten",
+  "reportsEmptyBody": "Füge Gegenstände mit Preis hinzu, um den Gesamtwert und das Ende der Garantien zu sehen.",
+  "csvPickHint": "Die Namensspalte ist erforderlich. Vor dem Speichern siehst du eine Vorschau."
 }

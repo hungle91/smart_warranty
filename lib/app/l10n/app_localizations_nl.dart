@@ -2650,4 +2650,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'Zet app-vergrendeling aan om deze tijd in te stellen';
+
+  @override
+  String get reportsEmptyTitle => 'Nog geen rapportgegevens';
+
+  @override
+  String get reportsEmptyBody =>
+      'Voeg items met hun prijs toe om de totale waarde en het einde van garanties te zien.';
+
+  @override
+  String get csvPickHint =>
+      'De naamkolom is verplicht. Je ziet een voorbeeld voordat er iets wordt opgeslagen.';
 }

@@ -2605,4 +2605,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => 'यह समय चुनने के लिए ऐप लॉक चालू करें';
+
+  @override
+  String get reportsEmptyTitle => 'अभी रिपोर्ट का कोई डेटा नहीं';
+
+  @override
+  String get reportsEmptyBody =>
+      'कुल मूल्य और वारंटी खत्म होने का समय देखने के लिए सामान और उनकी कीमत जोड़ें।';
+
+  @override
+  String get csvPickHint =>
+      'नाम वाला कॉलम ज़रूरी है। कुछ भी सेव होने से पहले आपको पूर्वावलोकन दिखेगा।';
 }

@@ -750,5 +750,8 @@
   "csvViewItems": "Eşyaları gör",
   "csvExporting": "Dışa aktarılıyor…",
   "paywallLoading": "Planlar yükleniyor…",
-  "lockTimeoutNeedsLock": "Bu süreyi ayarlamak için uygulama kilidini açın"
+  "lockTimeoutNeedsLock": "Bu süreyi ayarlamak için uygulama kilidini açın",
+  "reportsEmptyTitle": "Henüz rapor verisi yok",
+  "reportsEmptyBody": "Toplam değeri ve garantilerin ne zaman biteceğini görmek için eşyaları fiyatlarıyla ekleyin.",
+  "csvPickHint": "Ad sütunu zorunludur. Kaydetmeden önce bir önizleme görürsünüz."
 }

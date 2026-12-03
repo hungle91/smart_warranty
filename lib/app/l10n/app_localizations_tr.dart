@@ -2593,4 +2593,15 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'Bu süreyi ayarlamak için uygulama kilidini açın';
+
+  @override
+  String get reportsEmptyTitle => 'Henüz rapor verisi yok';
+
+  @override
+  String get reportsEmptyBody =>
+      'Toplam değeri ve garantilerin ne zaman biteceğini görmek için eşyaları fiyatlarıyla ekleyin.';
+
+  @override
+  String get csvPickHint =>
+      'Ad sütunu zorunludur. Kaydetmeden önce bir önizleme görürsünüz.';
 }

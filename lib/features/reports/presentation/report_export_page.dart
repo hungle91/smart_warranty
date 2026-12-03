@@ -223,6 +223,10 @@ class _ScopePicker extends ConsumerWidget {
               initialValue: state.status,
               items: [
                 DropdownMenuItem(
+                  value: StatusFilter.active,
+                  child: Text(l.overviewLegendActive),
+                ),
+                DropdownMenuItem(
                   value: StatusFilter.expiringSoon,
                   child: Text(l.statusExpiringSoon),
                 ),

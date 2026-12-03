@@ -245,9 +245,10 @@ void main() {
     expect(table.rows.length, 12);
   });
 
-  testWidgets('no items shows the shared empty state only', (tester) async {
+  testWidgets('no items says what the reports need', (tester) async {
     await _pump(tester, _snapshot(itemCount: 0, activeCount: 0));
-    expect(find.text('Start with your most expensive item'), findsOneWidget);
+    expect(find.text('No report data yet'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Add item'), findsOneWidget);
     expect(find.text('Reports'), findsOneWidget);
     expect(find.text('Warranties ending in the next 12 months'), findsNothing);
   });

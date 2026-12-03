@@ -750,5 +750,8 @@
   "csvViewItems": "アイテムを見る",
   "csvExporting": "書き出し中…",
   "paywallLoading": "プランを読み込み中…",
-  "lockTimeoutNeedsLock": "この時間を設定するにはアプリロックをオンにしてください"
+  "lockTimeoutNeedsLock": "この時間を設定するにはアプリロックをオンにしてください",
+  "reportsEmptyTitle": "レポートのデータがまだありません",
+  "reportsEmptyBody": "アイテムと価格を追加すると、合計金額と保証の終了時期を確認できます。",
+  "csvPickHint": "名前の列は必須です。保存する前にプレビューを確認できます。"
 }

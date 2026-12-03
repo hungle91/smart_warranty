@@ -2603,4 +2603,15 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'Aktifkan kunci aplikasi untuk mengatur waktu ini';
+
+  @override
+  String get reportsEmptyTitle => 'Belum ada data laporan';
+
+  @override
+  String get reportsEmptyBody =>
+      'Tambahkan barang beserta harganya untuk melihat nilai total dan kapan garansi berakhir.';
+
+  @override
+  String get csvPickHint =>
+      'Kolom nama wajib ada. Anda akan melihat pratinjau sebelum apa pun disimpan.';
 }

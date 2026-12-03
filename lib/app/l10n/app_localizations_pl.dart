@@ -2643,4 +2643,15 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'Włącz blokadę aplikacji, aby ustawić ten czas';
+
+  @override
+  String get reportsEmptyTitle => 'Brak danych do raportów';
+
+  @override
+  String get reportsEmptyBody =>
+      'Dodaj przedmioty i ich ceny, aby zobaczyć łączną wartość i terminy końca gwarancji.';
+
+  @override
+  String get csvPickHint =>
+      'Kolumna z nazwą jest wymagana. Przed zapisaniem zobaczysz podgląd.';
 }

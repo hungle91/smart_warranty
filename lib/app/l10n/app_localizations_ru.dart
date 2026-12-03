@@ -2639,4 +2639,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get lockTimeoutNeedsLock =>
       'Включите блокировку приложения, чтобы задать это время';
+
+  @override
+  String get reportsEmptyTitle => 'Пока нет данных для отчётов';
+
+  @override
+  String get reportsEmptyBody =>
+      'Добавьте вещи и их цены, чтобы видеть общую стоимость и сроки окончания гарантий.';
+
+  @override
+  String get csvPickHint =>
+      'Столбец с названием обязателен. Перед сохранением вы увидите предпросмотр.';
 }

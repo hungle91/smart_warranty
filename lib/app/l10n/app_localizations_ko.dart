@@ -2527,4 +2527,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => '이 시간을 설정하려면 앱 잠금을 켜세요';
+
+  @override
+  String get reportsEmptyTitle => '아직 보고서 데이터가 없습니다';
+
+  @override
+  String get reportsEmptyBody => '물품과 가격을 추가하면 총액과 보증 만료 시점을 볼 수 있습니다.';
+
+  @override
+  String get csvPickHint => '이름 열은 필수입니다. 저장하기 전에 미리보기가 표시됩니다.';
 }

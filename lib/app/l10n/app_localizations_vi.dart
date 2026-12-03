@@ -2559,4 +2559,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get lockTimeoutNeedsLock => 'Bật khóa ứng dụng để chọn thời gian';
+
+  @override
+  String get reportsEmptyTitle => 'Chưa có dữ liệu báo cáo';
+
+  @override
+  String get reportsEmptyBody =>
+      'Thêm đồ và giá mua để xem tổng giá trị và thời điểm hết bảo hành.';
+
+  @override
+  String get csvPickHint =>
+      'Cột tên là bắt buộc. Bạn sẽ được xem trước, chưa lưu gì ngay.';
 }
