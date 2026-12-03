@@ -2597,9 +2597,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wizardStepBasic => 'Temel bilgiler';
 
   @override
-  String get wizardStepPurchase => 'Satın alma ve garanti';
-
-  @override
   String get wizardNext => 'İleri';
 
   @override
@@ -2607,4 +2604,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'Yine de bu kodu kullan';
+
+  @override
+  String get noWarrantyTitle => 'Henüz garanti süresi yok';
+
+  @override
+  String get noWarrantyBody =>
+      'Uygulama bu eşya için hatırlatma göndermeyecek.';
+
+  @override
+  String get noWarrantySave => 'Yine de kaydet';
 }

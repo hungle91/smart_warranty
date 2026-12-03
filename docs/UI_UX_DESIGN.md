@@ -485,12 +485,13 @@ Chi tiết: `docs/ADD_ITEM_WIZARD_SPEC.md`.
 
 | Bước | Nội dung |
 |---|---|
-| 1. Cơ bản | ảnh/tệp, tên, danh mục, phòng |
-| 2. Mua & bảo hành | ngày mua, bảo hành, nhắc nhở, giá, nơi mua, số hóa đơn |
+| 1. Cơ bản | ảnh/tệp, tên, danh mục, phòng, giá, nơi mua, số hóa đơn |
+| 2. Bảo hành | ngày mua, bảo hành, nhắc nhở |
 | 3. Chi tiết sản phẩm | Quét mã, hãng, model, serial, mã vạch, ghi chú |
 
 **Sửa** giữ một trang cuộn, dùng cùng ba nhóm trường theo cùng thứ tự.
 
+- Lưu đồ mới chưa có thời hạn bảo hành: hỏi một lần [Thêm bảo hành] / [Vẫn lưu].
 - Chỉ **Tên đồ** là bắt buộc (dấu `*` + chữ "bắt buộc" đọc cho TalkBack).
 - Danh mục và Phòng: bottom sheet có tìm kiếm, icon theo danh mục, dòng cuối "+ Tạo mới" để tạo ngay tại chỗ.
 - "Nhắc trước ✎" mở sheet chọn mốc (chip 60 · 30 · 14 · 7 · 1 · 0 ngày) với toggle "Dùng mặc định".

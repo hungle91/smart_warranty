@@ -186,6 +186,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   var _detailsOpen = false;
   var _finishing = false;
   var _scanning = false;
+  var _asking = false;
   var _step = 0;
 
   /// Adding is split into steps; editing stays one page.
@@ -390,8 +391,47 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     }
   }
 
+  /// A new item without a warranty gets no reminder, so say so once. Only
+  /// asked when nothing else blocks the save.
+  Future<bool> _confirmNoWarranty() async {
+    final values = ref.read(itemFormProvider(_args)).values;
+    if (!_wizard ||
+        _ctrl.buildItem(values).warranty != null ||
+        _ctrl.errorsOf(values).isNotEmpty) {
+      return true;
+    }
+    final l = AppLocalizations.of(context);
+    final save = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.noWarrantyTitle),
+        content: Text(l.noWarrantyBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(l.addWarrantyInfo),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l.noWarrantySave),
+          ),
+        ],
+      ),
+    );
+    if (save == false && mounted) _goStep(1);
+    return save == true;
+  }
+
   Future<void> _save() async {
-    if (_finishing) return;
+    if (_finishing || _asking) return;
+    _asking = true;
+    final bool go;
+    try {
+      go = await _confirmNoWarranty();
+    } finally {
+      _asking = false;
+    }
+    if (!go || !mounted) return;
     final outcome = await _ctrl.submit();
     if (!mounted) return;
     final l = AppLocalizations.of(context);
@@ -585,6 +625,40 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         ),
       ),
       gap,
+      FormCard(
+        title: l.sectionPurchase,
+        children: [
+          KeyedSubtree(
+            key: _keys[ItemField.price],
+            child: MoneyField(
+              focusNode: _focus[ItemField.price],
+              controller: _text[ItemField.price]!,
+              label: l.fieldPrice,
+              currencyLabel: l.currencyPickerTitle,
+              currency: v.currency,
+              error: err(ItemField.price),
+              onChanged: (t) => ctrl.update((x) => x.copyWith(priceText: t)),
+              onBlur: _blurPrice,
+              onCurrencyChanged: (c) {
+                ctrl.update((x) => x.copyWith(currency: c));
+                _blurPrice();
+              },
+            ),
+          ),
+          _textField(
+            ItemField.retailer,
+            l.fieldRetailer,
+            (x, t) => x.copyWith(retailer: t),
+            error: err(ItemField.retailer),
+          ),
+          _textField(
+            ItemField.invoiceNo,
+            l.fieldInvoiceNo,
+            (x, t) => x.copyWith(invoiceNo: t),
+            error: err(ItemField.invoiceNo),
+          ),
+        ],
+      ),
     ];
     final purchase = <Widget>[
       FormCard(
@@ -735,41 +809,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
           ),
         ],
       ),
-      gap,
-      FormCard(
-        title: l.sectionPurchase,
-        children: [
-          KeyedSubtree(
-            key: _keys[ItemField.price],
-            child: MoneyField(
-              focusNode: _focus[ItemField.price],
-              controller: _text[ItemField.price]!,
-              label: l.fieldPrice,
-              currencyLabel: l.currencyPickerTitle,
-              currency: v.currency,
-              error: err(ItemField.price),
-              onChanged: (t) => ctrl.update((x) => x.copyWith(priceText: t)),
-              onBlur: _blurPrice,
-              onCurrencyChanged: (c) {
-                ctrl.update((x) => x.copyWith(currency: c));
-                _blurPrice();
-              },
-            ),
-          ),
-          _textField(
-            ItemField.retailer,
-            l.fieldRetailer,
-            (x, t) => x.copyWith(retailer: t),
-            error: err(ItemField.retailer),
-          ),
-          _textField(
-            ItemField.invoiceNo,
-            l.fieldInvoiceNo,
-            (x, t) => x.copyWith(invoiceNo: t),
-            error: err(ItemField.invoiceNo),
-          ),
-        ],
-      ),
     ];
     final details = <Widget>[
       OutlinedButton.icon(
@@ -815,11 +854,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         last: true,
       ),
     ];
-    final stepNames = [
-      l.wizardStepBasic,
-      l.wizardStepPurchase,
-      l.sectionProduct,
-    ];
+    final stepNames = [l.wizardStepBasic, l.sectionWarranty, l.sectionProduct];
     final lastStep = stepNames.length - 1;
     final saving = view.saving || strip.busy;
     final next = _wizard && _step < lastStep;

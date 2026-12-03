@@ -2588,9 +2588,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get wizardStepBasic => 'ข้อมูลพื้นฐาน';
 
   @override
-  String get wizardStepPurchase => 'การซื้อและการรับประกัน';
-
-  @override
   String get wizardNext => 'ถัดไป';
 
   @override
@@ -2598,4 +2595,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'ใช้รหัสนี้ต่อไป';
+
+  @override
+  String get noWarrantyTitle => 'ยังไม่มีระยะเวลารับประกัน';
+
+  @override
+  String get noWarrantyBody => 'แอปจะไม่เตือนคุณเกี่ยวกับรายการนี้';
+
+  @override
+  String get noWarrantySave => 'บันทึกต่อไป';
 }

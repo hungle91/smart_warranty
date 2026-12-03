@@ -113,6 +113,10 @@ void main() {
     }
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
+    if (existing == null) {
+      await tester.tap(find.text('Save anyway'));
+      await tester.pumpAndSettle();
+    }
   }
 
   final warranted = Item(

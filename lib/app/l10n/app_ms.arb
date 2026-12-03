@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Tambah item dan harganya untuk melihat jumlah nilai dan bila waranti tamat.",
   "csvPickHint": "Lajur nama diperlukan. Anda akan melihat pratonton sebelum apa-apa disimpan.",
   "wizardStepBasic": "Asas",
-  "wizardStepPurchase": "Pembelian & waranti",
   "wizardNext": "Seterusnya",
   "codeOpenExisting": "Buka barang sedia ada",
-  "codeKeepCode": "Tetap guna kod ini"
+  "codeKeepCode": "Tetap guna kod ini",
+  "noWarrantyTitle": "Tiada tempoh waranti lagi",
+  "noWarrantyBody": "Aplikasi tidak akan mengingatkan anda tentang barang ini.",
+  "noWarrantySave": "Simpan juga"
 }

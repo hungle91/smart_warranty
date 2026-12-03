@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Adicione itens e seus preços para ver o valor total e quando as garantias terminam.",
   "csvPickHint": "A coluna do nome é obrigatória. Você verá uma prévia antes de salvar.",
   "wizardStepBasic": "Básico",
-  "wizardStepPurchase": "Compra e garantia",
   "wizardNext": "Avançar",
   "codeOpenExisting": "Abrir item existente",
-  "codeKeepCode": "Usar este código mesmo assim"
+  "codeKeepCode": "Usar este código mesmo assim",
+  "noWarrantyTitle": "Ainda sem prazo de garantia",
+  "noWarrantyBody": "O app não enviará lembretes sobre este item.",
+  "noWarrantySave": "Salvar mesmo assim"
 }

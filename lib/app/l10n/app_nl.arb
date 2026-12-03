@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Voeg items met hun prijs toe om de totale waarde en het einde van garanties te zien.",
   "csvPickHint": "De naamkolom is verplicht. Je ziet een voorbeeld voordat er iets wordt opgeslagen.",
   "wizardStepBasic": "Basis",
-  "wizardStepPurchase": "Aankoop en garantie",
   "wizardNext": "Volgende",
   "codeOpenExisting": "Bestaand item openen",
-  "codeKeepCode": "Deze code toch gebruiken"
+  "codeKeepCode": "Deze code toch gebruiken",
+  "noWarrantyTitle": "Nog geen garantieperiode",
+  "noWarrantyBody": "De app herinnert je niet aan dit item.",
+  "noWarrantySave": "Toch opslaan"
 }

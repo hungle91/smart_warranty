@@ -2529,9 +2529,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wizardStepBasic => '기본 정보';
 
   @override
-  String get wizardStepPurchase => '구매 및 보증';
-
-  @override
   String get wizardNext => '다음';
 
   @override
@@ -2539,4 +2536,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get codeKeepCode => '이 코드를 그대로 사용';
+
+  @override
+  String get noWarrantyTitle => '보증 기간이 없습니다';
+
+  @override
+  String get noWarrantyBody => '이 물품에 대한 알림을 보내지 않습니다.';
+
+  @override
+  String get noWarrantySave => '그래도 저장';
 }

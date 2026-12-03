@@ -751,8 +751,10 @@
   "reportsEmptyBody": "アイテムと価格を追加すると、合計金額と保証の終了時期を確認できます。",
   "csvPickHint": "名前の列は必須です。保存する前にプレビューを確認できます。",
   "wizardStepBasic": "基本情報",
-  "wizardStepPurchase": "購入と保証",
   "wizardNext": "次へ",
   "codeOpenExisting": "登録済みの持ち物を開く",
-  "codeKeepCode": "このコードをそのまま使う"
+  "codeKeepCode": "このコードをそのまま使う",
+  "noWarrantyTitle": "保証期間が未入力です",
+  "noWarrantyBody": "この持ち物のリマインダーは届きません。",
+  "noWarrantySave": "このまま保存"
 }

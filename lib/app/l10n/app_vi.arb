@@ -1202,8 +1202,10 @@
   "reportsEmptyBody": "Thêm đồ và giá mua để xem tổng giá trị và thời điểm hết bảo hành.",
   "csvPickHint": "Cột tên là bắt buộc. Bạn sẽ được xem trước, chưa lưu gì ngay.",
   "wizardStepBasic": "Cơ bản",
-  "wizardStepPurchase": "Mua & bảo hành",
   "wizardNext": "Tiếp",
   "codeOpenExisting": "Mở đồ đã có",
-  "codeKeepCode": "Vẫn dùng mã này"
+  "codeKeepCode": "Vẫn dùng mã này",
+  "noWarrantyTitle": "Chưa có thời hạn bảo hành",
+  "noWarrantyBody": "App sẽ không nhắc bạn về món đồ này.",
+  "noWarrantySave": "Vẫn lưu"
 }

@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Añade artículos y sus precios para ver el valor total y cuándo terminan las garantías.",
   "csvPickHint": "La columna del nombre es obligatoria. Verás una vista previa antes de guardar nada.",
   "wizardStepBasic": "Básico",
-  "wizardStepPurchase": "Compra y garantía",
   "wizardNext": "Siguiente",
   "codeOpenExisting": "Abrir artículo existente",
-  "codeKeepCode": "Usar este código igualmente"
+  "codeKeepCode": "Usar este código igualmente",
+  "noWarrantyTitle": "Aún sin periodo de garantía",
+  "noWarrantyBody": "La app no te recordará nada sobre este artículo.",
+  "noWarrantySave": "Guardar igualmente"
 }

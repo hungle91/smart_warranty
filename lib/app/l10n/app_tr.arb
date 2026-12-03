@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Toplam değeri ve garantilerin ne zaman biteceğini görmek için eşyaları fiyatlarıyla ekleyin.",
   "csvPickHint": "Ad sütunu zorunludur. Kaydetmeden önce bir önizleme görürsünüz.",
   "wizardStepBasic": "Temel bilgiler",
-  "wizardStepPurchase": "Satın alma ve garanti",
   "wizardNext": "İleri",
   "codeOpenExisting": "Mevcut eşyayı aç",
-  "codeKeepCode": "Yine de bu kodu kullan"
+  "codeKeepCode": "Yine de bu kodu kullan",
+  "noWarrantyTitle": "Henüz garanti süresi yok",
+  "noWarrantyBody": "Uygulama bu eşya için hatırlatma göndermeyecek.",
+  "noWarrantySave": "Yine de kaydet"
 }

@@ -4526,12 +4526,6 @@ abstract class AppLocalizations {
   /// **'Basics'**
   String get wizardStepBasic;
 
-  /// No description provided for @wizardStepPurchase.
-  ///
-  /// In en, this message translates to:
-  /// **'Purchase & warranty'**
-  String get wizardStepPurchase;
-
   /// No description provided for @wizardNext.
   ///
   /// In en, this message translates to:
@@ -4549,6 +4543,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this code anyway'**
   String get codeKeepCode;
+
+  /// No description provided for @noWarrantyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranty period yet'**
+  String get noWarrantyTitle;
+
+  /// No description provided for @noWarrantyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app will not remind you about this item.'**
+  String get noWarrantyBody;
+
+  /// No description provided for @noWarrantySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get noWarrantySave;
 }
 
 class _AppLocalizationsDelegate

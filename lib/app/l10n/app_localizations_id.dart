@@ -2607,9 +2607,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get wizardStepBasic => 'Dasar';
 
   @override
-  String get wizardStepPurchase => 'Pembelian & garansi';
-
-  @override
   String get wizardNext => 'Berikutnya';
 
   @override
@@ -2617,4 +2614,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'Tetap gunakan kode ini';
+
+  @override
+  String get noWarrantyTitle => 'Belum ada masa garansi';
+
+  @override
+  String get noWarrantyBody =>
+      'Aplikasi tidak akan mengingatkan Anda tentang barang ini.';
+
+  @override
+  String get noWarrantySave => 'Tetap simpan';
 }

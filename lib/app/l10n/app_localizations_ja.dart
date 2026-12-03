@@ -2529,9 +2529,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wizardStepBasic => '基本情報';
 
   @override
-  String get wizardStepPurchase => '購入と保証';
-
-  @override
   String get wizardNext => '次へ';
 
   @override
@@ -2539,4 +2536,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'このコードをそのまま使う';
+
+  @override
+  String get noWarrantyTitle => '保証期間が未入力です';
+
+  @override
+  String get noWarrantyBody => 'この持ち物のリマインダーは届きません。';
+
+  @override
+  String get noWarrantySave => 'このまま保存';
 }

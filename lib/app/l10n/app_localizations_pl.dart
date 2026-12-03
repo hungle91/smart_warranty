@@ -2647,9 +2647,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get wizardStepBasic => 'Podstawowe';
 
   @override
-  String get wizardStepPurchase => 'Zakup i gwarancja';
-
-  @override
   String get wizardNext => 'Dalej';
 
   @override
@@ -2657,4 +2654,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'Mimo to użyj tego kodu';
+
+  @override
+  String get noWarrantyTitle => 'Brak okresu gwarancji';
+
+  @override
+  String get noWarrantyBody => 'Aplikacja nie przypomni Ci o tym przedmiocie.';
+
+  @override
+  String get noWarrantySave => 'Zapisz mimo to';
 }

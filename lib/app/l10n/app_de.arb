@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Füge Gegenstände mit Preis hinzu, um den Gesamtwert und das Ende der Garantien zu sehen.",
   "csvPickHint": "Die Namensspalte ist erforderlich. Vor dem Speichern siehst du eine Vorschau.",
   "wizardStepBasic": "Grundlagen",
-  "wizardStepPurchase": "Kauf & Garantie",
   "wizardNext": "Weiter",
   "codeOpenExisting": "Vorhandenen Gegenstand öffnen",
-  "codeKeepCode": "Code trotzdem verwenden"
+  "codeKeepCode": "Code trotzdem verwenden",
+  "noWarrantyTitle": "Noch keine Garantiedauer",
+  "noWarrantyBody": "Die App wird Sie nicht an diesen Gegenstand erinnern.",
+  "noWarrantySave": "Trotzdem speichern"
 }

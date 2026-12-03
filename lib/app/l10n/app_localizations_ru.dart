@@ -2643,9 +2643,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wizardStepBasic => 'Основное';
 
   @override
-  String get wizardStepPurchase => 'Покупка и гарантия';
-
-  @override
   String get wizardNext => 'Далее';
 
   @override
@@ -2653,4 +2650,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'Всё равно использовать код';
+
+  @override
+  String get noWarrantyTitle => 'Срок гарантии не указан';
+
+  @override
+  String get noWarrantyBody => 'Приложение не будет напоминать об этой вещи.';
+
+  @override
+  String get noWarrantySave => 'Всё равно сохранить';
 }

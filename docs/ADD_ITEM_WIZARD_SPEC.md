@@ -17,8 +17,8 @@ Form Thêm đồ hiện xếp mọi nhóm thông tin trên một trang cuộn, g
 
 | Bước | Nội dung, theo thứ tự |
 |---|---|
-| 1. Cơ bản | ảnh/tệp, tên (bắt buộc), danh mục, phòng |
-| 2. Mua & bảo hành | ngày mua, thời hạn bảo hành, nhắc nhở, giá, nơi bán, số hóa đơn |
+| 1. Cơ bản | ảnh/tệp, tên (bắt buộc), danh mục, phòng, giá, nơi bán, số hóa đơn |
+| 2. Bảo hành | ngày mua, thời hạn bảo hành, nhắc nhở |
 | 3. Chi tiết sản phẩm | nút Quét mã, hãng, model, serial, mã vạch, ghi chú |
 
 Không có bước "Xem lại". Trong mỗi bước, các trường hiện hết, không còn section thu gọn.
@@ -31,7 +31,11 @@ Không có bước "Xem lại". Trong mỗi bước, các trường hiện hết
 - Đáy trang: bước 1 và 2 có "Tiếp" (chính) và "Lưu" (phụ). Bước 3 chỉ có "Lưu".
 - "Tiếp" không chặn khi có lỗi. Chỉ "Lưu" bắt buộc dữ liệu hợp lệ.
 
-### 3.2. Lỗi
+### 3.2. Lưu khi chưa có bảo hành
+
+Bấm "Lưu" ở màn Thêm, dữ liệu hợp lệ mà chưa có thời hạn bảo hành: hỏi một lần "Chưa có thời hạn bảo hành", với [Thêm bảo hành] (sang bước 2) và [Vẫn lưu]. Đóng hộp thoại thì không lưu. Màn Sửa và màn "Xem lại kết quả" không hỏi. Chỉ tên là bắt buộc.
+
+### 3.3. Lỗi
 
 - Vẫn validate khi rời trường.
 - Bấm "Lưu" mà có lỗi: chuyển tới bước chứa trường lỗi đầu tiên, cuộn tới trường đó, đọc lỗi cho TalkBack.
@@ -53,7 +57,7 @@ Không có bước "Xem lại". Trong mỗi bước, các trường hiện hết
 ## 6. Màn Sửa
 
 - Giữ một trang cuộn, không chia bước.
-- Dùng chung ba nhóm trường với wizard, cùng thứ tự. Số hóa đơn chuyển sang nhóm mua, ghi chú sang cuối nhóm sản phẩm.
+- Dùng chung ba nhóm trường với wizard, cùng thứ tự. Giá, nơi bán, số hóa đơn thuộc nhóm đầu, ghi chú sang cuối nhóm sản phẩm.
 - Có nút "Quét mã". Mã trùng với chính đồ đang sửa không tính là trùng.
 
 ## 7. Không đổi

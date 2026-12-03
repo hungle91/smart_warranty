@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Ajoutez des articles et leur prix pour voir la valeur totale et la fin des garanties.",
   "csvPickHint": "La colonne du nom est obligatoire. Un aperçu s’affiche avant tout enregistrement.",
   "wizardStepBasic": "Essentiel",
-  "wizardStepPurchase": "Achat et garantie",
   "wizardNext": "Suivant",
   "codeOpenExisting": "Ouvrir l’objet existant",
-  "codeKeepCode": "Utiliser quand même ce code"
+  "codeKeepCode": "Utiliser quand même ce code",
+  "noWarrantyTitle": "Aucune durée de garantie",
+  "noWarrantyBody": "L’application ne vous enverra aucun rappel pour cet objet.",
+  "noWarrantySave": "Enregistrer quand même"
 }

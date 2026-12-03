@@ -751,8 +751,10 @@
   "reportsEmptyBody": "เพิ่มรายการและราคาเพื่อดูมูลค่ารวมและวันหมดประกัน",
   "csvPickHint": "ต้องมีคอลัมน์ชื่อ คุณจะเห็นตัวอย่างก่อนบันทึกข้อมูลใด ๆ",
   "wizardStepBasic": "ข้อมูลพื้นฐาน",
-  "wizardStepPurchase": "การซื้อและการรับประกัน",
   "wizardNext": "ถัดไป",
   "codeOpenExisting": "เปิดรายการที่มีอยู่",
-  "codeKeepCode": "ใช้รหัสนี้ต่อไป"
+  "codeKeepCode": "ใช้รหัสนี้ต่อไป",
+  "noWarrantyTitle": "ยังไม่มีระยะเวลารับประกัน",
+  "noWarrantyBody": "แอปจะไม่เตือนคุณเกี่ยวกับรายการนี้",
+  "noWarrantySave": "บันทึกต่อไป"
 }

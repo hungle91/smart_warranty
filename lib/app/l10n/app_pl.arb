@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Dodaj przedmioty i ich ceny, aby zobaczyć łączną wartość i terminy końca gwarancji.",
   "csvPickHint": "Kolumna z nazwą jest wymagana. Przed zapisaniem zobaczysz podgląd.",
   "wizardStepBasic": "Podstawowe",
-  "wizardStepPurchase": "Zakup i gwarancja",
   "wizardNext": "Dalej",
   "codeOpenExisting": "Otwórz zapisany przedmiot",
-  "codeKeepCode": "Mimo to użyj tego kodu"
+  "codeKeepCode": "Mimo to użyj tego kodu",
+  "noWarrantyTitle": "Brak okresu gwarancji",
+  "noWarrantyBody": "Aplikacja nie przypomni Ci o tym przedmiocie.",
+  "noWarrantySave": "Zapisz mimo to"
 }

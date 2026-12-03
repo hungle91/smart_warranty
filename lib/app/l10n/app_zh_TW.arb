@@ -751,8 +751,10 @@
   "reportsEmptyBody": "新增物品與價格，即可查看總價值與保固到期時間。",
   "csvPickHint": "名稱欄為必填。儲存前會先顯示預覽。",
   "wizardStepBasic": "基本資料",
-  "wizardStepPurchase": "購買與保固",
   "wizardNext": "下一步",
   "codeOpenExisting": "開啟已有物品",
-  "codeKeepCode": "仍使用此代碼"
+  "codeKeepCode": "仍使用此代碼",
+  "noWarrantyTitle": "尚未填寫保固期限",
+  "noWarrantyBody": "應用程式不會就此物品提醒您。",
+  "noWarrantySave": "仍要儲存"
 }

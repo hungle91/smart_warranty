@@ -116,9 +116,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Accepts the "no warranty" question when it comes up.
   Future<void> tapSave(WidgetTester tester) async {
     await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
+    final anyway = find.text('Vẫn lưu');
+    if (anyway.evaluate().isNotEmpty) {
+      await tester.tap(anyway);
+      await tester.pumpAndSettle();
+    }
   }
 
   Future<void> flushDraftTimer(WidgetTester tester) =>
@@ -254,13 +260,15 @@ void main() {
       expect(find.text('1/3 · Cơ bản'), findsNothing);
       expect(find.textContaining('Cơ bản'), findsOneWidget);
       expect(field('Tên đồ'), findsOneWidget);
-      expect(field('Giá'), findsNothing);
+      expect(field('Giá'), findsOneWidget);
+      expect(field('Số hóa đơn'), findsOneWidget);
+      expect(find.byType(DateField), findsNothing);
 
       await tester.tap(find.text('Tiếp'));
       await tester.pumpAndSettle();
       expect(field('Tên đồ'), findsNothing);
-      expect(field('Giá'), findsOneWidget);
-      expect(field('Số hóa đơn'), findsOneWidget);
+      expect(field('Giá'), findsNothing);
+      expect(find.byType(DateField), findsOneWidget);
       expect(field('Hãng'), findsNothing);
 
       await tester.tap(find.text('Tiếp'));
@@ -279,7 +287,7 @@ void main() {
 
       await tester.tap(find.byIcon(AppIcons.arrowLeft));
       await tester.pumpAndSettle();
-      expect(field('Giá'), findsOneWidget);
+      expect(find.byType(DateField), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(field('Tên đồ'), findsOneWidget);
@@ -295,6 +303,39 @@ void main() {
       await type(tester, 'Tên đồ', 'Tủ');
       await tapSave(tester);
       expect(repo.created.single.name, 'Tủ');
+    });
+
+    testWidgets('saving without a warranty asks first', (tester) async {
+      await openForm(tester);
+      await type(tester, 'Tên đồ', 'Tủ');
+
+      await tester.tap(find.text('Lưu'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chưa có thời hạn bảo hành'), findsOneWidget);
+      expect(repo.created, isEmpty);
+
+      await tester.tap(find.text('Thêm bảo hành'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DateField), findsOneWidget);
+      expect(repo.created, isEmpty);
+      await flushDraftTimer(tester);
+    });
+
+    testWidgets('an item with a warranty saves without asking', (tester) async {
+      await openForm(tester);
+      await type(tester, 'Tên đồ', 'Tủ');
+      await goStep(tester, 2);
+      await tester.tap(find.byType(DateField));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'OK'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(InkWell, '12'));
+      await tester.pump();
+
+      await tester.tap(find.text('Lưu'));
+      await tester.pumpAndSettle();
+      expect(find.text('Chưa có thời hạn bảo hành'), findsNothing);
+      expect(repo.created, hasLength(1));
     });
 
     testWidgets('save jumps to the step holding the error', (tester) async {
@@ -365,10 +406,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'OK'));
     await tester.pumpAndSettle();
+    await goStep(tester, 1);
     await type(tester, 'Giá', '1.250.000');
+    await type(tester, 'Nơi mua', 'Điện Máy Xanh');
+    await goStep(tester, 2);
     await tester.tap(find.widgetWithText(InkWell, '12'));
     await tester.pump();
-    await type(tester, 'Nơi mua', 'Điện Máy Xanh');
     expect(find.text('Hết hạn: 15/06/2027'), findsOneWidget);
 
     await tapSave(tester);
@@ -512,7 +555,6 @@ void main() {
     (tester) async {
       await openForm(tester);
       await type(tester, 'Tên đồ', 'Tủ');
-      await goStep(tester, 2);
       await type(tester, 'Giá', '1250000');
       await tester.tap(field('Nơi mua'));
       await tester.pump();
@@ -534,13 +576,14 @@ void main() {
   ) async {
     await openForm(tester, locale: 'en');
     await type(tester, 'Item name', 'Fridge');
-    await goStep(tester, 2);
     await type(tester, 'Price', '1250.5');
     await tester.tap(field('Retailer'));
     await tester.pump();
     expect(priceText(tester, 'Price'), '1,250.50');
 
     await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save anyway'));
     await tester.pumpAndSettle();
     expect(repo.created.single.price, const Money(125050, 'USD'));
   });
@@ -549,7 +592,6 @@ void main() {
     tester,
   ) async {
     await openForm(tester);
-    await goStep(tester, 2);
     final price = tester.getRect(field('Giá'));
     final currency = tester.getRect(
       find.byType(DropdownButtonFormField<String>),
@@ -563,7 +605,6 @@ void main() {
   ) async {
     await openForm(tester);
     await type(tester, 'Tên đồ', 'Tủ');
-    await goStep(tester, 2);
     await type(tester, 'Giá', '-');
     await tapSave(tester);
     expect(find.text('Nhập số tiền hợp lệ'), findsOneWidget);
@@ -792,7 +833,10 @@ void main() {
       await type(tester, 'Tên đồ', 'Tủ lạnh');
       attachments.applyGate = Completer<void>();
       await tester.tap(find.text('Lưu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vẫn lưu'));
       await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byIcon(AppIcons.x));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
@@ -834,9 +878,8 @@ void main() {
       ) async {
         final handle = tester.ensureSemantics();
         await openForm(tester, locale: locale);
-        await goStep(tester, 2);
 
-        final others = find.byType(TextField).evaluate();
+        final others = find.byType(TextField).evaluate().skip(1);
         expect(others, isNotEmpty);
         for (final element in others) {
           final data = tester

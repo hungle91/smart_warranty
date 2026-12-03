@@ -2563,9 +2563,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wizardStepBasic => 'Cơ bản';
 
   @override
-  String get wizardStepPurchase => 'Mua & bảo hành';
-
-  @override
   String get wizardNext => 'Tiếp';
 
   @override
@@ -2573,4 +2570,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'Vẫn dùng mã này';
+
+  @override
+  String get noWarrantyTitle => 'Chưa có thời hạn bảo hành';
+
+  @override
+  String get noWarrantyBody => 'App sẽ không nhắc bạn về món đồ này.';
+
+  @override
+  String get noWarrantySave => 'Vẫn lưu';
 }

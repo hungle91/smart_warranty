@@ -15,12 +15,12 @@ enum ItemField {
   name,
   category,
   room,
-  purchaseDate,
-  warrantyMonths,
-  warrantyEnd,
   price,
   retailer,
   invoiceNo,
+  purchaseDate,
+  warrantyMonths,
+  warrantyEnd,
   brand,
   model,
   serial,
@@ -28,7 +28,14 @@ enum ItemField {
   notes,
 }
 
-const basicFields = {ItemField.name, ItemField.category, ItemField.room};
+const basicFields = {
+  ItemField.name,
+  ItemField.category,
+  ItemField.room,
+  ItemField.price,
+  ItemField.retailer,
+  ItemField.invoiceNo,
+};
 
 const detailsFields = {
   ItemField.brand,

@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Aggiungi oggetti con il prezzo per vedere il valore totale e la scadenza delle garanzie.",
   "csvPickHint": "La colonna del nome è obbligatoria. Vedrai un’anteprima prima di salvare.",
   "wizardStepBasic": "Informazioni di base",
-  "wizardStepPurchase": "Acquisto e garanzia",
   "wizardNext": "Avanti",
   "codeOpenExisting": "Apri l’oggetto esistente",
-  "codeKeepCode": "Usa comunque questo codice"
+  "codeKeepCode": "Usa comunque questo codice",
+  "noWarrantyTitle": "Nessun periodo di garanzia",
+  "noWarrantyBody": "L’app non ti invierà promemoria per questo oggetto.",
+  "noWarrantySave": "Salva comunque"
 }

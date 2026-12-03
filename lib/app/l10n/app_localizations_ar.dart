@@ -2630,9 +2630,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wizardStepBasic => 'الأساسيات';
 
   @override
-  String get wizardStepPurchase => 'الشراء والضمان';
-
-  @override
   String get wizardNext => 'التالي';
 
   @override
@@ -2640,4 +2637,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'استخدام هذا الرمز على أي حال';
+
+  @override
+  String get noWarrantyTitle => 'لا توجد مدة ضمان بعد';
+
+  @override
+  String get noWarrantyBody => 'لن يذكّرك التطبيق بهذا الغرض.';
+
+  @override
+  String get noWarrantySave => 'احفظ على أي حال';
 }

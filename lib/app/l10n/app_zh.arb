@@ -751,8 +751,10 @@
   "reportsEmptyBody": "添加物品及价格，即可查看总价值和保修到期时间。",
   "csvPickHint": "名称列为必填。保存前会先显示预览。",
   "wizardStepBasic": "基本信息",
-  "wizardStepPurchase": "购买与保修",
   "wizardNext": "下一步",
   "codeOpenExisting": "打开已有物品",
-  "codeKeepCode": "仍使用此码"
+  "codeKeepCode": "仍使用此码",
+  "noWarrantyTitle": "尚未填写保修期限",
+  "noWarrantyBody": "应用不会就此物品提醒您。",
+  "noWarrantySave": "仍然保存"
 }

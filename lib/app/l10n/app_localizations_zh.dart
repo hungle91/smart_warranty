@@ -2507,9 +2507,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wizardStepBasic => '基本信息';
 
   @override
-  String get wizardStepPurchase => '购买与保修';
-
-  @override
   String get wizardNext => '下一步';
 
   @override
@@ -2517,6 +2514,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get codeKeepCode => '仍使用此码';
+
+  @override
+  String get noWarrantyTitle => '尚未填写保修期限';
+
+  @override
+  String get noWarrantyBody => '应用不会就此物品提醒您。';
+
+  @override
+  String get noWarrantySave => '仍然保存';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5034,9 +5040,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get wizardStepBasic => '基本資料';
 
   @override
-  String get wizardStepPurchase => '購買與保固';
-
-  @override
   String get wizardNext => '下一步';
 
   @override
@@ -5044,4 +5047,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get codeKeepCode => '仍使用此代碼';
+
+  @override
+  String get noWarrantyTitle => '尚未填寫保固期限';
+
+  @override
+  String get noWarrantyBody => '應用程式不會就此物品提醒您。';
+
+  @override
+  String get noWarrantySave => '仍要儲存';
 }

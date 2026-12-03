@@ -2640,9 +2640,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStepBasic => 'Basics';
 
   @override
-  String get wizardStepPurchase => 'Purchase & warranty';
-
-  @override
   String get wizardNext => 'Next';
 
   @override
@@ -2650,4 +2647,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'Use this code anyway';
+
+  @override
+  String get noWarrantyTitle => 'No warranty period yet';
+
+  @override
+  String get noWarrantyBody => 'The app will not remind you about this item.';
+
+  @override
+  String get noWarrantySave => 'Save anyway';
 }

@@ -751,8 +751,10 @@
   "reportsEmptyBody": "Tambahkan barang beserta harganya untuk melihat nilai total dan kapan garansi berakhir.",
   "csvPickHint": "Kolom nama wajib ada. Anda akan melihat pratinjau sebelum apa pun disimpan.",
   "wizardStepBasic": "Dasar",
-  "wizardStepPurchase": "Pembelian & garansi",
   "wizardNext": "Berikutnya",
   "codeOpenExisting": "Buka barang yang ada",
-  "codeKeepCode": "Tetap gunakan kode ini"
+  "codeKeepCode": "Tetap gunakan kode ini",
+  "noWarrantyTitle": "Belum ada masa garansi",
+  "noWarrantyBody": "Aplikasi tidak akan mengingatkan Anda tentang barang ini.",
+  "noWarrantySave": "Tetap simpan"
 }

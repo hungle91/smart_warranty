@@ -751,8 +751,10 @@
   "reportsEmptyBody": "أضف الأغراض وأسعارها لعرض القيمة الإجمالية ومواعيد انتهاء الضمان.",
   "csvPickHint": "عمود الاسم مطلوب. ستظهر لك معاينة قبل حفظ أي شيء.",
   "wizardStepBasic": "الأساسيات",
-  "wizardStepPurchase": "الشراء والضمان",
   "wizardNext": "التالي",
   "codeOpenExisting": "فتح الغرض الموجود",
-  "codeKeepCode": "استخدام هذا الرمز على أي حال"
+  "codeKeepCode": "استخدام هذا الرمز على أي حال",
+  "noWarrantyTitle": "لا توجد مدة ضمان بعد",
+  "noWarrantyBody": "لن يذكّرك التطبيق بهذا الغرض.",
+  "noWarrantySave": "احفظ على أي حال"
 }

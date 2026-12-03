@@ -2609,9 +2609,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wizardStepBasic => 'मूल जानकारी';
 
   @override
-  String get wizardStepPurchase => 'खरीद और वारंटी';
-
-  @override
   String get wizardNext => 'आगे';
 
   @override
@@ -2619,4 +2616,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get codeKeepCode => 'फिर भी यह कोड इस्तेमाल करें';
+
+  @override
+  String get noWarrantyTitle => 'अभी वारंटी अवधि नहीं है';
+
+  @override
+  String get noWarrantyBody => 'ऐप इस वस्तु के लिए आपको याद नहीं दिलाएगा।';
+
+  @override
+  String get noWarrantySave => 'फिर भी सहेजें';
 }

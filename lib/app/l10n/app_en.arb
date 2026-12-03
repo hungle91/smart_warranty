@@ -1604,8 +1604,10 @@
   "reportsEmptyBody": "Add items and their prices to see total value and when warranties end.",
   "csvPickHint": "The name column is required. You will see a preview before anything is saved.",
   "wizardStepBasic": "Basics",
-  "wizardStepPurchase": "Purchase & warranty",
   "wizardNext": "Next",
   "codeOpenExisting": "Open existing item",
-  "codeKeepCode": "Use this code anyway"
+  "codeKeepCode": "Use this code anyway",
+  "noWarrantyTitle": "No warranty period yet",
+  "noWarrantyBody": "The app will not remind you about this item.",
+  "noWarrantySave": "Save anyway"
 }
