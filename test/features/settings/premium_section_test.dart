@@ -139,4 +139,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Lifetime'), findsOneWidget);
   });
+
+  testWidgets('Upgrade moves under the plan text at 200%', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pump(tester, entitlement: Entitlement.free);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getTopLeft(find.text('Upgrade')).dy,
+      greaterThan(
+        tester.getBottomLeft(find.text('3/25 free items used')).dy - 1,
+      ),
+    );
+  });
 }

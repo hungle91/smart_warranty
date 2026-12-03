@@ -748,12 +748,12 @@ void main() {
   });
 
   group('adding files', () {
-    testWidgets('the plus adds a file straight away with the chosen kind', (
+    testWidgets('the add tile adds a file straight away with the chosen kind', (
       tester,
     ) async {
       await pumpDetail(tester, [item()]);
-      await tester.ensureVisible(find.byTooltip('Thêm tệp'));
-      await tester.tap(find.byTooltip('Thêm tệp'));
+      await tester.ensureVisible(find.byType(AddFileTile));
+      await tester.tap(find.byType(AddFileTile));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ChoiceChip, 'Hóa đơn'));
       await tester.pump();
@@ -765,8 +765,8 @@ void main() {
     testWidgets('a failure shows a friendly message', (tester) async {
       await pumpDetail(tester, [item()]);
       attachments.addFailure = const StorageFullFailure();
-      await tester.ensureVisible(find.byTooltip('Thêm tệp'));
-      await tester.tap(find.byTooltip('Thêm tệp'));
+      await tester.ensureVisible(find.byType(AddFileTile));
+      await tester.tap(find.byType(AddFileTile));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chọn ảnh từ thư viện'));
       await tester.pumpAndSettle();
@@ -780,8 +780,8 @@ void main() {
       await pumpDetail(tester, [item()]);
       attachments.picker.next = (_) =>
           const Err(ValidationFailure('x', [AttachmentError.tooLarge]));
-      await tester.ensureVisible(find.byTooltip('Thêm tệp'));
-      await tester.tap(find.byTooltip('Thêm tệp'));
+      await tester.ensureVisible(find.byType(AddFileTile));
+      await tester.tap(find.byType(AddFileTile));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chọn ảnh từ thư viện'));
       await tester.pumpAndSettle();
@@ -847,5 +847,13 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, -3000));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('without files the add tile is the only add action', (
+    tester,
+  ) async {
+    await pumpDetail(tester, [item()]);
+    expect(find.byType(AddFileTile), findsOneWidget);
+    expect(find.byTooltip('Thêm tệp'), findsNothing);
   });
 }

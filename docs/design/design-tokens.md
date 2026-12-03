@@ -31,6 +31,8 @@ Các token đánh dấu **(mockup)** được thêm khi vẽ mockup; `UI_UX_DESI
 | `outlineVariant` | `#CBD5D3` | Divider, chỉ để phân cách |
 | `error` | `#B91C1C` | Lỗi, xóa, nút hủy dữ liệu |
 | `onError` | `#FFFFFF` | Chữ/icon trên `error` |
+| `errorContainer` | `#FEE2E2` | Nền banner lỗi |
+| `onErrorContainer` | `#7F1D1D` | Chữ/icon trên `errorContainer` |
 | `scrim` | `#0F172A` @ 40% | Lớp phủ sau dialog, picker, bottom sheet (đặt qua `barrierColor`, mặc định Flutter là đen 54%) |
 
 ### 1.2. Dark
@@ -56,6 +58,8 @@ Giảm bão hòa, không đảo màu. Phân lớp bằng màu `surfaceContainer*
 | `outlineVariant` | `#2A3D3B` | Divider |
 | `error` | `#FCA5A5` | |
 | `onError` | `#3B1A1A` | Chữ/icon trên `error` |
+| `errorContainer` | `#3B1A1A` | |
+| `onErrorContainer` | `#FECACA` | |
 | `scrim` | `#0F172A` @ 40% | Giống light. `outline` trên card đã phủ: 4.75:1 |
 
 ### 1.3. Trạng thái bảo hành (`StatusColors`)

@@ -582,4 +582,10 @@ void main() {
       expect(find.byType(NavigationBar), findsNothing);
     });
   });
+
+  testWidgets('filter chips start where the cards do', (tester) async {
+    await pumpHome(tester, items: [fridge], size: const Size(360, 1600));
+    final chip = find.widgetWithText(ChoiceChip, 'Tất cả');
+    expect(tester.getTopLeft(chip).dx, 16);
+  });
 }

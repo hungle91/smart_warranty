@@ -373,4 +373,16 @@ void main() {
       'https://example.com/privacy?language=vi',
     ]);
   });
+
+  testWidgets('fits 360 dp with 200% text and keeps the plans reachable', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(tester, terms: 'https://t.test', privacy: 'https://p.test');
+    tester.view.physicalSize = const Size(360, 640);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(tester.getSize(find.byType(ListView)).height, greaterThan(200));
+  });
 }

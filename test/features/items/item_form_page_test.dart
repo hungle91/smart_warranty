@@ -779,4 +779,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('category and room stack from 130% text', (tester) async {
+    await openForm(tester, size: const Size(360, 2400), textScale: 1.3);
+    expect(
+      tester.getTopLeft(find.text('Phòng').first).dy,
+      greaterThan(tester.getTopLeft(find.text('Danh mục').first).dy),
+    );
+  });
 }

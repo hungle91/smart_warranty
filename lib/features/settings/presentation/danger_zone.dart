@@ -130,7 +130,10 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
             child: Text(l.actionCancel),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: error),
+            style: FilledButton.styleFrom(
+              backgroundColor: error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             onPressed: _running || !_matches(word) ? null : _wipe,
             child: Text(_failed ? l.wipeRetry : l.wipeConfirmButton),
           ),

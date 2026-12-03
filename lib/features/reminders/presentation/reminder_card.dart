@@ -198,7 +198,7 @@ class ReminderCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: FilledButton(
+                        child: FilledButton.tonal(
                           onPressed: done,
                           child: Text(l.remActionDone),
                         ),

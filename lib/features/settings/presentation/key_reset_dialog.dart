@@ -73,7 +73,10 @@ class _KeyResetDialogState extends ConsumerState<KeyResetDialog> {
             child: Text(l.actionCancel),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: error),
+            style: FilledButton.styleFrom(
+              backgroundColor: error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             onPressed: _running ? null : _reset,
             child: Text(l.unreadableAction),
           ),

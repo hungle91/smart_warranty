@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -147,5 +148,21 @@ void main() {
 
     expect(find.text('Có lỗi xảy ra. Hãy thử lại.'), findsOneWidget);
     expect(find.text(fridgeName), findsOneWidget);
+  });
+
+  testWidgets('Restore moves under the item from 130% text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpApp(
+      tester,
+      items: [fridge.copyWith(deletedAt: DateTime.utc(2026, 6, 1))],
+    );
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .go('/settings/recently-deleted');
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Khôi phục')).dy,
+      greaterThan(tester.getBottomLeft(find.text(fridgeName)).dy),
+    );
   });
 }

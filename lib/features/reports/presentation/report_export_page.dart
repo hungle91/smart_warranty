@@ -169,6 +169,7 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
             style: primaryActionStyle,
             onPressed: s.itemCount == 0 || s.progress != null ? null : _export,
             icon: isFree ? const ProBadge() : null,
+            iconAlignment: IconAlignment.end,
             label: Text(l.reportExportAction),
           ),
         ),

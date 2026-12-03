@@ -470,6 +470,22 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     );
   }
 
+  /// Side by side, large text leaves each half too narrow for its value.
+  Widget _classifierPair(Widget category, Widget room) =>
+      textScaleAtLeast(context, 1.3)
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [category, const SizedBox(height: 12), room],
+        )
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: category),
+            const SizedBox(width: 12),
+            Expanded(child: room),
+          ],
+        );
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -534,35 +550,27 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                 large: true,
               ),
               gap,
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: KeyedSubtree(
-                      key: _keys[ItemField.category],
-                      child: _ClassifierField(
-                        kind: ClassifierKind.category,
-                        label: l.fieldCategory,
-                        selectedId: v.categoryId,
-                        onPicked: (id) =>
-                            ctrl.update((x) => x.copyWith(categoryId: id)),
-                      ),
-                    ),
+              _classifierPair(
+                KeyedSubtree(
+                  key: _keys[ItemField.category],
+                  child: _ClassifierField(
+                    kind: ClassifierKind.category,
+                    label: l.fieldCategory,
+                    selectedId: v.categoryId,
+                    onPicked: (id) =>
+                        ctrl.update((x) => x.copyWith(categoryId: id)),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: KeyedSubtree(
-                      key: _keys[ItemField.room],
-                      child: _ClassifierField(
-                        kind: ClassifierKind.room,
-                        label: l.fieldRoom,
-                        selectedId: v.roomId,
-                        onPicked: (id) =>
-                            ctrl.update((x) => x.copyWith(roomId: id)),
-                      ),
-                    ),
+                ),
+                KeyedSubtree(
+                  key: _keys[ItemField.room],
+                  child: _ClassifierField(
+                    kind: ClassifierKind.room,
+                    label: l.fieldRoom,
+                    selectedId: v.roomId,
+                    onPicked: (id) =>
+                        ctrl.update((x) => x.copyWith(roomId: id)),
                   ),
-                ],
+                ),
               ),
               gap,
               FormCard(

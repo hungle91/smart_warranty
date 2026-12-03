@@ -195,18 +195,18 @@ class _HomePageState extends ConsumerState<HomePage> {
                               child: ListView.builder(
                                 key: const PageStorageKey('home-list'),
                                 padding: const EdgeInsetsDirectional.fromSTEB(
-                                  16,
+                                  0,
                                   8,
-                                  16,
+                                  0,
                                   Space.fabClearance,
                                 ),
                                 itemCount: rows.length + 1,
                                 itemBuilder: (context, i) {
                                   if (i > 0) {
                                     return switch (rows[i - 1]) {
-                                      final Item item => card(item),
-                                      final ExpiryGroup group => _GroupHeader(
-                                        _groupTitle(l, group),
+                                      final Item item => _inset(card(item)),
+                                      final ExpiryGroup group => _inset(
+                                        _GroupHeader(_groupTitle(l, group)),
                                       ),
                                       _ => const SizedBox.shrink(),
                                     };
@@ -216,12 +216,14 @@ class _HomePageState extends ConsumerState<HomePage> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       if (showOverview) ...[
-                                        OverviewCard(
-                                          summary: summary,
-                                          activeStatus: query.status,
-                                          onStatusPicked: _showResults,
+                                        _inset(
+                                          OverviewCard(
+                                            summary: summary,
+                                            activeStatus: query.status,
+                                            onStatusPicked: _showResults,
+                                          ),
                                         ),
-                                        const BackupReminderBanner(),
+                                        _inset(const BackupReminderBanner()),
                                         const SizedBox(height: Space.sm),
                                       ],
                                       HomeFilterChips(key: _chipsKey),
@@ -250,6 +252,11 @@ class _HomePageState extends ConsumerState<HomePage> {
           : null,
     );
   }
+
+  static Widget _inset(Widget child) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+    child: child,
+  );
 
   Widget _empty(AppLocalizations l, bool filtered) => filtered
       ? EmptyState(

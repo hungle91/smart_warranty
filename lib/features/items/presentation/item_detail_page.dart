@@ -295,11 +295,13 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
           ],
           DetailSectionTitle(
             l.attachGridTitle(attachments.length),
-            trailing: AppIconButton(
-              label: l.attachSheetTitle,
-              icon: AppIcons.plus,
-              onPressed: () => _addFile(item),
-            ),
+            trailing: attachments.isEmpty && adding == 0
+                ? null
+                : AppIconButton(
+                    label: l.attachSheetTitle,
+                    icon: AppIcons.plus,
+                    onPressed: () => _addFile(item),
+                  ),
           ),
           GridView.count(
             crossAxisCount: 3,

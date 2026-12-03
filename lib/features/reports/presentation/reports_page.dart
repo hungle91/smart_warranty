@@ -137,10 +137,12 @@ class _ValueCard extends StatelessWidget {
             )
           else
             for (final (i, t) in report.totals.indexed)
-              Text(
-                formatPrice(t.minor, t.currency, locale),
-                style: (i == 0 ? text.displaySmall : text.headlineSmall)
-                    ?.copyWith(color: on, fontFeatures: _tabular),
+              _OneLine(
+                Text(
+                  formatPrice(t.minor, t.currency, locale),
+                  style: (i == 0 ? text.displaySmall : text.headlineSmall)
+                      ?.copyWith(color: on, fontFeatures: _tabular),
+                ),
               ),
           Text(
             '${l.tileItems(report.itemCount)} · '
@@ -151,6 +153,20 @@ class _ValueCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Shrinks a price that does not fit instead of breaking it apart.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: child,
+  );
 }
 
 typedef _Room = (String Function(AppLocalizations), num);
@@ -390,16 +406,23 @@ class _BarRow extends StatelessWidget {
     final scheme = theme.colorScheme;
     return Column(
       children: [
-        Row(
-          children: [
-            Expanded(child: Text(name, style: theme.textTheme.bodyMedium)),
-            Text(
-              amount,
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontFeatures: _tabular,
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: Space.sm,
+            children: [
+              Text(name, style: theme.textTheme.bodyMedium),
+              _OneLine(
+                Text(
+                  amount,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontFeatures: _tabular,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: Space.xs),
         ClipRRect(
