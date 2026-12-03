@@ -7,63 +7,6 @@ import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/result.dart';
 
-class StepProgress extends StatelessWidget {
-  const StepProgress({
-    super.key,
-    required this.current,
-    required this.total,
-    required this.label,
-  });
-
-  final int current;
-  final int total;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final text = '${l.onboardingPageOf(current, total)} · $label';
-    return Semantics(
-      label: text,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ExcludeSemantics(
-            child: Row(
-              children: [
-                for (var i = 1; i <= total; i++) ...[
-                  if (i > 1) const SizedBox(width: 6),
-                  Expanded(
-                    child: Container(
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: i <= current
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
-          ExcludeSemantics(
-            child: Text(
-              text,
-              style: theme.textTheme.bodyMedium!.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 enum WarningTone { error, caution }
 
 /// An error, or a caution in the amber of design-tokens.md 1.3.

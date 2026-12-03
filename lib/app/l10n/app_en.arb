@@ -93,7 +93,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Serial number",
   "fieldBarcode": "Barcode",
-  "sectionInvoice": "Receipt & notes",
   "fieldInvoiceNo": "Invoice number",
   "fieldNotes": "Notes",
   "clearDate": "Clear date",
@@ -911,7 +910,6 @@
     }
   },
   "quickAddScanCode": "Scan a code",
-  "quickAddScanCodeHint": "Barcode or QR",
   "codeScanTitle": "Scan a code",
   "codeScanHint": "Point the camera at a barcode or QR code",
   "codeManual": "Enter code manually",
@@ -919,7 +917,6 @@
   "codeFlashTooltip": "Flash",
   "codeMatchTitle": "You already saved {name}",
   "codeOpen": "Open",
-  "codeAddNew": "Add a new item with this code",
   "codeUseAsSerial": "Use as serial number?",
   "codeUseAsSerialBody": "The code looks like a serial number: {serial}",
   "codeNotSerial": "No",
@@ -1606,5 +1603,10 @@
   "lockTimeoutNeedsLock": "Turn on App Lock to set this time",
   "reportsEmptyTitle": "No report data yet",
   "reportsEmptyBody": "Add items and their prices to see total value and when warranties end.",
-  "csvPickHint": "The name column is required. You will see a preview before anything is saved."
+  "csvPickHint": "The name column is required. You will see a preview before anything is saved.",
+  "wizardStepBasic": "Basics",
+  "wizardStepPurchase": "Purchase & warranty",
+  "wizardNext": "Next",
+  "codeOpenExisting": "Open existing item",
+  "codeKeepCode": "Use this code anyway"
 }

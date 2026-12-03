@@ -72,7 +72,6 @@
   "fieldModel": "型号",
   "fieldSerial": "序列号",
   "fieldBarcode": "条形码",
-  "sectionInvoice": "收据和备注",
   "fieldInvoiceNo": "发票号码",
   "fieldNotes": "备注",
   "clearDate": "清除日期",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "更多信息",
   "scanZoomReceipt": "放大收据照片",
   "quickAddScanCode": "扫描码",
-  "quickAddScanCodeHint": "条形码或二维码",
   "codeScanTitle": "扫描码",
   "codeScanHint": "将相机对准条形码或二维码",
   "codeManual": "手动输入码",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "闪光灯",
   "codeMatchTitle": "你已保存过 {name}",
   "codeOpen": "打开",
-  "codeAddNew": "用此码添加新物品",
   "codeUseAsSerial": "用作序列号？",
   "codeUseAsSerialBody": "这个码看起来像序列号：{serial}",
   "codeNotSerial": "否",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "开启应用锁后才能设置此时间",
   "reportsEmptyTitle": "暂无报告数据",
   "reportsEmptyBody": "添加物品及价格，即可查看总价值和保修到期时间。",
-  "csvPickHint": "名称列为必填。保存前会先显示预览。"
+  "csvPickHint": "名称列为必填。保存前会先显示预览。",
+  "wizardStepBasic": "基本信息",
+  "wizardStepPurchase": "购买与保修",
+  "wizardNext": "下一步",
+  "codeOpenExisting": "打开已有物品",
+  "codeKeepCode": "仍使用此码"
 }

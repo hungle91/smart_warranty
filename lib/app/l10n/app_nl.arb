@@ -72,7 +72,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Serienummer",
   "fieldBarcode": "Streepjescode",
-  "sectionInvoice": "Bon en notities",
   "fieldInvoiceNo": "Factuurnummer",
   "fieldNotes": "Notities",
   "clearDate": "Datum wissen",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Meer gegevens",
   "scanZoomReceipt": "De foto van de bon vergroten",
   "quickAddScanCode": "Een code scannen",
-  "quickAddScanCodeHint": "Streepjescode of QR",
   "codeScanTitle": "Een code scannen",
   "codeScanHint": "Richt de camera op een streepjescode of QR-code",
   "codeManual": "Code handmatig invoeren",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Flits",
   "codeMatchTitle": "Je hebt {name} al opgeslagen",
   "codeOpen": "Openen",
-  "codeAddNew": "Een nieuw item met deze code toevoegen",
   "codeUseAsSerial": "Gebruiken als serienummer?",
   "codeUseAsSerialBody": "De code lijkt op een serienummer: {serial}",
   "codeNotSerial": "Nee",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Zet app-vergrendeling aan om deze tijd in te stellen",
   "reportsEmptyTitle": "Nog geen rapportgegevens",
   "reportsEmptyBody": "Voeg items met hun prijs toe om de totale waarde en het einde van garanties te zien.",
-  "csvPickHint": "De naamkolom is verplicht. Je ziet een voorbeeld voordat er iets wordt opgeslagen."
+  "csvPickHint": "De naamkolom is verplicht. Je ziet een voorbeeld voordat er iets wordt opgeslagen.",
+  "wizardStepBasic": "Basis",
+  "wizardStepPurchase": "Aankoop en garantie",
+  "wizardNext": "Volgende",
+  "codeOpenExisting": "Bestaand item openen",
+  "codeKeepCode": "Deze code toch gebruiken"
 }

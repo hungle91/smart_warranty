@@ -238,9 +238,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fieldBarcode => 'バーコード';
 
   @override
-  String get sectionInvoice => 'レシートとメモ';
-
-  @override
   String get fieldInvoiceNo => '伝票番号';
 
   @override
@@ -1313,9 +1310,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickAddScanCode => 'コードをスキャン';
 
   @override
-  String get quickAddScanCodeHint => 'バーコードまたは QR';
-
-  @override
   String get codeScanTitle => 'コードをスキャン';
 
   @override
@@ -1337,9 +1331,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get codeOpen => '開く';
-
-  @override
-  String get codeAddNew => 'このコードで新しいアイテムを追加';
 
   @override
   String get codeUseAsSerial => 'シリアル番号として使用しますか？';
@@ -2536,4 +2527,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get csvPickHint => '名前の列は必須です。保存する前にプレビューを確認できます。';
+
+  @override
+  String get wizardStepBasic => '基本情報';
+
+  @override
+  String get wizardStepPurchase => '購入と保証';
+
+  @override
+  String get wizardNext => '次へ';
+
+  @override
+  String get codeOpenExisting => '登録済みの持ち物を開く';
+
+  @override
+  String get codeKeepCode => 'このコードをそのまま使う';
 }

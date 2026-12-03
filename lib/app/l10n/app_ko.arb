@@ -72,7 +72,6 @@
   "fieldModel": "모델",
   "fieldSerial": "일련번호",
   "fieldBarcode": "바코드",
-  "sectionInvoice": "영수증 및 메모",
   "fieldInvoiceNo": "영수증 번호",
   "fieldNotes": "메모",
   "clearDate": "날짜 지우기",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "자세히",
   "scanZoomReceipt": "영수증 사진 확대",
   "quickAddScanCode": "코드 스캔",
-  "quickAddScanCodeHint": "바코드 또는 QR",
   "codeScanTitle": "코드 스캔",
   "codeScanHint": "카메라를 바코드나 QR 코드에 비춰 주세요",
   "codeManual": "코드 직접 입력",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "플래시",
   "codeMatchTitle": "{name}은(는) 이미 저장되어 있어요",
   "codeOpen": "열기",
-  "codeAddNew": "이 코드로 새 물품 추가",
   "codeUseAsSerial": "일련번호로 사용할까요?",
   "codeUseAsSerialBody": "이 코드는 일련번호처럼 보여요: {serial}",
   "codeNotSerial": "아니요",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "이 시간을 설정하려면 앱 잠금을 켜세요",
   "reportsEmptyTitle": "아직 보고서 데이터가 없습니다",
   "reportsEmptyBody": "물품과 가격을 추가하면 총액과 보증 만료 시점을 볼 수 있습니다.",
-  "csvPickHint": "이름 열은 필수입니다. 저장하기 전에 미리보기가 표시됩니다."
+  "csvPickHint": "이름 열은 필수입니다. 저장하기 전에 미리보기가 표시됩니다.",
+  "wizardStepBasic": "기본 정보",
+  "wizardStepPurchase": "구매 및 보증",
+  "wizardNext": "다음",
+  "codeOpenExisting": "저장된 물품 열기",
+  "codeKeepCode": "이 코드를 그대로 사용"
 }

@@ -242,9 +242,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldBarcode => 'الباركود';
 
   @override
-  String get sectionInvoice => 'الإيصال والملاحظات';
-
-  @override
   String get fieldInvoiceNo => 'رقم الفاتورة';
 
   @override
@@ -1383,9 +1380,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddScanCode => 'مسح رمز';
 
   @override
-  String get quickAddScanCodeHint => 'باركود أو QR';
-
-  @override
   String get codeScanTitle => 'مسح رمز';
 
   @override
@@ -1407,9 +1401,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get codeOpen => 'فتح';
-
-  @override
-  String get codeAddNew => 'إضافة غرض جديد بهذا الرمز';
 
   @override
   String get codeUseAsSerial => 'استخدامه كرقم تسلسلي؟';
@@ -2637,4 +2628,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csvPickHint => 'عمود الاسم مطلوب. ستظهر لك معاينة قبل حفظ أي شيء.';
+
+  @override
+  String get wizardStepBasic => 'الأساسيات';
+
+  @override
+  String get wizardStepPurchase => 'الشراء والضمان';
+
+  @override
+  String get wizardNext => 'التالي';
+
+  @override
+  String get codeOpenExisting => 'فتح الغرض الموجود';
+
+  @override
+  String get codeKeepCode => 'استخدام هذا الرمز على أي حال';
 }

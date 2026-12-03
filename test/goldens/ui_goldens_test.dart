@@ -220,7 +220,7 @@ void main() {
           itemFormScreen(brightness: brightness, now: _today),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.widgetWithText(FilledButton, 'Lưu'));
+        await tester.tap(find.text('Lưu'));
         await tester.pumpAndSettle();
         await expectLater(
           find.byType(ItemFormPage),

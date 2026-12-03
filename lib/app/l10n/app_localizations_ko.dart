@@ -238,9 +238,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fieldBarcode => '바코드';
 
   @override
-  String get sectionInvoice => '영수증 및 메모';
-
-  @override
   String get fieldInvoiceNo => '영수증 번호';
 
   @override
@@ -1313,9 +1310,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quickAddScanCode => '코드 스캔';
 
   @override
-  String get quickAddScanCodeHint => '바코드 또는 QR';
-
-  @override
   String get codeScanTitle => '코드 스캔';
 
   @override
@@ -1337,9 +1331,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get codeOpen => '열기';
-
-  @override
-  String get codeAddNew => '이 코드로 새 물품 추가';
 
   @override
   String get codeUseAsSerial => '일련번호로 사용할까요?';
@@ -2536,4 +2527,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get csvPickHint => '이름 열은 필수입니다. 저장하기 전에 미리보기가 표시됩니다.';
+
+  @override
+  String get wizardStepBasic => '기본 정보';
+
+  @override
+  String get wizardStepPurchase => '구매 및 보증';
+
+  @override
+  String get wizardNext => '다음';
+
+  @override
+  String get codeOpenExisting => '저장된 물품 열기';
+
+  @override
+  String get codeKeepCode => '이 코드를 그대로 사용';
 }

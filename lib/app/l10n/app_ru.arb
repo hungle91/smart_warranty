@@ -72,7 +72,6 @@
   "fieldModel": "Модель",
   "fieldSerial": "Серийный номер",
   "fieldBarcode": "Штрихкод",
-  "sectionInvoice": "Чек и заметки",
   "fieldInvoiceNo": "Номер чека",
   "fieldNotes": "Заметки",
   "clearDate": "Очистить дату",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Дополнительно",
   "scanZoomReceipt": "Увеличить фото чека",
   "quickAddScanCode": "Сканировать код",
-  "quickAddScanCodeHint": "Штрихкод или QR",
   "codeScanTitle": "Сканировать код",
   "codeScanHint": "Наведите камеру на штрихкод или QR-код",
   "codeManual": "Ввести код вручную",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Вспышка",
   "codeMatchTitle": "Вы уже сохранили: {name}",
   "codeOpen": "Открыть",
-  "codeAddNew": "Добавить новую вещь с этим кодом",
   "codeUseAsSerial": "Использовать как серийный номер?",
   "codeUseAsSerialBody": "Код похож на серийный номер: {serial}",
   "codeNotSerial": "Нет",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Включите блокировку приложения, чтобы задать это время",
   "reportsEmptyTitle": "Пока нет данных для отчётов",
   "reportsEmptyBody": "Добавьте вещи и их цены, чтобы видеть общую стоимость и сроки окончания гарантий.",
-  "csvPickHint": "Столбец с названием обязателен. Перед сохранением вы увидите предпросмотр."
+  "csvPickHint": "Столбец с названием обязателен. Перед сохранением вы увидите предпросмотр.",
+  "wizardStepBasic": "Основное",
+  "wizardStepPurchase": "Покупка и гарантия",
+  "wizardNext": "Далее",
+  "codeOpenExisting": "Открыть сохранённую вещь",
+  "codeKeepCode": "Всё равно использовать код"
 }

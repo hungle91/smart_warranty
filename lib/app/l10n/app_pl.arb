@@ -72,7 +72,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Numer seryjny",
   "fieldBarcode": "Kod kreskowy",
-  "sectionInvoice": "Paragon i notatki",
   "fieldInvoiceNo": "Numer dokumentu",
   "fieldNotes": "Notatki",
   "clearDate": "Wyczyść datę",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Więcej szczegółów",
   "scanZoomReceipt": "Powiększ zdjęcie paragonu",
   "quickAddScanCode": "Skanuj kod",
-  "quickAddScanCodeHint": "Kod kreskowy lub QR",
   "codeScanTitle": "Skanuj kod",
   "codeScanHint": "Skieruj aparat na kod kreskowy lub kod QR",
   "codeManual": "Wpisz kod ręcznie",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Lampa błyskowa",
   "codeMatchTitle": "Masz już zapisane: {name}",
   "codeOpen": "Otwórz",
-  "codeAddNew": "Dodaj nowy przedmiot z tym kodem",
   "codeUseAsSerial": "Użyć jako numeru seryjnego?",
   "codeUseAsSerialBody": "Kod wygląda jak numer seryjny: {serial}",
   "codeNotSerial": "Nie",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Włącz blokadę aplikacji, aby ustawić ten czas",
   "reportsEmptyTitle": "Brak danych do raportów",
   "reportsEmptyBody": "Dodaj przedmioty i ich ceny, aby zobaczyć łączną wartość i terminy końca gwarancji.",
-  "csvPickHint": "Kolumna z nazwą jest wymagana. Przed zapisaniem zobaczysz podgląd."
+  "csvPickHint": "Kolumna z nazwą jest wymagana. Przed zapisaniem zobaczysz podgląd.",
+  "wizardStepBasic": "Podstawowe",
+  "wizardStepPurchase": "Zakup i gwarancja",
+  "wizardNext": "Dalej",
+  "codeOpenExisting": "Otwórz zapisany przedmiot",
+  "codeKeepCode": "Mimo to użyj tego kodu"
 }

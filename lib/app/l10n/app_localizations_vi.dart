@@ -238,9 +238,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fieldBarcode => 'Mã vạch';
 
   @override
-  String get sectionInvoice => 'Hóa đơn & ghi chú';
-
-  @override
   String get fieldInvoiceNo => 'Số hóa đơn';
 
   @override
@@ -1316,9 +1313,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickAddScanCode => 'Quét mã';
 
   @override
-  String get quickAddScanCodeHint => 'Mã vạch hoặc QR';
-
-  @override
   String get codeScanTitle => 'Quét mã';
 
   @override
@@ -1340,9 +1334,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get codeOpen => 'Mở';
-
-  @override
-  String get codeAddNew => 'Thêm đồ mới với mã này';
 
   @override
   String get codeUseAsSerial => 'Dùng làm số serial?';
@@ -2570,4 +2561,19 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get csvPickHint =>
       'Cột tên là bắt buộc. Bạn sẽ được xem trước, chưa lưu gì ngay.';
+
+  @override
+  String get wizardStepBasic => 'Cơ bản';
+
+  @override
+  String get wizardStepPurchase => 'Mua & bảo hành';
+
+  @override
+  String get wizardNext => 'Tiếp';
+
+  @override
+  String get codeOpenExisting => 'Mở đồ đã có';
+
+  @override
+  String get codeKeepCode => 'Vẫn dùng mã này';
 }

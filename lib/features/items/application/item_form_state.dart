@@ -16,26 +16,34 @@ enum ItemField {
   category,
   room,
   purchaseDate,
-  price,
-  retailer,
   warrantyMonths,
   warrantyEnd,
+  price,
+  retailer,
+  invoiceNo,
   brand,
   model,
   serial,
   barcode,
-  invoiceNo,
   notes,
 }
+
+const basicFields = {ItemField.name, ItemField.category, ItemField.room};
 
 const detailsFields = {
   ItemField.brand,
   ItemField.model,
   ItemField.serial,
   ItemField.barcode,
+  ItemField.notes,
 };
 
-const invoiceFields = {ItemField.invoiceNo, ItemField.notes};
+/// The add wizard's step (0-based) that shows [field].
+int stepOf(ItemField field) => basicFields.contains(field)
+    ? 0
+    : detailsFields.contains(field)
+    ? 2
+    : 1;
 
 ItemField fieldOf(ItemError e) => switch (e) {
   ItemError.nameRequired || ItemError.nameTooLong => ItemField.name,

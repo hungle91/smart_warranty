@@ -144,9 +144,9 @@ void main() {
       await openSheet(tester);
       expect(tester.takeException(), isNull);
 
-      final scanCode = tester.getTopLeft(find.text('Quét mã'));
+      final pick = tester.getTopLeft(find.text('Chọn ảnh/PDF có sẵn'));
       final manual = tester.getTopLeft(find.text('Nhập tay'));
-      expect(manual.dy, greaterThan(scanCode.dy));
+      expect(manual.dy, greaterThan(pick.dy));
       expect(
         tester.getTopLeft(find.text('Còn 10 lượt')).dy,
         greaterThan(tester.getTopLeft(find.text('Tự điền tên, ngày, giá')).dy),
@@ -178,7 +178,7 @@ void main() {
       await openSheet(tester);
       expect(
         tester.getTopLeft(find.text('Nhập tay')).dy,
-        greaterThan(tester.getTopLeft(find.text('Quét mã')).dy),
+        greaterThan(tester.getTopLeft(find.text('Chọn ảnh/PDF có sẵn')).dy),
       );
     });
   });

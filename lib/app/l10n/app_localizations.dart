@@ -565,12 +565,6 @@ abstract class AppLocalizations {
   /// **'Barcode'**
   String get fieldBarcode;
 
-  /// No description provided for @sectionInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipt & notes'**
-  String get sectionInvoice;
-
   /// No description provided for @fieldInvoiceNo.
   ///
   /// In en, this message translates to:
@@ -2336,12 +2330,6 @@ abstract class AppLocalizations {
   /// **'Scan a code'**
   String get quickAddScanCode;
 
-  /// No description provided for @quickAddScanCodeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Barcode or QR'**
-  String get quickAddScanCodeHint;
-
   /// No description provided for @codeScanTitle.
   ///
   /// In en, this message translates to:
@@ -2383,12 +2371,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get codeOpen;
-
-  /// No description provided for @codeAddNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a new item with this code'**
-  String get codeAddNew;
 
   /// No description provided for @codeUseAsSerial.
   ///
@@ -4543,6 +4525,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The name column is required. You will see a preview before anything is saved.'**
   String get csvPickHint;
+
+  /// No description provided for @wizardStepBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Basics'**
+  String get wizardStepBasic;
+
+  /// No description provided for @wizardStepPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase & warranty'**
+  String get wizardStepPurchase;
+
+  /// No description provided for @wizardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get wizardNext;
+
+  /// No description provided for @codeOpenExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Open existing item'**
+  String get codeOpenExisting;
+
+  /// No description provided for @codeKeepCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this code anyway'**
+  String get codeKeepCode;
 }
 
 class _AppLocalizationsDelegate

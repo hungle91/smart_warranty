@@ -239,9 +239,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fieldBarcode => 'บาร์โค้ด';
 
   @override
-  String get sectionInvoice => 'ใบเสร็จและบันทึก';
-
-  @override
   String get fieldInvoiceNo => 'เลขที่ใบเสร็จ';
 
   @override
@@ -1338,9 +1335,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickAddScanCode => 'สแกนรหัส';
 
   @override
-  String get quickAddScanCodeHint => 'บาร์โค้ดหรือ QR';
-
-  @override
   String get codeScanTitle => 'สแกนรหัส';
 
   @override
@@ -1362,9 +1356,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get codeOpen => 'เปิด';
-
-  @override
-  String get codeAddNew => 'เพิ่มรายการสิ่งของใหม่ด้วยรหัสนี้';
 
   @override
   String get codeUseAsSerial => 'ใช้เป็นหมายเลขซีเรียลหรือไม่';
@@ -2595,4 +2586,19 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get csvPickHint =>
       'ต้องมีคอลัมน์ชื่อ คุณจะเห็นตัวอย่างก่อนบันทึกข้อมูลใด ๆ';
+
+  @override
+  String get wizardStepBasic => 'ข้อมูลพื้นฐาน';
+
+  @override
+  String get wizardStepPurchase => 'การซื้อและการรับประกัน';
+
+  @override
+  String get wizardNext => 'ถัดไป';
+
+  @override
+  String get codeOpenExisting => 'เปิดรายการที่มีอยู่';
+
+  @override
+  String get codeKeepCode => 'ใช้รหัสนี้ต่อไป';
 }

@@ -111,7 +111,7 @@ void main() {
       await tester.enterText(find.byType(TextField).first, 'Fridge');
       await tester.pump();
     }
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
   }
 

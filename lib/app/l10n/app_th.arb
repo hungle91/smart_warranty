@@ -72,7 +72,6 @@
   "fieldModel": "รุ่น",
   "fieldSerial": "หมายเลขซีเรียล",
   "fieldBarcode": "บาร์โค้ด",
-  "sectionInvoice": "ใบเสร็จและบันทึก",
   "fieldInvoiceNo": "เลขที่ใบเสร็จ",
   "fieldNotes": "บันทึก",
   "clearDate": "ล้างวันที่",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "รายละเอียดเพิ่มเติม",
   "scanZoomReceipt": "ขยายรูปภาพใบเสร็จ",
   "quickAddScanCode": "สแกนรหัส",
-  "quickAddScanCodeHint": "บาร์โค้ดหรือ QR",
   "codeScanTitle": "สแกนรหัส",
   "codeScanHint": "ชี้กล้องไปที่บาร์โค้ดหรือ QR code",
   "codeManual": "กรอกรหัสเอง",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "แฟลช",
   "codeMatchTitle": "คุณบันทึก {name} ไว้แล้ว",
   "codeOpen": "เปิด",
-  "codeAddNew": "เพิ่มรายการสิ่งของใหม่ด้วยรหัสนี้",
   "codeUseAsSerial": "ใช้เป็นหมายเลขซีเรียลหรือไม่",
   "codeUseAsSerialBody": "รหัสนี้ดูเหมือนหมายเลขซีเรียล: {serial}",
   "codeNotSerial": "ไม่",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "เปิดล็อกแอปเพื่อตั้งเวลานี้",
   "reportsEmptyTitle": "ยังไม่มีข้อมูลรายงาน",
   "reportsEmptyBody": "เพิ่มรายการและราคาเพื่อดูมูลค่ารวมและวันหมดประกัน",
-  "csvPickHint": "ต้องมีคอลัมน์ชื่อ คุณจะเห็นตัวอย่างก่อนบันทึกข้อมูลใด ๆ"
+  "csvPickHint": "ต้องมีคอลัมน์ชื่อ คุณจะเห็นตัวอย่างก่อนบันทึกข้อมูลใด ๆ",
+  "wizardStepBasic": "ข้อมูลพื้นฐาน",
+  "wizardStepPurchase": "การซื้อและการรับประกัน",
+  "wizardNext": "ถัดไป",
+  "codeOpenExisting": "เปิดรายการที่มีอยู่",
+  "codeKeepCode": "ใช้รหัสนี้ต่อไป"
 }

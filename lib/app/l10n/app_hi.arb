@@ -72,7 +72,6 @@
   "fieldModel": "मॉडल",
   "fieldSerial": "सीरियल नंबर",
   "fieldBarcode": "बारकोड",
-  "sectionInvoice": "रसीद और नोट",
   "fieldInvoiceNo": "बिल नंबर",
   "fieldNotes": "नोट",
   "clearDate": "तारीख हटाएं",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "और विवरण",
   "scanZoomReceipt": "रसीद की फ़ोटो ज़ूम करें",
   "quickAddScanCode": "कोड स्कैन करें",
-  "quickAddScanCodeHint": "बारकोड या QR",
   "codeScanTitle": "कोड स्कैन करें",
   "codeScanHint": "कैमरे को बारकोड या QR कोड की ओर रखें",
   "codeManual": "कोड हाथ से दर्ज करें",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "फ़्लैश",
   "codeMatchTitle": "आपने {name} पहले ही सहेजा है",
   "codeOpen": "खोलें",
-  "codeAddNew": "इस कोड के साथ नया सामान जोड़ें",
   "codeUseAsSerial": "सीरियल नंबर के रूप में उपयोग करें?",
   "codeUseAsSerialBody": "यह कोड सीरियल नंबर जैसा दिखता है: {serial}",
   "codeNotSerial": "नहीं",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "यह समय चुनने के लिए ऐप लॉक चालू करें",
   "reportsEmptyTitle": "अभी रिपोर्ट का कोई डेटा नहीं",
   "reportsEmptyBody": "कुल मूल्य और वारंटी खत्म होने का समय देखने के लिए सामान और उनकी कीमत जोड़ें।",
-  "csvPickHint": "नाम वाला कॉलम ज़रूरी है। कुछ भी सेव होने से पहले आपको पूर्वावलोकन दिखेगा।"
+  "csvPickHint": "नाम वाला कॉलम ज़रूरी है। कुछ भी सेव होने से पहले आपको पूर्वावलोकन दिखेगा।",
+  "wizardStepBasic": "मूल जानकारी",
+  "wizardStepPurchase": "खरीद और वारंटी",
+  "wizardNext": "आगे",
+  "codeOpenExisting": "मौजूदा वस्तु खोलें",
+  "codeKeepCode": "फिर भी यह कोड इस्तेमाल करें"
 }

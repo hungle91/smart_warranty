@@ -72,7 +72,6 @@
   "fieldModel": "型號",
   "fieldSerial": "序號",
   "fieldBarcode": "條碼",
-  "sectionInvoice": "收據與備註",
   "fieldInvoiceNo": "發票號碼",
   "fieldNotes": "備註",
   "clearDate": "清除日期",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "更多詳細資料",
   "scanZoomReceipt": "放大收據相片",
   "quickAddScanCode": "掃描條碼",
-  "quickAddScanCodeHint": "條碼或 QR 碼",
   "codeScanTitle": "掃描條碼",
   "codeScanHint": "將相機對準條碼或 QR 碼",
   "codeManual": "手動輸入代碼",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "閃光燈",
   "codeMatchTitle": "您已儲存過 {name}",
   "codeOpen": "開啟",
-  "codeAddNew": "以此代碼新增物品",
   "codeUseAsSerial": "要用作序號嗎？",
   "codeUseAsSerialBody": "此代碼看起來像序號：{serial}",
   "codeNotSerial": "不要",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "開啟 App 鎖定後才能設定此時間",
   "reportsEmptyTitle": "尚無報告資料",
   "reportsEmptyBody": "新增物品與價格，即可查看總價值與保固到期時間。",
-  "csvPickHint": "名稱欄為必填。儲存前會先顯示預覽。"
+  "csvPickHint": "名稱欄為必填。儲存前會先顯示預覽。",
+  "wizardStepBasic": "基本資料",
+  "wizardStepPurchase": "購買與保固",
+  "wizardNext": "下一步",
+  "codeOpenExisting": "開啟已有物品",
+  "codeKeepCode": "仍使用此代碼"
 }

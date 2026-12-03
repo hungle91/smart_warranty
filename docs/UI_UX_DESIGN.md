@@ -14,7 +14,7 @@ Mục tiêu thiết kế: **dễ dùng, thân thiện, hiện đại**. Đây l�
 | # | Nguyên tắc | Nghĩa là | Ví dụ áp dụng |
 |---|---|---|---|
 | P1 | **Một việc chính mỗi màn hình** | Mỗi màn chỉ có 1 CTA chính, hành động phụ nhẹ hơn | Home: FAB "Thêm đồ". Form: nút "Lưu" cố định ở đáy |
-| P2 | **Chụp trước, gõ sau** | Mọi luồng thêm đồ bắt đầu bằng camera/scan; chỉ bắt buộc nhập tên | Quick Add sheet: Quét hóa đơn · Quét mã · Nhập tay |
+| P2 | **Chụp trước, gõ sau** | Mọi luồng thêm đồ bắt đầu bằng camera/scan; chỉ bắt buộc nhập tên | Quick Add sheet: Quét hóa đơn · Chọn ảnh/PDF · Nhập tay |
 | P3 | **Hạn bảo hành là nhân vật chính** | Trạng thái và số ngày còn lại luôn thấy được, luôn có icon + chữ, không chỉ màu | Badge "Còn 12 ngày" màu cam + icon đồng hồ |
 | P4 | **Tiết lộ dần** | Form chỉ hiện trường cơ bản; chi tiết gom vào section thu gọn | "Thêm chi tiết sản phẩm ▸" (brand, model, serial…) |
 | P5 | **Riêng tư nhìn thấy được** | Nói rõ dữ liệu nằm trên máy và được mã hóa, đúng lúc người dùng cần biết | Onboarding màn 3, màn Backup, serial ẩn `••••1234` |
@@ -256,7 +256,8 @@ flowchart TB
   end
   FAB(("+ Thêm đồ")) --> QA["Quick Add sheet"]
   QA --> SR["Quét hóa đơn"] --> OCR["Xem lại kết quả"] --> F["Form item"]
-  QA --> SB["Quét mã"] --> F
+  QA --> PK["Chọn ảnh/PDF có sẵn"] --> OCR
+  F --> SB["Quét mã (bước 3)"] --> F
   QA --> MN["Nhập tay"] --> F
   H --> D["Chi tiết item"]
   D --> F
@@ -412,12 +413,14 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 │ │   Tự điền tên, ngày, giá │ │
 │ └─────────────────────────┘ │
 │ ┌───────────┐ ┌───────────┐ │
-│ │ ▦ Quét mã │ │ ✎ Nhập tay │ │
+│ │ ▢ Chọn    │ │ ✎ Nhập tay │ │
+│ │ ảnh/PDF   │ │           │ │
 │ └───────────┘ └───────────┘ │
-│ Chọn ảnh/PDF có sẵn ›        │  TextButton
 └─────────────────────────────┘
 ```
 \* Free còn X lượt OCR/tháng, hiện "Còn 7 lượt miễn phí tháng này" thay cho badge PRO.
+
+Nhãn trong hai ô được xuống dòng; chữ lớn thì hai ô xếp dọc.
 
 ### 8.4. Quét hóa đơn → Xem lại kết quả OCR
 
@@ -444,6 +447,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 
 - Chỉ điền vào trường trống. Trường đã có giá trị thì hiện so sánh "Hóa đơn ghi: … [Dùng]".
 - Mỗi trường sửa trực tiếp được. Ảnh hóa đơn tự động đính kèm loại "Hóa đơn".
+- "Thêm chi tiết" mở wizard (§8.6) ở bước 1 với dữ liệu đã điền.
 - Không đọc được gì: "Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm." Kèm [Chụp lại] [Nhập tay].
 - Thời gian mục tiêu từ lúc bấm Quét đến lúc Lưu: < 30 s (G1).
 - Free: chỉ trừ Lượt quét hóa đơn khi điền được ≥ 1 trường. Đọc thất bại thì không mất lượt. Lượt đặt lại ngày 1 mỗi tháng.
@@ -451,44 +455,49 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 
 ### 8.5. Quét mã
 
+- Mở từ nút "Quét mã" trong nhóm Chi tiết sản phẩm của form (§8.6), quét xong quay lại form.
 - Camera toàn màn hình, khung ngắm bo góc, hướng dẫn "Hướng camera vào mã vạch hoặc QR". Có nút đèn flash và nút "Nhập mã thủ công" (cho người không quét được).
 - Quét được (haptic medium):
-  - Mã trùng item đã có: sheet "Bạn đã lưu ‹Laptop Dell›" [Mở] [Thêm đồ mới với mã này].
-  - Mã mới: mở form, điền mã vào `barcode`; nếu giống serial thì hỏi "Dùng làm số serial?".
+  - Mã được ghi đè vào `barcode`; nếu giống serial thì hỏi "Dùng làm số serial?".
+  - Mã trùng đồ khác: sheet "Bạn đã lưu ‹Laptop Dell›" [Mở đồ đã có] (giữ bản nháp) [Vẫn dùng mã này].
 
 ### 8.6. Form item (thêm / sửa)
 
+Chi tiết: `docs/ADD_ITEM_WIZARD_SPEC.md`.
+
+**Thêm** là wizard 3 bước:
+
 ```text
 ┌─────────────────────────────┐
-│ ✕  Thêm đồ                   │
+│ ✕  Thêm đồ                   │  bước 2, 3: ←
+│ ▬▬▬  ───  ───                │  StepProgress, chạm để nhảy bước
+│ 1/3 · Cơ bản                 │
 │ ▢ ▢ [+ Ảnh]  [+ Hóa đơn]     │  AttachmentStrip
 │ Tên đồ *                     │
 │ [                         ]  │
 │ Danh mục        Phòng         │
 │ [Điện tử ▾]     [Phòng khách▾]│
-│ Mua hàng                     │
-│ Ngày mua [12/11/2026]        │
-│ Giá      [14.990.000] [VND▾]  │
-│ Nơi mua  [Điện Máy Xanh   ]  │
-│ Bảo hành                     │
-│ (Số tháng | Ngày hết hạn)    │
-│ (6)(12)(24)(36) [ 24 ] tháng │
-│ → Hết hạn 12/11/2028         │
-│ Nhắc trước: 30, 7, 0 ngày  ✎ │
-│ ▸ Chi tiết sản phẩm          │  brand, model, serial, mã vạch
-│ ▸ Hóa đơn & ghi chú          │  số HĐ, ghi chú
-│ ▸ Người phụ trách (v1.2)     │
 ├─────────────────────────────┤
-│ [          Lưu           ]  │  PrimaryBar
+│ [          Tiếp          ]   │  PrimaryBar
+│            Lưu               │  bước 3 chỉ có Lưu
 └─────────────────────────────┘
 ```
+
+| Bước | Nội dung |
+|---|---|
+| 1. Cơ bản | ảnh/tệp, tên, danh mục, phòng |
+| 2. Mua & bảo hành | ngày mua, bảo hành, nhắc nhở, giá, nơi mua, số hóa đơn |
+| 3. Chi tiết sản phẩm | Quét mã, hãng, model, serial, mã vạch, ghi chú |
+
+**Sửa** giữ một trang cuộn, dùng cùng ba nhóm trường theo cùng thứ tự.
 
 - Chỉ **Tên đồ** là bắt buộc (dấu `*` + chữ "bắt buộc" đọc cho TalkBack).
 - Danh mục và Phòng: bottom sheet có tìm kiếm, icon theo danh mục, dòng cuối "+ Tạo mới" để tạo ngay tại chỗ.
 - "Nhắc trước ✎" mở sheet chọn mốc (chip 60 · 30 · 14 · 7 · 1 · 0 ngày) với toggle "Dùng mặc định".
 - Bảo hành chế độ "Số tháng" cần ngày mua. Thiếu ngày mua: lỗi dưới field Ngày mua "Cần ngày mua để tính hạn". Chế độ "Ngày hết hạn" không cần ngày mua.
 - Mỗi đồ có một hạn bảo hành. Gia hạn (mua thêm bảo hành mở rộng) thì sửa hạn; chi tiết ghi vào Ghi chú.
-- Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; nếu field nằm trong section thu gọn thì tự mở section và cuộn tới field lỗi đầu tiên.
+- Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; khi bấm Lưu thì chuyển tới bước (hoặc mở section) chứa field lỗi đầu tiên và cuộn tới đó. "Tiếp" không bị lỗi chặn.
+- Back ở bước 2, 3 lùi một bước, giữ dữ liệu.
 - Bàn phím: `TextInputAction.next` chuyển field; số tiền dùng bàn phím số.
 - Item thứ 26 ở Free: ngay khi mở form hiện `PaywallCard` "Bạn đã dùng 25/25 đồ miễn phí". Không để người dùng nhập xong mới chặn.
 

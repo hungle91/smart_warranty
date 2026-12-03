@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
 import '../application/camera_permission_gate.dart';
 import '../providers.dart';
-import 'code_flow.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/reading_width.dart';
 
@@ -56,18 +56,13 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
     await _checkAccess();
   }
 
-  /// One code at a time: the camera keeps firing while the sheet is open.
-  Future<void> _onCode(String code) async {
-    if (_handling) return;
+  /// Returns the first code to the form. The route lives on through its exit
+  /// animation and the camera keeps detecting, so later codes are ignored.
+  void _onCode(String code) {
+    final trimmed = code.trim();
+    if (_handling || trimmed.isEmpty) return;
     _handling = true;
-    var navigated = false;
-    try {
-      navigated = await handleCode(context, ref, code);
-    } finally {
-      // The route lives on through its exit animation and the camera keeps
-      // detecting, so stay locked after navigating.
-      if (!navigated) _handling = false;
-    }
+    context.pop(trimmed);
   }
 
   Future<void> _manual() async {
@@ -76,7 +71,7 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
       context: context,
       builder: (_) => const _ManualCodeDialog(),
     );
-    if (code != null && mounted) await _onCode(code);
+    if (code != null && mounted) _onCode(code);
   }
 
   @override
@@ -255,7 +250,7 @@ class _ManualCodeDialogState extends State<_ManualCodeDialog> {
         ),
         FilledButton(
           onPressed: _text.text.trim().isEmpty ? null : _submit,
-          child: Text(l.codeOpen),
+          child: Text(l.scanUseValue),
         ),
       ],
     );

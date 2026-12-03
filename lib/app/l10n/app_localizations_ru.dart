@@ -241,9 +241,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fieldBarcode => 'Штрихкод';
 
   @override
-  String get sectionInvoice => 'Чек и заметки';
-
-  @override
   String get fieldInvoiceNo => 'Номер чека';
 
   @override
@@ -1371,9 +1368,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickAddScanCode => 'Сканировать код';
 
   @override
-  String get quickAddScanCodeHint => 'Штрихкод или QR';
-
-  @override
   String get codeScanTitle => 'Сканировать код';
 
   @override
@@ -1395,9 +1389,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get codeOpen => 'Открыть';
-
-  @override
-  String get codeAddNew => 'Добавить новую вещь с этим кодом';
 
   @override
   String get codeUseAsSerial => 'Использовать как серийный номер?';
@@ -2650,4 +2641,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get csvPickHint =>
       'Столбец с названием обязателен. Перед сохранением вы увидите предпросмотр.';
+
+  @override
+  String get wizardStepBasic => 'Основное';
+
+  @override
+  String get wizardStepPurchase => 'Покупка и гарантия';
+
+  @override
+  String get wizardNext => 'Далее';
+
+  @override
+  String get codeOpenExisting => 'Открыть сохранённую вещь';
+
+  @override
+  String get codeKeepCode => 'Всё равно использовать код';
 }

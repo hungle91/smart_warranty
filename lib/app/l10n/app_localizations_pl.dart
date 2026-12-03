@@ -241,9 +241,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get fieldBarcode => 'Kod kreskowy';
 
   @override
-  String get sectionInvoice => 'Paragon i notatki';
-
-  @override
   String get fieldInvoiceNo => 'Numer dokumentu';
 
   @override
@@ -1371,9 +1368,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get quickAddScanCode => 'Skanuj kod';
 
   @override
-  String get quickAddScanCodeHint => 'Kod kreskowy lub QR';
-
-  @override
   String get codeScanTitle => 'Skanuj kod';
 
   @override
@@ -1395,9 +1389,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get codeOpen => 'Otwórz';
-
-  @override
-  String get codeAddNew => 'Dodaj nowy przedmiot z tym kodem';
 
   @override
   String get codeUseAsSerial => 'Użyć jako numeru seryjnego?';
@@ -2654,4 +2645,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get csvPickHint =>
       'Kolumna z nazwą jest wymagana. Przed zapisaniem zobaczysz podgląd.';
+
+  @override
+  String get wizardStepBasic => 'Podstawowe';
+
+  @override
+  String get wizardStepPurchase => 'Zakup i gwarancja';
+
+  @override
+  String get wizardNext => 'Dalej';
+
+  @override
+  String get codeOpenExisting => 'Otwórz zapisany przedmiot';
+
+  @override
+  String get codeKeepCode => 'Mimo to użyj tego kodu';
 }

@@ -15,6 +15,7 @@ import '../../../core/widgets/paywall_card.dart';
 import '../application/backup_wizard_controller.dart';
 import '../domain/password_strength.dart';
 import '../providers.dart';
+import '../../../core/widgets/step_progress.dart';
 import 'backup_widgets.dart';
 
 const _tabular = [FontFeature.tabularFigures()];

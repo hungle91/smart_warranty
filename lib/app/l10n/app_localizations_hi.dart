@@ -239,9 +239,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fieldBarcode => 'बारकोड';
 
   @override
-  String get sectionInvoice => 'रसीद और नोट';
-
-  @override
   String get fieldInvoiceNo => 'बिल नंबर';
 
   @override
@@ -1345,9 +1342,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickAddScanCode => 'कोड स्कैन करें';
 
   @override
-  String get quickAddScanCodeHint => 'बारकोड या QR';
-
-  @override
   String get codeScanTitle => 'कोड स्कैन करें';
 
   @override
@@ -1369,9 +1363,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get codeOpen => 'खोलें';
-
-  @override
-  String get codeAddNew => 'इस कोड के साथ नया सामान जोड़ें';
 
   @override
   String get codeUseAsSerial => 'सीरियल नंबर के रूप में उपयोग करें?';
@@ -2616,4 +2607,19 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get csvPickHint =>
       'नाम वाला कॉलम ज़रूरी है। कुछ भी सेव होने से पहले आपको पूर्वावलोकन दिखेगा।';
+
+  @override
+  String get wizardStepBasic => 'मूल जानकारी';
+
+  @override
+  String get wizardStepPurchase => 'खरीद और वारंटी';
+
+  @override
+  String get wizardNext => 'आगे';
+
+  @override
+  String get codeOpenExisting => 'मौजूदा वस्तु खोलें';
+
+  @override
+  String get codeKeepCode => 'फिर भी यह कोड इस्तेमाल करें';
 }

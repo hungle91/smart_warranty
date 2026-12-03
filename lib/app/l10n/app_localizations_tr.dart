@@ -239,9 +239,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fieldBarcode => 'Barkod';
 
   @override
-  String get sectionInvoice => 'Fiş ve notlar';
-
-  @override
   String get fieldInvoiceNo => 'Fatura numarası';
 
   @override
@@ -1343,9 +1340,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickAddScanCode => 'Kod tara';
 
   @override
-  String get quickAddScanCodeHint => 'Barkod veya QR';
-
-  @override
   String get codeScanTitle => 'Kod tara';
 
   @override
@@ -1367,9 +1361,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get codeOpen => 'Aç';
-
-  @override
-  String get codeAddNew => 'Bu kodla yeni eşya ekle';
 
   @override
   String get codeUseAsSerial => 'Seri numarası olarak kullanılsın mı?';
@@ -2604,4 +2595,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get csvPickHint =>
       'Ad sütunu zorunludur. Kaydetmeden önce bir önizleme görürsünüz.';
+
+  @override
+  String get wizardStepBasic => 'Temel bilgiler';
+
+  @override
+  String get wizardStepPurchase => 'Satın alma ve garanti';
+
+  @override
+  String get wizardNext => 'İleri';
+
+  @override
+  String get codeOpenExisting => 'Mevcut eşyayı aç';
+
+  @override
+  String get codeKeepCode => 'Yine de bu kodu kullan';
 }

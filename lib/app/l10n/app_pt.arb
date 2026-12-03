@@ -72,7 +72,6 @@
   "fieldModel": "Modelo",
   "fieldSerial": "Número de série",
   "fieldBarcode": "Código de barras",
-  "sectionInvoice": "Recibo e anotações",
   "fieldInvoiceNo": "Número da nota fiscal",
   "fieldNotes": "Anotações",
   "clearDate": "Limpar data",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Mais detalhes",
   "scanZoomReceipt": "Ampliar a foto do recibo",
   "quickAddScanCode": "Escanear um código",
-  "quickAddScanCodeHint": "Código de barras ou QR",
   "codeScanTitle": "Escanear um código",
   "codeScanHint": "Aponte a câmera para um código de barras ou QR code",
   "codeManual": "Inserir código manualmente",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Flash",
   "codeMatchTitle": "Você já salvou {name}",
   "codeOpen": "Abrir",
-  "codeAddNew": "Adicionar um novo item com este código",
   "codeUseAsSerial": "Usar como número de série?",
   "codeUseAsSerialBody": "O código parece um número de série: {serial}",
   "codeNotSerial": "Não",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Ative o bloqueio do app para definir esse tempo",
   "reportsEmptyTitle": "Ainda sem dados para relatórios",
   "reportsEmptyBody": "Adicione itens e seus preços para ver o valor total e quando as garantias terminam.",
-  "csvPickHint": "A coluna do nome é obrigatória. Você verá uma prévia antes de salvar."
+  "csvPickHint": "A coluna do nome é obrigatória. Você verá uma prévia antes de salvar.",
+  "wizardStepBasic": "Básico",
+  "wizardStepPurchase": "Compra e garantia",
+  "wizardNext": "Avançar",
+  "codeOpenExisting": "Abrir item existente",
+  "codeKeepCode": "Usar este código mesmo assim"
 }

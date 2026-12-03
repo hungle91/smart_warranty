@@ -239,9 +239,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get fieldBarcode => 'Barcode';
 
   @override
-  String get sectionInvoice => 'Struk & catatan';
-
-  @override
   String get fieldInvoiceNo => 'Nomor faktur';
 
   @override
@@ -1348,9 +1345,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get quickAddScanCode => 'Pindai kode';
 
   @override
-  String get quickAddScanCodeHint => 'Barcode atau QR';
-
-  @override
   String get codeScanTitle => 'Pindai kode';
 
   @override
@@ -1372,9 +1366,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get codeOpen => 'Buka';
-
-  @override
-  String get codeAddNew => 'Tambah barang baru dengan kode ini';
 
   @override
   String get codeUseAsSerial => 'Gunakan sebagai nomor seri?';
@@ -2614,4 +2605,19 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get csvPickHint =>
       'Kolom nama wajib ada. Anda akan melihat pratinjau sebelum apa pun disimpan.';
+
+  @override
+  String get wizardStepBasic => 'Dasar';
+
+  @override
+  String get wizardStepPurchase => 'Pembelian & garansi';
+
+  @override
+  String get wizardNext => 'Berikutnya';
+
+  @override
+  String get codeOpenExisting => 'Buka barang yang ada';
+
+  @override
+  String get codeKeepCode => 'Tetap gunakan kode ini';
 }

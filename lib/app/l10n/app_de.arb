@@ -72,7 +72,6 @@
   "fieldModel": "Modell",
   "fieldSerial": "Seriennummer",
   "fieldBarcode": "Barcode",
-  "sectionInvoice": "Beleg & Notizen",
   "fieldInvoiceNo": "Rechnungsnummer",
   "fieldNotes": "Notizen",
   "clearDate": "Datum löschen",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Weitere Details",
   "scanZoomReceipt": "Belegfoto vergrößern",
   "quickAddScanCode": "Code scannen",
-  "quickAddScanCodeHint": "Barcode oder QR",
   "codeScanTitle": "Code scannen",
   "codeScanHint": "Richten Sie die Kamera auf einen Barcode oder QR-Code",
   "codeManual": "Code manuell eingeben",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Blitz",
   "codeMatchTitle": "Sie haben {name} bereits gespeichert",
   "codeOpen": "Öffnen",
-  "codeAddNew": "Neuen Gegenstand mit diesem Code hinzufügen",
   "codeUseAsSerial": "Als Seriennummer verwenden?",
   "codeUseAsSerialBody": "Der Code sieht wie eine Seriennummer aus: {serial}",
   "codeNotSerial": "Nein",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "App-Sperre aktivieren, um diese Zeit festzulegen",
   "reportsEmptyTitle": "Noch keine Berichtsdaten",
   "reportsEmptyBody": "Füge Gegenstände mit Preis hinzu, um den Gesamtwert und das Ende der Garantien zu sehen.",
-  "csvPickHint": "Die Namensspalte ist erforderlich. Vor dem Speichern siehst du eine Vorschau."
+  "csvPickHint": "Die Namensspalte ist erforderlich. Vor dem Speichern siehst du eine Vorschau.",
+  "wizardStepBasic": "Grundlagen",
+  "wizardStepPurchase": "Kauf & Garantie",
+  "wizardNext": "Weiter",
+  "codeOpenExisting": "Vorhandenen Gegenstand öffnen",
+  "codeKeepCode": "Code trotzdem verwenden"
 }

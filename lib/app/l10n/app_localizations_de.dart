@@ -240,9 +240,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fieldBarcode => 'Barcode';
 
   @override
-  String get sectionInvoice => 'Beleg & Notizen';
-
-  @override
   String get fieldInvoiceNo => 'Rechnungsnummer';
 
   @override
@@ -1360,9 +1357,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickAddScanCode => 'Code scannen';
 
   @override
-  String get quickAddScanCodeHint => 'Barcode oder QR';
-
-  @override
   String get codeScanTitle => 'Code scannen';
 
   @override
@@ -1385,9 +1379,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get codeOpen => 'Öffnen';
-
-  @override
-  String get codeAddNew => 'Neuen Gegenstand mit diesem Code hinzufügen';
 
   @override
   String get codeUseAsSerial => 'Als Seriennummer verwenden?';
@@ -2677,4 +2668,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get csvPickHint =>
       'Die Namensspalte ist erforderlich. Vor dem Speichern siehst du eine Vorschau.';
+
+  @override
+  String get wizardStepBasic => 'Grundlagen';
+
+  @override
+  String get wizardStepPurchase => 'Kauf & Garantie';
+
+  @override
+  String get wizardNext => 'Weiter';
+
+  @override
+  String get codeOpenExisting => 'Vorhandenen Gegenstand öffnen';
+
+  @override
+  String get codeKeepCode => 'Code trotzdem verwenden';
 }

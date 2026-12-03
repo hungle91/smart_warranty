@@ -239,9 +239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldBarcode => 'Barcode';
 
   @override
-  String get sectionInvoice => 'Receipt & notes';
-
-  @override
   String get fieldInvoiceNo => 'Invoice number';
 
   @override
@@ -1354,9 +1351,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickAddScanCode => 'Scan a code';
 
   @override
-  String get quickAddScanCodeHint => 'Barcode or QR';
-
-  @override
   String get codeScanTitle => 'Scan a code';
 
   @override
@@ -1378,9 +1372,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeOpen => 'Open';
-
-  @override
-  String get codeAddNew => 'Add a new item with this code';
 
   @override
   String get codeUseAsSerial => 'Use as serial number?';
@@ -2647,4 +2638,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get csvPickHint =>
       'The name column is required. You will see a preview before anything is saved.';
+
+  @override
+  String get wizardStepBasic => 'Basics';
+
+  @override
+  String get wizardStepPurchase => 'Purchase & warranty';
+
+  @override
+  String get wizardNext => 'Next';
+
+  @override
+  String get codeOpenExisting => 'Open existing item';
+
+  @override
+  String get codeKeepCode => 'Use this code anyway';
 }

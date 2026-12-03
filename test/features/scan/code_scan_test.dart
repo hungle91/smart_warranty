@@ -80,6 +80,9 @@ void main() {
   Future<void> openScanner(WidgetTester tester) async {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
+    await tapText(tester, 'Nhập tay');
+    await tester.tap(find.byKey(const ValueKey('step-3')));
+    await tester.pumpAndSettle();
     await tapText(tester, 'Quét mã');
   }
 
@@ -121,22 +124,35 @@ void main() {
     await openScanner(tester);
     await tapText(tester, 'fake-scan');
     expect(find.text('Bạn đã lưu Tủ lạnh LG'), findsOneWidget);
-    await tapText(tester, 'Mở');
+    await tapText(tester, 'Mở đồ đã có');
     expect(find.byType(ItemDetailPage), findsOneWidget);
   });
 
-  testWidgets('a matching code can still start a new item', (tester) async {
+  testWidgets('a matching code can still be used', (tester) async {
     scanned = '8930000000011';
     await pumpHome(tester);
     await openScanner(tester);
     await tapText(tester, 'fake-scan');
-    await tapText(tester, 'Thêm đồ mới với mã này');
+    await tapText(tester, 'Vẫn dùng mã này');
     expect(textOf(tester, 'Mã vạch'), '8930000000011');
   });
 
-  testWidgets('a new numeric code opens the form with the barcode', (
+  testWidgets('a scanned code replaces the barcode already typed', (
     tester,
   ) async {
+    scanned = '8935001234567';
+    await pumpHome(tester);
+    await openScanner(tester);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(field('Mã vạch'), 'old');
+    await tapText(tester, 'Quét mã');
+    await tapText(tester, 'fake-scan');
+    expect(textOf(tester, 'Mã vạch'), '8935001234567');
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('a new numeric code fills the barcode', (tester) async {
     scanned = '8935001234567';
     await pumpHome(tester);
     await openScanner(tester);
@@ -173,9 +189,9 @@ void main() {
     await pumpHome(tester);
     await openScanner(tester);
     await tapText(tester, 'Nhập mã thủ công');
-    await tester.enterText(find.byType(TextField), '8930000000011');
+    await tester.enterText(find.byType(TextField).last, '8930000000011');
     await tester.pump();
-    await tapText(tester, 'Mở');
+    await tapText(tester, 'Dùng');
     expect(find.text('Bạn đã lưu Tủ lạnh LG'), findsOneWidget);
   });
 
@@ -185,7 +201,7 @@ void main() {
     await openScanner(tester);
     await tapText(tester, 'Nhập mã thủ công');
     final confirm = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Mở'),
+      find.widgetWithText(FilledButton, 'Dùng'),
     );
     expect(confirm.onPressed, isNull);
   });
@@ -204,9 +220,9 @@ void main() {
     expect(gateway.settingsOpened, 1);
 
     await tapText(tester, 'Nhập mã thủ công');
-    await tester.enterText(find.byType(TextField), '8930000000011');
+    await tester.enterText(find.byType(TextField).last, '8930000000011');
     await tester.pump();
-    await tapText(tester, 'Mở');
+    await tapText(tester, 'Dùng');
     expect(find.text('Bạn đã lưu Tủ lạnh LG'), findsOneWidget);
   });
 

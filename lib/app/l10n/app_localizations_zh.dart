@@ -238,9 +238,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fieldBarcode => '条形码';
 
   @override
-  String get sectionInvoice => '收据和备注';
-
-  @override
   String get fieldInvoiceNo => '发票号码';
 
   @override
@@ -1309,9 +1306,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickAddScanCode => '扫描码';
 
   @override
-  String get quickAddScanCodeHint => '条形码或二维码';
-
-  @override
   String get codeScanTitle => '扫描码';
 
   @override
@@ -1333,9 +1327,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get codeOpen => '打开';
-
-  @override
-  String get codeAddNew => '用此码添加新物品';
 
   @override
   String get codeUseAsSerial => '用作序列号？';
@@ -2514,6 +2505,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get csvPickHint => '名称列为必填。保存前会先显示预览。';
+
+  @override
+  String get wizardStepBasic => '基本信息';
+
+  @override
+  String get wizardStepPurchase => '购买与保修';
+
+  @override
+  String get wizardNext => '下一步';
+
+  @override
+  String get codeOpenExisting => '打开已有物品';
+
+  @override
+  String get codeKeepCode => '仍使用此码';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2748,9 +2754,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get fieldBarcode => '條碼';
-
-  @override
-  String get sectionInvoice => '收據與備註';
 
   @override
   String get fieldInvoiceNo => '發票號碼';
@@ -3831,9 +3834,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get quickAddScanCode => '掃描條碼';
 
   @override
-  String get quickAddScanCodeHint => '條碼或 QR 碼';
-
-  @override
   String get codeScanTitle => '掃描條碼';
 
   @override
@@ -3855,9 +3855,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get codeOpen => '開啟';
-
-  @override
-  String get codeAddNew => '以此代碼新增物品';
 
   @override
   String get codeUseAsSerial => '要用作序號嗎？';
@@ -5038,4 +5035,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get csvPickHint => '名稱欄為必填。儲存前會先顯示預覽。';
+
+  @override
+  String get wizardStepBasic => '基本資料';
+
+  @override
+  String get wizardStepPurchase => '購買與保固';
+
+  @override
+  String get wizardNext => '下一步';
+
+  @override
+  String get codeOpenExisting => '開啟已有物品';
+
+  @override
+  String get codeKeepCode => '仍使用此代碼';
 }

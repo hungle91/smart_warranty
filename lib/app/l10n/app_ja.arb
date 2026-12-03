@@ -72,7 +72,6 @@
   "fieldModel": "型番",
   "fieldSerial": "シリアル番号",
   "fieldBarcode": "バーコード",
-  "sectionInvoice": "レシートとメモ",
   "fieldInvoiceNo": "伝票番号",
   "fieldNotes": "メモ",
   "clearDate": "日付をクリア",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "詳細を表示",
   "scanZoomReceipt": "レシートの写真を拡大",
   "quickAddScanCode": "コードをスキャン",
-  "quickAddScanCodeHint": "バーコードまたは QR",
   "codeScanTitle": "コードをスキャン",
   "codeScanHint": "カメラをバーコードまたは QR コードに向けてください",
   "codeManual": "コードを手動で入力",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "フラッシュ",
   "codeMatchTitle": "{name}はすでに保存されています",
   "codeOpen": "開く",
-  "codeAddNew": "このコードで新しいアイテムを追加",
   "codeUseAsSerial": "シリアル番号として使用しますか？",
   "codeUseAsSerialBody": "このコードはシリアル番号のようです：{serial}",
   "codeNotSerial": "いいえ",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "この時間を設定するにはアプリロックをオンにしてください",
   "reportsEmptyTitle": "レポートのデータがまだありません",
   "reportsEmptyBody": "アイテムと価格を追加すると、合計金額と保証の終了時期を確認できます。",
-  "csvPickHint": "名前の列は必須です。保存する前にプレビューを確認できます。"
+  "csvPickHint": "名前の列は必須です。保存する前にプレビューを確認できます。",
+  "wizardStepBasic": "基本情報",
+  "wizardStepPurchase": "購入と保証",
+  "wizardNext": "次へ",
+  "codeOpenExisting": "登録済みの持ち物を開く",
+  "codeKeepCode": "このコードをそのまま使う"
 }

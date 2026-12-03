@@ -72,7 +72,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Nomor seri",
   "fieldBarcode": "Barcode",
-  "sectionInvoice": "Struk & catatan",
   "fieldInvoiceNo": "Nomor faktur",
   "fieldNotes": "Catatan",
   "clearDate": "Hapus tanggal",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Detail lainnya",
   "scanZoomReceipt": "Perbesar foto struk",
   "quickAddScanCode": "Pindai kode",
-  "quickAddScanCodeHint": "Barcode atau QR",
   "codeScanTitle": "Pindai kode",
   "codeScanHint": "Arahkan kamera ke barcode atau kode QR",
   "codeManual": "Masukkan kode manual",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Lampu kilat",
   "codeMatchTitle": "Anda sudah menyimpan {name}",
   "codeOpen": "Buka",
-  "codeAddNew": "Tambah barang baru dengan kode ini",
   "codeUseAsSerial": "Gunakan sebagai nomor seri?",
   "codeUseAsSerialBody": "Kode ini tampak seperti nomor seri: {serial}",
   "codeNotSerial": "Tidak",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Aktifkan kunci aplikasi untuk mengatur waktu ini",
   "reportsEmptyTitle": "Belum ada data laporan",
   "reportsEmptyBody": "Tambahkan barang beserta harganya untuk melihat nilai total dan kapan garansi berakhir.",
-  "csvPickHint": "Kolom nama wajib ada. Anda akan melihat pratinjau sebelum apa pun disimpan."
+  "csvPickHint": "Kolom nama wajib ada. Anda akan melihat pratinjau sebelum apa pun disimpan.",
+  "wizardStepBasic": "Dasar",
+  "wizardStepPurchase": "Pembelian & garansi",
+  "wizardNext": "Berikutnya",
+  "codeOpenExisting": "Buka barang yang ada",
+  "codeKeepCode": "Tetap gunakan kode ini"
 }

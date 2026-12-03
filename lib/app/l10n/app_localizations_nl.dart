@@ -239,9 +239,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get fieldBarcode => 'Streepjescode';
 
   @override
-  String get sectionInvoice => 'Bon en notities';
-
-  @override
   String get fieldInvoiceNo => 'Factuurnummer';
 
   @override
@@ -1356,9 +1353,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get quickAddScanCode => 'Een code scannen';
 
   @override
-  String get quickAddScanCodeHint => 'Streepjescode of QR';
-
-  @override
   String get codeScanTitle => 'Een code scannen';
 
   @override
@@ -1380,9 +1374,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get codeOpen => 'Openen';
-
-  @override
-  String get codeAddNew => 'Een nieuw item met deze code toevoegen';
 
   @override
   String get codeUseAsSerial => 'Gebruiken als serienummer?';
@@ -2661,4 +2652,19 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get csvPickHint =>
       'De naamkolom is verplicht. Je ziet een voorbeeld voordat er iets wordt opgeslagen.';
+
+  @override
+  String get wizardStepBasic => 'Basis';
+
+  @override
+  String get wizardStepPurchase => 'Aankoop en garantie';
+
+  @override
+  String get wizardNext => 'Volgende';
+
+  @override
+  String get codeOpenExisting => 'Bestaand item openen';
+
+  @override
+  String get codeKeepCode => 'Deze code toch gebruiken';
 }

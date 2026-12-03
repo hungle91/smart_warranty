@@ -5,69 +5,54 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
-import '../../../core/default_currency.dart';
 import '../../../core/utils/result.dart';
-import '../../items/application/item_form_state.dart';
 import '../../items/domain/item.dart';
 import '../../items/presentation/item_error_text.dart';
 import '../../items/providers.dart';
-import '../domain/serial_from_code.dart';
-import '../providers.dart';
 import '../../../core/widgets/app_sheet.dart';
 
-enum _MatchAction { open, addNew }
+enum _MatchAction { open, use }
 
-/// Looks the code up and takes the user to the matching item, or to a new-item
-/// form with the code filled in. Returns false when nothing was opened, so the
-/// caller can keep scanning.
-Future<bool> handleCode(
+/// Looks a scanned [code] up for the form editing [selfId]. Returns the code to
+/// put in the form, or null to leave the form as it is.
+Future<String?> resolveScannedCode(
   BuildContext context,
   WidgetRef ref,
-  String code,
-) async {
-  final trimmed = code.trim();
-  if (trimmed.isEmpty) return false;
+  String code, {
+  String? selfId,
+  required Future<void> Function() beforeLeaving,
+}) async {
   final l = AppLocalizations.of(context);
-  final found = await ref.read(itemRepositoryProvider).findByBarcode(trimmed);
-  if (!context.mounted) return false;
+  final found = await ref.read(itemRepositoryProvider).findByBarcode(code);
+  if (!context.mounted) return null;
   // A failed lookup is not a successful scan, so it does not vibrate.
   if (found is Ok) HapticFeedback.mediumImpact();
   switch (found) {
     case Err(:final failure):
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
-      return false;
-    case Ok(value: final Item item):
+      return null;
+    case Ok(value: final Item item) when item.id != selfId:
       final action = await showAppSheet<_MatchAction>(
         context: context,
         title: l.codeMatchTitle(item.name),
         builder: (_) => _MatchSheet(item: item),
       );
-      if (!context.mounted) return false;
+      if (!context.mounted) return null;
       switch (action) {
         case null:
-          return false;
+          return null;
+        case _MatchAction.use:
+          return code;
         case _MatchAction.open:
-          context.pushReplacement('/item/${item.id}');
-        case _MatchAction.addNew:
-          _openNewItem(context, ref, trimmed);
+          await beforeLeaving();
+          // Pushed, not replaced: back returns to the unsaved form.
+          if (context.mounted) await context.push('/item/${item.id}');
+          return null;
       }
-      return true;
     case Ok():
-      _openNewItem(context, ref, trimmed);
-      return true;
+      return code;
   }
-}
-
-void _openNewItem(BuildContext context, WidgetRef ref, String code) {
-  final currency = ref.read(defaultCurrencyProvider);
-  ref
-      .read(scanHandoffProvider.notifier)
-      .putCode(
-        ItemFormValues(currency: currency, barcode: code),
-        suggestedSerial: serialFromCode(code),
-      );
-  context.pushReplacement('/item/new?source=scan');
 }
 
 class _MatchSheet extends StatelessWidget {
@@ -90,12 +75,12 @@ class _MatchSheet extends StatelessWidget {
         children: [
           FilledButton(
             onPressed: () => Navigator.of(context).pop(_MatchAction.open),
-            child: Text(l.codeOpen),
+            child: Text(l.codeOpenExisting),
           ),
           const SizedBox(height: Space.sm),
           OutlinedButton(
-            onPressed: () => Navigator.of(context).pop(_MatchAction.addNew),
-            child: Text(l.codeAddNew),
+            onPressed: () => Navigator.of(context).pop(_MatchAction.use),
+            child: Text(l.codeKeepCode),
           ),
         ],
       ),

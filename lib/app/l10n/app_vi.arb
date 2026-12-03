@@ -93,7 +93,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Số serial",
   "fieldBarcode": "Mã vạch",
-  "sectionInvoice": "Hóa đơn & ghi chú",
   "fieldInvoiceNo": "Số hóa đơn",
   "fieldNotes": "Ghi chú",
   "clearDate": "Xóa ngày",
@@ -685,7 +684,6 @@
     }
   },
   "quickAddScanCode": "Quét mã",
-  "quickAddScanCodeHint": "Mã vạch hoặc QR",
   "codeScanTitle": "Quét mã",
   "codeScanHint": "Hướng camera vào mã vạch hoặc QR",
   "codeManual": "Nhập mã thủ công",
@@ -693,7 +691,6 @@
   "codeFlashTooltip": "Đèn flash",
   "codeMatchTitle": "Bạn đã lưu {name}",
   "codeOpen": "Mở",
-  "codeAddNew": "Thêm đồ mới với mã này",
   "codeUseAsSerial": "Dùng làm số serial?",
   "codeUseAsSerialBody": "Mã này giống số serial: {serial}",
   "codeNotSerial": "Không",
@@ -1204,5 +1201,10 @@
   "lockTimeoutNeedsLock": "Bật khóa ứng dụng để chọn thời gian",
   "reportsEmptyTitle": "Chưa có dữ liệu báo cáo",
   "reportsEmptyBody": "Thêm đồ và giá mua để xem tổng giá trị và thời điểm hết bảo hành.",
-  "csvPickHint": "Cột tên là bắt buộc. Bạn sẽ được xem trước, chưa lưu gì ngay."
+  "csvPickHint": "Cột tên là bắt buộc. Bạn sẽ được xem trước, chưa lưu gì ngay.",
+  "wizardStepBasic": "Cơ bản",
+  "wizardStepPurchase": "Mua & bảo hành",
+  "wizardNext": "Tiếp",
+  "codeOpenExisting": "Mở đồ đã có",
+  "codeKeepCode": "Vẫn dùng mã này"
 }

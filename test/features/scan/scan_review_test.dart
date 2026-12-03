@@ -326,6 +326,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Thêm đồ'), findsOneWidget);
     expect(container.read(attachmentStripProvider(null)).staged, hasLength(1));
+    await tester.tap(find.byKey(const ValueKey('step-3')));
+    await tester.pumpAndSettle();
     expect(find.text('QA55Q60D'), findsOneWidget);
   });
 

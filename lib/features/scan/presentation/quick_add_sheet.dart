@@ -69,12 +69,6 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     if (source != null && mounted) await _pick(source);
   }
 
-  Future<void> _scanCode() async {
-    final router = GoRouter.of(context);
-    Navigator.of(context).pop();
-    router.push('/item/scan-code');
-  }
-
   Future<void> _chooseExisting() async {
     final l = AppLocalizations.of(context);
     final ocr = await _scanGate() is Allowed;
@@ -137,11 +131,10 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     final l = AppLocalizations.of(context);
     final left = ref.watch(ocrFreeLeftProvider).value;
     final large = _largeText(context);
-    final scanCode = _Tile(
-      icon: AppIcons.barcode,
-      title: l.quickAddScanCode,
-      subtitle: l.quickAddScanCodeHint,
-      onTap: () => _once(_scanCode),
+    final pickExisting = _Tile(
+      icon: AppIcons.image,
+      title: l.quickAddPickExisting,
+      onTap: () => _once(_chooseExisting),
     );
     final manual = _Tile(
       icon: AppIcons.pencilSimple,
@@ -162,7 +155,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
           _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
           const SizedBox(height: Space.md),
           if (large) ...[
-            scanCode,
+            pickExisting,
             const SizedBox(height: Space.md),
             manual,
           ] else
@@ -170,26 +163,12 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: scanCode),
+                  Expanded(child: pickExisting),
                   const SizedBox(width: Space.md),
                   Expanded(child: manual),
                 ],
               ),
             ),
-          const SizedBox(height: Space.sm),
-          Center(
-            child: TextButton(
-              onPressed: () => _once(_chooseExisting),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(child: Text(l.quickAddPickExisting)),
-                  const SizedBox(width: Space.xs),
-                  const Icon(AppIcons.caretRight, size: 16),
-                ],
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -299,13 +278,13 @@ class _Tile extends StatelessWidget {
   const _Tile({
     required this.icon,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.onTap,
   });
 
   final IconData icon;
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final VoidCallback onTap;
 
   @override
@@ -332,13 +311,15 @@ class _Tile extends StatelessWidget {
                 Icon(icon, color: scheme.primary),
                 const SizedBox(height: Space.sm),
                 Text(title, style: theme.textTheme.titleMedium),
-                const SizedBox(height: Space.sm),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
+                if (subtitle case final text?) ...[
+                  const SizedBox(height: Space.sm),
+                  Text(
+                    text,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

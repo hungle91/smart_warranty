@@ -3,17 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../items/application/item_form_state.dart';
 
-/// What the new-item form or the review screen starts from: a picked receipt,
-/// form values already filled, or a scanned code with its serial suggestion.
+/// What the new-item form or the review screen starts from: a picked receipt
+/// or form values already filled.
 class ScanCapture {
-  const ScanCapture({this.input, this.values, this.suggestedSerial});
+  const ScanCapture({this.input, this.values});
 
   final PickedInput? input;
   final ItemFormValues? values;
-  final String? suggestedSerial;
 }
 
-/// Filled by the Quick Add sheet and the code scanner, emptied by the page
+/// Filled by the Quick Add sheet and the review page, emptied by the page
 /// that opens next.
 class ScanHandoff extends Notifier<ScanCapture?> {
   @override
@@ -21,9 +20,6 @@ class ScanHandoff extends Notifier<ScanCapture?> {
 
   void put(PickedInput input, {ItemFormValues? values}) =>
       state = ScanCapture(input: input, values: values);
-
-  void putCode(ItemFormValues values, {String? suggestedSerial}) =>
-      state = ScanCapture(values: values, suggestedSerial: suggestedSerial);
 
   ScanCapture? take() {
     final capture = state;

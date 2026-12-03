@@ -72,7 +72,6 @@
   "fieldModel": "الطراز",
   "fieldSerial": "الرقم التسلسلي",
   "fieldBarcode": "الباركود",
-  "sectionInvoice": "الإيصال والملاحظات",
   "fieldInvoiceNo": "رقم الفاتورة",
   "fieldNotes": "ملاحظات",
   "clearDate": "مسح التاريخ",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "المزيد من التفاصيل",
   "scanZoomReceipt": "تكبير صورة الإيصال",
   "quickAddScanCode": "مسح رمز",
-  "quickAddScanCodeHint": "باركود أو QR",
   "codeScanTitle": "مسح رمز",
   "codeScanHint": "وجّه الكاميرا نحو باركود أو رمز QR",
   "codeManual": "إدخال الرمز يدويًا",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "الفلاش",
   "codeMatchTitle": "لقد حفظت {name} من قبل",
   "codeOpen": "فتح",
-  "codeAddNew": "إضافة غرض جديد بهذا الرمز",
   "codeUseAsSerial": "استخدامه كرقم تسلسلي؟",
   "codeUseAsSerialBody": "يبدو الرمز كرقم تسلسلي: {serial}",
   "codeNotSerial": "لا",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "فعّل قفل التطبيق لتحديد هذا الوقت",
   "reportsEmptyTitle": "لا توجد بيانات للتقارير بعد",
   "reportsEmptyBody": "أضف الأغراض وأسعارها لعرض القيمة الإجمالية ومواعيد انتهاء الضمان.",
-  "csvPickHint": "عمود الاسم مطلوب. ستظهر لك معاينة قبل حفظ أي شيء."
+  "csvPickHint": "عمود الاسم مطلوب. ستظهر لك معاينة قبل حفظ أي شيء.",
+  "wizardStepBasic": "الأساسيات",
+  "wizardStepPurchase": "الشراء والضمان",
+  "wizardNext": "التالي",
+  "codeOpenExisting": "فتح الغرض الموجود",
+  "codeKeepCode": "استخدام هذا الرمز على أي حال"
 }

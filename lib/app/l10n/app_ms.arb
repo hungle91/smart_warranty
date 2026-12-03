@@ -72,7 +72,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Nombor siri",
   "fieldBarcode": "Kod bar",
-  "sectionInvoice": "Resit & nota",
   "fieldInvoiceNo": "Nombor invois",
   "fieldNotes": "Nota",
   "clearDate": "Kosongkan tarikh",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Butiran lanjut",
   "scanZoomReceipt": "Zum foto resit",
   "quickAddScanCode": "Imbas kod",
-  "quickAddScanCodeHint": "Kod bar atau QR",
   "codeScanTitle": "Imbas kod",
   "codeScanHint": "Halakan kamera ke kod bar atau kod QR",
   "codeManual": "Masukkan kod secara manual",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Denyar",
   "codeMatchTitle": "Anda sudah menyimpan {name}",
   "codeOpen": "Buka",
-  "codeAddNew": "Tambah item baharu dengan kod ini",
   "codeUseAsSerial": "Guna sebagai nombor siri?",
   "codeUseAsSerialBody": "Kod ini kelihatan seperti nombor siri: {serial}",
   "codeNotSerial": "Tidak",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Hidupkan kunci aplikasi untuk menetapkan masa ini",
   "reportsEmptyTitle": "Belum ada data laporan",
   "reportsEmptyBody": "Tambah item dan harganya untuk melihat jumlah nilai dan bila waranti tamat.",
-  "csvPickHint": "Lajur nama diperlukan. Anda akan melihat pratonton sebelum apa-apa disimpan."
+  "csvPickHint": "Lajur nama diperlukan. Anda akan melihat pratonton sebelum apa-apa disimpan.",
+  "wizardStepBasic": "Asas",
+  "wizardStepPurchase": "Pembelian & waranti",
+  "wizardNext": "Seterusnya",
+  "codeOpenExisting": "Buka barang sedia ada",
+  "codeKeepCode": "Tetap guna kod ini"
 }

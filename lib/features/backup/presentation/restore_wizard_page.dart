@@ -8,6 +8,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../application/restore_wizard_controller.dart';
 import '../domain/restore.dart';
+import '../../../core/widgets/step_progress.dart';
 import 'backup_widgets.dart';
 import '../../../core/widgets/form_widgets.dart';
 

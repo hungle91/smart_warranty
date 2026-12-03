@@ -72,7 +72,6 @@
   "fieldModel": "Model",
   "fieldSerial": "Seri numarası",
   "fieldBarcode": "Barkod",
-  "sectionInvoice": "Fiş ve notlar",
   "fieldInvoiceNo": "Fatura numarası",
   "fieldNotes": "Notlar",
   "clearDate": "Tarihi temizle",
@@ -386,7 +385,6 @@
   "scanMoreDetails": "Daha fazla ayrıntı",
   "scanZoomReceipt": "Fiş fotoğrafını yakınlaştır",
   "quickAddScanCode": "Kod tara",
-  "quickAddScanCodeHint": "Barkod veya QR",
   "codeScanTitle": "Kod tara",
   "codeScanHint": "Kamerayı bir barkoda veya QR koduna doğrultun",
   "codeManual": "Kodu elle gir",
@@ -394,7 +392,6 @@
   "codeFlashTooltip": "Flaş",
   "codeMatchTitle": "{name} zaten kayıtlı",
   "codeOpen": "Aç",
-  "codeAddNew": "Bu kodla yeni eşya ekle",
   "codeUseAsSerial": "Seri numarası olarak kullanılsın mı?",
   "codeUseAsSerialBody": "Kod bir seri numarasına benziyor: {serial}",
   "codeNotSerial": "Hayır",
@@ -753,5 +750,10 @@
   "lockTimeoutNeedsLock": "Bu süreyi ayarlamak için uygulama kilidini açın",
   "reportsEmptyTitle": "Henüz rapor verisi yok",
   "reportsEmptyBody": "Toplam değeri ve garantilerin ne zaman biteceğini görmek için eşyaları fiyatlarıyla ekleyin.",
-  "csvPickHint": "Ad sütunu zorunludur. Kaydetmeden önce bir önizleme görürsünüz."
+  "csvPickHint": "Ad sütunu zorunludur. Kaydetmeden önce bir önizleme görürsünüz.",
+  "wizardStepBasic": "Temel bilgiler",
+  "wizardStepPurchase": "Satın alma ve garanti",
+  "wizardNext": "İleri",
+  "codeOpenExisting": "Mevcut eşyayı aç",
+  "codeKeepCode": "Yine de bu kodu kullan"
 }
