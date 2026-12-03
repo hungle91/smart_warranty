@@ -595,34 +595,39 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     final basic = <Widget>[
       AttachmentStrip(itemId: widget.base?.id),
       gap,
-      _textField(
-        ItemField.name,
-        l.fieldName,
-        (x, t) => x.copyWith(name: t),
-        error: err(ItemField.name),
-        required: true,
-        large: true,
-      ),
-      gap,
-      _classifierPair(
-        KeyedSubtree(
-          key: _keys[ItemField.category],
-          child: _ClassifierField(
-            kind: ClassifierKind.category,
-            label: l.fieldCategory,
-            selectedId: v.categoryId,
-            onPicked: (id) => ctrl.update((x) => x.copyWith(categoryId: id)),
+      FormCard(
+        title: l.detailSectionProduct,
+        children: [
+          _textField(
+            ItemField.name,
+            l.fieldName,
+            (x, t) => x.copyWith(name: t),
+            error: err(ItemField.name),
+            required: true,
+            large: true,
           ),
-        ),
-        KeyedSubtree(
-          key: _keys[ItemField.room],
-          child: _ClassifierField(
-            kind: ClassifierKind.room,
-            label: l.fieldRoom,
-            selectedId: v.roomId,
-            onPicked: (id) => ctrl.update((x) => x.copyWith(roomId: id)),
+          _classifierPair(
+            KeyedSubtree(
+              key: _keys[ItemField.category],
+              child: _ClassifierField(
+                kind: ClassifierKind.category,
+                label: l.fieldCategory,
+                selectedId: v.categoryId,
+                onPicked: (id) =>
+                    ctrl.update((x) => x.copyWith(categoryId: id)),
+              ),
+            ),
+            KeyedSubtree(
+              key: _keys[ItemField.room],
+              child: _ClassifierField(
+                kind: ClassifierKind.room,
+                label: l.fieldRoom,
+                selectedId: v.roomId,
+                onPicked: (id) => ctrl.update((x) => x.copyWith(roomId: id)),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
       gap,
       FormCard(
