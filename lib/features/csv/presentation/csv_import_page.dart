@@ -214,7 +214,10 @@ class CsvImportPage extends ConsumerWidget {
       const SizedBox(height: Space.xl),
       FilledButton(
         style: primaryActionStyle,
-        onPressed: () => context.go('/'),
+        // go() alone would leave this page on top of the Settings tab.
+        onPressed: () => context
+          ..pop()
+          ..go('/'),
         child: Text(l.csvViewItems),
       ),
       const SizedBox(height: Space.sm),

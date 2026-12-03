@@ -98,31 +98,34 @@ void main() {
     Entitlement entitlement = Entitlement.premium,
     int existing = 0,
     List<String> shared = const [],
+    GoRouter? custom,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final router = GoRouter(
-      initialLocation: '/',
-      routes: [
-        GoRoute(
-          path: '/',
-          builder: (context, _) => Scaffold(
-            body: TextButton(
-              onPressed: () => context.push('/import'),
-              child: const Text('open'),
+    final router =
+        custom ??
+        GoRouter(
+          initialLocation: '/',
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, _) => Scaffold(
+                body: TextButton(
+                  onPressed: () => context.push('/import'),
+                  child: const Text('open'),
+                ),
+              ),
             ),
-          ),
-        ),
-        GoRoute(path: '/import', builder: (_, _) => const CsvImportPage()),
-        GoRoute(
-          path: '/paywall',
-          builder: (context, state) => Scaffold(
-            body: Text('paywall:${state.uri.queryParameters['reason']}'),
-          ),
-        ),
-      ],
-    );
+            GoRoute(path: '/import', builder: (_, _) => const CsvImportPage()),
+            GoRoute(
+              path: '/paywall',
+              builder: (context, state) => Scaffold(
+                body: Text('paywall:${state.uri.queryParameters['reason']}'),
+              ),
+            ),
+          ],
+        );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -396,5 +399,61 @@ void main() {
     await tapImport(tester);
     expect(importer.calls.single.maxItems, isNull);
     expect(find.textContaining('Premium'), findsNothing);
+  });
+
+  testWidgets('View items leaves Settings on its own first page', (
+    tester,
+  ) async {
+    late StatefulNavigationShell shell;
+    Widget page(String route, String label) => Builder(
+      builder: (context) => Scaffold(
+        body: TextButton(
+          onPressed: () => context.push(route),
+          child: Text(label),
+        ),
+      ),
+    );
+    await pump(
+      tester,
+      custom: GoRouter(
+        initialLocation: '/settings',
+        routes: [
+          StatefulShellRoute.indexedStack(
+            builder: (_, _, s) => shell = s,
+            branches: [
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(path: '/', builder: (_, _) => const Text('home')),
+                ],
+              ),
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: '/settings',
+                    builder: (_, _) => page('/settings/import', 'open'),
+                    routes: [
+                      GoRoute(
+                        path: 'import',
+                        builder: (_, _) => const CsvImportPage(),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    await choose(tester);
+    await tapImport(tester);
+    await tester.tap(find.text('View items'));
+    await tester.pumpAndSettle();
+    expect(find.text('home'), findsOneWidget);
+
+    shell.goBranch(1);
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsOneWidget);
+    expect(find.byType(CsvImportPage), findsNothing);
   });
 }

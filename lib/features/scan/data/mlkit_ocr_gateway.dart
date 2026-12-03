@@ -5,6 +5,7 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 import 'package:path_provider/path_provider.dart';
 
 import '../application/ocr_service.dart';
+import '../domain/ocr_rows.dart';
 import '../domain/ocr_script.dart';
 
 /// On-device only: the models ship inside the app and the image never leaves
@@ -25,10 +26,16 @@ class MlKitOcrGateway implements OcrGateway {
       final text = await recognizer.processImage(
         InputImage.fromFilePath(file.path),
       );
-      return [
+      return joinOcrRows([
         for (final block in text.blocks)
-          for (final line in block.lines) line.text,
-      ];
+          for (final line in block.lines)
+            (
+              text: line.text,
+              left: line.boundingBox.left,
+              top: line.boundingBox.top,
+              bottom: line.boundingBox.bottom,
+            ),
+      ]);
     } finally {
       await recognizer.close();
       if (file.existsSync()) await file.delete();
