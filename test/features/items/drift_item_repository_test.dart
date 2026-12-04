@@ -42,6 +42,20 @@ void main() {
 
   T ok<T>(Result<T> r) => (r as Ok<T>).value;
 
+  test('a category or room that no longer exists is saved as none', () async {
+    final created = ok(
+      await save(draft().copyWith(categoryId: 'gone', roomId: 'gone')),
+    );
+    expect(created.categoryId, isNull);
+    expect(created.roomId, isNull);
+
+    final updated = ok(
+      await save(created.copyWith(categoryId: 'gone', roomId: 'gone')),
+    );
+    expect(updated.categoryId, isNull);
+    expect(updated.roomId, isNull);
+  });
+
   test('create then get returns decrypted fields and computed end', () async {
     final saved = ok(await save(draft()));
     final got = ok(await repo.get(saved.id));

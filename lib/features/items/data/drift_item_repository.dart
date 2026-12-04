@@ -441,14 +441,32 @@ class DriftItemRepository implements ItemRepository {
       ? null
       : crypto.encryptField(plain, _table, column, id);
 
+  /// A form draft can outlive the category or room it names, and the foreign
+  /// key would then refuse the whole item.
+  Future<String?> _knownId(
+    TableInfo<Table, Object?> table,
+    GeneratedColumn<String> column,
+    String? id,
+  ) async {
+    if (id == null) return null;
+    final found =
+        await (_db.selectOnly(table)
+              ..addColumns([column])
+              ..where(column.equals(id)))
+            .getSingleOrNull();
+    return found?.read(column);
+  }
+
   Future<ItemsCompanion> _toCompanion(Item i, CryptoService crypto) async {
     final serial = i.serial == null || i.serial!.isEmpty ? null : i.serial;
     final end = i.warrantyEnd;
     return ItemsCompanion(
       id: Value(i.id),
       name: Value(i.name),
-      categoryId: Value(i.categoryId),
-      roomId: Value(i.roomId),
+      categoryId: Value(
+        await _knownId(_db.categories, _db.categories.id, i.categoryId),
+      ),
+      roomId: Value(await _knownId(_db.rooms, _db.rooms.id, i.roomId)),
       brand: Value(i.brand),
       model: Value(i.model),
       serialEnc: Value(await _enc(crypto, serial, 'serial_enc', i.id)),
