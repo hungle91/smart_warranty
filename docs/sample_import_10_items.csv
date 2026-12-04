@@ -1,0 +1,11 @@
+id,name,category,room,brand,model,serial,barcode,purchase_date,price,currency,retailer,invoice_no,warranty_months,warranty_end,status,notes
+,Sony WH-1000XM5 Headphones,Audio,Living Room,Sony,WH-1000XM5,SN-SONY-881234,27242928123,15/11/2026,399,USD,Amazon,INV-1001,,15/11/2029,active,Premium noise-cancelling headphones
+,LG OLED evo C4 TV,Television,Living Room,LG,OLED65C4PUA,SN-LG-552019,19517407652,20/10/2026,1499.99,USD,Best Buy,INV-1002,,20/10/2029,active,65 inch 4K OLED TV
+,Apple MacBook Pro 14,Computer,Office,Apple,MacBook Pro 14 M4,SN-MBP-778302,19425315578,1/9/2026,1999,USD,Apple Store,INV-1003,,1/9/2028,active,14-inch M4 with 16GB RAM
+,Samsung Galaxy S25 Ultra,Phone,Bedroom,Samsung,SM-S938B,SN-S25U-44210,8.8061E+11,1/11/2026,1199.99,USD,Samsung Store,INV-1004,,1/11/2028,active,512GB Titanium Grey
+,Bosch Serie 6 Washing Machine,Appliance,Laundry,Bosch,WGG24400GB,SN-BOSCH-11982,4.24201E+11,15/12/2025,899,USD,Home Depot,INV-1005,,15/12/2026,expiringSoon,9kg front load washer
+,Dyson V15 Detect Vacuum,Appliance,Living Room,Dyson,V15 Detect,SN-DYSON-66317,5.02516E+11,25/12/2024,649.99,USD,Dyson Direct,INV-1006,,25/12/2026,expiringSoon,Cordless vacuum with laser detect
+,Apple AirPods Pro 2,Audio,Bedroom,Apple,A2931,SN-AIRPOD-90932,19425327662,10/12/2025,249,USD,Amazon,INV-1007,,10/12/2026,expiringSoon,USB-C MagSafe case
+,Dell XPS 13 Laptop,Computer,Office,Dell,XPS 13 9340,SN-DELL-22108,8.84116E+11,20/11/2024,1099,USD,Dell Direct,INV-1008,,20/11/2026,expired,Intel Core Ultra 7 13.4 inch
+,Sony PlayStation 5,Gaming,Living Room,Sony,CFI-2000,SN-PS5-55042,7.1172E+11,4/12/2023,499.99,USD,GameStop,INV-1009,,4/12/2025,expired,Disc edition 1TB
+,Philips Air Fryer,Kitchen,Kitchen,Philips,HD9252/90,SN-PHILIPS-33081,8.72039E+11,1/10/2025,129.95,USD,Walmart,INV-1010,,1/10/2026,expired,4.1L digital air fryer
