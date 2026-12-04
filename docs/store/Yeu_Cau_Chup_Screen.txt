@@ -1,6 +1,6 @@
-1. Build app với lệnh sau "flutter run --flavor prod --profile --dart-define-from-file=env/prod.json --dart-define=FORCE_PREMIUM=true" sau đó hãy cài lên emulator (Id: Pixel_10_Pro)
-2. Mở app và tạo bộ data 10 sản phẩm (có đủ: Còn dài hạn, Sắp hết, Đã hết). Sản phẩm phải có ảnh sản phẩm (cho phép dùng Google chrome trong emulator để tải ảnh tương ứng cho từng sản phẩm). Lưu ý: Tất cả thông tin sản phẩm nhập vào đều là Tiếng Anh.
-3. Chuyển ngôn ngữ sang tiếng anh.
+1. Khởi động, chạy emulator.
+2. Build app với lệnh sau "flutter run --flavor prod --profile --dart-define-from-file=env/prod.json --dart-define=FORCE_PREMIUM=true" sau đó hãy cài lên emulator (Id: Pixel_10_Pro)
+3. Mở ứng dụng (nếu yêu cầu PIN thì nhập "0000" -> Vào cài đặt -> Chuyển ngôn ngữ sang tiếng anh.
 4. Tạo thư mục mới "en-US" trong `D:\Work\Projects\XocamiStudio\smart_warranty\docs\store\`
 5. Sử dụng emulator để chụp các screen sau:
 	- Màn hình Home
@@ -10,7 +10,7 @@
 	- Màn hình Reminders
 	- Màn hình Reports
 	- Màn hình Backup (step3)
-	- Màn hinh App Lock
+	- Màn hinh App Lock (Note: mã PIN là "0000")
 6. Lặp lại các bước 3, 4, 5 nhưng cho các ngôn ngữ sau:
 	| STT | Ngôn ngữ             | Tên hiển thị bản địa | Locale  |
 	| --- | -------------------- | -------------------- | ------- |
