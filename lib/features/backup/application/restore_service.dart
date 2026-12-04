@@ -279,8 +279,11 @@ class RestoreService {
       }
       final category = categoryMap[j['categoryId']] ?? j['categoryId'];
       final room = roomMap[j['roomId']] ?? j['roomId'];
-      final member =
-          memberMap[j['responsibleMemberId']] ?? j['responsibleMemberId'];
+      // A backup made before members existed says nothing about them, so it
+      // must not clear the one picked on this phone.
+      final member = t.containsKey('household_members')
+          ? memberMap[j['responsibleMemberId']] ?? j['responsibleMemberId']
+          : local?.responsibleMemberId;
       final row = ItemRow.fromJson({
         ...j,
         'categoryId': localCategories.containsKey(category) ? category : null,

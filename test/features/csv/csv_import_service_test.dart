@@ -178,6 +178,7 @@ void main() {
         await source.live(),
         categoryNames: {cat.id: 'Gadgets'},
         roomNames: {room.id: 'Den'},
+        memberNames: const {},
         today: _now,
       );
       final result = await env.import(csv);

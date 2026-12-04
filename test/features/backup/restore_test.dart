@@ -298,6 +298,26 @@ void main() {
     expect(owners, {tv.id: 'local', fan.id: 'm2'});
   });
 
+  test('a backup without members keeps the one picked here', () async {
+    final tv = await source.add('TV');
+    final file = await backup(source);
+    await restore(file);
+    await addMember(target, 'm', 'Mum');
+    await assign(target, tv.id, 'm');
+    await (source.db.update(source.db.items)).write(
+      ItemsCompanion(updatedAt: Value(now.millisecondsSinceEpoch + 1000)),
+    );
+
+    final session = await open(await backup(source));
+    session.tables.remove('household_members');
+    final result = await service(target)
+        .apply(session, const RestoreOptions(replaceIfNewer: true));
+
+    expect((result as Ok<RestoreSummary>).value.replaced, 1);
+    final row = await target.db.select(target.db.items).getSingle();
+    expect(row.responsibleMemberId, 'm');
+  });
+
   test('items, fields and files come back and match', () async {
     final washer = await source.add(
       'Washer',

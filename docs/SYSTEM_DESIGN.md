@@ -319,7 +319,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 **Support directory cache** (v1.2): không phải bảng DB. File trong app support dir `support/<COUNTRY>.json` + `.json.sig` + `.meta` (`etag`, `fetched_at`), kiểm chữ ký lại mỗi lần đọc; không vào `.swbackup`/CSV (§6.10).
 
-**`household_members`** (v1.2): `id`, `name`, `role`, `created_at`.
+**`household_members`** (v1.2): `id`, `name` (1–40 ký tự, unique `NOCASE`), `role` (chữ tự do, không bắt buộc, tối đa 40), `created_at`. `items.responsible_member_id` tham chiếu bảng này, `ON DELETE SET NULL`.
 
 **`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa).
 - Hiện code chỉ đọc `locale` (ngôn ngữ notification ở isolate nền), chưa có chỗ ghi.
@@ -332,7 +332,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 ### 4.4. Migration
 
 - Dùng `drift` schema versioning và `drift_dev schema dump`. Mỗi version có test `SchemaVerifier`.
-- Hiện tại: schema v5 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`. Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và cài busy handler `installBusyWait` (`lib/core/db/busy_wait.dart`): chờ lock tối đa 5 s theo đồng hồ thật. Không dùng `PRAGMA busy_timeout`: handler mặc định của SQLite cộng các lần ngủ mà không đo, trên Linux chỉ chờ ~1/90 thời gian đặt (#81).
+- Hiện tại: schema v6 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`; v6 thêm `household_members` và dựng lại `items` từ SQL đang lưu để gắn FK cho `responsible_member_id` (tắt `foreign_keys` trong lúc migrate). Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và cài busy handler `installBusyWait` (`lib/core/db/busy_wait.dart`): chờ lock tối đa 5 s theo đồng hồ thật. Không dùng `PRAGMA busy_timeout`: handler mặc định của SQLite cộng các lần ngủ mà không đo, trên Linux chỉ chờ ~1/90 thời gian đặt (#81).
 - UI isolate và isolate nền có thể cùng mở DB sau khi cập nhật app. Vì vậy các bước migration chạy trong một transaction `BEGIN IMMEDIATE` (chờ lock tối đa 30 s), đọc lại `user_version` bên trong transaction; isolate đến sau thấy version đã mới thì bỏ qua. Lỗi giữa chừng thì rollback. Bước migration chỉ đọc các cột có từ version của nó (`selectOnly`), không dùng query theo schema hiện tại.
 - Không bao giờ drop cột có dữ liệu trong migration tự động. Muốn bỏ cột: tạo bảng mới → copy dữ liệu → rename.
 - Chụp DB trước migration: lưu bản sao `db.sqlite.pre-v<N>` (đã mã hóa field sẵn). Bản sao bị xóa sau khi app khởi động thành công 3 lần.
@@ -617,7 +617,7 @@ Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Banner 
 ### 6.7. CSV import/export
 
 - **Export** (Premium): UTF-8 có BOM, phân cách `,` (có tùy chọn `;` cho locale châu Âu). Cột cố định:
-  `id, name, category, room, brand, model, serial, barcode, purchase_date (ISO), price, currency, retailer, invoice_no, warranty_months, warranty_end (ISO), status, notes`.
+  `id, name, category, room, responsible, brand, model, serial, barcode, purchase_date (ISO), price, currency, retailer, invoice_no, warranty_months, warranty_end (ISO), status, notes`.
   Escape theo RFC 4180. Thêm biện pháp chống **CSV injection**: giá trị bắt đầu bằng `= + - @` thì thêm tiền tố `'`.
 - **Import** (Free):
   1. Tự nhận dạng delimiter và BOM.
@@ -712,7 +712,7 @@ flowchart TB
 ```
 
 Route `go_router` (`lib/app/router.dart`):
-- Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
+- Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
 - Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/:id`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`. `source=share` dành cho share intent (v1.1).
 

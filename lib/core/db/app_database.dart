@@ -100,32 +100,43 @@ class AppDatabase extends _$AppDatabase {
     if (from < 6) {
       await m.createTable(householdMembers);
       await m.createIndex(idxHouseholdMembersName);
-      await _addMemberReference(m);
+      await _addMemberReference();
     }
   }
 
   /// SQLite cannot add a foreign key to a column, so `items` is copied into a
   /// new table. `Migrator.alterTable` opens its own transaction, which cannot
-  /// nest in the one around the whole upgrade.
-  Future<void> _addMemberReference(Migrator m) async {
-    const copy = 'items_new';
-    await m.createTable(items.createAlias(copy));
-    final columns = [for (final c in items.$columns) '"${c.$name}"'].join(', ');
-    await customStatement(
-      'INSERT INTO $copy ($columns) SELECT $columns FROM items',
+  /// nest in the one around the whole upgrade. The new table is built from the
+  /// stored SQL, not from [items], so columns added after v6 stay out of it.
+  Future<void> _addMemberReference() async {
+    final schema = await customSelect(
+      "SELECT type, sql FROM sqlite_master "
+      "WHERE tbl_name = 'items' AND sql IS NOT NULL",
+    ).get();
+    String sqlOf(QueryRow row) => row.read<String>('sql');
+    final table = sqlOf(
+      schema.singleWhere((r) => r.read<String>('type') == 'table'),
     );
+    final column = RegExp(r'("?responsible_member_id"? TEXT) NULL');
+    if (!column.hasMatch(table)) {
+      throw StateError('items.responsible_member_id is not as expected');
+    }
+    await customStatement(
+      table
+          .replaceFirst(RegExp(r'"?\bitems\b"?'), 'items_new')
+          .replaceFirstMapped(
+            column,
+            (m) =>
+                '${m[1]} REFERENCES household_members(id) ON DELETE SET NULL',
+          ),
+    );
+    await customStatement('INSERT INTO items_new SELECT * FROM items');
     await customStatement('DROP TABLE items');
-    await customStatement('ALTER TABLE $copy RENAME TO items');
-    for (final index in [
-      idxItemsName,
-      idxItemsWarrantyEnd,
-      idxItemsCategoryId,
-      idxItemsRoomId,
-      idxItemsBarcode,
-      idxItemsSerialHash,
-      idxItemsDeletedAt,
-    ]) {
-      await m.createIndex(index);
+    await customStatement('ALTER TABLE items_new RENAME TO items');
+    for (final index in schema.where(
+      (r) => r.read<String>('type') == 'index',
+    )) {
+      await customStatement(sqlOf(index));
     }
   }
 

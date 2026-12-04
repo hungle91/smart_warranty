@@ -70,6 +70,16 @@ void main() {
     expect((await manage.watchAll().first).single.role, 'Chủ nhà');
   });
 
+  test('an item naming a member who is gone saves without one', () async {
+    ok(
+      await items.createMany([
+        const Item(id: 'a', name: 'a', responsibleMemberId: 'gone'),
+      ]),
+    );
+
+    expect((await db.select(db.items).getSingle()).responsibleMemberId, isNull);
+  });
+
   test('deleting counts and unassigns items, deleted ones too', () async {
     final m = ok(await manage.create('Mẹ', null));
     for (final id in ['a', 'b']) {

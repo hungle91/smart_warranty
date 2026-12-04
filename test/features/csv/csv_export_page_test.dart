@@ -30,7 +30,7 @@ class _Exporter implements CsvExporter {
     List<Item> items, {
     required Map<String, String> categoryNames,
     required Map<String, String> roomNames,
-    Map<String, String> memberNames = const {},
+    required Map<String, String> memberNames,
     required DateTime today,
     int expiringSoonDays = defaultExpiringSoonDays,
     String delimiter = ',',
