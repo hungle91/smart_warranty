@@ -2,7 +2,7 @@
 
 Phiên bản tài liệu: 1.1 (2026-11-25, đối chiếu lại với code sau S6.8)
 Nền tảng: Flutter (Android trước, iOS sau)
-Nguồn yêu cầu: `APK_FEATURE_ANALYSIS.md` (phân tích KeepSure, My Warranty, Inventar & Garantie)
+Nguồn yêu cầu: phân tích KeepSure, My Warranty, Inventar & Garantie (`APK_FEATURE_ANALYSIS.md`, đã xóa, xem git history)
 
 Tài liệu mô tả kiến trúc, dữ liệu, luồng xử lý và quyết định kỹ thuật cho Smart Warranty. Phần nào là **đề xuất thiết kế** thì ghi rõ; phần nào lấy cảm hứng từ app đã phân tích thì có tham chiếu `[app_0X/Kxx|Mxx|Fxx]`.
 

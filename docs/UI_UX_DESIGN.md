@@ -2,7 +2,7 @@
 
 Phiên bản: 1.1 (2026-11-25, đối chiếu lại với code)
 Nền tảng: Flutter · Material 3 · Android trước, iOS sau
-Tài liệu nguồn: `SYSTEM_DESIGN.md` (kiến trúc, dữ liệu, FR), `APK_FEATURE_ANALYSIS.md` (bài học từ KeepSure, My Warranty, Inventar & Garantie)
+Tài liệu nguồn: `SYSTEM_DESIGN.md` (kiến trúc, dữ liệu, FR), `APK_FEATURE_ANALYSIS.md` đã xóa, xem git history (bài học từ KeepSure, My Warranty, Inventar & Garantie)
 Công cụ: skill `ui-ux-pro-max` (tra cứu product/style/color/typography/UX/Flutter). Contrast WCAG đã được tính cho từng token (§4.1).
 
 Mục tiêu thiết kế: **dễ dùng, thân thiện, hiện đại**. Đây là app tiện ích cá nhân, người dùng mở vài lần mỗi tháng. Vì vậy mỗi lần mở phải hiểu ngay "đồ nào cần chú ý", và thêm đồ mới phải nhanh.
@@ -463,8 +463,6 @@ Nhãn trong hai ô được xuống dòng; chữ lớn thì hai ô xếp dọc.
 
 ### 8.6. Form item (thêm / sửa)
 
-Chi tiết: `docs/ADD_ITEM_WIZARD_SPEC.md`.
-
 **Thêm** là wizard 3 bước:
 
 ```text
@@ -498,7 +496,8 @@ Chi tiết: `docs/ADD_ITEM_WIZARD_SPEC.md`.
 - Bảo hành chế độ "Số tháng" cần ngày mua. Thiếu ngày mua: lỗi dưới field Ngày mua "Cần ngày mua để tính hạn". Chế độ "Ngày hết hạn" không cần ngày mua.
 - Mỗi đồ có một hạn bảo hành. Gia hạn (mua thêm bảo hành mở rộng) thì sửa hạn; chi tiết ghi vào Ghi chú.
 - Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; khi bấm Lưu thì chuyển tới bước (hoặc mở section) chứa field lỗi đầu tiên và cuộn tới đó. "Tiếp" không bị lỗi chặn.
-- Back ở bước 2, 3 lùi một bước, giữ dữ liệu.
+- Back ở bước 2, 3 lùi một bước, giữ dữ liệu. Back hoặc ✕ ở bước 1 đóng form; có thay đổi thì hỏi "Bỏ thay đổi?".
+- Khôi phục bản nháp thì mở ở bước 1. Mã quét trùng với chính đồ đang sửa không tính là trùng.
 - Bàn phím: `TextInputAction.next` chuyển field; số tiền dùng bàn phím số.
 - Item thứ 26 ở Free: ngay khi mở form hiện `PaywallCard` "Bạn đã dùng 25/25 đồ miễn phí". Không để người dùng nhập xong mới chặn.
 
