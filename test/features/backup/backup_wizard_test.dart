@@ -17,6 +17,7 @@ import 'package:smart_warranty/features/backup/application/finish_backup.dart';
 import 'package:smart_warranty/features/backup/domain/backup.dart';
 import 'package:smart_warranty/features/backup/presentation/backup_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
 
 import '../../support/golden.dart' show loadAppFonts;
 import '../../support/word_breaks.dart';
@@ -152,6 +153,7 @@ void main() {
         overrides: [
           backupWriterProvider.overrideWithValue(writer),
           finishBackupProvider.overrideWithValue(finish),
+          rescheduleNotificationsProvider.overrideWithValue(() async {}),
           entitlementProvider.overrideWith(() => _Entitlement(entitlement)),
           entitlementServiceProvider.overrideWithValue(
             _Service(premiumEndedAt),

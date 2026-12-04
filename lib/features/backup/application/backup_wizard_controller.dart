@@ -8,6 +8,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/result.dart';
 import '../../attachments/providers.dart';
 import '../../entitlements/providers.dart';
+import '../../reminders/providers.dart';
 import '../domain/backup.dart';
 import '../providers.dart';
 import 'finish_backup.dart';
@@ -227,6 +228,10 @@ class BackupWizardController extends Notifier<BackupWizardState> {
     switch (result) {
       case Ok(:final value) when value != null:
         ref.invalidate(lastBackupAtProvider);
+        // Moves the backup notification; the next scheduler run covers a miss.
+        unawaited(
+          ref.read(rescheduleNotificationsProvider)().catchError((_) {}),
+        );
         state = state.copyWith(
           phase: SavePhase.done,
           password: '',

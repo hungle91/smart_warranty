@@ -12,6 +12,7 @@ class NotificationScheduler {
     required this.clock,
     Future<bool> Function()? hideItemName,
     this.recordError,
+    this.backupReminder,
   }) : hideItemName = hideItemName ?? (() async => false);
 
   final NotificationGateway gateway;
@@ -20,6 +21,11 @@ class NotificationScheduler {
   final Future<NotificationTexts> Function() texts;
   final Clock clock;
   final Future<bool> Function() hideItemName;
+  final Future<PlannedNotification?> Function(
+    DateTime now,
+    NotificationTexts texts,
+  )?
+  backupReminder;
   final Future<void> Function(Object error)? recordError;
 
   Future<void> _last = Future.value();
@@ -46,12 +52,17 @@ class NotificationScheduler {
   }
 
   Future<void> _plan() async {
-    final planned = planNotifications(
-      reminders: await source.openReminders(),
-      now: clock(),
-      hideItemName: await hideItemName(),
-      texts: await texts(),
-    );
+    final now = clock();
+    final words = await texts();
+    final planned = [
+      ...planNotifications(
+        reminders: await source.openReminders(),
+        now: now,
+        hideItemName: await hideItemName(),
+        texts: words,
+      ),
+      ?await backupReminder?.call(now, words),
+    ];
     final zone = await gateway.timeZoneName();
     final known = await ledger.read();
     final pending = await gateway.pendingIds();

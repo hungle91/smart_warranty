@@ -19,6 +19,7 @@ class ArbNotificationTexts implements NotificationTexts {
     NotificationChannelKind.warranty => _l.notifChannelWarranty,
     NotificationChannelKind.maintenance => _l.notifChannelMaintenance,
     NotificationChannelKind.custom => _l.notifChannelCustom,
+    NotificationChannelKind.backup => _l.backupTitle,
   };
 
   @override
@@ -68,6 +69,12 @@ class ArbNotificationTexts implements NotificationTexts {
 
   @override
   String groupHiddenBody() => _l.notifGroupHiddenBody;
+
+  @override
+  String backupTitle() => _l.backupBannerTitle;
+
+  @override
+  String backupBody() => _l.backupBannerBody;
 }
 
 /// The scheduler also runs in a background isolate, so the language comes from

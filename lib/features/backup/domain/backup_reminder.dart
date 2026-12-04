@@ -20,6 +20,32 @@ bool shouldShowBackupBanner({
       now.difference(dismissedAt) > backupBannerInterval;
 }
 
+/// When to notify next: the first day the banner would be due, then every
+/// [backupBannerInterval]. Derived from the last backup, so rescheduling on
+/// every run keeps the same date. Null while there is too little to lose.
+DateTime? nextBackupReminderAt({
+  required int items,
+  required DateTime now,
+  required int timeOfDay,
+  DateTime? lastBackupAt,
+  DateTime? oldestItemAt,
+}) {
+  final since = (lastBackupAt ?? oldestItemAt)?.toLocal();
+  if (items < backupBannerMinItems || since == null) return null;
+  var days = backupBannerInterval.inDays + 1;
+  DateTime at() => DateTime(
+    since.year,
+    since.month,
+    since.day + days,
+    timeOfDay ~/ 60,
+    timeOfDay % 60,
+  );
+  while (!at().isAfter(now)) {
+    days += backupBannerInterval.inDays;
+  }
+  return at();
+}
+
 class LiveItemStats {
   const LiveItemStats({required this.items, this.oldest});
 

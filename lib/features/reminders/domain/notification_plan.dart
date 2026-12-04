@@ -3,7 +3,7 @@ import 'reminder.dart';
 
 const notificationWindow = 50;
 
-enum NotificationChannelKind { warranty, maintenance, custom }
+enum NotificationChannelKind { warranty, maintenance, custom, backup }
 
 /// The enum name is the action id the plugin sends back.
 enum NotificationAction { view, snoozeSevenDays, snoozeToLastDay, done, mute }
@@ -21,6 +21,8 @@ abstract interface class NotificationTexts {
   String hiddenBody();
   String hiddenCustomBody();
   String groupHiddenBody();
+  String backupTitle();
+  String backupBody();
 }
 
 class ScheduledReminder {
@@ -64,6 +66,7 @@ class PlannedNotification {
 }
 
 const remindersPayload = 'sw://reminders';
+const backupPayload = 'sw://backup';
 
 DateTime fireTimeOf(Reminder reminder) {
   final date = fromEpochDay(reminder.snoozedUntil ?? reminder.dueDate);

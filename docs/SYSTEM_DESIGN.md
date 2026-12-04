@@ -511,7 +511,7 @@ Thiết kế **rolling window**:
 6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate: đọc lại reminder trong DB trước khi ghi (không dùng dữ liệu cũ trong payload), cập nhật DB, chạy lại scheduler, rồi báo cho UI isolate qua `notifyDbChanged` (`lib/core/db/db_change_signal.dart`) để màn đang mở cập nhật ngay.
 7. Android 13+: xin `POST_NOTIFICATIONS` ngay sau khi người dùng lưu đồ đầu tiên có bảo hành, qua màn mồi (`maybeShowNotificationPrimer`, chỉ một lần, cờ `notif_primer_done`); không xin ngay khi mở app. Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
 
-Notification channels: `warranty` (importance default), `maintenance`, `custom`.
+Notification channels: `warranty` (importance default), `maintenance`, `custom`, `backup` (§6.6).
 
 Timezone: lịch nhắc dùng timezone của máy. Nếu id không có trong IANA DB đi kèm (ví dụ máy đặt tay `GMT+07:00`), `resolveLocalLocation` (`lib/features/reminders/data/local_location.dart`) dùng một zone cố định theo offset hiện tại. Zone này không có DST; khi offset đổi, lần mở app sau lên lịch lại toàn bộ.
 
@@ -613,6 +613,8 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 **Gói Free:** backup chỉ gồm `manifest.json` và `data/*.jsonl`, không có `files/`. `manifest` ghi `attachmentsIncluded: false`. Restore bản này thì attachment có row nhưng thiếu file được bỏ qua và liệt kê ở màn xem trước.
 
 Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Banner dẫn tới wizard backup cho cả Free và Premium; không chặn xem dữ liệu.
+
+Cùng ngưỡng đó, app gửi notification nhắc backup (kênh `backup`, payload `sw://backup`): ngày thứ 31 kể từ lần backup cuối (hoặc từ item cũ nhất nếu chưa backup), sau đó lặp mỗi 30 ngày, theo giờ nhắc trong settings. Tắt nhắc hạn thì không gửi. Bước đầu của wizard backup khuyên lưu tệp ngoài điện thoại (Google Drive, máy tính).
 
 ### 6.7. CSV import/export
 

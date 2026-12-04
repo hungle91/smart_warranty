@@ -4,12 +4,17 @@ import '../../core/db/app_database.dart';
 import '../../core/error_stamp.dart';
 import '../../core/settings_store.dart';
 import '../../core/utils/clock.dart';
+import '../backup/data/drift_backup_reminder_source.dart';
+import '../backup/domain/backup.dart';
+import '../backup/domain/backup_reminder.dart';
 import 'application/arb_notification_texts.dart';
 import 'application/notification_scheduler.dart';
 import 'data/drift_reminder_source.dart';
 import 'data/settings_schedule_ledger.dart';
 import 'domain/notification_plan.dart';
 import 'domain/notification_ports.dart';
+import 'domain/reminder.dart';
+import 'domain/reminder_settings.dart';
 
 Future<NotificationTexts> Function() notificationTextsLoader(AppDatabase db) =>
     () => loadNotificationTexts(db.readSettings);
@@ -25,6 +30,7 @@ NotificationScheduler buildNotificationScheduler(
   ledger: SettingsScheduleLedger(db),
   texts: notificationTextsLoader(db),
   clock: clock,
+  backupReminder: (now, texts) => plannedBackupReminder(db, now, texts),
   hideItemName: () async =>
       (await db.readSettings())[appLockEnabledKey] == 'true',
   recordError: (e) => recordErrorStamp(
@@ -34,6 +40,34 @@ NotificationScheduler buildNotificationScheduler(
     clock: clock,
   ),
 );
+
+/// Follows the global reminder switch and time of day.
+Future<PlannedNotification?> plannedBackupReminder(
+  AppDatabase db,
+  DateTime now,
+  NotificationTexts texts,
+) async {
+  final stored = await db.readSettings();
+  final settings = ReminderSettings.fromMap(stored);
+  if (!settings.enabled) return null;
+  final stats = await DriftBackupReminderSource(db).liveItems();
+  final at = nextBackupReminderAt(
+    items: stats.items,
+    now: now,
+    timeOfDay: settings.timeOfDay,
+    lastBackupAt: DateTime.tryParse(stored[backupLastAtKey] ?? ''),
+    oldestItemAt: stats.oldest,
+  );
+  if (at == null) return null;
+  return PlannedNotification(
+    id: stableNotificationId('backup'),
+    fireAt: at,
+    title: texts.backupTitle(),
+    body: texts.backupBody(),
+    payload: backupPayload,
+    channel: NotificationChannelKind.backup,
+  );
+}
 
 Future<bool> itemIsLive(AppDatabase db, String id) async {
   final query = db.selectOnly(db.items)

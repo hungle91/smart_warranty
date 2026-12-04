@@ -294,6 +294,8 @@ class _ContentStep extends ConsumerWidget {
           ),
         const SizedBox(height: Space.lg),
         NoteCard(icon: AppIcons.lock, text: l.backupEncryptedNote),
+        const SizedBox(height: Space.sm),
+        NoteCard(icon: AppIcons.info, text: l.backupDoneTip),
       ],
     );
   }

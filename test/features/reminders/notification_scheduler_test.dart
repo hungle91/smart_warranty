@@ -27,6 +27,10 @@ class _Texts implements NotificationTexts {
   String hiddenCustomBody() => 'HCB';
   @override
   String groupHiddenBody() => 'GHB';
+  @override
+  String backupTitle() => 'BT';
+  @override
+  String backupBody() => 'BB';
 }
 
 class _Gateway implements NotificationGateway {
