@@ -321,6 +321,30 @@ void main() {
       expect(find.text('viewer p1'), findsOneWidget);
     });
 
+    testWidgets('the photo is shown whole in a 4:3 box', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+        images: {'p1': sampleJpg(w: 90, h: 90)},
+      );
+      expect(
+        tester.getSize(find.byType(DetailHero)),
+        const Size(800 - 32, (800 - 32) * 3 / 4),
+      );
+      final fits = tester
+          .widgetList<Image>(
+            find.descendant(
+              of: find.byType(DetailHero),
+              matching: find.byType(Image),
+            ),
+          )
+          .map((i) => i.fit);
+      expect(fits, [BoxFit.cover, BoxFit.contain]);
+    });
+
     testWidgets('a single quick action takes the whole row', (tester) async {
       await pumpDetail(
         tester,
