@@ -330,7 +330,9 @@ class DebugPremiumGateway implements PurchasesGateway {
 
   @override
   Future<void> configure(String apiKey) async {
-    _live.add(const PremiumSnapshot(isPremium: true));
+    // EntitlementService attaches its listener only after configure returns,
+    // so emit on a macrotask (after that await resumes) rather than eagerly.
+    Timer.run(() => _live.add(const PremiumSnapshot(isPremium: true)));
   }
 
   @override

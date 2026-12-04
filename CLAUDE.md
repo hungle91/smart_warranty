@@ -16,7 +16,6 @@ The MVP sprints S1–S6 are in code (items, taxonomy, attachments, warranty stat
 
 - `docs/SYSTEM_DESIGN.md` (Vietnamese) — architecture, data model (§4), business rules (§5), components (§6), ADRs (§15), roadmap/sprints (§14), requirement→module trace (§16).
 - `docs/UI_UX_DESIGN.md`, `docs/design/*.html|png` (screen mockups), `docs/design/design-tokens.md` (colors/spacing/type tokens).
-- `docs/APK_FEATURE_ANALYSIS.md` — competitor app analysis.
 - `docs/ANDROID_PERMISSIONS.md` (reviewed manifest permissions), `docs/QA_TALKBACK.md` (manual TalkBack review).
 
 Read the relevant design section before implementing a feature; code comments reference sections (e.g. "design section 10", "design-tokens.md 1.3").
