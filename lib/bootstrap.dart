@@ -25,6 +25,7 @@ import 'core/db/open_database.dart';
 import 'core/entitlements/entitlement_cache_store.dart';
 import 'core/entitlements/entitlement_service.dart';
 import 'core/entitlements/providers.dart';
+import 'core/entitlements/purchases_gateway.dart';
 import 'core/entitlements/revenuecat_gateway.dart';
 import 'core/env.dart';
 import 'core/error_stamp.dart';
@@ -121,7 +122,7 @@ Future<void> bootstrap() async {
     Err(:final failure) => Err(failure),
   };
   final entitlements = EntitlementService(
-    gateway: RevenueCatGateway(),
+    gateway: Env.forcePremium ? DebugPremiumGateway() : RevenueCatGateway(),
     cache: EntitlementCacheStore(db, DateTime.now),
     clock: DateTime.now,
     apiKey: Env.revenueCatApiKey,
@@ -319,6 +320,30 @@ Future<void> Function()? freshStartOf(
   DbOpenFailure(problem: DbOpenProblem.corrupt) => snapshots.requestFreshStart,
   _ => null,
 };
+
+/// Emits a fixed Premium snapshot, for checking Pro-only UI without the store.
+class DebugPremiumGateway implements PurchasesGateway {
+  final _live = StreamController<PremiumSnapshot>.broadcast();
+
+  @override
+  Stream<PremiumSnapshot> get customerInfo => _live.stream;
+
+  @override
+  Future<void> configure(String apiKey) async {
+    _live.add(const PremiumSnapshot(isPremium: true));
+  }
+
+  @override
+  Future<PremiumSnapshot> restore() async =>
+      const PremiumSnapshot(isPremium: true);
+
+  @override
+  Future<List<PremiumPackage>> currentOffering() async => const [];
+
+  @override
+  Future<PurchaseOutcome> purchase(PremiumPlan plan) async =>
+      Purchased(const PremiumSnapshot(isPremium: true));
+}
 
 class _ResumeObserver with WidgetsBindingObserver {
   _ResumeObserver(this._onResume);

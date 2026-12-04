@@ -4,6 +4,8 @@ import 'package:flutter/services.dart' show appFlavor;
 abstract final class Env {
   static const isDevFlavor = appFlavor == 'dev';
   static const revenueCatApiKey = String.fromEnvironment('REVENUECAT_API_KEY');
+  /// Forces Premium for UI/UX testing on dev builds. Never set in prod.
+  static const forcePremium = bool.fromEnvironment('FORCE_PREMIUM');
   static const supportCdnBase = String.fromEnvironment('SUPPORT_CDN_BASE');
   static const termsUrl = String.fromEnvironment(
     'TERMS_URL',

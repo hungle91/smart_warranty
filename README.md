@@ -50,6 +50,21 @@ NOTE some useful commands:
 
 If the emulator shows only the status bar on a black screen, host GPU rendering is crashing. Switch to software rendering: set `hw.gpu.mode=swiftshader_indirect` in `%USERPROFILE%\.android\avd\<avd name>.avd\config.ini` (or Android Studio: Edit device → Graphics: Software), then cold boot. Camera scanning uses a virtual camera; fingerprint is simulated in the emulator's Extended Controls.
 
+### Preview Pro-only screens
+
+Premium is normally decided by RevenueCat, so the free build hides Pro-only UI. To check those screens without a store purchase, force Premium with a compile-time flag (`lib/core/entitlements` reads `Env.forcePremium`):
+
+```powershell
+flutter run --flavor dev --dart-define-from-file=env/dev.json --dart-define=FORCE_PREMIUM=true
+```
+
+The `FORCE_PREMIUM` flag defaults to `false`; never pass it in a store build. For clean screenshots (no Flutter `DEBUG` ribbon, no `Dev` launcher label) run the prod flavor in profile mode, which needs no signing:
+
+```powershell
+flutter run --flavor prod --profile --dart-define-from-file=env/prod.json --dart-define=FORCE_PREMIUM=true
+adb exec-out screencap -p > screen.png
+```
+
 Checks run by CI:
 
 ```powershell
