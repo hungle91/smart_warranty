@@ -42,6 +42,7 @@
     document.querySelectorAll("[data-i18n-content]").forEach(function (el) { var v = t[el.dataset.i18nContent]; if (v) el.setAttribute("content", v); });
     document.querySelectorAll("[data-keep-lang]").forEach(function (a) { a.href = a.getAttribute("href").split("?")[0] + "?language=" + current; });
     document.querySelectorAll("a.brand").forEach(function (a) { a.href = (root || "./") + "?language=" + current; });
+    if (document.getElementById("rail")) document.getElementById("rail").dispatchEvent(new Event("scroll"));
   }
 
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
@@ -64,17 +65,49 @@
 
   var burger = document.getElementById("burger"), drawer = document.getElementById("drawer");
   if (burger) {
-    burger.addEventListener("click", function () {
-      var open = drawer.classList.toggle("open");
-      burger.setAttribute("aria-expanded", open);
-    });
-    drawer.addEventListener("click", function (e) { if (e.target.tagName === "A") { drawer.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+    var setMenu = function (open) { drawer.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+    burger.addEventListener("click", function () { setMenu(!drawer.classList.contains("open")); });
+    drawer.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drawer.classList.contains("open")) { setMenu(false); burger.focus(); } });
+  }
+
+  var rail = document.getElementById("rail");
+  if (rail) {
+    var prev = document.getElementById("prev"), next = document.getElementById("next");
+    var sync = function () {
+      var x = Math.abs(rail.scrollLeft);
+      prev.setAttribute("aria-disabled", x < 2);
+      next.setAttribute("aria-disabled", x > rail.scrollWidth - rail.clientWidth - 2);
+    };
+    var move = function (dir) {
+      var step = rail.children[1].offsetLeft - rail.children[0].offsetLeft; // negative in RTL
+      rail.scrollBy({ left: dir * step });
+    };
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
+    rail.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  }
+
+  var links = document.querySelectorAll(".nav a");
+  if (links.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        links.forEach(function (a) {
+          if (a.getAttribute("href") !== "#" + e.target.id) return;
+          if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
   }
 
   var items = document.querySelectorAll(".rv");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!("IntersectionObserver" in window) || reduce) items.forEach(function (e) { e.classList.add("in"); });
   else {
+    document.documentElement.classList.add("js");
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (e) { io.observe(e); });
   }

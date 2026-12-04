@@ -15,6 +15,14 @@
   --outline-variant: #cbd5d3;
   --error: #b91c1c;
   --scrim: #0f172a66;
+  /* Marketing band: --hero-bg matches the backdrop of the store art so its edges blend. */
+  --hero-bg: #016a65;
+  --hero-bg-deep: #014f4b;
+  --hero-glow: #0a8a80;
+  --on-hero: #ffffff;
+  --on-hero-muted: #c6f4ee;
+  --hero-chip: #ffffff1f;
+  --hero-line: #ffffff3d;
   --status-active-fg: #166534;
   --status-active-bg: #dcfce7;
   --status-expiring-fg: #92400e;

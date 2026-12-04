@@ -42,8 +42,8 @@ Sinh `index.html`, `privacy/`, `terms/`, `legal/`, `sitemap.xml`, `robots.txt`. 
 
 1. **Link store**: điền `androidUrl`, `iosUrl` trong `assets/js/config.js`, rồi `node tools\build.mjs`. Khi trống, badge hiện "Coming soon" và không bấm được.
 2. **Domain**: đã triển khai tại `https://smart-warranty.xocami.com` (`siteUrl` trong `config.js`; canonical, Open Graph, sitemap, JSON-LD dùng giá trị này). Đổi domain thì sửa `siteUrl` rồi build lại.
-3. **Ảnh màn hình**: `assets/img/{home,quick-add,ocr,reminders,reports}.webp` (390x844) và `@2x` (780x1688) hiện lấy từ mockup trong `docs/design`, chữ tiếng Việt. Thay bằng ảnh chụp thật của app (tỉ lệ 9:19.5), tốt nhất mỗi ngôn ngữ một bộ hoặc bản tiếng Anh.
-4. **Ảnh chia sẻ**: `assets/img/og-image.png` (1200x630) là bản tạm.
+3. **Ảnh màn hình**: `assets/img/hero.webp` (cắt từ `screenshot-01`) và `shot-1..7.webp` (360x640, `@2x` 720x1280) tạo bằng ImageMagick từ `store-screen/en-US/`, chữ tiếng Anh dùng cho mọi ngôn ngữ. `screenshot-08-backup.png` chưa dùng vì ảnh có nút "Unlock" sai ở màn sao lưu. Đổi màu nền ảnh thì sửa `--hero-bg` trong `tokens.css`.
+4. **Ảnh chia sẻ**: `assets/img/og-image.png` (1200x630) cắt từ `store-screen/en-US/feature-graphic.png`.
 5. **Badge store**: đang là nút chữ, chưa dùng logo chính thức. Khi có link, thay bằng badge chính thức của Google Play và App Store theo hướng dẫn thương hiệu của họ.
 6. **Duyệt bản dịch**: 18 ngôn ngữ ngoài en/vi do AI viết, cần người bản ngữ đọc lại.
 7. **Lighthouse**: chưa chạy. Chạy sau khi deploy bằng Chrome DevTools.
