@@ -2526,6 +2526,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noWarrantySave => '仍然保存';
+
+  @override
+  String get fieldResponsible => '负责人';
+
+  @override
+  String get noResponsible => '未指定负责人';
+
+  @override
+  String get householdTitle => '家庭成员';
+
+  @override
+  String get householdLocalNote => '仅保存在本机，不同步。';
+
+  @override
+  String get householdEmpty => '还没有成员';
+
+  @override
+  String get newMemberTitle => '新建成员';
+
+  @override
+  String get editMemberTitle => '编辑成员';
+
+  @override
+  String get memberRoleLabel => '角色（选填）';
+
+  @override
+  String get errRoleTooLong => '角色最多 40 个字符';
+
+  @override
+  String get csvRowMemberTooLong => '负责人姓名过长';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品将不再有负责人。',
+      zero: '没有物品受影响。',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5062,4 +5103,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get noWarrantySave => '仍要儲存';
+
+  @override
+  String get fieldResponsible => '負責人';
+
+  @override
+  String get noResponsible => '未指定負責人';
+
+  @override
+  String get householdTitle => '家庭成員';
+
+  @override
+  String get householdLocalNote => '僅儲存在本機，不會同步。';
+
+  @override
+  String get householdEmpty => '還沒有成員';
+
+  @override
+  String get newMemberTitle => '新增成員';
+
+  @override
+  String get editMemberTitle => '編輯成員';
+
+  @override
+  String get memberRoleLabel => '角色（選填）';
+
+  @override
+  String get errRoleTooLong => '角色最多 40 個字元';
+
+  @override
+  String get csvRowMemberTooLong => '負責人姓名過長';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品將不再有負責人。',
+      zero: '沒有物品受影響。',
+    );
+    return '$_temp0';
+  }
 }

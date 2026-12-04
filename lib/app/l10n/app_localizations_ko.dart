@@ -2548,4 +2548,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noWarrantySave => '그래도 저장';
+
+  @override
+  String get fieldResponsible => '담당자';
+
+  @override
+  String get noResponsible => '담당자 없음';
+
+  @override
+  String get householdTitle => '가족 구성원';
+
+  @override
+  String get householdLocalNote => '이 휴대전화에만 저장되며 동기화되지 않습니다.';
+
+  @override
+  String get householdEmpty => '아직 구성원이 없습니다';
+
+  @override
+  String get newMemberTitle => '새 구성원';
+
+  @override
+  String get editMemberTitle => '구성원 편집';
+
+  @override
+  String get memberRoleLabel => '역할(선택)';
+
+  @override
+  String get errRoleTooLong => '역할은 40자 이내여야 합니다';
+
+  @override
+  String get csvRowMemberTooLong => '담당자 이름이 너무 깁니다';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품 $count개의 담당자가 해제됩니다.',
+      zero: '영향을 받는 물품이 없습니다.',
+    );
+    return '$_temp0';
+  }
 }

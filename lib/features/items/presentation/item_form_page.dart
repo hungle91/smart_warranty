@@ -30,6 +30,8 @@ import '../../reminders/presentation/offsets_sheet.dart';
 import '../../reminders/providers.dart';
 import '../../scan/application/scan_handoff.dart';
 import '../../scan/providers.dart';
+import '../../household/presentation/member_picker.dart';
+import '../../household/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
@@ -627,6 +629,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               ),
             ),
           ),
+          _MemberField(
+            selectedId: v.responsibleMemberId,
+            onPicked: (id) =>
+                ctrl.update((x) => x.copyWith(responsibleMemberId: id)),
+          ),
         ],
       ),
       gap,
@@ -1026,21 +1033,64 @@ class _ClassifierField extends ConsumerWidget {
     final text = match == null
         ? unassignedLabel(l, kind)
         : classifierDisplayName(l, match);
+    return _PickerBox(
+      label: label,
+      text: text,
+      onTap: () async {
+        final pick = await showClassifierPicker(
+          context,
+          kind: kind,
+          selected: selectedId == null
+              ? ClassifierChoice.unassigned
+              : ClassifierChoice.only(selectedId!),
+        );
+        if (pick != null) onPicked(pick.id);
+      },
+    );
+  }
+}
+
+class _MemberField extends ConsumerWidget {
+  const _MemberField({required this.selectedId, required this.onPicked});
+
+  final String? selectedId;
+  final ValueChanged<String?> onPicked;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final all = ref.watch(membersProvider).value ?? const [];
+    final match = all.where((m) => m.id == selectedId).firstOrNull;
+    return _PickerBox(
+      label: l.fieldResponsible,
+      text: match?.name ?? l.noResponsible,
+      onTap: () async {
+        final pick = await showMemberPicker(context, selectedId: selectedId);
+        if (pick != null) onPicked(pick.id);
+      },
+    );
+  }
+}
+
+class _PickerBox extends StatelessWidget {
+  const _PickerBox({
+    required this.label,
+    required this.text,
+    required this.onTap,
+  });
+
+  final String label;
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return LabeledField(
       label: label,
       large: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(Radii.md),
-        onTap: () async {
-          final pick = await showClassifierPicker(
-            context,
-            kind: kind,
-            selected: selectedId == null
-                ? ClassifierChoice.unassigned
-                : ClassifierChoice.only(selectedId!),
-          );
-          if (pick != null) onPicked(pick.id);
-        },
+        onTap: onTap,
         // Half a card is narrow: a suffixIcon would reserve 48 dp of it, so
         // the caret sits in the row and a long name wraps instead of clipping.
         child: InputDecorator(

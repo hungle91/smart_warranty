@@ -7,6 +7,7 @@ Item cloneItem(Item item, String name) => Item(
   name: name,
   categoryId: item.categoryId,
   roomId: item.roomId,
+  responsibleMemberId: item.responsibleMemberId,
   brand: item.brand,
   model: item.model,
   barcode: item.barcode,

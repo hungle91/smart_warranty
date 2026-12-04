@@ -757,5 +757,16 @@
   "codeKeepCode": "Всё равно использовать код",
   "noWarrantyTitle": "Срок гарантии не указан",
   "noWarrantyBody": "Приложение не будет напоминать об этой вещи.",
-  "noWarrantySave": "Всё равно сохранить"
+  "noWarrantySave": "Всё равно сохранить",
+  "fieldResponsible": "Ответственный",
+  "noResponsible": "Никто не назначен",
+  "householdTitle": "Члены семьи",
+  "householdLocalNote": "Хранится только на этом телефоне, без синхронизации.",
+  "householdEmpty": "Пока нет членов семьи",
+  "newMemberTitle": "Новый член семьи",
+  "editMemberTitle": "Изменить",
+  "memberRoleLabel": "Роль (необязательно)",
+  "errRoleTooLong": "Роль должна быть не длиннее 40 символов",
+  "csvRowMemberTooLong": "Слишком длинное имя ответственного",
+  "memberDeleteBody": "{count, plural, =0{Это не затронет ни одной вещи.} one{{count} вещь останется без ответственного.} few{{count} вещи останутся без ответственного.} many{{count} вещей останутся без ответственного.} other{{count} вещи останутся без ответственного.}}"
 }

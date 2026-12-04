@@ -167,6 +167,12 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const usersThree = IconData(
+    0xe68e,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const squaresFour = IconData(
     0xe464,
     fontFamily: 'PhosphorRegular',

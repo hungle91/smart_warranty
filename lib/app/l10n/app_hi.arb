@@ -757,5 +757,16 @@
   "codeKeepCode": "फिर भी यह कोड इस्तेमाल करें",
   "noWarrantyTitle": "अभी वारंटी अवधि नहीं है",
   "noWarrantyBody": "ऐप इस वस्तु के लिए आपको याद नहीं दिलाएगा।",
-  "noWarrantySave": "फिर भी सहेजें"
+  "noWarrantySave": "फिर भी सहेजें",
+  "fieldResponsible": "ज़िम्मेदार व्यक्ति",
+  "noResponsible": "किसी को नहीं सौंपा",
+  "householdTitle": "घर के सदस्य",
+  "householdLocalNote": "केवल इस फ़ोन पर सहेजा गया, सिंक नहीं होता।",
+  "householdEmpty": "अभी कोई सदस्य नहीं",
+  "newMemberTitle": "नया सदस्य",
+  "editMemberTitle": "सदस्य संपादित करें",
+  "memberRoleLabel": "भूमिका (वैकल्पिक)",
+  "errRoleTooLong": "भूमिका अधिकतम 40 अक्षरों की हो",
+  "csvRowMemberTooLong": "ज़िम्मेदार व्यक्ति का नाम बहुत लंबा है",
+  "memberDeleteBody": "{count, plural, =0{किसी सामान पर असर नहीं पड़ेगा।} =1{1 सामान का कोई ज़िम्मेदार व्यक्ति नहीं रहेगा।} other{{count} सामान का कोई ज़िम्मेदार व्यक्ति नहीं रहेगा।}}"
 }

@@ -2628,4 +2628,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'फिर भी सहेजें';
+
+  @override
+  String get fieldResponsible => 'ज़िम्मेदार व्यक्ति';
+
+  @override
+  String get noResponsible => 'किसी को नहीं सौंपा';
+
+  @override
+  String get householdTitle => 'घर के सदस्य';
+
+  @override
+  String get householdLocalNote => 'केवल इस फ़ोन पर सहेजा गया, सिंक नहीं होता।';
+
+  @override
+  String get householdEmpty => 'अभी कोई सदस्य नहीं';
+
+  @override
+  String get newMemberTitle => 'नया सदस्य';
+
+  @override
+  String get editMemberTitle => 'सदस्य संपादित करें';
+
+  @override
+  String get memberRoleLabel => 'भूमिका (वैकल्पिक)';
+
+  @override
+  String get errRoleTooLong => 'भूमिका अधिकतम 40 अक्षरों की हो';
+
+  @override
+  String get csvRowMemberTooLong => 'ज़िम्मेदार व्यक्ति का नाम बहुत लंबा है';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान का कोई ज़िम्मेदार व्यक्ति नहीं रहेगा।',
+      one: '1 सामान का कोई ज़िम्मेदार व्यक्ति नहीं रहेगा।',
+      zero: 'किसी सामान पर असर नहीं पड़ेगा।',
+    );
+    return '$_temp0';
+  }
 }

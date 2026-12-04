@@ -4567,6 +4567,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save anyway'**
   String get noWarrantySave;
+
+  /// No description provided for @fieldResponsible.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible person'**
+  String get fieldResponsible;
+
+  /// No description provided for @noResponsible.
+  ///
+  /// In en, this message translates to:
+  /// **'No one assigned'**
+  String get noResponsible;
+
+  /// No description provided for @householdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Household members'**
+  String get householdTitle;
+
+  /// No description provided for @householdLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored only on this phone, not synced.'**
+  String get householdLocalNote;
+
+  /// No description provided for @householdEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No members yet'**
+  String get householdEmpty;
+
+  /// No description provided for @newMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New member'**
+  String get newMemberTitle;
+
+  /// No description provided for @editMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit member'**
+  String get editMemberTitle;
+
+  /// No description provided for @memberRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Role (optional)'**
+  String get memberRoleLabel;
+
+  /// No description provided for @errRoleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Role must be 40 characters or fewer'**
+  String get errRoleTooLong;
+
+  /// No description provided for @csvRowMemberTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible person name is too long'**
+  String get csvRowMemberTooLong;
+
+  /// No description provided for @memberDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items are affected.} =1{1 item will no longer have a responsible person.} other{{count} items will no longer have a responsible person.}}'**
+  String memberDeleteBody(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -757,5 +757,16 @@
   "codeKeepCode": "仍使用此代碼",
   "noWarrantyTitle": "尚未填寫保固期限",
   "noWarrantyBody": "應用程式不會就此物品提醒您。",
-  "noWarrantySave": "仍要儲存"
+  "noWarrantySave": "仍要儲存",
+  "fieldResponsible": "負責人",
+  "noResponsible": "未指定負責人",
+  "householdTitle": "家庭成員",
+  "householdLocalNote": "僅儲存在本機，不會同步。",
+  "householdEmpty": "還沒有成員",
+  "newMemberTitle": "新增成員",
+  "editMemberTitle": "編輯成員",
+  "memberRoleLabel": "角色（選填）",
+  "errRoleTooLong": "角色最多 40 個字元",
+  "csvRowMemberTooLong": "負責人姓名過長",
+  "memberDeleteBody": "{count, plural, =0{沒有物品受影響。} other{{count} 件物品將不再有負責人。}}"
 }

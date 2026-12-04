@@ -24,6 +24,7 @@ import '../../entitlements/providers.dart';
 import '../../reminders/providers.dart';
 import '../../support_directory/domain/support_directory.dart';
 import '../../support_directory/providers.dart';
+import '../../household/providers.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -151,6 +152,11 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     final room = _byId(
       ref.watch(classifiersProvider((ClassifierKind.room, true))),
     )[item.roomId];
+    final member = ref
+        .watch(membersProvider)
+        .value
+        ?.where((m) => m.id == item.responsibleMemberId)
+        .firstOrNull;
     final theme = Theme.of(context);
     final adding = ref.watch(itemAttachmentAdderProvider(item.id));
     final showSupport = ref.watch(supportEnabledProvider) && _has(item.brand);
@@ -187,6 +193,8 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       if (_has(item.serial)) SerialRow(serial: item.serial!),
       if (_has(item.barcode))
         DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
+      if (member != null)
+        DetailInfoRow(label: l.fieldResponsible, value: member.name),
     ];
 
     return Scaffold(

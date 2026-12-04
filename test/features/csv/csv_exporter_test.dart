@@ -7,7 +7,7 @@ import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 final _today = DateTime.utc(2026, 6, 15);
 
 const _header =
-    'id,name,category,room,brand,model,serial,barcode,purchase_date,price,'
+    'id,name,category,room,responsible,brand,model,serial,barcode,purchase_date,price,'
     'currency,retailer,invoice_no,warranty_months,warranty_end,status,notes';
 
 List<String> _lines(String csv) => csv.substring(1).trimRight().split('\r\n');
@@ -17,6 +17,7 @@ String _export(List<Item> items, {String delimiter = ','}) =>
       items,
       categoryNames: {'c1': 'Laptop'},
       roomNames: {'r1': 'Office'},
+      memberNames: {'m1': 'Mum'},
       today: _today,
       delimiter: delimiter,
     );
@@ -41,6 +42,7 @@ void main() {
         name: 'Laptop',
         categoryId: 'c1',
         roomId: 'r1',
+        responsibleMemberId: 'm1',
         brand: 'Dell',
         purchaseDate: DateTime.utc(2025, 12, 31),
         price: const Money(129999, 'USD'),
@@ -49,7 +51,7 @@ void main() {
     ]);
     expect(
       _lines(csv)[1],
-      'a1,Laptop,Laptop,Office,Dell,,,,2025-12-31,1299.99,USD,,,24,2027-12-31,'
+      'a1,Laptop,Laptop,Office,Mum,Dell,,,,2025-12-31,1299.99,USD,,,24,2027-12-31,'
       'active,',
     );
   });
@@ -58,7 +60,7 @@ void main() {
     final csv = _export([
       const Item(id: 'a', name: 'x', price: Money(1500000, 'VND')),
     ]);
-    expect(_lines(csv)[1].split(',')[9], '1500000');
+    expect(_lines(csv)[1].split(',')[10], '1500000');
   });
 
   test('a fixed end date fills warranty_end and leaves months empty', () {
@@ -70,9 +72,9 @@ void main() {
       ),
     ]);
     final cells = _lines(csv)[1].split(',');
-    expect(cells[13], '');
-    expect(cells[14], '2026-06-20');
-    expect(cells[15], 'expiringSoon');
+    expect(cells[14], '');
+    expect(cells[15], '2026-06-20');
+    expect(cells[16], 'expiringSoon');
   });
 
   test('prefixes formula-like text but not the price', () {
@@ -87,9 +89,9 @@ void main() {
     ]);
     final cells = _lines(csv)[1].split(',');
     expect(cells[1], "'=SUM(A1)");
-    expect(cells[4], "'+1");
-    expect(cells[9], '-5.00');
-    expect(cells[16], "'@cmd");
+    expect(cells[5], "'+1");
+    expect(cells[10], '-5.00');
+    expect(cells[17], "'@cmd");
   });
 
   test('quotes commas, quotes and line breaks', () {

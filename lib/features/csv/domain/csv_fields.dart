@@ -3,6 +3,7 @@ enum CsvField {
   name('name'),
   category('category'),
   room('room'),
+  responsible('responsible'),
   brand('brand'),
   model('model'),
   serial('serial'),

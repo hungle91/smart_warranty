@@ -2688,4 +2688,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Enregistrer quand même';
+
+  @override
+  String get fieldResponsible => 'Responsable';
+
+  @override
+  String get noResponsible => 'Aucun responsable';
+
+  @override
+  String get householdTitle => 'Membres du foyer';
+
+  @override
+  String get householdLocalNote =>
+      'Enregistré uniquement sur ce téléphone, sans synchronisation.';
+
+  @override
+  String get householdEmpty => 'Aucun membre pour l’instant';
+
+  @override
+  String get newMemberTitle => 'Nouveau membre';
+
+  @override
+  String get editMemberTitle => 'Modifier le membre';
+
+  @override
+  String get memberRoleLabel => 'Rôle (facultatif)';
+
+  @override
+  String get errRoleTooLong => 'Le rôle ne doit pas dépasser 40 caractères';
+
+  @override
+  String get csvRowMemberTooLong => 'Le nom du responsable est trop long';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles n’auront plus de responsable.',
+      one: '1 article n’aura plus de responsable.',
+      zero: 'Aucun article n’est concerné.',
+    );
+    return '$_temp0';
+  }
 }

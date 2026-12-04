@@ -2607,4 +2607,46 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'บันทึกต่อไป';
+
+  @override
+  String get fieldResponsible => 'ผู้รับผิดชอบ';
+
+  @override
+  String get noResponsible => 'ยังไม่ได้กำหนด';
+
+  @override
+  String get householdTitle => 'สมาชิกในบ้าน';
+
+  @override
+  String get householdLocalNote =>
+      'บันทึกไว้ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ได้ซิงค์';
+
+  @override
+  String get householdEmpty => 'ยังไม่มีสมาชิก';
+
+  @override
+  String get newMemberTitle => 'สมาชิกใหม่';
+
+  @override
+  String get editMemberTitle => 'แก้ไขสมาชิก';
+
+  @override
+  String get memberRoleLabel => 'บทบาท (ไม่บังคับ)';
+
+  @override
+  String get errRoleTooLong => 'บทบาทต้องยาวไม่เกิน 40 อักขระ';
+
+  @override
+  String get csvRowMemberTooLong => 'ชื่อผู้รับผิดชอบยาวเกินไป';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'สิ่งของ $count รายการจะไม่มีผู้รับผิดชอบ',
+      zero: 'ไม่มีสิ่งของที่ได้รับผลกระทบ',
+    );
+    return '$_temp0';
+  }
 }

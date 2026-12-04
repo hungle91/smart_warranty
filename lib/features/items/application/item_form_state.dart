@@ -78,6 +78,7 @@ abstract class ItemFormValues with _$ItemFormValues {
     @Default('') String name,
     String? categoryId,
     String? roomId,
+    String? responsibleMemberId,
     DateTime? purchaseDate,
     @Default('') String priceText,
     @Default('VND') String currency,
@@ -102,6 +103,7 @@ abstract class ItemFormValues with _$ItemFormValues {
       name: i.name,
       categoryId: i.categoryId,
       roomId: i.roomId,
+      responsibleMemberId: i.responsibleMemberId,
       purchaseDate: i.purchaseDate,
       priceText: price == null
           ? ''
@@ -130,6 +132,7 @@ abstract class ItemFormValues with _$ItemFormValues {
       name: j['name'] as String? ?? '',
       categoryId: j['categoryId'] as String?,
       roomId: j['roomId'] as String?,
+      responsibleMemberId: j['responsibleMemberId'] as String?,
       purchaseDate: day(j['purchaseDate']),
       priceText: minor == null
           ? j['priceRaw'] as String? ?? ''
@@ -157,6 +160,7 @@ abstract class ItemFormValues with _$ItemFormValues {
       'name': name,
       'categoryId': categoryId,
       'roomId': roomId,
+      'responsibleMemberId': responsibleMemberId,
       'purchaseDate': purchaseDate == null ? null : toEpochDay(purchaseDate!),
       'priceMinor': minor,
       if (minor == null && priceText.trim().isNotEmpty) 'priceRaw': priceText,

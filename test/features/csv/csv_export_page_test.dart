@@ -13,6 +13,7 @@ import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/csv/domain/csv_exporter.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_export_page.dart';
 import 'package:smart_warranty/features/csv/providers.dart';
+import 'package:smart_warranty/features/household/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reports/providers.dart';
@@ -29,6 +30,7 @@ class _Exporter implements CsvExporter {
     List<Item> items, {
     required Map<String, String> categoryNames,
     required Map<String, String> roomNames,
+    Map<String, String> memberNames = const {},
     required DateTime today,
     int expiringSoonDays = defaultExpiringSoonDays,
     String delimiter = ',',
@@ -121,6 +123,7 @@ void main() {
           csvExporterProvider.overrideWithValue(exporter),
           reportExportsDirProvider.overrideWithValue(dir),
           itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          memberRepositoryProvider.overrideWithValue(FakeMemberRepo()),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),
           ),

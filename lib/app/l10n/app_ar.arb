@@ -757,5 +757,16 @@
   "codeKeepCode": "استخدام هذا الرمز على أي حال",
   "noWarrantyTitle": "لا توجد مدة ضمان بعد",
   "noWarrantyBody": "لن يذكّرك التطبيق بهذا الغرض.",
-  "noWarrantySave": "احفظ على أي حال"
+  "noWarrantySave": "احفظ على أي حال",
+  "fieldResponsible": "الشخص المسؤول",
+  "noResponsible": "لم يُعيَّن أحد",
+  "householdTitle": "أفراد الأسرة",
+  "householdLocalNote": "محفوظ على هذا الهاتف فقط، دون مزامنة.",
+  "householdEmpty": "لا يوجد أفراد بعد",
+  "newMemberTitle": "فرد جديد",
+  "editMemberTitle": "تعديل الفرد",
+  "memberRoleLabel": "الدور (اختياري)",
+  "errRoleTooLong": "يجب ألا يزيد الدور على 40 حرفًا",
+  "csvRowMemberTooLong": "اسم الشخص المسؤول طويل جدًا",
+  "memberDeleteBody": "{count, plural, zero{لن يتأثر أي غرض.} one{سيبقى غرض واحد دون مسؤول.} two{سيبقى غرضان دون مسؤول.} few{ستبقى {count} أغراض دون مسؤول.} many{سيبقى {count} غرضًا دون مسؤول.} other{سيبقى {count} غرض دون مسؤول.}}"
 }

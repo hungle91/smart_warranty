@@ -264,6 +264,40 @@ void main() {
       ? [for (final e in restoreDir.listSync()) e.path]
       : [];
 
+  Future<void> addMember(_Env env, String id, String name) => env.db
+      .into(env.db.householdMembers)
+      .insert(
+        HouseholdMembersCompanion.insert(id: id, name: name, createdAt: 1),
+      );
+
+  Future<void> assign(_Env env, String itemId, String memberId) =>
+      (env.db.update(env.db.items)..where((t) => t.id.equals(itemId))).write(
+        ItemsCompanion(responsibleMemberId: Value(memberId)),
+      );
+
+  test('members come back, matched by name against local ones', () async {
+    await addMember(source, 'm1', 'Mum');
+    await addMember(source, 'm2', 'Dad');
+    final tv = await source.add('TV');
+    final fan = await source.add('Fan');
+    await assign(source, tv.id, 'm1');
+    await assign(source, fan.id, 'm2');
+    await addMember(target, 'local', 'mum');
+
+    await restore(await backup(source));
+
+    final members = await target.db.select(target.db.householdMembers).get();
+    expect(
+      {for (final m in members) m.id: m.name},
+      {'local': 'mum', 'm2': 'Dad'},
+    );
+    final owners = {
+      for (final r in await target.db.select(target.db.items).get())
+        r.id: r.responsibleMemberId,
+    };
+    expect(owners, {tv.id: 'local', fan.id: 'm2'});
+  });
+
   test('items, fields and files come back and match', () async {
     final washer = await source.add(
       'Washer',

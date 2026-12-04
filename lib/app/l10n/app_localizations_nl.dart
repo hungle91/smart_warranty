@@ -2673,4 +2673,48 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Toch opslaan';
+
+  @override
+  String get fieldResponsible => 'Verantwoordelijke';
+
+  @override
+  String get noResponsible => 'Niemand toegewezen';
+
+  @override
+  String get householdTitle => 'Huisgenoten';
+
+  @override
+  String get householdLocalNote =>
+      'Alleen op deze telefoon opgeslagen, niet gesynchroniseerd.';
+
+  @override
+  String get householdEmpty => 'Nog geen huisgenoten';
+
+  @override
+  String get newMemberTitle => 'Nieuwe huisgenoot';
+
+  @override
+  String get editMemberTitle => 'Huisgenoot bewerken';
+
+  @override
+  String get memberRoleLabel => 'Rol (optioneel)';
+
+  @override
+  String get errRoleTooLong => 'De rol mag maximaal 40 tekens zijn';
+
+  @override
+  String get csvRowMemberTooLong =>
+      'De naam van de verantwoordelijke is te lang';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items hebben dan geen verantwoordelijke meer.',
+      one: '1 item heeft dan geen verantwoordelijke meer.',
+      zero: 'Er worden geen items geraakt.',
+    );
+    return '$_temp0';
+  }
 }

@@ -2582,4 +2582,45 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Vẫn lưu';
+
+  @override
+  String get fieldResponsible => 'Người phụ trách';
+
+  @override
+  String get noResponsible => 'Chưa có người phụ trách';
+
+  @override
+  String get householdTitle => 'Thành viên gia đình';
+
+  @override
+  String get householdLocalNote => 'Chỉ lưu trên máy này, chưa đồng bộ';
+
+  @override
+  String get householdEmpty => 'Chưa có thành viên nào';
+
+  @override
+  String get newMemberTitle => 'Thành viên mới';
+
+  @override
+  String get editMemberTitle => 'Sửa thành viên';
+
+  @override
+  String get memberRoleLabel => 'Vai trò (không bắt buộc)';
+
+  @override
+  String get errRoleTooLong => 'Vai trò tối đa 40 ký tự';
+
+  @override
+  String get csvRowMemberTooLong => 'Tên người phụ trách quá dài';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count đồ sẽ bỏ người phụ trách.',
+      zero: 'Không có đồ nào bị ảnh hưởng.',
+    );
+    return '$_temp0';
+  }
 }

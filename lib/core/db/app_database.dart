@@ -12,6 +12,7 @@ part 'app_database.g.dart';
     Items,
     Categories,
     Rooms,
+    HouseholdMembers,
     Settings,
     Attachments,
     Reminders,
@@ -21,7 +22,7 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 5;
+  static const latestSchemaVersion = 6;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -33,6 +34,9 @@ class AppDatabase extends _$AppDatabase {
       // on its own. The UI and a background isolate can both get here,
       // and a kill mid-way would leave a half-migrated file, so the steps run
       // in one write transaction against a version read inside it.
+      // Rebuilding a table must not cascade into the rows that point at it,
+      // and the pragma is ignored once a transaction is open.
+      await customStatement('PRAGMA foreign_keys = OFF');
       await _beginImmediate();
       try {
         final current = await _intPragma('user_version');
@@ -92,6 +96,36 @@ class AppDatabase extends _$AppDatabase {
     }
     if (from < 5) {
       await m.createTable(entitlementCache);
+    }
+    if (from < 6) {
+      await m.createTable(householdMembers);
+      await m.createIndex(idxHouseholdMembersName);
+      await _addMemberReference(m);
+    }
+  }
+
+  /// SQLite cannot add a foreign key to a column, so `items` is copied into a
+  /// new table. `Migrator.alterTable` opens its own transaction, which cannot
+  /// nest in the one around the whole upgrade.
+  Future<void> _addMemberReference(Migrator m) async {
+    const copy = 'items_new';
+    await m.createTable(items.createAlias(copy));
+    final columns = [for (final c in items.$columns) '"${c.$name}"'].join(', ');
+    await customStatement(
+      'INSERT INTO $copy ($columns) SELECT $columns FROM items',
+    );
+    await customStatement('DROP TABLE items');
+    await customStatement('ALTER TABLE $copy RENAME TO items');
+    for (final index in [
+      idxItemsName,
+      idxItemsWarrantyEnd,
+      idxItemsCategoryId,
+      idxItemsRoomId,
+      idxItemsBarcode,
+      idxItemsSerialHash,
+      idxItemsDeletedAt,
+    ]) {
+      await m.createIndex(index);
     }
   }
 

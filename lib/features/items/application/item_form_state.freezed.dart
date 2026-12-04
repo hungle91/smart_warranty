@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ItemFormValues {
 
- String get name; String? get categoryId; String? get roomId; DateTime? get purchaseDate; String get priceText; String get currency; String get retailer; WarrantyMode get mode; String get monthsText; DateTime? get untilDate; String get brand; String get model; String get serial; String get barcode; String get invoiceNo; String get notes; bool get remindersEnabled; List<int>? get reminderOffsets;
+ String get name; String? get categoryId; String? get roomId; String? get responsibleMemberId; DateTime? get purchaseDate; String get priceText; String get currency; String get retailer; WarrantyMode get mode; String get monthsText; DateTime? get untilDate; String get brand; String get model; String get serial; String get barcode; String get invoiceNo; String get notes; bool get remindersEnabled; List<int>? get reminderOffsets;
 /// Create a copy of ItemFormValues
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ItemFormValuesCopyWith<ItemFormValues> get copyWith => _$ItemFormValuesCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ItemFormValues;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemFormValues&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.purchaseDate, _this.purchaseDate) || other.purchaseDate == _this.purchaseDate)&&(identical(other.priceText, _this.priceText) || other.priceText == _this.priceText)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.retailer, _this.retailer) || other.retailer == _this.retailer)&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.monthsText, _this.monthsText) || other.monthsText == _this.monthsText)&&(identical(other.untilDate, _this.untilDate) || other.untilDate == _this.untilDate)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.barcode, _this.barcode) || other.barcode == _this.barcode)&&(identical(other.invoiceNo, _this.invoiceNo) || other.invoiceNo == _this.invoiceNo)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.remindersEnabled, _this.remindersEnabled) || other.remindersEnabled == _this.remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsets, _this.reminderOffsets));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ItemFormValues&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.responsibleMemberId, _this.responsibleMemberId) || other.responsibleMemberId == _this.responsibleMemberId)&&(identical(other.purchaseDate, _this.purchaseDate) || other.purchaseDate == _this.purchaseDate)&&(identical(other.priceText, _this.priceText) || other.priceText == _this.priceText)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.retailer, _this.retailer) || other.retailer == _this.retailer)&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.monthsText, _this.monthsText) || other.monthsText == _this.monthsText)&&(identical(other.untilDate, _this.untilDate) || other.untilDate == _this.untilDate)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.barcode, _this.barcode) || other.barcode == _this.barcode)&&(identical(other.invoiceNo, _this.invoiceNo) || other.invoiceNo == _this.invoiceNo)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.remindersEnabled, _this.remindersEnabled) || other.remindersEnabled == _this.remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsets, _this.reminderOffsets));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ItemFormValues;
-  return Object.hash(runtimeType,_this.name,_this.categoryId,_this.roomId,_this.purchaseDate,_this.priceText,_this.currency,_this.retailer,_this.mode,_this.monthsText,_this.untilDate,_this.brand,_this.model,_this.serial,_this.barcode,_this.invoiceNo,_this.notes,_this.remindersEnabled,const DeepCollectionEquality().hash(_this.reminderOffsets));
+  return Object.hashAll([runtimeType,_this.name,_this.categoryId,_this.roomId,_this.responsibleMemberId,_this.purchaseDate,_this.priceText,_this.currency,_this.retailer,_this.mode,_this.monthsText,_this.untilDate,_this.brand,_this.model,_this.serial,_this.barcode,_this.invoiceNo,_this.notes,_this.remindersEnabled,const DeepCollectionEquality().hash(_this.reminderOffsets)]);
 }
 
 @override
 String toString() {
   final _this = this as ItemFormValues;
-  return 'ItemFormValues(name: ${_this.name}, categoryId: ${_this.categoryId}, roomId: ${_this.roomId}, purchaseDate: ${_this.purchaseDate}, priceText: ${_this.priceText}, currency: ${_this.currency}, retailer: ${_this.retailer}, mode: ${_this.mode}, monthsText: ${_this.monthsText}, untilDate: ${_this.untilDate}, brand: ${_this.brand}, model: ${_this.model}, serial: ${_this.serial}, barcode: ${_this.barcode}, invoiceNo: ${_this.invoiceNo}, notes: ${_this.notes}, remindersEnabled: ${_this.remindersEnabled}, reminderOffsets: ${_this.reminderOffsets})';
+  return 'ItemFormValues(name: ${_this.name}, categoryId: ${_this.categoryId}, roomId: ${_this.roomId}, responsibleMemberId: ${_this.responsibleMemberId}, purchaseDate: ${_this.purchaseDate}, priceText: ${_this.priceText}, currency: ${_this.currency}, retailer: ${_this.retailer}, mode: ${_this.mode}, monthsText: ${_this.monthsText}, untilDate: ${_this.untilDate}, brand: ${_this.brand}, model: ${_this.model}, serial: ${_this.serial}, barcode: ${_this.barcode}, invoiceNo: ${_this.invoiceNo}, notes: ${_this.notes}, remindersEnabled: ${_this.remindersEnabled}, reminderOffsets: ${_this.reminderOffsets})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ItemFormValuesCopyWith<$Res>  {
   factory $ItemFormValuesCopyWith(ItemFormValues value, $Res Function(ItemFormValues) _then) = _$ItemFormValuesCopyWithImpl;
 @useResult
 $Res call({
- String name, String? categoryId, String? roomId, DateTime? purchaseDate, String priceText, String currency, String retailer, WarrantyMode mode, String monthsText, DateTime? untilDate, String brand, String model, String serial, String barcode, String invoiceNo, String notes, bool remindersEnabled, List<int>? reminderOffsets
+ String name, String? categoryId, String? roomId, String? responsibleMemberId, DateTime? purchaseDate, String priceText, String currency, String retailer, WarrantyMode mode, String monthsText, DateTime? untilDate, String brand, String model, String serial, String barcode, String invoiceNo, String notes, bool remindersEnabled, List<int>? reminderOffsets
 });
 
 
@@ -68,11 +68,12 @@ class _$ItemFormValuesCopyWithImpl<$Res>
 
 /// Create a copy of ItemFormValues
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? purchaseDate = freezed,Object? priceText = null,Object? currency = null,Object? retailer = null,Object? mode = null,Object? monthsText = null,Object? untilDate = freezed,Object? brand = null,Object? model = null,Object? serial = null,Object? barcode = null,Object? invoiceNo = null,Object? notes = null,Object? remindersEnabled = null,Object? reminderOffsets = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? responsibleMemberId = freezed,Object? purchaseDate = freezed,Object? priceText = null,Object? currency = null,Object? retailer = null,Object? mode = null,Object? monthsText = null,Object? untilDate = freezed,Object? brand = null,Object? model = null,Object? serial = null,Object? barcode = null,Object? invoiceNo = null,Object? notes = null,Object? remindersEnabled = null,Object? reminderOffsets = freezed,}) {
   return _then(ItemFormValues(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String?,roomId: freezed == roomId ? _self.roomId : roomId // ignore: cast_nullable_to_non_nullable
+as String?,responsibleMemberId: freezed == responsibleMemberId ? _self.responsibleMemberId : responsibleMemberId // ignore: cast_nullable_to_non_nullable
 as String?,purchaseDate: freezed == purchaseDate ? _self.purchaseDate : purchaseDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,priceText: null == priceText ? _self.priceText : priceText // ignore: cast_nullable_to_non_nullable
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
@@ -173,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? categoryId,  String? roomId,  DateTime? purchaseDate,  String priceText,  String currency,  String retailer,  WarrantyMode mode,  String monthsText,  DateTime? untilDate,  String brand,  String model,  String serial,  String barcode,  String invoiceNo,  String notes,  bool remindersEnabled,  List<int>? reminderOffsets)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  DateTime? purchaseDate,  String priceText,  String currency,  String retailer,  WarrantyMode mode,  String monthsText,  DateTime? untilDate,  String brand,  String model,  String serial,  String barcode,  String invoiceNo,  String notes,  bool remindersEnabled,  List<int>? reminderOffsets)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ItemFormValues() when $default != null:
-return $default(_that.name,_that.categoryId,_that.roomId,_that.purchaseDate,_that.priceText,_that.currency,_that.retailer,_that.mode,_that.monthsText,_that.untilDate,_that.brand,_that.model,_that.serial,_that.barcode,_that.invoiceNo,_that.notes,_that.remindersEnabled,_that.reminderOffsets);case _:
+return $default(_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.purchaseDate,_that.priceText,_that.currency,_that.retailer,_that.mode,_that.monthsText,_that.untilDate,_that.brand,_that.model,_that.serial,_that.barcode,_that.invoiceNo,_that.notes,_that.remindersEnabled,_that.reminderOffsets);case _:
   return orElse();
 
 }
@@ -194,10 +195,10 @@ return $default(_that.name,_that.categoryId,_that.roomId,_that.purchaseDate,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? categoryId,  String? roomId,  DateTime? purchaseDate,  String priceText,  String currency,  String retailer,  WarrantyMode mode,  String monthsText,  DateTime? untilDate,  String brand,  String model,  String serial,  String barcode,  String invoiceNo,  String notes,  bool remindersEnabled,  List<int>? reminderOffsets)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  DateTime? purchaseDate,  String priceText,  String currency,  String retailer,  WarrantyMode mode,  String monthsText,  DateTime? untilDate,  String brand,  String model,  String serial,  String barcode,  String invoiceNo,  String notes,  bool remindersEnabled,  List<int>? reminderOffsets)  $default,) {final _that = this;
 switch (_that) {
 case _ItemFormValues():
-return $default(_that.name,_that.categoryId,_that.roomId,_that.purchaseDate,_that.priceText,_that.currency,_that.retailer,_that.mode,_that.monthsText,_that.untilDate,_that.brand,_that.model,_that.serial,_that.barcode,_that.invoiceNo,_that.notes,_that.remindersEnabled,_that.reminderOffsets);case _:
+return $default(_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.purchaseDate,_that.priceText,_that.currency,_that.retailer,_that.mode,_that.monthsText,_that.untilDate,_that.brand,_that.model,_that.serial,_that.barcode,_that.invoiceNo,_that.notes,_that.remindersEnabled,_that.reminderOffsets);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +215,10 @@ return $default(_that.name,_that.categoryId,_that.roomId,_that.purchaseDate,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? categoryId,  String? roomId,  DateTime? purchaseDate,  String priceText,  String currency,  String retailer,  WarrantyMode mode,  String monthsText,  DateTime? untilDate,  String brand,  String model,  String serial,  String barcode,  String invoiceNo,  String notes,  bool remindersEnabled,  List<int>? reminderOffsets)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  DateTime? purchaseDate,  String priceText,  String currency,  String retailer,  WarrantyMode mode,  String monthsText,  DateTime? untilDate,  String brand,  String model,  String serial,  String barcode,  String invoiceNo,  String notes,  bool remindersEnabled,  List<int>? reminderOffsets)?  $default,) {final _that = this;
 switch (_that) {
 case _ItemFormValues() when $default != null:
-return $default(_that.name,_that.categoryId,_that.roomId,_that.purchaseDate,_that.priceText,_that.currency,_that.retailer,_that.mode,_that.monthsText,_that.untilDate,_that.brand,_that.model,_that.serial,_that.barcode,_that.invoiceNo,_that.notes,_that.remindersEnabled,_that.reminderOffsets);case _:
+return $default(_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.purchaseDate,_that.priceText,_that.currency,_that.retailer,_that.mode,_that.monthsText,_that.untilDate,_that.brand,_that.model,_that.serial,_that.barcode,_that.invoiceNo,_that.notes,_that.remindersEnabled,_that.reminderOffsets);case _:
   return null;
 
 }
@@ -229,12 +230,13 @@ return $default(_that.name,_that.categoryId,_that.roomId,_that.purchaseDate,_tha
 
 
 class _ItemFormValues extends ItemFormValues {
-  const _ItemFormValues({this.name = '', this.categoryId, this.roomId, this.purchaseDate, this.priceText = '', this.currency = 'VND', this.retailer = '', this.mode = WarrantyMode.months, this.monthsText = '', this.untilDate, this.brand = '', this.model = '', this.serial = '', this.barcode = '', this.invoiceNo = '', this.notes = '', this.remindersEnabled = true,  List<int>? reminderOffsets}): _reminderOffsets = reminderOffsets,super._();
+  const _ItemFormValues({this.name = '', this.categoryId, this.roomId, this.responsibleMemberId, this.purchaseDate, this.priceText = '', this.currency = 'VND', this.retailer = '', this.mode = WarrantyMode.months, this.monthsText = '', this.untilDate, this.brand = '', this.model = '', this.serial = '', this.barcode = '', this.invoiceNo = '', this.notes = '', this.remindersEnabled = true,  List<int>? reminderOffsets}): _reminderOffsets = reminderOffsets,super._();
   
 
 @override@JsonKey() final  String name;
 @override final  String? categoryId;
 @override final  String? roomId;
+@override final  String? responsibleMemberId;
 @override final  DateTime? purchaseDate;
 @override@JsonKey() final  String priceText;
 @override@JsonKey() final  String currency;
@@ -269,18 +271,18 @@ _$ItemFormValuesCopyWith<_ItemFormValues> get copyWith => __$ItemFormValuesCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemFormValues&&(identical(other.name, name) || other.name == name)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.purchaseDate, purchaseDate) || other.purchaseDate == purchaseDate)&&(identical(other.priceText, priceText) || other.priceText == priceText)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.retailer, retailer) || other.retailer == retailer)&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.monthsText, monthsText) || other.monthsText == monthsText)&&(identical(other.untilDate, untilDate) || other.untilDate == untilDate)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.invoiceNo, invoiceNo) || other.invoiceNo == invoiceNo)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.remindersEnabled, remindersEnabled) || other.remindersEnabled == remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsets, _reminderOffsets));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemFormValues&&(identical(other.name, name) || other.name == name)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.responsibleMemberId, responsibleMemberId) || other.responsibleMemberId == responsibleMemberId)&&(identical(other.purchaseDate, purchaseDate) || other.purchaseDate == purchaseDate)&&(identical(other.priceText, priceText) || other.priceText == priceText)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.retailer, retailer) || other.retailer == retailer)&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.monthsText, monthsText) || other.monthsText == monthsText)&&(identical(other.untilDate, untilDate) || other.untilDate == untilDate)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.invoiceNo, invoiceNo) || other.invoiceNo == invoiceNo)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.remindersEnabled, remindersEnabled) || other.remindersEnabled == remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsets, _reminderOffsets));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,categoryId,roomId,purchaseDate,priceText,currency,retailer,mode,monthsText,untilDate,brand,model,serial,barcode,invoiceNo,notes,remindersEnabled,const DeepCollectionEquality().hash(_reminderOffsets));
+    return Object.hashAll([runtimeType,name,categoryId,roomId,responsibleMemberId,purchaseDate,priceText,currency,retailer,mode,monthsText,untilDate,brand,model,serial,barcode,invoiceNo,notes,remindersEnabled,const DeepCollectionEquality().hash(_reminderOffsets)]);
 }
 
 @override
 String toString() {
-    return 'ItemFormValues(name: $name, categoryId: $categoryId, roomId: $roomId, purchaseDate: $purchaseDate, priceText: $priceText, currency: $currency, retailer: $retailer, mode: $mode, monthsText: $monthsText, untilDate: $untilDate, brand: $brand, model: $model, serial: $serial, barcode: $barcode, invoiceNo: $invoiceNo, notes: $notes, remindersEnabled: $remindersEnabled, reminderOffsets: $reminderOffsets)';
+    return 'ItemFormValues(name: $name, categoryId: $categoryId, roomId: $roomId, responsibleMemberId: $responsibleMemberId, purchaseDate: $purchaseDate, priceText: $priceText, currency: $currency, retailer: $retailer, mode: $mode, monthsText: $monthsText, untilDate: $untilDate, brand: $brand, model: $model, serial: $serial, barcode: $barcode, invoiceNo: $invoiceNo, notes: $notes, remindersEnabled: $remindersEnabled, reminderOffsets: $reminderOffsets)';
 }
 
 
@@ -291,7 +293,7 @@ abstract mixin class _$ItemFormValuesCopyWith<$Res> implements $ItemFormValuesCo
   factory _$ItemFormValuesCopyWith(_ItemFormValues value, $Res Function(_ItemFormValues) _then) = __$ItemFormValuesCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String? categoryId, String? roomId, DateTime? purchaseDate, String priceText, String currency, String retailer, WarrantyMode mode, String monthsText, DateTime? untilDate, String brand, String model, String serial, String barcode, String invoiceNo, String notes, bool remindersEnabled, List<int>? reminderOffsets
+ String name, String? categoryId, String? roomId, String? responsibleMemberId, DateTime? purchaseDate, String priceText, String currency, String retailer, WarrantyMode mode, String monthsText, DateTime? untilDate, String brand, String model, String serial, String barcode, String invoiceNo, String notes, bool remindersEnabled, List<int>? reminderOffsets
 });
 
 
@@ -308,11 +310,12 @@ class __$ItemFormValuesCopyWithImpl<$Res>
 
 /// Create a copy of ItemFormValues
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? purchaseDate = freezed,Object? priceText = null,Object? currency = null,Object? retailer = null,Object? mode = null,Object? monthsText = null,Object? untilDate = freezed,Object? brand = null,Object? model = null,Object? serial = null,Object? barcode = null,Object? invoiceNo = null,Object? notes = null,Object? remindersEnabled = null,Object? reminderOffsets = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? responsibleMemberId = freezed,Object? purchaseDate = freezed,Object? priceText = null,Object? currency = null,Object? retailer = null,Object? mode = null,Object? monthsText = null,Object? untilDate = freezed,Object? brand = null,Object? model = null,Object? serial = null,Object? barcode = null,Object? invoiceNo = null,Object? notes = null,Object? remindersEnabled = null,Object? reminderOffsets = freezed,}) {
   return _then(_ItemFormValues(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String?,roomId: freezed == roomId ? _self.roomId : roomId // ignore: cast_nullable_to_non_nullable
+as String?,responsibleMemberId: freezed == responsibleMemberId ? _self.responsibleMemberId : responsibleMemberId // ignore: cast_nullable_to_non_nullable
 as String?,purchaseDate: freezed == purchaseDate ? _self.purchaseDate : purchaseDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,priceText: null == priceText ? _self.priceText : priceText // ignore: cast_nullable_to_non_nullable
 as String,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable

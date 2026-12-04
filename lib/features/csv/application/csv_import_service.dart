@@ -4,6 +4,7 @@ import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
+import '../../household/domain/member_repository.dart';
 import '../../items/domain/dates.dart';
 import '../../items/domain/item.dart';
 import '../../items/domain/item_repository.dart';
@@ -58,6 +59,7 @@ class CsvImportService implements CsvImporter {
     required this.items,
     required this.categories,
     required this.rooms,
+    required this.members,
     required this.crypto,
     required this.reminders,
     required this.clock,
@@ -68,6 +70,7 @@ class CsvImportService implements CsvImporter {
   final ItemRepository items;
   final ClassifierRepository categories;
   final ClassifierRepository rooms;
+  final MemberRepository members;
   final Result<CryptoService> crypto;
   final ReminderSync reminders;
   final Clock clock;
@@ -114,12 +117,16 @@ class CsvImportService implements CsvImporter {
         final roomIds = await _resolve(rooms, [
           for (final d in plan.accepted) d.draft.roomName,
         ], displayName);
+        final memberIds = await _resolveMembers([
+          for (final d in plan.accepted) d.draft.memberName,
+        ]);
         final result = await items.createMany([
           for (final (:draft, :id) in plan.accepted)
             draft.item.copyWith(
               id: id,
               categoryId: categoryIds[draft.categoryName?.toLowerCase()],
               roomId: roomIds[draft.roomName?.toLowerCase()],
+              responsibleMemberId: memberIds[draft.memberName?.toLowerCase()],
             ),
         ]);
         if (result is Err<void>) throw _Abort(result.failure);
@@ -211,6 +218,24 @@ class CsvImportService implements CsvImporter {
       final key = name.toLowerCase();
       if (ids.containsKey(key)) continue;
       switch (await repo.create(name)) {
+        case Ok(:final value):
+          ids[key] = value.id;
+        case Err(:final failure):
+          throw _Abort(failure);
+      }
+    }
+    return ids;
+  }
+
+  Future<Map<String, String>> _resolveMembers(List<String?> names) async {
+    final ids = {
+      for (final m in await members.list()) m.name.toLowerCase(): m.id,
+    };
+    for (final name in names) {
+      if (name == null) continue;
+      final key = name.toLowerCase();
+      if (ids.containsKey(key)) continue;
+      switch (await members.create(name, null)) {
         case Ok(:final value):
           ids[key] = value.id;
         case Err(:final failure):

@@ -15,6 +15,7 @@ abstract class Item with _$Item {
     required String name,
     String? categoryId,
     String? roomId,
+    String? responsibleMemberId,
     String? brand,
     String? model,
     String? serial,

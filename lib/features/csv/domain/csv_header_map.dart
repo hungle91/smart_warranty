@@ -30,6 +30,13 @@ const _synonyms = <CsvField, List<String>>{
     'typ',
   ],
   CsvField.room: ['room', 'location', 'phòng', 'vị trí', 'raum', 'standort'],
+  CsvField.responsible: [
+    'responsible',
+    'owner',
+    'người phụ trách',
+    'phụ trách',
+    'verantwortlich',
+  ],
   CsvField.brand: [
     'brand',
     'manufacturer',

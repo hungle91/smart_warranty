@@ -2662,4 +2662,49 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Всё равно сохранить';
+
+  @override
+  String get fieldResponsible => 'Ответственный';
+
+  @override
+  String get noResponsible => 'Никто не назначен';
+
+  @override
+  String get householdTitle => 'Члены семьи';
+
+  @override
+  String get householdLocalNote =>
+      'Хранится только на этом телефоне, без синхронизации.';
+
+  @override
+  String get householdEmpty => 'Пока нет членов семьи';
+
+  @override
+  String get newMemberTitle => 'Новый член семьи';
+
+  @override
+  String get editMemberTitle => 'Изменить';
+
+  @override
+  String get memberRoleLabel => 'Роль (необязательно)';
+
+  @override
+  String get errRoleTooLong => 'Роль должна быть не длиннее 40 символов';
+
+  @override
+  String get csvRowMemberTooLong => 'Слишком длинное имя ответственного';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count вещи останутся без ответственного.',
+      many: '$count вещей останутся без ответственного.',
+      few: '$count вещи останутся без ответственного.',
+      one: '$count вещь останется без ответственного.',
+      zero: 'Это не затронет ни одной вещи.',
+    );
+    return '$_temp0';
+  }
 }

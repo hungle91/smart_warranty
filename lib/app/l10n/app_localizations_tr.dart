@@ -2617,4 +2617,47 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Yine de kaydet';
+
+  @override
+  String get fieldResponsible => 'Sorumlu kişi';
+
+  @override
+  String get noResponsible => 'Kimse atanmadı';
+
+  @override
+  String get householdTitle => 'Hane üyeleri';
+
+  @override
+  String get householdLocalNote =>
+      'Yalnızca bu telefonda saklanır, eşitlenmez.';
+
+  @override
+  String get householdEmpty => 'Henüz üye yok';
+
+  @override
+  String get newMemberTitle => 'Yeni üye';
+
+  @override
+  String get editMemberTitle => 'Üyeyi düzenle';
+
+  @override
+  String get memberRoleLabel => 'Rol (isteğe bağlı)';
+
+  @override
+  String get errRoleTooLong => 'Rol en fazla 40 karakter olabilir';
+
+  @override
+  String get csvRowMemberTooLong => 'Sorumlu kişinin adı çok uzun';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşyanın sorumlusu kaldırılacak.',
+      one: '1 eşyanın sorumlusu kaldırılacak.',
+      zero: 'Hiçbir eşya etkilenmez.',
+    );
+    return '$_temp0';
+  }
 }

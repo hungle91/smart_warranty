@@ -757,5 +757,16 @@
   "codeKeepCode": "Tetap guna kod ini",
   "noWarrantyTitle": "Tiada tempoh waranti lagi",
   "noWarrantyBody": "Aplikasi tidak akan mengingatkan anda tentang barang ini.",
-  "noWarrantySave": "Simpan juga"
+  "noWarrantySave": "Simpan juga",
+  "fieldResponsible": "Orang bertanggungjawab",
+  "noResponsible": "Belum ditetapkan",
+  "householdTitle": "Ahli isi rumah",
+  "householdLocalNote": "Disimpan pada telefon ini sahaja, tidak disegerakkan.",
+  "householdEmpty": "Belum ada ahli",
+  "newMemberTitle": "Ahli baharu",
+  "editMemberTitle": "Edit ahli",
+  "memberRoleLabel": "Peranan (pilihan)",
+  "errRoleTooLong": "Peranan mestilah 40 aksara atau kurang",
+  "csvRowMemberTooLong": "Nama orang bertanggungjawab terlalu panjang",
+  "memberDeleteBody": "{count, plural, =0{Tiada barang yang terjejas.} other{{count} barang tidak lagi mempunyai orang bertanggungjawab.}}"
 }

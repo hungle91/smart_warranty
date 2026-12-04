@@ -23,6 +23,7 @@ class CsvExporter {
     List<Item> items, {
     required Map<String, String> categoryNames,
     required Map<String, String> roomNames,
+    Map<String, String> memberNames = const {},
     required DateTime today,
     int expiringSoonDays = defaultExpiringSoonDays,
     String delimiter = ',',
@@ -30,7 +31,14 @@ class CsvExporter {
     final rows = <List<String>>[
       [for (final f in CsvField.values) f.header],
       for (final item in items)
-        _row(item, categoryNames, roomNames, today, expiringSoonDays),
+        _row(
+          item,
+          categoryNames,
+          roomNames,
+          memberNames,
+          today,
+          expiringSoonDays,
+        ),
     ];
     return Csv(fieldDelimiter: delimiter, addBom: true).encode(rows);
   }
@@ -39,6 +47,7 @@ class CsvExporter {
     Item item,
     Map<String, String> categoryNames,
     Map<String, String> roomNames,
+    Map<String, String> memberNames,
     DateTime today,
     int expiringSoonDays,
   ) {
@@ -52,6 +61,7 @@ class CsvExporter {
           CsvField.name => text(item.name),
           CsvField.category => text(categoryNames[item.categoryId]),
           CsvField.room => text(roomNames[item.roomId]),
+          CsvField.responsible => text(memberNames[item.responsibleMemberId]),
           CsvField.brand => text(item.brand),
           CsvField.model => text(item.model),
           CsvField.serial => text(item.serial),

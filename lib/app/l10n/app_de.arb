@@ -757,5 +757,16 @@
   "codeKeepCode": "Code trotzdem verwenden",
   "noWarrantyTitle": "Noch keine Garantiedauer",
   "noWarrantyBody": "Die App wird Sie nicht an diesen Gegenstand erinnern.",
-  "noWarrantySave": "Trotzdem speichern"
+  "noWarrantySave": "Trotzdem speichern",
+  "fieldResponsible": "Verantwortliche Person",
+  "noResponsible": "Niemand zugewiesen",
+  "householdTitle": "Haushaltsmitglieder",
+  "householdLocalNote": "Nur auf diesem Telefon gespeichert, nicht synchronisiert.",
+  "householdEmpty": "Noch keine Mitglieder",
+  "newMemberTitle": "Neues Mitglied",
+  "editMemberTitle": "Mitglied bearbeiten",
+  "memberRoleLabel": "Rolle (optional)",
+  "errRoleTooLong": "Die Rolle darf höchstens 40 Zeichen lang sein",
+  "csvRowMemberTooLong": "Name der verantwortlichen Person ist zu lang",
+  "memberDeleteBody": "{count, plural, =0{Keine Gegenstände sind betroffen.} =1{1 Gegenstand hat dann keine verantwortliche Person mehr.} other{{count} Gegenstände haben dann keine verantwortliche Person mehr.}}"
 }

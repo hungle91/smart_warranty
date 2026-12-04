@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:smart_warranty/features/household/domain/household_member.dart';
+import 'package:smart_warranty/features/household/domain/member_repository.dart';
 import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_draft_store.dart';
@@ -295,4 +297,50 @@ class FakeClassifierRepo implements ClassifierRepository {
   @override
   Future<Result<void>> setHidden(String id, {required bool hidden}) =>
       throw UnimplementedError();
+}
+
+class FakeMemberRepo implements MemberRepository {
+  FakeMemberRepo({this.affected = 0});
+
+  final int affected;
+  final _members = <HouseholdMember>[];
+  final _changes = StreamController<List<HouseholdMember>>.broadcast();
+  var _next = 0;
+
+  void _emit() => _changes.add([..._members]);
+
+  @override
+  Future<List<HouseholdMember>> list() async => [..._members];
+
+  @override
+  Stream<List<HouseholdMember>> watchAll() async* {
+    yield [..._members];
+    yield* _changes.stream;
+  }
+
+  @override
+  Future<Result<HouseholdMember>> create(String name, String? role) async {
+    final m = HouseholdMember(id: 'm${_next++}', name: name, role: role);
+    _members.add(m);
+    _emit();
+    return Ok(m);
+  }
+
+  @override
+  Future<Result<void>> update(String id, String name, String? role) async {
+    final i = _members.indexWhere((m) => m.id == id);
+    _members[i] = HouseholdMember(id: id, name: name, role: role);
+    _emit();
+    return const Ok(null);
+  }
+
+  @override
+  Future<int> countItems(String id) async => affected;
+
+  @override
+  Future<Result<void>> delete(String id) async {
+    _members.removeWhere((m) => m.id == id);
+    _emit();
+    return const Ok(null);
+  }
 }

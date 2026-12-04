@@ -757,5 +757,16 @@
   "codeKeepCode": "Tetap gunakan kode ini",
   "noWarrantyTitle": "Belum ada masa garansi",
   "noWarrantyBody": "Aplikasi tidak akan mengingatkan Anda tentang barang ini.",
-  "noWarrantySave": "Tetap simpan"
+  "noWarrantySave": "Tetap simpan",
+  "fieldResponsible": "Penanggung jawab",
+  "noResponsible": "Belum ditentukan",
+  "householdTitle": "Anggota keluarga",
+  "householdLocalNote": "Hanya disimpan di ponsel ini, tidak disinkronkan.",
+  "householdEmpty": "Belum ada anggota",
+  "newMemberTitle": "Anggota baru",
+  "editMemberTitle": "Ubah anggota",
+  "memberRoleLabel": "Peran (opsional)",
+  "errRoleTooLong": "Peran maksimal 40 karakter",
+  "csvRowMemberTooLong": "Nama penanggung jawab terlalu panjang",
+  "memberDeleteBody": "{count, plural, =0{Tidak ada barang yang terpengaruh.} other{{count} barang tidak lagi memiliki penanggung jawab.}}"
 }

@@ -10,6 +10,7 @@ import 'package:smart_warranty/features/csv/application/csv_import_service.dart'
 import 'package:smart_warranty/features/csv/domain/csv_exporter.dart';
 import 'package:smart_warranty/features/csv/domain/csv_header_map.dart';
 import 'package:smart_warranty/features/csv/domain/csv_row_parser.dart';
+import 'package:smart_warranty/features/household/data/drift_member_repository.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_repository.dart';
@@ -53,11 +54,13 @@ class _Env {
       () => _now,
     );
     rooms = DriftClassifierRepository(db, ClassifierKind.room, () => _now);
+    members = DriftMemberRepository(db, () => _now);
     service = CsvImportService(
       db: db,
       items: items,
       categories: categories,
       rooms: rooms,
+      members: members,
       crypto: Ok(crypto),
       reminders: sync,
       clock: () => _now,
@@ -70,6 +73,7 @@ class _Env {
   late final DriftItemRepository items;
   late final DriftClassifierRepository categories;
   late final DriftClassifierRepository rooms;
+  late final DriftMemberRepository members;
   late final CsvImportService service;
 
   Future<CsvImportResult> import(String csv, {int? maxItems}) async {
@@ -98,6 +102,7 @@ void main() {
       items: env.items,
       categories: env.categories,
       rooms: env.rooms,
+      members: env.members,
       crypto: Ok(env.crypto),
       reminders: env.sync,
       clock: () => _now,
@@ -112,6 +117,27 @@ void main() {
 
     expect((result as Err<CsvImportResult>).failure, same(failure));
     expect(await env.live(), isEmpty);
+  });
+
+  test('responsible names reuse members and create the missing ones', () async {
+    await env.members.create('Mum', 'Owner');
+
+    final result = await env.import(
+      "name,responsible\nTV,mum\nFan,Dad\nOven,dad\nRug,${'a' * 41}\n",
+    );
+
+    expect(result.imported, 3);
+    expect(result.invalid.single.reasons, [CsvRowError.memberNameTooLong]);
+    final members = await env.members.list();
+    expect(members.map((m) => (m.name, m.role)), [
+      ('Dad', null),
+      ('Mum', 'Owner'),
+    ]);
+    final byId = {for (final m in members) m.id: m.name};
+    expect(
+      {for (final i in await env.live()) i.name: byId[i.responsibleMemberId]},
+      {'TV': 'Mum', 'Fan': 'Dad', 'Oven': 'Dad'},
+    );
   });
 
   test(
@@ -324,6 +350,7 @@ void main() {
       ),
       categories: env.categories,
       rooms: env.rooms,
+      members: env.members,
       crypto: Ok(env.crypto),
       reminders: env.sync,
       clock: () => _now,
@@ -352,6 +379,7 @@ void main() {
       items: _Broken(),
       categories: env.categories,
       rooms: env.rooms,
+      members: env.members,
       crypto: Ok(env.crypto),
       reminders: env.sync,
       clock: () => _now,

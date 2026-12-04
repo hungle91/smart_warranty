@@ -757,5 +757,16 @@
   "codeKeepCode": "ใช้รหัสนี้ต่อไป",
   "noWarrantyTitle": "ยังไม่มีระยะเวลารับประกัน",
   "noWarrantyBody": "แอปจะไม่เตือนคุณเกี่ยวกับรายการนี้",
-  "noWarrantySave": "บันทึกต่อไป"
+  "noWarrantySave": "บันทึกต่อไป",
+  "fieldResponsible": "ผู้รับผิดชอบ",
+  "noResponsible": "ยังไม่ได้กำหนด",
+  "householdTitle": "สมาชิกในบ้าน",
+  "householdLocalNote": "บันทึกไว้ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ได้ซิงค์",
+  "householdEmpty": "ยังไม่มีสมาชิก",
+  "newMemberTitle": "สมาชิกใหม่",
+  "editMemberTitle": "แก้ไขสมาชิก",
+  "memberRoleLabel": "บทบาท (ไม่บังคับ)",
+  "errRoleTooLong": "บทบาทต้องยาวไม่เกิน 40 อักขระ",
+  "csvRowMemberTooLong": "ชื่อผู้รับผิดชอบยาวเกินไป",
+  "memberDeleteBody": "{count, plural, =0{ไม่มีสิ่งของที่ได้รับผลกระทบ} other{สิ่งของ {count} รายการจะไม่มีผู้รับผิดชอบ}}"
 }
