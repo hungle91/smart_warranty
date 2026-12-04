@@ -1,0 +1,34 @@
+1. Build app với lệnh sau "flutter run --flavor prod --profile --dart-define-from-file=env/prod.json --dart-define=FORCE_PREMIUM=true" sau đó hãy cài lên emulator (Id: Pixel_10_Pro)
+2. Mở app và tạo bộ data 10 sản phẩm (có đủ: Còn dài hạn, Sắp hết, Đã hết). Sản phẩm phải có ảnh sản phẩm (cho phép dùng Google chrome trong emulator để tải ảnh tương ứng cho từng sản phẩm). Lưu ý: Tất cả thông tin sản phẩm nhập vào đều là Tiếng Anh.
+3. Chuyển ngôn ngữ sang tiếng anh.
+4. Tạo thư mục mới "en-US" trong `D:\Work\Projects\XocamiStudio\smart_warranty\docs\store\`
+5. Sử dụng emulator để chụp các screen sau:
+	- Màn hình Home
+	- Màn hình Review Details (orc-review)
+	- Màn hình Item Details
+	- Màn hình Invoice Reviewer
+	- Màn hình Reminders
+	- Màn hình Reports
+	- Màn hình Backup (step3)
+	- Màn hinh App Lock
+6. Lặp lại các bước 3, 4, 5 nhưng cho các ngôn ngữ sau:
+	| STT | Ngôn ngữ             | Tên hiển thị bản địa | Locale  |
+	| --- | -------------------- | -------------------- | ------- |
+	| 1   | Tiếng Việt           | Tiếng Việt           | `vi`    |
+	| 2   | Tiếng Trung giản thể | 简体中文                 | `zh`    |
+	| 3   | Tiếng Nhật           | 日本語                  | `ja`    |
+	| 4   | Tiếng Hàn            | 한국어                  | `ko`    |
+	| 5   | Tiếng Tây Ban Nha    | Español              | `es`    |
+	| 6   | Tiếng Pháp           | Français             | `fr`    |
+	| 7   | Tiếng Đức            | Deutsch              | `de`    |
+	| 8  | Tiếng Bồ Đào Nha     | Português            | `pt`    |
+	| 9  | Tiếng Nga            | Русский              | `ru`    |
+	| 10  | Tiếng Ả Rập          | العربية              | `ar`    |
+	| 11  | Tiếng Hindi          | हिन्दी               | `hi`    |
+	| 12  | Tiếng Indonesia      | Bahasa Indonesia     | `id`    |
+	| 13  | Tiếng Thái           | ไทย                  | `th`    |
+	| 14  | Tiếng Mã Lai         | Bahasa Melayu        | `ms`    |
+	| 15  | Tiếng Ý              | Italiano             | `it`    |
+	| 16  | Tiếng Thổ Nhĩ Kỳ     | Türkçe               | `tr`    |
+	| 17  | Tiếng Ba Lan         | Polski               | `pl`    |
+	| 18  | Tiếng Hà Lan         | Nederlands           | `nl`    |
