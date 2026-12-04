@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +34,7 @@ class ItemCard extends StatelessWidget {
     required this.onTap,
     required this.onAction,
     this.hero = true,
+    this.thumbnail,
   });
 
   final Item item;
@@ -43,6 +46,9 @@ class ItemCard extends StatelessWidget {
 
   /// Off for a second card of the same item on one page: Hero tags must be unique.
   final bool hero;
+
+  /// The product photo; the category icon stands in when there is none.
+  final Uint8List? thumbnail;
 
   Future<void> _showActions(BuildContext context) async {
     final l = AppLocalizations.of(context);
@@ -120,14 +126,30 @@ class ItemCard extends StatelessWidget {
                   child: Container(
                     width: Space.xxxl,
                     height: Space.xxxl,
+                    clipBehavior: Clip.antiAlias,
+                    // Drawn over the photo, so a white one still has an edge.
+                    foregroundDecoration: thumbnail == null
+                        ? null
+                        : BoxDecoration(
+                            border: Border.all(color: scheme.outlineVariant),
+                            borderRadius: BorderRadius.circular(Radii.md),
+                          ),
                     decoration: BoxDecoration(
                       color: scheme.primaryContainer,
                       borderRadius: BorderRadius.circular(Radii.md),
                     ),
-                    child: Icon(
-                      classifierIcon(categoryIconKey ?? customCategoryIconKey),
-                      color: scheme.primary,
-                    ),
+                    child: thumbnail != null
+                        ? Image.memory(
+                            thumbnail!,
+                            fit: BoxFit.cover,
+                            gaplessPlayback: true,
+                          )
+                        : Icon(
+                            classifierIcon(
+                              categoryIconKey ?? customCategoryIconKey,
+                            ),
+                            color: scheme.primary,
+                          ),
                   ),
                 ),
                 const SizedBox(width: Space.md),

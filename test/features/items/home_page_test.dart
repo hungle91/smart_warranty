@@ -11,6 +11,7 @@ import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/providers.dart';
@@ -53,6 +54,7 @@ void main() {
     bool failSoftDelete = false,
     bool failRestore = false,
     Map<String, String> savedSettings = const {},
+    FakeAttachmentBackend? attachments,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -65,7 +67,7 @@ void main() {
     settings = FakeSettingsStore();
     final overrides = <Override>[
       settingsStoreProvider.overrideWithValue(settings),
-      ...FakeAttachmentBackend().overrides,
+      ...(attachments ?? FakeAttachmentBackend()).overrides,
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),
       classifierRepositoryProvider.overrideWith(
@@ -121,6 +123,41 @@ void main() {
     await tester.tap(find.text('Nhập tay'));
     await tester.pumpAndSettle();
     expect(nameField(), findsOneWidget);
+  });
+
+  testWidgets('a card shows the product photo instead of the icon', (
+    tester,
+  ) async {
+    final backend = FakeAttachmentBackend()
+      ..existing['i1'] = [
+        Attachment(
+          id: 'p1',
+          itemId: 'i1',
+          kind: AttachmentKind.photo,
+          mimeType: 'image/jpeg',
+          fileName: 'p1.jpg',
+          blobPath: 'attachments/p1.enc',
+          sizeBytes: 10,
+          sha256: 'x',
+          source: AttachmentSource.gallery,
+          createdAt: DateTime.utc(2026),
+        ),
+      ]
+      ..images['p1'] = sampleJpg(w: 90, h: 90);
+    await pumpHome(
+      tester,
+      items: [
+        fridge,
+        const Item(id: 'i2', name: 'Quạt'),
+      ],
+      attachments: backend,
+    );
+    Finder imageOf(String id) => find.descendant(
+      of: find.byKey(ValueKey(id)),
+      matching: find.byType(Image),
+    );
+    expect(imageOf('i1'), findsOneWidget);
+    expect(imageOf('i2'), findsNothing);
   });
 
   testWidgets('header shows the date and greeting', (tester) async {

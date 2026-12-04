@@ -506,7 +506,7 @@ Nhãn trong hai ô được xuống dòng; chữ lớn thì hai ô xếp dọc.
 ```text
 ┌─────────────────────────────┐
 │ ←                    ✎   ⋮  │
-│ [ ảnh chính 4:3, Hero ]      │
+│ [ ảnh chính 4:3 ≤220dp, Hero]│
 │  (chưa có ảnh: hàng "+ Ảnh" 80 dp)
 │ Tivi Samsung 55"             │  titleLarge
 │ Samsung · QA55Q60D           │

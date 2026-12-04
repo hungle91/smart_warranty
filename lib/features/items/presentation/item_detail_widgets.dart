@@ -85,33 +85,36 @@ class DetailHero extends ConsumerWidget {
         child: Center(child: icon),
       );
     } else {
-      // A photo, or one still loading, keeps 4:3 so the page does not jump.
-      child = AspectRatio(
-        aspectRatio: 4 / 3,
-        child: bytes == null
-            ? null
-            : Stack(
-                fit: StackFit.expand,
-                children: [
-                  ImageFiltered(
-                    imageFilter: ImageFilter.blur(
-                      sigmaX: 24,
-                      sigmaY: 24,
-                      tileMode: TileMode.clamp,
+      // A photo, or one still loading, keeps one size so the page does not jump.
+      child = ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: 220),
+        child: AspectRatio(
+          aspectRatio: 4 / 3,
+          child: bytes == null
+              ? null
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ImageFiltered(
+                      imageFilter: ImageFilter.blur(
+                        sigmaX: 24,
+                        sigmaY: 24,
+                        tileMode: TileMode.clamp,
+                      ),
+                      child: Image.memory(
+                        bytes,
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true,
+                      ),
                     ),
-                    child: Image.memory(
+                    Image.memory(
                       bytes,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                       gaplessPlayback: true,
                     ),
-                  ),
-                  Image.memory(
-                    bytes,
-                    fit: BoxFit.contain,
-                    gaplessPlayback: true,
-                  ),
-                ],
-              ),
+                  ],
+                ),
+        ),
       );
     }
     void open() => context.push('/attachment/${a!.id}');

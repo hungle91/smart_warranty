@@ -66,3 +66,8 @@ class Attachment {
 
   bool get isPdf => mimeType == 'application/pdf';
 }
+
+/// The picture that stands for an item.
+Attachment? productPhotoOf(Iterable<Attachment> attachments) => attachments
+    .where((a) => a.kind == AttachmentKind.photo && !a.isPdf)
+    .firstOrNull;

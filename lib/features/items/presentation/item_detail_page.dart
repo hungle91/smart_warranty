@@ -141,9 +141,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     );
     final listed = ref.watch(itemAttachmentsProvider(item.id)).value;
     final attachments = listed ?? const <Attachment>[];
-    final photo = attachments
-        .where((a) => a.kind == AttachmentKind.photo && !a.isPdf)
-        .firstOrNull;
+    final photo = productPhotoOf(attachments);
     final receipt = attachments
         .where((a) => a.kind == AttachmentKind.receipt)
         .firstOrNull;

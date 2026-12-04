@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../attachments/domain/attachment.dart';
+import '../../attachments/providers.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
@@ -128,20 +130,31 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     Widget card(Item item) {
       final room = rooms[item.roomId];
-      return ItemCard(
+      // Watched per card, so only the rows on screen read their photo.
+      return Consumer(
         key: ValueKey(item.id),
-        item: item,
-        roomName: room == null ? null : classifierDisplayName(l, room),
-        categoryIconKey: categories[item.categoryId]?.iconKey,
-        info: warrantyInfoOf(
-          item.warrantyEnd,
-          query.today,
-          expiringSoonDays: soonDays,
-        ),
-        onTap: () => context.push('/item/${item.id}'),
-        onAction: (a) => switch (a) {
-          ItemAction.edit => context.push('/item/${item.id}/edit'),
-          ItemAction.delete => _delete(item),
+        builder: (context, ref, _) {
+          final photo = productPhotoOf(
+            ref.watch(itemAttachmentsProvider(item.id)).value ?? const [],
+          );
+          return ItemCard(
+            thumbnail: photo == null
+                ? null
+                : ref.watch(attachmentThumbnailProvider(photo.id)).value,
+            item: item,
+            roomName: room == null ? null : classifierDisplayName(l, room),
+            categoryIconKey: categories[item.categoryId]?.iconKey,
+            info: warrantyInfoOf(
+              item.warrantyEnd,
+              query.today,
+              expiringSoonDays: soonDays,
+            ),
+            onTap: () => context.push('/item/${item.id}'),
+            onAction: (a) => switch (a) {
+              ItemAction.edit => context.push('/item/${item.id}/edit'),
+              ItemAction.delete => _delete(item),
+            },
+          );
         },
       );
     }

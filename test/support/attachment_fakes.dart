@@ -193,7 +193,7 @@ class FakeAttachmentBackend {
     itemAttachmentsProvider.overrideWith(
       (ref, id) => Stream.value(existing[id] ?? const []),
     ),
-    attachmentThumbnailProvider.overrideWith((ref, id) async => null),
+    attachmentThumbnailProvider.overrideWith((ref, id) async => images[id]),
     attachmentBytesProvider.overrideWith((ref, id) async => images[id]),
   ];
 }

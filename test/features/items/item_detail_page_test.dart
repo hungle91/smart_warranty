@@ -321,7 +321,9 @@ void main() {
       expect(find.text('viewer p1'), findsOneWidget);
     });
 
-    testWidgets('the photo is shown whole in a 4:3 box', (tester) async {
+    testWidgets('the photo is shown whole in a box capped at 220 dp', (
+      tester,
+    ) async {
       await pumpDetail(
         tester,
         [item()],
@@ -332,7 +334,7 @@ void main() {
       );
       expect(
         tester.getSize(find.byType(DetailHero)),
-        const Size(800 - 32, (800 - 32) * 3 / 4),
+        const Size(800 - 32, 220),
       );
       final fits = tester
           .widgetList<Image>(
