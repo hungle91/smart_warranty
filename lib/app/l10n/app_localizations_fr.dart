@@ -2632,6 +2632,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Mis à jour si la sauvegarde est plus récente';
 
   @override
+  String get csvResultToAdd => 'À ajouter';
+
+  @override
+  String get csvDiscardTitle => 'Abandonner les données non enregistrées ?';
+
+  @override
   String get csvResultAdded => 'Ajoutés';
 
   @override
@@ -2639,9 +2645,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Erreurs';
-
-  @override
-  String get csvViewItems => 'Voir les articles';
 
   @override
   String get csvExporting => 'Exportation…';

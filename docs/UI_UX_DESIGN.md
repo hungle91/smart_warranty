@@ -611,8 +611,10 @@ Lỗi thường gặp:
 
 - Import:
   1. Chọn file → nhận dạng cột tự động.
-  2. Màn **ghép cột** (mockup `16-csv-import`): thẻ tóm tắt tệp (số dòng, số cột, "đã nhận dạng tự động"); danh sách "Cột trong tệp → Trường Smart Warranty" (dropdown), mỗi cột kèm giá trị mẫu; preview dòng đầu tiên có nội dung (giá trị đã đọc như khi nhập, kèm lỗi nếu có); nút "Nhập N dòng".
-  3. Kết quả: "Đã thêm 40 · Trùng 5 · Lỗi 2 [Xem dòng lỗi]".
+  2. Màn **ghép cột** (mockup `16-csv-import`): thẻ tóm tắt tệp (số dòng, số cột, "đã nhận dạng tự động"); danh sách "Cột trong tệp → Trường Smart Warranty" (dropdown), mỗi cột kèm giá trị mẫu; preview dòng đầu tiên có nội dung (giá trị đã đọc như khi nhập, kèm lỗi nếu có); nút "Nhập N dòng" (chỉ kiểm tra file, chưa ghi).
+  3. Xem trước: "Sẽ thêm 40 · Trùng 5 · Lỗi 2 [Xem dòng lỗi]", nút [Lưu] [Xong]. "Lưu" ghi các dòng "Sẽ thêm" (tắt khi bằng 0); dòng trùng và lỗi bị bỏ qua. Lưu xong thì nhãn đổi thành "Đã thêm" và chỉ còn [Xong].
+  4. "Xong" hoặc back khi còn đồ chưa lưu: hỏi "Bỏ dữ liệu chưa lưu?" rồi về Cài đặt.
+  - Free: thẻ Premium cho số vượt giới hạn hiện ngay ở bước xem trước; nâng cấp thì đếm lại.
 - Export (PRO): chọn dấu phân cách (`,` / `;`) → chia sẻ.
 
 ### 8.13. Empty & error states

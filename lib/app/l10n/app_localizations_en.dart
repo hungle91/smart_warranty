@@ -2605,6 +2605,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restorePreviewUpdated => 'Updated if the backup is newer';
 
   @override
+  String get csvResultToAdd => 'To be added';
+
+  @override
+  String get csvDiscardTitle => 'Discard unsaved data?';
+
+  @override
   String get csvResultAdded => 'Added';
 
   @override
@@ -2612,9 +2618,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Errors';
-
-  @override
-  String get csvViewItems => 'View items';
 
   @override
   String get csvExporting => 'Exporting…';

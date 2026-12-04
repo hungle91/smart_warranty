@@ -8,6 +8,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../items/domain/warranty_period.dart';
@@ -31,14 +32,18 @@ bool _stacked(BuildContext context) =>
 class CsvImportPage extends ConsumerWidget {
   const CsvImportPage({super.key});
 
-  Future<void> _import(BuildContext context, WidgetRef ref) {
+  Future<void> _preview(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return ref
         .read(csvImportProvider.notifier)
-        .run(
-          (c) => classifierDisplayName(l, c),
-          onFull: () => openPaywall(context, BlockReason.itemsLimit),
-        );
+        .preview((c) => classifierDisplayName(l, c));
+  }
+
+  Future<void> _confirmLeave(BuildContext context) async {
+    final title = AppLocalizations.of(context).csvDiscardTitle;
+    if (await confirmDiscard(context, title: title) && context.mounted) {
+      context.pop();
+    }
   }
 
   @override
@@ -47,7 +52,10 @@ class CsvImportPage extends ConsumerWidget {
     final state = ref.watch(csvImportProvider);
     final error = Theme.of(context).colorScheme.error;
     return PopScope(
-      canPop: !state.busy,
+      canPop: !state.busy && !state.unsaved,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !state.busy) _confirmLeave(context);
+      },
       child: Scaffold(
         appBar: AppBar(title: Text(l.csvImportTitle)),
         body: ListView(
@@ -55,7 +63,7 @@ class CsvImportPage extends ConsumerWidget {
           children: switch (state.stage) {
             CsvImportStage.pick => _pick(context, ref, state),
             CsvImportStage.map => _map(context, ref, state),
-            CsvImportStage.result => _result(context, state),
+            CsvImportStage.result => _result(context, ref, state),
           },
         ),
         bottomNavigationBar: state.stage == CsvImportStage.map
@@ -64,7 +72,7 @@ class CsvImportPage extends ConsumerWidget {
                 label: l.csvImportRows(state.rowCount),
                 saving: state.busy,
                 onPressed: state.nameMatched
-                    ? () => _import(context, ref)
+                    ? () => _preview(context, ref)
                     : null,
                 above: [
                   if (!state.nameMatched) Text(l.csvMapNameRequired),
@@ -168,12 +176,16 @@ class CsvImportPage extends ConsumerWidget {
     ];
   }
 
-  List<Widget> _result(BuildContext context, CsvImportState s) {
+  List<Widget> _result(BuildContext context, WidgetRef ref, CsvImportState s) {
     final l = AppLocalizations.of(context);
     final r = s.result!;
     return [
       for (final (icon, label, count) in [
-        (AppIcons.checkCircle, l.csvResultAdded, r.imported),
+        (
+          AppIcons.checkCircle,
+          s.saved ? l.csvResultAdded : l.csvResultToAdd,
+          r.imported,
+        ),
         (AppIcons.copy, l.csvResultDuplicates, r.duplicates),
         (AppIcons.warningCircle, l.csvResultErrors, r.invalid.length),
       ])
@@ -212,18 +224,25 @@ class CsvImportPage extends ConsumerWidget {
         ),
       ],
       const SizedBox(height: Space.xl),
-      FilledButton(
-        style: primaryActionStyle,
-        // go() alone would leave this page on top of the Settings tab.
-        onPressed: () => context
-          ..pop()
-          ..go('/'),
-        child: Text(l.csvViewItems),
-      ),
-      const SizedBox(height: Space.sm),
+      if (s.failed)
+        Text(
+          l.csvImportFailed,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+      if (!s.saved) ...[
+        FilledButton(
+          style: primaryActionStyle,
+          onPressed: s.unsaved && !s.busy
+              ? ref.read(csvImportProvider.notifier).save
+              : null,
+          child: Text(l.actionSave),
+        ),
+        const SizedBox(height: Space.sm),
+      ],
       OutlinedButton(
         style: primaryActionStyle,
-        onPressed: () => context.pop(),
+        // maybePop, unlike go_router's pop, asks the PopScope first.
+        onPressed: () => Navigator.maybePop(context),
         child: Text(l.csvDone),
       ),
     ];

@@ -2496,6 +2496,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get restorePreviewUpdated => 'バックアップの方が新しい場合は更新します';
 
   @override
+  String get csvResultToAdd => '追加予定';
+
+  @override
+  String get csvDiscardTitle => '未保存のデータを破棄しますか？';
+
+  @override
   String get csvResultAdded => '追加';
 
   @override
@@ -2503,9 +2509,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'エラー';
-
-  @override
-  String get csvViewItems => 'アイテムを見る';
 
   @override
   String get csvExporting => '書き出し中…';

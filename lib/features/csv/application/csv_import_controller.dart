@@ -39,6 +39,7 @@ class CsvImportState {
     this.busy = false,
     this.result,
     this.failed = false,
+    this.saved = false,
   });
 
   final CsvImportStage stage;
@@ -52,6 +53,11 @@ class CsvImportState {
   final bool busy;
   final CsvImportResult? result;
   final bool failed;
+
+  /// Until then [result] only says what saving would do.
+  final bool saved;
+
+  bool get unsaved => !saved && (result?.imported ?? 0) > 0;
 
   bool get nameMatched => assignments.containsValue(CsvField.name);
 
@@ -86,6 +92,7 @@ class CsvImportState {
     bool? busy,
     CsvImportResult? result,
     bool? failed,
+    bool? saved,
   }) => CsvImportState(
     stage: stage ?? this.stage,
     fileName: fileName ?? this.fileName,
@@ -96,6 +103,7 @@ class CsvImportState {
     busy: busy ?? this.busy,
     result: result ?? this.result,
     failed: failed ?? this.failed,
+    saved: saved ?? this.saved,
   );
 }
 
@@ -106,9 +114,18 @@ final csvImportProvider =
 
 class CsvImportController extends Notifier<CsvImportState> {
   @override
-  CsvImportState build() => const CsvImportState();
+  CsvImportState build() {
+    // Buying Premium from the preview lifts the limit it was counted with.
+    ref.listen(entitlementProvider, (_, _) {
+      if (state.stage == CsvImportStage.result && !state.saved) {
+        _import(dryRun: true);
+      }
+    });
+    return const CsvImportState();
+  }
 
   var _picking = false;
+  late String Function(Classifier) _displayName;
 
   Future<void> pickFile() async {
     if (_picking) return;
@@ -189,33 +206,31 @@ class CsvImportController extends Notifier<CsvImportState> {
     return left < 0 ? 0 : left;
   }
 
-  /// [onFull] runs when a Free list has no room left; it resolves to true
-  /// only if the user became Premium, and the import then goes ahead.
-  Future<void> run(
-    String Function(Classifier) displayName, {
-    required Future<bool> Function() onFull,
-  }) async {
-    final analysis = state.analysis;
-    if (analysis == null || !state.nameMatched || state.busy) return;
+  /// Counts what saving would do; nothing is written.
+  Future<void> preview(String Function(Classifier) displayName) async {
+    if (state.analysis == null || !state.nameMatched) return;
+    _displayName = displayName;
+    await _import(dryRun: true);
+  }
+
+  Future<void> save() async {
+    if (state.unsaved) await _import(dryRun: false);
+  }
+
+  Future<void> _import({required bool dryRun}) async {
+    if (state.busy) return;
     state = state.copyWith(busy: true, failed: false);
-    var maxItems = await _remainingSlots();
-    if (maxItems == 0) {
-      final upgraded = await onFull();
-      if (!ref.mounted) return;
-      if (!upgraded) {
-        state = state.copyWith(busy: false);
-        return;
-      }
-      maxItems = await _remainingSlots();
-    }
+    final maxItems = await _remainingSlots();
+    if (!ref.mounted) return;
     final result = await ref
         .read(csvImporterProvider)
         .import(
-          analysis,
+          state.analysis!,
           mapping: state.mapping,
           fallbackCurrency: ref.read(primaryCurrencyProvider),
-          displayName: displayName,
+          displayName: _displayName,
           maxItems: maxItems,
+          dryRun: dryRun,
         );
     if (!ref.mounted) return;
     state = switch (result) {
@@ -223,6 +238,7 @@ class CsvImportController extends Notifier<CsvImportState> {
         busy: false,
         stage: CsvImportStage.result,
         result: value,
+        saved: !dryRun,
       ),
       Err() => state.copyWith(busy: false, failed: true),
     };

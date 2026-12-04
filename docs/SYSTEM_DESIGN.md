@@ -623,6 +623,7 @@ Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Banner 
   1. Tự nhận dạng delimiter và BOM.
   2. Ánh xạ header bằng từ điển đa ngôn ngữ, gồm header của app_03 (`Name/Kategorie/Kaufdatum/Preis EUR/Seriennummer…`) để chuyển dữ liệu từ app khác.
   3. Màn mapping thủ công khi không nhận ra cột.
+  4. Xem trước (dry run, không ghi gì); chỉ ghi khi người dùng bấm "Lưu", và khử trùng lại tại lúc ghi.
 - **Dedupe:** trùng `id` → bỏ qua. Nếu không có `id`, dùng khóa tổ hợp `lower(name) | serial_hash | purchase_date | price_minor` (app_03/F17).
 - Kết quả: `imported / duplicates / invalid rows`. Có thể tải báo cáo các dòng lỗi.
 - Giới hạn Free vẫn áp dụng: import vượt 25 item thì chỉ import 25 và đề nghị Premium.

@@ -2611,6 +2611,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get restorePreviewUpdated => 'Aktualizowane, jeśli kopia jest nowsza';
 
   @override
+  String get csvResultToAdd => 'Do dodania';
+
+  @override
+  String get csvDiscardTitle => 'Odrzucić niezapisane dane?';
+
+  @override
   String get csvResultAdded => 'Dodane';
 
   @override
@@ -2618,9 +2624,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Błędy';
-
-  @override
-  String get csvViewItems => 'Zobacz przedmioty';
 
   @override
   String get csvExporting => 'Eksportowanie…';

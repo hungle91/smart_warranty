@@ -2474,6 +2474,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restorePreviewUpdated => '若备份更新则更新';
 
   @override
+  String get csvResultToAdd => '待添加';
+
+  @override
+  String get csvDiscardTitle => '放弃未保存的数据？';
+
+  @override
   String get csvResultAdded => '已添加';
 
   @override
@@ -2481,9 +2487,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get csvResultErrors => '错误';
-
-  @override
-  String get csvViewItems => '查看物品';
 
   @override
   String get csvExporting => '正在导出…';
@@ -5007,6 +5010,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get restorePreviewUpdated => '若備份較新則更新';
 
   @override
+  String get csvResultToAdd => '待新增';
+
+  @override
+  String get csvDiscardTitle => '要捨棄未儲存的資料嗎？';
+
+  @override
   String get csvResultAdded => '已新增';
 
   @override
@@ -5014,9 +5023,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get csvResultErrors => '錯誤';
-
-  @override
-  String get csvViewItems => '查看物品';
 
   @override
   String get csvExporting => '匯出中…';

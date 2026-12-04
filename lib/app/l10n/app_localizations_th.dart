@@ -2553,6 +2553,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get restorePreviewUpdated => 'อัปเดตหากข้อมูลสำรองใหม่กว่า';
 
   @override
+  String get csvResultToAdd => 'จะเพิ่ม';
+
+  @override
+  String get csvDiscardTitle => 'ทิ้งข้อมูลที่ยังไม่ได้บันทึกหรือไม่';
+
+  @override
   String get csvResultAdded => 'เพิ่มแล้ว';
 
   @override
@@ -2560,9 +2566,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'ข้อผิดพลาด';
-
-  @override
-  String get csvViewItems => 'ดูรายการ';
 
   @override
   String get csvExporting => 'กำลังส่งออก…';

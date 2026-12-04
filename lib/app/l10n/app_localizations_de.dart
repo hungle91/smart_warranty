@@ -2634,6 +2634,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Werden aktualisiert, wenn die Sicherung neuer ist';
 
   @override
+  String get csvResultToAdd => 'Wird hinzugefügt';
+
+  @override
+  String get csvDiscardTitle => 'Nicht gespeicherte Daten verwerfen?';
+
+  @override
   String get csvResultAdded => 'Hinzugefügt';
 
   @override
@@ -2641,9 +2647,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Fehler';
-
-  @override
-  String get csvViewItems => 'Gegenstände ansehen';
 
   @override
   String get csvExporting => 'Wird exportiert…';

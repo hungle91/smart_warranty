@@ -2528,6 +2528,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get restorePreviewUpdated => 'Cập nhật nếu bản sao lưu mới hơn';
 
   @override
+  String get csvResultToAdd => 'Sẽ thêm';
+
+  @override
+  String get csvDiscardTitle => 'Bỏ dữ liệu chưa lưu?';
+
+  @override
   String get csvResultAdded => 'Đã thêm';
 
   @override
@@ -2535,9 +2541,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Lỗi';
-
-  @override
-  String get csvViewItems => 'Xem đồ';
 
   @override
   String get csvExporting => 'Đang xuất…';

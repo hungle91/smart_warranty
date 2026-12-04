@@ -48,6 +48,7 @@ abstract interface class CsvImporter {
     required String fallbackCurrency,
     required String Function(Classifier) displayName,
     int? maxItems,
+    bool dryRun,
   });
 }
 
@@ -78,7 +79,8 @@ class CsvImportService implements CsvImporter {
   /// Adds the rows of [analysis] in one transaction; nothing is written if any
   /// step fails. [maxItems] is how many items may still be added, null for no
   /// limit. [displayName] is how a built-in category or room is named to the
-  /// user, which is what the file's names are matched against.
+  /// user, which is what the file's names are matched against. [dryRun] counts
+  /// what an import would do and writes nothing.
   @override
   Future<Result<CsvImportResult>> import(
     CsvAnalysis analysis, {
@@ -86,6 +88,7 @@ class CsvImportService implements CsvImporter {
     required String fallbackCurrency,
     required String Function(Classifier) displayName,
     int? maxItems,
+    bool dryRun = false,
   }) async {
     if (openFailure case final failure?) return Err(failure);
     final c = crypto;
@@ -97,6 +100,13 @@ class CsvImportService implements CsvImporter {
         fallbackCurrency,
       );
       final plan = await _dedupe(c.value, parsed.drafts, maxItems);
+      final counts = CsvImportResult(
+        imported: plan.accepted.length,
+        duplicates: plan.duplicates,
+        overLimit: plan.overLimit,
+        invalid: parsed.invalid,
+      );
+      if (dryRun) return Ok(counts);
       await db.transaction(() async {
         final categoryIds = await _resolve(categories, [
           for (final d in plan.accepted) d.draft.categoryName,
@@ -115,14 +125,7 @@ class CsvImportService implements CsvImporter {
         if (result is Err<void>) throw _Abort(result.failure);
       });
       await reminders.notifyChanged();
-      return Ok(
-        CsvImportResult(
-          imported: plan.accepted.length,
-          duplicates: plan.duplicates,
-          overLimit: plan.overLimit,
-          invalid: parsed.invalid,
-        ),
-      );
+      return Ok(counts);
     } on _Abort catch (e) {
       return Err(e.failure);
     } on Object catch (e) {

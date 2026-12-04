@@ -4460,6 +4460,18 @@ abstract class AppLocalizations {
   /// **'Updated if the backup is newer'**
   String get restorePreviewUpdated;
 
+  /// No description provided for @csvResultToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'To be added'**
+  String get csvResultToAdd;
+
+  /// No description provided for @csvDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unsaved data?'**
+  String get csvDiscardTitle;
+
   /// No description provided for @csvResultAdded.
   ///
   /// In en, this message translates to:
@@ -4477,12 +4489,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Errors'**
   String get csvResultErrors;
-
-  /// No description provided for @csvViewItems.
-  ///
-  /// In en, this message translates to:
-  /// **'View items'**
-  String get csvViewItems;
 
   /// No description provided for @csvExporting.
   ///

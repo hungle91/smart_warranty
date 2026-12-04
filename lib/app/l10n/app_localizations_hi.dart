@@ -2574,6 +2574,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get restorePreviewUpdated => 'बैकअप नया होने पर अपडेट होंगे';
 
   @override
+  String get csvResultToAdd => 'जोड़े जाएँगे';
+
+  @override
+  String get csvDiscardTitle => 'बिना सेव किया डेटा हटाएँ?';
+
+  @override
   String get csvResultAdded => 'जोड़े गए';
 
   @override
@@ -2581,9 +2587,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'त्रुटियाँ';
-
-  @override
-  String get csvViewItems => 'सामान देखें';
 
   @override
   String get csvExporting => 'एक्सपोर्ट हो रहा है…';

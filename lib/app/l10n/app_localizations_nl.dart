@@ -2618,6 +2618,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get restorePreviewUpdated => 'Bijgewerkt als de back-up nieuwer is';
 
   @override
+  String get csvResultToAdd => 'Toe te voegen';
+
+  @override
+  String get csvDiscardTitle => 'Niet-opgeslagen gegevens verwijderen?';
+
+  @override
   String get csvResultAdded => 'Toegevoegd';
 
   @override
@@ -2625,9 +2631,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Fouten';
-
-  @override
-  String get csvViewItems => 'Items bekijken';
 
   @override
   String get csvExporting => 'Exporteren…';

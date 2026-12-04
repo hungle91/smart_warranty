@@ -2561,6 +2561,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restorePreviewUpdated => 'Yedek daha yeniyse güncellenir';
 
   @override
+  String get csvResultToAdd => 'Eklenecek';
+
+  @override
+  String get csvDiscardTitle => 'Kaydedilmemiş veriler silinsin mi?';
+
+  @override
   String get csvResultAdded => 'Eklendi';
 
   @override
@@ -2568,9 +2574,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Hatalar';
-
-  @override
-  String get csvViewItems => 'Eşyaları gör';
 
   @override
   String get csvExporting => 'Dışa aktarılıyor…';

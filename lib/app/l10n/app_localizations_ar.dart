@@ -2596,6 +2596,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restorePreviewUpdated => 'تُحدَّث إذا كانت النسخة الاحتياطية أحدث';
 
   @override
+  String get csvResultToAdd => 'ستتم إضافتها';
+
+  @override
+  String get csvDiscardTitle => 'تجاهل البيانات غير المحفوظة؟';
+
+  @override
   String get csvResultAdded => 'تمت إضافتها';
 
   @override
@@ -2603,9 +2609,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'أخطاء';
-
-  @override
-  String get csvViewItems => 'عرض الأغراض';
 
   @override
   String get csvExporting => 'جارٍ التصدير…';

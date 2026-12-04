@@ -2607,6 +2607,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get restorePreviewUpdated => 'Обновятся, если копия новее';
 
   @override
+  String get csvResultToAdd => 'Будет добавлено';
+
+  @override
+  String get csvDiscardTitle => 'Удалить несохранённые данные?';
+
+  @override
   String get csvResultAdded => 'Добавлено';
 
   @override
@@ -2614,9 +2620,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Ошибки';
-
-  @override
-  String get csvViewItems => 'Посмотреть вещи';
 
   @override
   String get csvExporting => 'Экспорт…';

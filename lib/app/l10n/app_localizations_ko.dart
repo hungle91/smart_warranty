@@ -2496,6 +2496,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restorePreviewUpdated => '백업이 더 최신이면 업데이트';
 
   @override
+  String get csvResultToAdd => '추가 예정';
+
+  @override
+  String get csvDiscardTitle => '저장하지 않은 데이터를 삭제할까요?';
+
+  @override
   String get csvResultAdded => '추가됨';
 
   @override
@@ -2503,9 +2509,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get csvResultErrors => '오류';
-
-  @override
-  String get csvViewItems => '물품 보기';
 
   @override
   String get csvExporting => '내보내는 중…';

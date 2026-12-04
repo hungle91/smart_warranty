@@ -40,7 +40,8 @@ class _Importer implements CsvImporter {
   _Importer(this.result);
 
   CsvImportResult result;
-  final calls = <({CsvMapping? mapping, int? maxItems, String currency})>[];
+  final calls =
+      <({CsvMapping? mapping, int? maxItems, String currency, bool dryRun})>[];
 
   @override
   Future<Result<CsvImportResult>> import(
@@ -49,11 +50,13 @@ class _Importer implements CsvImporter {
     required String fallbackCurrency,
     required String Function(Classifier) displayName,
     int? maxItems,
+    bool dryRun = false,
   }) async {
     calls.add((
       mapping: mapping,
       maxItems: maxItems,
       currency: fallbackCurrency,
+      dryRun: dryRun,
     ));
     return Ok(result);
   }
@@ -66,6 +69,8 @@ class _Entitlement extends EntitlementNotifier {
 
   @override
   Entitlement build() => value;
+
+  void upgrade() => state = Entitlement.premium;
 }
 
 CsvImportResult _result({
@@ -165,6 +170,9 @@ void main() {
 
   bool importEnabled(WidgetTester tester) =>
       tester.widget<FilledButton>(find.byType(FilledButton)).enabled;
+
+  ButtonStyleButton saveButton(WidgetTester tester) =>
+      tester.widget(find.widgetWithText(FilledButton, 'Save'));
 
   testWidgets('a column the dictionary cannot place shows in the matcher', (
     tester,
@@ -341,7 +349,7 @@ void main() {
     await choose(tester);
     await tapImport(tester);
     for (final (label, count) in [
-      ('Added', '40'),
+      ('To be added', '40'),
       ('Duplicates', '5'),
       ('Errors', '2'),
     ]) {
@@ -351,7 +359,7 @@ void main() {
         findsOneWidget,
       );
     }
-    expect(find.text('View items'), findsOneWidget);
+    expect(find.text('View items'), findsNothing);
 
     await tester.tap(find.text('View error rows'));
     await tester.pumpAndSettle();
@@ -375,7 +383,7 @@ void main() {
     expect(importer.calls.single.maxItems, 5);
     expect(
       find.descendant(
-        of: find.widgetWithText(ListTile, 'Added'),
+        of: find.widgetWithText(ListTile, 'To be added'),
         matching: find.text('5'),
       ),
       findsOneWidget,
@@ -383,14 +391,63 @@ void main() {
     expect(find.text('5 more items need Premium'), findsOneWidget);
   });
 
-  testWidgets('Free with a full list goes to the paywall without importing', (
+  testWidgets('Free with a full list previews with nothing to save', (
     tester,
   ) async {
+    importer.result = _result(overLimit: 3);
     await pump(tester, entitlement: Entitlement.free, existing: 25);
     await choose(tester);
     await tapImport(tester);
-    expect(find.text('paywall:items_limit'), findsOneWidget);
-    expect(importer.calls, isEmpty);
+    expect(importer.calls.single.maxItems, 0);
+    expect(find.text('3 more items need Premium'), findsOneWidget);
+    expect(saveButton(tester).enabled, isFalse);
+
+    final page = tester.element(find.byType(CsvImportPage));
+    final entitlement = ProviderScope.containerOf(
+      page,
+    ).read(entitlementProvider.notifier) as _Entitlement;
+    importer.result = _result(imported: 1);
+    entitlement.upgrade();
+    await tester.pumpAndSettle();
+    expect(importer.calls.last.maxItems, isNull);
+    expect(saveButton(tester).enabled, isTrue);
+  });
+
+  testWidgets('nothing is written until Save', (tester) async {
+    await pump(tester);
+    await choose(tester);
+    await tapImport(tester);
+    expect(importer.calls.single.dryRun, isTrue);
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(importer.calls.last.dryRun, isFalse);
+    expect(find.widgetWithText(ListTile, 'Added'), findsOneWidget);
+    expect(find.text('Save'), findsNothing);
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CsvImportPage), findsNothing);
+  });
+
+  testWidgets('leaving an unsaved preview asks first', (tester) async {
+    await pump(tester);
+    await choose(tester);
+    await tapImport(tester);
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Discard unsaved data?'), findsOneWidget);
+    await tester.tap(find.text('Keep editing'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CsvImportPage), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Discard'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CsvImportPage), findsNothing);
+    expect(importer.calls.single.dryRun, isTrue);
   });
 
   testWidgets('Premium has no limit', (tester) async {
@@ -399,61 +456,5 @@ void main() {
     await tapImport(tester);
     expect(importer.calls.single.maxItems, isNull);
     expect(find.textContaining('Premium'), findsNothing);
-  });
-
-  testWidgets('View items leaves Settings on its own first page', (
-    tester,
-  ) async {
-    late StatefulNavigationShell shell;
-    Widget page(String route, String label) => Builder(
-      builder: (context) => Scaffold(
-        body: TextButton(
-          onPressed: () => context.push(route),
-          child: Text(label),
-        ),
-      ),
-    );
-    await pump(
-      tester,
-      custom: GoRouter(
-        initialLocation: '/settings',
-        routes: [
-          StatefulShellRoute.indexedStack(
-            builder: (_, _, s) => shell = s,
-            branches: [
-              StatefulShellBranch(
-                routes: [
-                  GoRoute(path: '/', builder: (_, _) => const Text('home')),
-                ],
-              ),
-              StatefulShellBranch(
-                routes: [
-                  GoRoute(
-                    path: '/settings',
-                    builder: (_, _) => page('/settings/import', 'open'),
-                    routes: [
-                      GoRoute(
-                        path: 'import',
-                        builder: (_, _) => const CsvImportPage(),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-    await choose(tester);
-    await tapImport(tester);
-    await tester.tap(find.text('View items'));
-    await tester.pumpAndSettle();
-    expect(find.text('home'), findsOneWidget);
-
-    shell.goBranch(1);
-    await tester.pumpAndSettle();
-    expect(find.text('open'), findsOneWidget);
-    expect(find.byType(CsvImportPage), findsNothing);
   });
 }

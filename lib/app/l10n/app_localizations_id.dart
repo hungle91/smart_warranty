@@ -2571,6 +2571,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get restorePreviewUpdated => 'Diperbarui jika cadangan lebih baru';
 
   @override
+  String get csvResultToAdd => 'Akan ditambahkan';
+
+  @override
+  String get csvDiscardTitle => 'Buang data yang belum disimpan?';
+
+  @override
   String get csvResultAdded => 'Ditambahkan';
 
   @override
@@ -2578,9 +2584,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get csvResultErrors => 'Kesalahan';
-
-  @override
-  String get csvViewItems => 'Lihat barang';
 
   @override
   String get csvExporting => 'Mengekspor…';

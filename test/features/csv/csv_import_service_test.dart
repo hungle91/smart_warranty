@@ -184,6 +184,22 @@ void main() {
     },
   );
 
+  test('a dry run counts the rows and writes nothing', () async {
+    final result = await env.service.import(
+      analyzeCsv(utf8.encode('name,category\nTV,Garage things\nTV,\n')),
+      fallbackCurrency: 'VND',
+      displayName: _name,
+      dryRun: true,
+    );
+    final counts = (result as Ok<CsvImportResult>).value;
+    expect((counts.imported, counts.duplicates), (1, 1));
+    expect(await env.live(), isEmpty);
+    expect(
+      (await env.categories.list(includeHidden: true)).map((c) => c.name),
+      isNot(contains('Garage things')),
+    );
+  });
+
   test('importing the same file again skips every row by id', () async {
     const csv = 'id,name\n$_id1,TV\n$_id2,Fan\n';
     expect((await env.import(csv)).imported, 2);
