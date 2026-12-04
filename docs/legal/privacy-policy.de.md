@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-11-28 · Version 1.1
+**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-12-04 · Version 1.2
 
 Dies ist eine Übersetzung. Die Originalfassung ist die englische; sie hat bei Abweichungen Vorrang.
 
@@ -11,8 +11,8 @@ Smart Warranty („die App“) wird von Xocami Studio, Vietnam („wir“), hera
 ## 2. Zusammenfassung
 
 - Ihre Daten bleiben auf Ihrem Gerät. Wir betreiben keine Server, die Ihre Gegenstände, Fotos oder Dokumente speichern.
-- Es gibt kein Konto, keine Werbung, keine Analyse und keine Absturzberichte.
-- Dritte sind nur Google Play und RevenueCat, und zwar ausschließlich für Käufe.
+- Kein Konto, keine Werbung und keine Absturzberichte. Wir betreiben keine eigene Analyse, aber die Komponente Google ML Kit sendet Diagnose- und Nutzungsdaten an Google (Abschnitt 5).
+- In die App eingebundene Dritte sind Google Play und RevenueCat (Käufe) sowie Google ML Kit (Text- und Barcode-Erkennung).
 
 ## 3. Daten, die die App verarbeitet
 
@@ -26,6 +26,8 @@ Kamera: wird nur verwendet, wenn Sie einen Beleg oder Barcode scannen. Texterken
 
 Herstellersupport: Nur wenn du für einen Gegenstand den Herstellersupport öffnest, lädt die App das öffentliche Support-Verzeichnis für dein Land von unserer Website (smart-warranty.xocami.com). Die Anfrage enthält deinen Ländercode und, wie jede Web-Anfrage, deine IP-Adresse. Sie enthält weder deine Gegenstände noch andere Daten aus der App. Unser Webhoster kann übliche Zugriffsprotokolle speichern.
 
+Feedback und Teilen: Wenn Sie Feedback senden, zeigt die App zuerst die Angaben, die sie hinzufügt (Gerätemodell, Android-Version, App-Version, Sprache), und übernimmt sie nach Ihrer Bestätigung in einen Entwurf in Ihrer E-Mail-App. Wir erhalten sie samt Ihrer E-Mail-Adresse nur, wenn Sie die E-Mail absenden. Wenn Sie einen Gegenstand teilen, gehen Name, Marke, Modell, Kaufdatum, Preis, Händler und Garantiezeitraum an die gewählte App; Seriennummer, Rechnungsnummer und Notizen sind nicht enthalten.
+
 ## 4. Speicherung und Schutz
 
 Die Daten werden lokal gespeichert. Sensible Felder und Anhänge werden mit einem Schlüssel verschlüsselt, der durch den Android Keystore geschützt ist. Sie können die App-Sperre aktivieren (Biometrie oder Gerätezugangsdaten). Die App deaktiviert das Android-Cloud-Backup, sodass das System-Backup Ihre Daten nicht auf Google-Server kopiert.
@@ -34,6 +36,7 @@ Die Daten werden lokal gespeichert. Sensible Felder und Anhänge werden mit eine
 
 - **Google Play** verarbeitet Zahlungen und Abonnements nach der eigenen Datenschutzerklärung von Google.
 - **RevenueCat** (Kauf-SDK) erhält eine anonyme Kennung, Ihren Kauf- und Abonnementstatus sowie grundlegende Geräte- und App-Informationen, um Ihren Premium-Anspruch zu prüfen. Es erhält weder Ihre Gegenstände noch Fotos oder Dokumente.
+- **Google ML Kit** (Texterkennung und Barcode-Scan) verarbeitet Bilder auf Ihrem Gerät. Das SDK sendet Google Geräteinformationen (etwa Modell und Betriebssystemversion), App-Informationen, installationsbezogene Kennungen, Leistungs- und Konfigurationsdaten, Größen von Ein- und Ausgaben, Ereignistypen und Fehlercodes zur Diagnose und Nutzungsanalyse. Siehe [Googles Datenoffenlegung zu ML Kit](https://developers.google.com/ml-kit/android-data-disclosure).
 
 Wir verkaufen Ihre Daten nicht und geben sie nicht zu Werbezwecken weiter.
 
@@ -46,11 +49,11 @@ Sicherungsdateien (`.swbackup`), CSV-Dateien und PDF-Berichte werden nur auf Ihr
 - Kamera: Belege und Barcodes scannen.
 - Benachrichtigungen: Garantie- und Wartungserinnerungen.
 - Ausführung nach Geräteneustart: geplante Erinnerungen wiederherstellen.
-- Internet und Netzwerkstatus: Käufe prüfen; Laden des Support-Verzeichnisses, wenn du den Herstellersupport öffnest.
+- Internet und Netzwerkstatus: Käufe prüfen; Laden des Support-Verzeichnisses, wenn du den Herstellersupport öffnest; Diagnose- und Nutzungsdaten von Google ML Kit.
 
 ## 8. Speicherdauer und Löschung
 
-Die Daten bleiben auf Ihrem Gerät, bis Sie sie löschen. Gelöschte Gegenstände landen zunächst unter „Zuletzt gelöscht“, bevor sie endgültig entfernt werden. Beim Deinstallieren der App werden ihre lokalen Daten entfernt. Da wir keine Kopie haben, können wir verlorene Daten nicht wiederherstellen. Bitte erstellen Sie Backups.
+Die Daten bleiben auf Ihrem Gerät, bis Sie sie löschen. Gelöschte Gegenstände landen zunächst unter „Zuletzt gelöscht“, bevor sie endgültig entfernt werden. Beim Deinstallieren der App werden ihre lokalen Daten entfernt. Da wir keine Kopie haben, können wir verlorene Daten nicht wiederherstellen. Bitte erstellen Sie Backups. Einträge unter "Zuletzt gelöscht" werden nach 30 Tagen entfernt. Mit "Alle Daten löschen" in den Einstellungen können Sie auch alles löschen.
 
 ## 9. Ihre Rechte
 

@@ -1,6 +1,6 @@
 # Terma Perkhidmatan
 
-**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-11-25 · Versi 1.0
+**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-12-04 · Versi 1.1
 
 Ini ialah terjemahan. Versi asal ialah bahasa Inggeris, yang diutamakan jika terdapat percanggahan.
 
@@ -22,7 +22,7 @@ Data anda disimpan pada peranti anda dan milik anda. Kami tidak dapat mengakses 
 
 ## 5. Maklumat ialah bantuan, bukan nasihat
 
-Tarikh tamat waranti, keputusan OCR, jumlah dan laporan PDF adalah untuk rujukan sahaja. Ia bergantung pada apa yang anda masukkan dan pengecaman teks automatik yang boleh tersilap. Semak dokumen asal serta terma pengeluar atau penjual. Peringatan mungkin lewat atau tidak sampai, contohnya apabila sistem menjimatkan bateri atau anda mematikan pemberitahuan. Aplikasi tidak menggantikan resit asal anda atau bukti pembelian yang sah di sisi undang-undang.
+Tarikh tamat waranti, keputusan OCR, jumlah dan laporan PDF adalah untuk rujukan sahaja. Ia bergantung pada apa yang anda masukkan dan pengecaman teks automatik yang boleh tersilap. Semak dokumen asal serta terma pengeluar atau penjual. Peringatan mungkin lewat atau tidak sampai, contohnya apabila sistem menjimatkan bateri atau anda mematikan pemberitahuan. Aplikasi tidak menggantikan resit asal anda atau bukti pembelian yang sah di sisi undang-undang. Butiran hubungan sokongan jenama hanya untuk rujukan dan mungkin tidak lengkap atau lapuk; sahkan dengan jenama tersebut.
 
 ## 6. Pelan berbayar
 
@@ -38,7 +38,7 @@ Aplikasi, reka bentuk dan kandungannya milik Xocami Studio atau pemberi lesennya
 
 ## 9. Perkhidmatan pihak ketiga
 
-Google Play dan RevenueCat tertakluk kepada terma mereka sendiri. Kami tidak bertanggungjawab ke atasnya.
+Google Play dan RevenueCat tertakluk kepada terma mereka sendiri. Kami tidak bertanggungjawab ke atasnya. Perkara yang sama terpakai kepada Google ML Kit.
 
 ## 10. Penafian
 

@@ -1,13 +1,13 @@
 <h1>Gizlilik Politikası</h1>
-<p><strong>Smart Warranty</strong> · Yürürlük ve son güncelleme tarihi: 2026-11-28 · Sürüm 1.1</p>
+<p><strong>Smart Warranty</strong> · Yürürlük ve son güncelleme tarihi: 2026-12-04 · Sürüm 1.2</p>
 <p>Bu bir çeviridir. Orijinal sürüm İngilizcedir; tutarsızlık halinde İngilizce sürüm geçerlidir.</p>
 <h2>1. Biz kimiz</h2>
 <p>Smart Warranty (&quot;Uygulama&quot;), Vietnam'daki Xocami Studio (&quot;biz&quot;) tarafından yayımlanır. İletişim: <a href="mailto:support@xocami.com"><!--email_off-->support@xocami.com<!--/email_off--></a>.</p>
 <h2>2. Özet</h2>
 <ul>
 <li>Verileriniz cihazınızda kalır. Eşyalarınızı, fotoğraflarınızı veya belgelerinizi saklayan sunucularımız yoktur.</li>
-<li>Hesap, reklam, analiz veya çökme raporu yoktur.</li>
-<li>Tek üçüncü taraflar Google Play ve RevenueCat'tir ve yalnızca satın alma için kullanılır.</li>
+<li>Hesap, reklam veya çökme raporlaması yoktur. Kendi analitiğimizi yürütmüyoruz, ancak Google ML Kit bileşeni Google'a tanılama ve kullanım verileri gönderir (bölüm 5).</li>
+<li>Uygulamaya dahil üçüncü taraflar Google Play ve RevenueCat (satın alma) ile Google ML Kit'tir (metin ve barkod tanıma).</li>
 </ul>
 <h2>3. Uygulamanın işlediği veriler</h2>
 <p>Uygulama, girdiğiniz veya yakaladığınız verileri işler; hepsi cihazınızdadır:</p>
@@ -18,12 +18,14 @@
 </ul>
 <p>Kamera: yalnızca bir fiş veya barkod taradığınızda kullanılır. Metin tanıma (OCR) ve barkod okuma cihazınızda çalışır. Görüntüler bize veya herhangi bir üçüncü tarafa gönderilmez.</p>
 <p>Marka desteği: Uygulama, yalnızca bir eşya için Marka desteğini açtığında ülkenin herkese açık destek rehberini web sitemizden (smart-warranty.xocami.com) indirir. İstek, ülke kodunu ve her web isteğinde olduğu gibi IP adresini içerir. Eşyalarını veya Uygulamadaki başka bir veriyi içermez. Barındırma sağlayıcımız standart erişim kayıtlarını tutabilir.</p>
+<p>Geri bildirim ve paylaşım: geri bildirim gönderirken Uygulama önce ekleyeceği bilgileri (cihaz modeli, Android sürümü, Uygulama sürümü, dil) gösterir ve onayınızdan sonra bunları e-posta uygulamanızda bir taslağa koyar. Bunları e-posta adresinizle birlikte yalnızca o e-postayı gönderirseniz alırız. Bir eşyayı paylaştığınızda adı, markası, modeli, satın alma tarihi, fiyatı, satıcısı ve garanti süresi seçtiğiniz uygulamaya gider; seri numarası, fatura numarası ve notlar eklenmez.</p>
 <h2>4. Saklama ve koruma</h2>
 <p>Veriler yerel olarak saklanır. Hassas alanlar ve ek dosyalar, Android Keystore tarafından korunan bir anahtarla şifrelenir. Uygulama Kilidi'ni (biyometri veya cihaz kimlik bilgisi) açabilirsiniz. Uygulama Android bulut yedeklemesini kapatır; bu nedenle sistem yedeği verilerinizi Google sunucularına kopyalamaz.</p>
 <h2>5. Üçüncü taraflar</h2>
 <ul>
 <li><strong>Google Play</strong>, ödemeleri ve abonelikleri Google'ın kendi gizlilik politikasına göre işler.</li>
 <li><strong>RevenueCat</strong> (satın alma SDK'sı), premium hakkınızı doğrulamak için anonim bir tanımlayıcı, satın alma ve abonelik durumunuzu ve temel cihaz ile Uygulama bilgilerini alır. Eşyalarınızı, fotoğraflarınızı veya belgelerinizi almaz.</li>
+<li><strong>Google ML Kit</strong> (metin tanıma ve barkod tarama) görüntüleri cihazınızda işler. SDK'sı tanılama ve kullanım analizi için Google'a cihaz bilgisi (model ve işletim sistemi sürümü gibi), uygulama bilgisi, kuruluma özgü tanımlayıcılar, performans ve yapılandırma verileri, girdi ve çıktı boyutları, olay türleri ve hata kodları gönderir. Bkz. <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit veri açıklaması</a>.</li>
 </ul>
 <p>Verilerinizi satmayız ve reklam amacıyla paylaşmayız.</p>
 <h2>6. Yedekleme, dışa aktarma ve paylaşma</h2>
@@ -33,10 +35,10 @@
 <li>Kamera: fiş ve barkod tarama.</li>
 <li>Bildirimler: garanti ve bakım hatırlatıcıları.</li>
 <li>Cihaz yeniden başladıktan sonra çalışma: zamanlanmış hatırlatıcıları geri yükleme.</li>
-<li>İnternet ve ağ durumu: satın almaları doğrulama; Marka desteğini açtığında destek rehberinin indirilmesi.</li>
+<li>İnternet ve ağ durumu: satın almaları doğrulama; Marka desteğini açtığında destek rehberinin indirilmesi; Google ML Kit tanılama ve kullanım verileri.</li>
 </ul>
 <h2>8. Saklama süresi ve silme</h2>
-<p>Veriler, siz silene kadar cihazınızda kalır. Silinen eşyalar kalıcı olarak kaldırılmadan önce &quot;Son silinenler&quot;e gider. Uygulamayı kaldırmak yerel verilerini siler. Kopya tutmadığımız için kaybettiğiniz verileri kurtaramayız; lütfen yedek alın.</p>
+<p>Veriler, siz silene kadar cihazınızda kalır. Silinen eşyalar kalıcı olarak kaldırılmadan önce &quot;Son silinenler&quot;e gider. Uygulamayı kaldırmak yerel verilerini siler. Kopya tutmadığımız için kaybettiğiniz verileri kurtaramayız; lütfen yedek alın. &quot;Son silinenler&quot; içindeki öğeler 30 gün sonra kaldırılır. Ayarlar'daki &quot;Tüm verileri sil&quot; ile her şeyi de silebilirsiniz.</p>
 <h2>9. Haklarınız</h2>
 <p>Verileriniz cihazınızda olduğundan, bunları Uygulama içinde kendiniz görüntüleyebilir, düzenleyebilir, dışa aktarabilir ve silebilirsiniz. Yaşadığınız yere göre (örneğin GDPR kapsamında AB/Birleşik Krallık, CCPA kapsamında Kaliforniya) erişim, düzeltme, silme, kısıtlama, taşınabilirlik veya işlemeye itiraz hakkınız ve bir denetim makamına şikâyet hakkınız olabilir. Bize <a href="mailto:support@xocami.com"><!--email_off-->support@xocami.com<!--/email_off--></a> adresinden ulaşın. İkamet yerinizdeki emredici hükümler uygulanmaya devam eder.</p>
 <h2>10. Çocuklar</h2>

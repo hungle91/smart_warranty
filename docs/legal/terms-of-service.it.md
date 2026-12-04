@@ -1,6 +1,6 @@
 # Termini di servizio
 
-**Smart Warranty** · In vigore e aggiornati il: 2026-11-25 · Versione 1.0
+**Smart Warranty** · In vigore e aggiornati il: 2026-12-04 · Versione 1.1
 
 Questa è una traduzione. La versione originale è quella inglese, che prevale in caso di discrepanza.
 
@@ -22,7 +22,7 @@ I tuoi dati sono salvati sul tuo dispositivo e sono tuoi. Non possiamo accedervi
 
 ## 5. Le informazioni sono un aiuto, non una consulenza
 
-Le date di fine garanzia, i risultati dell'OCR, i totali e i report PDF sono solo indicativi. Dipendono da ciò che inserisci e da un riconoscimento automatico del testo che può sbagliare. Verifica i documenti originali e le condizioni del produttore o del venditore. I promemoria possono arrivare in ritardo o non arrivare, ad esempio quando il sistema risparmia batteria o disattivi le notifiche. L'App non sostituisce i tuoi scontrini originali né una prova d'acquisto legale.
+Le date di fine garanzia, i risultati dell'OCR, i totali e i report PDF sono solo indicativi. Dipendono da ciò che inserisci e da un riconoscimento automatico del testo che può sbagliare. Verifica i documenti originali e le condizioni del produttore o del venditore. I promemoria possono arrivare in ritardo o non arrivare, ad esempio quando il sistema risparmia batteria o disattivi le notifiche. L'App non sostituisce i tuoi scontrini originali né una prova d'acquisto legale. I contatti dell'assistenza delle marche sono solo indicativi e possono essere incompleti o non aggiornati; verificali presso la marca.
 
 ## 6. Piani a pagamento
 
@@ -38,7 +38,7 @@ L'App, il suo design e i suoi contenuti appartengono a Xocami Studio o ai suoi l
 
 ## 9. Servizi di terze parti
 
-Google Play e RevenueCat sono regolati dai propri termini. Non ne siamo responsabili.
+Google Play e RevenueCat sono regolati dai propri termini. Non ne siamo responsabili. Lo stesso vale per Google ML Kit.
 
 ## 10. Esclusione di garanzie
 

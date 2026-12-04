@@ -1,6 +1,6 @@
 # Dasar Privasi
 
-**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-11-28 · Versi 1.1
+**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-12-04 · Versi 1.2
 
 Ini ialah terjemahan. Versi asal ialah bahasa Inggeris, yang diutamakan jika terdapat percanggahan.
 
@@ -11,8 +11,8 @@ Smart Warranty ("Aplikasi") diterbitkan oleh Xocami Studio, Vietnam ("kami"). Hu
 ## 2. Ringkasan
 
 - Data anda kekal pada peranti anda. Kami tidak mempunyai pelayan yang menyimpan barang, foto atau dokumen anda.
-- Tiada akaun, iklan, analitik atau laporan ranap.
-- Satu-satunya pihak ketiga ialah Google Play dan RevenueCat, dan hanya untuk pembelian.
+- Tiada akaun, iklan atau laporan ranap. Kami tidak menjalankan analitik sendiri, tetapi komponen Google ML Kit menghantar data diagnostik dan penggunaan kepada Google (seksyen 5).
+- Pihak ketiga yang terbina dalam Aplikasi ialah Google Play dan RevenueCat (pembelian) serta Google ML Kit (pengecaman teks dan kod bar).
 
 ## 3. Data yang dikendalikan Aplikasi
 
@@ -26,6 +26,8 @@ Kamera: hanya digunakan apabila anda mengimbas resit atau kod bar. Pengecaman te
 
 Sokongan jenama: hanya apabila anda membuka Sokongan jenama untuk sesuatu item, Aplikasi memuat turun direktori sokongan awam untuk negara anda dari laman web kami (smart-warranty.xocami.com). Permintaan mengandungi kod negara anda dan, seperti mana-mana permintaan web, alamat IP anda. Ia tidak mengandungi item anda atau data lain daripada Aplikasi. Penyedia hos web kami mungkin menyimpan log akses biasa.
 
+Maklum balas dan perkongsian: apabila anda menghantar maklum balas, Aplikasi terlebih dahulu memaparkan butiran yang akan ditambah (model peranti, versi Android, versi Aplikasi, bahasa) dan, selepas anda mengesahkan, memasukkannya ke dalam draf pada aplikasi e-mel anda. Kami hanya menerimanya, bersama alamat e-mel anda, jika anda menghantar e-mel itu. Apabila anda berkongsi barang, nama, jenama, model, tarikh beli, harga, peruncit dan tempoh waranti dihantar kepada aplikasi pilihan anda; nombor siri, nombor invois dan nota tidak disertakan.
+
 ## 4. Penyimpanan dan perlindungan
 
 Data disimpan secara setempat. Medan sensitif dan fail lampiran disulitkan dengan kunci yang dilindungi oleh Android Keystore. Anda boleh mengaktifkan Kunci Aplikasi (biometrik atau bukti kelayakan peranti). Aplikasi melumpuhkan sandaran awan Android, jadi sandaran sistem tidak menyalin data anda ke pelayan Google.
@@ -34,6 +36,7 @@ Data disimpan secara setempat. Medan sensitif dan fail lampiran disulitkan denga
 
 - **Google Play** memproses pembayaran dan langganan mengikut dasar privasi Google sendiri.
 - **RevenueCat** (SDK pembelian) menerima pengecam tanpa nama, status pembelian dan langganan anda, serta maklumat asas peranti dan Aplikasi, untuk mengesahkan hak premium anda. Ia tidak menerima barang, foto atau dokumen anda.
+- **Google ML Kit** (pengecaman teks dan imbasan kod bar) memproses imej pada peranti anda. SDK-nya menghantar kepada Google maklumat peranti (seperti model dan versi OS), maklumat aplikasi, pengecam bagi setiap pemasangan, data prestasi dan konfigurasi, saiz input dan output, jenis peristiwa serta kod ralat, untuk diagnostik dan analisis penggunaan. Lihat [pendedahan data Google ML Kit](https://developers.google.com/ml-kit/android-data-disclosure).
 
 Kami tidak menjual data anda dan tidak berkongsinya untuk tujuan pengiklanan.
 
@@ -46,11 +49,11 @@ Fail sandaran (`.swbackup`), fail CSV dan laporan PDF hanya dicipta apabila anda
 - Kamera: mengimbas resit dan kod bar.
 - Pemberitahuan: peringatan waranti dan penyelenggaraan.
 - Berjalan selepas peranti dimulakan semula: memulihkan peringatan yang dijadualkan.
-- Internet dan status rangkaian: mengesahkan pembelian; memuat turun direktori sokongan jenama apabila anda membuka Sokongan jenama.
+- Internet dan status rangkaian: mengesahkan pembelian; memuat turun direktori sokongan jenama apabila anda membuka Sokongan jenama; data diagnostik dan penggunaan Google ML Kit.
 
 ## 8. Pengekalan dan pemadaman
 
-Data kekal pada peranti anda sehingga anda memadamnya. Barang yang dipadam masuk ke "Baru dipadam" sebelum dibuang sepenuhnya. Menyahpasang Aplikasi membuang data setempatnya. Oleh sebab kami tidak menyimpan salinan, kami tidak dapat memulihkan data yang hilang, jadi buat sandaran.
+Data kekal pada peranti anda sehingga anda memadamnya. Barang yang dipadam masuk ke "Baru dipadam" sebelum dibuang sepenuhnya. Menyahpasang Aplikasi membuang data setempatnya. Oleh sebab kami tidak menyimpan salinan, kami tidak dapat memulihkan data yang hilang, jadi buat sandaran. Item dalam "Baru dipadam" dibuang selepas 30 hari. Anda juga boleh memadam semuanya dengan "Padam semua data" dalam Tetapan.
 
 ## 9. Hak anda
 

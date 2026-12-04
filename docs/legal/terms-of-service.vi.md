@@ -1,6 +1,6 @@
 # Điều khoản dịch vụ
 
-**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 25/11/2026 · Phiên bản 1.0
+**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 04/12/2026 · Phiên bản 1.1
 
 Bản gốc là tiếng Anh. Nếu bản dịch khác bản gốc, bản tiếng Anh được ưu tiên.
 
@@ -22,7 +22,7 @@ Dữ liệu được lưu trên thiết bị của bạn và thuộc về bạn.
 
 ## 5. Thông tin chỉ mang tính hỗ trợ
 
-Ngày hết hạn bảo hành, kết quả OCR, tổng giá trị và báo cáo PDF chỉ để tham khảo. Chúng phụ thuộc vào dữ liệu bạn nhập và nhận dạng chữ tự động, có thể sai. Hãy kiểm tra chứng từ gốc và điều kiện của nhà sản xuất hoặc người bán. Lời nhắc có thể đến trễ hoặc không đến, ví dụ khi hệ thống tiết kiệm pin hoặc bạn tắt thông báo. Ứng dụng không thay thế hóa đơn gốc hay bằng chứng mua hàng hợp pháp.
+Ngày hết hạn bảo hành, kết quả OCR, tổng giá trị và báo cáo PDF chỉ để tham khảo. Chúng phụ thuộc vào dữ liệu bạn nhập và nhận dạng chữ tự động, có thể sai. Hãy kiểm tra chứng từ gốc và điều kiện của nhà sản xuất hoặc người bán. Lời nhắc có thể đến trễ hoặc không đến, ví dụ khi hệ thống tiết kiệm pin hoặc bạn tắt thông báo. Ứng dụng không thay thế hóa đơn gốc hay bằng chứng mua hàng hợp pháp. Thông tin liên hệ trong mục Hỗ trợ hãng chỉ để tham khảo, có thể thiếu hoặc đã cũ; hãy xác nhận lại với hãng.
 
 ## 6. Gói trả phí
 
@@ -38,7 +38,7 @@ Chúng tôi cấp cho bạn giấy phép cá nhân, không độc quyền, khôn
 
 ## 9. Dịch vụ bên thứ ba
 
-Google Play và RevenueCat chịu sự điều chỉnh của điều khoản riêng của họ. Chúng tôi không chịu trách nhiệm về các dịch vụ đó.
+Google Play và RevenueCat chịu sự điều chỉnh của điều khoản riêng của họ. Chúng tôi không chịu trách nhiệm về các dịch vụ đó. Điều này cũng áp dụng cho Google ML Kit.
 
 ## 10. Từ chối bảo đảm
 

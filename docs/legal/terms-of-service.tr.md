@@ -1,6 +1,6 @@
 # Hizmet Şartları
 
-**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-11-25 · Sürüm 1.0
+**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-12-04 · Sürüm 1.1
 
 Bu bir çeviridir. Orijinal sürüm İngilizcedir; tutarsızlık halinde İngilizce sürüm geçerlidir.
 
@@ -22,7 +22,7 @@ Verileriniz cihazınızda saklanır ve size aittir. Onlara erişemeyiz ve geri g
 
 ## 5. Bilgi bir yardımcıdır, tavsiye değildir
 
-Garanti bitiş tarihleri, OCR sonuçları, toplamlar ve PDF raporlar yalnızca bilgi amaçlıdır. Girdiğiniz verilere ve hata yapabilen otomatik metin tanımaya bağlıdır. Orijinal belgeleri ve üretici veya satıcının şartlarını kontrol edin. Hatırlatıcılar geç gelebilir veya hiç gelmeyebilir; örneğin sistem pil tasarrufu yaptığında veya bildirimleri kapattığınızda. Uygulama, orijinal fişlerinizin veya yasal satın alma kanıtının yerini tutmaz.
+Garanti bitiş tarihleri, OCR sonuçları, toplamlar ve PDF raporlar yalnızca bilgi amaçlıdır. Girdiğiniz verilere ve hata yapabilen otomatik metin tanımaya bağlıdır. Orijinal belgeleri ve üretici veya satıcının şartlarını kontrol edin. Hatırlatıcılar geç gelebilir veya hiç gelmeyebilir; örneğin sistem pil tasarrufu yaptığında veya bildirimleri kapattığınızda. Uygulama, orijinal fişlerinizin veya yasal satın alma kanıtının yerini tutmaz. Marka desteğindeki iletişim bilgileri yalnızca başvuru içindir; eksik veya güncel olmayabilir, markadan teyit edin.
 
 ## 6. Ücretli planlar
 
@@ -38,7 +38,7 @@ Uygulama, tasarımı ve içeriği Xocami Studio'ya veya lisans verenlerine aitti
 
 ## 9. Üçüncü taraf hizmetleri
 
-Google Play ve RevenueCat kendi şartlarına tabidir. Bunlardan sorumlu değiliz.
+Google Play ve RevenueCat kendi şartlarına tabidir. Bunlardan sorumlu değiliz. Aynısı Google ML Kit için de geçerlidir.
 
 ## 10. Garanti reddi
 

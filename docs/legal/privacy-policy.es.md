@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**Smart Warranty** · Vigente y actualizada por última vez: 2026-11-28 · Versión 1.1
+**Smart Warranty** · Vigente y actualizada por última vez: 2026-12-04 · Versión 1.2
 
 Esta es una traducción. La versión original es la inglesa, que prevalece en caso de discrepancia.
 
@@ -11,8 +11,8 @@ Smart Warranty («la App») es publicada por Xocami Studio, Vietnam («nosotros�
 ## 2. Resumen
 
 - Tus datos permanecen en tu dispositivo. No tenemos servidores que almacenen tus artículos, fotos ni documentos.
-- No hay cuenta, publicidad, analítica ni informes de fallos.
-- Los únicos terceros son Google Play y RevenueCat, y solo para las compras.
+- No hay cuenta, publicidad ni informes de fallos. No realizamos analítica propia, pero el componente Google ML Kit envía a Google datos de diagnóstico y de uso (sección 5).
+- Los terceros integrados en la App son Google Play y RevenueCat (compras) y Google ML Kit (reconocimiento de texto y códigos de barras).
 
 ## 3. Datos que trata la App
 
@@ -26,6 +26,8 @@ Cámara: se usa solo cuando escaneas un recibo o un código de barras. El recono
 
 Soporte de la marca: solo cuando abres Soporte de la marca de un artículo, la App descarga el directorio público de soporte de tu país desde nuestro sitio web (smart-warranty.xocami.com). La solicitud contiene el código de tu país y, como cualquier solicitud web, tu dirección IP. No contiene tus artículos ni otros datos de la App. Nuestro proveedor de alojamiento puede conservar registros de acceso estándar.
 
+Comentarios y compartir: al enviar comentarios, la App muestra primero los datos que añadirá (modelo del dispositivo, versión de Android, versión de la App, idioma) y, tras tu confirmación, los coloca en un borrador de tu app de correo. Solo los recibimos, junto con tu dirección de correo, si envías ese mensaje. Al compartir un artículo, su nombre, marca, modelo, fecha de compra, precio, tienda y periodo de garantía van a la app que elijas; no se incluyen el número de serie, el número de factura ni las notas.
+
 ## 4. Almacenamiento y protección
 
 Los datos se guardan en local. Los campos sensibles y los archivos adjuntos se cifran con una clave protegida por Android Keystore. Puedes activar el bloqueo de la App (biometría o credencial del dispositivo). La App desactiva la copia de seguridad en la nube de Android, así que la copia del sistema no envía tus datos a servidores de Google.
@@ -34,6 +36,7 @@ Los datos se guardan en local. Los campos sensibles y los archivos adjuntos se c
 
 - **Google Play** procesa pagos y suscripciones según la política de privacidad de Google.
 - **RevenueCat** (SDK de compras) recibe un identificador anónimo, el estado de tu compra y suscripción, e información básica del dispositivo y de la App, para verificar tu derecho premium. No recibe tus artículos, fotos ni documentos.
+- **Google ML Kit** (reconocimiento de texto y lectura de códigos de barras) procesa las imágenes en tu dispositivo. Su SDK envía a Google información del dispositivo (como modelo y versión del sistema), información de la app, identificadores por instalación, datos de rendimiento y configuración, tamaños de entrada y salida, tipos de evento y códigos de error, para diagnóstico y analítica de uso. Consulta la [divulgación de datos de ML Kit de Google](https://developers.google.com/ml-kit/android-data-disclosure).
 
 No vendemos tus datos ni los compartimos con fines publicitarios.
 
@@ -46,11 +49,11 @@ Los archivos de copia (`.swbackup`), los CSV y los informes PDF solo se crean cu
 - Cámara: escanear recibos y códigos de barras.
 - Notificaciones: recordatorios de garantía y mantenimiento.
 - Ejecutarse al reiniciar el dispositivo: restaurar los recordatorios programados.
-- Internet y estado de la red: verificar compras; descarga del directorio de soporte cuando abres Soporte de la marca.
+- Internet y estado de la red: verificar compras; descarga del directorio de soporte cuando abres Soporte de la marca; datos de diagnóstico y de uso de Google ML Kit.
 
 ## 8. Conservación y eliminación
 
-Los datos permanecen en tu dispositivo hasta que los elimines. Los artículos eliminados pasan a «Eliminados recientemente» antes de borrarse del todo. Al desinstalar la App se eliminan sus datos locales. Como no guardamos copia, no podemos recuperar datos perdidos: haz copias de seguridad.
+Los datos permanecen en tu dispositivo hasta que los elimines. Los artículos eliminados pasan a «Eliminados recientemente» antes de borrarse del todo. Al desinstalar la App se eliminan sus datos locales. Como no guardamos copia, no podemos recuperar datos perdidos: haz copias de seguridad. Los elementos de "Eliminados recientemente" se borran a los 30 días. También puedes borrarlo todo con "Eliminar todos los datos" en Ajustes.
 
 ## 9. Tus derechos
 

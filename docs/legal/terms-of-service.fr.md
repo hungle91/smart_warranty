@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-**Smart Warranty** · En vigueur et mises à jour le : 2026-11-25 · Version 1.0
+**Smart Warranty** · En vigueur et mises à jour le : 2026-12-04 · Version 1.1
 
 Ce document est une traduction. La version originale est l'anglais, qui prévaut en cas de divergence.
 
@@ -22,7 +22,7 @@ Vos données sont stockées sur votre appareil et vous appartiennent. Nous ne po
 
 ## 5. L'information est une aide, pas un conseil
 
-Les dates de fin de garantie, les résultats de l'OCR, les totaux et les rapports PDF sont fournis à titre indicatif. Ils dépendent de ce que vous saisissez et d'une reconnaissance automatique de texte qui peut se tromper. Vérifiez les documents originaux et les conditions du fabricant ou du vendeur. Les rappels peuvent arriver en retard ou ne pas arriver, par exemple si le système économise la batterie ou si vous désactivez les notifications. L'Application ne remplace ni vos tickets originaux ni une preuve d'achat légale.
+Les dates de fin de garantie, les résultats de l'OCR, les totaux et les rapports PDF sont fournis à titre indicatif. Ils dépendent de ce que vous saisissez et d'une reconnaissance automatique de texte qui peut se tromper. Vérifiez les documents originaux et les conditions du fabricant ou du vendeur. Les rappels peuvent arriver en retard ou ne pas arriver, par exemple si le système économise la batterie ou si vous désactivez les notifications. L'Application ne remplace ni vos tickets originaux ni une preuve d'achat légale. Les coordonnées de l'assistance des marques sont données à titre indicatif et peuvent être incomplètes ou obsolètes ; vérifiez-les auprès de la marque.
 
 ## 6. Offres payantes
 
@@ -38,7 +38,7 @@ L'Application, sa conception et son contenu appartiennent à Xocami Studio ou à
 
 ## 9. Services tiers
 
-Google Play et RevenueCat sont régis par leurs propres conditions. Nous n'en sommes pas responsables.
+Google Play et RevenueCat sont régis par leurs propres conditions. Nous n'en sommes pas responsables. Il en va de même pour Google ML Kit.
 
 ## 10. Exclusion de garanties
 

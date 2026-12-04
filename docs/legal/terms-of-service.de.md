@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-11-25 · Version 1.0
+**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-12-04 · Version 1.1
 
 Dies ist eine Übersetzung. Die Originalfassung ist die englische; sie hat bei Abweichungen Vorrang.
 
@@ -22,7 +22,7 @@ Ihre Daten werden auf Ihrem Gerät gespeichert und gehören Ihnen. Wir können w
 
 ## 5. Informationen sind eine Hilfe, keine Beratung
 
-Garantieenddaten, OCR-Ergebnisse, Summen und PDF-Berichte dienen nur als Orientierung. Sie hängen von Ihren Eingaben und einer automatischen Texterkennung ab, die Fehler machen kann. Prüfen Sie die Originaldokumente und die Bedingungen des Herstellers oder Verkäufers. Erinnerungen können verspätet oder gar nicht ankommen, etwa wenn das System Akku spart oder Sie Benachrichtigungen deaktivieren. Die App ersetzt weder Ihre Originalbelege noch einen rechtlichen Kaufnachweis.
+Garantieenddaten, OCR-Ergebnisse, Summen und PDF-Berichte dienen nur als Orientierung. Sie hängen von Ihren Eingaben und einer automatischen Texterkennung ab, die Fehler machen kann. Prüfen Sie die Originaldokumente und die Bedingungen des Herstellers oder Verkäufers. Erinnerungen können verspätet oder gar nicht ankommen, etwa wenn das System Akku spart oder Sie Benachrichtigungen deaktivieren. Die App ersetzt weder Ihre Originalbelege noch einen rechtlichen Kaufnachweis. Kontaktdaten im Markensupport dienen nur zur Orientierung und können unvollständig oder veraltet sein; prüfen Sie sie beim Hersteller.
 
 ## 6. Kostenpflichtige Tarife
 
@@ -38,7 +38,7 @@ Die App, ihr Design und ihre Inhalte gehören Xocami Studio oder dessen Lizenzge
 
 ## 9. Dienste Dritter
 
-Für Google Play und RevenueCat gelten deren eigene Bedingungen. Wir sind dafür nicht verantwortlich.
+Für Google Play und RevenueCat gelten deren eigene Bedingungen. Wir sind dafür nicht verantwortlich. Das Gleiche gilt für Google ML Kit.
 
 ## 10. Haftungsausschluss für Gewährleistung
 

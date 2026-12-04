@@ -1,6 +1,6 @@
 # Ketentuan Layanan
 
-**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-11-25 · Versi 1.0
+**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-12-04 · Versi 1.1
 
 Ini adalah terjemahan. Versi aslinya adalah bahasa Inggris, yang berlaku jika ada perbedaan.
 
@@ -22,7 +22,7 @@ Data Anda disimpan di perangkat Anda dan menjadi milik Anda. Kami tidak dapat me
 
 ## 5. Informasi adalah alat bantu, bukan nasihat
 
-Tanggal berakhirnya garansi, hasil OCR, total, dan laporan PDF hanya untuk referensi. Semuanya bergantung pada data yang Anda masukkan dan pengenalan teks otomatis yang bisa keliru. Periksa dokumen asli dan ketentuan produsen atau penjual. Pengingat dapat terlambat atau tidak sampai, misalnya saat sistem menghemat baterai atau Anda mematikan notifikasi. Aplikasi tidak menggantikan struk asli Anda maupun bukti pembelian yang sah secara hukum.
+Tanggal berakhirnya garansi, hasil OCR, total, dan laporan PDF hanya untuk referensi. Semuanya bergantung pada data yang Anda masukkan dan pengenalan teks otomatis yang bisa keliru. Periksa dokumen asli dan ketentuan produsen atau penjual. Pengingat dapat terlambat atau tidak sampai, misalnya saat sistem menghemat baterai atau Anda mematikan notifikasi. Aplikasi tidak menggantikan struk asli Anda maupun bukti pembelian yang sah secara hukum. Kontak pada dukungan merek hanya untuk referensi dan bisa tidak lengkap atau usang; pastikan ke pihak merek.
 
 ## 6. Paket berbayar
 
@@ -38,7 +38,7 @@ Aplikasi, desain, dan kontennya adalah milik Xocami Studio atau pemberi lisensin
 
 ## 9. Layanan pihak ketiga
 
-Google Play dan RevenueCat tunduk pada ketentuan mereka masing-masing. Kami tidak bertanggung jawab atas keduanya.
+Google Play dan RevenueCat tunduk pada ketentuan mereka masing-masing. Kami tidak bertanggung jawab atas keduanya. Hal yang sama berlaku untuk Google ML Kit.
 
 ## 10. Penafian
 

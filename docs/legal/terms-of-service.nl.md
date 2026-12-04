@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-11-25 · Versie 1.0
+**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-12-04 · Versie 1.1
 
 Dit is een vertaling. De oorspronkelijke versie is het Engels en heeft voorrang bij verschillen.
 
@@ -22,7 +22,7 @@ Je gegevens staan op je apparaat en zijn van jou. Wij hebben er geen toegang toe
 
 ## 5. Informatie is een hulpmiddel, geen advies
 
-Einddatums van garanties, OCR-resultaten, totalen en pdf-rapporten zijn alleen ter indicatie. Ze hangen af van wat je invoert en van automatische tekstherkenning, die fouten kan maken. Controleer de originele documenten en de voorwaarden van de fabrikant of verkoper. Herinneringen kunnen te laat komen of uitblijven, bijvoorbeeld wanneer het systeem accu bespaart of je meldingen uitzet. De App vervangt je originele bonnetjes of een wettelijk aankoopbewijs niet.
+Einddatums van garanties, OCR-resultaten, totalen en pdf-rapporten zijn alleen ter indicatie. Ze hangen af van wat je invoert en van automatische tekstherkenning, die fouten kan maken. Controleer de originele documenten en de voorwaarden van de fabrikant of verkoper. Herinneringen kunnen te laat komen of uitblijven, bijvoorbeeld wanneer het systeem accu bespaart of je meldingen uitzet. De App vervangt je originele bonnetjes of een wettelijk aankoopbewijs niet. Contactgegevens bij merkondersteuning zijn alleen ter referentie en kunnen onvolledig of verouderd zijn; controleer ze bij het merk.
 
 ## 6. Betaalde abonnementen
 
@@ -38,7 +38,7 @@ De App, het ontwerp en de inhoud zijn eigendom van Xocami Studio of zijn licenti
 
 ## 9. Diensten van derden
 
-Google Play en RevenueCat vallen onder hun eigen voorwaarden. Wij zijn daar niet verantwoordelijk voor.
+Google Play en RevenueCat vallen onder hun eigen voorwaarden. Wij zijn daar niet verantwoordelijk voor. Hetzelfde geldt voor Google ML Kit.
 
 ## 10. Uitsluiting van garanties
 

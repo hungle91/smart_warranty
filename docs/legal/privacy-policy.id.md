@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-11-28 · Versi 1.1
+**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-12-04 · Versi 1.2
 
 Ini adalah terjemahan. Versi aslinya adalah bahasa Inggris, yang berlaku jika ada perbedaan.
 
@@ -11,8 +11,8 @@ Smart Warranty ("Aplikasi") diterbitkan oleh Xocami Studio, Vietnam ("kami"). Ko
 ## 2. Ringkasan
 
 - Data Anda tetap di perangkat Anda. Kami tidak memiliki server yang menyimpan barang, foto, atau dokumen Anda.
-- Tidak ada akun, iklan, analitik, atau laporan kerusakan.
-- Satu-satunya pihak ketiga adalah Google Play dan RevenueCat, hanya untuk pembelian.
+- Tidak ada akun, iklan, atau laporan crash. Kami tidak menjalankan analitik sendiri, tetapi komponen Google ML Kit mengirim data diagnostik dan penggunaan ke Google (bagian 5).
+- Pihak ketiga yang tertanam dalam Aplikasi adalah Google Play dan RevenueCat (pembelian) serta Google ML Kit (pengenalan teks dan kode batang).
 
 ## 3. Data yang ditangani Aplikasi
 
@@ -26,6 +26,8 @@ Kamera: hanya digunakan saat Anda memindai struk atau barcode. Pengenalan teks (
 
 Dukungan merek: hanya saat Anda membuka Dukungan merek untuk suatu barang, Aplikasi mengunduh direktori dukungan publik untuk negara Anda dari situs web kami (smart-warranty.xocami.com). Permintaan berisi kode negara Anda dan, seperti permintaan web lainnya, alamat IP Anda. Permintaan tidak berisi barang Anda atau data lain dari Aplikasi. Penyedia hosting kami dapat menyimpan log akses standar.
 
+Masukan dan berbagi: saat Anda mengirim masukan, Aplikasi lebih dulu menampilkan rincian yang akan ditambahkan (model perangkat, versi Android, versi Aplikasi, bahasa) dan, setelah Anda mengonfirmasi, memasukkannya ke draf di aplikasi email Anda. Kami hanya menerimanya, beserta alamat email Anda, jika Anda mengirim email tersebut. Saat Anda membagikan barang, nama, merek, model, tanggal beli, harga, toko, dan masa garansi diteruskan ke aplikasi pilihan Anda; nomor seri, nomor faktur, dan catatan tidak disertakan.
+
 ## 4. Penyimpanan dan perlindungan
 
 Data disimpan secara lokal. Kolom sensitif dan berkas lampiran dienkripsi dengan kunci yang dilindungi Android Keystore. Anda dapat mengaktifkan Kunci Aplikasi (biometrik atau kredensial perangkat). Aplikasi menonaktifkan pencadangan cloud Android, sehingga pencadangan sistem tidak menyalin data Anda ke server Google.
@@ -34,6 +36,7 @@ Data disimpan secara lokal. Kolom sensitif dan berkas lampiran dienkripsi dengan
 
 - **Google Play** memproses pembayaran dan langganan sesuai kebijakan privasi Google sendiri.
 - **RevenueCat** (SDK pembelian) menerima pengenal anonim, status pembelian dan langganan Anda, serta informasi dasar perangkat dan Aplikasi, untuk memverifikasi hak premium Anda. RevenueCat tidak menerima barang, foto, atau dokumen Anda.
+- **Google ML Kit** (pengenalan teks dan pemindaian kode batang) memproses gambar di perangkat Anda. SDK-nya mengirim ke Google informasi perangkat (seperti model dan versi OS), informasi aplikasi, pengenal per instalasi, data performa dan konfigurasi, ukuran masukan dan keluaran, jenis peristiwa, serta kode galat, untuk diagnostik dan analisis penggunaan. Lihat [pengungkapan data Google ML Kit](https://developers.google.com/ml-kit/android-data-disclosure).
 
 Kami tidak menjual data Anda dan tidak membagikannya untuk keperluan iklan.
 
@@ -46,11 +49,11 @@ Berkas cadangan (`.swbackup`), berkas CSV, dan laporan PDF hanya dibuat saat And
 - Kamera: memindai struk dan barcode.
 - Notifikasi: pengingat garansi dan perawatan.
 - Berjalan setelah perangkat dimulai ulang: memulihkan pengingat terjadwal.
-- Internet dan status jaringan: memverifikasi pembelian; mengunduh direktori dukungan merek saat Anda membuka Dukungan merek.
+- Internet dan status jaringan: memverifikasi pembelian; mengunduh direktori dukungan merek saat Anda membuka Dukungan merek; data diagnostik dan penggunaan Google ML Kit.
 
 ## 8. Penyimpanan dan penghapusan
 
-Data tetap di perangkat Anda sampai Anda menghapusnya. Barang yang dihapus masuk ke "Baru dihapus" sebelum dihapus permanen. Menghapus instalasi Aplikasi menghapus data lokalnya. Karena kami tidak menyimpan salinan, kami tidak dapat memulihkan data yang hilang, jadi buatlah cadangan.
+Data tetap di perangkat Anda sampai Anda menghapusnya. Barang yang dihapus masuk ke "Baru dihapus" sebelum dihapus permanen. Menghapus instalasi Aplikasi menghapus data lokalnya. Karena kami tidak menyimpan salinan, kami tidak dapat memulihkan data yang hilang, jadi buatlah cadangan. Item di "Baru dihapus" dihilangkan setelah 30 hari. Anda juga dapat menghapus semuanya lewat "Hapus semua data" di Pengaturan.
 
 ## 9. Hak Anda
 

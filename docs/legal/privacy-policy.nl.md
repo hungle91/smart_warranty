@@ -1,6 +1,6 @@
 # Privacybeleid
 
-**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-11-28 · Versie 1.1
+**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-12-04 · Versie 1.2
 
 Dit is een vertaling. De oorspronkelijke versie is het Engels en heeft voorrang bij verschillen.
 
@@ -11,8 +11,8 @@ Smart Warranty ("de App") wordt uitgegeven door Xocami Studio, Vietnam ("wij"). 
 ## 2. Samenvatting
 
 - Je gegevens blijven op je apparaat. Wij hebben geen servers die je spullen, foto's of documenten opslaan.
-- Er is geen account, reclame, analyse of crashrapportage.
-- De enige derde partijen zijn Google Play en RevenueCat, en alleen voor aankopen.
+- Er is geen account, geen reclame en geen crashrapportage. We voeren zelf geen analyse uit, maar het onderdeel Google ML Kit stuurt diagnose- en gebruiksgegevens naar Google (paragraaf 5).
+- De ingebouwde derde partijen zijn Google Play en RevenueCat (aankopen) en Google ML Kit (tekst- en barcodeherkenning).
 
 ## 3. Gegevens die de App verwerkt
 
@@ -26,6 +26,8 @@ Camera: alleen gebruikt wanneer je een bon of barcode scant. Tekstherkenning (OC
 
 Merkondersteuning: alleen wanneer je Merkondersteuning voor een item opent, downloadt de App het openbare supportoverzicht voor jouw land van onze website (smart-warranty.xocami.com). Het verzoek bevat je landcode en, zoals elk webverzoek, je IP-adres. Het bevat geen items of andere gegevens uit de App. Onze webhost kan standaard toegangslogs bewaren.
 
+Feedback en delen: als je feedback stuurt, toont de App eerst de gegevens die worden toegevoegd (toestelmodel, Android-versie, App-versie, taal) en zet ze na je bevestiging in een concept in je e-mailapp. We ontvangen ze, met je e-mailadres, alleen als je die e-mail verstuurt. Als je een item deelt, gaan naam, merk, model, aankoopdatum, prijs, verkoper en garantieperiode naar de gekozen app; serienummer, factuurnummer en notities worden niet meegestuurd.
+
 ## 4. Opslag en bescherming
 
 Gegevens worden lokaal opgeslagen. Gevoelige velden en bijlagen worden versleuteld met een sleutel die door de Android Keystore wordt beschermd. Je kunt de App-vergrendeling inschakelen (biometrie of apparaatgegevens). De App schakelt de Android-cloudback-up uit, dus de systeemback-up kopieert je gegevens niet naar Google-servers.
@@ -34,6 +36,7 @@ Gegevens worden lokaal opgeslagen. Gevoelige velden en bijlagen worden versleute
 
 - **Google Play** verwerkt betalingen en abonnementen volgens het eigen privacybeleid van Google.
 - **RevenueCat** (aankoop-SDK) ontvangt een anonieme identificatie, de status van je aankopen en abonnementen en basisinformatie over apparaat en App, om je premiumrecht te controleren. Het ontvangt je spullen, foto's of documenten niet.
+- **Google ML Kit** (tekstherkenning en barcodescannen) verwerkt afbeeldingen op je toestel. De SDK stuurt Google toestelinformatie (zoals model en OS-versie), app-informatie, ID's per installatie, prestatie- en configuratiegegevens, groottes van invoer en uitvoer, gebeurtenistypen en foutcodes, voor diagnose en gebruiksanalyse. Zie de [gegevensverklaring van Google ML Kit](https://developers.google.com/ml-kit/android-data-disclosure).
 
 Wij verkopen je gegevens niet en delen ze niet voor reclamedoeleinden.
 
@@ -46,11 +49,11 @@ Back-upbestanden (`.swbackup`), CSV-bestanden en pdf-rapporten worden alleen gem
 - Camera: bonnetjes en barcodes scannen.
 - Meldingen: herinneringen voor garantie en onderhoud.
 - Uitvoeren na herstart van het apparaat: geplande herinneringen herstellen.
-- Internet en netwerkstatus: aankopen controleren; het supportoverzicht downloaden wanneer je Merkondersteuning opent.
+- Internet en netwerkstatus: aankopen controleren; het supportoverzicht downloaden wanneer je Merkondersteuning opent; diagnose- en gebruiksgegevens van Google ML Kit.
 
 ## 8. Bewaring en verwijdering
 
-Gegevens blijven op je apparaat totdat je ze verwijdert. Verwijderde items gaan eerst naar "Recent verwijderd" voordat ze definitief worden gewist. Als je de App verwijdert, worden de lokale gegevens ervan gewist. Omdat wij geen kopie hebben, kunnen we verloren gegevens niet herstellen. Maak dus back-ups.
+Gegevens blijven op je apparaat totdat je ze verwijdert. Verwijderde items gaan eerst naar "Onlangs verwijderd" voordat ze definitief worden gewist. Als je de App verwijdert, worden de lokale gegevens ervan gewist. Omdat wij geen kopie hebben, kunnen we verloren gegevens niet herstellen. Maak dus back-ups. Items in "Onlangs verwijderd" worden na 30 dagen gewist. Je kunt ook alles wissen met "Alle gegevens verwijderen" in Instellingen.
 
 ## 9. Je rechten
 

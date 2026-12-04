@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Smart Warranty** · Effective and last updated: 2026-11-25 · Version 1.0
+**Smart Warranty** · Effective and last updated: 2026-12-04 · Version 1.1
 
 This is the original version. If a translation differs from it, the English version prevails.
 
@@ -22,7 +22,7 @@ Your data is stored on your device. You own it. We cannot access or recover it. 
 
 ## 5. Information is an aid, not advice
 
-Warranty end dates, OCR results, totals and PDF reports are for reference only. They depend on what you enter and on automatic text recognition, which can be wrong. Check the original documents and the manufacturer or seller's terms. Reminders may be late or not delivered, for example when the system saves battery or you turn notifications off. The App does not replace your original receipts or a legal proof of purchase.
+Warranty end dates, OCR results, totals and PDF reports are for reference only. They depend on what you enter and on automatic text recognition, which can be wrong. Check the original documents and the manufacturer or seller's terms. Reminders may be late or not delivered, for example when the system saves battery or you turn notifications off. The App does not replace your original receipts or a legal proof of purchase. Brand support contact details are for reference only and may be incomplete or out of date; check them with the brand.
 
 ## 6. Paid plans
 
@@ -38,7 +38,7 @@ The App, its design and its content belong to Xocami Studio or its licensors. Yo
 
 ## 9. Third-party services
 
-Google Play and RevenueCat are governed by their own terms. We are not responsible for them.
+Google Play and RevenueCat are governed by their own terms. We are not responsible for them. The same applies to Google ML Kit.
 
 ## 10. Disclaimer
 

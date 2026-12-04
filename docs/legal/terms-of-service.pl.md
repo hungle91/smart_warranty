@@ -1,6 +1,6 @@
 # Regulamin
 
-**Smart Warranty** · Obowiązuje i zaktualizowany: 2026-11-25 · Wersja 1.0
+**Smart Warranty** · Obowiązuje i zaktualizowany: 2026-12-04 · Wersja 1.1
 
 To jest tłumaczenie. Wersją oryginalną jest angielska i to ona ma pierwszeństwo w razie rozbieżności.
 
@@ -22,7 +22,7 @@ Twoje dane są przechowywane na Twoim urządzeniu i należą do Ciebie. Nie moż
 
 ## 5. Informacje są pomocą, nie poradą
 
-Daty końca gwarancji, wyniki OCR, sumy i raporty PDF mają charakter orientacyjny. Zależą od wprowadzonych przez Ciebie danych i automatycznego rozpoznawania tekstu, które może się mylić. Sprawdź oryginalne dokumenty oraz warunki producenta lub sprzedawcy. Przypomnienia mogą docierać z opóźnieniem lub wcale, na przykład gdy system oszczędza baterię lub wyłączysz powiadomienia. Aplikacja nie zastępuje oryginalnych paragonów ani prawnego dowodu zakupu.
+Daty końca gwarancji, wyniki OCR, sumy i raporty PDF mają charakter orientacyjny. Zależą od wprowadzonych przez Ciebie danych i automatycznego rozpoznawania tekstu, które może się mylić. Sprawdź oryginalne dokumenty oraz warunki producenta lub sprzedawcy. Przypomnienia mogą docierać z opóźnieniem lub wcale, na przykład gdy system oszczędza baterię lub wyłączysz powiadomienia. Aplikacja nie zastępuje oryginalnych paragonów ani prawnego dowodu zakupu. Dane kontaktowe w pomocy marek mają charakter orientacyjny i mogą być niepełne lub nieaktualne; sprawdź je u producenta.
 
 ## 6. Plany płatne
 
@@ -38,7 +38,7 @@ Aplikacja, jej projekt i treści należą do Xocami Studio lub jego licencjodawc
 
 ## 9. Usługi stron trzecich
 
-Google Play i RevenueCat podlegają własnym warunkom. Nie odpowiadamy za nie.
+Google Play i RevenueCat podlegają własnym warunkom. Nie odpowiadamy za nie. To samo dotyczy Google ML Kit.
 
 ## 10. Wyłączenie gwarancji
 
