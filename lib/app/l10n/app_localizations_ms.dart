@@ -2627,4 +2627,47 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Simpan juga';
+
+  @override
+  String get fieldResponsible => 'Orang bertanggungjawab';
+
+  @override
+  String get noResponsible => 'Belum ditetapkan';
+
+  @override
+  String get householdTitle => 'Ahli isi rumah';
+
+  @override
+  String get householdLocalNote =>
+      'Disimpan pada telefon ini sahaja, tidak disegerakkan.';
+
+  @override
+  String get householdEmpty => 'Belum ada ahli';
+
+  @override
+  String get newMemberTitle => 'Ahli baharu';
+
+  @override
+  String get editMemberTitle => 'Edit ahli';
+
+  @override
+  String get memberRoleLabel => 'Peranan (pilihan)';
+
+  @override
+  String get errRoleTooLong => 'Peranan mestilah 40 aksara atau kurang';
+
+  @override
+  String get csvRowMemberTooLong =>
+      'Nama orang bertanggungjawab terlalu panjang';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang tidak lagi mempunyai orang bertanggungjawab.',
+      zero: 'Tiada barang yang terjejas.',
+    );
+    return '$_temp0';
+  }
 }

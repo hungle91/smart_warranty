@@ -757,5 +757,16 @@
   "codeKeepCode": "Yine de bu kodu kullan",
   "noWarrantyTitle": "Henüz garanti süresi yok",
   "noWarrantyBody": "Uygulama bu eşya için hatırlatma göndermeyecek.",
-  "noWarrantySave": "Yine de kaydet"
+  "noWarrantySave": "Yine de kaydet",
+  "fieldResponsible": "Sorumlu kişi",
+  "noResponsible": "Kimse atanmadı",
+  "householdTitle": "Hane üyeleri",
+  "householdLocalNote": "Yalnızca bu telefonda saklanır, eşitlenmez.",
+  "householdEmpty": "Henüz üye yok",
+  "newMemberTitle": "Yeni üye",
+  "editMemberTitle": "Üyeyi düzenle",
+  "memberRoleLabel": "Rol (isteğe bağlı)",
+  "errRoleTooLong": "Rol en fazla 40 karakter olabilir",
+  "csvRowMemberTooLong": "Sorumlu kişinin adı çok uzun",
+  "memberDeleteBody": "{count, plural, =0{Hiçbir eşya etkilenmez.} =1{1 eşyanın sorumlusu kaldırılacak.} other{{count} eşyanın sorumlusu kaldırılacak.}}"
 }

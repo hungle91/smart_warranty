@@ -10,6 +10,7 @@ String csvFieldLabel(AppLocalizations l, CsvField f) => switch (f) {
   CsvField.name => l.csvFieldName,
   CsvField.category => l.csvFieldCategory,
   CsvField.room => l.csvFieldRoom,
+  CsvField.responsible => l.fieldResponsible,
   CsvField.brand => l.csvFieldBrand,
   CsvField.model => l.csvFieldModel,
   CsvField.serial => l.csvFieldSerial,
@@ -38,6 +39,7 @@ String csvReasonText(AppLocalizations l, Enum reason) => switch (reason) {
   CsvRowError.monthsUnreadable => l.csvRowMonthsUnreadable,
   CsvRowError.categoryNameTooLong => l.csvRowCategoryTooLong,
   CsvRowError.roomNameTooLong => l.csvRowRoomTooLong,
+  CsvRowError.memberNameTooLong => l.csvRowMemberTooLong,
   _ => l.errGeneric,
 };
 

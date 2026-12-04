@@ -757,5 +757,16 @@
   "codeKeepCode": "このコードをそのまま使う",
   "noWarrantyTitle": "保証期間が未入力です",
   "noWarrantyBody": "この持ち物のリマインダーは届きません。",
-  "noWarrantySave": "このまま保存"
+  "noWarrantySave": "このまま保存",
+  "fieldResponsible": "担当者",
+  "noResponsible": "担当者なし",
+  "householdTitle": "家族のメンバー",
+  "householdLocalNote": "この端末にのみ保存され、同期されません。",
+  "householdEmpty": "メンバーはまだいません",
+  "newMemberTitle": "新しいメンバー",
+  "editMemberTitle": "メンバーを編集",
+  "memberRoleLabel": "役割（任意）",
+  "errRoleTooLong": "役割は40文字以内にしてください",
+  "csvRowMemberTooLong": "担当者の名前が長すぎます",
+  "memberDeleteBody": "{count, plural, =0{影響を受けるアイテムはありません。} other{{count}件のアイテムの担当者が解除されます。}}"
 }

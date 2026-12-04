@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../../attachments/application/attachment_share_controller.dart';
+import '../../household/domain/member_repository.dart';
 import '../../items/domain/item_repository.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/domain/classifier_repository.dart';
@@ -15,6 +16,7 @@ class CsvExportService {
     required this.items,
     required this.categories,
     required this.rooms,
+    required this.members,
     required this.exporter,
     required this.dir,
     required this.sharer,
@@ -25,6 +27,7 @@ class CsvExportService {
   final ItemRepository items;
   final ClassifierRepository categories;
   final ClassifierRepository rooms;
+  final MemberRepository members;
   final CsvExporter exporter;
   final Directory dir;
   final FileSharer sharer;
@@ -46,6 +49,7 @@ class CsvExportService {
         all,
         categoryNames: categoryNames,
         roomNames: await _names(rooms, displayName),
+        memberNames: {for (final m in await members.list()) m.id: m.name},
         today: now,
         expiringSoonDays: expiringSoonDays(),
         delimiter: delimiter,

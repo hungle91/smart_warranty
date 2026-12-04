@@ -2627,4 +2627,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Tetap simpan';
+
+  @override
+  String get fieldResponsible => 'Penanggung jawab';
+
+  @override
+  String get noResponsible => 'Belum ditentukan';
+
+  @override
+  String get householdTitle => 'Anggota keluarga';
+
+  @override
+  String get householdLocalNote =>
+      'Hanya disimpan di ponsel ini, tidak disinkronkan.';
+
+  @override
+  String get householdEmpty => 'Belum ada anggota';
+
+  @override
+  String get newMemberTitle => 'Anggota baru';
+
+  @override
+  String get editMemberTitle => 'Ubah anggota';
+
+  @override
+  String get memberRoleLabel => 'Peran (opsional)';
+
+  @override
+  String get errRoleTooLong => 'Peran maksimal 40 karakter';
+
+  @override
+  String get csvRowMemberTooLong => 'Nama penanggung jawab terlalu panjang';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang tidak lagi memiliki penanggung jawab.',
+      zero: 'Tidak ada barang yang terpengaruh.',
+    );
+    return '$_temp0';
+  }
 }

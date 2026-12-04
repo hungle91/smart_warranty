@@ -31,6 +31,20 @@ class Rooms extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('MemberRow')
+@TableIndex(name: 'idx_household_members_name', columns: {#name}, unique: true)
+class HouseholdMembers extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().customConstraint(
+    'NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 40)',
+  )();
+  TextColumn get role => text().nullable()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DataClassName('ItemRow')
 @TableIndex(name: 'idx_items_name', columns: {#name})
 @TableIndex(name: 'idx_items_warranty_end', columns: {#warrantyEnd})
@@ -65,7 +79,9 @@ class Items extends Table {
   IntColumn get warrantyMonths => integer().nullable()();
   IntColumn get warrantyEnd => integer().nullable()();
   BlobColumn get notesEnc => blob().nullable()();
-  TextColumn get responsibleMemberId => text().nullable()();
+  TextColumn get responsibleMemberId => text().nullable().customConstraint(
+    'REFERENCES household_members(id) ON DELETE SET NULL',
+  )();
   BoolColumn get remindersEnabled =>
       boolean().withDefault(const Constant(true))();
   TextColumn get reminderOffsetsOverride => text().nullable()();

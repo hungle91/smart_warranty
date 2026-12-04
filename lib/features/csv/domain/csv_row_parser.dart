@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../../../core/utils/money_format.dart' show currencyDigits;
+import '../../household/domain/household_member.dart';
 import '../../items/domain/item.dart';
 import '../../items/domain/item_validation.dart';
 import '../../items/domain/money.dart';
@@ -15,25 +16,28 @@ enum CsvRowError {
   monthsUnreadable,
   categoryNameTooLong,
   roomNameTooLong,
+  memberNameTooLong,
 }
 
 sealed class CsvRowOutcome {
   const CsvRowOutcome();
 }
 
-/// An item to add, still waiting for its id and its category and room.
+/// An item to add, still waiting for its id, category, room and member.
 class CsvDraft extends CsvRowOutcome {
   const CsvDraft({
     required this.item,
     this.id,
     this.categoryName,
     this.roomName,
+    this.memberName,
   });
 
   final Item item;
   final String? id;
   final String? categoryName;
   final String? roomName;
+  final String? memberName;
 }
 
 class CsvInvalidRow extends CsvRowOutcome {
@@ -111,6 +115,11 @@ CsvRowOutcome? parseCsvRow(
     errors.add(CsvRowError.roomNameTooLong);
   }
 
+  final member = text(CsvField.responsible);
+  if ((member?.length ?? 0) > memberNameMaxLength) {
+    errors.add(CsvRowError.memberNameTooLong);
+  }
+
   final item = Item(
     id: '',
     name: text(CsvField.name) ?? '',
@@ -136,6 +145,7 @@ CsvRowOutcome? parseCsvRow(
     id: text(CsvField.id),
     categoryName: category,
     roomName: room,
+    memberName: member,
   );
 }
 

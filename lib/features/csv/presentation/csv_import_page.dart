@@ -456,6 +456,7 @@ String? _draftValue(
     CsvField.name => item.name,
     CsvField.category => draft.categoryName,
     CsvField.room => draft.roomName,
+    CsvField.responsible => draft.memberName,
     CsvField.brand => item.brand,
     CsvField.model => item.model,
     CsvField.serial => item.serial,

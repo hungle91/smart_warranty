@@ -441,8 +441,8 @@ class DriftItemRepository implements ItemRepository {
       ? null
       : crypto.encryptField(plain, _table, column, id);
 
-  /// A form draft can outlive the category or room it names, and the foreign
-  /// key would then refuse the whole item.
+  /// A form draft can outlive the category, room or member it names, and the
+  /// foreign key would then refuse the whole item.
   Future<String?> _knownId(
     TableInfo<Table, Object?> table,
     GeneratedColumn<String> column,
@@ -467,6 +467,13 @@ class DriftItemRepository implements ItemRepository {
         await _knownId(_db.categories, _db.categories.id, i.categoryId),
       ),
       roomId: Value(await _knownId(_db.rooms, _db.rooms.id, i.roomId)),
+      responsibleMemberId: Value(
+        await _knownId(
+          _db.householdMembers,
+          _db.householdMembers.id,
+          i.responsibleMemberId,
+        ),
+      ),
       brand: Value(i.brand),
       model: Value(i.model),
       serialEnc: Value(await _enc(crypto, serial, 'serial_enc', i.id)),
@@ -574,6 +581,7 @@ class DriftItemRepository implements ItemRepository {
       name: row.name,
       categoryId: row.categoryId,
       roomId: row.roomId,
+      responsibleMemberId: row.responsibleMemberId,
       brand: row.brand,
       model: row.model,
       serial: serial,

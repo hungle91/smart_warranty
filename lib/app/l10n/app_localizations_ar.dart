@@ -2649,4 +2649,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'احفظ على أي حال';
+
+  @override
+  String get fieldResponsible => 'الشخص المسؤول';
+
+  @override
+  String get noResponsible => 'لم يُعيَّن أحد';
+
+  @override
+  String get householdTitle => 'أفراد الأسرة';
+
+  @override
+  String get householdLocalNote => 'محفوظ على هذا الهاتف فقط، دون مزامنة.';
+
+  @override
+  String get householdEmpty => 'لا يوجد أفراد بعد';
+
+  @override
+  String get newMemberTitle => 'فرد جديد';
+
+  @override
+  String get editMemberTitle => 'تعديل الفرد';
+
+  @override
+  String get memberRoleLabel => 'الدور (اختياري)';
+
+  @override
+  String get errRoleTooLong => 'يجب ألا يزيد الدور على 40 حرفًا';
+
+  @override
+  String get csvRowMemberTooLong => 'اسم الشخص المسؤول طويل جدًا';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيبقى $count غرض دون مسؤول.',
+      many: 'سيبقى $count غرضًا دون مسؤول.',
+      few: 'ستبقى $count أغراض دون مسؤول.',
+      two: 'سيبقى غرضان دون مسؤول.',
+      one: 'سيبقى غرض واحد دون مسؤول.',
+      zero: 'لن يتأثر أي غرض.',
+    );
+    return '$_temp0';
+  }
 }

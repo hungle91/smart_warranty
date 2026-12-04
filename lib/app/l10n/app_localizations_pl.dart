@@ -2666,4 +2666,49 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'Zapisz mimo to';
+
+  @override
+  String get fieldResponsible => 'Osoba odpowiedzialna';
+
+  @override
+  String get noResponsible => 'Nie przypisano';
+
+  @override
+  String get householdTitle => 'Domownicy';
+
+  @override
+  String get householdLocalNote =>
+      'Zapisane tylko na tym telefonie, bez synchronizacji.';
+
+  @override
+  String get householdEmpty => 'Nie ma jeszcze domowników';
+
+  @override
+  String get newMemberTitle => 'Nowy domownik';
+
+  @override
+  String get editMemberTitle => 'Edytuj domownika';
+
+  @override
+  String get memberRoleLabel => 'Rola (opcjonalnie)';
+
+  @override
+  String get errRoleTooLong => 'Rola może mieć najwyżej 40 znaków';
+
+  @override
+  String get csvRowMemberTooLong => 'Nazwa osoby odpowiedzialnej jest za długa';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count przedmiotu straci osobę odpowiedzialną.',
+      many: '$count przedmiotów straci osobę odpowiedzialną.',
+      few: '$count przedmioty stracą osobę odpowiedzialną.',
+      one: '$count przedmiot straci osobę odpowiedzialną.',
+      zero: 'Żaden przedmiot nie zostanie zmieniony.',
+    );
+    return '$_temp0';
+  }
 }

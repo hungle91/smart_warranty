@@ -1208,5 +1208,16 @@
   "codeKeepCode": "Vẫn dùng mã này",
   "noWarrantyTitle": "Chưa có thời hạn bảo hành",
   "noWarrantyBody": "App sẽ không nhắc bạn về món đồ này.",
-  "noWarrantySave": "Vẫn lưu"
+  "noWarrantySave": "Vẫn lưu",
+  "fieldResponsible": "Người phụ trách",
+  "noResponsible": "Chưa có người phụ trách",
+  "householdTitle": "Thành viên gia đình",
+  "householdLocalNote": "Chỉ lưu trên máy này, chưa đồng bộ",
+  "householdEmpty": "Chưa có thành viên nào",
+  "newMemberTitle": "Thành viên mới",
+  "editMemberTitle": "Sửa thành viên",
+  "memberRoleLabel": "Vai trò (không bắt buộc)",
+  "errRoleTooLong": "Vai trò tối đa 40 ký tự",
+  "csvRowMemberTooLong": "Tên người phụ trách quá dài",
+  "memberDeleteBody": "{count, plural, =0{Không có đồ nào bị ảnh hưởng.} other{{count} đồ sẽ bỏ người phụ trách.}}"
 }

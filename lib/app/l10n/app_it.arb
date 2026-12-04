@@ -757,5 +757,16 @@
   "codeKeepCode": "Usa comunque questo codice",
   "noWarrantyTitle": "Nessun periodo di garanzia",
   "noWarrantyBody": "L’app non ti invierà promemoria per questo oggetto.",
-  "noWarrantySave": "Salva comunque"
+  "noWarrantySave": "Salva comunque",
+  "fieldResponsible": "Responsabile",
+  "noResponsible": "Nessun responsabile",
+  "householdTitle": "Membri della famiglia",
+  "householdLocalNote": "Salvato solo su questo telefono, non sincronizzato.",
+  "householdEmpty": "Ancora nessun membro",
+  "newMemberTitle": "Nuovo membro",
+  "editMemberTitle": "Modifica membro",
+  "memberRoleLabel": "Ruolo (facoltativo)",
+  "errRoleTooLong": "Il ruolo può avere al massimo 40 caratteri",
+  "csvRowMemberTooLong": "Il nome del responsabile è troppo lungo",
+  "memberDeleteBody": "{count, plural, =0{Nessun oggetto è interessato.} =1{1 oggetto resterà senza responsabile.} other{{count} oggetti resteranno senza responsabile.}}"
 }

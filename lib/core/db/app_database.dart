@@ -12,6 +12,7 @@ part 'app_database.g.dart';
     Items,
     Categories,
     Rooms,
+    HouseholdMembers,
     Settings,
     Attachments,
     Reminders,
@@ -21,7 +22,7 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 5;
+  static const latestSchemaVersion = 6;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -33,6 +34,9 @@ class AppDatabase extends _$AppDatabase {
       // on its own. The UI and a background isolate can both get here,
       // and a kill mid-way would leave a half-migrated file, so the steps run
       // in one write transaction against a version read inside it.
+      // Rebuilding a table must not cascade into the rows that point at it,
+      // and the pragma is ignored once a transaction is open.
+      await customStatement('PRAGMA foreign_keys = OFF');
       await _beginImmediate();
       try {
         final current = await _intPragma('user_version');
@@ -92,6 +96,47 @@ class AppDatabase extends _$AppDatabase {
     }
     if (from < 5) {
       await m.createTable(entitlementCache);
+    }
+    if (from < 6) {
+      await m.createTable(householdMembers);
+      await m.createIndex(idxHouseholdMembersName);
+      await _addMemberReference();
+    }
+  }
+
+  /// SQLite cannot add a foreign key to a column, so `items` is copied into a
+  /// new table. `Migrator.alterTable` opens its own transaction, which cannot
+  /// nest in the one around the whole upgrade. The new table is built from the
+  /// stored SQL, not from [items], so columns added after v6 stay out of it.
+  Future<void> _addMemberReference() async {
+    final schema = await customSelect(
+      "SELECT type, sql FROM sqlite_master "
+      "WHERE tbl_name = 'items' AND sql IS NOT NULL",
+    ).get();
+    String sqlOf(QueryRow row) => row.read<String>('sql');
+    final table = sqlOf(
+      schema.singleWhere((r) => r.read<String>('type') == 'table'),
+    );
+    final column = RegExp(r'("?responsible_member_id"? TEXT) NULL');
+    if (!column.hasMatch(table)) {
+      throw StateError('items.responsible_member_id is not as expected');
+    }
+    await customStatement(
+      table
+          .replaceFirst(RegExp(r'"?\bitems\b"?'), 'items_new')
+          .replaceFirstMapped(
+            column,
+            (m) =>
+                '${m[1]} REFERENCES household_members(id) ON DELETE SET NULL',
+          ),
+    );
+    await customStatement('INSERT INTO items_new SELECT * FROM items');
+    await customStatement('DROP TABLE items');
+    await customStatement('ALTER TABLE items_new RENAME TO items');
+    for (final index in schema.where(
+      (r) => r.read<String>('type') == 'index',
+    )) {
+      await customStatement(sqlOf(index));
     }
   }
 

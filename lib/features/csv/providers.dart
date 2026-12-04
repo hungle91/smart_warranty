@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
 import '../attachments/providers.dart';
+import '../household/providers.dart';
 import '../items/providers.dart';
 import '../reminders/providers.dart';
 import '../reports/providers.dart';
@@ -26,6 +27,7 @@ final csvImporterProvider = Provider<CsvImporter>(
       classifierRepositoryProvider(ClassifierKind.category),
     ),
     rooms: ref.watch(classifierRepositoryProvider(ClassifierKind.room)),
+    members: ref.watch(memberRepositoryProvider),
     crypto: ref.watch(cryptoServiceProvider),
     openFailure: ref.watch(openFailureProvider),
     reminders: ref.watch(reminderSyncProvider),
@@ -42,6 +44,7 @@ final csvExportServiceProvider = Provider<CsvExportService>(
       classifierRepositoryProvider(ClassifierKind.category),
     ),
     rooms: ref.watch(classifierRepositoryProvider(ClassifierKind.room)),
+    members: ref.watch(memberRepositoryProvider),
     exporter: ref.watch(csvExporterProvider),
     dir: ref.watch(reportExportsDirProvider),
     sharer: ref.watch(fileSharerProvider),

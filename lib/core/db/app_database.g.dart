@@ -980,6 +980,313 @@ class RoomsCompanion extends UpdateCompanion<RoomRow> {
   }
 }
 
+class $HouseholdMembersTable extends HouseholdMembers
+    with TableInfo<$HouseholdMembersTable, MemberRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HouseholdMembersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints:
+        'NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 40)',
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, name, role, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'household_members';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MemberRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MemberRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MemberRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $HouseholdMembersTable createAlias(String alias) {
+    return $HouseholdMembersTable(attachedDatabase, alias);
+  }
+}
+
+class MemberRow extends DataClass implements Insertable<MemberRow> {
+  final String id;
+  final String name;
+  final String? role;
+  final int createdAt;
+  const MemberRow({
+    required this.id,
+    required this.name,
+    this.role,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || role != null) {
+      map['role'] = Variable<String>(role);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  HouseholdMembersCompanion toCompanion(bool nullToAbsent) {
+    return HouseholdMembersCompanion(
+      id: Value(id),
+      name: Value(name),
+      role: role == null && nullToAbsent ? const Value.absent() : Value(role),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory MemberRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MemberRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      role: serializer.fromJson<String?>(json['role']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'role': serializer.toJson<String?>(role),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  MemberRow copyWith({
+    String? id,
+    String? name,
+    Value<String?> role = const Value.absent(),
+    int? createdAt,
+  }) => MemberRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    role: role.present ? role.value : this.role,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  MemberRow copyWithCompanion(HouseholdMembersCompanion data) {
+    return MemberRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      role: data.role.present ? data.role.value : this.role,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MemberRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('role: $role, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, role, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MemberRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.role == this.role &&
+          other.createdAt == this.createdAt);
+}
+
+class HouseholdMembersCompanion extends UpdateCompanion<MemberRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String?> role;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const HouseholdMembersCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.role = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HouseholdMembersCompanion.insert({
+    required String id,
+    required String name,
+    this.role = const Value.absent(),
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<MemberRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? role,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (role != null) 'role': role,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HouseholdMembersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String?>? role,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return HouseholdMembersCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      role: role ?? this.role,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HouseholdMembersCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('role: $role, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -1181,6 +1488,8 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemRow> {
         true,
         type: DriftSqlType.string,
         requiredDuringInsert: false,
+        $customConstraints:
+            'REFERENCES household_members(id) ON DELETE SET NULL',
       );
   static const VerificationMeta _remindersEnabledMeta = const VerificationMeta(
     'remindersEnabled',
@@ -4607,6 +4916,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $CategoriesTable categories = $CategoriesTable(this);
   late final $RoomsTable rooms = $RoomsTable(this);
+  late final $HouseholdMembersTable householdMembers = $HouseholdMembersTable(
+    this,
+  );
   late final $ItemsTable items = $ItemsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
@@ -4650,6 +4962,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_rooms_name',
     'CREATE UNIQUE INDEX idx_rooms_name ON rooms (name)',
   );
+  late final Index idxHouseholdMembersName = Index(
+    'idx_household_members_name',
+    'CREATE UNIQUE INDEX idx_household_members_name ON household_members (name)',
+  );
   late final Index idxAttachmentsItemId = Index(
     'idx_attachments_item_id',
     'CREATE INDEX idx_attachments_item_id ON attachments (item_id)',
@@ -4669,6 +4985,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     categories,
     rooms,
+    householdMembers,
     items,
     settings,
     attachments,
@@ -4683,6 +5000,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxItemsDeletedAt,
     idxCategoriesName,
     idxRoomsName,
+    idxHouseholdMembersName,
     idxAttachmentsItemId,
     idxAttachmentsDeletedAt,
     idxRemindersItemId,
@@ -4699,6 +5017,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     WritePropagation(
       on: TableUpdateQuery.onTableName(
         'rooms',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('items', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'household_members',
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('items', kind: UpdateKind.update)],
@@ -5411,6 +5736,295 @@ typedef $$RoomsTableProcessedTableManager =
       RoomRow,
       PrefetchHooks Function({bool itemsRefs})
     >;
+typedef $$HouseholdMembersTableCreateCompanionBuilder =
+    HouseholdMembersCompanion Function({
+      required String id,
+      required String name,
+      Value<String?> role,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$HouseholdMembersTableUpdateCompanionBuilder =
+    HouseholdMembersCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String?> role,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$HouseholdMembersTableReferences
+    extends BaseReferences<_$AppDatabase, $HouseholdMembersTable, MemberRow> {
+  $$HouseholdMembersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$ItemsTable, List<ItemRow>> _itemsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.items,
+    aliasName: 'household_members__id__items__responsible_member_id',
+  );
+
+  $$ItemsTableProcessedTableManager get itemsRefs {
+    final manager = $$ItemsTableTableManager($_db, $_db.items).filter(
+      (f) => f.responsibleMemberId.id.sqlEquals($_itemColumn<String>('id')!),
+    );
+
+    final cache = $_typedResult.readTableOrNull(_itemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$HouseholdMembersTableFilterComposer
+    extends Composer<_$AppDatabase, $HouseholdMembersTable> {
+  $$HouseholdMembersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> itemsRefs(
+    Expression<bool> Function($$ItemsTableFilterComposer f) f,
+  ) {
+    final $$ItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.responsibleMemberId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$HouseholdMembersTableOrderingComposer
+    extends Composer<_$AppDatabase, $HouseholdMembersTable> {
+  $$HouseholdMembersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HouseholdMembersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HouseholdMembersTable> {
+  $$HouseholdMembersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> itemsRefs<T extends Object>(
+    Expression<T> Function($$ItemsTableAnnotationComposer a) f,
+  ) {
+    final $$ItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.responsibleMemberId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$HouseholdMembersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HouseholdMembersTable,
+          MemberRow,
+          $$HouseholdMembersTableFilterComposer,
+          $$HouseholdMembersTableOrderingComposer,
+          $$HouseholdMembersTableAnnotationComposer,
+          $$HouseholdMembersTableCreateCompanionBuilder,
+          $$HouseholdMembersTableUpdateCompanionBuilder,
+          (MemberRow, $$HouseholdMembersTableReferences),
+          MemberRow,
+          PrefetchHooks Function({bool itemsRefs})
+        > {
+  $$HouseholdMembersTableTableManager(
+    _$AppDatabase db,
+    $HouseholdMembersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HouseholdMembersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HouseholdMembersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HouseholdMembersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> role = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HouseholdMembersCompanion(
+                id: id,
+                name: name,
+                role: role,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String?> role = const Value.absent(),
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => HouseholdMembersCompanion.insert(
+                id: id,
+                name: name,
+                role: role,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HouseholdMembersTable, MemberRow>(table),
+                  $$HouseholdMembersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({itemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (itemsRefs) db.items],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (itemsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      MemberRow,
+                      $HouseholdMembersTable,
+                      ItemRow,
+                      $ItemsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$HouseholdMembersTableReferences
+                          ._itemsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$HouseholdMembersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).itemsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'responsible_member_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HouseholdMembersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HouseholdMembersTable,
+      MemberRow,
+      $$HouseholdMembersTableFilterComposer,
+      $$HouseholdMembersTableOrderingComposer,
+      $$HouseholdMembersTableAnnotationComposer,
+      $$HouseholdMembersTableCreateCompanionBuilder,
+      $$HouseholdMembersTableUpdateCompanionBuilder,
+      (MemberRow, $$HouseholdMembersTableReferences),
+      MemberRow,
+      PrefetchHooks Function({bool itemsRefs})
+    >;
 typedef $$ItemsTableCreateCompanionBuilder = ItemsCompanion Function({
   required String id,
   required String name,
@@ -5502,6 +6116,25 @@ final class $$ItemsTableReferences
       $_db.rooms,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_roomIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $HouseholdMembersTable _responsibleMemberIdTable(_$AppDatabase db) =>
+      db.householdMembers.createAlias(
+        'items__responsible_member_id__household_members__id',
+      );
+
+  $$HouseholdMembersTableProcessedTableManager? get responsibleMemberId {
+    final $_column = $_itemColumn<String>('responsible_member_id');
+    if ($_column == null) return null;
+    final manager = $$HouseholdMembersTableTableManager(
+      $_db,
+      $_db.householdMembers,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_responsibleMemberIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
@@ -5628,11 +6261,6 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get responsibleMemberId => $composableBuilder(
-    column: $table.responsibleMemberId,
-    builder: (column) => ColumnFilters(column),
-  );
-
   ColumnFilters<bool> get remindersEnabled => $composableBuilder(
     column: $table.remindersEnabled,
     builder: (column) => ColumnFilters(column),
@@ -5710,6 +6338,29 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
           }) => $$RoomsTableFilterComposer(
             $db: $db,
             $table: $db.rooms,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$HouseholdMembersTableFilterComposer get responsibleMemberId {
+    final $$HouseholdMembersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.responsibleMemberId,
+      referencedTable: $db.householdMembers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HouseholdMembersTableFilterComposer(
+            $db: $db,
+            $table: $db.householdMembers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5854,11 +6505,6 @@ class $$ItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get responsibleMemberId => $composableBuilder(
-    column: $table.responsibleMemberId,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<bool> get remindersEnabled => $composableBuilder(
     column: $table.remindersEnabled,
     builder: (column) => ColumnOrderings(column),
@@ -5944,6 +6590,29 @@ class $$ItemsTableOrderingComposer
     );
     return composer;
   }
+
+  $$HouseholdMembersTableOrderingComposer get responsibleMemberId {
+    final $$HouseholdMembersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.responsibleMemberId,
+      referencedTable: $db.householdMembers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HouseholdMembersTableOrderingComposer(
+            $db: $db,
+            $table: $db.householdMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$ItemsTableAnnotationComposer
@@ -6012,11 +6681,6 @@ class $$ItemsTableAnnotationComposer
   GeneratedColumn<Uint8List> get notesEnc =>
       $composableBuilder(column: $table.notesEnc, builder: (column) => column);
 
-  GeneratedColumn<String> get responsibleMemberId => $composableBuilder(
-    column: $table.responsibleMemberId,
-    builder: (column) => column,
-  );
-
   GeneratedColumn<bool> get remindersEnabled => $composableBuilder(
     column: $table.remindersEnabled,
     builder: (column) => column,
@@ -6082,6 +6746,29 @@ class $$ItemsTableAnnotationComposer
           }) => $$RoomsTableAnnotationComposer(
             $db: $db,
             $table: $db.rooms,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$HouseholdMembersTableAnnotationComposer get responsibleMemberId {
+    final $$HouseholdMembersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.responsibleMemberId,
+      referencedTable: $db.householdMembers,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HouseholdMembersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.householdMembers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6158,6 +6845,7 @@ class $$ItemsTableTableManager
           PrefetchHooks Function({
             bool categoryId,
             bool roomId,
+            bool responsibleMemberId,
             bool attachmentsRefs,
             bool remindersRefs,
           })
@@ -6301,6 +6989,7 @@ class $$ItemsTableTableManager
               ({
                 categoryId = false,
                 roomId = false,
+                responsibleMemberId = false,
                 attachmentsRefs = false,
                 remindersRefs = false,
               }) {
@@ -6345,6 +7034,17 @@ class $$ItemsTableTableManager
                                 ._roomIdTable(db),
                             referencedColumn: $$ItemsTableReferences
                                 ._roomIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (responsibleMemberId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.responsibleMemberId,
+                            referencedTable: $$ItemsTableReferences
+                                ._responsibleMemberIdTable(db),
+                            referencedColumn: $$ItemsTableReferences
+                                ._responsibleMemberIdTable(db)
                                 .id,
                           ) as T;
                         }
@@ -6416,6 +7116,7 @@ typedef $$ItemsTableProcessedTableManager =
       PrefetchHooks Function({
         bool categoryId,
         bool roomId,
+        bool responsibleMemberId,
         bool attachmentsRefs,
         bool remindersRefs,
       })
@@ -7760,6 +8461,8 @@ class $AppDatabaseManager {
       $$CategoriesTableTableManager(_db, _db.categories);
   $$RoomsTableTableManager get rooms =>
       $$RoomsTableTableManager(_db, _db.rooms);
+  $$HouseholdMembersTableTableManager get householdMembers =>
+      $$HouseholdMembersTableTableManager(_db, _db.householdMembers);
   $$ItemsTableTableManager get items =>
       $$ItemsTableTableManager(_db, _db.items);
   $$SettingsTableTableManager get settings =>

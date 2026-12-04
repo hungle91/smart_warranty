@@ -100,6 +100,9 @@ class RestoreService {
         for (final r in plan.rooms) {
           await db.into(db.rooms).insert(r);
         }
+        for (final r in plan.members) {
+          await db.into(db.householdMembers).insert(r);
+        }
         for (final r in plan.newItems) {
           await db.into(db.items).insert(r);
         }
@@ -214,6 +217,25 @@ class RestoreService {
       rooms.add(row.toCompanion(false));
     }
 
+    final localMembers = {
+      for (final r in await db.select(db.householdMembers).get())
+        r.id: r.name.toLowerCase(),
+    };
+    final memberMap = <String, String>{};
+    final members = <HouseholdMembersCompanion>[];
+    for (final j in t['household_members'] ?? const <Map<String, dynamic>>[]) {
+      final row = MemberRow.fromJson(j);
+      if (localMembers.containsKey(row.id)) continue;
+      final name = row.name.toLowerCase();
+      final same = localMembers.entries.where((e) => e.value == name);
+      if (same.isNotEmpty) {
+        memberMap[row.id] = same.first.key;
+        continue;
+      }
+      localMembers[row.id] = name;
+      members.add(row.toCompanion(false));
+    }
+
     final newItems = <ItemsCompanion>[];
     final replacedItems = <ItemsCompanion>[];
     final repairedItems = <ItemsCompanion>[];
@@ -257,10 +279,16 @@ class RestoreService {
       }
       final category = categoryMap[j['categoryId']] ?? j['categoryId'];
       final room = roomMap[j['roomId']] ?? j['roomId'];
+      // A backup made before members existed says nothing about them, so it
+      // must not clear the one picked on this phone.
+      final member = t.containsKey('household_members')
+          ? memberMap[j['responsibleMemberId']] ?? j['responsibleMemberId']
+          : local?.responsibleMemberId;
       final row = ItemRow.fromJson({
         ...j,
         'categoryId': localCategories.containsKey(category) ? category : null,
         'roomId': localRooms.containsKey(room) ? room : null,
+        'responsibleMemberId': localMembers.containsKey(member) ? member : null,
         if (replace) 'rev': local.rev + 1,
       });
       final enc = await _encrypted(crypto, id, j);
@@ -312,6 +340,7 @@ class RestoreService {
     return _Plan(
       categories: categories,
       rooms: rooms,
+      members: members,
       newItems: newItems,
       replacedItems: replacedItems,
       repairedItems: repairedItems,
@@ -368,6 +397,7 @@ class _Plan {
   const _Plan({
     required this.categories,
     required this.rooms,
+    required this.members,
     required this.newItems,
     required this.replacedItems,
     required this.repairedItems,
@@ -381,6 +411,7 @@ class _Plan {
 
   final List<CategoriesCompanion> categories;
   final List<RoomsCompanion> rooms;
+  final List<HouseholdMembersCompanion> members;
   final List<ItemsCompanion> newItems;
   final List<ItemsCompanion> replacedItems;
   final List<ItemsCompanion> repairedItems;

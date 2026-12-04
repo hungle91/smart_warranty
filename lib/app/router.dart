@@ -11,6 +11,7 @@ import '../features/backup/presentation/restore_wizard_page.dart';
 import '../features/csv/presentation/csv_export_page.dart';
 import '../features/csv/presentation/csv_import_page.dart';
 import '../features/gallery/design_gallery.dart';
+import '../features/household/presentation/household_page.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
@@ -114,6 +115,10 @@ GoRouter createRouter({
                 GoRoute(
                   path: 'categories-rooms',
                   builder: (context, state) => const ClassifierManagementPage(),
+                ),
+                GoRoute(
+                  path: 'household',
+                  builder: (context, state) => const HouseholdPage(),
                 ),
                 GoRoute(
                   path: 'csv-import',

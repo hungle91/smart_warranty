@@ -757,5 +757,16 @@
   "codeKeepCode": "Mimo to użyj tego kodu",
   "noWarrantyTitle": "Brak okresu gwarancji",
   "noWarrantyBody": "Aplikacja nie przypomni Ci o tym przedmiocie.",
-  "noWarrantySave": "Zapisz mimo to"
+  "noWarrantySave": "Zapisz mimo to",
+  "fieldResponsible": "Osoba odpowiedzialna",
+  "noResponsible": "Nie przypisano",
+  "householdTitle": "Domownicy",
+  "householdLocalNote": "Zapisane tylko na tym telefonie, bez synchronizacji.",
+  "householdEmpty": "Nie ma jeszcze domowników",
+  "newMemberTitle": "Nowy domownik",
+  "editMemberTitle": "Edytuj domownika",
+  "memberRoleLabel": "Rola (opcjonalnie)",
+  "errRoleTooLong": "Rola może mieć najwyżej 40 znaków",
+  "csvRowMemberTooLong": "Nazwa osoby odpowiedzialnej jest za długa",
+  "memberDeleteBody": "{count, plural, =0{Żaden przedmiot nie zostanie zmieniony.} one{{count} przedmiot straci osobę odpowiedzialną.} few{{count} przedmioty stracą osobę odpowiedzialną.} many{{count} przedmiotów straci osobę odpowiedzialną.} other{{count} przedmiotu straci osobę odpowiedzialną.}}"
 }

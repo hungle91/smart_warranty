@@ -236,6 +236,11 @@ class _DataGroup extends ConsumerWidget {
           onTap: () => context.push('/settings/categories-rooms'),
         ),
         SettingsRow(
+          icon: AppIcons.usersThree,
+          title: l.householdTitle,
+          onTap: () => context.push('/settings/household'),
+        ),
+        SettingsRow(
           icon: AppIcons.trash,
           title: l.recentlyDeletedTitle,
           onTap: () => context.push('/settings/recently-deleted'),

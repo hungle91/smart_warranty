@@ -2548,4 +2548,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get noWarrantySave => 'このまま保存';
+
+  @override
+  String get fieldResponsible => '担当者';
+
+  @override
+  String get noResponsible => '担当者なし';
+
+  @override
+  String get householdTitle => '家族のメンバー';
+
+  @override
+  String get householdLocalNote => 'この端末にのみ保存され、同期されません。';
+
+  @override
+  String get householdEmpty => 'メンバーはまだいません';
+
+  @override
+  String get newMemberTitle => '新しいメンバー';
+
+  @override
+  String get editMemberTitle => 'メンバーを編集';
+
+  @override
+  String get memberRoleLabel => '役割（任意）';
+
+  @override
+  String get errRoleTooLong => '役割は40文字以内にしてください';
+
+  @override
+  String get csvRowMemberTooLong => '担当者の名前が長すぎます';
+
+  @override
+  String memberDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のアイテムの担当者が解除されます。',
+      zero: '影響を受けるアイテムはありません。',
+    );
+    return '$_temp0';
+  }
 }

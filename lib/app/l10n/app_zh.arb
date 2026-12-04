@@ -757,5 +757,16 @@
   "codeKeepCode": "仍使用此码",
   "noWarrantyTitle": "尚未填写保修期限",
   "noWarrantyBody": "应用不会就此物品提醒您。",
-  "noWarrantySave": "仍然保存"
+  "noWarrantySave": "仍然保存",
+  "fieldResponsible": "负责人",
+  "noResponsible": "未指定负责人",
+  "householdTitle": "家庭成员",
+  "householdLocalNote": "仅保存在本机，不同步。",
+  "householdEmpty": "还没有成员",
+  "newMemberTitle": "新建成员",
+  "editMemberTitle": "编辑成员",
+  "memberRoleLabel": "角色（选填）",
+  "errRoleTooLong": "角色最多 40 个字符",
+  "csvRowMemberTooLong": "负责人姓名过长",
+  "memberDeleteBody": "{count, plural, =0{没有物品受影响。} other{{count} 件物品将不再有负责人。}}"
 }

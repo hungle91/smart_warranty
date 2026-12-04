@@ -20,6 +20,14 @@ _Tránh_: thẻ BH, warranty card
 Một ảnh hoặc PDF gắn vào một Đồ. Hóa đơn và Phiếu bảo hành là hai loại Tệp đính kèm.
 _Tránh_: file, tài liệu
 
+**Thành viên gia đình** (code: `HouseholdMember`):
+Một người trong nhà, chỉ lưu trên máy, không phải tài khoản.
+_Tránh_: người dùng, user
+
+**Người phụ trách** (code: `responsibleMemberId`):
+Thành viên gia đình được gán cho một Đồ. Mỗi Đồ có tối đa một Người phụ trách.
+_Tránh_: chủ sở hữu, owner
+
 ## Bảo hành
 
 **Hạn bảo hành** (code: `warrantyEnd`):

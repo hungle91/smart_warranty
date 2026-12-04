@@ -129,6 +129,10 @@ class DriftBackupSource implements BackupSource {
               for (final r in await _db.select(_db.rooms).get())
                 jsonEncode(r.toJson()),
             ],
+            'household_members': [
+              for (final r in await _db.select(_db.householdMembers).get())
+                jsonEncode(r.toJson()),
+            ],
             'attachments': [
               for (final a in attachments)
                 jsonEncode(

@@ -1610,5 +1610,23 @@
   "codeKeepCode": "Use this code anyway",
   "noWarrantyTitle": "No warranty period yet",
   "noWarrantyBody": "The app will not remind you about this item.",
-  "noWarrantySave": "Save anyway"
+  "noWarrantySave": "Save anyway",
+  "fieldResponsible": "Responsible person",
+  "noResponsible": "No one assigned",
+  "householdTitle": "Household members",
+  "householdLocalNote": "Stored only on this phone, not synced.",
+  "householdEmpty": "No members yet",
+  "newMemberTitle": "New member",
+  "editMemberTitle": "Edit member",
+  "memberRoleLabel": "Role (optional)",
+  "errRoleTooLong": "Role must be 40 characters or fewer",
+  "csvRowMemberTooLong": "Responsible person name is too long",
+  "memberDeleteBody": "{count, plural, =0{No items are affected.} =1{1 item will no longer have a responsible person.} other{{count} items will no longer have a responsible person.}}",
+  "@memberDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
