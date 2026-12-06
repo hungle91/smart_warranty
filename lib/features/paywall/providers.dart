@@ -4,11 +4,7 @@ import '../../core/entitlements/entitlement_service.dart';
 import '../../core/entitlements/feature_gate.dart';
 import '../../core/entitlements/providers.dart';
 import '../../core/entitlements/purchases_gateway.dart';
-import '../../core/env.dart';
 import '../../core/utils/result.dart';
-
-final termsUrlProvider = Provider<String>((ref) => Env.termsUrl);
-final privacyUrlProvider = Provider<String>((ref) => Env.privacyUrl);
 
 /// Null when the plans cannot be loaded or the store returned none.
 final offeringsProvider = FutureProvider.autoDispose<List<PremiumPackage>?>((

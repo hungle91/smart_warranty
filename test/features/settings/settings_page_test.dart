@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
@@ -51,6 +52,7 @@ void main() {
   late _Wiper wiper;
   late int restarts;
   late List<Uri> launched;
+  late List<String> legalOpened;
   late bool canLaunch;
   late List<String> shared;
 
@@ -65,6 +67,7 @@ void main() {
     wiper = _Wiper(true);
     restarts = 0;
     launched = [];
+    legalOpened = [];
     canLaunch = true;
     shared = [];
     await tester.pumpWidget(
@@ -90,7 +93,7 @@ void main() {
           ),
           textSharerProvider.overrideWithValue((t) async => shared.add(t)),
         ],
-        child: MaterialApp(
+        child: MaterialApp.router(
           locale: Locale(locale),
           theme: buildTheme(Brightness.light),
           localizationsDelegates: [
@@ -98,7 +101,21 @@ void main() {
             ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const SettingsPage(),
+          routerConfig: GoRouter(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const SettingsPage(),
+              ),
+              GoRoute(
+                path: '/legal/:doc',
+                builder: (context, state) {
+                  legalOpened.add(state.pathParameters['doc']!);
+                  return const Scaffold();
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -278,14 +295,17 @@ void main() {
     expect(find.textContaining('No email app found'), findsOneWidget);
   });
 
-  testWidgets('legal links carry the app language', (tester) async {
+  testWidgets('privacy and terms open inside the app', (tester) async {
     await pump(tester, locale: 'vi');
     await tester.tap(find.text('Chính sách quyền riêng tư'));
+    await tester.pumpAndSettle();
+    expect(legalOpened, ['privacy']);
+    expect(launched, isEmpty);
+    GoRouter.of(tester.element(find.byType(Scaffold))).pop();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Điều khoản sử dụng'));
-    expect(launched.map((u) => u.toString()), [
-      'https://smart-warranty.xocami.com/privacy/?language=vi',
-      'https://smart-warranty.xocami.com/terms/?language=vi',
-    ]);
+    await tester.pumpAndSettle();
+    expect(legalOpened, ['privacy', 'terms']);
   });
 
   testWidgets('rate opens the store, share sends the Play link', (

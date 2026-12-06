@@ -103,6 +103,7 @@ flutter:
     - assets/brands.json
     - assets/ocr/
     - assets/illustrations/
+    - docs/legal/
 
   fonts:
     - family: BeVietnamPro

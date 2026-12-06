@@ -20,6 +20,8 @@ import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/onboarding/providers.dart';
+import '../features/legal/domain/legal_doc.dart';
+import '../features/legal/presentation/legal_page.dart';
 import '../features/paywall/presentation/paywall_page.dart';
 import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
@@ -150,6 +152,15 @@ GoRouter createRouter({
     _reading(
       path: '/reports/export',
       builder: (context, state) => const ReportExportPage(),
+    ),
+    _reading(
+      path: '/legal/:doc',
+      builder: (context, state) => LegalPage(
+        doc: LegalDoc.values.firstWhere(
+          (d) => d.name == state.pathParameters['doc'],
+          orElse: () => LegalDoc.privacy,
+        ),
+      ),
     ),
     _reading(
       path: '/paywall',

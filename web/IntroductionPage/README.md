@@ -28,7 +28,7 @@ Chỉ cần khi sửa `src/*.html`, `content/en.json` hoặc `docs/legal`:
 node tools\build.mjs
 ```
 
-Sinh `index.html`, `privacy/`, `terms/`, `legal/`, `sitemap.xml`, `robots.txt`. Không cần cài gói nào.
+Sinh `index.html`, `privacy/`, `terms/`, `legal/` (cả `.html` và `.md`; app tải `.md` để đồng bộ nội dung), `sitemap.xml`, `robots.txt`. Không cần cài gói nào.
 
 ## Cấu trúc
 

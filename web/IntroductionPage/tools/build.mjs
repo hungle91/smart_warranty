@@ -49,7 +49,11 @@ function md(src) {
 const docs = [["privacy", "privacy-policy"], ["terms", "terms-of-service"]];
 const locales = readdirSync(join(root, "content")).map((f) => f.replace(".json", ""));
 for (const [dir, base] of docs) {
-  for (const loc of locales) write(`legal/${base}.${loc}.html`, md(readFileSync(join(legalSrc, `${base}.${loc}.md`), "utf8")) + "\n");
+  for (const loc of locales) {
+    const src = readFileSync(join(legalSrc, `${base}.${loc}.md`), "utf8");
+    write(`legal/${base}.${loc}.html`, md(src) + "\n");
+    write(`legal/${base}.${loc}.md`, src);
+  }
   const key = dir;
   const page = read("src/legal.src.html").replaceAll("{{DOC}}", base).replaceAll("{{DIR}}", dir).replaceAll("{{KEY}}", key).replaceAll("{{TITLE}}", en[key]).replaceAll("{{SITE}}", site).replace("{{FALLBACK}}", readFileSync(join(root, `legal/${base}.en.html`), "utf8"));
   write(`${dir}/index.html`, fill(page));

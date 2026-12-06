@@ -14,10 +14,8 @@ import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
 import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
-import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/widgets/paywall_card.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
-import 'package:smart_warranty/features/paywall/providers.dart';
 
 import '../../support/entitlement_fakes.dart';
 
@@ -45,7 +43,7 @@ void main() {
   late AppDatabase db;
   late FakeGateway gateway;
   late bool? result;
-  late List<Uri> opened;
+  late List<String> opened;
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
@@ -58,8 +56,6 @@ void main() {
   Future<void> open(
     WidgetTester tester, {
     String? reason = 'ocr_limit',
-    String terms = '',
-    String privacy = '',
     bool settle = true,
   }) async {
     tester.view.physicalSize = const Size(800, 1800);
@@ -87,6 +83,13 @@ void main() {
           ),
         ),
         GoRoute(
+          path: '/legal/:doc',
+          builder: (context, state) {
+            opened.add(state.pathParameters['doc']!);
+            return const Scaffold();
+          },
+        ),
+        GoRoute(
           path: '/paywall',
           builder: (context, state) => PaywallPage(
             reason: BlockReason.fromCode(state.uri.queryParameters['reason']),
@@ -96,14 +99,7 @@ void main() {
     );
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          entitlementServiceProvider.overrideWithValue(service),
-          legalUrlOpenerProvider.overrideWithValue(
-            (uri) async => opened.add(uri),
-          ),
-          termsUrlProvider.overrideWithValue(terms),
-          privacyUrlProvider.overrideWithValue(privacy),
-        ],
+        overrides: [entitlementServiceProvider.overrideWithValue(service)],
         child: MaterialApp.router(
           theme: buildTheme(Brightness.light),
           locale: const Locale('vi'),
@@ -360,26 +356,16 @@ void main() {
     expect(result, isNull);
   });
 
-  testWidgets('terms and privacy links appear only when configured', (
-    tester,
-  ) async {
+  testWidgets('terms and privacy open inside the app', (tester) async {
     await open(tester);
-    expect(find.text('Điều khoản'), findsNothing);
-    expect(find.text('Quyền riêng tư'), findsNothing);
-  });
-
-  testWidgets('configured links open outside the app', (tester) async {
-    await open(
-      tester,
-      terms: 'https://example.com/terms',
-      privacy: 'https://example.com/privacy',
-    );
     await tester.tap(find.text('Điều khoản'));
+    await tester.pumpAndSettle();
+    expect(opened, ['terms']);
+    GoRouter.of(tester.element(find.byType(Scaffold).last)).pop();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Quyền riêng tư'));
-    expect(opened.map((u) => u.toString()), [
-      'https://example.com/terms?language=vi',
-      'https://example.com/privacy?language=vi',
-    ]);
+    await tester.pumpAndSettle();
+    expect(opened, ['terms', 'privacy']);
   });
 
   testWidgets('fits 360 dp with 200% text and keeps the plans reachable', (
@@ -387,7 +373,7 @@ void main() {
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await open(tester, terms: 'https://t.test', privacy: 'https://p.test');
+    await open(tester);
     tester.view.physicalSize = const Size(360, 640);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

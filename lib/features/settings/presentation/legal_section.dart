@@ -1,11 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
-import '../../../core/legal_url.dart';
-import '../../../core/providers.dart';
-import '../../paywall/providers.dart';
 import '../application/diagnostics.dart';
 import 'settings_group.dart';
 import 'version_tile.dart';
@@ -16,21 +14,18 @@ class LegalSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final code = Localizations.localeOf(context).toString();
-    void open(String base) =>
-        ref.read(legalUrlOpenerProvider)(Uri.parse(legalUrl(base, code)));
     return SettingsGroup(
       title: l.settingsLegalSection,
       children: [
         SettingsRow(
           icon: AppIcons.shieldCheck,
           title: l.privacyPolicyTitle,
-          onTap: () => open(ref.read(privacyUrlProvider)),
+          onTap: () => context.push('/legal/privacy'),
         ),
         SettingsRow(
           icon: AppIcons.fileText,
           title: l.termsTitle,
-          onTap: () => open(ref.read(termsUrlProvider)),
+          onTap: () => context.push('/legal/terms'),
         ),
         SettingsRow(
           icon: AppIcons.scales,

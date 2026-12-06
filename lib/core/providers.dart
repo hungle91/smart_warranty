@@ -44,7 +44,7 @@ final urlOpenerProvider = Provider<Future<void> Function(Uri)>(
   },
 );
 
-/// Opens the privacy policy and terms over the app (a Custom Tab), so the
+/// Opens a link from the legal texts over the app (a Custom Tab), so the
 /// reader returns to where they were.
 final legalUrlOpenerProvider = Provider<Future<void> Function(Uri)>(
   (ref) => (uri) async {

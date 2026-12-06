@@ -10,8 +10,6 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
-import '../../../core/legal_url.dart';
-import '../../../core/providers.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../domain/benefits.dart';
 import '../domain/savings.dart';
@@ -78,10 +76,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     }
   }
 
-  Future<void> _open(String url) => ref.read(legalUrlOpenerProvider)(
-    Uri.parse(legalUrl(url, Localizations.localeOf(context).toString())),
-  );
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -89,8 +83,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final offerings = ref.watch(offeringsProvider);
     final packages = offerings.value;
     final chosen = packages == null ? null : _selected(packages);
-    final terms = ref.watch(termsUrlProvider);
-    final privacy = ref.watch(privacyUrlProvider);
     final scrollFooter = textScaleAtLeast(context, 1.3);
     final footer = Padding(
       // Inside the list, which already insets the sides.
@@ -122,16 +114,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 onPressed: _busy ? null : _restore,
                 child: Text(l.paywallRestore),
               ),
-              if (terms.isNotEmpty)
-                TextButton(
-                  onPressed: _busy ? null : () => _open(terms),
-                  child: Text(l.paywallTerms),
-                ),
-              if (privacy.isNotEmpty)
-                TextButton(
-                  onPressed: _busy ? null : () => _open(privacy),
-                  child: Text(l.paywallPrivacy),
-                ),
+              TextButton(
+                onPressed: _busy ? null : () => context.push('/legal/terms'),
+                child: Text(l.paywallTerms),
+              ),
+              TextButton(
+                onPressed: _busy ? null : () => context.push('/legal/privacy'),
+                child: Text(l.paywallPrivacy),
+              ),
             ],
           ),
         ],
