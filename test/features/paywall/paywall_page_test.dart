@@ -98,7 +98,9 @@ void main() {
       ProviderScope(
         overrides: [
           entitlementServiceProvider.overrideWithValue(service),
-          urlOpenerProvider.overrideWithValue((uri) async => opened.add(uri)),
+          legalUrlOpenerProvider.overrideWithValue(
+            (uri) async => opened.add(uri),
+          ),
           termsUrlProvider.overrideWithValue(terms),
           privacyUrlProvider.overrideWithValue(privacy),
         ],

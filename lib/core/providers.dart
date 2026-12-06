@@ -44,6 +44,18 @@ final urlOpenerProvider = Provider<Future<void> Function(Uri)>(
   },
 );
 
+/// Opens the privacy policy and terms over the app (a Custom Tab), so the
+/// reader returns to where they were.
+final legalUrlOpenerProvider = Provider<Future<void> Function(Uri)>(
+  (ref) => (uri) async {
+    try {
+      await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
+    } on Object {
+      // No browser to open the link: nothing more to do.
+    }
+  },
+);
+
 /// False when no app can handle the link.
 final urlLauncherProvider = Provider<Future<bool> Function(Uri)>(
   (ref) => (uri) async {

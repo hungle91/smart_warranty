@@ -85,6 +85,9 @@ void main() {
             return canLaunch;
           }),
           urlOpenerProvider.overrideWithValue((uri) async => launched.add(uri)),
+          legalUrlOpenerProvider.overrideWithValue(
+            (uri) async => launched.add(uri),
+          ),
           textSharerProvider.overrideWithValue((t) async => shared.add(t)),
         ],
         child: MaterialApp(

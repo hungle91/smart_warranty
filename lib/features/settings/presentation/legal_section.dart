@@ -18,25 +18,18 @@ class LegalSection extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final code = Localizations.localeOf(context).toString();
     void open(String base) =>
-        ref.read(urlOpenerProvider)(Uri.parse(legalUrl(base, code)));
-    final external = Icon(
-      AppIcons.arrowSquareOut,
-      size: 20,
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
-    );
+        ref.read(legalUrlOpenerProvider)(Uri.parse(legalUrl(base, code)));
     return SettingsGroup(
       title: l.settingsLegalSection,
       children: [
         SettingsRow(
           icon: AppIcons.shieldCheck,
           title: l.privacyPolicyTitle,
-          trailing: external,
           onTap: () => open(ref.read(privacyUrlProvider)),
         ),
         SettingsRow(
           icon: AppIcons.fileText,
           title: l.termsTitle,
-          trailing: external,
           onTap: () => open(ref.read(termsUrlProvider)),
         ),
         SettingsRow(

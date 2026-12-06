@@ -78,7 +78,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     }
   }
 
-  Future<void> _open(String url) => ref.read(urlOpenerProvider)(
+  Future<void> _open(String url) => ref.read(legalUrlOpenerProvider)(
     Uri.parse(legalUrl(url, Localizations.localeOf(context).toString())),
   );
 
