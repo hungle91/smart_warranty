@@ -804,6 +804,56 @@ void main() {
       );
     });
 
+    test('a manifest declaring more than 8 MiB is corrupted', () async {
+      final f = await handmade({'pad': 'x' * ((8 << 20) + 1)}, {});
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.corrupted,
+      );
+      expect(leftovers(), isEmpty);
+    });
+
+    test('a table declaring more than 64 MiB is corrupted', () async {
+      final f = await handmade({}, {
+        'data/items.jsonl': Uint8List((64 << 20) + 1),
+      });
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.corrupted,
+      );
+      expect(leftovers(), isEmpty);
+    });
+
+    test('a file over the attachment cap is listed as corrupted', () async {
+      final big = Uint8List(maxAttachmentBytes + 1);
+      final f = await handmade(
+        {
+          'files': [
+            {'id': 'a1', 'path': 'files/a1', 'sha256': 'x', 'size': big.length},
+          ],
+        },
+        {
+          'data/items.jsonl': itemLine(_i1, {}),
+          'data/attachments.jsonl': utf8.encode(
+            jsonEncode({
+              'id': 'a1',
+              'itemId': _i1,
+              'kind': 'PHOTO',
+              'mimeType': 'image/jpeg',
+              'fileName': 'a.jpg',
+              'sizeBytes': big.length,
+              'sha256': 'x',
+              'source': 'GALLERY',
+              'createdAt': 1,
+              'rev': 0,
+            }),
+          ),
+          'files/a1': big,
+        },
+      );
+      expect((await open(f)).preview.corruptedFiles, ['a1']);
+    });
+
     test('a file that fails its sha256 is listed and skipped', () async {
       final photo = sampleJpg();
       final f = await handmade(

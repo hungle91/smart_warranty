@@ -11,6 +11,7 @@ import 'package:uuid/uuid.dart';
 import '../../../core/crypto/backup_cipher.dart';
 import '../../../core/crypto/native_kdf.dart';
 import '../../../core/db/app_database.dart';
+import '../../../core/files/attachment_processor.dart';
 import '../../../core/utils/result.dart';
 import '../data/backup_isolate.dart';
 import '../data/backup_migrator.dart';
@@ -43,6 +44,11 @@ String _hex(List<int> bytes) =>
 
 Result<RestoreSession> _fail(RestoreError e) =>
     Err(ValidationFailure(e.name, [e]));
+
+/// Caps on declared uncompressed sizes: `archive` inflates up to whatever an
+/// entry claims, so a few KB of deflate can ask for gigabytes.
+const _maxManifestBytes = 8 << 20;
+const _maxTableBytes = 64 << 20;
 
 class _Rejected implements Exception {
   const _Rejected(this.error);
@@ -180,6 +186,9 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
     final manifestFile = archive.findFile('manifest.json');
     if (manifestFile == null) throw const _Rejected(RestoreError.notABackup);
 
+    if (manifestFile.size > _maxManifestBytes) {
+      throw const _Rejected(RestoreError.corrupted);
+    }
     final Map<String, dynamic> manifest;
     try {
       manifest = jsonDecode(
@@ -230,7 +239,10 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
         missing.add(id);
         continue;
       }
-      final bytes = archive.findFile(entry['path'] as String)?.readBytes();
+      final file = archive.findFile(entry['path'] as String);
+      final bytes = file == null || file.size > maxAttachmentBytes
+          ? null
+          : file.readBytes();
       final hash = bytes == null
           ? null
           : _hex((await Sha256().hash(bytes)).bytes);
@@ -269,6 +281,7 @@ BackupTables _readTables(Archive archive) {
         !f.name.endsWith('.jsonl')) {
       continue;
     }
+    if (f.size > _maxTableBytes) throw const _Rejected(RestoreError.corrupted);
     final name = f.name.substring(5, f.name.length - 6);
     tables[name] = [
       for (final line in const LineSplitter().convert(

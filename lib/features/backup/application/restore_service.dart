@@ -435,7 +435,9 @@ Future<Uint8List?> _readInWorker(String zip, String name) =>
 Uint8List? _readEntry(String zip, String name) {
   final input = InputFileStream(zip);
   try {
-    return ZipDecoder().decodeStream(input).findFile(name)?.readBytes();
+    final file = ZipDecoder().decodeStream(input).findFile(name);
+    if (file == null || file.size > maxAttachmentBytes) return null;
+    return file.readBytes();
   } finally {
     input.closeSync();
   }
