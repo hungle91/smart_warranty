@@ -12,6 +12,14 @@ node docs/store/graphics/render.mjs vi ar
 
 Ảnh xuất ra `docs/store/graphics/out/<locale>/` (không commit).
 
+Chỉnh bố cục thì dùng trang xem trước, không cần render: lệnh dưới ghi ra `out/preview.html`. Mở file đó, sửa `template.html`, rồi tải lại trang. Sửa `strings.json` thì chạy lại lệnh.
+
+```powershell
+node docs/store/graphics/render.mjs --preview en-US de ar
+```
+
+Vị trí điện thoại, đạo cụ và hiệu ứng của từng ảnh nằm ở `SLIDES` trong `template.html`. Riêng điện thoại của ảnh đầu trang được đặt bằng CSS `.feature .phone`.
+
 - **UI đổi:** chép screenshot mới đè lên `docs/store/screens/<locale>/`, rồi chạy lại.
 - **Sửa chữ:** `strings.json`. Mỗi ảnh là `[headline, subhead]`, ảnh 3 thêm chữ của thẻ thông báo.
 - **Thêm ngôn ngữ:** thêm một khóa trong `strings.json`, trùng tên thư mục trong `screens/`.

@@ -10,7 +10,7 @@
 html, body { width: 100%; height: 100%; overflow: hidden; }
 body {
   position: relative;
-  background: linear-gradient(135deg, #0F766E, #0B4F4A);
+  background: linear-gradient(165deg, #13998C 0%, #0F766E 52%, #0A5A53 100%);
   font-family: BVP, "Segoe UI", "Nirmala UI", "Leelawadee UI", sans-serif;
   color: #fff;
 }
@@ -19,36 +19,49 @@ body {
 :lang(zh) { font-family: BVP, "Microsoft YaHei", sans-serif; }
 :lang(zh-TW) { font-family: BVP, "Microsoft JhengHei", sans-serif; }
 
-.blob { position: absolute; border-radius: 50%; background: #E3F4F1; opacity: .09; filter: blur(8px); }
+.blob { position: absolute; background: linear-gradient(160deg, rgba(227, 244, 241, .16), rgba(227, 244, 241, .03)); border-radius: 46% 54% 40% 60% / 55% 42% 58% 45%; }
+.glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(153, 246, 228, .38), transparent); }
 
-.text { position: absolute; display: flex; flex-direction: column; text-wrap: balance; overflow-wrap: anywhere; }
-h1 { font-weight: 700; line-height: 1.2; }
-p { font-weight: 400; line-height: 1.4; color: #E3F4F1; }
+.text { position: absolute; z-index: 5; display: flex; flex-direction: column; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-weight: 700; line-height: 1.15; text-shadow: 0 4px 18px rgba(0, 40, 36, .28); }
+p { font-weight: 400; line-height: 1.3; color: #E3F4F1; }
 
 .phone {
-  position: absolute; background: #0b0b0d; padding: 14px; border-radius: 76px;
-  box-shadow: 0 0 0 2px #5d6b6a, 0 40px 80px rgba(0, 0, 0, .4);
+  position: absolute; z-index: 3; padding: 5px; border-radius: 13% / 6%;
+  background: linear-gradient(115deg, #d5dcdc, #565f61 18%, #2b3133 50%, #7b8586 84%, #c3cbcc);
+  box-shadow: 0 50px 80px rgba(0, 30, 28, .5), 0 12px 24px rgba(0, 30, 28, .35);
 }
-.phone img { display: block; width: 100%; aspect-ratio: 1280 / 2856; border-radius: 62px; }
+.phone::before, .phone::after {
+  content: ""; position: absolute; right: -5px; width: 6px; border-radius: 0 4px 4px 0;
+  background: linear-gradient(#aab4b5, #50595b);
+}
+.phone::before { top: 19%; height: 6%; }
+.phone::after { top: 28%; height: 11%; }
+.screen { background: #050607; padding: 11px; border-radius: 12.4% / 5.8%; }
+.screen img { display: block; width: 100%; aspect-ratio: 1280 / 2856; border-radius: 11% / 5%; }
 
-.prop { position: absolute; }
+.prop { position: absolute; filter: drop-shadow(0 26px 28px rgba(0, 40, 36, .45)); }
 
-.portrait .text { left: 70px; right: 70px; top: 60px; height: 340px; justify-content: center; text-align: center; gap: 22px; }
-.portrait h1 { font-size: 76px; }
-.portrait p { font-size: 38px; }
-.portrait .phone { width: 668px; left: 206px; top: 436px; }
+.fx { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px #5eead4); }
+[dir=rtl] .fx { transform: scaleX(-1); }
+.fx .line { stroke: #ccfbf1; stroke-width: 11; }
+.fx .dots { stroke: #ccfbf1; stroke-width: 11; stroke-dasharray: 0 24; }
+.fx .scan { stroke: #f0fdfa; stroke-width: 9; }
+
+.portrait .text { left: 60px; right: 60px; top: 56px; height: 430px; justify-content: center; text-align: center; gap: 24px; }
+.portrait h1 { font-size: 96px; }
+.portrait p { font-size: 52px; }
 
 .feature .text { inset-inline-start: 72px; top: 60px; width: 540px; height: 380px; justify-content: center; gap: 14px; }
 .feature .icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 12px; }
 .feature h1 { font-size: 56px; }
 .feature p { font-size: 28px; }
-.feature .phone { width: 300px; inset-inline-end: 80px; top: 48px; padding: 7px; border-radius: 36px; transform: rotate(-8deg); }
-.feature .phone img { border-radius: 29px; }
+.feature .phone { width: 300px; inset-inline-end: 80px; top: 48px; padding: 3px; transform: rotate(-8deg); }
+.feature .screen { padding: 5px; }
 [dir=rtl] .feature .phone { transform: rotate(8deg); }
 
-.with-notice .phone { top: 510px; }
 .notice {
-  position: absolute; left: 150px; right: 150px; top: 436px; z-index: 1;
+  position: absolute; left: 150px; right: 150px; top: 505px; z-index: 3;
   display: flex; align-items: center; gap: 20px; padding: 26px 30px;
   background: #fff; color: #0f172a; border-radius: 32px; font-size: 32px; font-weight: 700;
   box-shadow: 0 18px 40px rgba(0, 0, 0, .3);
@@ -57,13 +70,15 @@ p { font-weight: 400; line-height: 1.4; color: #E3F4F1; }
 </style>
 </head>
 <body>
-<div class="blob" style="width:760px;height:760px;left:-380px;top:-260px"></div>
-<div class="blob" style="width:620px;height:620px;right:-300px;top:28%"></div>
-<div class="blob" style="width:700px;height:700px;left:-330px;bottom:-300px"></div>
+<div class="blob" style="width:640px;height:760px;left:-330px;top:-300px;transform:rotate(24deg)"></div>
+<div class="blob" style="width:520px;height:820px;right:-300px;top:22%;transform:rotate(-18deg)"></div>
+<div class="blob" style="width:860px;height:600px;left:-400px;bottom:-250px;transform:rotate(14deg)"></div>
 <script>
-// Store order -> screenshot file. Props are text-free PNGs in props/, shared by every locale:
-// { file: 'shield.png', x: 20, y: 700, w: 220, behind: true }
-// x counts from the right edge in RTL locales; behind puts the prop under the phone.
+// Layout per image, on a 1080x1920 canvas. In RTL locales positions, tilts and effects are mirrored.
+//   phone: { x, y, w, r }                  r = tilt in degrees; the feature graphic is laid out in CSS
+//   props: { file, x, y, w, r, behind }    text-free PNGs in props/, shared by every locale
+//   glows: { x, y, w, h }
+//   fx:    { kind: 'line' | 'dots' | 'scan', d: SVG path }
 const SLIDES = {
   fg: { shot: '01-home', props: [
     { file: 'receipt.png', x: 545, y: 70, w: 140, behind: true },
@@ -74,15 +89,29 @@ const SLIDES = {
     { file: 'aircon.png', x: 872, y: 640, w: 200 },
     { file: 'headphones.png', x: 872, y: 980, w: 195 },
     { file: 'laptop.png', x: 872, y: 1320, w: 200 }] },
-  2: { shot: '02-ocr-review', props: [
-    { file: 'receipt.png', x: 20, y: 480, w: 320, behind: true }] },
-  3: { shot: '05-reminders', props: [
+  2: { shot: '02-ocr-review', phone: { x: 366, y: 545, w: 600, r: 3 },
+    glows: [{ x: -120, y: 520, w: 640, h: 640 }],
+    props: [
+      { file: 'receipt.png', x: 20, y: 545, w: 440, r: -9, behind: true }],
+    fx: [
+      { kind: 'line', d: 'M72 560 L48 520 M118 540 L112 496 M52 606 L12 584' },
+      { kind: 'scan', d: 'M30 835 L440 722' },
+      { kind: 'dots', d: 'M340 765 C340 940 360 1030 430 1060' },
+      { kind: 'dots', d: 'M260 790 C265 1100 300 1290 430 1320' },
+      { kind: 'dots', d: 'M155 1345 C175 1480 290 1560 440 1560' },
+      { kind: 'line', d: 'M72 1190 v-28 q0 -14 14 -14 h28 M196 1148 h28 q14 0 14 14 v28 M238 1274 v28 q0 14 -14 14 h-28 M114 1316 h-28 q-14 0 -14 -14 v-28' },
+      { kind: 'line', d: 'M112 1182 h66 l20 20 v80 h-86 z M132 1220 h46 M132 1242 h46 M132 1262 h30' }] },
+  3: { shot: '05-reminders', phone: { y: 590 }, props: [
     { file: 'bell.png', x: 865, y: 560, w: 210 },
     { file: 'calendar.png', x: 10, y: 1100, w: 200 }] },
-  4: { shot: '03-item-details', props: [
-    { file: 'tv.png', x: 10, y: 850, w: 1060, behind: true },
-    { file: 'receipt.png', x: 10, y: 1500, w: 180 },
-    { file: 'handset.png', x: 885, y: 1500, w: 175 }] },
+  4: { shot: '03-item-details', phone: { x: 250, y: 550, w: 580, r: -3 },
+    glows: [{ x: -60, y: 1470, w: 1200, h: 320 }, { x: 190, y: 600, w: 700, h: 700 }],
+    props: [
+      { file: 'tv.png', x: 0, y: 870, w: 1080, behind: true },
+      { file: 'receipt.png', x: 850, y: 600, w: 200, r: 10 },
+      { file: 'handset.png', x: 868, y: 1100, w: 180, r: -10 }],
+    fx: [
+      { kind: 'line', d: 'M1012 1088 L1030 1050 M1038 1112 L1068 1088' }] },
   5: { shot: '04-invoice-viewer', props: [
     { file: 'documents.png', x: 30, y: 620, w: 1020, behind: true },
     { file: 'padlock.png', x: 875, y: 1650, w: 190 }] },
@@ -108,9 +137,19 @@ const root = document.documentElement;
 root.lang = locale.replace('_', '-');
 root.dir = /^(ar|fa|he|ur)/.test(locale) ? 'rtl' : 'ltr';
 document.body.className = id === 'fg' ? 'feature' : 'portrait';
+const tilt = (r = 0) => `rotate(${root.dir === 'rtl' ? -r : r}deg)`;
 
 const add = (tag, props, parent = document.body) =>
   parent.appendChild(Object.assign(document.createElement(tag), props));
+const svg = (tag, attrs, parent) => {
+  const el = parent.appendChild(document.createElementNS('http://www.w3.org/2000/svg', tag));
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+for (const g of slide.glows ?? []) {
+  add('div', { className: 'glow', style: `inset-inline-start:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px` });
+}
 
 const text = add('div', { className: 'text' });
 if (id === 'fg') add('img', { className: 'icon', src: '../../../assets/logo/logo.png' }, text);
@@ -118,17 +157,25 @@ add('h1', { textContent: q.get('h') }, text);
 add('p', { textContent: q.get('s') }, text);
 
 const phone = add('div', { className: 'phone' });
-add('img', { src: `../screens/${locale}/${slide.shot}.png` }, phone);
+add('img', { src: `../screens/${locale}/${slide.shot}.png` }, add('div', { className: 'screen' }, phone));
+if (id !== 'fg') {
+  const { x = 240, y = 540, w = 600, r = 0 } = slide.phone ?? {};
+  phone.style.cssText = `inset-inline-start:${x}px;top:${y}px;width:${w}px;transform:${tilt(r)}`;
+}
+
+if (slide.fx) {
+  const layer = svg('svg', { class: 'fx', width: 1080, height: 1920 }, document.body);
+  for (const f of slide.fx) svg('path', { class: f.kind, d: f.d }, layer);
+}
 
 if (q.has('n')) {
-  document.body.classList.add('with-notice');
   const notice = add('div', { className: 'notice' });
   notice.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#0F766E" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path fill="none" stroke="#fff" stroke-width="2.2" d="m8 12 3 3 5-6"/></svg>';
   add('span', { textContent: q.get('n') }, notice);
 }
 
 for (const p of slide.props) {
-  const style = `inset-inline-start:${p.x}px;top:${p.y}px;width:${p.w}px;z-index:${p.behind ? -1 : 2}`;
+  const style = `inset-inline-start:${p.x}px;top:${p.y}px;width:${p.w}px;z-index:${p.behind ? 1 : 4};transform:${tilt(p.r)}`;
   add('img', { className: 'prop', src: `props/${p.file}`, style });
 }
 
