@@ -21,7 +21,7 @@ node docs/store/graphics/render.mjs --preview en-US de ar
 Vị trí điện thoại, đạo cụ và hiệu ứng của từng ảnh nằm ở `SLIDES` trong `template.html`. Riêng điện thoại của ảnh đầu trang được đặt bằng CSS `.feature .phone`.
 
 - **UI đổi:** chép screenshot mới đè lên `docs/store/screens/<locale>/`, rồi chạy lại.
-- **Sửa chữ:** `strings.json`. Mỗi ảnh là `[headline, subhead]`, ảnh 3 thêm chữ của thẻ thông báo. Đặt từ cần nhấn trong headline giữa hai dấu `*`. Kiểu nhấn (`marker`, `swoosh`, `pop`) chọn ở `template.html`.
+- **Sửa chữ:** `strings.json`. Mỗi ảnh là `[headline, subhead]`, ảnh 3 thêm chữ của thẻ thông báo. Đặt từ cần nhấn trong headline giữa hai dấu `*`.
 - **Thêm ngôn ngữ:** thêm một khóa trong `strings.json`, trùng tên thư mục trong `screens/`.
 - **Đạo cụ 3D:** PNG nền trong suốt, không chữ, để trong `props/`, rồi khai báo ở `SLIDES` trong `template.html`.
 - **Đổi thứ tự ảnh:** cũng ở `SLIDES`.
