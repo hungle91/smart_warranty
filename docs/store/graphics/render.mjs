@@ -21,6 +21,8 @@ const locales = named.length ? named : Object.keys(strings);
 const problems = locales.flatMap((locale) => [
   ...slides.filter((s) => !strings[locale]?.[s]?.[0] || !strings[locale][s][1])
     .map((s) => `${locale}: missing text for slide ${s} in strings.json`),
+  ...slides.slice(1).filter((s) => (strings[locale]?.[s]?.[0]?.split('*').length ?? 1) % 2 === 0)
+    .map((s) => `${locale}: unpaired * in headline of slide ${s}`),
   ...shots.filter((s) => !existsSync(join(screens, locale, `${s}.png`)))
     .map((s) => `${locale}: missing screens/${locale}/${s}.png`),
 ]);
