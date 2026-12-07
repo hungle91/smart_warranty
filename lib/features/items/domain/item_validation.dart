@@ -1,3 +1,4 @@
+import '../../../core/utils/currencies.dart' show maxPriceMinor;
 import 'dates.dart';
 import 'item.dart';
 import 'warranty_period.dart';
@@ -8,6 +9,7 @@ enum ItemError {
   purchaseInFuture,
   endBeforePurchase,
   priceNegative,
+  priceTooLarge,
   currencyInvalid,
   monthsOutOfRange,
   purchaseDateRequiredForMonths,
@@ -57,6 +59,7 @@ List<ItemError> validateItem(Item item, DateTime today) {
   final price = item.price;
   if (price != null) {
     if (price.minor < 0) errors.add(ItemError.priceNegative);
+    if (price.minor > maxPriceMinor) errors.add(ItemError.priceTooLarge);
     if (!RegExp(r'^[A-Z]{3}$').hasMatch(price.currency)) {
       errors.add(ItemError.currencyInvalid);
     }

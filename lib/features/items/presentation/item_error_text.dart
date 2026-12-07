@@ -10,7 +10,9 @@ String itemErrorText(AppLocalizations l, ItemError e) => switch (e) {
   ItemError.purchaseDateRequiredForMonths => l.errNeedPurchaseDate,
   ItemError.endBeforePurchase => l.errEndBeforePurchase,
   ItemError.priceNegative => l.errPriceNegative,
-  ItemError.priceInvalid || ItemError.currencyInvalid => l.errPriceInvalid,
+  ItemError.priceInvalid ||
+  ItemError.priceTooLarge ||
+  ItemError.currencyInvalid => l.errPriceInvalid,
   ItemError.monthsOutOfRange => l.errMonthsRange,
   ItemError.retailerTooLong ||
   ItemError.brandTooLong ||

@@ -239,6 +239,7 @@ class MoneyField extends StatelessWidget {
         textInputAction: TextInputAction.next,
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
+          LengthLimitingTextInputFormatter(24),
         ],
         style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
         decoration: boxDecoration(context, error: error),

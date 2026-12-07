@@ -99,6 +99,15 @@ void main() {
     );
   });
 
+  test('a price over the cap is unreadable', () {
+    expect(_invalid(['a', '', '9' * 20, 'USD', '', '']).reasons, [
+      CsvRowError.priceUnreadable,
+    ]);
+    expect(_invalid(['a', '', '10000000000.01', 'USD', '', '']).reasons, [
+      ItemError.priceTooLarge,
+    ]);
+  });
+
   test('an unreadable or negative price is invalid', () {
     expect(_invalid(['a', '', 'abc', '', '', '']).reasons, [
       CsvRowError.priceUnreadable,

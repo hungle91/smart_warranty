@@ -1,3 +1,5 @@
+import '../../../core/utils/currencies.dart' show maxPriceMinor;
+
 final _wordChar = RegExp(r'[\p{L}\p{N}\p{M}]', unicode: true);
 
 /// Scripts whose words are separated by spaces. CJK and Thai run words
@@ -183,8 +185,9 @@ int? parseAmountMinor(String token, int digits) {
     intPart = intPart.replaceAll(RegExp(r'[.,]'), '');
   }
   final whole = int.tryParse(intPart);
-  if (whole == null) return null;
+  if (whole == null || whole > maxPriceMinor) return null;
   final fracDigits = frac.padRight(digits, '0').substring(0, digits);
   final fracValue = digits == 0 ? 0 : int.parse(fracDigits);
-  return whole * _pow10(digits) + fracValue;
+  final minor = whole * _pow10(digits) + fracValue;
+  return minor > maxPriceMinor ? null : minor;
 }

@@ -92,3 +92,6 @@ final currencyBySymbol = Map<String, String>.unmodifiable({
   for (final c in currencies)
     for (final s in c.symbols) s: c.code,
 });
+
+/// Upper bound of a price in minor units; keeps `SUM(price_minor)` far from int64 overflow.
+const maxPriceMinor = 1000000000000;

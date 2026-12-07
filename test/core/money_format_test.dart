@@ -42,6 +42,13 @@ void main() {
     });
   });
 
+  test('parseMinor rejects non-finite and over-cap amounts', () {
+    expect(parseMinor('9' * 400, 'USD', 'en'), isNull);
+    expect(parseMinor('9' * 20, 'USD', 'en'), isNull);
+    expect(parseMinor('10000000000.01', 'USD', 'en'), isNull);
+    expect(parseMinor('10000000000', 'USD', 'en'), maxPriceMinor);
+  });
+
   test('formatPrice uses the locale currency symbol and digits', () {
     final vnd = formatPrice(14990000, 'VND', 'vi');
     expect(vnd, contains('14.990.000'));

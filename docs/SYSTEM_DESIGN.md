@@ -390,7 +390,7 @@ WarrantyInfo warrantyInfoOf(
   - Chế độ "Số tháng" (`warranty_months` có giá trị) bắt buộc có `purchase_date`. Chế độ "Ngày hết hạn" không cần ngày mua.
   - Ngày mua không được ở tương lai.
   - `warranty_end` phải ≥ `purchase_date`.
-  - Price ≥ 0; currency là mã 3 chữ in hoa.
+  - Price ≥ 0 và ≤ 10^12 đơn vị nhỏ nhất (`maxPriceMinor`, tránh tràn `SUM`); currency là mã 3 chữ in hoa.
   - `warranty_months` nằm trong khoảng 0..600.
   - Name ≤ 160 ký tự; retailer ≤ 120; brand, model ≤ 80; serial, barcode, invoice number ≤ 64; notes ≤ 2000 (`itemTextLimits`, `lib/features/items/domain/item_validation.dart`).
 

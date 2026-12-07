@@ -58,6 +58,7 @@ ItemField fieldOf(ItemError e) => switch (e) {
   ItemError.purchaseDateRequiredForMonths => ItemField.purchaseDate,
   ItemError.priceNegative ||
   ItemError.currencyInvalid ||
+  ItemError.priceTooLarge ||
   ItemError.priceInvalid => ItemField.price,
   ItemError.retailerTooLong => ItemField.retailer,
   ItemError.monthsOutOfRange => ItemField.warrantyMonths,

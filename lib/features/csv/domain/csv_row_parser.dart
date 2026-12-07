@@ -1,6 +1,7 @@
 import 'dart:math';
 
-import '../../../core/utils/money_format.dart' show currencyDigits;
+import '../../../core/utils/money_format.dart'
+    show currencyDigits, maxPriceMinor;
 import '../../household/domain/household_member.dart';
 import '../../items/domain/item.dart';
 import '../../items/domain/item_validation.dart';
@@ -197,7 +198,7 @@ int? _parseMinor(String text, int digits) {
   }
   whole = whole.replaceAll(RegExp(r'[.,]'), '');
   final wholeValue = whole.isEmpty ? 0 : int.tryParse(whole);
-  if (wholeValue == null) return null;
+  if (wholeValue == null || wholeValue > maxPriceMinor) return null;
 
   final scale = pow(10, digits).toInt();
   final padded = fraction.padRight(digits + 1, '0');

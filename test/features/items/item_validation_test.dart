@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/utils/currencies.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_validation.dart';
@@ -39,6 +40,11 @@ void main() {
       'price negative': (
         item(price: const Money(-1, 'VND')),
         [ItemError.priceNegative],
+      ),
+      'price at cap ok': (item(price: const Money(maxPriceMinor, 'USD')), []),
+      'price over cap': (
+        item(price: const Money(maxPriceMinor + 1, 'USD')),
+        [ItemError.priceTooLarge],
       ),
       'currency lowercase': (
         item(price: const Money(1, 'vnd')),
