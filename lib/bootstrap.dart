@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:drift/drift.dart' show TableUpdate;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -64,8 +63,7 @@ Future<void> bootstrap() async {
   final startedFresh = await snapshots.applyPendingRestore(DateTime.now());
   final dbExists = await dbFile.exists();
 
-  final key = await KeyManager(const FlutterSecureStorage())
-      .loadOrCreate(dbExists: dbExists);
+  final key = await KeyManager().loadOrCreate(dbExists: dbExists);
   // In-memory fallback keeps the app alive without creating a db.sqlite that a
   // later launch would mistake for "DB exists, DEK lost".
   AppFailure? dbFailure;

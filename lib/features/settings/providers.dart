@@ -2,7 +2,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../../app/locale_resolver.dart';
@@ -78,7 +77,7 @@ final dataWiperProvider = Provider<DataWiper>((ref) {
     cancelNotifications: () => FlutterLocalNotificationsPlugin().cancelAll(),
     cancelDailyJob: () => Workmanager().cancelByUniqueName(dailyTaskName),
     closeDb: () => ref.read(appDatabaseProvider).close(),
-    deleteKey: () => KeyManager(const FlutterSecureStorage()).delete(),
+    deleteKey: () => KeyManager().delete(),
   );
 });
 
@@ -88,7 +87,7 @@ final keyResetProvider = Provider<Future<Result<void>> Function()>(
   (ref) => KeyReset(
     db: ref.watch(appDatabaseProvider),
     dataDir: ref.watch(appDataDirProvider)!,
-    replaceKey: () => KeyManager(const FlutterSecureStorage()).replace(),
+    replaceKey: () => KeyManager().replace(),
     clock: ref.watch(clockProvider),
   ).call,
 );

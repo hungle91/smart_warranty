@@ -18,7 +18,7 @@ void main() {
     'after a wipe the DB and key are gone and onboarding shows again',
     () async {
       FlutterSecureStorage.setMockInitialValues({'dek_v1': 'AAAA'});
-      const storage = FlutterSecureStorage();
+      const storage = KeyManager.dekStorage;
       final dir = await Directory.systemTemp.createTemp('wipe_flow');
       addTearDown(() => dir.delete(recursive: true));
       final file = File(p.join(dir.path, 'db.sqlite'));
@@ -33,14 +33,14 @@ void main() {
         cancelNotifications: () async {},
         cancelDailyJob: () async {},
         closeDb: () => db.close(),
-        deleteKey: () => KeyManager(storage).delete(),
+        deleteKey: () => KeyManager().delete(),
       )();
 
       expect(ok, isTrue);
       expect(file.existsSync(), isFalse);
       expect(await storage.read(key: 'dek_v1'), isNull);
 
-      final reopened = await KeyManager(storage).loadOrCreate(dbExists: false);
+      final reopened = await KeyManager().loadOrCreate(dbExists: false);
       expect(reopened, isA<Ok>());
       db = AppDatabase(NativeDatabase(file));
       addTearDown(db.close);

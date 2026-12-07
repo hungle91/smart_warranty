@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -78,8 +77,7 @@ Future<void> _purgeDeletedItems(
   Directory dir,
   TempDirs temp,
 ) async {
-  final key = await KeyManager(const FlutterSecureStorage())
-      .loadOrCreate(dbExists: true);
+  final key = await KeyManager().loadOrCreate(dbExists: true);
   if (key is! Ok<Uint8List>) return;
   final crypto = CryptoService(key.value);
   final store = AttachmentStore(
