@@ -155,6 +155,13 @@ void main() {
     expect(guardFormula("'plain"), "'plain");
   });
 
+  test('guard round-trips values led by a tab or carriage return', () {
+    for (final v in ['\t=x', '\r+1', "'\t@x", '\tplain']) {
+      expect(guardFormula(v), "'$v");
+      expect(unguardFormula(guardFormula(v)), v);
+    }
+  });
+
   test('carries the id and the names to resolve later', () {
     const mapping = CsvMapping({
       CsvField.id: 0,

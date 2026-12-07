@@ -57,7 +57,7 @@ class CsvExporter {
     return [
       for (final f in CsvField.values)
         switch (f) {
-          CsvField.id => item.id,
+          CsvField.id => text(item.id),
           CsvField.name => text(item.name),
           CsvField.category => text(categoryNames[item.categoryId]),
           CsvField.room => text(roomNames[item.roomId]),
@@ -68,7 +68,7 @@ class CsvExporter {
           CsvField.barcode => text(item.barcode),
           CsvField.purchaseDate => _isoDate(item.purchaseDate),
           CsvField.price => price == null ? '' : _major(price),
-          CsvField.currency => price?.currency ?? '',
+          CsvField.currency => text(price?.currency),
           CsvField.retailer => text(item.retailer),
           CsvField.invoiceNo => text(item.invoiceNo),
           CsvField.warrantyMonths => switch (item.warranty) {

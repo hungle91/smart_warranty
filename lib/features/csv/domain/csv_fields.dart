@@ -23,7 +23,7 @@ enum CsvField {
   final String header;
 }
 
-final _formulaLead = RegExp(r"^'*[=+\-@]");
+final _formulaLead = RegExp(r"^['\t\r]*[=+\-@\t\r]");
 
 /// A value that already starts with `'` before a formula lead is guarded too,
 /// so unguarding it later gives back the original.
