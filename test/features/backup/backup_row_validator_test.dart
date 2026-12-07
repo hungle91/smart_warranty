@@ -31,6 +31,18 @@ Map<String, dynamic> _reminder([Map<String, dynamic> extra = const {}]) => {
   ...extra,
 };
 
+List<Map<String, dynamic>> _distinct(
+  List<Map<String, dynamic>> rows,
+  Object sameId,
+  String Function(int) idAt,
+) => [
+  for (final (i, r) in rows.indexed)
+    if (r['id'] == sameId) {...r, 'id': idAt(i)} else r,
+];
+
+String _uuidAt(int i) =>
+    '0b5c3a52-8c1e-4f7e-9d3a-${i.toString().padLeft(12, '0')}';
+
 void main() {
   test('a sound item stays and one whose offsets do not parse is dropped', () {
     final result = dropDamagedRows({
@@ -61,10 +73,9 @@ void main() {
       _item({'deletedAt': ms(-1, 12, 31)}),
       _item({'createdAt': 1.5}),
     ];
-    final result = dropDamagedRows({
-      'items': [...kept, ...dropped],
-    });
-    expect(result.tables['items'], kept);
+    final rows = _distinct([...kept, ...dropped], _id, _uuidAt);
+    final result = dropDamagedRows({'items': rows});
+    expect(result.tables['items'], rows.take(kept.length));
     expect(result.damaged, dropped.length);
   });
 
@@ -99,10 +110,9 @@ void main() {
       _item({'notes': 'n' * 2001}),
       _item({'serial': 42}),
     ];
-    final result = dropDamagedRows({
-      'items': [...kept, ...dropped],
-    });
-    expect(result.tables['items'], kept);
+    final rows = _distinct([...kept, ...dropped], _id, _uuidAt);
+    final result = dropDamagedRows({'items': rows});
+    expect(result.tables['items'], rows.take(kept.length));
     expect(result.damaged, dropped.length);
   });
 
@@ -171,10 +181,9 @@ void main() {
       attachment({'id': 5}),
       attachment({'itemId': null}),
     ];
-    final result = dropDamagedRows({
-      'attachments': [...kept, ...dropped],
-    });
-    expect(result.tables['attachments'], kept);
+    final rows = _distinct([...kept, ...dropped], 'a1', (i) => 'a$i');
+    final result = dropDamagedRows({'attachments': rows});
+    expect(result.tables['attachments'], rows.take(kept.length));
     expect(result.damaged, dropped.length);
   });
 
@@ -197,6 +206,34 @@ void main() {
     expect(result.tables['household_members'], [
       member('Mum'),
       member('m' * 40),
+    ]);
+    expect(result.damaged, 4);
+  });
+
+  test('of rows sharing a key the first sound one stays', () {
+    final result = dropDamagedRows({
+      'items': [
+        _item({'name': ''}),
+        _item({'name': 'A'}),
+        _item({'name': 'B'}),
+      ],
+      'reminders': [
+        _reminder(),
+        _reminder({'title': 'again'}),
+      ],
+      'settings': [
+        {'key': 'k', 'value': '1'},
+        {'key': 'k', 'value': '2'},
+        {'key': 'j', 'value': '3'},
+      ],
+    });
+    expect(result.tables['items'], [
+      _item({'name': 'A'}),
+    ]);
+    expect(result.tables['reminders'], [_reminder()]);
+    expect(result.tables['settings'], [
+      {'key': 'k', 'value': '1'},
+      {'key': 'j', 'value': '3'},
     ]);
     expect(result.damaged, 4);
   });

@@ -223,22 +223,26 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
     final usable = <String, String>{};
     final missing = <String>[];
     final corrupted = <String>[];
-    for (final a in tables['attachments'] ?? const []) {
-      final id = a['id'] as String;
-      final entry = listed[id];
-      if (entry == null) {
-        missing.add(id);
-        continue;
+    try {
+      for (final a in tables['attachments'] ?? const []) {
+        final id = a['id'] as String;
+        final entry = listed[id];
+        if (entry == null) {
+          missing.add(id);
+          continue;
+        }
+        final bytes = archive.findFile(entry['path'] as String)?.readBytes();
+        final hash = bytes == null
+            ? null
+            : _hex((await Sha256().hash(bytes)).bytes);
+        if (hash == null || hash != entry['sha256']) {
+          corrupted.add(id);
+        } else {
+          usable[id] = hash;
+        }
       }
-      final bytes = archive.findFile(entry['path'] as String)?.readBytes();
-      final hash = bytes == null
-          ? null
-          : _hex((await Sha256().hash(bytes)).bytes);
-      if (hash == null || hash != entry['sha256']) {
-        corrupted.add(id);
-      } else {
-        usable[id] = hash;
-      }
+    } on Object {
+      throw const _Rejected(RestoreError.corrupted);
     }
     return _Inspected(
       tables: tables,

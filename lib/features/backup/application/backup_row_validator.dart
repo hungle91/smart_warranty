@@ -7,24 +7,37 @@ import '../../reminders/data/reminder_rows.dart';
 import '../data/backup_migrator.dart';
 
 /// The backup's rows without those that would break the app once stored,
-/// and how many were left out. Runs on the reader's worker isolate.
+/// and how many were left out. Of rows sharing a key the first sound one
+/// stays: a second insert would break the primary key and fail the restore.
+/// Runs on the reader's worker isolate.
 ({BackupTables tables, int damaged}) dropDamagedRows(BackupTables tables) {
   var damaged = 0;
   final out = <String, List<Map<String, dynamic>>>{};
   for (final MapEntry(key: name, value: rows) in tables.entries) {
     final ok = _checks[name];
-    if (ok == null) {
+    final keyField = _keyFields[name];
+    if (ok == null && keyField == null) {
       out[name] = rows;
       continue;
     }
+    final seen = <Object?>{};
     out[name] = [
       for (final row in rows)
-        if (_passes(ok, row)) row,
+        if ((ok == null || _passes(ok, row)) &&
+            (keyField == null || seen.add(row[keyField])))
+          row,
     ];
     damaged += rows.length - out[name]!.length;
   }
   return (tables: out, damaged: damaged);
 }
+
+const _keyFields = {
+  'items': 'id',
+  'reminders': 'id',
+  'attachments': 'id',
+  'settings': 'key',
+};
 
 final _checks = <String, bool Function(Map<String, dynamic>)>{
   'items': _itemOk,
