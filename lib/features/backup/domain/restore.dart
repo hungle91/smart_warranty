@@ -82,4 +82,7 @@ class RestoreSession {
 abstract interface class BackupFilePicker {
   /// The chosen file, or null when the user backed out of the picker.
   Future<Result<File?>> pick();
+
+  /// Drops the picker's copy of [file] once the wizard no longer needs it.
+  Future<void> discard(File file);
 }

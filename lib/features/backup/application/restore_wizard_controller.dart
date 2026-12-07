@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -102,18 +103,30 @@ final restoreWizardProvider =
 class RestoreWizardController extends Notifier<RestoreWizardState> {
   File? _file;
   RestoreSession? _session;
+  late BackupFilePicker _picker;
 
   @override
   RestoreWizardState build() {
-    ref.onDispose(() => _session?.dispose());
+    _picker = ref.read(backupFilePickerProvider);
+    ref.onDispose(() {
+      _session?.dispose();
+      _dropFile();
+    });
     return const RestoreWizardState();
   }
 
+  void _dropFile() {
+    final file = _file;
+    _file = null;
+    if (file != null) unawaited(_picker.discard(file));
+  }
+
   Future<void> pickFile() async {
-    final picked = await ref.read(backupFilePickerProvider).pick();
+    final picked = await _picker.pick();
     if (!ref.mounted) return;
     switch (picked) {
       case Ok(:final value) when value != null:
+        _dropFile();
         _file = value;
         state = state.copyWith(
           stage: RestoreStage.password,
@@ -157,7 +170,7 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
           // The file is fine: once space is freed the same password works.
           state = state.copyWith(opening: false, failure: failure);
         } else {
-          _file = null;
+          _dropFile();
           state = state.copyWith(
             stage: RestoreStage.pick,
             opening: false,
@@ -245,7 +258,7 @@ class RestoreWizardController extends Notifier<RestoreWizardState> {
   }
 
   void chooseOther() {
-    _file = null;
+    _dropFile();
     state = const RestoreWizardState();
   }
 }

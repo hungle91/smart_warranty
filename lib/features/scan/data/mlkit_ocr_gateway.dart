@@ -2,8 +2,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
-import 'package:path_provider/path_provider.dart';
 
+import '../../../core/files/temp_dirs.dart';
 import '../application/ocr_service.dart';
 import '../domain/ocr_rows.dart';
 import '../domain/ocr_script.dart';
@@ -15,8 +15,8 @@ class MlKitOcrGateway implements OcrGateway {
 
   @override
   Future<List<String>> recognize(Uint8List image, OcrScript script) async {
-    final dir = await getTemporaryDirectory();
-    await _sweep(dir);
+    final dir = (await TempDirs.current()).ocr;
+    await dir.create(recursive: true);
     final file = File(
       '${dir.path}/ocr_${DateTime.now().microsecondsSinceEpoch}',
     );
@@ -39,18 +39,6 @@ class MlKitOcrGateway implements OcrGateway {
     } finally {
       await recognizer.close();
       if (file.existsSync()) await file.delete();
-    }
-  }
-
-  /// A killed app leaves its receipt copy behind; clear old ones.
-  Future<void> _sweep(Directory dir) async {
-    final cutoff = DateTime.now().subtract(const Duration(minutes: 5));
-    await for (final e in dir.list()) {
-      if (e is File &&
-          e.uri.pathSegments.last.startsWith('ocr_') &&
-          e.lastModifiedSync().isBefore(cutoff)) {
-        await e.delete();
-      }
     }
   }
 

@@ -23,12 +23,16 @@ import '../../support/fakes.dart';
 class _Picker implements BackupFilePicker {
   Result<File?> next = Ok(File('/tmp/family.swbackup'));
   var picks = 0;
+  final discarded = <String>[];
 
   @override
   Future<Result<File?>> pick() async {
     picks++;
     return next;
   }
+
+  @override
+  Future<void> discard(File file) async => discarded.add(file.path);
 }
 
 class _Session extends RestoreSession {
@@ -201,6 +205,7 @@ void main() {
     await enter(tester, 'nope');
     expect(find.text('Wrong password'), findsOneWidget);
     expect(picker.picks, 1);
+    expect(picker.discarded, isEmpty);
 
     await enter(tester, 'right password');
     expect(reader.passwords, ['nope', 'right password']);
@@ -416,6 +421,7 @@ void main() {
       await tester.tap(find.text('Choose another file'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('restore-password')), findsNothing);
+      expect(picker.discarded, ['/tmp/family.swbackup']);
       await choose(tester);
       expect(picker.picks, 2);
       expect(find.byKey(const Key('restore-password')), findsOneWidget);

@@ -1,18 +1,24 @@
+import 'dart:async';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../core/files/attachment_processor.dart';
+import '../../../core/files/temp_dirs.dart';
 import '../../../core/utils/result.dart';
 import '../domain/attachment.dart';
 import '../domain/attachment_picker.dart';
 
 /// System camera, Photo Picker and SAF: none of them needs a storage permission.
 class SystemAttachmentPicker implements AttachmentPicker {
-  SystemAttachmentPicker({ImagePicker? images})
-    : _images = images ?? ImagePicker();
+  SystemAttachmentPicker({
+    ImagePicker? images,
+    this._tempDirs = TempDirs.current,
+  }) : _images = images ?? ImagePicker();
 
   final ImagePicker _images;
+  final Future<TempDirs> Function() _tempDirs;
 
   @override
   Future<Result<PickedInput?>> pick(PickSource source) async {
@@ -25,8 +31,9 @@ class SystemAttachmentPicker implements AttachmentPicker {
           );
           if (file == null) return const Ok(null);
           return await _read(
+            file.path,
             file.name,
-            await file.length(),
+            file.length,
             file.readAsBytes,
             camera ? AttachmentSource.camera : AttachmentSource.gallery,
           );
@@ -35,10 +42,12 @@ class SystemAttachmentPicker implements AttachmentPicker {
             type: FileType.custom,
             allowedExtensions: const ['pdf'],
           );
-          if (file == null) return const Ok(null);
+          final path = file?.path;
+          if (file == null || path == null) return const Ok(null);
           return await _read(
+            path,
             file.name,
-            await file.length(),
+            file.length,
             file.readAsBytes,
             AttachmentSource.file,
           );
@@ -57,8 +66,9 @@ class SystemAttachmentPicker implements AttachmentPicker {
       final file = lost.file;
       if (lost.isEmpty || file == null) return const Ok(null);
       return await _read(
+        file.path,
         file.name,
-        await file.length(),
+        file.length,
         file.readAsBytes,
         AttachmentSource.camera,
       );
@@ -67,18 +77,27 @@ class SystemAttachmentPicker implements AttachmentPicker {
     }
   }
 
+  /// The plugins leave an unencrypted copy (EXIF and GPS included) in the
+  /// cache; it is deleted however reading ends.
   Future<Result<PickedInput?>> _read(
+    String path,
     String name,
-    int? size,
+    FutureOr<int?> Function() length,
     Future<Uint8List> Function() read,
     AttachmentSource origin,
   ) async {
-    if (size == null) return const Err(UnknownFailure('file size unknown'));
-    if (size > maxAttachmentBytes) {
-      return const Err(
-        ValidationFailure('too large', [AttachmentError.tooLarge]),
-      );
+    final temp = await _tempDirs();
+    try {
+      final size = await length();
+      if (size == null) return const Err(UnknownFailure('file size unknown'));
+      if (size > maxAttachmentBytes) {
+        return const Err(
+          ValidationFailure('too large', [AttachmentError.tooLarge]),
+        );
+      }
+      return Ok(PickedInput(name: name, bytes: await read(), source: origin));
+    } finally {
+      await temp.deletePickedCopy(path);
     }
-    return Ok(PickedInput(name: name, bytes: await read(), source: origin));
   }
 }

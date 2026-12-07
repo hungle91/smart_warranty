@@ -209,9 +209,7 @@ Future<void> bootstrap() async {
   }
 
   WidgetsBinding.instance.addPostFrameCallback((_) async {
-    for (final dir in temp.all) {
-      await runAndRecordError(() => cleanDir(dir));
-    }
+    await runAndRecordError(() => temp.cleanOnStart(DateTime.now()));
   });
   if (attachmentStore case Ok(:final value)) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
