@@ -105,10 +105,11 @@ bool _memberOk(Map<String, dynamic> j) =>
 bool _fitsNameCheck(String name, int max) =>
     name.isNotEmpty && name.length <= max && !name.contains('\u0000');
 
-// Wide enough for any real purchase, narrow enough that date arithmetic
-// (a warranty of 600 months) stays inside DateTime.
-final _firstDay = DateTime.utc(1900);
-final _lastDay = DateTime.utc(2200, 12, 31);
+// Every date CSV import takes (four-digit years), so a restore never drops
+// what the app itself stored; far enough inside DateTime that a warranty
+// of 600 months still fits.
+final _firstDay = DateTime.utc(0);
+final _lastDay = DateTime.utc(9999, 12, 31);
 
 bool _dayInRange(Object? v) =>
     v == null ||

@@ -43,21 +43,22 @@ void main() {
     expect(result.damaged, 1);
   });
 
-  test('items with a day or time outside 1900..2200 are dropped', () {
+  test('items with a day or time outside the years 0000..9999 are dropped', () {
     int day(int y, int m, int d) => toEpochDay(DateTime.utc(y, m, d));
     int ms(int y, int m, int d) => DateTime.utc(y, m, d).millisecondsSinceEpoch;
     final kept = [
-      _item({'purchaseDate': day(1900, 1, 1)}),
-      _item({'warrantyEnd': day(2200, 12, 31)}),
-      _item({'createdAt': ms(1900, 1, 1), 'updatedAt': ms(2200, 12, 31)}),
+      _item({'purchaseDate': day(0, 1, 1)}),
+      _item({'warrantyEnd': day(9999, 12, 31)}),
+      _item({'purchaseDate': day(9999, 12, 31), 'warrantyMonths': 600}),
+      _item({'createdAt': ms(0, 1, 1), 'updatedAt': ms(9999, 12, 31)}),
     ];
     final dropped = [
-      _item({'purchaseDate': day(1899, 12, 31)}),
-      _item({'warrantyEnd': day(2201, 1, 1)}),
+      _item({'purchaseDate': day(-1, 12, 31)}),
+      _item({'warrantyEnd': day(10000, 1, 1)}),
       _item({'purchaseDate': 1000000000}),
       _item({'createdAt': 9000000000000000}),
-      _item({'updatedAt': ms(2201, 1, 1)}),
-      _item({'deletedAt': ms(1899, 12, 31)}),
+      _item({'updatedAt': ms(10000, 1, 1)}),
+      _item({'deletedAt': ms(-1, 12, 31)}),
       _item({'createdAt': 1.5}),
     ];
     final result = dropDamagedRows({
@@ -126,8 +127,8 @@ void main() {
       _reminder({'type': 'SOMETHING'}),
       _reminder({'status': 'LATER'}),
       _reminder({'dueDate': 100000000}),
-      _reminder({'snoozedUntil': toEpochDay(DateTime.utc(2201))}),
-      _reminder({'lastNotifiedOn': toEpochDay(DateTime.utc(1899))}),
+      _reminder({'snoozedUntil': toEpochDay(DateTime.utc(10000))}),
+      _reminder({'lastNotifiedOn': toEpochDay(DateTime.utc(-1))}),
       _reminder({'createdAt': 9000000000000000}),
       _reminder({'timeOfDay': 1440}),
       _reminder({'timeOfDay': -1}),
@@ -166,7 +167,7 @@ void main() {
     ];
     final dropped = [
       attachment({'createdAt': 9000000000000000}),
-      attachment({'deletedAt': -2300000000000}),
+      attachment({'deletedAt': -62167219200001}),
       attachment({'id': 5}),
       attachment({'itemId': null}),
     ];

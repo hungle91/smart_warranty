@@ -609,7 +609,7 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
    - Reminder: `type` và `status` đã biết; `time_of_day` 0..1439; `repeat_days` 0..36500; `notification_id` vừa int32.
    - Attachment: đúng kiểu dữ liệu. `kind`/`source` lạ vẫn nhận (đọc ra là `OTHER`/`FILE`).
    - Member: tên dài 1..40 ký tự, không chứa NUL.
-   - Mọi cột ngày (epoch day) và thời điểm (ms) nằm trong 1900-01-01..2200-12-31.
+   - Mọi cột ngày (epoch day) và thời điểm (ms) nằm trong 0000-01-01..9999-12-31, tức mọi ngày CSV import nhận được (năm 4 chữ số). Restore không bỏ những gì chính app đã lưu, kể cả hạn bảo hành "trọn đời" 9999-12-31.
    Attachment và reminder của item bị bỏ sẽ bị bỏ theo ở bước import, không tính vào `damaged`.
 4. Màn xem trước: "X item mới, Y item đã có (bỏ qua), Z ảnh thiếu", và số row hỏng nếu có. Màn kết quả cũng nhắc lại số này.
 5. Import trong **một transaction**. Gặp ID đã tồn tại: mặc định bỏ qua; tùy chọn "Thay bằng bản trong backup nếu mới hơn" (so `updated_at`). Không bao giờ xóa dữ liệu hiện có.
