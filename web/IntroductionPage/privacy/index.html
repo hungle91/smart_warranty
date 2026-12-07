@@ -8,15 +8,20 @@
 <meta name="theme-color" content="#0f766e">
 <link rel="canonical" href="https://smart-warranty.xocami.com/privacy/">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="preload" href="../assets/fonts/BeVietnamPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body data-root="../" data-doc="privacy-policy">
+<body data-root="../" data-doc="privacy-policy" data-dir="privacy">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="../" aria-label="Smart Warranty"><img src="../assets/img/icon-192.png" width="36" height="36" alt=""> Smart Warranty</a>
+      <nav class="nav" aria-label="Legal">
+        <a href="../privacy/" data-i18n="privacy" data-keep-lang>Privacy Policy</a>
+        <a href="../terms/" data-i18n="terms" data-keep-lang>Terms of Service</a>
+      </nav>
       <div class="tools">
         <select class="lang" id="lang" aria-label="Language"></select>
       </div>
@@ -24,8 +29,16 @@
   </div>
 </header>
 <main id="main" class="legal">
-  <div class="wrap">
-    <div class="doc" id="doc"><h1>Privacy Policy</h1>
+  <div class="legal-band">
+    <svg class="hero-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div class="wrap">
+      <a class="back" href="../" data-i18n="back" data-keep-lang>Back to home</a>
+      <h1 data-i18n="privacy">Privacy Policy</h1>
+    </div>
+  </div>
+  <div class="wrap legal-body">
+    <nav class="legal-toc" id="toc" aria-labelledby="toc-title" hidden><p id="toc-title" data-i18n="privacy">Privacy Policy</p><ol></ol></nav>
+    <article class="doc" id="doc"><h1>Privacy Policy</h1>
 <p><strong>Smart Warranty</strong> · Effective and last updated: 2026-12-04 · Version 1.2</p>
 <p>This is the original version. If a translation differs from it, the English version prevails.</p>
 <h2>1. Who we are</h2>
@@ -74,10 +87,27 @@
 <p>We may update this policy. The new version takes effect when published with a new date. For material changes we will give notice in the App or on the store page.</p>
 <h2>12. Contact</h2>
 <p>Xocami Studio, Vietnam · <a href="mailto:support@xocami.com"><!--email_off-->support@xocami.com<!--/email_off--></a></p>
-</div>
-    <p style="margin-block-start:var(--space-xl)"><a href="../" data-i18n="back">Back to home</a></p>
+</article>
   </div>
 </main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../"><img src="../assets/img/icon-192.png" width="36" height="36" alt=""> Smart Warranty</a>
+      <p class="note" data-i18n="footTag">A local-first warranty tracker for your home.</p>
+      <p class="note">Xocami Studio</p>
+    </div>
+    <ul>
+      <li><a href="../privacy/" data-i18n="privacy" data-keep-lang>Privacy Policy</a></li>
+      <li><a href="../terms/" data-i18n="terms" data-keep-lang>Terms of Service</a></li>
+    </ul>
+    <ul>
+      <li><span class="note" data-i18n="contact">Contact</span></li>
+      <li><a href="mailto:support@xocami.com">support@xocami.com</a></li>
+      <li class="note"><span data-i18n="rights">All rights reserved.</span> &copy; 2026 Xocami Studio</li>
+    </ul>
+  </div>
+</footer>
 <script src="../assets/js/config.js"></script>
 <script src="../assets/js/app.js"></script>
 </body>

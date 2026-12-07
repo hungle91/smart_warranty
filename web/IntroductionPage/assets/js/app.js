@@ -69,9 +69,36 @@
     var doc = body.dataset.doc;
     if (doc) {
       fetch(root + "legal/" + doc + "." + current + ".html").then(function (r) { if (!r.ok) throw 0; return r.text(); })
-        .then(function (h) { document.getElementById("doc").innerHTML = h; }).catch(function () {});
+        .then(function (h) { document.getElementById("doc").innerHTML = h; toc(); }).catch(function () {});
     }
   }
+  // Legal pages: number the sections and list them in the side index.
+  var tocObs;
+  function toc() {
+    var nav = document.getElementById("toc");
+    if (!nav) return;
+    var ol = nav.querySelector("ol"), heads = document.querySelectorAll("#doc h2");
+    ol.textContent = "";
+    if (tocObs) tocObs.disconnect();
+    heads.forEach(function (h, i) {
+      h.id = "s" + (i + 1);
+      var a = document.createElement("a");
+      a.href = "#" + h.id; a.textContent = h.textContent;
+      var li = document.createElement("li"); li.appendChild(a); ol.appendChild(li);
+    });
+    nav.hidden = !heads.length;
+    if (!("IntersectionObserver" in window)) return;
+    var as = ol.querySelectorAll("a");
+    tocObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        as.forEach(function (a) { if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    heads.forEach(function (h) { tocObs.observe(h); });
+  }
+  toc();
+
   if (current !== "en" || body.dataset.doc) load(); else sel.value = "en";
 
   document.querySelectorAll("[data-store]").forEach(function (a) {
@@ -125,7 +152,7 @@
     show(0);
   }
 
-  var links = document.querySelectorAll(".nav a");
+  var links = document.querySelectorAll('.nav a[href^="#"]');
   if (links.length && "IntersectionObserver" in window) {
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
