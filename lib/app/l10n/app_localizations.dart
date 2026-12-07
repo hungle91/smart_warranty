@@ -3482,6 +3482,12 @@ abstract class AppLocalizations {
   /// **'{count} files could not be restored'**
   String restoreDoneFiles(int count);
 
+  /// Rows of a backup left out because their values are invalid. Shown before and after restoring.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} damaged records cannot be restored'**
+  String restoreDamaged(int count);
+
   /// No description provided for @restoreFailedStorage.
   ///
   /// In en, this message translates to:

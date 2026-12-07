@@ -20,11 +20,15 @@ class RestorePreview {
     required this.corruptedFiles,
     required this.attachmentsIncluded,
     required this.hasThumbnails,
+    this.damaged = 0,
   });
 
   final int newItems;
 
   final int existingItems;
+
+  /// Rows left out because their values would break the app once stored.
+  final int damaged;
 
   final List<String> missingFiles;
 
@@ -42,12 +46,16 @@ class RestoreSummary {
     required this.skipped,
     required this.skippedAttachments,
     this.repaired = 0,
+    this.damaged = 0,
   });
 
   final int added;
   final int replaced;
   final int skipped;
   final int skippedAttachments;
+
+  /// Rows of the backup left out as damaged (see [RestorePreview.damaged]).
+  final int damaged;
 
   /// Items that lost their encrypted fields in a key reset and got them back.
   final int repaired;

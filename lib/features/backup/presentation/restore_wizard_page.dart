@@ -220,6 +220,10 @@ class _PreviewStep extends ConsumerWidget {
           label: l.restorePreviewMissing,
           count: missing,
         ),
+        if (preview.damaged > 0) ...[
+          const SizedBox(height: Space.sm),
+          Text(l.restoreDamaged(preview.damaged)),
+        ],
         if (!preview.attachmentsIncluded) ...[
           const SizedBox(height: Space.sm),
           Text(l.restoreNoFiles),
@@ -368,6 +372,7 @@ class _DoneStep extends ConsumerWidget {
         if (summary.skipped > 0) Text(l.restoreDoneSkipped(summary.skipped)),
         if (summary.skippedAttachments > 0)
           Text(l.restoreDoneFiles(summary.skippedAttachments)),
+        if (summary.damaged > 0) Text(l.restoreDamaged(summary.damaged)),
         const SizedBox(height: Space.xl),
         FilledButton(
           style: primaryActionStyle,

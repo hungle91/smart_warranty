@@ -2046,6 +2046,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count beschadigde records kunnen niet worden hersteld';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Niet genoeg vrije ruimte om te herstellen. Maak ruimte vrij op deze telefoon en probeer het opnieuw. Je gegevens zijn niet gewijzigd.';
 

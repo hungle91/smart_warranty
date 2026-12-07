@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "Se omitieron {count} artículos que ya estaban aquí",
   "restoreDoneReplaced": "Se actualizaron {count} artículos",
   "restoreDoneFiles": "No se pudieron restaurar {count} archivos",
+  "restoreDamaged": "No se pueden restaurar {count} registros dañados",
   "restoreFailedStorage": "No hay suficiente espacio libre para restaurar. Libere espacio en este teléfono y vuelva a intentarlo. Sus datos no se modificaron.",
   "restoreRetryNote": "La última restauración no terminó. Sus datos no se modificaron. Introduzca la contraseña para volver a intentarlo.",
   "restoreChooseOther": "Elegir otro archivo",

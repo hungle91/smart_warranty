@@ -2049,6 +2049,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return 'Nie można przywrócić uszkodzonych rekordów: $count';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Za mało wolnego miejsca na przywrócenie. Zwolnij miejsce na tym telefonie i spróbuj ponownie. Twoje dane nie zostały zmienione.';
 

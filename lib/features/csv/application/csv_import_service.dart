@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
+import '../../../core/utils/ids.dart';
 import '../../../core/utils/result.dart';
 import '../../household/domain/member_repository.dart';
 import '../../items/domain/dates.dart';
@@ -36,11 +37,6 @@ class _Abort implements Exception {
 
   final AppFailure failure;
 }
-
-final _uuid = RegExp(
-  r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
-  caseSensitive: false,
-);
 
 abstract interface class CsvImporter {
   Future<Result<CsvImportResult>> import(
@@ -159,7 +155,7 @@ class CsvImportService implements CsvImporter {
         case CsvInvalidRow():
           invalid.add(outcome);
         case CsvDraft(:final id):
-          final usable = id != null && _uuid.hasMatch(id) ? id : null;
+          final usable = id != null && isUuid(id) ? id : null;
           drafts.add((draft: outcome, id: usable));
       }
     }

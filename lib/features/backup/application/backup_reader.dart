@@ -16,6 +16,7 @@ import '../data/backup_isolate.dart';
 import '../data/backup_migrator.dart';
 import '../domain/backup.dart';
 import '../domain/restore.dart';
+import 'backup_row_validator.dart';
 
 Future<void> _decryptToFile(
   String from,
@@ -53,6 +54,7 @@ class _Rejected implements Exception {
 class _Inspected {
   const _Inspected({
     required this.tables,
+    required this.damaged,
     required this.usable,
     required this.missing,
     required this.corrupted,
@@ -61,6 +63,7 @@ class _Inspected {
   });
 
   final BackupTables tables;
+  final int damaged;
   final Map<String, String> usable;
   final List<String> missing;
   final List<String> corrupted;
@@ -140,6 +143,7 @@ class BackupReader {
       preview: RestorePreview(
         newItems: ids.length - existing,
         existingItems: existing,
+        damaged: inspected.damaged,
         missingFiles: inspected.missing,
         corruptedFiles: inspected.corrupted,
         attachmentsIncluded: inspected.attachmentsIncluded,
@@ -197,13 +201,15 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
       throw const _Rejected(RestoreError.newerVersion);
     }
 
-    final BackupTables tables;
+    final ({BackupTables tables, int damaged}) checked;
     final Map<String, Map<String, dynamic>> listed;
     try {
-      tables = migrator.migrate(
-        _readTables(archive),
-        schemaVersion,
-        AppDatabase.latestSchemaVersion,
+      checked = dropDamagedRows(
+        migrator.migrate(
+          _readTables(archive),
+          schemaVersion,
+          AppDatabase.latestSchemaVersion,
+        ),
       );
       listed = {
         for (final f in (manifest['files'] as List? ?? const []))
@@ -213,6 +219,7 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
       throw const _Rejected(RestoreError.corrupted);
     }
 
+    final tables = checked.tables;
     final usable = <String, String>{};
     final missing = <String>[];
     final corrupted = <String>[];
@@ -235,6 +242,7 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
     }
     return _Inspected(
       tables: tables,
+      damaged: checked.damaged,
       usable: usable,
       missing: missing,
       corrupted: corrupted,

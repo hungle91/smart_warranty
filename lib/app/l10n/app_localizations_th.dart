@@ -2000,6 +2000,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return 'กู้คืนระเบียนที่เสียหายไม่ได้ $count รายการ';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'พื้นที่ว่างไม่พอสำหรับการกู้คืน เพิ่มพื้นที่ว่างในโทรศัพท์เครื่องนี้ แล้วลองอีกครั้ง ข้อมูลของคุณไม่ถูกเปลี่ยนแปลง';
 

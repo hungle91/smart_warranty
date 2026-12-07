@@ -27,13 +27,21 @@ import 'package:smart_warranty/features/backup/domain/restore.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/reminders/data/reminder_rows.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
 import 'package:smart_warranty/features/settings/application/key_reset.dart';
 
 import '../../support/attachment_fakes.dart';
 
 const _password = 'a long enough password';
+const _i1 = '11111111-1111-4111-8111-111111111111';
+const _i2 = '22222222-2222-4222-8222-222222222222';
+const _i3 = '33333333-3333-4333-8333-333333333333';
+const _i4 = '55555555-5555-4555-8555-555555555555';
 
 class _Storage implements DeviceStorage {
   @override
@@ -316,6 +324,77 @@ void main() {
     expect((result as Ok<RestoreSummary>).value.replaced, 1);
     final row = await target.db.select(target.db.items).getSingle();
     expect(row.responsibleMemberId, 'm');
+  });
+
+  test('no row this app writes is taken for damaged', () async {
+    await addMember(source, 'm1', 'M' * 40);
+    final full = ((await source.save(
+      Item(
+        id: '',
+        name: ' ${'N' * 158} ',
+        brand: 'B' * 80,
+        model: 'M' * 80,
+        serial: 'S' * 64,
+        barcode: '1' * 64,
+        purchaseDate: DateTime.utc(1990),
+        price: const Money(0, 'VND'),
+        retailer: 'R' * 120,
+        invoiceNo: 'I' * 64,
+        warranty: const WarrantyMonths(600),
+        notes: 'n' * 2000,
+        reminderOffsetsOverride: const [60, 30, 14, 7, 1, 0],
+      ),
+    )) as Ok<Item>).value;
+    await assign(source, full.id, 'm1');
+    await source.save(
+      Item(
+        id: '',
+        name: 'Until',
+        purchaseDate: DateTime.utc(2026, 6, 15),
+        warranty: WarrantyUntil(DateTime.utc(2100, 12, 31)),
+        remindersEnabled: false,
+        reminderOffsetsOverride: const [],
+      ),
+    );
+    await source.attach('a1', full.id, sampleJpg());
+    final reminder = Reminder(
+      id: warrantyReminderId(full.id, 30),
+      itemId: full.id,
+      type: ReminderType.warrantyAuto,
+      title: 'T' * 200,
+      dueDate: toEpochDay(DateTime.utc(2039, 12, 1)),
+      timeOfDay: 1439,
+      repeatDays: 365,
+      status: ReminderStatus.dismissed,
+      snoozedUntil: toEpochDay(DateTime.utc(2039, 12, 3)),
+      lastNotifiedOn: toEpochDay(DateTime.utc(2039, 12, 1)),
+      notificationId: stableNotificationId('x'),
+      createdAt: now,
+      updatedAt: now,
+    );
+    for (final r in [
+      reminder,
+      reminder.copyWith(
+        id: '44444444-4444-4444-8444-444444444444',
+        itemId: null,
+        type: ReminderType.custom,
+        status: ReminderStatus.open,
+      ),
+    ]) {
+      await source.db.into(source.db.reminders).insert(reminderToCompanion(r));
+    }
+
+    final session = await open(await backup(source));
+    expect(session.preview.damaged, 0);
+    expect(session.preview.newItems, 2);
+    expect(
+      [
+        for (final t in ['reminders', 'attachments', 'household_members'])
+          session.tables[t]!.length,
+      ],
+      [2, 1, 1],
+    );
+    await session.dispose();
   });
 
   test('items, fields and files come back and match', () async {
@@ -734,11 +813,11 @@ void main() {
           ],
         },
         {
-          'data/items.jsonl': itemLine('i1', {}),
+          'data/items.jsonl': itemLine(_i1, {}),
           'data/attachments.jsonl': utf8.encode(
             jsonEncode({
               'id': 'a1',
-              'itemId': 'i1',
+              'itemId': _i1,
               'kind': 'PHOTO',
               'mimeType': 'image/jpeg',
               'fileName': 'a.jpg',
@@ -776,11 +855,11 @@ void main() {
           ],
         },
         {
-          'data/items.jsonl': itemLine('i1', {}),
+          'data/items.jsonl': itemLine(_i1, {}),
           'data/attachments.jsonl': utf8.encode(
             jsonEncode({
               'id': 'a1',
-              'itemId': 'i1',
+              'itemId': _i1,
               'kind': 'PHOTO',
               'mimeType': 'image/jpeg',
               'fileName': 'a.jpg',
@@ -804,11 +883,61 @@ void main() {
       expect(seen, [(0, 1), (1, 1)]);
     });
 
+    test(
+      'damaged rows are left out and counted, and the list still loads',
+      () async {
+        final f = await handmade({}, {
+          'data/items.jsonl': [
+            ...itemLine(_i1, {}),
+            ...utf8.encode('\n'),
+            ...itemLine(_i2, {'reminderOffsetsOverride': 'x'}),
+            ...utf8.encode('\n'),
+            ...itemLine(_i3, {'createdAt': 9000000000000000}),
+            ...utf8.encode('\n'),
+            ...itemLine(_i4, {'purchaseDate': 1000000000}),
+          ],
+        });
+        final session = await open(f);
+        expect(session.preview.newItems, 1);
+        expect(session.preview.damaged, 3);
+
+        final result = await service(target).apply(session);
+        final summary = (result as Ok<RestoreSummary>).value;
+        expect([summary.added, summary.damaged], [1, 3]);
+        expect((await target.items.watchAll().first).map((i) => i.id), [_i1]);
+      },
+    );
+
+    test('a damaged newer copy does not replace the item here', () async {
+      await service(target).apply(
+        await open(
+          await handmade({}, {
+            'data/items.jsonl': itemLine(_i1, {'name': 'Local'}),
+          }),
+        ),
+      );
+      final session = await open(
+        await handmade({}, {
+          'data/items.jsonl': itemLine(_i1, {
+            'name': 'Newer',
+            'updatedAt': 2,
+            'reminderOffsetsOverride': 'x',
+          }),
+        }),
+      );
+      final result = await service(target)
+          .apply(session, const RestoreOptions(replaceIfNewer: true));
+
+      final summary = (result as Ok<RestoreSummary>).value;
+      expect([summary.replaced, summary.damaged], [0, 1]);
+      expect((await target.items.get(_i1) as Ok<Item>).value.name, 'Local');
+    });
+
     test('rows of an older schema go through the migration steps', () async {
       final f = await handmade(
         {'schemaVersion': 3},
         {
-          'data/items.jsonl': itemLine('i1', {'title': 'Old'}),
+          'data/items.jsonl': itemLine(_i1, {'title': 'Old'}),
         },
       );
       final migrator = BackupMigrator({
@@ -827,7 +956,7 @@ void main() {
       });
       final session = await open(f, r: reader(migrator: migrator));
       await service(target).apply(session);
-      expect((await target.items.get('i1') as Ok<Item>).value.name, 'Old+3+4');
+      expect((await target.items.get(_i1) as Ok<Item>).value.name, 'Old+3+4');
     });
   });
 }

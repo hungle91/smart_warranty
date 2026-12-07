@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "Pominięto przedmioty, które już są: {count}",
   "restoreDoneReplaced": "Zaktualizowano przedmiotów: {count}",
   "restoreDoneFiles": "Nie udało się przywrócić plików: {count}",
+  "restoreDamaged": "Nie można przywrócić uszkodzonych rekordów: {count}",
   "restoreFailedStorage": "Za mało wolnego miejsca na przywrócenie. Zwolnij miejsce na tym telefonie i spróbuj ponownie. Twoje dane nie zostały zmienione.",
   "restoreRetryNote": "Ostatnie przywracanie nie zostało ukończone. Twoje dane nie zostały zmienione. Wpisz hasło, aby spróbować ponownie.",
   "restoreChooseOther": "Wybierz inny plik",

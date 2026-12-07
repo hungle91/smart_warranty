@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "已跳过 {count} 件已存在的物品",
   "restoreDoneReplaced": "已更新 {count} 件物品",
   "restoreDoneFiles": "有 {count} 个文件无法恢复",
+  "restoreDamaged": "有 {count} 条损坏的记录无法恢复",
   "restoreFailedStorage": "可用空间不足，无法恢复。请先释放这部手机上的空间，然后重试。你的数据没有被更改。",
   "restoreRetryNote": "上次恢复没有完成。你的数据没有被更改。输入密码即可重试。",
   "restoreChooseOther": "选择其他文件",

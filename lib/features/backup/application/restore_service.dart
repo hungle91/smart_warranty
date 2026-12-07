@@ -142,6 +142,7 @@ class RestoreService {
           skipped: plan.skippedItems,
           skippedAttachments: skippedAttachments,
           repaired: plan.repaired,
+          damaged: session.preview.damaged,
         ),
       );
     } on Object catch (e) {
