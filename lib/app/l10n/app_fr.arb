@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "Impossible d'ouvrir vos données",
   "dbUnavailableBody": "Vos données sont toujours sur ce téléphone, mais l'application n'a pas pu les ouvrir. Redémarrez l'application pour réessayer.",
   "dbUnavailableAction": "Redémarrer l'application",
+  "keystoreStuckBody": "L'application ne parvient toujours pas à lire sa clé de chiffrement. Redémarrez votre téléphone et réessayez. Si cela ne suffit pas, vous pouvez réinitialiser la clé : les numéros de série, les notes et les pièces jointes seront supprimés, tout le reste sera conservé.",
   "dbMigrationFailedBody": "Cette mise à jour n'a pas pu ouvrir vos données. Vos données sont toujours en sécurité sur ce téléphone. Mettez à jour l'application lorsqu'un correctif sera disponible.",
   "dbCorruptBody": "Votre fichier de données est endommagé. Une copie du {date}, faite avant la dernière mise à jour, est toujours sur ce téléphone.",
   "dbSnapshotRestoreAction": "Restaurer la copie précédente",

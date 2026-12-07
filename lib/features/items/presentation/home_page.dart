@@ -173,18 +173,15 @@ class _HomePageState extends ConsumerState<HomePage> {
             Expanded(
               child: switch (list) {
                 // The stored data is likely intact and a restart may open
-                // it; a restore or key reset now would lose it.
+                // it; a restore or key reset now would lose it, unless the
+                // keystore keeps failing.
                 _ when openFailed => _OpenFailureState(failure: openFailure),
                 _ when unreadable => EmptyState(
                   icon: AppIcons.lock,
                   title: l.unreadableTitle,
                   description: l.unreadableBody,
                   action: FilledButton(
-                    onPressed: () => showDialog<void>(
-                      context: context,
-                      barrierDismissible: false,
-                      builder: (_) => const KeyResetDialog(),
-                    ),
+                    onPressed: () => _askKeyReset(context),
                     child: Text(l.unreadableAction),
                   ),
                 ),
@@ -298,6 +295,12 @@ class _HomePageState extends ConsumerState<HomePage> {
       };
 }
 
+void _askKeyReset(BuildContext context) => showDialog<void>(
+  context: context,
+  barrierDismissible: false,
+  builder: (_) => const KeyResetDialog(),
+);
+
 class _GroupHeader extends StatelessWidget {
   const _GroupHeader(this.title);
 
@@ -326,6 +329,8 @@ class _OpenFailureState extends ConsumerWidget {
       _ => DbOpenProblem.transient,
     };
     final corrupt = problem == DbOpenProblem.corrupt;
+    final keystoreStuck =
+        failure is CryptoFailure && ref.watch(keystoreStuckProvider);
     final restore = corrupt ? ref.watch(snapshotRestoreProvider) : null;
     final freshStart = corrupt ? ref.watch(freshStartProvider) : null;
     final date = restore == null
@@ -378,9 +383,23 @@ class _OpenFailureState extends ConsumerWidget {
         DbOpenProblem.migration => l.dbMigrationFailedBody,
         _ when restore != null => l.dbCorruptBody(date),
         _ when freshStart != null => l.dbCorruptNoCopyBody,
+        _ when keystoreStuck => l.keystoreStuckBody,
         _ => l.dbUnavailableBody,
       },
       action: switch ((restore, freshStart)) {
+        (null, null) when keystoreStuck => Column(
+          children: [
+            FilledButton(
+              onPressed: restart,
+              child: Text(l.dbUnavailableAction),
+            ),
+            const SizedBox(height: Space.sm),
+            TextButton(
+              onPressed: () => _askKeyReset(context),
+              child: Text(l.unreadableAction),
+            ),
+          ],
+        ),
         (null, null) => FilledButton(
           onPressed: restart,
           child: Text(l.dbUnavailableAction),

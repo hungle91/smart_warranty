@@ -22,6 +22,56 @@ void main() {
     expect(openFailureOf(db, Ok(Uint8List(32))), same(db));
   });
 
+  group('keystore failed launches', () {
+    const keystore = Err<Object?>(CryptoFailure('keystore error'));
+
+    test('count up while the keystore fails and the file DB is open', () {
+      expect(
+        keystoreFailedLaunchesOf(dbOpen: true, key: keystore, previous: 2),
+        3,
+      );
+    });
+
+    test('start over once the key loads or is known to be missing', () {
+      expect(
+        keystoreFailedLaunchesOf(
+          dbOpen: true,
+          key: Ok(Uint8List(32)),
+          previous: 5,
+        ),
+        0,
+      );
+      expect(
+        keystoreFailedLaunchesOf(
+          dbOpen: true,
+          key: const Err(KeyMissingFailure()),
+          previous: 5,
+        ),
+        0,
+      );
+    });
+
+    test('a first failure starts the count at one', () {
+      expect(
+        keystoreFailedLaunchesOf(dbOpen: true, key: keystore, previous: 0),
+        1,
+      );
+    });
+
+    test('offer a key reset from the third launch, with the file DB', () {
+      expect(keystoreStuckOf(dbOpen: true, failedLaunches: 2), isFalse);
+      expect(keystoreStuckOf(dbOpen: true, failedLaunches: 3), isTrue);
+      expect(keystoreStuckOf(dbOpen: false, failedLaunches: 9), isFalse);
+    });
+
+    test('stay as they are without the file DB to reset', () {
+      expect(
+        keystoreFailedLaunchesOf(dbOpen: false, key: keystore, previous: 2),
+        2,
+      );
+    });
+  });
+
   group('snapshot restore', () {
     late Directory dir;
     late File dbFile;

@@ -2483,6 +2483,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dbUnavailableAction => 'Uruchom ponownie';
 
   @override
+  String get keystoreStuckBody =>
+      'Aplikacja nadal nie może odczytać klucza szyfrowania. Uruchom ponownie telefon i spróbuj jeszcze raz. Jeśli to nie pomoże, możesz zresetować klucz: numery seryjne, notatki i załączniki zostaną usunięte, a cała reszta zostanie zachowana.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Ta aktualizacja nie mogła otworzyć Twoich danych. Twoje dane są nadal bezpieczne na tym telefonie. Zaktualizuj aplikację ponownie, gdy pojawi się poprawka.';
 

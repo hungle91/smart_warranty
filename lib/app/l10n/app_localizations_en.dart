@@ -2476,6 +2476,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dbUnavailableAction => 'Restart app';
 
   @override
+  String get keystoreStuckBody =>
+      'The app still can\'t read its encryption key. Restart your phone and try again. If that doesn\'t help, you can reset the key: serial numbers, notes and attachments are removed, everything else is kept.';
+
+  @override
   String get dbMigrationFailedBody =>
       'This update couldn\'t open your data. Your data is still safe on this phone. Update the app again when a fix is available.';
 

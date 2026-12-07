@@ -2502,6 +2502,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dbUnavailableAction => 'Redémarrer l\'application';
 
   @override
+  String get keystoreStuckBody =>
+      'L\'application ne parvient toujours pas à lire sa clé de chiffrement. Redémarrez votre téléphone et réessayez. Si cela ne suffit pas, vous pouvez réinitialiser la clé : les numéros de série, les notes et les pièces jointes seront supprimés, tout le reste sera conservé.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Cette mise à jour n\'a pas pu ouvrir vos données. Vos données sont toujours en sécurité sur ce téléphone. Mettez à jour l\'application lorsqu\'un correctif sera disponible.';
 

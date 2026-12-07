@@ -2400,6 +2400,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dbUnavailableAction => 'Khởi động lại ứng dụng';
 
   @override
+  String get keystoreStuckBody =>
+      'Ứng dụng vẫn chưa đọc được khóa mã hóa. Hãy khởi động lại điện thoại rồi thử lại. Nếu vẫn không được, bạn có thể đặt lại khóa: số serial, ghi chú và tệp đính kèm sẽ bị xóa, mọi thứ khác được giữ lại.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Bản cập nhật này chưa mở được dữ liệu của bạn. Dữ liệu vẫn an toàn trên máy. Hãy cập nhật ứng dụng khi có bản sửa.';
 

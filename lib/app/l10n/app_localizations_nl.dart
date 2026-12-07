@@ -2490,6 +2490,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dbUnavailableAction => 'App opnieuw starten';
 
   @override
+  String get keystoreStuckBody =>
+      'De app kan de versleutelingssleutel nog steeds niet lezen. Start je telefoon opnieuw en probeer het nog eens. Helpt dat niet, dan kun je de sleutel opnieuw instellen: serienummers, notities en bijlagen worden verwijderd, al het andere blijft bewaard.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Deze update kon je gegevens niet openen. Je gegevens staan nog veilig op deze telefoon. Werk de app opnieuw bij zodra er een oplossing is.';
 

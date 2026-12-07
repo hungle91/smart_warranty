@@ -2424,6 +2424,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dbUnavailableAction => 'รีสตาร์ทแอป';
 
   @override
+  String get keystoreStuckBody =>
+      'แอปยังอ่านคีย์เข้ารหัสไม่ได้ รีสตาร์ทโทรศัพท์แล้วลองอีกครั้ง หากยังไม่ได้ผล คุณสามารถรีเซ็ตคีย์ได้ โดยหมายเลขซีเรียล บันทึก และไฟล์แนบจะถูกลบ ส่วนข้อมูลอื่นทั้งหมดจะยังอยู่';
+
+  @override
   String get dbMigrationFailedBody =>
       'การอัปเดตนี้เปิดข้อมูลของคุณไม่ได้ ข้อมูลของคุณยังปลอดภัยอยู่ในโทรศัพท์เครื่องนี้ โปรดอัปเดตแอปอีกครั้งเมื่อมีการแก้ไข';
 

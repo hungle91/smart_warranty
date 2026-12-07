@@ -2469,6 +2469,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dbUnavailableAction => 'إعادة تشغيل التطبيق';
 
   @override
+  String get keystoreStuckBody =>
+      'لا يزال التطبيق غير قادر على قراءة مفتاح التشفير. أعد تشغيل هاتفك ثم حاول مرة أخرى. إذا لم ينجح ذلك، يمكنك إعادة تعيين المفتاح: ستُحذف الأرقام التسلسلية والملاحظات والمرفقات، ويُحتفظ بكل شيء آخر.';
+
+  @override
   String get dbMigrationFailedBody =>
       'تعذّر على هذا التحديث فتح بياناتك. بياناتك لا تزال آمنة على هذا الهاتف. حدّث التطبيق مرة أخرى عند توفر إصلاح.';
 

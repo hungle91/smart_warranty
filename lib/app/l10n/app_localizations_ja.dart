@@ -2371,6 +2371,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dbUnavailableAction => 'アプリを再起動';
 
   @override
+  String get keystoreStuckBody =>
+      'アプリはまだ暗号化キーを読み取れません。スマートフォンを再起動してもう一度お試しください。それでも解決しない場合は、キーをリセットできます。シリアル番号、メモ、添付ファイルは削除され、それ以外はすべて保持されます。';
+
+  @override
   String get dbMigrationFailedBody =>
       'このアップデートではデータを開けませんでした。データはこの端末に安全に残っています。修正版が出たらアプリを再度アップデートしてください。';
 

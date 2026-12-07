@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "Verileriniz açılamıyor",
   "dbUnavailableBody": "Verileriniz hâlâ bu telefonda, ancak uygulama bunları açamadı. Tekrar denemek için uygulamayı yeniden başlatın.",
   "dbUnavailableAction": "Uygulamayı yeniden başlat",
+  "keystoreStuckBody": "Uygulama şifreleme anahtarını hâlâ okuyamıyor. Telefonunuzu yeniden başlatıp tekrar deneyin. Bu işe yaramazsa anahtarı sıfırlayabilirsiniz: seri numaraları, notlar ve ekler silinir, geri kalan her şey korunur.",
   "dbMigrationFailedBody": "Bu güncelleme verilerinizi açamadı. Verileriniz bu telefonda hâlâ güvende. Düzeltme yayınlandığında uygulamayı yeniden güncelleyin.",
   "dbCorruptBody": "Veri dosyanız bozuk. Son güncellemeden önce oluşturulan {date} tarihli bir kopya hâlâ bu telefonda.",
   "dbSnapshotRestoreAction": "Önceki kopyayı geri yükle",

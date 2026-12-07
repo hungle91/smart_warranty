@@ -2444,6 +2444,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dbUnavailableAction => 'ऐप रीस्टार्ट करें';
 
   @override
+  String get keystoreStuckBody =>
+      'ऐप अब भी अपनी एन्क्रिप्शन कुंजी नहीं पढ़ पा रहा है। अपना फ़ोन रीस्टार्ट करें और फिर से कोशिश करें। अगर इससे मदद न मिले, तो आप कुंजी रीसेट कर सकते हैं: सीरियल नंबर, नोट्स और अटैचमेंट हटा दिए जाएंगे, बाकी सब कुछ रखा जाएगा।';
+
+  @override
   String get dbMigrationFailedBody =>
       'यह अपडेट आपका डेटा नहीं खोल सका। आपका डेटा इस फ़ोन पर अब भी सुरक्षित है। सुधार उपलब्ध होने पर ऐप को फिर से अपडेट करें।';
 

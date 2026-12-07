@@ -78,6 +78,10 @@ final dataUnreadableProvider = Provider<bool>((ref) => false);
 /// a stand-in (an in-memory database) or fail.
 final openFailureProvider = Provider<AppFailure?>((ref) => null);
 
+/// Set once the keystore has failed on several launches in a row: a restart
+/// alone is unlikely to help, so a key reset is offered as a way out.
+final keystoreStuckProvider = Provider<bool>((ref) => false);
+
 /// Offered when the database file is damaged and a copy from before the last
 /// update is still on the phone (design section 4.4).
 class SnapshotRestore {

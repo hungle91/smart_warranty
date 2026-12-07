@@ -2504,6 +2504,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dbUnavailableAction => 'App neu starten';
 
   @override
+  String get keystoreStuckBody =>
+      'Die App kann ihren Verschlüsselungsschlüssel weiterhin nicht lesen. Starten Sie Ihr Telefon neu und versuchen Sie es erneut. Wenn das nicht hilft, können Sie den Schlüssel zurücksetzen: Seriennummern, Notizen und Anhänge werden entfernt, alles andere bleibt erhalten.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Dieses Update konnte Ihre Daten nicht öffnen. Ihre Daten sind auf diesem Telefon weiterhin sicher. Aktualisieren Sie die App erneut, sobald eine Korrektur verfügbar ist.';
 

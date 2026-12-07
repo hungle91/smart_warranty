@@ -2434,6 +2434,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dbUnavailableAction => 'Uygulamayı yeniden başlat';
 
   @override
+  String get keystoreStuckBody =>
+      'Uygulama şifreleme anahtarını hâlâ okuyamıyor. Telefonunuzu yeniden başlatıp tekrar deneyin. Bu işe yaramazsa anahtarı sıfırlayabilirsiniz: seri numaraları, notlar ve ekler silinir, geri kalan her şey korunur.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Bu güncelleme verilerinizi açamadı. Verileriniz bu telefonda hâlâ güvende. Düzeltme yayınlandığında uygulamayı yeniden güncelleyin.';
 

@@ -2349,6 +2349,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dbUnavailableAction => '重启应用';
 
   @override
+  String get keystoreStuckBody =>
+      '应用仍无法读取其加密密钥。请重启手机后重试。如果仍然无效，可以重置密钥：序列号、备注和附件将被删除，其他内容都会保留。';
+
+  @override
   String get dbMigrationFailedBody =>
       '此次更新无法打开你的数据。你的数据仍安全地保存在这部手机上。修复版本发布后请再次更新应用。';
 
@@ -4924,6 +4928,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get dbUnavailableAction => '重新啟動應用程式';
+
+  @override
+  String get keystoreStuckBody =>
+      '應用程式仍無法讀取加密金鑰。請重新啟動手機後再試一次。如果仍然無效，可以重設金鑰：序號、備註和附件將被刪除，其他內容都會保留。';
 
   @override
   String get dbMigrationFailedBody =>

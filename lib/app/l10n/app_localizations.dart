@@ -4244,6 +4244,12 @@ abstract class AppLocalizations {
   /// **'Restart app'**
   String get dbUnavailableAction;
 
+  /// No description provided for @keystoreStuckBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app still can\'t read its encryption key. Restart your phone and try again. If that doesn\'t help, you can reset the key: serial numbers, notes and attachments are removed, everything else is kept.'**
+  String get keystoreStuckBody;
+
   /// No description provided for @dbMigrationFailedBody.
   ///
   /// In en, this message translates to:

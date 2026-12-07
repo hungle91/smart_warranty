@@ -11,6 +11,9 @@ const keyResetAtKey = 'key_reset_at';
 /// Present while Home should suggest a restore after a key reset.
 const keyResetNoticeKey = 'key_reset_notice';
 
+/// Launches in a row on which the keystore failed to give the DEK.
+const keystoreFailedLaunchesKey = 'keystore_failed_launches';
+
 class SettingsStore {
   SettingsStore(this._db);
 

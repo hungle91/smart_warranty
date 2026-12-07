@@ -2487,6 +2487,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get dbUnavailableAction => 'Reiniciar o app';
 
   @override
+  String get keystoreStuckBody =>
+      'O app ainda não consegue ler a chave de criptografia. Reinicie o telefone e tente novamente. Se não resolver, você pode redefinir a chave: números de série, observações e anexos serão removidos, e todo o resto será mantido.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Esta atualização não conseguiu abrir seus dados. Seus dados continuam seguros neste telefone. Atualize o app novamente quando houver uma correção.';
 

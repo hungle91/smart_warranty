@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "无法打开你的数据",
   "dbUnavailableBody": "你的数据仍在这部手机上，但应用无法打开。请重启应用后重试。",
   "dbUnavailableAction": "重启应用",
+  "keystoreStuckBody": "应用仍无法读取其加密密钥。请重启手机后重试。如果仍然无效，可以重置密钥：序列号、备注和附件将被删除，其他内容都会保留。",
   "dbMigrationFailedBody": "此次更新无法打开你的数据。你的数据仍安全地保存在这部手机上。修复版本发布后请再次更新应用。",
   "dbCorruptBody": "你的数据文件已损坏。手机上仍有一份 {date} 的副本，是在上次更新前创建的。",
   "dbSnapshotRestoreAction": "恢复之前的副本",

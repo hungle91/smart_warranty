@@ -2442,6 +2442,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get dbUnavailableAction => 'Mulakan semula apl';
 
   @override
+  String get keystoreStuckBody =>
+      'Apl masih tidak dapat membaca kunci penyulitannya. Mulakan semula telefon anda dan cuba lagi. Jika itu tidak membantu, anda boleh menetapkan semula kunci: nombor siri, nota dan lampiran akan dibuang, semua yang lain disimpan.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Kemas kini ini tidak dapat membuka data anda. Data anda masih selamat dalam telefon ini. Kemas kini apl sekali lagi apabila pembetulan tersedia.';
 

@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "Data anda tidak dapat dibuka",
   "dbUnavailableBody": "Data anda masih ada dalam telefon ini, tetapi apl tidak dapat membukanya. Mulakan semula apl untuk mencuba lagi.",
   "dbUnavailableAction": "Mulakan semula apl",
+  "keystoreStuckBody": "Apl masih tidak dapat membaca kunci penyulitannya. Mulakan semula telefon anda dan cuba lagi. Jika itu tidak membantu, anda boleh menetapkan semula kunci: nombor siri, nota dan lampiran akan dibuang, semua yang lain disimpan.",
   "dbMigrationFailedBody": "Kemas kini ini tidak dapat membuka data anda. Data anda masih selamat dalam telefon ini. Kemas kini apl sekali lagi apabila pembetulan tersedia.",
   "dbCorruptBody": "Fail data anda rosak. Salinan dari {date}, dibuat sebelum kemas kini terakhir, masih ada dalam telefon ini.",
   "dbSnapshotRestoreAction": "Pulihkan salinan terdahulu",

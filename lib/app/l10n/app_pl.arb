@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "Nie można otworzyć danych",
   "dbUnavailableBody": "Twoje dane nadal są na tym telefonie, ale aplikacja nie mogła ich otworzyć. Uruchom aplikację ponownie, aby spróbować jeszcze raz.",
   "dbUnavailableAction": "Uruchom ponownie",
+  "keystoreStuckBody": "Aplikacja nadal nie może odczytać klucza szyfrowania. Uruchom ponownie telefon i spróbuj jeszcze raz. Jeśli to nie pomoże, możesz zresetować klucz: numery seryjne, notatki i załączniki zostaną usunięte, a cała reszta zostanie zachowana.",
   "dbMigrationFailedBody": "Ta aktualizacja nie mogła otworzyć Twoich danych. Twoje dane są nadal bezpieczne na tym telefonie. Zaktualizuj aplikację ponownie, gdy pojawi się poprawka.",
   "dbCorruptBody": "Plik danych jest uszkodzony. Kopia z {date}, utworzona przed ostatnią aktualizacją, nadal jest na tym telefonie.",
   "dbSnapshotRestoreAction": "Przywróć wcześniejszą kopię",

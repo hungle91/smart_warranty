@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "No se pueden abrir sus datos",
   "dbUnavailableBody": "Sus datos siguen en este teléfono, pero la app no pudo abrirlos. Reinicie la app para volver a intentarlo.",
   "dbUnavailableAction": "Reiniciar la app",
+  "keystoreStuckBody": "La app sigue sin poder leer su clave de cifrado. Reinicie el teléfono y vuelva a intentarlo. Si no funciona, puede restablecer la clave: se eliminarán los números de serie, las notas y los adjuntos, y se conservará todo lo demás.",
   "dbMigrationFailedBody": "Esta actualización no pudo abrir tus datos. Tus datos siguen seguros en este teléfono. Vuelve a actualizar la app cuando haya una corrección.",
   "dbCorruptBody": "Tu archivo de datos está dañado. Una copia del {date}, hecha antes de la última actualización, sigue en este teléfono.",
   "dbSnapshotRestoreAction": "Restaurar copia anterior",

@@ -1508,6 +1508,7 @@
   "dbUnavailableTitle": "Can't open your data",
   "dbUnavailableBody": "Your data is still on this phone, but the app couldn't open it. Restart the app to try again.",
   "dbUnavailableAction": "Restart app",
+  "keystoreStuckBody": "The app still can't read its encryption key. Restart your phone and try again. If that doesn't help, you can reset the key: serial numbers, notes and attachments are removed, everything else is kept.",
   "dbMigrationFailedBody": "This update couldn't open your data. Your data is still safe on this phone. Update the app again when a fix is available.",
   "dbCorruptBody": "Your data file is damaged. A copy from {date}, made before the last update, is still on this phone.",
   "@dbCorruptBody": {

@@ -19,6 +19,14 @@ import javax.crypto.spec.PBEKeySpec
 class MainActivity : FlutterFragmentActivity() {
     private var pendingSave: Pair<MethodChannel.Result, String>? = null
 
+    // Plugins save with apply(), which reaches the disk later: exiting first
+    // would drop a key that a key reset has just stored.
+    private fun flushSharedPreferences() {
+        File(applicationInfo.dataDir, "shared_prefs").listFiles()
+            ?.filter { it.name.endsWith(".xml") }
+            ?.forEach { getSharedPreferences(it.name.removeSuffix(".xml"), MODE_PRIVATE).edit().commit() }
+    }
+
     private val createDocument =
         registerForActivityResult(ActivityResultContracts.CreateDocument()) { uri: Uri? ->
             val pending = pendingSave
@@ -96,6 +104,7 @@ class MainActivity : FlutterFragmentActivity() {
                         if (launch == null) {
                             result.error("restart", "no launch intent", null)
                         } else {
+                            flushSharedPreferences()
                             startActivity(Intent.makeRestartActivityTask(launch.component))
                             finishAffinity()
                             Runtime.getRuntime().exit(0)

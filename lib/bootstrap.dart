@@ -230,6 +230,20 @@ Future<void> bootstrap() async {
   if (dbFailure == null) await snapshots.recordSuccessfulStart();
   final snapshotRestore = await snapshotRestoreOf(dbFailure, snapshots);
 
+  final dbOpen = dbExists && dbFailure == null;
+  final failedBefore =
+      int.tryParse(settings[keystoreFailedLaunchesKey] ?? '') ?? 0;
+  final failedLaunches = keystoreFailedLaunchesOf(
+    dbOpen: dbOpen,
+    key: key,
+    previous: failedBefore,
+  );
+  if (failedLaunches != failedBefore) {
+    await runAndRecordError(
+      () => settingsStore.write(keystoreFailedLaunchesKey, '$failedLaunches'),
+    );
+  }
+
   final openFailure = openFailureOf(dbFailure, key);
   // Restore writes nothing while the app runs on the in-memory stand-in.
   if (startedFresh && openFailure == null) {
@@ -252,6 +266,9 @@ Future<void> bootstrap() async {
       reminderSyncProvider.overrideWithValue(reminderSync),
       rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
       openFailureProvider.overrideWithValue(openFailure),
+      keystoreStuckProvider.overrideWithValue(
+        keystoreStuckOf(dbOpen: dbOpen, failedLaunches: failedLaunches),
+      ),
       snapshotRestoreProvider.overrideWithValue(snapshotRestore),
       freshStartProvider.overrideWithValue(freshStartOf(dbFailure, snapshots)),
       dataUnreadableProvider.overrideWithValue(
@@ -285,6 +302,24 @@ AppFailure? openFailureOf(AppFailure? dbFailure, Result<Object?> key) =>
       Err(:final failure) when failure is! KeyMissingFailure => failure,
       _ => null,
     };
+
+const _keyResetOfferAfterLaunches = 3;
+
+/// A key reset needs the file DB: it clears the encrypted fields there.
+bool keystoreStuckOf({required bool dbOpen, required int failedLaunches}) =>
+    dbOpen && failedLaunches >= _keyResetOfferAfterLaunches;
+
+/// Counts launches in a row that could not get the DEK from the keystore.
+/// Without the file DB a key reset has nothing to work on, so the count waits.
+int keystoreFailedLaunchesOf({
+  required bool dbOpen,
+  required Result<Object?> key,
+  required int previous,
+}) => switch (key) {
+  _ when !dbOpen => previous,
+  Err(:final failure) when failure is! KeyMissingFailure => previous + 1,
+  _ => 0,
+};
 
 /// Only a damaged file is worth replacing: a failed migration rolled back, so
 /// its snapshot holds the same data and would fail the same way.

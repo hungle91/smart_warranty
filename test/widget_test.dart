@@ -129,6 +129,7 @@ void main() {
     AppFailure failure, {
     bool withSnapshot = false,
     bool withFreshStart = false,
+    bool keystoreStuck = false,
   }) async {
     final calls = <String>[];
     await tester.pumpWidget(
@@ -163,6 +164,11 @@ void main() {
           appRestarterProvider.overrideWithValue(
             () async => calls.add('restart'),
           ),
+          keystoreStuckProvider.overrideWithValue(keystoreStuck),
+          keyResetProvider.overrideWithValue(() async {
+            calls.add('reset');
+            return const Ok(null);
+          }),
         ],
         child: const SmartWarrantyApp(),
       ),
@@ -170,6 +176,56 @@ void main() {
     await tester.pumpAndSettle();
     return calls;
   }
+
+  testWidgets('a keystore error offers only a restart at first', (
+    tester,
+  ) async {
+    await pumpOpenFailure(tester, const CryptoFailure('keystore error'));
+    expect(find.text("Can't open your data"), findsOneWidget);
+    expect(find.text('Restart app'), findsOneWidget);
+    expect(find.text('Reset key'), findsNothing);
+  });
+
+  testWidgets(
+    'a keystore that keeps failing also offers a key reset behind its dialog',
+    (tester) async {
+      final calls = await pumpOpenFailure(
+        tester,
+        const CryptoFailure('keystore error'),
+        keystoreStuck: true,
+      );
+      expect(find.textContaining('Restart your phone'), findsOneWidget);
+      expect(find.text('Restart app'), findsOneWidget);
+
+      await tester.tap(find.text('Reset key'));
+      await tester.pumpAndSettle();
+      expect(find.text('Reset the encryption key?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(calls, isEmpty);
+
+      await tester.tap(find.text('Reset key'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.widgetWithText(FilledButton, 'Reset key'),
+        ),
+      );
+      // The restart ends the process, so the dialog's progress bar never stops.
+      await tester.pump();
+      expect(calls, ['reset', 'restart']);
+    },
+  );
+
+  testWidgets('a database failure never offers a key reset', (tester) async {
+    await pumpOpenFailure(
+      tester,
+      const UnknownFailure('db open failed'),
+      keystoreStuck: true,
+    );
+    expect(find.text('Reset key'), findsNothing);
+  });
 
   testWidgets(
     'a database that failed to open offers a restart, not a restore',

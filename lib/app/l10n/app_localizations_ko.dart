@@ -2371,6 +2371,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dbUnavailableAction => '앱 다시 시작';
 
   @override
+  String get keystoreStuckBody =>
+      '앱이 아직 암호화 키를 읽지 못합니다. 휴대전화를 다시 시작한 후 다시 시도하세요. 그래도 안 되면 키를 재설정할 수 있습니다. 일련번호, 메모, 첨부 파일은 삭제되고 나머지는 모두 유지됩니다.';
+
+  @override
   String get dbMigrationFailedBody =>
       '이번 업데이트에서 데이터를 열지 못했습니다. 데이터는 이 휴대폰에 안전하게 남아 있습니다. 수정 버전이 나오면 앱을 다시 업데이트하세요.';
 

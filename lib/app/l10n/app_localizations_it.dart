@@ -2492,6 +2492,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dbUnavailableAction => 'Riavvia l\'app';
 
   @override
+  String get keystoreStuckBody =>
+      'L\'app non riesce ancora a leggere la sua chiave di crittografia. Riavvia il telefono e riprova. Se non basta, puoi reimpostare la chiave: numeri di serie, note e allegati verranno rimossi, tutto il resto verrà mantenuto.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Questo aggiornamento non è riuscito ad aprire i tuoi dati. I tuoi dati sono ancora al sicuro su questo telefono. Aggiorna di nuovo l\'app quando sarà disponibile una correzione.';
 

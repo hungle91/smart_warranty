@@ -2442,6 +2442,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get dbUnavailableAction => 'Mulai ulang aplikasi';
 
   @override
+  String get keystoreStuckBody =>
+      'Aplikasi masih tidak dapat membaca kunci enkripsinya. Mulai ulang ponsel Anda, lalu coba lagi. Jika tidak berhasil, Anda dapat mengatur ulang kunci: nomor seri, catatan, dan lampiran akan dihapus, semua yang lain tetap disimpan.';
+
+  @override
   String get dbMigrationFailedBody =>
       'Pembaruan ini tidak dapat membuka data Anda. Data Anda masih aman di ponsel ini. Perbarui aplikasi lagi saat perbaikan tersedia.';
 

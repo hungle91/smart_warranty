@@ -704,6 +704,7 @@
   "dbUnavailableTitle": "Je gegevens kunnen niet worden geopend",
   "dbUnavailableBody": "Je gegevens staan nog op deze telefoon, maar de app kon ze niet openen. Start de app opnieuw om het nog eens te proberen.",
   "dbUnavailableAction": "App opnieuw starten",
+  "keystoreStuckBody": "De app kan de versleutelingssleutel nog steeds niet lezen. Start je telefoon opnieuw en probeer het nog eens. Helpt dat niet, dan kun je de sleutel opnieuw instellen: serienummers, notities en bijlagen worden verwijderd, al het andere blijft bewaard.",
   "dbMigrationFailedBody": "Deze update kon je gegevens niet openen. Je gegevens staan nog veilig op deze telefoon. Werk de app opnieuw bij zodra er een oplossing is.",
   "dbCorruptBody": "Je gegevensbestand is beschadigd. Een kopie van {date}, gemaakt vóór de laatste update, staat nog op deze telefoon.",
   "dbSnapshotRestoreAction": "Eerdere kopie herstellen",
