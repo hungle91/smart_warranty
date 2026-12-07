@@ -94,6 +94,22 @@ void main() {
     expect(cells[17], "'@cmd");
   });
 
+  test('guards id, currency and text led by a tab or carriage return', () {
+    final csv = _export([
+      const Item(
+        id: '=1+1',
+        name: '\t=1+1',
+        brand: '\r=1+1',
+        price: Money(100, '@x'),
+      ),
+    ]);
+    final cells = _lines(csv)[1].split(',');
+    expect(cells[0], "'=1+1");
+    expect(cells[1], "'\t=1+1");
+    expect(cells[11], "'@x");
+    expect(csv, contains("'\r=1+1"));
+  });
+
   test('quotes commas, quotes and line breaks', () {
     final csv = _export([
       const Item(id: 'a', name: 'TV, "big"', notes: 'line1\nline2'),
