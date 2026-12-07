@@ -1,0 +1,211 @@
+{
+  "en-US": {
+    "fg": ["Smart Warranty", "Every warranty, in one calm place."],
+    "1": ["Every warranty, one calm place", "See what's covered, expiring or expired at a glance."],
+    "2": ["Scan a receipt, skip the typing", "Brand, model, date and price filled in for you."],
+    "3": ["Never miss a warranty deadline", "Reminders before the warranty ends, adjustable per item.", "Warranty ends in 7 days"],
+    "4": ["Know exactly what's covered", "Time left, receipt and service number in one place."],
+    "5": ["Your proof, always at hand", "Receipts and photos stay encrypted on your phone."],
+    "6": ["Ready for an insurance claim", "See your home's value and export a PDF report."],
+    "7": ["Private by design", "No account needed. Unlock with fingerprint or face."],
+    "8": ["Back up, restore anywhere", "Encrypted backup files that you control."]
+  },
+  "vi": {
+    "fg": ["Smart Warranty", "Mọi bảo hành, gọn ở một nơi."],
+    "1": ["Mọi bảo hành ở một nơi", "Nhìn là biết món nào còn hạn, sắp hết hay đã hết."],
+    "2": ["Quét hóa đơn, khỏi gõ tay", "Hãng, model, ngày mua và giá được điền sẵn."],
+    "3": ["Không lỡ hạn bảo hành", "Nhắc trước khi hết hạn, chỉnh riêng cho từng món.", "Bảo hành hết hạn sau 7 ngày"],
+    "4": ["Biết rõ còn bảo hành gì", "Thời gian còn lại, hóa đơn và số tổng đài ở một chỗ."],
+    "5": ["Bằng chứng luôn trong tay", "Hóa đơn và ảnh được mã hóa ngay trên máy của bạn."],
+    "6": ["Sẵn sàng đòi bảo hiểm", "Xem giá trị đồ trong nhà và xuất báo cáo PDF."],
+    "7": ["Riêng tư ngay từ đầu", "Không cần tài khoản. Mở khóa bằng vân tay, khuôn mặt."],
+    "8": ["Sao lưu và khôi phục dễ dàng", "Tệp sao lưu mã hóa do chính bạn giữ."]
+  },
+  "ar": {
+    "fg": ["Smart Warranty", "كل الضمانات في مكان واحد هادئ."],
+    "1": ["كل الضمانات في مكان واحد", "اعرف بنظرة ما هو ساري، وما يوشك على الانتهاء، وما انتهى."],
+    "2": ["امسح الإيصال بلا كتابة", "العلامة والطراز والتاريخ والسعر تُملأ تلقائيًا."],
+    "3": ["لا تفوّت موعد الضمان", "تذكيرات قبل انتهاء الضمان، قابلة للضبط لكل غرض.", "ينتهي الضمان خلال 7 أيام"],
+    "4": ["اعرف ما يشمله الضمان", "المدة المتبقية والإيصال ورقم الخدمة في مكان واحد."],
+    "5": ["إثبات الشراء في متناولك", "تبقى الإيصالات والصور مشفّرة على هاتفك."],
+    "6": ["جاهز لمطالبة التأمين", "اطّلع على قيمة مقتنيات منزلك وصدّر تقرير PDF."],
+    "7": ["الخصوصية أساس التصميم", "لا حاجة إلى حساب. افتح القفل ببصمة الإصبع أو الوجه."],
+    "8": ["انسخ واستعد في أي مكان", "ملفات نسخ احتياطي مشفّرة تتحكم بها أنت."]
+  },
+  "de": {
+    "fg": ["Smart Warranty", "Alle Garantien an einem ruhigen Ort."],
+    "1": ["Alle Garantien an einem Ort", "Auf einen Blick: gültig, bald fällig oder abgelaufen."],
+    "2": ["Beleg scannen statt tippen", "Marke, Modell, Datum und Preis werden ausgefüllt."],
+    "3": ["Keine Garantiefrist verpassen", "Erinnerungen vor Garantieende, je Gegenstand anpassbar.", "Garantie endet in 7 Tagen"],
+    "4": ["Genau wissen, was abgedeckt ist", "Restzeit, Beleg und Servicenummer an einem Ort."],
+    "5": ["Dein Nachweis, stets zur Hand", "Belege und Fotos bleiben verschlüsselt auf dem Handy."],
+    "6": ["Bereit für den Versicherungsfall", "Wert deines Haushalts sehen und als PDF exportieren."],
+    "7": ["Privat von Grund auf", "Kein Konto nötig. Entsperren per Fingerabdruck oder Gesicht."],
+    "8": ["Sichern und wiederherstellen", "Verschlüsselte Sicherungsdateien, die du kontrollierst."]
+  },
+  "es": {
+    "fg": ["Smart Warranty", "Todas las garantías en un solo lugar."],
+    "1": ["Tus garantías en un solo lugar", "Ve de un vistazo cuáles siguen, vencen pronto o vencieron."],
+    "2": ["Escanea el recibo y no escribas", "Marca, modelo, fecha y precio se completan solos."],
+    "3": ["Que no se te pase la garantía", "Recordatorios antes de que venza, ajustables por artículo.", "La garantía vence en 7 días"],
+    "4": ["Mira exactamente qué cubre", "Tiempo restante, recibo y número de servicio juntos."],
+    "5": ["Tu comprobante, siempre a mano", "Recibos y fotos quedan cifrados en tu teléfono."],
+    "6": ["Listo para reclamar al seguro", "Mira el valor de tu hogar y exporta un informe PDF."],
+    "7": ["Privada desde el diseño", "Sin cuenta. Desbloquea con huella o rostro."],
+    "8": ["Respalda y restaura", "Copias de seguridad cifradas que tú controlas."]
+  },
+  "fr": {
+    "fg": ["Smart Warranty", "Toutes vos garanties au même endroit."],
+    "1": ["Toutes vos garanties réunies", "D'un coup d'œil : valides, bientôt expirées ou expirées."],
+    "2": ["Scannez le reçu, sans saisie", "Marque, modèle, date et prix remplis pour vous."],
+    "3": ["Aucune échéance oubliée", "Des rappels avant la fin, réglables pour chaque article.", "La garantie expire dans 7 jours"],
+    "4": ["Sachez ce qui est couvert", "Durée restante, reçu et numéro du SAV au même endroit."],
+    "5": ["Vos preuves à portée de main", "Reçus et photos restent chiffrés sur votre téléphone."],
+    "6": ["Prêt pour votre assurance", "Voyez la valeur de vos biens et exportez un PDF."],
+    "7": ["Confidentialité intégrée", "Sans compte. Déverrouillage par empreinte ou visage."],
+    "8": ["Sauvegardez et restaurez", "Des sauvegardes chiffrées dont vous avez le contrôle."]
+  },
+  "hi": {
+    "fg": ["Smart Warranty", "हर वारंटी, एक ही जगह।"],
+    "1": ["हर वारंटी एक ही जगह", "एक नज़र में देखें: चालू, जल्द खत्म या समाप्त।"],
+    "2": ["रसीद स्कैन करें, टाइप न करें", "ब्रांड, मॉडल, तारीख और कीमत अपने आप भर जाती है।"],
+    "3": ["वारंटी की तारीख न चूकें", "वारंटी खत्म होने से पहले रिमाइंडर, हर सामान के लिए अलग।", "वारंटी 7 दिन में खत्म होगी"],
+    "4": ["जानें क्या कवर है", "बचा समय, रसीद और सर्विस नंबर एक ही जगह।"],
+    "5": ["सबूत हमेशा आपके पास", "रसीदें और फ़ोटो आपके फ़ोन में एन्क्रिप्ट रहती हैं।"],
+    "6": ["बीमा दावे के लिए तैयार", "घर के सामान का मूल्य देखें और PDF रिपोर्ट निकालें।"],
+    "7": ["निजता सबसे पहले", "खाते की ज़रूरत नहीं। फ़िंगरप्रिंट या चेहरे से खोलें।"],
+    "8": ["बैकअप लें, कहीं भी लौटाएँ", "एन्क्रिप्टेड बैकअप फ़ाइलें, आपके नियंत्रण में।"]
+  },
+  "id": {
+    "fg": ["Smart Warranty", "Semua garansi di satu tempat."],
+    "1": ["Semua garansi di satu tempat", "Sekali lihat: masih berlaku, segera habis, atau habis."],
+    "2": ["Pindai struk, tanpa mengetik", "Merek, model, tanggal, dan harga terisi otomatis."],
+    "3": ["Jangan lewatkan batas garansi", "Pengingat sebelum garansi habis, bisa diatur per barang.", "Garansi habis dalam 7 hari"],
+    "4": ["Tahu persis yang ditanggung", "Sisa waktu, struk, dan nomor servis di satu tempat."],
+    "5": ["Bukti selalu di tangan", "Struk dan foto tersimpan terenkripsi di ponsel Anda."],
+    "6": ["Siap untuk klaim asuransi", "Lihat nilai barang di rumah dan ekspor laporan PDF."],
+    "7": ["Privasi sejak awal", "Tanpa akun. Buka dengan sidik jari atau wajah."],
+    "8": ["Cadangkan dan pulihkan", "File cadangan terenkripsi yang Anda kendalikan."]
+  },
+  "it": {
+    "fg": ["Smart Warranty", "Tutte le garanzie in un unico posto."],
+    "1": ["Tutte le garanzie in un posto", "A colpo d'occhio: valide, in scadenza o scadute."],
+    "2": ["Scansiona, non digitare", "Marca, modello, data e prezzo compilati per te."],
+    "3": ["Non perdere mai una scadenza", "Promemoria prima della scadenza, regolabili per oggetto.", "La garanzia scade tra 7 giorni"],
+    "4": ["Sai sempre cosa è coperto", "Tempo residuo, ricevuta e assistenza in un posto."],
+    "5": ["Le tue prove a portata di mano", "Ricevute e foto restano cifrate sul tuo telefono."],
+    "6": ["Pronto per l'assicurazione", "Vedi il valore dei tuoi beni ed esporta un PDF."],
+    "7": ["Privacy fin dal principio", "Nessun account. Sblocca con impronta o volto."],
+    "8": ["Fai il backup e ripristina", "File di backup cifrati sotto il tuo controllo."]
+  },
+  "ja": {
+    "fg": ["Smart Warranty", "すべての保証を、ひとつの場所に。"],
+    "1": ["保証をまとめて管理", "保証中・まもなく期限・期限切れがひと目でわかる。"],
+    "2": ["レシートを撮るだけ", "ブランド、型番、購入日、価格を自動入力。"],
+    "3": ["保証期限を見逃さない", "期限前にリマインダー。アイテムごとに調整できます。", "保証はあと7日で終了します"],
+    "4": ["保証内容がすぐわかる", "残り期間、レシート、サポート番号をひとまとめに。"],
+    "5": ["購入の証明を手元に", "レシートと写真は端末内で暗号化して保存。"],
+    "6": ["保険の請求にも備える", "家の持ち物の価値を確認し、PDFで書き出せます。"],
+    "7": ["プライバシー重視の設計", "アカウント不要。指紋や顔でロック解除。"],
+    "8": ["バックアップと復元", "暗号化したバックアップファイルを自分で管理。"]
+  },
+  "ko": {
+    "fg": ["Smart Warranty", "모든 보증을 한곳에서."],
+    "1": ["모든 보증을 한곳에", "보증 중, 만료 임박, 만료를 한눈에 확인하세요."],
+    "2": ["영수증 스캔으로 입력 끝", "브랜드, 모델, 날짜, 가격이 자동으로 채워집니다."],
+    "3": ["보증 기한을 놓치지 마세요", "만료 전에 알려 드리며 물품별로 조정할 수 있어요.", "보증이 7일 후 만료됩니다"],
+    "4": ["보증 범위를 정확하게", "남은 기간, 영수증, 서비스 번호를 한곳에."],
+    "5": ["구매 증빙은 늘 가까이", "영수증과 사진은 휴대폰에 암호화되어 보관됩니다."],
+    "6": ["보험 청구도 준비 완료", "집 안 물품의 가치를 확인하고 PDF로 내보내세요."],
+    "7": ["설계부터 개인정보 보호", "계정 없이 사용. 지문이나 얼굴로 잠금 해제."],
+    "8": ["백업하고 어디서든 복원", "직접 관리하는 암호화된 백업 파일."]
+  },
+  "ms": {
+    "fg": ["Smart Warranty", "Semua waranti di satu tempat."],
+    "1": ["Semua waranti di satu tempat", "Sekali pandang: masih sah, hampir tamat atau tamat."],
+    "2": ["Imbas resit, tak perlu menaip", "Jenama, model, tarikh dan harga diisi untuk anda."],
+    "3": ["Jangan terlepas tarikh waranti", "Peringatan sebelum waranti tamat, boleh laras setiap item.", "Waranti tamat dalam 7 hari"],
+    "4": ["Tahu apa yang dilindungi", "Baki masa, resit dan nombor servis di satu tempat."],
+    "5": ["Bukti sentiasa di tangan", "Resit dan foto kekal disulitkan dalam telefon anda."],
+    "6": ["Sedia untuk tuntutan insurans", "Lihat nilai barang di rumah dan eksport laporan PDF."],
+    "7": ["Privasi sejak reka bentuk", "Tanpa akaun. Buka kunci dengan cap jari atau wajah."],
+    "8": ["Sandarkan dan pulihkan", "Fail sandaran disulitkan yang anda kawal."]
+  },
+  "nl": {
+    "fg": ["Smart Warranty", "Al je garanties op één rustige plek."],
+    "1": ["Al je garanties op één plek", "In één oogopslag: geldig, bijna verlopen of verlopen."],
+    "2": ["Scan de bon, niet typen", "Merk, model, datum en prijs worden ingevuld."],
+    "3": ["Mis nooit een garantiedatum", "Herinneringen vóór het einde, per item aan te passen.", "Garantie verloopt over 7 dagen"],
+    "4": ["Weet precies wat gedekt is", "Resterende tijd, bon en servicenummer bij elkaar."],
+    "5": ["Je bewijs altijd bij de hand", "Bonnen en foto's blijven versleuteld op je telefoon."],
+    "6": ["Klaar voor je verzekering", "Bekijk de waarde van je spullen en exporteer een PDF."],
+    "7": ["Privacy als uitgangspunt", "Geen account nodig. Ontgrendel met vinger of gezicht."],
+    "8": ["Back-up maken en herstellen", "Versleutelde back-upbestanden die jij beheert."]
+  },
+  "pl": {
+    "fg": ["Smart Warranty", "Wszystkie gwarancje w jednym miejscu."],
+    "1": ["Gwarancje w jednym miejscu", "Od razu widać: ważne, kończące się i wygasłe."],
+    "2": ["Zeskanuj paragon, nie pisz", "Marka, model, data i cena wypełnią się same."],
+    "3": ["Pilnuj terminów gwarancji", "Przypomnienia przed końcem, ustawiane dla przedmiotu.", "Gwarancja wygasa za 7 dni"],
+    "4": ["Wiesz, co obejmuje gwarancja", "Pozostały czas, paragon i numer serwisu razem."],
+    "5": ["Dowód zakupu zawsze pod ręką", "Paragony i zdjęcia są zaszyfrowane w telefonie."],
+    "6": ["Gotowe do zgłoszenia szkody", "Zobacz wartość rzeczy w domu i wyeksportuj PDF."],
+    "7": ["Prywatność od podstaw", "Bez konta. Odblokuj odciskiem palca lub twarzą."],
+    "8": ["Kopia i przywracanie", "Zaszyfrowane kopie zapasowe pod Twoją kontrolą."]
+  },
+  "pt": {
+    "fg": ["Smart Warranty", "Todas as garantias em um só lugar."],
+    "1": ["Suas garantias em um só lugar", "Veja o que está coberto, vencendo ou vencido."],
+    "2": ["Escaneie o recibo, sem digitar", "Marca, modelo, data e preço preenchidos para você."],
+    "3": ["Não perca o prazo da garantia", "Lembretes antes do fim, ajustáveis para cada item.", "A garantia vence em 7 dias"],
+    "4": ["Saiba o que está coberto", "Tempo restante, recibo e assistência em um só lugar."],
+    "5": ["Seu comprovante sempre à mão", "Recibos e fotos ficam criptografados no celular."],
+    "6": ["Pronto para acionar o seguro", "Veja o valor dos seus bens e exporte um PDF."],
+    "7": ["Privacidade desde o início", "Sem conta. Desbloqueie com digital ou rosto."],
+    "8": ["Faça backup e restaure", "Arquivos de backup criptografados sob seu controle."]
+  },
+  "ru": {
+    "fg": ["Smart Warranty", "Все гарантии в одном месте."],
+    "1": ["Все гарантии в одном месте", "Сразу видно: действует, скоро истекает или истекла."],
+    "2": ["Сканируйте чек, не печатайте", "Бренд, модель, дата и цена заполнятся сами."],
+    "3": ["Не пропустите конец гарантии", "Напоминания до окончания, настройка для каждой вещи.", "Гарантия истекает через 7 дней"],
+    "4": ["Знайте, что под гарантией", "Остаток срока, чек и номер сервиса в одном месте."],
+    "5": ["Подтверждение всегда под рукой", "Чеки и фото хранятся в телефоне в зашифрованном виде."],
+    "6": ["Готово для страховой", "Узнайте стоимость вещей дома и выгрузите PDF-отчёт."],
+    "7": ["Приватность в основе", "Аккаунт не нужен. Вход по отпечатку или лицу."],
+    "8": ["Копируйте и восстанавливайте", "Зашифрованные резервные копии под вашим контролем."]
+  },
+  "th": {
+    "fg": ["Smart Warranty", "ทุกการรับประกัน รวมไว้ที่เดียว"],
+    "1": ["รวมทุกประกันไว้ที่เดียว", "ดูได้ทันทีว่ายังคุ้มครอง ใกล้หมด หรือหมดแล้ว"],
+    "2": ["สแกนใบเสร็จ ไม่ต้องพิมพ์", "กรอกยี่ห้อ รุ่น วันที่ และราคาให้อัตโนมัติ"],
+    "3": ["ไม่พลาดวันหมดประกัน", "เตือนก่อนหมดประกัน ปรับได้ในแต่ละรายการ", "ประกันจะหมดใน 7 วัน"],
+    "4": ["รู้ชัดว่าคุ้มครองอะไร", "เวลาที่เหลือ ใบเสร็จ และเบอร์ศูนย์บริการในที่เดียว"],
+    "5": ["หลักฐานอยู่ใกล้มือเสมอ", "ใบเสร็จและรูปภาพถูกเข้ารหัสไว้ในโทรศัพท์"],
+    "6": ["พร้อมสำหรับเคลมประกันภัย", "ดูมูลค่าของในบ้านและส่งออกรายงาน PDF"],
+    "7": ["ออกแบบเพื่อความเป็นส่วนตัว", "ไม่ต้องมีบัญชี ปลดล็อกด้วยลายนิ้วมือหรือใบหน้า"],
+    "8": ["สำรองและกู้คืนได้", "ไฟล์สำรองข้อมูลเข้ารหัสที่คุณควบคุมเอง"]
+  },
+  "tr": {
+    "fg": ["Smart Warranty", "Tüm garantiler tek bir yerde."],
+    "1": ["Tüm garantiler tek yerde", "Geçerli, bitmek üzere veya bitmiş: hepsi bir bakışta."],
+    "2": ["Fişi tarayın, yazmayın", "Marka, model, tarih ve fiyat sizin için doldurulur."],
+    "3": ["Garanti tarihini kaçırmayın", "Bitmeden önce hatırlatır, her eşya için ayarlanır.", "Garanti 7 gün içinde bitiyor"],
+    "4": ["Neyin kapsandığını bilin", "Kalan süre, fiş ve servis numarası tek yerde."],
+    "5": ["Kanıtınız hep elinizin altında", "Fişler ve fotoğraflar telefonunuzda şifreli kalır."],
+    "6": ["Sigorta talebine hazır", "Evinizdeki eşyaların değerini görün, PDF raporu alın."],
+    "7": ["Gizlilik odaklı tasarım", "Hesap gerekmez. Parmak izi veya yüzle açın."],
+    "8": ["Yedekleyin, geri yükleyin", "Kontrolü sizde olan şifreli yedek dosyaları."]
+  },
+  "zh": {
+    "fg": ["Smart Warranty", "所有保修，集中在一处。"],
+    "1": ["所有保修，一处掌握", "在保、即将到期、已过期，一目了然。"],
+    "2": ["扫描收据，免手动输入", "品牌、型号、日期和价格自动填写。"],
+    "3": ["不错过保修期限", "到期前提醒，可按物品单独调整。", "保修将在 7 天后到期"],
+    "4": ["保修范围清清楚楚", "剩余时间、收据和客服电话集中查看。"],
+    "5": ["购买凭证随时可查", "收据和照片加密保存在您的手机上。"],
+    "6": ["保险理赔有备无患", "查看家中物品价值，导出 PDF 报告。"],
+    "7": ["隐私优先设计", "无需账号，指纹或面容即可解锁。"],
+    "8": ["备份与随时恢复", "加密备份文件，由您自己掌控。"]
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: BVP; src: url("../../../assets/fonts/BeVietnamPro-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: BVP; src: url("../../../assets/fonts/BeVietnamPro-Bold.ttf"); font-weight: 700; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body {
+  position: relative;
+  background: linear-gradient(135deg, #0F766E, #0B4F4A);
+  font-family: BVP, "Segoe UI", "Nirmala UI", "Leelawadee UI", sans-serif;
+  color: #fff;
+}
+:lang(ja) { font-family: BVP, "Yu Gothic UI", "Meiryo", sans-serif; }
+:lang(ko) { font-family: BVP, "Malgun Gothic", sans-serif; }
+:lang(zh) { font-family: BVP, "Microsoft YaHei", sans-serif; }
+:lang(zh-TW) { font-family: BVP, "Microsoft JhengHei", sans-serif; }
+
+.blob { position: absolute; border-radius: 50%; background: #E3F4F1; opacity: .09; filter: blur(8px); }
+
+.text { position: absolute; display: flex; flex-direction: column; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-weight: 700; line-height: 1.2; }
+p { font-weight: 400; line-height: 1.4; color: #E3F4F1; }
+
+.phone {
+  position: absolute; background: #0b0b0d; padding: 14px; border-radius: 76px;
+  box-shadow: 0 0 0 2px #5d6b6a, 0 40px 80px rgba(0, 0, 0, .4);
+}
+.phone img { display: block; width: 100%; aspect-ratio: 1280 / 2856; border-radius: 62px; }
+
+.prop { position: absolute; }
+
+.portrait .text { left: 70px; right: 70px; top: 60px; height: 340px; justify-content: center; text-align: center; gap: 22px; }
+.portrait h1 { font-size: 76px; }
+.portrait p { font-size: 38px; }
+.portrait .phone { width: 668px; left: 206px; top: 436px; }
+
+.feature .text { inset-inline-start: 72px; top: 60px; width: 540px; height: 380px; justify-content: center; gap: 14px; }
+.feature .icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 12px; }
+.feature h1 { font-size: 56px; }
+.feature p { font-size: 28px; }
+.feature .phone { width: 300px; inset-inline-end: 80px; top: 48px; padding: 7px; border-radius: 36px; transform: rotate(-8deg); }
+.feature .phone img { border-radius: 29px; }
+[dir=rtl] .feature .phone { transform: rotate(8deg); }
+
+.with-notice .phone { top: 510px; }
+.notice {
+  position: absolute; left: 150px; right: 150px; top: 436px; z-index: 1;
+  display: flex; align-items: center; gap: 20px; padding: 26px 30px;
+  background: #fff; color: #0f172a; border-radius: 32px; font-size: 32px; font-weight: 700;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .3);
+}
+.notice svg { flex: none; width: 52px; height: 52px; }
+</style>
+</head>
+<body>
+<div class="blob" style="width:760px;height:760px;left:-380px;top:-260px"></div>
+<div class="blob" style="width:620px;height:620px;right:-300px;top:28%"></div>
+<div class="blob" style="width:700px;height:700px;left:-330px;bottom:-300px"></div>
+<script>
+// Store order -> screenshot file. Props are text-free PNGs in props/, shared by every locale:
+// { file: 'shield.png', x: 20, y: 700, w: 220, behind: true }
+// x counts from the right edge in RTL locales; behind puts the prop under the phone.
+const SLIDES = {
+  fg: { shot: '01-home', props: [
+    { file: 'receipt.png', x: 545, y: 70, w: 140, behind: true },
+    { file: 'shield-check.png', x: 570, y: 300, w: 120 },
+    { file: 'bell.png', x: 900, y: 180, w: 110 }] },
+  1: { shot: '01-home', props: [
+    { file: 'shield-check.png', x: 10, y: 700, w: 200 },
+    { file: 'aircon.png', x: 872, y: 640, w: 200 },
+    { file: 'headphones.png', x: 872, y: 980, w: 195 },
+    { file: 'laptop.png', x: 872, y: 1320, w: 200 }] },
+  2: { shot: '02-ocr-review', props: [
+    { file: 'receipt.png', x: 20, y: 480, w: 320, behind: true }] },
+  3: { shot: '05-reminders', props: [
+    { file: 'bell.png', x: 865, y: 560, w: 210 },
+    { file: 'calendar.png', x: 10, y: 1100, w: 200 }] },
+  4: { shot: '03-item-details', props: [
+    { file: 'tv.png', x: 10, y: 850, w: 1060, behind: true },
+    { file: 'receipt.png', x: 10, y: 1500, w: 180 },
+    { file: 'handset.png', x: 885, y: 1500, w: 175 }] },
+  5: { shot: '04-invoice-viewer', props: [
+    { file: 'documents.png', x: 30, y: 620, w: 1020, behind: true },
+    { file: 'padlock.png', x: 875, y: 1650, w: 190 }] },
+  6: { shot: '06-reports', props: [
+    { file: 'report.png', x: 870, y: 540, w: 200 },
+    { file: 'house.png', x: 0, y: 1200, w: 340, behind: true }] },
+  7: { shot: '08-app-lock', props: [
+    { file: 'shield-check.png', x: 10, y: 900, w: 200 },
+    { file: 'fingerprint.png', x: 875, y: 900, w: 190 }] },
+  8: { shot: '07-backup-step3', props: [
+    { file: 'backup-file.png', x: 875, y: 620, w: 190 },
+    { file: 'key.png', x: 900, y: 860, w: 140 },
+    { file: 'cloud.png', x: 872, y: 1060, w: 200 },
+    { file: 'laptop.png', x: 872, y: 1300, w: 200 },
+    { file: 'restore.png', x: 20, y: 1500, w: 175 }] },
+};
+
+const q = new URLSearchParams(location.search);
+const locale = q.get('locale');
+const id = q.get('slide');
+const slide = SLIDES[id];
+const root = document.documentElement;
+root.lang = locale.replace('_', '-');
+root.dir = /^(ar|fa|he|ur)/.test(locale) ? 'rtl' : 'ltr';
+document.body.className = id === 'fg' ? 'feature' : 'portrait';
+
+const add = (tag, props, parent = document.body) =>
+  parent.appendChild(Object.assign(document.createElement(tag), props));
+
+const text = add('div', { className: 'text' });
+if (id === 'fg') add('img', { className: 'icon', src: '../../../assets/logo/logo.png' }, text);
+add('h1', { textContent: q.get('h') }, text);
+add('p', { textContent: q.get('s') }, text);
+
+const phone = add('div', { className: 'phone' });
+add('img', { src: `../screens/${locale}/${slide.shot}.png` }, phone);
+
+if (q.has('n')) {
+  document.body.classList.add('with-notice');
+  const notice = add('div', { className: 'notice' });
+  notice.innerHTML = '<svg viewBox="0 0 24 24"><path fill="#0F766E" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path fill="none" stroke="#fff" stroke-width="2.2" d="m8 12 3 3 5-6"/></svg>';
+  add('span', { textContent: q.get('n') }, notice);
+}
+
+for (const p of slide.props) {
+  const style = `inset-inline-start:${p.x}px;top:${p.y}px;width:${p.w}px;z-index:${p.behind ? -1 : 2}`;
+  add('img', { className: 'prop', src: `props/${p.file}`, style });
+}
+
+// Long translations shrink until the block fits its fixed box.
+document.fonts.ready.then(() => {
+  const h = text.querySelector('h1');
+  const s = text.querySelector('p');
+  const height = () => [...text.children].reduce((sum, el) => sum + el.offsetHeight, 0)
+    + parseFloat(getComputedStyle(text).rowGap) * (text.children.length - 1);
+  while (height() > text.clientHeight && parseFloat(h.style.fontSize || getComputedStyle(h).fontSize) > 24) {
+    for (const el of [h, s]) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * .95 + 'px';
+  }
+});
+</script>
+</body>
+</html>

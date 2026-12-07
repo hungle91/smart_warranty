@@ -1,0 +1,63 @@
+// Usage: node docs/store/graphics/render.mjs [locale ...]
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = fileURLToPath(new URL('.', import.meta.url));
+const screens = join(here, '..', 'screens');
+const edge = process.env.EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const strings = JSON.parse(readFileSync(join(here, 'strings.json'), 'utf8'));
+
+const slides = ['fg', '1', '2', '3', '4', '5', '6', '7', '8'];
+const shots = ['01-home', '02-ocr-review', '03-item-details', '04-invoice-viewer',
+  '05-reminders', '06-reports', '07-backup-step3', '08-app-lock'];
+const locales = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(strings);
+
+const problems = locales.flatMap((locale) => [
+  ...slides.filter((s) => !strings[locale]?.[s]?.[0] || !strings[locale][s][1])
+    .map((s) => `${locale}: missing text for slide ${s} in strings.json`),
+  ...shots.filter((s) => !existsSync(join(screens, locale, `${s}.png`)))
+    .map((s) => `${locale}: missing screens/${locale}/${s}.png`),
+]);
+if (problems.length) {
+  console.error(problems.join('\n'));
+  process.exit(1);
+}
+
+const profile = mkdtempSync(join(tmpdir(), 'sw-store-'));
+for (const locale of locales) {
+  const out = join(here, 'out', locale);
+  mkdirSync(out, { recursive: true });
+  for (const slide of slides) {
+    const [h, s, n] = strings[locale][slide];
+    const [width, height] = slide === 'fg' ? [1024, 500] : [1080, 1920];
+    const name = slide === 'fg' ? `feature-graphic_${locale}.png` : `screenshot-0${slide}_${locale}.png`;
+    const file = join(out, name);
+    const url = pathToFileURL(join(here, 'template.html'));
+    url.search = new URLSearchParams({ locale, slide, h, s, ...(n && { n }) });
+
+    rmSync(file, { force: true });
+    execFileSync(edge, ['--headless=new', '--disable-gpu', '--hide-scrollbars',
+      `--user-data-dir=${profile}`, '--allow-file-access-from-files',
+      '--force-device-scale-factor=1', `--window-size=${width},${height}`,
+      '--virtual-time-budget=5000', `--screenshot=${file}`, url.href], { stdio: 'ignore', timeout: 60000 });
+
+    // PNG IHDR: width, height, then colour type (2 = RGB, no alpha, as Play requires).
+    const png = readFileSync(file);
+    const got = [png.readUInt32BE(16), png.readUInt32BE(20), png[25]];
+    if (got.join() !== [width, height, 2].join()) {
+      throw new Error(`${name}: got ${got[0]}x${got[1]} colour type ${got[2]}, want ${width}x${height} type 2`);
+    }
+    console.log(`${locale}/${name}`);
+  }
+}
+try {
+  rmSync(profile, { recursive: true, force: true });
+} catch {
+  // Edge may still hold the profile for a moment; the OS temp dir cleans it up.
+}
+
+const pending = readdirSync(screens).filter((d) => d !== 'Design' && !strings[d]);
+if (pending.length) console.log(`No text yet, skipped: ${pending.join(' ')}`);

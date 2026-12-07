@@ -2,6 +2,8 @@
 
 Prompt để tạo **ảnh đầu trang** (feature graphic) và **8 ảnh quảng bá** (screenshot) cho trang Cửa hàng Play của Smart Warranty. Prompt viết bằng tiếng Anh. Phần chữ trên ảnh tách riêng ở bảng theo ngôn ngữ (mục 4), nên khi thêm ngôn ngữ chỉ cần thêm cột rồi chạy lại cùng prompt.
 
+> Ảnh theo 20 ngôn ngữ nay được dựng bằng template trong repo: xem [graphics/README.md](graphics/README.md). Tài liệu này còn dùng để tham khảo thông số, quy tắc của Play và tạo đạo cụ 3D.
+
 ## 1. Thông số
 
 | Loại | Yêu cầu của Play | File xuất | Số lượng |

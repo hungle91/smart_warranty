@@ -150,3 +150,6 @@ codegraph.json
 .hallmark/
 
 /scripts/
+
+# Rendered Play Store graphics
+/docs/store/graphics/out/
