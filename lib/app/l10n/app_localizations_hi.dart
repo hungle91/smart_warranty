@@ -2021,6 +2021,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count क्षतिग्रस्त रिकॉर्ड पुनर्स्थापित नहीं हो सकते';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'पुनर्स्थापित करने के लिए पर्याप्त खाली जगह नहीं है। इस फ़ोन पर जगह खाली करें, फिर दोबारा कोशिश करें। आपका डेटा नहीं बदला।';
 

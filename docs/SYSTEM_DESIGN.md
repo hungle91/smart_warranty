@@ -604,7 +604,14 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 1. Đọc header; sai magic hoặc version → báo "không phải backup Smart Warranty" hoặc "tạo bởi phiên bản mới hơn" (app_02/M13).
 2. Giải mã stream vào `cache/restore/<uuid>.zip`. Tag sai ở bất kỳ frame nào → dừng, xóa file tạm, báo backup hỏng.
 3. Kiểm tra `manifest.files[].sha256`. Liệt kê file thiếu hoặc hỏng.
-4. Màn xem trước: "X item mới, Y item đã có (bỏ qua), Z ảnh thiếu".
+   Sau bước migrate, `dropDamagedRows` (`lib/features/backup/application/backup_row_validator.dart`) bỏ những row mà nếu ghi vào DB sẽ làm hỏng app, và đếm số row bị bỏ (`damaged`). Lỗi nằm trong một row chỉ làm mất row đó; lỗi cấu trúc (jsonl không đọc được) vẫn từ chối cả backup.
+   - Item: `id` là UUID; tên dài 1..160 ký tự, đo cả khoảng trắng và không chứa ký tự NUL (`length()` của SQLite dừng ở NUL), để khớp `CHECK` của bảng; `reminder_offsets_override` là danh sách số nguyên; qua `validateItem`, trừ luật "ngày mua sau hôm nay" vì đồng hồ và múi giờ của hai máy khác nhau.
+   - Reminder: `type` và `status` đã biết; `time_of_day` 0..1439; `repeat_days` 0..36500; `notification_id` vừa int32.
+   - Attachment: đúng kiểu dữ liệu. `kind`/`source` lạ vẫn nhận (đọc ra là `OTHER`/`FILE`).
+   - Member: tên dài 1..40 ký tự, không chứa NUL.
+   - Mọi cột ngày (epoch day) và thời điểm (ms) nằm trong 0000-01-01..9999-12-31, tức mọi ngày CSV import nhận được (năm 4 chữ số). Restore không bỏ những gì chính app đã lưu, kể cả hạn bảo hành "trọn đời" 9999-12-31.
+   Attachment và reminder của item bị bỏ sẽ bị bỏ theo ở bước import, không tính vào `damaged`.
+4. Màn xem trước: "X item mới, Y item đã có (bỏ qua), Z ảnh thiếu", và số row hỏng nếu có. Màn kết quả cũng nhắc lại số này.
 5. Import trong **một transaction**. Gặp ID đã tồn tại: mặc định bỏ qua; tùy chọn "Thay bằng bản trong backup nếu mới hơn" (so `updated_at`). Không bao giờ xóa dữ liệu hiện có.
 6. Mã hóa lại field và file bằng DEK cục bộ, rồi chạy `ReminderSync` + scheduler.
 7. Xóa file tạm trong `finally`. Đọc ZIP, kiểm tra hash và mã hóa lại tệp chạy trong worker isolate, có thanh tiến trình. Phiên xem trước để mở quá 1 giờ có thể mất file ZIP do job dọn hằng ngày; khi đó restore báo lỗi và người dùng mở lại file backup.

@@ -1956,6 +1956,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '손상된 기록 $count개는 복원할 수 없어요';
+  }
+
+  @override
   String get restoreFailedStorage =>
       '복원할 저장 공간이 부족해요. 이 휴대전화의 저장 공간을 확보한 뒤 다시 시도하세요. 데이터는 변경되지 않았어요.';
 

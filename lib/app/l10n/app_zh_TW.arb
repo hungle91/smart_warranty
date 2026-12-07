@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "已略過 {count} 件已存在的物品",
   "restoreDoneReplaced": "已更新 {count} 件物品",
   "restoreDoneFiles": "有 {count} 個檔案無法還原",
+  "restoreDamaged": "有 {count} 筆損壞的記錄無法還原",
   "restoreFailedStorage": "可用空間不足，無法還原。請先釋出這支手機上的空間，然後重試。您的資料未被變更。",
   "restoreRetryNote": "上次還原沒有完成。您的資料未被變更。輸入密碼即可重試。",
   "restoreChooseOther": "選擇其他檔案",

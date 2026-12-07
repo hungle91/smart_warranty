@@ -2042,6 +2042,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count registros danificados não podem ser restaurados';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Espaço livre insuficiente para restaurar. Libere espaço neste telefone e tente novamente. Seus dados não foram alterados.';
 

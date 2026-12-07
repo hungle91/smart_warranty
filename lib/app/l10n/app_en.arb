@@ -1326,6 +1326,15 @@
       }
     }
   },
+  "restoreDamaged": "{count} damaged records cannot be restored",
+  "@restoreDamaged": {
+    "description": "Rows of a backup left out because their values are invalid. Shown before and after restoring.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "restoreFailedStorage": "Not enough free space to restore. Free up space on this phone, then try again. Your data was not changed.",
   "restoreRetryNote": "The last restore did not finish. Your data was not changed. Enter the password to try again.",
   "restoreChooseOther": "Choose another file",

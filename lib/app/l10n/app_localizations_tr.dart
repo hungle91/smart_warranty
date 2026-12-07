@@ -2010,6 +2010,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count bozuk kayıt geri yüklenemez';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Geri yüklemek için yeterli boş alan yok. Bu telefonda yer açın ve tekrar deneyin. Verileriniz değişmedi.';
 

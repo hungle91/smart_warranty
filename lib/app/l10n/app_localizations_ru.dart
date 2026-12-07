@@ -2045,6 +2045,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return 'Нельзя восстановить повреждённые записи: $count';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Недостаточно места для восстановления. Освободите место на этом телефоне и повторите попытку. Ваши данные не изменены.';
 

@@ -2015,6 +2015,11 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count rekod rosak tidak dapat dipulihkan';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Ruang kosong tidak mencukupi untuk memulihkan. Kosongkan ruang pada telefon ini, kemudian cuba lagi. Data anda tidak diubah.';
 

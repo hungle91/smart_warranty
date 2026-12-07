@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "{count} item yang sudah ada telah dilangkau",
   "restoreDoneReplaced": "{count} item telah dikemas kini",
   "restoreDoneFiles": "{count} fail tidak dapat dipulihkan",
+  "restoreDamaged": "{count} rekod rosak tidak dapat dipulihkan",
   "restoreFailedStorage": "Ruang kosong tidak mencukupi untuk memulihkan. Kosongkan ruang pada telefon ini, kemudian cuba lagi. Data anda tidak diubah.",
   "restoreRetryNote": "Pemulihan terakhir tidak selesai. Data anda tidak diubah. Masukkan kata laluan untuk mencuba lagi.",
   "restoreChooseOther": "Pilih fail lain",

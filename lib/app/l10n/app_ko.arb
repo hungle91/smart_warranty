@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "이미 있는 물품 {count}개는 건너뛰었어요",
   "restoreDoneReplaced": "물품 {count}개를 업데이트했어요",
   "restoreDoneFiles": "파일 {count}개를 복원하지 못했어요",
+  "restoreDamaged": "손상된 기록 {count}개는 복원할 수 없어요",
   "restoreFailedStorage": "복원할 저장 공간이 부족해요. 이 휴대전화의 저장 공간을 확보한 뒤 다시 시도하세요. 데이터는 변경되지 않았어요.",
   "restoreRetryNote": "지난 복원이 완료되지 않았어요. 데이터는 변경되지 않았어요. 다시 시도하려면 비밀번호를 입력하세요.",
   "restoreChooseOther": "다른 파일 선택",

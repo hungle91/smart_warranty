@@ -15,8 +15,8 @@ import '../domain/deleted_retention.dart';
 import '../domain/item.dart';
 import '../domain/item_query.dart';
 import '../domain/item_repository.dart';
-import '../domain/money.dart';
 import '../domain/warranty_period.dart';
+import 'item_rows.dart';
 
 class DriftItemRepository implements ItemRepository {
   DriftItemRepository(this._db, this._crypto, this._clock, [this._reminders]);
@@ -524,11 +524,11 @@ class DriftItemRepository implements ItemRepository {
       if (r is Err<String?>) return Err(r.failure);
     }
     return Ok(
-      _build(
+      itemFromRow(
         row,
-        (serial as Ok<String?>).value,
-        (invoice as Ok<String?>).value,
-        (notes as Ok<String?>).value,
+        serial: (serial as Ok<String?>).value,
+        invoiceNo: (invoice as Ok<String?>).value,
+        notes: (notes as Ok<String?>).value,
       ),
     );
   }
@@ -548,11 +548,11 @@ class DriftItemRepository implements ItemRepository {
     final serial = await lenient(row.serialEnc, 'serial_enc');
     final invoice = await lenient(row.invoiceNoEnc, 'invoice_no_enc');
     final notes = await lenient(row.notesEnc, 'notes_enc');
-    return _build(
+    return itemFromRow(
       row,
-      serial,
-      invoice,
-      notes,
+      serial: serial,
+      invoiceNo: invoice,
+      notes: notes,
     ).copyWith(fieldsReadable: readable);
   }
 
@@ -567,43 +567,5 @@ class DriftItemRepository implements ItemRepository {
       Ok(:final value) => Ok(value),
       Err(:final failure) => Err(failure),
     };
-  }
-
-  Item _build(ItemRow row, String? serial, String? invoice, String? notes) {
-    DateTime ms(int v) => DateTime.fromMillisecondsSinceEpoch(v, isUtc: true);
-    final WarrantyPeriod? warranty = row.warrantyMonths != null
-        ? WarrantyMonths(row.warrantyMonths!)
-        : row.warrantyEnd != null
-        ? WarrantyUntil(fromEpochDay(row.warrantyEnd!))
-        : null;
-    return Item(
-      id: row.id,
-      name: row.name,
-      categoryId: row.categoryId,
-      roomId: row.roomId,
-      responsibleMemberId: row.responsibleMemberId,
-      brand: row.brand,
-      model: row.model,
-      serial: serial,
-      barcode: row.barcode,
-      purchaseDate: row.purchaseDate == null
-          ? null
-          : fromEpochDay(row.purchaseDate!),
-      price: row.priceMinor == null || row.currency == null
-          ? null
-          : Money(row.priceMinor!, row.currency!),
-      retailer: row.retailer,
-      invoiceNo: invoice,
-      warranty: warranty,
-      notes: notes,
-      remindersEnabled: row.remindersEnabled,
-      reminderOffsetsOverride: row.reminderOffsetsOverride == null
-          ? null
-          : (jsonDecode(row.reminderOffsetsOverride!) as List).cast<int>(),
-      createdAt: ms(row.createdAt),
-      updatedAt: ms(row.updatedAt),
-      deletedAt: row.deletedAt == null ? null : ms(row.deletedAt!),
-      rev: row.rev,
-    );
   }
 }

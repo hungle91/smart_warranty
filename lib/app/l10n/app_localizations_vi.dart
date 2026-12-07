@@ -1980,6 +1980,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count bản ghi bị hỏng, không khôi phục được';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Không đủ dung lượng trống để khôi phục. Hãy giải phóng bộ nhớ trên điện thoại rồi thử lại. Dữ liệu của bạn không bị thay đổi.';
 

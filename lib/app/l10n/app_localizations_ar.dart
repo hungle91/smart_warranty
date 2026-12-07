@@ -2048,6 +2048,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return 'تعذّرت استعادة $count سجلات تالفة';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'مساحة التخزين غير كافية للاستعادة. أفرغ مساحة على هذا الهاتف ثم حاول مرة أخرى. لم تتغير بياناتك.';
 

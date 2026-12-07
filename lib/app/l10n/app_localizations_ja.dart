@@ -1957,6 +1957,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '破損した$count件のレコードは復元できません';
+  }
+
+  @override
   String get restoreFailedStorage =>
       '復元に必要な空き容量が足りません。このスマートフォンの空き容量を増やしてから、もう一度お試しください。データは変更されていません。';
 

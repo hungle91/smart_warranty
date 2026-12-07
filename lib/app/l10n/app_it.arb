@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "{count} oggetti già presenti sono stati ignorati",
   "restoreDoneReplaced": "{count} oggetti sono stati aggiornati",
   "restoreDoneFiles": "{count} file non hanno potuto essere ripristinati",
+  "restoreDamaged": "{count} record danneggiati non possono essere ripristinati",
   "restoreFailedStorage": "Spazio libero insufficiente per il ripristino. Libera spazio su questo telefono, poi riprova. I tuoi dati non sono stati modificati.",
   "restoreRetryNote": "L’ultimo ripristino non è stato completato. I tuoi dati non sono stati modificati. Inserisci la password per riprovare.",
   "restoreChooseOther": "Scegli un altro file",

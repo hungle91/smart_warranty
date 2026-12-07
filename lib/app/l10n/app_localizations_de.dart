@@ -2057,6 +2057,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count beschädigte Einträge können nicht wiederhergestellt werden';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Nicht genügend freier Speicherplatz zum Wiederherstellen. Geben Sie Speicherplatz auf diesem Telefon frei und versuchen Sie es erneut. Ihre Daten wurden nicht geändert.';
 

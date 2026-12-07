@@ -2016,6 +2016,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '$count catatan rusak tidak dapat dipulihkan';
+  }
+
+  @override
   String get restoreFailedStorage =>
       'Ruang kosong tidak cukup untuk memulihkan. Kosongkan ruang di ponsel ini, lalu coba lagi. Data Anda tidak berubah.';
 

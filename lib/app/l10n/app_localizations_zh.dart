@@ -1941,6 +1941,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String restoreDamaged(int count) {
+    return '有 $count 条损坏的记录无法恢复';
+  }
+
+  @override
   String get restoreFailedStorage => '可用空间不足，无法恢复。请先释放这部手机上的空间，然后重试。你的数据没有被更改。';
 
   @override
@@ -4519,6 +4524,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String restoreDoneFiles(int count) {
     return '有 $count 個檔案無法還原';
+  }
+
+  @override
+  String restoreDamaged(int count) {
+    return '有 $count 筆損壞的記錄無法還原';
   }
 
   @override

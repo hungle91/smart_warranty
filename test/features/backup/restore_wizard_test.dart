@@ -100,6 +100,7 @@ _Session _session({
   List<String> missing = const ['a', 'b'],
   bool attachments = true,
   bool thumbs = false,
+  int damaged = 0,
 }) => _Session(
   RestorePreview(
     newItems: newItems,
@@ -108,6 +109,7 @@ _Session _session({
     corruptedFiles: const [],
     attachmentsIncluded: attachments,
     hasThumbnails: thumbs,
+    damaged: damaged,
   ),
 );
 
@@ -276,6 +278,31 @@ void main() {
     expect(find.text('Restored 18 items'), findsOneWidget);
     expect(find.text('6 items already here were skipped'), findsOneWidget);
     expect(find.text('2 files could not be restored'), findsOneWidget);
+    expect(find.textContaining('damaged records'), findsNothing);
+  });
+
+  testWidgets('damaged rows are told before and after restoring', (
+    tester,
+  ) async {
+    reader.results.add(Ok(_session(damaged: 3)));
+    service.result = const Ok(
+      RestoreSummary(
+        added: 18,
+        replaced: 0,
+        skipped: 0,
+        skippedAttachments: 0,
+        damaged: 3,
+      ),
+    );
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    expect(find.text('3 damaged records cannot be restored'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Restored 18 items'), findsOneWidget);
+    expect(find.text('3 damaged records cannot be restored'), findsOneWidget);
   });
 
   testWidgets('restoring shows how many files are done', (tester) async {

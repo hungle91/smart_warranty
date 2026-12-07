@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "Zaten var olan {count} eşya atlandı",
   "restoreDoneReplaced": "{count} eşya güncellendi",
   "restoreDoneFiles": "{count} dosya geri yüklenemedi",
+  "restoreDamaged": "{count} bozuk kayıt geri yüklenemez",
   "restoreFailedStorage": "Geri yüklemek için yeterli boş alan yok. Bu telefonda yer açın ve tekrar deneyin. Verileriniz değişmedi.",
   "restoreRetryNote": "Son geri yükleme tamamlanmadı. Verileriniz değişmedi. Tekrar denemek için şifreyi girin.",
   "restoreChooseOther": "Başka dosya seç",

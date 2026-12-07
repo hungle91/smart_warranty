@@ -577,6 +577,7 @@
   "restoreDoneSkipped": "{count} items die al aanwezig waren, zijn overgeslagen",
   "restoreDoneReplaced": "{count} items zijn bijgewerkt",
   "restoreDoneFiles": "{count} bestanden konden niet worden hersteld",
+  "restoreDamaged": "{count} beschadigde records kunnen niet worden hersteld",
   "restoreFailedStorage": "Niet genoeg vrije ruimte om te herstellen. Maak ruimte vrij op deze telefoon en probeer het opnieuw. Je gegevens zijn niet gewijzigd.",
   "restoreRetryNote": "Het laatste herstel is niet voltooid. Je gegevens zijn niet gewijzigd. Voer het wachtwoord in om het opnieuw te proberen.",
   "restoreChooseOther": "Ander bestand kiezen",
