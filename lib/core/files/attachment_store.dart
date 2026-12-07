@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 
 import '../crypto/file_cipher.dart';
 import '../utils/result.dart';
+import '../utils/ids.dart';
 import 'device_storage.dart';
 
 class StoredFiles {
@@ -44,6 +45,7 @@ class AttachmentStore {
     Uint8List? thumb, {
     bool staged = false,
   }) async {
+    if (!isUuid(id)) return const Err(ValidationFailure('bad attachment id'));
     final needed =
         ((blob.length + (thumb?.length ?? 0)) * 1.2).ceil() + _spaceMargin;
     final free = await storage.freeBytes(root.path);
@@ -71,6 +73,7 @@ class AttachmentStore {
   }
 
   Future<Result<StoredFiles>> commit(String id, StoredFiles staged) async {
+    if (!isUuid(id)) return const Err(ValidationFailure('bad attachment id'));
     final blobPath = 'attachments/$id.enc';
     final thumbPath = staged.thumbPath == null ? null : 'thumbs/$id.enc';
     try {
@@ -85,8 +88,8 @@ class AttachmentStore {
 
   /// Decrypts on a worker isolate: a blob may be 25 MB of pure-Dart AES.
   Future<Result<Uint8List>> readBytes(String cipherId, String path) async {
-    final file = _file(path).path;
     try {
+      final file = _file(path).path;
       final c = await cipher.detached();
       return Ok(await Isolate.run(() => _decryptFile(c, cipherId, file)));
     } catch (e) {
@@ -95,8 +98,9 @@ class AttachmentStore {
   }
 
   /// The decrypted bytes in pieces, for files too large to hold at once.
-  Stream<Uint8List> openRead(String cipherId, String path) =>
-      cipher.decrypt(cipherId, _file(path).openRead());
+  Stream<Uint8List> openRead(String cipherId, String path) async* {
+    yield* cipher.decrypt(cipherId, _file(path).openRead());
+  }
 
   /// Thumbnails are small enough to decrypt without a worker.
   Future<Result<Uint8List>> readThumbnail(String id, String path) async {
@@ -113,14 +117,19 @@ class AttachmentStore {
     String extension,
   ) async {
     final target = File(
-      p.join(
-        cache.path,
-        '$cipherId-${DateTime.now().microsecondsSinceEpoch}.$extension',
+      p.normalize(
+        p.join(
+          cache.path,
+          '$cipherId-${DateTime.now().microsecondsSinceEpoch}.$extension',
+        ),
       ),
     );
-    final source = _file(path).path;
+    if (!p.isWithin(cache.path, target.path)) {
+      return const Err(ValidationFailure('outside cache'));
+    }
     final out = target.path;
     try {
+      final source = _file(path).path;
       final c = await cipher.detached();
       await cache.create(recursive: true);
       await Isolate.run(() => _decryptToFile(c, cipherId, source, out));
@@ -133,7 +142,13 @@ class AttachmentStore {
 
   Future<void> delete(Iterable<String> paths) async {
     for (final path in paths) {
-      await _deleteQuietly(_file(path));
+      final File f;
+      try {
+        f = _file(path);
+      } on FileSystemException {
+        continue;
+      }
+      await _deleteQuietly(f);
     }
   }
 
@@ -174,7 +189,13 @@ class AttachmentStore {
     }
   }
 
-  File _file(String relative) => File(p.join(root.path, relative));
+  File _file(String relative) {
+    final path = p.normalize(p.join(root.path, relative));
+    if (!p.isWithin(root.path, path)) {
+      throw FileSystemException('outside the attachment root', relative);
+    }
+    return File(path);
+  }
 
   Future<void> _move(String from, String to) async {
     final target = _file(to);

@@ -89,7 +89,7 @@ class RestoreService {
           // PDF: describe what was stored. The hash was checked against
           // these bytes when the backup was opened.
           'sizeBytes': bytes.length,
-          'sha256': session.usableFiles[id],
+          'sha256': stored.sha256 ?? session.usableFiles[id],
           'mimeType': processed.value.mimeType,
         });
         attachmentRows.add(row.toCompanion(false));
@@ -440,7 +440,9 @@ Future<Uint8List?> _readInWorker(String zip, String name) =>
 Uint8List? _readEntry(String zip, String name) {
   final input = InputFileStream(zip);
   try {
-    return ZipDecoder().decodeStream(input).findFile(name)?.readBytes();
+    final file = ZipDecoder().decodeStream(input).findFile(name);
+    if (file == null || file.size > maxAttachmentBytes) return null;
+    return file.readBytes();
   } finally {
     input.closeSync();
   }
