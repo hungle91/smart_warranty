@@ -45,6 +45,23 @@
     if (document.getElementById("rail")) document.getElementById("rail").dispatchEvent(new Event("scroll"));
   }
 
+  // Screenshots per language (zh_TW shares zh), English when a language has none.
+  var shots = body.dataset.shots ? JSON.parse(body.dataset.shots) : null;
+  function setShots() {
+    if (!shots) return;
+    var dir = current.split("_")[0];
+    if (!shots[dir]) dir = "en";
+    body.dataset.kind = shots[dir];
+    document.querySelectorAll("img[data-shot]").forEach(function (img) {
+      var base = "assets/img/screens/" + dir + "/0" + img.dataset.shot;
+      if (img.getAttribute("src") === base + ".webp") return;
+      img.srcset = base + ".webp 450w, " + base + "@2x.webp 900w";
+      img.src = base + ".webp";
+    });
+  }
+  setShots();
+  sel.addEventListener("change", setShots);
+
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
 
   function load() {
@@ -88,6 +105,24 @@
     rail.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     sync();
+  }
+
+  // Desktop showcase: the chapter in the middle of the viewport drives the card deck and the index.
+  var chapters = document.querySelectorAll(".ch");
+  if (chapters.length && "IntersectionObserver" in window) {
+    var deck = document.querySelectorAll(".deck-shot"), toc = document.querySelectorAll(".toc a"), count = document.getElementById("count");
+    var show = function (n) {
+      chapters.forEach(function (c, i) { c.classList.toggle("on", i === n); });
+      deck.forEach(function (d, i) { d.dataset.pos = i - n; });
+      toc.forEach(function (a, i) { a.classList.toggle("on", i === n); });
+      count.textContent = "0" + (n + 1);
+    };
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) show([].indexOf.call(chapters, e.target)); });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+    chapters.forEach(function (c) { watch.observe(c); });
+    toc.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); chapters[i].scrollIntoView({ block: "center" }); }); });
+    show(0);
   }
 
   var links = document.querySelectorAll(".nav a");

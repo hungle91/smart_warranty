@@ -35,14 +35,14 @@ Sinh `index.html`, `privacy/`, `terms/`, `legal/` (cả `.html` và `.md`; app t
 - `assets/css/tokens.css`: toàn bộ token (màu light/dark, chữ, spacing, radius, shadow). Nơi duy nhất có giá trị thô.
 - `assets/css/styles.css`: layout và component, chỉ dùng `var(--...)`.
 - `assets/js/config.js`: URL site và link store.
-- `assets/js/app.js`: chọn ngôn ngữ, menu mobile, hiệu ứng cuộn.
+- `assets/js/app.js`: chọn ngôn ngữ, đổi ảnh theo ngôn ngữ, menu mobile, showcase cuộn (deck ảnh dính bên trái trên desktop, rail vuốt ngang trên mobile), hiệu ứng cuộn.
 - `src/`: template. `tools/build.mjs`: script build.
 
 ## Việc cần làm trước khi đưa lên
 
 1. **Link store**: điền `androidUrl`, `iosUrl` trong `assets/js/config.js`, rồi `node tools\build.mjs`. Khi trống, badge hiện "Coming soon" và không bấm được.
 2. **Domain**: đã triển khai tại `https://smart-warranty.xocami.com` (`siteUrl` trong `config.js`; canonical, Open Graph, sitemap, JSON-LD dùng giá trị này). Đổi domain thì sửa `siteUrl` rồi build lại.
-3. **Ảnh màn hình**: `assets/img/hero.webp` (cắt từ `screenshot-01`) và `shot-1..7.webp` (360x640, `@2x` 720x1280) tạo bằng ImageMagick từ `store-screen/en-US/`, chữ tiếng Anh dùng cho mọi ngôn ngữ. `screenshot-08-backup.png` chưa dùng vì ảnh có nút "Unlock" sai ở màn sao lưu. Đổi màu nền ảnh thì sửa `--hero-bg` trong `tokens.css`.
+3. **Ảnh màn hình**: `node tools\screens.mjs` (cần ImageMagick) chuyển `store-screen/<locale>/screenshot-01..08` thành `assets/img/screens/<locale>/01..08.webp` (450w, `@2x` 900w) và ghi `manifest.json`; chạy lại `node tools\build.mjs` sau đó. Tiếng Trung (`zh`, `zh_TW`) dùng ảnh app thô trong `docs/store/screens/zh/` (hiện trong khung điện thoại), không dùng `store-screen/zh`. Ngôn ngữ không có thư mục ảnh thì lấy ảnh tiếng Anh. Thứ tự 8 ảnh khớp 8 chương ở phần "Xem qua giao diện" (`c1, c3, c4, c6, c7, c5, c8, c9` và `d1..d8` trong `content/*.json`).
 4. **Ảnh chia sẻ**: `assets/img/og-image.png` (1200x630) cắt từ `store-screen/en-US/feature-graphic.png`.
 5. **Badge store**: đang là nút chữ, chưa dùng logo chính thức. Khi có link, thay bằng badge chính thức của Google Play và App Store theo hướng dẫn thương hiệu của họ.
 6. **Duyệt bản dịch**: 18 ngôn ngữ ngoài en/vi do AI viết, cần người bản ngữ đọc lại.

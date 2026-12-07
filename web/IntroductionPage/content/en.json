@@ -78,5 +78,14 @@
  "contact": "Contact",
  "rights": "All rights reserved.",
  "mockAlt": "Smart Warranty app screen",
- "back": "Back to home"
+ "back": "Back to home",
+ "c9": "Backup",
+ "d1": "Open the app and see at a glance what is covered, what expires soon and what has already expired. Items that need attention come first.",
+ "d2": "Point the camera at a receipt. Brand, model, date and price are read on your phone and filled in for you to check.",
+ "d3": "Get reminded 30, 7 and 0 days before a warranty ends. Mark a reminder done or snooze it for a week.",
+ "d4": "Time left, purchase date, price, store and serial number for each item, with the receipt one tap away.",
+ "d5": "Receipts and photos stay encrypted on your phone. Zoom in, share a copy or change the document type.",
+ "d6": "See the total value of your things by room or category, and export a PDF report for an insurance claim.",
+ "d7": "Lock the app with your fingerprint, face or screen lock. Its content stays hidden in the recent apps screen.",
+ "d8": "Make an encrypted .swbackup file with your items and receipts, keep it where you like, and restore it on a new phone."
 }

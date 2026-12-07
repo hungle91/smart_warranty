@@ -78,5 +78,14 @@
  "contact": "Liên hệ",
  "rights": "Bảo lưu mọi quyền.",
  "mockAlt": "Màn hình ứng dụng Smart Warranty",
- "back": "Về trang chủ"
+ "back": "Về trang chủ",
+ "c9": "Sao lưu",
+ "d1": "Mở app là thấy ngay món nào còn bảo hành, món nào sắp hết hạn và món nào đã hết. Món cần để ý được xếp lên đầu.",
+ "d2": "Đưa camera vào hóa đơn. Hãng, mẫu, ngày mua và giá được đọc ngay trên điện thoại và điền sẵn để bạn kiểm tra.",
+ "d3": "App nhắc bạn trước 30, 7 và 0 ngày khi bảo hành sắp hết. Đánh dấu đã xong hoặc hoãn nhắc thêm một tuần.",
+ "d4": "Thời gian còn lại, ngày mua, giá, cửa hàng và số serial của từng món đồ, hóa đơn chỉ cách một chạm.",
+ "d5": "Hóa đơn và ảnh luôn được mã hóa trên điện thoại. Phóng to, chia sẻ bản sao hoặc đổi loại giấy tờ.",
+ "d6": "Xem tổng giá trị đồ đạc theo phòng hoặc danh mục, rồi xuất báo cáo PDF để làm hồ sơ bảo hiểm.",
+ "d7": "Khóa app bằng vân tay, khuôn mặt hoặc khóa màn hình. Nội dung app được ẩn trong màn hình ứng dụng gần đây.",
+ "d8": "Tạo tệp .swbackup mã hóa chứa đồ đạc và hóa đơn, cất ở đâu tùy bạn, rồi khôi phục trên máy mới."
 }

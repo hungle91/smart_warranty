@@ -78,5 +78,14 @@
  "contact": "Kontak",
  "rights": "Hak cipta dilindungi.",
  "mockAlt": "Layar aplikasi Smart Warranty",
- "back": "Kembali ke beranda"
+ "back": "Kembali ke beranda",
+ "c9": "Cadangan",
+ "d1": "Buka aplikasi dan lihat sekilas mana yang masih bergaransi, mana yang segera habis, dan mana yang sudah habis. Barang yang perlu perhatian tampil paling atas.",
+ "d2": "Arahkan kamera ke struk. Merek, model, tanggal, dan harga dibaca di ponsel Anda lalu diisikan untuk Anda periksa.",
+ "d3": "Dapatkan pengingat 30, 7, dan 0 hari sebelum garansi habis. Tandai pengingat selesai atau tunda seminggu.",
+ "d4": "Sisa waktu, tanggal beli, harga, toko, dan nomor seri tiap barang, dengan struk hanya satu ketukan.",
+ "d5": "Struk dan foto tetap terenkripsi di ponsel Anda. Perbesar, bagikan salinan, atau ubah jenis dokumen.",
+ "d6": "Lihat total nilai barang Anda per ruangan atau kategori, lalu ekspor laporan PDF untuk klaim asuransi.",
+ "d7": "Kunci aplikasi dengan sidik jari, wajah, atau kunci layar. Isinya tetap tersembunyi di layar aplikasi terbaru.",
+ "d8": "Buat berkas .swbackup terenkripsi berisi barang dan struk Anda, simpan di mana saja, lalu pulihkan di ponsel baru."
 }

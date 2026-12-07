@@ -78,5 +78,14 @@
  "contact": "İletişim",
  "rights": "Tüm hakları saklıdır.",
  "mockAlt": "Smart Warranty uygulama ekranı",
- "back": "Ana sayfaya dön"
+ "back": "Ana sayfaya dön",
+ "c9": "Yedekleme",
+ "d1": "Uygulamayı açın, neyin garantide olduğunu, neyin yakında biteceğini ve neyin bittiğini bir bakışta görün. İlgilenmeniz gereken eşyalar en üstte.",
+ "d2": "Kamerayı fişe tutun. Marka, model, tarih ve fiyat telefonunuzda okunur ve kontrol etmeniz için doldurulur.",
+ "d3": "Garanti bitmeden 30, 7 ve 0 gün önce hatırlatma alın. Hatırlatmayı tamamlandı olarak işaretleyin ya da bir hafta erteleyin.",
+ "d4": "Her eşya için kalan süre, satın alma tarihi, fiyat, mağaza ve seri numarası; fiş bir dokunuş uzakta.",
+ "d5": "Fişler ve fotoğraflar telefonunuzda şifreli kalır. Yakınlaştırın, kopya paylaşın veya belge türünü değiştirin.",
+ "d6": "Eşyalarınızın toplam değerini oda ya da kategoriye göre görün, sigorta talebi için PDF rapor dışa aktarın.",
+ "d7": "Uygulamayı parmak iziniz, yüzünüz veya ekran kilidiyle kilitleyin. İçeriği son uygulamalar ekranında gizli kalır.",
+ "d8": "Eşyalarınız ve fişlerinizle şifreli bir .swbackup dosyası oluşturun, istediğiniz yerde saklayın ve yeni telefonda geri yükleyin."
 }

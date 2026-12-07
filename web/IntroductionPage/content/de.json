@@ -78,5 +78,14 @@
  "contact": "Kontakt",
  "rights": "Alle Rechte vorbehalten.",
  "mockAlt": "Bildschirm der Smart Warranty App",
- "back": "Zurück zur Startseite"
+ "back": "Zurück zur Startseite",
+ "c9": "Backup",
+ "d1": "Öffnen Sie die App und sehen Sie auf einen Blick, was abgedeckt ist, was bald abläuft und was schon abgelaufen ist. Was Aufmerksamkeit braucht, steht oben.",
+ "d2": "Richten Sie die Kamera auf einen Beleg. Marke, Modell, Datum und Preis werden auf Ihrem Handy erkannt und zur Prüfung eingetragen.",
+ "d3": "Erinnerungen 30, 7 und 0 Tage vor Garantieende. Markieren Sie eine Erinnerung als erledigt oder verschieben Sie sie um eine Woche.",
+ "d4": "Restlaufzeit, Kaufdatum, Preis, Händler und Seriennummer für jeden Gegenstand, der Beleg nur einen Tipp entfernt.",
+ "d5": "Belege und Fotos bleiben verschlüsselt auf Ihrem Handy. Vergrößern, eine Kopie teilen oder die Dokumentart ändern.",
+ "d6": "Sehen Sie den Gesamtwert Ihrer Sachen nach Raum oder Kategorie und exportieren Sie einen PDF-Bericht für den Versicherungsfall.",
+ "d7": "Sperren Sie die App per Fingerabdruck, Gesicht oder Displaysperre. In der Übersicht der letzten Apps bleibt der Inhalt verborgen.",
+ "d8": "Erstellen Sie eine verschlüsselte .swbackup-Datei mit Ihren Gegenständen und Belegen, bewahren Sie sie auf, wo Sie möchten, und stellen Sie sie auf einem neuen Handy wieder her."
 }

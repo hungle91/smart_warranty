@@ -78,5 +78,14 @@
  "contact": "Contatti",
  "rights": "Tutti i diritti riservati.",
  "mockAlt": "Schermata dell'app Smart Warranty",
- "back": "Torna alla home"
+ "back": "Torna alla home",
+ "c9": "Backup",
+ "d1": "Apri l'app e vedi a colpo d'occhio cosa è coperto, cosa scade a breve e cosa è già scaduto. Quello che richiede attenzione compare per primo.",
+ "d2": "Inquadra uno scontrino. Marca, modello, data e prezzo vengono letti sul telefono e compilati per te da controllare.",
+ "d3": "Ricevi un promemoria 30, 7 e 0 giorni prima della fine della garanzia. Segna il promemoria come fatto o rimandalo di una settimana.",
+ "d4": "Tempo rimasto, data d'acquisto, prezzo, negozio e numero di serie per ogni oggetto, con la ricevuta a un tocco.",
+ "d5": "Ricevute e foto restano cifrate sul telefono. Ingrandisci, condividi una copia o cambia il tipo di documento.",
+ "d6": "Guarda il valore totale delle tue cose per stanza o categoria ed esporta un report PDF per una richiesta di risarcimento.",
+ "d7": "Blocca l'app con impronta, volto o blocco schermo. Il contenuto resta nascosto nella schermata delle app recenti.",
+ "d8": "Crea un file .swbackup cifrato con oggetti e ricevute, conservalo dove vuoi e ripristinalo su un telefono nuovo."
 }

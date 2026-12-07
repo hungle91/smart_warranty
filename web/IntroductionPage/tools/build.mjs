@@ -28,7 +28,8 @@ const jsonld = JSON.stringify({
   ...(cfg.androidUrl ? { installUrl: cfg.androidUrl } : {})
 });
 
-write("index.html", fill(read("src/index.src.html")).replaceAll("{{SITE}}", site).replace("{{JSONLD}}", jsonld));
+const shots = read("assets/img/screens/manifest.json").trim();
+write("index.html", fill(read("src/index.src.html")).replaceAll("{{SITE}}", site).replace("{{JSONLD}}", jsonld).replace("{{SHOTS}}", esc(shots)));
 
 function md(src) {
   const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/support@xocami\.com/g, '<a href="mailto:support@xocami.com"><!--email_off-->support@xocami.com<!--/email_off--></a>');

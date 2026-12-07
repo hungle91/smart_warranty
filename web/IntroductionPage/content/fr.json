@@ -78,5 +78,14 @@
  "contact": "Contact",
  "rights": "Tous droits réservés.",
  "mockAlt": "Écran de l'appli Smart Warranty",
- "back": "Retour à l'accueil"
+ "back": "Retour à l'accueil",
+ "c9": "Sauvegarde",
+ "d1": "Ouvrez l’appli et voyez d’un coup d’œil ce qui est couvert, ce qui expire bientôt et ce qui a déjà expiré. Ce qui demande votre attention passe en premier.",
+ "d2": "Pointez l’appareil photo vers un ticket. La marque, le modèle, la date et le prix sont lus sur votre téléphone et remplis pour que vous vérifiiez.",
+ "d3": "Recevez un rappel 30, 7 et 0 jours avant la fin d’une garantie. Marquez un rappel comme fait ou reportez-le d’une semaine.",
+ "d4": "Temps restant, date d’achat, prix, magasin et numéro de série pour chaque article, avec le reçu à portée de main.",
+ "d5": "Reçus et photos restent chiffrés sur votre téléphone. Zoomez, partagez une copie ou changez le type de document.",
+ "d6": "Voyez la valeur totale de vos biens par pièce ou par catégorie, et exportez un rapport PDF pour une déclaration de sinistre.",
+ "d7": "Verrouillez l’appli avec votre empreinte, votre visage ou le verrouillage de l’écran. Son contenu reste masqué dans l’écran des applis récentes.",
+ "d8": "Créez un fichier .swbackup chiffré avec vos articles et reçus, gardez-le où vous voulez et restaurez-le sur un nouveau téléphone."
 }

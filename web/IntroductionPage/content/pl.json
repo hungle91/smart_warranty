@@ -78,5 +78,14 @@
  "contact": "Kontakt",
  "rights": "Wszelkie prawa zastrzeżone.",
  "mockAlt": "Ekran aplikacji Smart Warranty",
- "back": "Wróć na stronę główną"
+ "back": "Wróć na stronę główną",
+ "c9": "Kopia zapasowa",
+ "d1": "Otwórz aplikację i od razu zobacz, co jest na gwarancji, co wkrótce wygasa, a co już wygasło. Przedmioty wymagające uwagi są na górze.",
+ "d2": "Skieruj aparat na paragon. Marka, model, data i cena są odczytywane na Twoim telefonie i wpisywane do sprawdzenia.",
+ "d3": "Otrzymuj przypomnienia 30, 7 i 0 dni przed końcem gwarancji. Oznacz przypomnienie jako wykonane lub odłóż je o tydzień.",
+ "d4": "Pozostały czas, data zakupu, cena, sklep i numer seryjny każdego przedmiotu, a paragon na jedno dotknięcie.",
+ "d5": "Paragony i zdjęcia pozostają zaszyfrowane na Twoim telefonie. Powiększ, udostępnij kopię lub zmień typ dokumentu.",
+ "d6": "Sprawdź łączną wartość swoich rzeczy według pokoju lub kategorii i wyeksportuj raport PDF do zgłoszenia szkody.",
+ "d7": "Zablokuj aplikację odciskiem palca, twarzą lub blokadą ekranu. Jej zawartość pozostaje ukryta na ekranie ostatnich aplikacji.",
+ "d8": "Utwórz zaszyfrowany plik .swbackup z przedmiotami i paragonami, przechowuj go, gdzie chcesz, i przywróć na nowym telefonie."
 }

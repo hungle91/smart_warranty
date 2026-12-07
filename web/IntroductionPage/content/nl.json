@@ -78,5 +78,14 @@
  "contact": "Contact",
  "rights": "Alle rechten voorbehouden.",
  "mockAlt": "Scherm van de Smart Warranty-app",
- "back": "Terug naar home"
+ "back": "Terug naar home",
+ "c9": "Back-up",
+ "d1": "Open de app en zie in één oogopslag wat gedekt is, wat binnenkort verloopt en wat al verlopen is. Wat aandacht nodig heeft, staat bovenaan.",
+ "d2": "Richt de camera op een bon. Merk, model, datum en prijs worden op je telefoon gelezen en voor je ingevuld om te controleren.",
+ "d3": "Krijg een herinnering 30, 7 en 0 dagen voordat een garantie afloopt. Markeer een herinnering als gedaan of stel hem een week uit.",
+ "d4": "Resterende tijd, aankoopdatum, prijs, winkel en serienummer per item, met de bon binnen één tik.",
+ "d5": "Bonnen en foto's blijven versleuteld op je telefoon. Zoom in, deel een kopie of wijzig het documenttype.",
+ "d6": "Bekijk de totale waarde van je spullen per kamer of categorie en exporteer een PDF-rapport voor een verzekeringsclaim.",
+ "d7": "Vergrendel de app met je vingerafdruk, gezicht of schermvergrendeling. De inhoud blijft verborgen in het scherm met recente apps.",
+ "d8": "Maak een versleuteld .swbackup-bestand met je items en bonnen, bewaar het waar je wilt en herstel het op een nieuwe telefoon."
 }

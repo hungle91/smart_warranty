@@ -78,5 +78,14 @@
  "contact": "Contato",
  "rights": "Todos os direitos reservados.",
  "mockAlt": "Tela do app Smart Warranty",
- "back": "Voltar ao início"
+ "back": "Voltar ao início",
+ "c9": "Backup",
+ "d1": "Abra o app e veja num relance o que está coberto, o que vence em breve e o que já venceu. O que precisa de atenção aparece primeiro.",
+ "d2": "Aponte a câmera para um recibo. Marca, modelo, data e preço são lidos no seu celular e preenchidos para você conferir.",
+ "d3": "Receba lembretes 30, 7 e 0 dias antes de uma garantia acabar. Marque um lembrete como feito ou adie por uma semana.",
+ "d4": "Tempo restante, data da compra, preço, loja e número de série de cada item, com o recibo a um toque.",
+ "d5": "Recibos e fotos ficam criptografados no seu celular. Amplie, compartilhe uma cópia ou mude o tipo de documento.",
+ "d6": "Veja o valor total das suas coisas por cômodo ou categoria e exporte um relatório PDF para acionar o seguro.",
+ "d7": "Bloqueie o app com digital, rosto ou bloqueio de tela. O conteúdo fica oculto na tela de apps recentes.",
+ "d8": "Crie um arquivo .swbackup criptografado com seus itens e recibos, guarde onde quiser e restaure em um celular novo."
 }

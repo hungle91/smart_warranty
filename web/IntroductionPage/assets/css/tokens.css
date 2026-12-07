@@ -102,3 +102,23 @@
     --elevation-3: none;
   }
 }
+
+/* Bold marketing layer: display type and accent for the landing page. */
+:root {
+  --accent: #c2410c;
+  --on-accent: #ffffff;
+  --accent-on-dark: #fdba74;
+  --ink: #04201e;
+  --display-xl: 700 clamp(40px, 1rem + 6vw, 96px)/1.02 var(--font-sans);
+  --display-lg: 700 clamp(32px, 1rem + 3.6vw, 64px)/1.06 var(--font-sans);
+  --tracking-tight: -0.03em;
+  --radius-2xl: 32px;
+  --border-bold: 2px;
+  --motion-deck: 520ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --show-bg: #012b29;
+  --bezel: #0a1211;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #fb923c; --on-accent: #2b1404; --ink: #e6f2f0; }
+}
