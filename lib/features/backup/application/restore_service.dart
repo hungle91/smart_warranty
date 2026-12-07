@@ -86,7 +86,7 @@ class RestoreService {
           // PDF: describe what was stored. The hash was checked against
           // these bytes when the backup was opened.
           'sizeBytes': bytes.length,
-          'sha256': session.usableFiles[id],
+          'sha256': stored.sha256 ?? session.usableFiles[id],
           'mimeType': processed.value.mimeType,
         });
         attachmentRows.add(row.toCompanion(false));

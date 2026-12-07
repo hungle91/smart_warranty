@@ -27,6 +27,14 @@ class _Storage implements DeviceStorage {
   Future<void> syncDirectory(String path) async {}
 }
 
+const _a1 = '00000000-0000-4000-8000-0000000000a1';
+const _a2 = '00000000-0000-4000-8000-0000000000a2';
+const _a3 = '00000000-0000-4000-8000-0000000000a3';
+const _photo = '00000000-0000-4000-8000-000000000001';
+const _receipt = '00000000-0000-4000-8000-000000000002';
+const _pdf = '00000000-0000-4000-8000-000000000003';
+const _bare = '00000000-0000-4000-8000-000000000004';
+
 void main() {
   late AppDatabase db;
   late Directory tmp;
@@ -122,9 +130,9 @@ void main() {
     final live = await add('Live', serial: 'A');
     final gone = await add('Gone', serial: 'B');
     await items.softDelete(gone.id);
-    await attach('a1', live.id, bytes: Uint8List.fromList([1, 2, 3]));
-    await attach('a2', gone.id, bytes: Uint8List.fromList([4]));
-    await attach('a3', live.id, bytes: Uint8List.fromList([5]), deleted: true);
+    await attach(_a1, live.id, bytes: Uint8List.fromList([1, 2, 3]));
+    await attach(_a2, gone.id, bytes: Uint8List.fromList([4]));
+    await attach(_a3, live.id, bytes: Uint8List.fromList([5]), deleted: true);
     for (final e in {
       'sort_mode': 'name',
       'app_lock_enabled': 'true',
@@ -137,8 +145,8 @@ void main() {
 
     final data = await read();
     expect([for (final i in rows(data, 'items')) i['name']], ['Live']);
-    expect([for (final a in rows(data, 'attachments')) a['id']], ['a1']);
-    expect([for (final f in data.files) f.id], ['a1']);
+    expect([for (final a in rows(data, 'attachments')) a['id']], [_a1]);
+    expect([for (final f in data.files) f.id], [_a1]);
     expect([for (final s in rows(data, 'settings')) s['key']], ['sort_mode']);
     expect(rows(data, 'attachments').single.keys, isNot(contains('blobPath')));
     expect(data.schemaVersion, AppDatabase.latestSchemaVersion);
@@ -148,7 +156,7 @@ void main() {
   test('files stream back as the original bytes', () async {
     final live = await add('Live');
     final bytes = Uint8List.fromList(List.generate(200000, (i) => i & 0xff));
-    await attach('a1', live.id, bytes: bytes);
+    await attach(_a1, live.id, bytes: bytes);
     final data = await read();
     final out = BytesBuilder();
     await for (final c in source.openFile(data.files.single)) {
@@ -163,31 +171,31 @@ void main() {
     final live = await add('Live');
     final thumb = Uint8List.fromList([9, 9, 9]);
     Uint8List original(int seed) => Uint8List.fromList(List.filled(1000, seed));
-    await attach('photo', live.id, bytes: original(1), thumb: thumb);
+    await attach(_photo, live.id, bytes: original(1), thumb: thumb);
     await attach(
-      'receipt',
+      _receipt,
       live.id,
       bytes: original(2),
       thumb: thumb,
       kind: 'RECEIPT',
     );
     await attach(
-      'pdf',
+      _pdf,
       live.id,
       bytes: original(3),
       thumb: thumb,
       mimeType: 'application/pdf',
     );
-    await attach('bare', live.id, bytes: original(4));
+    await attach(_bare, live.id, bytes: original(4));
     const options = BackupOptions(thumbnailsOnly: true);
 
     final data = await read(options);
 
     final byId = {for (final f in data.files) f.id: f};
-    expect(byId.keys, unorderedEquals(['photo', 'receipt', 'pdf', 'bare']));
+    expect(byId.keys, unorderedEquals([_photo, _receipt, _pdf, _bare]));
     expect(
       {for (final f in data.files) f.id: f.thumbnail},
-      {'photo': true, 'receipt': false, 'pdf': false, 'bare': false},
+      {_photo: true, _receipt: false, _pdf: false, _bare: false},
     );
     Future<List<int>> bytesOf(String id) async {
       final out = BytesBuilder();
@@ -197,16 +205,16 @@ void main() {
       return out.takeBytes();
     }
 
-    expect(await bytesOf('photo'), thumb);
-    expect(await bytesOf('receipt'), original(2));
-    expect(await bytesOf('pdf'), original(3));
-    expect(await bytesOf('bare'), original(4));
+    expect(await bytesOf(_photo), thumb);
+    expect(await bytesOf(_receipt), original(2));
+    expect(await bytesOf(_pdf), original(3));
+    expect(await bytesOf(_bare), original(4));
     expect(estimateOf(data, options).bytes, 64 * 1024 + 3 * 1000);
   });
 
   test('without files nothing is listed and the estimate is zero', () async {
     final live = await add('Live');
-    await attach('a1', live.id, bytes: Uint8List(1000));
+    await attach(_a1, live.id, bytes: Uint8List(1000));
     const options = BackupOptions(includeFiles: false);
     final data = await read(options);
     expect(data.files, isEmpty);
@@ -216,8 +224,8 @@ void main() {
 
   test('the estimate counts items, files and bytes', () async {
     final live = await add('Live');
-    await attach('a1', live.id, bytes: Uint8List(1000));
-    await attach('a2', live.id, bytes: Uint8List(500));
+    await attach(_a1, live.id, bytes: Uint8List(1000));
+    await attach(_a2, live.id, bytes: Uint8List(500));
     final e = estimateOf(await read(), const BackupOptions());
     expect([e.items, e.files, e.bytes], [1, 2, 1500]);
     expect(e.exceedsSoftLimit, isFalse);
