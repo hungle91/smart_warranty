@@ -103,6 +103,9 @@ void main() {
     expect(_invalid(['a', '', '9' * 20, 'USD', '', '']).reasons, [
       CsvRowError.priceUnreadable,
     ]);
+    expect(_invalid(['a', '', '184467440737095516', 'USD', '', '']).reasons, [
+      CsvRowError.priceUnreadable,
+    ]);
     expect(_invalid(['a', '', '10000000000.01', 'USD', '', '']).reasons, [
       ItemError.priceTooLarge,
     ]);
