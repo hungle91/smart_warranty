@@ -32,6 +32,8 @@ Future<void> removeDir(Directory dir) async {
   }
 }
 
+const _a1 = '00000000-0000-4000-8000-0000000000a1';
+
 void main() {
   late Directory tmp;
   late Directory cache;
@@ -78,9 +80,9 @@ void main() {
       storage: _Storage(),
     );
     plain = Uint8List.fromList(List.generate(5000, (i) => i & 0xff));
-    final files = (await store.put('a1', plain, null) as Ok<StoredFiles>).value;
+    final files = (await store.put(_a1, plain, null) as Ok<StoredFiles>).value;
     attachment = Attachment(
-      id: 'a1',
+      id: _a1,
       itemId: 'i1',
       kind: AttachmentKind.receipt,
       mimeType: 'image/jpeg',

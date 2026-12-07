@@ -12,6 +12,7 @@ import '../../../core/crypto/backup_cipher.dart';
 import '../../../core/crypto/native_kdf.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/utils/uuid_format.dart';
 import '../data/backup_isolate.dart';
 import '../data/backup_migrator.dart';
 import '../domain/backup.dart';
@@ -217,13 +218,21 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
     final missing = <String>[];
     final corrupted = <String>[];
     for (final a in tables['attachments'] ?? const []) {
-      final id = a['id'] as String;
+      final id = a['id'];
+      // The id becomes a file name on restore; anything else is a crafted path.
+      if (id is! String || !isUuid(id)) {
+        throw const _Rejected(RestoreError.corrupted);
+      }
       final entry = listed[id];
       if (entry == null) {
         missing.add(id);
         continue;
       }
-      final bytes = archive.findFile(entry['path'] as String)?.readBytes();
+      // Restore reads files/<id>: hash those bytes, not another entry's.
+      if (entry['path'] != 'files/$id') {
+        throw const _Rejected(RestoreError.corrupted);
+      }
+      final bytes = archive.findFile('files/$id')?.readBytes();
       final hash = bytes == null
           ? null
           : _hex((await Sha256().hash(bytes)).bytes);

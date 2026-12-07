@@ -194,6 +194,12 @@ class _Env {
   }
 }
 
+const _a1 = '00000000-0000-4000-8000-0000000000a1';
+const _a2 = '00000000-0000-4000-8000-0000000000a2';
+const _photo = '00000000-0000-4000-8000-000000000001';
+const _receipt = '00000000-0000-4000-8000-000000000002';
+const _legacy = '00000000-0000-4000-8000-000000000003';
+
 void main() {
   var now = DateTime.utc(2026, 6, 15, 10);
   late _Env source;
@@ -326,8 +332,8 @@ void main() {
     );
     final photo = sampleJpg();
     final big = sampleJpg(w: 640, h: 480);
-    await source.attach('a1', washer.id, photo);
-    await source.attach('a2', washer.id, big);
+    await source.attach(_a1, washer.id, photo);
+    await source.attach(_a2, washer.id, big);
 
     final file = await backup(source);
     final session = await open(file);
@@ -347,9 +353,9 @@ void main() {
     expect(back.price, const Money(1000, 'VND'));
 
     final rows = await target.db.select(target.db.attachments).get();
-    expect(rows.map((r) => r.id).toSet(), {'a1', 'a2'});
+    expect(rows.map((r) => r.id).toSet(), {_a1, _a2});
     for (final r in rows) {
-      final original = r.id == 'a1' ? photo : big;
+      final original = r.id == _a1 ? photo : big;
       final read = await target.store.readBytes(r.id, r.blobPath);
       final bytes = (read as Ok<Uint8List>).value;
       expect(bytes, original);
@@ -366,9 +372,9 @@ void main() {
     final thumb = sampleJpg(w: 32, h: 32);
     final receipt = sampleJpg(w: 640, h: 480);
     final mislabelled = sampleJpg(w: 64, h: 64);
-    await source.attach('photo', washer.id, sampleJpg(), thumb: thumb);
+    await source.attach(_photo, washer.id, sampleJpg(), thumb: thumb);
     await source.attach(
-      'receipt',
+      _receipt,
       washer.id,
       receipt,
       thumb: thumb,
@@ -376,7 +382,7 @@ void main() {
     );
     // A PDF that older backups wrote as its JPEG thumbnail.
     await source.attach(
-      'legacy',
+      _legacy,
       washer.id,
       mislabelled,
       thumb: thumb,
@@ -396,11 +402,7 @@ void main() {
       for (final r in await target.db.select(target.db.attachments).get())
         r.id: r,
     };
-    final expected = {
-      'photo': thumb,
-      'receipt': receipt,
-      'legacy': mislabelled,
-    };
+    final expected = {_photo: thumb, _receipt: receipt, _legacy: mislabelled};
     for (final MapEntry(key: id, value: bytes) in expected.entries) {
       final r = rows[id]!;
       final read = await target.store.readBytes(id, r.blobPath);
@@ -413,7 +415,7 @@ void main() {
 
   test('a full backup has no thumbnails', () async {
     final washer = await source.add('Washer');
-    await source.attach('a1', washer.id, sampleJpg());
+    await source.attach(_a1, washer.id, sampleJpg());
     final session = await open(await backup(source));
     expect(session.preview.hasThumbnails, isFalse);
     await session.dispose();
@@ -435,8 +437,8 @@ void main() {
 
   test('apply reports progress over the planned files', () async {
     final washer = await source.add('Washer');
-    await source.attach('a1', washer.id, sampleJpg());
-    await source.attach('a2', washer.id, sampleJpg(w: 64, h: 48));
+    await source.attach(_a1, washer.id, sampleJpg());
+    await source.attach(_a2, washer.id, sampleJpg(w: 64, h: 48));
     final session = await open(await backup(source));
     final seen = <(int, int)>[];
     final result = await service(target).apply(
@@ -455,7 +457,7 @@ void main() {
       for (var i = 1; i < 60; i++) {
         await source.add('Item $i');
       }
-      await source.attach('a1', first.id, sampleJpg());
+      await source.attach(_a1, first.id, sampleJpg());
 
       final file = await backup(
         source,
@@ -463,7 +465,7 @@ void main() {
       );
       final session = await open(file);
       expect(session.preview.attachmentsIncluded, isFalse);
-      expect(session.preview.missingFiles, ['a1']);
+      expect(session.preview.missingFiles, [_a1]);
       expect(session.preview.newItems, 60);
 
       final result = await service(target).apply(session);
@@ -518,7 +520,7 @@ void main() {
       serial: 'SN-9',
       notes: 'bought at the mall',
     );
-    await source.attach('a1', washer.id, sampleJpg());
+    await source.attach(_a1, washer.id, sampleJpg());
     final edited = await source.add('Kettle', serial: 'SN-K');
     final file = await backup(source);
     await restore(file);
@@ -549,7 +551,7 @@ void main() {
     expect(back.notes, 'bought at the mall');
     expect(back.invoiceNo, 'INV-1');
     final rows = await target.db.select(target.db.attachments).get();
-    expect(rows.map((r) => r.id), ['a1']);
+    expect(rows.map((r) => r.id), [_a1]);
     final kept = (await target.items.get(edited.id) as Ok<Item>).value;
     expect(kept.name, 'Kettle 2');
     expect(kept.serial, isNull);
@@ -568,8 +570,8 @@ void main() {
       final failing = await _Env.create('flaky', 11, () => now, failPutAt: 2);
       addTearDown(failing.close);
       final item = await source.add('Washer');
-      await source.attach('a1', item.id, sampleJpg());
-      await source.attach('a2', item.id, sampleJpg(w: 80));
+      await source.attach(_a1, item.id, sampleJpg());
+      await source.attach(_a2, item.id, sampleJpg(w: 80));
       final file = await backup(source);
 
       final opened = await reader(db: failing.db).open(file, _password);
@@ -604,7 +606,7 @@ void main() {
     'a database that failed to open is refused and the session disposed',
     () async {
       final washer = await source.add('Washer');
-      await source.attach('a1', washer.id, sampleJpg());
+      await source.attach(_a1, washer.id, sampleJpg());
       final file = await backup(source);
       const failure = UnknownFailure('db open failed');
 
@@ -730,14 +732,14 @@ void main() {
       final f = await handmade(
         {
           'files': [
-            {'id': 'a1', 'path': 'files/a1', 'sha256': 'bad', 'size': 1},
+            {'id': _a1, 'path': 'files/$_a1', 'sha256': 'bad', 'size': 1},
           ],
         },
         {
           'data/items.jsonl': itemLine('i1', {}),
           'data/attachments.jsonl': utf8.encode(
             jsonEncode({
-              'id': 'a1',
+              'id': _a1,
               'itemId': 'i1',
               'kind': 'PHOTO',
               'mimeType': 'image/jpeg',
@@ -749,16 +751,70 @@ void main() {
               'rev': 0,
             }),
           ),
-          'files/a1': photo,
+          'files/$_a1': photo,
         },
       );
       final session = await open(f);
-      expect(session.preview.corruptedFiles, ['a1']);
+      expect(session.preview.corruptedFiles, [_a1]);
       final result = await service(target).apply(session);
       final summary = (result as Ok<RestoreSummary>).value;
       expect(summary.added, 1);
       expect(summary.skippedAttachments, 1);
       expect(await target.db.select(target.db.attachments).get(), isEmpty);
+    });
+
+    Future<File> withAttachment(String id, String path) async {
+      final pdf = utf8.encode('%PDF-1.4');
+      final sha = await _sha(pdf);
+      return handmade(
+        {
+          'files': [
+            {'id': id, 'path': path, 'sha256': sha, 'size': pdf.length},
+          ],
+        },
+        {
+          'data/items.jsonl': itemLine('i1', {}),
+          'data/attachments.jsonl': utf8.encode(
+            jsonEncode({
+              'id': id,
+              'itemId': 'i1',
+              'kind': 'RECEIPT',
+              'mimeType': 'application/pdf',
+              'fileName': 'a.pdf',
+              'sizeBytes': pdf.length,
+              'sha256': sha,
+              'source': 'FILE',
+              'createdAt': 1,
+              'rev': 0,
+            }),
+          ),
+          path: pdf,
+        },
+      );
+    }
+
+    test(
+      'an attachment id that is a path is rejected and touches no file',
+      () async {
+        final victim = File('${target.store.root.path}/attachments/$_a1.enc')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync([1, 2, 3]);
+        final id = '../attachments/$_a1';
+        final f = await withAttachment(id, 'files/$id');
+        expect(
+          errorOf(await reader().open(f, _password)),
+          RestoreError.corrupted,
+        );
+        expect(victim.readAsBytesSync(), [1, 2, 3]);
+      },
+    );
+
+    test('a file entry whose path is not files/<id> is rejected', () async {
+      final f = await withAttachment(_a1, 'files/other');
+      expect(
+        errorOf(await reader().open(f, _password)),
+        RestoreError.corrupted,
+      );
     });
 
     test('a file the processor rejects still counts as done', () async {
@@ -768,8 +824,8 @@ void main() {
         {
           'files': [
             {
-              'id': 'a1',
-              'path': 'files/a1',
+              'id': _a1,
+              'path': 'files/$_a1',
               'sha256': sha,
               'size': junk.length,
             },
@@ -779,7 +835,7 @@ void main() {
           'data/items.jsonl': itemLine('i1', {}),
           'data/attachments.jsonl': utf8.encode(
             jsonEncode({
-              'id': 'a1',
+              'id': _a1,
               'itemId': 'i1',
               'kind': 'PHOTO',
               'mimeType': 'image/jpeg',
@@ -791,7 +847,7 @@ void main() {
               'rev': 0,
             }),
           ),
-          'files/a1': junk,
+          'files/$_a1': junk,
         },
       );
       final seen = <(int, int)>[];
