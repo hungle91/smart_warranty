@@ -233,33 +233,37 @@ Future<_Inspected> _inspect(String zip, BackupMigrator migrator) async {
     final usable = <String, String>{};
     final missing = <String>[];
     final corrupted = <String>[];
-    for (final a in tables['attachments'] ?? const []) {
-      final id = a['id'];
-      // The id becomes a file name on restore; anything else is a crafted path.
-      if (id is! String || !isUuid(id)) {
-        throw const _Rejected(RestoreError.corrupted);
+    try {
+      for (final a in tables['attachments'] ?? const []) {
+        final id = a['id'];
+        // The id becomes a file name on restore; anything else is a crafted path.
+        if (id is! String || !isUuid(id)) {
+          throw const _Rejected(RestoreError.corrupted);
+        }
+        final entry = listed[id];
+        if (entry == null) {
+          missing.add(id);
+          continue;
+        }
+        // Restore reads files/<id>: hash those bytes, not another entry's.
+        if (entry['path'] != 'files/$id') {
+          throw const _Rejected(RestoreError.corrupted);
+        }
+        final file = archive.findFile('files/$id');
+        final bytes = file == null || file.size > maxAttachmentBytes
+            ? null
+            : file.readBytes();
+        final hash = bytes == null
+            ? null
+            : _hex((await Sha256().hash(bytes)).bytes);
+        if (hash == null || hash != entry['sha256']) {
+          corrupted.add(id);
+        } else {
+          usable[id] = hash;
+        }
       }
-      final entry = listed[id];
-      if (entry == null) {
-        missing.add(id);
-        continue;
-      }
-      // Restore reads files/<id>: hash those bytes, not another entry's.
-      if (entry['path'] != 'files/$id') {
-        throw const _Rejected(RestoreError.corrupted);
-      }
-      final file = archive.findFile('files/$id');
-      final bytes = file == null || file.size > maxAttachmentBytes
-          ? null
-          : file.readBytes();
-      final hash = bytes == null
-          ? null
-          : _hex((await Sha256().hash(bytes)).bytes);
-      if (hash == null || hash != entry['sha256']) {
-        corrupted.add(id);
-      } else {
-        usable[id] = hash;
-      }
+    } on Object {
+      throw const _Rejected(RestoreError.corrupted);
     }
     return _Inspected(
       tables: tables,

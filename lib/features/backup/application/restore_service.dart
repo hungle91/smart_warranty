@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
@@ -12,6 +13,8 @@ import '../../../core/utils/result.dart';
 import '../../reminders/domain/reminder_sync.dart';
 import '../domain/backup.dart';
 import '../domain/restore.dart';
+
+const _sqliteConstraint = 19;
 
 class RestoreService {
   RestoreService({
@@ -148,7 +151,9 @@ class RestoreService {
     } on Object catch (e) {
       await storeValue?.delete(written);
       return Err(
-        e is FormatException || e is TypeError
+        e is FormatException ||
+                e is TypeError ||
+                (e is SqliteException && e.resultCode == _sqliteConstraint)
             ? const ValidationFailure('corrupted', [RestoreError.corrupted])
             : UnknownFailure(e.toString()),
       );

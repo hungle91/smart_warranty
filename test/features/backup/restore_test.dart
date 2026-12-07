@@ -1019,6 +1019,43 @@ void main() {
       },
     );
 
+    test(
+      'rows sharing an id keep the first and count the rest as damaged',
+      () async {
+        final f = await handmade({}, {
+          'data/items.jsonl': [
+            ...itemLine(_i1, {'name': 'First'}),
+            10,
+            ...itemLine(_i1, {'name': 'Second'}),
+          ],
+        });
+        final session = await open(f);
+        expect(session.preview.damaged, 1);
+
+        final result = await service(target).apply(session);
+        expect((result as Ok<RestoreSummary>).value.added, 1);
+        expect((await target.items.get(_i1) as Ok<Item>).value.name, 'First');
+      },
+    );
+
+    test(
+      'a constraint failure while writing is reported as corrupted',
+      () async {
+        await target.db.customStatement(
+          'CREATE TRIGGER refuse BEFORE INSERT ON items '
+          "BEGIN SELECT RAISE(ABORT, 'no'); END",
+        );
+        final session = await open(
+          await handmade({}, {'data/items.jsonl': itemLine(_i1, {})}),
+        );
+        final result = await service(target).apply(session);
+
+        final failure = (result as Err<RestoreSummary>).failure;
+        expect(failure, isA<ValidationFailure>());
+        expect((failure as ValidationFailure).errors, [RestoreError.corrupted]);
+      },
+    );
+
     test('a damaged newer copy does not replace the item here', () async {
       await service(target).apply(
         await open(
