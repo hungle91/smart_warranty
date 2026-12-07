@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
+import 'package:smart_warranty/core/files/temp_dirs.dart';
 import 'package:smart_warranty/features/settings/application/data_wiper.dart';
 
 void main() {
@@ -32,17 +33,18 @@ void main() {
 
   tearDown(() => root.delete(recursive: true));
 
-  DataWiper wiper({bool failKey = false}) => DataWiper(
-    dataDir: data,
-    tempDirs: [temp],
-    cancelNotifications: () async => calls.add('notifications'),
-    cancelDailyJob: () async => calls.add('job'),
-    closeDb: () async => calls.add('close'),
-    deleteKey: () async {
-      calls.add('key');
-      if (failKey) throw StateError('keystore');
-    },
-  );
+  DataWiper wiper({bool failKey = false, List<Directory>? tempDirs}) =>
+      DataWiper(
+        dataDir: data,
+        tempDirs: tempDirs ?? [temp],
+        cancelNotifications: () async => calls.add('notifications'),
+        cancelDailyJob: () async => calls.add('job'),
+        closeDb: () async => calls.add('close'),
+        deleteKey: () async {
+          calls.add('key');
+          if (failKey) throw StateError('keystore');
+        },
+      );
 
   test('removes the database, files, temp data and the key', () async {
     expect(await wiper()(), isTrue);
@@ -51,6 +53,17 @@ void main() {
       'keep.txt',
     ]);
     expect(temp.existsSync(), isFalse);
+  });
+
+  test('erases share_plus and picker copies kept in TempDirs', () async {
+    final dirs = TempDirs(temp);
+    final shared = File(p.join(dirs.sharePlus.path, 'r.pdf'))
+      ..createSync(recursive: true);
+    final picked = File(p.join(dirs.filePicker.path, 'uuid', 'a.csv'))
+      ..createSync(recursive: true);
+    expect(await wiper(tempDirs: dirs.all)(), isTrue);
+    expect(shared.existsSync(), isFalse);
+    expect(picked.existsSync(), isFalse);
   });
 
   test('reports failure when the key cannot be deleted', () async {
