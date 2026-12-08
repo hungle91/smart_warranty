@@ -159,7 +159,8 @@ void main() {
     await attach(_a1, live.id, bytes: bytes);
     final data = await read();
     final out = BytesBuilder();
-    await for (final c in source.openFile(data.files.single)) {
+    final reader = await source.fileReader();
+    await for (final c in reader.open(data.files.single)) {
       out.add(c);
     }
     expect(out.takeBytes(), bytes);
@@ -197,9 +198,10 @@ void main() {
       {for (final f in data.files) f.id: f.thumbnail},
       {_photo: true, _receipt: false, _pdf: false, _bare: false},
     );
+    final reader = await source.fileReader();
     Future<List<int>> bytesOf(String id) async {
       final out = BytesBuilder();
-      await for (final c in source.openFile(byId[id]!)) {
+      await for (final c in reader.open(byId[id]!)) {
         out.add(c);
       }
       return out.takeBytes();

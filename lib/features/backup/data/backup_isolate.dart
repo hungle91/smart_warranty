@@ -1,13 +1,14 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:typed_data';
 
+import 'package:cryptography/cryptography.dart';
 import 'package:flutter/services.dart' show RootIsolateToken;
 
 import '../../../core/crypto/backup_cipher.dart';
 import '../../../core/crypto/native_kdf.dart';
-import '../../../core/utils/isolate_inbox.dart';
+import '../domain/backup.dart';
 import 'zip_stream_writer.dart';
 
 class BackupInit {
@@ -15,41 +16,31 @@ class BackupInit {
     required this.password,
     required this.iterations,
     required this.outputPath,
-    required this.modified,
+    required this.createdAt,
     required this.maxEntries,
     required this.replyTo,
+    required this.data,
+    required this.reader,
+    required this.appVersion,
+    required this.attachmentsIncluded,
     this.token,
   });
 
   final String password;
   final int iterations;
   final String outputPath;
-  final DateTime modified;
+  final DateTime createdAt;
   final int maxEntries;
   final SendPort replyTo;
+  final BackupData data;
+
+  /// Null when [data] lists no files.
+  final BackupFileReader? reader;
+  final String appVersion;
+  final bool attachmentsIncluded;
 
   /// Lets the worker use the platform's PBKDF2.
   final RootIsolateToken? token;
-}
-
-class BackupEntryStart {
-  const BackupEntryStart(this.name);
-
-  final String name;
-}
-
-class BackupChunk {
-  const BackupChunk(this.bytes);
-
-  final Uint8List bytes;
-}
-
-class BackupEntryEnd {
-  const BackupEntryEnd();
-}
-
-class BackupFinish {
-  const BackupFinish();
 }
 
 /// Stop now: close the file, delete the partial one and exit.
@@ -61,13 +52,11 @@ class BackupAborted implements Exception {
   const BackupAborted();
 }
 
-/// The worker took one message and wants the next.
-class BackupAck {
-  const BackupAck();
-}
-
 class BackupWritten {
-  const BackupWritten();
+  const BackupWritten({required this.skippedFiles});
+
+  /// Attachment files that could not be read and are not in the backup.
+  final int skippedFiles;
 }
 
 class BackupWriteFailed {
@@ -87,40 +76,95 @@ const _noSpaceCodes = {28, 112};
 bool isOutOfSpace(Object e) =>
     e is FileSystemException && _noSpaceCodes.contains(e.osError?.errorCode);
 
-/// Worker entry point. It builds the ZIP and encrypts it as the messages
-/// arrive, and answers each one with [BackupAck] only once the pipeline has
-/// asked for more, so the sender never gets ahead of the disk.
+/// Worker entry point. It reads and decrypts the attachments, hashes them,
+/// builds the ZIP and encrypts it, all here: an attachment's bytes never
+/// cross to the main isolate. Each step is pulled by the file write, so the
+/// worker never reads ahead of the disk. It reports a [BackupProgress] per
+/// entry, then [BackupWritten] or [BackupWriteFailed].
 Future<void> backupIsolateMain(BackupInit init) async {
   final commands = ReceivePort();
-  final inbox = IsolateInbox();
-  commands.listen(inbox.add);
+  var aborted = false;
+  commands.listen((message) {
+    if (message is BackupAbort) aborted = true;
+  });
   init.replyTo.send(commands.sendPort);
 
+  final data = init.data;
   final zip = ZipStreamWriter(
-    modified: init.modified,
+    modified: init.createdAt,
     maxEntries: init.maxEntries,
   );
+  final total = data.entryCount;
+  var done = 0;
+  var skipped = 0;
+  void progress() => init.replyTo.send(BackupProgress(++done, total));
 
   Stream<List<int>> zipPieces() async* {
-    while (true) {
-      final message = await inbox.next();
-      switch (message) {
-        case BackupEntryStart(:final name):
-          yield zip.begin(name);
-        case BackupChunk(:final bytes):
-          yield zip.add(bytes);
-        case BackupEntryEnd():
-          yield zip.end();
-        case BackupFinish():
-          yield zip.finish();
-          return;
-        case BackupAbort():
-          throw const BackupAborted();
-        default:
-          throw StateError('backup worker got $message');
-      }
-      init.replyTo.send(const BackupAck());
+    Stream<List<int>> small(String name, List<int> bytes) async* {
+      if (aborted) throw const BackupAborted();
+      yield zip.begin(name);
+      if (bytes.isNotEmpty) yield zip.add(bytes);
+      yield zip.end();
+      progress();
     }
+
+    for (final table in data.tables.entries) {
+      final text = table.value.isEmpty ? '' : '${table.value.join('\n')}\n';
+      yield* small('data/${table.key}.jsonl', utf8.encode(text));
+    }
+
+    final files = <Map<String, Object>>[];
+    for (final file in data.files) {
+      final pieces = StreamIterator(_open(init.reader!, file));
+      try {
+        bool more;
+        try {
+          more = await pieces.moveNext();
+        } on Object {
+          // Not readable at all: left out and counted. A failure after the
+          // first piece cannot be taken back, so it fails the whole backup.
+          skipped++;
+          progress();
+          continue;
+        }
+        final hash = Sha256().newHashSink();
+        var size = 0;
+        yield zip.begin('files/${file.id}');
+        while (more) {
+          if (aborted) throw const BackupAborted();
+          final piece = pieces.current;
+          hash.add(piece);
+          size += piece.length;
+          yield zip.add(piece);
+          more = await pieces.moveNext();
+        }
+        yield zip.end();
+        hash.close();
+        files.add({
+          'id': file.id,
+          'path': 'files/${file.id}',
+          'sha256': _hex((await hash.hash()).bytes),
+          'size': size,
+          'thumbnail': file.thumbnail,
+        });
+        progress();
+      } finally {
+        await pieces.cancel();
+      }
+    }
+
+    final manifest = backupManifest(
+      data: data,
+      appVersion: init.appVersion,
+      createdAt: init.createdAt,
+      attachmentsIncluded: init.attachmentsIncluded,
+      files: files,
+    );
+    yield* small(
+      'manifest.json',
+      utf8.encode(const JsonEncoder.withIndent('  ').convert(manifest)),
+    );
+    yield zip.finish();
   }
 
   final part = File('${init.outputPath}.part');
@@ -139,7 +183,7 @@ Future<void> backupIsolateMain(BackupInit init) async {
     await sink?.close();
     sink = null;
     await part.rename(init.outputPath);
-    init.replyTo.send(const BackupWritten());
+    init.replyTo.send(BackupWritten(skippedFiles: skipped));
   } catch (e) {
     try {
       await sink?.close();
@@ -162,3 +206,12 @@ Future<void> backupIsolateMain(BackupInit init) async {
     commands.close();
   }
 }
+
+/// A reader that throws instead of returning a stream fails like one whose
+/// stream does.
+Stream<List<int>> _open(BackupFileReader reader, BackupFileRef file) async* {
+  yield* reader.open(file);
+}
+
+String _hex(List<int> bytes) =>
+    bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();

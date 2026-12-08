@@ -1,11 +1,7 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:math';
-import 'dart:typed_data';
 
-import 'package:cryptography/cryptography.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/crypto/backup_cipher.dart';
@@ -31,7 +27,6 @@ class BackupWriter {
     this.openFailure,
   });
 
-  static const _pieceSize = 64 * 1024;
   static const _spaceMargin = 8 * 1024 * 1024;
 
   final BackupSource source;
@@ -45,9 +40,6 @@ class BackupWriter {
   /// Set when the database or the keystore failed to open: a backup now would
   /// look fine but hold nothing (the database is an in-memory stand-in).
   final AppFailure? openFailure;
-
-  /// Most bytes the sender has had in flight, to show it never runs ahead.
-  var maxBytesInFlight = 0;
 
   Future<Result<BackupEstimate>> estimate(BackupOptions options) async {
     if (openFailure case final failure?) return Err(failure);
@@ -73,7 +65,6 @@ class _Job implements BackupJob {
   final _events = StreamController<BackupEvent>();
   final _inbox = IsolateInbox();
   final _reply = ReceivePort();
-  final _exit = ReceivePort();
   final _exited = Completer<void>();
   Isolate? _isolate;
   SendPort? _command;
@@ -155,8 +146,7 @@ class _Job implements BackupJob {
     if (read is Err<BackupData>) return _end(BackupFailed(read.failure));
     final data = (read as Ok<BackupData>).value;
 
-    final entries = data.tables.length + data.files.length + 1;
-    if (entries > w.maxEntries) return _end(_tooLarge);
+    if (data.entryCount > w.maxEntries) return _end(_tooLarge);
 
     final estimate = estimateOf(data, _options);
     final needed = (estimate.bytes * 1.2).ceil() + BackupWriter._spaceMargin;
@@ -175,6 +165,8 @@ class _Job implements BackupJob {
     if (free != null && free < needed) {
       return _end(const BackupFailed(StorageFullFailure('not enough space')));
     }
+    // Asked for only when there are files: it carries the attachment key.
+    final reader = data.files.isEmpty ? null : await w.source.fileReader();
     if (_cancelled) return;
 
     final now = w.clock();
@@ -186,170 +178,63 @@ class _Job implements BackupJob {
       '${now.microsecondsSinceEpoch % 1000000}.swbackup',
     );
     _reply.listen(_inbox.add);
-    _exit.listen((_) {
+    // Made here, not with the job: a job that fails before this point would
+    // leave the port open.
+    final exit = ReceivePort();
+    exit.listen((_) {
       if (!_exited.isCompleted) _exited.complete();
       _inbox.add(null);
-      _exit.close();
+      exit.close();
     });
-    _isolate = await Isolate.spawn(
-      backupIsolateMain,
-      BackupInit(
-        password: _password,
-        iterations: w.iterations,
-        outputPath: _path!,
-        modified: now,
-        maxEntries: w.maxEntries,
-        replyTo: _reply.sendPort,
-        token: nativeKdfToken(),
-      ),
-      onError: _reply.sendPort,
-      onExit: _exit.sendPort,
-    );
+    try {
+      _isolate = await Isolate.spawn(
+        backupIsolateMain,
+        BackupInit(
+          password: _password,
+          iterations: w.iterations,
+          outputPath: _path!,
+          createdAt: now,
+          maxEntries: w.maxEntries,
+          replyTo: _reply.sendPort,
+          data: data,
+          reader: reader,
+          appVersion: w.appVersion,
+          attachmentsIncluded: _options.includeFiles,
+          token: nativeKdfToken(),
+        ),
+        onError: _reply.sendPort,
+        onExit: exit.sendPort,
+      );
+    } catch (_) {
+      exit.close();
+      rethrow;
+    }
     if (_cancelled) {
       await _stopWorker();
       await _discardFiles();
       return;
     }
-    final port = await _inbox.next();
-    if (_cancelled) return;
-    if (port is! SendPort) {
-      return _end(const BackupFailed(UnknownFailure('backup worker failed')));
-    }
-    _command = port;
-
-    final total = entries;
-    var done = 0;
-    var skipped = 0;
-    var inFlight = 0;
-
-    Future<bool> send(Object message, {int bytes = 0}) async {
-      inFlight += bytes;
-      w.maxBytesInFlight = max(w.maxBytesInFlight, inFlight);
-      port.send(message);
-      final answer = await _inbox.next();
-      inFlight -= bytes;
-      if (_cancelled) return false;
-      if (answer is! BackupAck) {
-        await _failFrom(answer);
-        return false;
-      }
-      return true;
-    }
-
-    /// True when written, false when the job must stop, null when the source
-    /// could not be opened and [skipUnreadable] let it go. A failure after the
-    /// first piece cannot be taken back, so it fails the whole backup.
-    Future<bool?> entry(
-      String name,
-      Stream<List<int>> bytes, {
-      void Function(List<int>)? onBytes,
-      bool skipUnreadable = false,
-    }) async {
-      final pieces = StreamIterator(bytes);
-      try {
-        bool more;
-        try {
-          more = await pieces.moveNext();
-        } on Object {
-          if (!skipUnreadable) rethrow;
-          _events.add(BackupProgress(++done, total));
-          return null;
-        }
-        if (!await send(BackupEntryStart(name))) return false;
-        while (more) {
-          final piece = pieces.current;
-          onBytes?.call(piece);
-          for (var i = 0; i < piece.length; i += BackupWriter._pieceSize) {
-            final end = min(i + BackupWriter._pieceSize, piece.length);
-            final slice = Uint8List.fromList(piece.sublist(i, end));
-            if (!await send(BackupChunk(slice), bytes: slice.length)) {
-              return false;
-            }
-          }
-          more = await pieces.moveNext();
-        }
-        if (!await send(const BackupEntryEnd())) return false;
-        _events.add(BackupProgress(++done, total));
-        return true;
-      } finally {
-        await pieces.cancel();
+    while (true) {
+      final message = await _inbox.next();
+      if (_cancelled) return;
+      switch (message) {
+        case SendPort():
+          _command = message;
+        case BackupProgress():
+          _events.add(message);
+        case BackupWritten(:final skippedFiles):
+          return _end(
+            BackupReady(
+              _path!,
+              skippedFiles: skippedFiles,
+              bytes: await File(_path!).length(),
+              skippedFields: data.skippedFields,
+            ),
+          );
+        default:
+          return _failFrom(message);
       }
     }
-
-    for (final table in data.tables.entries) {
-      final text = table.value.isEmpty ? '' : '${table.value.join('\n')}\n';
-      if (await entry(
-            'data/${table.key}.jsonl',
-            Stream.value(utf8.encode(text)),
-          ) !=
-          true) {
-        return;
-      }
-    }
-
-    final manifestFiles = <Map<String, Object>>[];
-    for (final file in data.files) {
-      final hash = Sha256().newHashSink();
-      var size = 0;
-      final ok = await entry(
-        'files/${file.id}',
-        w.source.openFile(file),
-        skipUnreadable: true,
-        onBytes: (piece) {
-          hash.add(piece);
-          size += piece.length;
-        },
-      );
-      if (ok == false) return;
-      hash.close();
-      if (ok == null) {
-        skipped++;
-        continue;
-      }
-      manifestFiles.add({
-        'id': file.id,
-        'path': 'files/${file.id}',
-        'sha256': _hex((await hash.hash()).bytes),
-        'size': size,
-        'thumbnail': file.thumbnail,
-      });
-    }
-
-    final manifest = {
-      'format': backupFormat,
-      'formatVersion': backupFormatVersion,
-      'schemaVersion': data.schemaVersion,
-      'appVersion': w.appVersion,
-      'createdAt': now.toUtc().toIso8601String(),
-      'counts': data.counts,
-      'attachmentsIncluded': _options.includeFiles,
-      // Each file says whether it is a thumbnail; this summary is what app
-      // versions before the per-file flag read.
-      'thumbnailsOnly': manifestFiles.any((f) => f['thumbnail'] == true),
-      'files': manifestFiles,
-    };
-    final wrote = await entry(
-      'manifest.json',
-      Stream.value(
-        utf8.encode(const JsonEncoder.withIndent('  ').convert(manifest)),
-      ),
-    );
-    if (wrote != true) return;
-
-    port.send(const BackupFinish());
-    final result = await _inbox.next();
-    if (_cancelled) return;
-    if (result is BackupWritten) {
-      return _end(
-        BackupReady(
-          _path!,
-          skippedFiles: skipped,
-          bytes: await File(_path!).length(),
-          skippedFields: data.skippedFields,
-        ),
-      );
-    }
-    return _failFrom(result);
   }
 
   Future<void> _failFrom(Object? message) => _end(
@@ -366,7 +251,4 @@ class _Job implements BackupJob {
   static const _tooLarge = BackupFailed(
     ValidationFailure('backup too large', [BackupLimitError.tooLarge]),
   );
-
-  static String _hex(List<int> bytes) =>
-      bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
 }

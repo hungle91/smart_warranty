@@ -97,10 +97,10 @@ class AttachmentStore {
     }
   }
 
-  /// The decrypted bytes in pieces, for files too large to hold at once.
-  Stream<Uint8List> openRead(String cipherId, String path) async* {
-    yield* cipher.decrypt(cipherId, _file(path).openRead());
-  }
+  /// A reader that holds the key bytes and no platform object, for a worker
+  /// isolate that reads many files.
+  Future<AttachmentReader> detachedReader() async =>
+      AttachmentReader._(root.path, await cipher.detached());
 
   /// Thumbnails are small enough to decrypt without a worker.
   Future<Result<Uint8List>> readThumbnail(String id, String path) async {
@@ -189,13 +189,7 @@ class AttachmentStore {
     }
   }
 
-  File _file(String relative) {
-    final path = p.normalize(p.join(root.path, relative));
-    if (!p.isWithin(root.path, path)) {
-      throw FileSystemException('outside the attachment root', relative);
-    }
-    return File(path);
-  }
+  File _file(String relative) => _within(root.path, relative);
 
   Future<void> _move(String from, String to) async {
     final target = _file(to);
@@ -250,6 +244,34 @@ class AttachmentStore {
     PathNotFoundException() => NotFoundFailure(e.message),
     _ => UnknownFailure('$e'),
   };
+}
+
+/// Decrypts files under an attachment root; made by
+/// [AttachmentStore.detachedReader].
+class AttachmentReader {
+  const AttachmentReader._(this._root, this._cipher);
+
+  final String _root;
+  final FileCipher _cipher;
+
+  /// The decrypted blob in pieces, for files too large to hold at once.
+  Stream<Uint8List> blob(String id, String path) async* {
+    yield* _cipher.decrypt(id, _within(_root, path).openRead());
+  }
+
+  Future<Uint8List> thumbnail(String id, String path) async => _decryptFile(
+    _cipher,
+    AttachmentStore._thumbId(id),
+    _within(_root, path).path,
+  );
+}
+
+File _within(String root, String relative) {
+  final path = p.normalize(p.join(root, relative));
+  if (!p.isWithin(root, path)) {
+    throw FileSystemException('outside the attachment root', relative);
+  }
+  return File(path);
 }
 
 Future<String> _encryptToFile(
