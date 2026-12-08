@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/entitlements/feature_gate.dart';
@@ -139,7 +141,7 @@ class CsvImportController extends Notifier<CsvImportState> {
         case Ok(value: null):
           state = state.copyWith(clearFileError: true);
         case Ok(:final value?):
-          _open(value);
+          await _open(value);
       }
     } finally {
       _picking = false;
@@ -151,11 +153,16 @@ class CsvImportController extends Notifier<CsvImportState> {
       ? failure.errors.first as CsvFileError
       : CsvFileError.unreadable;
 
-  void _open(CsvPicked file) {
-    final CsvAnalysis analysis;
+  Future<void> _open(CsvPicked file) async {
+    final bytes = file.bytes;
+    CsvAnalysis? analysis;
     try {
-      analysis = analyzeCsv(file.bytes);
+      analysis = await Isolate.run(() => analyzeCsv(bytes));
     } on Object {
+      analysis = null;
+    }
+    if (!ref.mounted) return;
+    if (analysis == null) {
       state = state.copyWith(fileError: CsvFileError.unreadable);
       return;
     }
