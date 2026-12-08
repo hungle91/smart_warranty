@@ -35,7 +35,9 @@ class AttachmentProcessor {
       return _fail(AttachmentError.tooLarge);
     }
     if (isPdf(input)) return Ok(await _pdf(input));
-    if (!_isImage(input)) return _fail(AttachmentError.unsupportedType);
+    if (_imageMime(input) == null) {
+      return _fail(AttachmentError.unsupportedType);
+    }
     try {
       final (bytes, thumb) = await Isolate.run(() => _processImage(input));
       return Ok(
@@ -44,6 +46,25 @@ class AttachmentProcessor {
           mimeType: 'image/jpeg',
           thumbnail: thumb,
         ),
+      );
+    } on _CorruptImage {
+      return _fail(AttachmentError.corrupt);
+    }
+  }
+
+  /// For bytes kept as they are, as a restore does: the checks of [process]
+  /// and a thumbnail, without encoding the image again.
+  Future<Result<ProcessedAttachment>> describe(Uint8List input) async {
+    if (input.length > maxAttachmentBytes) {
+      return _fail(AttachmentError.tooLarge);
+    }
+    if (isPdf(input)) return Ok(await _pdf(input));
+    final mimeType = _imageMime(input);
+    if (mimeType == null) return _fail(AttachmentError.unsupportedType);
+    try {
+      final thumb = await Isolate.run(() => _thumbnailOfImage(input));
+      return Ok(
+        ProcessedAttachment(bytes: input, mimeType: mimeType, thumbnail: thumb),
       );
     } on _CorruptImage {
       return _fail(AttachmentError.corrupt);
@@ -81,8 +102,8 @@ bool isPdf(Uint8List b) =>
     b[3] == 0x46 &&
     b[4] == 0x2D;
 
-bool _isImage(Uint8List b) {
-  if (b.length < 12) return false;
+String? _imageMime(Uint8List b) {
+  if (b.length < 12) return null;
   final jpeg = b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF;
   final png = b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4E && b[3] == 0x47;
   final webp =
@@ -94,7 +115,9 @@ bool _isImage(Uint8List b) {
       b[9] == 0x45 &&
       b[10] == 0x42 &&
       b[11] == 0x50;
-  return jpeg || png || webp;
+  if (jpeg) return 'image/jpeg';
+  if (png) return 'image/png';
+  return webp ? 'image/webp' : null;
 }
 
 /// Width times height read from the header alone; null when it is not a
@@ -108,30 +131,44 @@ int? imagePixels(Uint8List bytes) {
   }
 }
 
-(Uint8List, Uint8List) _processImage(Uint8List input) {
+(Uint8List, Uint8List) _processImage(Uint8List input) => _guarded(() {
+  final main = _upright(_decode(input), _maxEdge);
+  return (
+    Uint8List.fromList(img.encodeJpg(main, quality: 85)),
+    _thumbnail(main),
+  );
+});
+
+Uint8List _thumbnailOfImage(Uint8List input) =>
+    _guarded(() => _thumbnail(_upright(_decode(input), _thumbEdge)));
+
+T _guarded<T>(T Function() run) {
   try {
-    final decoder = img.findDecoderForData(input);
-    final info = decoder?.startDecode(input);
-    if (decoder == null ||
-        info == null ||
-        info.width * info.height > maxImagePixels) {
-      throw const _CorruptImage();
-    }
-    final decoded = decoder.decode(input);
-    if (decoded == null) throw const _CorruptImage();
-    // Shrink first: rotating or flattening a full-size decode copies it again.
-    var main = img.bakeOrientation(_fit(decoded, _maxEdge));
-    main.exif.clear();
-    if (main.hasAlpha) main = _onWhite(main);
-    return (
-      Uint8List.fromList(img.encodeJpg(main, quality: 85)),
-      _thumbnail(main),
-    );
+    return run();
   } on _CorruptImage {
     rethrow;
   } catch (_) {
     throw const _CorruptImage();
   }
+}
+
+img.Image _decode(Uint8List input) {
+  final decoder = img.findDecoderForData(input);
+  final info = decoder?.startDecode(input);
+  if (decoder == null ||
+      info == null ||
+      info.width * info.height > maxImagePixels) {
+    throw const _CorruptImage();
+  }
+  return decoder.decode(input) ?? (throw const _CorruptImage());
+}
+
+img.Image _upright(img.Image decoded, int edge) {
+  // Shrink first: rotating or flattening a full-size decode copies it again.
+  var image = img.bakeOrientation(_fit(decoded, edge));
+  image.exif.clear();
+  if (image.hasAlpha) image = _onWhite(image);
+  return image;
 }
 
 Uint8List? _thumbnailOf(Uint8List png) {

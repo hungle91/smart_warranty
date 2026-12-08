@@ -7,6 +7,7 @@ import 'package:cryptography/cryptography.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:smart_warranty/core/crypto/backup_cipher.dart';
 import 'package:smart_warranty/core/crypto/crypto_service.dart';
 import 'package:smart_warranty/core/crypto/file_cipher.dart';
@@ -443,6 +444,22 @@ void main() {
     }
     expect(sync.syncAllCalls, 1);
     expect(leftovers(), isEmpty);
+  });
+
+  test('a PNG comes back as the PNG it was, with a thumbnail', () async {
+    final washer = await source.add('Washer');
+    final png = Uint8List.fromList(
+      img.encodePng(img.Image(width: 40, height: 30, numChannels: 4)),
+    );
+    await source.attach(_a1, washer.id, png, mimeType: 'image/png');
+
+    await restore(await backup(source));
+
+    final row = await target.db.select(target.db.attachments).getSingle();
+    expect(row.mimeType, 'image/png');
+    final read = await target.store.readBytes(row.id, row.blobPath);
+    expect((read as Ok<Uint8List>).value, png);
+    expect(row.thumbPath, isNotNull);
   });
 
   test('thumbnails only restores photos as thumbnails and receipts in full, '

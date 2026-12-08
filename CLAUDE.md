@@ -38,6 +38,7 @@ flutter build appbundle --flavor prod --dart-define-from-file=env/prod.json --ob
 flutter test --coverage; dart run tool/check_domain_coverage.dart   # CI gate: domain >= 90%
 dart run tool/check_manifest.dart build/app/intermediates/merged_manifests/prodRelease/processProdReleaseManifest/AndroidManifest.xml android/permissions.allowlist
 flutter test --tags golden           # UI goldens (compare on Linux only, skipped elsewhere)
+flutter test --tags perf --run-skipped   # benchmarks (restore speed), skipped by default
 ```
 
 - Android has two flavors, `dev` (id suffix `.dev`, app name "Smart Warranty Dev") and `prod`; every Android run/build needs `--flavor`. Pair `dev` with `env/dev.json` and `prod` with `env/prod.json`.

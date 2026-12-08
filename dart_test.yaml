@@ -1,2 +1,4 @@
 tags:
   golden:
+  perf:
+    skip: "Benchmark: flutter test --tags perf --run-skipped"
