@@ -174,25 +174,32 @@ void main() {
         find.ancestor(of: find.text(title), matching: find.byType(SettingsRow)),
       );
 
-  const dbTiles = ['Back up', 'Restore', 'Import CSV'];
+  const dbTiles = [
+    'Back up',
+    'Restore',
+    'Import CSV',
+    'Categories & rooms',
+    'Household members',
+    'Recently deleted',
+  ];
 
-  testWidgets('backup, restore and CSV import are open normally', (
-    tester,
-  ) async {
+  testWidgets('data rows are open normally', (tester) async {
     await pump(tester);
     for (final t in dbTiles) {
       expect(tile(tester, t).enabled, isTrue, reason: t);
     }
   });
 
-  testWidgets('a database that failed to open disables backup, restore, '
-      'and CSV import', (tester) async {
-    await pump(tester, openFailure: const UnknownFailure('db open failed'));
-    for (final t in dbTiles) {
-      expect(tile(tester, t).enabled, isFalse, reason: t);
-    }
-    expect(find.text("Can't open your data"), findsNWidgets(dbTiles.length));
-  });
+  testWidgets(
+    'a database that failed to open disables every row that reads or writes data',
+    (tester) async {
+      await pump(tester, openFailure: const UnknownFailure('db open failed'));
+      for (final t in dbTiles) {
+        expect(tile(tester, t).enabled, isFalse, reason: t);
+      }
+      expect(find.text("Can't open your data"), findsNWidgets(dbTiles.length));
+    },
+  );
 
   testWidgets('wipe stays disabled until the word matches', (tester) async {
     await pump(tester);

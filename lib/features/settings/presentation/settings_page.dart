@@ -233,16 +233,22 @@ class _DataGroup extends ConsumerWidget {
         SettingsRow(
           icon: AppIcons.squaresFour,
           title: l.categoriesAndRooms,
+          subtitle: unavailable,
+          enabled: !openFailed,
           onTap: () => context.push('/settings/categories-rooms'),
         ),
         SettingsRow(
           icon: AppIcons.usersThree,
           title: l.householdTitle,
+          subtitle: unavailable,
+          enabled: !openFailed,
           onTap: () => context.push('/settings/household'),
         ),
         SettingsRow(
           icon: AppIcons.trash,
           title: l.recentlyDeletedTitle,
+          subtitle: unavailable,
+          enabled: !openFailed,
           onTap: () => context.push('/settings/recently-deleted'),
         ),
       ],
