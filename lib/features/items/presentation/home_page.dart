@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../attachments/domain/attachment.dart';
 import '../../attachments/providers.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/motion.dart';
@@ -130,17 +129,17 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     Widget card(Item item) {
       final room = rooms[item.roomId];
-      // Watched per card, so only the rows on screen read their photo.
+      // Watched per card, so only the rows on screen decrypt their photo.
       return Consumer(
         key: ValueKey(item.id),
         builder: (context, ref, _) {
-          final photo = productPhotoOf(
-            ref.watch(itemAttachmentsProvider(item.id)).value ?? const [],
+          final photoId = ref.watch(
+            productPhotosProvider.select((m) => m.value?[item.id]?.id),
           );
           return ItemCard(
-            thumbnail: photo == null
+            thumbnail: photoId == null
                 ? null
-                : ref.watch(attachmentThumbnailProvider(photo.id)).value,
+                : ref.watch(attachmentThumbnailProvider(photoId)).value,
             item: item,
             roomName: room == null ? null : classifierDisplayName(l, room),
             categoryIconKey: categories[item.categoryId]?.iconKey,

@@ -290,6 +290,14 @@ class WatchAttachments {
   Stream<List<Attachment>> call(String itemId) => _repo.watchByItem(itemId);
 }
 
+class WatchProductPhotos {
+  WatchProductPhotos(this._repo);
+
+  final AttachmentRepository _repo;
+
+  Stream<Map<String, Attachment>> call() => _repo.watchProductPhotos();
+}
+
 sealed class AttachmentContent {
   const AttachmentContent(this.mimeType);
   final String mimeType;

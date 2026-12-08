@@ -16,6 +16,7 @@ import '../items/providers.dart';
 import 'application/attachment_share_controller.dart';
 import 'application/attachment_use_cases.dart';
 import 'application/pending_capture_store.dart';
+import 'application/thumbnail_cache.dart';
 import 'data/settings_pending_capture_store.dart';
 import 'data/system_attachment_picker.dart';
 import 'domain/attachment.dart';
@@ -129,13 +130,40 @@ final itemAttachmentsProvider = StreamProvider.autoDispose
       (ref, itemId) => ref.watch(watchAttachmentsProvider)(itemId),
     );
 
-final attachmentThumbnailProvider = FutureProvider.autoDispose
+final watchProductPhotosProvider = Provider<WatchProductPhotos>(
+  (ref) => WatchProductPhotos(ref.watch(attachmentRepositoryProvider)),
+);
+
+final productPhotosProvider =
+    StreamProvider.autoDispose<Map<String, Attachment>>(
+      (ref) => ref.watch(watchProductPhotosProvider)(),
+    );
+
+final thumbnailCacheProvider = Provider<ThumbnailCache>(
+  (ref) => ThumbnailCache(),
+);
+
+final _thumbnailLoadProvider = FutureProvider.autoDispose
     .family<Uint8List?, String>((ref, id) async {
+      // Read before the await: a card scrolled away disposes this provider
+      // mid-decrypt, and the bytes should still be kept.
+      final cache = ref.read(thumbnailCacheProvider);
       final r = await ref.watch(openThumbnailProvider)(id);
-      return switch (r) {
-        Ok(:final value) => value,
-        Err() => null,
-      };
+      if (r case Ok(:final value)) {
+        cache.put(id, value);
+        return value;
+      }
+      return null;
+    });
+
+/// Data in the first frame when the thumbnail is cached, so a card scrolled
+/// back into view does not flash its placeholder. A failed read shows none.
+final attachmentThumbnailProvider = Provider.autoDispose
+    .family<AsyncValue<Uint8List?>, String>((ref, id) {
+      if (ref.watch(thumbnailCacheProvider).lookup(id) case (:final bytes)) {
+        return AsyncData(bytes);
+      }
+      return ref.watch(_thumbnailLoadProvider(id));
     });
 
 final fileSharerProvider = Provider<FileSharer>(

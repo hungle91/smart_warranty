@@ -10,6 +10,10 @@ abstract interface class AttachmentRepository {
   /// Live attachments of an item, oldest first.
   Stream<List<Attachment>> watchByItem(String itemId);
 
+  /// Each item's product photo ([productPhotoOf]) by item id, for lists of
+  /// many items: one query instead of one per item.
+  Stream<Map<String, Attachment>> watchProductPhotos();
+
   Future<Result<Attachment>> changeKind(String id, AttachmentKind kind);
   Future<Result<void>> softDelete(String id);
   Future<Result<void>> restore(String id);
