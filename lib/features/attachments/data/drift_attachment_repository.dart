@@ -69,6 +69,28 @@ class DriftAttachmentRepository implements AttachmentRepository {
   }
 
   @override
+  Stream<Map<String, Attachment>> watchProductPhotos() {
+    final query = _db.select(_db.attachments)
+      ..where(
+        (t) =>
+            t.kind.equals(AttachmentKind.photo.code) &
+            t.mimeType.equals('application/pdf').not() &
+            t.deletedAt.isNull(),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.createdAt),
+        (t) => OrderingTerm.asc(t.id),
+      ]);
+    return query.watch().map((rows) {
+      final photos = <String, Attachment>{};
+      for (final r in rows) {
+        photos.putIfAbsent(r.itemId, () => _toDomain(r));
+      }
+      return photos;
+    });
+  }
+
+  @override
   Future<Result<Attachment>> changeKind(String id, AttachmentKind kind) async {
     final row = await _row(id);
     if (row == null || row.deletedAt != null) {

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:image/image.dart' as img;
 import 'package:smart_warranty/core/files/attachment_store.dart';
@@ -193,7 +194,15 @@ class FakeAttachmentBackend {
     itemAttachmentsProvider.overrideWith(
       (ref, id) => Stream.value(existing[id] ?? const []),
     ),
-    attachmentThumbnailProvider.overrideWith((ref, id) async => images[id]),
+    productPhotosProvider.overrideWith(
+      (ref) => Stream.value({
+        for (final MapEntry(:key, :value) in existing.entries)
+          key: ?productPhotoOf(value),
+      }),
+    ),
+    attachmentThumbnailProvider.overrideWith(
+      (ref, id) => AsyncData(images[id]),
+    ),
     attachmentBytesProvider.overrideWith((ref, id) async => images[id]),
   ];
 }
@@ -264,6 +273,12 @@ class FakeAttachmentRepository implements AttachmentRepository {
     );
     return controller.stream;
   }
+
+  @override
+  Stream<Map<String, Attachment>> watchProductPhotos() => Stream.value({
+    for (final itemId in {for (final a in all) a.itemId})
+      itemId: ?productPhotoOf(live(itemId)),
+  });
 
   @override
   Future<Result<Attachment>> changeKind(String id, AttachmentKind kind) async {
