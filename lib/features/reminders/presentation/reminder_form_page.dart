@@ -1,6 +1,7 @@
 import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -16,6 +17,8 @@ import '../domain/custom_reminder.dart';
 import '../domain/reminder.dart';
 import '../providers.dart';
 import 'next_reminder_text.dart';
+
+final _log = Logger('ReminderFormPage');
 
 /// What a save would write; Back asks only when it differs from the start.
 typedef _Values = ({
@@ -163,22 +166,33 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final l = AppLocalizations.of(context);
-    final saved = await ref
-        .read(reminderControllerProvider)
-        .saveCustom(
-          base: _base,
-          itemId: _itemId!,
-          title: _title.text,
-          dueDay: toEpochDay(_date!),
-          timeOfDay: _timeOfDay,
-          repeatDays: _repeatValue,
-        );
+    final itemId = _itemId!;
+    final dueDay = toEpochDay(_date!);
+    final Reminder? saved;
+    try {
+      saved = await ref
+          .read(reminderControllerProvider)
+          .saveCustom(
+            base: _base,
+            itemId: itemId,
+            title: _title.text,
+            dueDay: dueDay,
+            timeOfDay: _timeOfDay,
+            repeatDays: _repeatValue,
+          );
+    } on Object catch (e, st) {
+      _log.warning('custom reminder save failed', e, st);
+      if (mounted) setState(() => _saving = false);
+      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+      return;
+    }
     // Deleted meanwhile, e.g. from a notification: nothing left to edit.
     if (saved == null) {
       messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
     } else {
+      final done = [saved];
       final next = mounted
-          ? await nextReminderText(context, ref, () async => [saved])
+          ? await nextReminderText(context, ref, () async => done)
           : null;
       showSavedSnackBar(messenger, [l.savedNamed(saved.title), next]);
     }

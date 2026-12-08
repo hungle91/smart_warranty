@@ -18,6 +18,9 @@ class FakeReminderStore implements ReminderStore {
   final _changes = StreamController<void>.broadcast();
   int saves = 0;
 
+  /// Makes [save] throw, as the database does when it is busy or full.
+  bool failSaves = false;
+
   List<ScheduledReminder> get all => List.unmodifiable(_reminders);
 
   ScheduledReminder byId(String id) =>
@@ -49,6 +52,7 @@ class FakeReminderStore implements ReminderStore {
   @override
   Future<void> save(Reminder reminder) async {
     saves++;
+    if (failSaves) throw StateError('database is locked');
     final i = _reminders.indexWhere((r) => r.reminder.id == reminder.id);
     final old = i < 0 ? null : _reminders[i];
     final next = ScheduledReminder(

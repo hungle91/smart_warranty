@@ -397,4 +397,34 @@ void main() {
     );
     expect(picker.firstDate, DateUtils.dateOnly(DateTime.now()));
   });
+
+  testWidgets('a save that fails shows an error and unlocks Save', (
+    tester,
+  ) async {
+    await pumpTab(tester, const []);
+    await tester.tap(find.byTooltip('Add reminder'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownMenu<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Washer').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(labeledTextField('Title'), 'Clean the filter');
+    await tester.tap(find.byType(DateField));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    store.failSaves = true;
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Something went wrong. Try again.'), findsOneWidget);
+    expect(find.text('New reminder'), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Save'))
+          .onPressed,
+      isNotNull,
+    );
+  });
 }
