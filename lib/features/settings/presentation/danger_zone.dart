@@ -57,6 +57,14 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
   bool _matches(String word) =>
       _canonical(_controller.text) == _canonical(word);
 
+  Future<void> _restart() async {
+    try {
+      await ref.read(appRestarterProvider)();
+    } on Object {
+      await SystemNavigator.pop();
+    }
+  }
+
   Future<void> _wipe() async {
     setState(() {
       _running = true;
@@ -65,11 +73,7 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
     final ok = await ref.read(dataWiperProvider)();
     if (!mounted) return;
     if (ok) {
-      try {
-        await ref.read(appRestarterProvider)();
-      } on Object {
-        await SystemNavigator.pop();
-      }
+      await _restart();
       return;
     }
     setState(() {
@@ -84,7 +88,7 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
     final error = Theme.of(context).colorScheme.error;
     final word = l.wipeConfirmWord;
     return PopScope(
-      canPop: !_running,
+      canPop: !_running && !_failed,
       child: AlertDialog(
         title: Text(l.wipeDialogTitle),
         content: SingleChildScrollView(
@@ -125,9 +129,15 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
           ),
         ),
         actions: [
+          // A failed wipe has already closed the DB and removed the key, so
+          // going back to the app is not safe.
           TextButton(
-            onPressed: _running ? null : () => Navigator.pop(context),
-            child: Text(l.actionCancel),
+            onPressed: _running
+                ? null
+                : _failed
+                ? _restart
+                : () => Navigator.pop(context),
+            child: Text(_failed ? l.dbUnavailableAction : l.actionCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(

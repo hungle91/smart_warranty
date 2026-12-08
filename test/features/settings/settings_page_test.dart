@@ -251,6 +251,23 @@ void main() {
     expect(restarts, 0);
   });
 
+  testWidgets('a failed wipe cannot be cancelled, only retried or restarted', (
+    tester,
+  ) async {
+    await pump(tester);
+    wiper.result = false;
+    await tester.tap(find.text('Delete all data'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'DELETE');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete everything'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cancel'), findsNothing);
+    await tester.tap(find.widgetWithText(TextButton, 'Restart app'));
+    await tester.pumpAndSettle();
+    expect(restarts, 1);
+  });
+
   testWidgets('feedback previews device info and sends mailto', (tester) async {
     await pump(tester);
     await tester.tap(find.text('Send feedback'));
