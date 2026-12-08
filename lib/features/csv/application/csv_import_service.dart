@@ -155,7 +155,7 @@ class CsvImportService implements CsvImporter {
         case CsvInvalidRow():
           invalid.add(outcome);
         case CsvDraft(:final id):
-          final usable = id != null && isUuid(id) ? id : null;
+          final usable = id != null && isUuid(id) ? id.toLowerCase() : null;
           drafts.add((draft: outcome, id: usable));
       }
     }

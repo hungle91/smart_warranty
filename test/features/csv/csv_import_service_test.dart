@@ -235,6 +235,14 @@ void main() {
     expect(await env.live(), hasLength(2));
   });
 
+  test('an id written in capitals matches the stored one', () async {
+    const id = 'abcdef12-1111-4111-8111-abcdefabcdef';
+    expect((await env.import('id,name\n$id,TV\n')).imported, 1);
+    final again = await env.import('id,name\n${id.toUpperCase()},TV\n');
+    expect((again.imported, again.duplicates), (0, 1));
+    expect(await env.live(), hasLength(1));
+  });
+
   test(
     'rows without an id are matched on name, serial, date and price',
     () async {
