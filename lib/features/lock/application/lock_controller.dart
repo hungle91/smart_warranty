@@ -130,7 +130,9 @@ class LockController extends Notifier<LockState> {
     state = state.copyWith(
       covered: false,
       locked:
-          state.locked || (away != null && away.inSeconds >= state.timeoutSec),
+          state.locked ||
+          (away != null &&
+              (away.isNegative || away.inSeconds >= state.timeoutSec)),
     );
   }
 
