@@ -154,14 +154,31 @@ Không dùng key Test Store cho bản phát hành: RevenueCat từ chối giao d
 
 ### 7.1. Grace offline (PAY-02, #186)
 
-**Chưa chạy**: chờ có key RevenueCat. Unit test trong `test/core/entitlements/entitlement_service_test.dart` đã phủ logic, phần này kiểm SDK thật.
+**Chưa chạy.** Unit test trong `test/core/entitlements/entitlement_service_test.dart` đã phủ logic. Phần này kiểm SDK thật: khi offline, SDK có phát lại CustomerInfo trong cache của nó không, và app có giữ Premium không.
 
-1. Mua gói tháng bằng tài khoản tester (sandbox gia hạn khoảng 5 phút). Mở app khi online để cache có `request_date`.
-2. Bật chế độ máy bay. Chờ qua `expiresAt` trong cache nhưng chưa quá 3 ngày; để dễ, chỉnh đồng hồ máy tiến lên (không lùi về trước lần ghi cache cuối).
-3. Kill app rồi mở lại: phải vẫn là Premium.
-4. Chỉnh đồng hồ quá `expiresAt` + 3 ngày, đưa app về foreground: phải về Free.
-5. Tắt chế độ máy bay, đưa app về foreground: gói đã gia hạn trên server phải đưa app về Premium, cache có `expiresAt` mới.
-6. Refund/huỷ giao dịch trên Play Console khi online: app phải về Free ngay, không chờ grace.
+**Vì sao phải chỉnh giờ chính xác.** Gọi R là lần fetch thành công cuối (`requestDate`), E là hạn của gói. SDK coi entitlement còn hạn khi `now < max(E, R + 3 ngày)`. App giữ Premium tới E + 3 ngày. Lỗi chỉ lộ ra khi đồng hồ máy nằm trong khoảng `(R + 3 ngày, E + 3 ngày)`. Gói tháng sandbox gia hạn 5 phút một lần, nên E ≈ R + 5 phút và khoảng này chỉ rộng khoảng 5 phút.
+
+**Chuẩn bị**
+
+1. Hoàn tất bước 2–5 với key `goog_…` trong `env/prod.json`.
+2. Tăng build number trong `pubspec.yaml` (`version: x.y.z+N`, N lớn hơn bản đã upload).
+3. Build từ branch có bản sửa, upload lên internal testing (bước 2.1), rồi cài từ Play trên máy test bằng tài khoản license tester. Không dùng `flutter run`: chữ ký khác bản trên Play có thể làm Play Billing từ chối.
+4. Không bắt buộc, nhưng nên có: một máy thứ hai (hoặc lần chạy trước) cài bản chưa sửa (commit trước #186) để làm đối chứng. Bản đó phải ra Free ở bước 4 bên dưới.
+5. Xem log SDK nếu cần: `adb logcat | Select-String Purchases`.
+
+**Các bước.** Làm liền mạch trong khoảng 25 phút, vì gói sandbox chỉ gia hạn tối đa 6 lần (khoảng 30 phút).
+
+1. Online, mở app, mua gói **Monthly**. Ghi lại giờ mua xong, gọi là T0, chính xác tới phút. Settings phải hiện thẻ Premium.
+2. Ngay sau đó bật chế độ máy bay và tắt Wi-Fi. Vào Cài đặt Android → Ứng dụng → Smart Warranty → **Buộc dừng**.
+3. Cài đặt Android → Ngày & giờ: tắt giờ tự động. Đặt ngày là T0 + 3 ngày, giờ là T0 + 3 phút.
+4. Mở app (cold start), vào tab Settings. **Mong đợi: vẫn Premium.** Bản chưa sửa sẽ hiện Free ở bước này.
+5. Đặt giờ thành T0 + 3 ngày + 10 phút (đã quá E + 3 ngày). Chuyển sang app khác rồi quay lại app (resume). **Mong đợi: Free.**
+6. Bật lại giờ tự động, rồi tắt chế độ máy bay. Buộc dừng app rồi mở lại. **Mong đợi:**
+   - Nếu còn trong khoảng 30 phút kể từ T0: Premium, kèm hạn mới.
+   - Nếu đã quá 30 phút: Free, vì gói sandbox đã hết.
+7. Refund: mua lại gói Monthly. Play Console → **Order management** → chọn đơn → **Refund**, tick **Remove entitlement**. Đợi RevenueCat dashboard → **Customers** ghi nhận refund (cần Real-time developer notifications; nếu chưa cấu hình thì có thể chậm). Buộc dừng app rồi mở lại khi online. **Mong đợi: Free ngay, không chờ grace.**
+
+Đạt khi bước 4, 5, 6, 7 đúng như mong đợi. Ghi kết quả (ngày chạy, build number, đạt/không) vào issue #186.
 
 ## 8. Lỗi thường gặp
 
