@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import '../../../core/files/attachment_processor.dart';
@@ -13,6 +14,8 @@ abstract interface class OcrGateway {
   Future<List<String>> recognize(Uint8List image, OcrScript script);
 }
 
+typedef ParseRunner = Future<ParsedReceipt> Function(ParsedReceipt Function());
+
 const _pdfOcrDpi = 200.0;
 
 /// Never throws: a failed, empty or slow read is an empty [ParsedReceipt], so
@@ -23,12 +26,14 @@ class OcrService {
     required this.rasterizer,
     required this.parser,
     this.timeout = const Duration(seconds: 10),
+    this.runParse = Isolate.run,
   });
 
   final OcrGateway gateway;
   final PdfRasterizer rasterizer;
   final ReceiptParser parser;
   final Duration timeout;
+  final ParseRunner runParse;
 
   Future<ParsedReceipt> read(
     PickedInput input, {
@@ -62,16 +67,21 @@ class OcrService {
       return const ParsedReceipt();
     }
 
-    ParsedReceipt parse(List<String> lines, String rulesLocale) => parser.parse(
-      lines: lines,
-      locale: rulesLocale,
-      today: today,
-      fallbackCurrency: fallbackCurrency,
-    );
+    // Off the UI isolate: a long receipt parses synchronously, and the
+    // `timeout` above cannot interrupt that.
+    Future<ParsedReceipt> parse(List<String> lines, String rulesLocale) =>
+        runParse(
+          () => parser.parse(
+            lines: lines,
+            locale: rulesLocale,
+            today: today,
+            fallbackCurrency: fallbackCurrency,
+          ),
+        );
 
     final script = ocrScriptFor(locale);
     final lines = await gateway.recognize(image, script);
-    final first = parse(lines, locale);
+    final first = await parse(lines, locale);
     if (!first.isEmpty || (script == OcrScript.latin && locale == 'en')) {
       return first;
     }
@@ -79,6 +89,6 @@ class OcrService {
     final latin = script == OcrScript.latin
         ? lines
         : await gateway.recognize(image, OcrScript.latin);
-    return parse(latin, 'en');
+    return await parse(latin, 'en');
   }
 }

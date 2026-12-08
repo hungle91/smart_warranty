@@ -91,6 +91,20 @@ class ReceiptRules {
   final List<String> retailers;
   final List<CategoryRule> categories;
 
+  /// Compiled once per rules instance, not once per receipt line.
+  late final RegExp? wordDateRe =
+      dateMonthWords.isEmpty || dateYearWords.isEmpty
+      ? null
+      : RegExp(
+          r'(?<!\d)(\d{1,2})\s*(?:' +
+              _alt(dateMonthWords) +
+              r')\s*(\d{1,2})\s*(?:' +
+              _alt(dateYearWords) +
+              r')\s*(\d{4})(?!\d)',
+        );
+
+  late final RegExp dayMonthRe = _dayMonthRe(dateConnectors);
+
   List<List<String>> get labelLists => [
     dateLabels,
     totalLabels,
@@ -114,4 +128,18 @@ ReceiptRules resolveReceiptRules(
   final rules = byLocale[key] ?? byLocale[language] ?? byLocale['en'];
   if (rules == null) throw StateError('rules_en.json is required');
   return rules;
+}
+
+String _alt(List<String> words) => words.map(RegExp.escape).join('|');
+
+RegExp _dayMonthRe(List<String> connectors) {
+  final conn = connectors.isEmpty ? '' : '(?:(?:${_alt(connectors)})\\s+)?';
+  return RegExp(
+    r'(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\.?\s*' +
+        conn +
+        r'([\p{L}\p{M}]{2,15})\.?,?\s*' +
+        conn +
+        r'(\d{4})(?!\d)',
+    unicode: true,
+  );
 }
