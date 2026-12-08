@@ -49,6 +49,7 @@ class LockState {
 class LockController extends Notifier<LockState> {
   DateTime? _pausedAt;
   var _authenticating = false;
+  var _inForeground = true;
 
   @override
   LockState build() {
@@ -63,17 +64,20 @@ class LockController extends Notifier<LockState> {
   }
 
   /// Asks the device owner to prove themselves. The system prompt takes the
-  /// app out of the foreground, which must not count as going to background.
+  /// app out of the foreground, which counts as going to background only if
+  /// the prompt is not passed: whoever left it may have left the phone too.
   Future<AuthResult> confirm(String reason) async {
     if (_authenticating) return AuthResult.failed;
     _authenticating = true;
+    var result = AuthResult.failed;
     try {
-      return await ref.read(authGatewayProvider).authenticate(reason);
+      return result = await ref.read(authGatewayProvider).authenticate(reason);
     } finally {
       _authenticating = false;
-      _pausedAt = null;
+      if (result == AuthResult.ok) _pausedAt = null;
       // The prompt hides the app's own return to the screen.
       if (state.covered) state = state.copyWith(covered: false);
+      if (state.enabled && _inForeground) _returned();
     }
   }
 
@@ -96,32 +100,40 @@ class LockController extends Notifier<LockState> {
   }
 
   void onLifecycle(AppLifecycleState next) {
-    if (!state.enabled || _authenticating) return;
+    if (next == AppLifecycleState.paused) _inForeground = false;
+    if (next == AppLifecycleState.resumed) _inForeground = true;
+    if (!state.enabled) return;
     switch (next) {
       case AppLifecycleState.inactive:
-        if (!state.locked && !state.covered) {
+        if (!_authenticating && !state.locked && !state.covered) {
           state = state.copyWith(covered: true);
         }
       case AppLifecycleState.paused:
         if (state.locked) return;
-        _pausedAt = ref.read(clockProvider)();
-        if (state.timeoutSec == 0) state = state.copyWith(locked: true);
+        _pausedAt ??= ref.read(clockProvider)();
+        // The prompt's own PIN screen pauses the app as well; its result
+        // decides whether this pause counts.
+        if (state.timeoutSec == 0 && !_authenticating) {
+          state = state.copyWith(locked: true);
+        }
       case AppLifecycleState.resumed:
-        final at = _pausedAt;
-        _pausedAt = null;
-        final away = at == null
-            ? null
-            : ref.read(clockProvider)().difference(at);
-        state = state.copyWith(
-          covered: false,
-          locked:
-              state.locked ||
-              (away != null &&
-                  (away.isNegative || away.inSeconds >= state.timeoutSec)),
-        );
+        if (!_authenticating) _returned();
       case AppLifecycleState.hidden || AppLifecycleState.detached:
         break;
     }
+  }
+
+  void _returned() {
+    final at = _pausedAt;
+    _pausedAt = null;
+    final away = at == null ? null : ref.read(clockProvider)().difference(at);
+    state = state.copyWith(
+      covered: false,
+      locked:
+          state.locked ||
+          (away != null &&
+              (away.isNegative || away.inSeconds >= state.timeoutSec)),
+    );
   }
 
   Future<void> enable(int timeoutSec) async {
