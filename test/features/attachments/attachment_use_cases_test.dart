@@ -330,43 +330,6 @@ void main() {
       expect((await repo.get(a.id) as Ok<Attachment>).value.deletedAt, now);
     });
 
-    test(
-      'two opens of the same large file do not share a cache file',
-      () async {
-        final a = ok(
-          await adder()(
-            itemId: itemId,
-            bytes: pdf(11 * 1024 * 1024),
-            fileName: 'm.pdf',
-            kind: AttachmentKind.manual,
-            source: AttachmentSource.file,
-          ),
-        );
-        final open = OpenAttachment(repo, Ok(store));
-        final one = (ok(await open(a.id)) as CachedFileContent).file;
-        final two = (ok(await open(a.id)) as CachedFileContent).file;
-        expect(one.path, isNot(two.path));
-      },
-    );
-
-    test('releasing cached content deletes the decrypted copy', () async {
-      final a = ok(
-        await adder()(
-          itemId: itemId,
-          bytes: pdf(11 * 1024 * 1024),
-          fileName: 'm.pdf',
-          kind: AttachmentKind.manual,
-          source: AttachmentSource.file,
-        ),
-      );
-      final content = ok(await OpenAttachment(repo, Ok(store))(a.id));
-      final file = (content as CachedFileContent).file;
-      expect(file.existsSync(), isTrue);
-      await content.release();
-      expect(file.existsSync(), isFalse);
-      await content.release();
-    });
-
     test('OpenThumbnail returns the thumbnail, null without one', () async {
       final withThumb = await addJpg();
       final open = OpenThumbnail(repo, Ok(store));
@@ -401,7 +364,7 @@ void main() {
       );
     });
 
-    test('files of 10 MB or more are opened through the cache', () async {
+    test('files of 10 MB or more are read into memory, not cached', () async {
       final a = ok(
         await adder()(
           itemId: itemId,
@@ -413,9 +376,12 @@ void main() {
       );
       expect(a.thumbPath, isNull);
       final content = ok(await OpenAttachment(repo, Ok(store))(a.id));
-      final file = (content as CachedFileContent).file;
-      expect(file.lengthSync(), 11 * 1024 * 1024);
-      expect(file.path, endsWith('.pdf'));
+      expect((content as InMemoryContent).bytes.length, 11 * 1024 * 1024);
+      final cache = Directory(p.join(tmp.path, 'cache'));
+      expect(
+        cache.existsSync() ? cache.listSync() : <FileSystemEntity>[],
+        isEmpty,
+      );
     });
   });
 

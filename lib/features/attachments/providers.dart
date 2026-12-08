@@ -177,17 +177,9 @@ final fileSharerProvider = Provider<FileSharer>(
 );
 
 final attachmentContentProvider = FutureProvider.autoDispose
-    .family<Result<AttachmentContent>, String>((ref, id) async {
-      final r = await ref.watch(openAttachmentProvider)(id);
-      if (r is Ok<AttachmentContent>) {
-        if (ref.mounted) {
-          ref.onDispose(r.value.release);
-        } else {
-          await r.value.release();
-        }
-      }
-      return r;
-    });
+    .family<Result<AttachmentContent>, String>(
+      (ref, id) => ref.watch(openAttachmentProvider)(id),
+    );
 
 /// Decrypted bytes of an attachment, or null when it cannot be read.
 final attachmentBytesProvider = FutureProvider.autoDispose
@@ -195,7 +187,6 @@ final attachmentBytesProvider = FutureProvider.autoDispose
       final r = await ref.watch(attachmentContentProvider(id).future);
       return switch (r) {
         Ok(value: InMemoryContent(:final bytes)) => bytes,
-        Ok(value: CachedFileContent(:final file)) => await file.readAsBytes(),
         Err() => null,
       };
     });

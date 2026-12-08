@@ -57,17 +57,13 @@ class AttachmentReportAssets implements ReportAssets {
   Future<Uint8List?> _bytes(Attachment a) async {
     final opened = await open(a.id);
     if (opened is! Ok<AttachmentContent>) return null;
-    final content = opened.value;
+    final bytes = switch (opened.value) {
+      InMemoryContent(:final bytes) => bytes,
+    };
     try {
-      final raw = switch (content) {
-        InMemoryContent(:final bytes) => bytes,
-        CachedFileContent(:final file) => await file.readAsBytes(),
-      };
-      return a.isPdf ? await rasterizer.firstPage(raw, dpi: _pdfDpi) : raw;
+      return a.isPdf ? await rasterizer.firstPage(bytes, dpi: _pdfDpi) : bytes;
     } on Object {
       return null;
-    } finally {
-      await content.release();
     }
   }
 }

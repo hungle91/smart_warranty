@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:uuid/uuid.dart';
@@ -301,9 +300,6 @@ class WatchProductPhotos {
 sealed class AttachmentContent {
   const AttachmentContent(this.mimeType);
   final String mimeType;
-
-  /// Call when the viewer is closed; removes any decrypted copy on disk.
-  Future<void> release() async {}
 }
 
 class InMemoryContent extends AttachmentContent {
@@ -311,24 +307,8 @@ class InMemoryContent extends AttachmentContent {
   final Uint8List bytes;
 }
 
-class CachedFileContent extends AttachmentContent {
-  const CachedFileContent(this.file, super.mimeType);
-  final File file;
-
-  @override
-  Future<void> release() async {
-    try {
-      if (await file.exists()) await file.delete();
-    } on FileSystemException {
-      return;
-    }
-  }
-}
-
 class OpenAttachment {
   OpenAttachment(this._repo, this._store);
-
-  static const inMemoryLimit = 10 * 1024 * 1024;
 
   final AttachmentRepository _repo;
   final Result<AttachmentStore> _store;
@@ -343,20 +323,9 @@ class OpenAttachment {
     if (a.deletedAt != null) {
       return const Err(NotFoundFailure('attachment deleted'));
     }
-    if (a.sizeBytes < inMemoryLimit) {
-      final r = await store.readBytes(a.id, a.blobPath);
-      return switch (r) {
-        Ok(:final value) => Ok(InMemoryContent(value, a.mimeType)),
-        Err(:final failure) => Err(failure),
-      };
-    }
-    final r = await store.readToCache(
-      a.id,
-      a.blobPath,
-      a.isPdf ? 'pdf' : 'jpg',
-    );
+    final r = await store.readBytes(a.id, a.blobPath);
     return switch (r) {
-      Ok(:final value) => Ok(CachedFileContent(value, a.mimeType)),
+      Ok(:final value) => Ok(InMemoryContent(value, a.mimeType)),
       Err(:final failure) => Err(failure),
     };
   }
