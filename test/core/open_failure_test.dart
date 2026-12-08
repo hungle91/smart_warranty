@@ -22,6 +22,23 @@ void main() {
     expect(openFailureOf(db, Ok(Uint8List(32))), same(db));
   });
 
+  group('notification rescheduling', () {
+    test('runs the scheduler when the database opened', () async {
+      var runs = 0;
+      await rescheduleOf(null, () async => runs++)();
+      expect(runs, 1);
+    });
+
+    test('never runs on the in-memory stand-in', () async {
+      var runs = 0;
+      await rescheduleOf(
+        const DbOpenFailure(DbOpenProblem.transient),
+        () async => runs++,
+      )();
+      expect(runs, 0);
+    });
+  });
+
   group('keystore failed launches', () {
     const keystore = Err<Object?>(CryptoFailure('keystore error'));
 

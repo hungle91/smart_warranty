@@ -151,7 +151,8 @@ Future<void> bootstrap() async {
     onOpen: (payload) => openLink(payload),
   );
   final scheduler = buildNotificationScheduler(db, gateway: gateway);
-  reminderSync.onSynced = scheduler.run;
+  final reschedule = rescheduleOf(dbFailure, scheduler.run);
+  reminderSync.onSynced = reschedule;
   // Other isolates write reminders and items, which streams cannot see.
   void refreshFromOtherIsolates() => db.notifyUpdates({
     TableUpdate.onTable(db.reminders),
@@ -163,7 +164,7 @@ Future<void> bootstrap() async {
       await entitlements.refresh();
       try {
         refreshFromOtherIsolates();
-        await scheduler.run();
+        await reschedule();
       } on Object {
         // The next sync or the daily job schedules again.
       }
@@ -262,7 +263,7 @@ Future<void> bootstrap() async {
       appDatabaseProvider.overrideWithValue(db),
       appDataDirProvider.overrideWithValue(dir),
       reminderSyncProvider.overrideWithValue(reminderSync),
-      rescheduleNotificationsProvider.overrideWithValue(scheduler.run),
+      rescheduleNotificationsProvider.overrideWithValue(reschedule),
       openFailureProvider.overrideWithValue(openFailure),
       keystoreStuckProvider.overrideWithValue(
         keystoreStuckOf(dbOpen: dbOpen, failedLaunches: failedLaunches),
@@ -291,6 +292,13 @@ Future<void> bootstrap() async {
     ),
   );
 }
+
+/// The in-memory stand-in has no reminders, so a run would cancel every alarm
+/// the real data scheduled.
+Future<void> Function() rescheduleOf(
+  AppFailure? dbFailure,
+  Future<void> Function() run,
+) => dbFailure == null ? run : () async {};
 
 /// What keeps the stored data from opening this launch, when a restart may
 /// fix it. A keystore that failed to answer is not a lost key.
