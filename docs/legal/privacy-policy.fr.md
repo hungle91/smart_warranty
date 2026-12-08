@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Smart Warranty** · En vigueur et mise à jour le : 2026-12-04 · Version 1.2
+**Smart Warranty** · En vigueur et mise à jour le : 2026-12-08 · Version 1.3
 
 Ce document est une traduction. La version originale est l'anglais, qui prévaut en cas de divergence.
 
@@ -26,6 +26,8 @@ Appareil photo : utilisé uniquement lorsque vous scannez un ticket ou un code-b
 
 Assistance de la marque : uniquement lorsque vous ouvrez l'assistance de la marque d'un objet, l'Application télécharge l'annuaire d'assistance public de votre pays depuis notre site (smart-warranty.xocami.com). La requête contient le code de votre pays et, comme toute requête web, votre adresse IP. Elle ne contient ni vos objets ni aucune autre donnée de l'Application. Notre hébergeur peut conserver des journaux d'accès standard.
 
+Polices des rapports PDF : uniquement lorsque vous exportez un rapport PDF dont le texte nécessite une police chinoise, japonaise ou coréenne qui n'est pas encore sur votre appareil, et après votre accord, l'Application télécharge cette police depuis notre site (smart-warranty.xocami.com) et la conserve sur votre appareil. La requête contient seulement le nom de la police et, comme toute requête web, votre adresse IP. Elle ne contient ni vos objets ni aucune autre donnée de l'Application.
+
 Commentaires et partage : lorsque vous envoyez un commentaire, l'Application affiche d'abord les informations qu'elle ajoutera (modèle de l'appareil, version d'Android, version de l'Application, langue) puis, après votre confirmation, les place dans un brouillon de votre application de messagerie. Nous ne les recevons, avec votre adresse e-mail, que si vous envoyez ce message. Lorsque vous partagez un objet, son nom, sa marque, son modèle, sa date d'achat, son prix, le vendeur et la durée de garantie sont transmis à l'application choisie ; le numéro de série, le numéro de facture et les notes ne sont pas inclus.
 
 ## 4. Stockage et protection
@@ -49,7 +51,7 @@ Les fichiers de sauvegarde (`.swbackup`), les fichiers CSV et les rapports PDF n
 - Appareil photo : scanner les tickets et les codes-barres.
 - Notifications : rappels de garantie et d'entretien.
 - Exécution après redémarrage de l'appareil : rétablir les rappels programmés.
-- Internet et état du réseau : vérifier les achats ; téléchargement de l'annuaire d'assistance lorsque vous ouvrez l'assistance de la marque ; données de diagnostic et d'utilisation de Google ML Kit.
+- Internet et état du réseau : vérifier les achats ; téléchargement de l'annuaire d'assistance lorsque vous ouvrez l'assistance de la marque ; téléchargement d'une police lorsqu'un rapport PDF en a besoin ; données de diagnostic et d'utilisation de Google ML Kit.
 
 ## 8. Conservation et suppression
 

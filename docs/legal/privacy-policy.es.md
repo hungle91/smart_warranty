@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**Smart Warranty** · Vigente y actualizada por última vez: 2026-12-04 · Versión 1.2
+**Smart Warranty** · Vigente y actualizada por última vez: 2026-12-08 · Versión 1.3
 
 Esta es una traducción. La versión original es la inglesa, que prevalece en caso de discrepancia.
 
@@ -26,6 +26,8 @@ Cámara: se usa solo cuando escaneas un recibo o un código de barras. El recono
 
 Soporte de la marca: solo cuando abres Soporte de la marca de un artículo, la App descarga el directorio público de soporte de tu país desde nuestro sitio web (smart-warranty.xocami.com). La solicitud contiene el código de tu país y, como cualquier solicitud web, tu dirección IP. No contiene tus artículos ni otros datos de la App. Nuestro proveedor de alojamiento puede conservar registros de acceso estándar.
 
+Fuentes para informes PDF: solo cuando exportas un informe PDF cuyo texto necesita una fuente china, japonesa o coreana que aún no está en tu dispositivo, y después de que lo aceptes, la App descarga esa fuente desde nuestro sitio web (smart-warranty.xocami.com) y la guarda en tu dispositivo. La solicitud contiene solo el nombre de la fuente y, como cualquier solicitud web, tu dirección IP. No contiene tus artículos ni otros datos de la App.
+
 Comentarios y compartir: al enviar comentarios, la App muestra primero los datos que añadirá (modelo del dispositivo, versión de Android, versión de la App, idioma) y, tras tu confirmación, los coloca en un borrador de tu app de correo. Solo los recibimos, junto con tu dirección de correo, si envías ese mensaje. Al compartir un artículo, su nombre, marca, modelo, fecha de compra, precio, tienda y periodo de garantía van a la app que elijas; no se incluyen el número de serie, el número de factura ni las notas.
 
 ## 4. Almacenamiento y protección
@@ -49,7 +51,7 @@ Los archivos de copia (`.swbackup`), los CSV y los informes PDF solo se crean cu
 - Cámara: escanear recibos y códigos de barras.
 - Notificaciones: recordatorios de garantía y mantenimiento.
 - Ejecutarse al reiniciar el dispositivo: restaurar los recordatorios programados.
-- Internet y estado de la red: verificar compras; descarga del directorio de soporte cuando abres Soporte de la marca; datos de diagnóstico y de uso de Google ML Kit.
+- Internet y estado de la red: verificar compras; descarga del directorio de soporte cuando abres Soporte de la marca; descarga de una fuente cuando un informe PDF la necesita; datos de diagnóstico y de uso de Google ML Kit.
 
 ## 8. Conservación y eliminación
 

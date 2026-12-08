@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-12-04 · Versão 1.2
+**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-12-08 · Versão 1.3
 
 Esta é uma tradução. A versão original é a inglesa, que prevalece em caso de divergência.
 
@@ -26,6 +26,8 @@ Câmera: usada apenas quando você escaneia um recibo ou código de barras. O re
 
 Suporte da marca: somente quando você abre o Suporte da marca de um item, o App baixa o diretório público de suporte do seu país do nosso site (smart-warranty.xocami.com). A solicitação contém o código do seu país e, como qualquer solicitação web, seu endereço IP. Ela não contém seus itens nem outros dados do App. Nosso provedor de hospedagem pode manter registros de acesso padrão.
 
+Fontes para relatórios PDF: somente quando você exporta um relatório PDF cujo texto precisa de uma fonte chinesa, japonesa ou coreana que ainda não está no seu dispositivo, e depois que você concorda, o App baixa essa fonte do nosso site (smart-warranty.xocami.com) e a guarda no seu dispositivo. A solicitação contém apenas o nome da fonte e, como qualquer solicitação web, seu endereço IP. Ela não contém seus itens nem outros dados do App.
+
 Comentários e compartilhamento: ao enviar um comentário, o App primeiro mostra os dados que vai incluir (modelo do aparelho, versão do Android, versão do App, idioma) e, após sua confirmação, coloca-os em um rascunho no seu app de e-mail. Só os recebemos, com seu endereço de e-mail, se você enviar essa mensagem. Ao compartilhar um item, nome, marca, modelo, data de compra, preço, loja e período de garantia vão para o app escolhido; número de série, número da nota fiscal e observações não são incluídos.
 
 ## 4. Armazenamento e proteção
@@ -49,7 +51,7 @@ Arquivos de backup (`.swbackup`), arquivos CSV e relatórios em PDF só são cri
 - Câmera: escanear recibos e códigos de barras.
 - Notificações: lembretes de garantia e manutenção.
 - Execução após reiniciar o dispositivo: restaurar os lembretes agendados.
-- Internet e estado da rede: verificar compras; download do diretório de suporte quando você abre o Suporte da marca; dados de diagnóstico e de uso do Google ML Kit.
+- Internet e estado da rede: verificar compras; download do diretório de suporte quando você abre o Suporte da marca; download de uma fonte quando um relatório PDF precisa dela; dados de diagnóstico e de uso do Google ML Kit.
 
 ## 8. Retenção e exclusão
 

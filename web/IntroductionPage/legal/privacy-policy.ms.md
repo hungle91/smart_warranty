@@ -1,6 +1,6 @@
 # Dasar Privasi
 
-**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-12-04 · Versi 1.2
+**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-12-08 · Versi 1.3
 
 Ini ialah terjemahan. Versi asal ialah bahasa Inggeris, yang diutamakan jika terdapat percanggahan.
 
@@ -26,6 +26,8 @@ Kamera: hanya digunakan apabila anda mengimbas resit atau kod bar. Pengecaman te
 
 Sokongan jenama: hanya apabila anda membuka Sokongan jenama untuk sesuatu item, Aplikasi memuat turun direktori sokongan awam untuk negara anda dari laman web kami (smart-warranty.xocami.com). Permintaan mengandungi kod negara anda dan, seperti mana-mana permintaan web, alamat IP anda. Ia tidak mengandungi item anda atau data lain daripada Aplikasi. Penyedia hos web kami mungkin menyimpan log akses biasa.
 
+Fon untuk laporan PDF: hanya apabila anda mengeksport laporan PDF yang teksnya memerlukan fon Cina, Jepun atau Korea yang belum ada pada peranti anda, dan selepas anda bersetuju, Aplikasi memuat turun fon itu dari laman web kami (smart-warranty.xocami.com) dan menyimpannya pada peranti anda. Permintaan hanya mengandungi nama fon dan, seperti mana-mana permintaan web, alamat IP anda. Ia tidak mengandungi item anda atau data lain daripada Aplikasi.
+
 Maklum balas dan perkongsian: apabila anda menghantar maklum balas, Aplikasi terlebih dahulu memaparkan butiran yang akan ditambah (model peranti, versi Android, versi Aplikasi, bahasa) dan, selepas anda mengesahkan, memasukkannya ke dalam draf pada aplikasi e-mel anda. Kami hanya menerimanya, bersama alamat e-mel anda, jika anda menghantar e-mel itu. Apabila anda berkongsi barang, nama, jenama, model, tarikh beli, harga, peruncit dan tempoh waranti dihantar kepada aplikasi pilihan anda; nombor siri, nombor invois dan nota tidak disertakan.
 
 ## 4. Penyimpanan dan perlindungan
@@ -49,7 +51,7 @@ Fail sandaran (`.swbackup`), fail CSV dan laporan PDF hanya dicipta apabila anda
 - Kamera: mengimbas resit dan kod bar.
 - Pemberitahuan: peringatan waranti dan penyelenggaraan.
 - Berjalan selepas peranti dimulakan semula: memulihkan peringatan yang dijadualkan.
-- Internet dan status rangkaian: mengesahkan pembelian; memuat turun direktori sokongan jenama apabila anda membuka Sokongan jenama; data diagnostik dan penggunaan Google ML Kit.
+- Internet dan status rangkaian: mengesahkan pembelian; memuat turun direktori sokongan jenama apabila anda membuka Sokongan jenama; memuat turun fon apabila laporan PDF memerlukannya; data diagnostik dan penggunaan Google ML Kit.
 
 ## 8. Pengekalan dan pemadaman
 

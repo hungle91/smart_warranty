@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-12-04 · Versi 1.2
+**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-12-08 · Versi 1.3
 
 Ini adalah terjemahan. Versi aslinya adalah bahasa Inggris, yang berlaku jika ada perbedaan.
 
@@ -26,6 +26,8 @@ Kamera: hanya digunakan saat Anda memindai struk atau barcode. Pengenalan teks (
 
 Dukungan merek: hanya saat Anda membuka Dukungan merek untuk suatu barang, Aplikasi mengunduh direktori dukungan publik untuk negara Anda dari situs web kami (smart-warranty.xocami.com). Permintaan berisi kode negara Anda dan, seperti permintaan web lainnya, alamat IP Anda. Permintaan tidak berisi barang Anda atau data lain dari Aplikasi. Penyedia hosting kami dapat menyimpan log akses standar.
 
+Font untuk laporan PDF: hanya saat Anda mengekspor laporan PDF yang teksnya memerlukan font Mandarin, Jepang, atau Korea yang belum ada di perangkat Anda, dan setelah Anda setuju, Aplikasi mengunduh font tersebut dari situs web kami (smart-warranty.xocami.com) dan menyimpannya di perangkat Anda. Permintaan hanya berisi nama font dan, seperti permintaan web lainnya, alamat IP Anda. Permintaan tidak berisi barang Anda atau data lain dari Aplikasi.
+
 Masukan dan berbagi: saat Anda mengirim masukan, Aplikasi lebih dulu menampilkan rincian yang akan ditambahkan (model perangkat, versi Android, versi Aplikasi, bahasa) dan, setelah Anda mengonfirmasi, memasukkannya ke draf di aplikasi email Anda. Kami hanya menerimanya, beserta alamat email Anda, jika Anda mengirim email tersebut. Saat Anda membagikan barang, nama, merek, model, tanggal beli, harga, toko, dan masa garansi diteruskan ke aplikasi pilihan Anda; nomor seri, nomor faktur, dan catatan tidak disertakan.
 
 ## 4. Penyimpanan dan perlindungan
@@ -49,7 +51,7 @@ Berkas cadangan (`.swbackup`), berkas CSV, dan laporan PDF hanya dibuat saat And
 - Kamera: memindai struk dan barcode.
 - Notifikasi: pengingat garansi dan perawatan.
 - Berjalan setelah perangkat dimulai ulang: memulihkan pengingat terjadwal.
-- Internet dan status jaringan: memverifikasi pembelian; mengunduh direktori dukungan merek saat Anda membuka Dukungan merek; data diagnostik dan penggunaan Google ML Kit.
+- Internet dan status jaringan: memverifikasi pembelian; mengunduh direktori dukungan merek saat Anda membuka Dukungan merek; mengunduh font saat laporan PDF memerlukannya; data diagnostik dan penggunaan Google ML Kit.
 
 ## 8. Penyimpanan dan penghapusan
 

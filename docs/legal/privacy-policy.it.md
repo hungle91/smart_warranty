@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-**Smart Warranty** · In vigore e aggiornata il: 2026-12-04 · Versione 1.2
+**Smart Warranty** · In vigore e aggiornata il: 2026-12-08 · Versione 1.3
 
 Questa è una traduzione. La versione originale è quella inglese, che prevale in caso di discrepanza.
 
@@ -26,6 +26,8 @@ Fotocamera: usata solo quando scansioni uno scontrino o un codice a barre. Il ri
 
 Assistenza del marchio: solo quando apri l'assistenza del marchio di un oggetto, l'App scarica l'elenco pubblico di assistenza per il tuo paese dal nostro sito (smart-warranty.xocami.com). La richiesta contiene il codice del tuo paese e, come ogni richiesta web, il tuo indirizzo IP. Non contiene i tuoi oggetti né altri dati dell'App. Il nostro provider di hosting può conservare normali log di accesso.
 
+Font per i report PDF: solo quando esporti un report PDF il cui testo richiede un font cinese, giapponese o coreano non ancora presente sul tuo dispositivo, e dopo il tuo consenso, l'App scarica quel font dal nostro sito (smart-warranty.xocami.com) e lo conserva sul tuo dispositivo. La richiesta contiene solo il nome del font e, come ogni richiesta web, il tuo indirizzo IP. Non contiene i tuoi oggetti né altri dati dell'App.
+
 Feedback e condivisione: quando invii un feedback, l'App mostra prima i dettagli che aggiungerà (modello del dispositivo, versione di Android, versione dell'App, lingua) e, dopo la tua conferma, li inserisce in una bozza nella tua app di posta. Li riceviamo, con il tuo indirizzo email, solo se invii quel messaggio. Quando condividi un oggetto, nome, marca, modello, data di acquisto, prezzo, negozio e periodo di garanzia passano all'app scelta; numero di serie, numero di fattura e note non sono inclusi.
 
 ## 4. Conservazione e protezione
@@ -49,7 +51,7 @@ I file di backup (`.swbackup`), i file CSV e i report PDF vengono creati solo qu
 - Fotocamera: scansione di scontrini e codici a barre.
 - Notifiche: promemoria di garanzia e manutenzione.
 - Esecuzione dopo il riavvio del dispositivo: ripristino dei promemoria pianificati.
-- Internet e stato della rete: verifica degli acquisti; download dell'elenco di assistenza quando apri l'assistenza del marchio; dati diagnostici e di utilizzo di Google ML Kit.
+- Internet e stato della rete: verifica degli acquisti; download dell'elenco di assistenza quando apri l'assistenza del marchio; download di un font quando un report PDF lo richiede; dati diagnostici e di utilizzo di Google ML Kit.
 
 ## 8. Conservazione e cancellazione
 

@@ -1,6 +1,6 @@
 # Privacybeleid
 
-**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-12-04 · Versie 1.2
+**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-12-08 · Versie 1.3
 
 Dit is een vertaling. De oorspronkelijke versie is het Engels en heeft voorrang bij verschillen.
 
@@ -26,6 +26,8 @@ Camera: alleen gebruikt wanneer je een bon of barcode scant. Tekstherkenning (OC
 
 Merkondersteuning: alleen wanneer je Merkondersteuning voor een item opent, downloadt de App het openbare supportoverzicht voor jouw land van onze website (smart-warranty.xocami.com). Het verzoek bevat je landcode en, zoals elk webverzoek, je IP-adres. Het bevat geen items of andere gegevens uit de App. Onze webhost kan standaard toegangslogs bewaren.
 
+Lettertypen voor pdf-rapporten: alleen wanneer je een pdf-rapport exporteert waarvan de tekst een Chinees, Japans of Koreaans lettertype nodig heeft dat nog niet op je apparaat staat, en nadat je akkoord gaat, downloadt de App dat lettertype van onze website (smart-warranty.xocami.com) en bewaart het op je apparaat. Het verzoek bevat alleen de naam van het lettertype en, zoals elk webverzoek, je IP-adres. Het bevat geen items of andere gegevens uit de App.
+
 Feedback en delen: als je feedback stuurt, toont de App eerst de gegevens die worden toegevoegd (toestelmodel, Android-versie, App-versie, taal) en zet ze na je bevestiging in een concept in je e-mailapp. We ontvangen ze, met je e-mailadres, alleen als je die e-mail verstuurt. Als je een item deelt, gaan naam, merk, model, aankoopdatum, prijs, verkoper en garantieperiode naar de gekozen app; serienummer, factuurnummer en notities worden niet meegestuurd.
 
 ## 4. Opslag en bescherming
@@ -49,7 +51,7 @@ Back-upbestanden (`.swbackup`), CSV-bestanden en pdf-rapporten worden alleen gem
 - Camera: bonnetjes en barcodes scannen.
 - Meldingen: herinneringen voor garantie en onderhoud.
 - Uitvoeren na herstart van het apparaat: geplande herinneringen herstellen.
-- Internet en netwerkstatus: aankopen controleren; het supportoverzicht downloaden wanneer je Merkondersteuning opent; diagnose- en gebruiksgegevens van Google ML Kit.
+- Internet en netwerkstatus: aankopen controleren; het supportoverzicht downloaden wanneer je Merkondersteuning opent; een lettertype downloaden wanneer een pdf-rapport het nodig heeft; diagnose- en gebruiksgegevens van Google ML Kit.
 
 ## 8. Bewaring en verwijdering
 

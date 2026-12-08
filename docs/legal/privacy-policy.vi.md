@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư
 
-**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 04/12/2026 · Phiên bản 1.2
+**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 08/12/2026 · Phiên bản 1.3
 
 Bản gốc là tiếng Anh. Nếu bản dịch khác bản gốc, bản tiếng Anh được ưu tiên.
 
@@ -26,6 +26,8 @@ Camera: chỉ dùng khi bạn quét hóa đơn hoặc mã vạch. Nhận dạng 
 
 Hỗ trợ hãng: chỉ khi bạn mở màn Hỗ trợ hãng của một món đồ, Ứng dụng mới tải danh bạ hỗ trợ công khai cho quốc gia của bạn từ website của chúng tôi (smart-warranty.xocami.com). Yêu cầu này chứa mã quốc gia và, như mọi yêu cầu web, địa chỉ IP của bạn. Yêu cầu không chứa đồ của bạn hay dữ liệu nào khác trong Ứng dụng. Nhà cung cấp hosting có thể lưu nhật ký truy cập thông thường.
 
+Phông chữ cho báo cáo PDF: chỉ khi bạn xuất một báo cáo PDF có chữ cần phông chữ tiếng Trung, tiếng Nhật hoặc tiếng Hàn chưa có trên máy, và sau khi bạn đồng ý, Ứng dụng mới tải phông chữ đó từ website của chúng tôi (smart-warranty.xocami.com) và giữ lại trên máy. Yêu cầu này chỉ chứa tên phông chữ và, như mọi yêu cầu web, địa chỉ IP của bạn. Yêu cầu không chứa đồ của bạn hay dữ liệu nào khác trong Ứng dụng.
+
 Phản hồi và chia sẻ: khi bạn gửi phản hồi, Ứng dụng hiển thị trước các thông tin sẽ kèm theo (model thiết bị, phiên bản Android, phiên bản Ứng dụng, ngôn ngữ) và sau khi bạn xác nhận mới đưa vào thư nháp trong ứng dụng email của bạn. Chúng tôi chỉ nhận được chúng, cùng địa chỉ email của bạn, nếu bạn gửi thư đó. Khi bạn chia sẻ một món đồ, tên, thương hiệu, model, ngày mua, giá, nơi mua và thời hạn bảo hành được chuyển tới ứng dụng bạn chọn; số serial, số hóa đơn và ghi chú không được kèm theo.
 
 ## 4. Lưu trữ và bảo vệ
@@ -49,7 +51,7 @@ Tệp sao lưu (`.swbackup`), tệp CSV và báo cáo PDF chỉ được tạo k
 - Camera: quét hóa đơn và mã vạch.
 - Thông báo: nhắc bảo hành và bảo dưỡng.
 - Chạy sau khi khởi động lại máy: khôi phục lời nhắc đã lên lịch.
-- Internet và trạng thái mạng: xác thực mua hàng; tải danh bạ hỗ trợ hãng khi bạn mở màn Hỗ trợ hãng; dữ liệu chẩn đoán và sử dụng của Google ML Kit.
+- Internet và trạng thái mạng: xác thực mua hàng; tải danh bạ hỗ trợ hãng khi bạn mở màn Hỗ trợ hãng; tải phông chữ khi báo cáo PDF cần; dữ liệu chẩn đoán và sử dụng của Google ML Kit.
 
 ## 8. Lưu giữ và xóa dữ liệu
 

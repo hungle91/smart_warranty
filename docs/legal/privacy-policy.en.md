@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Smart Warranty** · Effective and last updated: 2026-12-04 · Version 1.2
+**Smart Warranty** · Effective and last updated: 2026-12-08 · Version 1.3
 
 This is the original version. If a translation differs from it, the English version prevails.
 
@@ -26,6 +26,8 @@ Camera: used only when you scan a receipt or barcode. Text recognition (OCR) and
 
 Brand support: only when you open Brand support for an item, the App downloads the public support directory for your country from our website (smart-warranty.xocami.com). The request contains your country code and, like any web request, your IP address. It does not contain your items or any other data from the App. Our web host may keep standard access logs.
 
+Fonts for PDF reports: only when you export a PDF report whose text needs a Chinese, Japanese or Korean font that is not yet on your device, and after you agree, the App downloads that font from our website (smart-warranty.xocami.com) and keeps it on your device. The request contains only the name of the font and, like any web request, your IP address. It does not contain your items or any other data from the App.
+
 Feedback and sharing: when you send feedback, the App first shows the details it will add (device model, Android version, App version, language) and, after you confirm, puts them in a draft in your email app. We receive them, with your email address, only if you send that email. When you share an item, its name, brand, model, purchase date, price, retailer and warranty period go to the app you choose; the serial number, invoice number and notes are not included.
 
 ## 4. Storage and protection
@@ -49,7 +51,7 @@ Backup files (`.swbackup`), CSV files and PDF reports are created only when you 
 - Camera: scanning receipts and barcodes.
 - Notifications: warranty and maintenance reminders.
 - Run after device restart: restore scheduled reminders.
-- Internet and network state: purchase verification; downloading the brand support directory when you open Brand support; Google ML Kit diagnostics and usage data.
+- Internet and network state: purchase verification; downloading the brand support directory when you open Brand support; downloading a font when a PDF report needs one; Google ML Kit diagnostics and usage data.
 
 ## 8. Retention and deletion
 

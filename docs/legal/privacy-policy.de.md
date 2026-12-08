@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-12-04 · Version 1.2
+**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-12-08 · Version 1.3
 
 Dies ist eine Übersetzung. Die Originalfassung ist die englische; sie hat bei Abweichungen Vorrang.
 
@@ -26,6 +26,8 @@ Kamera: wird nur verwendet, wenn Sie einen Beleg oder Barcode scannen. Texterken
 
 Herstellersupport: Nur wenn du für einen Gegenstand den Herstellersupport öffnest, lädt die App das öffentliche Support-Verzeichnis für dein Land von unserer Website (smart-warranty.xocami.com). Die Anfrage enthält deinen Ländercode und, wie jede Web-Anfrage, deine IP-Adresse. Sie enthält weder deine Gegenstände noch andere Daten aus der App. Unser Webhoster kann übliche Zugriffsprotokolle speichern.
 
+Schriftarten für PDF-Berichte: Nur wenn du einen PDF-Bericht exportierst, dessen Text eine chinesische, japanische oder koreanische Schriftart braucht, die noch nicht auf deinem Gerät ist, und du zustimmst, lädt die App diese Schriftart von unserer Website (smart-warranty.xocami.com) und speichert sie auf deinem Gerät. Die Anfrage enthält nur den Namen der Schriftart und, wie jede Web-Anfrage, deine IP-Adresse. Sie enthält weder deine Gegenstände noch andere Daten aus der App.
+
 Feedback und Teilen: Wenn Sie Feedback senden, zeigt die App zuerst die Angaben, die sie hinzufügt (Gerätemodell, Android-Version, App-Version, Sprache), und übernimmt sie nach Ihrer Bestätigung in einen Entwurf in Ihrer E-Mail-App. Wir erhalten sie samt Ihrer E-Mail-Adresse nur, wenn Sie die E-Mail absenden. Wenn Sie einen Gegenstand teilen, gehen Name, Marke, Modell, Kaufdatum, Preis, Händler und Garantiezeitraum an die gewählte App; Seriennummer, Rechnungsnummer und Notizen sind nicht enthalten.
 
 ## 4. Speicherung und Schutz
@@ -49,7 +51,7 @@ Sicherungsdateien (`.swbackup`), CSV-Dateien und PDF-Berichte werden nur auf Ihr
 - Kamera: Belege und Barcodes scannen.
 - Benachrichtigungen: Garantie- und Wartungserinnerungen.
 - Ausführung nach Geräteneustart: geplante Erinnerungen wiederherstellen.
-- Internet und Netzwerkstatus: Käufe prüfen; Laden des Support-Verzeichnisses, wenn du den Herstellersupport öffnest; Diagnose- und Nutzungsdaten von Google ML Kit.
+- Internet und Netzwerkstatus: Käufe prüfen; Laden des Support-Verzeichnisses, wenn du den Herstellersupport öffnest; Laden einer Schriftart, wenn ein PDF-Bericht sie braucht; Diagnose- und Nutzungsdaten von Google ML Kit.
 
 ## 8. Speicherdauer und Löschung
 

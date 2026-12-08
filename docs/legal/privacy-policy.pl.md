@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-**Smart Warranty** · Obowiązuje i zaktualizowana: 2026-12-04 · Wersja 1.2
+**Smart Warranty** · Obowiązuje i zaktualizowana: 2026-12-08 · Wersja 1.3
 
 To jest tłumaczenie. Wersją oryginalną jest angielska i to ona ma pierwszeństwo w razie rozbieżności.
 
@@ -26,6 +26,8 @@ Aparat: używany tylko wtedy, gdy skanujesz paragon lub kod kreskowy. Rozpoznawa
 
 Wsparcie producenta: tylko gdy otworzysz Wsparcie producenta dla przedmiotu, Aplikacja pobiera publiczny katalog wsparcia dla Twojego kraju z naszej strony (smart-warranty.xocami.com). Żądanie zawiera kod Twojego kraju oraz, jak każde żądanie sieciowe, Twój adres IP. Nie zawiera Twoich przedmiotów ani innych danych z Aplikacji. Nasz dostawca hostingu może przechowywać standardowe logi dostępu.
 
+Czcionki do raportów PDF: tylko gdy eksportujesz raport PDF, którego tekst wymaga czcionki chińskiej, japońskiej lub koreańskiej, której jeszcze nie ma na Twoim urządzeniu, i po Twojej zgodzie, Aplikacja pobiera tę czcionkę z naszej strony (smart-warranty.xocami.com) i przechowuje ją na Twoim urządzeniu. Żądanie zawiera tylko nazwę czcionki oraz, jak każde żądanie sieciowe, Twój adres IP. Nie zawiera Twoich przedmiotów ani innych danych z Aplikacji.
+
 Opinie i udostępnianie: gdy wysyłasz opinię, Aplikacja najpierw pokazuje dane, które dołączy (model urządzenia, wersja Androida, wersja Aplikacji, język), a po potwierdzeniu umieszcza je w wersji roboczej w Twojej aplikacji pocztowej. Otrzymujemy je wraz z adresem e-mail tylko wtedy, gdy wyślesz tę wiadomość. Gdy udostępniasz przedmiot, jego nazwa, marka, model, data zakupu, cena, sprzedawca i okres gwarancji trafiają do wybranej aplikacji; numer seryjny, numer faktury i notatki nie są dołączane.
 
 ## 4. Przechowywanie i ochrona
@@ -49,7 +51,7 @@ Pliki kopii zapasowej (`.swbackup`), pliki CSV i raporty PDF powstają tylko na 
 - Aparat: skanowanie paragonów i kodów kreskowych.
 - Powiadomienia: przypomnienia o gwarancji i konserwacji.
 - Uruchamianie po restarcie urządzenia: przywracanie zaplanowanych przypomnień.
-- Internet i stan sieci: weryfikacja zakupów; pobieranie katalogu wsparcia po otwarciu Wsparcia producenta; dane diagnostyczne i dane o użyciu Google ML Kit.
+- Internet i stan sieci: weryfikacja zakupów; pobieranie katalogu wsparcia po otwarciu Wsparcia producenta; pobieranie czcionki, gdy wymaga jej raport PDF; dane diagnostyczne i dane o użyciu Google ML Kit.
 
 ## 8. Przechowywanie i usuwanie
 

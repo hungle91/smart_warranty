@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-12-04 · Sürüm 1.2
+**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-12-08 · Sürüm 1.3
 
 Bu bir çeviridir. Orijinal sürüm İngilizcedir; tutarsızlık halinde İngilizce sürüm geçerlidir.
 
@@ -26,6 +26,8 @@ Kamera: yalnızca bir fiş veya barkod taradığınızda kullanılır. Metin tan
 
 Marka desteği: Uygulama, yalnızca bir eşya için Marka desteğini açtığında ülkenin herkese açık destek rehberini web sitemizden (smart-warranty.xocami.com) indirir. İstek, ülke kodunu ve her web isteğinde olduğu gibi IP adresini içerir. Eşyalarını veya Uygulamadaki başka bir veriyi içermez. Barındırma sağlayıcımız standart erişim kayıtlarını tutabilir.
 
+PDF raporları için yazı tipleri: Uygulama, yalnızca metni cihazında henüz bulunmayan Çince, Japonca veya Korece bir yazı tipi gerektiren bir PDF raporunu dışa aktardığında ve sen onay verdikten sonra o yazı tipini web sitemizden (smart-warranty.xocami.com) indirir ve cihazında saklar. İstek yalnızca yazı tipinin adını ve her web isteğinde olduğu gibi IP adresini içerir. Eşyalarını veya Uygulamadaki başka bir veriyi içermez.
+
 Geri bildirim ve paylaşım: geri bildirim gönderirken Uygulama önce ekleyeceği bilgileri (cihaz modeli, Android sürümü, Uygulama sürümü, dil) gösterir ve onayınızdan sonra bunları e-posta uygulamanızda bir taslağa koyar. Bunları e-posta adresinizle birlikte yalnızca o e-postayı gönderirseniz alırız. Bir eşyayı paylaştığınızda adı, markası, modeli, satın alma tarihi, fiyatı, satıcısı ve garanti süresi seçtiğiniz uygulamaya gider; seri numarası, fatura numarası ve notlar eklenmez.
 
 ## 4. Saklama ve koruma
@@ -49,7 +51,7 @@ Yedek dosyaları (`.swbackup`), CSV dosyaları ve PDF raporlar yalnızca siz ist
 - Kamera: fiş ve barkod tarama.
 - Bildirimler: garanti ve bakım hatırlatıcıları.
 - Cihaz yeniden başladıktan sonra çalışma: zamanlanmış hatırlatıcıları geri yükleme.
-- İnternet ve ağ durumu: satın almaları doğrulama; Marka desteğini açtığında destek rehberinin indirilmesi; Google ML Kit tanılama ve kullanım verileri.
+- İnternet ve ağ durumu: satın almaları doğrulama; Marka desteğini açtığında destek rehberinin indirilmesi; bir PDF raporu gerektirdiğinde yazı tipinin indirilmesi; Google ML Kit tanılama ve kullanım verileri.
 
 ## 8. Saklama süresi ve silme
 
