@@ -11,7 +11,7 @@ enum AttachmentError { tooLarge, unsupportedType, corrupt }
 const maxAttachmentBytes = 25 * 1024 * 1024;
 const _maxEdge = 1600;
 const _thumbEdge = 256;
-const _maxPixels = 50 * 1000 * 1000;
+const maxImagePixels = 50 * 1000 * 1000;
 
 class ProcessedAttachment {
   const ProcessedAttachment({
@@ -97,13 +97,24 @@ bool _isImage(Uint8List b) {
   return jpeg || png || webp;
 }
 
+/// Width times height read from the header alone; null when it is not a
+/// decodable image.
+int? imagePixels(Uint8List bytes) {
+  try {
+    final info = img.findDecoderForData(bytes)?.startDecode(bytes);
+    return info == null ? null : info.width * info.height;
+  } catch (_) {
+    return null;
+  }
+}
+
 (Uint8List, Uint8List) _processImage(Uint8List input) {
   try {
     final decoder = img.findDecoderForData(input);
     final info = decoder?.startDecode(input);
     if (decoder == null ||
         info == null ||
-        info.width * info.height > _maxPixels) {
+        info.width * info.height > maxImagePixels) {
       throw const _CorruptImage();
     }
     final decoded = decoder.decode(input);

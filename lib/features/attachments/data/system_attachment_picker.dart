@@ -10,6 +10,9 @@ import '../../../core/utils/result.dart';
 import '../domain/attachment.dart';
 import '../domain/attachment_picker.dart';
 
+/// Scaled natively before decoding: a 100 MP photo never reaches Dart or ML Kit.
+const _maxPickedEdge = 4000.0;
+
 /// System camera, Photo Picker and SAF: none of them needs a storage permission.
 class SystemAttachmentPicker implements AttachmentPicker {
   SystemAttachmentPicker({
@@ -28,6 +31,9 @@ class SystemAttachmentPicker implements AttachmentPicker {
           final camera = source == PickSource.camera;
           final file = await _images.pickImage(
             source: camera ? ImageSource.camera : ImageSource.gallery,
+            maxWidth: _maxPickedEdge,
+            maxHeight: _maxPickedEdge,
+            imageQuality: 90,
           );
           if (file == null) return const Ok(null);
           return await _read(
