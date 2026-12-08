@@ -41,6 +41,7 @@ class ReportOptions {
     this.maskSerial = false,
     this.ownerName,
     this.expiringSoonDays = defaultExpiringSoonDays,
+    this.primaryCurrency = '',
   });
 
   final DateTime today;
@@ -50,6 +51,7 @@ class ReportOptions {
   final bool maskSerial;
   final String? ownerName;
   final int expiringSoonDays;
+  final String primaryCurrency;
 }
 
 /// Text for the PDF, already translated. `{count}`, `{amount}`, `{date}`,

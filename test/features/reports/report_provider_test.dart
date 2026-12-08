@@ -10,7 +10,10 @@ class _RecordingReports implements ReportRepository {
   final days = <DateTime>[];
 
   @override
-  Stream<ReportSnapshot> watch({required DateTime today}) {
+  Stream<ReportSnapshot> watch({
+    required DateTime today,
+    required String primaryCurrency,
+  }) {
     days.add(today);
     return Stream.value(
       const ReportSnapshot(
@@ -35,6 +38,7 @@ void main() {
         overrides: [
           clockProvider.overrideWithValue(() => now),
           reportRepositoryProvider.overrideWithValue(reports),
+          primaryCurrencyProvider.overrideWithValue('VND'),
         ],
       );
       addTearDown(c.dispose);

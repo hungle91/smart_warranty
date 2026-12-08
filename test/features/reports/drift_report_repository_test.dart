@@ -52,7 +52,8 @@ void main() {
     ),
   ) as Ok<Item>).value;
 
-  Future<ReportSnapshot> load() => reports.watch(today: now).first;
+  Future<ReportSnapshot> load() =>
+      reports.watch(today: now, primaryCurrency: 'VND').first;
 
   test('timeline has 12 months from the current one, zero-filled', () async {
     final r = await load();
@@ -152,6 +153,16 @@ void main() {
         CurrencyTotal('VND', 1500000),
         CurrencyTotal('USD', 2500),
       ]);
+    },
+  );
+
+  test(
+    'the primary currency leads even when its raw total is smaller',
+    () async {
+      await add(name: 'a', price: const Money(300000, 'USD'));
+      await add(name: 'b', price: const Money(1000000000, 'VND'));
+      final r = await reports.watch(today: now, primaryCurrency: 'USD').first;
+      expect(r.totals.map((t) => t.currency), ['USD', 'VND']);
     },
   );
 

@@ -19,8 +19,10 @@ class _FakeReports implements ReportRepository {
   final ReportSnapshot snapshot;
 
   @override
-  Stream<ReportSnapshot> watch({required DateTime today}) =>
-      Stream.value(snapshot);
+  Stream<ReportSnapshot> watch({
+    required DateTime today,
+    required String primaryCurrency,
+  }) => Stream.value(snapshot);
 }
 
 class _Entitlement extends EntitlementNotifier {

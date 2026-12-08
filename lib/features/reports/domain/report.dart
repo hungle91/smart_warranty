@@ -61,7 +61,10 @@ class ReportSnapshot {
 }
 
 abstract interface class ReportRepository {
-  Stream<ReportSnapshot> watch({required DateTime today});
+  Stream<ReportSnapshot> watch({
+    required DateTime today,
+    required String primaryCurrency,
+  });
 }
 
 /// Priced, non-deleted items of one room or category in one currency.

@@ -209,6 +209,7 @@ class ReportExportController extends Notifier<ReportExportState> {
     maskSerial: state.maskSerial,
     ownerName: state.ownerName.trim().isEmpty ? null : state.ownerName.trim(),
     expiringSoonDays: ref.read(expiringSoonDaysProvider),
+    primaryCurrency: ref.read(primaryCurrencyProvider),
   );
 
   Future<List<Item>> _items() => ref

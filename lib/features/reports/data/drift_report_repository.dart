@@ -2,6 +2,8 @@ import 'package:drift/drift.dart';
 
 import '../../../core/db/app_database.dart';
 import '../../items/domain/dates.dart';
+import '../../items/domain/item_query.dart' as items show CurrencyTotal;
+import '../../items/domain/item_query.dart' show orderCurrencyTotals;
 import '../domain/report.dart';
 
 const reportMonths = 12;
@@ -12,12 +14,15 @@ class DriftReportRepository implements ReportRepository {
   final AppDatabase _db;
 
   @override
-  Stream<ReportSnapshot> watch({required DateTime today}) => _db
+  Stream<ReportSnapshot> watch({
+    required DateTime today,
+    required String primaryCurrency,
+  }) => _db
       .customSelect('SELECT 1', readsFrom: {_db.items})
       .watch()
-      .asyncMap((_) => _load(today));
+      .asyncMap((_) => _load(today, primaryCurrency));
 
-  Future<ReportSnapshot> _load(DateTime today) async {
+  Future<ReportSnapshot> _load(DateTime today, String primaryCurrency) async {
     final i = _db.items;
     final day = toEpochDay(today);
 
@@ -32,14 +37,13 @@ class DriftReportRepository implements ReportRepository {
     final sum = i.priceMinor.sum();
     final totals =
         await (_db.selectOnly(i)
-              ..addColumns([i.currency, sum])
+              ..addColumns([i.currency, i.id.count(), sum])
               ..where(
                 i.deletedAt.isNull() &
                     i.priceMinor.isNotNull() &
                     i.currency.isNotNull(),
               )
-              ..groupBy([i.currency])
-              ..orderBy([OrderingTerm.desc(sum)]))
+              ..groupBy([i.currency]))
             .get();
 
     final end = DateTime.utc(today.year, today.month + reportMonths);
@@ -71,8 +75,15 @@ class DriftReportRepository implements ReportRepository {
       itemCount: counts.read(count) ?? 0,
       activeCount: counts.read(active) ?? 0,
       totals: [
-        for (final r in totals)
-          CurrencyTotal(r.read(i.currency)!, r.read(sum) ?? 0),
+        for (final t in orderCurrencyTotals([
+          for (final r in totals)
+            items.CurrencyTotal(
+              r.read(i.currency)!,
+              r.read(i.id.count()) ?? 0,
+              r.read(sum) ?? 0,
+            ),
+        ], primaryCurrency))
+          CurrencyTotal(t.currency, t.minor),
       ],
       months: [
         for (var k = 0; k < reportMonths; k++)

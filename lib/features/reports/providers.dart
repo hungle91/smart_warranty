@@ -20,7 +20,10 @@ final reportRepositoryProvider = Provider<ReportRepository>(
 final reportProvider = StreamProvider.autoDispose<ReportSnapshot>(
   (ref) => ref
       .watch(reportRepositoryProvider)
-      .watch(today: ref.watch(todayProvider)),
+      .watch(
+        today: ref.watch(todayProvider),
+        primaryCurrency: ref.watch(primaryCurrencyProvider),
+      ),
 );
 
 /// `cache/exports/`; set in bootstrap, where the cache path is known.

@@ -12,6 +12,8 @@ import '../../../core/utils/isolate_inbox.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/item.dart';
+import '../../items/domain/item_query.dart'
+    show CurrencyTotal, orderCurrencyTotals;
 import '../../items/domain/serial_mask.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../data/report_assembler.dart';
@@ -158,21 +160,24 @@ class InsuranceReportBuilder implements ReportBuilder {
       ).status;
       return s == WarrantyStatus.active || s == WarrantyStatus.expiringSoon;
     }).length;
-    final totals = <String, int>{};
+    final totals = <String, (int, int)>{};
     for (final i in items) {
       final price = i.price;
       if (price != null) {
-        totals[price.currency] = (totals[price.currency] ?? 0) + price.minor;
+        final (count, minor) = totals[price.currency] ?? (0, 0);
+        totals[price.currency] = (count + 1, minor + price.minor);
       }
     }
-    final byValue = totals.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+    final byValue = orderCurrencyTotals([
+      for (final MapEntry(:key, :value) in totals.entries)
+        CurrencyTotal(key, value.$1, value.$2),
+    ], options.primaryCurrency);
     return [
       fillTemplate(strings.summaryItems, {'count': items.length}),
       fillTemplate(strings.summaryActive, {'count': active}),
-      for (final e in byValue)
+      for (final t in byValue)
         fillTemplate(strings.summaryValue, {
-          'amount': formatPrice(e.value, e.key, options.locale),
+          'amount': formatPrice(t.minor, t.currency, options.locale),
         }),
     ];
   }
