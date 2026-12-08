@@ -88,7 +88,11 @@ class ReminderController {
 
   Future<void> undo(ReminderUndo undo) async {
     final stored = await _store.find(undo.previous.id);
-    if (stored?.reminder.updatedAt != undo.writtenAt) return;
+    // The DB keeps whole UTC milliseconds, so DateTime == never matches.
+    if (stored?.reminder.updatedAt.millisecondsSinceEpoch !=
+        undo.writtenAt.millisecondsSinceEpoch) {
+      return;
+    }
     await _store.save(undo.previous);
     final remove = undo.removeId;
     if (remove != null) await _store.delete(remove);
