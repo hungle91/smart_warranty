@@ -94,14 +94,18 @@ class RevenueCatGateway implements PurchasesGateway {
   };
 
   PremiumSnapshot _snapshot(CustomerInfo info) {
+    final requestDate = DateTime.tryParse(info.requestDate)?.toUtc();
     final entitlement = info.entitlements.active[_entitlementId];
-    if (entitlement == null) return const PremiumSnapshot(isPremium: false);
+    if (entitlement == null) {
+      return PremiumSnapshot(isPremium: false, requestDate: requestDate);
+    }
     final end = entitlement.expirationDate;
     return PremiumSnapshot(
       isPremium: true,
       productId: entitlement.productIdentifier,
       expiresAt: end == null ? null : DateTime.parse(end).toUtc(),
       willRenew: entitlement.willRenew,
+      requestDate: requestDate,
     );
   }
 }

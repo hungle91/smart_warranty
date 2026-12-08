@@ -8,27 +8,28 @@ import '../generated_migrations/schema.dart';
 import '../generated_migrations/schema_v1.dart' as v1;
 import '../generated_migrations/schema_v2.dart' as v2;
 import '../generated_migrations/schema_v5.dart' as v5;
+import '../generated_migrations/schema_v6.dart' as v6;
 
 void main() {
   late SchemaVerifier verifier;
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('schema v6 matches dump', () async {
-    final connection = await verifier.startAt(6);
+  test('schema v7 matches dump', () async {
+    final connection = await verifier.startAt(7);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
   });
 
-  test('migrates v1 to v6', () async {
+  test('migrates v1 to v7', () async {
     final connection = await verifier.startAt(1);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
   });
 
-  test('v1 items keep their data and get search keys up to v6', () async {
+  test('v1 items keep their data and get search keys up to v7', () async {
     final schema = await verifier.schemaAt(1);
     final old = v1.DatabaseAtV1(schema.newConnection());
     await old.customStatement(
@@ -39,7 +40,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
     final row = await db.select(db.items).getSingle();
     expect(row.name, 'Máy Giặt');
     expect(row.updatedAt, 2);
@@ -59,7 +60,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
     final keys = {
       for (final r in await db.select(db.items).get()) r.id: r.searchKey,
     };
@@ -70,32 +71,32 @@ void main() {
     expect(names, {'a': 'tu lanh', 'b': 'quat'});
   });
 
-  test('migrates v2 to v6', () async {
+  test('migrates v2 to v7', () async {
     final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
   });
 
-  test('migrates v3 to v6', () async {
+  test('migrates v3 to v7', () async {
     final connection = await verifier.startAt(3);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
   });
 
-  test('migrates v4 to v6', () async {
+  test('migrates v4 to v7', () async {
     final connection = await verifier.startAt(4);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
   });
 
-  test('migrates v5 to v6', () async {
+  test('migrates v5 to v7', () async {
     final connection = await verifier.startAt(5);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
   });
 
   test('v5 to v6 rebuilds items without losing them or their files', () async {
@@ -120,7 +121,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 6);
+    await verifier.migrateAndValidate(db, 7);
     final item = await db.select(db.items).getSingle();
     expect((item.name, item.brand, item.updatedAt), ('Máy Giặt', 'LG', 2));
     expect(await db.select(db.attachments).get(), hasLength(1));
@@ -141,6 +142,32 @@ void main() {
     await db.customStatement("DELETE FROM household_members WHERE id = 'm'");
     final item = await db.select(db.items).getSingle();
     expect(item.responsibleMemberId, isNull);
+  });
+
+  test('migrates v6 to v7', () async {
+    final connection = await verifier.startAt(6);
+    final db = AppDatabase(connection);
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 7);
+  });
+
+  test('v6 to v7 keeps the entitlement cache, with no request date', () async {
+    final schema = await verifier.schemaAt(6);
+    final old = v6.DatabaseAtV6(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO entitlement_cache (id, is_premium, product_id, expires_at, '
+      "will_renew, updated_at) VALUES (1, 1, 'monthly', 500, 1, 400)",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 7);
+    final row = await db.select(db.entitlementCache).getSingle();
+    expect(row.isPremium, isTrue);
+    expect(row.expiresAt, 500);
+    expect(row.updatedAt, 400);
+    expect(row.requestDate, isNull);
   });
 
   test('entitlement cache holds a single row', () async {

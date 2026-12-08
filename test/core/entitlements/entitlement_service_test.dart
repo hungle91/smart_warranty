@@ -34,12 +34,17 @@ void main() {
     return s;
   }
 
-  Future<void> seed({DateTime? expiresAt, bool premium = true}) => cache.write(
+  Future<void> seed({
+    DateTime? expiresAt,
+    bool premium = true,
+    DateTime? requestDate,
+  }) => cache.write(
     PremiumSnapshot(
       isPremium: premium,
       productId: 'yearly',
       expiresAt: expiresAt,
       willRenew: true,
+      requestDate: requestDate,
     ),
   );
 
@@ -161,6 +166,160 @@ void main() {
     });
   });
 
+  group('CustomerInfo the SDK replays from its own cache', () {
+    final lastFetch = DateTime.utc(2026, 10, 1);
+
+    test('an old "not premium" keeps Premium within the grace', () async {
+      final end = now.subtract(const Duration(days: 1));
+      await seed(expiresAt: end, requestDate: lastFetch);
+      final s = service();
+      await s.init();
+      gateway.emit(PremiumSnapshot(isPremium: false, requestDate: lastFetch));
+      await pumpEventQueue();
+      expect(s.current, Entitlement.premium);
+      final stored = await cache.read();
+      expect(stored?.isPremium, isTrue);
+      expect(stored?.expiresAt, end);
+    });
+
+    test('a newer "not premium" drops Premium at once', () async {
+      await seed(
+        expiresAt: now.add(const Duration(days: 10)),
+        requestDate: lastFetch,
+      );
+      final s = service();
+      await s.init();
+      gateway.emit(
+        PremiumSnapshot(
+          isPremium: false,
+          requestDate: lastFetch.add(const Duration(seconds: 1)),
+        ),
+      );
+      await pumpEventQueue();
+      expect(s.current, Entitlement.free);
+      expect((await cache.read())?.isPremium, isFalse);
+    });
+
+    test('an old Premium with a later expiry extends the cache', () async {
+      await seed(
+        expiresAt: now.subtract(const Duration(days: 5)),
+        requestDate: lastFetch,
+      );
+      final s = service();
+      await s.init();
+      expect(s.current, Entitlement.free);
+      final later = now.add(const Duration(days: 20));
+      gateway.emit(
+        PremiumSnapshot(
+          isPremium: true,
+          productId: 'monthly',
+          expiresAt: later,
+          requestDate: lastFetch,
+        ),
+      );
+      await pumpEventQueue();
+      expect(s.current, Entitlement.premium);
+      final stored = await cache.read();
+      expect(stored?.expiresAt, later);
+      expect(stored?.requestDate, lastFetch);
+    });
+
+    test('an old lifetime Premium outlasts any expiry', () async {
+      await seed(
+        expiresAt: now.subtract(const Duration(days: 5)),
+        requestDate: lastFetch,
+      );
+      final s = service();
+      await s.init();
+      gateway.emit(PremiumSnapshot(isPremium: true, requestDate: lastFetch));
+      await pumpEventQueue();
+      expect(s.current, Entitlement.premium);
+      expect((await cache.read())?.expiresAt, isNull);
+    });
+
+    test(
+      'a cache with no request date takes the first answer as new',
+      () async {
+        await seed(expiresAt: now.subtract(const Duration(days: 1)));
+        final s = service();
+        await s.init();
+        gateway.emit(PremiumSnapshot(isPremium: false, requestDate: lastFetch));
+        await pumpEventQueue();
+        expect(s.current, Entitlement.free);
+        expect((await cache.read())?.requestDate, lastFetch);
+      },
+    );
+
+    test('answers are applied in the order they arrive', () async {
+      await seed(
+        expiresAt: now.subtract(const Duration(days: 5)),
+        requestDate: lastFetch,
+      );
+      final s = service();
+      await s.init();
+      gateway
+        ..emit(
+          PremiumSnapshot(
+            isPremium: true,
+            expiresAt: now.add(const Duration(days: 20)),
+            requestDate: lastFetch,
+          ),
+        )
+        ..emit(
+          PremiumSnapshot(
+            isPremium: false,
+            requestDate: lastFetch.add(const Duration(minutes: 1)),
+          ),
+        );
+      await pumpEventQueue();
+      expect(s.current, Entitlement.free);
+      expect((await cache.read())?.isPremium, isFalse);
+    });
+
+    test('an old Premium does not undo a newer "not premium"', () async {
+      await seed(
+        expiresAt: now.subtract(const Duration(days: 5)),
+        requestDate: lastFetch,
+      );
+      final s = service();
+      await s.init();
+      gateway
+        ..emit(
+          PremiumSnapshot(
+            isPremium: false,
+            requestDate: lastFetch.add(const Duration(minutes: 1)),
+          ),
+        )
+        ..emit(
+          PremiumSnapshot(
+            isPremium: true,
+            expiresAt: now.add(const Duration(days: 20)),
+            requestDate: lastFetch,
+          ),
+        );
+      await pumpEventQueue();
+      expect(s.current, Entitlement.free);
+      expect((await cache.read())?.isPremium, isFalse);
+    });
+
+    test('an old Premium with an earlier expiry changes nothing', () async {
+      final end = now.add(const Duration(days: 20));
+      await seed(expiresAt: end, requestDate: lastFetch);
+      final s = service();
+      await s.init();
+      gateway.emit(
+        PremiumSnapshot(
+          isPremium: true,
+          expiresAt: now.subtract(const Duration(days: 5)),
+          requestDate: lastFetch.subtract(const Duration(days: 30)),
+        ),
+      );
+      await pumpEventQueue();
+      expect(s.current, Entitlement.premium);
+      expect((await cache.read())?.expiresAt, end);
+    });
+  });
+
   group('premiumEndedAt', () {
     test(
       'keeps the last expiry once a live snapshot says not premium',
@@ -255,18 +414,21 @@ void main() {
     expect(s.current, Entitlement.premium);
   });
 
-  test(
-    'once live data arrived, refresh does not fall back to the cache',
-    () async {
-      final s = service();
-      await s.init();
-      gateway.emit(const PremiumSnapshot(isPremium: true));
-      await pumpEventQueue();
-      await db.delete(db.entitlementCache).go();
-      await s.refresh();
-      expect(s.current, Entitlement.premium);
-    },
-  );
+  test('refresh drops live Premium once its grace has passed', () async {
+    final s = service();
+    await s.init();
+    gateway.emit(
+      PremiumSnapshot(
+        isPremium: true,
+        expiresAt: now.add(const Duration(days: 1)),
+      ),
+    );
+    await pumpEventQueue();
+    expect(s.current, Entitlement.premium);
+    now = now.add(const Duration(days: 5));
+    await s.refresh();
+    expect(s.current, Entitlement.free);
+  });
 
   group('purchase', () {
     final premium = PremiumSnapshot(

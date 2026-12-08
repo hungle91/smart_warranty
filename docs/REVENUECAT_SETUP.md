@@ -152,6 +152,17 @@ Không dùng key Test Store cho bản phát hành: RevenueCat từ chối giao d
 4. Trên RevenueCat dashboard → **Customers**, giao dịch sandbox phải xuất hiện, kèm entitlement `premium` active.
 5. Thử **Khôi phục giao dịch** sau khi xóa dữ liệu app.
 
+### 7.1. Grace offline (PAY-02, #186)
+
+**Chưa chạy**: chờ có key RevenueCat. Unit test trong `test/core/entitlements/entitlement_service_test.dart` đã phủ logic, phần này kiểm SDK thật.
+
+1. Mua gói tháng bằng tài khoản tester (sandbox gia hạn khoảng 5 phút). Mở app khi online để cache có `request_date`.
+2. Bật chế độ máy bay. Chờ qua `expiresAt` trong cache nhưng chưa quá 3 ngày; để dễ, chỉnh đồng hồ máy tiến lên (không lùi về trước lần ghi cache cuối).
+3. Kill app rồi mở lại: phải vẫn là Premium.
+4. Chỉnh đồng hồ quá `expiresAt` + 3 ngày, đưa app về foreground: phải về Free.
+5. Tắt chế độ máy bay, đưa app về foreground: gói đã gia hạn trên server phải đưa app về Premium, cache có `expiresAt` mới.
+6. Refund/huỷ giao dịch trên Play Console khi online: app phải về Free ngay, không chờ grace.
+
 ## 8. Lỗi thường gặp
 
 | Triệu chứng | Nguyên nhân hay gặp |

@@ -4585,6 +4585,17 @@ class $EntitlementCacheTable extends EntitlementCache
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _requestDateMeta = const VerificationMeta(
+    'requestDate',
+  );
+  @override
+  late final GeneratedColumn<int> requestDate = GeneratedColumn<int>(
+    'request_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4593,6 +4604,7 @@ class $EntitlementCacheTable extends EntitlementCache
     expiresAt,
     willRenew,
     updatedAt,
+    requestDate,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4643,6 +4655,15 @@ class $EntitlementCacheTable extends EntitlementCache
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('request_date')) {
+      context.handle(
+        _requestDateMeta,
+        requestDate.isAcceptableOrUnknown(
+          data['request_date']!,
+          _requestDateMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -4676,6 +4697,10 @@ class $EntitlementCacheTable extends EntitlementCache
         DriftSqlType.int,
         data['${effectivePrefix}updated_at'],
       )!,
+      requestDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}request_date'],
+      ),
     );
   }
 
@@ -4693,6 +4718,10 @@ class EntitlementCacheRow extends DataClass
   final int? expiresAt;
   final bool willRenew;
   final int updatedAt;
+
+  /// Server time of the newest CustomerInfo seen, so a copy the SDK replays
+  /// from its own cache can be told apart from a fresh answer.
+  final int? requestDate;
   const EntitlementCacheRow({
     required this.id,
     required this.isPremium,
@@ -4700,6 +4729,7 @@ class EntitlementCacheRow extends DataClass
     this.expiresAt,
     required this.willRenew,
     required this.updatedAt,
+    this.requestDate,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4714,6 +4744,9 @@ class EntitlementCacheRow extends DataClass
     }
     map['will_renew'] = Variable<bool>(willRenew);
     map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || requestDate != null) {
+      map['request_date'] = Variable<int>(requestDate);
+    }
     return map;
   }
 
@@ -4729,6 +4762,9 @@ class EntitlementCacheRow extends DataClass
           : Value(expiresAt),
       willRenew: Value(willRenew),
       updatedAt: Value(updatedAt),
+      requestDate: requestDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(requestDate),
     );
   }
 
@@ -4744,6 +4780,7 @@ class EntitlementCacheRow extends DataClass
       expiresAt: serializer.fromJson<int?>(json['expiresAt']),
       willRenew: serializer.fromJson<bool>(json['willRenew']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      requestDate: serializer.fromJson<int?>(json['requestDate']),
     );
   }
   @override
@@ -4756,6 +4793,7 @@ class EntitlementCacheRow extends DataClass
       'expiresAt': serializer.toJson<int?>(expiresAt),
       'willRenew': serializer.toJson<bool>(willRenew),
       'updatedAt': serializer.toJson<int>(updatedAt),
+      'requestDate': serializer.toJson<int?>(requestDate),
     };
   }
 
@@ -4766,6 +4804,7 @@ class EntitlementCacheRow extends DataClass
     Value<int?> expiresAt = const Value.absent(),
     bool? willRenew,
     int? updatedAt,
+    Value<int?> requestDate = const Value.absent(),
   }) => EntitlementCacheRow(
     id: id ?? this.id,
     isPremium: isPremium ?? this.isPremium,
@@ -4773,6 +4812,7 @@ class EntitlementCacheRow extends DataClass
     expiresAt: expiresAt.present ? expiresAt.value : this.expiresAt,
     willRenew: willRenew ?? this.willRenew,
     updatedAt: updatedAt ?? this.updatedAt,
+    requestDate: requestDate.present ? requestDate.value : this.requestDate,
   );
   EntitlementCacheRow copyWithCompanion(EntitlementCacheCompanion data) {
     return EntitlementCacheRow(
@@ -4782,6 +4822,9 @@ class EntitlementCacheRow extends DataClass
       expiresAt: data.expiresAt.present ? data.expiresAt.value : this.expiresAt,
       willRenew: data.willRenew.present ? data.willRenew.value : this.willRenew,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      requestDate: data.requestDate.present
+          ? data.requestDate.value
+          : this.requestDate,
     );
   }
 
@@ -4793,14 +4836,22 @@ class EntitlementCacheRow extends DataClass
           ..write('productId: $productId, ')
           ..write('expiresAt: $expiresAt, ')
           ..write('willRenew: $willRenew, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('requestDate: $requestDate')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, isPremium, productId, expiresAt, willRenew, updatedAt);
+  int get hashCode => Object.hash(
+    id,
+    isPremium,
+    productId,
+    expiresAt,
+    willRenew,
+    updatedAt,
+    requestDate,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4810,7 +4861,8 @@ class EntitlementCacheRow extends DataClass
           other.productId == this.productId &&
           other.expiresAt == this.expiresAt &&
           other.willRenew == this.willRenew &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.requestDate == this.requestDate);
 }
 
 class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
@@ -4820,6 +4872,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
   final Value<int?> expiresAt;
   final Value<bool> willRenew;
   final Value<int> updatedAt;
+  final Value<int?> requestDate;
   const EntitlementCacheCompanion({
     this.id = const Value.absent(),
     this.isPremium = const Value.absent(),
@@ -4827,6 +4880,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
     this.expiresAt = const Value.absent(),
     this.willRenew = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.requestDate = const Value.absent(),
   });
   EntitlementCacheCompanion.insert({
     this.id = const Value.absent(),
@@ -4835,6 +4889,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
     this.expiresAt = const Value.absent(),
     this.willRenew = const Value.absent(),
     required int updatedAt,
+    this.requestDate = const Value.absent(),
   }) : isPremium = Value(isPremium),
        updatedAt = Value(updatedAt);
   static Insertable<EntitlementCacheRow> custom({
@@ -4844,6 +4899,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
     Expression<int>? expiresAt,
     Expression<bool>? willRenew,
     Expression<int>? updatedAt,
+    Expression<int>? requestDate,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4852,6 +4908,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
       if (expiresAt != null) 'expires_at': expiresAt,
       if (willRenew != null) 'will_renew': willRenew,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (requestDate != null) 'request_date': requestDate,
     });
   }
 
@@ -4862,6 +4919,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
     Value<int?>? expiresAt,
     Value<bool>? willRenew,
     Value<int>? updatedAt,
+    Value<int?>? requestDate,
   }) {
     return EntitlementCacheCompanion(
       id: id ?? this.id,
@@ -4870,6 +4928,7 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
       expiresAt: expiresAt ?? this.expiresAt,
       willRenew: willRenew ?? this.willRenew,
       updatedAt: updatedAt ?? this.updatedAt,
+      requestDate: requestDate ?? this.requestDate,
     );
   }
 
@@ -4894,6 +4953,9 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<int>(updatedAt.value);
     }
+    if (requestDate.present) {
+      map['request_date'] = Variable<int>(requestDate.value);
+    }
     return map;
   }
 
@@ -4905,7 +4967,8 @@ class EntitlementCacheCompanion extends UpdateCompanion<EntitlementCacheRow> {
           ..write('productId: $productId, ')
           ..write('expiresAt: $expiresAt, ')
           ..write('willRenew: $willRenew, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('requestDate: $requestDate')
           ..write(')'))
         .toString();
   }
@@ -8227,6 +8290,7 @@ typedef $$EntitlementCacheTableCreateCompanionBuilder =
       Value<int?> expiresAt,
       Value<bool> willRenew,
       required int updatedAt,
+      Value<int?> requestDate,
     });
 typedef $$EntitlementCacheTableUpdateCompanionBuilder =
     EntitlementCacheCompanion Function({
@@ -8236,6 +8300,7 @@ typedef $$EntitlementCacheTableUpdateCompanionBuilder =
       Value<int?> expiresAt,
       Value<bool> willRenew,
       Value<int> updatedAt,
+      Value<int?> requestDate,
     });
 
 class $$EntitlementCacheTableFilterComposer
@@ -8274,6 +8339,11 @@ class $$EntitlementCacheTableFilterComposer
 
   ColumnFilters<int> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get requestDate => $composableBuilder(
+    column: $table.requestDate,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8316,6 +8386,11 @@ class $$EntitlementCacheTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get requestDate => $composableBuilder(
+    column: $table.requestDate,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$EntitlementCacheTableAnnotationComposer
@@ -8344,6 +8419,11 @@ class $$EntitlementCacheTableAnnotationComposer
 
   GeneratedColumn<int> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get requestDate => $composableBuilder(
+    column: $table.requestDate,
+    builder: (column) => column,
+  );
 }
 
 class $$EntitlementCacheTableTableManager
@@ -8389,6 +8469,7 @@ class $$EntitlementCacheTableTableManager
                 Value<int?> expiresAt = const Value.absent(),
                 Value<bool> willRenew = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
+                Value<int?> requestDate = const Value.absent(),
               }) => EntitlementCacheCompanion(
                 id: id,
                 isPremium: isPremium,
@@ -8396,6 +8477,7 @@ class $$EntitlementCacheTableTableManager
                 expiresAt: expiresAt,
                 willRenew: willRenew,
                 updatedAt: updatedAt,
+                requestDate: requestDate,
               ),
           createCompanionCallback:
               ({
@@ -8405,6 +8487,7 @@ class $$EntitlementCacheTableTableManager
                 Value<int?> expiresAt = const Value.absent(),
                 Value<bool> willRenew = const Value.absent(),
                 required int updatedAt,
+                Value<int?> requestDate = const Value.absent(),
               }) => EntitlementCacheCompanion.insert(
                 id: id,
                 isPremium: isPremium,
@@ -8412,6 +8495,7 @@ class $$EntitlementCacheTableTableManager
                 expiresAt: expiresAt,
                 willRenew: willRenew,
                 updatedAt: updatedAt,
+                requestDate: requestDate,
               ),
           withReferenceMapper: (p0) => p0
               .map(

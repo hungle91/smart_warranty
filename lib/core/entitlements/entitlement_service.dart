@@ -14,7 +14,8 @@ final _log = Logger('EntitlementService');
 
 /// Premium state that survives being offline. The cache is trusted until
 /// [premiumGrace] after it expires, and not while the clock reads earlier
-/// than the last cache write; live data from the store wins over it.
+/// than the last cache write. A newer answer from the store wins over it;
+/// an answer the SDK replays from its own cache does not.
 /// Client-only by design (ADR-11).
 /// With an empty [apiKey] the SDK is never touched and the user is Free.
 class EntitlementService {
@@ -33,7 +34,7 @@ class EntitlementService {
   StreamSubscription<PremiumSnapshot>? _live;
   var _current = Entitlement.free;
   var _connected = false;
-  var _hasLive = false;
+  Future<void> _applying = Future.value();
 
   bool get _enabled => _apiKey.isNotEmpty;
 
@@ -69,11 +70,11 @@ class EntitlementService {
   }
 
   /// Re-evaluates the cache when the app returns to the foreground, and
-  /// retries a connection that failed earlier. Live data, once received,
-  /// stays authoritative.
+  /// retries a connection that failed earlier. The SDK does not report an
+  /// expiry while the app runs, so live data is judged again from the cache.
   Future<void> refresh() async {
     if (!_enabled) return;
-    if (!_hasLive) await loadCached();
+    await loadCached();
     if (!_connected) await _connect();
   }
 
@@ -146,11 +147,42 @@ class EntitlementService {
     await _changes.close();
   }
 
-  Future<void> _apply(PremiumSnapshot live) async {
-    _hasLive = true;
-    _set(live.isPremium ? Entitlement.premium : Entitlement.free);
+  /// One at a time: each decision reads the cache the previous one wrote.
+  Future<void> _apply(PremiumSnapshot snapshot) => _applying = _applying
+      .catchError((Object _) {})
+      .then((_) => _applyNow(snapshot));
+
+  Future<void> _applyNow(PremiumSnapshot snapshot) async {
+    final cached = await cachedStatus();
+    if (cached != null && !_isNewer(snapshot, cached)) {
+      // Offline, the SDK replays its last answer and judges it by today's
+      // clock with a grace that runs from that answer, not from the expiry,
+      // so it may say "not premium" before the cache's own grace is over.
+      if (_outlasts(snapshot, cached)) await _write(snapshot);
+      await loadCached();
+      return;
+    }
+    _set(snapshot.isPremium ? Entitlement.premium : Entitlement.free);
+    await _write(snapshot);
+  }
+
+  bool _isNewer(PremiumSnapshot snapshot, PremiumSnapshot cached) {
+    final incoming = snapshot.requestDate, stored = cached.requestDate;
+    return incoming == null || stored == null || incoming.isAfter(stored);
+  }
+
+  /// Only a later expiry of a cached Premium; a newer "not premium" stands.
+  bool _outlasts(PremiumSnapshot snapshot, PremiumSnapshot cached) {
+    final end = snapshot.expiresAt, cachedEnd = cached.expiresAt;
+    if (!snapshot.isPremium || !cached.isPremium || cachedEnd == null) {
+      return false;
+    }
+    return end == null || end.isAfter(cachedEnd);
+  }
+
+  Future<void> _write(PremiumSnapshot snapshot) async {
     try {
-      await _cache.write(live);
+      await _cache.write(snapshot);
     } on Object catch (e) {
       _log.warning('entitlement cache not written', e);
     }

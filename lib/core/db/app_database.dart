@@ -22,7 +22,7 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 6;
+  static const latestSchemaVersion = 7;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -101,6 +101,10 @@ class AppDatabase extends _$AppDatabase {
       await m.createTable(householdMembers);
       await m.createIndex(idxHouseholdMembersName);
       await _addMemberReference();
+    }
+    // Below v5 the table was just created with this column already in it.
+    if (from >= 5 && from < 7) {
+      await m.addColumn(entitlementCache, entitlementCache.requestDate);
     }
   }
 

@@ -164,6 +164,10 @@ class EntitlementCache extends Table {
   BoolColumn get willRenew => boolean().withDefault(const Constant(false))();
   IntColumn get updatedAt => integer()();
 
+  /// Server time of the newest CustomerInfo seen, so a copy the SDK replays
+  /// from its own cache can be told apart from a fresh answer.
+  IntColumn get requestDate => integer().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
