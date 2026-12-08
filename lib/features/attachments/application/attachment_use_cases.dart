@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:uuid/uuid.dart';
 
+import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/files/attachment_processor.dart';
 import '../../../core/files/attachment_store.dart';
 import '../../../core/utils/clock.dart';
@@ -10,6 +11,7 @@ import '../../../core/utils/result.dart';
 import '../../items/domain/item_repository.dart';
 import '../domain/attachment.dart';
 import '../domain/attachment_repository.dart';
+import 'attachment_gate.dart';
 
 typedef AttachmentLimitCheck = Future<AppFailure?> Function(
   String itemId,
@@ -241,12 +243,27 @@ class SweepOrphanAttachments {
 }
 
 class ChangeAttachmentKind {
-  ChangeAttachmentKind(this._repo);
+  ChangeAttachmentKind(this._repo, this._entitlement);
 
   final AttachmentRepository _repo;
+  final Entitlement Function() _entitlement;
 
-  Future<Result<Attachment>> call(String id, AttachmentKind kind) =>
-      _repo.changeKind(id, kind);
+  /// The free receipt is exempt from the file limit, so turning it into
+  /// anything else makes it count and is checked like adding a file.
+  Future<Result<Attachment>> call(String id, AttachmentKind kind) async {
+    final current = await _repo.get(id);
+    if (current is Err<Attachment>) return current;
+    final a = (current as Ok<Attachment>).value;
+    if (a.kind == AttachmentKind.receipt && kind != AttachmentKind.receipt) {
+      final others = await _repo.watchByItem(a.itemId).first;
+      final gate = checkAttach(_entitlement(), [
+        for (final o in others)
+          if (o.id != id) o.kind,
+      ], kind);
+      if (gate case Blocked(:final reason)) return Err(BlockedFailure(reason));
+    }
+    return _repo.changeKind(id, kind);
+  }
 }
 
 class DeleteAttachment {

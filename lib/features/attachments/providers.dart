@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/entitlements/feature_gate.dart';
+import '../../core/entitlements/providers.dart';
 import '../../core/files/attachment_processor.dart';
 import '../../core/files/pdf_rasterizer.dart';
 import '../../core/files/printing_pdf_rasterizer.dart';
@@ -83,7 +84,10 @@ final sweepOrphanAttachmentsProvider = Provider<SweepOrphanAttachments>(
 );
 
 final changeAttachmentKindProvider = Provider<ChangeAttachmentKind>(
-  (ref) => ChangeAttachmentKind(ref.watch(attachmentRepositoryProvider)),
+  (ref) => ChangeAttachmentKind(
+    ref.watch(attachmentRepositoryProvider),
+    () => ref.read(entitlementProvider),
+  ),
 );
 
 final deleteAttachmentProvider = Provider<DeleteAttachment>(

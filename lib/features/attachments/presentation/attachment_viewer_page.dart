@@ -11,6 +11,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../app/theme/viewer_colors.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/undo_delete.dart';
 import '../application/attachment_share_controller.dart';
 import '../domain/attachment.dart';
@@ -328,7 +329,12 @@ class _Actions extends ConsumerWidget {
       ),
     );
     if (kind == null || kind == attachment.kind) return;
-    if (await change(attachment.id, kind) is Err) {
+    var result = await change(attachment.id, kind);
+    if (result case Err(failure: BlockedFailure(:final reason))) {
+      if (!context.mounted || !await openPaywall(context, reason)) return;
+      result = await change(attachment.id, kind);
+    }
+    if (result is Err) {
       messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
     }
   }
