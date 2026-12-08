@@ -117,10 +117,24 @@ String fillTemplate(String template, Map<String, Object> values) {
 }
 
 class ReportFonts {
-  const ReportFonts({required this.regular, required this.bold});
+  const ReportFonts({
+    required this.regular,
+    required this.bold,
+    this.fallback = const [],
+    this.boldFallback = const [],
+    this.arabic,
+  });
 
   final Uint8List regular;
   final Uint8List bold;
+
+  /// Tried in order for a glyph [regular] lacks; bold text tries
+  /// [boldFallback] first.
+  final List<Uint8List> fallback;
+  final List<Uint8List> boldFallback;
+
+  /// The main font of any text with Arabic letters.
+  final Uint8List? arabic;
 }
 
 /// One table row, with every text already formatted. Images are raw bytes

@@ -24,6 +24,10 @@ PdfColor _statusColor(WarrantyStatus s) => switch (s) {
   WarrantyStatus.none => const PdfColor.fromInt(0xFF5F6368),
 };
 
+final _arabicScript = RegExp(
+  r'[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]',
+);
+
 /// Shrinks to [reportImageEdge] and re-encodes; null when the bytes are not
 /// an image.
 Uint8List? shrinkImage(Uint8List bytes) {
@@ -68,6 +72,31 @@ class ReportAssembler {
   final _rows = <_Prepared>[];
   var skipped = 0;
 
+  pw.Font? _arabic;
+  late pw.Font _regular;
+  late pw.Font _bold;
+
+  /// For user data. `pdf` joins Arabic letters only within one span of
+  /// right-to-left text, and every glyph found through `fontFallback` becomes
+  /// a span of its own, so Arabic text gets the Arabic font as its main font.
+  pw.Text _text(String s, [pw.TextStyle? style]) {
+    final arabic = _arabic;
+    if (arabic == null || !_arabicScript.hasMatch(s)) {
+      return pw.Text(s, style: style);
+    }
+    final latin = style?.fontWeight == pw.FontWeight.bold ? _bold : _regular;
+    return pw.Text(
+      s,
+      textDirection: pw.TextDirection.rtl,
+      style: (style ?? const pw.TextStyle()).copyWith(
+        font: arabic,
+        fontNormal: arabic,
+        fontBold: arabic,
+        fontFallback: [latin, ...?style?.fontFallback],
+      ),
+    );
+  }
+
   void add(ReportRow row) {
     skipped += row.skippedBefore;
     pw.MemoryImage? photo;
@@ -86,13 +115,27 @@ class ReportAssembler {
   }
 
   Future<Uint8List> build() async {
+    List<pw.Font> ttf(List<Uint8List> all) => [
+      for (final f in all) pw.Font.ttf(ByteData.sublistView(f)),
+    ];
+    _regular = pw.Font.ttf(ByteData.sublistView(fonts.regular));
+    _bold = pw.Font.ttf(ByteData.sublistView(fonts.bold));
+    _arabic = fonts.arabic == null
+        ? null
+        : pw.Font.ttf(ByteData.sublistView(fonts.arabic!));
     final theme = pw.ThemeData.withFont(
-      base: pw.Font.ttf(ByteData.sublistView(fonts.regular)),
-      bold: pw.Font.ttf(ByteData.sublistView(fonts.bold)),
+      base: _regular,
+      bold: _bold,
+      fontFallback: ttf(fonts.fallback),
     );
     final doc = pw.Document(theme: theme, compress: compress);
     final small = const pw.TextStyle(fontSize: 8);
-    final bold = pw.TextStyle(fontSize: 8, fontWeight: pw.FontWeight.bold);
+    // A fallback font replaces the weight, so bold text needs its own first.
+    final boldBase = pw.TextStyle(
+      fontWeight: pw.FontWeight.bold,
+      fontFallback: ttf(fonts.boldFallback),
+    );
+    final bold = boldBase.copyWith(fontSize: 8);
 
     doc.addPage(
       pw.MultiPage(
@@ -112,15 +155,11 @@ class ReportAssembler {
           ],
         ),
         build: (context) => [
-          pw.Text(
-            strings.title,
-            style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
-          ),
+          pw.Text(strings.title, style: boldBase.copyWith(fontSize: 20)),
           pw.SizedBox(height: 4),
-          for (final line in headerLines) pw.Text(line),
+          for (final line in headerLines) _text(line),
           pw.SizedBox(height: 10),
-          for (final line in summaryLines)
-            pw.Text(line, style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+          for (final line in summaryLines) _text(line, boldBase),
           if (skipped > 0) ...[
             pw.SizedBox(height: 6),
             pw.Text(
@@ -140,9 +179,9 @@ class ReportAssembler {
                   child: pw.Column(
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
-                      pw.Text(
+                      _text(
                         fillTemplate(strings.receiptOf, {'name': r.row.name}),
-                        style: bold,
+                        bold,
                       ),
                       pw.SizedBox(height: 4),
                       pw.Image(image, height: 300, fit: pw.BoxFit.contain),
@@ -160,7 +199,7 @@ class ReportAssembler {
     pw.Widget cell(pw.Widget child) =>
         pw.Padding(padding: const pw.EdgeInsets.all(3), child: child);
     pw.Widget text(String s, [pw.TextStyle? style]) =>
-        cell(pw.Text(s, style: style ?? small));
+        cell(_text(s, style ?? small));
 
     return pw.Table(
       border: const pw.TableBorder(

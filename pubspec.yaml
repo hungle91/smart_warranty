@@ -103,6 +103,8 @@ flutter:
     - assets/brands.json
     - assets/ocr/
     - assets/illustrations/
+    - assets/fonts/OFL.txt
+    - assets/fonts/pdf/
     - docs/legal/
 
   fonts:

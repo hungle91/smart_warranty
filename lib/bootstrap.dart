@@ -4,6 +4,9 @@ import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show TableUpdate;
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart'
+    show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,9 +52,21 @@ import 'features/reminders/providers.dart';
 import 'features/reports/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
+Stream<LicenseEntry> _fontLicenses() async* {
+  for (final (font, asset) in const [
+    ('Be Vietnam Pro', 'assets/fonts/OFL.txt'),
+    ('Noto Sans', 'assets/fonts/pdf/OFL.txt'),
+  ]) {
+    yield LicenseEntryWithLineBreaks([
+      font,
+    ], await rootBundle.loadString(asset));
+  }
+}
+
 /// Init order (design section 10): DB/settings first; RevenueCat, scheduler after first frame.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(_fontLicenses);
   await initializeDateFormatting();
 
   final dir = await getApplicationDocumentsDirectory();

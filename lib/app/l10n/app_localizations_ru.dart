@@ -892,70 +892,70 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reportsExportPdf => 'Экспорт PDF-отчёта для страховой';
 
   @override
-  String get reportPdfTitle => 'Warranty report for insurance';
+  String get reportPdfTitle => 'Отчёт о гарантии для страховой компании';
 
   @override
   String reportPdfGenerated(String date) {
-    return 'Generated on $date';
+    return 'Создан $date';
   }
 
   @override
   String reportPdfOwner(String name) {
-    return 'Owner: $name';
+    return 'Владелец: $name';
   }
 
   @override
   String reportPdfSummaryItems(String count) {
-    return 'Items: $count';
+    return 'Вещей: $count';
   }
 
   @override
   String reportPdfSummaryActive(String count) {
-    return 'Under warranty: $count';
+    return 'На гарантии: $count';
   }
 
   @override
   String reportPdfSummaryValue(String amount) {
-    return 'Total value: $amount';
+    return 'Общая стоимость: $amount';
   }
 
   @override
-  String get reportPdfColumnItem => 'Item';
+  String get reportPdfColumnItem => 'Вещь';
 
   @override
-  String get reportPdfColumnBrandModel => 'Brand / model';
+  String get reportPdfColumnBrandModel => 'Бренд / модель';
 
   @override
-  String get reportPdfColumnSerial => 'Serial';
+  String get reportPdfColumnSerial => 'Серийный номер';
 
   @override
-  String get reportPdfColumnPurchased => 'Purchased';
+  String get reportPdfColumnPurchased => 'Куплено';
 
   @override
-  String get reportPdfColumnPrice => 'Price';
+  String get reportPdfColumnPrice => 'Цена';
 
   @override
-  String get reportPdfColumnStatus => 'Warranty';
+  String get reportPdfColumnStatus => 'Гарантия';
 
   @override
-  String get reportPdfAppendix => 'Appendix: receipts';
+  String get reportPdfAppendix => 'Приложение: чеки';
 
   @override
   String reportPdfReceiptOf(String name) {
-    return 'Receipt: $name';
+    return 'Чек: $name';
   }
 
   @override
   String reportPdfSkippedImages(String count) {
-    return '$count images could not be included in this report';
+    return 'Не удалось включить в отчёт изображений: $count';
   }
 
   @override
-  String get reportPdfFooter => 'Prices as recorded by the owner';
+  String get reportPdfFooter => 'Цены указаны владельцем';
 
   @override
   String reportPdfPage(String page, String total) {
-    return 'Page $page / $total';
+    return 'Страница $page / $total';
   }
 
   @override

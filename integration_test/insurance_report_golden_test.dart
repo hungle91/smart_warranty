@@ -7,6 +7,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:smart_warranty/core/files/printing_pdf_rasterizer.dart';
 import 'package:smart_warranty/features/reports/data/report_assembler.dart';
+import 'package:smart_warranty/features/reports/data/report_fonts.dart';
 import 'package:smart_warranty/features/reports/domain/insurance_report.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 
@@ -86,12 +87,9 @@ void main() {
     tester,
   ) async {
     await initializeDateFormatting('vi');
-    Future<Uint8List> font(String name) async =>
-        (await rootBundle.load('assets/fonts/$name')).buffer.asUint8List();
     final assembler = ReportAssembler(
-      fonts: ReportFonts(
-        regular: await font('BeVietnamPro-Regular.ttf'),
-        bold: await font('BeVietnamPro-Bold.ttf'),
+      fonts: await loadReportFonts(
+        (asset) async => Uint8List.sublistView(await rootBundle.load(asset)),
       ),
       strings: _strings,
       headerLines: [_strings.generated, _strings.owner],

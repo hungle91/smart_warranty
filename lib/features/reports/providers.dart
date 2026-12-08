@@ -9,6 +9,7 @@ import '../attachments/providers.dart';
 import 'application/insurance_report_builder.dart';
 import 'data/attachment_report_assets.dart';
 import 'data/drift_report_repository.dart';
+import 'data/report_fonts.dart';
 import 'domain/insurance_report.dart';
 import 'domain/report.dart';
 
@@ -27,19 +28,9 @@ final reportExportsDirProvider = Provider<Directory>(
   (ref) => throw UnimplementedError('reportExportsDirProvider'),
 );
 
-Future<ReportFonts> _loadFonts() async {
-  final regular = await rootBundle.load(
-    'assets/fonts/BeVietnamPro-Regular.ttf',
-  );
-  final bold = await rootBundle.load('assets/fonts/BeVietnamPro-Bold.ttf');
-  return ReportFonts(
-    regular: regular.buffer.asUint8List(
-      regular.offsetInBytes,
-      regular.lengthInBytes,
-    ),
-    bold: bold.buffer.asUint8List(bold.offsetInBytes, bold.lengthInBytes),
-  );
-}
+Future<ReportFonts> _loadFonts() => loadReportFonts(
+  (asset) async => Uint8List.sublistView(await rootBundle.load(asset)),
+);
 
 final reportBuilderProvider = Provider<ReportBuilder>(
   (ref) => InsuranceReportBuilder(

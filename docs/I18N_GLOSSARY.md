@@ -9,7 +9,7 @@ Nguồn: `GLOSSARY.md` (gốc repo) và `UI_UX_DESIGN.md` §12.2. Bản dịch t
 - Giữ nguyên placeholder (`{name}`, `{count}`…) và cấu trúc `plural`/`select`. Thêm các nhánh CLDR mà ngôn ngữ cần (`zero`, `two`, `few`, `many`) cùng nhánh `other`.
 - Từ xác nhận xóa dữ liệu (`wipeConfirmWord`) là một từ ngắn, in hoa theo quy ước của ngôn ngữ, người dùng gõ được trên bàn phím thường.
 - Giọng văn: lịch sự, ngắn, dùng ngôi thứ hai trang trọng nếu ngôn ngữ phân biệt (de Sie, fr vous, es usted hoặc tú nhất quán, ru вы…).
-- PDF của các ngôn ngữ ngoài chữ Latin dùng nhãn tiếng Anh (font nhúng chỉ phủ Latin và tiếng Việt).
+- Nhãn PDF dùng tiếng Anh cho ja, zh, zh_TW, ko (chưa có font CJK), hi (chưa ráp chữ Devanagari) và ar (PDF chưa có bố cục phải sang trái). Các ngôn ngữ còn lại, kể cả ru và th, dùng nhãn của mình. Dữ liệu người dùng ngoài CJK luôn hiện đúng nhờ font Noto dự phòng (`lib/features/reports/data/report_fonts.dart`).
 
 ## Thuật ngữ
 
