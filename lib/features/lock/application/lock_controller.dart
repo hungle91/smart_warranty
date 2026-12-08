@@ -116,7 +116,8 @@ class LockController extends Notifier<LockState> {
           covered: false,
           locked:
               state.locked ||
-              (away != null && away.inSeconds >= state.timeoutSec),
+              (away != null &&
+                  (away.isNegative || away.inSeconds >= state.timeoutSec)),
         );
       case AppLifecycleState.hidden || AppLifecycleState.detached:
         break;

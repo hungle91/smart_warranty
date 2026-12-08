@@ -192,6 +192,17 @@ void main() {
       expect(content, findsNothing);
     });
 
+    testWidgets('a clock set back while away locks', (tester) async {
+      await pump(tester, authResult: false);
+      auth.result = true;
+      await tester.tap(find.text('Mở khóa'));
+      await tester.pumpAndSettle();
+      auth.result = false;
+      await background(tester, away: const Duration(minutes: -30));
+      expect(lockTitle, findsOneWidget);
+      expect(content, findsNothing);
+    });
+
     testWidgets('locking drops the focus so the keyboard goes away', (
       tester,
     ) async {
