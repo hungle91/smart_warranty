@@ -498,7 +498,7 @@ Ràng buộc nền tảng:
 Thiết kế **rolling window**:
 
 1. Lấy các reminder `OPEN`, chưa snooze qua thời điểm hiện tại, sắp xếp theo `due`. Lấy **N = 50** cái gần nhất (`notificationWindow`; iOS 50, chừa chỗ cho thông báo khác). Reminder cùng ngày với cái thứ 50 cũng được lấy nốt, nên tập có thể hơn 50.
-2. Hủy notification đã lên lịch không còn nằm trong tập; lên lịch phần còn thiếu (`zonedSchedule` lúc `due_date + time_of_day` theo giờ địa phương).
+2. Hủy notification đã lên lịch không còn nằm trong tập; lên lịch phần còn thiếu (`zonedSchedule` lúc `due_date + time_of_day` theo giờ địa phương). Notification đã tới giờ (đã hiện, hoặc alarm inexact đang bị Doze hoãn) **không** bị hủy chỉ vì giờ đã qua: nó ở lại khay tới khi reminder hết `OPEN` (đã xong, bỏ qua, đồ bị xóa, tắt nhắc) hoặc nội dung đổi (bật App Lock, đổi tên, đổi ngôn ngữ, nhóm trong ngày mất một đồ). Ledger (`notif_scheduled`) giữ cả các id này để lần chạy sau còn hủy được (`firedNotifications`). Reminder hoãn trong app thì gỡ bản cũ trên khay rồi lên lịch lại.
 3. Chạy lại khi:
    - app foreground;
    - dữ liệu reminder thay đổi;

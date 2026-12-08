@@ -54,29 +54,54 @@ class NotificationScheduler {
   Future<void> _plan() async {
     final now = clock();
     final words = await texts();
-    final planned = [
-      ...planNotifications(
-        reminders: await source.openReminders(),
-        now: now,
-        hideItemName: await hideItemName(),
-        texts: words,
-      ),
-      ?await backupReminder?.call(now, words),
-    ];
+    final open = await source.openReminders();
+    final hide = await hideItemName();
+    final upcoming = planNotifications(
+      reminders: open,
+      now: now,
+      hideItemName: hide,
+      texts: words,
+    );
+    final planned = [...upcoming, ?await backupReminder?.call(now, words)];
     final zone = await gateway.timeZoneName();
     final known = await ledger.read();
     final pending = await gateway.pendingIds();
     final wanted = {for (final n in planned) n.id: _fingerprint(n, zone)};
+    // A notification that fired stays on screen until its reminder closes or
+    // what it says changes (App Lock, rename, language).
+    final shown = <int, String>{
+      for (final n in firedNotifications(
+        reminders: open,
+        now: now,
+        scheduledIds: known.keys.toSet(),
+        hideItemName: hide,
+        texts: words,
+      ))
+        if (!wanted.containsKey(n.id) && known[n.id] == _fingerprint(n, zone))
+          n.id: known[n.id]!,
+    };
 
     for (final id in {...known.keys, ...pending}) {
-      if (!wanted.containsKey(id)) await gateway.cancel(id);
+      if (!wanted.containsKey(id) && !shown.containsKey(id)) {
+        await gateway.cancel(id);
+      }
     }
-    final scheduled = <int, String>{};
+    final reminderNotificationIds = {for (final n in upcoming) n.id};
+    final scheduled = <int, String>{...shown};
     for (final n in planned) {
       final fingerprint = wanted[n.id]!;
       final upToDate = known[n.id] == fingerprint && pending.contains(n.id);
       try {
-        if (!upToDate) await gateway.schedule(n);
+        if (!upToDate) {
+          // A reminder snoozed in the app leaves no stale copy on screen; the
+          // backup reminder keeps its shown copy until the next one fires.
+          if (reminderNotificationIds.contains(n.id) &&
+              known.containsKey(n.id) &&
+              !pending.contains(n.id)) {
+            await gateway.cancel(n.id);
+          }
+          await gateway.schedule(n);
+        }
         scheduled[n.id] = fingerprint;
       } on Object {
         // Left out of the ledger, so the next run tries it again.

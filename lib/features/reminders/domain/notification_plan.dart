@@ -89,28 +89,68 @@ List<PlannedNotification> planNotifications({
   required NotificationTexts texts,
   int limit = notificationWindow,
 }) {
-  final due = <({ScheduledReminder source, DateTime fireAt, int day})>[];
-  for (final s in reminders) {
-    final r = s.reminder;
-    if (!r.isOpen) continue;
-    final day = r.snoozedUntil ?? r.dueDate;
-    final fireAt = fireTimeOf(r);
-    if (fireAt.isAfter(now)) due.add((source: s, fireAt: fireAt, day: day));
+  final due = [
+    for (final d in _dueOf(reminders))
+      if (d.fireAt.isAfter(now)) d,
+  ];
+  final window = due.take(limit).toList();
+  if (window.isNotEmpty && window.length < due.length) {
+    final lastDay = window.last.day;
+    window.addAll(due.skip(window.length).takeWhile((d) => d.day == lastDay));
   }
+  return _notificationsOf(window, hideItemName: hideItemName, texts: texts);
+}
+
+/// The notifications of open reminders that already fired and may still be
+/// on screen: only reminders whose own or day-group id is in [scheduledIds],
+/// so a reminder added to a day that already fired does not reshape it.
+List<PlannedNotification> firedNotifications({
+  required List<ScheduledReminder> reminders,
+  required DateTime now,
+  required Set<int> scheduledIds,
+  required bool hideItemName,
+  required NotificationTexts texts,
+}) => _notificationsOf(
+  [
+    for (final d in _dueOf(reminders))
+      if (!d.fireAt.isAfter(now) &&
+          (scheduledIds.contains(d.source.reminder.notificationId) ||
+              scheduledIds.contains(_groupId(d.day))))
+        d,
+  ],
+  hideItemName: hideItemName,
+  texts: texts,
+);
+
+typedef _Due = ({ScheduledReminder source, DateTime fireAt, int day});
+
+int _groupId(int day) => stableNotificationId('group:$day');
+
+List<_Due> _dueOf(List<ScheduledReminder> reminders) {
+  final due = <_Due>[
+    for (final s in reminders)
+      if (s.reminder.isOpen)
+        (
+          source: s,
+          fireAt: fireTimeOf(s.reminder),
+          day: s.reminder.snoozedUntil ?? s.reminder.dueDate,
+        ),
+  ];
   due.sort((a, b) {
     final byTime = a.fireAt.compareTo(b.fireAt);
     return byTime != 0
         ? byTime
         : a.source.reminder.id.compareTo(b.source.reminder.id);
   });
+  return due;
+}
 
-  final byDay =
-      <int, List<({ScheduledReminder source, DateTime fireAt, int day})>>{};
-  final window = due.take(limit).toList();
-  if (window.isNotEmpty && window.length < due.length) {
-    final lastDay = window.last.day;
-    window.addAll(due.skip(window.length).takeWhile((d) => d.day == lastDay));
-  }
+List<PlannedNotification> _notificationsOf(
+  List<_Due> window, {
+  required bool hideItemName,
+  required NotificationTexts texts,
+}) {
+  final byDay = <int, List<_Due>>{};
   final planned = <PlannedNotification>[];
   for (final d in window) {
     final r = d.source.reminder;
@@ -177,7 +217,7 @@ List<PlannedNotification> planNotifications({
     } else {
       planned.add(
         PlannedNotification(
-          id: stableNotificationId('group:${entry.key}'),
+          id: _groupId(entry.key),
           fireAt: fireAt,
           title: texts.groupTitle(group.length),
           body: hideItemName

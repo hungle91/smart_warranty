@@ -12,8 +12,9 @@ abstract interface class ReminderSource {
   Future<List<ScheduledReminder>> openReminders();
 }
 
-/// Remembers what was scheduled, because the plugin cannot say when or with
-/// what content a pending notification will fire.
+/// Remembers what was scheduled, and what fired and may still be on screen,
+/// because the plugin cannot say when or with what content a notification
+/// fires or what it showed.
 abstract interface class ScheduleLedger {
   Future<Map<int, String>> read();
   Future<void> write(Map<int, String> scheduled);

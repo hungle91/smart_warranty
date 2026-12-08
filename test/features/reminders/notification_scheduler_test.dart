@@ -100,6 +100,7 @@ void main() {
   late _Ledger ledger;
   late NotificationScheduler scheduler;
   var hide = false;
+  var clockNow = now;
 
   ScheduledReminder reminder(String itemId, int dayOffset, {String? name}) =>
       ScheduledReminder(
@@ -121,12 +122,13 @@ void main() {
     source = _Source();
     ledger = _Ledger();
     hide = false;
+    clockNow = now;
     scheduler = NotificationScheduler(
       gateway: gateway,
       source: source,
       ledger: ledger,
       texts: () async => _Texts(),
-      clock: () => now,
+      clock: () => clockNow,
       hideItemName: () async => hide,
     );
   });
@@ -242,4 +244,123 @@ void main() {
     expect(n.channel, NotificationChannelKind.custom);
     expect(n.title, 'Clean the filter');
   });
+
+  group('a notification that fired', () {
+    final before = DateTime(2026, 6, 15, 8);
+    final after = DateTime(2026, 6, 15, 9, 30);
+
+    Future<int> fire(ScheduledReminder r) async {
+      clockNow = before;
+      source.reminders = [r];
+      await scheduler.run();
+      gateway.pending.remove(r.reminder.notificationId);
+      gateway.scheduled.clear();
+      clockNow = after;
+      return r.reminder.notificationId;
+    }
+
+    test('stays on screen while its reminder is open', () async {
+      await fire(reminder('a', 0));
+      await scheduler.run();
+      clockNow = DateTime(2026, 6, 20, 8);
+      await scheduler.run();
+      expect(gateway.cancelled, isEmpty);
+      expect(gateway.scheduled, isEmpty);
+    });
+
+    test('is removed once its reminder is done', () async {
+      final id = await fire(reminder('a', 0));
+      await scheduler.run();
+      source.reminders = [];
+      await scheduler.run();
+      expect(gateway.cancelled, [id]);
+    });
+
+    test('is removed when App Lock starts hiding item names', () async {
+      final id = await fire(reminder('a', 0));
+      hide = true;
+      await scheduler.run();
+      expect(gateway.cancelled, [id]);
+    });
+
+    test('is removed and rescheduled when snoozed in the app', () async {
+      final r = reminder('a', 0);
+      final id = await fire(r);
+      source.reminders = [
+        ScheduledReminder(
+          reminder: r.reminder.copyWith(snoozedUntil: today + 7),
+          itemName: r.itemName,
+          warrantyEnd: r.warrantyEnd,
+        ),
+      ];
+      await scheduler.run();
+      expect(gateway.cancelled, [id]);
+      expect(gateway.scheduled, [id]);
+    });
+
+    test('of a group is removed when one of its items is done', () async {
+      clockNow = before;
+      source.reminders = [reminder('a', 0), reminder('b', 0), reminder('c', 0)];
+      await scheduler.run();
+      final id = gateway.pending.keys.single;
+      gateway.pending.clear();
+      clockNow = after;
+      source.reminders = source.reminders.take(2).toList();
+      await scheduler.run();
+      expect(gateway.cancelled, [id]);
+    });
+
+    test('stays when a reminder for the same day is added later', () async {
+      final a = reminder('a', 0);
+      await fire(a);
+      source.reminders = [a, reminder('b', 0)];
+      await scheduler.run();
+      expect(gateway.cancelled, isEmpty);
+    });
+  });
+
+  test('an alarm that Doze delayed past its time is kept', () async {
+    clockNow = DateTime(2026, 6, 15, 8);
+    source.reminders = [reminder('a', 0)];
+    await scheduler.run();
+    gateway.scheduled.clear();
+    clockNow = DateTime(2026, 6, 15, 9, 30);
+    await scheduler.run();
+    expect(gateway.cancelled, isEmpty);
+    expect(gateway.scheduled, isEmpty);
+    expect(gateway.pending.keys, [
+      source.reminders.single.reminder.notificationId,
+    ]);
+  });
+
+  test(
+    'a fired backup reminder stays when the next one is scheduled',
+    () async {
+      final backupId = stableNotificationId('backup');
+      scheduler = NotificationScheduler(
+        gateway: gateway,
+        source: source,
+        ledger: ledger,
+        texts: () async => _Texts(),
+        clock: () => clockNow,
+        backupReminder: (now, texts) async => PlannedNotification(
+          id: backupId,
+          fireAt: now.isBefore(DateTime(2026, 6, 15, 9))
+              ? DateTime(2026, 6, 15, 9)
+              : DateTime(2026, 7, 15, 9),
+          title: 'BT',
+          body: 'BB',
+          payload: backupPayload,
+          channel: NotificationChannelKind.backup,
+        ),
+      );
+      clockNow = DateTime(2026, 6, 15, 8);
+      await scheduler.run();
+      gateway.pending.clear();
+      clockNow = DateTime(2026, 6, 15, 9, 30);
+      await scheduler.run();
+      expect(gateway.cancelled, isEmpty);
+      expect(gateway.pending.keys, [backupId]);
+    },
+  );
 }
