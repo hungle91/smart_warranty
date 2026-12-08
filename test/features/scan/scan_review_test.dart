@@ -90,6 +90,7 @@ void main() {
       else
         settingsStoreProvider.overrideWithValue(store),
       cameraPermissionGatewayProvider.overrideWithValue(camera),
+      ocrParseRunnerProvider.overrideWithValue((f) async => f()),
       receiptParserProvider.overrideWith((ref) async => loadReceiptParser()),
     ];
     container = ProviderContainer(overrides: overrides);

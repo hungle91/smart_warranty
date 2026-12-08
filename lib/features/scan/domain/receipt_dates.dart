@@ -7,6 +7,11 @@ final _isoRe = RegExp(r'(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)');
 final _dmyRe = RegExp(r'(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?!\d)');
 final _cjkRe = RegExp(r'(\d{4})\s*[年년]\s*(\d{1,2})\s*[月월]\s*(\d{1,2})');
 
+final _monthDayRe = RegExp(
+  r'(?<![\p{L}\p{M}])([\p{L}\p{M}]{3,15})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})(?!\d)',
+  unicode: true,
+);
+
 DateTime? _validDate(int y, int m, int d, DateTime today) {
   final year = y > today.year + 100 ? y - 543 : y;
   if (year < 1990 || m < 1 || m > 12 || d < 1) return null;
@@ -16,8 +21,6 @@ DateTime? _validDate(int y, int m, int d, DateTime today) {
       ? null
       : date;
 }
-
-String _alt(List<String> words) => words.map(RegExp.escape).join('|');
 
 List<DateTime> _datesIn(String s, ReceiptRules r, DateTime today) {
   final found = <(int, DateTime)>[];
@@ -45,38 +48,17 @@ List<DateTime> _datesIn(String s, ReceiptRules r, DateTime today) {
   for (final m in _cjkRe.allMatches(s)) {
     add(m.start, n(m, 1), n(m, 2), n(m, 3));
   }
-  if (r.dateMonthWords.isNotEmpty && r.dateYearWords.isNotEmpty) {
-    final re = RegExp(
-      r'(?<!\d)(\d{1,2})\s*(?:' +
-          _alt(r.dateMonthWords) +
-          r')\s*(\d{1,2})\s*(?:' +
-          _alt(r.dateYearWords) +
-          r')\s*(\d{4})(?!\d)',
-    );
-    for (final m in re.allMatches(s)) {
+  final wordDate = r.wordDateRe;
+  if (wordDate != null) {
+    for (final m in wordDate.allMatches(s)) {
       add(m.start, n(m, 3), n(m, 2), n(m, 1));
     }
   }
-  final conn = r.dateConnectors.isEmpty
-      ? ''
-      : '(?:(?:${_alt(r.dateConnectors)})\\s+)?';
-  final dayMonth = RegExp(
-    r'(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\.?\s*' +
-        conn +
-        r'([\p{L}\p{M}]{2,15})\.?,?\s*' +
-        conn +
-        r'(\d{4})(?!\d)',
-    unicode: true,
-  );
-  for (final m in dayMonth.allMatches(s)) {
+  for (final m in r.dayMonthRe.allMatches(s)) {
     final month = r.months[m.group(2)!];
     if (month != null) add(m.start, n(m, 3), month, n(m, 1));
   }
-  final monthDay = RegExp(
-    r'(?<![\p{L}\p{M}])([\p{L}\p{M}]{3,15})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})(?!\d)',
-    unicode: true,
-  );
-  for (final m in monthDay.allMatches(s)) {
+  for (final m in _monthDayRe.allMatches(s)) {
     final month = r.months[m.group(1)!];
     if (month != null) add(m.start, n(m, 3), month, n(m, 2));
   }

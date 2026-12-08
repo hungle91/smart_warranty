@@ -47,6 +47,7 @@ void main() {
       ...backend.overrides,
       cameraPermissionGatewayProvider.overrideWithValue(gateway),
       ocrGatewayProvider.overrideWithValue(FakeOcrGateway()),
+      ocrParseRunnerProvider.overrideWithValue((f) async => f()),
       receiptParserProvider.overrideWith((ref) async => loadReceiptParser()),
       itemRepositoryProvider.overrideWithValue(FakeItemRepo(items: items)),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),

@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
@@ -59,11 +60,16 @@ final ocrGatewayProvider = Provider<OcrGateway>(
   (ref) => const MlKitOcrGateway(),
 );
 
+/// Widget tests override this with an inline runner: a real isolate never
+/// finishes under the test binding's fake clock.
+final ocrParseRunnerProvider = Provider<ParseRunner>((ref) => Isolate.run);
+
 final ocrServiceProvider = FutureProvider<OcrService>(
   (ref) async => OcrService(
     gateway: ref.watch(ocrGatewayProvider),
     rasterizer: ref.watch(pdfRasterizerProvider),
     parser: await ref.watch(receiptParserProvider.future),
+    runParse: ref.watch(ocrParseRunnerProvider),
   ),
 );
 
