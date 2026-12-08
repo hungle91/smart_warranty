@@ -1,9 +1,10 @@
+import 'dart:isolate';
+
 import 'package:uuid/uuid.dart';
 
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/utils/clock.dart';
-import '../../../core/utils/ids.dart';
 import '../../../core/utils/result.dart';
 import '../../household/domain/member_repository.dart';
 import '../../items/domain/dates.dart';
@@ -49,6 +50,22 @@ abstract interface class CsvImporter {
   });
 }
 
+/// A top-level function, so the closure does not drag the service's database
+/// into the isolate with it.
+Future<ParsedCsvRows> _parseInIsolate(
+  List<List<String>> rows,
+  CsvMapping mapping,
+  String fallbackCurrency,
+  DateTime today,
+) => Isolate.run(
+  () => parseCsvRows(
+    rows,
+    mapping,
+    fallbackCurrency: fallbackCurrency,
+    today: today,
+  ),
+);
+
 class CsvImportService implements CsvImporter {
   CsvImportService({
     required this.db,
@@ -93,10 +110,11 @@ class CsvImportService implements CsvImporter {
     final c = crypto;
     if (c is! Ok<CryptoService>) return Err((c as Err<CryptoService>).failure);
     try {
-      final parsed = _parse(
-        analysis,
+      final parsed = await _parseInIsolate(
+        analysis.rows,
         mapping ?? analysis.mapping,
         fallbackCurrency,
+        dateOnly(clock()),
       );
       final plan = await _dedupe(c.value, parsed.drafts, maxItems);
       final counts = CsvImportResult(
@@ -134,32 +152,6 @@ class CsvImportService implements CsvImporter {
     } on Object catch (e) {
       return Err(UnknownFailure('$e'));
     }
-  }
-
-  ({List<CsvInvalidRow> invalid, List<({CsvDraft draft, String? id})> drafts})
-  _parse(CsvAnalysis analysis, CsvMapping mapping, String fallbackCurrency) {
-    final today = dateOnly(clock());
-    final invalid = <CsvInvalidRow>[];
-    final drafts = <({CsvDraft draft, String? id})>[];
-    for (final (i, cells) in analysis.rows.indexed) {
-      final outcome = parseCsvRow(
-        cells,
-        i + 2,
-        mapping,
-        fallbackCurrency: fallbackCurrency,
-        today: today,
-      );
-      switch (outcome) {
-        case null:
-          break;
-        case CsvInvalidRow():
-          invalid.add(outcome);
-        case CsvDraft(:final id):
-          final usable = id != null && isUuid(id) ? id.toLowerCase() : null;
-          drafts.add((draft: outcome, id: usable));
-      }
-    }
-    return (invalid: invalid, drafts: drafts);
   }
 
   Future<

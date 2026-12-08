@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../../../core/utils/ids.dart';
 import '../../../core/utils/money_format.dart'
     show currencyDigits, maxPriceMinor;
 import '../../household/domain/household_member.dart';
@@ -49,6 +50,42 @@ class CsvInvalidRow extends CsvRowOutcome {
 
   /// [ItemError] and [CsvRowError] values.
   final List<Enum> reasons;
+}
+
+typedef ParsedCsvRows = ({
+  List<CsvInvalidRow> invalid,
+  List<({CsvDraft draft, String? id})> drafts,
+});
+
+/// Record `i` of [rows] is row `i + 2` of the file. Touches no state, so the
+/// import can run it in an isolate.
+ParsedCsvRows parseCsvRows(
+  List<List<String>> rows,
+  CsvMapping mapping, {
+  required String fallbackCurrency,
+  required DateTime today,
+}) {
+  final invalid = <CsvInvalidRow>[];
+  final drafts = <({CsvDraft draft, String? id})>[];
+  for (final (i, cells) in rows.indexed) {
+    final outcome = parseCsvRow(
+      cells,
+      i + 2,
+      mapping,
+      fallbackCurrency: fallbackCurrency,
+      today: today,
+    );
+    switch (outcome) {
+      case null:
+        break;
+      case CsvInvalidRow():
+        invalid.add(outcome);
+      case CsvDraft(:final id):
+        final usable = id != null && isUuid(id) ? id.toLowerCase() : null;
+        drafts.add((draft: outcome, id: usable));
+    }
+  }
+  return (invalid: invalid, drafts: drafts);
 }
 
 /// Null for a row with no content at all.

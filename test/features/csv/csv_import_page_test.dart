@@ -11,6 +11,7 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/csv/application/csv_import_controller.dart';
 import 'package:smart_warranty/features/csv/application/csv_import_service.dart';
 import 'package:smart_warranty/features/csv/domain/csv_file_picker.dart';
 import 'package:smart_warranty/features/csv/domain/csv_header_map.dart';
@@ -159,7 +160,11 @@ void main() {
   }
 
   Future<void> choose(WidgetTester tester) async {
-    await tester.tap(find.text('Choose file'));
+    // The file is read in a real isolate, which FakeAsync cannot advance.
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(CsvImportPage)),
+    );
+    await tester.runAsync(container.read(csvImportProvider.notifier).pickFile);
     await tester.pumpAndSettle();
   }
 

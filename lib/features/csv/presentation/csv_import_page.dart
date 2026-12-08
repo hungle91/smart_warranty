@@ -102,9 +102,16 @@ class CsvImportPage extends ConsumerWidget {
       const SizedBox(height: Space.xl),
       FilledButton(
         style: primaryActionStyle,
-        onPressed: ref.read(csvImportProvider.notifier).pickFile,
+        onPressed: s.busy
+            ? null
+            : ref.read(csvImportProvider.notifier).pickFile,
         child: Text(l.csvPickAction),
       ),
+      if (s.busy)
+        const Padding(
+          padding: EdgeInsets.only(top: Space.md),
+          child: LinearProgressIndicator(),
+        ),
     ];
   }
 

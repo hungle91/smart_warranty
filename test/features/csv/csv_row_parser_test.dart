@@ -190,4 +190,24 @@ void main() {
   test('a missing mapped cell reads as empty', () {
     expect(_draft(['TV']).item.name, 'TV');
   });
+
+  test(
+    'parseCsvRows skips blank rows, numbers rows from 2, lowercases ids',
+    () {
+      const mapping = CsvMapping({CsvField.name: 0, CsvField.id: 1});
+      final parsed = parseCsvRows(
+        [
+          ['', ''],
+          ['TV', '0A1B2C3D-0000-4000-8000-00000000ABCD'],
+          ['', 'orphan'],
+        ],
+        mapping,
+        fallbackCurrency: 'VND',
+        today: _today,
+      );
+      expect(parsed.invalid.single.row, 4);
+      expect(parsed.drafts.single.draft.item.name, 'TV');
+      expect(parsed.drafts.single.id, '0a1b2c3d-0000-4000-8000-00000000abcd');
+    },
+  );
 }
