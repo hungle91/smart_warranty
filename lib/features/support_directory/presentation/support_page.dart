@@ -26,8 +26,8 @@ class SupportPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final items = ref.watch(itemsProvider);
-    final item = items.value?.where((i) => i.id == itemId).firstOrNull;
+    final watched = ref.watch(watchedItemProvider(itemId));
+    final item = watched.value;
     final brand = item?.brand?.trim();
     final country = ref.watch(supportCountryProvider);
     return Scaffold(
@@ -42,9 +42,11 @@ class SupportPage extends ConsumerWidget {
           const SizedBox(width: Space.lg),
         ],
       ),
-      body: items.hasError
-          ? ErrorState(onRetry: () => ref.invalidate(itemsProvider))
-          : !items.hasValue
+      body: watched.hasError
+          ? ErrorState(
+              onRetry: () => ref.invalidate(watchedItemProvider(itemId)),
+            )
+          : !watched.hasValue
           ? const Center(child: CircularProgressIndicator())
           : item == null
           ? DeadEndState(message: l.loadErrNotFound)

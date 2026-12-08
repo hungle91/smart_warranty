@@ -32,7 +32,7 @@ abstract class Item with _$Item {
     DateTime? updatedAt,
     DateTime? deletedAt,
     @Default(0) int rev,
-    @Default(true) bool fieldsReadable,
+    @Default(true) bool encryptedFieldsLoaded,
   }) = _Item;
 
   bool get isNew => id.isEmpty;

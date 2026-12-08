@@ -25,7 +25,20 @@ abstract interface class ItemRepository {
   /// Ids of every item row, deleted ones included.
   Future<Set<String>> allIds();
   Future<Result<Item>> get(String id);
+
+  /// One live item with its encrypted fields, null once it is deleted. A field
+  /// that cannot be decrypted is left out instead of failing the stream.
+  Stream<Item?> watchOne(String id);
+
+  /// The list streams ([watchAll], [watchList], [watchDeleted]) never decrypt:
+  /// their items come without serial, invoice number and notes, and cannot be
+  /// passed to [update].
   Stream<List<Item>> watchAll();
+
+  /// The live items with their encrypted fields, read once: every one, newest
+  /// first, or those [query] selects in its order. A field that cannot be
+  /// decrypted is left out.
+  Future<List<Item>> loadFull([ItemQuery? query]);
 
   Future<int> countLive();
 

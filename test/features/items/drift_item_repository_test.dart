@@ -8,10 +8,28 @@ import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 
 CryptoService crypto() => CryptoService(Uint8List.fromList(List.filled(32, 7)));
+
+class _CountingCrypto extends CryptoService {
+  _CountingCrypto() : super(Uint8List.fromList(List.filled(32, 7)));
+
+  var decrypts = 0;
+
+  @override
+  Future<Result<String>> decryptField(
+    Uint8List blob,
+    String table,
+    String column,
+    String rowId,
+  ) {
+    decrypts++;
+    return super.decryptField(blob, table, column, rowId);
+  }
+}
 
 void main() {
   late AppDatabase db;
@@ -186,7 +204,7 @@ void main() {
   });
 
   test(
-    'crypto failure: writes fail, list hides undecryptable fields',
+    'crypto failure: writes fail, lenient reads leave the fields out',
     () async {
       final saved = ok(await save(draft()));
       final broken = DriftItemRepository(
@@ -204,13 +222,18 @@ void main() {
         ((await broken.get(saved.id)) as Err).failure,
         isA<CryptoFailure>(),
       );
-      final listed = (await broken.watchAll().first).single;
-      expect(listed.name, 'Máy giặt');
-      expect(listed.serial, isNull);
+      for (final item in [
+        (await broken.watchOne(saved.id).first)!,
+        (await broken.loadFull()).single,
+      ]) {
+        expect(item.name, 'Máy giặt');
+        expect(item.serial, isNull);
+        expect(item.encryptedFieldsLoaded, isFalse);
+      }
     },
   );
 
-  test('wrong key makes get fail but list keeps working', () async {
+  test('wrong key makes get fail but watchOne keeps working', () async {
     final saved = ok(await save(draft()));
     final other = DriftItemRepository(
       db,
@@ -218,7 +241,9 @@ void main() {
       clock,
     );
     expect(((await other.get(saved.id)) as Err).failure, isA<CryptoFailure>());
-    expect((await other.watchAll().first).single.serial, isNull);
+    final item = (await other.watchOne(saved.id).first)!;
+    expect(item.name, 'Máy giặt');
+    expect(item.serial, isNull);
   });
 
   test('saving an item with unreadable fields is refused', () async {
@@ -228,10 +253,25 @@ void main() {
       Ok(CryptoService(Uint8List.fromList(List.filled(32, 9)))),
       clock,
     );
-    final listed = (await other.watchAll().first).single;
-    expect(listed.fieldsReadable, isFalse);
-    expect(((await other.update(listed)) as Err).failure, isA<CryptoFailure>());
+    final unreadable = (await other.watchOne(saved.id).first)!;
+    expect(unreadable.encryptedFieldsLoaded, isFalse);
+    expect(
+      ((await other.update(unreadable)) as Err).failure,
+      isA<CryptoFailure>(),
+    );
     expect(ok(await repo.get(saved.id)).serial, 'SN-001');
+  });
+
+  test('saving an item taken from a list is refused', () async {
+    final saved = ok(await save(draft()));
+    final listed = (await repo.watchAll().first).single;
+    expect(
+      ((await repo.update(listed.copyWith(name: 'Khác'))) as Err).failure,
+      isA<CryptoFailure>(),
+    );
+    final kept = ok(await repo.get(saved.id));
+    expect(kept.name, 'Máy giặt');
+    expect(kept.serial, 'SN-001');
   });
 
   test('repeated softDelete keeps the first deleted_at and rev', () async {
@@ -288,6 +328,111 @@ void main() {
     )..where((t) => t.id.equals(got.id))).getSingle();
     expect(row.serialHash, isNull);
     expect(row.warrantyEnd, isNull);
+  });
+
+  group('encrypted fields', () {
+    late _CountingCrypto counting;
+    late DriftItemRepository counted;
+
+    setUp(() {
+      counting = _CountingCrypto();
+      counted = DriftItemRepository(db, Ok(counting), clock);
+    });
+
+    ItemQuery query({String text = ''}) => ItemQuery(
+      today: DateTime.utc(2026, 6, 15),
+      expiringSoonDays: 30,
+      primaryCurrency: 'VND',
+      text: text,
+    );
+
+    test('list streams leave them unread', () async {
+      ok(await save(draft(name: 'Tủ lạnh')));
+      final gone = ok(await save(draft()));
+      ok(await repo.softDelete(gone.id));
+
+      final listed = [
+        ...await counted.watchAll().first,
+        ...await counted.watchList(query()).first,
+        ...await counted.watchDeleted().first,
+      ];
+
+      expect(listed.map((i) => i.name), ['Tủ lạnh', 'Tủ lạnh', 'Máy giặt']);
+      for (final item in listed) {
+        expect(item.serial, isNull);
+        expect(item.invoiceNo, isNull);
+        expect(item.notes, isNull);
+        expect(item.encryptedFieldsLoaded, isFalse);
+      }
+      expect(counting.decrypts, 0);
+    });
+
+    test('watchOne reads them for that item only', () async {
+      final saved = ok(await save(draft()));
+      ok(await save(draft(name: 'Tủ lạnh')));
+
+      final item = (await counted.watchOne(saved.id).first)!;
+
+      expect(item.serial, 'SN-001');
+      expect(item.invoiceNo, 'INV-9');
+      expect(item.notes, 'mua ở siêu thị');
+      expect(item.encryptedFieldsLoaded, isTrue);
+      expect(counting.decrypts, 3);
+    });
+
+    test('watchOne follows the item until it is deleted', () async {
+      final saved = ok(await save(draft()));
+      expect(await repo.watchOne('nope').first, isNull);
+      expectLater(
+        repo.watchOne(saved.id).map((i) => i?.remindersEnabled),
+        emitsInOrder([true, false, null]),
+      );
+
+      await Future<void>.delayed(Duration.zero);
+      ok(await repo.setRemindersEnabled(saved.id, false));
+      await Future<void>.delayed(Duration.zero);
+      ok(await repo.softDelete(saved.id));
+    });
+
+    test('loadFull reads them for every live item, newest first', () async {
+      ok(await save(draft(name: 'Tủ lạnh')));
+      now = now.add(const Duration(hours: 1));
+      ok(await save(draft()));
+      final gone = ok(await save(draft(name: 'Lò vi sóng')));
+      ok(await repo.softDelete(gone.id));
+
+      final all = await counted.loadFull();
+
+      expect(all.map((i) => i.name), ['Máy giặt', 'Tủ lạnh']);
+      expect(all.map((i) => i.serial), ['SN-001', 'SN-001']);
+      expect(all.every((i) => i.encryptedFieldsLoaded), isTrue);
+      expect(counting.decrypts, 6);
+    });
+
+    test('loadFull narrows to a query', () async {
+      ok(await save(draft(name: 'Tủ lạnh')));
+      ok(await save(draft()));
+
+      final found = await repo.loadFull(query(text: 'tu lanh'));
+
+      expect(found.map((i) => i.name), ['Tủ lạnh']);
+      expect(found.single.notes, 'mua ở siêu thị');
+    });
+
+    test('loadFull leaves out a field it cannot decrypt', () async {
+      ok(await save(draft()));
+      final other = DriftItemRepository(
+        db,
+        Ok(CryptoService(Uint8List.fromList(List.filled(32, 9)))),
+        clock,
+      );
+
+      final item = (await other.loadFull()).single;
+
+      expect(item.name, 'Máy giặt');
+      expect(item.serial, isNull);
+      expect(item.encryptedFieldsLoaded, isFalse);
+    });
   });
 
   group('findByBarcode', () {

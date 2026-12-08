@@ -43,7 +43,7 @@ class CsvExportService {
     File? file;
     try {
       final now = clock();
-      final all = await items.watchAll().first;
+      final all = await items.loadFull();
       final categoryNames = await _names(categories, displayName);
       final text = exporter.export(
         all,

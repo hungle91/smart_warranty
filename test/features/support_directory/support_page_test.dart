@@ -53,10 +53,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          itemsProvider.overrideWith(
-            (ref) => Stream.value([
-              if (!deleted) Item(id: 'i1', name: 'Tủ lạnh', brand: brand),
-            ]),
+          watchedItemProvider.overrideWith(
+            (ref, id) => Stream.value(
+              deleted ? null : Item(id: 'i1', name: 'Tủ lạnh', brand: brand),
+            ),
           ),
           initialSettingsProvider.overrideWithValue(settings),
           deviceLocaleProvider.overrideWithValue(device),
@@ -175,10 +175,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          itemsProvider.overrideWith(
-            (ref) => Stream.value([
+          watchedItemProvider.overrideWith(
+            (ref, id) => Stream.value(
               Item(id: 'i1', name: 'Kühlschrank', brand: 'Bosch'),
-            ]),
+            ),
           ),
           initialSettingsProvider.overrideWithValue(const {}),
           deviceLocaleProvider.overrideWithValue('de_DE'),

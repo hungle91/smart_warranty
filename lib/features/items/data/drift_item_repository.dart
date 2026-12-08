@@ -28,6 +28,11 @@ class DriftItemRepository implements ItemRepository {
 
   static const _table = 'items';
 
+  CryptoService? get _cryptoOrNull {
+    final crypto = _crypto;
+    return crypto is Ok<CryptoService> ? crypto.value : null;
+  }
+
   Future<Result<T>> _guard<T>(Future<Result<T>> Function() body) async {
     try {
       return await body();
@@ -94,8 +99,8 @@ class DriftItemRepository implements ItemRepository {
   Future<Result<Item>> update(Item item) => _guard(() async {
     final crypto = _crypto;
     if (crypto is Err<CryptoService>) return Err(crypto.failure);
-    if (!item.fieldsReadable) {
-      return const Err(CryptoFailure('item has unreadable encrypted fields'));
+    if (!item.encryptedFieldsLoaded) {
+      return const Err(CryptoFailure('item without its encrypted fields'));
     }
     final existing = await _row(item.id);
     if (existing == null || existing.deletedAt != null) {
@@ -161,12 +166,28 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
-  Stream<List<Item>> watchAll() {
+  Stream<Item?> watchOne(String id) {
+    final service = _cryptoOrNull;
     final query = _db.select(_db.items)
-      ..where((t) => t.deletedAt.isNull())
-      ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
-    return query.watch().asyncMap(_toItems);
+      ..where((t) => t.id.equals(id) & t.deletedAt.isNull());
+    return query.watchSingleOrNull().asyncMap(
+      (row) async => row == null ? null : _toItemLenient(row, service),
+    );
   }
+
+  @override
+  Stream<List<Item>> watchAll() => _live().watch().map(_listed);
+
+  @override
+  Future<List<Item>> loadFull([ItemQuery? query]) async {
+    final service = _cryptoOrNull;
+    final rows = await (query == null ? _live() : await _matching(query)).get();
+    return [for (final row in rows) await _toItemLenient(row, service)];
+  }
+
+  SimpleSelectStatement<$ItemsTable, ItemRow> _live() => _db.select(_db.items)
+    ..where((t) => t.deletedAt.isNull())
+    ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]);
 
   @override
   Future<int> countLive() async {
@@ -185,11 +206,17 @@ class DriftItemRepository implements ItemRepository {
         (t) => t.deletedAt.isBiggerThanValue(cutoff.millisecondsSinceEpoch),
       )
       ..orderBy([(t) => OrderingTerm.desc(t.deletedAt)]);
-    return query.watch().asyncMap(_toItems);
+    return query.watch().map(_listed);
   }
 
   @override
   Stream<List<Item>> watchList(ItemQuery q) async* {
+    yield* (await _matching(q)).watch().map(_listed);
+  }
+
+  Future<SimpleSelectStatement<$ItemsTable, ItemRow>> _matching(
+    ItemQuery q,
+  ) async {
     final crypto = _crypto;
     final text = q.text.trim();
     final serialHash = text.isEmpty || crypto is! Ok<CryptoService>
@@ -198,7 +225,7 @@ class DriftItemRepository implements ItemRepository {
     final tokens = searchTokens(text);
     final today = toEpochDay(q.today);
 
-    final query = _db.select(_db.items)
+    return _db.select(_db.items)
       ..where((t) {
         Expression<bool> match = const Constant(true);
         if (tokens.isNotEmpty) {
@@ -221,7 +248,6 @@ class DriftItemRepository implements ItemRepository {
       ..orderBy(
         _ordering(q.sort, q.primaryCurrency, today, q.expiringSoonDays),
       );
-    yield* query.watch().asyncMap(_toItems);
   }
 
   @override
@@ -346,11 +372,10 @@ class DriftItemRepository implements ItemRepository {
     ];
   }
 
-  Future<List<Item>> _toItems(List<ItemRow> rows) async {
-    final crypto = _crypto;
-    final service = crypto is Ok<CryptoService> ? crypto.value : null;
-    return [for (final row in rows) await _toItemLenient(row, service)];
-  }
+  List<Item> _listed(List<ItemRow> rows) => [
+    for (final row in rows)
+      itemFromRow(row).copyWith(encryptedFieldsLoaded: false),
+  ];
 
   @override
   Future<Result<void>> softDelete(String id) => _setDeleted(id, deleted: true);
@@ -553,7 +578,7 @@ class DriftItemRepository implements ItemRepository {
       serial: serial,
       invoiceNo: invoice,
       notes: notes,
-    ).copyWith(fieldsReadable: readable);
+    ).copyWith(encryptedFieldsLoaded: readable);
   }
 
   Future<Result<String?>> _dec(

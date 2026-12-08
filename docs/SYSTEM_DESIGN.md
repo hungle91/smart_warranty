@@ -783,6 +783,7 @@ Manifest Android:
 ## 10. Hiệu năng & tài nguyên
 
 - Danh sách dùng `ListView.builder` + `SliverList`. Query Drift có phân trang/stream theo filter. Thumbnail giải mã vào `ImageCache` giới hạn 50 MB, có LRU riêng cho bytes đã giải mã.
+- Stream danh sách (`watchAll`, `watchList`, `watchDeleted`) không giải mã field nhạy cảm (serial, số hóa đơn, ghi chú); chỉ đọc từng Đồ (`get`, `watchOne`, `findByBarcode`) và `loadFull` (CSV, PDF) mới giải mã.
 - Search: `LIKE` theo từng từ trên `search_key` (name/brand/model/retailer đã chuẩn hóa chữ thường, bỏ dấu, nên "tu lanh" tìm được "Tủ Lạnh"). Serial tìm exact qua `serial_hash`. Khi > 10.000 item thì cân nhắc FTS5.
 - Việc nặng (resize ảnh, OCR post-processing, PDF, backup, CSV lớn) chạy trong `Isolate.run`, có progress và cho hủy.
 - Startup:

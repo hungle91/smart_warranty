@@ -100,36 +100,25 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     final l = AppLocalizations.of(context);
     final leaving = _leaving;
     if (leaving != null) return _content(context, leaving);
-    final items = ref.watch(itemsProvider);
-    return items.when(
-      loading: () => Scaffold(
-        appBar: AppBar(),
-        body: const Center(child: CircularProgressIndicator()),
-      ),
-      error: (_, _) => Scaffold(
-        appBar: AppBar(),
-        body: ErrorState(onRetry: () => ref.invalidate(itemsProvider)),
-      ),
-      data: (list) {
-        final item =
-            list.where((i) => i.id == widget.itemId).firstOrNull ?? _fetched();
-        return item == null
-            ? Scaffold(
-                appBar: AppBar(),
-                body: DeadEndState(message: l.loadErrNotFound),
-              )
-            : _content(context, item);
-      },
-    );
-  }
-
-  /// A freshly saved item (Duplicate) can reach this page before the list
-  /// stream has emitted it.
-  Item? _fetched() {
-    final result = ref.watch(itemProvider(widget.itemId)).value;
-    return result is Ok<Item> && result.value.deletedAt == null
-        ? result.value
-        : null;
+    final watched = watchedItemProvider(widget.itemId);
+    return ref
+        .watch(watched)
+        .when(
+          loading: () => Scaffold(
+            appBar: AppBar(),
+            body: const Center(child: CircularProgressIndicator()),
+          ),
+          error: (_, _) => Scaffold(
+            appBar: AppBar(),
+            body: ErrorState(onRetry: () => ref.invalidate(watched)),
+          ),
+          data: (item) => item == null
+              ? Scaffold(
+                  appBar: AppBar(),
+                  body: DeadEndState(message: l.loadErrNotFound),
+                )
+              : _content(context, item),
+        );
   }
 
   Widget _content(BuildContext context, Item item) {

@@ -137,13 +137,10 @@ void main() {
     testWidgets('a failed load can be tried again', (tester) async {
       var calls = 0;
       await pump(tester, const ItemDetailPage(itemId: 'gone'), [
-        itemsProvider.overrideWith(
-          (ref) => ++calls == 1
-              ? Stream<List<Item>>.error(StateError('db'))
-              : Stream.value(const []),
-        ),
-        itemProvider.overrideWith(
-          (ref, id) async => const Err<Item>(NotFoundFailure()),
+        watchedItemProvider.overrideWith(
+          (ref, id) => ++calls == 1
+              ? Stream<Item?>.error(StateError('db'))
+              : Stream.value(null),
         ),
       ]);
       await retry(tester);
@@ -152,10 +149,7 @@ void main() {
     });
 
     List<Override> missing() => [
-      itemsProvider.overrideWith((ref) => Stream.value(const [])),
-      itemProvider.overrideWith(
-        (ref, id) async => const Err<Item>(NotFoundFailure()),
-      ),
+      watchedItemProvider.overrideWith((ref, id) => Stream.value(null)),
     ];
 
     testWidgets('a missing item goes back to the previous page', (
