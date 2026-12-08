@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -244,6 +245,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(lockTitle, findsNothing);
       expect(content, findsOneWidget);
+    });
+  });
+
+  group('system Back while locked', () {
+    testWidgets('leaves the app and keeps the route behind the lock', (
+      tester,
+    ) async {
+      await pump(tester);
+      router.push('/item/x');
+      await tester.pumpAndSettle();
+      auth.result = false;
+      await background(tester, away: const Duration(seconds: 61));
+      expect(lockTitle, findsOneWidget);
+
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          calls.add(call.method);
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(calls, contains('SystemNavigator.pop'));
+      auth.result = true;
+      await tester.tap(find.text('Mở khóa'));
+      await tester.pumpAndSettle();
+      expect(find.text('detail x'), findsOneWidget);
     });
   });
 

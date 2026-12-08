@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +33,15 @@ class _LockGateState extends ConsumerState<LockGate>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  // Registered before the router's own observer (this gate is its ancestor),
+  // so Back never reaches the navigator hidden behind the lock screen.
+  @override
+  Future<bool> didPopRoute() async {
+    if (!ref.read(lockControllerProvider).locked) return false;
+    await SystemNavigator.pop();
+    return true;
   }
 
   @override
