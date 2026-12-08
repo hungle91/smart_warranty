@@ -82,23 +82,37 @@ DateTime fireTimeOf(Reminder reminder) {
 /// What to schedule for the open reminders (design section 6.3): the nearest
 /// [limit] reminders from [now] on, with reminders firing on the same day
 /// merged into one notification.
+///
+/// A reminder of today whose time already passed and that never fired is
+/// planned at its own time too (the gateway moves it just after now): it was
+/// created, or its time set, after that time. [scheduledIds] and [pendingIds]
+/// tell which notifications fired: scheduled but no longer pending.
 List<PlannedNotification> planNotifications({
   required List<ScheduledReminder> reminders,
   required DateTime now,
   required bool hideItemName,
   required NotificationTexts texts,
+  Set<int> scheduledIds = const {},
+  Set<int> pendingIds = const {},
   int limit = notificationWindow,
 }) {
+  final fired = _Fired(scheduledIds, pendingIds);
   final due = [
     for (final d in _dueOf(reminders))
-      if (d.fireAt.isAfter(now)) d,
+      if (d.fireAt.isAfter(now) || fired.missed(d, now)) d,
   ];
   final window = due.take(limit).toList();
   if (window.isNotEmpty && window.length < due.length) {
     final lastDay = window.last.day;
     window.addAll(due.skip(window.length).takeWhile((d) => d.day == lastDay));
   }
-  return _notificationsOf(window, hideItemName: hideItemName, texts: texts);
+  return _notificationsOf(
+    window,
+    hideItemName: hideItemName,
+    texts: texts,
+    // The day's group already fired: a group with the same id would replace it.
+    alone: (d) => fired.missed(d, now) && fired.has(_groupId(d.day)),
+  );
 }
 
 /// The notifications of open reminders that already fired and may still be
@@ -108,23 +122,67 @@ List<PlannedNotification> firedNotifications({
   required List<ScheduledReminder> reminders,
   required DateTime now,
   required Set<int> scheduledIds,
+  required Set<int> pendingIds,
   required bool hideItemName,
   required NotificationTexts texts,
-}) => _notificationsOf(
-  [
+}) {
+  final fired = _Fired(scheduledIds, pendingIds);
+  return _notificationsOf(
+    [
+      for (final d in _dueOf(reminders))
+        if (!d.fireAt.isAfter(now) &&
+            !fired.missed(d, now) &&
+            (scheduledIds.contains(d.source.reminder.notificationId) ||
+                scheduledIds.contains(_groupId(d.day))))
+          d,
+    ],
+    hideItemName: hideItemName,
+    texts: texts,
+    alone: (d) => scheduledIds.contains(d.source.reminder.notificationId),
+  );
+}
+
+/// Ids of the notifications that already showed a reminder of today, so the
+/// ledger keeps them for the day even once they are off screen.
+Set<int> firedTodayIds({
+  required List<ScheduledReminder> reminders,
+  required DateTime now,
+  required Set<int> scheduledIds,
+  required Set<int> pendingIds,
+}) {
+  final fired = _Fired(scheduledIds, pendingIds);
+  final today = toEpochDay(now);
+  return {
     for (final d in _dueOf(reminders))
-      if (!d.fireAt.isAfter(now) &&
-          (scheduledIds.contains(d.source.reminder.notificationId) ||
-              scheduledIds.contains(_groupId(d.day))))
-        d,
-  ],
-  hideItemName: hideItemName,
-  texts: texts,
-);
+      if (d.day == today && !d.fireAt.isAfter(now))
+        ..._shownAs(d).where(fired.has),
+  };
+}
 
 typedef _Due = ({ScheduledReminder source, DateTime fireAt, int day});
 
 int _groupId(int day) => stableNotificationId('group:$day');
+
+/// The ids that may have shown [d]: its own, and its day's group unless the
+/// reminder was written after the group fired.
+Iterable<int> _shownAs(_Due d) => [
+  d.source.reminder.notificationId,
+  if (!d.source.reminder.createdAt.isAfter(d.fireAt)) _groupId(d.day),
+];
+
+class _Fired {
+  const _Fired(this.scheduled, this.pending);
+
+  final Set<int> scheduled;
+  final Set<int> pending;
+
+  bool has(int id) => scheduled.contains(id) && !pending.contains(id);
+
+  bool missed(_Due d, DateTime now) =>
+      !d.fireAt.isAfter(now) &&
+      d.day == toEpochDay(now) &&
+      !_shownAs(d).any(has);
+}
 
 List<_Due> _dueOf(List<ScheduledReminder> reminders) {
   final due = <_Due>[
@@ -172,8 +230,10 @@ List<PlannedNotification> _notificationsOf(
   List<_Due> window, {
   required bool hideItemName,
   required NotificationTexts texts,
+  required bool Function(_Due) alone,
 }) {
-  final byDay = <int, List<_Due>>{};
+  // Keyed by day for a group, by reminder id for one shown alone.
+  final byDay = <Object, List<_Due>>{};
   final planned = <PlannedNotification>[];
   for (final d in window) {
     final r = d.source.reminder;
@@ -196,14 +256,14 @@ List<PlannedNotification> _notificationsOf(
         ),
       );
     } else {
-      byDay.putIfAbsent(d.day, () => []).add(d);
+      byDay.putIfAbsent(alone(d) ? r.id : d.day, () => []).add(d);
     }
   }
-  for (final entry in byDay.entries) {
-    final group = entry.value;
+  for (final group in byDay.values) {
+    final day = group.first.day;
     final fireAt = group.first.fireAt;
     int daysLeft(ScheduledReminder s) =>
-        s.warrantyEnd == null ? 0 : s.warrantyEnd! - entry.key;
+        s.warrantyEnd == null ? 0 : s.warrantyEnd! - day;
     if (group.length == 1) {
       final s = group.single.source;
       final r = s.reminder;
@@ -240,7 +300,7 @@ List<PlannedNotification> _notificationsOf(
     } else {
       planned.add(
         PlannedNotification(
-          id: _groupId(entry.key),
+          id: _groupId(day),
           fireAt: fireAt,
           title: texts.groupTitle(group.length),
           body: hideItemName

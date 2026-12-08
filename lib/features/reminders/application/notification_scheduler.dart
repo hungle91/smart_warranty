@@ -56,16 +56,18 @@ class NotificationScheduler {
     final words = await texts();
     final open = await source.openReminders();
     final hide = await hideItemName();
+    final zone = await gateway.timeZoneName();
+    final known = await ledger.read();
+    final pending = await gateway.pendingIds();
     final upcoming = planNotifications(
       reminders: open,
       now: now,
       hideItemName: hide,
       texts: words,
+      scheduledIds: known.keys.toSet(),
+      pendingIds: pending,
     );
     final planned = [...upcoming, ?await backupReminder?.call(now, words)];
-    final zone = await gateway.timeZoneName();
-    final known = await ledger.read();
-    final pending = await gateway.pendingIds();
     final wanted = {for (final n in planned) n.id: _fingerprint(n, zone)};
     // A notification that fired stays on screen until its reminder closes or
     // what it says changes (App Lock, rename, language).
@@ -74,20 +76,34 @@ class NotificationScheduler {
         reminders: open,
         now: now,
         scheduledIds: known.keys.toSet(),
+        pendingIds: pending,
         hideItemName: hide,
         texts: words,
       ))
         if (!wanted.containsKey(n.id) && known[n.id] == _fingerprint(n, zone))
           n.id: known[n.id]!,
     };
+    // Removed from screen but kept until the day ends, so a reminder of today
+    // that already showed is not caught up again.
+    final firedToday = <int, String>{
+      for (final id in firedTodayIds(
+        reminders: open,
+        now: now,
+        scheduledIds: known.keys.toSet(),
+        pendingIds: pending,
+      ))
+        if (!wanted.containsKey(id) && !shown.containsKey(id)) id: _offScreen,
+    };
 
     for (final id in {...known.keys, ...pending}) {
-      if (!wanted.containsKey(id) && !shown.containsKey(id)) {
+      if (!wanted.containsKey(id) &&
+          !shown.containsKey(id) &&
+          (known[id] != _offScreen || pending.contains(id))) {
         await gateway.cancel(id);
       }
     }
     final reminderNotificationIds = {for (final n in upcoming) n.id};
-    final scheduled = <int, String>{...shown};
+    final scheduled = <int, String>{...firedToday, ...shown};
     for (final n in planned) {
       final fingerprint = wanted[n.id]!;
       final upToDate = known[n.id] == fingerprint && pending.contains(n.id);
@@ -109,6 +125,8 @@ class NotificationScheduler {
     }
     await ledger.write(scheduled);
   }
+
+  static const _offScreen = '';
 
   String _fingerprint(PlannedNotification n, String zone) {
     final parts = [

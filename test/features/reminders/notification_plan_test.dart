@@ -69,11 +69,15 @@ void main() {
     List<ScheduledReminder> rs, {
     bool hide = false,
     int limit = notificationWindow,
+    Set<int> scheduled = const {},
+    Set<int> pending = const {},
   }) => planNotifications(
     reminders: rs,
     now: now,
     hideItemName: hide,
     texts: texts,
+    scheduledIds: scheduled,
+    pendingIds: pending,
     limit: limit,
   );
 
@@ -94,13 +98,17 @@ void main() {
     expect(result.last.fireAt, DateTime(2026, 6, 16 + 49, 9));
   });
 
-  test('closed reminders and times already past are left out', () {
-    final result = plan([
-      reminder('a', 0, end: today + 5, status: ReminderStatus.done),
-      reminder('b', 0, end: today + 5, status: ReminderStatus.dismissed),
-      reminder('c', 0, end: today, timeOfDay: 480),
-      reminder('d', 0, end: today, timeOfDay: 720),
-    ]);
+  test('closed reminders and times that passed and fired are left out', () {
+    final c = reminder('c', 0, end: today, timeOfDay: 480);
+    final result = plan(
+      [
+        reminder('a', 0, end: today + 5, status: ReminderStatus.done),
+        reminder('b', 0, end: today + 5, status: ReminderStatus.dismissed),
+        c,
+        reminder('d', 0, end: today, timeOfDay: 720),
+      ],
+      scheduled: {c.reminder.notificationId},
+    );
     expect(result.map((n) => n.payload), ['sw://item/d?r=warranty%3Ad%3A0']);
   });
 
@@ -251,5 +259,55 @@ void main() {
     );
     expect(result.single.title, 'HT');
     expect(result.single.body, 'HCB');
+  });
+
+  group('a reminder of today whose time passed', () {
+    test('is planned at its time when it never fired', () {
+      final result = plan([reminder('a', 0, end: today)]);
+      expect(result.single.fireAt, DateTime(2026, 6, 15, 9));
+      expect(result.single.id, reminder('a', 0).reminder.notificationId);
+    });
+
+    test('is planned when its alarm is still pending', () {
+      final a = reminder('a', 0, end: today, timeOfDay: 480);
+      final id = a.reminder.notificationId;
+      final result = plan([a], scheduled: {id}, pending: {id});
+      expect(result.single.fireAt, DateTime(2026, 6, 15, 8));
+    });
+
+    test('is left out when its day group fired', () {
+      final group = stableNotificationId('group:$today');
+      expect(plan([reminder('a', 0, end: today)], scheduled: {group}), isEmpty);
+    });
+
+    test('created after its day group fired shows alone', () {
+      final group = stableNotificationId('group:$today');
+      final late = reminder('a', 0, end: today);
+      final added = ScheduledReminder(
+        reminder: late.reminder.copyWith(
+          createdAt: DateTime(2026, 6, 15, 9, 30),
+        ),
+        itemName: late.itemName,
+        warrantyEnd: late.warrantyEnd,
+      );
+      final result = plan(
+        [
+          added,
+          reminder('b', 0, end: today + 1),
+          reminder('c', 0, end: today + 1),
+        ],
+        scheduled: {group},
+      );
+      expect(result.first.id, late.reminder.notificationId);
+      expect(result.first.lines, isEmpty);
+    });
+
+    test('of an earlier day is not caught up', () {
+      expect(plan([reminder('a', 0, end: today - 1)]), isEmpty);
+    });
+
+    test('a custom one is caught up too', () {
+      expect(plan([custom('a', due: today)]).single.title, 'Clean');
+    });
   });
 }

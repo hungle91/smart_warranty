@@ -319,6 +319,76 @@ void main() {
     });
   });
 
+  group('a reminder of today whose time passed before it was planned', () {
+    test('is caught up once and then stays on screen', () async {
+      final a = reminder('a', 0);
+      source.reminders = [a];
+      await scheduler.run();
+      expect(gateway.scheduled, [a.reminder.notificationId]);
+      gateway.pending.clear();
+      gateway.scheduled.clear();
+      await scheduler.run();
+      expect(gateway.scheduled, isEmpty);
+      expect(gateway.cancelled, isEmpty);
+    });
+
+    test('is not caught up again once removed from screen', () async {
+      source.reminders = [reminder('a', 0)];
+      await scheduler.run();
+      gateway.pending.clear();
+      hide = true;
+      await scheduler.run();
+      gateway.scheduled.clear();
+      gateway.cancelled.clear();
+      hide = false;
+      await scheduler.run();
+      expect(gateway.scheduled, isEmpty);
+      expect(gateway.cancelled, isEmpty);
+    });
+
+    test('is caught up when its time moves before now', () async {
+      final a = reminder('a', 0);
+      clockNow = DateTime(2026, 6, 15, 8);
+      source.reminders = [a];
+      await scheduler.run();
+      gateway.scheduled.clear();
+      clockNow = DateTime(2026, 6, 15, 8, 30);
+      source.reminders = [
+        ScheduledReminder(
+          reminder: a.reminder.copyWith(timeOfDay: 480),
+          itemName: a.itemName,
+          warrantyEnd: a.warrantyEnd,
+        ),
+      ];
+      await scheduler.run();
+      expect(gateway.scheduled, [a.reminder.notificationId]);
+      expect(gateway.pending.values.single.fireAt, DateTime(2026, 6, 15, 8));
+    });
+
+    test('added after its day group fired shows alone', () async {
+      clockNow = DateTime(2026, 6, 15, 8);
+      source.reminders = [reminder('a', 0), reminder('b', 0)];
+      await scheduler.run();
+      final group = gateway.pending.keys.single;
+      gateway.pending.clear();
+      gateway.scheduled.clear();
+      clockNow = now;
+      final c = reminder('c', 0);
+      source.reminders = [
+        ...source.reminders,
+        ScheduledReminder(
+          reminder: c.reminder.copyWith(createdAt: now),
+          itemName: c.itemName,
+          warrantyEnd: c.warrantyEnd,
+        ),
+      ];
+      await scheduler.run();
+      expect(gateway.cancelled, isEmpty);
+      expect(gateway.scheduled, [c.reminder.notificationId]);
+      expect(ledger.data.keys, containsAll([group, c.reminder.notificationId]));
+    });
+  });
+
   test('an alarm that Doze delayed past its time is kept', () async {
     clockNow = DateTime(2026, 6, 15, 8);
     source.reminders = [reminder('a', 0)];

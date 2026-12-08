@@ -114,16 +114,19 @@ class LocalNotificationGateway implements NotificationGateway {
   Future<void> schedule(PlannedNotification notification) async {
     await _ensureReady();
     final at = notification.fireAt;
+    final wanted = tz.TZDateTime(
+      tz.local,
+      at.year,
+      at.month,
+      at.day,
+      at.hour,
+      at.minute,
+    );
+    // A missed reminder of today keeps its own time in the plan.
+    final soonest = tz.TZDateTime.now(tz.local).add(const Duration(minutes: 1));
     await _plugin.zonedSchedule(
       id: notification.id,
-      scheduledDate: tz.TZDateTime(
-        tz.local,
-        at.year,
-        at.month,
-        at.day,
-        at.hour,
-        at.minute,
-      ),
+      scheduledDate: wanted.isAfter(soonest) ? wanted : soonest,
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           notification.channel.name,
