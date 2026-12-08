@@ -249,6 +249,15 @@ void main() {
         await s.readToCache('../../x', 'attachments/$abc.enc', 'pdf'),
         isA<Err<File>>(),
       );
+      final reader = await s.detachedReader();
+      await expectLater(
+        reader.blob(abc, '../outside.enc').toList(),
+        throwsA(isA<FileSystemException>()),
+      );
+      await expectLater(
+        reader.thumbnail(abc, '../outside.enc'),
+        throwsA(isA<FileSystemException>()),
+      );
       await s.delete(['../outside.enc']);
       expect(outside.readAsBytesSync(), [1, 2, 3]);
     });

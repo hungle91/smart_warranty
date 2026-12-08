@@ -64,7 +64,7 @@ class BackupFileRef {
 }
 
 /// Everything small enough to hold at once. Attachment bytes are not here:
-/// they are read one at a time through [BackupSource.openFile].
+/// they are read one at a time through a [BackupFileReader].
 class BackupData {
   const BackupData({
     required this.schemaVersion,
@@ -85,6 +85,9 @@ class BackupData {
   Map<String, int> get counts => {
     for (final e in tables.entries) e.key: e.value.length,
   };
+
+  /// ZIP entries of the backup: one per table and file, and the manifest.
+  int get entryCount => tables.length + files.length + 1;
 }
 
 class BackupEstimate {
@@ -101,13 +104,40 @@ class BackupEstimate {
   bool get exceedsSoftLimit => bytes > backupSoftLimitBytes;
 }
 
+/// Reads attachment bytes for a backup. It is sent to the worker isolate and
+/// runs there, so it may hold only what an isolate can be sent.
+abstract interface class BackupFileReader {
+  /// Bytes of one attachment, or its thumbnail when [BackupFileRef.thumbnail]
+  /// says so, in pieces.
+  Stream<List<int>> open(BackupFileRef file);
+}
+
 abstract interface class BackupSource {
   Future<Result<BackupData>> read(BackupOptions options);
 
-  /// Bytes of one attachment, or its thumbnail when [BackupFileRef.thumbnail]
-  /// says so, in pieces.
-  Stream<List<int>> openFile(BackupFileRef file);
+  Future<BackupFileReader> fileReader();
 }
+
+/// What `manifest.json` holds. [files] are the attachments that made it in.
+Map<String, Object> backupManifest({
+  required BackupData data,
+  required String appVersion,
+  required DateTime createdAt,
+  required bool attachmentsIncluded,
+  required List<Map<String, Object>> files,
+}) => {
+  'format': backupFormat,
+  'formatVersion': backupFormatVersion,
+  'schemaVersion': data.schemaVersion,
+  'appVersion': appVersion,
+  'createdAt': createdAt.toUtc().toIso8601String(),
+  'counts': data.counts,
+  'attachmentsIncluded': attachmentsIncluded,
+  // Each file says whether it is a thumbnail; this summary is what app
+  // versions before the per-file flag read.
+  'thumbnailsOnly': files.any((f) => f['thumbnail'] == true),
+  'files': files,
+};
 
 sealed class BackupEvent {
   const BackupEvent();

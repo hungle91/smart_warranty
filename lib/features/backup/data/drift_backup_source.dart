@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import '../../../core/crypto/crypto_service.dart';
 import '../../../core/db/app_database.dart';
@@ -151,19 +150,33 @@ class DriftBackupSource implements BackupSource {
   }
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file) async* {
+  Future<BackupFileReader> fileReader() async {
     final store = _store;
-    if (store is! Ok<AttachmentStore>) {
-      throw StateError('attachment store unavailable');
+    if (store is! Ok<AttachmentStore>) return const _FileReader(null);
+    try {
+      return _FileReader(await store.value.detachedReader());
+    } on Object {
+      return const _FileReader(null);
     }
+  }
+}
+
+class _FileReader implements BackupFileReader {
+  const _FileReader(this._files);
+
+  /// Null when the store or its key cannot be used: no file opens then, so
+  /// each one is left out of the backup and counted.
+  final AttachmentReader? _files;
+
+  @override
+  Stream<List<int>> open(BackupFileRef file) async* {
+    final files = _files;
+    if (files == null) throw StateError('attachment store unavailable');
     if (file.thumbnail) {
-      final thumb = await store.value.readThumbnail(file.id, file.thumbPath!);
-      if (thumb is! Ok<Uint8List>) {
-        throw StateError('thumbnail unreadable: ${file.id}');
-      }
-      yield thumb.value;
+      // Whole, so a damaged thumbnail fails before any of it is written.
+      yield await files.thumbnail(file.id, file.thumbPath!);
     } else {
-      yield* store.value.openRead(file.id, file.blobPath);
+      yield* files.blob(file.id, file.blobPath);
     }
   }
 }

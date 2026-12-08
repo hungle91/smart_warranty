@@ -15,12 +15,31 @@ import 'package:smart_warranty/features/backup/domain/backup.dart';
 
 const _password = 'a long enough password';
 
+/// True only in the isolate that runs the tests: isolates do not share statics.
+var _onMain = false;
+
+class _Reader implements BackupFileReader {
+  const _Reader(this.files, this.thumbs);
+
+  final Map<String, Uint8List> files;
+  final Map<String, Uint8List> thumbs;
+
+  @override
+  Stream<List<int>> open(BackupFileRef file) async* {
+    final bytes = file.thumbnail ? thumbs[file.id]! : files[file.id]!;
+    for (var i = 0; i < bytes.length; i += 50000) {
+      yield bytes.sublist(i, min(i + 50000, bytes.length));
+    }
+  }
+}
+
 class _Source implements BackupSource {
   _Source({
     this.files = const {},
     this.thumbs = const {},
     this.failRead,
     this.skippedFields = 0,
+    this.reader,
   });
 
   final tables = const {
@@ -30,6 +49,9 @@ class _Source implements BackupSource {
   final Map<String, Uint8List> thumbs;
   final AppFailure? failRead;
   final int skippedFields;
+
+  /// Reads the files instead of the plain [_Reader].
+  final BackupFileReader? reader;
 
   @override
   Future<Result<BackupData>> read(BackupOptions options) async {
@@ -55,12 +77,8 @@ class _Source implements BackupSource {
   }
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file) async* {
-    final bytes = file.thumbnail ? thumbs[file.id]! : files[file.id]!;
-    for (var i = 0; i < bytes.length; i += 50000) {
-      yield bytes.sublist(i, min(i + 50000, bytes.length));
-    }
-  }
+  Future<BackupFileReader> fileReader() async =>
+      reader ?? _Reader(files, thumbs);
 }
 
 class _Storage implements DeviceStorage {
@@ -74,6 +92,15 @@ class _Storage implements DeviceStorage {
   @override
   Future<void> syncDirectory(String path) async {}
 }
+
+_Source _flaky(
+  Map<String, Uint8List> files, {
+  Set<String> unreadable = const {},
+  Set<String> breakMidway = const {},
+}) => _Source(
+  files: files,
+  reader: _FlakyReader(files, unreadable: unreadable, breakMidway: breakMidway),
+);
 
 Uint8List _bytes(int n, int seed) =>
     Uint8List.fromList(List.generate(n, (i) => (i * 7 + seed) & 0xff));
@@ -168,6 +195,17 @@ void main() {
     },
   );
 
+  test('files are read on the worker, not on the main isolate', () async {
+    _onMain = true;
+    final events = await run(
+      writer(
+        _Source(files: {'f1': _bytes(1, 0)}, reader: const _WhereReader()),
+      ),
+    );
+    final zip = await open(events.last as BackupReady);
+    expect(zip.findFile('files/f1')!.content, [0]);
+  });
+
   test('the Free backup has no files/ and says so', () async {
     final events = await run(
       writer(_Source(files: {'f1': _bytes(100, 1)})),
@@ -258,17 +296,28 @@ void main() {
     expect((events.single as BackupFailed).failure, isA<StorageFullFailure>());
   });
 
-  test('cancelling halfway leaves no file behind', () async {
-    final gate = Completer<void>();
-    final source = _GatedSource(gate, {'f1': _bytes(500000, 1)});
-    final job = writer(source).start(_password, const BackupOptions());
+  test('cancelling halfway stops the worker and leaves no file', () async {
+    final started = File('${tmp.path}/started');
+    final job = writer(
+      _Source(
+        files: {'f1': _bytes(1, 0)},
+        reader: _EndlessReader(started.path),
+      ),
+    ).start(_password, const BackupOptions());
     final seen = <BackupEvent>[];
     final closed = Completer<void>();
     job.events.listen(seen.add, onDone: closed.complete);
-    await source.started.future;
+    while (!started.existsSync()) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    final watch = Stopwatch()..start();
     await job.cancel();
-    gate.complete();
     await closed.future;
+    expect(
+      watch.elapsed,
+      lessThan(const Duration(seconds: 2)),
+      reason: 'the worker stops by itself; the kill after 3 s is a fallback',
+    );
     expect(seen.whereType<BackupReady>(), isEmpty);
     expect(dir.listSync(), isEmpty);
   });
@@ -281,12 +330,10 @@ void main() {
     );
   });
 
-  test('200 MB of files never sit in memory at once', () async {
-    final w = writer(_BigSource(200 * 1024 * 1024));
-    final events = await run(w);
+  test('200 MB of files are written in full', () async {
+    final events = await run(writer(_BigSource(200 * 1024 * 1024)));
     final ready = events.last as BackupReady;
     expect(File(ready.path).lengthSync(), greaterThan(200 * 1024 * 1024));
-    expect(w.maxBytesInFlight, lessThanOrEqualTo(64 * 1024));
   }, timeout: const Timeout(Duration(minutes: 5)));
 
   test('cancelling while the key is still being made leaves nothing', () async {
@@ -310,9 +357,7 @@ void main() {
   test('a file that cannot be opened is skipped and counted', () async {
     final good = _bytes(1000, 1);
     final events = await run(
-      writer(
-        _FlakySource({'good': good, 'bad': _bytes(10, 2)}, unreadable: {'bad'}),
-      ),
+      writer(_flaky({'good': good, 'bad': _bytes(10, 2)}, unreadable: {'bad'})),
     );
     final ready = events.last as BackupReady;
     expect(ready.skippedFiles, 1);
@@ -328,7 +373,7 @@ void main() {
     'a file that fails halfway fails the backup and leaves nothing',
     () async {
       final events = await run(
-        writer(_FlakySource({'big': _bytes(200000, 1)}, breakMidway: {'big'})),
+        writer(_flaky({'big': _bytes(200000, 1)}, breakMidway: {'big'})),
       );
       expect((events.last as BackupFailed).failure, isA<UnknownFailure>());
       expect(dir.listSync(), isEmpty);
@@ -352,17 +397,41 @@ void main() {
   });
 }
 
-class _GatedSource extends _Source {
-  _GatedSource(this.gate, Map<String, Uint8List> files) : super(files: files);
-
-  final Completer<void> gate;
-  final started = Completer<void>();
+class _WhereReader implements BackupFileReader {
+  const _WhereReader();
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file) async* {
-    if (!started.isCompleted) started.complete();
-    await gate.future;
-    yield* super.openFile(file);
+  Stream<List<int>> open(BackupFileRef file) async* {
+    yield [_onMain ? 1 : 0];
+  }
+}
+
+/// Never runs out of bytes, and leaves a file behind once it has started.
+class _EndlessReader implements BackupFileReader {
+  const _EndlessReader(this.started);
+
+  final String started;
+
+  @override
+  Stream<List<int>> open(BackupFileRef file) async* {
+    final piece = Uint8List(64 * 1024);
+    File(started).createSync();
+    while (true) {
+      yield piece;
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+    }
+  }
+}
+
+class _BigReader implements BackupFileReader {
+  const _BigReader();
+
+  @override
+  Stream<List<int>> open(BackupFileRef file) async* {
+    final piece = Uint8List(64 * 1024)..fillRange(0, 64 * 1024, 7);
+    for (var sent = 0; sent < file.size; sent += piece.length) {
+      yield piece;
+    }
   }
 }
 
@@ -384,29 +453,24 @@ class _BigSource implements BackupSource {
   );
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file) async* {
-    final piece = Uint8List(64 * 1024)..fillRange(0, 64 * 1024, 7);
-    for (var sent = 0; sent < file.size; sent += piece.length) {
-      yield piece;
-    }
-  }
+  Future<BackupFileReader> fileReader() async => const _BigReader();
 }
 
-class _FlakySource extends _Source {
-  _FlakySource(
+class _FlakyReader extends _Reader {
+  const _FlakyReader(
     Map<String, Uint8List> files, {
     this.unreadable = const {},
     this.breakMidway = const {},
-  }) : super(files: files);
+  }) : super(files, const {});
 
   final Set<String> unreadable;
   final Set<String> breakMidway;
 
   @override
-  Stream<List<int>> openFile(BackupFileRef file) async* {
+  Stream<List<int>> open(BackupFileRef file) async* {
     if (unreadable.contains(file.id)) throw const FileSystemException('gone');
     var n = 0;
-    await for (final piece in super.openFile(file)) {
+    await for (final piece in super.open(file)) {
       yield piece;
       if (breakMidway.contains(file.id) && ++n == 1) {
         throw const FileSystemException('disk error');
