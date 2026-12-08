@@ -6,7 +6,8 @@ abstract final class Env {
   static const revenueCatApiKey = String.fromEnvironment('REVENUECAT_API_KEY');
 
   /// Forces Premium for UI/UX testing on dev builds. Never set in prod.
-  static const forcePremium = bool.fromEnvironment('FORCE_PREMIUM');
+  static const forcePremium =
+      isDevFlavor && bool.fromEnvironment('FORCE_PREMIUM');
   static const supportCdnBase = String.fromEnvironment('SUPPORT_CDN_BASE');
   static const supportEmail = String.fromEnvironment(
     'SUPPORT_EMAIL',
