@@ -317,14 +317,13 @@ class ReportExportController extends Notifier<ReportExportState> {
 
   Future<List<Item>> _items() => ref
       .read(itemRepositoryProvider)
-      .watchList(
+      .loadFull(
         _scope.toQuery(
           today: ref.read(todayProvider),
           expiringSoonDays: ref.read(expiringSoonDaysProvider),
           primaryCurrency: ref.read(primaryCurrencyProvider),
         ),
-      )
-      .first;
+      );
 
   void retryPreview() => _schedulePreview(immediately: true);
 

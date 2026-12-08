@@ -88,7 +88,6 @@ void main() {
     String id = 'i1',
     String locale = 'vi',
     Map<String, List<Attachment>> files = const {},
-    bool staleList = false,
     bool failDelete = false,
     Map<String, Uint8List> images = const {},
     FakeReminderStore? reminders,
@@ -175,8 +174,6 @@ void main() {
           ...attachments.overrides,
           ...reminderOverrides(reminders ?? FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(repo),
-          if (staleList)
-            itemsProvider.overrideWith((ref) => Stream.value(const <Item>[])),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),
           ),
@@ -453,6 +450,22 @@ void main() {
       expect(find.text('Đã sao chép số serial'), findsOneWidget);
     });
 
+    testWidgets('stays on screen when the item changes', (tester) async {
+      await pumpDetail(tester, [
+        item(
+          serial: 'SN-ABC-1234',
+          warranty: WarrantyUntil(DateTime(2026, 9, 1)),
+        ),
+      ], locale: 'en');
+      expect(find.text('Warranty reminders: off'), findsNothing);
+
+      await repo.setRemindersEnabled('i1', false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Warranty reminders: off'), findsOneWidget);
+      expect(find.textContaining('••••••1234', findRichText: true), findsOne);
+    });
+
     testWidgets('no serial, no row', (tester) async {
       await pumpDetail(tester, [item()]);
       expect(find.text('Sao chép'), findsNothing);
@@ -642,14 +655,6 @@ void main() {
         'Ảnh & giấy tờ (1)',
       );
       handle.dispose();
-    });
-
-    testWidgets('an item the list has not emitted yet is still shown', (
-      tester,
-    ) async {
-      await pumpDetail(tester, [item()], staleList: true);
-      expect(find.text('Tủ lạnh LG'), findsOneWidget);
-      expect(find.text('Không tìm thấy đồ.'), findsNothing);
     });
 
     testWidgets('a photo that cannot be shown falls back to the icon', (

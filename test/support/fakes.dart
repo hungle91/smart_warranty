@@ -56,6 +56,7 @@ class FakeItemRepo implements ItemRepository {
 
   @override
   Future<Result<Item>> update(Item item) async {
+    if (!item.encryptedFieldsLoaded) return const Err(CryptoFailure());
     updated.add(item);
     final i = _items.indexWhere((e) => e.id == item.id);
     if (i >= 0) {
@@ -84,43 +85,63 @@ class FakeItemRepo implements ItemRepository {
   @override
   Future<int> countLive() async => live.length;
 
-  @override
-  Stream<List<Item>> watchAll() {
-    late StreamController<List<Item>> controller;
+  /// What the list streams of the real repository carry: no encrypted fields.
+  static Item _listed(Item i) => i.copyWith(
+    serial: null,
+    invoiceNo: null,
+    notes: null,
+    encryptedFieldsLoaded: false,
+  );
+
+  Stream<T> _watch<T>(T Function() read) {
+    late StreamController<T> controller;
     StreamSubscription<void>? sub;
-    controller = StreamController<List<Item>>(
+    controller = StreamController<T>(
       onListen: () {
-        controller.add(live);
-        sub = _changes.stream.listen((_) => controller.add(live));
+        controller.add(read());
+        sub = _changes.stream.listen((_) => controller.add(read()));
       },
       onCancel: () => sub?.cancel(),
     );
     return controller.stream;
   }
 
+  var listWatches = 0;
+
   @override
-  Stream<List<Item>> watchDeleted() {
-    List<Item> deleted() =>
-        _items.where((i) => i.deletedAt != null).toList()
-          ..sort((a, b) => b.deletedAt!.compareTo(a.deletedAt!));
-    late StreamController<List<Item>> controller;
-    StreamSubscription<void>? sub;
-    controller = StreamController<List<Item>>(
-      onListen: () {
-        controller.add(deleted());
-        sub = _changes.stream.listen((_) => controller.add(deleted()));
-      },
-      onCancel: () => sub?.cancel(),
-    );
-    return controller.stream;
+  Stream<List<Item>> watchAll() {
+    listWatches++;
+    return _watch(() => live.map(_listed).toList());
   }
+
+  @override
+  Stream<Item?> watchOne(String id) =>
+      _watch(() => live.where((i) => i.id == id).firstOrNull);
+
+  /// Read through a stream so that, like a database read, it is still pending
+  /// after one pump: the export tests act while it runs.
+  @override
+  Future<List<Item>> loadFull([ItemQuery? query]) =>
+      _watch(() => query == null ? live : _select(query)).first;
+
+  @override
+  Stream<List<Item>> watchDeleted() => _watch(
+    () =>
+        _items.where((i) => i.deletedAt != null).map(_listed).toList()
+          ..sort((a, b) => b.deletedAt!.compareTo(a.deletedAt!)),
+  );
 
   final queries = <ItemQuery>[];
 
-  /// A simplified stand-in for the SQL query, enough for widget tests.
   @override
   Stream<List<Item>> watchList(ItemQuery q) {
     queries.add(q);
+    listWatches++;
+    return _watch(() => _select(q).map(_listed).toList());
+  }
+
+  /// A simplified stand-in for the SQL query, enough for widget tests.
+  List<Item> _select(ItemQuery q) {
     final tokens = searchTokens(q.text);
     bool matches(Item i) {
       final key = buildSearchKey(i.name, i.brand, i.model, i.retailer);
@@ -143,25 +164,23 @@ class FakeItemRepo implements ItemRepository {
           classifierOk(q.room, i.roomId);
     }
 
-    return watchAll().map((items) {
-      final found = items.where(matches).toList();
-      if (q.sort == SortMode.expiry) {
-        ExpiryGroup group(Item i) =>
-            expiryGroupOf(i.warrantyEnd, q.today, q.expiringSoonDays);
-        // Soonest end first; once expired, the latest first.
-        int key(Item i) {
-          final days = toEpochDay(i.warrantyEnd!) - toEpochDay(q.today);
-          return days >= 0 ? days : 100000 - days;
-        }
-
-        found.sort((a, b) {
-          final g = group(a).index - group(b).index;
-          if (g != 0 || a.warrantyEnd == null) return g;
-          return key(a) - key(b);
-        });
+    final found = live.where(matches).toList();
+    if (q.sort == SortMode.expiry) {
+      ExpiryGroup group(Item i) =>
+          expiryGroupOf(i.warrantyEnd, q.today, q.expiringSoonDays);
+      // Soonest end first; once expired, the latest first.
+      int key(Item i) {
+        final days = toEpochDay(i.warrantyEnd!) - toEpochDay(q.today);
+        return days >= 0 ? days : 100000 - days;
       }
-      return found;
-    });
+
+      found.sort((a, b) {
+        final g = group(a).index - group(b).index;
+        if (g != 0 || a.warrantyEnd == null) return g;
+        return key(a) - key(b);
+      });
+    }
+    return found;
   }
 
   @override
@@ -169,7 +188,8 @@ class FakeItemRepo implements ItemRepository {
     required DateTime today,
     required int expiringSoonDays,
     required String primaryCurrency,
-  }) => watchAll().map((items) {
+  }) => _watch(() {
+    final items = live;
     var active = 0;
     var soon = 0;
     var expired = 0;

@@ -7,10 +7,14 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/paywall/providers.dart';
 import 'package:smart_warranty/features/settings/presentation/premium_section.dart';
+
+import '../../support/fakes.dart';
 
 class _Fixed extends EntitlementNotifier {
   _Fixed(this.value);
@@ -23,36 +27,45 @@ class _Fixed extends EntitlementNotifier {
 void main() {
   setUpAll(() => initializeDateFormatting('en'));
 
+  late FakeItemRepo repo;
+  late int summaryWatches;
+
   Future<void> pump(
     WidgetTester tester, {
     required Entitlement entitlement,
     PremiumSnapshot? status,
     RestoreResult restore = RestoreResult.none,
     List<Uri>? opened,
-  }) => tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        entitlementProvider.overrideWith(() => _Fixed(entitlement)),
-        premiumStatusProvider.overrideWith((ref) async => status),
-        restorePremiumProvider.overrideWithValue(() async => restore),
-        urlOpenerProvider.overrideWithValue((u) async => opened?.add(u)),
-        itemsProvider.overrideWith(
-          (ref) => Stream.value([
-            for (var i = 0; i < 3; i++) Item(id: '$i', name: 'Item $i'),
-          ]),
-        ),
-      ],
-      child: MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
+  }) {
+    repo = FakeItemRepo(
+      items: [for (var i = 0; i < 3; i++) Item(id: '$i', name: 'Item $i')],
+    );
+    summaryWatches = 0;
+    return tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          entitlementProvider.overrideWith(() => _Fixed(entitlement)),
+          premiumStatusProvider.overrideWith((ref) async => status),
+          restorePremiumProvider.overrideWithValue(() async => restore),
+          urlOpenerProvider.overrideWithValue((u) async => opened?.add(u)),
+          itemRepositoryProvider.overrideWithValue(repo),
+          summaryProvider.overrideWith((ref) {
+            summaryWatches++;
+            return Stream.value(const ItemSummary(total: 3));
+          }),
         ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: const PremiumSection()),
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: const PremiumSection()),
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   testWidgets('Free sees how many free items are used and Upgrade', (
     tester,
@@ -63,6 +76,7 @@ void main() {
     expect(find.text('3/25 free items used'), findsOneWidget);
     expect(find.text('Upgrade'), findsOneWidget);
     expect(find.text('Manage'), findsNothing);
+    expect(repo.listWatches, 0);
   });
 
   testWidgets('the card is one button TalkBack can tap', (tester) async {
@@ -138,6 +152,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Lifetime'), findsOneWidget);
+  });
+
+  testWidgets('Premium reads nothing about the items', (tester) async {
+    await pump(tester, entitlement: Entitlement.premium);
+    await tester.pumpAndSettle();
+    expect(find.text('Manage'), findsOneWidget);
+    expect(repo.listWatches, 0);
+    expect(summaryWatches, 0);
   });
 
   testWidgets('Upgrade moves under the plan text at 200%', (tester) async {

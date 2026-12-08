@@ -36,6 +36,10 @@ final itemProvider = FutureProvider.autoDispose.family<Result<Item>, String>(
   (ref, id) => ref.watch(itemRepositoryProvider).get(id),
 );
 
+final watchedItemProvider = StreamProvider.autoDispose.family<Item?, String>(
+  (ref, id) => ref.watch(itemRepositoryProvider).watchOne(id),
+);
+
 final itemsProvider = StreamProvider.autoDispose<List<Item>>(
   (ref) => ref.watch(itemRepositoryProvider).watchAll(),
 );

@@ -10,7 +10,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/paywall_card.dart';
-import '../../items/providers.dart';
+import '../../items/application/home_query.dart';
 import '../../paywall/providers.dart';
 
 final _manageSubscriptionsUri = Uri.parse(
@@ -28,11 +28,11 @@ class PremiumSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final on = theme.colorScheme.onPrimaryContainer;
     final premium = ref.watch(entitlementProvider) == Entitlement.premium;
-    final used = ref.watch(itemsProvider).value?.length;
     final String? detail;
     if (premium) {
       detail = _validity(context, ref);
     } else {
+      final used = ref.watch(summaryProvider).value?.total;
       detail = used == null
           ? null
           : l.settingsFreeUsage(used, FreeLimits.items);

@@ -177,8 +177,7 @@ class CsvImportService implements CsvImporter {
     // Deleted items count too: inserting their id again would hit the key.
     final knownIds = await items.allIds();
     final knownKeys = {
-      for (final item in await items.watchAll().first)
-        await _dedupeKey(crypto, item),
+      for (final item in await items.loadFull()) await _dedupeKey(crypto, item),
     };
     final accepted = <({CsvDraft draft, String id})>[];
     var duplicates = 0;

@@ -86,7 +86,7 @@ class _Env {
     return (result as Ok<CsvImportResult>).value;
   }
 
-  Future<List<Item>> live() => items.watchAll().first;
+  Future<List<Item>> live() => items.loadFull();
 }
 
 void main() {
