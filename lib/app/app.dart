@@ -58,12 +58,9 @@ class SmartWarrantyApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       locale: choice == null
           ? null
-          : resolveLocale(choice, PlatformDispatcher.instance.locale),
-      localeListResolutionCallback: (locales, supported) => resolveLocale(
-        choice,
-        locales?.firstOrNull ?? const Locale('en'),
-        supported: supported,
-      ),
+          : resolveLocaleList(choice, PlatformDispatcher.instance.locales),
+      localeListResolutionCallback: (locales, supported) =>
+          resolveLocaleList(choice, locales ?? const [], supported: supported),
     );
     return settings.dynamicColor
         ? DynamicColorBuilder(builder: app)

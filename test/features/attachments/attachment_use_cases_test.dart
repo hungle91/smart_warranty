@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:smart_warranty/core/crypto/crypto_service.dart';
 import 'package:smart_warranty/core/crypto/file_cipher.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/files/attachment_store.dart';
 import 'package:smart_warranty/core/files/device_storage.dart';
@@ -113,12 +114,15 @@ void main() {
     commit: committer(repository: repository),
   );
 
-  Future<Attachment> addJpg({String name = 'bill.jpg'}) async => ok(
+  Future<Attachment> addJpg({
+    String name = 'bill.jpg',
+    AttachmentKind kind = AttachmentKind.receipt,
+  }) async => ok(
     await adder()(
       itemId: itemId,
       bytes: jpg(),
       fileName: name,
-      kind: AttachmentKind.receipt,
+      kind: kind,
       source: AttachmentSource.gallery,
     ),
   );
@@ -261,10 +265,46 @@ void main() {
     test('ChangeAttachmentKind updates kind and bumps rev', () async {
       final a = await addJpg();
       final changed = ok(
-        await ChangeAttachmentKind(repo)(a.id, AttachmentKind.warrantyCard),
+        await ChangeAttachmentKind(repo, () => Entitlement.free)(
+          a.id,
+          AttachmentKind.warrantyCard,
+        ),
       );
       expect(changed.kind, AttachmentKind.warrantyCard);
       expect(changed.rev, a.rev + 1);
+    });
+
+    group('changing the kind of the free receipt', () {
+      Future<Result<Attachment>> change(String id, Entitlement e) =>
+          ChangeAttachmentKind(repo, () => e)(id, AttachmentKind.photo);
+
+      Future<Attachment> receiptWithPhotos(int photos) async {
+        final r = await addJpg(kind: AttachmentKind.receipt);
+        for (var i = 0; i < photos; i++) {
+          await addJpg(name: 'p$i.jpg', kind: AttachmentKind.photo);
+        }
+        return r;
+      }
+
+      test('is refused for Free when three files already count', () async {
+        final r = await receiptWithPhotos(3);
+        final failure = fail(await change(r.id, Entitlement.free));
+        expect(failure, isA<BlockedFailure>());
+        expect(
+          (await repo.get(r.id) as Ok<Attachment>).value.kind,
+          AttachmentKind.receipt,
+        );
+      });
+
+      test('is allowed for Free while a slot is left', () async {
+        final r = await receiptWithPhotos(2);
+        ok(await change(r.id, Entitlement.free));
+      });
+
+      test('is allowed for Premium at any count', () async {
+        final r = await receiptWithPhotos(3);
+        ok(await change(r.id, Entitlement.premium));
+      });
     });
 
     test('DeleteAttachment is soft: hidden, unreadable, files kept', () async {
@@ -278,7 +318,12 @@ void main() {
         isA<NotFoundFailure>(),
       );
       expect(
-        fail(await ChangeAttachmentKind(repo)(a.id, AttachmentKind.other)),
+        fail(
+          await ChangeAttachmentKind(repo, () => Entitlement.free)(
+            a.id,
+            AttachmentKind.other,
+          ),
+        ),
         isA<NotFoundFailure>(),
       );
       expect(filesUnder(root), hasLength(2));
@@ -472,6 +517,31 @@ void main() {
       expect(live.map((a) => a.id), [s.id]);
       expect(live.single.kind, AttachmentKind.warrantyCard);
     });
+
+    test(
+      'apply removes before adding so a full item can swap a file',
+      () async {
+        final olds = [
+          for (var i = 0; i < 3; i++) await addJpg(name: 'o$i.jpg'),
+        ];
+        final s = await stage(kind: AttachmentKind.photo);
+        final capped = CommitStagedAttachment(
+          repo: repo,
+          store: Ok(store),
+          clock: clock,
+          limitCheck: (id, _) async =>
+              (await WatchAttachments(repo)(id).first).length >= 3
+              ? const ValidationFailure('free limit')
+              : null,
+        );
+        final failed = await ApplyAttachmentChanges(
+          capped,
+          DeleteAttachment(repo),
+        )(itemId, add: [s], removeIds: [olds.first.id]);
+        expect(failed, 0);
+        expect((await WatchAttachments(repo)(itemId).first).length, 3);
+      },
+    );
 
     test('apply counts changes that fail', () async {
       final s = await stage();

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart' show getCrc32;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
@@ -50,6 +51,28 @@ PickedInput _photo([List<int> bytes = const [1, 2]]) => PickedInput(
   bytes: Uint8List.fromList(bytes),
   source: AttachmentSource.camera,
 );
+
+List<int> _pngHeader(int w, int h) {
+  List<int> be(int v) => [v >> 24, v >> 16 & 255, v >> 8 & 255, v & 255];
+  List<int> chunk(String type, List<int> data) {
+    final body = [...type.codeUnits, ...data];
+    return [...be(data.length), ...body, ...be(getCrc32(body))];
+  }
+
+  return [
+    0x89,
+    0x50,
+    0x4E,
+    0x47,
+    0x0D,
+    0x0A,
+    0x1A,
+    0x0A,
+    ...chunk('IHDR', [...be(w), ...be(h), 8, 2, 0, 0, 0]),
+    ...chunk('IDAT', [0]),
+    ...chunk('IEND', const []),
+  ];
+}
 
 void main() {
   final parser = loadReceiptParser();
@@ -138,6 +161,18 @@ void main() {
       expect(gateway.images.single, [9, 9]);
     },
   );
+
+  test('an image over the pixel limit is not sent to the recognizer', () async {
+    final gateway = _Gateway(lines);
+    final parsed = await service(gateway).read(
+      _photo(_pngHeader(12000, 9000)),
+      locale: 'vi',
+      fallbackCurrency: 'VND',
+      today: today,
+    );
+    expect(parsed.isEmpty, isTrue);
+    expect(gateway.scripts, isEmpty);
+  });
 
   test('a PDF that cannot be rendered reads as nothing found', () async {
     final gateway = _Gateway(lines);

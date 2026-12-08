@@ -28,6 +28,7 @@ class DiagnosticsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
     final data = ref.watch(diagnosticsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.diagnosticsTitle)),
@@ -41,7 +42,7 @@ class DiagnosticsPage extends ConsumerWidget {
             subtitle: Text(
               error == null
                   ? l.diagnosticsNone
-                  : '${error.type} · ${DateFormat.yMd().add_Hm().format(error.at)}',
+                  : '${error.type} · ${DateFormat.yMd(locale).add_Hm().format(error.at)}',
             ),
           );
           return ListView(
@@ -54,12 +55,7 @@ class DiagnosticsPage extends ConsumerWidget {
               errorTile(l.diagnosticsAppError, d.lastAppError),
               ListTile(
                 title: Text(l.diagnosticsDataSize),
-                subtitle: Text(
-                  formatBytes(
-                    d.dataBytes,
-                    Localizations.localeOf(context).toString(),
-                  ),
-                ),
+                subtitle: Text(formatBytes(d.dataBytes, locale)),
               ),
             ],
           );

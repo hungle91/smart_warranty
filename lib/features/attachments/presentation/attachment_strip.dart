@@ -13,6 +13,8 @@ import '../application/attachment_gate.dart';
 import '../application/attachment_strip_controller.dart';
 import '../domain/attachment.dart';
 import '../domain/attachment_picker.dart';
+import '../../scan/presentation/capture_source.dart';
+import '../../scan/providers.dart';
 import '../providers.dart';
 import 'attachment_labels.dart';
 import '../../../core/widgets/app_sheet.dart';
@@ -94,11 +96,17 @@ class AttachmentStrip extends ConsumerWidget {
     ], choice.$1);
     if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
     if (!context.mounted) return;
+    final source = await resolveAttachmentSource(
+      context,
+      ref.read(cameraPermissionGateProvider),
+      choice.$2,
+    );
+    if (source == null || !context.mounted) return;
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final failure = await ref
         .read(attachmentStripProvider(itemId).notifier)
-        .add(choice.$2, choice.$1);
+        .add(source, choice.$1);
     if (failure != null) {
       messenger.showSnackBar(
         SnackBar(content: Text(attachmentErrorText(l, failure))),

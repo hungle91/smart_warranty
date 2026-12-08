@@ -135,6 +135,7 @@ void main() {
       base: custom,
       initial: ItemFormValues.fromItem(custom, 'en', 'VND'),
       locale: 'en',
+      fromScan: false,
     );
     container.listen(itemFormProvider(args), (_, _) {});
     final ctrl = container.read(itemFormProvider(args).notifier);

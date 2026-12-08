@@ -39,7 +39,12 @@ void main() {
         clockProvider.overrideWithValue(() => DateTime.utc(2026, 6, 15, 9)),
       ],
     );
-    final args = (base: null, initial: const ItemFormValues(), locale: locale);
+    final args = (
+      base: null,
+      initial: const ItemFormValues(),
+      locale: locale,
+      fromScan: false,
+    );
     container.listen(itemFormProvider(args), (_, _) {});
     return container.read(itemFormProvider(args).notifier);
   }

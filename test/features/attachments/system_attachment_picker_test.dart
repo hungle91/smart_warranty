@@ -13,6 +13,7 @@ class _Images extends ImagePicker {
   _Images(this.path);
 
   final String path;
+  double? maxWidth;
 
   @override
   Future<XFile?> pickImage({
@@ -22,7 +23,10 @@ class _Images extends ImagePicker {
     int? imageQuality,
     CameraDevice preferredCameraDevice = CameraDevice.rear,
     bool requestFullMetadata = true,
-  }) async => XFile(path);
+  }) async {
+    this.maxWidth = maxWidth;
+    return XFile(path);
+  }
 }
 
 void main() {
@@ -56,5 +60,17 @@ void main() {
     final r = await picker(copy.path).pick(PickSource.gallery);
     expect(r, isA<Err<PickedInput?>>());
     expect(folder.existsSync(), isFalse);
+  });
+
+  test('asks the plugin to scale the photo down before it is read', () async {
+    final copy = File(
+      p.join(cache.path, '0b8f3a52-9c1e-4d2a-8f61-3c2e9a7b1d402.jpg'),
+    )..writeAsBytesSync([1]);
+    final images = _Images(copy.path);
+    await SystemAttachmentPicker(
+      images: images,
+      tempDirs: () async => TempDirs(cache),
+    ).pick(PickSource.gallery);
+    expect(images.maxWidth, 4000);
   });
 }

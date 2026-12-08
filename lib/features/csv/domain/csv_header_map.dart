@@ -329,9 +329,45 @@ class CsvAnalysis {
   final List<int> unrecognized;
 }
 
+const _cp1252High = [
+  0x20AC, 0x81, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, //
+  0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x8D, 0x017D, 0x8F, //
+  0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, //
+  0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x9D, 0x017E, 0x0178, //
+];
+
+String _utf16(List<int> bytes, int start, {required bool bigEndian}) {
+  final units = <int>[];
+  for (var i = start; i + 1 < bytes.length; i += 2) {
+    units.add(
+      bigEndian ? bytes[i] << 8 | bytes[i + 1] : bytes[i + 1] << 8 | bytes[i],
+    );
+  }
+  return String.fromCharCodes(units);
+}
+
+/// UTF-8 (BOM or not), UTF-16 with a BOM (Excel "Unicode Text"), and
+/// Windows-1252 when the bytes are not valid UTF-8 (Excel "CSV").
+String decodeCsvBytes(List<int> bytes) {
+  if (bytes.length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE) {
+    return _utf16(bytes, 2, bigEndian: false);
+  }
+  if (bytes.length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF) {
+    return _utf16(bytes, 2, bigEndian: true);
+  }
+  String text;
+  try {
+    text = utf8.decode(bytes);
+  } on FormatException {
+    text = String.fromCharCodes([
+      for (final b in bytes) b >= 0x80 && b < 0xA0 ? _cp1252High[b - 0x80] : b,
+    ]);
+  }
+  return text.startsWith('﻿') ? text.substring(1) : text;
+}
+
 CsvAnalysis analyzeCsv(List<int> bytes) {
-  var text = utf8.decode(bytes, allowMalformed: true);
-  if (text.startsWith('﻿')) text = text.substring(1);
+  final text = decodeCsvBytes(bytes);
   final records = [
     for (final r in Csv(skipEmptyLines: false).decode(text))
       [for (final c in r) '$c'],

@@ -58,6 +58,9 @@ class OcrService {
         ? await rasterizer.firstPage(input.bytes, dpi: _pdfOcrDpi)
         : input.bytes;
     if (image == null) return const ParsedReceipt();
+    if ((imagePixels(image) ?? 0) > maxImagePixels) {
+      return const ParsedReceipt();
+    }
 
     ParsedReceipt parse(List<String> lines, String rulesLocale) => parser.parse(
       lines: lines,

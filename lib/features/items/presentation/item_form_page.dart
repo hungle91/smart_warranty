@@ -209,7 +209,12 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     final initial = base == null
         ? ItemFormValues(currency: currency)
         : ItemFormValues.fromItem(base, locale, currency);
-    _args = (base: base, initial: initial, locale: locale);
+    _args = (
+      base: base,
+      initial: initial,
+      locale: locale,
+      fromScan: widget.fromScan,
+    );
     _syncText(initial);
     _openSectionsWithContent(initial);
     WidgetsBinding.instance.addObserver(this);

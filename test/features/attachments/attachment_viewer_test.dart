@@ -245,6 +245,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Phiếu bảo hành'));
       await tester.pumpAndSettle();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pumpAndSettle();
       expect(
         repo.all.firstWhere((a) => a.id == 'a2').kind,
         AttachmentKind.warrantyCard,

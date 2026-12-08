@@ -42,6 +42,7 @@ class ReportOptions {
     this.maskSerial = false,
     this.ownerName,
     this.expiringSoonDays = defaultExpiringSoonDays,
+    this.primaryCurrency = '',
     this.cjkFonts = const [],
   });
 
@@ -52,6 +53,7 @@ class ReportOptions {
   final bool maskSerial;
   final String? ownerName;
   final int expiringSoonDays;
+  final String primaryCurrency;
 
   /// Downloaded CJK fonts to embed, the one whose Han glyphs win first.
   final List<FontPack> cjkFonts;

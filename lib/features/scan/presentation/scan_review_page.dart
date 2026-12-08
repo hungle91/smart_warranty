@@ -79,7 +79,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     final currency = ref.read(defaultCurrencyProvider);
     final initial = ItemFormValues(currency: currency);
     _args = (
-      form: (base: null, initial: initial, locale: locale),
+      form: (base: null, initial: initial, locale: locale, fromScan: true),
       input: input,
     );
     _syncText(initial);

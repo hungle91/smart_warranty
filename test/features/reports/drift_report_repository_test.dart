@@ -52,7 +52,8 @@ void main() {
     ),
   ) as Ok<Item>).value;
 
-  Future<ReportSnapshot> load() => reports.watch(today: now).first;
+  Future<ReportSnapshot> load() =>
+      reports.watch(today: now, primaryCurrency: 'VND').first;
 
   test('timeline has 12 months from the current one, zero-filled', () async {
     final r = await load();
@@ -154,6 +155,74 @@ void main() {
       ]);
     },
   );
+
+  test(
+    'the primary currency leads even when its raw total is smaller',
+    () async {
+      await add(name: 'a', price: const Money(300000, 'USD'));
+      await add(name: 'b', price: const Money(1000000000, 'VND'));
+      final r = await reports.watch(today: now, primaryCurrency: 'USD').first;
+      expect(r.totals.map((t) => t.currency), ['USD', 'VND']);
+    },
+  );
+
+  test('renaming a room updates the breakdown without new items', () async {
+    await db
+        .into(db.rooms)
+        .insert(
+          RoomsCompanion.insert(
+            id: 'r1',
+            name: const Value('Studio'),
+            iconKey: 'house',
+            createdAt: 0,
+          ),
+        );
+    await add(name: 'desk', price: const Money(50, 'VND'), roomId: 'r1');
+    final names = <String?>[];
+    final sub = reports
+        .watch(today: now, primaryCurrency: 'VND')
+        .listen(
+          (r) => names.add(r.rooms.singleWhere((g) => g.id == 'r1').name),
+        );
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+    expect(names.last, 'Studio');
+
+    await (db.update(db.rooms)..where((r) => r.id.equals('r1'))).write(
+      const RoomsCompanion(name: Value('Den')),
+    );
+    await pumpEventQueue();
+    expect(names.last, 'Den');
+  });
+
+  test('renaming a category updates the breakdown without new items', () async {
+    await db
+        .into(db.categories)
+        .insert(
+          CategoriesCompanion.insert(
+            id: 'c1',
+            name: const Value('Gadgets'),
+            iconKey: 'tv',
+            createdAt: 0,
+          ),
+        );
+    await add(name: 'desk', price: const Money(50, 'VND'), categoryId: 'c1');
+    final names = <String?>[];
+    final sub = reports
+        .watch(today: now, primaryCurrency: 'VND')
+        .listen(
+          (r) => names.add(r.categories.singleWhere((g) => g.id == 'c1').name),
+        );
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+    expect(names.last, 'Gadgets');
+
+    await (db.update(db.categories)..where((c) => c.id.equals('c1'))).write(
+      const CategoriesCompanion(name: Value('Electronics')),
+    );
+    await pumpEventQueue();
+    expect(names.last, 'Electronics');
+  });
 
   test('empty database gives zero counts and no totals', () async {
     final r = await load();

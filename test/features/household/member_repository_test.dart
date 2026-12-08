@@ -80,7 +80,7 @@ void main() {
     expect((await db.select(db.items).getSingle()).responsibleMemberId, isNull);
   });
 
-  test('deleting counts and unassigns items, deleted ones too', () async {
+  test('deleting counts live items, and unassigns deleted ones too', () async {
     final m = ok(await manage.create('Mẹ', null));
     for (final id in ['a', 'b']) {
       ok(
@@ -91,7 +91,7 @@ void main() {
     }
     ok(await items.softDelete('b'));
 
-    expect(await manage.countAffectedItems(m.id), 2);
+    expect(await manage.countAffectedItems(m.id), 1);
     ok(await manage.delete(m.id));
 
     expect(await manage.watchAll().first, isEmpty);

@@ -276,4 +276,24 @@ void main() {
     expect(text, contains('Item 0'));
     expect(text, isNot(contains('Item 20')));
   });
+
+  test('summary lists the primary currency first', () async {
+    final usd = _item(1).copyWith(price: const Money(300000, 'USD'));
+    final vnd = _item(2).copyWith(price: const Money(1000000000, 'VND'));
+    await builder().renderFirstPage(
+      [vnd, usd],
+      ReportOptions(
+        today: _options.today,
+        locale: 'en',
+        primaryCurrency: 'USD',
+      ),
+      _strings,
+    );
+    final text = extractPdfText(rasterizer.seen!);
+    expect(
+      text.indexOf('Total value: \$'),
+      lessThan(text.indexOf('Total value: ') + 1),
+    );
+    expect(text, contains(r'Total value: $3,000.00 Total value: ₫'));
+  });
 }

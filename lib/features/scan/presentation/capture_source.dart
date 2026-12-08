@@ -30,6 +30,19 @@ Future<PickSource?> chooseCaptureSource(
   }
 }
 
+/// For an attachment the user already chose a source for: only the camera
+/// needs the permission flow, and a granted camera opens without the tip.
+Future<PickSource?> resolveAttachmentSource(
+  BuildContext context,
+  CameraPermissionGate gate,
+  PickSource source,
+) async {
+  if (source != PickSource.camera) return source;
+  if (await gate.check() == CameraAccess.granted) return source;
+  if (!context.mounted) return null;
+  return chooseCaptureSource(context, gate);
+}
+
 Future<PickSource?> _request(
   BuildContext context,
   CameraPermissionGate gate,

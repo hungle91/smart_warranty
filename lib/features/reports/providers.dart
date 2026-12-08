@@ -8,6 +8,7 @@ import '../../core/env.dart';
 import '../../core/files/device_storage.dart';
 import '../../core/providers.dart';
 import '../attachments/providers.dart';
+import '../items/application/home_query.dart';
 import 'application/insurance_report_builder.dart';
 import 'data/attachment_report_assets.dart';
 import 'data/drift_report_repository.dart';
@@ -24,7 +25,10 @@ final reportRepositoryProvider = Provider<ReportRepository>(
 final reportProvider = StreamProvider.autoDispose<ReportSnapshot>(
   (ref) => ref
       .watch(reportRepositoryProvider)
-      .watch(today: ref.watch(clockProvider)()),
+      .watch(
+        today: ref.watch(todayProvider),
+        primaryCurrency: ref.watch(primaryCurrencyProvider),
+      ),
 );
 
 /// `cache/exports/`; set in bootstrap, where the cache path is known.

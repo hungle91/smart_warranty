@@ -75,7 +75,9 @@ class DriftMemberRepository implements MemberRepository {
     final count = _db.items.id.count();
     final query = _db.selectOnly(_db.items)
       ..addColumns([count])
-      ..where(_db.items.responsibleMemberId.equals(id));
+      ..where(
+        _db.items.responsibleMemberId.equals(id) & _db.items.deletedAt.isNull(),
+      );
     return (await query.getSingle()).read(count)!;
   }
 

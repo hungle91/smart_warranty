@@ -72,7 +72,7 @@ class ScanReviewController extends Notifier<ScanReviewState> {
   @override
   ScanReviewState build() {
     final drafts = ref.read(draftStoreProvider);
-    ref.onDispose(() => drafts.clear('new'));
+    ref.onDispose(() => drafts.clear(scanDraftKey));
     Future.microtask(() => _scan(args.input, replacing: null));
     return ScanReviewState(image: args.input);
   }

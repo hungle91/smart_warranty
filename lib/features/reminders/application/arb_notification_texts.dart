@@ -83,7 +83,7 @@ Future<NotificationTexts> loadNotificationTexts(
   Future<Map<String, String>> Function() readSettings,
 ) async {
   final stored = (await readSettings())['locale'];
-  final locale = resolveLocale(stored, PlatformDispatcher.instance.locale);
+  final locale = resolveLocaleList(stored, PlatformDispatcher.instance.locales);
   return ArbNotificationTexts(
     lookupAppLocalizations(locale),
     localeTag(locale),
