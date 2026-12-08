@@ -15,6 +15,17 @@ Locale _r(String? stored, Locale platform) =>
     resolveLocale(stored, platform, supported: _all);
 
 void main() {
+  test('the first supported language of the device list wins', () {
+    Locale r(List<Locale> l) => resolveLocaleList(null, l, supported: _all);
+    expect(r(const [Locale('ca'), Locale('vi')]), const Locale('vi'));
+    expect(r(const [Locale('fr'), Locale('ca')]), const Locale('en'));
+    expect(r(const []), const Locale('en'));
+    expect(
+      resolveLocaleList('de', const [Locale('vi')], supported: _all),
+      const Locale('de'),
+    );
+  });
+
   test('a stored supported tag wins over the device', () {
     expect(_r('de', const Locale('vi')), const Locale('de'));
     expect(_r('zh_TW', const Locale('en')), const Locale('zh', 'TW'));

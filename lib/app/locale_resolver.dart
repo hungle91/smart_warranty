@@ -70,22 +70,38 @@ Locale resolveLocale(
   String? stored,
   Locale platform, {
   Iterable<Locale>? supported,
+}) => resolveLocaleList(stored, [platform], supported: supported);
+
+/// Like [resolveLocale] for the device's ordered language list: the first
+/// language the app supports wins, English only when none does.
+Locale resolveLocaleList(
+  String? stored,
+  Iterable<Locale> platform, {
+  Iterable<Locale>? supported,
 }) {
   final tags = {
     for (final l in supported ?? AppLocalizations.supportedLocales)
       localeTag(l),
   };
   if (stored != null && tags.contains(stored)) return localeFromTag(stored);
+  for (final l in platform) {
+    final match = _match(l, tags);
+    if (match != null) return match;
+  }
+  return const Locale('en');
+}
+
+Locale? _match(Locale platform, Set<String> tags) {
   if (platform.languageCode == 'zh') {
     final traditional =
         platform.scriptCode == 'Hant' ||
         _traditionalRegions.contains(platform.countryCode);
     final tag = traditional ? 'zh_TW' : 'zh';
-    return tags.contains(tag) ? localeFromTag(tag) : const Locale('en');
+    return tags.contains(tag) ? localeFromTag(tag) : null;
   }
   return tags.contains(platform.languageCode)
       ? Locale(platform.languageCode)
-      : const Locale('en');
+      : null;
 }
 
 const _pdfFontLanguages = {
