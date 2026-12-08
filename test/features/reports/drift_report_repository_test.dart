@@ -195,6 +195,35 @@ void main() {
     expect(names.last, 'Den');
   });
 
+  test('renaming a category updates the breakdown without new items', () async {
+    await db
+        .into(db.categories)
+        .insert(
+          CategoriesCompanion.insert(
+            id: 'c1',
+            name: const Value('Gadgets'),
+            iconKey: 'tv',
+            createdAt: 0,
+          ),
+        );
+    await add(name: 'desk', price: const Money(50, 'VND'), categoryId: 'c1');
+    final names = <String?>[];
+    final sub = reports
+        .watch(today: now, primaryCurrency: 'VND')
+        .listen(
+          (r) => names.add(r.categories.singleWhere((g) => g.id == 'c1').name),
+        );
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+    expect(names.last, 'Gadgets');
+
+    await (db.update(db.categories)..where((c) => c.id.equals('c1'))).write(
+      const CategoriesCompanion(name: Value('Electronics')),
+    );
+    await pumpEventQueue();
+    expect(names.last, 'Electronics');
+  });
+
   test('empty database gives zero counts and no totals', () async {
     final r = await load();
     expect(r.itemCount, 0);
