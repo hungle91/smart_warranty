@@ -16,6 +16,10 @@ class ComfortPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final media = MediaQuery.of(context);
+    // The app already scales by Comfort View; start from the system scale.
+    final system = isComfort(context)
+        ? MediaQueryData.fromView(View.of(context)).textScaler
+        : media.textScaler;
     final local = buildTheme(Theme.of(context).brightness, comfort: comfort);
     final end = DateTime.now().add(const Duration(days: 400));
     return ExcludeSemantics(
@@ -23,11 +27,9 @@ class ComfortPreview extends StatelessWidget {
         child: Theme(
           data: local,
           child: MediaQuery(
-            data: comfort
-                ? media.copyWith(
-                    textScaler: comfortTextScaler(media.textScaler),
-                  )
-                : media,
+            data: media.copyWith(
+              textScaler: comfort ? comfortTextScaler(system) : system,
+            ),
             child: ItemCard(
               item: Item(
                 id: 'preview',

@@ -8,6 +8,7 @@ import 'package:smart_warranty/app/theme/comfort.dart';
 import 'package:smart_warranty/app/theme/motion.dart';
 import 'package:smart_warranty/app/theme/status_colors.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -142,6 +143,17 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await pumpApp(tester, saved: Map.of(store.written));
       expect(themeMode(tester), ThemeMode.dark);
+    });
+
+    testWidgets('the preview is scaled once while Comfort View is on', (
+      tester,
+    ) async {
+      await pumpApp(tester, saved: {'comfort_mode': 'true'});
+      await openSettings(tester);
+      final scaler = MediaQuery.textScalerOf(
+        tester.element(find.byType(ItemCard)),
+      );
+      expect(scaler.scale(1), closeTo(1.3, 0.001));
     });
 
     testWidgets('comfort switch saves and previews a simpler card', (
