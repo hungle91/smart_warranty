@@ -107,11 +107,20 @@ class EntitlementService {
     try {
       final outcome = await _gateway.purchase(plan);
       if (outcome is Purchased) await _apply(outcome.snapshot);
+      if (outcome is PurchaseAlreadyOwned) return await _claimOwned();
       return outcome;
     } on Object catch (e) {
       _log.warning('purchase failed', e);
       return const PurchaseFailed();
     }
+  }
+
+  /// The store already has this purchase on the account, so it is restored
+  /// instead of reported as a failure.
+  Future<PurchaseOutcome> _claimOwned() async {
+    final snapshot = await _gateway.restore();
+    await _apply(snapshot);
+    return snapshot.isPremium ? Purchased(snapshot) : const PurchaseFailed();
   }
 
   Future<PremiumSnapshot?> cachedStatus() async {

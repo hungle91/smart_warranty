@@ -297,6 +297,24 @@ void main() {
       expect(await cache.read(), isNull);
     });
 
+    test('already owned restores the purchase and counts as bought', () async {
+      gateway.purchaseResult = const PurchaseAlreadyOwned();
+      gateway.restoreResult = premium;
+      final s = service();
+      await s.init();
+      expect(await s.purchase(PremiumPlan.lifetime), isA<Purchased>());
+      expect(s.current, Entitlement.premium);
+      expect((await cache.read())?.productId, 'yearly');
+    });
+
+    test('already owned with nothing to restore stays a failure', () async {
+      gateway.purchaseResult = const PurchaseAlreadyOwned();
+      final s = service();
+      await s.init();
+      expect(await s.purchase(PremiumPlan.lifetime), isA<PurchaseFailed>());
+      expect(s.current, Entitlement.free);
+    });
+
     test('an SDK error becomes a failed outcome, not an exception', () async {
       gateway.purchaseError = Exception('boom');
       final s = service();

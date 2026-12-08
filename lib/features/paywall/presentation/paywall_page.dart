@@ -55,7 +55,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         break;
       case PurchasePending() || Purchased():
         _say(l.paywallPending);
-      case PurchaseFailed():
+      case PurchaseFailed() || PurchaseAlreadyOwned():
         _say(l.paywallFailed);
     }
   }

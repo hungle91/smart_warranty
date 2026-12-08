@@ -59,6 +59,8 @@ class RevenueCatGateway implements PurchasesGateway {
       return switch (PurchasesErrorHelper.getErrorCode(e)) {
         PurchasesErrorCode.purchaseCancelledError => const PurchaseCancelled(),
         PurchasesErrorCode.paymentPendingError => const PurchasePending(),
+        PurchasesErrorCode.productAlreadyPurchasedError =>
+          const PurchaseAlreadyOwned(),
         _ => const PurchaseFailed(),
       };
     }

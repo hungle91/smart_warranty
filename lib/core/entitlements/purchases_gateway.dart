@@ -59,6 +59,11 @@ class PurchasePending extends PurchaseOutcome {
   const PurchasePending();
 }
 
+/// The store says this account already owns the product.
+class PurchaseAlreadyOwned extends PurchaseOutcome {
+  const PurchaseAlreadyOwned();
+}
+
 class PurchaseFailed extends PurchaseOutcome {
   const PurchaseFailed();
 }
