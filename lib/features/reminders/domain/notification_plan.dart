@@ -142,7 +142,30 @@ List<_Due> _dueOf(List<ScheduledReminder> reminders) {
         ? byTime
         : a.source.reminder.id.compareTo(b.source.reminder.id);
   });
-  return due;
+  return _onePerItemDay(due);
+}
+
+/// Between two syncs a snoozed warranty reminder can land on the day of a
+/// later one (design section 5.2.6): the item gets one notification, for the
+/// reminder with the latest due date.
+List<_Due> _onePerItemDay(List<_Due> due) {
+  final latest = <(String, int), _Due>{};
+  for (final d in due) {
+    final r = d.source.reminder;
+    if (r.type != ReminderType.warrantyAuto || r.itemId == null) continue;
+    final key = (r.itemId!, d.day);
+    final kept = latest[key];
+    if (kept == null || r.dueDate > kept.source.reminder.dueDate) {
+      latest[key] = d;
+    }
+  }
+  return [
+    for (final d in due)
+      if (d.source.reminder.type != ReminderType.warrantyAuto ||
+          d.source.reminder.itemId == null ||
+          identical(latest[(d.source.reminder.itemId!, d.day)], d))
+        d,
+  ];
 }
 
 List<PlannedNotification> _notificationsOf(

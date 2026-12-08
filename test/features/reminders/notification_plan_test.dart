@@ -185,6 +185,30 @@ void main() {
     warrantyEnd: null,
   );
 
+  test(
+    'two warranty reminders of one item on one day make one notification',
+    () {
+      final end = today + 10;
+      final out = plan([
+        reminder('a', 7, end: end, snoozedUntil: end),
+        reminder('a', 0, end: end),
+      ]);
+      expect(out, hasLength(1));
+      expect(out.single.lines, isEmpty);
+      expect(out.single.id, stableNotificationId('warranty:a:0'));
+    },
+  );
+
+  test('different items on one day still group', () {
+    final end = today + 10;
+    final out = plan([
+      reminder('a', 7, end: end, snoozedUntil: end),
+      reminder('a', 0, end: end),
+      reminder('b', 0, end: end),
+    ]);
+    expect(out.single.lines, hasLength(2));
+  });
+
   test('a custom reminder is its own notification on the custom channel', () {
     final result = plan([
       custom('a', due: today + 2, title: 'Clean the filter'),
