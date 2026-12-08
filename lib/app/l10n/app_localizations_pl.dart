@@ -1003,6 +1003,49 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'japoński';
+
+  @override
+  String get reportFontKorean => 'koreański';
+
+  @override
+  String get reportFontChineseSimplified => 'chiński uproszczony';
+
+  @override
+  String get reportFontChineseTraditional => 'chiński tradycyjny';
+
+  @override
+  String get reportFontNeededTitle => 'Pobrać czcionkę?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Ten raport wymaga czcionki $fonts ($size), aby wyświetlić tekst. Jest pobierana raz i przechowywana na tym urządzeniu.';
+  }
+
+  @override
+  String get reportFontDownload => 'Pobierz';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Pobieranie czcionki… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Nie pobrano czcionki';
+
+  @override
+  String get reportFontFailedBody =>
+      'Możesz wyeksportować teraz, ale niektóre znaki mogą wyświetlać się jako kwadraty.';
+
+  @override
+  String get reportFontExportAnyway => 'Eksportuj mimo to';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'Czcionka $fonts ($size) zostanie pobrana podczas eksportu.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return 'Nie udało się dołączyć do raportu obrazów: $count';
   }

@@ -992,6 +992,49 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'Japans';
+
+  @override
+  String get reportFontKorean => 'Koreaans';
+
+  @override
+  String get reportFontChineseSimplified => 'Vereenvoudigd Chinees';
+
+  @override
+  String get reportFontChineseTraditional => 'Traditioneel Chinees';
+
+  @override
+  String get reportFontNeededTitle => 'Lettertype downloaden?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Dit rapport heeft het lettertype $fonts ($size) nodig om de tekst te tonen. Het wordt één keer gedownload en op dit apparaat bewaard.';
+  }
+
+  @override
+  String get reportFontDownload => 'Downloaden';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Lettertype downloaden… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Lettertype niet gedownload';
+
+  @override
+  String get reportFontFailedBody =>
+      'U kunt nu exporteren, maar sommige tekens kunnen als vakjes verschijnen.';
+
+  @override
+  String get reportFontExportAnyway => 'Toch exporteren';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'Het lettertype $fonts ($size) wordt gedownload wanneer u exporteert.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count afbeeldingen konden niet in het rapport worden opgenomen';
   }

@@ -14,6 +14,7 @@ import '../../items/domain/item_query.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../warranty/providers.dart';
 import '../../items/providers.dart';
+import '../domain/cjk_fonts.dart';
 import '../domain/insurance_report.dart';
 import '../providers.dart';
 
@@ -37,6 +38,8 @@ class ReportExportState {
     this.previewFailed = false,
     this.itemCount,
     this.progress,
+    this.missingFonts = const [],
+    this.fontProgress,
   });
 
   final ScopeKind scopeKind;
@@ -58,6 +61,12 @@ class ReportExportState {
   /// Set while the PDF is being made.
   final ReportProgress? progress;
 
+  /// Fonts the preview lacks; they are fetched on export.
+  final List<FontPack> missingFonts;
+
+  /// 0 to 1 while fonts are being fetched.
+  final double? fontProgress;
+
   ReportExportState copyWith({
     ScopeKind? scopeKind,
     String? scopeId,
@@ -74,6 +83,9 @@ class ReportExportState {
     int? itemCount,
     ReportProgress? progress,
     bool clearProgress = false,
+    List<FontPack>? missingFonts,
+    double? fontProgress,
+    bool clearFontProgress = false,
   }) => ReportExportState(
     scopeKind: scopeKind ?? this.scopeKind,
     scopeId: clearScopeId ? null : scopeId ?? this.scopeId,
@@ -87,6 +99,8 @@ class ReportExportState {
     previewFailed: previewFailed ?? this.previewFailed,
     itemCount: itemCount ?? this.itemCount,
     progress: clearProgress ? null : progress ?? this.progress,
+    missingFonts: missingFonts ?? this.missingFonts,
+    fontProgress: clearFontProgress ? null : fontProgress ?? this.fontProgress,
   );
 }
 
@@ -111,6 +125,14 @@ class ExportCancelled extends ExportResult {
   const ExportCancelled();
 }
 
+typedef ReportLabels = ({ReportStrings strings, String locale});
+
+typedef _FontPlan = ({
+  List<FontPack> have,
+  List<FontPack> missing,
+  ReportLabels labels,
+});
+
 final reportExportProvider =
     NotifierProvider.autoDispose<ReportExportController, ReportExportState>(
       ReportExportController.new,
@@ -120,6 +142,8 @@ class ReportExportController extends Notifier<ReportExportState> {
   Timer? _debounce;
   ReportStrings? _strings;
   var _locale = 'en';
+  ReportLabels? _cjkLabels;
+  Completer<void>? _fontCancel;
   var _generation = 0;
   ReportJob? _job;
   var _cancelRequested = false;
@@ -131,10 +155,16 @@ class ReportExportController extends Notifier<ReportExportState> {
   }
 
   /// Called once by the page: the controller has no `BuildContext`, so the
-  /// translated text and locale come from outside.
-  Future<void> init(ReportStrings strings, String locale) async {
+  /// translated text and locale come from outside. [cjk] are the labels of a
+  /// CJK locale, used once its font is on the device; [strings] otherwise.
+  Future<void> init(
+    ReportStrings strings,
+    String locale, {
+    ReportLabels? cjk,
+  }) async {
     _strings = strings;
     _locale = locale;
+    _cjkLabels = cjk;
     try {
       final saved = await ref
           .read(settingsStoreProvider)
@@ -201,15 +231,88 @@ class ReportExportController extends Notifier<ReportExportState> {
     ScopeKind.status => ReportScope(status: state.status),
   };
 
-  ReportOptions get _options => ReportOptions(
+  ReportOptions _options(_FontPlan plan) => ReportOptions(
     today: ref.read(clockProvider)(),
-    locale: _locale,
+    locale: plan.labels.locale,
+    cjkFonts: plan.have,
     includePhotos: state.includePhotos,
     includeReceipts: state.includeReceipts,
     maskSerial: state.maskSerial,
     ownerName: state.ownerName.trim().isEmpty ? null : state.ownerName.trim(),
     expiringSoonDays: ref.read(expiringSoonDaysProvider),
   );
+
+  ReportFontStore get _fonts => ref.read(reportFontStoreProvider);
+
+  bool get canDownloadFonts => _fonts.canDownload;
+
+  void cancelFontDownload() {
+    final cancel = _fontCancel;
+    if (cancel != null && !cancel.isCompleted) cancel.complete();
+  }
+
+  Future<_FontPlan> _fontPlan(List<Item> items) async {
+    final texts = [
+      state.ownerName,
+      for (final i in items) ...[i.name, ?i.brand, ?i.model, ?i.serial],
+    ];
+    final have = <FontPack>[];
+    final missing = <FontPack>[];
+    for (final p in cjkFontsFor(texts, _cjkLabels?.locale ?? _locale)) {
+      (await _fonts.has(p) ? have : missing).add(p);
+    }
+    final cjk = _cjkLabels;
+    return (
+      have: have,
+      missing: missing,
+      labels: cjk != null && have.contains(labelFontOf(cjk.locale))
+          ? cjk
+          : (strings: _strings!, locale: _locale),
+    );
+  }
+
+  /// CJK fonts the export needs that are not on the device yet. A finished
+  /// preview already worked this out for the current choices.
+  Future<List<FontPack>> fontsToDownload() async {
+    if (!state.previewLoading && !state.previewFailed) {
+      return state.missingFonts;
+    }
+    try {
+      return (await _fontPlan(await _items())).missing;
+    } on Object {
+      return const [];
+    }
+  }
+
+  /// Fetches [packs] one after another and stops at the first failure.
+  Future<Result<void>> downloadFonts(List<FontPack> packs) async {
+    final total = fontBytes(packs);
+    var done = 0;
+    final cancel = _fontCancel = Completer<void>();
+    state = state.copyWith(fontProgress: 0);
+    try {
+      for (final p in packs) {
+        final result = await _fonts.download(
+          p,
+          cancel: cancel.future,
+          onProgress: (received) {
+            if (ref.mounted) {
+              state = state.copyWith(fontProgress: (done + received) / total);
+            }
+          },
+        );
+        if (result is Err) return result;
+        done += p.bytes;
+      }
+      return const Ok(null);
+    } finally {
+      _fontCancel = null;
+      if (ref.mounted) {
+        state = state.copyWith(clearFontProgress: true);
+        _schedulePreview(immediately: true);
+      }
+    }
+  }
 
   Future<List<Item>> _items() => ref
       .read(itemRepositoryProvider)
@@ -240,13 +343,15 @@ class ReportExportController extends Notifier<ReportExportState> {
     final generation = ++_generation;
     try {
       final items = await _items();
+      final plan = await _fontPlan(items);
       final png = items.isEmpty
           ? null
           : await ref
                 .read(reportBuilderProvider)
-                .renderFirstPage(items, _options, strings);
+                .renderFirstPage(items, _options(plan), plan.labels.strings);
       if (!ref.mounted || generation != _generation) return;
       state = state.copyWith(
+        missingFonts: plan.missing,
         preview: png,
         clearPreview: png == null,
         previewLoading: false,
@@ -273,13 +378,17 @@ class ReportExportController extends Notifier<ReportExportState> {
       // The name still applies to this report if it cannot be remembered.
     }
     final List<Item> items;
+    final _FontPlan plan;
     try {
       items = await _items();
+      plan = await _fontPlan(items);
     } on Object catch (e) {
       return ExportFailed(UnknownFailure(e.toString()));
     }
     if (_cancelRequested) return const ExportCancelled();
-    final job = ref.read(reportBuilderProvider).start(items, _options, strings);
+    final job = ref
+        .read(reportBuilderProvider)
+        .start(items, _options(plan), plan.labels.strings);
     _job = job;
     state = state.copyWith(progress: ReportProgress(0, items.length));
     ExportResult result = const ExportCancelled();

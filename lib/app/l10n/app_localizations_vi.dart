@@ -967,6 +967,49 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'tiếng Nhật';
+
+  @override
+  String get reportFontKorean => 'tiếng Hàn';
+
+  @override
+  String get reportFontChineseSimplified => 'tiếng Trung giản thể';
+
+  @override
+  String get reportFontChineseTraditional => 'tiếng Trung phồn thể';
+
+  @override
+  String get reportFontNeededTitle => 'Tải phông chữ?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Báo cáo này cần phông chữ $fonts ($size) để hiển thị chữ. Phông chữ chỉ tải một lần và được giữ trên máy.';
+  }
+
+  @override
+  String get reportFontDownload => 'Tải về';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Đang tải phông chữ… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Không tải được phông chữ';
+
+  @override
+  String get reportFontFailedBody =>
+      'Bạn vẫn có thể xuất ngay, nhưng một số ký tự có thể hiện thành ô vuông.';
+
+  @override
+  String get reportFontExportAnyway => 'Vẫn xuất';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'Phông chữ $fonts ($size) sẽ được tải khi bạn xuất.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count ảnh không đưa vào được báo cáo';
   }

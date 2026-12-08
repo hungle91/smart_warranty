@@ -5,6 +5,7 @@ import '../../items/domain/item.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../../../core/utils/result.dart';
+import 'cjk_fonts.dart';
 
 class ReportScope {
   const ReportScope({
@@ -41,6 +42,7 @@ class ReportOptions {
     this.maskSerial = false,
     this.ownerName,
     this.expiringSoonDays = defaultExpiringSoonDays,
+    this.cjkFonts = const [],
   });
 
   final DateTime today;
@@ -50,6 +52,9 @@ class ReportOptions {
   final bool maskSerial;
   final String? ownerName;
   final int expiringSoonDays;
+
+  /// Downloaded CJK fonts to embed, the one whose Han glyphs win first.
+  final List<FontPack> cjkFonts;
 }
 
 /// Text for the PDF, already translated. `{count}`, `{amount}`, `{date}`,

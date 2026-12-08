@@ -1736,6 +1736,78 @@ abstract class AppLocalizations {
   /// **'Creating PDF… {done}/{total} items'**
   String reportGenerating(int done, int total);
 
+  /// No description provided for @reportFontJapanese.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get reportFontJapanese;
+
+  /// No description provided for @reportFontKorean.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean'**
+  String get reportFontKorean;
+
+  /// No description provided for @reportFontChineseSimplified.
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified Chinese'**
+  String get reportFontChineseSimplified;
+
+  /// No description provided for @reportFontChineseTraditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional Chinese'**
+  String get reportFontChineseTraditional;
+
+  /// No description provided for @reportFontNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a font?'**
+  String get reportFontNeededTitle;
+
+  /// No description provided for @reportFontNeededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This report needs the {fonts} font ({size}) to show its text. It is downloaded once and kept on this device.'**
+  String reportFontNeededBody(String fonts, String size);
+
+  /// No description provided for @reportFontDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get reportFontDownload;
+
+  /// No description provided for @reportFontDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading font… {percent}%'**
+  String reportFontDownloading(int percent);
+
+  /// No description provided for @reportFontFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Font not downloaded'**
+  String get reportFontFailedTitle;
+
+  /// No description provided for @reportFontFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can export now, but some characters may show as boxes.'**
+  String get reportFontFailedBody;
+
+  /// No description provided for @reportFontExportAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Export anyway'**
+  String get reportFontExportAnyway;
+
+  /// No description provided for @reportFontPreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The {fonts} font ({size}) will be downloaded when you export.'**
+  String reportFontPreviewNote(String fonts, String size);
+
   /// No description provided for @reportSkippedSnack.
   ///
   /// In en, this message translates to:

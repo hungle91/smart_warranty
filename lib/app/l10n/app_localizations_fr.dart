@@ -996,6 +996,49 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'japonais';
+
+  @override
+  String get reportFontKorean => 'coréen';
+
+  @override
+  String get reportFontChineseSimplified => 'chinois simplifié';
+
+  @override
+  String get reportFontChineseTraditional => 'chinois traditionnel';
+
+  @override
+  String get reportFontNeededTitle => 'Télécharger une police ?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Ce rapport a besoin de la police $fonts ($size) pour afficher son texte. Elle est téléchargée une seule fois et conservée sur cet appareil.';
+  }
+
+  @override
+  String get reportFontDownload => 'Télécharger';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Téléchargement de la police… $percent %';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Police non téléchargée';
+
+  @override
+  String get reportFontFailedBody =>
+      'Vous pouvez exporter maintenant, mais certains caractères peuvent apparaître sous forme de carrés.';
+
+  @override
+  String get reportFontExportAnyway => 'Exporter quand même';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'La police $fonts ($size) sera téléchargée lors de l’export.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count images n’ont pas pu être incluses dans le rapport';
   }

@@ -955,6 +955,48 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => '日语';
+
+  @override
+  String get reportFontKorean => '韩语';
+
+  @override
+  String get reportFontChineseSimplified => '简体中文';
+
+  @override
+  String get reportFontChineseTraditional => '繁体中文';
+
+  @override
+  String get reportFontNeededTitle => '要下载字体吗？';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return '此报告需要 $fonts 字体（$size）才能显示文字。字体只需下载一次，并保存在此设备上。';
+  }
+
+  @override
+  String get reportFontDownload => '下载';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return '正在下载字体… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => '未能下载字体';
+
+  @override
+  String get reportFontFailedBody => '你仍可立即导出，但部分字符可能显示为方框。';
+
+  @override
+  String get reportFontExportAnyway => '仍然导出';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return '导出时将下载 $fonts 字体（$size）。';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '有 $count 张图片未能包含在报告中';
   }
@@ -3534,6 +3576,48 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String reportGenerating(int done, int total) {
     return '正在建立 PDF… $done/$total 件物品';
+  }
+
+  @override
+  String get reportFontJapanese => '日文';
+
+  @override
+  String get reportFontKorean => '韓文';
+
+  @override
+  String get reportFontChineseSimplified => '簡體中文';
+
+  @override
+  String get reportFontChineseTraditional => '繁體中文';
+
+  @override
+  String get reportFontNeededTitle => '要下載字型嗎？';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return '此報告需要 $fonts 字型（$size）才能顯示文字。字型只需下載一次，並儲存在這部裝置上。';
+  }
+
+  @override
+  String get reportFontDownload => '下載';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return '正在下載字型… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => '無法下載字型';
+
+  @override
+  String get reportFontFailedBody => '你仍可立即匯出，但部分字元可能顯示為方框。';
+
+  @override
+  String get reportFontExportAnyway => '仍要匯出';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return '匯出時將下載 $fonts 字型（$size）。';
   }
 
   @override

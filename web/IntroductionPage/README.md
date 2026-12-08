@@ -37,6 +37,7 @@ Sinh `index.html`, `privacy/`, `terms/`, `legal/` (cả `.html` và `.md`; app t
 - `assets/js/config.js`: URL site và link store.
 - `assets/js/app.js`: chọn ngôn ngữ, đổi ảnh theo ngôn ngữ, menu mobile, showcase cuộn (deck ảnh dính bên trái trên desktop, rail vuốt ngang trên mobile), hiệu ứng cuộn.
 - `src/`: template. `tools/build.mjs`: script build.
+- `fonts/v1/`: font CJK (Noto Sans JP/KR/SC/TC Regular, bản tĩnh tạo từ variable font của Google Fonts) mà app tải khi xuất PDF có chữ CJK. App ghim kích thước và SHA-256 của từng file trong `lib/features/reports/domain/cjk_fonts.dart`, nên không được sửa file tại chỗ: font mới đặt ở `fonts/v2/` cùng hash mới trong bản app mới. Phải giữ `v1` cho các bản app cũ.
 
 ## Việc cần làm trước khi đưa lên
 

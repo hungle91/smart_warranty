@@ -93,8 +93,9 @@ const _pdfFontLanguages = {
   'ru', 'th',
 };
 
-/// Languages whose labels the embedded PDF fonts draw well; CJK has no
-/// embedded font, Devanagari and Arabic need shaping or right-to-left layout
-/// the report does not do, so those fall back to English labels.
+/// Languages whose labels the embedded PDF fonts draw well. CJK labels need
+/// a downloaded font, which the report export handles; Devanagari and
+/// Arabic need shaping or right-to-left layout the report does not do, so
+/// those fall back to English labels.
 Locale pdfLocale(Locale l) =>
     _pdfFontLanguages.contains(l.languageCode) ? l : const Locale('en');

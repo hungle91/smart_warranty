@@ -984,6 +984,49 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'Jepang';
+
+  @override
+  String get reportFontKorean => 'Korea';
+
+  @override
+  String get reportFontChineseSimplified => 'Mandarin Sederhana';
+
+  @override
+  String get reportFontChineseTraditional => 'Mandarin Tradisional';
+
+  @override
+  String get reportFontNeededTitle => 'Unduh font?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Laporan ini memerlukan font $fonts ($size) untuk menampilkan teksnya. Font diunduh sekali dan disimpan di perangkat ini.';
+  }
+
+  @override
+  String get reportFontDownload => 'Unduh';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Mengunduh font… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Font tidak terunduh';
+
+  @override
+  String get reportFontFailedBody =>
+      'Anda tetap bisa mengekspor sekarang, tetapi beberapa karakter mungkin tampil sebagai kotak.';
+
+  @override
+  String get reportFontExportAnyway => 'Tetap ekspor';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'Font $fonts ($size) akan diunduh saat Anda mengekspor.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count gambar tidak dapat disertakan dalam laporan';
   }

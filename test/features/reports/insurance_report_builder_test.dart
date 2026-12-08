@@ -12,6 +12,7 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/reports/application/insurance_report_builder.dart';
+import 'package:smart_warranty/features/reports/domain/cjk_fonts.dart';
 import 'package:smart_warranty/features/reports/domain/insurance_report.dart';
 
 import '../../support/pdf_text.dart';
@@ -123,7 +124,7 @@ void main() {
   });
   tearDown(() => tmp.delete(recursive: true));
 
-  Future<ReportFonts> fonts() async => ReportFonts(
+  Future<ReportFonts> fonts(List<FontPack> cjk) async => ReportFonts(
     regular: File('assets/fonts/BeVietnamPro-Regular.ttf').readAsBytesSync(),
     bold: File('assets/fonts/BeVietnamPro-Bold.ttf').readAsBytesSync(),
   );

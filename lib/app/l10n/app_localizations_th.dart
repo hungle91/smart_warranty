@@ -976,6 +976,49 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'ภาษาญี่ปุ่น';
+
+  @override
+  String get reportFontKorean => 'ภาษาเกาหลี';
+
+  @override
+  String get reportFontChineseSimplified => 'ภาษาจีนตัวย่อ';
+
+  @override
+  String get reportFontChineseTraditional => 'ภาษาจีนตัวเต็ม';
+
+  @override
+  String get reportFontNeededTitle => 'ดาวน์โหลดฟอนต์ไหม';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'รายงานนี้ต้องใช้ฟอนต์$fonts ($size) เพื่อแสดงข้อความ ฟอนต์จะดาวน์โหลดเพียงครั้งเดียวและเก็บไว้ในอุปกรณ์นี้';
+  }
+
+  @override
+  String get reportFontDownload => 'ดาวน์โหลด';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'กำลังดาวน์โหลดฟอนต์… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'ดาวน์โหลดฟอนต์ไม่สำเร็จ';
+
+  @override
+  String get reportFontFailedBody =>
+      'คุณส่งออกได้เลย แต่อักขระบางตัวอาจแสดงเป็นกล่องสี่เหลี่ยม';
+
+  @override
+  String get reportFontExportAnyway => 'ส่งออกต่อไป';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'ฟอนต์$fonts ($size) จะถูกดาวน์โหลดเมื่อคุณส่งออก';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return 'ไม่สามารถรวมรูปภาพ $count รูปในรายงานได้';
   }

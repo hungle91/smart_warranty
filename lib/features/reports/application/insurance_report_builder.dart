@@ -16,6 +16,7 @@ import '../../items/domain/serial_mask.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../data/report_assembler.dart';
 import '../data/report_isolate.dart';
+import '../domain/cjk_fonts.dart';
 import '../domain/insurance_report.dart';
 
 class InsuranceReportBuilder implements ReportBuilder {
@@ -35,7 +36,7 @@ class InsuranceReportBuilder implements ReportBuilder {
 
   final Directory exportsDir;
   final ReportAssets assets;
-  final Future<ReportFonts> Function() loadFonts;
+  final Future<ReportFonts> Function(List<FontPack> cjk) loadFonts;
   final DeviceStorage storage;
   final PdfRasterizer rasterizer;
   final Clock clock;
@@ -61,7 +62,7 @@ class InsuranceReportBuilder implements ReportBuilder {
     double dpi = 110,
   }) async {
     if (items.isEmpty) return null;
-    final fonts = await loadFonts();
+    final fonts = await loadFonts(options.cjkFonts);
     final rows = [
       for (final item in items.take(firstPageRows))
         await _rowOf(item, options, strings, receipts: false),
@@ -265,7 +266,7 @@ class _Job implements ReportJob {
     }
     if (_cancelled) return;
 
-    final fonts = await b.loadFonts();
+    final fonts = await b.loadFonts(_options.cjkFonts);
     final stamp = _options.today;
     _path = p.join(
       b.exportsDir.path,

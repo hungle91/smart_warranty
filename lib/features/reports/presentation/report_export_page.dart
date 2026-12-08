@@ -17,6 +17,8 @@ import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
 import '../application/report_export_controller.dart';
 import '../application/report_strings.dart';
+import '../domain/cjk_fonts.dart';
+import '../../backup/presentation/backup_widgets.dart' show formatSize;
 import '../../../core/widgets/form_widgets.dart';
 
 class ReportExportPage extends ConsumerStatefulWidget {
@@ -45,10 +47,16 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    final pdf = pdfLocale(Localizations.localeOf(context));
-    final locale = pdf.toString();
+    final app = Localizations.localeOf(context);
+    final pdf = pdfLocale(app);
     final strings = reportStringsOf(lookupAppLocalizations(pdf));
-    Future.microtask(() => _controller.init(strings, locale));
+    final ReportLabels? cjk = labelFontOf(app.toString()) == null
+        ? null
+        : (
+            strings: reportStringsOf(lookupAppLocalizations(app)),
+            locale: app.toString(),
+          );
+    Future.microtask(() => _controller.init(strings, pdf.toString(), cjk: cjk));
   }
 
   @override
@@ -75,7 +83,7 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
     final gate = await ref.read(featureGateProvider)(const PdfReport());
     if (!mounted) return;
     if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
-    if (!mounted) return;
+    if (!mounted || !await _ensureFonts() || !mounted) return;
     showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -99,6 +107,69 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
       case ExportCancelled():
         break;
     }
+  }
+
+  /// Fetches the CJK fonts the report lacks, after asking. False when the
+  /// user gave up on the export.
+  Future<bool> _ensureFonts() async {
+    final missing = await _controller.fontsToDownload();
+    if (missing.isEmpty || !mounted) return true;
+    final l = AppLocalizations.of(context);
+    if (_controller.canDownloadFonts) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l.reportFontNeededTitle),
+          content: Text(
+            l.reportFontNeededBody(
+              _fontNames(l, missing),
+              _fontsSize(missing, l.localeName),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(l.actionCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(l.reportFontDownload),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return false;
+      final download = _controller.downloadFonts(missing);
+      final result = await showDialog<Result<void>>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => _FontDownloadDialog(download),
+      );
+      if (result == null || !mounted) return false;
+      if (result is Ok) return true;
+      if (result case Err(failure: StorageFullFailure())) {
+        _say(l.attachErrStorageFull);
+        return false;
+      }
+    }
+    final anyway = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.reportFontFailedTitle),
+        content: Text(l.reportFontFailedBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(l.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l.reportFontExportAnyway),
+          ),
+        ],
+      ),
+    );
+    return anyway ?? false;
   }
 
   @override
@@ -160,6 +231,16 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
             state: s,
             onRetry: ref.read(reportExportProvider.notifier).retryPreview,
           ),
+          if (s.missingFonts.isNotEmpty && _controller.canDownloadFonts) ...[
+            const SizedBox(height: Space.sm),
+            Text(
+              l.reportFontPreviewNote(
+                _fontNames(l, s.missingFonts),
+                _fontsSize(s.missingFonts, l.localeName),
+              ),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -335,6 +416,68 @@ class _Preview extends StatelessWidget {
         margin: EdgeInsets.zero,
         color: theme.colorScheme.surfaceContainer,
         child: AspectRatio(aspectRatio: 210 / 297, child: body),
+      ),
+    );
+  }
+}
+
+String _fontNames(AppLocalizations l, List<FontPack> packs) => packs
+    .map(
+      (p) => switch (p) {
+        FontPack.jp => l.reportFontJapanese,
+        FontPack.kr => l.reportFontKorean,
+        FontPack.sc => l.reportFontChineseSimplified,
+        FontPack.tc => l.reportFontChineseTraditional,
+      },
+    )
+    .join(', ');
+
+String _fontsSize(List<FontPack> packs, String locale) =>
+    formatSize(fontBytes(packs), locale);
+
+/// Closes with the download's result, or null when the user cancels it.
+class _FontDownloadDialog extends ConsumerStatefulWidget {
+  const _FontDownloadDialog(this.download);
+
+  final Future<Result<void>> download;
+
+  @override
+  ConsumerState<_FontDownloadDialog> createState() =>
+      _FontDownloadDialogState();
+}
+
+class _FontDownloadDialogState extends ConsumerState<_FontDownloadDialog> {
+  @override
+  void initState() {
+    super.initState();
+    widget.download.then((result) {
+      if (mounted) Navigator.of(context).pop(result);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final progress = ref.watch(reportExportProvider).fontProgress ?? 0;
+    return PopScope(
+      onPopInvokedWithResult: (_, _) =>
+          ref.read(reportExportProvider.notifier).cancelFontDownload(),
+      child: AlertDialog(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.reportFontDownloading((progress * 100).floor())),
+            const SizedBox(height: Space.md),
+            LinearProgressIndicator(value: progress),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.actionCancel),
+          ),
+        ],
       ),
     );
   }

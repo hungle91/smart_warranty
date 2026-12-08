@@ -1003,6 +1003,49 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'японский';
+
+  @override
+  String get reportFontKorean => 'корейский';
+
+  @override
+  String get reportFontChineseSimplified => 'упрощённый китайский';
+
+  @override
+  String get reportFontChineseTraditional => 'традиционный китайский';
+
+  @override
+  String get reportFontNeededTitle => 'Скачать шрифт?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Чтобы показать текст этого отчёта, нужен шрифт $fonts ($size). Он скачивается один раз и хранится на этом устройстве.';
+  }
+
+  @override
+  String get reportFontDownload => 'Скачать';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Скачивание шрифта… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Шрифт не скачан';
+
+  @override
+  String get reportFontFailedBody =>
+      'Вы можете экспортировать сейчас, но некоторые символы могут отображаться квадратами.';
+
+  @override
+  String get reportFontExportAnyway => 'Всё равно экспортировать';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'Шрифт $fonts ($size) будет скачан при экспорте.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return 'Не удалось включить в отчёт изображений: $count';
   }

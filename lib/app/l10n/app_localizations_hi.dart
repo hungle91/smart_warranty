@@ -982,6 +982,49 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'जापानी';
+
+  @override
+  String get reportFontKorean => 'कोरियाई';
+
+  @override
+  String get reportFontChineseSimplified => 'सरलीकृत चीनी';
+
+  @override
+  String get reportFontChineseTraditional => 'पारंपरिक चीनी';
+
+  @override
+  String get reportFontNeededTitle => 'फ़ॉन्ट डाउनलोड करें?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'इस रिपोर्ट का टेक्स्ट दिखाने के लिए $fonts फ़ॉन्ट ($size) चाहिए। यह एक बार डाउनलोड होकर इसी डिवाइस पर रहता है।';
+  }
+
+  @override
+  String get reportFontDownload => 'डाउनलोड करें';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'फ़ॉन्ट डाउनलोड हो रहा है… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'फ़ॉन्ट डाउनलोड नहीं हुआ';
+
+  @override
+  String get reportFontFailedBody =>
+      'आप अभी एक्सपोर्ट कर सकते हैं, लेकिन कुछ अक्षर बॉक्स के रूप में दिख सकते हैं।';
+
+  @override
+  String get reportFontExportAnyway => 'फिर भी एक्सपोर्ट करें';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'एक्सपोर्ट करते समय $fonts फ़ॉन्ट ($size) डाउनलोड होगा।';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count चित्र रिपोर्ट में शामिल नहीं किए जा सके';
   }

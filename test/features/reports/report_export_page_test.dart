@@ -18,6 +18,8 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reports/application/report_export_controller.dart';
+import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/reports/domain/cjk_fonts.dart';
 import 'package:smart_warranty/features/reports/domain/insurance_report.dart';
 import 'package:smart_warranty/features/reports/presentation/report_export_page.dart';
 import 'package:smart_warranty/features/reports/providers.dart';
@@ -84,6 +86,36 @@ class _FakeBuilder implements ReportBuilder {
   }
 }
 
+class _FakeFontStore implements ReportFontStore {
+  final on = <FontPack>{};
+  final downloads = <FontPack>[];
+  var fail = false;
+  var cdn = true;
+
+  @override
+  bool get canDownload => cdn;
+
+  @override
+  Future<bool> has(FontPack pack) async => on.contains(pack);
+
+  @override
+  Future<Uint8List?> read(FontPack pack) async =>
+      on.contains(pack) ? Uint8List(0) : null;
+
+  @override
+  Future<Result<void>> download(
+    FontPack pack, {
+    void Function(int received)? onProgress,
+    Future<void>? cancel,
+  }) async {
+    downloads.add(pack);
+    if (fail) return const Err(UnknownFailure('offline'));
+    onProgress?.call(pack.bytes);
+    on.add(pack);
+    return const Ok(null);
+  }
+}
+
 extension on _FakeJob {
   void also(void Function(_FakeJob) f) => f(this);
 }
@@ -117,12 +149,14 @@ void main() {
   setUpAll(() => initializeDateFormatting());
 
   late _FakeBuilder builder;
+  late _FakeFontStore fonts;
   late FakeSettingsStore settings;
   late List<(String, String)> shared;
   late Directory tmp;
 
   setUp(() async {
     builder = _FakeBuilder();
+    fonts = _FakeFontStore();
     settings = FakeSettingsStore();
     shared = [];
     tmp = await Directory.systemTemp.createTemp('export_page');
@@ -133,6 +167,8 @@ void main() {
     WidgetTester tester, {
     Entitlement entitlement = Entitlement.premium,
     Map<String, String> initialSettings = const {},
+    List<Item>? items,
+    Locale locale = const Locale('en'),
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -172,13 +208,11 @@ void main() {
       ProviderScope(
         overrides: [
           reportBuilderProvider.overrideWithValue(builder),
+          reportFontStoreProvider.overrideWithValue(fonts),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
-              items: [
-                _item('A', roomId: 'r1'),
-                _item('B'),
-                _item('C'),
-              ],
+              items:
+                  items ?? [_item('A', roomId: 'r1'), _item('B'), _item('C')],
             ),
           ),
           classifierRepositoryProvider.overrideWith(
@@ -198,9 +232,12 @@ void main() {
           }),
         ],
         child: MaterialApp.router(
-          locale: const Locale('en'),
+          locale: locale,
           theme: buildTheme(Brightness.light),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
         ),
@@ -213,6 +250,87 @@ void main() {
     await tester.tap(find.text('Export & share'));
     await settle(tester);
   }
+
+  group('CJK fonts', () {
+    testWidgets('a Chinese name asks for its font, then exports with it', (
+      tester,
+    ) async {
+      await pump(tester, items: [_item('冰箱')]);
+      expect(
+        find.text(
+          'The Simplified Chinese font (10 MB) will be downloaded when you '
+          'export.',
+        ),
+        findsOneWidget,
+      );
+      expect(builder.previews.last.$2.cjkFonts, isEmpty);
+
+      await tapExport(tester);
+      expect(find.text('Download a font?'), findsOneWidget);
+      await tester.tap(find.text('Download'));
+      await settle(tester);
+
+      expect(fonts.downloads, [FontPack.sc]);
+      expect(builder.starts.single.$2.cjkFonts, [FontPack.sc]);
+      expect(builder.starts.single.$2.locale, 'en');
+    });
+
+    testWidgets('a failed download offers to export without the font', (
+      tester,
+    ) async {
+      fonts.fail = true;
+      await pump(tester, items: [_item('冰箱')]);
+      await tapExport(tester);
+      await tester.tap(find.text('Download'));
+      await settle(tester);
+
+      expect(find.text('Font not downloaded'), findsOneWidget);
+      await tester.tap(find.text('Export anyway'));
+      await settle(tester);
+      expect(builder.starts.single.$2.cjkFonts, isEmpty);
+    });
+
+    testWidgets('without a CDN it goes straight to exporting without', (
+      tester,
+    ) async {
+      fonts.cdn = false;
+      await pump(tester, items: [_item('冰箱')]);
+      expect(find.textContaining('will be downloaded'), findsNothing);
+      await tapExport(tester);
+      expect(find.text('Download a font?'), findsNothing);
+      expect(find.text('Font not downloaded'), findsOneWidget);
+      await tester.tap(find.text('Export anyway'));
+      await settle(tester);
+      expect(fonts.downloads, isEmpty);
+      expect(builder.starts.single.$2.cjkFonts, isEmpty);
+    });
+
+    testWidgets('cancelling the font download does not export', (tester) async {
+      await pump(tester, items: [_item('冰箱')]);
+      await tapExport(tester);
+      await tester.tap(find.text('Cancel'));
+      await settle(tester);
+      expect(fonts.downloads, isEmpty);
+      expect(builder.starts, isEmpty);
+    });
+
+    testWidgets('a Japanese report has Japanese labels once its font is here', (
+      tester,
+    ) async {
+      fonts.on.add(FontPack.jp);
+      await pump(tester, locale: const Locale('ja'));
+      expect(builder.previews.last.$2.locale, 'ja');
+      expect(builder.previews.last.$2.cjkFonts, [FontPack.jp]);
+    });
+
+    testWidgets('a Japanese report without its font keeps English labels', (
+      tester,
+    ) async {
+      await pump(tester, locale: const Locale('ja'));
+      expect(builder.previews.last.$2.locale, 'en');
+      expect(builder.previews.last.$2.cjkFonts, isEmpty);
+    });
+  });
 
   testWidgets('Free sees the preview, then the paywall on export', (
     tester,

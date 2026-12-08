@@ -979,6 +979,49 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'Japonca';
+
+  @override
+  String get reportFontKorean => 'Korece';
+
+  @override
+  String get reportFontChineseSimplified => 'Basitleştirilmiş Çince';
+
+  @override
+  String get reportFontChineseTraditional => 'Geleneksel Çince';
+
+  @override
+  String get reportFontNeededTitle => 'Yazı tipi indirilsin mi?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Bu raporun metnini göstermek için $fonts yazı tipi ($size) gerekiyor. Bir kez indirilir ve bu cihazda saklanır.';
+  }
+
+  @override
+  String get reportFontDownload => 'İndir';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Yazı tipi indiriliyor… %$percent';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Yazı tipi indirilemedi';
+
+  @override
+  String get reportFontFailedBody =>
+      'Şimdi dışa aktarabilirsiniz, ancak bazı karakterler kutu olarak görünebilir.';
+
+  @override
+  String get reportFontExportAnyway => 'Yine de dışa aktar';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return '$fonts yazı tipi ($size) dışa aktarırken indirilecek.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count görsel rapora eklenemedi';
   }

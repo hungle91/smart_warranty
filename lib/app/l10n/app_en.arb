@@ -642,6 +642,45 @@
       }
     }
   },
+  "reportFontJapanese": "Japanese",
+  "reportFontKorean": "Korean",
+  "reportFontChineseSimplified": "Simplified Chinese",
+  "reportFontChineseTraditional": "Traditional Chinese",
+  "reportFontNeededTitle": "Download a font?",
+  "reportFontNeededBody": "This report needs the {fonts} font ({size}) to show its text. It is downloaded once and kept on this device.",
+  "@reportFontNeededBody": {
+    "placeholders": {
+      "fonts": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFontDownload": "Download",
+  "reportFontDownloading": "Downloading font… {percent}%",
+  "@reportFontDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportFontFailedTitle": "Font not downloaded",
+  "reportFontFailedBody": "You can export now, but some characters may show as boxes.",
+  "reportFontExportAnyway": "Export anyway",
+  "reportFontPreviewNote": "The {fonts} font ({size}) will be downloaded when you export.",
+  "@reportFontPreviewNote": {
+    "placeholders": {
+      "fonts": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "reportSkippedSnack": "{count} images could not be included in the report",
   "@reportSkippedSnack": {
     "placeholders": {

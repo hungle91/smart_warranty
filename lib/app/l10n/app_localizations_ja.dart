@@ -958,6 +958,48 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => '日本語';
+
+  @override
+  String get reportFontKorean => '韓国語';
+
+  @override
+  String get reportFontChineseSimplified => '簡体字中国語';
+
+  @override
+  String get reportFontChineseTraditional => '繁体字中国語';
+
+  @override
+  String get reportFontNeededTitle => 'フォントをダウンロードしますか？';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'このレポートの文字を表示するには $fonts フォント（$size）が必要です。ダウンロードは一度だけで、この端末に保存されます。';
+  }
+
+  @override
+  String get reportFontDownload => 'ダウンロード';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'フォントをダウンロード中… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'フォントをダウンロードできませんでした';
+
+  @override
+  String get reportFontFailedBody => 'このまま書き出せますが、一部の文字が四角で表示される場合があります。';
+
+  @override
+  String get reportFontExportAnyway => 'このまま書き出す';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return '$fonts フォント（$size）は書き出し時にダウンロードされます。';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count枚の画像をレポートに含められませんでした';
   }

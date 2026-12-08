@@ -13,13 +13,15 @@ const _fallback = [
   '$_dir/pdf/NotoSansBengali-Regular.ttf',
 ];
 
-/// The fonts every PDF embeds; [read] loads an asset by its path.
+/// The fonts a PDF embeds; [read] loads an asset by its path, [cjk] are
+/// downloaded fonts, tried last.
 Future<ReportFonts> loadReportFonts(
-  Future<Uint8List> Function(String asset) read,
-) async => ReportFonts(
+  Future<Uint8List> Function(String asset) read, {
+  List<Uint8List> cjk = const [],
+}) async => ReportFonts(
   regular: await read('$_dir/BeVietnamPro-Regular.ttf'),
   bold: await read('$_dir/BeVietnamPro-Bold.ttf'),
-  fallback: [for (final f in _fallback) await read(f)],
+  fallback: [for (final f in _fallback) await read(f), ...cjk],
   boldFallback: [await read('$_dir/pdf/NotoSans-Bold.ttf')],
   arabic: await read('$_dir/pdf/NotoSansArabic-Regular.ttf'),
 );

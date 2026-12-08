@@ -958,6 +958,48 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => '일본어';
+
+  @override
+  String get reportFontKorean => '한국어';
+
+  @override
+  String get reportFontChineseSimplified => '중국어 간체';
+
+  @override
+  String get reportFontChineseTraditional => '중국어 번체';
+
+  @override
+  String get reportFontNeededTitle => '글꼴을 다운로드할까요?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return '이 보고서의 글자를 표시하려면 $fonts 글꼴($size)이 필요합니다. 한 번만 다운로드되며 이 기기에 저장됩니다.';
+  }
+
+  @override
+  String get reportFontDownload => '다운로드';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return '글꼴 다운로드 중… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => '글꼴을 다운로드하지 못했습니다';
+
+  @override
+  String get reportFontFailedBody => '지금 내보낼 수 있지만 일부 글자가 네모로 표시될 수 있습니다.';
+
+  @override
+  String get reportFontExportAnyway => '그래도 내보내기';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return '$fonts 글꼴($size)은 내보낼 때 다운로드됩니다.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '이미지 $count개를 리포트에 포함하지 못했어요';
   }

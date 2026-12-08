@@ -984,6 +984,49 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'Jepun';
+
+  @override
+  String get reportFontKorean => 'Korea';
+
+  @override
+  String get reportFontChineseSimplified => 'Cina Ringkas';
+
+  @override
+  String get reportFontChineseTraditional => 'Cina Tradisional';
+
+  @override
+  String get reportFontNeededTitle => 'Muat turun fon?';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'Laporan ini memerlukan fon $fonts ($size) untuk memaparkan teksnya. Fon dimuat turun sekali dan disimpan pada peranti ini.';
+  }
+
+  @override
+  String get reportFontDownload => 'Muat turun';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'Memuat turun fon… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'Fon tidak dimuat turun';
+
+  @override
+  String get reportFontFailedBody =>
+      'Anda masih boleh mengeksport sekarang, tetapi sesetengah aksara mungkin dipaparkan sebagai kotak.';
+
+  @override
+  String get reportFontExportAnyway => 'Eksport juga';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'Fon $fonts ($size) akan dimuat turun apabila anda mengeksport.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return '$count imej tidak dapat disertakan dalam laporan';
   }

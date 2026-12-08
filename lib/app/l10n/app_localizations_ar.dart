@@ -1014,6 +1014,49 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get reportFontJapanese => 'اليابانية';
+
+  @override
+  String get reportFontKorean => 'الكورية';
+
+  @override
+  String get reportFontChineseSimplified => 'الصينية المبسطة';
+
+  @override
+  String get reportFontChineseTraditional => 'الصينية التقليدية';
+
+  @override
+  String get reportFontNeededTitle => 'هل تريد تنزيل خط؟';
+
+  @override
+  String reportFontNeededBody(String fonts, String size) {
+    return 'يحتاج هذا التقرير إلى خط $fonts ($size) لعرض نصه. يتم تنزيله مرة واحدة ويُحفظ على هذا الجهاز.';
+  }
+
+  @override
+  String get reportFontDownload => 'تنزيل';
+
+  @override
+  String reportFontDownloading(int percent) {
+    return 'جارٍ تنزيل الخط… $percent%';
+  }
+
+  @override
+  String get reportFontFailedTitle => 'لم يتم تنزيل الخط';
+
+  @override
+  String get reportFontFailedBody =>
+      'يمكنك التصدير الآن، لكن قد تظهر بعض الأحرف كمربعات.';
+
+  @override
+  String get reportFontExportAnyway => 'التصدير على أي حال';
+
+  @override
+  String reportFontPreviewNote(String fonts, String size) {
+    return 'سيتم تنزيل خط $fonts ($size) عند التصدير.';
+  }
+
+  @override
   String reportSkippedSnack(int count) {
     return 'تعذّر تضمين $count صور في التقرير';
   }
