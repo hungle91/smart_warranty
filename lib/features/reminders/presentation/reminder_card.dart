@@ -25,6 +25,7 @@ class ReminderCard extends StatelessWidget {
     super.key,
     required this.entry,
     required this.overdue,
+    this.highlighted = false,
     this.onTap,
     this.onDone,
     this.onSnooze,
@@ -34,6 +35,9 @@ class ReminderCard extends StatelessWidget {
 
   final ReminderEntry entry;
   final bool overdue;
+
+  /// The notification of this reminder showed today.
+  final bool highlighted;
   final VoidCallback? onTap;
 
   /// Null on a card that is only shown, such as one in the Done list.
@@ -94,8 +98,16 @@ class ReminderCard extends StatelessWidget {
     final card = Container(
       margin: const EdgeInsets.symmetric(vertical: Space.xs),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLowest,
+        color: highlighted
+            ? Color.alphaBlend(
+                theme.colorScheme.primary.withValues(alpha: 0.08),
+                theme.colorScheme.surfaceContainerLowest,
+              )
+            : theme.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(Radii.lg),
+        border: highlighted
+            ? Border.all(color: theme.colorScheme.primary, width: 1.5)
+            : null,
         boxShadow: theme.brightness == Brightness.dark
             ? null
             : const [

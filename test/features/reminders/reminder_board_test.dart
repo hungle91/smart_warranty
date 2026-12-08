@@ -53,6 +53,54 @@ void main() {
     expect(b.done.map((e) => e.source.itemName), ['c']);
   });
 
+  group('firedToday', () {
+    const nineAm = 540;
+    bool fired(ScheduledReminder r, int? now) {
+      final b = buildReminderBoard(
+        [r],
+        today: today,
+        firstDayOfWeek: monday,
+        nowMinuteOfDay: now,
+      );
+      return b.upcoming.single.entries.single.firedToday;
+    }
+
+    test('is true from the reminder time on, for a reminder due today', () {
+      final r = reminder('a', due: today, end: today + 30);
+      expect(fired(r, nineAm - 1), isFalse);
+      expect(fired(r, nineAm), isTrue);
+      expect(fired(r, 20 * 60), isTrue);
+    });
+
+    test('is false when the time of day is not given', () {
+      expect(fired(reminder('a', due: today, end: today + 30), null), isFalse);
+    });
+
+    test('is false for a reminder due another day', () {
+      expect(
+        fired(reminder('a', due: today + 1, end: today + 30), 20 * 60),
+        isFalse,
+      );
+    });
+
+    test('follows the day a reminder was snoozed to', () {
+      final snoozedHere = reminder(
+        'a',
+        due: today - 1,
+        end: today + 30,
+        snoozedUntil: today,
+      );
+      final snoozedAway = reminder(
+        'a',
+        due: today,
+        end: today + 30,
+        snoozedUntil: today + 3,
+      );
+      expect(fired(snoozedHere, 20 * 60), isTrue);
+      expect(fired(snoozedAway, 20 * 60), isFalse);
+    });
+  });
+
   test('open warranty reminders of one item fold into its nearest one', () {
     final end = today + 30;
     final b = board([

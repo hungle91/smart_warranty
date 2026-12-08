@@ -49,6 +49,7 @@ void main() {
     ReminderEntry entry, {
     bool overdue = false,
     bool comfort = false,
+    bool highlighted = false,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -63,7 +64,12 @@ void main() {
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: ReminderCard(entry: entry, overdue: overdue, onTap: () {}),
+          body: ReminderCard(
+            entry: entry,
+            overdue: overdue,
+            highlighted: highlighted,
+            onTap: () {},
+          ),
         ),
       ),
     );
@@ -201,6 +207,36 @@ void main() {
     expect(find.text('Còn 20 ngày · Hết hạn 20/12/2026'), findsOneWidget);
     expect(find.textContaining('Nhắc lần tới'), findsNothing);
     expect(find.textContaining('Đã nhắc'), findsNothing);
+  });
+
+  testWidgets('a highlighted card gets a primary border', (tester) async {
+    final entry = board([reminder('Tivi QLED', due: today, end: today + 40)])
+        .upcoming
+        .single
+        .entries
+        .single;
+    BoxDecoration decoration() =>
+        tester
+                .widget<Container>(
+                  find
+                      .descendant(
+                        of: find.byType(ReminderCard),
+                        matching: find.byType(Container),
+                      )
+                      .first,
+                )
+                .decoration!
+            as BoxDecoration;
+
+    await pumpCard(tester, entry);
+    expect(decoration().border, isNull);
+
+    await pumpCard(tester, entry, highlighted: true);
+    final primary = Theme.of(tester.element(find.byType(ReminderCard)))
+        .colorScheme
+        .primary;
+    expect(decoration().border!.top.color, primary);
+    expect(find.text('Tivi QLED'), findsOneWidget);
   });
 
   testWidgets('Comfort View drops the later reminder days', (tester) async {

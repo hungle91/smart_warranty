@@ -8,6 +8,7 @@ import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
+import '../../../core/providers.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../items/application/home_query.dart';
@@ -104,6 +105,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     return ReminderCard(
       entry: entry,
       overdue: _segment == _Segment.overdue,
+      highlighted: _segment == _Segment.upcoming && entry.firedToday,
       // On an item's own list the detail is the page below, one Back away.
       onTap: entryItemId == null || widget.itemId != null
           ? null
@@ -150,11 +152,13 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
               if (r.reminder.itemId == itemId) r,
           ];
     final notificationsOn = ref.watch(notificationsEnabledProvider);
+    final now = ref.read(clockProvider)();
     final board = shown == null
         ? null
         : buildReminderBoard(
             shown,
             today: toEpochDay(ref.watch(todayProvider)),
+            nowMinuteOfDay: now.hour * 60 + now.minute,
             firstDayOfWeek: MaterialLocalizations.of(context)
                 .firstDayOfWeekIndex,
             expiringSoonDays: ref.watch(expiringSoonDaysProvider),
