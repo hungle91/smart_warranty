@@ -160,19 +160,11 @@ void main() {
   }
 
   Future<void> choose(WidgetTester tester) async {
-    await tester.tap(find.text('Choose file'));
     // The file is read in a real isolate, which FakeAsync cannot advance.
     final container = ProviderScope.containerOf(
       tester.element(find.byType(CsvImportPage)),
     );
-    await tester.runAsync(() async {
-      final end = DateTime.now().add(const Duration(seconds: 1));
-      while (DateTime.now().isBefore(end)) {
-        final s = container.read(csvImportProvider);
-        if (s.stage != CsvImportStage.pick || s.fileError != null) break;
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-      }
-    });
+    await tester.runAsync(container.read(csvImportProvider.notifier).pickFile);
     await tester.pumpAndSettle();
   }
 

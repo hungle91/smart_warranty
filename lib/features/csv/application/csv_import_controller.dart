@@ -156,12 +156,14 @@ class CsvImportController extends Notifier<CsvImportState> {
   Future<void> _open(CsvPicked file) async {
     final bytes = file.bytes;
     CsvAnalysis? analysis;
+    state = state.copyWith(busy: true);
     try {
       analysis = await Isolate.run(() => analyzeCsv(bytes));
     } on Object {
       analysis = null;
     }
     if (!ref.mounted) return;
+    state = state.copyWith(busy: false);
     if (analysis == null) {
       state = state.copyWith(fileError: CsvFileError.unreadable);
       return;
