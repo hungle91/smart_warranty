@@ -199,6 +199,7 @@ class AddAttachment {
 }
 
 /// Applies a form's attachment edits once the item itself is saved.
+/// Removals go first: the free-plan limit check counts what is in the DB.
 class ApplyAttachmentChanges {
   ApplyAttachmentChanges(this._commit, this._delete);
 
@@ -211,11 +212,11 @@ class ApplyAttachmentChanges {
     required Iterable<String> removeIds,
   }) async {
     var failed = 0;
-    for (final s in add) {
-      if (await _commit(itemId, s) is Err) failed++;
-    }
     for (final id in removeIds) {
       if (await _delete(id) is Err) failed++;
+    }
+    for (final s in add) {
+      if (await _commit(itemId, s) is Err) failed++;
     }
     return failed;
   }

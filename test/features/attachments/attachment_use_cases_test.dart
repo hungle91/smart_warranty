@@ -473,6 +473,31 @@ void main() {
       expect(live.single.kind, AttachmentKind.warrantyCard);
     });
 
+    test(
+      'apply removes before adding so a full item can swap a file',
+      () async {
+        final olds = [
+          for (var i = 0; i < 3; i++) await addJpg(name: 'o$i.jpg'),
+        ];
+        final s = await stage(kind: AttachmentKind.photo);
+        final capped = CommitStagedAttachment(
+          repo: repo,
+          store: Ok(store),
+          clock: clock,
+          limitCheck: (id, _) async =>
+              (await WatchAttachments(repo)(id).first).length >= 3
+              ? const ValidationFailure('free limit')
+              : null,
+        );
+        final failed = await ApplyAttachmentChanges(
+          capped,
+          DeleteAttachment(repo),
+        )(itemId, add: [s], removeIds: [olds.first.id]);
+        expect(failed, 0);
+        expect((await WatchAttachments(repo)(itemId).first).length, 3);
+      },
+    );
+
     test('apply counts changes that fail', () async {
       final s = await stage();
       final failed = await ApplyAttachmentChanges(
