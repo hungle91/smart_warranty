@@ -58,6 +58,26 @@ void main() {
     expect(result.label, SnoozeLabel.untilLastDay);
   });
 
+  test('snoozing one that has not fired yet never pulls it earlier', () {
+    final result = ok(
+      snooze(reminder(30), today: end - 50, warrantyEnd: end, now: now),
+    );
+    expect(result.reminder.snoozedUntil, end - 23);
+    expect(result.label, SnoozeLabel.sevenDays);
+  });
+
+  test('a snooze that already reaches the warranty end cannot go on', () {
+    expect(
+      snooze(
+        reminder(30).copyWith(snoozedUntil: end),
+        today: end - 5,
+        warrantyEnd: end,
+        now: now,
+      ),
+      isA<Err<SnoozeOutcome>>(),
+    );
+  });
+
   test('the 0 day reminder cannot be snoozed', () {
     expect(
       snooze(reminder(0), today: end, warrantyEnd: end, now: now),
@@ -150,6 +170,13 @@ void main() {
         ),
       );
       expect(outcome.next, isNull);
+    });
+
+    test('snoozing before the due day moves a week past it', () {
+      final result = ok(
+        snooze(custom(), today: 4980, warrantyEnd: null, now: now),
+      );
+      expect(result.reminder.snoozedUntil, 5007);
     });
 
     test('snooze moves a week on whatever the warranty says', () {

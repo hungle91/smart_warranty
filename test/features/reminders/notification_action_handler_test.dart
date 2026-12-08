@@ -202,7 +202,7 @@ void main() {
       final row = await (db.select(
         db.reminders,
       )..where((t) => t.id.equals('custom:${item.id}'))).getSingle();
-      expect(row.snoozedUntil, toEpochDay(now) + 7);
+      expect(row.snoozedUntil, toEpochDay(now) + 8);
       expect(row.status, 'OPEN');
     });
   });

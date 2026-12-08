@@ -142,7 +142,7 @@ void main() {
     final e = b.upcoming.single.entries.single;
     expect(e.warranty!.daysLeft, 20);
     expect(e.fireDay, today + 13);
-    expect(e.snoozeLabel, SnoozeLabel.sevenDays);
+    expect(e.snoozeLabel, SnoozeLabel.untilLastDay);
   });
 
   test('a reminder without a warranty end has no warranty info', () {

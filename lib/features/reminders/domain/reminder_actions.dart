@@ -73,9 +73,10 @@ Result<CompletionOutcome> completeReminder(
   );
 }
 
-/// A warranty reminder never snoozes past the warranty end, and the one due on
-/// the end day itself cannot be snoozed (design section 5.2). A custom
-/// reminder simply moves a week on.
+/// A snooze moves a reminder a week past the day it fires next, never earlier:
+/// one that has not fired yet counts from its fire day, not from today. A
+/// warranty reminder never snoozes past the warranty end, and the one due on
+/// the end day itself cannot be snoozed (design section 5.2).
 Result<SnoozeOutcome> snooze(
   Reminder reminder, {
   required int today,
@@ -85,10 +86,12 @@ Result<SnoozeOutcome> snooze(
   if (!reminder.isOpen) {
     return const Err(ValidationFailure('reminder cannot be snoozed'));
   }
+  final fireDay = reminder.snoozedUntil ?? reminder.dueDate;
+  final from = fireDay > today ? fireDay : today;
   if (reminder.type == ReminderType.custom) {
     return Ok(
       SnoozeOutcome(
-        reminder.copyWith(snoozedUntil: today + snoozeDays, updatedAt: now),
+        reminder.copyWith(snoozedUntil: from + snoozeDays, updatedAt: now),
         SnoozeLabel.sevenDays,
       ),
     );
@@ -96,14 +99,14 @@ Result<SnoozeOutcome> snooze(
   if (reminder.type != ReminderType.warrantyAuto || warrantyEnd == null) {
     return const Err(ValidationFailure('reminder cannot be snoozed'));
   }
-  if (reminder.dueDate >= warrantyEnd || today > warrantyEnd) {
+  if (reminder.dueDate >= warrantyEnd || from >= warrantyEnd) {
     return const Err(ValidationFailure('no snooze on the last day'));
   }
-  final capped = warrantyEnd - today <= snoozeDays;
+  final capped = warrantyEnd - from <= snoozeDays;
   return Ok(
     SnoozeOutcome(
       reminder.copyWith(
-        snoozedUntil: capped ? warrantyEnd : today + snoozeDays,
+        snoozedUntil: capped ? warrantyEnd : from + snoozeDays,
         updatedAt: now,
       ),
       capped ? SnoozeLabel.untilLastDay : SnoozeLabel.sevenDays,

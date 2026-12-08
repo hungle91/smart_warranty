@@ -90,7 +90,7 @@ ReminderBoard buildReminderBoard(
       laterDays: <int>[],
       snoozeLabel: !canSnooze
           ? null
-          : custom || end! - today > snoozeDays
+          : custom || end! - from > snoozeDays
           ? SnoozeLabel.sevenDays
           : SnoozeLabel.untilLastDay,
     );

@@ -405,7 +405,7 @@ WarrantyInfo warrantyInfoOf(
 5. Khi `due_date` của một `WARRANTY_AUTO` thay đổi (người dùng sửa Hạn bảo hành), đặt lại `status = OPEN` và xóa `snoozed_until`. Hạn mới thì nhắc lại từ đầu.
 6. **Mỗi Đồ có tối đa một `WARRANTY_AUTO` đang mở.** Khi mốc sau đến hạn, mốc trước đang `OPEN` chuyển sang `DISMISSED` (tự đóng). Qua Hạn bảo hành (`today > warrantyEnd`), mốc cuối cũng tự đóng. Tự đóng không tính là `DONE`.
 7. `DONE` chỉ đóng đúng reminder đó; các mốc sau vẫn nhắc. Muốn tắt hẳn thì dùng `reminders_enabled = 0` trên item.
-8. Snooze không bao giờ vượt Hạn bảo hành: `snoozed_until = min(today + 7, warrantyEnd)`. Mốc 0 ngày không có snooze.
+8. Snooze không bao giờ vượt Hạn bảo hành: `snoozed_until = min(from + 7, warrantyEnd)`, với `from = max(today, snoozed_until ?? due_date)`: reminder chưa đến hạn được hoãn tính từ ngày nó sẽ bắn, không bao giờ bị kéo sớm hơn. Mốc 0 ngày, và reminder đã hoãn tới đúng Hạn bảo hành, không có snooze.
 
 Khi item được lưu, xóa, khôi phục hoặc khi settings đổi, app chạy `ReminderSync` cho các item bị ảnh hưởng, sau đó chạy `NotificationScheduler` (§6.3).
 

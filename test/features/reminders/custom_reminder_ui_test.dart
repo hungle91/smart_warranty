@@ -220,7 +220,7 @@ void main() {
     await pumpTab(tester, [custom('c1', due: today + 1)]);
     await tester.tap(find.text('Snooze 7 days'));
     await tester.pumpAndSettle();
-    expect(store.all.single.reminder.snoozedUntil, today + 7);
+    expect(store.all.single.reminder.snoozedUntil, today + 8);
   });
 
   testWidgets('a done reminder in the Done list has no menu and no buttons', (

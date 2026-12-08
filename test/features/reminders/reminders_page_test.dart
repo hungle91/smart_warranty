@@ -234,7 +234,7 @@ void main() {
 
     await tester.drag(find.text('Fridge'), const Offset(-600, 0));
     await tester.pumpAndSettle();
-    expect(store.byId('warranty:Fridge:30').reminder.snoozedUntil, today + 7);
+    expect(store.byId('warranty:Fridge:30').reminder.snoozedUntil, today + 9);
     expect(find.text('Snoozed for 7 days'), findsOneWidget);
   });
 
@@ -242,7 +242,7 @@ void main() {
     await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 30)]);
     await tester.tap(find.text('Snooze 7 days'));
     await tester.pumpAndSettle();
-    expect(store.all.single.reminder.snoozedUntil, today + 7);
+    expect(store.all.single.reminder.snoozedUntil, today + 8);
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(store.all.single.reminder.snoozedUntil, isNull);
