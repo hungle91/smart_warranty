@@ -38,9 +38,14 @@ class _Gateway implements NotificationGateway {
   final scheduled = <int>[];
   final cancelled = <int>[];
   String zone = 'Asia/Ho_Chi_Minh';
+  final prepared = <NotificationTexts>[];
 
   @override
-  Future<String> timeZoneName() async => zone;
+  Future<String> prepare(NotificationTexts texts) async {
+    prepared.add(texts);
+    return zone;
+  }
+
   @override
   Future<Set<int>> pendingIds() async => pending.keys.toSet();
   @override
@@ -62,7 +67,7 @@ class _FailOnce implements NotificationGateway {
   var _failed = false;
 
   @override
-  Future<String> timeZoneName() => _inner.timeZoneName();
+  Future<String> prepare(NotificationTexts texts) => _inner.prepare(texts);
   @override
   Future<Set<int>> pendingIds() => _inner.pendingIds();
   @override
@@ -189,6 +194,25 @@ void main() {
     gateway.zone = 'Europe/Berlin';
     await scheduler.run();
     expect(gateway.scheduled.length, 1);
+  });
+
+  test('every run hands the gateway the texts it loaded', () async {
+    final loaded = <NotificationTexts>[];
+    scheduler = NotificationScheduler(
+      gateway: gateway,
+      source: source,
+      ledger: ledger,
+      texts: () async {
+        final texts = _Texts();
+        loaded.add(texts);
+        return texts;
+      },
+      clock: () => now,
+    );
+    await scheduler.run();
+    await scheduler.run();
+    expect(gateway.prepared, loaded);
+    expect(loaded, hasLength(2));
   });
 
   test('three reminders on one day make one notification', () async {

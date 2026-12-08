@@ -7,7 +7,7 @@ final _log = Logger('LocalLocation');
 /// an id the timezone database lacks (e.g. `GMT+07:00`); then the phone's
 /// current [offset] is used as a fixed zone. Its name carries the offset, so
 /// an offset change (a DST switch included) reschedules everything on the
-/// next app start; until then reminders keep the old offset.
+/// next scheduling run; until then reminders keep the old offset.
 tz.Location resolveLocalLocation(String? id, Duration offset) {
   if (id != null) {
     try {

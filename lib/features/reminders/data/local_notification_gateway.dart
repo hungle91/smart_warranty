@@ -13,7 +13,7 @@ import 'local_location.dart';
 final _log = Logger('LocalNotificationGateway');
 
 class LocalNotificationGateway implements NotificationGateway {
-  LocalNotificationGateway(this._texts, {this.onOpen, this.onBackground});
+  LocalNotificationGateway({this.onOpen, this.onBackground});
 
   /// Called with the payload when the user opens the app from a notification.
   final void Function(String? payload)? onOpen;
@@ -23,7 +23,6 @@ class LocalNotificationGateway implements NotificationGateway {
   /// the same one.
   final DidReceiveBackgroundNotificationResponseCallback? onBackground;
 
-  final Future<NotificationTexts> Function() _texts;
   final _plugin = FlutterLocalNotificationsPlugin();
   Future<void>? _ready;
   final _channelNames = <NotificationChannelKind, String>{};
@@ -40,15 +39,6 @@ class LocalNotificationGateway implements NotificationGateway {
 
   Future<void> _init() async {
     tzdata.initializeTimeZones();
-    String? id;
-    try {
-      id = (await FlutterTimezone.getLocalTimezone()).identifier;
-    } on Object catch (e) {
-      _log.warning('could not read the time zone: $e');
-    }
-    tz.setLocalLocation(
-      resolveLocalLocation(id, DateTime.now().timeZoneOffset),
-    );
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings(_icon),
@@ -56,21 +46,6 @@ class LocalNotificationGateway implements NotificationGateway {
       onDidReceiveNotificationResponse: _onResponse,
       onDidReceiveBackgroundNotificationResponse: onBackground,
     );
-    final android = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    final texts = await _texts();
-    for (final action in NotificationAction.values) {
-      _actionLabels[action] = texts.actionLabel(action);
-    }
-    for (final channel in NotificationChannelKind.values) {
-      final name = texts.channelName(channel);
-      _channelNames[channel] = name;
-      await android?.createNotificationChannel(
-        AndroidNotificationChannel(channel.name, name),
-      );
-    }
   }
 
   void _onResponse(NotificationResponse response) {
@@ -98,8 +73,33 @@ class LocalNotificationGateway implements NotificationGateway {
   }
 
   @override
-  Future<String> timeZoneName() async {
+  Future<String> prepare(NotificationTexts texts) async {
     await _ensureReady();
+    String? id;
+    try {
+      id = (await FlutterTimezone.getLocalTimezone()).identifier;
+    } on Object catch (e) {
+      _log.warning('could not read the time zone: $e');
+    }
+    tz.setLocalLocation(
+      resolveLocalLocation(id, DateTime.now().timeZoneOffset),
+    );
+    for (final action in NotificationAction.values) {
+      _actionLabels[action] = texts.actionLabel(action);
+    }
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    for (final channel in NotificationChannelKind.values) {
+      final name = texts.channelName(channel);
+      if (_channelNames[channel] == name) continue;
+      // Same id again only renames the channel, keeping the user's settings.
+      await android?.createNotificationChannel(
+        AndroidNotificationChannel(channel.name, name),
+      );
+      _channelNames[channel] = name;
+    }
     return tz.local.name;
   }
 

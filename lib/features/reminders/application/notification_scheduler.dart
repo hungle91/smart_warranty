@@ -56,7 +56,7 @@ class NotificationScheduler {
     final words = await texts();
     final open = await source.openReminders();
     final hide = await hideItemName();
-    final zone = await gateway.timeZoneName();
+    final zone = await gateway.prepare(words);
     final known = await ledger.read();
     final pending = await gateway.pendingIds();
     final upcoming = planNotifications(

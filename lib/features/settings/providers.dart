@@ -9,6 +9,7 @@ import '../../core/crypto/key_manager.dart';
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
 import '../reminders/background_task.dart';
+import '../reminders/providers.dart';
 import 'application/data_wiper.dart';
 import 'application/diagnostics.dart';
 import 'application/feedback_mail.dart';
@@ -110,6 +111,11 @@ class LocaleChoiceController extends Notifier<String?> {
       await ref.read(settingsStoreProvider).write(localeKey, tag ?? '');
     } on Object {
       // The choice still applies for this session.
+    }
+    try {
+      await ref.read(rescheduleNotificationsProvider)();
+    } on Object {
+      // The daily job and the next foreground run schedule again.
     }
   }
 }

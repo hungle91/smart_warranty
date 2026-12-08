@@ -514,7 +514,7 @@ Thiết kế **rolling window**:
 
 Notification channels: `warranty` (importance default), `maintenance`, `custom`, `backup` (§6.6).
 
-Timezone: lịch nhắc dùng timezone của máy. Nếu id không có trong IANA DB đi kèm (ví dụ máy đặt tay `GMT+07:00`), `resolveLocalLocation` (`lib/features/reminders/data/local_location.dart`) dùng một zone cố định theo offset hiện tại. Zone này không có DST; khi offset đổi, lần mở app sau lên lịch lại toàn bộ.
+Timezone: lịch nhắc dùng timezone của máy. Nếu id không có trong IANA DB đi kèm (ví dụ máy đặt tay `GMT+07:00`), `resolveLocalLocation` (`lib/features/reminders/data/local_location.dart`) dùng một zone cố định theo offset hiện tại. Zone này không có DST; khi offset đổi, lần chạy scheduler sau lên lịch lại toàn bộ. Gateway đọc lại timezone, nhãn action và tên channel ở đầu mỗi lần chạy (`NotificationGateway.prepare`), nên đổi múi giờ hay đổi ngôn ngữ khi process còn sống cũng được lên lịch lại theo giá trị mới; đổi ngôn ngữ trong app chạy scheduler ngay.
 
 ### 6.4. Scan: OCR, barcode, document
 

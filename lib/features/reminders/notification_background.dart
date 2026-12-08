@@ -6,7 +6,6 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../../core/db/app_database.dart';
 import '../../core/db/db_change_signal.dart';
 import '../../core/db/open_database.dart';
 import '../../core/utils/result.dart';
@@ -17,11 +16,9 @@ import 'data/drift_reminder_sync.dart';
 import 'data/local_notification_gateway.dart';
 import 'notification_wiring.dart';
 
-LocalNotificationGateway createNotificationGateway(
-  AppDatabase db, {
+LocalNotificationGateway createNotificationGateway({
   void Function(String? payload)? onOpen,
 }) => LocalNotificationGateway(
-  notificationTextsLoader(db),
   onOpen: onOpen,
   onBackground: notificationBackgroundHandler,
 );
@@ -43,7 +40,7 @@ Future<void> notificationBackgroundHandler(
     final sync = DriftReminderSync(db, DateTime.now);
     final scheduler = buildNotificationScheduler(
       db,
-      gateway: createNotificationGateway(db),
+      gateway: createNotificationGateway(),
     );
     sync.onSynced = scheduler.run;
     await NotificationActionHandler(

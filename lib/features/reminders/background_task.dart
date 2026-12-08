@@ -62,7 +62,7 @@ Future<void> runDailyJob() async {
     final sync = DriftReminderSync(db, DateTime.now);
     sync.onSynced = buildNotificationScheduler(
       db,
-      gateway: createNotificationGateway(db),
+      gateway: createNotificationGateway(),
     ).run;
     await sync.syncAll();
     await _purgeDeletedItems(db, dir, temp);

@@ -2,7 +2,10 @@ import 'notification_plan.dart';
 import 'reminder.dart';
 
 abstract interface class NotificationGateway {
-  Future<String> timeZoneName();
+  /// Called at the start of every scheduling run, before any other call: the
+  /// device time zone, action labels and channel names can change while the
+  /// process lives. Returns the time zone name.
+  Future<String> prepare(NotificationTexts texts);
   Future<Set<int>> pendingIds();
   Future<void> schedule(PlannedNotification notification);
   Future<void> cancel(int id);

@@ -29,7 +29,7 @@ class _Gateway implements NotificationGateway {
   final cancelled = <int>[];
 
   @override
-  Future<String> timeZoneName() async => 'Asia/Ho_Chi_Minh';
+  Future<String> prepare(NotificationTexts texts) async => 'Asia/Ho_Chi_Minh';
   @override
   Future<Set<int>> pendingIds() async => pending.keys.toSet();
   @override

@@ -147,7 +147,6 @@ Future<void> bootstrap() async {
   }
 
   final gateway = createNotificationGateway(
-    db,
     onOpen: (payload) => openLink(payload),
   );
   final scheduler = buildNotificationScheduler(db, gateway: gateway);
