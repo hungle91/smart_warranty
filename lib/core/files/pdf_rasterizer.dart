@@ -17,10 +17,12 @@ abstract interface class PdfRasterizer {
   /// suits a thumbnail; text recognition needs more.
   Future<Uint8List?> firstPage(Uint8List pdf, {double dpi = 72});
 
-  /// Pages in order, produced one at a time. Yields at most [limit] + 1
-  /// pages, so a caller can tell that the document was cut short.
+  /// Pages in order, each rendered only once the listener is ready for it.
+  /// Yields at most [limit] + 1 pages, so a caller can tell that the document
+  /// was cut short. Fails when not even the first page can be rendered.
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit});
 
-  /// One page again, for pages that were dropped to save memory.
+  /// One page again, for pages that were dropped to save memory. Null when
+  /// the page cannot be rendered.
   Future<PdfPageImage?> page(Uint8List pdf, {required int index});
 }
