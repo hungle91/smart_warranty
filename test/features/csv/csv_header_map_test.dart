@@ -58,6 +58,41 @@ void main() {
     expect(a.mapping.columns, {CsvField.name: 0, CsvField.price: 1});
   });
 
+  group('encodings', () {
+    const sample = 'name;price\nKühlschrank Größe;5 €';
+
+    void expectSample(CsvAnalysis a) {
+      expect(a.headers, ['name', 'price']);
+      expect(a.rows.single, ['Kühlschrank Größe', '5 €']);
+      expect(a.mapping.columns, {CsvField.name: 0, CsvField.price: 1});
+    }
+
+    test('UTF-16 little endian with a BOM', () {
+      expectSample(
+        analyzeCsv([
+          0xFF,
+          0xFE,
+          for (final u in sample.codeUnits) ...[u & 255, u >> 8],
+        ]),
+      );
+    });
+
+    test('UTF-16 big endian with a BOM', () {
+      expectSample(
+        analyzeCsv([
+          0xFE,
+          0xFF,
+          for (final u in sample.codeUnits) ...[u >> 8, u & 255],
+        ]),
+      );
+    });
+
+    test('Windows-1252 when the bytes are not valid UTF-8', () {
+      final bytes = [for (final u in sample.codeUnits) u == 0x20AC ? 0x80 : u];
+      expectSample(analyzeCsv(bytes));
+    });
+  });
+
   test('keeps blank rows so numbering matches the file', () {
     final a = _analyze('name,notes\r\n"a\nb",x\r\n\r\nc,d');
     expect(a.rows, [
