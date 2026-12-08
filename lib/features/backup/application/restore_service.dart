@@ -1,6 +1,3 @@
-import 'dart:isolate';
-
-import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
@@ -11,6 +8,7 @@ import '../../../core/files/attachment_store.dart';
 import '../../../core/settings_store.dart';
 import '../../../core/utils/result.dart';
 import '../../reminders/domain/reminder_sync.dart';
+import '../data/zip_entry_reader.dart';
 import '../domain/backup.dart';
 import '../domain/restore.dart';
 
@@ -48,7 +46,7 @@ class RestoreService {
       Ok(:final value) => value,
       Err() => null,
     };
-    final zip = session.zip.path;
+    ZipEntryReader? zip;
     try {
       if (openFailure case final failure?) return Err(failure);
       final c = crypto;
@@ -65,11 +63,14 @@ class RestoreService {
       var skippedAttachments = plan.skippedAttachments;
       final attachmentRows = <AttachmentsCompanion>[];
       final total = plan.attachments.length;
+      if (total > 0) zip = await ZipEntryReader.open(session.zip.path);
       for (final (i, a) in plan.attachments.indexed) {
         onProgress?.call(i, total);
         final id = a['id'] as String;
-        final bytes = await _readInWorker(zip, 'files/$id');
-        final processed = bytes == null ? null : await processor.process(bytes);
+        final bytes = await zip!.read('files/$id');
+        final processed = bytes == null
+            ? null
+            : await processor.describe(bytes);
         if (bytes == null || processed is! Ok<ProcessedAttachment>) {
           skippedAttachments++;
           continue;
@@ -158,6 +159,7 @@ class RestoreService {
             : UnknownFailure(e.toString()),
       );
     } finally {
+      await zip?.close();
       await session.dispose();
     }
   }
@@ -429,21 +431,4 @@ class _Plan {
   final int skippedAttachments;
   final List<RemindersCompanion> reminders;
   final List<SettingsCompanion> settings;
-}
-
-/// Unzips one entry on a worker isolate so the sync reads and the inflate
-/// stay off the UI thread. Top-level: a closure inside [RestoreService.apply]
-/// would share a context holding the database, which cannot cross isolates.
-Future<Uint8List?> _readInWorker(String zip, String name) =>
-    Isolate.run(() => _readEntry(zip, name));
-
-Uint8List? _readEntry(String zip, String name) {
-  final input = InputFileStream(zip);
-  try {
-    final file = ZipDecoder().decodeStream(input).findFile(name);
-    if (file == null || file.size > maxAttachmentBytes) return null;
-    return file.readBytes();
-  } finally {
-    input.closeSync();
-  }
 }
