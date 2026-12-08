@@ -396,7 +396,7 @@ void main() {
       await pumpReview(tester);
       await tester.enterText(field('Model'), 'QA65Q60D');
       await tester.pump(const Duration(seconds: 2));
-      expect(drafts.drafts['new']?.model, 'QA65Q60D');
+      expect(drafts.drafts['scan']?.model, 'QA65Q60D');
       await back(tester);
       await tester.tap(discard);
       await tester.pumpAndSettle();
@@ -434,18 +434,19 @@ void main() {
       expect(backend.applied, hasLength(1));
     });
 
-    // Why the manual form offered no draft after leaving a scan (#89).
-    testWidgets('closing the page any way drops the new-item draft', (
+    testWidgets('closing the page any way drops the scan draft only', (
       tester,
     ) async {
       await pumpReview(tester);
+      drafts.drafts['new'] = const ItemFormValues(name: 'typed by hand');
       await tester.enterText(field('Model'), 'QA65Q60D');
       await tester.pump(const Duration(seconds: 2));
-      expect(drafts.drafts, contains('new'));
+      expect(drafts.drafts, contains('scan'));
       Navigator.of(tester.element(find.byType(ScanReviewPage))).pop();
       await tester.pumpAndSettle();
       expect(find.byType(ScanReviewPage), findsNothing);
-      expect(drafts.drafts, isEmpty);
+      expect(drafts.drafts.keys, ['new']);
+      expect(drafts.drafts['new']?.name, 'typed by hand');
     });
   });
 
@@ -459,6 +460,7 @@ void main() {
         base: null,
         initial: const ItemFormValues(currency: 'VND'),
         locale: 'vi',
+        fromScan: true,
       ),
       input: PickedInput(
         name: 'b.jpg',

@@ -13,7 +13,15 @@ import '../domain/warranty_period.dart';
 import '../providers.dart';
 import 'item_form_state.dart';
 
-typedef ItemFormArgs = ({Item? base, ItemFormValues initial, String locale});
+typedef ItemFormArgs = ({
+  Item? base,
+  ItemFormValues initial,
+  String locale,
+  bool fromScan,
+});
+
+const newItemDraftKey = 'new';
+const scanDraftKey = 'scan';
 
 sealed class SubmitOutcome {
   const SubmitOutcome();
@@ -49,7 +57,8 @@ class ItemFormController extends Notifier<ItemFormView> {
   final ItemFormArgs args;
   Timer? _draftTimer;
 
-  String get draftKey => args.base?.id ?? 'new';
+  String get draftKey =>
+      args.base?.id ?? (args.fromScan ? scanDraftKey : newItemDraftKey);
 
   @override
   ItemFormView build() {
