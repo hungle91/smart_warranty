@@ -16,6 +16,8 @@ import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
+import 'package:smart_warranty/features/scan/application/camera_permission_gate.dart';
+import 'package:smart_warranty/features/scan/providers.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -26,6 +28,7 @@ import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/scan_fakes.dart';
 import '../../support/fakes.dart';
 
 void main() {
@@ -45,6 +48,7 @@ void main() {
     double textScale = 1,
     Size size = const Size(800, 2400),
     bool disableAnimations = false,
+    CameraPermission camera = CameraPermission.granted,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -53,6 +57,9 @@ void main() {
     attachments = backend ?? FakeAttachmentBackend();
     final overrides = <Override>[
       ...attachments.overrides,
+      cameraPermissionGatewayProvider.overrideWithValue(
+        FakeCameraPermissionGateway()..state = camera,
+      ),
       itemRepositoryProvider.overrideWithValue(repo),
       draftStoreProvider.overrideWithValue(drafts),
       classifierRepositoryProvider.overrideWith(
@@ -649,6 +656,25 @@ void main() {
       );
       expect(attachments.staged.single.kind, AttachmentKind.photo);
       expect(attachments.picker.requested, [PickSource.gallery]);
+    });
+
+    testWidgets('a blocked camera offers settings or a stored photo', (
+      tester,
+    ) async {
+      await openForm(tester, camera: CameraPermission.permanentlyDenied);
+      await addFile(tester, '+ Ảnh', 'Chụp ảnh');
+      expect(find.text('Mở cài đặt'), findsOneWidget);
+      expect(attachments.picker.requested, isEmpty);
+      await tester.tap(find.text('Chọn ảnh'));
+      await tester.pumpAndSettle();
+      expect(attachments.picker.requested, [PickSource.gallery]);
+      expect(attachments.staged, hasLength(1));
+    });
+
+    testWidgets('a granted camera opens without a primer', (tester) async {
+      await openForm(tester);
+      await addFile(tester, '+ Ảnh', 'Chụp ảnh');
+      expect(attachments.picker.requested, [PickSource.camera]);
     });
 
     testWidgets('+ Hóa đơn presets the receipt kind and saves it', (

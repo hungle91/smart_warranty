@@ -33,6 +33,8 @@ import '../../warranty/presentation/warranty_meter.dart';
 import '../../warranty/providers.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
+import '../../scan/presentation/capture_source.dart';
+import '../../scan/providers.dart';
 import '../providers.dart';
 import 'item_delete_flow.dart';
 import 'item_detail_widgets.dart';
@@ -447,11 +449,17 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     ], choice.$1);
     if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
     if (!mounted) return;
+    final source = await resolveAttachmentSource(
+      context,
+      ref.read(cameraPermissionGateProvider),
+      choice.$2,
+    );
+    if (source == null || !mounted) return;
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final failure = await ref
         .read(itemAttachmentAdderProvider(item.id).notifier)
-        .add(choice.$2, choice.$1);
+        .add(source, choice.$1);
     if (failure != null) {
       messenger
         ..clearSnackBars()
