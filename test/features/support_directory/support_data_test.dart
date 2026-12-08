@@ -49,6 +49,34 @@ void main() {
     expect(e.fetchedAt, at);
   });
 
+  test('FileSupportCache keeps the old entry when a write fails', () async {
+    final tmp = await Directory.systemTemp.createTemp('support_cache');
+    addTearDown(() => tmp.delete(recursive: true));
+    final dir = Directory('${tmp.path}/s');
+    final cache = FileSupportCache(() async => dir);
+    final at = DateTime.utc(2026, 11, 1, 8);
+    await cache.write(
+      'VN',
+      SupportCacheEntry(bytes: [1], signature: [2], etag: null, fetchedAt: at),
+    );
+    Directory('${dir.path}/VN.json.sig.tmp').createSync();
+    await expectLater(
+      cache.write(
+        'VN',
+        SupportCacheEntry(
+          bytes: [9],
+          signature: [9],
+          etag: null,
+          fetchedAt: at,
+        ),
+      ),
+      throwsA(isA<FileSystemException>()),
+    );
+    final e = (await cache.read('VN'))!;
+    expect(e.bytes, [1]);
+    expect(e.signature, [2]);
+  });
+
   group('HttpSupportFetcher', () {
     late HttpServer server;
     late HttpSupportFetcher fetcher;

@@ -27,37 +27,34 @@ class FileSupportCache implements SupportCache {
     );
   }
 
-  /// The meta file goes last: without it the other two are never read.
+  /// Everything is written to temp files first, so a failed write leaves the
+  /// old entry whole. The meta file goes last: without it the other two are
+  /// never read.
   @override
   Future<void> write(String country, SupportCacheEntry entry) async {
     final base = await _base(country);
+    final meta = utf8.encode(
+      jsonEncode({
+        'etag': entry.etag,
+        'fetched_at': entry.fetchedAt.millisecondsSinceEpoch,
+      }),
+    );
+    await File('$base.json.tmp').writeAsBytes(entry.bytes, flush: true);
+    await File('$base.json.sig.tmp').writeAsBytes(entry.signature, flush: true);
+    await File('$base.meta.tmp').writeAsBytes(meta, flush: true);
     try {
       await File('$base.meta').delete();
     } on PathNotFoundException {
       // First download for this country.
     }
-    await _replace('$base.json', entry.bytes);
-    await _replace('$base.json.sig', entry.signature);
-    await _replace(
-      '$base.meta',
-      utf8.encode(
-        jsonEncode({
-          'etag': entry.etag,
-          'fetched_at': entry.fetchedAt.millisecondsSinceEpoch,
-        }),
-      ),
-    );
+    await File('$base.json.tmp').rename('$base.json');
+    await File('$base.json.sig.tmp').rename('$base.json.sig');
+    await File('$base.meta.tmp').rename('$base.meta');
   }
 
   Future<String> _base(String country) async {
     final dir = await _dir();
     await dir.create(recursive: true);
     return '${dir.path}/$country';
-  }
-
-  Future<void> _replace(String path, List<int> bytes) async {
-    final tmp = File('$path.tmp');
-    await tmp.writeAsBytes(bytes, flush: true);
-    await tmp.rename(path);
   }
 }

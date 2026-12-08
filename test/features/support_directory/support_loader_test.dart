@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -32,6 +34,12 @@ class MemoryCache implements SupportCache {
   @override
   Future<void> write(String country, SupportCacheEntry entry) async =>
       store[country] = entry;
+}
+
+class FailingWriteCache extends MemoryCache {
+  @override
+  Future<void> write(String country, SupportCacheEntry entry) =>
+      throw FileSystemException('disk full');
 }
 
 class StubFetcher implements SupportFetcher {
@@ -101,6 +109,23 @@ void main() {
       expect(cache.store['VN']!.fetchedAt, now);
     },
   );
+
+  test('a failed cache write still returns the downloaded file', () async {
+    final failing = FailingWriteCache();
+    loader = SupportLoader(
+      cache: failing,
+      fetcher: fetcher,
+      verify: (data, sig) async => sig.first == 1,
+      clock: () => now,
+    );
+    fetcher.result = Fetched(bytes: file(1), signature: good);
+    expect(((await loader.load('VN')) as SupportReady).directory.version, 1);
+
+    failing.store['VN'] = cached(2, ageDays: 31);
+    fetcher.result = const NotModified();
+    final r = await loader.load('VN') as SupportReady;
+    expect((r.directory.version, r.refreshFailed), (2, false));
+  });
 
   test('a stale cache is replaced by a newer file', () async {
     cache.store['VN'] = cached(2, ageDays: 31);

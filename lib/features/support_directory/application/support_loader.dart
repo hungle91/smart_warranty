@@ -55,7 +55,7 @@ class SupportLoader {
     switch (fetch) {
       case NotModified() when cached != null:
         final e = cached.entry;
-        await cache.write(
+        await _store(
           country,
           SupportCacheEntry(
             bytes: e.bytes,
@@ -69,7 +69,7 @@ class SupportLoader {
         final directory = await _verified(bytes, signature, country);
         if (directory != null &&
             (cached == null || directory.version >= cached.directory.version)) {
-          await cache.write(
+          await _store(
             country,
             SupportCacheEntry(
               bytes: bytes,
@@ -91,6 +91,16 @@ class SupportLoader {
             cached.entry.fetchedAt,
             refreshFailed: true,
           );
+  }
+
+  /// A file that was downloaded and verified is shown even if it cannot be
+  /// kept; the next lookup downloads it again.
+  Future<void> _store(String country, SupportCacheEntry entry) async {
+    try {
+      await cache.write(country, entry);
+    } on Object {
+      return;
+    }
   }
 
   /// No download: Item details only shows what is already on the phone.
