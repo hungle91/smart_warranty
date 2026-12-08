@@ -166,6 +166,35 @@ void main() {
     },
   );
 
+  test('renaming a room updates the breakdown without new items', () async {
+    await db
+        .into(db.rooms)
+        .insert(
+          RoomsCompanion.insert(
+            id: 'r1',
+            name: const Value('Studio'),
+            iconKey: 'house',
+            createdAt: 0,
+          ),
+        );
+    await add(name: 'desk', price: const Money(50, 'VND'), roomId: 'r1');
+    final names = <String?>[];
+    final sub = reports
+        .watch(today: now, primaryCurrency: 'VND')
+        .listen(
+          (r) => names.add(r.rooms.singleWhere((g) => g.id == 'r1').name),
+        );
+    addTearDown(sub.cancel);
+    await pumpEventQueue();
+    expect(names.last, 'Studio');
+
+    await (db.update(db.rooms)..where((r) => r.id.equals('r1'))).write(
+      const RoomsCompanion(name: Value('Den')),
+    );
+    await pumpEventQueue();
+    expect(names.last, 'Den');
+  });
+
   test('empty database gives zero counts and no totals', () async {
     final r = await load();
     expect(r.itemCount, 0);

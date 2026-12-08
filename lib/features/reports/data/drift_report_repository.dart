@@ -18,7 +18,10 @@ class DriftReportRepository implements ReportRepository {
     required DateTime today,
     required String primaryCurrency,
   }) => _db
-      .customSelect('SELECT 1', readsFrom: {_db.items})
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {_db.items, _db.rooms, _db.categories},
+      )
       .watch()
       .asyncMap((_) => _load(today, primaryCurrency));
 
