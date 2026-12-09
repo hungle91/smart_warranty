@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/shadows.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/default_currency.dart';
+import '../../../core/widgets/side_by_side.dart';
 import '../../settings/presentation/comfort_preview.dart';
 import '../../settings/providers.dart';
 
@@ -188,18 +189,15 @@ class _CurrencyChipsState extends ConsumerState<_CurrencyChips> {
       ..._quickCurrencies,
       if (!_quickCurrencies.contains(_initial)) _initial,
     ];
-    return Row(
+    return SideBySide(
+      gap: Space.sm,
       children: [
-        for (final (i, code) in codes.indexed) ...[
-          if (i > 0) const SizedBox(width: Space.sm),
-          Expanded(
-            child: _CurrencyChip(
-              code: code,
-              selected: code == current,
-              onTap: () => ref.read(defaultCurrencyProvider.notifier).set(code),
-            ),
+        for (final code in codes)
+          _CurrencyChip(
+            code: code,
+            selected: code == current,
+            onTap: () => ref.read(defaultCurrencyProvider.notifier).set(code),
           ),
-        ],
       ],
     );
   }

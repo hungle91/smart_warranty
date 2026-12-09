@@ -12,6 +12,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
+import '../../../core/widgets/side_by_side.dart';
 import '../domain/benefits.dart';
 import '../domain/savings.dart';
 import '../providers.dart';
@@ -332,18 +333,15 @@ class _Plans extends StatelessWidget {
             onTap: busy ? null : () => onSelect(p.plan),
           ),
         if (yearly.isNotEmpty) const SizedBox(height: Space.md),
-        Row(
+        SideBySide(
+          gap: Space.md,
           children: [
-            for (final p in others) ...[
-              Expanded(
-                child: _PlanCard(
-                  package: p,
-                  selected: selected == p.plan,
-                  onTap: busy ? null : () => onSelect(p.plan),
-                ),
+            for (final p in others)
+              _PlanCard(
+                package: p,
+                selected: selected == p.plan,
+                onTap: busy ? null : () => onSelect(p.plan),
               ),
-              if (p != others.last) const SizedBox(width: Space.md),
-            ],
           ],
         ),
       ],

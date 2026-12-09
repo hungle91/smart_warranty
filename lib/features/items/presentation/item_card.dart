@@ -84,9 +84,7 @@ class ItemCard extends StatelessWidget {
     final brand = item.brand;
     final comfort = isComfort(context);
     final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
-    // Read like comfortTextScaler: Android 14+ scales small sizes nonlinearly.
-    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
-    final nameLines = textScale >= comfortTextFactor ? 3 : 2;
+    final nameLines = textScaleAtLeast(context, comfortTextFactor) ? 3 : 2;
     final remaining = remainingText(l, remainingTimeOf(info));
     final statusLabel = statusPresentation(l, info.status).label;
     final label = [

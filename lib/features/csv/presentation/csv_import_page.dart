@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
@@ -20,9 +21,8 @@ import '../domain/csv_row_parser.dart';
 import 'csv_labels.dart';
 import '../../../core/widgets/app_sheet.dart';
 
-/// Past Comfort View's 1.3x the side-by-side rows no longer fit a phone.
 bool _stacked(BuildContext context) =>
-    MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    textScaleAtLeast(context, comfortTextFactor);
 
 class CsvImportPage extends ConsumerWidget {
   const CsvImportPage({super.key});

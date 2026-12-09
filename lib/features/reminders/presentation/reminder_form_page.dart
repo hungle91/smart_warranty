@@ -8,6 +8,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
+import '../../../core/widgets/app_segmented_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -333,8 +334,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                   const SizedBox(height: Space.md),
                   Text(l.remFieldRepeat, style: theme.textTheme.titleSmall),
                   const SizedBox(height: Space.sm),
-                  SegmentedButton<bool>(
-                    showSelectedIcon: false,
+                  AppSegmentedButton<bool>(
                     segments: [
                       ButtonSegment(value: false, label: Text(l.remRepeatNone)),
                       ButtonSegment(
@@ -342,9 +342,8 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                         label: Text(l.remRepeatEveryN),
                       ),
                     ],
-                    selected: {_repeats},
-                    onSelectionChanged: (s) =>
-                        setState(() => _repeats = s.first),
+                    selected: _repeats,
+                    onChanged: (v) => setState(() => _repeats = v),
                   ),
                   if (_repeats) ...[
                     const SizedBox(height: Space.md),

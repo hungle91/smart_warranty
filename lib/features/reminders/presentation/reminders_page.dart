@@ -9,6 +9,7 @@ import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
+import '../../../core/widgets/app_segmented_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -263,38 +264,20 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       color: theme.scaffoldBackgroundColor,
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
-        child: SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<_Segment>(
-            showSelectedIcon: false,
-            direction: largeText ? Axis.vertical : Axis.horizontal,
-            style: SegmentedButton.styleFrom(
-              // The default pill clips the corners of stacked segments.
-              shape: largeText
-                  ? RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Radii.lg),
-                    )
-                  : null,
-              side: BorderSide(color: theme.colorScheme.outline),
-              selectedBackgroundColor: theme.colorScheme.primaryContainer,
-              selectedForegroundColor: theme.colorScheme.onPrimaryContainer,
-              foregroundColor: theme.colorScheme.onSurface,
-              textStyle: theme.textTheme.labelLarge,
+        child: AppSegmentedButton<_Segment>(
+          segments: [
+            ButtonSegment(
+              value: _Segment.upcoming,
+              label: Text(l.remSegUpcoming(board?.upcomingCount ?? 0)),
             ),
-            segments: [
-              ButtonSegment(
-                value: _Segment.upcoming,
-                label: Text(l.remSegUpcoming(board?.upcomingCount ?? 0)),
-              ),
-              ButtonSegment(
-                value: _Segment.overdue,
-                label: Text(l.remSegOverdue(board?.overdue.length ?? 0)),
-              ),
-              ButtonSegment(value: _Segment.done, label: Text(l.remSegDone)),
-            ],
-            selected: {_segment},
-            onSelectionChanged: (s) => _select(s.first),
-          ),
+            ButtonSegment(
+              value: _Segment.overdue,
+              label: Text(l.remSegOverdue(board?.overdue.length ?? 0)),
+            ),
+            ButtonSegment(value: _Segment.done, label: Text(l.remSegDone)),
+          ],
+          selected: _segment,
+          onChanged: _select,
         ),
       ),
     );

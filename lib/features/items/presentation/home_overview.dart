@@ -51,8 +51,7 @@ class OverviewCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<StatusColors>()!;
     final filters = ref.read(homeFiltersProvider.notifier);
-    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
-    final rows = textScale >= comfortTextFactor;
+    final rows = textScaleAtLeast(context, comfortTextFactor);
     final tracked = summary.tracked;
     final inWarranty = summary.inWarranty;
     final percent = tracked == 0 ? 0 : (inWarranty * 100 / tracked).round();
