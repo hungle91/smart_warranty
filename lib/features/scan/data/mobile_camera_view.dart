@@ -34,6 +34,31 @@ class _MobileCameraViewState extends State<MobileCameraView> {
       children: [
         MobileScanner(
           controller: _controller,
+          errorBuilder: (context, _) => ColoredBox(
+            color: Colors.black,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(Space.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      AppIcons.warningCircle,
+                      size: 40,
+                      color: Colors.white,
+                    ),
+                    const SizedBox(height: Space.md),
+                    Text(
+                      l.codeCameraError,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
           onDetect: (capture) {
             for (final barcode in capture.barcodes) {
               final value = barcode.rawValue;

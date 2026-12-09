@@ -2444,6 +2444,12 @@ abstract class AppLocalizations {
   /// **'Flash'**
   String get codeFlashTooltip;
 
+  /// No description provided for @codeCameraError.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera could not start. You can still enter the code by hand.'**
+  String get codeCameraError;
+
   /// No description provided for @codeMatchTitle.
   ///
   /// In en, this message translates to:

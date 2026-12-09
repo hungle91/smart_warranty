@@ -404,6 +404,7 @@
   "codeManual": "Code manuell eingeben",
   "codeManualLabel": "Code",
   "codeFlashTooltip": "Blitz",
+  "codeCameraError": "Die Kamera konnte nicht gestartet werden. Du kannst den Code weiterhin von Hand eingeben.",
   "codeMatchTitle": "Sie haben {name} bereits gespeichert",
   "codeUseAsSerial": "Als Seriennummer verwenden?",
   "codeUseAsSerialBody": "Der Code sieht wie eine Seriennummer aus: {serial}",

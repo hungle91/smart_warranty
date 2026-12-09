@@ -1433,6 +1433,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get codeFlashTooltip => 'Вспышка';
 
   @override
+  String get codeCameraError =>
+      'Не удалось запустить камеру. Код всё равно можно ввести вручную.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Вы уже сохранили: $name';
   }

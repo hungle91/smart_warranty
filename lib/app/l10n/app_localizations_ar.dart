@@ -1444,6 +1444,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get codeFlashTooltip => 'الفلاش';
 
   @override
+  String get codeCameraError =>
+      'تعذّر تشغيل الكاميرا. لا يزال بإمكانك إدخال الرمز يدويًا.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'لقد حفظت $name من قبل';
   }

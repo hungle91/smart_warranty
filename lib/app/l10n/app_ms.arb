@@ -404,6 +404,7 @@
   "codeManual": "Masukkan kod secara manual",
   "codeManualLabel": "Kod",
   "codeFlashTooltip": "Denyar",
+  "codeCameraError": "Kamera tidak dapat dimulakan. Anda masih boleh memasukkan kod secara manual.",
   "codeMatchTitle": "Anda sudah menyimpan {name}",
   "codeUseAsSerial": "Guna sebagai nombor siri?",
   "codeUseAsSerialBody": "Kod ini kelihatan seperti nombor siri: {serial}",

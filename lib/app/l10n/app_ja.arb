@@ -404,6 +404,7 @@
   "codeManual": "コードを手動で入力",
   "codeManualLabel": "コード",
   "codeFlashTooltip": "フラッシュ",
+  "codeCameraError": "カメラを起動できませんでした。コードは手入力できます。",
   "codeMatchTitle": "{name}はすでに保存されています",
   "codeUseAsSerial": "シリアル番号として使用しますか？",
   "codeUseAsSerialBody": "このコードはシリアル番号のようです：{serial}",

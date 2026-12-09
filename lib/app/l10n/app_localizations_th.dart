@@ -1399,6 +1399,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get codeFlashTooltip => 'แฟลช';
 
   @override
+  String get codeCameraError => 'เปิดกล้องไม่ได้ คุณยังป้อนรหัสด้วยตนเองได้';
+
+  @override
   String codeMatchTitle(String name) {
     return 'คุณบันทึก $name ไว้แล้ว';
   }

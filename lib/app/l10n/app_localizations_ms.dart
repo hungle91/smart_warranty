@@ -1410,6 +1410,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get codeFlashTooltip => 'Denyar';
 
   @override
+  String get codeCameraError =>
+      'Kamera tidak dapat dimulakan. Anda masih boleh memasukkan kod secara manual.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Anda sudah menyimpan $name';
   }

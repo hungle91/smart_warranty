@@ -404,6 +404,7 @@
   "codeManual": "कोड हाथ से दर्ज करें",
   "codeManualLabel": "कोड",
   "codeFlashTooltip": "फ़्लैश",
+  "codeCameraError": "कैमरा शुरू नहीं हो सका। आप कोड हाथ से दर्ज कर सकते हैं।",
   "codeMatchTitle": "आपने {name} पहले ही सहेजा है",
   "codeUseAsSerial": "सीरियल नंबर के रूप में उपयोग करें?",
   "codeUseAsSerialBody": "यह कोड सीरियल नंबर जैसा दिखता है: {serial}",

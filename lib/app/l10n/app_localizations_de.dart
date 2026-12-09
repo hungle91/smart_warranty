@@ -1423,6 +1423,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get codeFlashTooltip => 'Blitz';
 
   @override
+  String get codeCameraError =>
+      'Die Kamera konnte nicht gestartet werden. Du kannst den Code weiterhin von Hand eingeben.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Sie haben $name bereits gespeichert';
   }

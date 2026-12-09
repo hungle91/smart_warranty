@@ -404,6 +404,7 @@
   "codeManual": "กรอกรหัสเอง",
   "codeManualLabel": "รหัส",
   "codeFlashTooltip": "แฟลช",
+  "codeCameraError": "เปิดกล้องไม่ได้ คุณยังป้อนรหัสด้วยตนเองได้",
   "codeMatchTitle": "คุณบันทึก {name} ไว้แล้ว",
   "codeUseAsSerial": "ใช้เป็นหมายเลขซีเรียลหรือไม่",
   "codeUseAsSerialBody": "รหัสนี้ดูเหมือนหมายเลขซีเรียล: {serial}",

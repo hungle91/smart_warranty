@@ -1369,6 +1369,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get codeFlashTooltip => '闪光灯';
 
   @override
+  String get codeCameraError => '无法启动相机。你仍可手动输入代码。';
+
+  @override
   String codeMatchTitle(String name) {
     return '你已保存过 $name';
   }
@@ -4002,6 +4005,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get codeFlashTooltip => '閃光燈';
+
+  @override
+  String get codeCameraError => '無法啟動相機。你仍可手動輸入代碼。';
 
   @override
   String codeMatchTitle(String name) {

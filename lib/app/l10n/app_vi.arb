@@ -730,6 +730,7 @@
   "codeManual": "Nhập mã thủ công",
   "codeManualLabel": "Mã",
   "codeFlashTooltip": "Đèn flash",
+  "codeCameraError": "Không bật được camera. Bạn vẫn có thể nhập mã bằng tay.",
   "codeMatchTitle": "Bạn đã lưu {name}",
   "codeUseAsSerial": "Dùng làm số serial?",
   "codeUseAsSerialBody": "Mã này giống số serial: {serial}",

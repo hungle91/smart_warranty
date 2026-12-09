@@ -1373,6 +1373,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get codeFlashTooltip => '플래시';
 
   @override
+  String get codeCameraError => '카메라를 시작할 수 없습니다. 코드를 직접 입력할 수 있습니다.';
+
+  @override
   String codeMatchTitle(String name) {
     return '$name은(는) 이미 저장되어 있어요';
   }

@@ -404,6 +404,7 @@
   "codeManual": "Masukkan kode manual",
   "codeManualLabel": "Kode",
   "codeFlashTooltip": "Lampu kilat",
+  "codeCameraError": "Kamera tidak dapat dimulai. Anda masih bisa memasukkan kode secara manual.",
   "codeMatchTitle": "Anda sudah menyimpan {name}",
   "codeUseAsSerial": "Gunakan sebagai nomor seri?",
   "codeUseAsSerialBody": "Kode ini tampak seperti nomor seri: {serial}",

@@ -404,6 +404,7 @@
   "codeManual": "Wpisz kod ręcznie",
   "codeManualLabel": "Kod",
   "codeFlashTooltip": "Lampa błyskowa",
+  "codeCameraError": "Nie udało się uruchomić aparatu. Nadal możesz wpisać kod ręcznie.",
   "codeMatchTitle": "Masz już zapisane: {name}",
   "codeUseAsSerial": "Użyć jako numeru seryjnego?",
   "codeUseAsSerialBody": "Kod wygląda jak numer seryjny: {serial}",

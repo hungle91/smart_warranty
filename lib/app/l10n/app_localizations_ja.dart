@@ -1373,6 +1373,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get codeFlashTooltip => 'フラッシュ';
 
   @override
+  String get codeCameraError => 'カメラを起動できませんでした。コードは手入力できます。';
+
+  @override
   String codeMatchTitle(String name) {
     return '$nameはすでに保存されています';
   }

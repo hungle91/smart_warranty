@@ -1404,6 +1404,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get codeFlashTooltip => 'Flaş';
 
   @override
+  String get codeCameraError =>
+      'Kamera başlatılamadı. Kodu yine de elle girebilirsiniz.';
+
+  @override
   String codeMatchTitle(String name) {
     return '$name zaten kayıtlı';
   }

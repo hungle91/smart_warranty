@@ -1418,6 +1418,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get codeFlashTooltip => 'Flits';
 
   @override
+  String get codeCameraError =>
+      'De camera kon niet starten. Je kunt de code nog steeds handmatig invoeren.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Je hebt $name al opgeslagen';
   }

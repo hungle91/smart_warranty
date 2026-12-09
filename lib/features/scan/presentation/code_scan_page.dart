@@ -82,7 +82,6 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
     final access = _access;
     final camera = access == CameraAccess.granted;
     return Scaffold(
@@ -113,7 +112,7 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
                   width: 260,
                   height: 260,
                   decoration: BoxDecoration(
-                    border: Border.all(color: scheme.primary, width: 3),
+                    border: Border.all(color: Colors.white, width: 3),
                     borderRadius: BorderRadius.circular(Radii.lg),
                   ),
                 ),

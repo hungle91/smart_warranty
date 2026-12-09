@@ -404,6 +404,7 @@
   "codeManual": "Code handmatig invoeren",
   "codeManualLabel": "Code",
   "codeFlashTooltip": "Flits",
+  "codeCameraError": "De camera kon niet starten. Je kunt de code nog steeds handmatig invoeren.",
   "codeMatchTitle": "Je hebt {name} al opgeslagen",
   "codeUseAsSerial": "Gebruiken als serienummer?",
   "codeUseAsSerialBody": "De code lijkt op een serienummer: {serial}",

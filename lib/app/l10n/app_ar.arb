@@ -404,6 +404,7 @@
   "codeManual": "إدخال الرمز يدويًا",
   "codeManualLabel": "الرمز",
   "codeFlashTooltip": "الفلاش",
+  "codeCameraError": "تعذّر تشغيل الكاميرا. لا يزال بإمكانك إدخال الرمز يدويًا.",
   "codeMatchTitle": "لقد حفظت {name} من قبل",
   "codeUseAsSerial": "استخدامه كرقم تسلسلي؟",
   "codeUseAsSerialBody": "يبدو الرمز كرقم تسلسلي: {serial}",

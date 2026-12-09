@@ -1377,6 +1377,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get codeFlashTooltip => 'Đèn flash';
 
   @override
+  String get codeCameraError =>
+      'Không bật được camera. Bạn vẫn có thể nhập mã bằng tay.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Bạn đã lưu $name';
   }

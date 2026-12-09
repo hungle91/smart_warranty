@@ -1420,6 +1420,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get codeFlashTooltip => 'Flash';
 
   @override
+  String get codeCameraError =>
+      'Impossibile avviare la fotocamera. Puoi comunque inserire il codice a mano.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Hai già salvato $name';
   }

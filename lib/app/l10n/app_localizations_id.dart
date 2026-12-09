@@ -1410,6 +1410,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get codeFlashTooltip => 'Lampu kilat';
 
   @override
+  String get codeCameraError =>
+      'Kamera tidak dapat dimulai. Anda masih bisa memasukkan kode secara manual.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Anda sudah menyimpan $name';
   }

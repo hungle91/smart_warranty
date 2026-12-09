@@ -404,6 +404,7 @@
   "codeManual": "Ввести код вручную",
   "codeManualLabel": "Код",
   "codeFlashTooltip": "Вспышка",
+  "codeCameraError": "Не удалось запустить камеру. Код всё равно можно ввести вручную.",
   "codeMatchTitle": "Вы уже сохранили: {name}",
   "codeUseAsSerial": "Использовать как серийный номер?",
   "codeUseAsSerialBody": "Код похож на серийный номер: {serial}",

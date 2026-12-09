@@ -404,6 +404,7 @@
   "codeManual": "Kodu elle gir",
   "codeManualLabel": "Kod",
   "codeFlashTooltip": "Flaş",
+  "codeCameraError": "Kamera başlatılamadı. Kodu yine de elle girebilirsiniz.",
   "codeMatchTitle": "{name} zaten kayıtlı",
   "codeUseAsSerial": "Seri numarası olarak kullanılsın mı?",
   "codeUseAsSerialBody": "Kod bir seri numarasına benziyor: {serial}",

@@ -118,6 +118,22 @@ void main() {
     expect(buzzes, ['HapticFeedbackType.mediumImpact']);
   });
 
+  testWidgets('the viewfinder frame is a white 3 dp line', (tester) async {
+    await pumpHome(tester);
+    await openScanner(tester);
+    final frame = tester.widget<Container>(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Container &&
+            w.constraints?.maxWidth == 260 &&
+            w.decoration is BoxDecoration,
+      ),
+    );
+    final border = (frame.decoration as BoxDecoration).border as Border;
+    expect(border.top.color, Colors.white);
+    expect(border.top.width, 3);
+  });
+
   testWidgets('a code that matches an item offers to open it', (tester) async {
     scanned = ' 8930000000011 ';
     await pumpHome(tester);

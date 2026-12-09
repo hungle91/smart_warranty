@@ -1433,6 +1433,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get codeFlashTooltip => 'Lampa błyskowa';
 
   @override
+  String get codeCameraError =>
+      'Nie udało się uruchomić aparatu. Nadal możesz wpisać kod ręcznie.';
+
+  @override
   String codeMatchTitle(String name) {
     return 'Masz już zapisane: $name';
   }

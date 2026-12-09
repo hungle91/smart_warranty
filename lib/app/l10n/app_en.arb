@@ -959,6 +959,7 @@
   "codeManual": "Enter code manually",
   "codeManualLabel": "Code",
   "codeFlashTooltip": "Flash",
+  "codeCameraError": "The camera could not start. You can still enter the code by hand.",
   "codeMatchTitle": "You already saved {name}",
   "codeUseAsSerial": "Use as serial number?",
   "codeUseAsSerialBody": "The code looks like a serial number: {serial}",

@@ -404,6 +404,7 @@
   "codeManual": "手動輸入代碼",
   "codeManualLabel": "代碼",
   "codeFlashTooltip": "閃光燈",
+  "codeCameraError": "無法啟動相機。你仍可手動輸入代碼。",
   "codeMatchTitle": "您已儲存過 {name}",
   "codeUseAsSerial": "要用作序號嗎？",
   "codeUseAsSerialBody": "此代碼看起來像序號：{serial}",
