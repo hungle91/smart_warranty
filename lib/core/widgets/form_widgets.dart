@@ -264,12 +264,6 @@ class MoneyField extends StatelessWidget {
         if (v != null) onCurrencyChanged(v);
       },
     );
-    final currencyField = LabeledField(
-      // A visible currency label has no l10n key yet.
-      label: currencyLabel ?? '',
-      hideLabel: true,
-      child: picker,
-    );
     final priceField = LabeledField(label: label, child: price);
     // Beside the price, the picker is too narrow at large text.
     if (textScaleAtLeast(context, 1.3)) {
@@ -278,10 +272,16 @@ class MoneyField extends StatelessWidget {
         children: [
           priceField,
           const SizedBox(height: Space.md),
-          currencyField,
+          Semantics(label: currencyLabel, child: picker),
         ],
       );
     }
+    // A visible currency label has no l10n key yet.
+    final currencyField = LabeledField(
+      label: currencyLabel ?? '',
+      hideLabel: true,
+      child: picker,
+    );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
