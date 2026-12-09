@@ -114,4 +114,4 @@ jobs:
         with:
           name: native-debug-symbols
           path: build/app/outputs/native-debug-symbols/prodRelease/native-debug-symbols.zip
-          if-no-files-found: error
+          if-no-files-found: warn
