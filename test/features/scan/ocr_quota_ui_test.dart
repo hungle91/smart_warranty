@@ -213,12 +213,12 @@ void main() {
       tester,
     ) async {
       await pumpHome(tester, used: 10);
-      expect(find.text('Ảnh sẽ được đính kèm, không tự đọc'), findsNWidgets(2));
+      expect(find.text('Tệp sẽ được đính kèm, không tự đọc'), findsNWidgets(2));
     });
 
     testWidgets('scans left: Photo and PDF carry no such note', (tester) async {
       await pumpHome(tester, used: 9);
-      expect(find.text('Ảnh sẽ được đính kèm, không tự đọc'), findsNothing);
+      expect(find.text('Tệp sẽ được đính kèm, không tự đọc'), findsNothing);
     });
 
     testWidgets('manual entry stays open with no scans left', (tester) async {

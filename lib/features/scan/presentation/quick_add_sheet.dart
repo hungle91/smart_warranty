@@ -357,9 +357,15 @@ class _Spinner extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: 24,
-    child: CircularProgressIndicator(strokeWidth: 3, color: color),
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    label: AppLocalizations.of(context).actionProcessing,
+    child: ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: 24,
+        child: CircularProgressIndicator(strokeWidth: 3, color: color),
+      ),
+    ),
   );
 }
 

@@ -388,7 +388,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickAddPickNoOcr =>
-      'Photo will be attached, not read automatically';
+      'File will be attached, not read automatically';
 
   @override
   String get receiptTip => 'Place the receipt on a dark surface in good light';

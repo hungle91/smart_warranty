@@ -94,6 +94,16 @@ void main() {
   Finder inDialog(String text) =>
       find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
 
+  bool enabled(WidgetTester tester, String title) =>
+      tester
+          .widget<InkWell>(
+            find
+                .ancestor(of: find.text(title), matching: find.byType(InkWell))
+                .first,
+          )
+          .onTap !=
+      null;
+
   Finder nameField() => labeledTextField('Tên đồ');
 
   AttachmentStripState strip(WidgetTester tester) {
@@ -122,7 +132,7 @@ void main() {
       expect(find.text('PDF'), findsOneWidget);
       expect(find.text('Chọn ảnh/PDF có sẵn'), findsNothing);
       expect(find.text('Đặt hóa đơn trên nền tối, đủ sáng'), findsOneWidget);
-      expect(find.text('Ảnh sẽ được đính kèm, không tự đọc'), findsNothing);
+      expect(find.text('Tệp sẽ được đính kèm, không tự đọc'), findsNothing);
       expect(nameField(), findsNothing);
     });
 
@@ -231,6 +241,8 @@ void main() {
       await tapText(tester, 'Quét hóa đơn');
       expect(nameField(), findsNothing);
       expect(find.text('Thêm đồ mới'), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(enabled(tester, 'Quét hóa đơn'), isTrue);
     });
 
     testWidgets('a picker failure is shown on the home page', (tester) async {
@@ -377,19 +389,6 @@ void main() {
       of: find.ancestor(of: find.text(title), matching: find.byType(InkWell)),
       matching: find.byType(CircularProgressIndicator),
     );
-
-    bool enabled(WidgetTester tester, String title) =>
-        tester
-            .widget<InkWell>(
-              find
-                  .ancestor(
-                    of: find.text(title),
-                    matching: find.byType(InkWell),
-                  )
-                  .first,
-            )
-            .onTap !=
-        null;
 
     testWidgets('the tapped tile shows a spinner and the others are off', (
       tester,

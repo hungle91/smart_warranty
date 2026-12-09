@@ -826,7 +826,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickAddPickNoOcr.
   ///
   /// In en, this message translates to:
-  /// **'Photo will be attached, not read automatically'**
+  /// **'File will be attached, not read automatically'**
   String get quickAddPickNoOcr;
 
   /// No description provided for @receiptTip.

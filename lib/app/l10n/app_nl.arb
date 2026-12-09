@@ -121,7 +121,7 @@
   "quickAddManualHint": "Typ alleen de naam",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "De foto wordt bijgevoegd, niet automatisch gelezen",
+  "quickAddPickNoOcr": "Het bestand wordt bijgevoegd, niet automatisch gelezen",
   "receiptTip": "Leg de bon op een donkere ondergrond bij goed licht",
   "cameraPrimerBody": "Toegang tot de camera toestaan om de bon te fotograferen? De foto blijft op je apparaat.",
   "cameraDeniedBody": "Toegang tot de camera is niet verleend. Je kunt nog steeds een bestaande foto kiezen.",

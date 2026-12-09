@@ -121,7 +121,7 @@
   "quickAddManualHint": "Wpisz tylko nazwę",
   "quickAddPickPhoto": "Zdjęcie",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Zdjęcie zostanie dołączone, bez automatycznego odczytu",
+  "quickAddPickNoOcr": "Plik zostanie dołączony, bez automatycznego odczytu",
   "receiptTip": "Połóż paragon na ciemnej powierzchni przy dobrym oświetleniu",
   "cameraPrimerBody": "Zezwolić na dostęp do aparatu, aby sfotografować paragon? Zdjęcie zostaje na Twoim urządzeniu.",
   "cameraDeniedBody": "Nie przyznano dostępu do aparatu. Nadal możesz wybrać istniejące zdjęcie.",

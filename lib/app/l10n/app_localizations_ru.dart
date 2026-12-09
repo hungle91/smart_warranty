@@ -393,7 +393,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quickAddPickNoOcr =>
-      'Фото будет прикреплено, без автоматического чтения';
+      'Файл будет прикреплён, без автоматического чтения';
 
   @override
   String get receiptTip =>

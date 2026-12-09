@@ -388,7 +388,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => 'फ़ोटो संलग्न होगी, अपने-आप नहीं पढ़ी जाएगी';
+  String get quickAddPickNoOcr => 'फ़ाइल संलग्न होगी, अपने-आप नहीं पढ़ी जाएगी';
 
   @override
   String get receiptTip =>

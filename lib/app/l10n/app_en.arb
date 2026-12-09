@@ -163,7 +163,7 @@
   "quickAddManualHint": "Just type a name",
   "quickAddPickPhoto": "Photo",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Photo will be attached, not read automatically",
+  "quickAddPickNoOcr": "File will be attached, not read automatically",
   "receiptTip": "Place the receipt on a dark surface in good light",
   "cameraPrimerBody": "Allow camera access to photograph the receipt? The photo stays on your device.",
   "cameraDeniedBody": "Camera access was not granted. You can still choose an existing photo.",

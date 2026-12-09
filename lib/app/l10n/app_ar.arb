@@ -121,7 +121,7 @@
   "quickAddManualHint": "اكتب الاسم فقط",
   "quickAddPickPhoto": "صورة",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "ستُرفق الصورة ولن تُقرأ تلقائيًا",
+  "quickAddPickNoOcr": "سيُرفق الملف ولن يُقرأ تلقائيًا",
   "receiptTip": "ضع الإيصال على سطح داكن في إضاءة جيدة",
   "cameraPrimerBody": "هل تسمح بالوصول إلى الكاميرا لتصوير الإيصال؟ تبقى الصورة على جهازك.",
   "cameraDeniedBody": "لم يتم منح الإذن بالوصول إلى الكاميرا. لا يزال بإمكانك اختيار صورة موجودة.",

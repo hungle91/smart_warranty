@@ -121,7 +121,7 @@
   "quickAddManualHint": "Sadece adı yazın",
   "quickAddPickPhoto": "Fotoğraf",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Fotoğraf eklenecek, otomatik okunmayacak",
+  "quickAddPickNoOcr": "Dosya eklenecek, otomatik okunmayacak",
   "receiptTip": "Fişi koyu bir yüzeye, iyi ışıkta koyun",
   "cameraPrimerBody": "Fişi fotoğraflamak için kamera erişimine izin verilsin mi? Fotoğraf cihazınızda kalır.",
   "cameraDeniedBody": "Kamera erişimi verilmedi. Yine de var olan bir fotoğrafı seçebilirsiniz.",

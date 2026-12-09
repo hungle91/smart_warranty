@@ -121,7 +121,7 @@
   "quickAddManualHint": "名前を入力するだけ",
   "quickAddPickPhoto": "写真",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "写真は添付のみで、自動では読み取りません",
+  "quickAddPickNoOcr": "ファイルは添付のみで、自動では読み取りません",
   "receiptTip": "明るい場所で、暗い色の面にレシートを置いてください",
   "cameraPrimerBody": "レシートを撮影するためにカメラへのアクセスを許可しますか？写真はこの端末にのみ保存されます。",
   "cameraDeniedBody": "カメラへのアクセスが許可されませんでした。既存の写真を選択することはできます。",

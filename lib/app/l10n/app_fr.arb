@@ -121,7 +121,7 @@
   "quickAddManualHint": "Saisissez juste le nom",
   "quickAddPickPhoto": "Photo",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "La photo sera jointe, sans lecture automatique",
+  "quickAddPickNoOcr": "Le fichier sera joint, sans lecture automatique",
   "receiptTip": "Posez le reçu sur une surface sombre, avec un bon éclairage",
   "cameraPrimerBody": "Autoriser l’accès à l’appareil photo pour photographier le reçu ? La photo reste sur votre appareil.",
   "cameraDeniedBody": "L’accès à l’appareil photo n’a pas été accordé. Vous pouvez toujours choisir une photo existante.",

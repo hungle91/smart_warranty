@@ -387,7 +387,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => 'Fotoğraf eklenecek, otomatik okunmayacak';
+  String get quickAddPickNoOcr => 'Dosya eklenecek, otomatik okunmayacak';
 
   @override
   String get receiptTip => 'Fişi koyu bir yüzeye, iyi ışıkta koyun';

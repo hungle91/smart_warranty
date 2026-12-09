@@ -121,7 +121,7 @@
   "quickAddManualHint": "이름만 입력하세요",
   "quickAddPickPhoto": "사진",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "사진은 첨부만 되며 자동으로 읽지 않습니다",
+  "quickAddPickNoOcr": "파일은 첨부만 되며 자동으로 읽지 않습니다",
   "receiptTip": "밝은 곳에서 어두운 바닥 위에 영수증을 놓아 주세요",
   "cameraPrimerBody": "영수증을 촬영하도록 카메라 접근을 허용할까요? 사진은 이 기기에만 저장돼요.",
   "cameraDeniedBody": "카메라 접근이 허용되지 않았어요. 기존 사진은 선택할 수 있어요.",

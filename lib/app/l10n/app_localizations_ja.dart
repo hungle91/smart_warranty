@@ -381,7 +381,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => '写真は添付のみで、自動では読み取りません';
+  String get quickAddPickNoOcr => 'ファイルは添付のみで、自動では読み取りません';
 
   @override
   String get receiptTip => '明るい場所で、暗い色の面にレシートを置いてください';

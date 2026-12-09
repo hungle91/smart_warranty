@@ -121,7 +121,7 @@
   "quickAddManualHint": "只需输入名称",
   "quickAddPickPhoto": "照片",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "照片将作为附件，不会自动识别",
+  "quickAddPickNoOcr": "文件将作为附件，不会自动识别",
   "receiptTip": "请在光线充足的地方，把收据放在深色表面上",
   "cameraPrimerBody": "允许访问相机来拍摄收据吗？照片只保存在你的设备上。",
   "cameraDeniedBody": "未获得相机权限。你仍然可以选择已有的照片。",

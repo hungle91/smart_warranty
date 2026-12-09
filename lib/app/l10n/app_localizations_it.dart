@@ -390,7 +390,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get quickAddPickNoOcr =>
-      'La foto verrà allegata, non letta automaticamente';
+      'Il file verrà allegato, non letto automaticamente';
 
   @override
   String get receiptTip =>

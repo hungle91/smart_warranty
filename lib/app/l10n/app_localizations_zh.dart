@@ -380,7 +380,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => '照片将作为附件，不会自动识别';
+  String get quickAddPickNoOcr => '文件将作为附件，不会自动识别';
 
   @override
   String get receiptTip => '请在光线充足的地方，把收据放在深色表面上';
@@ -3006,7 +3006,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => '相片將作為附件，不會自動辨識';
+  String get quickAddPickNoOcr => '檔案將作為附件，不會自動辨識';
 
   @override
   String get receiptTip => '請將收據放在深色桌面上，並確保光線充足';

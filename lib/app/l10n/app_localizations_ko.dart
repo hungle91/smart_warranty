@@ -381,7 +381,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => '사진은 첨부만 되며 자동으로 읽지 않습니다';
+  String get quickAddPickNoOcr => '파일은 첨부만 되며 자동으로 읽지 않습니다';
 
   @override
   String get receiptTip => '밝은 곳에서 어두운 바닥 위에 영수증을 놓아 주세요';

@@ -383,7 +383,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => 'Ảnh sẽ được đính kèm, không tự đọc';
+  String get quickAddPickNoOcr => 'Tệp sẽ được đính kèm, không tự đọc';
 
   @override
   String get receiptTip => 'Đặt hóa đơn trên nền tối, đủ sáng';

@@ -121,7 +121,7 @@
   "quickAddManualHint": "Solo escribe el nombre",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "La foto se adjuntará, no se leerá automáticamente",
+  "quickAddPickNoOcr": "El archivo se adjuntará, no se leerá automáticamente",
   "receiptTip": "Coloque el recibo sobre una superficie oscura y con buena luz",
   "cameraPrimerBody": "¿Permitir el acceso a la cámara para fotografiar el recibo? La foto se queda en su dispositivo.",
   "cameraDeniedBody": "No se concedió el acceso a la cámara. Aún puede elegir una foto existente.",

@@ -149,7 +149,7 @@
   "quickAddManualHint": "Chỉ cần nhập tên",
   "quickAddPickPhoto": "Ảnh",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Ảnh sẽ được đính kèm, không tự đọc",
+  "quickAddPickNoOcr": "Tệp sẽ được đính kèm, không tự đọc",
   "receiptTip": "Đặt hóa đơn trên nền tối, đủ sáng",
   "cameraPrimerBody": "Cho phép dùng camera để chụp hóa đơn? Ảnh chỉ lưu trên máy bạn.",
   "cameraDeniedBody": "Chưa có quyền camera. Bạn vẫn có thể chọn ảnh có sẵn.",

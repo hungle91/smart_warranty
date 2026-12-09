@@ -121,7 +121,7 @@
   "quickAddManualHint": "Hanya taip nama",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Foto akan dilampirkan, tidak dibaca secara automatik",
+  "quickAddPickNoOcr": "Fail akan dilampirkan, tidak dibaca secara automatik",
   "receiptTip": "Letakkan resit di atas permukaan gelap dengan pencahayaan yang baik",
   "cameraPrimerBody": "Benarkan akses kamera untuk memotret resit? Foto kekal pada peranti anda.",
   "cameraDeniedBody": "Akses kamera tidak diberikan. Anda masih boleh memilih foto sedia ada.",

@@ -121,7 +121,7 @@
   "quickAddManualHint": "Basta scrivere il nome",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "La foto verrà allegata, non letta automaticamente",
+  "quickAddPickNoOcr": "Il file verrà allegato, non letto automaticamente",
   "receiptTip": "Appoggia la ricevuta su una superficie scura, con buona luce",
   "cameraPrimerBody": "Consentire l’accesso alla fotocamera per fotografare la ricevuta? La foto resta sul tuo dispositivo.",
   "cameraDeniedBody": "L’accesso alla fotocamera non è stato concesso. Puoi comunque scegliere una foto esistente.",

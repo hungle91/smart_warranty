@@ -121,7 +121,7 @@
   "quickAddManualHint": "Nur den Namen eingeben",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Foto wird angehängt, nicht automatisch gelesen",
+  "quickAddPickNoOcr": "Datei wird angehängt, nicht automatisch gelesen",
   "receiptTip": "Legen Sie den Beleg bei gutem Licht auf eine dunkle Fläche",
   "cameraPrimerBody": "Kamerazugriff erlauben, um den Beleg zu fotografieren? Das Foto bleibt auf Ihrem Gerät.",
   "cameraDeniedBody": "Der Kamerazugriff wurde nicht erlaubt. Sie können weiterhin ein vorhandenes Foto auswählen.",

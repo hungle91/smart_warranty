@@ -385,7 +385,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => 'รูปภาพจะถูกแนบไว้ ไม่อ่านอัตโนมัติ';
+  String get quickAddPickNoOcr => 'ไฟล์จะถูกแนบไว้ ไม่อ่านอัตโนมัติ';
 
   @override
   String get receiptTip => 'วางใบเสร็จบนพื้นผิวสีเข้มในที่ที่มีแสงสว่างเพียงพอ';

@@ -393,7 +393,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
-  String get quickAddPickNoOcr => 'ستُرفق الصورة ولن تُقرأ تلقائيًا';
+  String get quickAddPickNoOcr => 'سيُرفق الملف ولن يُقرأ تلقائيًا';
 
   @override
   String get receiptTip => 'ضع الإيصال على سطح داكن في إضاءة جيدة';

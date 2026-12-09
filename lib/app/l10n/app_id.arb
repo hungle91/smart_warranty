@@ -121,7 +121,7 @@
   "quickAddManualHint": "Cukup ketik nama",
   "quickAddPickPhoto": "Foto",
   "quickAddPickPdf": "PDF",
-  "quickAddPickNoOcr": "Foto akan dilampirkan, tidak dibaca otomatis",
+  "quickAddPickNoOcr": "File akan dilampirkan, tidak dibaca otomatis",
   "receiptTip": "Letakkan struk di permukaan gelap dengan cahaya yang cukup",
   "cameraPrimerBody": "Izinkan akses kamera untuk memotret struk? Foto tetap ada di perangkat Anda.",
   "cameraDeniedBody": "Akses kamera tidak diizinkan. Anda tetap bisa memilih foto yang sudah ada.",

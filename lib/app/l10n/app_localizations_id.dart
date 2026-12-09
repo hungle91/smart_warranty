@@ -390,7 +390,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get quickAddPickNoOcr =>
-      'Foto akan dilampirkan, tidak dibaca otomatis';
+      'File akan dilampirkan, tidak dibaca otomatis';
 
   @override
   String get receiptTip =>
