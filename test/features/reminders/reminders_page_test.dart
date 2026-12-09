@@ -12,6 +12,7 @@ import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
+import 'package:smart_warranty/features/reminders/presentation/reminder_card.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -339,9 +340,66 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('each segment keeps its own scroll position', (tester) async {
+    await pumpPage(tester, [
+      for (var i = 0; i < 10; i++)
+        reminder('Tv $i', due: today + 3 + i, offset: 5),
+      reminder('Late', due: today - 2, offset: 5),
+    ], size: const Size(360, 500));
+    double offset() => tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .pixels;
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    final upcoming = offset();
+    expect(upcoming, greaterThan(0));
+
+    final bar = find.byWidgetPredicate((w) => w is SegmentedButton);
+    final barElement = tester.element(bar);
+
+    await tester.tap(find.textContaining('Overdue'));
+    await tester.pumpAndSettle();
+    expect(offset(), 0);
+    // Kept mounted, so a screen reader or keyboard keeps its focus on it.
+    expect(identical(tester.element(bar), barElement), isTrue);
+
+    await tester.tap(find.textContaining('Upcoming'));
+    await tester.pumpAndSettle();
+    expect(offset(), upcoming);
+  });
+
   // Last: the real fonts stay loaded for the rest of the file.
   group('large text', () {
     setUpAll(loadAppFonts);
+
+    testWidgets('at 200% the title and banner scroll away and a card fits', (
+      tester,
+    ) async {
+      // 640 dp minus the status bar and the NavigationBar of the tab.
+      const height = 540.0;
+      await pumpPage(
+        tester,
+        [
+          for (var i = 0; i < 4; i++)
+            reminder('Tv $i', due: today + 3 + i, offset: 5),
+        ],
+        textScale: 2,
+        size: const Size(360, height),
+        notifications: false,
+      );
+      expect(find.text('Turn on'), findsOneWidget);
+
+      // A card is taller than what a pinned segment would leave.
+      await tester.ensureVisible(find.byType(ReminderCard).first);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Reminders').hitTestable(), findsNothing);
+      final card = tester.getRect(find.byType(ReminderCard).first);
+      expect(card.top, greaterThanOrEqualTo(0));
+      expect(card.bottom, lessThanOrEqualTo(height));
+    });
 
     testWidgets('segments and banner keep words whole at large text', (
       tester,

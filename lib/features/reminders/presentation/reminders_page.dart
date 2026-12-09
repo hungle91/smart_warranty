@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
@@ -34,6 +35,28 @@ class RemindersPage extends ConsumerStatefulWidget {
 
 class _RemindersPageState extends ConsumerState<RemindersPage> {
   _Segment _segment = _Segment.upcoming;
+  final _scroll = ScrollController();
+  final _offsets = <_Segment, double>{};
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  // One scroll view keeps the segment bar mounted, and with it the focus of
+  // a screen reader or keyboard; each segment still gets its own offset back.
+  void _select(_Segment next) {
+    if (next == _segment) return;
+    _offsets[_segment] = _scroll.hasClients ? _scroll.offset : 0;
+    setState(() => _segment = next);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      _scroll.jumpTo(
+        (_offsets[next] ?? 0).clamp(0, _scroll.position.maxScrollExtent),
+      );
+    });
+  }
 
   void _tellUser(String message, {VoidCallback? undo}) {
     final l = AppLocalizations.of(context);
@@ -161,72 +184,72 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
             expiringSoonDays: ref.watch(expiringSoonDaysProvider),
           );
 
-    Widget body;
+    final largeText = textScaleAtLeast(context, 1.3);
+    final List<Widget> bodySlivers;
     if (board == null) {
-      body = async.hasError
-          ? ErrorState(
-              onRetry: () => ref.invalidate(scheduledRemindersProvider),
-            )
-          : const Center(child: CircularProgressIndicator());
+      bodySlivers = [
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: async.hasError
+              ? ErrorState(
+                  onRetry: () => ref.invalidate(scheduledRemindersProvider),
+                )
+              : const Center(child: CircularProgressIndicator()),
+        ),
+      ];
     } else {
-      body = switch (_segment) {
-        _Segment.upcoming =>
-          board.upcoming.isEmpty
-              ? EmptyState(
-                  icon: AppIcons.bell,
-                  title: l.remEmptyUpcoming,
-                  description: l.remEmptyUpcomingBody,
-                )
-              : ListView(
-                  padding: const EdgeInsets.all(Space.lg),
-                  children: [
-                    for (final group in board.upcoming) ...[
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          top: Space.md,
-                          bottom: Space.xs,
-                        ),
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            _groupTitle(l, group.group),
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
-                      ),
-                      for (final e in group.entries) _card(e, actionable: true),
-                    ],
-                  ],
-                ),
-        _Segment.overdue =>
-          board.overdue.isEmpty
-              ? EmptyState(
-                  icon: AppIcons.checkCircle,
-                  title: l.remEmptyOverdue,
-                  description: l.remEmptyOverdueBody,
-                )
-              : ListView(
-                  padding: const EdgeInsets.all(Space.lg),
-                  children: [
-                    for (final e in board.overdue) _card(e, actionable: true),
-                  ],
-                ),
-        _Segment.done =>
-          board.done.isEmpty
-              ? EmptyState(
-                  icon: AppIcons.bell,
-                  title: l.remEmptyDone,
-                  description: l.remEmptyDoneBody,
-                )
-              : ListView(
-                  padding: const EdgeInsets.all(Space.lg),
-                  children: [
-                    for (final e in board.done) _card(e, actionable: false),
-                  ],
-                ),
+      final empty = switch (_segment) {
+        _Segment.upcoming when board.upcoming.isEmpty => EmptyState(
+          icon: AppIcons.bell,
+          title: l.remEmptyUpcoming,
+          description: l.remEmptyUpcomingBody,
+        ),
+        _Segment.overdue when board.overdue.isEmpty => EmptyState(
+          icon: AppIcons.checkCircle,
+          title: l.remEmptyOverdue,
+          description: l.remEmptyOverdueBody,
+        ),
+        _Segment.done when board.done.isEmpty => EmptyState(
+          icon: AppIcons.bell,
+          title: l.remEmptyDone,
+          description: l.remEmptyDoneBody,
+        ),
+        _ => null,
       };
+      final cards = switch (_segment) {
+        _Segment.upcoming => [
+          for (final group in board.upcoming) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: Space.md, bottom: Space.xs),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  _groupTitle(l, group.group),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
+            for (final e in group.entries) _card(e, actionable: true),
+          ],
+        ],
+        _Segment.overdue => [
+          for (final e in board.overdue) _card(e, actionable: true),
+        ],
+        _Segment.done => [
+          for (final e in board.done) _card(e, actionable: false),
+        ],
+      };
+      bodySlivers = [
+        if (empty != null)
+          SliverFillRemaining(hasScrollBody: false, child: empty)
+        else
+          SliverPadding(
+            padding: const EdgeInsets.all(Space.lg),
+            sliver: SliverList(delegate: SliverChildListDelegate(cards)),
+          ),
+      ];
     }
 
     final add = IconButton.filledTonal(
@@ -242,6 +265,46 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
         itemId == null
             ? '/reminder/new'
             : '/reminder/new?item=${Uri.encodeQueryComponent(itemId)}',
+      ),
+    );
+
+    final segmentBar = ColoredBox(
+      color: theme.scaffoldBackgroundColor,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<_Segment>(
+            showSelectedIcon: false,
+            direction: largeText ? Axis.vertical : Axis.horizontal,
+            style: SegmentedButton.styleFrom(
+              // The default pill clips the corners of stacked segments.
+              shape: largeText
+                  ? RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(Radii.lg),
+                    )
+                  : null,
+              side: BorderSide(color: theme.colorScheme.outline),
+              selectedBackgroundColor: theme.colorScheme.primaryContainer,
+              selectedForegroundColor: theme.colorScheme.onPrimaryContainer,
+              foregroundColor: theme.colorScheme.onSurface,
+              textStyle: theme.textTheme.labelLarge,
+            ),
+            segments: [
+              ButtonSegment(
+                value: _Segment.upcoming,
+                label: Text(l.remSegUpcoming(board?.upcomingCount ?? 0)),
+              ),
+              ButtonSegment(
+                value: _Segment.overdue,
+                label: Text(l.remSegOverdue(board?.overdue.length ?? 0)),
+              ),
+              ButtonSegment(value: _Segment.done, label: Text(l.remSegDone)),
+            ],
+            selected: {_segment},
+            onSelectionChanged: (s) => _select(s.first),
+          ),
+        ),
       ),
     );
 
@@ -268,85 +331,61 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
         // In the tab the NavigationBar already keeps the list clear of the
         // system bar.
         bottom: itemId != null,
-        child: Column(
-          children: [
+        // At large text a fixed title, segments and banner leave less room
+        // than one card. The title and banner scroll away; the segments stay
+        // pinned below 130% and, from there on, return on any scroll up.
+        child: CustomScrollView(
+          controller: _scroll,
+          slivers: [
             if (itemId == null)
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  Space.lg,
-                  20,
-                  Space.lg,
-                  0,
-                ),
-                child: Row(
-                  // Keeps the title level with the other tabs' titles.
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          l.navReminders,
-                          style: theme.textTheme.headlineSmall,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    Space.lg,
+                    20,
+                    Space.lg,
+                    0,
+                  ),
+                  child: Row(
+                    // Keeps the title level with the other tabs' titles.
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          namesRoute: true,
+                          child: Text(
+                            l.navReminders,
+                            style: theme.textTheme.headlineSmall,
+                          ),
                         ),
                       ),
-                    ),
-                    add,
-                  ],
-                ),
-              ),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                Space.lg,
-                Space.lg,
-                Space.lg,
-                Space.lg,
-              ),
-              child: SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<_Segment>(
-                  showSelectedIcon: false,
-                  direction: textScaleAtLeast(context, 1.3)
-                      ? Axis.vertical
-                      : Axis.horizontal,
-                  style: SegmentedButton.styleFrom(
-                    // The default pill clips the corners of stacked segments.
-                    shape: textScaleAtLeast(context, 1.3)
-                        ? RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(Radii.lg),
-                          )
-                        : null,
-                    side: BorderSide(color: theme.colorScheme.outline),
-                    selectedBackgroundColor: theme.colorScheme.primaryContainer,
-                    selectedForegroundColor:
-                        theme.colorScheme.onPrimaryContainer,
-                    foregroundColor: theme.colorScheme.onSurface,
-                    textStyle: theme.textTheme.labelLarge,
+                      add,
+                    ],
                   ),
-                  segments: [
-                    ButtonSegment(
-                      value: _Segment.upcoming,
-                      label: Text(l.remSegUpcoming(board?.upcomingCount ?? 0)),
-                    ),
-                    ButtonSegment(
-                      value: _Segment.overdue,
-                      label: Text(l.remSegOverdue(board?.overdue.length ?? 0)),
-                    ),
-                    ButtonSegment(
-                      value: _Segment.done,
-                      label: Text(l.remSegDone),
-                    ),
-                  ],
-                  selected: {_segment},
-                  onSelectionChanged: (s) => setState(() => _segment = s.first),
                 ),
               ),
-            ),
+            if (largeText)
+              SliverFloatingHeader(
+                animationStyle: AnimationStyle(
+                  duration: motionDuration(context, Motion.base),
+                  reverseDuration: motionDuration(context, Motion.base),
+                  curve: Motion.curve,
+                  reverseCurve: Motion.curve,
+                ),
+                child: segmentBar,
+              )
+            else
+              PinnedHeaderSliver(child: segmentBar),
             if (!notificationsOn && (all?.isNotEmpty ?? false))
-              _NotificationsOffBanner(
-                onEnable: ref.read(notificationPermissionProvider).openSettings,
+              SliverToBoxAdapter(
+                child: _NotificationsOffBanner(
+                  onEnable: ref
+                      .read(notificationPermissionProvider)
+                      .openSettings,
+                ),
               ),
-            Expanded(child: body),
+            ...bodySlivers,
           ],
         ),
       ),
