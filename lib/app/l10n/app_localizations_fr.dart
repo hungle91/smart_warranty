@@ -2802,6 +2802,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get householdEmpty => 'Aucun membre pour l’instant';
 
   @override
+  String get householdEmptyBody =>
+      'Ajoutez les membres du foyer pour indiquer qui s’occupe de chaque article.';
+
+  @override
+  String get householdAdd => 'Ajouter un membre';
+
+  @override
   String get newMemberTitle => 'Nouveau membre';
 
   @override

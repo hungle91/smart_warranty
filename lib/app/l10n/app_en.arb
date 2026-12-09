@@ -1687,6 +1687,8 @@
   "householdTitle": "Household members",
   "householdLocalNote": "Stored only on this phone, not synced.",
   "householdEmpty": "No members yet",
+  "householdEmptyBody": "Add the people in your household so you can say who looks after each item.",
+  "householdAdd": "Add member",
   "newMemberTitle": "New member",
   "editMemberTitle": "Edit member",
   "memberRoleLabel": "Role (optional)",

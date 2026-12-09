@@ -24,6 +24,18 @@ Widget host(Widget child, MemberRepository repo) => ProviderScope(
 );
 
 void main() {
+  testWidgets('the empty list explains itself and offers to add one', (
+    tester,
+  ) async {
+    await tester.pumpWidget(host(const HouseholdPage(), FakeMemberRepo()));
+    await tester.pumpAndSettle();
+    expect(find.text('Thêm thành viên'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Thêm thành viên'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lưu'), findsOneWidget);
+    expect(find.byTooltip('Thành viên mới'), findsOneWidget);
+  });
+
   testWidgets('add a member, then delete after the warning', (tester) async {
     final repo = FakeMemberRepo(affected: 3);
     await tester.pumpWidget(host(const HouseholdPage(), repo));

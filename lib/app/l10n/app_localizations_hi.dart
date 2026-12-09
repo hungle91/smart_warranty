@@ -2738,6 +2738,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get householdEmpty => 'अभी कोई सदस्य नहीं';
 
   @override
+  String get householdEmptyBody =>
+      'अपने घर के लोगों को जोड़ें ताकि बता सकें कि हर सामान की ज़िम्मेदारी किसकी है।';
+
+  @override
+  String get householdAdd => 'सदस्य जोड़ें';
+
+  @override
   String get newMemberTitle => 'नया सदस्य';
 
   @override

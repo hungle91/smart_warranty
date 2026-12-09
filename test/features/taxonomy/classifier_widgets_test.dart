@@ -267,6 +267,35 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('tapping a row renames it; the FAB says what it creates', (
+    tester,
+  ) async {
+    final repo = _FakeRepo(const [
+      Classifier(
+        id: 'c1',
+        name: 'Đồ cổ',
+        iconKey: 'package',
+        isSystem: false,
+        isHidden: false,
+        sortOrder: 0,
+      ),
+    ]);
+    await tester.pumpWidget(
+      host(
+        const ClassifierManagementPage(),
+        overrides: [
+          classifierRepositoryProvider.overrideWith((ref, kind) => repo),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Danh mục mới'), findsOneWidget);
+    await tester.tap(find.text('Đồ cổ'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ClassifierNameDialog), findsOneWidget);
+    expect(find.byIcon(AppIcons.dotsThreeVertical), findsOneWidget);
+  });
+
   testWidgets('the delete button uses the error color pair', (tester) async {
     final theme = buildTheme(Brightness.light);
     await tester.pumpWidget(

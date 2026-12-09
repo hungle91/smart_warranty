@@ -789,6 +789,8 @@
   "householdTitle": "Miembros del hogar",
   "householdLocalNote": "Se guarda solo en este teléfono, sin sincronizar.",
   "householdEmpty": "Aún no hay miembros",
+  "householdEmptyBody": "Añade a las personas de tu hogar para indicar quién se encarga de cada artículo.",
+  "householdAdd": "Añadir miembro",
   "newMemberTitle": "Nuevo miembro",
   "editMemberTitle": "Editar miembro",
   "memberRoleLabel": "Función (opcional)",

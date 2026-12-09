@@ -789,6 +789,8 @@
   "householdTitle": "家族のメンバー",
   "householdLocalNote": "この端末にのみ保存され、同期されません。",
   "householdEmpty": "メンバーはまだいません",
+  "householdEmptyBody": "世帯の人を追加すると、アイテムごとの担当者を設定できます。",
+  "householdAdd": "メンバーを追加",
   "newMemberTitle": "新しいメンバー",
   "editMemberTitle": "メンバーを編集",
   "memberRoleLabel": "役割（任意）",

@@ -789,6 +789,8 @@
   "householdTitle": "สมาชิกในบ้าน",
   "householdLocalNote": "บันทึกไว้ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ได้ซิงค์",
   "householdEmpty": "ยังไม่มีสมาชิก",
+  "householdEmptyBody": "เพิ่มสมาชิกในครัวเรือนเพื่อระบุว่าใครดูแลรายการแต่ละชิ้น",
+  "householdAdd": "เพิ่มสมาชิก",
   "newMemberTitle": "สมาชิกใหม่",
   "editMemberTitle": "แก้ไขสมาชิก",
   "memberRoleLabel": "บทบาท (ไม่บังคับ)",

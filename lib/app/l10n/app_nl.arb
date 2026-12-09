@@ -789,6 +789,8 @@
   "householdTitle": "Huisgenoten",
   "householdLocalNote": "Alleen op deze telefoon opgeslagen, niet gesynchroniseerd.",
   "householdEmpty": "Nog geen huisgenoten",
+  "householdEmptyBody": "Voeg de mensen in je huishouden toe, zodat je kunt aangeven wie voor welk item zorgt.",
+  "householdAdd": "Lid toevoegen",
   "newMemberTitle": "Nieuwe huisgenoot",
   "editMemberTitle": "Huisgenoot bewerken",
   "memberRoleLabel": "Rol (optioneel)",

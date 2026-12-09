@@ -789,6 +789,8 @@
   "householdTitle": "家庭成員",
   "householdLocalNote": "僅儲存在本機，不會同步。",
   "householdEmpty": "還沒有成員",
+  "householdEmptyBody": "新增家庭成員，即可指定每件物品由誰負責。",
+  "householdAdd": "新增成員",
   "newMemberTitle": "新增成員",
   "editMemberTitle": "編輯成員",
   "memberRoleLabel": "角色（選填）",

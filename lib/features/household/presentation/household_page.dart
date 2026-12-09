@@ -39,6 +39,11 @@ class HouseholdPage extends ConsumerWidget {
                   ? EmptyState(
                       icon: AppIcons.usersThree,
                       title: l.householdEmpty,
+                      description: l.householdEmptyBody,
+                      action: FilledButton(
+                        onPressed: () => _edit(context, ref, null),
+                        child: Text(l.householdAdd),
+                      ),
                     )
                   : ListView(
                       padding: const EdgeInsets.only(
@@ -54,7 +59,7 @@ class HouseholdPage extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: l.createNew,
+        tooltip: l.newMemberTitle,
         onPressed: () => _edit(context, ref, null),
         child: const Icon(AppIcons.plus),
       ),

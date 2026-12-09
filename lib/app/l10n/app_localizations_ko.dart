@@ -2654,6 +2654,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get householdEmpty => '아직 구성원이 없습니다';
 
   @override
+  String get householdEmptyBody => '가족 구성원을 추가하면 항목마다 담당자를 지정할 수 있습니다.';
+
+  @override
+  String get householdAdd => '구성원 추가';
+
+  @override
   String get newMemberTitle => '새 구성원';
 
   @override

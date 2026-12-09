@@ -2774,6 +2774,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get householdEmpty => 'Пока нет членов семьи';
 
   @override
+  String get householdEmptyBody =>
+      'Добавьте членов семьи, чтобы указывать, кто отвечает за каждую вещь.';
+
+  @override
+  String get householdAdd => 'Добавить участника';
+
+  @override
   String get newMemberTitle => 'Новый член семьи';
 
   @override

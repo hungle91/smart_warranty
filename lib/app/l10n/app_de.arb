@@ -789,6 +789,8 @@
   "householdTitle": "Haushaltsmitglieder",
   "householdLocalNote": "Nur auf diesem Telefon gespeichert, nicht synchronisiert.",
   "householdEmpty": "Noch keine Mitglieder",
+  "householdEmptyBody": "Füge die Personen deines Haushalts hinzu, um festzulegen, wer sich um welchen Gegenstand kümmert.",
+  "householdAdd": "Mitglied hinzufügen",
   "newMemberTitle": "Neues Mitglied",
   "editMemberTitle": "Mitglied bearbeiten",
   "memberRoleLabel": "Rolle (optional)",

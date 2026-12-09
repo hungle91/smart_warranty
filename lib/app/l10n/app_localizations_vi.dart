@@ -2692,6 +2692,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get householdEmpty => 'Chưa có thành viên nào';
 
   @override
+  String get householdEmptyBody =>
+      'Thêm những người trong nhà để chọn ai phụ trách từng món đồ.';
+
+  @override
+  String get householdAdd => 'Thêm thành viên';
+
+  @override
   String get newMemberTitle => 'Thành viên mới';
 
   @override

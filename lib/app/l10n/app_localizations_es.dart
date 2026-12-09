@@ -2796,6 +2796,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get householdEmpty => 'Aún no hay miembros';
 
   @override
+  String get householdEmptyBody =>
+      'Añade a las personas de tu hogar para indicar quién se encarga de cada artículo.';
+
+  @override
+  String get householdAdd => 'Añadir miembro';
+
+  @override
   String get newMemberTitle => 'Nuevo miembro';
 
   @override

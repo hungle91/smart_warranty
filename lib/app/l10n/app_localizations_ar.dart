@@ -2758,6 +2758,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get householdEmpty => 'لا يوجد أفراد بعد';
 
   @override
+  String get householdEmptyBody => 'أضف أفراد أسرتك لتحدد من يتولى كل عنصر.';
+
+  @override
+  String get householdAdd => 'إضافة فرد';
+
+  @override
   String get newMemberTitle => 'فرد جديد';
 
   @override

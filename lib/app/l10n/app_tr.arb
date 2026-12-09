@@ -789,6 +789,8 @@
   "householdTitle": "Hane üyeleri",
   "householdLocalNote": "Yalnızca bu telefonda saklanır, eşitlenmez.",
   "householdEmpty": "Henüz üye yok",
+  "householdEmptyBody": "Her eşyadan kimin sorumlu olduğunu belirtmek için hane üyelerini ekleyin.",
+  "householdAdd": "Üye ekle",
   "newMemberTitle": "Yeni üye",
   "editMemberTitle": "Üyeyi düzenle",
   "memberRoleLabel": "Rol (isteğe bağlı)",

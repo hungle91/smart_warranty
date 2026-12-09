@@ -789,6 +789,8 @@
   "householdTitle": "Domownicy",
   "householdLocalNote": "Zapisane tylko na tym telefonie, bez synchronizacji.",
   "householdEmpty": "Nie ma jeszcze domowników",
+  "householdEmptyBody": "Dodaj domowników, aby wskazać, kto opiekuje się daną rzeczą.",
+  "householdAdd": "Dodaj członka",
   "newMemberTitle": "Nowy domownik",
   "editMemberTitle": "Edytuj domownika",
   "memberRoleLabel": "Rola (opcjonalnie)",

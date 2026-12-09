@@ -10,6 +10,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/discard_dialog.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../items/domain/warranty_period.dart';
@@ -52,57 +53,76 @@ class CsvImportPage extends ConsumerWidget {
       },
       child: Scaffold(
         appBar: AppBar(title: Text(l.csvImportTitle)),
-        body: ListView(
-          padding: const EdgeInsets.all(Space.lg),
-          children: switch (state.stage) {
-            CsvImportStage.pick => _pick(context, ref, state),
-            CsvImportStage.map => _map(context, ref, state),
-            CsvImportStage.result => _result(context, ref, state),
-          },
-        ),
-        bottomNavigationBar: state.stage == CsvImportStage.map
-            ? PrimaryBar(
-                docked: true,
-                label: l.csvImportRows(state.rowCount),
-                saving: state.busy,
-                onPressed: state.nameMatched
-                    ? () => _preview(context, ref)
-                    : null,
-                above: [
-                  if (!state.nameMatched) Text(l.csvMapNameRequired),
-                  if (state.failed) fieldError(context, l.csvImportFailed),
-                ],
-              )
-            : null,
+        body: state.stage == CsvImportStage.pick
+            ? _pick(context, ref, state)
+            : ListView(
+                padding: const EdgeInsets.all(Space.lg),
+                children: switch (state.stage) {
+                  CsvImportStage.map => _map(context, ref, state),
+                  _ => _result(context, ref, state),
+                },
+              ),
+        bottomNavigationBar: switch (state.stage) {
+          CsvImportStage.pick => null,
+          CsvImportStage.map => PrimaryBar(
+            docked: true,
+            label: l.csvImportRows(state.rowCount),
+            saving: state.busy,
+            onPressed: state.nameMatched ? () => _preview(context, ref) : null,
+            above: [
+              if (!state.nameMatched) Text(l.csvMapNameRequired),
+              if (state.failed) fieldError(context, l.csvImportFailed),
+            ],
+          ),
+          CsvImportStage.result => PrimaryBar(
+            docked: true,
+            // maybePop, unlike go_router's pop, asks the PopScope first.
+            label: state.saved ? l.csvDone : l.actionSave,
+            saving: !state.saved && state.busy,
+            onPressed: state.saved
+                ? () => Navigator.maybePop(context)
+                : state.unsaved
+                ? ref.read(csvImportProvider.notifier).save
+                : null,
+            secondaryLabel: state.saved ? null : l.csvDone,
+            onSecondary: () => Navigator.maybePop(context),
+            above: [if (state.failed) fieldError(context, l.csvImportFailed)],
+          ),
+        },
       ),
     );
   }
 
-  List<Widget> _pick(BuildContext context, WidgetRef ref, CsvImportState s) {
+  Widget _pick(BuildContext context, WidgetRef ref, CsvImportState s) {
     final l = AppLocalizations.of(context);
-    return [
-      Text(l.csvPickPrompt),
-      const SizedBox(height: Space.sm),
-      Text(l.csvPickHint),
-      if (s.fileError != null)
-        Padding(
-          padding: const EdgeInsets.only(top: Space.md),
-          child: fieldError(context, csvFileErrorText(l, s.fileError!)),
-        ),
-      const SizedBox(height: Space.xl),
-      FilledButton(
-        style: primaryActionStyle,
-        onPressed: s.busy
-            ? null
-            : ref.read(csvImportProvider.notifier).pickFile,
-        child: Text(l.csvPickAction),
+    return EmptyState(
+      icon: AppIcons.fileCsv,
+      title: l.csvPickPrompt,
+      description: l.csvPickHint,
+      action: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (s.fileError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.md),
+              child: fieldError(context, csvFileErrorText(l, s.fileError!)),
+            ),
+          FilledButton(
+            style: primaryActionStyle,
+            onPressed: s.busy
+                ? null
+                : ref.read(csvImportProvider.notifier).pickFile,
+            child: Text(l.csvPickAction),
+          ),
+          if (s.busy)
+            const Padding(
+              padding: EdgeInsets.only(top: Space.md),
+              child: LinearProgressIndicator(),
+            ),
+        ],
       ),
-      if (s.busy)
-        const Padding(
-          padding: EdgeInsets.only(top: Space.md),
-          child: LinearProgressIndicator(),
-        ),
-    ];
+    );
   }
 
   List<Widget> _map(BuildContext context, WidgetRef ref, CsvImportState s) {
@@ -220,24 +240,6 @@ class CsvImportPage extends ConsumerWidget {
           ),
         ),
       ],
-      const SizedBox(height: Space.xl),
-      if (s.failed) fieldError(context, l.csvImportFailed),
-      if (!s.saved) ...[
-        FilledButton(
-          style: primaryActionStyle,
-          onPressed: s.unsaved && !s.busy
-              ? ref.read(csvImportProvider.notifier).save
-              : null,
-          child: Text(l.actionSave),
-        ),
-        const SizedBox(height: Space.sm),
-      ],
-      OutlinedButton(
-        style: primaryActionStyle,
-        // maybePop, unlike go_router's pop, asks the PopScope first.
-        onPressed: () => Navigator.maybePop(context),
-        child: Text(l.csvDone),
-      ),
     ];
   }
 }

@@ -2716,6 +2716,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get householdEmpty => 'ยังไม่มีสมาชิก';
 
   @override
+  String get householdEmptyBody =>
+      'เพิ่มสมาชิกในครัวเรือนเพื่อระบุว่าใครดูแลรายการแต่ละชิ้น';
+
+  @override
+  String get householdAdd => 'เพิ่มสมาชิก';
+
+  @override
   String get newMemberTitle => 'สมาชิกใหม่';
 
   @override

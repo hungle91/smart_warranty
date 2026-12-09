@@ -2728,6 +2728,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get householdEmpty => 'Henüz üye yok';
 
   @override
+  String get householdEmptyBody =>
+      'Her eşyadan kimin sorumlu olduğunu belirtmek için hane üyelerini ekleyin.';
+
+  @override
+  String get householdAdd => 'Üye ekle';
+
+  @override
   String get newMemberTitle => 'Yeni üye';
 
   @override

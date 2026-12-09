@@ -2739,6 +2739,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get householdEmpty => 'Belum ada ahli';
 
   @override
+  String get householdEmptyBody =>
+      'Tambah ahli isi rumah supaya anda boleh nyatakan siapa menjaga setiap item.';
+
+  @override
+  String get householdAdd => 'Tambah ahli';
+
+  @override
   String get newMemberTitle => 'Ahli baharu';
 
   @override

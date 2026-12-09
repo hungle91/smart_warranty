@@ -789,6 +789,8 @@
   "householdTitle": "घर के सदस्य",
   "householdLocalNote": "केवल इस फ़ोन पर सहेजा गया, सिंक नहीं होता।",
   "householdEmpty": "अभी कोई सदस्य नहीं",
+  "householdEmptyBody": "अपने घर के लोगों को जोड़ें ताकि बता सकें कि हर सामान की ज़िम्मेदारी किसकी है।",
+  "householdAdd": "सदस्य जोड़ें",
   "newMemberTitle": "नया सदस्य",
   "editMemberTitle": "सदस्य संपादित करें",
   "memberRoleLabel": "भूमिका (वैकल्पिक)",

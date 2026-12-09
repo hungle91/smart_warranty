@@ -2779,6 +2779,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get householdEmpty => 'Nie ma jeszcze domowników';
 
   @override
+  String get householdEmptyBody =>
+      'Dodaj domowników, aby wskazać, kto opiekuje się daną rzeczą.';
+
+  @override
+  String get householdAdd => 'Dodaj członka';
+
+  @override
   String get newMemberTitle => 'Nowy domownik';
 
   @override

@@ -789,6 +789,8 @@
   "householdTitle": "Ahli isi rumah",
   "householdLocalNote": "Disimpan pada telefon ini sahaja, tidak disegerakkan.",
   "householdEmpty": "Belum ada ahli",
+  "householdEmptyBody": "Tambah ahli isi rumah supaya anda boleh nyatakan siapa menjaga setiap item.",
+  "householdAdd": "Tambah ahli",
   "newMemberTitle": "Ahli baharu",
   "editMemberTitle": "Edit ahli",
   "memberRoleLabel": "Peranan (pilihan)",

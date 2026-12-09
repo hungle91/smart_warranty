@@ -2739,6 +2739,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get householdEmpty => 'Belum ada anggota';
 
   @override
+  String get householdEmptyBody =>
+      'Tambahkan anggota rumah tangga agar bisa menentukan siapa yang mengurus setiap barang.';
+
+  @override
+  String get householdAdd => 'Tambah anggota';
+
+  @override
   String get newMemberTitle => 'Anggota baru';
 
   @override

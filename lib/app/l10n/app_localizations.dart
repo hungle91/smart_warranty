@@ -4754,6 +4754,18 @@ abstract class AppLocalizations {
   /// **'No members yet'**
   String get householdEmpty;
 
+  /// No description provided for @householdEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the people in your household so you can say who looks after each item.'**
+  String get householdEmptyBody;
+
+  /// No description provided for @householdAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get householdAdd;
+
   /// No description provided for @newMemberTitle.
   ///
   /// In en, this message translates to:

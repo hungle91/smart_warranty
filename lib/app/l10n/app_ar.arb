@@ -789,6 +789,8 @@
   "householdTitle": "أفراد الأسرة",
   "householdLocalNote": "محفوظ على هذا الهاتف فقط، دون مزامنة.",
   "householdEmpty": "لا يوجد أفراد بعد",
+  "householdEmptyBody": "أضف أفراد أسرتك لتحدد من يتولى كل عنصر.",
+  "householdAdd": "إضافة فرد",
   "newMemberTitle": "فرد جديد",
   "editMemberTitle": "تعديل الفرد",
   "memberRoleLabel": "الدور (اختياري)",

@@ -789,6 +789,8 @@
   "householdTitle": "Члены семьи",
   "householdLocalNote": "Хранится только на этом телефоне, без синхронизации.",
   "householdEmpty": "Пока нет членов семьи",
+  "householdEmptyBody": "Добавьте членов семьи, чтобы указывать, кто отвечает за каждую вещь.",
+  "householdAdd": "Добавить участника",
   "newMemberTitle": "Новый член семьи",
   "editMemberTitle": "Изменить",
   "memberRoleLabel": "Роль (необязательно)",

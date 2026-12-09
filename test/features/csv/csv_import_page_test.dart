@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/core/widgets/empty_state.dart';
+import 'package:smart_warranty/core/widgets/form_widgets.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/entitlements/feature_gate.dart';
@@ -325,6 +328,41 @@ void main() {
   testWidgets('the first step says what the file needs', (tester) async {
     await pump(tester);
     expect(find.textContaining('name column is required'), findsOneWidget);
+  });
+
+  testWidgets('the first step is an empty-state with the choose button', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.byType(EmptyState), findsOneWidget);
+    expect(find.byIcon(AppIcons.fileCsv), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Choose file'), findsOneWidget);
+  });
+
+  testWidgets('the result step has Save and Done in the docked bar', (
+    tester,
+  ) async {
+    await pump(tester);
+    await choose(tester);
+    await tapImport(tester);
+    expect(
+      find.descendant(of: find.byType(PrimaryBar), matching: find.text('Save')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byType(PrimaryBar), matching: find.text('Done')),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byType(PrimaryBar), matching: find.text('Save')),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: find.byType(PrimaryBar), matching: find.text('Done')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('closing the file dialog is not an error', (tester) async {

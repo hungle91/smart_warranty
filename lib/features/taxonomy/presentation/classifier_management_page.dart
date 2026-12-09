@@ -65,6 +65,7 @@ class ClassifierTab extends ConsumerWidget {
                 leading: Icon(classifierIcon(c.iconKey)),
                 title: Text(classifierDisplayName(l, c)),
                 subtitle: c.isHidden ? Text(l.hiddenBadge) : null,
+                onTap: () => _onAction(context, ref, c, _Action.rename),
                 trailing: AppMenuButton<_Action>(
                   label: l.menuActionsFor(classifierDisplayName(l, c)),
                   onSelected: (a) => _onAction(context, ref, c, a),
@@ -93,7 +94,9 @@ class ClassifierTab extends ConsumerWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: l.createNew,
+        tooltip: kind == ClassifierKind.category
+            ? l.newCategoryTitle
+            : l.newRoomTitle,
         onPressed: () => _create(context, ref),
         child: const Icon(AppIcons.plus),
       ),

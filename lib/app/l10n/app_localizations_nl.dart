@@ -2785,6 +2785,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get householdEmpty => 'Nog geen huisgenoten';
 
   @override
+  String get householdEmptyBody =>
+      'Voeg de mensen in je huishouden toe, zodat je kunt aangeven wie voor welk item zorgt.';
+
+  @override
+  String get householdAdd => 'Lid toevoegen';
+
+  @override
   String get newMemberTitle => 'Nieuwe huisgenoot';
 
   @override

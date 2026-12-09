@@ -789,6 +789,8 @@
   "householdTitle": "Anggota keluarga",
   "householdLocalNote": "Hanya disimpan di ponsel ini, tidak disinkronkan.",
   "householdEmpty": "Belum ada anggota",
+  "householdEmptyBody": "Tambahkan anggota rumah tangga agar bisa menentukan siapa yang mengurus setiap barang.",
+  "householdAdd": "Tambah anggota",
   "newMemberTitle": "Anggota baru",
   "editMemberTitle": "Ubah anggota",
   "memberRoleLabel": "Peran (opsional)",

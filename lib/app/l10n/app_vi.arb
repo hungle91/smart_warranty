@@ -1267,6 +1267,8 @@
   "householdTitle": "Thành viên gia đình",
   "householdLocalNote": "Chỉ lưu trên máy này, chưa đồng bộ",
   "householdEmpty": "Chưa có thành viên nào",
+  "householdEmptyBody": "Thêm những người trong nhà để chọn ai phụ trách từng món đồ.",
+  "householdAdd": "Thêm thành viên",
   "newMemberTitle": "Thành viên mới",
   "editMemberTitle": "Sửa thành viên",
   "memberRoleLabel": "Vai trò (không bắt buộc)",

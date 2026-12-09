@@ -2632,6 +2632,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get householdEmpty => '还没有成员';
 
   @override
+  String get householdEmptyBody => '添加家庭成员，即可指定每件物品由谁负责。';
+
+  @override
+  String get householdAdd => '添加成员';
+
+  @override
   String get newMemberTitle => '新建成员';
 
   @override
@@ -5296,6 +5302,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get householdEmpty => '還沒有成員';
+
+  @override
+  String get householdEmptyBody => '新增家庭成員，即可指定每件物品由誰負責。';
+
+  @override
+  String get householdAdd => '新增成員';
 
   @override
   String get newMemberTitle => '新增成員';

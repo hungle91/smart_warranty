@@ -2654,6 +2654,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get householdEmpty => 'メンバーはまだいません';
 
   @override
+  String get householdEmptyBody => '世帯の人を追加すると、アイテムごとの担当者を設定できます。';
+
+  @override
+  String get householdAdd => 'メンバーを追加';
+
+  @override
   String get newMemberTitle => '新しいメンバー';
 
   @override
