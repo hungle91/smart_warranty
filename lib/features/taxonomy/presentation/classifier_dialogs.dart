@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/destructive.dart';
 
 class DeleteClassifierDialog extends StatelessWidget {
   const DeleteClassifierDialog({
@@ -26,10 +27,7 @@ class DeleteClassifierDialog extends StatelessWidget {
           child: Text(l.actionCancel),
         ),
         FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: scheme.error,
-            foregroundColor: scheme.onError,
-          ),
+          style: destructiveButtonStyle(scheme),
           onPressed: () => Navigator.pop(context, true),
           child: Text(l.actionDelete),
         ),

@@ -11,6 +11,7 @@ import '../domain/classifier.dart';
 import '../providers.dart';
 import 'classifier_dialogs.dart';
 import 'classifier_display.dart';
+import '../../../core/widgets/destructive.dart';
 
 class ClassifierManagementPage extends StatelessWidget {
   const ClassifierManagementPage({super.key});
@@ -78,7 +79,7 @@ class ClassifierTab extends ConsumerWidget {
                     if (!c.isSystem)
                       PopupMenuItem(
                         value: _Action.delete,
-                        child: Text(l.actionDelete),
+                        child: DestructiveMenuLabel(l.actionDelete),
                       ),
                   ],
                 ),

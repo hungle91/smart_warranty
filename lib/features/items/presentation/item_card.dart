@@ -64,6 +64,8 @@ class ItemCard extends StatelessWidget {
             onTap: () => Navigator.pop(sheet, ItemAction.edit),
           ),
           ListTile(
+            iconColor: Theme.of(sheet).colorScheme.error,
+            textColor: Theme.of(sheet).colorScheme.error,
             leading: const Icon(AppIcons.trash),
             title: Text(l.actionDelete),
             onTap: () => Navigator.pop(sheet, ItemAction.delete),

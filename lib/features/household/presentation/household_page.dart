@@ -11,6 +11,7 @@ import '../domain/household_member.dart';
 import '../providers.dart';
 import 'member_dialog.dart';
 import 'member_error_text.dart';
+import '../../../core/widgets/destructive.dart';
 
 enum _Action { edit, delete }
 
@@ -72,7 +73,10 @@ class HouseholdPage extends ConsumerWidget {
         },
         itemBuilder: (_) => [
           PopupMenuItem(value: _Action.edit, child: Text(l.actionEdit)),
-          PopupMenuItem(value: _Action.delete, child: Text(l.actionDelete)),
+          PopupMenuItem(
+            value: _Action.delete,
+            child: DestructiveMenuLabel(l.actionDelete),
+          ),
         ],
       ),
     );
@@ -126,10 +130,7 @@ class HouseholdPage extends ConsumerWidget {
             child: Text(l.actionCancel),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: scheme.error,
-              foregroundColor: scheme.onError,
-            ),
+            style: destructiveButtonStyle(scheme),
             onPressed: () => Navigator.pop(context, true),
             child: Text(l.actionDelete),
           ),

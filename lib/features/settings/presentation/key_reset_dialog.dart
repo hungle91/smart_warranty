@@ -6,6 +6,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
 import '../providers.dart';
+import '../../../core/widgets/destructive.dart';
 
 /// Confirms a reset after a lost DEK, runs it and restarts the app.
 class KeyResetDialog extends ConsumerStatefulWidget {
@@ -73,10 +74,7 @@ class _KeyResetDialogState extends ConsumerState<KeyResetDialog> {
             child: Text(l.actionCancel),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
-            ),
+            style: destructiveButtonStyle(Theme.of(context).colorScheme),
             onPressed: _running ? null : _reset,
             child: Text(l.unreadableAction),
           ),

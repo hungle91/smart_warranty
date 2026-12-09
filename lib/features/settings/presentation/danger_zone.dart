@@ -9,6 +9,7 @@ import '../../../core/utils/text_fold.dart';
 import '../providers.dart';
 import 'settings_group.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/destructive.dart';
 
 class DangerZone extends StatelessWidget {
   const DangerZone({super.key});
@@ -140,10 +141,7 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
             child: Text(_failed ? l.dbUnavailableAction : l.actionCancel),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
-            ),
+            style: destructiveButtonStyle(Theme.of(context).colorScheme),
             onPressed: _running || !_matches(word) ? null : _wipe,
             child: Text(_failed ? l.wipeRetry : l.wipeConfirmButton),
           ),

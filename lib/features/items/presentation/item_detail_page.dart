@@ -11,6 +11,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/destructive.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
@@ -215,10 +216,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               const PopupMenuDivider(),
               PopupMenuItem(
                 value: _MenuAction.delete,
-                child: Text(
-                  l.actionDelete,
-                  style: TextStyle(color: theme.colorScheme.error),
-                ),
+                child: DestructiveMenuLabel(l.actionDelete),
               ),
             ],
           ),
