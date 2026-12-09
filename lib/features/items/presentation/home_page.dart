@@ -158,97 +158,119 @@ class _HomePageState extends ConsumerState<HomePage> {
       );
     }
 
+    final header = Column(
+      children: [
+        const HomeHeader(),
+        if (!unreadable)
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: Space.lg),
+            child: KeyResetBanner(),
+          ),
+      ],
+    );
+
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            const HomeHeader(),
-            if (!unreadable)
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: Space.lg),
-                child: KeyResetBanner(),
-              ),
-            Expanded(
-              child: switch (list) {
-                // The stored data is likely intact and a restart may open
-                // it; a restore or key reset now would lose it, unless the
-                // keystore keeps failing.
-                _ when openFailed => _OpenFailureState(failure: openFailure),
-                _ when unreadable => EmptyState(
-                  icon: AppIcons.lock,
-                  title: l.unreadableTitle,
-                  description: l.unreadableBody,
-                  action: FilledButton(
-                    onPressed: () => _askKeyReset(context),
-                    child: Text(l.unreadableAction),
-                  ),
-                ),
-                null when items.hasError => ErrorState(
-                  onRetry: () => ref.invalidate(homeItemsProvider),
-                ),
-                null => const Center(child: CircularProgressIndicator()),
-                _ => Column(
-                  children: [
-                    if (showBar) const HomeSearchBar(),
-                    Expanded(
-                      child: list.isEmpty
-                          ? Column(
-                              children: [
-                                if (showBar) const HomeFilterChips(),
-                                Expanded(child: _empty(l, query.isFiltered)),
-                              ],
-                            )
-                          : NotificationListener<ScrollNotification>(
-                              onNotification: _onScroll,
-                              child: ListView.builder(
-                                key: const PageStorageKey('home-list'),
-                                padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0,
-                                  8,
-                                  0,
-                                  Space.fabClearance,
-                                ),
-                                itemCount: rows.length + 1,
-                                itemBuilder: (context, i) {
-                                  if (i > 0) {
-                                    return switch (rows[i - 1]) {
-                                      final Item item => _inset(card(item)),
-                                      final ExpiryGroup group => _inset(
-                                        _GroupHeader(_groupTitle(l, group)),
-                                      ),
-                                      _ => const SizedBox.shrink(),
-                                    };
-                                  }
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      if (showOverview) ...[
-                                        _inset(
-                                          OverviewCard(
-                                            summary: summary,
-                                            activeStatus: query.status,
-                                            onStatusPicked: _showResults,
-                                          ),
-                                        ),
-                                        _inset(const BackupReminderBanner()),
-                                        const SizedBox(height: Space.sm),
-                                      ],
-                                      HomeFilterChips(key: _chipsKey),
-                                      const SizedBox(height: Space.sm),
-                                    ],
-                                  );
-                                },
-                              ),
-                            ),
+        // With a list on screen, only the search stays put: at large text the
+        // greeting and banner would leave room for barely one card. The no
+        // match state shares this scroll view so typing keeps the search's
+        // focus when the results run out.
+        child: showBar && !openFailed && !unreadable
+            ? NotificationListener<ScrollNotification>(
+                onNotification: _onScroll,
+                child: CustomScrollView(
+                  key: const PageStorageKey('home-list'),
+                  slivers: [
+                    SliverToBoxAdapter(child: header),
+                    PinnedHeaderSliver(
+                      child: ColoredBox(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        child: const HomeSearchBar(),
+                      ),
                     ),
+                    if (rows.isEmpty) ...[
+                      const SliverToBoxAdapter(child: HomeFilterChips()),
+                      // Without a scroll body the view only scrolls when the
+                      // message does not fit, so it never starts scrolled
+                      // past the chips after the results run out.
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: _noMatches(l),
+                      ),
+                    ] else
+                      SliverPadding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          0,
+                          8,
+                          0,
+                          Space.fabClearance,
+                        ),
+                        sliver: SliverList.builder(
+                          itemCount: rows.length + 1,
+                          itemBuilder: (context, i) {
+                            if (i > 0) {
+                              return switch (rows[i - 1]) {
+                                final Item item => _inset(card(item)),
+                                final ExpiryGroup group => _inset(
+                                  _GroupHeader(_groupTitle(l, group)),
+                                ),
+                                _ => const SizedBox.shrink(),
+                              };
+                            }
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (showOverview) ...[
+                                  _inset(
+                                    OverviewCard(
+                                      summary: summary,
+                                      activeStatus: query.status,
+                                      onStatusPicked: _showResults,
+                                    ),
+                                  ),
+                                  _inset(const BackupReminderBanner()),
+                                  const SizedBox(height: Space.sm),
+                                ],
+                                HomeFilterChips(key: _chipsKey),
+                                const SizedBox(height: Space.sm),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
                   ],
                 ),
-              },
-            ),
-          ],
-        ),
+              )
+            : Column(
+                children: [
+                  header,
+                  Expanded(
+                    child: switch (list) {
+                      // The stored data is likely intact and a restart may
+                      // open it; a restore or key reset now would lose it,
+                      // unless the keystore keeps failing.
+                      _ when openFailed => _OpenFailureState(
+                        failure: openFailure,
+                      ),
+                      _ when unreadable => EmptyState(
+                        icon: AppIcons.lock,
+                        title: l.unreadableTitle,
+                        description: l.unreadableBody,
+                        action: FilledButton(
+                          onPressed: () => _askKeyReset(context),
+                          child: Text(l.unreadableAction),
+                        ),
+                      ),
+                      null when items.hasError => ErrorState(
+                        onRetry: () => ref.invalidate(homeItemsProvider),
+                      ),
+                      null => const Center(child: CircularProgressIndicator()),
+                      _ => const HomeEmptyState(),
+                    },
+                  ),
+                ],
+              ),
       ),
       floatingActionButton: showBar && !unreadable
           ? FloatingActionButton.extended(
@@ -267,16 +289,14 @@ class _HomePageState extends ConsumerState<HomePage> {
     child: child,
   );
 
-  Widget _empty(AppLocalizations l, bool filtered) => filtered
-      ? EmptyState(
-          icon: AppIcons.magnifyingGlass,
-          title: l.noMatchesTitle,
-          action: FilledButton.tonal(
-            onPressed: ref.read(homeFiltersProvider.notifier).clearFilters,
-            child: Text(l.clearFilters),
-          ),
-        )
-      : const HomeEmptyState();
+  Widget _noMatches(AppLocalizations l) => EmptyState(
+    icon: AppIcons.magnifyingGlass,
+    title: l.noMatchesTitle,
+    action: FilledButton.tonal(
+      onPressed: ref.read(homeFiltersProvider.notifier).clearFilters,
+      child: Text(l.clearFilters),
+    ),
+  );
 
   Map<String, Classifier> _byId(AsyncValue<List<Classifier>> value) => {
     for (final c in value.value ?? const <Classifier>[]) c.id: c,

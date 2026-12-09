@@ -296,6 +296,41 @@ void main() {
       );
     });
 
+    testWidgets('running out of results and back keeps the search focused', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      bool focused() => tester
+          .widget<EditableText>(find.byType(EditableText))
+          .focusNode
+          .hasFocus;
+      await search(tester, 'zzz');
+      expect(find.text('Không tìm thấy đồ nào'), findsOneWidget);
+      expect(focused(), isTrue);
+
+      await search(tester, 'quạt');
+      expect(row('c'), findsOneWidget);
+      expect(focused(), isTrue);
+    });
+
+    testWidgets('no matches after scrolling down shows the header and chips', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        list: [for (var i = 0; i < 40; i++) item('i$i', 'Đồ số $i')],
+      );
+      await tester.drag(
+        find.byKey(const PageStorageKey('home-list')),
+        const Offset(0, -1500),
+      );
+      await tester.pumpAndSettle();
+      await search(tester, 'zzz');
+      expect(find.text('Không tìm thấy đồ nào'), findsOneWidget);
+      expect(find.text('Chào buổi sáng').hitTestable(), findsOneWidget);
+      expect(chip('Tất cả').hitTestable(), findsOneWidget);
+    });
+
     testWidgets('clearing drops typing that was still waiting', (tester) async {
       await pumpHome(tester);
       await search(tester, 'zzz');
@@ -392,10 +427,20 @@ void main() {
           item('i$i', 'Đồ số ${i.toString().padLeft(2, '0')}'),
       ];
       await pumpHome(tester, list: many);
-      await tester.drag(find.byType(ListView), const Offset(0, -1500));
+      await tester.drag(
+        find.byKey(const PageStorageKey('home-list')),
+        const Offset(0, -1500),
+      );
       await tester.pumpAndSettle();
       double offset() => tester
-          .state<ScrollableState>(find.byType(Scrollable).last)
+          .state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byKey(const PageStorageKey('home-list')),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          )
           .position
           .pixels;
       final before = offset();
