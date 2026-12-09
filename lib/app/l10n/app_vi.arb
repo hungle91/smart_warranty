@@ -1004,6 +1004,7 @@
   "restoreUpdateExisting": "Cập nhật đồ đã có nếu bản sao lưu mới hơn",
   "restoreAction": "Khôi phục",
   "restoring": "Đang khôi phục…",
+  "restoreKeepOpenNote": "Đừng đóng ứng dụng cho đến khi khôi phục xong.",
   "restoreDoneTitle": "Đã khôi phục {added} đồ",
   "restoreDoneSkipped": "{count} đồ đã có được bỏ qua",
   "restoreDoneReplaced": "{count} đồ đã được cập nhật",

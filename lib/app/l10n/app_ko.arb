@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "백업이 더 최신이면 이미 있는 물품을 업데이트",
   "restoreAction": "복원",
   "restoring": "복원하는 중…",
+  "restoreKeepOpenNote": "복원이 끝날 때까지 앱을 닫지 마세요.",
   "restoreDoneTitle": "물품 {added}개를 복원했어요",
   "restoreDoneSkipped": "이미 있는 물품 {count}개는 건너뛰었어요",
   "restoreDoneReplaced": "물품 {count}개를 업데이트했어요",

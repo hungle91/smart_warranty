@@ -1339,6 +1339,7 @@
   "restoreUpdateExisting": "Update items I already have if the backup is newer",
   "restoreAction": "Restore",
   "restoring": "Restoring…",
+  "restoreKeepOpenNote": "Keep the app open until the restore finishes.",
   "restoreDoneTitle": "Restored {added} items",
   "@restoreDoneTitle": {
     "placeholders": {

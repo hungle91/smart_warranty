@@ -2078,6 +2078,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get restoring => 'Bezig met herstellen…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Houd de app geopend totdat het herstel klaar is.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added items hersteld';
   }

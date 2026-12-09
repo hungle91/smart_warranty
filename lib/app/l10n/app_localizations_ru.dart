@@ -2077,6 +2077,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get restoring => 'Восстановление…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Не закрывайте приложение, пока восстановление не завершится.';
+
+  @override
   String restoreDoneTitle(int added) {
     return 'Восстановлено вещей: $added';
   }

@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Mettre à jour les articles que j’ai déjà si la sauvegarde est plus récente",
   "restoreAction": "Restaurer",
   "restoring": "Restauration…",
+  "restoreKeepOpenNote": "Gardez l’application ouverte jusqu’à la fin de la restauration.",
   "restoreDoneTitle": "{added} articles restaurés",
   "restoreDoneSkipped": "{count} articles déjà présents ont été ignorés",
   "restoreDoneReplaced": "{count} articles ont été mis à jour",

@@ -1987,6 +1987,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get restoring => '복원하는 중…';
 
   @override
+  String get restoreKeepOpenNote => '복원이 끝날 때까지 앱을 닫지 마세요.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '물품 $added개를 복원했어요';
   }

@@ -160,6 +160,37 @@ String _fileErrorText(AppLocalizations l, RestoreError error) =>
       RestoreError.wrongPassword => l.restoreWrongPassword,
     };
 
+class _StepHeading extends StatelessWidget {
+  const _StepHeading(this.title, {this.prompt});
+
+  final String title;
+  final String? prompt;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(title, style: theme.textTheme.titleLarge),
+        ),
+        if (prompt != null) ...[
+          const SizedBox(height: Space.sm),
+          Text(
+            prompt!,
+            style: theme.textTheme.bodyMedium!.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+        const SizedBox(height: Space.lg),
+      ],
+    );
+  }
+}
+
 class _PickStep extends ConsumerWidget {
   const _PickStep({required this.state});
 
@@ -179,7 +210,7 @@ class _PickStep extends ConsumerWidget {
           WarningCard(text: l.errGeneric),
           const SizedBox(height: Space.lg),
         ],
-        Text(l.restoreChoosePrompt),
+        _StepHeading(l.restoreStepFile, prompt: l.restoreChoosePrompt),
       ],
     );
   }
@@ -214,8 +245,10 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           ),
           const SizedBox(height: Space.lg),
         ],
-        Text(l.restorePasswordPrompt(state.fileName ?? '')),
-        const SizedBox(height: Space.lg),
+        _StepHeading(
+          l.backupPasswordLabel,
+          prompt: l.restorePasswordPrompt(state.fileName ?? ''),
+        ),
         LabeledField(
           large: true,
           label: l.backupPasswordLabel,
@@ -264,6 +297,7 @@ class _PreviewStep extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        _StepHeading(l.restoreStepReview),
         _CountRow(
           icon: AppIcons.plus,
           label: l.restorePreviewNew,
@@ -342,8 +376,7 @@ class _WorkingStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l.restoring, textAlign: TextAlign.center),
-        const SizedBox(height: Space.md),
+        _StepHeading(l.restoring),
         LinearProgressIndicator(
           value: progress == null || progress.total == 0
               ? null
@@ -356,6 +389,8 @@ class _WorkingStep extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ],
+        const SizedBox(height: Space.lg),
+        NoteCard(icon: AppIcons.info, text: l.restoreKeepOpenNote),
       ],
     );
   }
@@ -373,29 +408,35 @@ class _DoneStep extends StatelessWidget {
     final summary = state.summary;
     if (summary == null) {
       final recovery = state.recovery ?? RestoreRecovery.none;
-      return WarningCard(
-        text: isStorageFull(state.failure)
-            ? l.restoreFailedStorage
-            : recovery == RestoreRecovery.chooseOther
-            ? _fileErrorText(l, state.fileError ?? RestoreError.corrupted)
-            : l.restoreFailed,
+      return Semantics(
+        liveRegion: true,
+        child: WarningCard(
+          text: isStorageFull(state.failure)
+              ? l.restoreFailedStorage
+              : recovery == RestoreRecovery.chooseOther
+              ? _fileErrorText(l, state.fileError ?? RestoreError.corrupted)
+              : l.restoreFailed,
+        ),
       );
     }
-    return Column(
+    final muted = theme.textTheme.bodyMedium!.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final lines = [
+      if (summary.replaced > 0) l.restoreDoneReplaced(summary.replaced),
+      if (summary.repaired > 0) l.restoreDoneRepaired(summary.repaired),
+      if (summary.skipped > 0) l.restoreDoneSkipped(summary.skipped),
+      if (summary.skippedAttachments > 0)
+        l.restoreDoneFiles(summary.skippedAttachments),
+      if (summary.damaged > 0) l.restoreDamaged(summary.damaged),
+    ];
+    return ResultHero(
+      title: l.restoreDoneTitle(summary.added),
       children: [
-        Icon(AppIcons.checkCircle, size: 64, color: theme.colorScheme.primary),
-        const SizedBox(height: Space.md),
-        Text(
-          l.restoreDoneTitle(summary.added),
-          style: theme.textTheme.titleLarge,
-          textAlign: TextAlign.center,
-        ),
-        if (summary.replaced > 0) Text(l.restoreDoneReplaced(summary.replaced)),
-        if (summary.repaired > 0) Text(l.restoreDoneRepaired(summary.repaired)),
-        if (summary.skipped > 0) Text(l.restoreDoneSkipped(summary.skipped)),
-        if (summary.skippedAttachments > 0)
-          Text(l.restoreDoneFiles(summary.skippedAttachments)),
-        if (summary.damaged > 0) Text(l.restoreDamaged(summary.damaged)),
+        for (final line in lines) ...[
+          const SizedBox(height: Space.sm),
+          Text(line, textAlign: TextAlign.center, style: muted),
+        ],
       ],
     );
   }

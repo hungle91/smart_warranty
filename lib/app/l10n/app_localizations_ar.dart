@@ -2080,6 +2080,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get restoring => 'جارٍ الاستعادة…';
 
   @override
+  String get restoreKeepOpenNote => 'أبقِ التطبيق مفتوحًا حتى تنتهي الاستعادة.';
+
+  @override
   String restoreDoneTitle(int added) {
     return 'تمت استعادة $added أغراض';
   }

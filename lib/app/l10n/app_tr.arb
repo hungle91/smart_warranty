@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Yedek daha yeniyse mevcut eşyalarımı güncelle",
   "restoreAction": "Geri yükle",
   "restoring": "Geri yükleniyor…",
+  "restoreKeepOpenNote": "Geri yükleme bitene kadar uygulamayı açık tutun.",
   "restoreDoneTitle": "{added} eşya geri yüklendi",
   "restoreDoneSkipped": "Zaten var olan {count} eşya atlandı",
   "restoreDoneReplaced": "{count} eşya güncellendi",

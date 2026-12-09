@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "如果备份更新，则更新我已有的物品",
   "restoreAction": "恢复",
   "restoring": "正在恢复…",
+  "restoreKeepOpenNote": "请在恢复完成前保持应用打开。",
   "restoreDoneTitle": "已恢复 {added} 件物品",
   "restoreDoneSkipped": "已跳过 {count} 件已存在的物品",
   "restoreDoneReplaced": "已更新 {count} 件物品",

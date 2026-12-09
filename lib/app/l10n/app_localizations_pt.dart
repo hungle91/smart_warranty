@@ -2074,6 +2074,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get restoring => 'Restaurando…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Mantenha o app aberto até a restauração terminar.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added itens restaurados';
   }

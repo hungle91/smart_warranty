@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/notice_card.dart';
 
@@ -50,6 +52,63 @@ class NoteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => NoticeCard(icon: icon, body: text);
+}
+
+/// The success screen of a wizard. A live region, so a screen reader reads it
+/// when the wizard arrives here.
+class ResultHero extends StatelessWidget {
+  const ResultHero({
+    super.key,
+    required this.title,
+    this.body,
+    this.children = const [],
+  });
+
+  final String title;
+  final String? body;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ok = theme.extension<StatusColors>()!.active;
+    return Semantics(
+      liveRegion: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: Space.md),
+          Center(
+            child: ExcludeSemantics(
+              child: Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(color: ok.bg, shape: BoxShape.circle),
+                child: Icon(AppIcons.check, size: 44, color: ok.fg),
+              ),
+            ),
+          ),
+          const SizedBox(height: Space.md),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall,
+          ),
+          if (body != null) ...[
+            const SizedBox(height: Space.sm),
+            Text(
+              body!,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium!.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+          ...children,
+        ],
+      ),
+    );
+  }
 }
 
 /// Units stay Latin (KB/MB/GB are universal); the number follows [locale].

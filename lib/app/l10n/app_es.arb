@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Actualizar los artículos que ya tengo si la copia de seguridad es más reciente",
   "restoreAction": "Restaurar",
   "restoring": "Restaurando…",
+  "restoreKeepOpenNote": "Mantén la app abierta hasta que termine la restauración.",
   "restoreDoneTitle": "Se restauraron {added} artículos",
   "restoreDoneSkipped": "Se omitieron {count} artículos que ya estaban aquí",
   "restoreDoneReplaced": "Se actualizaron {count} artículos",

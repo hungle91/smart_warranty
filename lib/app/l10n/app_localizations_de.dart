@@ -2089,6 +2089,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get restoring => 'Wird wiederhergestellt…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Lass die App geöffnet, bis die Wiederherstellung abgeschlossen ist.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added Gegenstände wiederhergestellt';
   }

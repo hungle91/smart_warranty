@@ -2091,6 +2091,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get restoring => 'Restauration…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Gardez l’application ouverte jusqu’à la fin de la restauration.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added articles restaurés';
   }

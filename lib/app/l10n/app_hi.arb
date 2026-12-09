@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "बैकअप नया होने पर मेरे मौजूदा सामान अपडेट करें",
   "restoreAction": "पुनर्स्थापित करें",
   "restoring": "पुनर्स्थापित हो रहा है…",
+  "restoreKeepOpenNote": "पुनर्स्थापना पूरी होने तक ऐप खुला रखें।",
   "restoreDoneTitle": "{added} सामान पुनर्स्थापित हुए",
   "restoreDoneSkipped": "पहले से मौजूद {count} सामान छोड़े गए",
   "restoreDoneReplaced": "{count} सामान अपडेट किए गए",

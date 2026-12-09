@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Items die ik al heb bijwerken als de back-up nieuwer is",
   "restoreAction": "Herstellen",
   "restoring": "Bezig met herstellen…",
+  "restoreKeepOpenNote": "Houd de app geopend totdat het herstel klaar is.",
   "restoreDoneTitle": "{added} items hersteld",
   "restoreDoneSkipped": "{count} items die al aanwezig waren, zijn overgeslagen",
   "restoreDoneReplaced": "{count} items zijn bijgewerkt",

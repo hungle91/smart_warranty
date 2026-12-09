@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "อัปเดตรายการที่มีอยู่แล้วหากข้อมูลสำรองใหม่กว่า",
   "restoreAction": "กู้คืน",
   "restoring": "กำลังกู้คืน…",
+  "restoreKeepOpenNote": "โปรดเปิดแอปไว้จนกว่าการกู้คืนจะเสร็จ",
   "restoreDoneTitle": "กู้คืน {added} รายการแล้ว",
   "restoreDoneSkipped": "ข้าม {count} รายการที่มีอยู่แล้ว",
   "restoreDoneReplaced": "อัปเดต {count} รายการแล้ว",

@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Kemas kini item yang sudah ada jika sandaran lebih baharu",
   "restoreAction": "Pulihkan",
   "restoring": "Memulihkan…",
+  "restoreKeepOpenNote": "Biarkan aplikasi terbuka sehingga pemulihan selesai.",
   "restoreDoneTitle": "{added} item dipulihkan",
   "restoreDoneSkipped": "{count} item yang sudah ada telah dilangkau",
   "restoreDoneReplaced": "{count} item telah dikemas kini",

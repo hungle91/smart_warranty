@@ -2012,6 +2012,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get restoring => 'Đang khôi phục…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Đừng đóng ứng dụng cho đến khi khôi phục xong.';
+
+  @override
   String restoreDoneTitle(int added) {
     return 'Đã khôi phục $added đồ';
   }

@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Обновить имеющиеся вещи, если копия новее",
   "restoreAction": "Восстановить",
   "restoring": "Восстановление…",
+  "restoreKeepOpenNote": "Не закрывайте приложение, пока восстановление не завершится.",
   "restoreDoneTitle": "Восстановлено вещей: {added}",
   "restoreDoneSkipped": "Пропущено вещей, которые уже есть: {count}",
   "restoreDoneReplaced": "Обновлено вещей: {count}",

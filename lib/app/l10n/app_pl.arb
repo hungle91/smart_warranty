@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Zaktualizuj posiadane przedmioty, jeśli kopia jest nowsza",
   "restoreAction": "Przywróć",
   "restoring": "Przywracanie…",
+  "restoreKeepOpenNote": "Nie zamykaj aplikacji, dopóki przywracanie się nie zakończy.",
   "restoreDoneTitle": "Przywrócono przedmiotów: {added}",
   "restoreDoneSkipped": "Pominięto przedmioty, które już są: {count}",
   "restoreDoneReplaced": "Zaktualizowano przedmiotów: {count}",

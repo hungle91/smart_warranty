@@ -2079,6 +2079,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get restoring => 'Ripristino in corso…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Tieni l’app aperta finché il ripristino non è completato.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added oggetti ripristinati';
   }

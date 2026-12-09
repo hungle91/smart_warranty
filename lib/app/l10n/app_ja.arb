@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "バックアップの方が新しい場合、登録済みのアイテムを更新する",
   "restoreAction": "復元",
   "restoring": "復元しています…",
+  "restoreKeepOpenNote": "復元が完了するまでアプリを開いたままにしてください。",
   "restoreDoneTitle": "{added}件を復元しました",
   "restoreDoneSkipped": "登録済みの{count}件をスキップしました",
   "restoreDoneReplaced": "{count}件を更新しました",

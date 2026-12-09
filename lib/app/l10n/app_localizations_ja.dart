@@ -1988,6 +1988,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get restoring => '復元しています…';
 
   @override
+  String get restoreKeepOpenNote => '復元が完了するまでアプリを開いたままにしてください。';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added件を復元しました';
   }

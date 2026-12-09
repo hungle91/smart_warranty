@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Perbarui barang yang sudah ada jika cadangan lebih baru",
   "restoreAction": "Pulihkan",
   "restoring": "Memulihkan…",
+  "restoreKeepOpenNote": "Biarkan aplikasi tetap terbuka sampai pemulihan selesai.",
   "restoreDoneTitle": "{added} barang dipulihkan",
   "restoreDoneSkipped": "{count} barang yang sudah ada dilewati",
   "restoreDoneReplaced": "{count} barang diperbarui",

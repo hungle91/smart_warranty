@@ -2081,6 +2081,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get restoring => 'Przywracanie…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Nie zamykaj aplikacji, dopóki przywracanie się nie zakończy.';
+
+  @override
   String restoreDoneTitle(int added) {
     return 'Przywrócono przedmiotów: $added';
   }

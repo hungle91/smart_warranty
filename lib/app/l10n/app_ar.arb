@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "حدّث الأغراض الموجودة لديّ إذا كانت النسخة الاحتياطية أحدث",
   "restoreAction": "استعادة",
   "restoring": "جارٍ الاستعادة…",
+  "restoreKeepOpenNote": "أبقِ التطبيق مفتوحًا حتى تنتهي الاستعادة.",
   "restoreDoneTitle": "تمت استعادة {added} أغراض",
   "restoreDoneSkipped": "تم تخطي {count} أغراض موجودة بالفعل",
   "restoreDoneReplaced": "تم تحديث {count} أغراض",

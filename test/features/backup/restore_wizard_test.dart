@@ -13,6 +13,7 @@ import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
 import 'package:smart_warranty/features/backup/application/restore_service.dart';
 import 'package:smart_warranty/features/backup/domain/restore.dart';
+import 'package:smart_warranty/features/backup/presentation/backup_widgets.dart';
 import 'package:smart_warranty/features/backup/presentation/restore_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
 
@@ -289,6 +290,25 @@ void main() {
     expect(find.text('6 items already here were skipped'), findsOneWidget);
     expect(find.text('2 files could not be restored'), findsOneWidget);
     expect(find.textContaining('damaged records'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(ResultHero),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.liveRegion == true,
+        ),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('each step has a heading for screen readers', (tester) async {
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    expect(_isHeader(find.text('File')), isTrue);
+    await choose(tester);
+    expect(_isHeader(find.text('Password')), isTrue);
+    await enter(tester, 'whatever long');
+    expect(_isHeader(find.text('Review')), isTrue);
   });
 
   testWidgets('damaged rows are told before and after restoring', (
@@ -329,6 +349,11 @@ void main() {
       find.byType(LinearProgressIndicator),
     );
     expect(bar.value, 0.5);
+    expect(_isHeader(find.text('Restoring…')), isTrue);
+    expect(
+      find.text('Keep the app open until the restore finishes.'),
+      findsOneWidget,
+    );
 
     service.halfway!.complete();
     await tester.pumpAndSettle();
@@ -386,6 +411,15 @@ void main() {
     expect(
       find.text('The restore failed. Your data was not changed.'),
       findsOneWidget,
+    );
+    expect(
+      find.ancestor(
+        of: find.text('The restore failed. Your data was not changed.'),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.liveRegion == true,
+        ),
+      ),
+      findsWidgets,
     );
   });
 
@@ -584,3 +618,13 @@ void main() {
     expect(find.text('open'), findsOneWidget);
   });
 }
+
+bool _isHeader(Finder text) => find
+    .ancestor(
+      of: text,
+      matching: find.byWidgetPredicate(
+        (w) => w is Semantics && w.properties.header == true,
+      ),
+    )
+    .evaluate()
+    .isNotEmpty;

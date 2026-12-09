@@ -397,6 +397,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Backed up 24 items'), findsOneWidget);
     expect(
+      find.ancestor(
+        of: find.text('Backed up 24 items'),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.liveRegion == true,
+        ),
+      ),
+      findsWidgets,
+    );
+    expect(
       find.text(
         'Photos and receipts are in the file, encrypted with your password.',
       ),

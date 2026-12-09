@@ -2053,6 +2053,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get restoring => 'पुनर्स्थापित हो रहा है…';
 
   @override
+  String get restoreKeepOpenNote => 'पुनर्स्थापना पूरी होने तक ऐप खुला रखें।';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added सामान पुनर्स्थापित हुए';
   }

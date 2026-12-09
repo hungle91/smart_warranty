@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Aggiorna gli oggetti che ho già se il backup è più recente",
   "restoreAction": "Ripristina",
   "restoring": "Ripristino in corso…",
+  "restoreKeepOpenNote": "Tieni l’app aperta finché il ripristino non è completato.",
   "restoreDoneTitle": "{added} oggetti ripristinati",
   "restoreDoneSkipped": "{count} oggetti già presenti sono stati ignorati",
   "restoreDoneReplaced": "{count} oggetti sono stati aggiornati",

@@ -2032,6 +2032,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get restoring => 'กำลังกู้คืน…';
 
   @override
+  String get restoreKeepOpenNote => 'โปรดเปิดแอปไว้จนกว่าการกู้คืนจะเสร็จ';
+
+  @override
   String restoreDoneTitle(int added) {
     return 'กู้คืน $added รายการแล้ว';
   }

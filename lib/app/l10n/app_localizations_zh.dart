@@ -1972,6 +1972,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get restoring => '正在恢复…';
 
   @override
+  String get restoreKeepOpenNote => '请在恢复完成前保持应用打开。';
+
+  @override
   String restoreDoneTitle(int added) {
     return '已恢复 $added 件物品';
   }
@@ -4607,6 +4610,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get restoring => '正在還原…';
+
+  @override
+  String get restoreKeepOpenNote => '請在還原完成前保持應用程式開啟。';
 
   @override
   String restoreDoneTitle(int added) {

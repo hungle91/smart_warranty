@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "若備份較新，更新我已有的物品",
   "restoreAction": "還原",
   "restoring": "正在還原…",
+  "restoreKeepOpenNote": "請在還原完成前保持應用程式開啟。",
   "restoreDoneTitle": "已還原 {added} 件物品",
   "restoreDoneSkipped": "已略過 {count} 件已存在的物品",
   "restoreDoneReplaced": "已更新 {count} 件物品",

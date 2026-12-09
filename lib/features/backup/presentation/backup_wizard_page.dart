@@ -608,7 +608,6 @@ class _Done extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final ok = theme.extension<StatusColors>()!.active;
     final full = state.full ?? false;
     final items = state.estimate?.items ?? 0;
     final saved = state.saved!;
@@ -623,32 +622,10 @@ class _Done extends StatelessWidget {
             size,
           )
         : l.backupFileSummaryNoFiles(items, size);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return ResultHero(
+      title: l.backupDoneTitle(items),
+      body: full ? l.backupDoneBody : l.backupDoneBodyNoFiles,
       children: [
-        const SizedBox(height: Space.md),
-        Center(
-          child: Container(
-            width: 88,
-            height: 88,
-            decoration: BoxDecoration(color: ok.bg, shape: BoxShape.circle),
-            child: Icon(AppIcons.check, size: 44, color: ok.fg),
-          ),
-        ),
-        const SizedBox(height: Space.md),
-        Text(
-          l.backupDoneTitle(items),
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineSmall,
-        ),
-        const SizedBox(height: Space.sm),
-        Text(
-          full ? l.backupDoneBody : l.backupDoneBodyNoFiles,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodyMedium!.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
         if (saved.skippedFields > 0 || saved.skippedFiles > 0) ...[
           const SizedBox(height: Space.lg),
           WarningCard(

@@ -588,6 +588,7 @@
   "restoreUpdateExisting": "Atualizar itens que já tenho se o backup for mais recente",
   "restoreAction": "Restaurar",
   "restoring": "Restaurando…",
+  "restoreKeepOpenNote": "Mantenha o app aberto até a restauração terminar.",
   "restoreDoneTitle": "{added} itens restaurados",
   "restoreDoneSkipped": "{count} itens já existentes foram ignorados",
   "restoreDoneReplaced": "{count} itens foram atualizados",

@@ -3548,6 +3548,12 @@ abstract class AppLocalizations {
   /// **'Restoring…'**
   String get restoring;
 
+  /// No description provided for @restoreKeepOpenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the app open until the restore finishes.'**
+  String get restoreKeepOpenNote;
+
   /// No description provided for @restoreDoneTitle.
   ///
   /// In en, this message translates to:

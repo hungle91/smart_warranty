@@ -2048,6 +2048,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get restoring => 'Memulihkan…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Biarkan aplikasi tetap terbuka sampai pemulihan selesai.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added barang dipulihkan';
   }

@@ -2042,6 +2042,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restoring => 'Geri yükleniyor…';
 
   @override
+  String get restoreKeepOpenNote =>
+      'Geri yükleme bitene kadar uygulamayı açık tutun.';
+
+  @override
   String restoreDoneTitle(int added) {
     return '$added eşya geri yüklendi';
   }
