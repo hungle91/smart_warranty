@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/csv/application/csv_import_controller.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
@@ -242,7 +243,13 @@ void main() {
           csvImportScreen(brightness: brightness, now: _today),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Chọn tệp'));
+        // The file is read in a real isolate, which FakeAsync cannot advance.
+        final container = ProviderScope.containerOf(
+          tester.element(find.byType(CsvImportPage)),
+        );
+        await tester.runAsync(
+          container.read(csvImportProvider.notifier).pickFile,
+        );
         await tester.pumpAndSettle();
         await expectLater(
           find.byType(CsvImportPage),
