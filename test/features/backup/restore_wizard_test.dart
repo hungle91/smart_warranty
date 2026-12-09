@@ -128,8 +128,13 @@ void main() {
     openFailed = false;
   });
 
-  Future<void> pump(WidgetTester tester, {bool fromOnboarding = false}) async {
-    tester.view.physicalSize = const Size(800, 2400);
+  Future<void> pump(
+    WidgetTester tester, {
+    bool fromOnboarding = false,
+    Size size = const Size(800, 2400),
+    double textScale = 1,
+  }) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final router = GoRouter(
@@ -167,6 +172,11 @@ void main() {
           theme: buildTheme(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           routerConfig: router,
         ),
       ),
@@ -495,6 +505,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(session.disposed, isTrue);
     expect(service.applied, isEmpty);
+  });
+
+  testWidgets('at 200% text the preview keeps Restore on screen', (
+    tester,
+  ) async {
+    reader.results.add(Ok(_session(damaged: 3, thumbs: true)));
+    await pump(tester, size: const Size(400, 700), textScale: 2);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+
+    final restore = find.widgetWithText(FilledButton, 'Restore');
+    expect(restore, findsOneWidget);
+    expect(tester.getRect(restore).bottom, lessThanOrEqualTo(700));
+    expect(find.widgetWithText(OutlinedButton, 'Back'), findsOneWidget);
+  });
+
+  testWidgets('while restoring there is no Back button to press', (
+    tester,
+  ) async {
+    service.halfway = Completer();
+    reader.results.add(Ok(_session()));
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    expect(find.byType(BackButton), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pump();
+    expect(find.byType(BackButton), findsNothing);
+
+    service.halfway!.complete();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('the steps and the preview rows are shown', (tester) async {
