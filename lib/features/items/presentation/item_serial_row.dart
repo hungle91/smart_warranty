@@ -1,7 +1,7 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/clipboard/sensitive_clipboard.dart';
 import '../domain/serial_mask.dart';
 import 'item_detail_widgets.dart';
 
@@ -20,7 +20,7 @@ class SerialRowState extends State<SerialRow> {
   Future<void> _copy() async {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    await Clipboard.setData(ClipboardData(text: widget.serial));
+    await copySensitive(widget.serial);
     messenger
       ..clearSnackBars()
       ..showSnackBar(SnackBar(content: Text(l.serialCopied)));

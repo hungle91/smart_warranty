@@ -107,6 +107,21 @@ void main() {
     shared = [];
     clipboard = [];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('com.xocami.smart_warranty/window'),
+      (call) async {
+        if (call.method == 'copySensitive') {
+          clipboard.add(call.arguments as String);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('com.xocami.smart_warranty/window'),
+        null,
+      ),
+    );
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       SystemChannels.platform,
       (call) async {
         if (call.method == 'Clipboard.setData') {

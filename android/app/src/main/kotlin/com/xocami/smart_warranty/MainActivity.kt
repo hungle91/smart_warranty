@@ -1,6 +1,13 @@
 package com.xocami.smart_warranty
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.PersistableBundle
 import android.net.Uri
 import android.os.StatFs
 import android.system.Os
@@ -93,6 +100,26 @@ class MainActivity : FlutterFragmentActivity() {
                         }
                         result.success(null)
                     }
+                    "copySensitive" -> {
+                        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        val clip = ClipData.newPlainText(SENSITIVE_LABEL, call.arguments as String)
+                        // The literal is ClipDescription.EXTRA_IS_SENSITIVE, which needs API 33.
+                        clip.description.extras = PersistableBundle().apply {
+                            putBoolean("android.content.extra.IS_SENSITIVE", true)
+                        }
+                        clipboard.setPrimaryClip(clip)
+                        // Another copy replaces the label, so this only clears our own clip.
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            if (clipboard.primaryClipDescription?.label == SENSITIVE_LABEL) {
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                                    clipboard.clearPrimaryClip()
+                                } else {
+                                    clipboard.setPrimaryClip(ClipData.newPlainText("", ""))
+                                }
+                            }
+                        }, SENSITIVE_CLIP_TTL_MS)
+                        result.success(null)
+                    }
                     "openSecuritySettings" -> try {
                         startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
                         result.success(null)
@@ -144,5 +171,7 @@ class MainActivity : FlutterFragmentActivity() {
     // otherwise leave its own thread behind.
     private companion object {
         val kdf = Executors.newSingleThreadExecutor()
+        const val SENSITIVE_LABEL = "sensitive"
+        const val SENSITIVE_CLIP_TTL_MS = 60_000L
     }
 }
