@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -80,9 +82,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// A running flow keeps its spinner turning behind the permission dialogs,
+  /// so pumpAndSettle would never return.
   Future<void> tapText(WidgetTester tester, String text) async {
     await tester.tap(find.text(text));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
   }
 
   Finder inDialog(String text) =>
@@ -112,7 +118,11 @@ void main() {
       expect(find.text('Quét hóa đơn'), findsOneWidget);
       expect(find.text('Tự điền tên, ngày, giá'), findsOneWidget);
       expect(find.text('Nhập tay'), findsOneWidget);
-      expect(find.text('Chọn ảnh/PDF có sẵn'), findsOneWidget);
+      expect(find.text('Ảnh'), findsOneWidget);
+      expect(find.text('PDF'), findsOneWidget);
+      expect(find.text('Chọn ảnh/PDF có sẵn'), findsNothing);
+      expect(find.text('Đặt hóa đơn trên nền tối, đủ sáng'), findsOneWidget);
+      expect(find.text('Ảnh sẽ được đính kèm, không tự đọc'), findsNothing);
       expect(nameField(), findsNothing);
     });
 
@@ -145,17 +155,18 @@ void main() {
       await openSheet(tester);
       expect(tester.takeException(), isNull);
 
-      final pick = tester.getTopLeft(find.text('Chọn ảnh/PDF có sẵn'));
+      final photo = tester.getTopLeft(find.text('Ảnh'));
+      final pdf = tester.getTopLeft(find.text('PDF'));
       final manual = tester.getTopLeft(find.text('Nhập tay'));
-      expect(manual.dy, greaterThan(pick.dy));
+      expect(pdf.dy, greaterThan(photo.dy));
+      expect(manual.dy, greaterThan(pdf.dy));
       expect(
         tester.getTopLeft(find.text('Còn 10 lượt')).dy,
         greaterThan(tester.getTopLeft(find.text('Tự điền tên, ngày, giá')).dy),
       );
 
-      final pickExisting = find.text('Chọn ảnh/PDF có sẵn');
       await tester.scrollUntilVisible(
-        pickExisting,
+        find.text('Nhập tay'),
         100,
         scrollable: find.descendant(
           of: find.byType(BottomSheet),
@@ -164,10 +175,6 @@ void main() {
       );
       expect(find.text('Thêm đồ mới').hitTestable(), findsOneWidget);
       expect(find.byTooltip('Đóng').hitTestable(), findsOneWidget);
-
-      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
-      expect(find.text('Ảnh'), findsOneWidget);
-      expect(find.text('PDF'), findsOneWidget);
     });
 
     testWidgets('stacks at Android 130% text, reported as 1.2999999', (
@@ -179,13 +186,22 @@ void main() {
       await openSheet(tester);
       expect(
         tester.getTopLeft(find.text('Nhập tay')).dy,
-        greaterThan(tester.getTopLeft(find.text('Chọn ảnh/PDF có sẵn')).dy),
+        greaterThan(tester.getTopLeft(find.text('PDF')).dy),
       );
+    });
+
+    testWidgets('Photo and PDF sit side by side at 100% text', (tester) async {
+      await pumpHome(tester, size: const Size(360, 640));
+      await openSheet(tester);
+      final photo = tester.getTopLeft(find.text('Ảnh'));
+      final pdf = tester.getTopLeft(find.text('PDF'));
+      expect(pdf.dy, photo.dy);
+      expect(tester.getTopLeft(find.text('Nhập tay')).dy, greaterThan(pdf.dy));
     });
   });
 
   group('scan a receipt', () {
-    testWidgets('permission granted: tip, then camera, then the form', (
+    testWidgets('permission granted: camera at once, then the form', (
       tester,
     ) async {
       await pumpHome(tester);
@@ -198,10 +214,7 @@ void main() {
       };
       await openSheet(tester);
       await tapText(tester, 'Quét hóa đơn');
-      expect(inDialog('Đặt hóa đơn trên nền tối, đủ sáng'), findsOneWidget);
-      expect(backend.picker.requested, isEmpty);
-
-      await tapText(tester, 'Mở camera');
+      expect(find.byType(AlertDialog), findsNothing);
       expect(backend.picker.requested, [PickSource.camera]);
       expect(markerWhileOpen?.formKey, 'new');
       expect(markerWhileOpen?.kind, AttachmentKind.receipt);
@@ -210,24 +223,12 @@ void main() {
       expect(gateway.requests, 0);
     });
 
-    testWidgets('closing the tip never opens the camera', (tester) async {
-      await pumpHome(tester);
-      gateway.state = CameraPermission.granted;
-      await openSheet(tester);
-      await tapText(tester, 'Quét hóa đơn');
-      await tester.tap(inDialog('Đóng'));
-      await tester.pumpAndSettle();
-      expect(backend.picker.requested, isEmpty);
-      expect(find.text('Thêm đồ mới'), findsOneWidget);
-    });
-
     testWidgets('cancelling the camera stays on the sheet', (tester) async {
       await pumpHome(tester);
       gateway.state = CameraPermission.granted;
       backend.picker.next = (_) => const Ok(null);
       await openSheet(tester);
       await tapText(tester, 'Quét hóa đơn');
-      await tapText(tester, 'Mở camera');
       expect(nameField(), findsNothing);
       expect(find.text('Thêm đồ mới'), findsOneWidget);
     });
@@ -238,20 +239,19 @@ void main() {
       backend.picker.next = (_) => const Err(UnknownFailure('boom'));
       await openSheet(tester);
       await tapText(tester, 'Quét hóa đơn');
-      await tapText(tester, 'Mở camera');
       expect(nameField(), findsNothing);
       expect(find.text('Thêm đồ mới'), findsNothing);
       expect(find.byType(SnackBar), findsOneWidget);
     });
 
-    testWidgets('a double tap opens a single tip dialog', (tester) async {
+    testWidgets('a double tap opens the camera once', (tester) async {
       await pumpHome(tester);
       gateway.state = CameraPermission.granted;
       await openSheet(tester);
       await tester.tap(find.text('Quét hóa đơn'));
       await tester.tap(find.text('Quét hóa đơn'), warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(backend.picker.requested, [PickSource.camera]);
     });
 
     group('never asked', () {
@@ -347,7 +347,6 @@ void main() {
       await pumpHome(tester);
       gateway.state = CameraPermission.permanentlyDenied;
       await openSheet(tester);
-      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       await tapText(tester, 'Ảnh');
       expect(backend.picker.requested, [PickSource.gallery]);
       expect(gateway.requests, 0);
@@ -357,7 +356,6 @@ void main() {
     testWidgets('PDF goes through the file picker', (tester) async {
       await pumpHome(tester);
       await openSheet(tester);
-      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       await tapText(tester, 'PDF');
       expect(backend.picker.requested, [PickSource.pdf]);
       expect(find.text('Kiểm tra thông tin'), findsOneWidget);
@@ -368,10 +366,59 @@ void main() {
       await pumpHome(tester);
       backend.picker.next = (_) => const Ok(null);
       await openSheet(tester);
-      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       await tapText(tester, 'Ảnh');
       expect(nameField(), findsNothing);
       expect(find.text('Thêm đồ mới'), findsOneWidget);
+    });
+  });
+
+  group('while a flow runs', () {
+    Finder spinnerIn(String title) => find.descendant(
+      of: find.ancestor(of: find.text(title), matching: find.byType(InkWell)),
+      matching: find.byType(CircularProgressIndicator),
+    );
+
+    bool enabled(WidgetTester tester, String title) =>
+        tester
+            .widget<InkWell>(
+              find
+                  .ancestor(
+                    of: find.text(title),
+                    matching: find.byType(InkWell),
+                  )
+                  .first,
+            )
+            .onTap !=
+        null;
+
+    testWidgets('the tapped tile shows a spinner and the others are off', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await openSheet(tester);
+      backend.picker.gate = Completer<void>();
+      await tester.tap(find.text('Ảnh'));
+      await tester.pump();
+      await tester.pump();
+      expect(spinnerIn('Ảnh'), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(enabled(tester, 'PDF'), isFalse);
+      expect(enabled(tester, 'Nhập tay'), isFalse);
+      expect(enabled(tester, 'Quét hóa đơn'), isFalse);
+
+      backend.picker.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Kiểm tra thông tin'), findsOneWidget);
+    });
+
+    testWidgets('cancelling the picker brings the tiles back', (tester) async {
+      await pumpHome(tester);
+      backend.picker.next = (_) => const Ok(null);
+      await openSheet(tester);
+      await tapText(tester, 'PDF');
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(enabled(tester, 'Ảnh'), isTrue);
+      expect(enabled(tester, 'Nhập tay'), isTrue);
     });
   });
 }

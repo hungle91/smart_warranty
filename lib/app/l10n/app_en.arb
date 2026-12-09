@@ -143,7 +143,6 @@
   "quickAddScanReceipt": "Scan a receipt",
   "quickAddScanReceiptHint": "Fills in name, date and price",
   "quickAddManual": "Enter manually",
-  "quickAddPickExisting": "Choose a photo or PDF",
   "quickAddOcrLeft": "{count, plural, =1{1 free scan left this month} other{{count} free scans left this month}}",
   "@quickAddOcrLeft": {
     "placeholders": {
@@ -164,6 +163,7 @@
   "quickAddManualHint": "Just type a name",
   "quickAddPickPhoto": "Photo",
   "quickAddPickPdf": "PDF",
+  "quickAddPickNoOcr": "Photo will be attached, not read automatically",
   "receiptTip": "Place the receipt on a dark surface in good light",
   "cameraPrimerBody": "Allow camera access to photograph the receipt? The photo stays on your device.",
   "cameraDeniedBody": "Camera access was not granted. You can still choose an existing photo.",
@@ -171,7 +171,6 @@
   "cameraAllow": "Allow",
   "cameraChoosePhoto": "Choose photo",
   "openSettings": "Open Settings",
-  "openCamera": "Open camera",
   "actionClose": "Close",
   "fabAddItem": "Add item",
   "itemDeleted": "Deleted {name}",

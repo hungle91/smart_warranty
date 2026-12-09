@@ -359,9 +359,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickAddManual => 'Elle gir';
 
   @override
-  String get quickAddPickExisting => 'Fotoğraf veya PDF seç';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -390,6 +387,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => 'Fotoğraf eklenecek, otomatik okunmayacak';
+
+  @override
   String get receiptTip => 'Fişi koyu bir yüzeye, iyi ışıkta koyun';
 
   @override
@@ -412,9 +412,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get openSettings => 'Ayarları aç';
-
-  @override
-  String get openCamera => 'Kamerayı aç';
 
   @override
   String get actionClose => 'Kapat';

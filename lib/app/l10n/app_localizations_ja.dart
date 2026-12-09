@@ -354,9 +354,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickAddManual => '手動で入力';
 
   @override
-  String get quickAddPickExisting => '写真または PDF を選択';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -384,6 +381,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => '写真は添付のみで、自動では読み取りません';
+
+  @override
   String get receiptTip => '明るい場所で、暗い色の面にレシートを置いてください';
 
   @override
@@ -405,9 +405,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get openSettings => '設定を開く';
-
-  @override
-  String get openCamera => 'カメラを起動';
 
   @override
   String get actionClose => '閉じる';

@@ -353,9 +353,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickAddManual => '手动输入';
 
   @override
-  String get quickAddPickExisting => '选择照片或 PDF';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -383,6 +380,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => '照片将作为附件，不会自动识别';
+
+  @override
   String get receiptTip => '请在光线充足的地方，把收据放在深色表面上';
 
   @override
@@ -402,9 +402,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get openSettings => '打开设置';
-
-  @override
-  String get openCamera => '打开相机';
 
   @override
   String get actionClose => '关闭';
@@ -2981,9 +2978,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get quickAddManual => '手動輸入';
 
   @override
-  String get quickAddPickExisting => '選擇相片或 PDF';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3012,6 +3006,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => '相片將作為附件，不會自動辨識';
+
+  @override
   String get receiptTip => '請將收據放在深色桌面上，並確保光線充足';
 
   @override
@@ -3031,9 +3028,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get openSettings => '開啟設定';
-
-  @override
-  String get openCamera => '開啟相機';
 
   @override
   String get actionClose => '關閉';

@@ -10,6 +10,7 @@ import 'package:smart_warranty/core/entitlements/ocr_quota_counter.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/widgets/pro_badge.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/scan/application/camera_permission_gate.dart';
 import 'package:smart_warranty/features/scan/presentation/quick_add_sheet.dart';
@@ -165,14 +166,15 @@ void main() {
       await tapText(tester, 'Quét hóa đơn');
       await tapText(tester, 'close');
       expect(find.text('Thêm đồ mới'), findsOneWidget);
-      expect(find.text('Đặt hóa đơn trên nền tối, đủ sáng'), findsNothing);
+      expect(backend.picker.requested, isEmpty);
     });
 
     testWidgets('buying Premium continues into the scan', (tester) async {
       await pumpHome(tester, used: 10);
       await tapText(tester, 'Quét hóa đơn');
       await tapText(tester, 'buy');
-      expect(find.text('Đặt hóa đơn trên nền tối, đủ sáng'), findsOneWidget);
+      expect(backend.picker.requested, [PickSource.camera]);
+      expect(find.text('review'), findsOneWidget);
     });
 
     testWidgets('scans left: scanning goes on without the paywall', (
@@ -180,15 +182,21 @@ void main() {
     ) async {
       await pumpHome(tester, used: 9);
       await tapText(tester, 'Quét hóa đơn');
-      expect(find.text('Đặt hóa đơn trên nền tối, đủ sáng'), findsOneWidget);
+      expect(backend.picker.requested, [PickSource.camera]);
+      expect(find.text('review'), findsOneWidget);
     });
 
     testWidgets('an existing file is read by OCR while scans are left', (
       tester,
     ) async {
       await pumpHome(tester, used: 9);
-      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       await tapText(tester, 'Ảnh');
+      expect(find.text('review'), findsOneWidget);
+    });
+
+    testWidgets('a PDF is read by OCR while scans are left', (tester) async {
+      await pumpHome(tester, used: 9);
+      await tapText(tester, 'PDF');
       expect(find.text('review'), findsOneWidget);
     });
 
@@ -196,10 +204,21 @@ void main() {
       tester,
     ) async {
       await pumpHome(tester, used: 10);
-      await tapText(tester, 'Chọn ảnh/PDF có sẵn');
       await tapText(tester, 'Ảnh');
       expect(find.text('form source=scan'), findsOneWidget);
       expect(find.text('paywall ocr_limit'), findsNothing);
+    });
+
+    testWidgets('no scans left: Photo and PDF say they will not be read', (
+      tester,
+    ) async {
+      await pumpHome(tester, used: 10);
+      expect(find.text('Ảnh sẽ được đính kèm, không tự đọc'), findsNWidgets(2));
+    });
+
+    testWidgets('scans left: Photo and PDF carry no such note', (tester) async {
+      await pumpHome(tester, used: 9);
+      expect(find.text('Ảnh sẽ được đính kèm, không tự đọc'), findsNothing);
     });
 
     testWidgets('manual entry stays open with no scans left', (tester) async {

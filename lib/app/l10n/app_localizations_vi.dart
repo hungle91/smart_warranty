@@ -356,9 +356,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickAddManual => 'Nhập tay';
 
   @override
-  String get quickAddPickExisting => 'Chọn ảnh/PDF có sẵn';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -386,6 +383,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => 'Ảnh sẽ được đính kèm, không tự đọc';
+
+  @override
   String get receiptTip => 'Đặt hóa đơn trên nền tối, đủ sáng';
 
   @override
@@ -408,9 +408,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get openSettings => 'Mở cài đặt';
-
-  @override
-  String get openCamera => 'Mở camera';
 
   @override
   String get actionClose => 'Đóng';

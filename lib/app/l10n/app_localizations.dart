@@ -787,12 +787,6 @@ abstract class AppLocalizations {
   /// **'Enter manually'**
   String get quickAddManual;
 
-  /// No description provided for @quickAddPickExisting.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a photo or PDF'**
-  String get quickAddPickExisting;
-
   /// No description provided for @quickAddOcrLeft.
   ///
   /// In en, this message translates to:
@@ -828,6 +822,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PDF'**
   String get quickAddPickPdf;
+
+  /// No description provided for @quickAddPickNoOcr.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo will be attached, not read automatically'**
+  String get quickAddPickNoOcr;
 
   /// No description provided for @receiptTip.
   ///
@@ -870,12 +870,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Settings'**
   String get openSettings;
-
-  /// No description provided for @openCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Open camera'**
-  String get openCamera;
 
   /// No description provided for @actionClose.
   ///

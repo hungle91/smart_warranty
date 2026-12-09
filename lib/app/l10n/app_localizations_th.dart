@@ -357,9 +357,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickAddManual => 'กรอกเอง';
 
   @override
-  String get quickAddPickExisting => 'เลือกรูปภาพหรือ PDF';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -388,6 +385,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => 'รูปภาพจะถูกแนบไว้ ไม่อ่านอัตโนมัติ';
+
+  @override
   String get receiptTip => 'วางใบเสร็จบนพื้นผิวสีเข้มในที่ที่มีแสงสว่างเพียงพอ';
 
   @override
@@ -410,9 +410,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get openSettings => 'เปิดการตั้งค่า';
-
-  @override
-  String get openCamera => 'เปิดกล้อง';
 
   @override
   String get actionClose => 'ปิด';

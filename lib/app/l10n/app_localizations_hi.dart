@@ -360,9 +360,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickAddManual => 'हाथ से दर्ज करें';
 
   @override
-  String get quickAddPickExisting => 'फ़ोटो या PDF चुनें';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -391,6 +388,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => 'फ़ोटो संलग्न होगी, अपने-आप नहीं पढ़ी जाएगी';
+
+  @override
   String get receiptTip =>
       'रसीद को अच्छी रोशनी में किसी गहरे रंग की सतह पर रखें';
 
@@ -414,9 +414,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get openSettings => 'सेटिंग खोलें';
-
-  @override
-  String get openCamera => 'कैमरा खोलें';
 
   @override
   String get actionClose => 'बंद करें';

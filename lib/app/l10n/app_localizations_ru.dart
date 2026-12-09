@@ -362,9 +362,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickAddManual => 'Ввести вручную';
 
   @override
-  String get quickAddPickExisting => 'Выбрать фото или PDF';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -395,6 +392,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr =>
+      'Фото будет прикреплено, без автоматического чтения';
+
+  @override
   String get receiptTip =>
       'Положите чек на тёмную поверхность при хорошем освещении';
 
@@ -418,9 +419,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get openSettings => 'Открыть настройки';
-
-  @override
-  String get openCamera => 'Открыть камеру';
 
   @override
   String get actionClose => 'Закрыть';

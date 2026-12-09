@@ -361,9 +361,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddManual => 'إدخال يدوي';
 
   @override
-  String get quickAddPickExisting => 'اختيار صورة أو PDF';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -396,6 +393,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => 'ستُرفق الصورة ولن تُقرأ تلقائيًا';
+
+  @override
   String get receiptTip => 'ضع الإيصال على سطح داكن في إضاءة جيدة';
 
   @override
@@ -418,9 +418,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openSettings => 'فتح الإعدادات';
-
-  @override
-  String get openCamera => 'فتح الكاميرا';
 
   @override
   String get actionClose => 'إغلاق';

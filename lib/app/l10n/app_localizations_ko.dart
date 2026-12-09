@@ -354,9 +354,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quickAddManual => '직접 입력';
 
   @override
-  String get quickAddPickExisting => '사진 또는 PDF 선택';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -384,6 +381,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr => '사진은 첨부만 되며 자동으로 읽지 않습니다';
+
+  @override
   String get receiptTip => '밝은 곳에서 어두운 바닥 위에 영수증을 놓아 주세요';
 
   @override
@@ -404,9 +404,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get openSettings => '설정 열기';
-
-  @override
-  String get openCamera => '카메라 열기';
 
   @override
   String get actionClose => '닫기';

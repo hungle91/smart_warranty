@@ -362,9 +362,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickAddManual => 'Saisir manuellement';
 
   @override
-  String get quickAddPickExisting => 'Choisir une photo ou un PDF';
-
-  @override
   String quickAddOcrLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -393,6 +390,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickAddPickPdf => 'PDF';
 
   @override
+  String get quickAddPickNoOcr =>
+      'La photo sera jointe, sans lecture automatique';
+
+  @override
   String get receiptTip =>
       'Posez le reçu sur une surface sombre, avec un bon éclairage';
 
@@ -416,9 +417,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get openSettings => 'Ouvrir les réglages';
-
-  @override
-  String get openCamera => 'Ouvrir l’appareil photo';
 
   @override
   String get actionClose => 'Fermer';

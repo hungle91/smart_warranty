@@ -12,9 +12,7 @@ Future<PickSource?> chooseCaptureSource(
 ) async {
   switch (await gate.check()) {
     case CameraAccess.granted:
-      if (!context.mounted) return null;
-      final action = await showCameraPrimer(context, CameraPrimer.tip);
-      return action == CameraPrimerAction.openCamera ? PickSource.camera : null;
+      return PickSource.camera;
     case CameraAccess.askFirst:
       if (!context.mounted) return null;
       final action = await showCameraPrimer(context, CameraPrimer.askFirst);
@@ -31,7 +29,7 @@ Future<PickSource?> chooseCaptureSource(
 }
 
 /// For an attachment the user already chose a source for: only the camera
-/// needs the permission flow, and a granted camera opens without the tip.
+/// needs the permission flow.
 Future<PickSource?> resolveAttachmentSource(
   BuildContext context,
   CameraPermissionGate gate,

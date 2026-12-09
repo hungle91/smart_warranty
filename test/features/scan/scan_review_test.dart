@@ -307,8 +307,6 @@ void main() {
     await pumpReview(tester, lines: const []);
     await tester.tap(find.text('Chụp lại'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mở camera'));
-    await tester.pumpAndSettle();
     expect(backend.picker.requested, [PickSource.camera]);
     expect(ocr.reads, 2);
     expect(reporter.reports.length, 2);

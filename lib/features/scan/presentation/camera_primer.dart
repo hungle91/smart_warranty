@@ -2,24 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 
-enum CameraPrimer { tip, askFirst, denied, blocked }
+enum CameraPrimer { askFirst, denied, blocked }
 
-enum CameraPrimerAction { openCamera, allow, choosePhoto, openSettings, close }
+enum CameraPrimerAction { allow, choosePhoto, openSettings, close }
 
-/// One dialog for every step before the camera: the receipt tip when access is
-/// already granted, the primer, the "not granted" notice and the way to system
-/// settings. Dismissing it counts as [CameraPrimerAction.close].
+/// One dialog for every step before the camera: the primer, the "not granted"
+/// notice and the way to system settings. Dismissing it counts as
+/// [CameraPrimerAction.close].
 Future<CameraPrimerAction> showCameraPrimer(
   BuildContext context,
   CameraPrimer kind,
 ) async {
   final l = AppLocalizations.of(context);
   final (body, secondary, primary) = switch (kind) {
-    CameraPrimer.tip => (
-      [l.receiptTip],
-      (l.actionClose, CameraPrimerAction.close),
-      (l.openCamera, CameraPrimerAction.openCamera),
-    ),
     CameraPrimer.askFirst => (
       [l.cameraPrimerBody, l.receiptTip],
       (l.cameraChoosePhoto, CameraPrimerAction.choosePhoto),

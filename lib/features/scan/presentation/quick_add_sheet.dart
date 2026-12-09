@@ -36,20 +36,27 @@ class _QuickAddSheet extends ConsumerStatefulWidget {
   ConsumerState<_QuickAddSheet> createState() => _QuickAddSheetState();
 }
 
+enum _Flow { scan, photo, pdf, manual }
+
 class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   CameraPermissionGate get _gate => ref.read(cameraPermissionGateProvider);
-  var _busy = false;
+  _Flow? _running;
+
+  bool get _busy => _running != null;
 
   /// A second tap while a flow runs would stack dialogs or open two cameras.
-  Future<void> _once(Future<void> Function() flow) async {
+  Future<void> _once(_Flow flow, Future<void> Function() run) async {
     if (_busy) return;
-    _busy = true;
+    setState(() => _running = flow);
     try {
-      await flow();
+      await run();
     } finally {
-      _busy = false;
+      if (mounted) setState(() => _running = null);
     }
   }
+
+  VoidCallback? _tap(_Flow flow, Future<void> Function() run) =>
+      _busy ? null : () => _once(flow, run);
 
   /// Fails open: a broken counter must not stop a scan.
   Future<GateResult> _scanGate() async {
@@ -70,30 +77,10 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     if (source != null && mounted) await _pick(source);
   }
 
-  Future<void> _chooseExisting() async {
-    final l = AppLocalizations.of(context);
+  Future<void> _chooseExisting(PickSource source) async {
     final ocr = await _scanGate() is Allowed;
     if (!mounted) return;
-    final source = await showAppSheet<PickSource>(
-      context: context,
-      title: l.quickAddPickExisting,
-      builder: (sheet) => ListView(
-        shrinkWrap: true,
-        children: [
-          ListTile(
-            leading: const Icon(AppIcons.image),
-            title: Text(l.quickAddPickPhoto),
-            onTap: () => Navigator.of(sheet).pop(PickSource.gallery),
-          ),
-          ListTile(
-            leading: const Icon(AppIcons.filePdf),
-            title: Text(l.quickAddPickPdf),
-            onTap: () => Navigator.of(sheet).pop(PickSource.pdf),
-          ),
-        ],
-      ),
-    );
-    if (source != null && mounted) await _pick(source, ocr: ocr);
+    await _pick(source, ocr: ocr);
   }
 
   /// Picks first and navigates only with a result, so cancelling keeps the
@@ -119,7 +106,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
 
   void _manual() {
     if (_busy) return;
-    _busy = true;
+    _running = _Flow.manual;
     final router = GoRouter.of(context);
     Navigator.of(context).pop();
     router.push('/item/new');
@@ -130,16 +117,26 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     final l = AppLocalizations.of(context);
     final left = ref.watch(ocrFreeLeftProvider).value;
     final large = _largeText(context);
-    final pickExisting = _Tile(
+    final noOcr = left == 0 ? l.quickAddPickNoOcr : null;
+    final photo = _Tile(
       icon: AppIcons.image,
-      title: l.quickAddPickExisting,
-      onTap: () => _once(_chooseExisting),
+      title: l.quickAddPickPhoto,
+      subtitle: noOcr,
+      busy: _running == _Flow.photo,
+      onTap: _tap(_Flow.photo, () => _chooseExisting(PickSource.gallery)),
+    );
+    final pdf = _Tile(
+      icon: AppIcons.filePdf,
+      title: l.quickAddPickPdf,
+      subtitle: noOcr,
+      busy: _running == _Flow.pdf,
+      onTap: _tap(_Flow.pdf, () => _chooseExisting(PickSource.pdf)),
     );
     final manual = _Tile(
       icon: AppIcons.pencilSimple,
       title: l.quickAddManual,
       subtitle: l.quickAddManualHint,
-      onTap: _manual,
+      onTap: _busy ? null : _manual,
     );
     return SingleChildScrollView(
       padding: const EdgeInsetsDirectional.fromSTEB(
@@ -151,23 +148,29 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _ScanReceiptTile(left: left, onTap: () => _once(_scan)),
+          _ScanReceiptTile(
+            left: left,
+            busy: _running == _Flow.scan,
+            onTap: _tap(_Flow.scan, _scan),
+          ),
           const SizedBox(height: Space.md),
           if (large) ...[
-            pickExisting,
+            photo,
             const SizedBox(height: Space.md),
-            manual,
+            pdf,
           ] else
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: pickExisting),
+                  Expanded(child: photo),
                   const SizedBox(width: Space.md),
-                  Expanded(child: manual),
+                  Expanded(child: pdf),
                 ],
               ),
             ),
+          const SizedBox(height: Space.md),
+          manual,
         ],
       ),
     );
@@ -180,11 +183,16 @@ bool _largeText(BuildContext context) => textScaleAtLeast(context, 1.3);
 
 /// The recommended way in (design 04), with the free scans left.
 class _ScanReceiptTile extends StatelessWidget {
-  const _ScanReceiptTile({required this.left, required this.onTap});
+  const _ScanReceiptTile({
+    required this.left,
+    required this.busy,
+    required this.onTap,
+  });
 
   /// Free scans left this month; null for Premium.
   final int? left;
-  final VoidCallback onTap;
+  final bool busy;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -222,50 +230,57 @@ class _ScanReceiptTile extends StatelessWidget {
         ),
       ),
     };
-    return Material(
-      color: scheme.primaryContainer,
-      shape: shape,
-      child: InkWell(
-        customBorder: shape,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Space.lg),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: scheme.primary,
-                  borderRadius: BorderRadius.circular(Radii.md),
+    return _Dimmed(
+      dim: onTap == null && !busy,
+      child: Material(
+        color: scheme.primaryContainer,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(Space.lg),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: scheme.primary,
+                    borderRadius: BorderRadius.circular(Radii.md),
+                  ),
+                  child: busy
+                      ? _Spinner(color: scheme.onPrimary)
+                      : Icon(AppIcons.scan, color: scheme.onPrimary),
                 ),
-                child: Icon(AppIcons.scan, color: scheme.onPrimary),
-              ),
-              const SizedBox(width: Space.lg),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.quickAddScanReceipt,
-                      style: text.titleMedium?.copyWith(
-                        color: scheme.onPrimaryContainer,
+                const SizedBox(width: Space.lg),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.quickAddScanReceipt,
+                        style: text.titleMedium?.copyWith(
+                          color: scheme.onPrimaryContainer,
+                        ),
                       ),
-                    ),
-                    Text(l.quickAddScanReceiptHint, style: onContainer),
-                    if (left == 0) Text(l.quickAddOcrNone, style: onContainer),
-                    if (large && badge != null) ...[
-                      const SizedBox(height: Space.xs),
-                      badge,
+                      Text(l.quickAddScanReceiptHint, style: onContainer),
+                      Text(l.receiptTip, style: onContainer),
+                      if (left == 0)
+                        Text(l.quickAddOcrNone, style: onContainer),
+                      if (large && badge != null) ...[
+                        const SizedBox(height: Space.xs),
+                        badge,
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              if (!large && badge != null) ...[
-                const SizedBox(width: Space.sm),
-                badge,
+                if (!large && badge != null) ...[
+                  const SizedBox(width: Space.sm),
+                  badge,
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -278,13 +293,15 @@ class _Tile extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
+    this.busy = false,
     required this.onTap,
   });
 
   final IconData icon;
   final String title;
   final String? subtitle;
-  final VoidCallback onTap;
+  final bool busy;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -294,36 +311,65 @@ class _Tile extends StatelessWidget {
       borderRadius: BorderRadius.circular(Radii.lg),
       side: BorderSide(color: scheme.outline),
     );
-    return Material(
-      color: scheme.surfaceContainerLowest,
-      shape: shape,
-      child: InkWell(
-        customBorder: shape,
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 96),
-          child: Padding(
-            padding: const EdgeInsets.all(Space.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(icon, color: scheme.primary),
-                const SizedBox(height: Space.sm),
-                Text(title, style: theme.textTheme.titleMedium),
-                if (subtitle case final text?) ...[
+    return _Dimmed(
+      dim: onTap == null && !busy,
+      child: Material(
+        color: scheme.surfaceContainerLowest,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 96),
+            child: Padding(
+              padding: const EdgeInsets.all(Space.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  busy
+                      ? _Spinner(color: scheme.primary)
+                      : Icon(icon, color: scheme.primary),
                   const SizedBox(height: Space.sm),
-                  Text(
-                    text,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                  Text(title, style: theme.textTheme.titleMedium),
+                  if (subtitle case final text?) ...[
+                    const SizedBox(height: Space.sm),
+                    Text(
+                      text,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Same footprint as an icon, so the tile does not change size while it runs.
+class _Spinner extends StatelessWidget {
+  const _Spinner({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 24,
+    child: CircularProgressIndicator(strokeWidth: 3, color: color),
+  );
+}
+
+class _Dimmed extends StatelessWidget {
+  const _Dimmed({required this.dim, required this.child});
+
+  final bool dim;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      dim ? Opacity(opacity: 0.5, child: child) : child;
 }
