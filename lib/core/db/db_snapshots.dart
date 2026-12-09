@@ -17,27 +17,44 @@ class DbSnapshots {
   final int schemaVersion;
 
   /// Must run before Drift opens the file. Never throws: a failed snapshot
-  /// must not stop the migration.
+  /// must not stop the migration. When a migration is pending it waits for the
+  /// write lock, blocking this isolate, so the caller must not hold a
+  /// transaction on the file.
   Future<void> takeBeforeMigration() async {
     try {
       if (!await dbFile.exists()) return;
-      final version = _readVersion();
-      if (version == 0 || version >= schemaVersion) return;
-      final target = File(_snapshotPath(version));
-      if (await target.exists()) return;
-      // The UI isolate and a background isolate can both get here.
-      final temp = File(
-        '${target.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
-      );
+      final db = sqlite3.open(dbFile.path);
       try {
-        await dbFile.copy(temp.path);
-        // restorable() reports this as the date the snapshot was taken, so
-        // it must not depend on whether copy keeps the source's time.
-        await temp.setLastModified(DateTime.now());
-        await temp.rename(target.path);
-      } on Object {
-        if (await temp.exists()) await temp.delete();
-        rethrow;
+        installBusyWait(db);
+        if (!_pending(_userVersion(db))) return;
+        // The UI isolate and a background isolate can both get here, and the
+        // one that is not copying may be migrating. Holding the write lock
+        // keeps the copy whole and the version read from it current.
+        installBusyWait(db, timeout: migrationLockWait);
+        db.execute('BEGIN IMMEDIATE');
+        try {
+          final version = _userVersion(db);
+          if (!_pending(version)) return;
+          final target = File(_snapshotPath(version));
+          if (await target.exists()) return;
+          final temp = File(
+            '${target.path}.${DateTime.now().microsecondsSinceEpoch}.tmp',
+          );
+          try {
+            await dbFile.copy(temp.path);
+            // restorable() reports this as the date the snapshot was taken,
+            // so it must not depend on whether copy keeps the source's time.
+            await temp.setLastModified(DateTime.now());
+            await temp.rename(target.path);
+          } on Object {
+            if (await temp.exists()) await temp.delete();
+            rethrow;
+          }
+        } finally {
+          db.execute('ROLLBACK');
+        }
+      } finally {
+        db.close();
       }
     } on Object catch (e, st) {
       _log.warning('db snapshot failed', e, st);
@@ -217,13 +234,8 @@ class DbSnapshots {
 
   String _snapshotPath(int version) => '${dbFile.path}.pre-v$version';
 
-  int _readVersion() {
-    final db = sqlite3.open(dbFile.path);
-    try {
-      installBusyWait(db);
-      return db.select('PRAGMA user_version').single.values.single as int;
-    } finally {
-      db.close();
-    }
-  }
+  bool _pending(int version) => version != 0 && version < schemaVersion;
+
+  static int _userVersion(Database db) =>
+      db.select('PRAGMA user_version').single.values.single as int;
 }

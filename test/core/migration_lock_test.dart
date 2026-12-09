@@ -38,13 +38,14 @@ void main() {
   test('two isolates opening an old database migrate it once', () async {
     await createAt(v3.DatabaseAtV3(NativeDatabase(file)));
 
-    // Hold the write lock so both openers read the old version before either
-    // can migrate.
-    final blocker = sqlite3.open(file.path)..execute('BEGIN IMMEDIATE');
     final a = await openDatabaseFile(file);
     final b = await openDatabaseFile(file);
     addTearDown(a.close);
     addTearDown(b.close);
+    // Drift opens on first use. Holding the write lock until then makes both
+    // read the old version before either can migrate. It is taken after the
+    // snapshot, which waits for that lock and would block this isolate.
+    final blocker = sqlite3.open(file.path)..execute('BEGIN IMMEDIATE');
     final opened = Future.wait([
       a.customSelect('SELECT 1').get(),
       b.customSelect('SELECT 1').get(),
