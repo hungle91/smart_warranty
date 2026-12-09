@@ -59,6 +59,7 @@
   "sectionPurchase": "購入情報",
   "fieldPurchaseDate": "購入日",
   "fieldPrice": "価格",
+  "fieldCurrency": "通貨",
   "fieldRetailer": "購入店",
   "sectionWarranty": "保証",
   "modeMonths": "月数",

@@ -9,6 +9,7 @@ import '../../app/theme/shadows.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/spacing.dart';
 import '../utils/money_format.dart';
+import 'currency_picker.dart';
 
 Widget fieldError(BuildContext context, String text) {
   final color = Theme.of(context).colorScheme.error;
@@ -87,7 +88,6 @@ class LabeledField extends StatelessWidget {
     this.large = false,
     this.requiredHint,
     this.mergeSemantics = true,
-    this.hideLabel = false,
   });
 
   final String label;
@@ -98,9 +98,6 @@ class LabeledField extends StatelessWidget {
   /// Off for a child with its own controls (a menu with an expand button),
   /// so they stay separate nodes.
   final bool mergeSemantics;
-
-  /// Keeps the label's space but paints nothing, to align with a neighbour.
-  final bool hideLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -123,32 +120,27 @@ class LabeledField extends StatelessWidget {
           padding: EdgeInsets.only(bottom: large ? 6 : 4),
           // Without the merge, the visible label is what names the field.
           child: ExcludeSemantics(
-            excluding: mergeSemantics || hideLabel,
-            child: Opacity(
-              opacity: hideLabel ? 0 : 1,
-              child: Text.rich(
-                TextSpan(
-                  text: label,
-                  children: [
-                    if (hint != null) ...[
-                      TextSpan(
-                        text: ' *',
-                        style: TextStyle(color: scheme.error),
+            excluding: mergeSemantics,
+            child: Text.rich(
+              TextSpan(
+                text: label,
+                children: [
+                  if (hint != null) ...[
+                    TextSpan(
+                      text: ' *',
+                      style: TextStyle(color: scheme.error),
+                    ),
+                    TextSpan(
+                      text: ' ($hint)',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w400,
+                        color: scheme.onSurfaceVariant,
                       ),
-                      TextSpan(
-                        text: ' ($hint)',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w400,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
+                    ),
                   ],
-                ),
-                style: base,
-                maxLines: hideLabel ? 1 : null,
-                overflow: hideLabel ? TextOverflow.clip : null,
+                ],
               ),
+              style: base,
             ),
           ),
         ),
@@ -201,7 +193,6 @@ class MoneyField extends StatelessWidget {
     required this.onChanged,
     required this.onBlur,
     this.error,
-    this.currencyLabel,
     this.focusNode,
   });
 
@@ -213,9 +204,6 @@ class MoneyField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final VoidCallback onBlur;
   final Widget? error;
-
-  /// Semantics label of the currency picker.
-  final String? currencyLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -237,25 +225,44 @@ class MoneyField extends StatelessWidget {
         onChanged: onChanged,
       ),
     );
-    final picker = DropdownButtonFormField<String>(
-      key: ValueKey(currency),
-      initialValue: currency,
-      isExpanded: true,
-      iconSize: 20,
-      decoration: boxDecoration(context).copyWith(
-        contentPadding: const EdgeInsetsDirectional.fromSTEB(12, 12, 6, 12),
+    final theme = Theme.of(context);
+    final picker = Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.md),
+        onTap: () async {
+          final code = await showCurrencyPicker(context, currency);
+          if (code != null && code != currency) onCurrencyChanged(code);
+        },
+        child: InputDecorator(
+          decoration: boxDecoration(context).copyWith(
+            contentPadding: const EdgeInsetsDirectional.fromSTEB(12, 12, 6, 12),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  currency,
+                  style: theme.textTheme.bodyLarge!.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Icon(
+                AppIcons.caretDown,
+                size: 20,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
       ),
-      style: Theme.of(context).textTheme.bodyLarge!
-          .copyWith(fontWeight: FontWeight.w600),
-      items: [
-        for (final c in currencyDigits.keys)
-          DropdownMenuItem(value: c, child: Text(c)),
-      ],
-      onChanged: (v) {
-        if (v != null) onCurrencyChanged(v);
-      },
     );
     final priceField = LabeledField(label: label, child: price);
+    final currencyField = LabeledField(
+      label: AppLocalizations.of(context).fieldCurrency,
+      child: picker,
+    );
     // Beside the price, the picker is too narrow at large text.
     if (textScaleAtLeast(context, 1.3)) {
       return Column(
@@ -263,16 +270,10 @@ class MoneyField extends StatelessWidget {
         children: [
           priceField,
           const SizedBox(height: Space.md),
-          Semantics(label: currencyLabel, child: picker),
+          currencyField,
         ],
       );
     }
-    // A visible currency label has no l10n key yet.
-    final currencyField = LabeledField(
-      label: currencyLabel ?? '',
-      hideLabel: true,
-      child: picker,
-    );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -532,7 +533,12 @@ class CollapsibleSection extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 4, bottom: 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: children,
+                    children: [
+                      for (final (i, c) in children.indexed) ...[
+                        if (i > 0) const SizedBox(height: Space.md),
+                        c,
+                      ],
+                    ],
                   ),
                 )
               : const SizedBox(width: double.infinity),

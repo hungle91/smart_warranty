@@ -197,6 +197,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fieldPrice => 'Giá';
 
   @override
+  String get fieldCurrency => 'Tiền tệ';
+
+  @override
   String get fieldRetailer => 'Nơi mua';
 
   @override

@@ -59,6 +59,7 @@
   "sectionPurchase": "الشراء",
   "fieldPurchaseDate": "تاريخ الشراء",
   "fieldPrice": "السعر",
+  "fieldCurrency": "العملة",
   "fieldRetailer": "البائع",
   "sectionWarranty": "الضمان",
   "modeMonths": "أشهر",

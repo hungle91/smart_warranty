@@ -198,6 +198,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get fieldPrice => 'ราคา';
 
   @override
+  String get fieldCurrency => 'สกุลเงิน';
+
+  @override
   String get fieldRetailer => 'ร้านค้า';
 
   @override

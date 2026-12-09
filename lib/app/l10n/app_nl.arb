@@ -59,6 +59,7 @@
   "sectionPurchase": "Aankoop",
   "fieldPurchaseDate": "Aankoopdatum",
   "fieldPrice": "Prijs",
+  "fieldCurrency": "Valuta",
   "fieldRetailer": "Winkel",
   "sectionWarranty": "Garantie",
   "modeMonths": "Maanden",

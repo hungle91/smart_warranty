@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
 
-Future<void> _pump(WidgetTester tester, double scale) async {
+Future<List<String>> _pump(WidgetTester tester, double scale) async {
+  final picked = <String>[];
   final controller = TextEditingController();
   addTearDown(controller.dispose);
   tester.view.physicalSize = const Size(360, 800);
@@ -10,6 +12,8 @@ Future<void> _pump(WidgetTester tester, double scale) async {
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context)
             .copyWith(textScaler: TextScaler.linear(scale)),
@@ -20,22 +24,26 @@ Future<void> _pump(WidgetTester tester, double scale) async {
           controller: controller,
           label: 'Price',
           currency: 'VND',
-          onCurrencyChanged: (_) {},
+          onCurrencyChanged: picked.add,
           onChanged: (_) {},
           onBlur: () {},
         ),
       ),
     ),
   );
+  return picked;
 }
+
+final _currencyBox = find.ancestor(
+  of: find.text('VND'),
+  matching: find.byType(InputDecorator),
+);
 
 void main() {
   testWidgets('stacks price and currency at 200% text', (tester) async {
     await _pump(tester, 2);
     final price = tester.getRect(find.byType(TextField));
-    final currency = tester.getRect(
-      find.byType(DropdownButtonFormField<String>),
-    );
+    final currency = tester.getRect(_currencyBox);
     expect(currency.top, greaterThanOrEqualTo(price.bottom));
     expect(currency.width, price.width);
   });
@@ -45,9 +53,35 @@ void main() {
   ) async {
     await _pump(tester, 1);
     final price = tester.getRect(find.byType(TextField));
-    final currency = tester.getRect(
-      find.byType(DropdownButtonFormField<String>),
-    );
+    final currency = tester.getRect(_currencyBox);
     expect(currency.left, greaterThanOrEqualTo(price.right));
+  });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('labels the currency box at ${scale}x text', (tester) async {
+      await _pump(tester, scale);
+      expect(find.text('Currency'), findsOneWidget);
+      expect(
+        tester.getSemantics(_currencyBox),
+        matchesSemantics(
+          label: 'Currency\nVND',
+          isButton: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+          isFocusable: true,
+        ),
+      );
+    });
+  }
+
+  testWidgets('picks a currency from the searchable sheet', (tester) async {
+    final picked = await _pump(tester, 1);
+    await tester.tap(_currencyBox);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'us');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('USD'));
+    await tester.pumpAndSettle();
+    expect(picked, ['USD']);
   });
 }

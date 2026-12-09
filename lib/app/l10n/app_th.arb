@@ -59,6 +59,7 @@
   "sectionPurchase": "การซื้อ",
   "fieldPurchaseDate": "วันที่ซื้อ",
   "fieldPrice": "ราคา",
+  "fieldCurrency": "สกุลเงิน",
   "fieldRetailer": "ร้านค้า",
   "sectionWarranty": "การรับประกัน",
   "modeMonths": "จำนวนเดือน",

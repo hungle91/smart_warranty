@@ -198,6 +198,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldPrice => 'Price';
 
   @override
+  String get fieldCurrency => 'Currency';
+
+  @override
   String get fieldRetailer => 'Retailer';
 
   @override

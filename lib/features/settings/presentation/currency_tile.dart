@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../core/default_currency.dart';
-import 'currency_picker.dart';
+import '../../../core/widgets/currency_picker.dart';
 import 'settings_group.dart';
 
 class CurrencyTile extends ConsumerWidget {

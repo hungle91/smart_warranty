@@ -59,6 +59,7 @@
   "sectionPurchase": "Satın alma",
   "fieldPurchaseDate": "Satın alma tarihi",
   "fieldPrice": "Fiyat",
+  "fieldCurrency": "Para birimi",
   "fieldRetailer": "Satıcı",
   "sectionWarranty": "Garanti",
   "modeMonths": "Ay",

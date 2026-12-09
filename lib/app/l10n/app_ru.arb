@@ -59,6 +59,7 @@
   "sectionPurchase": "Покупка",
   "fieldPurchaseDate": "Дата покупки",
   "fieldPrice": "Цена",
+  "fieldCurrency": "Валюта",
   "fieldRetailer": "Магазин",
   "sectionWarranty": "Гарантия",
   "modeMonths": "Месяцы",

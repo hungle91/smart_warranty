@@ -487,6 +487,12 @@ abstract class AppLocalizations {
   /// **'Price'**
   String get fieldPrice;
 
+  /// No description provided for @fieldCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get fieldCurrency;
+
   /// No description provided for @fieldRetailer.
   ///
   /// In en, this message translates to:

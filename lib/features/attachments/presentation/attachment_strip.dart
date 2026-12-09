@@ -187,8 +187,20 @@ class _Tile extends StatelessWidget {
                 child: PopupMenuButton<void>(
                   tooltip: l.menuActionsFor(fileName),
                   padding: EdgeInsets.zero,
-                  iconSize: 20,
-                  icon: const Icon(AppIcons.dotsThreeVertical),
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size.square(48),
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                  ),
+                  // A solid disc keeps the button visible on any photo.
+                  icon: Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surface.withValues(alpha: 0.85),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(AppIcons.dotsThreeVertical, size: 20),
+                  ),
                   itemBuilder: (_) => [
                     PopupMenuItem<void>(
                       onTap: onRemove,

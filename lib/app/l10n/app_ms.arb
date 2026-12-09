@@ -59,6 +59,7 @@
   "sectionPurchase": "Pembelian",
   "fieldPurchaseDate": "Tarikh pembelian",
   "fieldPrice": "Harga",
+  "fieldCurrency": "Mata wang",
   "fieldRetailer": "Peruncit",
   "sectionWarranty": "Waranti",
   "modeMonths": "Bulan",

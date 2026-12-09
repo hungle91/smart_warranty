@@ -200,6 +200,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fieldPrice => 'Цена';
 
   @override
+  String get fieldCurrency => 'Валюта';
+
+  @override
   String get fieldRetailer => 'Магазин';
 
   @override

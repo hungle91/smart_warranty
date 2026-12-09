@@ -59,6 +59,7 @@
   "sectionPurchase": "購買資訊",
   "fieldPurchaseDate": "購買日期",
   "fieldPrice": "價格",
+  "fieldCurrency": "幣別",
   "fieldRetailer": "購買商家",
   "sectionWarranty": "保固",
   "modeMonths": "月數",

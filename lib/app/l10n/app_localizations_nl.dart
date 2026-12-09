@@ -198,6 +198,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get fieldPrice => 'Prijs';
 
   @override
+  String get fieldCurrency => 'Valuta';
+
+  @override
   String get fieldRetailer => 'Winkel';
 
   @override

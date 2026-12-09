@@ -198,6 +198,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get fieldPrice => 'Harga';
 
   @override
+  String get fieldCurrency => 'Mata uang';
+
+  @override
   String get fieldRetailer => 'Penjual';
 
   @override

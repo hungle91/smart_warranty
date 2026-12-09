@@ -201,6 +201,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldPrice => 'السعر';
 
   @override
+  String get fieldCurrency => 'العملة';
+
+  @override
   String get fieldRetailer => 'البائع';
 
   @override

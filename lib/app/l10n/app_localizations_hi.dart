@@ -198,6 +198,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fieldPrice => 'कीमत';
 
   @override
+  String get fieldCurrency => 'मुद्रा';
+
+  @override
   String get fieldRetailer => 'विक्रेता';
 
   @override

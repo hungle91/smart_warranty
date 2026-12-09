@@ -200,6 +200,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get fieldPrice => 'Cena';
 
   @override
+  String get fieldCurrency => 'Waluta';
+
+  @override
   String get fieldRetailer => 'Sprzedawca';
 
   @override

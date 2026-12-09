@@ -198,6 +198,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fieldPrice => 'Fiyat';
 
   @override
+  String get fieldCurrency => 'Para birimi';
+
+  @override
   String get fieldRetailer => 'Satıcı';
 
   @override

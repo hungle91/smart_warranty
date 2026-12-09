@@ -59,6 +59,7 @@
   "sectionPurchase": "Pembelian",
   "fieldPurchaseDate": "Tanggal pembelian",
   "fieldPrice": "Harga",
+  "fieldCurrency": "Mata uang",
   "fieldRetailer": "Penjual",
   "sectionWarranty": "Garansi",
   "modeMonths": "Bulan",

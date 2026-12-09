@@ -73,6 +73,7 @@
   "sectionPurchase": "Mua hàng",
   "fieldPurchaseDate": "Ngày mua",
   "fieldPrice": "Giá",
+  "fieldCurrency": "Tiền tệ",
   "fieldRetailer": "Nơi mua",
   "sectionWarranty": "Bảo hành",
   "modeMonths": "Số tháng",

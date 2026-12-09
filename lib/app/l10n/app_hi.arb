@@ -59,6 +59,7 @@
   "sectionPurchase": "खरीद",
   "fieldPurchaseDate": "खरीद की तारीख",
   "fieldPrice": "कीमत",
+  "fieldCurrency": "मुद्रा",
   "fieldRetailer": "विक्रेता",
   "sectionWarranty": "वारंटी",
   "modeMonths": "महीने",

@@ -59,6 +59,7 @@
   "sectionPurchase": "구매 정보",
   "fieldPurchaseDate": "구매일",
   "fieldPrice": "가격",
+  "fieldCurrency": "통화",
   "fieldRetailer": "구매처",
   "sectionWarranty": "보증",
   "modeMonths": "개월 수",

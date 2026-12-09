@@ -26,6 +26,7 @@ import '../../items/application/item_form_state.dart';
 import '../../items/domain/dates.dart';
 import '../../items/domain/item_validation.dart';
 import '../../items/domain/money.dart';
+import '../../items/presentation/code_field_input.dart';
 import '../../items/presentation/item_error_text.dart';
 import '../../items/presentation/item_saved.dart';
 import '../application/scan_review_controller.dart';
@@ -343,6 +344,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       bool required = false,
     }) {
       final e = errors[field];
+      final code = codeCapitalization(field);
       return row(
         field,
         LabeledField(
@@ -352,6 +354,9 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
             controller: _text[field],
             focusNode: _focus[field],
             textInputAction: TextInputAction.next,
+            textCapitalization: code ?? TextCapitalization.none,
+            autocorrect: code == null,
+            enableSuggestions: code == null,
             decoration: boxDecoration(context).copyWith(
               hintText: l.scanTapToEnter,
               errorText: e == null ? null : itemErrorText(l, e),

@@ -282,6 +282,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(field('Hãng'), findsOneWidget);
       expect(field('Ghi chú'), findsOneWidget);
+      expect(
+        find.ancestor(of: field('Hãng'), matching: find.byType(FormCard)),
+        findsOneWidget,
+      );
       expect(find.text('Tiếp'), findsNothing);
       expect(find.widgetWithText(FilledButton, 'Lưu'), findsOneWidget);
     });
@@ -357,6 +361,26 @@ void main() {
       expect(find.text('Quá dài (tối đa 80 ký tự)'), findsOneWidget);
       expect(repo.created, isEmpty);
       await flushDraftTimer(tester);
+    });
+
+    testWidgets('code fields are typed as printed', (tester) async {
+      await openForm(tester);
+      TextField at(String label) => tester.widget<TextField>(field(label));
+      expect(
+        at('Số hóa đơn').textCapitalization,
+        TextCapitalization.characters,
+      );
+      expect(at('Số hóa đơn').autocorrect, isFalse);
+      expect(at('Tên đồ').autocorrect, isTrue);
+      await goStep(tester, 3);
+      for (final label in ['Số serial', 'Mã vạch']) {
+        expect(at(label).textCapitalization, TextCapitalization.characters);
+        expect(at(label).autocorrect, isFalse);
+        expect(at(label).enableSuggestions, isFalse);
+      }
+      expect(at('Model').textCapitalization, TextCapitalization.none);
+      expect(at('Model').enableSuggestions, isFalse);
+      expect(at('Hãng').textCapitalization, TextCapitalization.sentences);
     });
 
     testWidgets('editing stays on one page', (tester) async {
@@ -554,6 +578,9 @@ void main() {
     expect(repo.created.single.roomId, 'sys_room_living');
   });
 
+  Finder currencyBox(String code) =>
+      find.ancestor(of: find.text(code), matching: find.byType(InputDecorator));
+
   String priceText(WidgetTester tester, String label) =>
       tester.widget<TextField>(field(label)).controller!.text;
 
@@ -567,7 +594,7 @@ void main() {
       await tester.pump();
       expect(priceText(tester, 'Giá'), '1.250.000');
 
-      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.tap(currencyBox('VND'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('USD').last);
       await tester.pumpAndSettle();
@@ -600,9 +627,8 @@ void main() {
   ) async {
     await openForm(tester);
     final price = tester.getRect(field('Giá'));
-    final currency = tester.getRect(
-      find.byType(DropdownButtonFormField<String>),
-    );
+    final currency = tester.getRect(currencyBox('VND'));
+    expect(find.text('Tiền tệ'), findsOneWidget);
     expect(currency.top, price.top);
     expect(currency.height, price.height);
   });

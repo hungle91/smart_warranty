@@ -198,6 +198,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get fieldPrice => 'Harga';
 
   @override
+  String get fieldCurrency => 'Mata wang';
+
+  @override
   String get fieldRetailer => 'Peruncit';
 
   @override

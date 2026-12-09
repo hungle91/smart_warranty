@@ -197,6 +197,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fieldPrice => '가격';
 
   @override
+  String get fieldCurrency => '통화';
+
+  @override
   String get fieldRetailer => '구매처';
 
   @override

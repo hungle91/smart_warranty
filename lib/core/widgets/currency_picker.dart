@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/phosphor_icons.dart';
-import '../../../app/theme/spacing.dart';
-import '../../../core/utils/currencies.dart';
-import '../../../core/widgets/app_sheet.dart';
-import '../../../core/widgets/form_widgets.dart';
+import '../../app/l10n/app_localizations.dart';
+import '../../app/theme/phosphor_icons.dart';
+import '../../app/theme/spacing.dart';
+import '../utils/currencies.dart';
+import 'app_sheet.dart';
+import 'form_widgets.dart';
 
 /// Returns the chosen code, or null when dismissed. Common currencies come first.
 Future<String?> showCurrencyPicker(BuildContext context, String current) =>

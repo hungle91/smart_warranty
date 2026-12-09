@@ -42,6 +42,7 @@ import '../application/item_form_state.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../providers.dart';
+import 'code_field_input.dart';
 import 'item_error_text.dart';
 import 'item_saved.dart';
 import '../../warranty/providers.dart';
@@ -519,6 +520,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     void Function(String text)? onTyped,
   }) {
     final l = AppLocalizations.of(context);
+    final code = codeCapitalization(field);
     return LabeledField(
       label: label,
       large: large,
@@ -539,7 +541,9 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
             textInputAction: last || maxLines > 1
                 ? TextInputAction.newline
                 : TextInputAction.next,
-            textCapitalization: TextCapitalization.sentences,
+            textCapitalization: code ?? TextCapitalization.sentences,
+            autocorrect: code == null,
+            enableSuggestions: code == null,
             decoration: boxDecoration(
               context,
               large: large,
@@ -648,7 +652,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               focusNode: _focus[ItemField.price],
               controller: _text[ItemField.price]!,
               label: l.fieldPrice,
-              currencyLabel: l.currencyPickerTitle,
               currency: v.currency,
               error: err(ItemField.price),
               onChanged: (t) => ctrl.update((x) => x.copyWith(priceText: t)),
@@ -823,35 +826,30 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         icon: const Icon(AppIcons.barcode),
         label: Text(l.quickAddScanCode),
       ),
-      const SizedBox(height: 12),
       _textField(
         ItemField.brand,
         l.fieldBrand,
         (x, t) => x.copyWith(brand: t),
         error: err(ItemField.brand),
       ),
-      const SizedBox(height: 12),
       _textField(
         ItemField.model,
         l.fieldModel,
         (x, t) => x.copyWith(model: t),
         error: err(ItemField.model),
       ),
-      const SizedBox(height: 12),
       _textField(
         ItemField.serial,
         l.fieldSerial,
         (x, t) => x.copyWith(serial: t),
         error: err(ItemField.serial),
       ),
-      const SizedBox(height: 12),
       _textField(
         ItemField.barcode,
         l.fieldBarcode,
         (x, t) => x.copyWith(barcode: t),
         error: err(ItemField.barcode),
       ),
-      const SizedBox(height: 12),
       _textField(
         ItemField.notes,
         l.fieldNotes,
@@ -927,7 +925,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                   onStep: (i) => _goStep(i - 1),
                 ),
                 gap,
-                ...[basic, purchase, details][_step],
+                ...[
+                  basic,
+                  purchase,
+                  [FormCard(title: l.sectionProduct, children: details)],
+                ][_step],
               ],
             ],
           ),

@@ -197,6 +197,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fieldPrice => '价格';
 
   @override
+  String get fieldCurrency => '货币';
+
+  @override
   String get fieldRetailer => '购买渠道';
 
   @override
@@ -2817,6 +2820,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get fieldPrice => '價格';
+
+  @override
+  String get fieldCurrency => '幣別';
 
   @override
   String get fieldRetailer => '購買商家';

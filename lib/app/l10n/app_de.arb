@@ -59,6 +59,7 @@
   "sectionPurchase": "Kauf",
   "fieldPurchaseDate": "Kaufdatum",
   "fieldPrice": "Preis",
+  "fieldCurrency": "Währung",
   "fieldRetailer": "Händler",
   "sectionWarranty": "Garantie",
   "modeMonths": "Monate",

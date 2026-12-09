@@ -197,6 +197,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fieldPrice => '価格';
 
   @override
+  String get fieldCurrency => '通貨';
+
+  @override
   String get fieldRetailer => '購入店';
 
   @override
