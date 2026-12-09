@@ -195,7 +195,7 @@ Haptic: `lightImpact` khi chọn chip hoặc đánh dấu xong; `mediumImpact` k
 
 ## 5. Comfort View
 
-Chế độ cho người lớn tuổi. Tăng chữ × 1.3 (`TextScaler`), touch target 56 dp, luôn hiện label dưới icon, bỏ dòng metadata phụ ở ItemCard, không dùng vuốt làm hành động chính, và đổi `onSurfaceVariant` thành `onSurface`.
+Chế độ cho người lớn tuổi. Tăng chữ × 1.3 (`TextScaler`), touch target 56 dp, luôn hiện label dưới icon, ItemCard bỏ hãng và chỉ giữ tên phòng trên dòng riêng, không dùng vuốt làm hành động chính, và đổi `onSurfaceVariant` thành `onSurface`.
 
 ---
 

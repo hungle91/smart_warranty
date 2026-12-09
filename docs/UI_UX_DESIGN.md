@@ -299,7 +299,7 @@ flowchart TB
 | **StatusBadge** | Pill: icon 16 + chữ ("Còn 1 năm 2 tháng", "Còn 12 ngày", "Hết hạn 3 tháng trước", "Chưa có bảo hành") | Màu theo `StatusColors`; Semantics đọc đầy đủ "Bảo hành còn 12 ngày, hết hạn ngày 3 tháng 12" |
 | **WarrantyMeter** | Vòng tiến trình (detail) hiển thị % thời gian bảo hành đã qua + số ngày còn lại ở giữa | Không phải biểu đồ; luôn kèm chữ ngày hết hạn bên dưới |
 | **WarrantyRing** | Vòng chia đoạn ở thẻ Tổng quan bảo hành (Home): % còn hạn ở giữa | Chú giải bên dưới chạm để lọc nhanh (ví dụ "Sắp hết · 3" → list đã lọc) |
-| **FilterChips** | Hàng chip cuộn ngang: Tất cả · Sắp hết · Đã hết · Danh mục ▾ · Phòng ▾ · Sắp xếp ▾ | Chip được chọn có icon check; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
+| **FilterChips** | Hàng chip cuộn ngang: Danh mục ▾ · Phòng ▾ · ‹kiểu sắp xếp› ▾ · Còn dài hạn · Sắp hết · Đã hết | Chip trạng thái được chọn có icon check, chạm lần nữa để bỏ lọc; chip Sắp xếp ghi kiểu đang dùng; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
 | **SearchBar** | M3 `SearchAnchor` ở đầu Home | Gợi ý tìm gần đây; tìm theo tên, brand, model, serial |
 | **AttachmentStrip** | Hàng thumbnail ảnh/hóa đơn + ô "+ Thêm" | Badge "Hóa đơn" trên ảnh loại RECEIPT; PDF hiện icon `FilePdf` + tên file |
 | **FormSection** | Card có tiêu đề; section phụ thu gọn được | Mở/đóng 220 ms; tự mở section nếu có lỗi bên trong |
@@ -384,7 +384,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 │ ▢ Máy lạnh Daikin  (⏱Còn 12 ngày)│
 │ ▢ Tai nghe Sony    (⏱Còn 20 ngày)│
 │ ─────────────────────────── │
-│ (Tất cả)(Sắp hết)(Danh mục▾)(Phòng▾)(Sắp xếp▾) │
+│ (Danh mục▾)(Phòng▾)(Hết hạn sớm nhất▾)(Còn dài hạn)(Sắp hết)(Đã hết) │
 │ ▢ Laptop Dell XPS            │
 │   Dell · Phòng làm việc (✓Còn 1 năm)│
 │ ▢ Tủ lạnh LG …               │
@@ -748,7 +748,7 @@ Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom`
 **Comfort View** (cho persona ông Hùng):
 - Chữ × 1.3, touch target 56 dp.
 - Label luôn hiện dưới icon.
-- ItemCard bỏ dòng metadata phụ, chỉ giữ tên + trạng thái.
+- ItemCard bỏ hãng, giữ tên + trạng thái và tên phòng trên dòng riêng (để phân biệt đồ trùng tên).
 - Không dùng thao tác vuốt làm hành động chính.
 - Contrast tăng: `onSurfaceVariant` → `onSurface`.
 

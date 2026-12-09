@@ -82,15 +82,21 @@ class OverviewCard extends ConsumerWidget {
     Widget status(_Status s, {required bool asRow}) {
       final (:label, :count, :dot, :tone, :value) = s;
       final selected = activeStatus == value;
+      // An empty result would hide this card and the way back with it.
+      final enabled = count > 0 || selected;
       return _StatusTarget(
         selected: selected,
         selectedColor: tone.bg,
         semanticsLabel: l.overviewRowSemantics(label, count),
-        // An empty result would hide this card and the way back with it.
-        onTap: count == 0 && !selected ? null : () => _toggle(filters, value),
+        onTap: enabled ? () => _toggle(filters, value) : null,
         child: asRow
-            ? _StatusRow(label: label, count: count, dot: dot)
-            : _StatusTile(label: label, count: count, dot: dot),
+            ? _StatusRow(label: label, count: count, dot: dot, enabled: enabled)
+            : _StatusTile(
+                label: label,
+                count: count,
+                dot: dot,
+                enabled: enabled,
+              ),
       );
     }
 
@@ -182,6 +188,7 @@ class _StatusTarget extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
+      enabled: onTap != null,
       selected: selected,
       label: semanticsLabel,
       excludeSemantics: true,
@@ -215,21 +222,25 @@ class _Dot extends StatelessWidget {
   );
 }
 
-TextStyle? _countStyle(ThemeData theme) => theme.textTheme.titleLarge?.copyWith(
-  fontWeight: FontWeight.w700,
-  fontFeatures: const [FontFeature.tabularFigures()],
-);
+TextStyle? _countStyle(ThemeData theme, {required bool enabled}) =>
+    theme.textTheme.titleLarge?.copyWith(
+      color: enabled ? null : theme.colorScheme.onSurfaceVariant,
+      fontWeight: FontWeight.w700,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
 
 class _StatusTile extends StatelessWidget {
   const _StatusTile({
     required this.label,
     required this.count,
     required this.dot,
+    required this.enabled,
   });
 
   final String label;
   final int count;
   final Color dot;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -244,7 +255,7 @@ class _StatusTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('$count', style: _countStyle(theme)),
+            Text('$count', style: _countStyle(theme, enabled: enabled)),
             Row(
               children: [
                 _Dot(dot),
@@ -272,11 +283,13 @@ class _StatusRow extends StatelessWidget {
     required this.label,
     required this.count,
     required this.dot,
+    required this.enabled,
   });
 
   final String label;
   final int count;
   final Color dot;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -291,7 +304,7 @@ class _StatusRow extends StatelessWidget {
             const SizedBox(width: Space.md),
             Expanded(child: Text(label, style: theme.textTheme.titleMedium)),
             const SizedBox(width: Space.sm),
-            Text('$count', style: _countStyle(theme)),
+            Text('$count', style: _countStyle(theme, enabled: enabled)),
           ],
         ),
       ),

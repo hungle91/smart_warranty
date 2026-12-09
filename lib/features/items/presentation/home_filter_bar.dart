@@ -114,12 +114,22 @@ class HomeFilterChips extends ConsumerWidget {
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.lg),
       child: Row(
+        // The overview tiles filter by status too, so the controls with no
+        // other way in come first and stay on screen.
         children: [
-          _StatusChip(
-            label: l.filterAll,
-            value: StatusFilter.all,
-            current: filters.status,
+          _ClassifierChip(
+            kind: ClassifierKind.category,
+            label: l.fieldCategory,
+            filter: filters.category,
+            onPicked: controller.setCategory,
           ),
+          _ClassifierChip(
+            kind: ClassifierKind.room,
+            label: l.fieldRoom,
+            filter: filters.room,
+            onPicked: controller.setRoom,
+          ),
+          _SortMenu(current: filters.sort, onSelected: controller.setSort),
           _StatusChip(
             label: l.overviewLegendActive,
             value: StatusFilter.active,
@@ -135,19 +145,6 @@ class HomeFilterChips extends ConsumerWidget {
             value: StatusFilter.expired,
             current: filters.status,
           ),
-          _ClassifierChip(
-            kind: ClassifierKind.category,
-            label: l.fieldCategory,
-            filter: filters.category,
-            onPicked: controller.setCategory,
-          ),
-          _ClassifierChip(
-            kind: ClassifierKind.room,
-            label: l.fieldRoom,
-            filter: filters.room,
-            onPicked: controller.setRoom,
-          ),
-          _SortMenu(current: filters.sort, onSelected: controller.setSort),
         ],
       ),
     );
@@ -193,8 +190,14 @@ class _StatusChipState extends ConsumerState<_StatusChip> {
     child: ChoiceChip(
       label: Text(widget.label),
       selected: widget.current == widget.value,
-      onSelected: (_) =>
-          ref.read(homeFiltersProvider.notifier).setStatus(widget.value),
+      // The checkmark takes its room at once: the scroll above measures the
+      // chip in the frame it is chosen and would stop short of a growing one.
+      chipAnimationStyle: ChipAnimationStyle(
+        avatarDrawerAnimation: AnimationStyle.noAnimation,
+      ),
+      onSelected: (selected) => ref
+          .read(homeFiltersProvider.notifier)
+          .setStatus(selected ? widget.value : StatusFilter.all),
     ),
   );
 }
@@ -266,25 +269,28 @@ class _SortMenu extends StatelessWidget {
       SortMode.purchaseDate => l.sortPurchaseDate,
       SortMode.price => l.sortPrice,
     };
-    return PopupMenuButton<SortMode>(
-      tooltip: l.sortLabel,
-      onSelected: onSelected,
-      itemBuilder: (_) => [
-        for (final m in SortMode.values)
-          CheckedPopupMenuItem(
-            value: m,
-            checked: m == current,
-            child: Text(name(m)),
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
+      child: PopupMenuButton<SortMode>(
+        tooltip: l.sortLabel,
+        onSelected: onSelected,
+        itemBuilder: (_) => [
+          for (final m in SortMode.values)
+            CheckedPopupMenuItem(
+              value: m,
+              checked: m == current,
+              child: Text(name(m)),
+            ),
+        ],
+        child: Chip(
+          label: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(name(current)),
+              const SizedBox(width: Space.xs),
+              const Icon(AppIcons.caretDown, size: 16),
+            ],
           ),
-      ],
-      child: Chip(
-        label: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l.sortLabel),
-            const SizedBox(width: Space.xs),
-            const Icon(AppIcons.caretDown, size: 16),
-          ],
         ),
       ),
     );

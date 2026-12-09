@@ -136,6 +136,14 @@ void main() {
 
   Finder chip(String label) => find.widgetWithText(ChoiceChip, label);
 
+  /// The status chips sit after category, room and sort, off a narrow row.
+  Future<void> tapChip(WidgetTester tester, String label) async {
+    await tester.ensureVisible(chip(label));
+    await tester.pumpAndSettle();
+    await tester.tap(chip(label));
+    await tester.pumpAndSettle();
+  }
+
   group('search', () {
     testWidgets('is debounced, then filters the list', (tester) async {
       await pumpHome(tester);
@@ -172,20 +180,41 @@ void main() {
   group('filters', () {
     testWidgets('status chips narrow the list', (tester) async {
       await pumpHome(tester);
-      await tester.tap(chip('Sắp hết'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Sắp hết');
       expect(lastQuery().status, StatusFilter.expiringSoon);
       expect(row('a'), findsOneWidget);
       expect(row('b'), findsNothing);
 
-      await tester.tap(chip('Đã hết'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Đã hết');
       expect(row('b'), findsOneWidget);
       expect(row('a'), findsNothing);
+    });
 
-      await tester.tap(chip('Tất cả'));
-      await tester.pumpAndSettle();
+    testWidgets('tapping the chosen status chip shows everything again', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tapChip(tester, 'Đã hết');
+      expect(row('c'), findsNothing);
+
+      await tapChip(tester, 'Đã hết');
+      expect(lastQuery().status, StatusFilter.all);
+      expect(tester.widget<ChoiceChip>(chip('Đã hết')).selected, isFalse);
       expect(row('c'), findsOneWidget);
+      expect(chip('Tất cả'), findsNothing);
+    });
+
+    testWidgets('category, room and sort come before the status chips', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      double start(Finder f) => tester.getTopLeft(f).dx;
+      final category = start(find.widgetWithText(FilterChip, 'Danh mục'));
+      final room = start(find.widgetWithText(FilterChip, 'Phòng'));
+      final sort = start(find.byTooltip('Sắp xếp'));
+      expect(category, lessThan(room));
+      expect(room, lessThan(sort));
+      expect(sort, lessThan(start(chip('Còn dài hạn'))));
     });
 
     testWidgets('the status uses the saved threshold', (tester) async {
@@ -245,6 +274,22 @@ void main() {
       expect(lastQuery().sort, SortMode.expiry);
     });
 
+    testWidgets('the sort chip names the order in use', (tester) async {
+      await pumpHome(tester);
+      Finder onChip(String text) => find.descendant(
+        of: find.byType(HomeFilterChips),
+        matching: find.text(text),
+      );
+      expect(onChip('Hết hạn sớm nhất'), findsOneWidget);
+      expect(onChip('Sắp xếp'), findsNothing);
+
+      await tester.tap(find.byTooltip('Sắp xếp'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Giá'));
+      await tester.pumpAndSettle();
+      expect(onChip('Giá'), findsOneWidget);
+    });
+
     testWidgets('picking a sort saves it', (tester) async {
       await pumpHome(tester);
       await tester.ensureVisible(find.byTooltip('Sắp xếp'));
@@ -279,8 +324,7 @@ void main() {
   group('empty results', () {
     testWidgets('say so and offer to clear the filters', (tester) async {
       await pumpHome(tester);
-      await tester.tap(chip('Đã hết'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Đã hết');
       await search(tester, 'zzz');
       expect(find.text('Không tìm thấy đồ nào'), findsOneWidget);
       expect(find.text('Bắt đầu với món đồ đắt nhất'), findsNothing);
@@ -333,7 +377,10 @@ void main() {
       await search(tester, 'zzz');
       expect(find.text('Không tìm thấy đồ nào'), findsOneWidget);
       expect(find.text('Chào buổi sáng').hitTestable(), findsOneWidget);
-      expect(chip('Tất cả').hitTestable(), findsOneWidget);
+      expect(
+        find.widgetWithText(FilterChip, 'Danh mục').hitTestable(),
+        findsOneWidget,
+      );
     });
 
     testWidgets('clearing drops typing that was still waiting', (tester) async {
@@ -375,8 +422,7 @@ void main() {
       tester,
     ) async {
       await pumpHome(tester);
-      await tester.tap(chip('Sắp hết'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Sắp hết');
       await search(tester, 'tủ');
       expect(row('a'), findsOneWidget);
 

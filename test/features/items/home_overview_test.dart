@@ -98,6 +98,16 @@ void main() {
 
   Finder row(String id) => find.byKey(ValueKey(id));
   Finder card() => find.byType(OverviewCard);
+
+  /// The status chips sit after category, room and sort, off a narrow row.
+  Future<void> tapChip(WidgetTester tester, String label) async {
+    final chip = find.widgetWithText(ChoiceChip, label);
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+  }
+
   Finder legend(String label) =>
       find.descendant(of: card(), matching: find.text(label));
 
@@ -154,8 +164,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(chip('Còn dài hạn').selected, isTrue);
 
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Sắp hết'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Sắp hết');
       expect(repo.queries.last.status, StatusFilter.expiringSoon);
       final material = tester.widget<Material>(
         find
@@ -396,16 +405,14 @@ void main() {
 
     testWidgets('a single group needs no heading', (tester) async {
       await pumpHome(tester, list: mixed);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Còn dài hạn'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Còn dài hạn');
       expect(row('c'), findsOneWidget);
       expect(header('Còn dài hạn'), findsNothing);
     });
 
     testWidgets('expired items split into recent and older', (tester) async {
       await pumpHome(tester, list: mixed);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Đã hết'));
-      await tester.pumpAndSettle();
+      await tapChip(tester, 'Đã hết');
       expect(header('Cần chú ý'), findsOneWidget);
       expect(header('Đã hết'), findsOneWidget);
     });
@@ -471,6 +478,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.queries.last.status, StatusFilter.all);
       expect(card(), findsOneWidget);
+    });
+
+    testWidgets('a tile with nothing to show is disabled for TalkBack', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpHome(
+        tester,
+        list: [item('c', 'Quạt', end: DateTime.utc(2028, 1, 1))],
+        size: phone,
+      );
+      String enabled(String label) => tester
+          .getSemantics(find.bySemanticsLabel(label))
+          .flagsCollection
+          .isEnabled
+          .name;
+      expect(enabled('Đã hết: 0, nhấn để lọc'), 'isFalse');
+      expect(enabled('Còn dài hạn: 1, nhấn để lọc'), 'isTrue');
+      handle.dispose();
     });
 
     testWidgets('a tile brings the filtered results into view', (tester) async {

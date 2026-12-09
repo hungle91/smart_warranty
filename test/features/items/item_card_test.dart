@@ -68,6 +68,8 @@ void main() {
     Case c, {
     required Brightness brightness,
     double textScale = 1,
+    bool comfort = false,
+    String? roomName = 'Bếp',
     ValueChanged<ItemAction>? onAction,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
@@ -81,7 +83,7 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
-        theme: buildTheme(brightness),
+        theme: buildTheme(brightness, comfort: comfort),
         locale: const Locale('vi'),
         localizationsDelegates: [
           AppLocalizations.delegate,
@@ -96,7 +98,7 @@ void main() {
         home: Scaffold(
           body: ItemCard(
             item: item,
-            roomName: 'Bếp',
+            roomName: roomName,
             categoryIconKey: null,
             info: warrantyInfoOf(item.warrantyEnd, today),
             onTap: () {},
@@ -140,6 +142,46 @@ void main() {
       );
     }
   }
+
+  group('Comfort View', () {
+    final c = cases[1];
+
+    testWidgets('keeps the room on its own line and drops the brand', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpCard(tester, c, brightness: Brightness.light, comfort: true);
+      expect(find.textContaining('LG'), findsNothing);
+      expect(
+        tester.getTopLeft(find.text('Bếp')).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(find.text(c.remaining)).dy),
+      );
+      expect(
+        find.bySemanticsLabel('Tủ lạnh, Bếp, ${c.label}, ${c.remaining}'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('an item without a room shows no brand in its place', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpCard(
+        tester,
+        c,
+        brightness: Brightness.light,
+        comfort: true,
+        roomName: null,
+      );
+      expect(find.textContaining('LG'), findsNothing);
+      expect(
+        find.bySemanticsLabel('Tủ lạnh, ${c.label}, ${c.remaining}'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+  });
 
   testWidgets('the badge takes its colours from the theme', (tester) async {
     await pumpCard(tester, cases[2], brightness: Brightness.dark);

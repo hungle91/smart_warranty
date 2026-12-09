@@ -334,10 +334,14 @@ class _GroupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.md, bottom: Space.xs),
+    padding: const EdgeInsets.only(top: Space.lg, bottom: Space.xs),
     child: Semantics(
       header: true,
-      child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+      ),
     ),
   );
 }
@@ -412,25 +416,12 @@ class _OpenFailureState extends ConsumerWidget {
         _ when keystoreStuck => l.keystoreStuckBody,
         _ => l.dbUnavailableBody,
       },
-      action: switch ((restore, freshStart)) {
-        (null, null) when keystoreStuck => Column(
-          children: [
-            FilledButton(
-              onPressed: restart,
-              child: Text(l.dbUnavailableAction),
-            ),
-            const SizedBox(height: Space.sm),
-            TextButton(
-              onPressed: () => _askKeyReset(context),
-              child: Text(l.unreadableAction),
-            ),
-          ],
-        ),
-        (null, null) => FilledButton(
-          onPressed: restart,
-          child: Text(l.dbUnavailableAction),
-        ),
-        (final restore, final freshStart) => Column(
+      // One width for the whole stack, so the choices read as a group.
+      action: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.sm,
           children: [
             if (restore != null)
               FilledButton(
@@ -446,19 +437,27 @@ class _OpenFailureState extends ConsumerWidget {
               FilledButton(
                 onPressed: () => confirmBackup(freshStart),
                 child: Text(l.dbBackupRestoreAction),
+              )
+            else
+              FilledButton(
+                onPressed: restart,
+                child: Text(l.dbUnavailableAction),
               ),
-            if (restore != null && freshStart != null) ...[
-              const SizedBox(height: Space.sm),
+            if (restore != null && freshStart != null)
               OutlinedButton(
                 onPressed: () => confirmBackup(freshStart),
                 child: Text(l.dbBackupRestoreAction),
               ),
-            ],
-            const SizedBox(height: Space.sm),
-            TextButton(onPressed: restart, child: Text(l.dbUnavailableAction)),
+            if (restore != null || freshStart != null)
+              TextButton(onPressed: restart, child: Text(l.dbUnavailableAction))
+            else if (keystoreStuck)
+              TextButton(
+                onPressed: () => _askKeyReset(context),
+                child: Text(l.unreadableAction),
+              ),
           ],
         ),
-      },
+      ),
     );
   }
 }

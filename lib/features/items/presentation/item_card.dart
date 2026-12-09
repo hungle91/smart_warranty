@@ -83,17 +83,27 @@ class ItemCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final brand = item.brand;
     final comfort = isComfort(context);
-    final parts = [if (brand != null && brand.isNotEmpty) brand, ?roomName];
+    // Comfort View drops the brand but keeps the room, which is what tells
+    // two items of one name apart.
+    final parts = [
+      if (!comfort && brand != null && brand.isNotEmpty) brand,
+      ?roomName,
+    ];
     final nameLines = textScaleAtLeast(context, comfortTextFactor) ? 3 : 2;
     final remaining = remainingText(l, remainingTimeOf(info));
     final statusLabel = statusPresentation(l, info.status).label;
-    final label = [
-      item.name,
-      if (!comfort) ...parts,
-      statusLabel,
-      remaining,
-    ].join(', ');
+    final label = [item.name, ...parts, statusLabel, remaining].join(', ');
     final badge = StatusBadge(status: info.status, text: remaining);
+    final details = parts.isEmpty
+        ? null
+        : Text(
+            parts.join(' · '),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          );
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: Space.xs),
@@ -171,19 +181,12 @@ class ItemCard extends StatelessWidget {
                         spacing: Space.sm,
                         runSpacing: Space.xs,
                         crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          badge,
-                          if (!comfort && parts.isNotEmpty)
-                            Text(
-                              parts.join(' · '),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
-                            ),
-                        ],
+                        children: [badge, if (!comfort) ?details],
                       ),
+                      if (comfort && details != null) ...[
+                        const SizedBox(height: Space.xs),
+                        details,
+                      ],
                     ],
                   ),
                 ),
