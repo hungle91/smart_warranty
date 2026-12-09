@@ -102,6 +102,14 @@ void main() {
       expect(find.text('Expiring soon'), findsOneWidget);
     });
 
+    testWidgets('text is at least 14 sp', (tester) async {
+      await tester.pumpWidget(
+        host(const StatusBadge(status: WarrantyStatus.active)),
+      );
+      final text = tester.widget<Text>(find.text('Còn bảo hành'));
+      expect(text.style?.fontSize, greaterThanOrEqualTo(14));
+    });
+
     testWidgets('dark theme uses dark tone', (tester) async {
       await tester.pumpWidget(
         MaterialApp(

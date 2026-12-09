@@ -47,7 +47,7 @@ class StatusBadge extends StatelessWidget {
               Flexible(
                 child: Text(
                   shown,
-                  style: Theme.of(context).textTheme.labelMedium
+                  style: Theme.of(context).textTheme.labelLarge
                       ?.copyWith(color: tone.fg),
                 ),
               ),
