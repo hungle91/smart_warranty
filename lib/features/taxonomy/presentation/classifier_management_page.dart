@@ -7,6 +7,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../domain/classifier.dart';
 import '../providers.dart';
 import 'classifier_dialogs.dart';
@@ -128,7 +129,7 @@ class ClassifierTab extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     void report(Result<void> result) {
       if (result is Err) {
-        messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+        showAppSnackBar(messenger, l.errGeneric);
       }
     }
 

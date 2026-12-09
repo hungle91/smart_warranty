@@ -11,6 +11,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
@@ -63,18 +64,13 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final messenger = ScaffoldMessenger.of(context);
     final view = View.of(context);
     final direction = Directionality.of(context);
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          duration: const Duration(seconds: 5),
-          persist: false,
-          action: undo == null
-              ? null
-              : SnackBarAction(label: l.actionUndo, onPressed: undo),
-        ),
-      );
+    showAppSnackBar(
+      messenger,
+      message,
+      action: undo == null
+          ? null
+          : SnackBarAction(label: l.actionUndo, onPressed: undo),
+    );
     SemanticsService.sendAnnouncement(
       view,
       undo == null ? message : '$message. ${l.actionUndo}',

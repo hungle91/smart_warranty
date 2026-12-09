@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/domain/item.dart';
 import '../../items/presentation/item_error_text.dart';
 import '../../items/providers.dart';
@@ -31,8 +32,10 @@ Future<String?> resolveScannedCode(
   if (found is Ok) HapticFeedback.mediumImpact();
   switch (found) {
     case Err(:final failure):
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
+      showAppSnackBar(
+        ScaffoldMessenger.of(context),
+        saveFailureText(l, failure),
+      );
       // The duplicate check failed, but the scanned code is still wanted.
       return code;
     case Ok(value: final Item item):

@@ -11,6 +11,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../domain/benefits.dart';
 import '../domain/savings.dart';
 import '../providers.dart';
@@ -40,13 +41,13 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
         ),
       );
 
-  void _say(String text) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-
   Future<void> _buy(PremiumPlan plan) async {
     final l = AppLocalizations.of(context);
     final service = ref.read(entitlementServiceProvider);
-    if (service == null) return _say(l.paywallFailed);
+    if (service == null) {
+      showAppSnackBar(ScaffoldMessenger.of(context), l.paywallFailed);
+      return;
+    }
     setState(() => _busy = _Busy.buying);
     final outcome = await service.purchase(plan);
     if (!mounted) return;
@@ -57,9 +58,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       case PurchaseCancelled():
         break;
       case PurchasePending() || Purchased():
-        _say(l.paywallPending);
+        showAppSnackBar(ScaffoldMessenger.of(context), l.paywallPending);
       case PurchaseFailed() || PurchaseAlreadyOwned():
-        _say(l.paywallFailed);
+        showAppSnackBar(ScaffoldMessenger.of(context), l.paywallFailed);
     }
   }
 
@@ -73,9 +74,9 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       case RestoreResult.restored:
         context.pop(true);
       case RestoreResult.none:
-        _say(l.restoreNone);
+        showAppSnackBar(ScaffoldMessenger.of(context), l.restoreNone);
       case RestoreResult.failed:
-        _say(l.purchaseRestoreFailed);
+        showAppSnackBar(ScaffoldMessenger.of(context), l.purchaseRestoreFailed);
     }
   }
 

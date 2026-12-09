@@ -9,6 +9,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../application/attachment_gate.dart';
 import '../application/attachment_strip_controller.dart';
 import '../domain/attachment.dart';
@@ -108,9 +109,7 @@ class AttachmentStrip extends ConsumerWidget {
         .read(attachmentStripProvider(itemId).notifier)
         .add(source, choice.$1);
     if (failure != null) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(attachmentErrorText(l, failure))),
-      );
+      showAppSnackBar(messenger, attachmentErrorText(l, failure));
     }
   }
 }

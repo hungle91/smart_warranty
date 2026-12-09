@@ -10,6 +10,7 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
@@ -24,15 +25,10 @@ class RecentlyDeletedPage extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final result = await ref.read(restoreItemProvider)(item.id);
-    messenger
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            result is Err ? l.errGeneric : l.itemRestored(item.name),
-          ),
-        ),
-      );
+    showAppSnackBar(
+      messenger,
+      result is Err ? l.errGeneric : l.itemRestored(item.name),
+    );
   }
 
   @override

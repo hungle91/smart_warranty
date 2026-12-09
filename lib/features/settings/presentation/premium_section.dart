@@ -10,6 +10,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/application/home_query.dart';
 import '../../paywall/providers.dart';
 
@@ -127,13 +128,9 @@ Future<void> restorePurchases(BuildContext context, WidgetRef ref) async {
   final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final result = await ref.read(restorePremiumProvider)();
-  messenger.showSnackBar(
-    SnackBar(
-      content: Text(switch (result) {
-        RestoreResult.restored => l.restoreDone,
-        RestoreResult.none => l.restoreNone,
-        RestoreResult.failed => l.purchaseRestoreFailed,
-      }),
-    ),
-  );
+  showAppSnackBar(messenger, switch (result) {
+    RestoreResult.restored => l.restoreDone,
+    RestoreResult.none => l.restoreNone,
+    RestoreResult.failed => l.purchaseRestoreFailed,
+  });
 }

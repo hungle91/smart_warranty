@@ -20,6 +20,7 @@ import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -243,12 +244,9 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         .read(attachmentStripProvider(widget.base?.id).notifier)
         .addPicked(input, AttachmentKind.receipt);
     if (failure == null || !mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          attachmentErrorText(AppLocalizations.of(context), failure),
-        ),
-      ),
+    showAppSnackBar(
+      ScaffoldMessenger.of(context),
+      attachmentErrorText(AppLocalizations.of(context), failure),
     );
   }
 
@@ -470,8 +468,10 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
           );
         }
       case SubmitFailed(:final failure):
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
+        showAppSnackBar(
+          ScaffoldMessenger.of(context),
+          saveFailureText(l, failure),
+        );
       case SubmitBusy():
         break;
     }

@@ -12,6 +12,7 @@ import '../../../app/theme/viewer_colors.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../../core/widgets/undo_delete.dart';
 import '../application/attachment_share_controller.dart';
 import '../domain/attachment.dart';
@@ -298,11 +299,7 @@ class _Actions extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final failure = await ref.read(attachmentShareProvider).share(attachment);
     if (failure != null) {
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(attachmentErrorText(l, failure))),
-        );
+      showAppSnackBar(messenger, attachmentErrorText(l, failure));
     }
   }
 
@@ -335,7 +332,7 @@ class _Actions extends ConsumerWidget {
       result = await change(attachment.id, kind);
     }
     if (result is Err) {
-      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+      showAppSnackBar(messenger, l.errGeneric);
     }
   }
 

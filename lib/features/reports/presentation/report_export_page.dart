@@ -10,6 +10,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../entitlements/providers.dart';
 import '../../items/domain/item_query.dart';
 import '../../taxonomy/domain/classifier.dart';
@@ -65,9 +66,6 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
     super.dispose();
   }
 
-  void _say(String text) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-
   Future<void> _export() async {
     if (_exporting) return;
     _exporting = true;
@@ -96,13 +94,18 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
       case ExportReady ready:
         await _controller.share(ready);
         if (mounted && ready.skippedImages > 0) {
-          _say(l.reportSkippedSnack(ready.skippedImages));
+          showAppSnackBar(
+            ScaffoldMessenger.of(context),
+            l.reportSkippedSnack(ready.skippedImages),
+          );
         }
       case ExportFailed(:final failure):
-        _say(
+        showAppSnackBar(
+          ScaffoldMessenger.of(context),
           failure is StorageFullFailure
               ? l.attachErrStorageFull
               : l.reportExportFailed,
+          action: SnackBarAction(label: l.actionRetry, onPressed: _export),
         );
       case ExportCancelled():
         break;
@@ -148,7 +151,7 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
       if (result == null || !mounted) return false;
       if (result is Ok) return true;
       if (result case Err(failure: StorageFullFailure())) {
-        _say(l.attachErrStorageFull);
+        showAppSnackBar(ScaffoldMessenger.of(context), l.attachErrStorageFull);
         return false;
       }
     }

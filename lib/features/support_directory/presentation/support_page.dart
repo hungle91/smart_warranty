@@ -10,6 +10,7 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/providers.dart';
 import '../application/support_loader.dart';
 import '../domain/support_directory.dart';
@@ -149,7 +150,7 @@ class _Ready extends ConsumerWidget {
     Future<void> launch(Uri uri) async {
       final messenger = ScaffoldMessenger.of(context);
       if (!await open(uri)) {
-        messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+        showAppSnackBar(messenger, l.errGeneric);
       }
     }
 

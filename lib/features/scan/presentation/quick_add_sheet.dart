@@ -11,6 +11,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../entitlements/providers.dart';
@@ -107,9 +108,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     switch (picked) {
       case Err(:final failure):
         if (mounted) navigator.pop();
-        messenger.showSnackBar(
-          SnackBar(content: Text(attachmentErrorText(l, failure))),
-        );
+        showAppSnackBar(messenger, attachmentErrorText(l, failure));
       case Ok(value: null):
         break;
       case Ok():

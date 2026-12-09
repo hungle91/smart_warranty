@@ -7,6 +7,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/env.dart';
 import '../../../core/providers.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/providers.dart';
 import '../application/diagnostics.dart';
 import '../application/feedback_mail.dart';
@@ -101,8 +102,9 @@ class SupportSection extends ConsumerWidget {
     if (opened || !context.mounted) return;
     await Clipboard.setData(ClipboardData(text: Env.supportEmail));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l.feedbackNoMail(Env.supportEmail))));
+    showAppSnackBar(
+      ScaffoldMessenger.of(context),
+      l.feedbackNoMail(Env.supportEmail),
+    );
   }
 }

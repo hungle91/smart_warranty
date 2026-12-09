@@ -7,6 +7,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../domain/household_member.dart';
 import '../providers.dart';
 import 'member_dialog.dart';
@@ -138,7 +139,7 @@ class HouseholdPage extends ConsumerWidget {
       ),
     );
     if (confirmed == true && await manage.delete(m.id) is Err) {
-      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+      showAppSnackBar(messenger, l.errGeneric);
     }
   }
 }

@@ -1,18 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
-void showSavedSnackBar(
+/// Replaces any snack bar on screen. With an [action] it stays 5 s: Flutter
+/// would otherwise keep it until dismissed.
+void showAppSnackBar(
   ScaffoldMessengerState messenger,
-  List<String?> lines, {
+  String text, {
   SnackBarAction? action,
 }) {
   messenger
     ..clearSnackBars()
     ..showSnackBar(
       SnackBar(
-        content: Text(lines.nonNulls.join('\n')),
-        duration: const Duration(seconds: 5),
+        content: Text(text),
+        duration: action == null
+            ? const Duration(milliseconds: 4000)
+            : const Duration(seconds: 5),
         persist: false,
         action: action,
       ),
     );
 }
+
+void showSavedSnackBar(
+  ScaffoldMessengerState messenger,
+  List<String?> lines, {
+  SnackBarAction? action,
+}) => showAppSnackBar(messenger, lines.nonNulls.join('\n'), action: action);

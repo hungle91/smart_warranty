@@ -183,12 +183,12 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
     } on Object catch (e, st) {
       _log.warning('custom reminder save failed', e, st);
       if (mounted) setState(() => _saving = false);
-      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+      showAppSnackBar(messenger, l.errGeneric);
       return;
     }
     // Deleted meanwhile, e.g. from a notification: nothing left to edit.
     if (saved == null) {
-      messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+      showAppSnackBar(messenger, l.errGeneric);
     } else {
       final done = [saved];
       final next = mounted

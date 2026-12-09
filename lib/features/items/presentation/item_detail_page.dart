@@ -15,6 +15,7 @@ import '../../../core/widgets/destructive.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/application/attachment_gate.dart';
 import '../../attachments/application/item_attachment_adder.dart';
 import '../../attachments/domain/attachment.dart';
@@ -275,9 +276,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                         if (!await ref.read(urlLauncherProvider)(
                           telUri(hotline),
                         )) {
-                          messenger.showSnackBar(
-                            SnackBar(content: Text(l.errGeneric)),
-                          );
+                          showAppSnackBar(messenger, l.errGeneric);
                         }
                       },
                     ),
@@ -383,7 +382,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         try {
           gate = await ref.read(featureGateProvider)(const AddItem());
         } on Object {
-          messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+          showAppSnackBar(messenger, l.errGeneric);
           return;
         }
         if (!mounted) return;
@@ -395,12 +394,10 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         );
         switch (result) {
           case Ok(:final value):
-            messenger
-              ..clearSnackBars()
-              ..showSnackBar(SnackBar(content: Text(l.itemDuplicated)));
+            showAppSnackBar(messenger, l.itemDuplicated);
             router.pushReplacement('/item/${value.id}');
           case Err():
-            messenger.showSnackBar(SnackBar(content: Text(l.errGeneric)));
+            showAppSnackBar(messenger, l.errGeneric);
         }
       case _MenuAction.delete:
         final router = GoRouter.of(context);
@@ -449,11 +446,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         .read(itemAttachmentAdderProvider(item.id).notifier)
         .add(source, choice.$1);
     if (failure != null) {
-      messenger
-        ..clearSnackBars()
-        ..showSnackBar(
-          SnackBar(content: Text(attachmentErrorText(l, failure))),
-        );
+      showAppSnackBar(messenger, attachmentErrorText(l, failure));
     }
   }
 

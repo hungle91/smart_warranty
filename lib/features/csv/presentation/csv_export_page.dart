@@ -8,6 +8,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../entitlements/providers.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../domain/csv_exporter.dart';
@@ -56,8 +57,7 @@ class _CsvExportPageState extends ConsumerState<CsvExportPage> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (result is Err) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.csvExportFailed)));
+      showAppSnackBar(ScaffoldMessenger.of(context), l.csvExportFailed);
     }
   }
 

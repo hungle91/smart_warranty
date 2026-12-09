@@ -17,6 +17,7 @@ import '../../../core/utils/result.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -127,9 +128,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     if (!mounted) return;
     switch (picked) {
       case Err(:final failure):
-        messenger.showSnackBar(
-          SnackBar(content: Text(attachmentErrorText(l, failure))),
-        );
+        showAppSnackBar(messenger, attachmentErrorText(l, failure));
       case Ok(value: final input?):
         await ref.read(scanReviewProvider(_args!).notifier).retake(input);
       case Ok():
@@ -197,8 +196,10 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
           );
         }
       case SubmitFailed(:final failure):
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(saveFailureText(l, failure))));
+        showAppSnackBar(
+          ScaffoldMessenger.of(context),
+          saveFailureText(l, failure),
+        );
       case SubmitBusy():
         break;
     }
@@ -228,8 +229,9 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     ref.listen(scanReviewProvider(args), (prev, next) {
       final failure = next.stageFailure;
       if (failure != null && failure != prev?.stageFailure) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(attachmentErrorText(l, failure))),
+        showAppSnackBar(
+          ScaffoldMessenger.of(context),
+          attachmentErrorText(l, failure),
         );
       }
     });

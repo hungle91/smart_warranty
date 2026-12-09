@@ -12,6 +12,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/saved_snack_bar.dart';
 import '../application/backup_wizard_controller.dart';
 import '../domain/password_strength.dart';
 import '../providers.dart';
@@ -51,7 +52,7 @@ class BackupWizardPage extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final text = AppLocalizations.of(context).errGeneric;
     final ok = await ref.read(backupWizardProvider.notifier).share();
-    if (!ok) messenger.showSnackBar(SnackBar(content: Text(text)));
+    if (!ok) showAppSnackBar(messenger, text);
   }
 
   Widget? _bar(
