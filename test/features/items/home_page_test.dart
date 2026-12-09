@@ -11,6 +11,7 @@ import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -54,6 +55,7 @@ void main() {
     bool failSoftDelete = false,
     bool failRestore = false,
     Map<String, String> savedSettings = const {},
+    Map<String, String> storeValues = const {},
     FakeAttachmentBackend? attachments,
   }) async {
     tester.view.physicalSize = size;
@@ -64,7 +66,7 @@ void main() {
       failSoftDelete: failSoftDelete,
       failRestore: failRestore,
     );
-    settings = FakeSettingsStore();
+    settings = FakeSettingsStore()..written.addAll(storeValues);
     final overrides = <Override>[
       settingsStoreProvider.overrideWithValue(settings),
       ...(attachments ?? FakeAttachmentBackend()).overrides,
@@ -102,6 +104,7 @@ void main() {
   }
 
   Finder fab() => find.byType(FloatingActionButton);
+  Finder homeList() => find.byKey(const PageStorageKey('home-list'));
   Finder nameField() => labeledTextField('Tên đồ');
 
   testWidgets('no items shows the empty state with an add button', (
@@ -323,11 +326,11 @@ void main() {
     final extended = width();
     expect(extended, greaterThan(100));
 
-    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.drag(homeList(), const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(width(), lessThan(70));
 
-    await tester.drag(find.byType(ListView), const Offset(0, 300));
+    await tester.drag(homeList(), const Offset(0, 300));
     await tester.pumpAndSettle();
     expect(width(), extended);
   });
@@ -410,7 +413,7 @@ void main() {
     tester,
   ) async {
     await pumpHome(tester, size: const Size(360, 1600), items: manyItems());
-    await tester.drag(find.byType(ListView), const Offset(0, -100));
+    await tester.drag(homeList(), const Offset(0, -100));
     await tester.pumpAndSettle();
     expect(fabExtended(tester), isFalse);
 
@@ -436,7 +439,7 @@ void main() {
     expect(chipRow(), findsNothing);
     expect(fabExtended(tester), isFalse);
 
-    await tester.fling(find.byType(ListView), const Offset(0, 5000), 5000);
+    await tester.fling(homeList(), const Offset(0, 5000), 5000);
     await tester.pumpAndSettle();
     expect(chipRow(), findsOneWidget);
     expect(fabExtended(tester), isTrue);
@@ -460,7 +463,7 @@ void main() {
       tester,
       items: [for (var i = 0; i < 12; i++) Item(id: 'i$i', name: 'Đồ số $i')],
     );
-    await tester.drag(find.byType(ListView), const Offset(0, -5000));
+    await tester.drag(homeList(), const Offset(0, -5000));
     await tester.pumpAndSettle();
     final last = tester.getBottomRight(find.text('Đồ số 11'));
     final fabTop = tester.getTopLeft(fab()).dy;
@@ -516,14 +519,62 @@ void main() {
       find.text('Tủ lạnh LG Inverter 635 lít'),
       200,
       scrollable: find
-          .descendant(
-            of: find.byKey(const PageStorageKey('home-list')),
-            matching: find.byType(Scrollable),
-          )
+          .descendant(of: homeList(), matching: find.byType(Scrollable))
           .first,
     );
     expect(tester.takeException(), isNull);
     expect(find.text('Tủ lạnh LG Inverter 635 lít'), findsOneWidget);
+  });
+
+  testWidgets('the greeting and the key reset banner scroll away, the search '
+      'comes back on a scroll up', (tester) async {
+    await pumpHome(
+      tester,
+      items: manyItems(),
+      size: const Size(360, 800),
+      storeValues: const {keyResetNoticeKey: 'true'},
+    );
+    final greeting = find.text('Chào buổi sáng');
+    final banner = find.text('Đã đặt lại khóa mã hóa');
+    final search = find.byType(SearchBar);
+    final searchTop = tester.getTopLeft(search).dy;
+    expect(tester.getTopLeft(greeting).dy, lessThan(searchTop));
+    expect(tester.getTopLeft(banner).dy, lessThan(searchTop));
+
+    await tester.drag(homeList(), const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(greeting.hitTestable(), findsNothing);
+    expect(banner.hitTestable(), findsNothing);
+    expect(search.hitTestable(), findsNothing);
+
+    await tester.drag(homeList(), const Offset(0, 100));
+    await tester.pumpAndSettle();
+    expect(greeting.hitTestable(), findsNothing);
+    expect(search.hitTestable(), findsOneWidget);
+    expect(tester.getTopLeft(search).dy, lessThan(searchTop));
+  });
+
+  testWidgets('at 200% text a 360×640 phone shows two whole cards', (
+    tester,
+  ) async {
+    await pumpHome(
+      tester,
+      items: [for (var i = 0; i < 3; i++) Item(id: 'i$i', name: 'Đồ số $i')],
+      size: const Size(360, 640),
+      textScale: 2,
+    );
+    await tester.drag(homeList(), const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('i1')));
+    await tester.pumpAndSettle();
+    final top = tester.getTopLeft(homeList()).dy;
+    final bottom = tester.getTopLeft(find.byType(NavigationBar)).dy;
+    final cards = find.byType(ItemCard);
+    final whole = [
+      for (var i = 0; i < cards.evaluate().length; i++)
+        tester.getRect(cards.at(i)),
+    ].where((r) => r.top >= top && r.bottom <= bottom);
+    expect(whole.length, greaterThanOrEqualTo(2));
   });
 
   group('bottom navigation', () {
