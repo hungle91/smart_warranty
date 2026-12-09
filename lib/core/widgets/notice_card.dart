@@ -89,13 +89,11 @@ class NoticeCard extends StatelessWidget {
                   ),
                 ),
                 if (onDismiss != null)
-                  IconTheme.merge(
-                    data: IconThemeData(color: fg),
-                    child: AppIconButton(
-                      label: dismissLabel!,
-                      icon: AppIcons.x,
-                      onPressed: onDismiss,
-                    ),
+                  AppIconButton(
+                    label: dismissLabel!,
+                    icon: AppIcons.x,
+                    color: fg,
+                    onPressed: onDismiss,
                   ),
               ],
             ),

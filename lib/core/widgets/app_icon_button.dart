@@ -9,16 +9,23 @@ class AppIconButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.color,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     if (!isComfort(context)) {
-      return IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed);
+      return IconButton(
+        tooltip: label,
+        icon: Icon(icon),
+        color: color,
+        onPressed: onPressed,
+      );
     }
     return Semantics(
       // Its own node, or a title next to it is read as part of the button.
@@ -42,12 +49,13 @@ class AppIconButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon),
+                Icon(icon, color: color),
                 Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: color),
                 ),
               ],
             ),

@@ -80,6 +80,11 @@ void main() {
     final size = tester.getSize(find.byType(IconButton));
     expect(size.width, greaterThanOrEqualTo(48));
     expect(size.height, greaterThanOrEqualTo(48));
+    final iconColor = tester.widget<IconButton>(find.byType(IconButton)).color;
+    expect(
+      iconColor,
+      buildTheme(Brightness.light).colorScheme.onPrimaryContainer,
+    );
     await tester.tap(find.byTooltip('Close'));
     expect(closed, 1);
   });
