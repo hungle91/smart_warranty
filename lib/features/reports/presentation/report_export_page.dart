@@ -105,7 +105,12 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
           failure is StorageFullFailure
               ? l.attachErrStorageFull
               : l.reportExportFailed,
-          action: SnackBarAction(label: l.actionRetry, onPressed: _export),
+          action: SnackBarAction(
+            label: l.actionRetry,
+            onPressed: () {
+              if (mounted) _export();
+            },
+          ),
         );
       case ExportCancelled():
         break;
