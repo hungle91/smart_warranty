@@ -2681,6 +2681,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scegli il tuo paese per vedere l\'assistenza del marchio.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Cambia';
+  }
+
+  @override
+  String get supportEditBrand => 'Modifica marca';
+
+  @override
   String get supportCountrySearch => 'Cerca paese';
 
   @override

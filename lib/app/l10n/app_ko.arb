@@ -755,6 +755,8 @@
   "supportOffline": "지원 연락처를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
   "supportCountry": "국가",
   "supportCountryNeeded": "브랜드 지원을 보려면 국가를 선택하세요.",
+  "supportCountryChange": "{country} · 변경",
+  "supportEditBrand": "브랜드 수정",
   "supportCountrySearch": "국가 검색",
   "supportChooseCountry": "국가 선택",
   "restoreStepFile": "파일",

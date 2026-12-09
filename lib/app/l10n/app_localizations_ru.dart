@@ -2666,6 +2666,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выберите страну, чтобы увидеть поддержку бренда.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Изменить';
+  }
+
+  @override
+  String get supportEditBrand => 'Изменить бренд';
+
+  @override
   String get supportCountrySearch => 'Поиск страны';
 
   @override

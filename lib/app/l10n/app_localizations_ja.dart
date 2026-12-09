@@ -2550,6 +2550,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get supportCountryNeeded => 'メーカーサポートを表示するには国を選択してください。';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · 変更';
+  }
+
+  @override
+  String get supportEditBrand => 'ブランドを編集';
+
+  @override
   String get supportCountrySearch => '国を検索';
 
   @override

@@ -2664,6 +2664,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose your country to see brand support.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Change';
+  }
+
+  @override
+  String get supportEditBrand => 'Edit brand';
+
+  @override
   String get supportCountrySearch => 'Search country';
 
   @override

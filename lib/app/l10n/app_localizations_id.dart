@@ -2630,6 +2630,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Pilih negara Anda untuk melihat dukungan merek.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Ubah';
+  }
+
+  @override
+  String get supportEditBrand => 'Ubah merek';
+
+  @override
   String get supportCountrySearch => 'Cari negara';
 
   @override

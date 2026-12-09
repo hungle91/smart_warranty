@@ -2619,6 +2619,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get supportCountryNeeded => 'Marka desteğini görmek için ülkeni seç.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Değiştir';
+  }
+
+  @override
+  String get supportEditBrand => 'Markayı düzenle';
+
+  @override
   String get supportCountrySearch => 'Ülke ara';
 
   @override

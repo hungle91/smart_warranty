@@ -755,6 +755,8 @@
   "supportOffline": "Kon het supportoverzicht niet laden. Controleer de verbinding en probeer het opnieuw.",
   "supportCountry": "Land",
   "supportCountryNeeded": "Kies je land om merkondersteuning te zien.",
+  "supportCountryChange": "{country} · Wijzigen",
+  "supportEditBrand": "Merk bewerken",
   "supportCountrySearch": "Land zoeken",
   "supportChooseCountry": "Land kiezen",
   "restoreStepFile": "Bestand",

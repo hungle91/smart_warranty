@@ -755,6 +755,8 @@
   "supportOffline": "โหลดสมุดรายชื่อฝ่ายสนับสนุนไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "supportCountry": "ประเทศ",
   "supportCountryNeeded": "เลือกประเทศของคุณเพื่อดูฝ่ายสนับสนุนของแบรนด์",
+  "supportCountryChange": "{country} · เปลี่ยน",
+  "supportEditBrand": "แก้ไขแบรนด์",
   "supportCountrySearch": "ค้นหาประเทศ",
   "supportChooseCountry": "เลือกประเทศ",
   "restoreStepFile": "ไฟล์",

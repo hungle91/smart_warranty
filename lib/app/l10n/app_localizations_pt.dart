@@ -2675,6 +2675,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Escolha seu país para ver o suporte da marca.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Alterar';
+  }
+
+  @override
+  String get supportEditBrand => 'Editar marca';
+
+  @override
   String get supportCountrySearch => 'Buscar país';
 
   @override

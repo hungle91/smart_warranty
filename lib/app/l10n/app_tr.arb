@@ -755,6 +755,8 @@
   "supportOffline": "Destek rehberi yüklenemedi. Bağlantını kontrol edip tekrar dene.",
   "supportCountry": "Ülke",
   "supportCountryNeeded": "Marka desteğini görmek için ülkeni seç.",
+  "supportCountryChange": "{country} · Değiştir",
+  "supportEditBrand": "Markayı düzenle",
   "supportCountrySearch": "Ülke ara",
   "supportChooseCountry": "Ülke seç",
   "restoreStepFile": "Dosya",

@@ -1233,6 +1233,8 @@
   "supportOffline": "Không tải được danh bạ hỗ trợ. Kiểm tra kết nối rồi thử lại.",
   "supportCountry": "Quốc gia",
   "supportCountryNeeded": "Chọn quốc gia của bạn để xem hỗ trợ hãng.",
+  "supportCountryChange": "{country} · Đổi",
+  "supportEditBrand": "Sửa hãng",
   "supportCountrySearch": "Tìm quốc gia",
   "supportChooseCountry": "Chọn quốc gia",
   "restoreStepFile": "Tệp",

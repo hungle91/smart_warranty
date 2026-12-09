@@ -2550,6 +2550,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get supportCountryNeeded => '브랜드 지원을 보려면 국가를 선택하세요.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · 변경';
+  }
+
+  @override
+  String get supportEditBrand => '브랜드 수정';
+
+  @override
   String get supportCountrySearch => '국가 검색';
 
   @override

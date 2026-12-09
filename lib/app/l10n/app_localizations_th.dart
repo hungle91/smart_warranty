@@ -2609,6 +2609,14 @@ class AppLocalizationsTh extends AppLocalizations {
       'เลือกประเทศของคุณเพื่อดูฝ่ายสนับสนุนของแบรนด์';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · เปลี่ยน';
+  }
+
+  @override
+  String get supportEditBrand => 'แก้ไขแบรนด์';
+
+  @override
   String get supportCountrySearch => 'ค้นหาประเทศ';
 
   @override

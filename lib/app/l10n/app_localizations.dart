@@ -4550,6 +4550,18 @@ abstract class AppLocalizations {
   /// **'Choose your country to see brand support.'**
   String get supportCountryNeeded;
 
+  /// No description provided for @supportCountryChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{country} · Change'**
+  String supportCountryChange(String country);
+
+  /// No description provided for @supportEditBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit brand'**
+  String get supportEditBrand;
+
   /// No description provided for @supportCountrySearch.
   ///
   /// In en, this message translates to:

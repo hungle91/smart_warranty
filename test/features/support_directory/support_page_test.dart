@@ -129,6 +129,18 @@ void main() {
   testWidgets('says when the brand is not listed', (tester) async {
     await pump(tester, brand: 'Sony');
     expect(find.text('Chưa có thông tin hỗ trợ cho Sony.'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Chọn quốc gia'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Sửa hãng'), findsOneWidget);
+  });
+
+  testWidgets('shows the country being viewed, and Change opens the list', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.text('Việt Nam · Đổi'), findsOneWidget);
+    await tester.tap(find.text('Việt Nam · Đổi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tìm quốc gia'), findsOneWidget);
   });
 
   testWidgets('marks data that could not be refreshed', (tester) async {

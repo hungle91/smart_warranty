@@ -2677,6 +2677,14 @@ class AppLocalizationsNl extends AppLocalizations {
       'Kies je land om merkondersteuning te zien.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Wijzigen';
+  }
+
+  @override
+  String get supportEditBrand => 'Merk bewerken';
+
+  @override
   String get supportCountrySearch => 'Land zoeken';
 
   @override

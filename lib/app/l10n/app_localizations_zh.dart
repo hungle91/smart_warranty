@@ -2528,6 +2528,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportCountryNeeded => '选择你所在的国家/地区以查看品牌售后。';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · 更改';
+  }
+
+  @override
+  String get supportEditBrand => '编辑品牌';
+
+  @override
   String get supportCountrySearch => '搜索国家/地区';
 
   @override
@@ -5184,6 +5192,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get supportCountryNeeded => '選擇你所在的國家/地區以查看品牌售後服務。';
+
+  @override
+  String supportCountryChange(String country) {
+    return '$country · 變更';
+  }
+
+  @override
+  String get supportEditBrand => '編輯品牌';
 
   @override
   String get supportCountrySearch => '搜尋國家/地區';

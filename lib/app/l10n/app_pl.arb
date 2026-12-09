@@ -755,6 +755,8 @@
   "supportOffline": "Nie udało się wczytać katalogu wsparcia. Sprawdź połączenie i spróbuj ponownie.",
   "supportCountry": "Kraj",
   "supportCountryNeeded": "Wybierz kraj, aby zobaczyć wsparcie producenta.",
+  "supportCountryChange": "{country} · Zmień",
+  "supportEditBrand": "Edytuj markę",
   "supportCountrySearch": "Szukaj kraju",
   "supportChooseCountry": "Wybierz kraj",
   "restoreStepFile": "Plik",

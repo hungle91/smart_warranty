@@ -2693,6 +2693,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wähle dein Land, um den Herstellersupport zu sehen.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Ändern';
+  }
+
+  @override
+  String get supportEditBrand => 'Marke bearbeiten';
+
+  @override
   String get supportCountrySearch => 'Land suchen';
 
   @override

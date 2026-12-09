@@ -2653,6 +2653,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportCountryNeeded => 'اختر بلدك لعرض دعم العلامة التجارية.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · تغيير';
+  }
+
+  @override
+  String get supportEditBrand => 'تعديل العلامة التجارية';
+
+  @override
   String get supportCountrySearch => 'ابحث عن بلد';
 
   @override

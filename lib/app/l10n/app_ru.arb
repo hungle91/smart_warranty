@@ -755,6 +755,8 @@
   "supportOffline": "Не удалось загрузить справочник поддержки. Проверьте подключение и повторите попытку.",
   "supportCountry": "Страна",
   "supportCountryNeeded": "Выберите страну, чтобы увидеть поддержку бренда.",
+  "supportCountryChange": "{country} · Изменить",
+  "supportEditBrand": "Изменить бренд",
   "supportCountrySearch": "Поиск страны",
   "supportChooseCountry": "Выбрать страну",
   "restoreStepFile": "Файл",

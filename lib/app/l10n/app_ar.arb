@@ -755,6 +755,8 @@
   "supportOffline": "تعذر تحميل دليل الدعم. تحقق من اتصالك وحاول مرة أخرى.",
   "supportCountry": "البلد",
   "supportCountryNeeded": "اختر بلدك لعرض دعم العلامة التجارية.",
+  "supportCountryChange": "{country} · تغيير",
+  "supportEditBrand": "تعديل العلامة التجارية",
   "supportCountrySearch": "ابحث عن بلد",
   "supportChooseCountry": "اختر البلد",
   "restoreStepFile": "الملف",

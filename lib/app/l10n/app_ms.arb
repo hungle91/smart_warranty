@@ -755,6 +755,8 @@
   "supportOffline": "Direktori sokongan tidak dapat dimuatkan. Semak sambungan dan cuba lagi.",
   "supportCountry": "Negara",
   "supportCountryNeeded": "Pilih negara anda untuk melihat sokongan jenama.",
+  "supportCountryChange": "{country} · Tukar",
+  "supportEditBrand": "Sunting jenama",
   "supportCountrySearch": "Cari negara",
   "supportChooseCountry": "Pilih negara",
   "restoreStepFile": "Fail",

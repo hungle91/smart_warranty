@@ -755,6 +755,8 @@
   "supportOffline": "无法加载售后目录。请检查网络后重试。",
   "supportCountry": "国家/地区",
   "supportCountryNeeded": "选择你所在的国家/地区以查看品牌售后。",
+  "supportCountryChange": "{country} · 更改",
+  "supportEditBrand": "编辑品牌",
   "supportCountrySearch": "搜索国家/地区",
   "supportChooseCountry": "选择国家/地区",
   "restoreStepFile": "文件",

@@ -755,6 +755,8 @@
   "supportOffline": "Support-Verzeichnis konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.",
   "supportCountry": "Land",
   "supportCountryNeeded": "Wähle dein Land, um den Herstellersupport zu sehen.",
+  "supportCountryChange": "{country} · Ändern",
+  "supportEditBrand": "Marke bearbeiten",
   "supportCountrySearch": "Land suchen",
   "supportChooseCountry": "Land wählen",
   "restoreStepFile": "Datei",

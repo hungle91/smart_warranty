@@ -755,6 +755,8 @@
   "supportOffline": "Impossibile caricare l'elenco di assistenza. Controlla la connessione e riprova.",
   "supportCountry": "Paese",
   "supportCountryNeeded": "Scegli il tuo paese per vedere l'assistenza del marchio.",
+  "supportCountryChange": "{country} · Cambia",
+  "supportEditBrand": "Modifica marca",
   "supportCountrySearch": "Cerca paese",
   "supportChooseCountry": "Scegli paese",
   "restoreStepFile": "File",

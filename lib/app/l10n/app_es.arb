@@ -755,6 +755,8 @@
   "supportOffline": "No se pudo cargar el directorio de soporte. Comprueba la conexión e inténtalo de nuevo.",
   "supportCountry": "País",
   "supportCountryNeeded": "Elige tu país para ver el soporte de la marca.",
+  "supportCountryChange": "{country} · Cambiar",
+  "supportEditBrand": "Editar marca",
   "supportCountrySearch": "Buscar país",
   "supportChooseCountry": "Elegir país",
   "restoreStepFile": "Archivo",

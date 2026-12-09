@@ -2632,6 +2632,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'ब्रांड सहायता देखने के लिए अपना देश चुनें।';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · बदलें';
+  }
+
+  @override
+  String get supportEditBrand => 'ब्रांड संपादित करें';
+
+  @override
   String get supportCountrySearch => 'देश खोजें';
 
   @override

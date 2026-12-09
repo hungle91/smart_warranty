@@ -2586,6 +2586,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn quốc gia của bạn để xem hỗ trợ hãng.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Đổi';
+  }
+
+  @override
+  String get supportEditBrand => 'Sửa hãng';
+
+  @override
   String get supportCountrySearch => 'Tìm quốc gia';
 
   @override

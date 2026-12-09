@@ -2630,6 +2630,14 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pilih negara anda untuk melihat sokongan jenama.';
 
   @override
+  String supportCountryChange(String country) {
+    return '$country · Tukar';
+  }
+
+  @override
+  String get supportEditBrand => 'Sunting jenama';
+
+  @override
   String get supportCountrySearch => 'Cari negara';
 
   @override

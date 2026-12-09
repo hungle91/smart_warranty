@@ -1646,6 +1646,15 @@
   "supportOffline": "Couldn't load the support directory. Check your connection and try again.",
   "supportCountry": "Country",
   "supportCountryNeeded": "Choose your country to see brand support.",
+  "supportCountryChange": "{country} · Change",
+  "@supportCountryChange": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "supportEditBrand": "Edit brand",
   "supportCountrySearch": "Search country",
   "supportChooseCountry": "Choose country",
   "restoreStepFile": "File",

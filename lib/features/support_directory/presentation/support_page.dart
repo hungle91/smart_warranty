@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -13,6 +14,7 @@ import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/providers.dart';
 import '../application/support_loader.dart';
+import '../domain/countries.dart';
 import '../domain/support_directory.dart';
 import '../providers.dart';
 import 'support_country_picker.dart';
@@ -62,7 +64,12 @@ class SupportPage extends ConsumerWidget {
                 child: Text(l.supportChooseCountry),
               ),
             )
-          : _Lookup(country: country, brand: brand),
+          : _Lookup(
+              country: country,
+              brand: brand,
+              itemId: itemId,
+              onChangeCountry: () => _pickCountry(context, ref),
+            ),
     );
   }
 
@@ -78,10 +85,17 @@ class SupportPage extends ConsumerWidget {
 }
 
 class _Lookup extends ConsumerWidget {
-  const _Lookup({required this.country, required this.brand});
+  const _Lookup({
+    required this.country,
+    required this.brand,
+    required this.itemId,
+    required this.onChangeCountry,
+  });
 
   final String country;
   final String brand;
+  final String itemId;
+  final VoidCallback onChangeCountry;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -99,6 +113,9 @@ class _Lookup extends ConsumerWidget {
       AsyncData(value: SupportReady() && final ready) => _Ready(
         ready: ready,
         brand: brand,
+        country: country,
+        itemId: itemId,
+        onChangeCountry: onChangeCountry,
       ),
       AsyncData(value: SupportNotPublished()) => EmptyState(
         icon: AppIcons.headset,
@@ -115,10 +132,19 @@ class _Lookup extends ConsumerWidget {
 }
 
 class _Ready extends ConsumerWidget {
-  const _Ready({required this.ready, required this.brand});
+  const _Ready({
+    required this.ready,
+    required this.brand,
+    required this.country,
+    required this.itemId,
+    required this.onChangeCountry,
+  });
 
   final SupportReady ready;
   final String brand;
+  final String country;
+  final String itemId;
+  final VoidCallback onChangeCountry;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -137,15 +163,35 @@ class _Ready extends ConsumerWidget {
       style: muted,
     );
     if (contact == null) {
-      return ListView(
-        padding: const EdgeInsets.all(Space.lg),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l.supportNoBrand(brand), style: theme.textTheme.titleMedium),
-          const SizedBox(height: Space.lg),
-          source,
+          Expanded(
+            child: EmptyState(
+              icon: AppIcons.headset,
+              title: l.supportNoBrand(brand),
+              action: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: Space.sm,
+                runSpacing: Space.sm,
+                children: [
+                  FilledButton.tonal(
+                    onPressed: onChangeCountry,
+                    child: Text(l.supportChooseCountry),
+                  ),
+                  FilledButton.tonal(
+                    onPressed: () => context.push('/item/$itemId/edit'),
+                    child: Text(l.supportEditBrand),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(padding: const EdgeInsets.all(Space.lg), child: source),
         ],
       );
     }
+    final countryName = supportCountryByCode(country)?.native ?? country;
     final open = ref.read(urlLauncherProvider);
     Future<void> launch(Uri uri) async {
       final messenger = ScaffoldMessenger.of(context);
@@ -159,7 +205,25 @@ class _Ready extends ConsumerWidget {
       padding: const EdgeInsets.all(Space.lg),
       children: [
         Text(brand, style: theme.textTheme.titleLarge),
-        const SizedBox(height: Space.lg),
+        Semantics(
+          button: true,
+          child: InkWell(
+            onTap: onChangeCountry,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  l.supportCountryChange(countryName),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: Space.sm),
         if (phones.isNotEmpty) ...[
           FilledButton.icon(
             style: primaryActionStyle,

@@ -755,6 +755,8 @@
   "supportOffline": "サポート窓口一覧を読み込めませんでした。接続を確認して再試行してください。",
   "supportCountry": "国",
   "supportCountryNeeded": "メーカーサポートを表示するには国を選択してください。",
+  "supportCountryChange": "{country} · 変更",
+  "supportEditBrand": "ブランドを編集",
   "supportCountrySearch": "国を検索",
   "supportChooseCountry": "国を選択",
   "restoreStepFile": "ファイル",

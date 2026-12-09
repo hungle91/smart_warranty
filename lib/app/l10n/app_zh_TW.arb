@@ -755,6 +755,8 @@
   "supportOffline": "無法載入售後服務目錄。請檢查網路連線後再試一次。",
   "supportCountry": "國家/地區",
   "supportCountryNeeded": "選擇你所在的國家/地區以查看品牌售後服務。",
+  "supportCountryChange": "{country} · 變更",
+  "supportEditBrand": "編輯品牌",
   "supportCountrySearch": "搜尋國家/地區",
   "supportChooseCountry": "選擇國家/地區",
   "restoreStepFile": "檔案",
