@@ -88,6 +88,7 @@ class LabeledField extends StatelessWidget {
     this.large = false,
     this.requiredHint,
     this.mergeSemantics = true,
+    this.oneLineLabel = false,
   });
 
   final String label;
@@ -98,6 +99,10 @@ class LabeledField extends StatelessWidget {
   /// Off for a child with its own controls (a menu with an expand button),
   /// so they stay separate nodes.
   final bool mergeSemantics;
+
+  /// Ends a long label with an ellipsis so the box lines up with its
+  /// neighbour's; the merged semantics still read the whole [label].
+  final bool oneLineLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -141,6 +146,8 @@ class LabeledField extends StatelessWidget {
                 ],
               ),
               style: base,
+              maxLines: oneLineLabel ? 1 : null,
+              overflow: oneLineLabel ? TextOverflow.ellipsis : null,
             ),
           ),
         ),
@@ -258,30 +265,32 @@ class MoneyField extends StatelessWidget {
         ),
       ),
     );
-    final priceField = LabeledField(label: label, child: price);
-    final currencyField = LabeledField(
-      label: AppLocalizations.of(context).fieldCurrency,
-      child: picker,
-    );
+    final currencyLabel = AppLocalizations.of(context).fieldCurrency;
     // Beside the price, the picker is too narrow at large text.
     if (textScaleAtLeast(context, 1.3)) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          priceField,
+          LabeledField(label: label, child: price),
           const SizedBox(height: Space.md),
-          currencyField,
+          LabeledField(label: currencyLabel, child: picker),
         ],
       );
     }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: priceField),
+        Expanded(
+          child: LabeledField(label: label, oneLineLabel: true, child: price),
+        ),
         const SizedBox(width: 12),
         SizedBox(
           width: MediaQuery.textScalerOf(context).scale(104),
-          child: currencyField,
+          child: LabeledField(
+            label: currencyLabel,
+            oneLineLabel: true,
+            child: picker,
+          ),
         ),
       ],
     );

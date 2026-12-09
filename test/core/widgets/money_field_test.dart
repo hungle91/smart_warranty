@@ -55,6 +55,7 @@ void main() {
     final price = tester.getRect(find.byType(TextField));
     final currency = tester.getRect(_currencyBox);
     expect(currency.left, greaterThanOrEqualTo(price.right));
+    expect(currency.top, price.top);
   });
 
   for (final scale in [1.0, 2.0]) {
