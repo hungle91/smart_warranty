@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
-import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../application/restore_wizard_controller.dart';
 import '../domain/restore.dart';
@@ -12,13 +11,93 @@ import '../../../core/widgets/step_progress.dart';
 import 'backup_widgets.dart';
 import '../../../core/widgets/form_widgets.dart';
 
-class RestoreWizardPage extends ConsumerWidget {
+class RestoreWizardPage extends ConsumerStatefulWidget {
   const RestoreWizardPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RestoreWizardPage> createState() => _RestoreWizardPageState();
+}
+
+class _RestoreWizardPageState extends ConsumerState<RestoreWizardPage> {
+  final _password = TextEditingController();
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Widget? _bar(RestoreWizardState state, AppLocalizations l) {
+    final controller = ref.read(restoreWizardProvider.notifier);
+    void close() => context.pop();
+    return switch (state.stage) {
+      RestoreStage.pick => PrimaryBar(
+        docked: true,
+        saving: false,
+        label: l.restoreChooseFile,
+        onPressed: controller.pickFile,
+        secondaryLabel: l.actionCancel,
+        onSecondary: close,
+      ),
+      RestoreStage.password => PrimaryBar(
+        docked: true,
+        saving: state.opening,
+        label: l.restoreOpen,
+        onPressed: () => controller.open(_password.text),
+        secondaryLabel: l.backupBack,
+        onSecondary: state.opening ? null : controller.back,
+      ),
+      RestoreStage.preview => PrimaryBar(
+        docked: true,
+        saving: false,
+        label: l.restoreAction,
+        onPressed: controller.apply,
+        secondaryLabel: l.backupBack,
+        onSecondary: controller.back,
+      ),
+      RestoreStage.working => null,
+      RestoreStage.done when state.summary != null => PrimaryBar(
+        docked: true,
+        saving: false,
+        label: l.backupDone,
+        onPressed: () => state.finishedOnboarding ? context.go('/') : close(),
+      ),
+      RestoreStage.done => switch (state.recovery ?? RestoreRecovery.none) {
+        RestoreRecovery.retry => PrimaryBar(
+          docked: true,
+          saving: false,
+          label: l.actionRetry,
+          onPressed: controller.retry,
+          secondaryLabel: l.actionClose,
+          onSecondary: close,
+        ),
+        RestoreRecovery.chooseOther => PrimaryBar(
+          docked: true,
+          saving: false,
+          label: l.restoreChooseOther,
+          onPressed: controller.chooseOther,
+          secondaryLabel: l.actionClose,
+          onSecondary: close,
+        ),
+        RestoreRecovery.none => PrimaryBar(
+          docked: true,
+          saving: false,
+          label: l.actionClose,
+          onPressed: close,
+        ),
+      },
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(restoreWizardProvider);
+    ref.listen(restoreWizardProvider.select((s) => s.stage), (prev, next) {
+      if (prev == RestoreStage.password && next != RestoreStage.password) {
+        _password.clear();
+      }
+    });
     final goesHome =
         state.stage == RestoreStage.done && state.finishedOnboarding;
     // While the file is opening, Back leaves the wizard as before.
@@ -44,7 +123,10 @@ class RestoreWizardPage extends ConsumerWidget {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(l.restoreTitle)),
+        appBar: AppBar(
+          title: Text(l.restoreTitle),
+          automaticallyImplyLeading: state.stage != RestoreStage.working,
+        ),
         body: ListView(
           padding: const EdgeInsets.all(Space.lg),
           children: [
@@ -54,13 +136,17 @@ class RestoreWizardPage extends ConsumerWidget {
             ],
             switch (state.stage) {
               RestoreStage.pick => _PickStep(state: state),
-              RestoreStage.password => _PasswordStep(state: state),
+              RestoreStage.password => _PasswordStep(
+                state: state,
+                password: _password,
+              ),
               RestoreStage.preview => _PreviewStep(state: state),
               RestoreStage.working => _WorkingStep(state: state),
               RestoreStage.done => _DoneStep(state: state),
             },
           ],
         ),
+        bottomNavigationBar: _bar(state, l),
       ),
     );
   }
@@ -94,35 +180,23 @@ class _PickStep extends ConsumerWidget {
           const SizedBox(height: Space.lg),
         ],
         Text(l.restoreChoosePrompt),
-        const SizedBox(height: Space.xl),
-        FilledButton(
-          style: primaryActionStyle,
-          onPressed: ref.read(restoreWizardProvider.notifier).pickFile,
-          child: Text(l.restoreChooseFile),
-        ),
       ],
     );
   }
 }
 
 class _PasswordStep extends ConsumerStatefulWidget {
-  const _PasswordStep({required this.state});
+  const _PasswordStep({required this.state, required this.password});
 
   final RestoreWizardState state;
+  final TextEditingController password;
 
   @override
   ConsumerState<_PasswordStep> createState() => _PasswordStepState();
 }
 
 class _PasswordStepState extends ConsumerState<_PasswordStep> {
-  final _password = TextEditingController();
   var _visible = false;
-
-  @override
-  void dispose() {
-    _password.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +221,7 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           label: l.backupPasswordLabel,
           child: TextField(
             key: const Key('restore-password'),
-            controller: _password,
+            controller: widget.password,
             obscureText: !_visible,
             autofillHints: const [AutofillHints.password],
             enableSuggestions: false,
@@ -170,18 +244,6 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
                       : null,
                 ),
           ),
-        ),
-        const SizedBox(height: Space.xl),
-        FilledButton(
-          onPressed: state.opening
-              ? null
-              : () => controller.open(_password.text),
-          child: state.opening
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(l.restoreOpen),
         ),
       ],
     );
@@ -237,12 +299,6 @@ class _PreviewStep extends ConsumerWidget {
           title: Text(l.restoreUpdateExisting),
           value: state.replaceIfNewer,
           onChanged: controller.setReplaceIfNewer,
-        ),
-        const SizedBox(height: Space.xl),
-        FilledButton(
-          style: primaryActionStyle,
-          onPressed: controller.apply,
-          child: Text(l.restoreAction),
         ),
       ],
     );
@@ -305,57 +361,24 @@ class _WorkingStep extends StatelessWidget {
   }
 }
 
-class _DoneStep extends ConsumerWidget {
+class _DoneStep extends StatelessWidget {
   const _DoneStep({required this.state});
 
   final RestoreWizardState state;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final summary = state.summary;
     if (summary == null) {
-      final controller = ref.read(restoreWizardProvider.notifier);
       final recovery = state.recovery ?? RestoreRecovery.none;
-      void close() => context.pop();
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          WarningCard(
-            text: isStorageFull(state.failure)
-                ? l.restoreFailedStorage
-                : recovery == RestoreRecovery.chooseOther
-                ? _fileErrorText(l, state.fileError ?? RestoreError.corrupted)
-                : l.restoreFailed,
-          ),
-          const SizedBox(height: Space.xl),
-          switch (recovery) {
-            RestoreRecovery.retry => FilledButton(
-              style: primaryActionStyle,
-              onPressed: controller.retry,
-              child: Text(l.actionRetry),
-            ),
-            RestoreRecovery.chooseOther => FilledButton(
-              style: primaryActionStyle,
-              onPressed: controller.chooseOther,
-              child: Text(l.restoreChooseOther),
-            ),
-            RestoreRecovery.none => FilledButton(
-              style: primaryActionStyle,
-              onPressed: close,
-              child: Text(l.actionClose),
-            ),
-          },
-          if (recovery != RestoreRecovery.none) ...[
-            const SizedBox(height: Space.sm),
-            OutlinedButton(
-              style: primaryActionStyle,
-              onPressed: close,
-              child: Text(l.actionClose),
-            ),
-          ],
-        ],
+      return WarningCard(
+        text: isStorageFull(state.failure)
+            ? l.restoreFailedStorage
+            : recovery == RestoreRecovery.chooseOther
+            ? _fileErrorText(l, state.fileError ?? RestoreError.corrupted)
+            : l.restoreFailed,
       );
     }
     return Column(
@@ -373,13 +396,6 @@ class _DoneStep extends ConsumerWidget {
         if (summary.skippedAttachments > 0)
           Text(l.restoreDoneFiles(summary.skippedAttachments)),
         if (summary.damaged > 0) Text(l.restoreDamaged(summary.damaged)),
-        const SizedBox(height: Space.xl),
-        FilledButton(
-          style: primaryActionStyle,
-          onPressed: () =>
-              state.finishedOnboarding ? context.go('/') : context.pop(),
-          child: Text(l.backupDone),
-        ),
       ],
     );
   }
