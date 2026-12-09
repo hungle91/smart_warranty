@@ -325,6 +325,11 @@ void main() {
         const Offset(0, -1500),
       );
       await tester.pumpAndSettle();
+      await tester.drag(
+        find.byKey(const PageStorageKey('home-list')),
+        const Offset(0, 100),
+      );
+      await tester.pumpAndSettle();
       await search(tester, 'zzz');
       expect(find.text('Không tìm thấy đồ nào'), findsOneWidget);
       expect(find.text('Chào buổi sáng').hitTestable(), findsOneWidget);

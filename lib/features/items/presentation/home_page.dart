@@ -172,10 +172,11 @@ class _HomePageState extends ConsumerState<HomePage> {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        // With a list on screen, only the search stays put: at large text the
-        // greeting and banner would leave room for barely one card. The no
-        // match state shares this scroll view so typing keeps the search's
-        // focus when the results run out.
+        // With a list on screen nothing stays put: at large text a fixed
+        // greeting, banner or search leaves room for barely one card, so the
+        // search comes back on any scroll up instead. The no match state
+        // shares this scroll view so typing keeps the search's focus when the
+        // results run out.
         child: showBar && !openFailed && !unreadable
             ? NotificationListener<ScrollNotification>(
                 onNotification: _onScroll,
@@ -183,7 +184,13 @@ class _HomePageState extends ConsumerState<HomePage> {
                   key: const PageStorageKey('home-list'),
                   slivers: [
                     SliverToBoxAdapter(child: header),
-                    PinnedHeaderSliver(
+                    SliverFloatingHeader(
+                      animationStyle: AnimationStyle(
+                        duration: motionDuration(context, Motion.base),
+                        reverseDuration: motionDuration(context, Motion.base),
+                        curve: Motion.curve,
+                        reverseCurve: Motion.curve,
+                      ),
                       child: ColoredBox(
                         color: Theme.of(context).scaffoldBackgroundColor,
                         child: const HomeSearchBar(),

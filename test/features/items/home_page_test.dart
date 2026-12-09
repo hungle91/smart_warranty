@@ -527,7 +527,7 @@ void main() {
   });
 
   testWidgets('the greeting and the key reset banner scroll away, the search '
-      'stays on top', (tester) async {
+      'comes back on a scroll up', (tester) async {
     await pumpHome(
       tester,
       items: manyItems(),
@@ -545,6 +545,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(greeting.hitTestable(), findsNothing);
     expect(banner.hitTestable(), findsNothing);
+    expect(search.hitTestable(), findsNothing);
+
+    await tester.drag(homeList(), const Offset(0, 100));
+    await tester.pumpAndSettle();
+    expect(greeting.hitTestable(), findsNothing);
     expect(search.hitTestable(), findsOneWidget);
     expect(tester.getTopLeft(search).dy, lessThan(searchTop));
   });
@@ -562,7 +567,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('i1')));
     await tester.pumpAndSettle();
-    final top = tester.getBottomLeft(find.byType(SearchBar)).dy;
+    final top = tester.getTopLeft(homeList()).dy;
     final bottom = tester.getTopLeft(find.byType(NavigationBar)).dy;
     final cards = find.byType(ItemCard);
     final whole = [
