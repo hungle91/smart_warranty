@@ -117,6 +117,7 @@ class ItemCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: Space.md,
+              // Denser than the 12 dp grid so a list shows more cards.
               vertical: 10,
             ),
             child: Row(

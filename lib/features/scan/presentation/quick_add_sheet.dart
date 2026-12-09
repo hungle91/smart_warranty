@@ -214,7 +214,7 @@ class _ScanReceiptTile extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             color: scheme.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(Radii.sm),
+            borderRadius: BorderRadius.circular(Radii.full),
           ),
           child: Text(
             l.quickAddOcrBadge(n),

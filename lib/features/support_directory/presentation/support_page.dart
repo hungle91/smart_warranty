@@ -39,7 +39,7 @@ class SupportPage extends ConsumerWidget {
             icon: AppIcons.globe,
             onPressed: () => _pickCountry(context, ref),
           ),
-          const SizedBox(width: Space.lg),
+          const SizedBox(width: Space.xs),
         ],
       ),
       body: watched.hasError

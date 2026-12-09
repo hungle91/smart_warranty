@@ -37,7 +37,7 @@ class SettingsPage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(
             Space.lg,
-            20,
+            Space.pageTop,
             Space.lg,
             Space.lg,
           ),

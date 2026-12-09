@@ -117,13 +117,13 @@ void main() {
     expect(find.text('Quay lại'), findsOneWidget);
   });
 
-  testWidgets('the country label keeps 16 dp from the edge in Comfort View', (
+  testWidgets('the country label keeps 4 dp from the edge in Comfort View', (
     tester,
   ) async {
     await pump(tester, comfort: true);
     final label = tester.getRect(find.text('Quốc gia'));
     final width = tester.view.physicalSize.width / tester.view.devicePixelRatio;
-    expect(width - label.right, greaterThanOrEqualTo(16));
+    expect(width - label.right, greaterThanOrEqualTo(4));
   });
 
   testWidgets('says when the brand is not listed', (tester) async {

@@ -324,7 +324,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
               ),
               actions: [
                 add,
-                const SizedBox(width: Space.sm),
+                const SizedBox(width: Space.xs),
               ],
             ),
       body: SafeArea(
@@ -342,7 +342,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                 child: Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(
                     Space.lg,
-                    20,
+                    Space.pageTop,
                     Space.lg,
                     0,
                   ),

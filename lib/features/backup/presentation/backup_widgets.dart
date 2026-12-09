@@ -98,7 +98,10 @@ class _Banner extends StatelessWidget {
         borderRadius: BorderRadius.circular(Radii.lg),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: 14),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.lg,
+          vertical: Space.md,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
