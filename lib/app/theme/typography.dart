@@ -24,6 +24,12 @@ const textTheme = TextTheme(
     height: 24 / 16,
     fontWeight: FontWeight.w600,
   ),
+  titleSmall: TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.1,
+  ),
   bodyLarge: TextStyle(
     fontSize: 16,
     height: 24 / 16,

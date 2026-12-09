@@ -112,6 +112,7 @@ Tối thiểu 14 sp cho chữ phụ, 16 sp cho body. Hỗ trợ text scale hệ 
 | `headlineSmall` | 24 / 32 | 700 | Tiêu đề màn hình |
 | `titleLarge` | 22 / 28 | 600 | AppBar, tên item ở chi tiết |
 | `titleMedium` | 16 / 24 | 600 | Tên item trong list, tiêu đề card |
+| `titleSmall` | 14 / 20 | 600 | Tiêu đề nhóm/mục con, letterSpacing 0.1 |
 | `bodyLarge` | 16 / 24 | 400 | Nội dung, input |
 | `bodyMedium` | 14 / 20 | 400 | Mô tả phụ, metadata |
 | `labelLarge` | 14 / 20 | 600 | Nút, nhãn ô nhập, nhãn ngắn trong thẻ |
