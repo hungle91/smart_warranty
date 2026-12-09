@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/widgets/notice_card.dart';
 import '../application/key_reset_notice.dart';
 
 class KeyResetBanner extends ConsumerWidget {
@@ -16,36 +17,18 @@ class KeyResetBanner extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(top: Space.sm),
-      child: Padding(
-        padding: const EdgeInsets.all(Space.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l.keyResetBannerTitle,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  tooltip: l.backupBannerDismiss,
-                  icon: const Icon(AppIcons.x),
-                  onPressed: ref.read(keyResetNoticeProvider.notifier).dismiss,
-                ),
-              ],
-            ),
-            Text(l.keyResetBannerBody),
-            const SizedBox(height: Space.md),
-            FilledButton.tonal(
-              onPressed: () => context.push('/restore'),
-              child: Text(l.restoreAction),
-            ),
-          ],
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.sm),
+      child: NoticeCard(
+        icon: AppIcons.lock,
+        tone: NoticeTone.error,
+        title: l.keyResetBannerTitle,
+        body: l.keyResetBannerBody,
+        dismissLabel: l.backupBannerDismiss,
+        onDismiss: ref.read(keyResetNoticeProvider.notifier).dismiss,
+        action: FilledButton.tonal(
+          onPressed: () => context.push('/restore'),
+          child: Text(l.restoreAction),
         ),
       ),
     );

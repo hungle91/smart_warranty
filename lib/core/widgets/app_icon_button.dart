@@ -14,16 +14,23 @@ class AppIconButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.color,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     if (!isComfort(context)) {
-      return IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed);
+      return IconButton(
+        tooltip: label,
+        icon: Icon(icon),
+        color: color,
+        onPressed: onPressed,
+      );
     }
     return Semantics(
       // Its own node, or a title next to it is read as part of the button.
@@ -36,7 +43,7 @@ class AppIconButton extends StatelessWidget {
       child: InkWell(
         onTap: onPressed,
         borderRadius: _comfortRadius,
-        child: _LabeledIcon(icon: icon, label: label),
+        child: _LabeledIcon(icon: icon, label: label, color: color),
       ),
     );
   }
@@ -108,10 +115,11 @@ class _AppMenuButtonState<T> extends State<AppMenuButton<T>> {
 }
 
 class _LabeledIcon extends StatelessWidget {
-  const _LabeledIcon({required this.icon, required this.label});
+  const _LabeledIcon({required this.icon, required this.label, this.color});
 
   final IconData icon;
   final String label;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -130,12 +138,13 @@ class _LabeledIcon extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon),
+              Icon(icon, color: color),
               Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: color),
               ),
             ],
           ),

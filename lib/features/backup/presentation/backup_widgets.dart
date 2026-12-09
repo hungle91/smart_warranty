@@ -3,9 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
-import '../../../app/theme/spacing.dart';
-import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/notice_card.dart';
 
 enum WarningTone { error, caution }
 
@@ -28,24 +27,14 @@ class WarningCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final (fg, bg, icon) = switch (tone) {
-      WarningTone.error => (
-        theme.colorScheme.onErrorContainer,
-        theme.colorScheme.errorContainer,
-        AppIcons.warningCircle,
-      ),
-      WarningTone.caution => (
-        theme.extension<StatusColors>()!.expiringSoon.fg,
-        theme.extension<StatusColors>()!.expiringSoon.bg,
-        AppIcons.warning,
-      ),
+    final (noticeTone, icon) = switch (tone) {
+      WarningTone.error => (NoticeTone.error, AppIcons.warningCircle),
+      WarningTone.caution => (NoticeTone.caution, AppIcons.warning),
     };
-    return _Banner(
+    return NoticeCard(
       icon: icon,
-      text: text,
-      fg: fg,
-      bg: bg,
+      tone: noticeTone,
+      body: text,
       strong: strong,
       action: action,
     );
@@ -60,65 +49,7 @@ class NoteCard extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return _Banner(
-      icon: icon,
-      text: text,
-      fg: scheme.onPrimaryContainer,
-      bg: scheme.primaryContainer,
-    );
-  }
-}
-
-class _Banner extends StatelessWidget {
-  const _Banner({
-    required this.icon,
-    required this.text,
-    required this.fg,
-    required this.bg,
-    this.strong = false,
-    this.action,
-  });
-
-  final IconData icon;
-  final String text;
-  final Color fg;
-  final Color bg;
-  final bool strong;
-  final Widget? action;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyMedium!
-        .copyWith(color: fg, fontWeight: strong ? FontWeight.w600 : null);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(Radii.lg),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.lg,
-          vertical: Space.md,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(icon, color: fg),
-                const SizedBox(width: Space.md),
-                Expanded(child: Text(text, style: style)),
-              ],
-            ),
-            if (action != null) ...[const SizedBox(height: Space.md), action!],
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NoticeCard(icon: icon, body: text);
 }
 
 /// Units stay Latin (KB/MB/GB are universal); the number follows [locale].
