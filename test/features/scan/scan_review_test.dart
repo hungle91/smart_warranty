@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
@@ -26,6 +26,7 @@ import 'package:smart_warranty/features/scan/application/camera_permission_gate.
 import 'package:smart_warranty/features/scan/presentation/scan_review_page.dart';
 import 'package:smart_warranty/features/scan/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
+import 'package:smart_warranty/features/warranty/presentation/warranty_end_preview.dart';
 
 import '../../support/finders.dart';
 import '../../support/attachment_fakes.dart';
@@ -202,6 +203,74 @@ void main() {
     await tester.pump();
     expect(find.text('Từ hóa đơn'), findsNWidgets(5));
     expect(find.text('Đã tìm thấy 5 thông tin'), findsOneWidget);
+  });
+
+  group('warranty chips', () {
+    testWidgets('say the unit, once, on each chip', (tester) async {
+      await pumpReview(tester);
+      expect(find.text('12 tháng'), findsOneWidget);
+      expect(find.text('24 tháng'), findsOneWidget);
+      expect(find.text('36 tháng'), findsOneWidget);
+      expect(find.text('tháng'), findsNothing);
+    });
+
+    testWidgets('picking one shows the end date, clearing it hides it', (
+      tester,
+    ) async {
+      await pumpReview(tester);
+      expect(find.byType(WarrantyEndPreview), findsNothing);
+      await tester.tap(find.text('12 tháng'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WarrantyEndPreview), findsOneWidget);
+      await tester.tap(find.text('12 tháng'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WarrantyEndPreview), findsNothing);
+    });
+  });
+
+  testWidgets('found and empty fields line up', (tester) async {
+    await pumpReview(tester);
+    expect(
+      tester.getTopLeft(field('Model')).dx,
+      tester.getTopLeft(field('Số serial')).dx,
+    );
+  });
+
+  group('announcing the result', () {
+    late List<String> announced;
+
+    void listen(WidgetTester tester) {
+      announced = [];
+      tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (
+            message,
+          ) async {
+            final map = message as Map<Object?, Object?>;
+            if (map['type'] == 'announce') {
+              announced.add((map['data'] as Map)['message'] as String);
+            }
+          });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger
+            .setMockDecodedMessageHandler<dynamic>(
+              SystemChannels.accessibility,
+              null,
+            ),
+      );
+    }
+
+    testWidgets('how many details were found', (tester) async {
+      listen(tester);
+      await pumpReview(tester);
+      expect(announced, ['Đã tìm thấy 5 thông tin']);
+    });
+
+    testWidgets('that nothing could be read', (tester) async {
+      listen(tester);
+      await pumpReview(tester, lines: const []);
+      expect(announced, hasLength(1));
+      expect(announced.single, startsWith('Không đọc được chữ'));
+    });
   });
 
   testWidgets('a scan that fills fields costs one free scan', (tester) async {

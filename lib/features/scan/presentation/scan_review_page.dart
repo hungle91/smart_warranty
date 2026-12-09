@@ -31,6 +31,8 @@ import '../../items/presentation/item_error_text.dart';
 import '../../items/presentation/item_saved.dart';
 import '../application/scan_review_controller.dart';
 import '../domain/form_merger.dart';
+import '../../warranty/presentation/warranty_end_preview.dart';
+import '../../warranty/providers.dart';
 import '../providers.dart';
 import 'capture_source.dart';
 
@@ -228,6 +230,15 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       (_, next) => _syncText(next.values),
     );
     ref.listen(scanReviewProvider(args), (prev, next) {
+      if (prev?.phase == ScanPhase.reading && next.phase != ScanPhase.reading) {
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          next.phase == ScanPhase.empty
+              ? l.scanNothingRead
+              : l.scanFoundCount(next.filled.length),
+          Directionality.of(context),
+        );
+      }
       final failure = next.stageFailure;
       if (failure != null && failure != prev?.stageFailure) {
         showAppSnackBar(
@@ -305,6 +316,13 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
     final locale = _args!.form.locale;
     final form = _form;
     final today = dateOnly(ref.read(clockProvider)());
+    final end = form.buildItem(v).warrantyEnd;
+    final warrantyEnd =
+        v.mode == WarrantyMode.months &&
+            end != null &&
+            (int.tryParse(v.monthsText.trim()) ?? 601) <= 600
+        ? end
+        : null;
 
     FieldProposal? proposalOf(ReceiptField f) {
       for (final p in review.proposals) {
@@ -389,30 +407,42 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
         required: true,
       ),
       gap,
-      Text(l.sectionWarranty, style: Theme.of(context).textTheme.titleSmall),
-      const SizedBox(height: Space.sm),
-      Wrap(
-        spacing: Space.sm,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          for (final n in _monthChips)
-            ChoiceChip(
-              label: Text('$n'),
-              selected: v.mode == WarrantyMode.months && v.monthsText == '$n',
-              onSelected: (selected) {
-                HapticFeedback.lightImpact();
-                final months = selected ? '$n' : '';
-                _text[ItemField.warrantyMonths]!.text = months;
-                form.update(
-                  (x) =>
-                      x.copyWith(mode: WarrantyMode.months, monthsText: months),
-                );
-                if (selected) form.touch(ItemField.purchaseDate);
-              },
-            ),
-          Text(l.monthsSuffix),
-        ],
+      LabeledField(
+        label: l.sectionWarranty,
+        mergeSemantics: false,
+        child: Wrap(
+          spacing: Space.sm,
+          runSpacing: Space.sm,
+          children: [
+            for (final n in _monthChips)
+              ChoiceChip(
+                label: Text(l.unitMonths(n)),
+                selected: v.mode == WarrantyMode.months && v.monthsText == '$n',
+                onSelected: (selected) {
+                  HapticFeedback.lightImpact();
+                  final months = selected ? '$n' : '';
+                  _text[ItemField.warrantyMonths]!.text = months;
+                  form.update(
+                    (x) => x.copyWith(
+                      mode: WarrantyMode.months,
+                      monthsText: months,
+                    ),
+                  );
+                  if (selected) form.touch(ItemField.purchaseDate);
+                },
+              ),
+          ],
+        ),
       ),
+      if (warrantyEnd != null) ...[
+        const SizedBox(height: Space.sm),
+        WarrantyEndPreview(
+          end: warrantyEnd,
+          today: today,
+          locale: locale,
+          expiringSoonDays: ref.watch(expiringSoonDaysProvider),
+        ),
+      ],
       gap,
       row(
         ItemField.purchaseDate,
@@ -514,7 +544,7 @@ class _FieldRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(Radii.md),
           ),
           child: Padding(
-            padding: found ? const EdgeInsets.all(Space.sm) : EdgeInsets.zero,
+            padding: const EdgeInsets.all(Space.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
