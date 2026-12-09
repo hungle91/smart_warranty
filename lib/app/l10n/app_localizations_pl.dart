@@ -1834,7 +1834,23 @@ class AppLocalizationsPl extends AppLocalizations {
   String get currencySearchHint => 'Szukaj według kodu waluty';
 
   @override
-  String get settingsDataSection => 'Dane';
+  String get settingsBackupSection => 'Kopia i przenoszenie';
+
+  @override
+  String get settingsOrganizeSection => 'Porządkowanie';
+
+  @override
+  String get settingsBackupSub => 'Zapisz swoje rzeczy do pliku';
+
+  @override
+  String get settingsRestoreSub => 'Przywróć rzeczy z kopii zapasowej';
+
+  @override
+  String get settingsImportSub => 'Dodaj rzeczy z arkusza kalkulacyjnego';
+
+  @override
+  String get settingsExportSub =>
+      'Zapisz listę rzeczy jako arkusz kalkulacyjny';
 
   @override
   String get backupTitle => 'Kopia zapasowa';

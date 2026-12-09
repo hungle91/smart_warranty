@@ -1750,7 +1750,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get currencySearchHint => '통화 코드로 검색';
 
   @override
-  String get settingsDataSection => '데이터';
+  String get settingsBackupSection => '백업 및 이전';
+
+  @override
+  String get settingsOrganizeSection => '정리';
+
+  @override
+  String get settingsBackupSub => '항목을 파일로 저장합니다';
+
+  @override
+  String get settingsRestoreSub => '백업에서 항목을 되돌립니다';
+
+  @override
+  String get settingsImportSub => '스프레드시트에서 항목을 추가합니다';
+
+  @override
+  String get settingsExportSub => '항목 목록을 스프레드시트로 저장합니다';
 
   @override
   String get backupTitle => '백업';

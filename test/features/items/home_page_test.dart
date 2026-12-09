@@ -616,6 +616,8 @@ void main() {
         find.descendant(of: bar, matching: find.text('Cài đặt')),
       );
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Danh mục & phòng'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Danh mục & phòng'));
       await tester.pumpAndSettle();
       expect(find.widgetWithText(AppBar, 'Danh mục & phòng'), findsOneWidget);
@@ -647,12 +649,15 @@ void main() {
           find.descendant(of: bar, matching: find.text('Cài đặt')),
         );
         await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Danh mục & phòng'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Danh mục & phòng'));
         await tester.pumpAndSettle();
 
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        expect(find.text('Cài đặt'), findsNWidgets(2));
+        expect(find.widgetWithText(AppBar, 'Danh mục & phòng'), findsNothing);
+        expect(find.text('Cài đặt'), findsWidgets);
         expect(find.text('Bắt đầu với món đồ đắt nhất'), findsNothing);
 
         await tester.binding.handlePopRoute();

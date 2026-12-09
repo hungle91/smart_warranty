@@ -3122,11 +3122,41 @@ abstract class AppLocalizations {
   /// **'Search by currency code'**
   String get currencySearchHint;
 
-  /// No description provided for @settingsDataSection.
+  /// No description provided for @settingsBackupSection.
   ///
   /// In en, this message translates to:
-  /// **'Data'**
-  String get settingsDataSection;
+  /// **'Backup & transfer'**
+  String get settingsBackupSection;
+
+  /// No description provided for @settingsOrganizeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize'**
+  String get settingsOrganizeSection;
+
+  /// No description provided for @settingsBackupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your items to a file'**
+  String get settingsBackupSub;
+
+  /// No description provided for @settingsRestoreSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring items back from a backup'**
+  String get settingsRestoreSub;
+
+  /// No description provided for @settingsImportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add items from a spreadsheet'**
+  String get settingsImportSub;
+
+  /// No description provided for @settingsExportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your item list as a spreadsheet'**
+  String get settingsExportSub;
 
   /// No description provided for @backupTitle.
   ///

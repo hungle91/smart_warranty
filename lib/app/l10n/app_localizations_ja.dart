@@ -1750,7 +1750,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get currencySearchHint => '通貨コードで検索';
 
   @override
-  String get settingsDataSection => 'データ';
+  String get settingsBackupSection => 'バックアップと移行';
+
+  @override
+  String get settingsOrganizeSection => '整理';
+
+  @override
+  String get settingsBackupSub => 'アイテムをファイルに保存します';
+
+  @override
+  String get settingsRestoreSub => 'バックアップからアイテムを戻します';
+
+  @override
+  String get settingsImportSub => 'スプレッドシートからアイテムを追加します';
+
+  @override
+  String get settingsExportSub => 'アイテム一覧をスプレッドシートとして保存します';
 
   @override
   String get backupTitle => 'バックアップ';

@@ -1826,7 +1826,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get currencySearchHint => 'Nach Währungscode suchen';
 
   @override
-  String get settingsDataSection => 'Daten';
+  String get settingsBackupSection => 'Sicherung & Übertragung';
+
+  @override
+  String get settingsOrganizeSection => 'Ordnung';
+
+  @override
+  String get settingsBackupSub => 'Deine Gegenstände in einer Datei sichern';
+
+  @override
+  String get settingsRestoreSub =>
+      'Gegenstände aus einer Sicherung zurückholen';
+
+  @override
+  String get settingsImportSub => 'Gegenstände aus einer Tabelle hinzufügen';
+
+  @override
+  String get settingsExportSub => 'Deine Liste als Tabelle speichern';
 
   @override
   String get backupTitle => 'Sichern';

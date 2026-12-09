@@ -1833,7 +1833,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get currencySearchHint => 'Поиск по коду валюты';
 
   @override
-  String get settingsDataSection => 'Данные';
+  String get settingsBackupSection => 'Резервные копии и перенос';
+
+  @override
+  String get settingsOrganizeSection => 'Организация';
+
+  @override
+  String get settingsBackupSub => 'Сохраните вещи в файл';
+
+  @override
+  String get settingsRestoreSub => 'Верните вещи из резервной копии';
+
+  @override
+  String get settingsImportSub => 'Добавьте вещи из таблицы';
+
+  @override
+  String get settingsExportSub => 'Сохраните список вещей в виде таблицы';
 
   @override
   String get backupTitle => 'Резервное копирование';

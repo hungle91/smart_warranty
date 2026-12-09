@@ -1832,7 +1832,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currencySearchHint => 'البحث برمز العملة';
 
   @override
-  String get settingsDataSection => 'البيانات';
+  String get settingsBackupSection => 'النسخ الاحتياطي والنقل';
+
+  @override
+  String get settingsOrganizeSection => 'التنظيم';
+
+  @override
+  String get settingsBackupSub => 'احفظ عناصرك في ملف';
+
+  @override
+  String get settingsRestoreSub => 'استعد العناصر من نسخة احتياطية';
+
+  @override
+  String get settingsImportSub => 'أضف عناصر من جدول بيانات';
+
+  @override
+  String get settingsExportSub => 'احفظ قائمة عناصرك كجدول بيانات';
 
   @override
   String get backupTitle => 'نسخ احتياطي';

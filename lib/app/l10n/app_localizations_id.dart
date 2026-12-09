@@ -1802,7 +1802,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get currencySearchHint => 'Cari berdasarkan kode mata uang';
 
   @override
-  String get settingsDataSection => 'Data';
+  String get settingsBackupSection => 'Cadangan & transfer';
+
+  @override
+  String get settingsOrganizeSection => 'Atur';
+
+  @override
+  String get settingsBackupSub => 'Simpan barang Anda ke dalam file';
+
+  @override
+  String get settingsRestoreSub => 'Kembalikan barang dari cadangan';
+
+  @override
+  String get settingsImportSub => 'Tambahkan barang dari spreadsheet';
+
+  @override
+  String get settingsExportSub => 'Simpan daftar barang sebagai spreadsheet';
 
   @override
   String get backupTitle => 'Cadangkan';

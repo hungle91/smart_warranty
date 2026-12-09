@@ -1796,7 +1796,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get currencySearchHint => 'Para birimi koduyla ara';
 
   @override
-  String get settingsDataSection => 'Veriler';
+  String get settingsBackupSection => 'Yedekleme ve aktarım';
+
+  @override
+  String get settingsOrganizeSection => 'Düzenle';
+
+  @override
+  String get settingsBackupSub => 'Eşyalarınızı bir dosyaya kaydedin';
+
+  @override
+  String get settingsRestoreSub => 'Eşyaları bir yedekten geri getirin';
+
+  @override
+  String get settingsImportSub => 'Bir e-tablodan eşya ekleyin';
+
+  @override
+  String get settingsExportSub => 'Eşya listenizi e-tablo olarak kaydedin';
 
   @override
   String get backupTitle => 'Yedekle';

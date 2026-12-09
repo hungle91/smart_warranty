@@ -1818,7 +1818,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get currencySearchHint => 'Buscar por código de moneda';
 
   @override
-  String get settingsDataSection => 'Datos';
+  String get settingsBackupSection => 'Copia y traslado de datos';
+
+  @override
+  String get settingsOrganizeSection => 'Organizar';
+
+  @override
+  String get settingsBackupSub => 'Guarda tus artículos en un archivo';
+
+  @override
+  String get settingsRestoreSub =>
+      'Recupera artículos desde una copia de seguridad';
+
+  @override
+  String get settingsImportSub => 'Añade artículos desde una hoja de cálculo';
+
+  @override
+  String get settingsExportSub =>
+      'Guarda tu lista de artículos como hoja de cálculo';
 
   @override
   String get backupTitle => 'Copia de seguridad';

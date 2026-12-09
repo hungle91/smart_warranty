@@ -1799,7 +1799,22 @@ class AppLocalizationsMs extends AppLocalizations {
   String get currencySearchHint => 'Cari mengikut kod mata wang';
 
   @override
-  String get settingsDataSection => 'Data';
+  String get settingsBackupSection => 'Sandaran & pemindahan';
+
+  @override
+  String get settingsOrganizeSection => 'Susun';
+
+  @override
+  String get settingsBackupSub => 'Simpan item anda ke dalam fail';
+
+  @override
+  String get settingsRestoreSub => 'Pulihkan item daripada sandaran';
+
+  @override
+  String get settingsImportSub => 'Tambah item daripada hamparan';
+
+  @override
+  String get settingsExportSub => 'Simpan senarai item sebagai hamparan';
 
   @override
   String get backupTitle => 'Sandarkan';

@@ -1796,7 +1796,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get currencySearchHint => 'मुद्रा कोड से खोजें';
 
   @override
-  String get settingsDataSection => 'डेटा';
+  String get settingsBackupSection => 'बैकअप और स्थानांतरण';
+
+  @override
+  String get settingsOrganizeSection => 'व्यवस्थित करें';
+
+  @override
+  String get settingsBackupSub => 'अपने सामान को एक फ़ाइल में सहेजें';
+
+  @override
+  String get settingsRestoreSub => 'बैकअप से सामान वापस लाएँ';
+
+  @override
+  String get settingsImportSub => 'स्प्रेडशीट से सामान जोड़ें';
+
+  @override
+  String get settingsExportSub =>
+      'अपनी सामान सूची को स्प्रेडशीट के रूप में सहेजें';
 
   @override
   String get backupTitle => 'बैकअप';

@@ -1819,7 +1819,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get currencySearchHint => 'Cerca per codice valuta';
 
   @override
-  String get settingsDataSection => 'Dati';
+  String get settingsBackupSection => 'Backup e trasferimento';
+
+  @override
+  String get settingsOrganizeSection => 'Organizza';
+
+  @override
+  String get settingsBackupSub => 'Salva i tuoi oggetti in un file';
+
+  @override
+  String get settingsRestoreSub => 'Ripristina gli oggetti da un backup';
+
+  @override
+  String get settingsImportSub => 'Aggiungi oggetti da un foglio di calcolo';
+
+  @override
+  String get settingsExportSub =>
+      'Salva l’elenco degli oggetti come foglio di calcolo';
 
   @override
   String get backupTitle => 'Backup';

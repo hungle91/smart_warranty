@@ -1819,7 +1819,22 @@ class AppLocalizationsNl extends AppLocalizations {
   String get currencySearchHint => 'Zoeken op valutacode';
 
   @override
-  String get settingsDataSection => 'Gegevens';
+  String get settingsBackupSection => 'Back-up en overdracht';
+
+  @override
+  String get settingsOrganizeSection => 'Ordenen';
+
+  @override
+  String get settingsBackupSub => 'Sla je spullen op in een bestand';
+
+  @override
+  String get settingsRestoreSub => 'Haal spullen terug uit een back-up';
+
+  @override
+  String get settingsImportSub => 'Voeg spullen toe uit een spreadsheet';
+
+  @override
+  String get settingsExportSub => 'Sla je lijst met spullen op als spreadsheet';
 
   @override
   String get backupTitle => 'Back-up maken';

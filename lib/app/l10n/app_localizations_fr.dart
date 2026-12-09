@@ -1827,7 +1827,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get currencySearchHint => 'Rechercher par code de devise';
 
   @override
-  String get settingsDataSection => 'Données';
+  String get settingsBackupSection => 'Sauvegarde et transfert';
+
+  @override
+  String get settingsOrganizeSection => 'Organiser';
+
+  @override
+  String get settingsBackupSub => 'Enregistrez vos articles dans un fichier';
+
+  @override
+  String get settingsRestoreSub =>
+      'Récupérez vos articles depuis une sauvegarde';
+
+  @override
+  String get settingsImportSub => 'Ajoutez des articles depuis un tableur';
+
+  @override
+  String get settingsExportSub =>
+      'Enregistrez votre liste d’articles sous forme de tableur';
 
   @override
   String get backupTitle => 'Sauvegarder';

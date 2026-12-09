@@ -128,7 +128,8 @@ void main() {
       'Reminders',
       'Security',
       'Appearance',
-      'Data',
+      'Backup & transfer',
+      'Organize',
       'Support',
       'Legal',
       'Danger zone',
@@ -182,6 +183,16 @@ void main() {
     'Household members',
     'Recently deleted',
   ];
+
+  testWidgets('the transfer rows say what they do, Backup adds its age', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(find.text('Bring items back from a backup'), findsOneWidget);
+    expect(find.text('Add items from a spreadsheet'), findsOneWidget);
+    expect(find.text('Save your item list as a spreadsheet'), findsOneWidget);
+    expect(find.textContaining('Save your items to a file · '), findsOneWidget);
+  });
 
   testWidgets('data rows are open normally', (tester) async {
     await pump(tester);

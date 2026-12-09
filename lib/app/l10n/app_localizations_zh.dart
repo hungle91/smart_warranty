@@ -1739,7 +1739,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get currencySearchHint => '按货币代码搜索';
 
   @override
-  String get settingsDataSection => '数据';
+  String get settingsBackupSection => '备份与迁移';
+
+  @override
+  String get settingsOrganizeSection => '整理';
+
+  @override
+  String get settingsBackupSub => '将你的物品保存到文件';
+
+  @override
+  String get settingsRestoreSub => '从备份中找回物品';
+
+  @override
+  String get settingsImportSub => '从电子表格添加物品';
+
+  @override
+  String get settingsExportSub => '将物品列表保存为电子表格';
 
   @override
   String get backupTitle => '备份';
@@ -4379,7 +4394,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get currencySearchHint => '依幣別代碼搜尋';
 
   @override
-  String get settingsDataSection => '資料';
+  String get settingsBackupSection => '備份與轉移';
+
+  @override
+  String get settingsOrganizeSection => '整理';
+
+  @override
+  String get settingsBackupSub => '將你的物品儲存到檔案';
+
+  @override
+  String get settingsRestoreSub => '從備份中找回物品';
+
+  @override
+  String get settingsImportSub => '從試算表新增物品';
+
+  @override
+  String get settingsExportSub => '將物品清單儲存為試算表';
 
   @override
   String get backupTitle => '備份';

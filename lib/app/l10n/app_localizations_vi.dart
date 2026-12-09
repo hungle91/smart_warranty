@@ -1766,7 +1766,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get currencySearchHint => 'Tìm theo mã tiền tệ';
 
   @override
-  String get settingsDataSection => 'Dữ liệu';
+  String get settingsBackupSection => 'Sao lưu & chuyển dữ liệu';
+
+  @override
+  String get settingsOrganizeSection => 'Tổ chức';
+
+  @override
+  String get settingsBackupSub => 'Lưu đồ của bạn vào một tệp';
+
+  @override
+  String get settingsRestoreSub => 'Đưa đồ trở lại từ bản sao lưu';
+
+  @override
+  String get settingsImportSub => 'Thêm đồ từ bảng tính';
+
+  @override
+  String get settingsExportSub => 'Lưu danh sách đồ thành bảng tính';
 
   @override
   String get backupTitle => 'Sao lưu';

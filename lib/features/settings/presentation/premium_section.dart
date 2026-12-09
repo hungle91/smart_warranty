@@ -39,13 +39,32 @@ class PremiumSection extends ConsumerWidget {
           : l.settingsFreeUsage(used, FreeLimits.items);
     }
     final stacked = textScaleAtLeast(context, 1.3);
-    final action = Text(
-      premium ? l.settingsManageShort : l.settingsUpgradeShort,
-      style: theme.textTheme.labelLarge?.copyWith(
-        color: on,
-        fontWeight: FontWeight.w700,
-      ),
-    );
+    final action = premium
+        ? Text(
+            l.settingsManageShort,
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: on,
+              fontWeight: FontWeight.w700,
+            ),
+          )
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.secondary,
+              borderRadius: BorderRadius.circular(Radii.full),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.md,
+                vertical: Space.sm,
+              ),
+              child: Text(
+                l.settingsUpgradeShort,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.onSecondary,
+                ),
+              ),
+            ),
+          );
     final card = Material(
       color: theme.colorScheme.primaryContainer,
       borderRadius: BorderRadius.circular(Radii.xl),
@@ -82,7 +101,10 @@ class PremiumSection extends ConsumerWidget {
                           ),
                         if (stacked) ...[
                           const SizedBox(height: Space.sm),
-                          action,
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: action,
+                          ),
                         ],
                       ],
                     ),

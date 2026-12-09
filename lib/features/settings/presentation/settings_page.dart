@@ -197,59 +197,70 @@ class _DataGroup extends ConsumerWidget {
     final openFailed = ref.watch(openFailureProvider) != null;
     final unavailable = openFailed ? l.dbUnavailableTitle : null;
     final last = ref.watch(lastBackupAtProvider);
-    return SettingsGroup(
-      title: l.settingsDataSection,
+    final backupSub = last.hasValue && !openFailed
+        ? '${l.settingsBackupSub} · ${backupAgeText(l, last.value, ref.read(clockProvider)())}'
+        : l.settingsBackupSub;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SettingsRow(
-          icon: AppIcons.cloudArrowUp,
-          title: l.backupTitle,
-          subtitle: unavailable,
-          enabled: !openFailed,
-          value: last.hasValue && !openFailed
-              ? backupAgeText(l, last.value, ref.read(clockProvider)())
-              : null,
-          onTap: () => context.push('/backup'),
+        SettingsGroup(
+          title: l.settingsBackupSection,
+          children: [
+            SettingsRow(
+              icon: AppIcons.cloudArrowUp,
+              title: l.backupTitle,
+              subtitle: unavailable ?? backupSub,
+              enabled: !openFailed,
+              onTap: () => context.push('/backup'),
+            ),
+            SettingsRow(
+              icon: AppIcons.downloadSimple,
+              title: l.restoreTitle,
+              subtitle: unavailable ?? l.settingsRestoreSub,
+              enabled: !openFailed,
+              onTap: () => context.push('/restore'),
+            ),
+            SettingsRow(
+              icon: AppIcons.uploadSimple,
+              title: l.csvImportTitle,
+              subtitle: unavailable ?? l.settingsImportSub,
+              enabled: !openFailed,
+              onTap: () => context.push('/settings/csv-import'),
+            ),
+            SettingsRow(
+              icon: AppIcons.fileCsv,
+              title: l.csvExportTitle,
+              subtitle: l.settingsExportSub,
+              trailing: free ? const ProBadge() : null,
+              onTap: () => openCsvExport(context, ref),
+            ),
+          ],
         ),
-        SettingsRow(
-          icon: AppIcons.downloadSimple,
-          title: l.restoreTitle,
-          subtitle: unavailable,
-          enabled: !openFailed,
-          onTap: () => context.push('/restore'),
-        ),
-        SettingsRow(
-          icon: AppIcons.uploadSimple,
-          title: l.csvImportTitle,
-          subtitle: unavailable,
-          enabled: !openFailed,
-          onTap: () => context.push('/settings/csv-import'),
-        ),
-        SettingsRow(
-          icon: AppIcons.fileCsv,
-          title: l.csvExportTitle,
-          trailing: free ? const ProBadge() : null,
-          onTap: () => openCsvExport(context, ref),
-        ),
-        SettingsRow(
-          icon: AppIcons.squaresFour,
-          title: l.categoriesAndRooms,
-          subtitle: unavailable,
-          enabled: !openFailed,
-          onTap: () => context.push('/settings/categories-rooms'),
-        ),
-        SettingsRow(
-          icon: AppIcons.usersThree,
-          title: l.householdTitle,
-          subtitle: unavailable,
-          enabled: !openFailed,
-          onTap: () => context.push('/settings/household'),
-        ),
-        SettingsRow(
-          icon: AppIcons.trash,
-          title: l.recentlyDeletedTitle,
-          subtitle: unavailable,
-          enabled: !openFailed,
-          onTap: () => context.push('/settings/recently-deleted'),
+        SettingsGroup(
+          title: l.settingsOrganizeSection,
+          children: [
+            SettingsRow(
+              icon: AppIcons.squaresFour,
+              title: l.categoriesAndRooms,
+              subtitle: unavailable,
+              enabled: !openFailed,
+              onTap: () => context.push('/settings/categories-rooms'),
+            ),
+            SettingsRow(
+              icon: AppIcons.usersThree,
+              title: l.householdTitle,
+              subtitle: unavailable,
+              enabled: !openFailed,
+              onTap: () => context.push('/settings/household'),
+            ),
+            SettingsRow(
+              icon: AppIcons.trash,
+              title: l.recentlyDeletedTitle,
+              subtitle: unavailable,
+              enabled: !openFailed,
+              onTap: () => context.push('/settings/recently-deleted'),
+            ),
+          ],
         ),
       ],
     );

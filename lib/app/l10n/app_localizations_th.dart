@@ -1786,7 +1786,22 @@ class AppLocalizationsTh extends AppLocalizations {
   String get currencySearchHint => 'ค้นหาด้วยรหัสสกุลเงิน';
 
   @override
-  String get settingsDataSection => 'ข้อมูล';
+  String get settingsBackupSection => 'สำรองและย้ายข้อมูล';
+
+  @override
+  String get settingsOrganizeSection => 'จัดระเบียบ';
+
+  @override
+  String get settingsBackupSub => 'บันทึกรายการของคุณลงในไฟล์';
+
+  @override
+  String get settingsRestoreSub => 'นำรายการกลับมาจากข้อมูลสำรอง';
+
+  @override
+  String get settingsImportSub => 'เพิ่มรายการจากสเปรดชีต';
+
+  @override
+  String get settingsExportSub => 'บันทึกรายการของคุณเป็นสเปรดชีต';
 
   @override
   String get backupTitle => 'สำรองข้อมูล';

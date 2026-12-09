@@ -79,6 +79,25 @@ void main() {
     expect(repo.listWatches, 0);
   });
 
+  testWidgets('Upgrade is a pill in the secondary colors', (tester) async {
+    await pump(tester, entitlement: Entitlement.free);
+    await tester.pumpAndSettle();
+    final scheme = Theme.of(tester.element(find.text('Upgrade'))).colorScheme;
+    final pill = tester.widget<DecoratedBox>(
+      find.ancestor(
+        of: find.text('Upgrade'),
+        matching: find.byType(DecoratedBox),
+      ),
+    );
+    final box = pill.decoration as BoxDecoration;
+    expect(box.color, scheme.secondary);
+    expect(box.borderRadius, BorderRadius.circular(999));
+    expect(
+      tester.widget<Text>(find.text('Upgrade')).style?.color,
+      scheme.onSecondary,
+    );
+  });
+
   testWidgets('the card is one button TalkBack can tap', (tester) async {
     final handle = tester.ensureSemantics();
     await pump(tester, entitlement: Entitlement.free);
