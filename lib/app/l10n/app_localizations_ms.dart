@@ -585,6 +585,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get attachProcessing => 'Memproses fail';
 
   @override
+  String get actionProcessing => 'Sedang diproses';
+
+  @override
   String get attachErrStorageFull =>
       'Storan penuh. Kosongkan sedikit ruang dan cuba lagi.';
 

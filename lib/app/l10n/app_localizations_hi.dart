@@ -584,6 +584,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get attachProcessing => 'फ़ाइल प्रोसेस हो रही है';
 
   @override
+  String get actionProcessing => 'प्रोसेस हो रहा है';
+
+  @override
   String get attachErrStorageFull =>
       'स्टोरेज भर गया है। जगह खाली करके फिर से कोशिश करें।';
 

@@ -170,6 +170,7 @@
   "attachSourcePdf": "Elegir un PDF",
   "attachRemove": "Quitar archivo",
   "attachProcessing": "Procesando archivo",
+  "actionProcessing": "Procesando",
   "attachErrStorageFull": "El almacenamiento está lleno. Libere espacio e inténtelo de nuevo.",
   "attachErrTooLarge": "Este archivo es demasiado grande (máximo 25 MB).",
   "attachErrUnsupported": "Solo se admiten archivos JPEG, PNG, WebP y PDF.",

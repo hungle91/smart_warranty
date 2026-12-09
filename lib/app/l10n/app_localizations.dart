@@ -1117,6 +1117,12 @@ abstract class AppLocalizations {
   /// **'Processing file'**
   String get attachProcessing;
 
+  /// No description provided for @actionProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get actionProcessing;
+
   /// No description provided for @attachErrStorageFull.
   ///
   /// In en, this message translates to:

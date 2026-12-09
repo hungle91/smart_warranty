@@ -170,6 +170,7 @@
   "attachSourcePdf": "Een PDF kiezen",
   "attachRemove": "Bestand verwijderen",
   "attachProcessing": "Bestand wordt verwerkt",
+  "actionProcessing": "Bezig met verwerken",
   "attachErrStorageFull": "De opslag is vol. Maak ruimte vrij en probeer het opnieuw.",
   "attachErrTooLarge": "Dit bestand is te groot (maximaal 25 MB).",
   "attachErrUnsupported": "Alleen JPEG-, PNG-, WebP- en PDF-bestanden worden ondersteund.",

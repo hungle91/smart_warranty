@@ -86,7 +86,6 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final error = Theme.of(context).colorScheme.error;
     final word = l.wipeConfirmWord;
     return PopScope(
       canPop: !_running && !_failed,
@@ -124,7 +123,7 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
               ],
               if (_failed) ...[
                 const SizedBox(height: Space.lg),
-                Text(l.wipeFailed, style: TextStyle(color: error)),
+                fieldError(context, l.wipeFailed),
               ],
             ],
           ),

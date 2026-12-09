@@ -170,6 +170,7 @@
   "attachSourcePdf": "เลือกไฟล์ PDF",
   "attachRemove": "ลบไฟล์",
   "attachProcessing": "กำลังประมวลผลไฟล์",
+  "actionProcessing": "กำลังประมวลผล",
   "attachErrStorageFull": "พื้นที่จัดเก็บเต็ม กรุณาเพิ่มพื้นที่ว่างแล้วลองอีกครั้ง",
   "attachErrTooLarge": "ไฟล์นี้ใหญ่เกินไป (สูงสุด 25 MB)",
   "attachErrUnsupported": "รองรับเฉพาะไฟล์ JPEG, PNG, WebP และ PDF",

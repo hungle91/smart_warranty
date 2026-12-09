@@ -569,6 +569,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attachProcessing => '파일을 처리하고 있어요';
 
   @override
+  String get actionProcessing => '처리 중';
+
+  @override
   String get attachErrStorageFull => '저장 공간이 가득 찼어요. 공간을 확보한 뒤 다시 시도해 주세요.';
 
   @override

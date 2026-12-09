@@ -87,13 +87,7 @@ class _MemberDialogState extends State<MemberDialog> {
           ),
           if (_error case final error?) ...[
             const SizedBox(height: Space.sm),
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                error,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ),
+            Semantics(liveRegion: true, child: fieldError(context, error)),
           ],
         ],
       ),

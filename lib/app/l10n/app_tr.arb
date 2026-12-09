@@ -170,6 +170,7 @@
   "attachSourcePdf": "PDF seç",
   "attachRemove": "Dosyayı kaldır",
   "attachProcessing": "Dosya işleniyor",
+  "actionProcessing": "İşleniyor",
   "attachErrStorageFull": "Depolama alanı dolu. Yer açıp tekrar deneyin.",
   "attachErrTooLarge": "Bu dosya çok büyük (en fazla 25 MB).",
   "attachErrUnsupported": "Yalnızca JPEG, PNG, WebP ve PDF dosyaları desteklenir.",

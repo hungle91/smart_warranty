@@ -574,6 +574,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get attachProcessing => 'Đang xử lý tệp';
 
   @override
+  String get actionProcessing => 'Đang xử lý';
+
+  @override
   String get attachErrStorageFull =>
       'Bộ nhớ đầy. Hãy giải phóng dung lượng rồi thử lại.';
 

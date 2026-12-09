@@ -570,6 +570,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attachProcessing => 'ファイルを処理しています';
 
   @override
+  String get actionProcessing => '処理しています';
+
+  @override
   String get attachErrStorageFull => 'ストレージがいっぱいです。空き容量を作ってからもう一度お試しください。';
 
   @override

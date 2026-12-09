@@ -580,6 +580,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get attachProcessing => 'กำลังประมวลผลไฟล์';
 
   @override
+  String get actionProcessing => 'กำลังประมวลผล';
+
+  @override
   String get attachErrStorageFull =>
       'พื้นที่จัดเก็บเต็ม กรุณาเพิ่มพื้นที่ว่างแล้วลองอีกครั้ง';
 
