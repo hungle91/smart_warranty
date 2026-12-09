@@ -115,6 +115,29 @@ void main() {
   );
 
   test(
+    'copies only what another connection committed, not its open write',
+    () async {
+      createDb(3);
+      final ready = ReceivePort();
+      final exited = ReceivePort();
+      await Isolate.spawn(_writeThenRollBack, (
+        path: dbFile.path,
+        ready: ready.sendPort,
+      ), onExit: exited.sendPort);
+      await ready.first;
+
+      await snapshots().takeBeforeMigration();
+      await exited.first;
+
+      final copy = sqlite3.open(snapshotPath(3));
+      addTearDown(copy.close);
+      expect(copy.select('PRAGMA integrity_check').single.values.single, 'ok');
+      expect(copy.select('SELECT count(*) FROM t').single.values.single, 1);
+      expect(copy.select('PRAGMA user_version').single.values.single, 3);
+    },
+  );
+
+  test(
     'a failed copy is logged, not thrown, and leaves no temp file',
     () async {
       createDb(3);
@@ -452,5 +475,22 @@ void _migrate(({String path, SendPort ready}) args) {
   args.ready.send(null);
   sleep(const Duration(milliseconds: 300));
   db.execute('COMMIT');
+  db.close();
+}
+
+/// Holds the write lock with enough written to spill pages into the file,
+/// then rolls the write back.
+void _writeThenRollBack(({String path, SendPort ready}) args) {
+  final db = sqlite3.open(args.path);
+  db.execute('PRAGMA cache_size = 10');
+  db.execute('BEGIN IMMEDIATE');
+  final insert = db.prepare('INSERT INTO t VALUES (?)');
+  for (var i = 0; i < 500; i++) {
+    insert.execute(['x' * 1000]);
+  }
+  insert.close();
+  args.ready.send(null);
+  sleep(const Duration(milliseconds: 300));
+  db.execute('ROLLBACK');
   db.close();
 }

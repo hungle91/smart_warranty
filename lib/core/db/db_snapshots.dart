@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:logging/logging.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-import 'app_database.dart';
 import 'busy_wait.dart';
 
 final _log = Logger('DbSnapshots');
@@ -18,21 +17,24 @@ class DbSnapshots {
   final int schemaVersion;
 
   /// Must run before Drift opens the file. Never throws: a failed snapshot
-  /// must not stop the migration.
+  /// must not stop the migration. When a migration is pending it waits for the
+  /// write lock, blocking this isolate, so the caller must not hold a
+  /// transaction on the file.
   Future<void> takeBeforeMigration() async {
     try {
       if (!await dbFile.exists()) return;
-      // The UI isolate and a background isolate can both get here, and the
-      // one that is not copying may be migrating. Holding the write lock
-      // keeps the copy whole and the version read from it current.
       final db = sqlite3.open(dbFile.path);
       try {
-        installBusyWait(db, timeout: AppDatabase.migrationLockWait);
+        installBusyWait(db);
+        if (!_pending(_userVersion(db))) return;
+        // The UI isolate and a background isolate can both get here, and the
+        // one that is not copying may be migrating. Holding the write lock
+        // keeps the copy whole and the version read from it current.
+        installBusyWait(db, timeout: migrationLockWait);
         db.execute('BEGIN IMMEDIATE');
         try {
-          final version =
-              db.select('PRAGMA user_version').single.values.single as int;
-          if (version == 0 || version >= schemaVersion) return;
+          final version = _userVersion(db);
+          if (!_pending(version)) return;
           final target = File(_snapshotPath(version));
           if (await target.exists()) return;
           final temp = File(
@@ -231,4 +233,9 @@ class DbSnapshots {
   }
 
   String _snapshotPath(int version) => '${dbFile.path}.pre-v$version';
+
+  bool _pending(int version) => version != 0 && version < schemaVersion;
+
+  static int _userVersion(Database db) =>
+      db.select('PRAGMA user_version').single.values.single as int;
 }

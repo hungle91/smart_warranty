@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqlError;
 
 import '../utils/text_fold.dart';
+import 'busy_wait.dart';
 import 'db_open_problem.dart';
 import 'tables.dart';
 
@@ -55,10 +56,8 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  static const migrationLockWait = Duration(seconds: 30);
-
-  /// Waits for the write lock longer than `installBusyWait` does, since a
-  /// migration may queue behind another isolate's whole write.
+  /// Waits for the write lock up to [migrationLockWait], longer than
+  /// `installBusyWait` does.
   Future<void> _beginImmediate() async {
     final waited = Stopwatch()..start();
     while (true) {
