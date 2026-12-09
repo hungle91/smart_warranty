@@ -209,7 +209,7 @@ void main() {
     expect(find.textContaining('Đã nhắc'), findsNothing);
   });
 
-  testWidgets('a highlighted card gets a primary border', (tester) async {
+  testWidgets('a highlighted card is tinted and has no border', (tester) async {
     final entry = board([reminder('Tivi QLED', due: today, end: today + 40)])
         .upcoming
         .single
@@ -229,14 +229,12 @@ void main() {
             as BoxDecoration;
 
     await pumpCard(tester, entry);
+    final plain = decoration().color;
     expect(decoration().border, isNull);
 
     await pumpCard(tester, entry, highlighted: true);
-    final primary = Theme.of(tester.element(find.byType(ReminderCard)))
-        .colorScheme
-        .primary;
-    expect(decoration().border!.top.color, primary);
-    expect(find.text('Tivi QLED'), findsOneWidget);
+    expect(decoration().border, isNull);
+    expect(decoration().color, isNot(plain));
   });
 
   testWidgets('Comfort View drops the later reminder days', (tester) async {

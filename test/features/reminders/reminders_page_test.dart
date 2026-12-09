@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -65,6 +66,7 @@ void main() {
     double textScale = 1,
     Size size = const Size(800, 2400),
     bool? notifications,
+    String? itemId,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -73,7 +75,10 @@ void main() {
     rescheduled = 0;
     router = GoRouter(
       routes: [
-        GoRoute(path: '/', builder: (context, _) => const RemindersPage()),
+        GoRoute(
+          path: '/',
+          builder: (context, _) => RemindersPage(itemId: itemId),
+        ),
         GoRoute(
           path: '/item/:id',
           builder: (context, state) =>
@@ -141,6 +146,88 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Closed'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Done'), findsNothing);
+  });
+
+  Color? doneColor(WidgetTester tester) => tester
+      .widget<Material>(
+        find.descendant(
+          of: find.widgetWithText(FilledButton, 'Done'),
+          matching: find.byType(Material),
+        ),
+      )
+      .color;
+
+  testWidgets('Done is filled on today and overdue cards, tonal otherwise', (
+    tester,
+  ) async {
+    final primary = buildTheme(Brightness.light).colorScheme.primary;
+    await pumpPage(tester, [reminder('Later', due: today + 1)]);
+    expect(doneColor(tester), isNot(primary));
+
+    await pumpPage(tester, [reminder('Now', due: today)]);
+    expect(doneColor(tester), primary);
+
+    await pumpPage(tester, [reminder('Kettle', due: today - 1)]);
+    await tester.tap(find.text('Overdue (1)'));
+    await tester.pumpAndSettle();
+    expect(doneColor(tester), primary);
+  });
+
+  testWidgets(
+    'the list of one item is titled Reminders with the item name in the '
+    'list',
+    (tester) async {
+      await pumpPage(tester, [
+        reminder('Washer', due: today + 1),
+        reminder('Kettle', due: today + 2),
+      ], itemId: 'Washer');
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Reminders'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Washer')),
+        findsNothing,
+      );
+      expect(
+        find.descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.text('Washer'),
+        ),
+        findsNWidgets(2),
+      );
+      expect(find.text('Kettle'), findsNothing);
+    },
+  );
+
+  testWidgets('Done gives a light haptic', (tester) async {
+    final haptics = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          haptics.add(call.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 20)]);
+    await tester.tap(find.text('Snooze 7 days'));
+    await tester.pumpAndSettle();
+    expect(haptics, isEmpty);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Done'));
+    await tester.pumpAndSettle();
+    expect(haptics, ['HapticFeedbackType.lightImpact']);
   });
 
   testWidgets('the card shows the name, time left from today and the next '

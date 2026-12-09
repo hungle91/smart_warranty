@@ -39,7 +39,8 @@ class ReminderCard extends StatelessWidget {
   final ReminderEntry entry;
   final bool overdue;
 
-  /// Due today, so its notification is one the badge counts.
+  /// Due today in Upcoming: tints the card. Done is filled on a highlighted
+  /// or overdue card.
   final bool highlighted;
   final VoidCallback? onTap;
 
@@ -108,9 +109,6 @@ class ReminderCard extends StatelessWidget {
               )
             : theme.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(Radii.lg),
-        border: highlighted
-            ? Border.all(color: theme.colorScheme.primary, width: 1.5)
-            : null,
         boxShadow: Shadows.e1Of(context),
       ),
       child: Material(
@@ -196,7 +194,7 @@ class ReminderCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: highlighted
+                        child: highlighted || overdue
                             ? FilledButton(
                                 onPressed: done,
                                 child: Text(l.remActionDone),
@@ -256,8 +254,8 @@ class ReminderCard extends StatelessWidget {
               icon: AppIcons.calendarBlank,
               label: snoozeLabelText(l, snoozeLabel),
               alignment: AlignmentDirectional.centerEnd,
-              color: theme.colorScheme.secondaryContainer,
-              onColor: theme.colorScheme.onSecondaryContainer,
+              color: theme.colorScheme.surfaceContainerHighest,
+              onColor: theme.colorScheme.onSurface,
             ),
       child: card,
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/semantics.dart' show SemanticsService;
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -84,6 +85,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final l = AppLocalizations.of(context);
     final controller = ref.read(reminderControllerProvider);
     final undo = await controller.markDone(entry.source);
+    if (undo != null) HapticFeedback.lightImpact();
     if (!mounted) return undo != null;
     if (undo == null) {
       _tellUser(l.errGeneric);
@@ -282,20 +284,22 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       ),
     );
 
+    final itemName = itemId == null
+        ? null
+        : all
+                  ?.where((r) => r.reminder.itemId == itemId)
+                  .firstOrNull
+                  ?.itemName ??
+              switch (ref.watch(itemProvider(itemId)).value) {
+                Ok(:final value) => value.name,
+                _ => null,
+              };
+
     return Scaffold(
       appBar: itemId == null
           ? null
           : AppBar(
-              title: Text(
-                all
-                        ?.where((r) => r.reminder.itemId == itemId)
-                        .firstOrNull
-                        ?.itemName ??
-                    switch (ref.watch(itemProvider(itemId)).value) {
-                      Ok(:final value) => value.name,
-                      _ => l.navReminders,
-                    },
-              ),
+              title: Text(l.navReminders),
               actions: [
                 add,
                 const SizedBox(width: Space.xs),
@@ -337,6 +341,20 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                       add,
                     ],
                   ),
+                ),
+              ),
+            // In the list, not the AppBar: a second title line overflows the
+            // toolbar at 200% text.
+            if (itemName != null)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    Space.lg,
+                    Space.md,
+                    Space.lg,
+                    0,
+                  ),
+                  child: Text(itemName, style: theme.textTheme.titleMedium),
                 ),
               ),
             if (largeText)

@@ -280,7 +280,7 @@ flowchart TB
 ### 5.2. Quy tắc điều hướng
 
 - Bottom bar có 4 mục, luôn kèm icon + label (`nav-label-icon`). Tab active: icon Fill + indicator pill `primaryContainer`.
-- Badge số trên tab "Nhắc hạn" = số reminder quá hạn + đến hạn hôm nay. Badge xóa khi đã xem hết.
+- Badge số trên tab "Nhắc hạn" = số reminder quá hạn + đến hạn hôm nay. Badge đếm tới khi reminder được Đã xong hoặc Hoãn.
 - Back:
   - Hỗ trợ Android predictive back.
   - Quay về giữ nguyên vị trí cuộn, filter và search (`state-preservation`).

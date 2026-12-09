@@ -111,6 +111,13 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(AppBar),
+        matching: find.text('Reminders'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(CustomScrollView),
         matching: find.text('Tủ lạnh LG'),
       ),
       findsOneWidget,

@@ -335,8 +335,15 @@ void main() {
       expect(card('Washer'), findsOneWidget);
       expect(card('Fridge'), findsNothing);
       expect(
-        find.descendant(of: find.byType(AppBar), matching: find.text('Washer')),
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Reminders'),
+        ),
         findsOneWidget,
+      );
+      expect(
+        find.descendant(of: find.byType(AppBar), matching: find.text('Washer')),
+        findsNothing,
       );
       expect(find.byType(InputChip), findsNothing);
 
