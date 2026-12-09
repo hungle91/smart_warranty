@@ -666,7 +666,7 @@ class _Done extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: Space.lg,
-              vertical: 14,
+              vertical: Space.md,
             ),
             child: Row(
               children: [

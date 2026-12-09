@@ -8,6 +8,9 @@ abstract final class Space {
   static const xxl = 32.0;
   static const xxxl = 48.0;
 
+  /// Gap between the top of a tab page and its title.
+  static const pageTop = 20.0;
+
   /// Bottom padding for a list under a FAB: 56 FAB + 16 margin + 24 room, so
   /// the last row's actions stay clear of it.
   static const fabClearance = 96.0;

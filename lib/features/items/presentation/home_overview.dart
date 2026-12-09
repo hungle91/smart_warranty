@@ -193,9 +193,7 @@ class _StatusTarget extends StatelessWidget {
           color: selected ? selectedColor : Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(Radii.md),
-            side: BorderSide(
-              color: selected ? selectedColor : scheme.outlineVariant,
-            ),
+            side: BorderSide(color: selected ? selectedColor : scheme.outline),
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(onTap: onTap, child: child),

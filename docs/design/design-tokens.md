@@ -139,6 +139,9 @@ Ngoại lệ trong mockup: cụm "Còn 1 năm 11 tháng" ở Chi tiết đồ d�
 | `xl` | 24 |
 | `2xl` | 32 |
 | `3xl` | 48 |
+| `pageTop` | 20 |
+
+`pageTop`: khoảng từ đầu trang tab đến tiêu đề. Lề cuối `AppBar.actions`: `xs` (4 dp). Padding dọc thẻ/hàng: `md` (12 dp), riêng `item_card` giữ 10 dp cho list dày. Badge dạng pill dùng `Radii.full`; viền control tương tác dùng `outline` (đủ tương phản), `outlineVariant` chỉ cho đường phân cách.
 
 Lề màn hình: 16 dp (phone) · 24 dp (≥ 600 dp) · nội dung tối đa 720 dp.
 Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.

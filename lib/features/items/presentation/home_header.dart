@@ -29,7 +29,7 @@ class HomeHeader extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         Space.lg,
-        Space.xl - Space.xs,
+        Space.pageTop,
         Space.lg,
         Space.sm,
       ),

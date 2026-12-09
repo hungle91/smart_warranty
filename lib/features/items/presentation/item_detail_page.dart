@@ -220,6 +220,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               ),
             ],
           ),
+          const SizedBox(width: Space.xs),
         ],
       ),
       body: ListView(

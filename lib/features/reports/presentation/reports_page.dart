@@ -42,7 +42,7 @@ class ReportsPage extends ConsumerWidget {
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
                 Space.lg,
-                20,
+                Space.pageTop,
                 Space.lg,
                 0,
               ),
