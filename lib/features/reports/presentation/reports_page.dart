@@ -11,6 +11,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -461,7 +462,13 @@ class _TimelineCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.reportsTimelineTitle, style: theme.textTheme.titleMedium),
+            Semantics(
+              header: true,
+              child: Text(
+                l.reportsTimelineTitle,
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
             const SizedBox(height: Space.xs),
             Text(
               top == null
@@ -486,23 +493,25 @@ class _TimelineCard extends StatelessWidget {
               tilePadding: EdgeInsets.zero,
               title: Text(l.reportsTableToggle),
               children: [
-                DataTable(
-                  columns: [
-                    DataColumn(label: Text(l.reportsTableMonth)),
-                    DataColumn(label: Text(l.reportsTableCount), numeric: true),
-                  ],
-                  rows: [
-                    for (final m in months)
-                      DataRow(
-                        cells: [
-                          DataCell(
-                            Text(long.format(DateTime(m.year, m.month))),
-                          ),
-                          DataCell(Text('${m.count}')),
-                        ],
-                      ),
-                  ],
+                ExcludeSemantics(
+                  child: _TableRow(
+                    l.reportsTableMonth,
+                    l.reportsTableCount,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ),
+                for (final m in months)
+                  MergeSemantics(
+                    child: _TableRow(
+                      long.format(DateTime(m.year, m.month)),
+                      '${m.count}',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontFeatures: _tabular,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ],
@@ -510,6 +519,27 @@ class _TimelineCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _TableRow extends StatelessWidget {
+  const _TableRow(this.label, this.value, {this.style});
+
+  final String label;
+  final String value;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: Space.sm),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: Text(label, style: style)),
+        const SizedBox(width: Space.md),
+        Text(value, style: style),
+      ],
+    ),
+  );
 }
 
 class _Bars extends StatelessWidget {
@@ -580,11 +610,12 @@ class _Bars extends StatelessWidget {
   }
 }
 
-class _ExportButton extends StatelessWidget {
+class _ExportButton extends ConsumerWidget {
   const _ExportButton();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isFree = ref.watch(entitlementProvider) == Entitlement.free;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return FilledButton(
@@ -603,8 +634,10 @@ class _ExportButton extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(width: Space.sm),
-          const ProBadge(inverted: true),
+          if (isFree) ...[
+            const SizedBox(width: Space.sm),
+            const ProBadge(inverted: true),
+          ],
         ],
       ),
     );

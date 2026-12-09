@@ -238,13 +238,47 @@ void main() {
     );
     await tester.tap(find.text('View as table'));
     await tester.pumpAndSettle();
+    expect(find.byType(DataTable), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(ExpansionTile),
+        matching: find.byType(MergeSemantics),
+      ),
+      findsNWidgets(12),
+    );
+  });
+
+  testWidgets('the timeline title is a heading', (tester) async {
+    await _pump(tester, _snapshot());
     await tester.scrollUntilVisible(
-      find.byType(DataTable),
+      find.text('Export insurance PDF report'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    final table = tester.widget<DataTable>(find.byType(DataTable));
-    expect(table.rows.length, 12);
+    expect(
+      find.ancestor(
+        of: find.text('Warranties ending in the next 12 months'),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.header == true,
+        ),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the table fits at 200% on a narrow screen', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pump(tester, _snapshot(), textScale: 2);
+    await tester.scrollUntilVisible(
+      find.text('View as table'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('View as table'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('no items says what the reports need', (tester) async {
@@ -255,7 +289,7 @@ void main() {
     expect(find.text('Warranties ending in the next 12 months'), findsNothing);
   });
 
-  testWidgets('export button shows the PRO badge (Premium: no card badge)', (
+  testWidgets('the export button has the PRO badge for Free only', (
     tester,
   ) async {
     await _pump(tester, _snapshot(), entitlement: Entitlement.premium);
@@ -264,7 +298,23 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('PRO'), findsOneWidget);
+    expect(find.text('PRO'), findsNothing);
+  });
+
+  testWidgets('Free sees the PRO badge on the export button', (tester) async {
+    await _pump(tester, _snapshot(), entitlement: Entitlement.free);
+    await tester.scrollUntilVisible(
+      find.text('Export insurance PDF report'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(FilledButton),
+        matching: find.text('PRO'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a failing report shows an error with a retry', (tester) async {

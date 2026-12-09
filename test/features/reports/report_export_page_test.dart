@@ -17,6 +17,7 @@ import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/core/widgets/form_widgets.dart';
 import 'package:smart_warranty/features/reports/application/report_export_controller.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/reports/domain/cjk_fonts.dart';
@@ -423,6 +424,44 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await settle(tester);
     expect(find.text('Plenty of time left'), findsOneWidget);
+  });
+
+  bool isHeader(Finder text) => find
+      .ancestor(
+        of: text,
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.header == true,
+        ),
+      )
+      .evaluate()
+      .isNotEmpty;
+
+  testWidgets('the section labels are headings', (tester) async {
+    await pump(tester);
+    expect(isHeader(find.text('What to include')), isTrue);
+    expect(isHeader(find.text('Preview of page 1')), isTrue);
+  });
+
+  testWidgets('each scope dropdown has a visible name', (tester) async {
+    await pump(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Room'));
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.byType(LabeledField),
+        matching: find.text('Room'),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Status'));
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.byType(LabeledField),
+        matching: find.text('Status'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('changing scope and options reaches the builder', (tester) async {

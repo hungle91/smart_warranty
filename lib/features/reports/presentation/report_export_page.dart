@@ -193,9 +193,12 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
-          Text(
-            l.reportScopeTitle,
-            style: Theme.of(context).textTheme.titleSmall,
+          Semantics(
+            header: true,
+            child: Text(
+              l.reportScopeTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           const SizedBox(height: Space.sm),
           _ScopePicker(state: s),
@@ -230,9 +233,12 @@ class _ReportExportPageState extends ConsumerState<ReportExportPage> {
             ),
           ),
           const SizedBox(height: Space.md),
-          Text(
-            l.reportPreviewTitle,
-            style: Theme.of(context).textTheme.titleSmall,
+          Semantics(
+            header: true,
+            child: Text(
+              l.reportPreviewTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           const SizedBox(height: Space.sm),
           _Preview(
@@ -308,25 +314,29 @@ class _ScopePicker extends ConsumerWidget {
         if (state.scopeKind == ScopeKind.status)
           Padding(
             padding: const EdgeInsets.only(top: Space.sm),
-            child: DropdownButtonFormField<StatusFilter>(
-              initialValue: state.status,
-              items: [
-                DropdownMenuItem(
-                  value: StatusFilter.active,
-                  child: Text(l.overviewLegendActive),
-                ),
-                DropdownMenuItem(
-                  value: StatusFilter.expiringSoon,
-                  child: Text(l.statusExpiringSoon),
-                ),
-                DropdownMenuItem(
-                  value: StatusFilter.expired,
-                  child: Text(l.statusExpired),
-                ),
-              ],
-              onChanged: (v) {
-                if (v != null) controller.setStatus(v);
-              },
+            child: LabeledField(
+              label: l.reportScopeStatus,
+              mergeSemantics: false,
+              child: DropdownButtonFormField<StatusFilter>(
+                initialValue: state.status,
+                items: [
+                  DropdownMenuItem(
+                    value: StatusFilter.active,
+                    child: Text(l.overviewLegendActive),
+                  ),
+                  DropdownMenuItem(
+                    value: StatusFilter.expiringSoon,
+                    child: Text(l.statusExpiringSoon),
+                  ),
+                  DropdownMenuItem(
+                    value: StatusFilter.expired,
+                    child: Text(l.statusExpired),
+                  ),
+                ],
+                onChanged: (v) {
+                  if (v != null) controller.setStatus(v);
+                },
+              ),
             ),
           ),
       ],
@@ -351,19 +361,23 @@ class _ClassifierDropdown extends ConsumerWidget {
     final all = ref.watch(classifiersProvider((kind, true))).value ?? const [];
     return Padding(
       padding: const EdgeInsets.only(top: Space.sm),
-      child: DropdownButtonFormField<String>(
-        key: ValueKey(kind),
-        initialValue: all.any((c) => c.id == selected) ? selected : null,
-        hint: Text(l.reportScopePick),
-        isExpanded: true,
-        items: [
-          for (final c in all)
-            DropdownMenuItem(
-              value: c.id,
-              child: Text(classifierDisplayName(l, c)),
-            ),
-        ],
-        onChanged: onChanged,
+      child: LabeledField(
+        label: kind == ClassifierKind.room ? l.fieldRoom : l.fieldCategory,
+        mergeSemantics: false,
+        child: DropdownButtonFormField<String>(
+          key: ValueKey(kind),
+          initialValue: all.any((c) => c.id == selected) ? selected : null,
+          hint: Text(l.reportScopePick),
+          isExpanded: true,
+          items: [
+            for (final c in all)
+              DropdownMenuItem(
+                value: c.id,
+                child: Text(classifierDisplayName(l, c)),
+              ),
+          ],
+          onChanged: onChanged,
+        ),
       ),
     );
   }
