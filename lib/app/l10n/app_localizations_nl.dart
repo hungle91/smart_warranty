@@ -585,6 +585,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get attachProcessing => 'Bestand wordt verwerkt';
 
   @override
+  String get actionProcessing => 'Bezig met verwerken';
+
+  @override
   String get attachErrStorageFull =>
       'De opslag is vol. Maak ruimte vrij en probeer het opnieuw.';
 

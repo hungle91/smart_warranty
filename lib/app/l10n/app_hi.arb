@@ -170,6 +170,7 @@
   "attachSourcePdf": "PDF चुनें",
   "attachRemove": "फ़ाइल हटाएं",
   "attachProcessing": "फ़ाइल प्रोसेस हो रही है",
+  "actionProcessing": "प्रोसेस हो रहा है",
   "attachErrStorageFull": "स्टोरेज भर गया है। जगह खाली करके फिर से कोशिश करें।",
   "attachErrTooLarge": "यह फ़ाइल बहुत बड़ी है (अधिकतम 25 MB)।",
   "attachErrUnsupported": "केवल JPEG, PNG, WebP और PDF फ़ाइलें समर्थित हैं।",

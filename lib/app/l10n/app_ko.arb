@@ -170,6 +170,7 @@
   "attachSourcePdf": "PDF 선택",
   "attachRemove": "파일 삭제",
   "attachProcessing": "파일을 처리하고 있어요",
+  "actionProcessing": "처리 중",
   "attachErrStorageFull": "저장 공간이 가득 찼어요. 공간을 확보한 뒤 다시 시도해 주세요.",
   "attachErrTooLarge": "파일이 너무 커요(최대 25MB).",
   "attachErrUnsupported": "JPEG, PNG, WebP, PDF 파일만 지원해요.",

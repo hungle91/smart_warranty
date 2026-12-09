@@ -584,6 +584,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get attachProcessing => 'Processando arquivo';
 
   @override
+  String get actionProcessing => 'Processando';
+
+  @override
   String get attachErrStorageFull =>
       'O armazenamento está cheio. Libere espaço e tente novamente.';
 

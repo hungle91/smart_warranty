@@ -170,6 +170,7 @@
   "attachSourcePdf": "Выбрать PDF",
   "attachRemove": "Удалить файл",
   "attachProcessing": "Обработка файла",
+  "actionProcessing": "Обработка",
   "attachErrStorageFull": "Хранилище заполнено. Освободите место и повторите попытку.",
   "attachErrTooLarge": "Файл слишком большой (максимум 25 МБ).",
   "attachErrUnsupported": "Поддерживаются только файлы JPEG, PNG, WebP и PDF.",

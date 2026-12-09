@@ -585,6 +585,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get attachProcessing => 'Memproses file';
 
   @override
+  String get actionProcessing => 'Memproses';
+
+  @override
   String get attachErrStorageFull =>
       'Penyimpanan penuh. Kosongkan ruang lalu coba lagi.';
 

@@ -7,6 +7,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
 import '../providers.dart';
 import '../../../core/widgets/destructive.dart';
+import '../../../core/widgets/form_widgets.dart';
 
 /// Confirms a reset after a lost DEK, runs it and restarts the app.
 class KeyResetDialog extends ConsumerStatefulWidget {
@@ -44,7 +45,6 @@ class _KeyResetDialogState extends ConsumerState<KeyResetDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final error = Theme.of(context).colorScheme.error;
     return PopScope(
       canPop: !_running,
       child: AlertDialog(
@@ -63,7 +63,7 @@ class _KeyResetDialogState extends ConsumerState<KeyResetDialog> {
               ],
               if (_failed) ...[
                 const SizedBox(height: Space.lg),
-                Text(l.keyResetFailed, style: TextStyle(color: error)),
+                fieldError(context, l.keyResetFailed),
               ],
             ],
           ),

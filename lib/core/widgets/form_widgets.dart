@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/comfort.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/phosphor_icons.dart';
@@ -15,7 +16,9 @@ Widget fieldError(BuildContext context, String text) {
     children: [
       Icon(AppIcons.warningCircle, size: 16, color: color),
       const SizedBox(width: 4),
-      Flexible(child: Text(text)),
+      Flexible(
+        child: Text(text, style: TextStyle(color: color)),
+      ),
     ],
   );
 }
@@ -397,10 +400,13 @@ class PrimaryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final onTap = saving ? null : onPressed;
     final child = saving
-        ? const SizedBox(
+        ? SizedBox(
             height: 20,
             width: 20,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              semanticsLabel: AppLocalizations.of(context).actionProcessing,
+            ),
           )
         : Text(label);
     Widget button = SizedBox(

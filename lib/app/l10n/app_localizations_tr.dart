@@ -582,6 +582,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get attachProcessing => 'Dosya işleniyor';
 
   @override
+  String get actionProcessing => 'İşleniyor';
+
+  @override
   String get attachErrStorageFull =>
       'Depolama alanı dolu. Yer açıp tekrar deneyin.';
 

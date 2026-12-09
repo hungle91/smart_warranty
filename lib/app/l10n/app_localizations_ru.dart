@@ -596,6 +596,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get attachProcessing => 'Обработка файла';
 
   @override
+  String get actionProcessing => 'Обработка';
+
+  @override
   String get attachErrStorageFull =>
       'Хранилище заполнено. Освободите место и повторите попытку.';
 

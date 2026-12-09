@@ -170,6 +170,7 @@
   "attachSourcePdf": "選擇 PDF",
   "attachRemove": "移除檔案",
   "attachProcessing": "正在處理檔案",
+  "actionProcessing": "處理中",
   "attachErrStorageFull": "儲存空間已滿。請釋出一些空間後再試一次。",
   "attachErrTooLarge": "此檔案過大（上限 25 MB）。",
   "attachErrUnsupported": "僅支援 JPEG、PNG、WebP 與 PDF 檔案。",

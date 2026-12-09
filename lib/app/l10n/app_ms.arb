@@ -170,6 +170,7 @@
   "attachSourcePdf": "Pilih PDF",
   "attachRemove": "Buang fail",
   "attachProcessing": "Memproses fail",
+  "actionProcessing": "Sedang diproses",
   "attachErrStorageFull": "Storan penuh. Kosongkan sedikit ruang dan cuba lagi.",
   "attachErrTooLarge": "Fail ini terlalu besar (maksimum 25 MB).",
   "attachErrUnsupported": "Hanya fail JPEG, PNG, WebP dan PDF disokong.",

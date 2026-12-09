@@ -20,11 +20,6 @@ import '../domain/csv_row_parser.dart';
 import 'csv_labels.dart';
 import '../../../core/widgets/app_sheet.dart';
 
-Widget _errorLine(BuildContext context, String text) => DefaultTextStyle.merge(
-  style: TextStyle(color: Theme.of(context).colorScheme.error),
-  child: fieldError(context, text),
-);
-
 /// Past Comfort View's 1.3x the side-by-side rows no longer fit a phone.
 bool _stacked(BuildContext context) =>
     MediaQuery.textScalerOf(context).scale(1) > 1.3;
@@ -50,7 +45,6 @@ class CsvImportPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(csvImportProvider);
-    final error = Theme.of(context).colorScheme.error;
     return PopScope(
       canPop: !state.busy && !state.unsaved,
       onPopInvokedWithResult: (didPop, _) {
@@ -76,8 +70,7 @@ class CsvImportPage extends ConsumerWidget {
                     : null,
                 above: [
                   if (!state.nameMatched) Text(l.csvMapNameRequired),
-                  if (state.failed)
-                    Text(l.csvImportFailed, style: TextStyle(color: error)),
+                  if (state.failed) fieldError(context, l.csvImportFailed),
                 ],
               )
             : null,
@@ -94,10 +87,7 @@ class CsvImportPage extends ConsumerWidget {
       if (s.fileError != null)
         Padding(
           padding: const EdgeInsets.only(top: Space.md),
-          child: Text(
-            csvFileErrorText(l, s.fileError!),
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
-          ),
+          child: fieldError(context, csvFileErrorText(l, s.fileError!)),
         ),
       const SizedBox(height: Space.xl),
       FilledButton(
@@ -231,11 +221,7 @@ class CsvImportPage extends ConsumerWidget {
         ),
       ],
       const SizedBox(height: Space.xl),
-      if (s.failed)
-        Text(
-          l.csvImportFailed,
-          style: TextStyle(color: Theme.of(context).colorScheme.error),
-        ),
+      if (s.failed) fieldError(context, l.csvImportFailed),
       if (!s.saved) ...[
         FilledButton(
           style: primaryActionStyle,
@@ -287,7 +273,7 @@ class _ColumnRow extends StatelessWidget {
         Text(l.csvMapFileColumn, style: muted),
         Text(header, style: theme.textTheme.titleMedium),
         if (sample.isNotEmpty) Text(sample, style: muted),
-        if (flagged) _errorLine(context, l.csvMapUnrecognized),
+        if (flagged) fieldError(context, l.csvMapUnrecognized),
       ],
     );
     // The value key rebuilds the field when another column takes its field.
@@ -414,7 +400,7 @@ class _PreviewCard extends StatelessWidget {
             ),
             if (outcome case CsvInvalidRow(:final reasons)) ...[
               const SizedBox(height: Space.sm),
-              _errorLine(
+              fieldError(
                 context,
                 reasons.map((r) => csvReasonText(l, r)).join('; '),
               ),

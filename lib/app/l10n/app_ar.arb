@@ -170,6 +170,7 @@
   "attachSourcePdf": "اختيار ملف PDF",
   "attachRemove": "إزالة الملف",
   "attachProcessing": "جارٍ معالجة الملف",
+  "actionProcessing": "جارٍ المعالجة",
   "attachErrStorageFull": "مساحة التخزين ممتلئة. أفرغ بعض المساحة وحاول مرة أخرى.",
   "attachErrTooLarge": "هذا الملف كبير جدًا (الحد الأقصى 25 ميغابايت).",
   "attachErrUnsupported": "الملفات المدعومة هي JPEG وPNG وWebP وPDF فقط.",

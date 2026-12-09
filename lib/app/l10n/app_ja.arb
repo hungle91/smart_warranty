@@ -170,6 +170,7 @@
   "attachSourcePdf": "PDF を選択",
   "attachRemove": "ファイルを削除",
   "attachProcessing": "ファイルを処理しています",
+  "actionProcessing": "処理しています",
   "attachErrStorageFull": "ストレージがいっぱいです。空き容量を作ってからもう一度お試しください。",
   "attachErrTooLarge": "ファイルが大きすぎます（最大25 MB）。",
   "attachErrUnsupported": "対応しているのは JPEG、PNG、WebP、PDF のみです。",

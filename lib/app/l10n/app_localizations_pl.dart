@@ -597,6 +597,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attachProcessing => 'Przetwarzanie pliku';
 
   @override
+  String get actionProcessing => 'Przetwarzanie';
+
+  @override
   String get attachErrStorageFull =>
       'Pamięć jest pełna. Zwolnij miejsce i spróbuj ponownie.';
 

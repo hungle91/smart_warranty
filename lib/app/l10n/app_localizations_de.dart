@@ -587,6 +587,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attachProcessing => 'Datei wird verarbeitet';
 
   @override
+  String get actionProcessing => 'Wird verarbeitet';
+
+  @override
   String get attachErrStorageFull =>
       'Der Speicher ist voll. Geben Sie Speicherplatz frei und versuchen Sie es erneut.';
 

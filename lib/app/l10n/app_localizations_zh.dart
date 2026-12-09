@@ -567,6 +567,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attachProcessing => '正在处理文件';
 
   @override
+  String get actionProcessing => '正在处理';
+
+  @override
   String get attachErrStorageFull => '存储空间已满。请释放一些空间后重试。';
 
   @override
@@ -3186,6 +3189,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get attachProcessing => '正在處理檔案';
+
+  @override
+  String get actionProcessing => '處理中';
 
   @override
   String get attachErrStorageFull => '儲存空間已滿。請釋出一些空間後再試一次。';

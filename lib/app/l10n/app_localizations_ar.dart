@@ -604,6 +604,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachProcessing => 'جارٍ معالجة الملف';
 
   @override
+  String get actionProcessing => 'جارٍ المعالجة';
+
+  @override
   String get attachErrStorageFull =>
       'مساحة التخزين ممتلئة. أفرغ بعض المساحة وحاول مرة أخرى.';
 
