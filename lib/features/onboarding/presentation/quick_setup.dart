@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/shadows.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/default_currency.dart';
 import '../../settings/presentation/comfort_preview.dart';
@@ -9,11 +10,6 @@ import '../../settings/providers.dart';
 
 const _quickCurrencies = ['VND', 'USD', 'EUR'];
 const _symbols = {'VND': '₫', 'USD': r'$', 'EUR': '€'};
-
-const _cardShadow = [
-  BoxShadow(color: Color(0x0F0F172A), offset: Offset(0, 1), blurRadius: 2),
-  BoxShadow(color: Color(0x0F0F172A), offset: Offset(0, 2), blurRadius: 8),
-];
 
 class QuickSetup extends ConsumerWidget {
   const QuickSetup({super.key});
@@ -123,9 +119,7 @@ class _Card extends StatelessWidget {
     decoration: BoxDecoration(
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(Radii.lg),
-      boxShadow: Theme.brightnessOf(context) == Brightness.light
-          ? _cardShadow
-          : null,
+      boxShadow: Shadows.e1Of(context),
     ),
     child: child,
   );

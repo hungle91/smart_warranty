@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme/comfort.dart';
 import '../../app/theme/motion.dart';
 import '../../app/theme/phosphor_icons.dart';
+import '../../app/theme/shadows.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/spacing.dart';
 import '../utils/money_format.dart';
@@ -168,20 +169,7 @@ class FormCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(Radii.lg),
-        boxShadow: theme.brightness == Brightness.dark
-            ? null
-            : const [
-                BoxShadow(
-                  color: Color(0x0F0F172A),
-                  offset: Offset(0, 1),
-                  blurRadius: 2,
-                ),
-                BoxShadow(
-                  color: Color(0x0F0F172A),
-                  offset: Offset(0, 2),
-                  blurRadius: 8,
-                ),
-              ],
+        boxShadow: Shadows.e1Of(context),
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -468,15 +456,7 @@ class PrimaryBar extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainer,
-        boxShadow: theme.brightness == Brightness.dark
-            ? null
-            : const [
-                BoxShadow(
-                  color: Color(0x1A0F172A),
-                  offset: Offset(0, -4),
-                  blurRadius: 16,
-                ),
-              ],
+        boxShadow: Shadows.e2Of(context),
       ),
       child: SafeArea(
         top: false,

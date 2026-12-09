@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/shadows.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../items/domain/dates.dart';
@@ -108,20 +109,7 @@ class ReminderCard extends StatelessWidget {
         border: highlighted
             ? Border.all(color: theme.colorScheme.primary, width: 1.5)
             : null,
-        boxShadow: theme.brightness == Brightness.dark
-            ? null
-            : const [
-                BoxShadow(
-                  color: Color(0x0F0F172A),
-                  offset: Offset(0, 1),
-                  blurRadius: 2,
-                ),
-                BoxShadow(
-                  color: Color(0x0F0F172A),
-                  offset: Offset(0, 2),
-                  blurRadius: 8,
-                ),
-              ],
+        boxShadow: Shadows.e1Of(context),
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -145,7 +133,7 @@ class ReminderCard extends StatelessWidget {
                         height: 36,
                         decoration: BoxDecoration(
                           color: tone.bg,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(Radii.md),
                         ),
                         child: Icon(
                           overdue ? AppIcons.warningCircle : AppIcons.clock,

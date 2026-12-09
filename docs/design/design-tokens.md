@@ -205,10 +205,11 @@ lib/app/theme/
   viewer_colors.dart   # §1.5 (ViewerColors, trình xem luôn nền tối)
   typography.dart      # §2
   spacing.dart         # §3.1, §3.2 (Space, Radii)
+  shadows.dart         # §3.3 (Shadows.e1, Shadows.e2; e1Of/e2Of trả null ở dark)
   motion.dart          # §4: Motion (fast, base, page + curve), helper Reduce motion (motionDuration ≤ 100 ms, motionHero)
   comfort.dart         # §5 (comfortTextScaler ×1.3 tối đa 2.0, comfortTouchTarget 56, ComfortMode)
   phosphor_icons.dart  # §3.4 (AppIcons)
   app_theme.dart       # buildTheme(brightness, {comfort, dynamicScheme})
 ```
 
-Elevation (§3.3) và các token `motion.hero`, `motion.stagger` chưa có hằng số trong code. Code dùng `easeOutCubic` cho `motion.page`.
+Elevation `e3` (§3.3) và các token `motion.hero`, `motion.stagger` chưa có hằng số trong code. Code dùng `easeOutCubic` cho `motion.page`.
