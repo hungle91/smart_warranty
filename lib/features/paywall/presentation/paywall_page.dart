@@ -24,9 +24,12 @@ class PaywallPage extends ConsumerStatefulWidget {
   ConsumerState<PaywallPage> createState() => _PaywallPageState();
 }
 
+enum _Busy { none, buying, restoring }
+
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   PremiumPlan? _plan;
-  var _busy = false;
+  var _busy = _Busy.none;
+  bool get _working => _busy != _Busy.none;
 
   PremiumPackage _selected(List<PremiumPackage> packages) =>
       packages.firstWhere(
@@ -44,10 +47,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     final l = AppLocalizations.of(context);
     final service = ref.read(entitlementServiceProvider);
     if (service == null) return _say(l.paywallFailed);
-    setState(() => _busy = true);
+    setState(() => _busy = _Busy.buying);
     final outcome = await service.purchase(plan);
     if (!mounted) return;
-    setState(() => _busy = false);
+    setState(() => _busy = _Busy.none);
     switch (outcome) {
       case Purchased(:final snapshot) when snapshot.isPremium:
         context.pop(true);
@@ -62,10 +65,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   Future<void> _restore() async {
     final l = AppLocalizations.of(context);
-    setState(() => _busy = true);
+    setState(() => _busy = _Busy.restoring);
     final result = await ref.read(restorePremiumProvider)();
     if (!mounted) return;
-    setState(() => _busy = false);
+    setState(() => _busy = _Busy.none);
     switch (result) {
       case RestoreResult.restored:
         context.pop(true);
@@ -96,7 +99,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           if (chosen != null) ...[
             _BuyButton(
               package: chosen,
-              busy: _busy,
+              busy: _busy == _Busy.buying,
+              disabled: _working,
               onPressed: () => _buy(chosen.plan),
             ),
             const SizedBox(height: Space.sm),
@@ -110,16 +114,24 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           Wrap(
             alignment: WrapAlignment.center,
             children: [
-              TextButton(
-                onPressed: _busy ? null : _restore,
-                child: Text(l.paywallRestore),
+              TextButton.icon(
+                onPressed: _working ? null : _restore,
+                icon: _busy == _Busy.restoring
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : null,
+                label: Text(l.paywallRestore),
               ),
               TextButton(
-                onPressed: _busy ? null : () => context.push('/legal/terms'),
+                onPressed: _working ? null : () => context.push('/legal/terms'),
                 child: Text(l.paywallTerms),
               ),
               TextButton(
-                onPressed: _busy ? null : () => context.push('/legal/privacy'),
+                onPressed: _working
+                    ? null
+                    : () => context.push('/legal/privacy'),
                 child: Text(l.paywallPrivacy),
               ),
             ],
@@ -128,7 +140,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       ),
     );
     return PopScope(
-      canPop: !_busy,
+      canPop: !_working,
       child: Scaffold(
         body: SafeArea(
           child: Column(
@@ -139,7 +151,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 child: AppIconButton(
                   label: l.paywallClose,
                   icon: AppIcons.x,
-                  onPressed: _busy ? null : () => context.pop(false),
+                  onPressed: _working ? null : () => context.pop(false),
                 ),
               ),
               Expanded(
@@ -170,7 +182,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       _Plans(
                         packages: packages,
                         selected: chosen!.plan,
-                        busy: _busy,
+                        busy: _working,
                         onSelect: (p) => setState(() => _plan = p),
                       ),
                     if (scrollFooter) footer,
@@ -434,11 +446,13 @@ class _BuyButton extends StatelessWidget {
   const _BuyButton({
     required this.package,
     required this.busy,
+    required this.disabled,
     required this.onPressed,
   });
 
   final PremiumPackage package;
   final bool busy;
+  final bool disabled;
   final VoidCallback onPressed;
 
   @override
@@ -456,7 +470,7 @@ class _BuyButton extends StatelessWidget {
         backgroundColor: scheme.secondary,
         foregroundColor: scheme.onSecondary,
       ).merge(primaryActionStyle),
-      onPressed: busy ? null : onPressed,
+      onPressed: disabled ? null : onPressed,
       child: busy
           ? SizedBox.square(
               dimension: 24,

@@ -15,6 +15,7 @@ class FakeGateway implements PurchasesGateway {
   Object? purchaseError;
   final purchased = <PremiumPlan>[];
   Completer<void>? purchaseGate;
+  Completer<void>? restoreGate;
 
   void emit(PremiumSnapshot s) => _live.add(s);
 
@@ -29,6 +30,7 @@ class FakeGateway implements PurchasesGateway {
 
   @override
   Future<PremiumSnapshot> restore() async {
+    await restoreGate?.future;
     if (restoreError != null) throw restoreError!;
     return restoreResult;
   }

@@ -322,6 +322,37 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('restoring spins on restore, not on buy, and locks both', (
+    tester,
+  ) async {
+    gateway.restoreGate = Completer<void>();
+    await open(tester);
+    await tester.tap(find.text('Khôi phục giao dịch'));
+    await tester.pump();
+    expect(
+      find.descendant(
+        of: find.byType(TextButton),
+        matching: find.byType(CircularProgressIndicator),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(buy('Dùng thử miễn phí 7 ngày')).onPressed,
+      isNull,
+    );
+    expect(
+      tester
+          .widget<TextButton>(
+            find.widgetWithText(TextButton, 'Khôi phục giao dịch'),
+          )
+          .onPressed,
+      isNull,
+    );
+    gateway.restoreGate!.complete();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('offering failure shows no price and offers a retry', (
     tester,
   ) async {
