@@ -472,6 +472,9 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'विकल्प';
+
+  @override
   String get statusActive => 'वारंटी में';
 
   @override

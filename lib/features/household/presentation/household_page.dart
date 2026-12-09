@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../domain/household_member.dart';
@@ -64,9 +65,8 @@ class HouseholdPage extends ConsumerWidget {
     return ListTile(
       title: Text(m.name),
       subtitle: m.role == null ? null : Text(m.role!),
-      trailing: PopupMenuButton<_Action>(
-        tooltip: l.menuActionsFor(m.name),
-        icon: const Icon(AppIcons.dotsThreeVertical),
+      trailing: AppMenuButton<_Action>(
+        label: l.menuActionsFor(m.name),
         onSelected: (a) => switch (a) {
           _Action.edit => _edit(context, ref, m),
           _Action.delete => _delete(context, ref, m),

@@ -222,6 +222,10 @@
       }
     }
   },
+  "menuActions": "Actions",
+  "@menuActions": {
+    "description": "Short label under the more-actions icon in Comfort View. Must be a word that menuActionsFor contains, so the spoken name includes the visible text."
+  },
   "statusActive": "In warranty",
   "statusExpiringSoon": "Expiring soon",
   "statusExpired": "Expired",

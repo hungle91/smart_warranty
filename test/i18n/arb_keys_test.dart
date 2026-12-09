@@ -39,6 +39,17 @@ void main() {
     expect(files, appLocaleTags.toSet());
   });
 
+  test('the spoken menu name contains the label shown in Comfort View', () {
+    for (final tag in appLocaleTags) {
+      final arb = _load(tag);
+      expect(
+        arb['menuActionsFor'] as String,
+        contains(arb['menuActions'] as String),
+        reason: tag,
+      );
+    }
+  });
+
   for (final tag in appLocaleTags.where((t) => t != 'en')) {
     group('app_$tag.arb', () {
       late Map<String, dynamic> arb;

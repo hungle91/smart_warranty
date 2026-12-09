@@ -7,6 +7,8 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/shadows.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
+import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/destructive.dart';
 import '../../items/domain/dates.dart';
 import '../../warranty/domain/remaining_time.dart';
 import '../../warranty/domain/warranty_status.dart';
@@ -176,18 +178,14 @@ class ReminderCard extends StatelessWidget {
                       ),
                     ),
                     if (onEdit != null && onDelete != null)
-                      PopupMenuButton<bool>(
-                        tooltip: l.menuActionsFor(title),
-                        icon: const Icon(AppIcons.dotsThreeVertical),
+                      AppMenuButton<bool>(
+                        label: l.menuActionsFor(title),
                         onSelected: (edit) => edit ? onEdit!() : onDelete!(),
                         itemBuilder: (context) => [
                           PopupMenuItem(value: true, child: Text(l.actionEdit)),
                           PopupMenuItem(
                             value: false,
-                            child: Text(
-                              l.actionDelete,
-                              style: TextStyle(color: theme.colorScheme.error),
-                            ),
+                            child: DestructiveMenuLabel(l.actionDelete),
                           ),
                         ],
                       ),

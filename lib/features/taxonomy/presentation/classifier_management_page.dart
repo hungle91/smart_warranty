@@ -6,6 +6,7 @@ import '../../../app/theme/spacing.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/error_state.dart';
 import '../domain/classifier.dart';
 import '../providers.dart';
@@ -63,9 +64,8 @@ class ClassifierTab extends ConsumerWidget {
                 leading: Icon(classifierIcon(c.iconKey)),
                 title: Text(classifierDisplayName(l, c)),
                 subtitle: c.isHidden ? Text(l.hiddenBadge) : null,
-                trailing: PopupMenuButton<_Action>(
-                  tooltip: l.menuActionsFor(classifierDisplayName(l, c)),
-                  icon: const Icon(AppIcons.dotsThreeVertical),
+                trailing: AppMenuButton<_Action>(
+                  label: l.menuActionsFor(classifierDisplayName(l, c)),
                   onSelected: (a) => _onAction(context, ref, c, a),
                   itemBuilder: (_) => [
                     PopupMenuItem(

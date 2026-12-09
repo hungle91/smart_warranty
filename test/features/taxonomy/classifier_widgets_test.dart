@@ -7,6 +7,7 @@ import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/comfort.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/core/widgets/app_icon_button.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
@@ -118,7 +119,10 @@ void main() {
 
       final fab = tester.getRect(find.byType(FloatingActionButton).first);
       final button = tester.getRect(
-        find.ancestor(of: menu, matching: find.byType(IconButton)),
+        find.ancestor(
+          of: menu,
+          matching: find.byWidgetPredicate((w) => w is AppMenuButton),
+        ),
       );
       expect(button.overlaps(fab), isFalse);
       expect(menu.hitTestable(), findsOneWidget);

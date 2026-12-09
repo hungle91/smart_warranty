@@ -472,6 +472,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Ações';
+
+  @override
   String get statusActive => 'Na garantia';
 
   @override

@@ -13,6 +13,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
 import '../../warranty/providers.dart';
@@ -252,15 +253,9 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
       ];
     }
 
-    final add = IconButton.filledTonal(
-      tooltip: l.remAdd,
-      iconSize: 24,
-      constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-      style: IconButton.styleFrom(
-        backgroundColor: theme.colorScheme.surfaceContainer,
-        foregroundColor: theme.colorScheme.onSurface,
-      ),
-      icon: const Icon(AppIcons.plus),
+    final add = AppIconButton(
+      label: l.remAdd,
+      icon: AppIcons.plus,
       onPressed: () => context.push(
         itemId == null
             ? '/reminder/new'

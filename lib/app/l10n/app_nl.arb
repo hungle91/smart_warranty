@@ -142,6 +142,7 @@
   "restoreItemSemantics": "{name} herstellen",
   "actionEdit": "Bewerken",
   "menuActionsFor": "Acties voor {name}",
+  "menuActions": "Acties",
   "statusActive": "Onder garantie",
   "statusExpiringSoon": "Verloopt binnenkort",
   "statusExpired": "Verlopen",

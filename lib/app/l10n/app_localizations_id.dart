@@ -473,6 +473,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Tindakan';
+
+  @override
   String get statusActive => 'Dalam garansi';
 
   @override
