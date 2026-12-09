@@ -324,12 +324,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                         )
                       : l.detailRemOff,
                 ),
-                trailing: AppIconButton(
-                  label: l.remAdd,
-                  icon: AppIcons.plus,
-                  onPressed: () =>
-                      context.push('/reminder/new?item=${item.id}'),
-                ),
+                trailing: const Icon(AppIcons.caretRight),
                 onTap: () => context.push('/item/${item.id}/reminders'),
               ),
               if (showSupport)

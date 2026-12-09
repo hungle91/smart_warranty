@@ -267,21 +267,13 @@ void main() {
       expect(find.text('Warranty reminders: off'), findsOneWidget);
     });
 
-    testWidgets('an item without a warranty still has the row and a plus', (
+    testWidgets('an item without a warranty still has the row, with a caret', (
       tester,
     ) async {
       await pumpDetail(tester, [item()], locale: 'en');
       expect(find.text('Reminders (0 upcoming)'), findsOneWidget);
-      expect(find.byTooltip('Add reminder'), findsOneWidget);
-    });
-
-    testWidgets('the plus opens the new reminder form for this item', (
-      tester,
-    ) async {
-      await pumpDetail(tester, [item()], locale: 'en');
-      await tester.tap(find.byTooltip('Add reminder'));
-      await tester.pumpAndSettle();
-      expect(find.text('new reminder i1'), findsOneWidget);
+      expect(find.byTooltip('Add reminder'), findsNothing);
+      expect(find.byIcon(AppIcons.caretRight), findsOneWidget);
     });
   });
 
