@@ -201,6 +201,7 @@
   },
   "actionEdit": "Sửa",
   "menuActionsFor": "Thao tác cho {name}",
+  "menuActions": "Thao tác",
   "statusActive": "Còn bảo hành",
   "statusExpiringSoon": "Sắp hết",
   "statusExpired": "Đã hết",

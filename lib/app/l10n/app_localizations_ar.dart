@@ -480,6 +480,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'إجراءات';
+
+  @override
   String get statusActive => 'ضمن الضمان';
 
   @override

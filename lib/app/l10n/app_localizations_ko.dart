@@ -460,6 +460,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get menuActions => '작업';
+
+  @override
   String get statusActive => '보증 중';
 
   @override

@@ -142,6 +142,7 @@
   "restoreItemSemantics": "Восстановить: {name}",
   "actionEdit": "Изменить",
   "menuActionsFor": "Действия: {name}",
+  "menuActions": "Действия",
   "statusActive": "На гарантии",
   "statusExpiringSoon": "Скоро истекает",
   "statusExpired": "Истекла",

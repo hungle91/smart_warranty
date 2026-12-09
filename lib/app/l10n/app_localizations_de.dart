@@ -475,6 +475,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Aktionen';
+
+  @override
   String get statusActive => 'In Garantie';
 
   @override

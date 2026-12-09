@@ -479,6 +479,9 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Działania';
+
+  @override
   String get statusActive => 'Na gwarancji';
 
   @override

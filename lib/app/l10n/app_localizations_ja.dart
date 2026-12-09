@@ -461,6 +461,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get menuActions => '操作';
+
+  @override
   String get statusActive => '保証期間内';
 
   @override

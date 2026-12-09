@@ -478,6 +478,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Действия';
+
+  @override
   String get statusActive => 'На гарантии';
 
   @override

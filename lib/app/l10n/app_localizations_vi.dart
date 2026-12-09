@@ -465,6 +465,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Thao tác';
+
+  @override
   String get statusActive => 'Còn bảo hành';
 
   @override

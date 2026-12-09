@@ -142,6 +142,7 @@
   "restoreItemSemantics": "恢复 {name}",
   "actionEdit": "编辑",
   "menuActionsFor": "{name}的操作",
+  "menuActions": "操作",
   "statusActive": "保修中",
   "statusExpiringSoon": "即将到期",
   "statusExpired": "保修已过期",

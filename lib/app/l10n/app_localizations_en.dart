@@ -470,6 +470,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'Actions';
+
+  @override
   String get statusActive => 'In warranty';
 
   @override

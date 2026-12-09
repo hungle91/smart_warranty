@@ -142,6 +142,7 @@
   "restoreItemSemantics": "{name} पुनर्स्थापित करें",
   "actionEdit": "संपादित करें",
   "menuActionsFor": "{name} के लिए विकल्प",
+  "menuActions": "विकल्प",
   "statusActive": "वारंटी में",
   "statusExpiringSoon": "जल्द समाप्त होगी",
   "statusExpired": "समाप्त",

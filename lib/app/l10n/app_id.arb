@@ -142,6 +142,7 @@
   "restoreItemSemantics": "Pulihkan {name}",
   "actionEdit": "Ubah",
   "menuActionsFor": "Tindakan untuk {name}",
+  "menuActions": "Tindakan",
   "statusActive": "Dalam garansi",
   "statusExpiringSoon": "Segera berakhir",
   "statusExpired": "Berakhir",

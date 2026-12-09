@@ -142,6 +142,7 @@
   "restoreItemSemantics": "{name}を復元",
   "actionEdit": "編集",
   "menuActionsFor": "{name}の操作",
+  "menuActions": "操作",
   "statusActive": "保証期間内",
   "statusExpiringSoon": "まもなく期限",
   "statusExpired": "保証期限切れ",

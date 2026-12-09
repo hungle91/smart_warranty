@@ -466,8 +466,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String menuActionsFor(String name) {
-    return '$name için işlemler';
+    return 'İşlemler: $name';
   }
+
+  @override
+  String get menuActions => 'İşlemler';
 
   @override
   String get statusActive => 'Garantili';

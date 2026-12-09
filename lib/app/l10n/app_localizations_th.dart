@@ -468,6 +468,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get menuActions => 'การดำเนินการ';
+
+  @override
   String get statusActive => 'อยู่ในประกัน';
 
   @override

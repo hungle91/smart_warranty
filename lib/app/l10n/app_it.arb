@@ -142,6 +142,7 @@
   "restoreItemSemantics": "Ripristina {name}",
   "actionEdit": "Modifica",
   "menuActionsFor": "Azioni per {name}",
+  "menuActions": "Azioni",
   "statusActive": "In garanzia",
   "statusExpiringSoon": "In scadenza",
   "statusExpired": "Scaduta",

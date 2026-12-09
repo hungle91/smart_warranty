@@ -949,6 +949,12 @@ abstract class AppLocalizations {
   /// **'Actions for {name}'**
   String menuActionsFor(String name);
 
+  /// Short label under the more-actions icon in Comfort View. Must be a word that menuActionsFor contains, so the spoken name includes the visible text.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get menuActions;
+
   /// No description provided for @statusActive.
   ///
   /// In en, this message translates to:

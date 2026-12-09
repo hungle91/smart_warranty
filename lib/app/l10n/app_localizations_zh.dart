@@ -458,6 +458,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get menuActions => '操作';
+
+  @override
   String get statusActive => '保修中';
 
   @override
@@ -3077,6 +3080,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String menuActionsFor(String name) {
     return '$name的操作';
   }
+
+  @override
+  String get menuActions => '操作';
 
   @override
   String get statusActive => '保固中';
