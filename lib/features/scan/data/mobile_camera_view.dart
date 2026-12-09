@@ -44,22 +44,28 @@ class _MobileCameraViewState extends State<MobileCameraView> {
             }
           },
         ),
-        PositionedDirectional(
-          top: Space.lg,
-          end: Space.lg,
-          child: ValueListenableBuilder(
-            valueListenable: _controller,
-            builder: (context, state, _) {
-              if (state.torchState == TorchState.unavailable) {
-                return const SizedBox.shrink();
-              }
-              return IconButton.filledTonal(
-                tooltip: l.codeFlashTooltip,
-                isSelected: state.torchState == TorchState.on,
-                icon: const Icon(AppIcons.flashlight),
-                onPressed: () => _controller.toggleTorch(),
-              );
-            },
+        // The scaffold's top padding includes the transparent AppBar, which
+        // would otherwise cover and swallow taps on the button.
+        SafeArea(
+          child: Align(
+            alignment: AlignmentDirectional.topEnd,
+            child: Padding(
+              padding: const EdgeInsets.all(Space.lg),
+              child: ValueListenableBuilder(
+                valueListenable: _controller,
+                builder: (context, state, _) {
+                  if (state.torchState == TorchState.unavailable) {
+                    return const SizedBox.shrink();
+                  }
+                  return IconButton.filledTonal(
+                    tooltip: l.codeFlashTooltip,
+                    isSelected: state.torchState == TorchState.on,
+                    icon: const Icon(AppIcons.flashlight),
+                    onPressed: () => _controller.toggleTorch(),
+                  );
+                },
+              ),
+            ),
           ),
         ),
       ],
