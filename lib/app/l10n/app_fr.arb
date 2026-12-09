@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Intervalle en jours",
   "remRepeatDaysField": "Jours entre les rappels",
   "remErrItem": "Choisissez un article",
+  "remNoItemsTitle": "Ajoutez d’abord un article",
+  "remNoItemsBody": "Un rappel appartient à un article. Ajoutez-en un, puis créez le rappel.",
   "remErrTitle": "Saisissez un titre",
   "remErrTitleLong": "Utilisez 80 caractères au maximum",
   "remErrDate": "Choisissez une date",

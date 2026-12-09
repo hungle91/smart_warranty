@@ -381,6 +381,8 @@
   "remRepeatEveryN": "按天数",
   "remRepeatDaysField": "提醒间隔天数",
   "remErrItem": "请选择物品",
+  "remNoItemsTitle": "请先添加物品",
+  "remNoItemsBody": "提醒属于某个物品。请先添加物品，再设置提醒。",
   "remErrTitle": "请输入标题",
   "remErrTitleLong": "最多 80 个字符",
   "remErrDate": "请选择日期",

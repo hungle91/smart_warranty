@@ -1296,6 +1296,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get remErrItem => '请选择物品';
 
   @override
+  String get remNoItemsTitle => '请先添加物品';
+
+  @override
+  String get remNoItemsBody => '提醒属于某个物品。请先添加物品，再设置提醒。';
+
+  @override
   String get remErrTitle => '请输入标题';
 
   @override
@@ -3944,6 +3950,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get remErrItem => '請選擇物品';
+
+  @override
+  String get remNoItemsTitle => '請先新增物品';
+
+  @override
+  String get remNoItemsBody => '提醒屬於某個物品。請先新增物品，再設定提醒。';
 
   @override
   String get remErrTitle => '請輸入標題';

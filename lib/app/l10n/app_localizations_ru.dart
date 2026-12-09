@@ -1359,6 +1359,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remErrItem => 'Выберите вещь';
 
   @override
+  String get remNoItemsTitle => 'Сначала добавьте вещь';
+
+  @override
+  String get remNoItemsBody =>
+      'Напоминание относится к вещи. Добавьте вещь, затем создайте напоминание.';
+
+  @override
   String get remErrTitle => 'Введите заголовок';
 
   @override

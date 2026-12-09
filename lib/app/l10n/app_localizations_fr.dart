@@ -1349,6 +1349,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remErrItem => 'Choisissez un article';
 
   @override
+  String get remNoItemsTitle => 'Ajoutez d’abord un article';
+
+  @override
+  String get remNoItemsBody =>
+      'Un rappel appartient à un article. Ajoutez-en un, puis créez le rappel.';
+
+  @override
   String get remErrTitle => 'Saisissez un titre';
 
   @override

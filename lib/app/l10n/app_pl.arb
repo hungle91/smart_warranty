@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Co kilka dni",
   "remRepeatDaysField": "Dni między przypomnieniami",
   "remErrItem": "Wybierz przedmiot",
+  "remNoItemsTitle": "Najpierw dodaj rzecz",
+  "remNoItemsBody": "Przypomnienie dotyczy rzeczy. Dodaj ją, a potem ustaw przypomnienie.",
   "remErrTitle": "Wpisz tytuł",
   "remErrTitleLong": "Maksymalnie 80 znaków",
   "remErrDate": "Wybierz datę",

@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Selang hari",
   "remRepeatDaysField": "Hari antara peringatan",
   "remErrItem": "Pilih item",
+  "remNoItemsTitle": "Tambah item dahulu",
+  "remNoItemsBody": "Peringatan tergolong dalam sesuatu item. Tambah item, kemudian tetapkan peringatan.",
   "remErrTitle": "Masukkan tajuk",
   "remErrTitleLong": "Gunakan paling banyak 80 aksara",
   "remErrDate": "Pilih tarikh",

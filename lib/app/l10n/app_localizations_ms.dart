@@ -1336,6 +1336,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get remErrItem => 'Pilih item';
 
   @override
+  String get remNoItemsTitle => 'Tambah item dahulu';
+
+  @override
+  String get remNoItemsBody =>
+      'Peringatan tergolong dalam sesuatu item. Tambah item, kemudian tetapkan peringatan.';
+
+  @override
   String get remErrTitle => 'Masukkan tajuk';
 
   @override

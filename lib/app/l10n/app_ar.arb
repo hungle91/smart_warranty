@@ -381,6 +381,8 @@
   "remRepeatEveryN": "بعدد الأيام",
   "remRepeatDaysField": "الأيام بين التذكيرات",
   "remErrItem": "اختر غرضًا",
+  "remNoItemsTitle": "أضف عنصرًا أولًا",
+  "remNoItemsBody": "التذكير يتبع عنصرًا. أضف عنصرًا ثم اضبط التذكير.",
   "remErrTitle": "أدخل عنوانًا",
   "remErrTitleLong": "استخدم 80 حرفًا على الأكثر",
   "remErrDate": "اختر تاريخًا",

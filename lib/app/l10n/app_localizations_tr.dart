@@ -1330,6 +1330,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remErrItem => 'Bir eşya seçin';
 
   @override
+  String get remNoItemsTitle => 'Önce bir eşya ekleyin';
+
+  @override
+  String get remNoItemsBody =>
+      'Bir hatırlatıcı bir eşyaya aittir. Önce eşya ekleyin, sonra hatırlatıcıyı ayarlayın.';
+
+  @override
   String get remErrTitle => 'Bir başlık girin';
 
   @override

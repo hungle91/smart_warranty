@@ -1359,6 +1359,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get remErrItem => 'Wybierz przedmiot';
 
   @override
+  String get remNoItemsTitle => 'Najpierw dodaj rzecz';
+
+  @override
+  String get remNoItemsBody =>
+      'Przypomnienie dotyczy rzeczy. Dodaj ją, a potem ustaw przypomnienie.';
+
+  @override
   String get remErrTitle => 'Wpisz tytuł';
 
   @override

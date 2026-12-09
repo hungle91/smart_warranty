@@ -693,6 +693,8 @@
   "remRepeatEveryN": "Lặp theo số ngày",
   "remRepeatDaysField": "Số ngày giữa các lần",
   "remErrItem": "Chọn một đồ",
+  "remNoItemsTitle": "Hãy thêm đồ trước",
+  "remNoItemsBody": "Mỗi lời nhắc thuộc về một món đồ. Hãy thêm đồ rồi đặt lời nhắc.",
   "remErrTitle": "Nhập tiêu đề",
   "remErrTitleLong": "Tối đa 80 ký tự",
   "remErrDate": "Chọn ngày",

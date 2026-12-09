@@ -1336,6 +1336,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get remErrItem => 'Pilih barang';
 
   @override
+  String get remNoItemsTitle => 'Tambahkan barang dulu';
+
+  @override
+  String get remNoItemsBody =>
+      'Pengingat dimiliki oleh sebuah barang. Tambahkan barang, lalu atur pengingatnya.';
+
+  @override
   String get remErrTitle => 'Masukkan judul';
 
   @override

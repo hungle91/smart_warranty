@@ -1300,6 +1300,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get remErrItem => '물품을 선택해 주세요';
 
   @override
+  String get remNoItemsTitle => '먼저 항목을 추가하세요';
+
+  @override
+  String get remNoItemsBody => '알림은 항목에 속합니다. 항목을 추가한 뒤 알림을 설정하세요.';
+
+  @override
   String get remErrTitle => '제목을 입력해 주세요';
 
   @override

@@ -1344,6 +1344,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get remErrItem => 'Escolha um item';
 
   @override
+  String get remNoItemsTitle => 'Adicione um item primeiro';
+
+  @override
+  String get remNoItemsBody =>
+      'Um lembrete pertence a um item. Adicione um e depois crie o lembrete.';
+
+  @override
   String get remErrTitle => 'Informe um título';
 
   @override

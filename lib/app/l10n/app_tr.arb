@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Gün aralığı",
   "remRepeatDaysField": "Hatırlatıcılar arası gün sayısı",
   "remErrItem": "Bir eşya seçin",
+  "remNoItemsTitle": "Önce bir eşya ekleyin",
+  "remNoItemsBody": "Bir hatırlatıcı bir eşyaya aittir. Önce eşya ekleyin, sonra hatırlatıcıyı ayarlayın.",
   "remErrTitle": "Bir başlık girin",
   "remErrTitleLong": "En fazla 80 karakter kullanın",
   "remErrDate": "Bir tarih seçin",

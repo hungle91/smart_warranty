@@ -922,6 +922,8 @@
   "remRepeatEveryN": "Every few days",
   "remRepeatDaysField": "Days between reminders",
   "remErrItem": "Choose an item",
+  "remNoItemsTitle": "Add an item first",
+  "remNoItemsBody": "A reminder belongs to an item. Add one, then set the reminder.",
   "remErrTitle": "Enter a title",
   "remErrTitleLong": "Use at most 80 characters",
   "remErrDate": "Choose a date",

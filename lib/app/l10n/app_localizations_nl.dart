@@ -1344,6 +1344,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get remErrItem => 'Kies een item';
 
   @override
+  String get remNoItemsTitle => 'Voeg eerst een item toe';
+
+  @override
+  String get remNoItemsBody =>
+      'Een herinnering hoort bij een item. Voeg er een toe en stel dan de herinnering in.';
+
+  @override
   String get remErrTitle => 'Voer een titel in';
 
   @override

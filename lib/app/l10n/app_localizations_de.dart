@@ -1348,6 +1348,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get remErrItem => 'Wählen Sie einen Gegenstand';
 
   @override
+  String get remNoItemsTitle => 'Zuerst einen Gegenstand hinzufügen';
+
+  @override
+  String get remNoItemsBody =>
+      'Eine Erinnerung gehört zu einem Gegenstand. Füge einen hinzu und lege dann die Erinnerung an.';
+
+  @override
   String get remErrTitle => 'Bitte einen Titel eingeben';
 
   @override

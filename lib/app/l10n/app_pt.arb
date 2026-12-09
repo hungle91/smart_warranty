@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Intervalo em dias",
   "remRepeatDaysField": "Dias entre os lembretes",
   "remErrItem": "Escolha um item",
+  "remNoItemsTitle": "Adicione um item primeiro",
+  "remNoItemsBody": "Um lembrete pertence a um item. Adicione um e depois crie o lembrete.",
   "remErrTitle": "Informe um título",
   "remErrTitleLong": "Use no máximo 80 caracteres",
   "remErrDate": "Escolha uma data",

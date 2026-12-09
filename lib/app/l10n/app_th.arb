@@ -381,6 +381,8 @@
   "remRepeatEveryN": "ตามจำนวนวัน",
   "remRepeatDaysField": "จำนวนวันระหว่างการเตือน",
   "remErrItem": "เลือกรายการสิ่งของ",
+  "remNoItemsTitle": "เพิ่มรายการก่อน",
+  "remNoItemsBody": "การเตือนต้องผูกกับรายการ เพิ่มรายการก่อน แล้วจึงตั้งการเตือน",
   "remErrTitle": "กรุณากรอกหัวข้อ",
   "remErrTitleLong": "ใช้ได้ไม่เกิน 80 ตัวอักษร",
   "remErrDate": "เลือกวันที่",

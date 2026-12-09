@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Interval hari",
   "remRepeatDaysField": "Jarak hari antar pengingat",
   "remErrItem": "Pilih barang",
+  "remNoItemsTitle": "Tambahkan barang dulu",
+  "remNoItemsBody": "Pengingat dimiliki oleh sebuah barang. Tambahkan barang, lalu atur pengingatnya.",
   "remErrTitle": "Masukkan judul",
   "remErrTitleLong": "Gunakan maksimal 80 karakter",
   "remErrDate": "Pilih tanggal",

@@ -1346,6 +1346,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get remErrItem => 'Scegli un oggetto';
 
   @override
+  String get remNoItemsTitle => 'Aggiungi prima un oggetto';
+
+  @override
+  String get remNoItemsBody =>
+      'Un promemoria appartiene a un oggetto. Aggiungine uno, poi imposta il promemoria.';
+
+  @override
   String get remErrTitle => 'Inserisci un titolo';
 
   @override

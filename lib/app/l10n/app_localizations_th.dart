@@ -1325,6 +1325,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get remErrItem => 'เลือกรายการสิ่งของ';
 
   @override
+  String get remNoItemsTitle => 'เพิ่มรายการก่อน';
+
+  @override
+  String get remNoItemsBody =>
+      'การเตือนต้องผูกกับรายการ เพิ่มรายการก่อน แล้วจึงตั้งการเตือน';
+
+  @override
   String get remErrTitle => 'กรุณากรอกหัวข้อ';
 
   @override

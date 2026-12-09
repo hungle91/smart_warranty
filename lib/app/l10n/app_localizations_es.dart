@@ -1345,6 +1345,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get remErrItem => 'Elija un artículo';
 
   @override
+  String get remNoItemsTitle => 'Añade primero un artículo';
+
+  @override
+  String get remNoItemsBody =>
+      'Un recordatorio pertenece a un artículo. Añade uno y luego crea el recordatorio.';
+
+  @override
   String get remErrTitle => 'Introduzca un título';
 
   @override

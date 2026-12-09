@@ -6,14 +6,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/app_segmented_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
+import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
+import '../../scan/presentation/quick_add_sheet.dart';
 import '../domain/custom_reminder.dart';
 import '../domain/reminder.dart';
 import '../providers.dart';
@@ -246,7 +249,9 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
       return null;
     }
 
-    final items = ref.watch(itemsProvider).value ?? const [];
+    final loadedItems = ref.watch(itemsProvider).value;
+    final items = loadedItems ?? const [];
+    final noItems = _isNew && loadedItems != null && loadedItems.isEmpty;
     final time = MaterialLocalizations.of(context).formatTimeOfDay(
       TimeOfDay(hour: _timeOfDay ~/ 60, minute: _timeOfDay % 60),
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
@@ -267,6 +272,16 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
         ),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
+            : noItems
+            ? EmptyState(
+                icon: AppIcons.bell,
+                title: l.remNoItemsTitle,
+                description: l.remNoItemsBody,
+                action: FilledButton(
+                  onPressed: () => showQuickAdd(context),
+                  child: Text(l.emptyHomeAction),
+                ),
+              )
             : ListView(
                 padding: const EdgeInsets.all(Space.lg),
                 children: [
@@ -325,25 +340,43 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                     onChanged: (d) => setState(() => _date = d),
                   ),
                   const SizedBox(height: Space.md),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l.remFieldTime),
-                    subtitle: Text(time),
-                    onTap: _pickTime,
+                  LabeledField(
+                    label: l.remFieldTime,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(Radii.md),
+                      onTap: _pickTime,
+                      child: InputDecorator(
+                        decoration: boxDecoration(
+                          context,
+                          suffixIcon: const Icon(AppIcons.clock),
+                        ),
+                        child: Text(
+                          time,
+                          style: const TextStyle(
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: Space.md),
-                  Text(l.remFieldRepeat, style: theme.textTheme.titleSmall),
-                  const SizedBox(height: Space.sm),
-                  AppSegmentedButton<bool>(
-                    segments: [
-                      ButtonSegment(value: false, label: Text(l.remRepeatNone)),
-                      ButtonSegment(
-                        value: true,
-                        label: Text(l.remRepeatEveryN),
-                      ),
-                    ],
-                    selected: _repeats,
-                    onChanged: (v) => setState(() => _repeats = v),
+                  LabeledField(
+                    label: l.remFieldRepeat,
+                    mergeSemantics: false,
+                    child: AppSegmentedButton<bool>(
+                      segments: [
+                        ButtonSegment(
+                          value: false,
+                          label: Text(l.remRepeatNone),
+                        ),
+                        ButtonSegment(
+                          value: true,
+                          label: Text(l.remRepeatEveryN),
+                        ),
+                      ],
+                      selected: _repeats,
+                      onChanged: (v) => setState(() => _repeats = v),
+                    ),
                   ),
                   if (_repeats) ...[
                     const SizedBox(height: Space.md),

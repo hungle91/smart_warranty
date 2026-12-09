@@ -1342,6 +1342,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remErrItem => 'Choose an item';
 
   @override
+  String get remNoItemsTitle => 'Add an item first';
+
+  @override
+  String get remNoItemsBody =>
+      'A reminder belongs to an item. Add one, then set the reminder.';
+
+  @override
   String get remErrTitle => 'Enter a title';
 
   @override

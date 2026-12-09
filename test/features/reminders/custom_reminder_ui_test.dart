@@ -57,8 +57,9 @@ void main() {
 
   Future<void> pumpTab(
     WidgetTester tester,
-    List<ScheduledReminder> reminders,
-  ) async {
+    List<ScheduledReminder> reminders, {
+    List<Item>? items,
+  }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -90,10 +91,12 @@ void main() {
           clockProvider.overrideWithValue(DateTime.now),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
-              items: [
-                Item(id: 'i1', name: 'Washer'),
-                Item(id: 'i2', name: 'Dryer'),
-              ],
+              items:
+                  items ??
+                  [
+                    Item(id: 'i1', name: 'Washer'),
+                    Item(id: 'i2', name: 'Dryer'),
+                  ],
             ),
           ),
           initialSettingsProvider.overrideWithValue(const {}),
@@ -161,6 +164,34 @@ void main() {
     expect(find.text('Enter a title'), findsOneWidget);
     expect(find.text('Choose a date'), findsOneWidget);
     expect(store.saves, 0);
+  });
+
+  testWidgets('with no items the form asks for one first', (tester) async {
+    await pumpTab(tester, const [], items: const []);
+    await tester.tap(find.byTooltip('Add reminder'));
+    await tester.pumpAndSettle();
+    expect(find.text('Add an item first'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Add item'), findsOneWidget);
+    expect(find.text('Save'), findsNothing);
+  });
+
+  testWidgets('Time and Repeat are labeled fields like the others', (
+    tester,
+  ) async {
+    await pumpTab(tester, const []);
+    await tester.tap(find.byTooltip('Add reminder'));
+    await tester.pumpAndSettle();
+    for (final label in ['Time', 'Repeat']) {
+      expect(
+        find.descendant(
+          of: find.byType(LabeledField),
+          matching: find.text(label),
+        ),
+        findsOneWidget,
+        reason: label,
+      );
+    }
+    expect(find.byIcon(AppIcons.clock), findsOneWidget);
   });
 
   testWidgets('deleting a reminder can be undone', (tester) async {
@@ -336,7 +367,7 @@ void main() {
         await tester.pumpAndSettle();
       },
       'time': (tester) async {
-        await tester.tap(find.text('Time'));
+        await tester.tap(find.byIcon(AppIcons.clock));
         await tester.pumpAndSettle();
         await tester.tap(find.byIcon(Icons.keyboard_outlined));
         await tester.pumpAndSettle();

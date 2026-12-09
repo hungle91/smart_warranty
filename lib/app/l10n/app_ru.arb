@@ -381,6 +381,8 @@
   "remRepeatEveryN": "По дням",
   "remRepeatDaysField": "Дней между напоминаниями",
   "remErrItem": "Выберите вещь",
+  "remNoItemsTitle": "Сначала добавьте вещь",
+  "remNoItemsBody": "Напоминание относится к вещи. Добавьте вещь, затем создайте напоминание.",
   "remErrTitle": "Введите заголовок",
   "remErrTitleLong": "Не более 80 символов",
   "remErrDate": "Выберите дату",

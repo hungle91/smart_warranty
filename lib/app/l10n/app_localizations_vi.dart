@@ -1303,6 +1303,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get remErrItem => 'Chọn một đồ';
 
   @override
+  String get remNoItemsTitle => 'Hãy thêm đồ trước';
+
+  @override
+  String get remNoItemsBody =>
+      'Mỗi lời nhắc thuộc về một món đồ. Hãy thêm đồ rồi đặt lời nhắc.';
+
+  @override
   String get remErrTitle => 'Nhập tiêu đề';
 
   @override

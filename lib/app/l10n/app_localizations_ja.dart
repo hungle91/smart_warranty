@@ -1300,6 +1300,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get remErrItem => 'アイテムを選んでください';
 
   @override
+  String get remNoItemsTitle => '先にアイテムを追加してください';
+
+  @override
+  String get remNoItemsBody => 'リマインダーはアイテムに紐づきます。アイテムを追加してから設定してください。';
+
+  @override
   String get remErrTitle => 'タイトルを入力してください';
 
   @override

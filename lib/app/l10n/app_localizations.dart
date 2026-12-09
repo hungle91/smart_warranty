@@ -2306,6 +2306,18 @@ abstract class AppLocalizations {
   /// **'Choose an item'**
   String get remErrItem;
 
+  /// No description provided for @remNoItemsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item first'**
+  String get remNoItemsTitle;
+
+  /// No description provided for @remNoItemsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder belongs to an item. Add one, then set the reminder.'**
+  String get remNoItemsBody;
+
   /// No description provided for @remErrTitle.
   ///
   /// In en, this message translates to:

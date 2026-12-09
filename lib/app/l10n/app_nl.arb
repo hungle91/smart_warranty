@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Aantal dagen",
   "remRepeatDaysField": "Dagen tussen herinneringen",
   "remErrItem": "Kies een item",
+  "remNoItemsTitle": "Voeg eerst een item toe",
+  "remNoItemsBody": "Een herinnering hoort bij een item. Voeg er een toe en stel dan de herinnering in.",
   "remErrTitle": "Voer een titel in",
   "remErrTitleLong": "Gebruik maximaal 80 tekens",
   "remErrDate": "Kies een datum",

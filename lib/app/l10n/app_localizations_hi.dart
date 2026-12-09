@@ -1332,6 +1332,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get remErrItem => 'एक सामान चुनें';
 
   @override
+  String get remNoItemsTitle => 'पहले एक सामान जोड़ें';
+
+  @override
+  String get remNoItemsBody =>
+      'रिमाइंडर किसी सामान से जुड़ा होता है। पहले सामान जोड़ें, फिर रिमाइंडर सेट करें।';
+
+  @override
   String get remErrTitle => 'शीर्षक दर्ज करें';
 
   @override

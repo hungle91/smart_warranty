@@ -381,6 +381,8 @@
   "remRepeatEveryN": "दिनों के अनुसार",
   "remRepeatDaysField": "रिमाइंडर के बीच के दिन",
   "remErrItem": "एक सामान चुनें",
+  "remNoItemsTitle": "पहले एक सामान जोड़ें",
+  "remNoItemsBody": "रिमाइंडर किसी सामान से जुड़ा होता है। पहले सामान जोड़ें, फिर रिमाइंडर सेट करें।",
   "remErrTitle": "शीर्षक दर्ज करें",
   "remErrTitleLong": "अधिकतम 80 अक्षर रखें",
   "remErrDate": "तारीख चुनें",

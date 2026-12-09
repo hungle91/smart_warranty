@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Tagesintervall",
   "remRepeatDaysField": "Tage zwischen den Erinnerungen",
   "remErrItem": "Wählen Sie einen Gegenstand",
+  "remNoItemsTitle": "Zuerst einen Gegenstand hinzufügen",
+  "remNoItemsBody": "Eine Erinnerung gehört zu einem Gegenstand. Füge einen hinzu und lege dann die Erinnerung an.",
   "remErrTitle": "Bitte einen Titel eingeben",
   "remErrTitleLong": "Höchstens 80 Zeichen verwenden",
   "remErrDate": "Wählen Sie ein Datum",

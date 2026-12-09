@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Intervallo in giorni",
   "remRepeatDaysField": "Giorni tra i promemoria",
   "remErrItem": "Scegli un oggetto",
+  "remNoItemsTitle": "Aggiungi prima un oggetto",
+  "remNoItemsBody": "Un promemoria appartiene a un oggetto. Aggiungine uno, poi imposta il promemoria.",
   "remErrTitle": "Inserisci un titolo",
   "remErrTitleLong": "Usa al massimo 80 caratteri",
   "remErrDate": "Scegli una data",

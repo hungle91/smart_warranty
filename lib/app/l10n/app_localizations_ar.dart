@@ -1370,6 +1370,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remErrItem => 'اختر غرضًا';
 
   @override
+  String get remNoItemsTitle => 'أضف عنصرًا أولًا';
+
+  @override
+  String get remNoItemsBody =>
+      'التذكير يتبع عنصرًا. أضف عنصرًا ثم اضبط التذكير.';
+
+  @override
   String get remErrTitle => 'أدخل عنوانًا';
 
   @override

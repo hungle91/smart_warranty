@@ -381,6 +381,8 @@
   "remRepeatEveryN": "Intervalo en días",
   "remRepeatDaysField": "Días entre recordatorios",
   "remErrItem": "Elija un artículo",
+  "remNoItemsTitle": "Añade primero un artículo",
+  "remNoItemsBody": "Un recordatorio pertenece a un artículo. Añade uno y luego crea el recordatorio.",
   "remErrTitle": "Introduzca un título",
   "remErrTitleLong": "Use 80 caracteres como máximo",
   "remErrDate": "Elija una fecha",

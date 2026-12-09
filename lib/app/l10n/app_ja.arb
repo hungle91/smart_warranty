@@ -381,6 +381,8 @@
   "remRepeatEveryN": "日数指定",
   "remRepeatDaysField": "リマインダーの間隔（日）",
   "remErrItem": "アイテムを選んでください",
+  "remNoItemsTitle": "先にアイテムを追加してください",
+  "remNoItemsBody": "リマインダーはアイテムに紐づきます。アイテムを追加してから設定してください。",
   "remErrTitle": "タイトルを入力してください",
   "remErrTitleLong": "80文字以内で入力してください",
   "remErrDate": "日付を選んでください",
