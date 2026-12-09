@@ -159,7 +159,7 @@ Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.
 |---|---|---|
 | `e0` | không | Phẳng |
 | `e1` | `0 1 2 rgba(15,23,42,.06), 0 2 8 rgba(15,23,42,.06)` | Card |
-| `e2` | `0 4 16 rgba(15,23,42,.10)` | Thanh dính, FAB |
+| `e2` | `0 -4 16 rgba(15,23,42,.10)` | Thanh dính, FAB |
 | `e3` | `0 8 32 rgba(15,23,42,.16)` | Bottom sheet, dialog |
 
 Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialog, picker và bottom sheet ở dark có thêm viền 1 dp `outline` (3.55:1 với nền hộp thoại) để tách khỏi lớp phủ.
