@@ -128,6 +128,16 @@ void main() {
     expect(find.byType(ItemDetailPage), findsOneWidget);
   });
 
+  testWidgets('control and bidi characters are dropped, length capped', (
+    tester,
+  ) async {
+    scanned = '\u001dABC${String.fromCharCode(0x202e)}${'9' * 100}';
+    await pumpHome(tester);
+    await openScanner(tester);
+    await tapText(tester, 'fake-scan');
+    expect(textOf(tester, 'Mã vạch'), 'ABC${'9' * 61}');
+  });
+
   testWidgets('a matching code can still be used', (tester) async {
     scanned = '8930000000011';
     await pumpHome(tester);

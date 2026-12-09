@@ -25,5 +25,6 @@ void main() {
     expect(serialFromCode('AB12'), isNull);
     expect(serialFromCode('A' * 33), isNull);
     expect(serialFromCode(''), isNull);
+    expect(serialFromCode('SN:${'A' * 100}'), isNull);
   });
 }

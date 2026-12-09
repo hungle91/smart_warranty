@@ -10,6 +10,7 @@ import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/reading_width.dart';
 
 const _maxCodeLength = 64;
+final _invisible = RegExp(r'[\p{Cc}\p{Cf}]', unicode: true);
 const _scrim = Color(0x8C000000);
 
 class CodeScanPage extends ConsumerStatefulWidget {
@@ -59,7 +60,8 @@ class _CodeScanPageState extends ConsumerState<CodeScanPage>
   /// Returns the first code to the form. The route lives on through its exit
   /// animation and the camera keeps detecting, so later codes are ignored.
   void _onCode(String code) {
-    final trimmed = code.trim();
+    final clean = code.replaceAll(_invisible, '').trim();
+    final trimmed = String.fromCharCodes(clean.runes.take(_maxCodeLength));
     // The camera keeps running under the manual dialog; popping then would
     // close the dialog instead of this page.
     final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
