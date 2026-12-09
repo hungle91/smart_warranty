@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
@@ -92,6 +93,26 @@ void main() {
 
     expect(File(snapshotPath(3)).readAsStringSync(), 'old copy');
   });
+
+  test(
+    'waits for a migration that holds the write lock, then sees it done',
+    () async {
+      createDb(3);
+      final ready = ReceivePort();
+      final exited = ReceivePort();
+      await Isolate.spawn(_migrate, (
+        path: dbFile.path,
+        ready: ready.sendPort,
+      ), onExit: exited.sendPort);
+      await ready.first;
+
+      await snapshots().takeBeforeMigration();
+      await exited.first;
+
+      expect(File(snapshotPath(3)).existsSync(), isFalse);
+      expect(warnings(), isEmpty);
+    },
+  );
 
   test(
     'a failed copy is logged, not thrown, and leaves no temp file',
@@ -419,4 +440,17 @@ void main() {
     expect(File(snapshotPath(3)).existsSync(), isTrue);
     expect(File(launchesPath(3)).readAsStringSync(), '1');
   });
+}
+
+/// Another isolate's migration, holding the write lock for a while after it
+/// says ready.
+void _migrate(({String path, SendPort ready}) args) {
+  final db = sqlite3.open(args.path);
+  db.execute('BEGIN IMMEDIATE');
+  db.execute("INSERT INTO t VALUES ('b')");
+  db.execute('PRAGMA user_version = 4');
+  args.ready.send(null);
+  sleep(const Duration(milliseconds: 300));
+  db.execute('COMMIT');
+  db.close();
 }
