@@ -36,7 +36,7 @@ class ReminderCard extends StatelessWidget {
   final ReminderEntry entry;
   final bool overdue;
 
-  /// The notification of this reminder showed today.
+  /// Due today, so its notification is one the badge counts.
   final bool highlighted;
   final VoidCallback? onTap;
 
@@ -210,10 +210,15 @@ class ReminderCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: FilledButton.tonal(
-                          onPressed: done,
-                          child: Text(l.remActionDone),
-                        ),
+                        child: highlighted
+                            ? FilledButton(
+                                onPressed: done,
+                                child: Text(l.remActionDone),
+                              )
+                            : FilledButton.tonal(
+                                onPressed: done,
+                                child: Text(l.remActionDone),
+                              ),
                       ),
                       if (snoozeLabel != null) ...[
                         const SizedBox(width: Space.sm),

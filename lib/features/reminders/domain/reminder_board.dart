@@ -15,7 +15,7 @@ class ReminderEntry {
     required this.warranty,
     required this.snoozeLabel,
     required this.laterDays,
-    required this.firedToday,
+    required this.dueToday,
   });
 
   final ScheduledReminder source;
@@ -34,8 +34,8 @@ class ReminderEntry {
   /// folded into this entry so an item shows as one card.
   final List<int> laterDays;
 
-  /// Due today and its time of day has passed, so its notification showed.
-  final bool firedToday;
+  /// Due today, as the Reminders badge counts it.
+  final bool dueToday;
 
   Reminder get reminder => source.reminder;
   bool get isCustom => reminder.type == ReminderType.custom;
@@ -62,13 +62,10 @@ class ReminderBoard {
 }
 
 /// [firstDayOfWeek] counts from Sunday = 0, like `MaterialLocalizations`.
-/// [nowMinuteOfDay] is minutes since local midnight; without it no entry is
-/// marked [ReminderEntry.firedToday].
 ReminderBoard buildReminderBoard(
   List<ScheduledReminder> reminders, {
   required int today,
   required int firstDayOfWeek,
-  int? nowMinuteOfDay,
   int expiringSoonDays = defaultExpiringSoonDays,
 }) {
   final weekday = (today + 4) % 7;
@@ -95,10 +92,7 @@ ReminderBoard buildReminderBoard(
               expiringSoonDays: expiringSoonDays,
             ),
       laterDays: <int>[],
-      firedToday:
-          nowMinuteOfDay != null &&
-          fireDay == today &&
-          nowMinuteOfDay >= r.timeOfDay,
+      dueToday: fireDay == today,
       snoozeLabel: !canSnooze
           ? null
           : custom || end! - from > snoozeDays
