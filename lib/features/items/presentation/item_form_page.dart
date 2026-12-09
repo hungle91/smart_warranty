@@ -10,7 +10,6 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
-import '../../../app/theme/status_colors.dart';
 import '../../../core/default_currency.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
@@ -44,6 +43,8 @@ import '../domain/item.dart';
 import '../providers.dart';
 import 'item_error_text.dart';
 import 'item_saved.dart';
+import '../../warranty/providers.dart';
+import '../../warranty/presentation/warranty_end_preview.dart';
 import '../../../core/widgets/step_progress.dart';
 import '../../scan/domain/serial_from_code.dart';
 import '../../scan/presentation/code_flow.dart';
@@ -595,10 +596,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         months <= 600;
     const gap = SizedBox(height: 16);
     final scheme = Theme.of(context).colorScheme;
-    final expiryColor =
-        Theme.of(context).extension<StatusColors>()?.active.fg ??
-        scheme.primary;
-
     final basic = <Widget>[
       AttachmentStrip(itemId: widget.base?.id),
       gap,
@@ -754,18 +751,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               },
             ),
             if (showPreview)
-              Row(
-                children: [
-                  Icon(AppIcons.shieldCheck, size: 16, color: expiryColor),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      l.warrantyExpires(formatDate(end, _locale)),
-                      style: Theme.of(context).textTheme.labelLarge
-                          ?.copyWith(color: expiryColor),
-                    ),
-                  ),
-                ],
+              WarrantyEndPreview(
+                end: end,
+                today: today,
+                locale: _locale,
+                expiringSoonDays: ref.watch(expiringSoonDaysProvider),
               ),
           ] else
             KeyedSubtree(
