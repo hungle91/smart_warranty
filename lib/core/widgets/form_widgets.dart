@@ -264,22 +264,32 @@ class MoneyField extends StatelessWidget {
         if (v != null) onCurrencyChanged(v);
       },
     );
-    final width = MediaQuery.textScalerOf(context).scale(104);
+    final currencyField = LabeledField(
+      // A visible currency label has no l10n key yet.
+      label: currencyLabel ?? '',
+      hideLabel: true,
+      child: picker,
+    );
+    final priceField = LabeledField(label: label, child: price);
+    // Beside the price, the picker is too narrow at large text.
+    if (textScaleAtLeast(context, 1.3)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          priceField,
+          const SizedBox(height: Space.md),
+          currencyField,
+        ],
+      );
+    }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: LabeledField(label: label, child: price),
-        ),
+        Expanded(child: priceField),
         const SizedBox(width: 12),
         SizedBox(
-          width: width,
-          // A visible currency label has no l10n key yet.
-          child: LabeledField(
-            label: currencyLabel ?? '',
-            hideLabel: true,
-            child: picker,
-          ),
+          width: MediaQuery.textScalerOf(context).scale(104),
+          child: currencyField,
         ),
       ],
     );
