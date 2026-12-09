@@ -2666,12 +2666,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load the plans.'**
   String get paywallOfferingError;
 
-  /// No description provided for @paywallRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get paywallRetry;
-
   /// No description provided for @paywallBuying.
   ///
   /// In en, this message translates to:

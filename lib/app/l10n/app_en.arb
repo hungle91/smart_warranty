@@ -1069,7 +1069,6 @@
   "paywallTerms": "Terms",
   "paywallPrivacy": "Privacy",
   "paywallOfferingError": "Couldn't load the plans.",
-  "paywallRetry": "Try again",
   "paywallBuying": "Processing your purchase",
   "paywallPending": "Your purchase is pending. Premium turns on once it completes.",
   "paywallFailed": "The purchase didn't go through. Try again later.",

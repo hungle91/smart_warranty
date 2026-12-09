@@ -1533,9 +1533,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get paywallOfferingError => 'ไม่สามารถโหลดแพ็กเกจได้';
 
   @override
-  String get paywallRetry => 'ลองอีกครั้ง';
-
-  @override
   String get paywallBuying => 'กำลังดำเนินการซื้อ';
 
   @override

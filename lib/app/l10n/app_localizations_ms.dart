@@ -1546,9 +1546,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get paywallOfferingError => 'Pelan tidak dapat dimuatkan.';
 
   @override
-  String get paywallRetry => 'Cuba lagi';
-
-  @override
   String get paywallBuying => 'Memproses pembelian anda';
 
   @override

@@ -441,7 +441,6 @@
   "paywallTerms": "Termos",
   "paywallPrivacy": "Privacidade",
   "paywallOfferingError": "Não foi possível carregar os planos.",
-  "paywallRetry": "Tentar novamente",
   "paywallBuying": "Processando sua compra",
   "paywallPending": "Sua compra está pendente. O Premium será ativado assim que ela for concluída.",
   "paywallFailed": "A compra não foi concluída. Tente novamente mais tarde.",

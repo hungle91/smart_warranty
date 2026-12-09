@@ -1579,9 +1579,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paywallOfferingError => 'تعذّر تحميل الخطط.';
 
   @override
-  String get paywallRetry => 'حاول مرة أخرى';
-
-  @override
   String get paywallBuying => 'جارٍ معالجة عملية الشراء';
 
   @override

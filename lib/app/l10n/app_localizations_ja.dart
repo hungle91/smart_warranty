@@ -1506,9 +1506,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallOfferingError => 'プランを読み込めませんでした。';
 
   @override
-  String get paywallRetry => 'もう一度試す';
-
-  @override
   String get paywallBuying => '購入を処理しています';
 
   @override

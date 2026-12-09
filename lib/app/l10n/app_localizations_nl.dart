@@ -1555,9 +1555,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'De abonnementen konden niet worden geladen.';
 
   @override
-  String get paywallRetry => 'Opnieuw proberen';
-
-  @override
   String get paywallBuying => 'Je aankoop wordt verwerkt';
 
   @override

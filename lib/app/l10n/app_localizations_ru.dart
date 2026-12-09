@@ -1569,9 +1569,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paywallOfferingError => 'Не удалось загрузить планы.';
 
   @override
-  String get paywallRetry => 'Повторить';
-
-  @override
   String get paywallBuying => 'Обработка покупки';
 
   @override

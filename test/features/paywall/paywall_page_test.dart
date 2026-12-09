@@ -190,6 +190,11 @@ void main() {
     expect(find.text('299.000 ₫/năm'), findsOneWidget);
     expect(find.text('Tiết kiệm 36%'), findsOneWidget);
     expect(find.text('699.000 ₫'), findsOneWidget);
+    final price = tester.widget<Text>(find.text('299.000 ₫/năm'));
+    expect(
+      price.style?.fontFeatures,
+      contains(const FontFeature.tabularFigures()),
+    );
     expect(buy('Dùng thử miễn phí 7 ngày'), findsOneWidget);
     expect(
       find.text(
@@ -359,9 +364,10 @@ void main() {
     gateway.offeringError = Exception('offline');
     await open(tester);
     expect(find.text('Không tải được các gói.'), findsOneWidget);
-    expect(find.text('Thử lại'), findsOneWidget);
+    expect(find.byIcon(AppIcons.warningCircle), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Thử lại'), findsOneWidget);
     expect(find.textContaining('₫'), findsNothing);
-    expect(find.byType(FilledButton), findsNothing);
+    expect(find.byType(FilledButton), findsOneWidget);
     expect(find.byTooltip('Đóng'), findsOneWidget);
     expect(find.text('Khôi phục giao dịch'), findsOneWidget);
 

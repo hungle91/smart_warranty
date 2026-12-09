@@ -441,7 +441,6 @@
   "paywallTerms": "Conditions",
   "paywallPrivacy": "Confidentialité",
   "paywallOfferingError": "Impossible de charger les offres.",
-  "paywallRetry": "Réessayer",
   "paywallBuying": "Traitement de votre achat",
   "paywallPending": "Votre achat est en attente. Premium s’activera dès qu’il sera terminé.",
   "paywallFailed": "L’achat n’a pas abouti. Veuillez réessayer plus tard.",

@@ -1500,9 +1500,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallOfferingError => '无法加载方案。';
 
   @override
-  String get paywallRetry => '重试';
-
-  @override
   String get paywallBuying => '正在处理你的购买';
 
   @override
@@ -4151,9 +4148,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get paywallOfferingError => '無法載入方案。';
-
-  @override
-  String get paywallRetry => '再試一次';
 
   @override
   String get paywallBuying => '正在處理您的購買';

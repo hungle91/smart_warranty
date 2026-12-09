@@ -1561,9 +1561,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paywallOfferingError => 'Impossible de charger les offres.';
 
   @override
-  String get paywallRetry => 'Réessayer';
-
-  @override
   String get paywallBuying => 'Traitement de votre achat';
 
   @override

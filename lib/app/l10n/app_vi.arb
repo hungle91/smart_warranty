@@ -840,7 +840,6 @@
   "paywallTerms": "Điều khoản",
   "paywallPrivacy": "Quyền riêng tư",
   "paywallOfferingError": "Không tải được các gói.",
-  "paywallRetry": "Thử lại",
   "paywallBuying": "Đang xử lý giao dịch",
   "paywallPending": "Giao dịch đang chờ xử lý. Premium sẽ bật khi hoàn tất.",
   "paywallFailed": "Chưa mua được. Thử lại sau.",

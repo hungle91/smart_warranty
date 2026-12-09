@@ -1540,9 +1540,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallOfferingError => 'Planlar yüklenemedi.';
 
   @override
-  String get paywallRetry => 'Tekrar dene';
-
-  @override
   String get paywallBuying => 'Satın alma işleniyor';
 
   @override

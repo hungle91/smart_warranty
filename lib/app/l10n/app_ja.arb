@@ -441,7 +441,6 @@
   "paywallTerms": "利用規約",
   "paywallPrivacy": "プライバシー",
   "paywallOfferingError": "プランを読み込めませんでした。",
-  "paywallRetry": "もう一度試す",
   "paywallBuying": "購入を処理しています",
   "paywallPending": "購入は保留中です。完了すると Premium が有効になります。",
   "paywallFailed": "購入を完了できませんでした。しばらくしてからもう一度お試しください。",

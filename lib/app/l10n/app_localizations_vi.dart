@@ -1512,9 +1512,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallOfferingError => 'Không tải được các gói.';
 
   @override
-  String get paywallRetry => 'Thử lại';
-
-  @override
   String get paywallBuying => 'Đang xử lý giao dịch';
 
   @override

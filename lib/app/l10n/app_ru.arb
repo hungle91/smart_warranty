@@ -441,7 +441,6 @@
   "paywallTerms": "Условия",
   "paywallPrivacy": "Конфиденциальность",
   "paywallOfferingError": "Не удалось загрузить планы.",
-  "paywallRetry": "Повторить",
   "paywallBuying": "Обработка покупки",
   "paywallPending": "Покупка в обработке. Premium включится после её завершения.",
   "paywallFailed": "Покупка не удалась. Повторите попытку позже.",

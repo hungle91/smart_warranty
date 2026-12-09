@@ -6,16 +6,19 @@ import '../../app/theme/phosphor_icons.dart';
 import 'empty_state.dart';
 
 class ErrorState extends StatelessWidget {
-  const ErrorState({super.key, required this.onRetry});
+  const ErrorState({super.key, required this.onRetry, this.message});
 
   final VoidCallback onRetry;
+
+  /// Defaults to the generic error text.
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return EmptyState(
       icon: AppIcons.warningCircle,
-      title: l.errGeneric,
+      title: message ?? l.errGeneric,
       action: FilledButton.tonal(
         onPressed: onRetry,
         child: Text(l.actionRetry),

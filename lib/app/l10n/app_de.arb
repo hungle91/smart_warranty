@@ -441,7 +441,6 @@
   "paywallTerms": "Nutzungsbedingungen",
   "paywallPrivacy": "Datenschutz",
   "paywallOfferingError": "Die Angebote konnten nicht geladen werden.",
-  "paywallRetry": "Erneut versuchen",
   "paywallBuying": "Ihr Kauf wird verarbeitet",
   "paywallPending": "Ihr Kauf steht noch aus. Premium wird aktiviert, sobald er abgeschlossen ist.",
   "paywallFailed": "Der Kauf ist nicht zustande gekommen. Bitte versuchen Sie es später erneut.",

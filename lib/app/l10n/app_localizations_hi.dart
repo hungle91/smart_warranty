@@ -1542,9 +1542,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get paywallOfferingError => 'प्लान लोड नहीं हो सके।';
 
   @override
-  String get paywallRetry => 'फिर से कोशिश करें';
-
-  @override
   String get paywallBuying => 'आपकी खरीदारी प्रोसेस हो रही है';
 
   @override

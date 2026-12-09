@@ -11,6 +11,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../../core/widgets/side_by_side.dart';
 import '../domain/benefits.dart';
@@ -177,7 +178,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         ),
                       )
                     else if (packages == null)
-                      _OfferingError(
+                      ErrorState(
+                        message: l.paywallOfferingError,
                         onRetry: () => ref.invalidate(offeringsProvider),
                       )
                     else
@@ -286,24 +288,6 @@ class _BenefitRow extends StatelessWidget {
   );
 }
 
-class _OfferingError extends StatelessWidget {
-  const _OfferingError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Column(
-      children: [
-        Text(l.paywallOfferingError, textAlign: TextAlign.center),
-        const SizedBox(height: Space.sm),
-        OutlinedButton(onPressed: onRetry, child: Text(l.paywallRetry)),
-      ],
-    );
-  }
-}
-
 class _Plans extends StatelessWidget {
   const _Plans({
     required this.packages,
@@ -397,14 +381,21 @@ class _PlanCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(name, style: theme.textTheme.titleMedium),
-                        Text(_priceLine(l, package)),
+                        Text(name, style: theme.textTheme.labelLarge),
+                        Text(
+                          _priceLine(l, package),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
                         if (package.hasTrial)
                           Text(
                             days == null
                                 ? l.paywallTrialGeneric
                                 : l.paywallTrialDays(days),
-                            style: theme.textTheme.bodySmall,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
                           ),
                       ],
                     ),

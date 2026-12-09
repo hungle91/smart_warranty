@@ -441,7 +441,6 @@
   "paywallTerms": "이용약관",
   "paywallPrivacy": "개인정보처리방침",
   "paywallOfferingError": "플랜을 불러오지 못했어요.",
-  "paywallRetry": "다시 시도",
   "paywallBuying": "구매를 처리하고 있어요",
   "paywallPending": "구매가 보류 중이에요. 완료되면 Premium이 켜져요.",
   "paywallFailed": "구매가 완료되지 않았어요. 잠시 후 다시 시도해 주세요.",

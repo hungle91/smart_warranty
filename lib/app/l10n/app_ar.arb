@@ -441,7 +441,6 @@
   "paywallTerms": "الشروط",
   "paywallPrivacy": "الخصوصية",
   "paywallOfferingError": "تعذّر تحميل الخطط.",
-  "paywallRetry": "حاول مرة أخرى",
   "paywallBuying": "جارٍ معالجة عملية الشراء",
   "paywallPending": "عملية الشراء قيد الانتظار. سيُفعَّل Premium عند اكتمالها.",
   "paywallFailed": "لم تتم عملية الشراء. حاول مرة أخرى لاحقًا.",

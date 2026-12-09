@@ -1560,9 +1560,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Angebote konnten nicht geladen werden.';
 
   @override
-  String get paywallRetry => 'Erneut versuchen';
-
-  @override
   String get paywallBuying => 'Ihr Kauf wird verarbeitet';
 
   @override

@@ -441,7 +441,6 @@
   "paywallTerms": "条款",
   "paywallPrivacy": "隐私",
   "paywallOfferingError": "无法加载方案。",
-  "paywallRetry": "重试",
   "paywallBuying": "正在处理你的购买",
   "paywallPending": "你的购买正在处理中。完成后将自动开启 Premium。",
   "paywallFailed": "购买未能完成。请稍后重试。",

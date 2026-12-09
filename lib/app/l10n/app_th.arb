@@ -441,7 +441,6 @@
   "paywallTerms": "ข้อกำหนด",
   "paywallPrivacy": "ความเป็นส่วนตัว",
   "paywallOfferingError": "ไม่สามารถโหลดแพ็กเกจได้",
-  "paywallRetry": "ลองอีกครั้ง",
   "paywallBuying": "กำลังดำเนินการซื้อ",
   "paywallPending": "การซื้อของคุณอยู่ระหว่างดำเนินการ Premium จะเปิดใช้งานเมื่อเสร็จสมบูรณ์",
   "paywallFailed": "การซื้อไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",

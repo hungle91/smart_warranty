@@ -1551,9 +1551,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallOfferingError => 'Couldn\'t load the plans.';
 
   @override
-  String get paywallRetry => 'Try again';
-
-  @override
   String get paywallBuying => 'Processing your purchase';
 
   @override

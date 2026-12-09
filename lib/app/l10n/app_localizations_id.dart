@@ -1547,9 +1547,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywallOfferingError => 'Paket tidak dapat dimuat.';
 
   @override
-  String get paywallRetry => 'Coba lagi';
-
-  @override
   String get paywallBuying => 'Memproses pembelian Anda';
 
   @override

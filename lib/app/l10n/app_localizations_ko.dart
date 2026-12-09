@@ -1504,9 +1504,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywallOfferingError => '플랜을 불러오지 못했어요.';
 
   @override
-  String get paywallRetry => '다시 시도';
-
-  @override
   String get paywallBuying => '구매를 처리하고 있어요';
 
   @override
