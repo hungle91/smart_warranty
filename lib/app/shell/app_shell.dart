@@ -11,13 +11,22 @@ import '../theme/motion.dart';
 import '../theme/phosphor_icons.dart';
 import '../theme/spacing.dart';
 
-class AppShell extends ConsumerWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell> {
+  /// Where the drop finds each tab's icon.
+  final _iconKeys = List.generate(4, (_) => GlobalKey());
+
+  @override
+  Widget build(BuildContext context) {
+    final shell = widget.shell;
     final l = AppLocalizations.of(context);
     final attention = ref.watch(reminderBadgeProvider);
     return PopScope(
@@ -45,52 +54,192 @@ class AppShell extends ConsumerWidget {
           },
         ),
         bottomNavigationBar: _FloatingBar(
-          child: NavigationBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: (i) =>
-                shell.goBranch(i, initialLocation: i == shell.currentIndex),
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(AppIcons.house),
-                selectedIcon: const Icon(AppIcons.houseFill),
-                label: l.homeTitle,
-              ),
-              NavigationDestination(
-                icon: _bell(l, attention, AppIcons.bell),
-                selectedIcon: _bell(l, attention, AppIcons.bellFill),
-                label: l.navReminders,
-              ),
-              NavigationDestination(
-                icon: const Icon(AppIcons.chartBar),
-                selectedIcon: const Icon(AppIcons.chartBarFill),
-                label: l.navReports,
-              ),
-              NavigationDestination(
-                icon: const Icon(AppIcons.gear),
-                selectedIcon: const Icon(AppIcons.gearFill),
-                label: l.settingsTitle,
-              ),
-            ],
+          child: _DropIndicator(
+            index: shell.currentIndex,
+            iconKeys: _iconKeys,
+            child: NavigationBar(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              // The drop behind the bar stands in for the indicator.
+              indicatorColor: Colors.transparent,
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: (i) =>
+                  shell.goBranch(i, initialLocation: i == shell.currentIndex),
+              destinations: [
+                for (final (i, (icon, selected, label)) in [
+                  (AppIcons.house, AppIcons.houseFill, l.homeTitle),
+                  (AppIcons.bell, AppIcons.bellFill, l.navReminders),
+                  (AppIcons.chartBar, AppIcons.chartBarFill, l.navReports),
+                  (AppIcons.gear, AppIcons.gearFill, l.settingsTitle),
+                ].indexed)
+                  NavigationDestination(
+                    icon: KeyedSubtree(
+                      key: _iconKeys[i],
+                      child: _icon(
+                        l,
+                        i == shell.currentIndex ? selected : icon,
+                        attention: i == 1 ? attention : 0,
+                      ),
+                    ),
+                    label: label,
+                  ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _bell(AppLocalizations l, int attention, IconData icon) => Semantics(
-    label: attention > 0 ? l.remBadgeLabel(attention) : null,
-    // The label above reads the real count; the capped digits would repeat it.
-    child: ExcludeSemantics(
-      child: Badge.count(
-        count: attention,
-        maxCount: 99,
-        isLabelVisible: attention > 0,
-        child: Icon(icon),
-      ),
+  Widget _icon(AppLocalizations l, IconData icon, {required int attention}) =>
+      attention == 0
+      ? Icon(icon)
+      : Semantics(
+          label: l.remBadgeLabel(attention),
+          // The label above reads the real count; the capped digits would
+          // repeat it.
+          child: ExcludeSemantics(
+            child: Badge.count(
+              count: attention,
+              maxCount: 99,
+              child: Icon(icon),
+            ),
+          ),
+        );
+}
+
+/// Paints the selection behind [child], a [NavigationBar] whose own indicator
+/// is transparent, as a drop that stretches to the new tab and then gathers
+/// there (design 5.2). The icons are found through [iconKeys], so the drop is
+/// right in either text direction and at any label height.
+class _DropIndicator extends StatefulWidget {
+  const _DropIndicator({
+    required this.index,
+    required this.iconKeys,
+    required this.child,
+  });
+
+  final int index;
+  final List<GlobalKey> iconKeys;
+  final Widget child;
+
+  @override
+  State<_DropIndicator> createState() => _DropIndicatorState();
+}
+
+class _DropIndicatorState extends State<_DropIndicator>
+    with SingleTickerProviderStateMixin {
+  static const _lead = Interval(0, 0.65, curve: Motion.curve);
+  static const _trail = Interval(0.35, 1, curve: Motion.curve);
+
+  final _paintKey = GlobalKey();
+  late final _move = AnimationController(vsync: this, value: 1);
+
+  /// The ends of the drop when the move began, as positions between tabs.
+  late (double, double) _from = _rest(widget.index);
+  var _reduced = false;
+
+  static (double, double) _rest(int index) =>
+      (index.toDouble(), index.toDouble());
+
+  (double, double) _endsTowards(int index) {
+    if (_reduced) return _rest(index);
+    final to = index.toDouble();
+    final (start, end) = _from;
+    final ahead = to >= end;
+    double at(double from, Interval pace) =>
+        from + (to - from) * pace.transform(_move.value);
+    return (at(start, ahead ? _trail : _lead), at(end, ahead ? _lead : _trail));
+  }
+
+  @override
+  void didUpdateWidget(_DropIndicator old) {
+    super.didUpdateWidget(old);
+    if (old.index == widget.index) return;
+    _from = _endsTowards(old.index);
+    _reduced = reduceMotion(context);
+    _move
+      ..duration = motionDuration(context, Motion.page)
+      ..forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _move.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    key: const ValueKey('nav-drop'),
+    painter: _DropPainter(
+      repaint: _move,
+      color: Theme.of(context).colorScheme.primaryContainer,
+      ends: () => _endsTowards(widget.index),
+      // Reduce motion: no travel, the drop fades in on the new tab.
+      opacity: () => _reduced ? Motion.fastCurve.transform(_move.value) : 1,
+      center: _centerOf,
     ),
+    child: KeyedSubtree(key: _paintKey, child: widget.child),
   );
+
+  Offset? _centerOf(int index) {
+    final origin = _paintKey.currentContext?.findRenderObject();
+    final icon = widget.iconKeys[index].currentContext?.findRenderObject();
+    if (origin is! RenderBox || icon is! RenderBox || !icon.hasSize) {
+      return null;
+    }
+    return icon.localToGlobal(icon.size.center(Offset.zero), ancestor: origin);
+  }
+}
+
+class _DropPainter extends CustomPainter {
+  const _DropPainter({
+    required Listenable repaint,
+    required this.color,
+    required this.ends,
+    required this.opacity,
+    required this.center,
+  }) : super(repaint: repaint);
+
+  /// The M3 indicator.
+  static const _size = Size(64, 32);
+
+  final Color color;
+  final (double, double) Function() ends;
+  final double Function() opacity;
+  final Offset? Function(int index) center;
+
+  Offset? _at(double position) {
+    final before = center(position.floor());
+    final after = center(position.ceil());
+    if (before == null || after == null) return null;
+    return Offset.lerp(before, after, position - position.floor());
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (start, end) = ends();
+    final a = _at(start);
+    final b = _at(end);
+    if (a == null || b == null) return;
+    final midY = (a.dy + b.dy) / 2;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(
+          math.min(a.dx, b.dx) - _size.width / 2,
+          midY - _size.height / 2,
+          math.max(a.dx, b.dx) + _size.width / 2,
+          midY + _size.height / 2,
+        ),
+        Radius.circular(_size.height / 2),
+      ),
+      Paint()..color = color.withValues(alpha: color.a * opacity()),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_DropPainter old) => true;
 }
 
 /// The pill the [NavigationBar] sits in: 16 dp from the sides, and from the

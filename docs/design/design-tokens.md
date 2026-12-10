@@ -155,6 +155,7 @@ Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.
 | `lg` | 16 | Card, nút chính |
 | `xl` | 24 | Bottom sheet, thẻ hero |
 | `full` | 999 | FAB, avatar, search bar |
+| `bar` | 28 | Bottom bar nổi |
 
 ### 3.3. Elevation
 
@@ -164,6 +165,8 @@ Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.
 | `e1` | `0 1 2 rgba(15,23,42,.06), 0 2 8 rgba(15,23,42,.06)` | Card |
 | `e2` | `0 -4 16 rgba(15,23,42,.10)` | Thanh dính, FAB |
 | `e3` | `0 8 32 rgba(15,23,42,.16)` | Bottom sheet, dialog |
+
+Bottom bar nổi dùng elevation 3 của Material với màu bóng của `e1`–`e3`; ở dark nó lên `surfaceContainerHigh` và có viền 1 dp `outlineVariant`.
 
 Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialog, picker và bottom sheet ở dark có thêm viền 1 dp `outline` (3.55:1 với nền hộp thoại) để tách khỏi lớp phủ.
 
@@ -184,7 +187,7 @@ Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialo
 | `motion.fast` | 120 ms | `easeOut` | Pressed, toggle, checkbox |
 | `motion.base` | 220 ms | `easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip, crossfade |
 | `motion.exit` | 150 ms | `easeIn` | Chiều ra của `motion.base` |
-| `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn, không dùng cho chuyển màn |
+| `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn (kể cả giọt của bottom bar), không dùng cho chuyển màn |
 | `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ |
 | `motion.reduced` | 100 ms | `easeOut` | Thời lượng khi Reduce motion bật |
 | `motion.celebrate` | 1200 ms | tuyến tính | `ConfettiBurst`, chỉ sự kiện hiếm |

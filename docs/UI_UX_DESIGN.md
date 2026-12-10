@@ -197,7 +197,7 @@ Quy tắc:
 | `motion.fast` | 120 ms | `easeOut` | Pressed state, toggle, checkbox |
 | `motion.base` | 220 ms | `Curves.easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip chọn, crossfade |
 | `motion.exit` | 150 ms | `easeIn` | Chiều ra của `motion.base` (`Motion.exit`, `Motion.exitCurve`) |
-| `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn (cuộn, mở rộng, đổi nội dung). Không dùng cho chuyển màn |
+| `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn (cuộn, mở rộng, đổi nội dung, giọt của bottom bar §5.2). Không dùng cho chuyển màn |
 | `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ (`DelayedProgress`) |
 | `motion.reduced` | 100 ms | `easeOut` | Mọi thời lượng khi Reduce motion bật |
 | `motion.celebrate` | 1200 ms | tuyến tính (chuyển động do vật lý hạt) | `ConfettiBurst` (tầng Ăn mừng) |
@@ -307,7 +307,10 @@ flowchart TB
 
 ### 5.2. Quy tắc điều hướng
 
-- Bottom bar có 4 mục, luôn kèm icon + label (`nav-label-icon`). Tab active: icon Fill + indicator pill `primaryContainer`.
+- Bottom bar có 4 mục, luôn kèm icon + label (`nav-label-icon`). Tab active: icon Fill + giọt `primaryContainer` 64×32 sau icon.
+- Bottom bar là viên thuốc nổi: cao 72, bo 28, cách hai bên 16 dp, cách đáy `max(16, inset hệ thống + 8)`, rộng tối đa 720 dp. Không ẩn khi cuộn. Light: nền `surfaceContainer`, bóng elevation 3. Dark: nền `surfaceContainerHigh`, viền 1 dp `outlineVariant`.
+- Đổi tab: giọt giãn về phía tab đích rồi co lại trong `motion.page` (mép trước chạy 0–65%, mép sau 35–100%, `easeOutCubic`, không overshoot); bấm tab khác giữa chừng thì đi tiếp từ vị trí hiện tại. Reduce motion: giọt hiện ngay ở tab đích, fade 100 ms.
+- Trang có thanh hành động dính đáy (`PrimaryBar`) nằm ngoài shell để không chồng lên bottom bar.
 - Badge số trên tab "Nhắc hạn" = số reminder quá hạn + đến hạn hôm nay. Badge đếm tới khi reminder được Đã xong hoặc Hoãn.
 - Back:
   - Hỗ trợ Android predictive back.
@@ -733,7 +736,7 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 | Ngang trên phone | Camera scan full; form vẫn 1 cột, PrimaryBar thu gọn |
 | Text scale 200% | ItemCard chuyển badge xuống dòng dưới tên; thẻ Tổng quan xếp dọc (tiêu đề, vòng, chú giải) |
 
-Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom` đủ cho FAB + bottom bar để nội dung cuối không bị che.
+Tất cả thanh cố định tôn trọng `SafeArea`. Trong 4 tab, nội dung cuộn chạy bên dưới bottom bar nổi; list cộng inset đáy bằng `withBottomInset` (`lib/app/theme/spacing.dart`) để item cuối không bị che, FAB nằm trên bar. Trạng thái rỗng, lỗi, đang tải không cuộn nên canh giữa trong vùng phía trên bar. Snackbar dạng nổi, lề 16 dp, hiện phía trên bar.
 
 **Trạng thái triển khai (issue #119):** mới làm giai đoạn đầu. Form và trang đọc rộng tối đa 720 dp, căn giữa (`ReadingWidth`); thanh điều hướng dưới, camera và trình xem tệp vẫn tràn màn. **Chưa làm:** `NavigationRail`, lề 24 dp, lưới 2 cột, list–detail 2 cột và form trong dialog/pane. Các phần này chỉ làm sau khi chốt phạm vi và thử trên tablet, kể cả quy tắc `NavigationRail` ở §5.
 

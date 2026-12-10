@@ -311,8 +311,8 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
               ],
             ),
       body: SafeArea(
-        // In the tab the NavigationBar already keeps the list clear of the
-        // system bar.
+        // In the tab the list runs under the floating bar and pads its own
+        // end.
         bottom: itemId != null,
         // At large text a fixed title, segments and banner leave less room
         // than one card. The title and banner scroll away; the segments stay
