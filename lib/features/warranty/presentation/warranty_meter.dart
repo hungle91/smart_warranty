@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/money_format.dart';
@@ -10,6 +11,7 @@ import '../domain/warranty_status.dart';
 import 'remaining_text.dart';
 import 'status_presentation.dart';
 import 'status_badge.dart';
+import 'sweep_memory.dart';
 
 class WarrantyMeter extends StatelessWidget {
   const WarrantyMeter({
@@ -36,6 +38,7 @@ class WarrantyMeter extends StatelessWidget {
         ? null
         : l.warrantyExpires(formatDate(end, locale));
     final (:icon, label: statusLabel) = statusPresentation(l, info.status);
+    final fraction = warrantyMeterFraction(info, purchaseDate);
     // The ring takes the badge's tone; ring* colors belong to the home overview (design-tokens 1.4).
     final tone = switch (info.status) {
       WarrantyStatus.active => colors.active,
@@ -68,12 +71,26 @@ class WarrantyMeter extends StatelessWidget {
                         alignment: Alignment.center,
                         children: [
                           SizedBox.expand(
-                            child: CircularProgressIndicator(
-                              value: warrantyMeterFraction(info, purchaseDate),
-                              strokeWidth: 10,
-                              strokeCap: StrokeCap.round,
-                              color: tone.fg,
-                              backgroundColor: tone.bg,
+                            child: TweenAnimationBuilder<double>(
+                              tween: Tween(
+                                begin: sweepBegin(
+                                  context,
+                                  'warranty-meter',
+                                  from: 0.0,
+                                  to: fraction,
+                                ),
+                                end: fraction,
+                              ),
+                              duration: motionDuration(context, Motion.page),
+                              curve: Motion.curve,
+                              builder: (context, value, _) =>
+                                  CircularProgressIndicator(
+                                    value: value,
+                                    strokeWidth: 10,
+                                    strokeCap: StrokeCap.round,
+                                    color: tone.fg,
+                                    backgroundColor: tone.bg,
+                                  ),
                             ),
                           ),
                           Icon(icon, color: tone.fg, size: 32),

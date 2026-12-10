@@ -1,9 +1,12 @@
 import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/status_colors.dart';
+import 'sweep_memory.dart';
 
 const ringSweepDuration = Motion.page;
 
@@ -36,80 +39,132 @@ class WarrantyRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<StatusColors>()!;
+    final target = _Shares.of([active, expiringSoon, expired]);
+    final label = centerText.isEmpty
+        ? null
+        : Center(
+            child: SizedBox(
+              width: size - 2 * strokeWidth - 16,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      centerText,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontSize: 28,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    Text(
+                      caption,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
     return Semantics(
       container: true,
       image: true,
       label: semanticsLabel,
       excludeSemantics: true,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
+      child: TweenAnimationBuilder<_Shares>(
+        tween: _SharesTween(
+          begin: sweepBegin(
+            context,
+            'warranty-ring',
+            from: _Shares.none,
+            to: target,
+          ),
+          end: target,
+        ),
         duration: motionDuration(context, ringSweepDuration),
         curve: Motion.curve,
-        builder: (context, progress, _) => CustomPaint(
+        builder: (context, shares, child) => CustomPaint(
           size: Size.square(size),
           painter: _RingPainter(
-            segments: [
-              (active, colors.ringActive),
-              (expiringSoon, colors.ringExpiring),
-              (expired, colors.ringExpired),
+            shares: shares,
+            colors: [
+              colors.ringActive,
+              colors.ringExpiring,
+              colors.ringExpired,
             ],
             track: theme.colorScheme.surfaceContainer,
             strokeWidth: strokeWidth,
-            progress: progress,
           ),
-          child: SizedBox.square(
-            dimension: size,
-            // A small ring leaves the numbers to the text beside it.
-            child: centerText.isEmpty
-                ? null
-                : Center(
-                    child: SizedBox(
-                      width: size - 2 * strokeWidth - 16,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              centerText,
-                              style: theme.textTheme.headlineSmall?.copyWith(
-                                fontSize: 28,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
-                            Text(
-                              caption,
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-          ),
+          child: child,
         ),
+        // A small ring leaves the numbers to the text beside it.
+        child: SizedBox.square(dimension: size, child: label),
       ),
     );
   }
 }
 
+/// Each segment's share of the ring and how present it is (0 or 1 at rest),
+/// so a segment that appears or goes away opens or closes its gap smoothly.
+@immutable
+class _Shares {
+  const _Shares(this.fractions, this.presence);
+
+  static const none = _Shares([0, 0, 0], [0, 0, 0]);
+
+  factory _Shares.of(List<int> counts) {
+    final total = counts.fold(0, (a, c) => a + c);
+    if (total == 0) return none;
+    return _Shares(
+      [for (final c in counts) c / total],
+      [for (final c in counts) c > 0 ? 1.0 : 0.0],
+    );
+  }
+
+  final List<double> fractions;
+  final List<double> presence;
+
+  static _Shares lerp(_Shares a, _Shares b, double t) => _Shares(
+    [
+      for (var i = 0; i < 3; i++)
+        lerpDouble(a.fractions[i], b.fractions[i], t)!,
+    ],
+    [for (var i = 0; i < 3; i++) lerpDouble(a.presence[i], b.presence[i], t)!],
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      other is _Shares &&
+      listEquals(other.fractions, fractions) &&
+      listEquals(other.presence, presence);
+
+  @override
+  int get hashCode =>
+      Object.hash(Object.hashAll(fractions), Object.hashAll(presence));
+}
+
+class _SharesTween extends Tween<_Shares> {
+  _SharesTween({super.begin, super.end});
+
+  @override
+  _Shares lerp(double t) => _Shares.lerp(begin!, end!, t);
+}
+
 class _RingPainter extends CustomPainter {
   _RingPainter({
-    required this.segments,
+    required this.shares,
+    required this.colors,
     required this.track,
     required this.strokeWidth,
-    required this.progress,
   });
 
-  final List<(int, Color)> segments;
+  final _Shares shares;
+  final List<Color> colors;
   final Color track;
   final double strokeWidth;
-  final double progress;
 
   static const _gapPx = 4.0;
 
@@ -125,37 +180,32 @@ class _RingPainter extends CustomPainter {
       ..strokeWidth = strokeWidth;
     canvas.drawCircle(rect.center, radius, paint..color = track);
 
-    final shown = segments.where((s) => s.$1 > 0).toList();
-    final total = shown.fold<int>(0, (a, s) => a + s.$1);
-    if (total == 0) return;
-    final gap = shown.length > 1 ? _gapPx / radius : 0.0;
-    final room = 2 * math.pi - gap * shown.length;
+    // A lone segment closes the ring, so gaps fade in between one segment
+    // and two.
+    final present = shares.presence.fold(0.0, (a, p) => a + p);
+    final gapScale = present <= 1
+        ? 0.0
+        : present < 2
+        ? 2 * (present - 1) / present
+        : 1.0;
+    final gaps = [
+      for (final p in shares.presence) _gapPx / radius * p * gapScale,
+    ];
+    final room = 2 * math.pi - gaps.fold(0.0, (a, g) => a + g);
     var start = -math.pi / 2;
-    for (final (count, color) in shown) {
-      final sweep = room * count / total;
-      canvas.drawArc(
-        rect,
-        start,
-        sweep * progress,
-        false,
-        paint..color = color,
-      );
-      start += sweep + gap;
+    for (var i = 0; i < colors.length; i++) {
+      final sweep = room * shares.fractions[i];
+      if (sweep > 0) {
+        canvas.drawArc(rect, start, sweep, false, paint..color = colors[i]);
+      }
+      start += sweep + gaps[i];
     }
   }
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.progress != progress ||
+      old.shares != shares ||
       old.track != track ||
       old.strokeWidth != strokeWidth ||
-      old.segments.length != segments.length ||
-      !_sameSegments(old.segments);
-
-  bool _sameSegments(List<(int, Color)> other) {
-    for (var i = 0; i < segments.length; i++) {
-      if (segments[i] != other[i]) return false;
-    }
-    return true;
-  }
+      !listEquals(old.colors, colors);
 }
