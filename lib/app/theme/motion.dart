@@ -1,22 +1,40 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Durations and curves of design 4.4; pass durations through [motionDuration].
 abstract final class Motion {
   static const fast = Duration(milliseconds: 120);
   static const base = Duration(milliseconds: 220);
+  static const exit = Duration(milliseconds: 150);
   static const page = Duration(milliseconds: 300);
+  static const reduced = Duration(milliseconds: 100);
   static const fastCurve = Curves.easeOut;
   static const curve = Curves.easeOutCubic;
-}
+  static const exitCurve = Curves.easeIn;
 
-const _reducedMax = Duration(milliseconds: 100);
+  static const reducedStyle = AnimationStyle(
+    duration: reduced,
+    reverseDuration: reduced,
+  );
+}
 
 bool reduceMotion(BuildContext context) =>
     MediaQuery.disableAnimationsOf(context);
 
 /// Reduce motion keeps only a short crossfade (design 4.4).
 Duration motionDuration(BuildContext context, Duration normal) =>
-    reduceMotion(context) && normal > _reducedMax ? _reducedMax : normal;
+    reduceMotion(context) && normal > Motion.reduced ? Motion.reduced : normal;
+
+/// For framework widgets that take an [AnimationStyle]: enter at
+/// [Motion.base], leave at [Motion.exit].
+AnimationStyle motionStyle(BuildContext context) => reduceMotion(context)
+    ? Motion.reducedStyle
+    : const AnimationStyle(
+        duration: Motion.base,
+        reverseDuration: Motion.exit,
+        curve: Motion.curve,
+        reverseCurve: Motion.exitCurve,
+      );
 
 /// A [Hero] that is dropped when Reduce motion is on or [tag] is null.
 Widget motionHero(
@@ -25,3 +43,15 @@ Widget motionHero(
   required Widget child,
 }) =>
     tag == null || reduceMotion(context) ? child : Hero(tag: tag, child: child);
+
+/// Haptics of design 4.4, named by what happened.
+abstract final class AppHaptics {
+  /// A chip or segment picked, a reminder marked done.
+  static void select() => HapticFeedback.lightImpact();
+
+  /// A save went through, a scanned code was found.
+  static void success() => HapticFeedback.mediumImpact();
+
+  /// Just before something that cannot be undone.
+  static void destructive() => HapticFeedback.heavyImpact();
+}

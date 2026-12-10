@@ -1,5 +1,4 @@
 import 'package:flutter/semantics.dart' show SemanticsService;
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,7 +84,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     final l = AppLocalizations.of(context);
     final controller = ref.read(reminderControllerProvider);
     final undo = await controller.markDone(entry.source);
-    if (undo != null) HapticFeedback.lightImpact();
+    if (undo != null) AppHaptics.select();
     if (!mounted) return undo != null;
     if (undo == null) {
       _tellUser(l.errGeneric);
@@ -359,12 +358,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
               ),
             if (largeText)
               SliverFloatingHeader(
-                animationStyle: AnimationStyle(
-                  duration: motionDuration(context, Motion.base),
-                  reverseDuration: motionDuration(context, Motion.base),
-                  curve: Motion.curve,
-                  reverseCurve: Motion.curve,
-                ),
+                animationStyle: motionStyle(context),
                 child: segmentBar,
               )
             else

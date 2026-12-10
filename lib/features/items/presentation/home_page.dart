@@ -185,12 +185,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   slivers: [
                     SliverToBoxAdapter(child: header),
                     SliverFloatingHeader(
-                      animationStyle: AnimationStyle(
-                        duration: motionDuration(context, Motion.base),
-                        reverseDuration: motionDuration(context, Motion.base),
-                        curve: Motion.curve,
-                        reverseCurve: Motion.curve,
-                      ),
+                      animationStyle: motionStyle(context),
                       child: ColoredBox(
                         color: Theme.of(context).scaffoldBackgroundColor,
                         child: const HomeSearchBar(),

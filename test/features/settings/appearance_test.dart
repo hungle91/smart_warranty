@@ -259,5 +259,32 @@ void main() {
       await pump(false);
       expect(probe, const Duration(milliseconds: 220));
     });
+
+    testWidgets('framework widgets enter at base and leave at exit', (
+      tester,
+    ) async {
+      AnimationStyle? probe;
+      Future<void> pump(bool reduce) => tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: reduce),
+            child: Builder(
+              builder: (context) {
+                probe = motionStyle(context);
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      await pump(false);
+      expect(probe!.duration, const Duration(milliseconds: 220));
+      expect(probe!.reverseDuration, const Duration(milliseconds: 150));
+      expect(probe!.curve, Curves.easeOutCubic);
+      expect(probe!.reverseCurve, Curves.easeIn);
+      await pump(true);
+      expect(probe!.duration, const Duration(milliseconds: 100));
+      expect(probe!.reverseDuration, const Duration(milliseconds: 100));
+    });
   });
 }

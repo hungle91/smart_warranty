@@ -1,9 +1,9 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../reminders/presentation/next_reminder_text.dart';
 import '../../reminders/presentation/notification_primer.dart';
@@ -28,7 +28,7 @@ Future<void> finishItemSave(
   final failedFiles = await attach();
   String? next;
   if (context.mounted) {
-    if (failedFiles == 0) HapticFeedback.mediumImpact();
+    if (failedFiles == 0) AppHaptics.success();
     await maybeShowNotificationPrimer(context, ref, item);
   }
   if (context.mounted) {

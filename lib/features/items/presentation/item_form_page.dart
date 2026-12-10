@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/default_currency.dart';
@@ -728,7 +729,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                     months: n,
                     selected: v.monthsText == '$n',
                     onTap: () {
-                      HapticFeedback.lightImpact();
+                      AppHaptics.select();
                       final select = v.monthsText != '$n';
                       final text = select ? '$n' : '';
                       _text[ItemField.warrantyMonths]!.text = text;

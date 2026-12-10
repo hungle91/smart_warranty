@@ -1,9 +1,9 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -29,7 +29,7 @@ Future<String?> resolveScannedCode(
       .findByBarcode(code, excludingId: selfId);
   if (!context.mounted) return null;
   // A failed lookup is not a successful scan, so it does not vibrate.
-  if (found is Ok) HapticFeedback.mediumImpact();
+  if (found is Ok) AppHaptics.success();
   switch (found) {
     case Err(:final failure):
       showAppSnackBar(

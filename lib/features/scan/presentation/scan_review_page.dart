@@ -426,7 +426,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
                 label: Text(l.unitMonths(n)),
                 selected: v.mode == WarrantyMode.months && v.monthsText == '$n',
                 onSelected: (selected) {
-                  HapticFeedback.lightImpact();
+                  AppHaptics.select();
                   final months = selected ? '$n' : '';
                   _text[ItemField.warrantyMonths]!.text = months;
                   form.update(
