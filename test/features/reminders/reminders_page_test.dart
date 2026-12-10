@@ -8,6 +8,7 @@ import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/app/app.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/app/theme/motion.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/providers.dart';
@@ -460,6 +461,27 @@ void main() {
     await tester.tap(find.textContaining('Overdue'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('another segment fades its list in', (tester) async {
+    await pumpPage(tester, [
+      reminder('Tv', due: today + 3, offset: 5),
+      reminder('Late', due: today - 2, offset: 5),
+    ]);
+    double opacity() => tester
+        .widget<SliverFadeTransition>(find.byType(SliverFadeTransition))
+        .opacity
+        .value;
+    expect(opacity(), 1);
+
+    await tester.tap(find.textContaining('Overdue'));
+    await tester.pump();
+    await tester.pump(Motion.fast ~/ 2);
+    expect(opacity(), inExclusiveRange(0, 1));
+    expect(find.text('Late'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    expect(opacity(), 1);
   });
 
   testWidgets('each segment keeps its own scroll position', (tester) async {

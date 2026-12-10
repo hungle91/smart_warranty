@@ -37,13 +37,18 @@ class RemindersPage extends ConsumerStatefulWidget {
   ConsumerState<RemindersPage> createState() => _RemindersPageState();
 }
 
-class _RemindersPageState extends ConsumerState<RemindersPage> {
+class _RemindersPageState extends ConsumerState<RemindersPage>
+    with SingleTickerProviderStateMixin {
   _Segment _segment = _Segment.upcoming;
   final _scroll = ScrollController();
   final _offsets = <_Segment, double>{};
+  late final _fade = AnimationController(vsync: this, value: 1);
+  late final _fadeIn = CurvedAnimation(parent: _fade, curve: Motion.fastCurve);
 
   @override
   void dispose() {
+    _fadeIn.dispose();
+    _fade.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -54,6 +59,10 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
     if (next == _segment) return;
     _offsets[_segment] = _scroll.hasClients ? _scroll.offset : 0;
     setState(() => _segment = next);
+    // Starts hidden, so the jump to the segment's offset below is not seen.
+    _fade
+      ..duration = motionDuration(context, Motion.fast)
+      ..forward(from: 0);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_scroll.hasClients) return;
       _scroll.jumpTo(
@@ -185,18 +194,16 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
           );
 
     final largeText = textScaleAtLeast(context, 1.3);
-    final List<Widget> bodySlivers;
+    final Widget body;
     if (board == null) {
-      bodySlivers = [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: async.hasError
-              ? ErrorState(
-                  onRetry: () => ref.invalidate(scheduledRemindersProvider),
-                )
-              : const DelayedProgress(),
-        ),
-      ];
+      body = SliverFillRemaining(
+        hasScrollBody: false,
+        child: async.hasError
+            ? ErrorState(
+                onRetry: () => ref.invalidate(scheduledRemindersProvider),
+              )
+            : const DelayedProgress(),
+      );
     } else {
       final empty = switch (_segment) {
         _Segment.upcoming when board.upcoming.isEmpty => EmptyState(
@@ -241,15 +248,12 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
           for (final e in board.done) _card(e, actionable: false),
         ],
       };
-      bodySlivers = [
-        if (empty != null)
-          SliverFillRemaining(hasScrollBody: false, child: empty)
-        else
-          SliverPadding(
-            padding: const EdgeInsets.all(Space.lg),
-            sliver: SliverList(delegate: SliverChildListDelegate(cards)),
-          ),
-      ];
+      body = empty != null
+          ? SliverFillRemaining(hasScrollBody: false, child: empty)
+          : SliverPadding(
+              padding: const EdgeInsets.all(Space.lg),
+              sliver: SliverList(delegate: SliverChildListDelegate(cards)),
+            );
     }
 
     final add = AppIconButton(
@@ -372,7 +376,11 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
                       .openSettings,
                 ),
               ),
-            ...bodySlivers,
+            SliverFadeTransition(
+              opacity: _fadeIn,
+              alwaysIncludeSemantics: true,
+              sliver: body,
+            ),
           ],
         ),
       ),
