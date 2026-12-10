@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/widgets/reading_width.dart';
 import '../../features/reminders/providers.dart';
 import '../l10n/app_localizations.dart';
+import '../theme/motion.dart';
 import '../theme/phosphor_icons.dart';
 
 class AppShell extends ConsumerWidget {
@@ -61,5 +62,60 @@ class AppShell extends ConsumerWidget {
       label: Text('$attention'),
       child: Icon(icon),
     ),
+  );
+}
+
+/// The branch navigators of the shell, kept alive like
+/// `StatefulShellRoute.indexedStack` does; a newly picked tab fades in
+/// (design 4.4).
+class FadingBranches extends StatefulWidget {
+  const FadingBranches({
+    super.key,
+    required this.index,
+    required this.children,
+  });
+
+  final int index;
+  final List<Widget> children;
+
+  @override
+  State<FadingBranches> createState() => _FadingBranchesState();
+}
+
+class _FadingBranchesState extends State<FadingBranches>
+    with SingleTickerProviderStateMixin {
+  late final _fade = AnimationController(vsync: this, value: 1);
+  late final _opacity = CurvedAnimation(parent: _fade, curve: Motion.curve);
+
+  @override
+  void didUpdateWidget(FadingBranches old) {
+    super.didUpdateWidget(old);
+    if (old.index == widget.index) return;
+    _fade.duration = motionDuration(context, Motion.base);
+    _opacity.curve = reduceMotion(context) ? Motion.fastCurve : Motion.curve;
+    _fade.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _opacity.dispose();
+    _fade.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IndexedStack(
+    index: widget.index,
+    children: [
+      for (final (i, child) in widget.children.indexed)
+        Offstage(
+          offstage: i != widget.index,
+          // Same tree for every branch so switching never remounts one.
+          child: FadeTransition(
+            opacity: i == widget.index ? _opacity : kAlwaysCompleteAnimation,
+            child: TickerMode(enabled: i == widget.index, child: child),
+          ),
+        ),
+    ],
   );
 }

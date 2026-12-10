@@ -85,8 +85,10 @@ GoRouter createRouter({
       path: '/restore',
       builder: (context, state) => const RestoreWizardPage(),
     ),
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       builder: (context, state, shell) => AppShell(shell: shell),
+      navigatorContainerBuilder: (context, shell, children) =>
+          FadingBranches(index: shell.currentIndex, children: children),
       branches: [
         StatefulShellBranch(
           routes: [
