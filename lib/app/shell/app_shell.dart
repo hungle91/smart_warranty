@@ -5,11 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/reading_width.dart';
+import '../../features/lock/providers.dart';
 import '../../features/reminders/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/motion.dart';
 import '../theme/phosphor_icons.dart';
 import '../theme/spacing.dart';
+import 'wiggle_bell.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.shell});
@@ -29,6 +31,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     final shell = widget.shell;
     final l = AppLocalizations.of(context);
     final attention = ref.watch(reminderBadgeProvider);
+    final locked = ref.watch(lockControllerProvider.select((s) => s.locked));
     return PopScope(
       canPop: shell.currentIndex == 0,
       onPopInvokedWithResult: (didPop, _) {
@@ -75,11 +78,15 @@ class _AppShellState extends ConsumerState<AppShell> {
                   NavigationDestination(
                     icon: KeyedSubtree(
                       key: _iconKeys[i],
-                      child: _icon(
-                        l,
-                        i == shell.currentIndex ? selected : icon,
-                        attention: i == 1 ? attention : 0,
-                      ),
+                      child: i == 1
+                          ? _bell(
+                              l,
+                              Icon(i == shell.currentIndex ? selected : icon),
+                              selected: i == shell.currentIndex,
+                              attention: attention,
+                              locked: locked,
+                            )
+                          : Icon(i == shell.currentIndex ? selected : icon),
                     ),
                     label: label,
                   ),
@@ -91,21 +98,30 @@ class _AppShellState extends ConsumerState<AppShell> {
     );
   }
 
-  Widget _icon(AppLocalizations l, IconData icon, {required int attention}) =>
-      attention == 0
-      ? Icon(icon)
-      : Semantics(
-          label: l.remBadgeLabel(attention),
-          // The label above reads the real count; the capped digits would
-          // repeat it.
-          child: ExcludeSemantics(
-            child: Badge.count(
-              count: attention,
-              maxCount: 99,
-              child: Icon(icon),
+  Widget _bell(
+    AppLocalizations l,
+    Icon bell, {
+    required bool selected,
+    required int attention,
+    required bool locked,
+  }) {
+    final icon = WiggleBell(
+      attention: attention,
+      selected: selected,
+      locked: locked,
+      child: bell,
+    );
+    return attention == 0
+        ? icon
+        : Semantics(
+            label: l.remBadgeLabel(attention),
+            // The label above reads the real count; the capped digits would
+            // repeat it.
+            child: ExcludeSemantics(
+              child: Badge.count(count: attention, maxCount: 99, child: icon),
             ),
-          ),
-        );
+          );
+  }
 }
 
 /// Paints the selection behind [child], a [NavigationBar] whose own indicator

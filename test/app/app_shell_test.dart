@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/shell/app_shell.dart';
+import 'package:smart_warranty/app/shell/wiggle_bell.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/motion.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/app/theme/spacing.dart';
+import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/widgets/saved_snack_bar.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
 
@@ -46,7 +48,10 @@ Future<void> pumpShell(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [reminderBadgeProvider.overrideWithValue(attention)],
+      overrides: [
+        reminderBadgeProvider.overrideWithValue(attention),
+        initialSettingsProvider.overrideWithValue(const {}),
+      ],
       child: MaterialApp.router(
         theme: buildTheme(brightness),
         locale: locale,
@@ -221,6 +226,17 @@ void main() {
       tab.label,
       allOf(contains('3 reminders need attention'), contains('Reminders')),
     );
+  });
+
+  testWidgets('the bell under a badge swings, its count stays upright', (
+    tester,
+  ) async {
+    await pumpShell(tester, attention: 3);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 60));
+    final swing = find.byKey(WiggleBell.swingKey);
+    expect(tester.widget<Transform>(swing).transform.entry(1, 0), isNot(0));
+    expect(find.descendant(of: swing, matching: find.text('3')), findsNothing);
   });
 
   testWidgets('on a wide screen the bar is as wide as the content', (
