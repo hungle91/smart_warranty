@@ -107,7 +107,7 @@ void main() {
       const AttachmentStrip(itemId: null),
       overrides: FakeAttachmentBackend().overrides,
     );
-    for (final label in ['+ Photo', '+ Receipt']) {
+    for (final label in ['Photo', 'Receipt']) {
       expect(tester.getSemantics(find.bySemanticsLabel(label)), activeButton());
     }
     handle.dispose();

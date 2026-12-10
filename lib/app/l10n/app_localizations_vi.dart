@@ -37,7 +37,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get uncategorized => 'Chưa phân loại';
 
   @override
-  String get createNew => '+ Tạo mới';
+  String get createNew => 'Tạo mới';
 
   @override
   String get searchHint => 'Tìm kiếm';
@@ -532,10 +532,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get attachStripLabel => 'Tệp đính kèm';
 
   @override
-  String get attachAddPhoto => '+ Ảnh';
+  String get attachAddPhoto => 'Ảnh';
 
   @override
-  String get attachAddReceipt => '+ Hóa đơn';
+  String get attachAddReceipt => 'Hóa đơn';
 
   @override
   String get attachSheetTitle => 'Thêm tệp';

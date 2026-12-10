@@ -281,7 +281,7 @@ void main() {
     testWidgets('without a photo it is a short way to add one', (tester) async {
       await pumpDetail(tester, [item()]);
       expect(tester.getSize(find.byType(DetailHero)).height, 80);
-      await tester.tap(find.text('+ Ảnh'));
+      await tester.tap(find.text('Ảnh'));
       await tester.pumpAndSettle();
       expect(find.text('Loại tệp'), findsOneWidget);
     });

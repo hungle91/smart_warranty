@@ -398,7 +398,7 @@ void main() {
       expect(find.text('Chưa phân loại'), findsOneWidget);
       expect(find.text('Tivi'), findsOneWidget);
       expect(find.text('Đồ cổ'), findsOneWidget);
-      expect(find.text('+ Tạo mới'), findsOneWidget);
+      expect(find.text('Tạo mới'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), 'cổ');
       await tester.pumpAndSettle();
@@ -460,7 +460,7 @@ void main() {
 
     testWidgets('create-new creates and returns the new id', (tester) async {
       final result = await open(tester);
-      await tester.tap(find.text('+ Tạo mới'));
+      await tester.tap(find.text('Tạo mới'));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.descendant(

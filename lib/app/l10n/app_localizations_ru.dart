@@ -37,7 +37,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get uncategorized => 'Без категории';
 
   @override
-  String get createNew => '+ Создать';
+  String get createNew => 'Создать';
 
   @override
   String get searchHint => 'Поиск';
@@ -555,10 +555,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get attachStripLabel => 'Вложения';
 
   @override
-  String get attachAddPhoto => '+ Фото';
+  String get attachAddPhoto => 'Фото';
 
   @override
-  String get attachAddReceipt => '+ Чек';
+  String get attachAddReceipt => 'Чек';
 
   @override
   String get attachSheetTitle => 'Добавить файл';

@@ -68,6 +68,8 @@ class DetailHero extends ConsumerWidget {
             children: [
               icon,
               const SizedBox(width: Space.md),
+              Icon(AppIcons.plus, size: 16, color: theme.colorScheme.primary),
+              const SizedBox(width: Space.xs),
               Text(
                 l.attachAddPhoto,
                 style: theme.textTheme.labelLarge?.copyWith(

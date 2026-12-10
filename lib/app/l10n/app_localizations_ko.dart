@@ -37,7 +37,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get uncategorized => '미분류';
 
   @override
-  String get createNew => '+ 새로 만들기';
+  String get createNew => '새로 만들기';
 
   @override
   String get searchHint => '검색';
@@ -527,10 +527,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get attachStripLabel => '첨부 파일';
 
   @override
-  String get attachAddPhoto => '+ 사진';
+  String get attachAddPhoto => '사진';
 
   @override
-  String get attachAddReceipt => '+ 영수증';
+  String get attachAddReceipt => '영수증';
 
   @override
   String get attachSheetTitle => '파일 추가';

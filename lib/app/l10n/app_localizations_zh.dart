@@ -37,7 +37,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uncategorized => '未分类';
 
   @override
-  String get createNew => '+ 新建';
+  String get createNew => '新建';
 
   @override
   String get searchHint => '搜索';
@@ -525,10 +525,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get attachStripLabel => '附件';
 
   @override
-  String get attachAddPhoto => '+ 照片';
+  String get attachAddPhoto => '照片';
 
   @override
-  String get attachAddReceipt => '+ 收据';
+  String get attachAddReceipt => '收据';
 
   @override
   String get attachSheetTitle => '添加文件';
@@ -2696,7 +2696,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get uncategorized => '未分類';
 
   @override
-  String get createNew => '+ 新增';
+  String get createNew => '新增';
 
   @override
   String get searchHint => '搜尋';
@@ -3190,10 +3190,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get attachStripLabel => '附件';
 
   @override
-  String get attachAddPhoto => '+ 相片';
+  String get attachAddPhoto => '相片';
 
   @override
-  String get attachAddReceipt => '+ 收據';
+  String get attachAddReceipt => '收據';
 
   @override
   String get attachSheetTitle => '新增檔案';

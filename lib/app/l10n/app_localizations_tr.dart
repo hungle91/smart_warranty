@@ -37,7 +37,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get uncategorized => 'Kategorisiz';
 
   @override
-  String get createNew => '+ Yeni oluştur';
+  String get createNew => 'Yeni oluştur';
 
   @override
   String get searchHint => 'Ara';
@@ -540,10 +540,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get attachStripLabel => 'Ekler';
 
   @override
-  String get attachAddPhoto => '+ Fotoğraf';
+  String get attachAddPhoto => 'Fotoğraf';
 
   @override
-  String get attachAddReceipt => '+ Fiş';
+  String get attachAddReceipt => 'Fiş';
 
   @override
   String get attachSheetTitle => 'Dosya ekle';

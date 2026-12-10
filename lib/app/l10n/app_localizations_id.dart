@@ -37,7 +37,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get uncategorized => 'Tanpa kategori';
 
   @override
-  String get createNew => '+ Buat baru';
+  String get createNew => 'Buat baru';
 
   @override
   String get searchHint => 'Cari';
@@ -544,10 +544,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get attachStripLabel => 'Lampiran';
 
   @override
-  String get attachAddPhoto => '+ Foto';
+  String get attachAddPhoto => 'Foto';
 
   @override
-  String get attachAddReceipt => '+ Struk';
+  String get attachAddReceipt => 'Struk';
 
   @override
   String get attachSheetTitle => 'Tambah file';

@@ -37,7 +37,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get uncategorized => '未分類';
 
   @override
-  String get createNew => '+ 新規作成';
+  String get createNew => '新規作成';
 
   @override
   String get searchHint => '検索';
@@ -528,10 +528,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attachStripLabel => '添付ファイル';
 
   @override
-  String get attachAddPhoto => '+ 写真';
+  String get attachAddPhoto => '写真';
 
   @override
-  String get attachAddReceipt => '+ レシート';
+  String get attachAddReceipt => 'レシート';
 
   @override
   String get attachSheetTitle => 'ファイルを追加';

@@ -37,7 +37,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get uncategorized => 'بدون فئة';
 
   @override
-  String get createNew => '+ إنشاء جديد';
+  String get createNew => 'إنشاء جديد';
 
   @override
   String get searchHint => 'بحث';
@@ -562,10 +562,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachStripLabel => 'المرفقات';
 
   @override
-  String get attachAddPhoto => '+ صورة';
+  String get attachAddPhoto => 'صورة';
 
   @override
-  String get attachAddReceipt => '+ إيصال';
+  String get attachAddReceipt => 'إيصال';
 
   @override
   String get attachSheetTitle => 'إضافة ملف';

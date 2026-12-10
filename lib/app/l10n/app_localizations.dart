@@ -190,7 +190,7 @@ abstract class AppLocalizations {
   /// No description provided for @createNew.
   ///
   /// In en, this message translates to:
-  /// **'+ Create new'**
+  /// **'Create new'**
   String get createNew;
 
   /// No description provided for @searchHint.
@@ -1036,13 +1036,13 @@ abstract class AppLocalizations {
   /// No description provided for @attachAddPhoto.
   ///
   /// In en, this message translates to:
-  /// **'+ Photo'**
+  /// **'Photo'**
   String get attachAddPhoto;
 
   /// No description provided for @attachAddReceipt.
   ///
   /// In en, this message translates to:
-  /// **'+ Receipt'**
+  /// **'Receipt'**
   String get attachAddReceipt;
 
   /// No description provided for @attachSheetTitle.

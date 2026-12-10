@@ -229,7 +229,7 @@ void main() {
       await tester.ensureVisible(find.widgetWithText(FilterChip, 'Phòng'));
       await tester.tap(find.widgetWithText(FilterChip, 'Phòng'));
       await tester.pumpAndSettle();
-      expect(find.text('+ Tạo mới'), findsNothing);
+      expect(find.text('Tạo mới'), findsNothing);
       expect(find.text('Tất cả'), findsWidgets);
 
       await tester.tap(find.text('Bếp'));

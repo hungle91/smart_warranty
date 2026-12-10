@@ -79,7 +79,7 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('+ Tạo mới'));
+    await tester.tap(find.text('Tạo mới'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Bố');
     await tester.tap(find.text('Lưu'));

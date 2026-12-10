@@ -37,7 +37,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get uncategorized => 'ไม่มีหมวดหมู่';
 
   @override
-  String get createNew => '+ สร้างใหม่';
+  String get createNew => 'สร้างใหม่';
 
   @override
   String get searchHint => 'ค้นหา';
@@ -538,10 +538,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get attachStripLabel => 'ไฟล์แนบ';
 
   @override
-  String get attachAddPhoto => '+ รูปภาพ';
+  String get attachAddPhoto => 'รูปภาพ';
 
   @override
-  String get attachAddReceipt => '+ ใบเสร็จ';
+  String get attachAddReceipt => 'ใบเสร็จ';
 
   @override
   String get attachSheetTitle => 'เพิ่มไฟล์';

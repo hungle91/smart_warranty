@@ -37,7 +37,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get uncategorized => 'Sans catégorie';
 
   @override
-  String get createNew => '+ Créer';
+  String get createNew => 'Créer';
 
   @override
   String get searchHint => 'Rechercher';
@@ -545,10 +545,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get attachStripLabel => 'Pièces jointes';
 
   @override
-  String get attachAddPhoto => '+ Photo';
+  String get attachAddPhoto => 'Photo';
 
   @override
-  String get attachAddReceipt => '+ Reçu';
+  String get attachAddReceipt => 'Reçu';
 
   @override
   String get attachSheetTitle => 'Ajouter un fichier';

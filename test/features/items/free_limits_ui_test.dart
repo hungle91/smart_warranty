@@ -334,7 +334,7 @@ void main() {
           ],
         },
       );
-      await tester.tap(find.text('+ Ảnh'));
+      await tester.tap(find.widgetWithText(InkWell, 'Ảnh'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chọn ảnh từ thư viện'));
       await tester.pumpAndSettle();
@@ -350,13 +350,13 @@ void main() {
     ) async {
       await pump(tester, location: '/item/new', items: items(1));
       for (var i = 0; i < 3; i++) {
-        await tester.tap(find.text('+ Ảnh'));
+        await tester.tap(find.widgetWithText(InkWell, 'Ảnh'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Chọn ảnh từ thư viện'));
         await tester.pumpAndSettle();
       }
       expect(files.staged, hasLength(3));
-      await tester.tap(find.text('+ Ảnh'));
+      await tester.tap(find.widgetWithText(InkWell, 'Ảnh'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chọn ảnh từ thư viện'));
       await tester.pumpAndSettle();
@@ -369,12 +369,12 @@ void main() {
     ) async {
       await pump(tester, location: '/item/new', items: items(1));
       for (var i = 0; i < 3; i++) {
-        await tester.tap(find.text('+ Ảnh'));
+        await tester.tap(find.widgetWithText(InkWell, 'Ảnh'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Chọn ảnh từ thư viện'));
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.text('+ Hóa đơn'));
+      await tester.tap(find.widgetWithText(InkWell, 'Hóa đơn'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Chọn ảnh từ thư viện'));
       await tester.pumpAndSettle();

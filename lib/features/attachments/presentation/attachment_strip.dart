@@ -307,10 +307,17 @@ class _AddButton extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 14),
                   child: Center(
                     widthFactor: 1,
-                    child: Text(
-                      label,
-                      style: Theme.of(context).textTheme.labelLarge
-                          ?.copyWith(color: scheme.primary),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(AppIcons.plus, size: 16, color: scheme.primary),
+                        const SizedBox(width: Space.xs),
+                        Text(
+                          label,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(color: scheme.primary),
+                        ),
+                      ],
                     ),
                   ),
                 ),

@@ -674,7 +674,7 @@ void main() {
 
     testWidgets('adding a photo shows its thumbnail', (tester) async {
       await openForm(tester);
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       expect(stagedTile(1), findsOneWidget);
       expect(
         find.descendant(of: stagedTile(1), matching: find.byType(Image)),
@@ -688,7 +688,7 @@ void main() {
       tester,
     ) async {
       await openForm(tester, camera: CameraPermission.permanentlyDenied);
-      await addFile(tester, '+ Ảnh', 'Chụp ảnh');
+      await addFile(tester, 'Ảnh', 'Chụp ảnh');
       expect(find.text('Mở cài đặt'), findsOneWidget);
       expect(attachments.picker.requested, isEmpty);
       await tester.tap(find.text('Chọn ảnh'));
@@ -699,7 +699,7 @@ void main() {
 
     testWidgets('a granted camera opens without a primer', (tester) async {
       await openForm(tester);
-      await addFile(tester, '+ Ảnh', 'Chụp ảnh');
+      await addFile(tester, 'Ảnh', 'Chụp ảnh');
       expect(attachments.picker.requested, [PickSource.camera]);
     });
 
@@ -707,7 +707,7 @@ void main() {
       tester,
     ) async {
       await openForm(tester);
-      await tester.tap(find.widgetWithText(InkWell, '+ Hóa đơn'));
+      await tester.tap(find.widgetWithText(InkWell, 'Hóa đơn'));
       await tester.pumpAndSettle();
       expect(
         tester
@@ -731,7 +731,7 @@ void main() {
       tester,
     ) async {
       await openForm(tester);
-      await tester.tap(find.widgetWithText(InkWell, '+ Ảnh'));
+      await tester.tap(find.widgetWithText(InkWell, 'Ảnh'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ChoiceChip, 'Phiếu bảo hành'));
       await tester.pump();
@@ -747,7 +747,7 @@ void main() {
       await openForm(tester);
       await type(tester, 'Tên đồ', 'Tủ lạnh');
       attachments.stageFailure = const StorageFullFailure();
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       expect(
         find.text('Bộ nhớ đầy. Hãy giải phóng dung lượng rồi thử lại.'),
         findsOneWidget,
@@ -764,7 +764,7 @@ void main() {
       await openForm(tester);
       attachments.picker.next = (_) =>
           const Err(ValidationFailure('too large', [AttachmentError.tooLarge]));
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       expect(find.text('Tệp quá lớn (tối đa 25 MB).'), findsOneWidget);
     });
 
@@ -772,7 +772,7 @@ void main() {
       await openForm(tester);
       attachments.picker.next = (_) =>
           const Err(ValidationFailure('x', [AttachmentError.unsupportedType]));
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       expect(
         find.text('Chỉ nhận ảnh JPEG, PNG, WebP hoặc PDF.'),
         findsOneWidget,
@@ -783,7 +783,7 @@ void main() {
       await openForm(tester);
       attachments.picker.next = (_) =>
           const Err(ValidationFailure('x', [AttachmentError.corrupt]));
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       expect(find.text('Không đọc được tệp này.'), findsOneWidget);
     });
 
@@ -791,7 +791,7 @@ void main() {
       tester,
     ) async {
       await openForm(tester);
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       await tester.tap(find.byIcon(AppIcons.x));
       await tester.pumpAndSettle();
       expect(find.text('Bỏ thay đổi?'), findsOneWidget);
@@ -805,7 +805,7 @@ void main() {
       tester,
     ) async {
       await openForm(tester);
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       await tester.tap(
         find.descendant(
           of: stagedTile(1),
@@ -867,7 +867,7 @@ void main() {
     ) async {
       await openForm(tester);
       attachments.applyFailures = 2;
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       await type(tester, 'Tên đồ', 'Tủ lạnh');
       await tapSave(tester);
       expect(repo.created, hasLength(1));
@@ -881,7 +881,7 @@ void main() {
       tester,
     ) async {
       await openForm(tester);
-      await addFile(tester, '+ Ảnh', 'Chọn ảnh từ thư viện');
+      await addFile(tester, 'Ảnh', 'Chọn ảnh từ thư viện');
       await type(tester, 'Tên đồ', 'Tủ lạnh');
       attachments.applyGate = Completer<void>();
       await tester.tap(find.text('Lưu'));

@@ -37,7 +37,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get uncategorized => 'Bez kategorii';
 
   @override
-  String get createNew => '+ Utwórz';
+  String get createNew => 'Utwórz';
 
   @override
   String get searchHint => 'Szukaj';
@@ -556,10 +556,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get attachStripLabel => 'Załączniki';
 
   @override
-  String get attachAddPhoto => '+ Zdjęcie';
+  String get attachAddPhoto => 'Zdjęcie';
 
   @override
-  String get attachAddReceipt => '+ Paragon';
+  String get attachAddReceipt => 'Paragon';
 
   @override
   String get attachSheetTitle => 'Dodaj plik';
