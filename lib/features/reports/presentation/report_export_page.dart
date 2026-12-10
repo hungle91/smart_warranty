@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/locale_resolver.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
@@ -400,12 +401,17 @@ class _Preview extends StatelessWidget {
       body = Stack(
         fit: StackFit.expand,
         children: [
-          Opacity(
+          AnimatedOpacity(
             opacity: state.previewLoading ? 0.4 : 1,
-            child: Image.memory(
-              state.preview!,
-              fit: BoxFit.contain,
-              gaplessPlayback: true,
+            duration: motionDuration(context, Motion.base),
+            child: AnimatedSwitcher(
+              duration: motionDuration(context, Motion.base),
+              child: Image.memory(
+                state.preview!,
+                key: ObjectKey(state.preview),
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
+              ),
             ),
           ),
           if (state.previewLoading)
