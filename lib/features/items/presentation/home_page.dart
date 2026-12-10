@@ -102,7 +102,11 @@ class _HomePageState extends ConsumerState<HomePage> {
     final unreadable = ref.watch(dataUnreadableProvider);
     final openFailure = ref.watch(openFailureProvider);
     final openFailed = openFailure != null;
-    final showBar = list != null && (list.isNotEmpty || query.isFiltered);
+    // Clearing a search that found nothing leaves the empty results up until
+    // the new query answers; that frame is not an empty home.
+    final showBar =
+        list != null &&
+        (list.isNotEmpty || query.isFiltered || items.isLoading);
     final summary = ref.watch(summaryProvider).value;
     final filters = ref.watch(homeFiltersProvider);
     final narrowedBeyondStatus =
@@ -192,53 +196,60 @@ class _HomePageState extends ConsumerState<HomePage> {
                         child: const HomeSearchBar(),
                       ),
                     ),
-                    if (rows.isEmpty) ...[
-                      const SliverToBoxAdapter(child: HomeFilterChips()),
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: Space.sm),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _OverviewSwitcher(
+                              filters: filters,
+                              content: showOverview
+                                  ? Column(
+                                      key: const ValueKey(true),
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        _inset(
+                                          OverviewCard(
+                                            summary: summary,
+                                            activeStatus: query.status,
+                                            onStatusPicked: _showResults,
+                                          ),
+                                        ),
+                                        _inset(const BackupReminderBanner()),
+                                        const SizedBox(height: Space.sm),
+                                      ],
+                                    )
+                                  : null,
+                            ),
+                            HomeFilterChips(key: _chipsKey),
+                            const SizedBox(height: Space.sm),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (rows.isEmpty)
                       // Without a scroll body the view only scrolls when the
                       // message does not fit, so it never starts scrolled
                       // past the chips after the results run out.
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: _noMatches(l),
-                      ),
-                    ] else
+                      )
+                    else
                       SliverPadding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          0,
-                          8,
-                          0,
-                          Space.fabClearance,
+                        padding: const EdgeInsetsDirectional.only(
+                          bottom: Space.fabClearance,
                         ),
                         sliver: SliverList.builder(
-                          itemCount: rows.length + 1,
-                          itemBuilder: (context, i) {
-                            if (i > 0) {
-                              return switch (rows[i - 1]) {
-                                final Item item => _inset(card(item)),
-                                final ExpiryGroup group => _inset(
-                                  _GroupHeader(_groupTitle(l, group)),
-                                ),
-                                _ => const SizedBox.shrink(),
-                              };
-                            }
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (showOverview) ...[
-                                  _inset(
-                                    OverviewCard(
-                                      summary: summary,
-                                      activeStatus: query.status,
-                                      onStatusPicked: _showResults,
-                                    ),
-                                  ),
-                                  _inset(const BackupReminderBanner()),
-                                  const SizedBox(height: Space.sm),
-                                ],
-                                HomeFilterChips(key: _chipsKey),
-                                const SizedBox(height: Space.sm),
-                              ],
-                            );
+                          itemCount: rows.length,
+                          itemBuilder: (context, i) => switch (rows[i]) {
+                            final Item item => _inset(card(item)),
+                            final ExpiryGroup group => _inset(
+                              _GroupHeader(_groupTitle(l, group)),
+                            ),
+                            _ => const SizedBox.shrink(),
                           },
                         ),
                       ),
@@ -472,4 +483,63 @@ class _OpenFailureState extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The overview above the chips, null [content] while it is hidden. Filtering
+/// slides it away and clearing brings it back; data that loads after the list
+/// (the summary) shows it at once, since nothing the user did moved it.
+class _OverviewSwitcher extends StatefulWidget {
+  const _OverviewSwitcher({required this.filters, required this.content});
+
+  final HomeFilters filters;
+  final Widget? content;
+
+  @override
+  State<_OverviewSwitcher> createState() => _OverviewSwitcherState();
+}
+
+class _OverviewSwitcherState extends State<_OverviewSwitcher> {
+  var _epoch = 0;
+
+  /// The filters changed and the overview has not answered yet: the results
+  /// of a new query can arrive a frame after the filter itself.
+  var _userMoved = false;
+
+  @override
+  void didUpdateWidget(_OverviewSwitcher old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.filters, widget.filters)) _userMoved = true;
+    if ((old.content == null) != (widget.content == null)) {
+      // A switcher keeps the durations its controllers were made with, so a
+      // change the user did not cause starts a new one instead of animating.
+      if (!_userMoved) _epoch++;
+      _userMoved = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    key: ValueKey(_epoch),
+    duration: motionDuration(context, Motion.base),
+    reverseDuration: motionDuration(context, Motion.exit),
+    switchInCurve: Motion.curve,
+    switchOutCurve: Motion.exitCurve,
+    transitionBuilder: _collapse,
+    layoutBuilder: _topStart,
+    child:
+        widget.content ??
+        const SizedBox(key: ValueKey(false), width: double.infinity),
+  );
+
+  static Widget _collapse(Widget child, Animation<double> animation) =>
+      SizeTransition(
+        sizeFactor: animation,
+        alignment: AlignmentDirectional.topStart,
+        child: FadeTransition(opacity: animation, child: child),
+      );
+
+  static Widget _topStart(Widget? current, List<Widget> previous) => Stack(
+    alignment: AlignmentDirectional.topStart,
+    children: [...previous, ?current],
+  );
 }

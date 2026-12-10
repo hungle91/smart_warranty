@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -5,8 +7,10 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/router.dart';
+import 'package:smart_warranty/app/theme/motion.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -56,6 +60,7 @@ void main() {
     double textScale = 1,
     bool comfort = false,
     Size size = const Size(800, 2400),
+    List<Override> extra = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -72,6 +77,7 @@ void main() {
       ),
       initialSettingsProvider.overrideWithValue({'currency': 'VND', ...saved}),
       clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
+      ...extra,
     ];
     await tester.pumpWidget(
       ProviderScope(
@@ -507,6 +513,90 @@ void main() {
       expect(onScreen(tester, row('x7')), isTrue);
       final chip = tester.getRect(find.widgetWithText(ChoiceChip, 'Đã hết'));
       expect(chip.right, lessThanOrEqualTo(phone.width));
+    });
+  });
+
+  group('overview hides and shows', () {
+    /// Below 1 while the card fades in or out.
+    double cardOpacity(WidgetTester tester) => tester
+        .widgetList<FadeTransition>(
+          find.ancestor(of: card(), matching: find.byType(FadeTransition)),
+        )
+        .fold(1.0, (o, f) => o * f.opacity.value);
+
+    Future<void> search(WidgetTester tester, String text) async {
+      await tester.enterText(find.byType(SearchBar), text);
+      await tester.pump(searchDebounce);
+      await tester.pump();
+      await tester.pump(Motion.base ~/ 2);
+    }
+
+    testWidgets('a search fades the card out instead of dropping it', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await search(tester, 'quạt');
+      expect(card(), findsOneWidget);
+      expect(cardOpacity(tester), inExclusiveRange(0, 1));
+      await tester.pumpAndSettle();
+      expect(card(), findsNothing);
+    });
+
+    testWidgets('a first letter with no match fades it out too', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await search(tester, 'zzz');
+      expect(card(), findsOneWidget);
+      expect(cardOpacity(tester), inExclusiveRange(0, 1));
+      await tester.pumpAndSettle();
+      expect(card(), findsNothing);
+      expect(find.byType(HomeFilterChips), findsOneWidget);
+    });
+
+    testWidgets('clearing the search fades it back in', (tester) async {
+      await pumpHome(tester);
+      await search(tester, 'quạt');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Xóa tìm kiếm'));
+      await tester.pump();
+      await tester.pump(Motion.base ~/ 2);
+      expect(cardOpacity(tester), inExclusiveRange(0, 1));
+      await tester.pumpAndSettle();
+      expect(cardOpacity(tester), 1);
+    });
+
+    testWidgets('clearing a search that found nothing fades it in too', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await search(tester, 'zzz');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Xóa tìm kiếm'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(Motion.base ~/ 2);
+      expect(card(), findsOneWidget);
+      expect(cardOpacity(tester), inExclusiveRange(0, 1));
+    });
+
+    testWidgets('a summary that arrives after the list shows at once', (
+      tester,
+    ) async {
+      final summaries = StreamController<ItemSummary>();
+      addTearDown(summaries.close);
+      await pumpHome(
+        tester,
+        extra: [summaryProvider.overrideWith((ref) => summaries.stream)],
+      );
+      expect(card(), findsNothing);
+      summaries.add(
+        const ItemSummary(total: 4, active: 1, expiringSoon: 1, expired: 1),
+      );
+      await tester.pump();
+      await tester.pump();
+      expect(card(), findsOneWidget);
+      expect(cardOpacity(tester), 1);
     });
   });
 
