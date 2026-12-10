@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n/app_localizations.dart';
+import '../../app/theme/motion.dart';
 import '../../app/theme/phosphor_icons.dart';
 import '../../app/theme/spacing.dart';
 import 'app_icon_button.dart';
@@ -23,6 +24,7 @@ Future<T?> showAppSheet<T>({
   useRootNavigator: true,
   useSafeArea: true,
   showDragHandle: true,
+  sheetAnimationStyle: reduceMotion(context) ? Motion.reducedStyle : null,
 );
 
 class _SheetFrame extends StatelessWidget {

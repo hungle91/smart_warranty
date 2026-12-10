@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
@@ -490,6 +491,7 @@ class _TimelineCard extends StatelessWidget {
               ),
             ),
             ExpansionTile(
+              expansionAnimationStyle: motionStyle(context),
               tilePadding: EdgeInsets.zero,
               title: Text(l.reportsTableToggle),
               children: [

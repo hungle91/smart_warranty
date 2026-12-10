@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/core/widgets/app_sheet.dart';
 
-Future<void> openSheet(WidgetTester tester, {double bottomInset = 0}) async {
+Future<void> openSheet(
+  WidgetTester tester, {
+  double bottomInset = 0,
+  bool disableAnimations = false,
+  bool settle = true,
+}) async {
   tester.view.physicalSize = const Size(400, 800);
   tester.view.devicePixelRatio = 1;
   tester.view.padding = FakeViewPadding(bottom: bottomInset);
@@ -15,6 +20,11 @@ Future<void> openSheet(WidgetTester tester, {double bottomInset = 0}) async {
     MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(disableAnimations: disableAnimations),
+        child: child!,
+      ),
       home: Builder(
         builder: (context) => Scaffold(
           body: TextButton(
@@ -30,10 +40,28 @@ Future<void> openSheet(WidgetTester tester, {double bottomInset = 0}) async {
     ),
   );
   await tester.tap(find.text('open'));
-  await tester.pumpAndSettle();
+  if (settle) await tester.pumpAndSettle();
 }
 
 void main() {
+  Future<bool> settledAfter150ms(WidgetTester tester, bool reduce) async {
+    await openSheet(tester, disableAnimations: reduce, settle: false);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump(const Duration(milliseconds: 150));
+    final early = tester.getTopLeft(find.byKey(const Key('body'))).dy;
+    await tester.pumpAndSettle();
+    return early == tester.getTopLeft(find.byKey(const Key('body'))).dy;
+  }
+
+  testWidgets('the sheet enters in 100 ms with Reduce motion', (tester) async {
+    expect(await settledAfter150ms(tester, true), isTrue);
+  });
+
+  testWidgets('the sheet keeps the default entrance otherwise', (tester) async {
+    expect(await settledAfter150ms(tester, false), isFalse);
+  });
+
   test('sheets open through showAppSheet', () {
     final hits = <String>[];
     for (final e in Directory('lib').listSync(recursive: true)) {
