@@ -16,7 +16,7 @@ Các token đánh dấu **(mockup)** được thêm khi vẽ mockup; `UI_UX_DESI
 |---|---|---|
 | `primary` | `#0F766E` | Nút chính, link, tab active, thanh tiến trình |
 | `onPrimary` | `#FFFFFF` | Chữ/icon trên `primary` (5.47:1) |
-| `primaryContainer` | `#E3F4F1` | Chip chọn, thẻ nhấn, nền pill tab active |
+| `primaryContainer` | `#E3F4F1` | Chip chọn, thẻ nhấn (giọt tab active dùng `primary` 16%) |
 | `onPrimaryContainer` | `#0B4F4A` | Chữ trên `primaryContainer` |
 | `secondary` | `#C2410C` | CTA nhấn (Premium, xuất PDF), tối đa 1 chỗ mỗi màn |
 | `onSecondary` | `#FFFFFF` | Chữ trên `secondary` (5.18:1) |

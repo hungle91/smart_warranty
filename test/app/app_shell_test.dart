@@ -168,10 +168,10 @@ void main() {
     await tester.pump(Motion.reduced ~/ 2);
     final (shape, color) = drop(tester);
     expect(shape.outerRect, around(tester, AppIcons.gearFill));
-    expect(color.a, inExclusiveRange(0, 1));
+    expect(color.a, inExclusiveRange(0, 0.16));
 
     await tester.pump(Motion.reduced ~/ 2);
-    expect(drop(tester).$2.a, 1);
+    expect(drop(tester).$2.a, closeTo(0.16, 0.001));
   });
 
   testWidgets('the drop follows the icon at a large text size', (tester) async {

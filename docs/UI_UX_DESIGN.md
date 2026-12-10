@@ -307,7 +307,7 @@ flowchart TB
 
 ### 5.2. Quy tắc điều hướng
 
-- Bottom bar có 4 mục, luôn kèm icon + label (`nav-label-icon`). Tab active: icon Fill + giọt `primaryContainer` 64×32 sau icon.
+- Bottom bar có 4 mục, luôn kèm icon + label (`nav-label-icon`). Tab active: icon Fill + giọt 64×32 sau icon, màu `primary` 16% (`primaryContainer` quá sát nền bar).
 - Bottom bar là viên thuốc nổi: cao 72, bo 28, cách hai bên 16 dp, cách đáy `max(16, inset hệ thống + 8)`, rộng tối đa 720 dp. Không ẩn khi cuộn. Light: nền `surfaceContainer`, bóng elevation 3. Dark: nền `surfaceContainerHigh`, viền 1 dp `outlineVariant`.
 - Đổi tab: giọt giãn về phía tab đích rồi co lại trong `motion.page` (mép trước chạy 0–65%, mép sau 35–100%, `easeOutCubic`, không overshoot); bấm tab khác giữa chừng thì đi tiếp từ vị trí hiện tại. Reduce motion: giọt hiện ngay ở tab đích, fade 100 ms.
 - Trang có thanh hành động dính đáy (`PrimaryBar`) nằm ngoài shell để không chồng lên bottom bar.

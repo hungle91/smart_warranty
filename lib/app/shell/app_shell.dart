@@ -174,7 +174,9 @@ class _DropIndicatorState extends State<_DropIndicator>
     key: const ValueKey('nav-drop'),
     painter: _DropPainter(
       repaint: _move,
-      color: Theme.of(context).colorScheme.primaryContainer,
+      // primaryContainer is one step from the bar's own color and would not
+      // show.
+      color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.16),
       ends: () => _endsTowards(widget.index),
       // Reduce motion: no travel, the drop fades in on the new tab.
       opacity: () => _reduced ? Motion.fastCurve.transform(_move.value) : 1,
