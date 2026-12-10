@@ -213,6 +213,22 @@ void main() {
   );
 
   testWidgets('wipe stays disabled until the word matches', (tester) async {
+    final haptics = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          haptics.add(call.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
     await pump(tester);
     await tester.tap(find.text('Delete all data'));
     await tester.pumpAndSettle();
@@ -229,6 +245,7 @@ void main() {
     await tester.pump();
     expect(wiper.runs, 1);
     expect(restarts, 1);
+    expect(haptics, ['HapticFeedbackType.heavyImpact']);
   });
 
   testWidgets('the Vietnamese word is XÓA', (tester) async {

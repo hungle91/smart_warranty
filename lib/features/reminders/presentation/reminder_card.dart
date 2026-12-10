@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -236,6 +237,9 @@ class ReminderCard extends StatelessWidget {
       dismissThresholds: const {
         DismissDirection.startToEnd: 0.6,
         DismissDirection.endToStart: 0.6,
+      },
+      onUpdate: (d) {
+        if (d.reached && !d.previousReached) HapticFeedback.selectionClick();
       },
       confirmDismiss: (direction) async {
         await (direction == DismissDirection.startToEnd ? done() : snooze());

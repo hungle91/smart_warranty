@@ -195,9 +195,12 @@ class _StatusChipState extends ConsumerState<_StatusChip> {
       chipAnimationStyle: ChipAnimationStyle(
         avatarDrawerAnimation: AnimationStyle.noAnimation,
       ),
-      onSelected: (selected) => ref
-          .read(homeFiltersProvider.notifier)
-          .setStatus(selected ? widget.value : StatusFilter.all),
+      onSelected: (selected) {
+        AppHaptics.select();
+        ref
+            .read(homeFiltersProvider.notifier)
+            .setStatus(selected ? widget.value : StatusFilter.all);
+      },
     ),
   );
 }

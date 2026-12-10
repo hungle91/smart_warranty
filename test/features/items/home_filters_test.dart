@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -178,6 +179,28 @@ void main() {
   });
 
   group('filters', () {
+    testWidgets('a status chip gives a light haptic', (tester) async {
+      final haptics = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'HapticFeedback.vibrate') {
+            haptics.add(call.arguments);
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      await pumpHome(tester);
+      await tapChip(tester, 'Sắp hết');
+      expect(haptics, ['HapticFeedbackType.lightImpact']);
+    });
+
     testWidgets('status chips narrow the list', (tester) async {
       await pumpHome(tester);
       await tapChip(tester, 'Sắp hết');

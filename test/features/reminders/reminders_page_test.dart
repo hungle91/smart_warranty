@@ -294,6 +294,41 @@ void main() {
     expect(find.text('Upcoming (1)'), findsOneWidget);
   });
 
+  testWidgets('crossing the swipe threshold gives one selection click', (
+    tester,
+  ) async {
+    final haptics = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          haptics.add(call.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 30)]);
+    final width = tester.getSize(find.byType(Dismissible)).width;
+    final g = await tester.startGesture(tester.getCenter(find.text('Washer')));
+    await g.moveBy(Offset(width * 0.5, 0));
+    await tester.pump();
+    expect(haptics, isEmpty);
+    await g.moveBy(Offset(width * 0.5, 0));
+    await tester.pump();
+    await g.moveBy(Offset(width * 0.2, 0));
+    await tester.pump();
+    expect(haptics, ['HapticFeedbackType.selectionClick']);
+    await g.moveBy(Offset(-width * 0.5, 0));
+    await g.up();
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('a short swipe does nothing', (tester) async {
     await pumpPage(tester, [reminder('Washer', due: today + 1, offset: 30)]);
     final width = tester.getSize(find.byType(Dismissible)).width;

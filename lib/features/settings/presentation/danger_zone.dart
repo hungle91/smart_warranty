@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/text_fold.dart';
@@ -141,7 +142,12 @@ class _WipeDialogState extends ConsumerState<WipeDialog> {
           ),
           FilledButton(
             style: destructiveButtonStyle(Theme.of(context).colorScheme),
-            onPressed: _running || !_matches(word) ? null : _wipe,
+            onPressed: _running || !_matches(word)
+                ? null
+                : () {
+                    AppHaptics.destructive();
+                    _wipe();
+                  },
             child: Text(_failed ? l.wipeRetry : l.wipeConfirmButton),
           ),
         ],
