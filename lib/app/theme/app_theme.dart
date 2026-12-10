@@ -43,14 +43,15 @@ ThemeData buildTheme(
     visualDensity: comfort
         ? const VisualDensity(horizontal: 1, vertical: 2)
         : VisualDensity.standard,
-    // Read by the floating bar of AppShell. design-tokens 3.3: no shadows in
-    // dark mode, so the bar takes a lighter step and an outline there.
+    // Read by the floating bar of AppShell. Light: the card white, which
+    // stands out from the page, lifted like a modal. design-tokens 3.3: no
+    // shadows in dark mode, so the bar takes a lighter step there.
     navigationBarTheme: NavigationBarThemeData(
       height: 72,
       backgroundColor: dark
           ? scheme.surfaceContainerHigh
-          : scheme.surfaceContainer,
-      elevation: dark ? 0 : 3,
+          : scheme.surfaceContainerLowest,
+      elevation: dark ? 0 : 6,
       shadowColor: _shadow,
       surfaceTintColor: Colors.transparent,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,

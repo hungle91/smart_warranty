@@ -22,7 +22,7 @@ Các token đánh dấu **(mockup)** được thêm khi vẽ mockup; `UI_UX_DESI
 | `onSecondary` | `#FFFFFF` | Chữ trên `secondary` (5.18:1) |
 | `surface` / `background` | `#F6FAF9` | Nền app |
 | `surfaceContainerLowest` | `#FFFFFF` | Card |
-| `surfaceContainer` | `#EEF4F3` | Bottom bar, nền ô nhập, nền track |
+| `surfaceContainer` | `#EEF4F3` | Nền ô nhập, nền track |
 | `surfaceContainerHigh` | `#FFFFFF` | Dialog, date/time picker, bottom sheet (nâng bằng `e3`) |
 | `surfaceContainerHighest` | `#E3ECEA` | Mặt đồng hồ time picker (`primary` 4.55:1) |
 | `onSurface` | `#0F172A` | Chữ chính (16.97:1) |
@@ -166,7 +166,7 @@ Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.
 | `e2` | `0 -4 16 rgba(15,23,42,.10)` | Thanh dính, FAB |
 | `e3` | `0 8 32 rgba(15,23,42,.16)` | Bottom sheet, dialog |
 
-Bottom bar nổi dùng elevation 3 của Material với màu bóng của `e1`–`e3`; ở dark nó lên `surfaceContainerHigh` và có viền 1 dp `outlineVariant`.
+Bottom bar nổi có viền 1 dp `outlineVariant`. Light: nền `surfaceContainerLowest`, elevation 6 của Material (gần `e3`) với màu bóng của `e1`–`e3`. Dark: nền `surfaceContainerHigh`, không bóng.
 
 Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialog, picker và bottom sheet ở dark có thêm viền 1 dp `outline` (3.55:1 với nền hộp thoại) để tách khỏi lớp phủ.
 

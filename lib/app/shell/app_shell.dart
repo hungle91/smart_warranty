@@ -275,9 +275,8 @@ class _FloatingBar extends StatelessWidget {
               surfaceTintColor: Colors.transparent,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(Radii.bar),
-                side: theme.brightness == Brightness.dark
-                    ? BorderSide(color: theme.colorScheme.outlineVariant)
-                    : BorderSide.none,
+                // Keeps the edge over a card of the same color.
+                side: BorderSide(color: theme.colorScheme.outlineVariant),
               ),
               clipBehavior: Clip.antiAlias,
               // The margin above already clears the system navigation.
