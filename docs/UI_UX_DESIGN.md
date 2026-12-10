@@ -198,12 +198,11 @@ Quy tắc:
 | `motion.base` | 220 ms | `Curves.easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip chọn, crossfade |
 | `motion.page` | 300 ms | `easeOutCubic` | Chuyển màn (shared axis), bottom sheet |
 | `motion.hero` | 350 ms | `emphasizedDecelerate` | Ảnh item: list → detail (Hero) |
-| `motion.stagger` | 40 ms/item, tối đa 8 item | `easeOutCubic` | List lần đầu hiển thị |
 
 Quy tắc:
 - Exit nhanh hơn enter (~ 65%).
 - Mọi animation phải ngắt được; không chặn thao tác.
-- Khi `MediaQuery.disableAnimations` là true (Reduce motion): bỏ stagger và Hero, chỉ giữ crossfade ≤ 100 ms.
+- Khi `MediaQuery.disableAnimations` là true (Reduce motion): bỏ Hero, chỉ giữ crossfade ≤ 100 ms.
 - Không dùng animation overshoot (`back.out`) cho list dữ liệu.
 
 **Haptic** (`HapticFeedback`):
@@ -740,7 +739,7 @@ Tất cả thanh cố định tôn trọng `SafeArea`. List có `padding.bottom`
 | Text scale | Hỗ trợ tới 200%; test ở 100/130/200% |
 | Touch | ≥ 48 dp (Comfort 56 dp), khoảng cách ≥ 8 dp |
 | Thao tác cử chỉ | Mọi swipe/long-press có nút thay thế |
-| Reduce motion | Tắt Hero/stagger/shimmer; giữ crossfade ngắn |
+| Reduce motion | Tắt Hero/shimmer; giữ crossfade ngắn |
 | Form | Label luôn hiển thị, helper text, lỗi nêu cách sửa, focus vào field lỗi đầu tiên sau khi bấm Lưu |
 | Xác thực | Mật khẩu backup cho phép paste và password manager (`autofillHints: [AutofillHints.newPassword]`) |
 | Ngôn ngữ | Văn bản ngắn gọn, tránh thuật ngữ ("Serial" kèm giải thích "Số máy, thường in trên tem sau máy") |

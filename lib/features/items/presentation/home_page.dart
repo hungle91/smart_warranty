@@ -281,10 +281,26 @@ class _HomePageState extends ConsumerState<HomePage> {
       ),
       floatingActionButton: showBar && !unreadable
           ? FloatingActionButton.extended(
-              isExtended: _fabExtended,
               tooltip: l.fabAddItem,
+              extendedPadding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 16,
+              ),
+              extendedIconLabelSpacing: 0,
               icon: const Icon(AppIcons.plus),
-              label: Text(l.fabAddItem),
+              label: AnimatedSize(
+                duration: motionDuration(context, Motion.base),
+                curve: Motion.curve,
+                alignment: AlignmentDirectional.centerStart,
+                child: _fabExtended
+                    ? Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 12,
+                          end: 4,
+                        ),
+                        child: Text(l.fabAddItem),
+                      )
+                    : const SizedBox.shrink(),
+              ),
               onPressed: () => showQuickAdd(context),
             )
           : null,

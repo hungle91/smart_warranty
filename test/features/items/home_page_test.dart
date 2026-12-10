@@ -335,8 +335,10 @@ void main() {
     expect(width(), extended);
   });
 
-  bool fabExtended(WidgetTester tester) =>
-      tester.widget<FloatingActionButton>(fab()).isExtended;
+  bool fabExtended(WidgetTester tester) => find
+      .descendant(of: fab(), matching: find.byType(Text))
+      .evaluate()
+      .isNotEmpty;
 
   List<Item> manyItems() => [
     for (var i = 0; i < 60; i++) Item(id: 'i$i', name: 'Đồ số $i'),

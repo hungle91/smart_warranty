@@ -185,9 +185,8 @@ Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialo
 | `motion.base` | 220 ms | `easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip, crossfade |
 | `motion.page` | 300 ms | M3 `emphasized` | Chuyển màn, bottom sheet |
 | `motion.hero` | 350 ms | `emphasizedDecelerate` | Ảnh item: list sang detail |
-| `motion.stagger` | 40 ms/item, tối đa 8 item | `easeOutCubic` | List lần đầu hiển thị |
 
-Exit nhanh hơn enter (~65%). Animation phải ngắt được. Khi Reduce motion bật: bỏ stagger và Hero, chỉ giữ crossfade ≤ 100 ms.
+Exit nhanh hơn enter (~65%). Animation phải ngắt được. Khi Reduce motion bật: bỏ Hero, chỉ giữ crossfade ≤ 100 ms.
 
 Haptic: `lightImpact` khi chọn chip hoặc đánh dấu xong; `mediumImpact` khi lưu thành công hoặc quét được mã; `heavyImpact` chỉ trước hành động xóa vĩnh viễn.
 
@@ -215,4 +214,4 @@ lib/app/theme/
   app_theme.dart       # buildTheme(brightness, {comfort, dynamicScheme})
 ```
 
-Elevation `e3` (§3.3) và các token `motion.hero`, `motion.stagger` chưa có hằng số trong code. Code dùng `easeOutCubic` cho `motion.page`.
+Elevation `e3` (§3.3) và token `motion.hero` chưa có hằng số trong code. Code dùng `easeOutCubic` cho `motion.page`.

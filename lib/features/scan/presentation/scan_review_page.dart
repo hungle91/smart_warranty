@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/default_currency.dart';
@@ -276,10 +277,16 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
                 reading: reading,
               ),
               const SizedBox(height: Space.md),
-              if (reading)
-                const _Skeleton()
-              else
-                ..._body(l, view, review, errors),
+              AnimatedSwitcher(
+                duration: motionDuration(context, Motion.base),
+                child: reading
+                    ? const _Skeleton(key: ValueKey('reading'))
+                    : Column(
+                        key: const ValueKey('result'),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: _body(l, view, review, errors),
+                      ),
+              ),
             ],
           ),
         ),
@@ -681,7 +688,7 @@ class _ReceiptImage extends StatelessWidget {
 }
 
 class _Skeleton extends StatelessWidget {
-  const _Skeleton();
+  const _Skeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
