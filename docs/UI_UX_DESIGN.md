@@ -196,8 +196,18 @@ Quy tắc:
 |---|---|---|---|
 | `motion.fast` | 120 ms | `easeOut` | Pressed state, toggle, checkbox |
 | `motion.base` | 220 ms | `Curves.easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip chọn, crossfade |
-| `motion.page` | 300 ms | `easeOutCubic` | Chuyển màn (shared axis), bottom sheet |
-| `motion.hero` | 350 ms | `emphasizedDecelerate` | Ảnh item: list → detail (Hero) |
+| `motion.exit` | 150 ms | `easeIn` | Chiều ra của `motion.base` (`Motion.exit`, `Motion.exitCurve`) |
+| `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn (cuộn, mở rộng, đổi nội dung). Không dùng cho chuyển màn |
+| `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ (`DelayedProgress`) |
+| `motion.reduced` | 100 ms | `easeOut` | Mọi thời lượng khi Reduce motion bật |
+
+Chuyển màn và Hero theo nền tảng: thời lượng route Android (450 ms, FadeForwards) và predictive back, qua `MotionPageTransitionsBuilder`. Hero bay theo thời lượng của route, không có token riêng. Khi Reduce motion bật, `MotionPageTransitionsBuilder(reduced: true)` chuyển màn bằng crossfade 100 ms.
+
+Helper (`lib/app/theme/motion.dart`):
+- `motionDuration(context, d)`: trả `d`, hoặc `motion.reduced` khi Reduce motion bật và `d` dài hơn.
+- `motionStyle(context)`: `AnimationStyle` cho widget framework (enter `motion.base`, leave `motion.exit`); khi Reduce motion bật là `Motion.reducedStyle`.
+- `motionHero(context, tag:, child:)`: `Hero`, bỏ khi Reduce motion bật hoặc `tag` null.
+- `AppHaptics.select/success/destructive`: haptic theo mục Haptic bên dưới.
 
 Quy tắc:
 - Exit nhanh hơn enter (~ 65%).

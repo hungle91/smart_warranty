@@ -183,8 +183,12 @@ Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialo
 |---|---|---|---|
 | `motion.fast` | 120 ms | `easeOut` | Pressed, toggle, checkbox |
 | `motion.base` | 220 ms | `easeOutCubic` (vào) / 150 ms `easeIn` (ra) | Mở rộng section, chip, crossfade |
-| `motion.page` | 300 ms | M3 `emphasized` | Chuyển màn, bottom sheet |
-| `motion.hero` | 350 ms | `emphasizedDecelerate` | Ảnh item: list sang detail |
+| `motion.exit` | 150 ms | `easeIn` | Chiều ra của `motion.base` |
+| `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn, không dùng cho chuyển màn |
+| `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ |
+| `motion.reduced` | 100 ms | `easeOut` | Thời lượng khi Reduce motion bật |
+
+Chuyển màn và Hero theo nền tảng (450 ms, predictive back) qua `MotionPageTransitionsBuilder`; Hero bay theo thời lượng route, không có token riêng. `motionDuration` và `motionStyle` áp `motion.reduced` khi Reduce motion bật.
 
 Exit nhanh hơn enter (~65%). Animation phải ngắt được. Khi Reduce motion bật: bỏ Hero, chỉ giữ crossfade ≤ 100 ms.
 
@@ -208,10 +212,10 @@ lib/app/theme/
   typography.dart      # §2
   spacing.dart         # §3.1, §3.2 (Space, Radii)
   shadows.dart         # §3.3 (Shadows.e1, Shadows.e2; e1Of/e2Of trả null ở dark)
-  motion.dart          # §4: Motion (fast, base, page + curve), helper Reduce motion (motionDuration ≤ 100 ms, motionHero)
+  motion.dart          # §4: Motion (fast, base, exit, page, loadingDelay, reduced + curve), motionDuration, motionStyle, motionHero, MotionPageTransitionsBuilder, AppHaptics
   comfort.dart         # §5 (comfortTextScaler ×1.3 tối đa 2.0, comfortTouchTarget 56, ComfortMode)
   phosphor_icons.dart  # §3.4 (AppIcons)
   app_theme.dart       # buildTheme(brightness, {comfort, dynamicScheme})
 ```
 
-Elevation `e3` (§3.3) và token `motion.hero` chưa có hằng số trong code. Code dùng `easeOutCubic` cho `motion.page`.
+Elevation `e3` (§3.3) chưa có hằng số trong code.
