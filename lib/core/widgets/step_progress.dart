@@ -81,7 +81,7 @@ class StepProgress extends StatelessWidget {
       label: text,
       explicitChildNodes: jump != null,
       // Reads the new step aloud after "next" or "back".
-      liveRegion: jump != null,
+      liveRegion: true,
       child: column,
     );
   }

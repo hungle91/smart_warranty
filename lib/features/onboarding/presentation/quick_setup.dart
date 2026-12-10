@@ -48,6 +48,7 @@ class QuickSetup extends ConsumerWidget {
               const SizedBox(height: Space.sm),
               Semantics(
                 header: true,
+                liveRegion: true,
                 namesRoute: true,
                 child: Text(
                   l.quickSetupTitle,

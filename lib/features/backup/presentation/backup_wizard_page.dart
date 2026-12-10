@@ -550,23 +550,29 @@ class _SaveStep extends StatelessWidget {
     );
     return switch (state.phase) {
       SavePhase.done => _Done(state: state),
-      SavePhase.notSaved => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l.backupNotSavedTitle, style: theme.textTheme.titleLarge),
-          const SizedBox(height: Space.sm),
-          Text(
-            isStorageFull(state.failure)
-                ? l.backupFailedStorage
-                : l.backupNotSavedBody,
-            style: muted,
-          ),
-        ],
+      SavePhase.notSaved => Semantics(
+        liveRegion: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.backupNotSavedTitle, style: theme.textTheme.titleLarge),
+            const SizedBox(height: Space.sm),
+            Text(
+              isStorageFull(state.failure)
+                  ? l.backupFailedStorage
+                  : l.backupNotSavedBody,
+              style: muted,
+            ),
+          ],
+        ),
       ),
-      SavePhase.failed => WarningCard(
-        text: isStorageFull(state.failure)
-            ? l.backupFailedStorage
-            : l.backupFailedGeneric,
+      SavePhase.failed => Semantics(
+        liveRegion: true,
+        child: WarningCard(
+          text: isStorageFull(state.failure)
+              ? l.backupFailedStorage
+              : l.backupFailedGeneric,
+        ),
       ),
       SavePhase.picking => Column(
         children: [

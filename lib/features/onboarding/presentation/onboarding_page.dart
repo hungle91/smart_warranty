@@ -162,6 +162,7 @@ class _Dots extends StatelessWidget {
     final duration = motionDuration(context, Motion.fast);
     return Semantics(
       label: label,
+      liveRegion: true,
       excludeSemantics: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: Space.xl),
