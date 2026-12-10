@@ -12,6 +12,7 @@ import 'locale_resolver.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
 import 'theme/comfort.dart';
+import 'theme/motion.dart';
 
 class SmartWarrantyApp extends ConsumerWidget {
   const SmartWarrantyApp({super.key});
@@ -21,17 +22,20 @@ class SmartWarrantyApp extends ConsumerWidget {
     final settings = ref.watch(appearanceSettingsProvider);
     final choice = ref.watch(localeChoiceProvider);
     final router = ref.watch(routerProvider);
+    final reduce = reduceMotion(context);
     Widget app(ColorScheme? light, ColorScheme? dark) => MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: buildTheme(
         Brightness.light,
         comfort: settings.comfort,
         dynamicScheme: light,
+        reduceMotion: reduce,
       ),
       darkTheme: buildTheme(
         Brightness.dark,
         comfort: settings.comfort,
         dynamicScheme: dark,
+        reduceMotion: reduce,
       ),
       themeMode: switch (settings.themeMode) {
         AppThemeMode.system => ThemeMode.system,

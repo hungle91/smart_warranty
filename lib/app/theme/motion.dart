@@ -44,6 +44,45 @@ Widget motionHero(
 }) =>
     tag == null || reduceMotion(context) ? child : Hero(tag: tag, child: child);
 
+/// Route transition of the theme. Routes read [transitionDuration] from the
+/// theme on every push and pop, so [reduced] gives a real 100 ms crossfade
+/// (design 4.4) instead of hiding the rest of the platform duration.
+class MotionPageTransitionsBuilder extends PageTransitionsBuilder {
+  const MotionPageTransitionsBuilder({this.reduced = false});
+
+  final bool reduced;
+
+  static const _platform = PredictiveBackPageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration =>
+      reduced ? Motion.reduced : _platform.transitionDuration;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition =>
+      reduced ? null : _platform.delegatedTransition;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => reduced
+      ? FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Motion.fastCurve),
+          child: child,
+        )
+      : _platform.buildTransitions(
+          route,
+          context,
+          animation,
+          secondaryAnimation,
+          child,
+        );
+}
+
 /// Haptics of design 4.4, named by what happened.
 abstract final class AppHaptics {
   /// A chip or segment picked, a reminder marked done.

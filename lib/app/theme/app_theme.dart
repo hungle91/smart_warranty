@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'color_schemes.dart';
 import 'comfort.dart';
+import 'motion.dart';
 import 'spacing.dart';
 import 'status_colors.dart';
 import 'typography.dart';
@@ -12,6 +13,7 @@ ThemeData buildTheme(
   Brightness brightness, {
   bool comfort = false,
   ColorScheme? dynamicScheme,
+  bool reduceMotion = false,
 }) {
   final dark = brightness == Brightness.dark;
   var scheme = dark ? darkColorScheme : lightColorScheme;
@@ -30,6 +32,14 @@ ThemeData buildTheme(
     fontFamily: fontFamily,
     scaffoldBackgroundColor: scheme.surface,
     materialTapTargetSize: MaterialTapTargetSize.padded,
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: {
+        ...const PageTransitionsTheme().builders,
+        TargetPlatform.android: MotionPageTransitionsBuilder(
+          reduced: reduceMotion,
+        ),
+      },
+    ),
     visualDensity: comfort
         ? const VisualDensity(horizontal: 1, vertical: 2)
         : VisualDensity.standard,

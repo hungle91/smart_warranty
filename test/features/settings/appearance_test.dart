@@ -286,5 +286,61 @@ void main() {
       expect(probe!.duration, const Duration(milliseconds: 100));
       expect(probe!.reverseDuration, const Duration(milliseconds: 100));
     });
+
+    group('page transition', () {
+      Future<ModalRoute<void>> push(
+        WidgetTester tester, {
+        required bool reduce,
+      }) async {
+        final nav = GlobalKey<NavigatorState>();
+        await tester.pumpWidget(
+          MaterialApp(
+            navigatorKey: nav,
+            theme: buildTheme(Brightness.light, reduceMotion: reduce),
+            home: const SizedBox(),
+          ),
+        );
+        nav.currentState!.push(
+          MaterialPageRoute<void>(builder: (_) => const Text('next')),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        return ModalRoute.of(tester.element(find.text('next')))!
+            as ModalRoute<void>;
+      }
+
+      Finder slideOver(String text) => find.ancestor(
+        of: find.text(text),
+        matching: find.byType(SlideTransition),
+      );
+
+      testWidgets('is a 100 ms crossfade with Reduce motion', (tester) async {
+        final route = await push(tester, reduce: true);
+        expect(slideOver('next'), findsNothing);
+        await tester.pump(Motion.reduced);
+        expect(route.animation!.status, AnimationStatus.completed);
+      });
+
+      testWidgets('keeps the platform slide otherwise', (tester) async {
+        final route = await push(tester, reduce: false);
+        expect(slideOver('next'), findsWidgets);
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(route.animation!.status, AnimationStatus.forward);
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets('follows the system setting in the app', (tester) async {
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures(disableAnimations: true);
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        await pumpApp(tester);
+        final builder = Theme.of(tester.element(find.byType(NavigationBar)))
+            .pageTransitionsTheme
+            .builders[TargetPlatform.android]!;
+        expect(builder.transitionDuration, Motion.reduced);
+      });
+    });
   });
 }

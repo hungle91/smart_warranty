@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/viewer_colors.dart';
@@ -67,7 +68,11 @@ class _Frame extends StatelessWidget {
     ),
     // The viewer stays dark in a light app theme (design-tokens.md 1.5).
     body: Theme(
-      data: buildTheme(Brightness.dark, comfort: isComfort(context)),
+      data: buildTheme(
+        Brightness.dark,
+        comfort: isComfort(context),
+        reduceMotion: reduceMotion(context),
+      ),
       child: Center(
         child: DefaultTextStyle.merge(
           style: const TextStyle(color: ViewerColors.text),
