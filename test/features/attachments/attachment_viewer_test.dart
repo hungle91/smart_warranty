@@ -73,6 +73,14 @@ Attachment att(
   createdAt: DateTime.utc(2026, 1, 1, 0, minute),
 );
 
+Future<void> doubleTap(WidgetTester tester, Finder finder, [Offset? at]) async {
+  final point = at ?? tester.getCenter(finder);
+  await tester.tapAt(point);
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.tapAt(point);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   late FakeAttachmentRepository repo;
   late Set<String> unreadable;
@@ -204,6 +212,60 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('HDSD'), findsOneWidget);
       expect(find.text('3/3 · a3.pdf'), findsOneWidget);
+    });
+
+    testWidgets('double-tap zooms the image to 2.5x and back', (tester) async {
+      await open(tester);
+      final controller = tester
+          .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+          .transformationController!;
+      await doubleTap(tester, find.byType(InteractiveViewer));
+      expect(controller.value.getMaxScaleOnAxis(), closeTo(2.5, 0.001));
+      await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('2/3 · a2.jpg'), findsOneWidget);
+
+      await doubleTap(tester, find.byType(InteractiveViewer));
+      expect(controller.value.getMaxScaleOnAxis(), closeTo(1, 0.001));
+      await tester.fling(find.byType(PageView), const Offset(-500, 0), 1500);
+      await tester.pumpAndSettle();
+      expect(find.text('3/3 · a3.pdf'), findsOneWidget);
+    });
+
+    testWidgets('double-tap zooms around the tapped point', (tester) async {
+      await open(tester);
+      final controller = tester
+          .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+          .transformationController!;
+      final box = tester.getRect(find.byType(InteractiveViewer));
+      const local = Offset(100, 200);
+      await doubleTap(
+        tester,
+        find.byType(InteractiveViewer),
+        box.topLeft + local,
+      );
+      expect(controller.value.getMaxScaleOnAxis(), closeTo(2.5, 0.001));
+      expect(
+        MatrixUtils.transformPoint(controller.value, local),
+        offsetMoreOrLessEquals(local, epsilon: 0.01),
+      );
+    });
+
+    testWidgets('double-tap after pinching to 3x goes back to 1x', (
+      tester,
+    ) async {
+      await open(tester);
+      final viewer = tester.widget<InteractiveViewer>(
+        find.byType(InteractiveViewer),
+      );
+      viewer.transformationController!.value = Matrix4.diagonal3Values(3, 3, 1);
+      viewer.onInteractionEnd!(ScaleEndDetails());
+      await tester.pump();
+      await doubleTap(tester, find.byType(InteractiveViewer));
+      expect(
+        viewer.transformationController!.value.getMaxScaleOnAxis(),
+        closeTo(1, 0.001),
+      );
     });
 
     testWidgets('deleting a zoomed file does not lock the next one', (
@@ -415,6 +477,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('HDSD'), findsOneWidget);
       expect(find.text('3/3 · a3.pdf'), findsOneWidget);
+    });
+
+    testWidgets('double-tap zooms the pages to 2x and back', (tester) async {
+      await open(tester, startAt: 'a3');
+      double width() => tester.getSize(find.byType(AspectRatio).first).width;
+      final before = width();
+      await doubleTap(tester, find.byType(PdfPages));
+      expect(width(), closeTo(before * 2 + 16, 0.5));
+      await doubleTap(tester, find.byType(PdfPages));
+      expect(width(), closeTo(before, 0.5));
     });
 
     testWidgets('the counter follows the scroll position', (tester) async {

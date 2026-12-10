@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/viewer_colors.dart';
@@ -97,14 +98,41 @@ class ZoomableImage extends StatefulWidget {
   State<ZoomableImage> createState() => _ZoomableImageState();
 }
 
-class _ZoomableImageState extends State<ZoomableImage> {
+class _ZoomableImageState extends State<ZoomableImage>
+    with SingleTickerProviderStateMixin {
+  static const _doubleTapScale = 2.5;
+
   final _transform = TransformationController();
+  late final _animation = AnimationController(vsync: this)..addListener(_step);
+  var _tween = Matrix4Tween();
+  var _tapAt = Offset.zero;
   var _zoomed = false;
 
   @override
   void dispose() {
+    _animation.dispose();
     _transform.dispose();
     super.dispose();
+  }
+
+  void _step() {
+    _transform.value = _tween.transform(
+      Motion.curve.transform(_animation.value),
+    );
+    _check();
+  }
+
+  void _toggle() {
+    const s = _doubleTapScale;
+    // Inside the viewport -p·(s-1) is always within the boundary, so no clamp.
+    final end = _zoomed
+        ? Matrix4.identity()
+        : (Matrix4.diagonal3Values(s, s, 1)
+            ..setTranslationRaw(-_tapAt.dx * (s - 1), -_tapAt.dy * (s - 1), 0));
+    _tween = Matrix4Tween(begin: _transform.value.clone(), end: end);
+    _animation
+      ..duration = motionDuration(context, Motion.base)
+      ..forward(from: 0);
   }
 
   void _check() {
@@ -115,17 +143,22 @@ class _ZoomableImageState extends State<ZoomableImage> {
   }
 
   @override
-  Widget build(BuildContext context) => InteractiveViewer(
-    transformationController: _transform,
-    minScale: 1,
-    maxScale: 5,
-    onInteractionUpdate: (_) => _check(),
-    onInteractionEnd: (_) => _check(),
-    child: Center(
-      child: Image.memory(
-        widget.bytes,
-        fit: BoxFit.contain,
-        errorBuilder: (_, _, _) => const UnreadableFile(),
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTapDown: (d) => _tapAt = d.localPosition,
+    onDoubleTap: _toggle,
+    child: InteractiveViewer(
+      transformationController: _transform,
+      minScale: 1,
+      maxScale: 5,
+      onInteractionStart: (_) => _animation.stop(),
+      onInteractionUpdate: (_) => _check(),
+      onInteractionEnd: (_) => _check(),
+      child: Center(
+        child: Image.memory(
+          widget.bytes,
+          fit: BoxFit.contain,
+          errorBuilder: (_, _, _) => const UnreadableFile(),
+        ),
       ),
     ),
   );
@@ -151,9 +184,11 @@ class PdfPages extends ConsumerStatefulWidget {
   ConsumerState<PdfPages> createState() => _PdfPagesState();
 }
 
-class _PdfPagesState extends ConsumerState<PdfPages> {
+class _PdfPagesState extends ConsumerState<PdfPages>
+    with SingleTickerProviderStateMixin {
   static const _gap = 8.0;
   static const _maxZoom = 3.0;
+  static const _doubleTapZoom = 2.0;
   static const _lookahead = 4;
   static const _keepBehind = 2;
 
@@ -171,6 +206,11 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
   var _zoom = 1.0;
   var _pinchDistance = 0.0;
   var _pinchZoom = 1.0;
+  late final _zoomAnimation = AnimationController(vsync: this)
+    ..addListener(_zoomStep);
+  var _zoomFrom = 1.0;
+  var _zoomTo = 1.0;
+  var _tapAt = Offset.zero;
 
   bool get _pinching => _pointers.length >= 2;
   double get _pageWidth => _viewport.width * _zoom - _gap * 2;
@@ -201,6 +241,7 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
   @override
   void dispose() {
     _sub?.cancel();
+    _zoomAnimation.dispose();
     _scroll.dispose();
     _hScroll.dispose();
     super.dispose();
@@ -266,6 +307,7 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
   }
 
   void _pointerDown(PointerDownEvent e) {
+    _zoomAnimation.stop();
     _pointers[e.pointer] = e.position;
     if (_pointers.length == 2) {
       _pinchDistance = _spread();
@@ -293,12 +335,31 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
     return (points[0] - points[1]).distance;
   }
 
-  void _setZoom(double zoom) {
+  void _toggleZoom() {
+    _zoomFrom = _zoom;
+    _zoomTo = _zoom > 1.01 ? 1.0 : _doubleTapZoom;
+    _zoomAnimation
+      ..duration = motionDuration(context, Motion.base)
+      ..forward(from: 0);
+  }
+
+  void _zoomStep() {
+    final t = Motion.curve.transform(_zoomAnimation.value);
+    _setZoom(_zoomFrom + (_zoomTo - _zoomFrom) * t, focal: _tapAt);
+  }
+
+  /// Keeps [focal] (in viewport coordinates) still; without it, pinch keeps
+  /// the top edge and the horizontal centre.
+  void _setZoom(double zoom, {Offset? focal}) {
     final ratio = zoom / _zoom;
     final wasZoomed = _zoom > 1.01;
-    final vOffset = _scroll.hasClients ? _scroll.offset * ratio : 0.0;
+    final fx = focal?.dx ?? _viewport.width / 2;
+    final fy = focal?.dy ?? 0.0;
+    final vOffset = _scroll.hasClients
+        ? (_scroll.offset + fy) * ratio - fy
+        : 0.0;
     final hCenter = _hScroll.hasClients
-        ? (_hScroll.offset + _viewport.width / 2) * ratio - _viewport.width / 2
+        ? (_hScroll.offset + fx) * ratio - fx
         : 0.0;
     setState(() => _zoom = zoom);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -329,29 +390,34 @@ class _PdfPagesState extends ConsumerState<PdfPages> {
         _viewport = constraints.biggest;
         return Stack(
           children: [
-            Listener(
-              onPointerDown: _pointerDown,
-              onPointerMove: _pointerMove,
-              onPointerUp: _pointerEnd,
-              onPointerCancel: _pointerEnd,
-              child: SingleChildScrollView(
-                controller: _hScroll,
-                scrollDirection: Axis.horizontal,
-                physics: _pinching
-                    ? const NeverScrollableScrollPhysics()
-                    : const ClampingScrollPhysics(),
-                child: SizedBox(
-                  width: _viewport.width * _zoom,
-                  height: _viewport.height,
-                  child: ListView.builder(
-                    controller: _scroll,
-                    physics: _pinching
-                        ? const NeverScrollableScrollPhysics()
-                        : null,
-                    padding: const EdgeInsets.all(_gap),
-                    itemCount: _pages.length + 1,
-                    itemBuilder: (context, i) =>
-                        i == _pages.length ? _tail(l) : _pageTile(l, i, total),
+            GestureDetector(
+              onDoubleTapDown: (d) => _tapAt = d.localPosition,
+              onDoubleTap: _toggleZoom,
+              child: Listener(
+                onPointerDown: _pointerDown,
+                onPointerMove: _pointerMove,
+                onPointerUp: _pointerEnd,
+                onPointerCancel: _pointerEnd,
+                child: SingleChildScrollView(
+                  controller: _hScroll,
+                  scrollDirection: Axis.horizontal,
+                  physics: _pinching
+                      ? const NeverScrollableScrollPhysics()
+                      : const ClampingScrollPhysics(),
+                  child: SizedBox(
+                    width: _viewport.width * _zoom,
+                    height: _viewport.height,
+                    child: ListView.builder(
+                      controller: _scroll,
+                      physics: _pinching
+                          ? const NeverScrollableScrollPhysics()
+                          : null,
+                      padding: const EdgeInsets.all(_gap),
+                      itemCount: _pages.length + 1,
+                      itemBuilder: (context, i) => i == _pages.length
+                          ? _tail(l)
+                          : _pageTile(l, i, total),
+                    ),
                   ),
                 ),
               ),
