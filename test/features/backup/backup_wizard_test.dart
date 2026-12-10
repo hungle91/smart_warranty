@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
+import 'package:smart_warranty/app/theme/phosphor_icons.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
 import 'package:smart_warranty/core/entitlements/feature_gate.dart';
@@ -229,28 +230,45 @@ void main() {
     expect(find.text('Not estimated'), findsOneWidget);
   });
 
-  testWidgets('a blocked Continue says what is still missing', (tester) async {
+  testWidgets('the requirements stay listed and are ticked as they are met', (
+    tester,
+  ) async {
     await pump(tester);
     await toPasswordStep(tester);
     const length = 'Enter a password of at least 8 characters.';
     const confirm = 'Enter the same password again.';
     const tick = 'Tick the box once you have saved the password.';
-    expect(find.text(length), findsOneWidget);
-    expect(find.text(confirm), findsOneWidget);
-    expect(find.text(tick), findsOneWidget);
+    bool met(String text) {
+      final row = find.ancestor(
+        of: find.text(text),
+        matching: find.byType(Row),
+      );
+      return find
+          .descendant(
+            of: row.first,
+            matching: find.byIcon(AppIcons.checkCircle),
+          )
+          .evaluate()
+          .isNotEmpty;
+    }
+
+    for (final t in [length, confirm, tick]) {
+      expect(find.text(t), findsOneWidget);
+      expect(met(t), isFalse);
+    }
 
     await fillPassword(tester, 'abc', acknowledge: false);
-    expect(find.text(length), findsNothing);
     expect(find.text('Use at least 8 characters'), findsOneWidget);
+    expect(met(length), isFalse);
 
     await fillPassword(tester, 'abcdefgh', acknowledge: false);
-    expect(find.text(length), findsNothing);
-    expect(find.text(confirm), findsNothing);
-    expect(find.text(tick), findsOneWidget);
+    expect(met(length), isTrue);
+    expect(met(confirm), isTrue);
+    expect(met(tick), isFalse);
 
     await tester.tap(find.byType(CheckboxListTile));
     await tester.pumpAndSettle();
-    expect(find.text(tick), findsNothing);
+    expect(met(tick), isTrue);
   });
 
   testWidgets('See Premium opens the paywall', (tester) async {

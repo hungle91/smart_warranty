@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show TextInput;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -363,11 +364,13 @@ class _PasswordStep extends ConsumerStatefulWidget {
 class _PasswordStepState extends ConsumerState<_PasswordStep> {
   late final TextEditingController _password;
   late final TextEditingController _confirm;
+  late final ProviderContainer _container;
   var _visible = false;
 
   @override
   void initState() {
     super.initState();
+    _container = ProviderScope.containerOf(context, listen: false);
     final state = ref.read(backupWizardProvider);
     _password = TextEditingController(text: state.password);
     _confirm = TextEditingController(text: state.confirm);
@@ -375,6 +378,9 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
 
   @override
   void dispose() {
+    if (_container.read(backupWizardProvider).stage == BackupStage.save) {
+      TextInput.finishAutofillContext();
+    }
     _password.dispose();
     _confirm.dispose();
     super.dispose();
@@ -399,51 +405,63 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           text: l.backupPasswordWarning,
         ),
         const SizedBox(height: Space.lg),
-        LabeledField(
-          large: true,
-          label: l.backupPasswordLabel,
-          child: TextField(
-            key: const Key('backup-password'),
-            controller: _password,
-            obscureText: !_visible,
-            autofillHints: const [AutofillHints.newPassword],
-            enableSuggestions: false,
-            autocorrect: false,
-            onChanged: controller.setPassword,
-            decoration:
-                boxDecoration(
-                  context,
-                  large: true,
-                  suffixIcon: IconButton(
-                    tooltip: _visible
-                        ? l.backupPasswordHide
-                        : l.backupPasswordShow,
-                    icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
-                    onPressed: () => setState(() => _visible = !_visible),
-                  ),
-                ).copyWith(
-                  helperText: l.backupPasswordHelp,
-                  errorText: showTooShort ? l.backupPasswordTooShort : null,
+        AutofillGroup(
+          onDisposeAction: AutofillContextAction.cancel,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              LabeledField(
+                large: true,
+                label: l.backupPasswordLabel,
+                child: TextField(
+                  key: const Key('backup-password'),
+                  controller: _password,
+                  obscureText: !_visible,
+                  autofillHints: const [AutofillHints.newPassword],
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  onChanged: controller.setPassword,
+                  decoration:
+                      boxDecoration(
+                        context,
+                        large: true,
+                        suffixIcon: IconButton(
+                          tooltip: _visible
+                              ? l.backupPasswordHide
+                              : l.backupPasswordShow,
+                          icon: Icon(
+                            _visible ? AppIcons.eyeSlash : AppIcons.eye,
+                          ),
+                          onPressed: () => setState(() => _visible = !_visible),
+                        ),
+                      ).copyWith(
+                        helperText: l.backupPasswordHelp,
+                        errorText: showTooShort
+                            ? l.backupPasswordTooShort
+                            : null,
+                      ),
                 ),
-          ),
-        ),
-        const SizedBox(height: Space.sm),
-        _StrengthMeter(password: state.password),
-        const SizedBox(height: Space.lg),
-        LabeledField(
-          large: true,
-          label: l.backupPasswordConfirm,
-          child: TextField(
-            key: const Key('backup-password-confirm'),
-            controller: _confirm,
-            obscureText: !_visible,
-            autofillHints: const [AutofillHints.newPassword],
-            enableSuggestions: false,
-            autocorrect: false,
-            onChanged: controller.setConfirm,
-            decoration: boxDecoration(context, large: true).copyWith(
-              errorText: showMismatch ? l.backupPasswordMismatch : null,
-            ),
+              ),
+              const SizedBox(height: Space.sm),
+              _StrengthMeter(password: state.password),
+              const SizedBox(height: Space.lg),
+              LabeledField(
+                large: true,
+                label: l.backupPasswordConfirm,
+                child: TextField(
+                  key: const Key('backup-password-confirm'),
+                  controller: _confirm,
+                  obscureText: !_visible,
+                  autofillHints: const [AutofillHints.newPassword],
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  onChanged: controller.setConfirm,
+                  decoration: boxDecoration(context, large: true).copyWith(
+                    errorText: showMismatch ? l.backupPasswordMismatch : null,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: Space.sm),
@@ -454,23 +472,57 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
           value: state.acknowledged,
           onChanged: (v) => controller.setAcknowledged(v ?? false),
         ),
-        for (final missing in [
-          // A short password already shows this under its field.
-          if (!state.passwordLongEnough && !showTooShort) l.backupMissingLength,
-          if (state.confirm.isEmpty || !state.passwordsMatch)
-            l.backupMissingConfirm,
-          if (!state.acknowledged) l.backupMissingTick,
-        ])
-          Padding(
-            padding: const EdgeInsets.only(top: Space.xs),
-            child: Text(
-              missing,
-              style: theme.textTheme.bodyMedium!.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
+        _Requirement(
+          met: state.passwordLongEnough,
+          text: l.backupMissingLength,
+        ),
+        _Requirement(
+          met: state.confirm.isNotEmpty && state.passwordsMatch,
+          text: l.backupMissingConfirm,
+        ),
+        _Requirement(met: state.acknowledged, text: l.backupMissingTick),
       ],
+    );
+  }
+}
+
+class _Requirement extends StatelessWidget {
+  const _Requirement({required this.met, required this.text});
+
+  final bool met;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.xs),
+      child: MergeSemantics(
+        child: Semantics(
+          checked: met,
+          child: Row(
+            children: [
+              ExcludeSemantics(
+                child: Icon(
+                  met ? AppIcons.checkCircle : AppIcons.circle,
+                  size: 20,
+                  color: met
+                      ? theme.extension<StatusColors>()!.active.fg
+                      : muted,
+                ),
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(
+                child: Text(
+                  text,
+                  style: theme.textTheme.bodyMedium!.copyWith(color: muted),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
