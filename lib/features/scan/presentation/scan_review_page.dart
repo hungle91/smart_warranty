@@ -687,27 +687,62 @@ class _ReceiptImage extends StatelessWidget {
   }
 }
 
-class _Skeleton extends StatelessWidget {
+class _Skeleton extends StatefulWidget {
   const _Skeleton({super.key});
+
+  @override
+  State<_Skeleton> createState() => _SkeletonState();
+}
+
+class _SkeletonState extends State<_Skeleton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    lowerBound: 0.5,
+    value: 1,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (reduceMotion(context)) {
+      _pulse.stop();
+      _pulse.value = 1;
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(
+        reverse: true,
+        period: motionDuration(context, const Duration(milliseconds: 1200)),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme.surfaceContainerHighest;
     return ExcludeSemantics(
-      child: Column(
-        children: [
-          for (var i = 0; i < 5; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.md),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(Radii.md),
+      child: FadeTransition(
+        opacity: _pulse,
+        child: Column(
+          children: [
+            for (var i = 0; i < 5; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.md),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(Radii.md),
+                  ),
+                  child: const SizedBox(height: 56, width: double.infinity),
                 ),
-                child: const SizedBox(height: 56, width: double.infinity),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

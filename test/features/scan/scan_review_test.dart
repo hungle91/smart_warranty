@@ -61,6 +61,7 @@ void main() {
     PdfRasterizer? pdf,
     FakeSettingsStore? store,
     Size size = const Size(800, 2400),
+    bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -132,6 +133,11 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
+            child: child!,
+          ),
         ),
       ),
     );
@@ -159,6 +165,34 @@ void main() {
         )
         .map((b) => (b.decoration as BoxDecoration).color?.a ?? 0);
     expect(backing.first, greaterThan(0.8));
+    gate.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('the skeleton pulses while reading', (tester) async {
+    final gate = Completer<void>();
+    await pumpReview(tester, gate: gate);
+    final pulse = find.descendant(
+      of: find.byKey(const ValueKey('reading')),
+      matching: find.byType(FadeTransition),
+    );
+    double opacity() => tester.widget<FadeTransition>(pulse).opacity.value;
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(opacity(), lessThan(1));
+    expect(opacity(), greaterThanOrEqualTo(0.5));
+    gate.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('the skeleton stays solid with Reduce motion', (tester) async {
+    final gate = Completer<void>();
+    await pumpReview(tester, gate: gate, reduceMotion: true);
+    final pulse = find.descendant(
+      of: find.byKey(const ValueKey('reading')),
+      matching: find.byType(FadeTransition),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(tester.widget<FadeTransition>(pulse).opacity.value, 1);
     gate.complete();
     await tester.pumpAndSettle();
   });
