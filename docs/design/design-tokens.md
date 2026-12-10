@@ -187,10 +187,15 @@ Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialo
 | `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn, không dùng cho chuyển màn |
 | `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ |
 | `motion.reduced` | 100 ms | `easeOut` | Thời lượng khi Reduce motion bật |
+| `motion.celebrate` | 1200 ms | tuyến tính | `ConfettiBurst`, chỉ sự kiện hiếm |
+| `motion.wiggle` | 500 ms | sin tắt dần | Lắc nhẹ gọi chú ý |
+| `motion.draw` | 600 ms | `easeInOutCubic` | `DrawnCheck` |
+
+Ba tầng: Ăn mừng (`ConfettiBurst`, chỉ mua Pro, restore thành công, item đầu tiên), Xác nhận (`DrawnCheck` + haptic), Vi mô (≤ 220 ms, trừ `CountUp` dùng `motion.page`). Không hiệu ứng nào lặp vô hạn; không ăn mừng khi app không chắc thành công; không âm thanh.
 
 Chuyển màn và Hero theo nền tảng (450 ms, predictive back) qua `MotionPageTransitionsBuilder`; Hero bay theo thời lượng route, không có token riêng. `motionDuration` và `motionStyle` áp `motion.reduced` khi Reduce motion bật.
 
-Exit nhanh hơn enter (~65%). Animation phải ngắt được. Khi Reduce motion bật: bỏ Hero, chỉ giữ crossfade ≤ 100 ms.
+Exit nhanh hơn enter (~65%). Animation phải ngắt được. Khi Reduce motion bật: bỏ Hero, chỉ giữ crossfade ≤ 100 ms; `ConfettiBurst` không vẽ, `DrawnCheck` là icon tĩnh, `CountUp` hiện số cuối ngay.
 
 Haptic: `lightImpact` khi chọn chip hoặc đánh dấu xong; `mediumImpact` khi lưu thành công hoặc quét được mã; `heavyImpact` chỉ trước hành động xóa vĩnh viễn.
 

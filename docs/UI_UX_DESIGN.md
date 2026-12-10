@@ -200,6 +200,9 @@ Quy tắc:
 | `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn (cuộn, mở rộng, đổi nội dung). Không dùng cho chuyển màn |
 | `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ (`DelayedProgress`) |
 | `motion.reduced` | 100 ms | `easeOut` | Mọi thời lượng khi Reduce motion bật |
+| `motion.celebrate` | 1200 ms | tuyến tính (chuyển động do vật lý hạt) | `ConfettiBurst` (tầng Ăn mừng) |
+| `motion.wiggle` | 500 ms | dao động sin tắt dần | Lắc nhẹ để gọi chú ý (chuông Reminders) |
+| `motion.draw` | 600 ms | `easeInOutCubic` | `DrawnCheck`: vòng tròn 0–60%, dấu tick 60–100% |
 
 Chuyển màn và Hero theo nền tảng: thời lượng route Android (450 ms, FadeForwards) và predictive back, qua `MotionPageTransitionsBuilder`. Hero bay theo thời lượng của route, không có token riêng. Khi Reduce motion bật, `MotionPageTransitionsBuilder(reduced: true)` chuyển màn bằng crossfade 100 ms.
 
@@ -209,7 +212,23 @@ Helper (`lib/app/theme/motion.dart`):
 - `motionHero(context, tag:, child:)`: `Hero`, bỏ khi Reduce motion bật hoặc `tag` null.
 - `AppHaptics.select/success/destructive`: haptic theo mục Haptic bên dưới.
 
+Ba tầng hiệu ứng phản hồi:
+
+| Tầng | Hiệu ứng | Khi nào | Reduce motion |
+|---|---|---|---|
+| Ăn mừng | `ConfettiBurst` (hạt bắn một lần từ giữa cạnh trên, `motion.celebrate`) | Chỉ sự kiện hiếm: mua Pro, restore thành công, item đầu tiên | Không vẽ gì |
+| Xác nhận | `DrawnCheck` (vòng tròn rồi dấu tick tự vẽ, `motion.draw`) + `AppHaptics.success` | Backup, CSV import, lưu item | Icon `checkCircle` tĩnh, fade 100 ms; haptic giữ nguyên |
+| Vi mô | Nhấn, đổi icon, `CountUp` (đếm số, `motion.page`) | Thao tác thường ngày; tối đa 220 ms, trừ `CountUp` | Hiện trạng thái cuối ngay |
+
+Component (`lib/core/widgets/`):
+- `ConfettiBurst`: bắn khi mount; muốn bắn lại thì caller đổi `key`. Lấp đầy widget cha (đặt bằng `Positioned.fill` trong `Stack`), `IgnorePointer`, `RepaintBoundary`. Màu: `primary`, `secondary`, `tertiary` của `ColorScheme` và `StatusColors.ringActive`.
+- `DrawnCheck`: mặc định 72 dp, màu `StatusColors.active.fg`. Không có semantics riêng: câu chữ đi kèm báo kết quả cho TalkBack. Widget không tự rung; caller gọi `AppHaptics.success()` tại chỗ thao tác thành công.
+- `CountUp`: số nguyên (tiền tính bằng minor unit) với hàm format. Chỉ đếm lần đầu từ 0; giá trị đổi sau đó hiện ngay. TalkBack chỉ đọc giá trị cuối; chữ số dùng tabular figures.
+
 Quy tắc:
+- Không hiệu ứng nào lặp vô hạn (WCAG 2.2.2).
+- Không ăn mừng khi app không chắc thành công (ví dụ CSV export qua share sheet).
+- Không âm thanh. Không thêm công tắc riêng trong Cài đặt: chỉ theo Reduce motion của hệ thống.
 - Exit nhanh hơn enter (~ 65%).
 - Mọi animation phải ngắt được; không chặn thao tác.
 - Khi `MediaQuery.disableAnimations` là true (Reduce motion): bỏ Hero, chỉ giữ crossfade ≤ 100 ms.
