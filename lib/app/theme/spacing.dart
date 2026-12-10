@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 /// 4 dp grid (design-tokens.md sections 3.1, 3.2).
 abstract final class Space {
   static const xs = 4.0;
@@ -22,4 +24,14 @@ abstract final class Radii {
   static const lg = 16.0;
   static const xl = 24.0;
   static const full = 999.0;
+
+  /// The floating bottom bar.
+  static const bar = 28.0;
 }
+
+/// [padding] plus the bottom inset, for a scroll view that runs under the
+/// floating bottom bar or the system navigation.
+EdgeInsetsGeometry withBottomInset(
+  BuildContext context,
+  EdgeInsetsGeometry padding,
+) => padding.add(EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom));

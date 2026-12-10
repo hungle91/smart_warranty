@@ -126,10 +126,6 @@ GoRouter createRouter({
                   builder: (context, state) => const HouseholdPage(),
                 ),
                 GoRoute(
-                  path: 'csv-import',
-                  builder: (context, state) => const CsvImportPage(),
-                ),
-                GoRoute(
                   path: 'csv-export',
                   builder: (context, state) => const CsvExportPage(),
                 ),
@@ -146,6 +142,11 @@ GoRouter createRouter({
           ],
         ),
       ],
+    ),
+    // Has a docked action bar, which the floating bar of the shell would cover.
+    _reading(
+      path: '/settings/csv-import',
+      builder: (context, state) => const CsvImportPage(),
     ),
     if (Env.isDevFlavor)
       GoRoute(

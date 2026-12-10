@@ -68,7 +68,7 @@ class _CsvExportPageState extends ConsumerState<CsvExportPage> {
     return Scaffold(
       appBar: AppBar(title: Text(l.csvExportTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(Space.lg),
+        padding: withBottomInset(context, const EdgeInsets.all(Space.lg)),
         children: [
           Text(l.csvExportDelimiter, style: theme.textTheme.titleSmall),
           const SizedBox(height: Space.sm),

@@ -59,7 +59,10 @@ class ClassifierTab extends ConsumerWidget {
     return Scaffold(
       body: items.when(
         data: (list) => ListView(
-          padding: const EdgeInsets.only(bottom: Space.fabClearance),
+          padding: withBottomInset(
+            context,
+            const EdgeInsets.only(bottom: Space.fabClearance),
+          ),
           children: [
             for (final c in list)
               ListTile(

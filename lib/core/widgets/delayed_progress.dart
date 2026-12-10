@@ -38,7 +38,10 @@ class _DelayedProgressState extends State<DelayedProgress> {
     duration: motionDuration(context, Motion.fast),
     curve: Motion.fastCurve,
     child: _shown
-        ? const Center(child: CircularProgressIndicator())
+        ? const SafeArea(
+            top: false,
+            child: Center(child: CircularProgressIndicator()),
+          )
         : const SizedBox.expand(),
   );
 }

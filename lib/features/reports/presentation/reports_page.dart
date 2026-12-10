@@ -91,7 +91,7 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(Space.lg),
+      padding: withBottomInset(context, const EdgeInsets.all(Space.lg)),
       children: [
         _ValueCard(report: report),
         const SizedBox(height: Space.lg),

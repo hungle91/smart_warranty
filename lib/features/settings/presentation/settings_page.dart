@@ -35,11 +35,14 @@ class SettingsPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.lg,
-            Space.pageTop,
-            Space.lg,
-            Space.lg,
+          padding: withBottomInset(
+            context,
+            const EdgeInsetsDirectional.fromSTEB(
+              Space.lg,
+              Space.pageTop,
+              Space.lg,
+              Space.lg,
+            ),
           ),
           children: [
             Semantics(

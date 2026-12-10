@@ -60,7 +60,7 @@ void main() {
     router.go('/settings');
     await tester.pumpAndSettle();
     expect(widthOf(tester, SettingsPage), 720);
-    expect(tester.getSize(find.byType(NavigationBar)).width, 1280);
+    expect(tester.getSize(find.byType(NavigationBar)).width, 720);
 
     router.push('/item/new');
     await tester.pumpAndSettle();

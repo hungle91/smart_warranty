@@ -47,8 +47,9 @@ class HouseholdPage extends ConsumerWidget {
                       ),
                     )
                   : ListView(
-                      padding: const EdgeInsets.only(
-                        bottom: Space.fabClearance,
+                      padding: withBottomInset(
+                        context,
+                        const EdgeInsets.only(bottom: Space.fabClearance),
                       ),
                       children: [for (final m in list) _tile(context, ref, m)],
                     ),

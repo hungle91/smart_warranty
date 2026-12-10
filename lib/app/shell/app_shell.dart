@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import '../../features/reminders/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/motion.dart';
 import '../theme/phosphor_icons.dart';
+import '../theme/spacing.dart';
 
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
@@ -23,33 +26,54 @@ class AppShell extends ConsumerWidget {
         if (!didPop) shell.goBranch(0);
       },
       child: Scaffold(
-        body: ReadingWidth(child: shell),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(AppIcons.house),
-              selectedIcon: const Icon(AppIcons.houseFill),
-              label: l.homeTitle,
-            ),
-            NavigationDestination(
-              icon: _bell(l, attention, AppIcons.bell),
-              selectedIcon: _bell(l, attention, AppIcons.bellFill),
-              label: l.navReminders,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.chartBar),
-              selectedIcon: const Icon(AppIcons.chartBarFill),
-              label: l.navReports,
-            ),
-            NavigationDestination(
-              icon: const Icon(AppIcons.gear),
-              selectedIcon: const Icon(AppIcons.gearFill),
-              label: l.settingsTitle,
-            ),
-          ],
+        // Scroll views run under the floating bar; they pad their end with
+        // withBottomInset.
+        extendBody: true,
+        body: Builder(
+          builder: (context) {
+            final media = MediaQuery.of(context);
+            // extendBody reports the bar as padding only; a Scaffold in a tab
+            // places its FAB by the view padding.
+            return MediaQuery(
+              data: media.copyWith(
+                viewPadding: media.viewPadding.copyWith(
+                  bottom: media.padding.bottom,
+                ),
+              ),
+              child: ReadingWidth(child: shell),
+            );
+          },
+        ),
+        bottomNavigationBar: _FloatingBar(
+          child: NavigationBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: (i) =>
+                shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(AppIcons.house),
+                selectedIcon: const Icon(AppIcons.houseFill),
+                label: l.homeTitle,
+              ),
+              NavigationDestination(
+                icon: _bell(l, attention, AppIcons.bell),
+                selectedIcon: _bell(l, attention, AppIcons.bellFill),
+                label: l.navReminders,
+              ),
+              NavigationDestination(
+                icon: const Icon(AppIcons.chartBar),
+                selectedIcon: const Icon(AppIcons.chartBarFill),
+                label: l.navReports,
+              ),
+              NavigationDestination(
+                icon: const Icon(AppIcons.gear),
+                selectedIcon: const Icon(AppIcons.gearFill),
+                label: l.settingsTitle,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -67,6 +91,56 @@ class AppShell extends ConsumerWidget {
       ),
     ),
   );
+}
+
+/// The pill the [NavigationBar] sits in: 16 dp from the sides, and from the
+/// bottom unless the system navigation needs more.
+class _FloatingBar extends StatelessWidget {
+  const _FloatingBar({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final bar = theme.navigationBarTheme;
+    final systemInset = MediaQuery.viewPaddingOf(context).bottom;
+    return SafeArea(
+      top: false,
+      bottom: false,
+      minimum: const EdgeInsets.symmetric(horizontal: Space.lg),
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: math.max(Space.lg, systemInset + Space.sm),
+        ),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: ReadingWidth.maxWidth),
+            child: Material(
+              color: bar.backgroundColor,
+              elevation: bar.elevation ?? 0,
+              shadowColor: bar.shadowColor,
+              surfaceTintColor: Colors.transparent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Radii.bar),
+                side: theme.brightness == Brightness.dark
+                    ? BorderSide(color: theme.colorScheme.outlineVariant)
+                    : BorderSide.none,
+              ),
+              clipBehavior: Clip.antiAlias,
+              // The margin above already clears the system navigation.
+              child: MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: child,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The branch navigators of the shell, kept alive like

@@ -43,7 +43,16 @@ ThemeData buildTheme(
     visualDensity: comfort
         ? const VisualDensity(horizontal: 1, vertical: 2)
         : VisualDensity.standard,
+    // Read by the floating bar of AppShell. design-tokens 3.3: no shadows in
+    // dark mode, so the bar takes a lighter step and an outline there.
     navigationBarTheme: NavigationBarThemeData(
+      height: 72,
+      backgroundColor: dark
+          ? scheme.surfaceContainerHigh
+          : scheme.surfaceContainer,
+      elevation: dark ? 0 : 3,
+      shadowColor: _shadow,
+      surfaceTintColor: Colors.transparent,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
@@ -141,6 +150,13 @@ ThemeData buildTheme(
         const BorderRadius.vertical(top: Radius.circular(Radii.xl)),
       ),
       modalBarrierColor: scheme.scrim,
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      insetPadding: EdgeInsets.symmetric(
+        horizontal: Space.lg,
+        vertical: Space.sm,
+      ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: scheme.primary,

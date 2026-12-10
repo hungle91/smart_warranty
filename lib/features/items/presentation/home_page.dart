@@ -239,8 +239,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                       )
                     else
                       SliverPadding(
-                        padding: const EdgeInsetsDirectional.only(
-                          bottom: Space.fabClearance,
+                        padding: withBottomInset(
+                          context,
+                          const EdgeInsets.only(bottom: Space.fabClearance),
                         ),
                         sliver: SliverList.builder(
                           itemCount: rows.length,

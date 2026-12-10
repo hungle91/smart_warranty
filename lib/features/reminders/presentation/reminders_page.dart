@@ -252,7 +252,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
       body = empty != null
           ? SliverFillRemaining(hasScrollBody: false, child: empty)
           : SliverPadding(
-              padding: const EdgeInsets.all(Space.lg),
+              padding: withBottomInset(context, const EdgeInsets.all(Space.lg)),
               sliver: SliverList(delegate: SliverChildListDelegate(cards)),
             );
     }
