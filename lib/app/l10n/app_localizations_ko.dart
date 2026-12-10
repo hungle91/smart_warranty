@@ -1178,9 +1178,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => '오른쪽으로 밀어 완료로 표시하세요';
-
-  @override
   String get setRemSection => '알림 일정';
 
   @override

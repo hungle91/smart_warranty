@@ -345,7 +345,6 @@
   "remEmptyDone": "कोई पूरा हुआ रिमाइंडर नहीं",
   "remEmptyDoneBody": "पूरा चिह्नित किए गए रिमाइंडर यहाँ दिखेंगे।",
   "remBadgeLabel": "{count} रिमाइंडर पर ध्यान देना है",
-  "remSwipeDone": "पूरा चिह्नित करने के लिए दाईं ओर स्वाइप करें",
   "setRemSection": "रिमाइंडर",
   "setRemEnabled": "वारंटी रिमाइंडर",
   "setRemOffsets": "रिमाइंडर के डिफ़ॉल्ट दिन",

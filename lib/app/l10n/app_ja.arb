@@ -345,7 +345,6 @@
   "remEmptyDone": "完了したリマインダーはありません",
   "remEmptyDoneBody": "完了にしたリマインダーがここに表示されます。",
   "remBadgeLabel": "確認が必要なリマインダーが{count}件あります",
-  "remSwipeDone": "右にスワイプして完了にします",
   "setRemSection": "リマインダー",
   "setRemEnabled": "保証のリマインダー",
   "setRemOffsets": "デフォルトの通知日",

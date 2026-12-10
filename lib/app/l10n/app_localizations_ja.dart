@@ -1178,9 +1178,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => '右にスワイプして完了にします';
-
-  @override
   String get setRemSection => 'リマインダー';
 
   @override

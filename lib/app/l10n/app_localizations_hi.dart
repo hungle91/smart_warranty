@@ -1207,9 +1207,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'पूरा चिह्नित करने के लिए दाईं ओर स्वाइप करें';
-
-  @override
   String get setRemSection => 'रिमाइंडर';
 
   @override

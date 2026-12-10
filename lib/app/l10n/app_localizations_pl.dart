@@ -1232,9 +1232,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'Przesuń w prawo, aby oznaczyć jako wykonane';
-
-  @override
   String get setRemSection => 'Przypomnienia';
 
   @override

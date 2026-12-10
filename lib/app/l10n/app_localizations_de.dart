@@ -1218,12 +1218,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String remBadgeLabel(int count) {
-    return '$count Erinnerungen brauchen Aufmerksamkeit';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Erinnerungen brauchen Aufmerksamkeit',
+      one: '1 Erinnerung braucht Aufmerksamkeit',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String get remSwipeDone =>
-      'Nach rechts wischen, um als erledigt zu markieren';
 
   @override
   String get setRemSection => 'Erinnerungen';

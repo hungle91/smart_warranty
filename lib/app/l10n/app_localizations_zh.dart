@@ -1175,9 +1175,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => '向右滑动可标记为完成';
-
-  @override
   String get setRemSection => '提醒';
 
   @override
@@ -3842,9 +3839,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String remBadgeLabel(int count) {
     return '$count 則提醒需要注意';
   }
-
-  @override
-  String get remSwipeDone => '向右滑動即可標示為完成';
 
   @override
   String get setRemSection => '提醒';

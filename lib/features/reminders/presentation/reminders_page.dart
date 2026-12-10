@@ -193,6 +193,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
             expiringSoonDays: ref.watch(expiringSoonDaysProvider),
           );
 
+    final attention = board?.badge ?? 0;
     final largeText = textScaleAtLeast(context, 1.3);
     final Widget body;
     if (board == null) {
@@ -333,13 +334,25 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Semantics(
-                          header: true,
-                          namesRoute: true,
-                          child: Text(
-                            l.navReminders,
-                            style: theme.textTheme.headlineSmall,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Semantics(
+                              header: true,
+                              namesRoute: true,
+                              child: Text(
+                                l.navReminders,
+                                style: theme.textTheme.headlineSmall,
+                              ),
+                            ),
+                            if (attention > 0)
+                              Text(
+                                l.remBadgeLabel(attention),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                       add,

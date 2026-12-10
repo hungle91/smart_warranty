@@ -345,7 +345,6 @@
   "remEmptyDone": "Belum ada pengingat selesai",
   "remEmptyDoneBody": "Pengingat yang Anda tandai selesai muncul di sini.",
   "remBadgeLabel": "{count} pengingat perlu perhatian",
-  "remSwipeDone": "Geser ke kanan untuk menandai selesai",
   "setRemSection": "Pengingat",
   "setRemEnabled": "Pengingat garansi",
   "setRemOffsets": "Hari pengingat default",

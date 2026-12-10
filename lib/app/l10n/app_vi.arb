@@ -657,7 +657,6 @@
   "remEmptyDone": "Chưa có nhắc hoàn thành",
   "remEmptyDoneBody": "Nhắc bạn đánh dấu đã xong sẽ hiện ở đây.",
   "remBadgeLabel": "{count} nhắc cần xử lý",
-  "remSwipeDone": "Vuốt phải để đánh dấu xong",
   "setRemSection": "Nhắc hạn",
   "setRemEnabled": "Nhắc hạn bảo hành",
   "setRemOffsets": "Mốc nhắc mặc định",

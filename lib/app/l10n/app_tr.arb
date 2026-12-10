@@ -345,7 +345,6 @@
   "remEmptyDone": "Tamamlanan hatırlatıcı yok",
   "remEmptyDoneBody": "Tamamlandı olarak işaretlediğiniz hatırlatıcılar burada görünür.",
   "remBadgeLabel": "Dikkat gerektiren hatırlatıcı: {count}",
-  "remSwipeDone": "Tamamlandı olarak işaretlemek için sağa kaydırın",
   "setRemSection": "Hatırlatıcılar",
   "setRemEnabled": "Garanti hatırlatıcıları",
   "setRemOffsets": "Varsayılan hatırlatma günleri",

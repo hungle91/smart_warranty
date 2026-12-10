@@ -446,6 +446,76 @@ void main() {
     );
   });
 
+  testWidgets('the tab badge caps at 99+ and reads the real count', (
+    tester,
+  ) async {
+    final shellStore = FakeReminderStore([
+      for (var i = 0; i < 120; i++) reminder('I$i', due: today - 1, offset: 5),
+    ]);
+    final semantics = tester.ensureSemantics();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...reminderOverrides(shellStore),
+          clockProvider.overrideWithValue(() => now),
+          itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+          initialSettingsProvider.overrideWithValue(const {
+            'onboarding_done': 'true',
+          }),
+          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          classifierRepositoryProvider.overrideWith(
+            (ref, kind) => FakeClassifierRepo(),
+          ),
+        ],
+        child: const SmartWarrantyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final bar = find.byType(NavigationBar);
+    expect(
+      find.descendant(of: bar, matching: find.text('99+')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: bar,
+        matching: find.bySemanticsLabel(
+          RegExp(r'^120 reminders need attention\nReminders'),
+        ),
+      ),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('the title says how many need attention, as the badge counts', (
+    tester,
+  ) async {
+    await pumpPage(tester, [
+      reminder('A', due: today - 3, offset: 5),
+      reminder('B', due: today, offset: 5),
+      reminder('C', due: today + 1, offset: 5),
+    ]);
+    expect(find.text('2 reminders need attention'), findsOneWidget);
+  });
+
+  testWidgets('one needing attention reads in the singular', (tester) async {
+    await pumpPage(tester, [reminder('A', due: today, offset: 5)]);
+    expect(find.text('1 reminder needs attention'), findsOneWidget);
+  });
+
+  testWidgets('nothing needing attention shows no count', (tester) async {
+    await pumpPage(tester, [reminder('C', due: today + 1, offset: 5)]);
+    expect(find.textContaining('attention'), findsNothing);
+  });
+
+  testWidgets("one item's reminders show no attention count", (tester) async {
+    await pumpPage(tester, [
+      reminder('A', due: today - 3, offset: 5),
+    ], itemId: 'A');
+    expect(find.textContaining('attention'), findsNothing);
+  });
+
   testWidgets('text at 200% does not overflow', (tester) async {
     await pumpPage(
       tester,

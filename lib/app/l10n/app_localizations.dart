@@ -2087,14 +2087,8 @@ abstract class AppLocalizations {
   /// No description provided for @remBadgeLabel.
   ///
   /// In en, this message translates to:
-  /// **'{count} reminders need attention'**
+  /// **'{count, plural, =1{1 reminder needs attention} other{{count} reminders need attention}}'**
   String remBadgeLabel(int count);
-
-  /// No description provided for @remSwipeDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Swipe right to mark as done'**
-  String get remSwipeDone;
 
   /// No description provided for @setRemSection.
   ///

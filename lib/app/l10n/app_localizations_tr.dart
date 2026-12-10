@@ -1205,9 +1205,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'Tamamlandı olarak işaretlemek için sağa kaydırın';
-
-  @override
   String get setRemSection => 'Hatırlatıcılar';
 
   @override

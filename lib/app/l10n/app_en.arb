@@ -850,7 +850,7 @@
   "remEmptyOverdueBody": "Reminders past their date that are not done appear here.",
   "remEmptyDone": "No completed reminders",
   "remEmptyDoneBody": "Reminders you mark as done appear here.",
-  "remBadgeLabel": "{count} reminders need attention",
+  "remBadgeLabel": "{count, plural, =1{1 reminder needs attention} other{{count} reminders need attention}}",
   "@remBadgeLabel": {
     "placeholders": {
       "count": {
@@ -858,7 +858,6 @@
       }
     }
   },
-  "remSwipeDone": "Swipe right to mark as done",
   "setRemSection": "Reminders",
   "setRemEnabled": "Warranty reminders",
   "setRemOffsets": "Default reminder days",

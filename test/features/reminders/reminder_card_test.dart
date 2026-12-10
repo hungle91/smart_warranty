@@ -24,12 +24,15 @@ void main() {
     int? snoozedUntil,
     ReminderStatus status = ReminderStatus.open,
     ReminderType type = ReminderType.warrantyAuto,
+    String? title,
+    int repeatDays = 0,
   }) => ScheduledReminder(
     reminder: Reminder(
       id: 'warranty:$name:${end - due}',
       itemId: name,
       type: type,
-      title: name,
+      title: title ?? name,
+      repeatDays: repeatDays,
       dueDate: due,
       status: status,
       snoozedUntil: snoozedUntil,
@@ -192,6 +195,54 @@ void main() {
     expect(find.byIcon(AppIcons.warningCircle), findsOneWidget);
     expect(iconColor(tester), isNot(StatusColors.light.expired.fg));
     expect(iconColor(tester), isNot(StatusColors.light.expiringSoon.fg));
+  });
+
+  group('a custom reminder', () {
+    ScheduledReminder custom({
+      required int due,
+      ReminderStatus status = ReminderStatus.open,
+      int repeatDays = 0,
+    }) => reminder(
+      'Máy lạnh',
+      due: due,
+      end: due + 365,
+      type: ReminderType.custom,
+      title: 'Vệ sinh lưới lọc',
+      status: status,
+      repeatDays: repeatDays,
+    );
+
+    testWidgets('shows its item, next reminder and repeat on their own lines', (
+      tester,
+    ) async {
+      final b = board([custom(due: today + 3, repeatDays: 90)]);
+      await pumpCard(tester, b.upcoming.single.entries.single);
+      expect(find.text('Vệ sinh lưới lọc'), findsOneWidget);
+      expect(find.text('Máy lạnh'), findsOneWidget);
+      expect(find.text('Nhắc lần tới: 3/12/2026, 09:00'), findsOneWidget);
+      expect(find.text('Lặp mỗi 90 ngày'), findsOneWidget);
+    });
+
+    testWidgets('without a repeat has no repeat line', (tester) async {
+      final b = board([custom(due: today + 3)]);
+      await pumpCard(tester, b.upcoming.single.entries.single);
+      expect(find.textContaining('Lặp mỗi'), findsNothing);
+    });
+
+    testWidgets('overdue says when it reminded', (tester) async {
+      final b = board([custom(due: today - 2)]);
+      await pumpCard(tester, b.overdue.single, overdue: true);
+      expect(find.text('Đã nhắc: 28/11/2026, 09:00'), findsOneWidget);
+    });
+
+    testWidgets('done keeps its date and time without a prefix', (
+      tester,
+    ) async {
+      final b = board([custom(due: today - 2, status: ReminderStatus.done)]);
+      await pumpCard(tester, b.done.single);
+      expect(find.text('28/11/2026 · 09:00'), findsOneWidget);
+      expect(find.textContaining('Đã nhắc'), findsNothing);
+    });
   });
 
   testWidgets('a done reminder has no reminder time', (tester) async {

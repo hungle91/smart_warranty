@@ -345,7 +345,6 @@
   "remEmptyDone": "완료한 알림 일정이 없어요",
   "remEmptyDoneBody": "완료로 표시한 알림 일정이 여기에 표시돼요.",
   "remBadgeLabel": "확인이 필요한 알림 일정 {count}개",
-  "remSwipeDone": "오른쪽으로 밀어 완료로 표시하세요",
   "setRemSection": "알림 일정",
   "setRemEnabled": "보증 알림",
   "setRemOffsets": "기본 알림 시점",

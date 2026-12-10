@@ -1201,9 +1201,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'ปัดไปทางขวาเพื่อทำเครื่องหมายว่าเสร็จแล้ว';
-
-  @override
   String get setRemSection => 'การเตือน';
 
   @override

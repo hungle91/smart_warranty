@@ -1185,9 +1185,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'Vuốt phải để đánh dấu xong';
-
-  @override
   String get setRemSection => 'Nhắc hạn';
 
   @override

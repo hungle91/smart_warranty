@@ -345,7 +345,6 @@
   "remEmptyDone": "لا توجد تذكيرات مكتملة",
   "remEmptyDoneBody": "تظهر هنا التذكيرات التي تحددها كمنجزة.",
   "remBadgeLabel": "{count} تذكيرات تحتاج إلى انتباه",
-  "remSwipeDone": "اسحب لليمين لوضع علامة الإنجاز",
   "setRemSection": "التذكيرات",
   "setRemEnabled": "تذكيرات الضمان",
   "setRemOffsets": "أيام التذكير الافتراضية",

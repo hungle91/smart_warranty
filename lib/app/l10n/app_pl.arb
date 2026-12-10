@@ -345,7 +345,6 @@
   "remEmptyDone": "Brak wykonanych przypomnień",
   "remEmptyDoneBody": "Tu pojawią się przypomnienia oznaczone jako wykonane.",
   "remBadgeLabel": "Przypomnienia wymagające uwagi: {count}",
-  "remSwipeDone": "Przesuń w prawo, aby oznaczyć jako wykonane",
   "setRemSection": "Przypomnienia",
   "setRemEnabled": "Przypomnienia o gwarancji",
   "setRemOffsets": "Domyślne dni przypomnień",

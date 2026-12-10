@@ -345,7 +345,6 @@
   "remEmptyDone": "Tiada peringatan selesai",
   "remEmptyDoneBody": "Peringatan yang anda tandakan selesai dipaparkan di sini.",
   "remBadgeLabel": "{count} peringatan perlu perhatian",
-  "remSwipeDone": "Leret ke kanan untuk menandakan sebagai selesai",
   "setRemSection": "Peringatan",
   "setRemEnabled": "Peringatan waranti",
   "setRemOffsets": "Hari peringatan lalai",

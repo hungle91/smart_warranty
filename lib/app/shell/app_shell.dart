@@ -57,10 +57,14 @@ class AppShell extends ConsumerWidget {
 
   Widget _bell(AppLocalizations l, int attention, IconData icon) => Semantics(
     label: attention > 0 ? l.remBadgeLabel(attention) : null,
-    child: Badge(
-      isLabelVisible: attention > 0,
-      label: Text('$attention'),
-      child: Icon(icon),
+    // The label above reads the real count; the capped digits would repeat it.
+    child: ExcludeSemantics(
+      child: Badge.count(
+        count: attention,
+        maxCount: 99,
+        isLabelVisible: attention > 0,
+        child: Icon(icon),
+      ),
     ),
   );
 }

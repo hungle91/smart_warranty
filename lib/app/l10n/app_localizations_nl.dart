@@ -1215,11 +1215,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String remBadgeLabel(int count) {
-    return '$count herinneringen hebben aandacht nodig';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count herinneringen hebben aandacht nodig',
+      one: '1 herinnering heeft aandacht nodig',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String get remSwipeDone => 'Veeg naar rechts om als klaar te markeren';
 
   @override
   String get setRemSection => 'Herinneringen';

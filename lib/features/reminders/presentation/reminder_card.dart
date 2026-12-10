@@ -150,29 +150,24 @@ class ReminderCard extends StatelessWidget {
                         children: [
                           Text(title, style: theme.textTheme.titleMedium),
                           const SizedBox(height: Space.xs),
-                          if (entry.isCustom)
-                            Text(
-                              [
-                                name,
-                                formatDay(entry.fireDay),
-                                time,
-                                if (entry.reminder.repeatDays > 0)
-                                  l.remRepeatsEvery(entry.reminder.repeatDays),
-                              ].join(' · '),
-                              style: secondary,
-                            )
-                          else
-                            for (final (i, line) in [
+                          for (final (i, line) in [
+                            if (entry.isCustom) ...[
+                              name,
+                              fireText ?? '${formatDay(entry.fireDay)} · $time',
+                              if (entry.reminder.repeatDays > 0)
+                                l.remRepeatsEvery(entry.reminder.repeatDays),
+                            ] else ...[
                               ?warrantyText,
                               ?fireText,
                               ?laterText,
-                            ].indexed)
-                              Padding(
-                                padding: EdgeInsets.only(
-                                  top: i == 0 ? 0 : Space.xs,
-                                ),
-                                child: Text(line, style: secondary),
+                            ],
+                          ].indexed)
+                            Padding(
+                              padding: EdgeInsets.only(
+                                top: i == 0 ? 0 : Space.xs,
                               ),
+                              child: Text(line, style: secondary),
+                            ),
                         ],
                       ),
                     ),

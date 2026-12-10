@@ -1216,11 +1216,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String remBadgeLabel(int count) {
-    return '$count recordatorios requieren atención';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recordatorios requieren atención',
+      one: '1 recordatorio requiere atención',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String get remSwipeDone => 'Deslice a la derecha para marcar como hecho';
 
   @override
   String get setRemSection => 'Recordatorios';

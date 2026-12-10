@@ -345,7 +345,6 @@
   "remEmptyDone": "暂无已完成的提醒",
   "remEmptyDoneBody": "你标记为完成的提醒会显示在这里。",
   "remBadgeLabel": "有 {count} 条提醒需要处理",
-  "remSwipeDone": "向右滑动可标记为完成",
   "setRemSection": "提醒",
   "setRemEnabled": "保修提醒",
   "setRemOffsets": "默认提醒天数",

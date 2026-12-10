@@ -1232,9 +1232,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'Смахните вправо, чтобы отметить выполненным';
-
-  @override
   String get setRemSection => 'Напоминания';
 
   @override

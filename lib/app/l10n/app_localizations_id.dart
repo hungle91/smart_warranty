@@ -1211,9 +1211,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'Geser ke kanan untuk menandai selesai';
-
-  @override
   String get setRemSection => 'Pengingat';
 
   @override

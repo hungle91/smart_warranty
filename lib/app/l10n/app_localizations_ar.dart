@@ -1242,9 +1242,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get remSwipeDone => 'اسحب لليمين لوضع علامة الإنجاز';
-
-  @override
   String get setRemSection => 'التذكيرات';
 
   @override

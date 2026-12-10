@@ -1214,12 +1214,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String remBadgeLabel(int count) {
-    return '$count lembretes precisam de atenção';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lembretes precisam de atenção',
+      one: '1 lembrete precisa de atenção',
+    );
+    return '$_temp0';
   }
-
-  @override
-  String get remSwipeDone =>
-      'Deslize para a direita para marcar como concluído';
 
   @override
   String get setRemSection => 'Lembretes';
