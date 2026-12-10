@@ -139,28 +139,37 @@ class ItemCard extends StatelessWidget {
                     height: Space.xxxl,
                     clipBehavior: Clip.antiAlias,
                     // Drawn over the photo, so a white one still has an edge.
-                    foregroundDecoration: thumbnail == null
-                        ? null
-                        : BoxDecoration(
-                            border: Border.all(color: scheme.outlineVariant),
-                            borderRadius: BorderRadius.circular(Radii.md),
-                          ),
+                    // Always set: a null one drops a wrapper and would remount
+                    // the switcher below.
+                    foregroundDecoration: BoxDecoration(
+                      border: thumbnail == null
+                          ? null
+                          : Border.all(color: scheme.outlineVariant),
+                      borderRadius: BorderRadius.circular(Radii.md),
+                    ),
                     decoration: BoxDecoration(
                       color: scheme.primaryContainer,
                       borderRadius: BorderRadius.circular(Radii.md),
                     ),
-                    child: thumbnail != null
-                        ? Image.memory(
-                            thumbnail!,
-                            fit: BoxFit.cover,
-                            gaplessPlayback: true,
-                          )
-                        : Icon(
-                            classifierIcon(
-                              categoryIconKey ?? customCategoryIconKey,
+                    child: AnimatedSwitcher(
+                      duration: motionDuration(context, Motion.fast),
+                      child: thumbnail != null
+                          ? SizedBox.expand(
+                              key: const ValueKey('photo'),
+                              child: Image.memory(
+                                thumbnail!,
+                                fit: BoxFit.cover,
+                                gaplessPlayback: true,
+                              ),
+                            )
+                          : Icon(
+                              classifierIcon(
+                                categoryIconKey ?? customCategoryIconKey,
+                              ),
+                              key: const ValueKey('icon'),
+                              color: scheme.primary,
                             ),
-                            color: scheme.primary,
-                          ),
+                    ),
                   ),
                 ),
                 const SizedBox(width: Space.md),

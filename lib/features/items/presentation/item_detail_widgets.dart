@@ -114,30 +114,36 @@ class DetailHero extends ConsumerWidget {
           constraints: const BoxConstraints(maxHeight: maxHeight),
           child: AspectRatio(
             aspectRatio: 4 / 3,
-            child: decoded == null
-                ? null
-                : Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ImageFiltered(
-                        imageFilter: ImageFilter.blur(
-                          sigmaX: 24,
-                          sigmaY: 24,
-                          tileMode: TileMode.clamp,
-                        ),
-                        child: Image(
-                          image: decoded,
-                          fit: BoxFit.cover,
-                          gaplessPlayback: true,
-                        ),
+            child: AnimatedSwitcher(
+              duration: motionDuration(context, Motion.fast),
+              child: decoded == null
+                  ? const SizedBox.expand(key: ValueKey('icon'))
+                  : SizedBox.expand(
+                      key: const ValueKey('photo'),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          ImageFiltered(
+                            imageFilter: ImageFilter.blur(
+                              sigmaX: 24,
+                              sigmaY: 24,
+                              tileMode: TileMode.clamp,
+                            ),
+                            child: Image(
+                              image: decoded,
+                              fit: BoxFit.cover,
+                              gaplessPlayback: true,
+                            ),
+                          ),
+                          Image(
+                            image: decoded,
+                            fit: BoxFit.contain,
+                            gaplessPlayback: true,
+                          ),
+                        ],
                       ),
-                      Image(
-                        image: decoded,
-                        fit: BoxFit.contain,
-                        gaplessPlayback: true,
-                      ),
-                    ],
-                  ),
+                    ),
+            ),
           ),
         ),
       );
