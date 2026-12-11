@@ -153,3 +153,5 @@ codegraph.json
 
 # Rendered Play Store graphics
 /docs/store/graphics/out/
+
+env/teststore.json
