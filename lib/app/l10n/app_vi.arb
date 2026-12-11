@@ -844,6 +844,8 @@
   "paywallBuying": "Đang xử lý giao dịch",
   "paywallPending": "Giao dịch đang chờ xử lý. Premium sẽ bật khi hoàn tất.",
   "paywallFailed": "Chưa mua được. Thử lại sau.",
+  "paywallWelcomeTitle": "Chào mừng đến với Premium",
+  "paywallContinue": "Tiếp tục",
   "restoreDone": "Đã khôi phục Premium.",
   "restoreNone": "Không tìm thấy giao dịch để khôi phục.",
   "restoreFailed": "Khôi phục không thành công. Dữ liệu của bạn không bị thay đổi.",

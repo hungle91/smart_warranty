@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/core/widgets/confetti_burst.dart';
 import 'package:smart_warranty/core/widgets/delayed_progress.dart';
 import 'package:smart_warranty/features/items/presentation/item_serial_row.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_widgets.dart';
@@ -23,6 +26,9 @@ import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
+import 'package:smart_warranty/features/items/presentation/item_saved.dart';
+import 'package:smart_warranty/features/warranty/presentation/status_badge.dart';
+import 'package:smart_warranty/features/warranty/presentation/warranty_meter.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 import 'package:smart_warranty/features/support_directory/domain/support_directory.dart';
@@ -113,6 +119,8 @@ void main() {
     bool seed = false,
     bool open = true,
     bool slowItem = false,
+    ItemCreated? created,
+    bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -171,7 +179,9 @@ void main() {
                 body: Center(
                   child: TextButton(
                     onPressed: () => context.push(
-                      '/item/$id',
+                      created == null
+                          ? '/item/$id'
+                          : '/item/$id?created=${created.name}',
                       extra: seed ? items.firstWhere((i) => i.id == id) : null,
                     ),
                     child: const Text('home'),
@@ -186,6 +196,9 @@ void main() {
           builder: (context, state) => ItemDetailPage(
             itemId: state.pathParameters['id']!,
             initial: state.extra as Item?,
+            created: ItemCreated.fromQuery(
+              state.uri.queryParameters['created'],
+            ),
           ),
         ),
         GoRoute(
@@ -247,8 +260,10 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(textScale),
+              disableAnimations: reduceMotion,
+            ),
             child: child!,
           ),
         ),
@@ -258,6 +273,91 @@ void main() {
     await tester.tap(find.text('home'));
     await tester.pumpAndSettle();
   }
+
+  group('just created', () {
+    final item = Item(
+      id: 'i1',
+      name: 'Tủ lạnh LG',
+      purchaseDate: DateTime(2026, 1, 1),
+      warranty: const WarrantyMonths(24),
+    );
+
+    Future<void> openPage(
+      WidgetTester tester, {
+      ItemCreated? created,
+      bool reduceMotion = false,
+    }) async {
+      await pumpDetail(
+        tester,
+        [item],
+        seed: true,
+        open: false,
+        created: created,
+        reduceMotion: reduceMotion,
+      );
+      await tester.tap(find.text('home'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 110));
+    }
+
+    double badgeScale(WidgetTester tester) => tester
+        .widgetList<Transform>(
+          find.ancestor(
+            of: find.byType(StatusBadge),
+            matching: find.descendant(
+              of: find.byType(WarrantyMeter),
+              matching: find.byType(Transform),
+            ),
+          ),
+        )
+        .map((t) => t.transform.getMaxScaleOnAxis())
+        .fold(1, math.max);
+
+    Finder confetti() => find.descendant(
+      of: find.byType(ConfettiBurst),
+      matching: find.byType(CustomPaint),
+    );
+
+    testWidgets('the first item gets confetti and its status pops', (
+      tester,
+    ) async {
+      await openPage(tester, created: ItemCreated.first);
+      expect(confetti(), findsOneWidget);
+      final scale = badgeScale(tester);
+      expect(scale, greaterThan(1));
+      expect(scale, lessThanOrEqualTo(1.05));
+      await tester.pumpAndSettle();
+      expect(badgeScale(tester), 1);
+    });
+
+    testWidgets('a later new item pops its status without confetti', (
+      tester,
+    ) async {
+      await openPage(tester, created: ItemCreated.item);
+      expect(find.byType(ConfettiBurst), findsNothing);
+      expect(badgeScale(tester), greaterThan(1));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('opened from Home it neither pops nor celebrates', (
+      tester,
+    ) async {
+      await openPage(tester);
+      expect(find.byType(ConfettiBurst), findsNothing);
+      expect(badgeScale(tester), 1);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('with Reduce motion the first item is shown still', (
+      tester,
+    ) async {
+      await openPage(tester, created: ItemCreated.first, reduceMotion: true);
+      expect(confetti(), findsNothing);
+      expect(badgeScale(tester), 1);
+      await tester.pumpAndSettle();
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+  });
 
   group('reminders row', () {
     final created = DateTime.utc(2026, 1, 1);

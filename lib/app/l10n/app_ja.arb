@@ -445,6 +445,8 @@
   "paywallBuying": "購入を処理しています",
   "paywallPending": "購入は保留中です。完了すると Premium が有効になります。",
   "paywallFailed": "購入を完了できませんでした。しばらくしてからもう一度お試しください。",
+  "paywallWelcomeTitle": "Premium へようこそ",
+  "paywallContinue": "続ける",
   "restoreDone": "Premium を復元しました。",
   "restoreNone": "復元できる購入が見つかりません。",
   "restoreFailed": "復元に失敗しました。データは変更されていません。",

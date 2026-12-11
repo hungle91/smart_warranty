@@ -1526,6 +1526,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallFailed => 'Chưa mua được. Thử lại sau.';
 
   @override
+  String get paywallWelcomeTitle => 'Chào mừng đến với Premium';
+
+  @override
+  String get paywallContinue => 'Tiếp tục';
+
+  @override
   String get restoreDone => 'Đã khôi phục Premium.';
 
   @override

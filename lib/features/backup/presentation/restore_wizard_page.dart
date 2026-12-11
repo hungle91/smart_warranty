@@ -7,6 +7,7 @@ import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../application/restore_wizard_controller.dart';
 import '../domain/restore.dart';
+import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/step_progress.dart';
 import 'backup_widgets.dart';
 import '../../../core/widgets/form_widgets.dart';
@@ -112,6 +113,12 @@ class _RestoreWizardPageState extends ConsumerState<RestoreWizardPage> {
       RestoreStage.working => (4, l.restoreAction),
       RestoreStage.done => null,
     };
+    final summary = state.stage == RestoreStage.done ? state.summary : null;
+    // No celebration when something was lost (design 4.4).
+    final celebrate =
+        summary != null &&
+        summary.damaged == 0 &&
+        summary.skippedAttachments == 0;
     return PopScope(
       canPop: !stepsBack && state.stage != RestoreStage.working && !goesHome,
       onPopInvokedWithResult: (didPop, _) {
@@ -127,23 +134,28 @@ class _RestoreWizardPageState extends ConsumerState<RestoreWizardPage> {
           title: Text(l.restoreTitle),
           automaticallyImplyLeading: state.stage != RestoreStage.working,
         ),
-        body: ListView(
-          padding: const EdgeInsets.all(Space.lg),
+        body: Stack(
           children: [
-            if (step != null) ...[
-              StepProgress(current: step.$1, total: 4, label: step.$2),
-              const SizedBox(height: Space.lg),
-            ],
-            switch (state.stage) {
-              RestoreStage.pick => _PickStep(state: state),
-              RestoreStage.password => _PasswordStep(
-                state: state,
-                password: _password,
-              ),
-              RestoreStage.preview => _PreviewStep(state: state),
-              RestoreStage.working => _WorkingStep(state: state),
-              RestoreStage.done => _DoneStep(state: state),
-            },
+            ListView(
+              padding: const EdgeInsets.all(Space.lg),
+              children: [
+                if (step != null) ...[
+                  StepProgress(current: step.$1, total: 4, label: step.$2),
+                  const SizedBox(height: Space.lg),
+                ],
+                switch (state.stage) {
+                  RestoreStage.pick => _PickStep(state: state),
+                  RestoreStage.password => _PasswordStep(
+                    state: state,
+                    password: _password,
+                  ),
+                  RestoreStage.preview => _PreviewStep(state: state),
+                  RestoreStage.working => _WorkingStep(state: state),
+                  RestoreStage.done => _DoneStep(state: state),
+                },
+              ],
+            ),
+            if (celebrate) const Positioned.fill(child: ConfettiBurst()),
           ],
         ),
         bottomNavigationBar: _bar(state, l),

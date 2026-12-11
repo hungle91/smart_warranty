@@ -1518,6 +1518,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallFailed => '購入を完了できませんでした。しばらくしてからもう一度お試しください。';
 
   @override
+  String get paywallWelcomeTitle => 'Premium へようこそ';
+
+  @override
+  String get paywallContinue => '続ける';
+
+  @override
   String get restoreDone => 'Premium を復元しました。';
 
   @override

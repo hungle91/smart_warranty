@@ -445,6 +445,8 @@
   "paywallBuying": "Ihr Kauf wird verarbeitet",
   "paywallPending": "Ihr Kauf steht noch aus. Premium wird aktiviert, sobald er abgeschlossen ist.",
   "paywallFailed": "Der Kauf ist nicht zustande gekommen. Bitte versuchen Sie es später erneut.",
+  "paywallWelcomeTitle": "Willkommen bei Premium",
+  "paywallContinue": "Weiter",
   "restoreDone": "Premium wiederhergestellt.",
   "restoreNone": "Kein Kauf zum Wiederherstellen gefunden.",
   "restoreFailed": "Die Wiederherstellung ist fehlgeschlagen. Ihre Daten wurden nicht geändert.",

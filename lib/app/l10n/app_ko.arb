@@ -445,6 +445,8 @@
   "paywallBuying": "구매를 처리하고 있어요",
   "paywallPending": "구매가 보류 중이에요. 완료되면 Premium이 켜져요.",
   "paywallFailed": "구매가 완료되지 않았어요. 잠시 후 다시 시도해 주세요.",
+  "paywallWelcomeTitle": "Premium에 오신 것을 환영합니다",
+  "paywallContinue": "계속",
   "restoreDone": "Premium을 복원했어요.",
   "restoreNone": "복원할 구매 내역이 없어요.",
   "restoreFailed": "복원하지 못했어요. 데이터는 변경되지 않았어요.",

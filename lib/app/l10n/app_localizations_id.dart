@@ -1561,6 +1561,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywallFailed => 'Pembelian tidak berhasil. Coba lagi nanti.';
 
   @override
+  String get paywallWelcomeTitle => 'Selamat datang di Premium';
+
+  @override
+  String get paywallContinue => 'Lanjut';
+
+  @override
   String get restoreDone => 'Premium dipulihkan.';
 
   @override

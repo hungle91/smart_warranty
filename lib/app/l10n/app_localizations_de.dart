@@ -1580,6 +1580,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Kauf ist nicht zustande gekommen. Bitte versuchen Sie es später erneut.';
 
   @override
+  String get paywallWelcomeTitle => 'Willkommen bei Premium';
+
+  @override
+  String get paywallContinue => 'Weiter';
+
+  @override
   String get restoreDone => 'Premium wiederhergestellt.';
 
   @override

@@ -14,6 +14,7 @@ import 'package:smart_warranty/core/entitlements/entitlement_service.dart';
 import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
+import 'package:smart_warranty/core/widgets/confetti_burst.dart';
 import 'package:smart_warranty/core/widgets/paywall_card.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 
@@ -57,6 +58,7 @@ void main() {
     WidgetTester tester, {
     String? reason = 'ocr_limit',
     bool settle = true,
+    bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = const Size(800, 1800);
     tester.view.devicePixelRatio = 1;
@@ -109,6 +111,11 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
+            child: child!,
+          ),
         ),
       ),
     );
@@ -274,14 +281,67 @@ void main() {
     expect(find.textContaining('Hủy bất cứ lúc nào'), findsNothing);
   });
 
-  testWidgets('a successful purchase returns true', (tester) async {
+  Finder confetti() => find.descendant(
+    of: find.byType(ConfettiBurst),
+    matching: find.byType(CustomPaint),
+  );
+
+  testWidgets('a successful purchase welcomes, then Continue returns true', (
+    tester,
+  ) async {
+    gateway.purchaseResult = const Purchased(PremiumSnapshot(isPremium: true));
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pump();
+    await tester.pump();
+    expect(gateway.purchased, [PremiumPlan.yearly]);
+    expect(find.text('Chào mừng đến với Premium'), findsOneWidget);
+    expect(confetti(), findsOneWidget);
+    expect(find.text('Quét hóa đơn không giới hạn'), findsOneWidget);
+    expect(find.byTooltip('Đóng'), findsNothing);
+    expect(find.text('Khôi phục giao dịch'), findsNothing);
+    expect(result, isNull);
+    expect(
+      tester.getSemantics(find.text('Chào mừng đến với Premium')),
+      isSemantics(isLiveRegion: true, isHeader: true),
+    );
+
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Tiếp tục'));
+    await tester.pumpAndSettle();
+    expect(result, isTrue);
+    expect(find.byType(PaywallPage), findsNothing);
+  });
+
+  testWidgets('going back from the welcome returns true', (tester) async {
     gateway.purchaseResult = const Purchased(PremiumSnapshot(isPremium: true));
     await open(tester);
     await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
     await tester.pumpAndSettle();
-    expect(gateway.purchased, [PremiumPlan.yearly]);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
     expect(result, isTrue);
     expect(find.byType(PaywallPage), findsNothing);
+  });
+
+  testWidgets('with Reduce motion the welcome has no confetti', (tester) async {
+    gateway.purchaseResult = const Purchased(PremiumSnapshot(isPremium: true));
+    await open(tester, reduceMotion: true);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Chào mừng đến với Premium'), findsOneWidget);
+    expect(confetti(), findsNothing);
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  testWidgets('a purchase already owned keeps the paywall', (tester) async {
+    gateway.purchaseResult = const PurchaseAlreadyOwned();
+    await open(tester);
+    await tester.tap(buy('Dùng thử miễn phí 7 ngày'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chưa mua được. Thử lại sau.'), findsOneWidget);
+    expect(find.text('Chào mừng đến với Premium'), findsNothing);
   });
 
   testWidgets('closing returns false', (tester) async {
@@ -377,10 +437,17 @@ void main() {
     expect(find.text('299.000 ₫/năm'), findsOneWidget);
   });
 
-  testWidgets('restoring a purchase returns true', (tester) async {
+  testWidgets('restoring a purchase welcomes without confetti', (tester) async {
     gateway.restoreResult = const PremiumSnapshot(isPremium: true);
     await open(tester);
     await tester.tap(find.text('Khôi phục giao dịch'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Chào mừng đến với Premium'), findsOneWidget);
+    expect(confetti(), findsNothing);
+    expect(result, isNull);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Tiếp tục'));
     await tester.pumpAndSettle();
     expect(result, isTrue);
   });

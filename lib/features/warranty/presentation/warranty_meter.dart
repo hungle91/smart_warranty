@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -20,12 +22,16 @@ class WarrantyMeter extends StatelessWidget {
     required this.purchaseDate,
     required this.locale,
     this.onAddWarranty,
+    this.popStatus = false,
   });
 
   final WarrantyInfo info;
   final DateTime? purchaseDate;
   final String locale;
   final VoidCallback? onAddWarranty;
+
+  /// Pops the status chip once, for an item that was just saved.
+  final bool popStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +109,28 @@ class WarrantyMeter extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        StatusBadge(status: info.status),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(
+                            // Stored per route: scrolled back into view, the
+                            // chip does not pop again.
+                            begin: popStatus && !reduceMotion(context)
+                                ? sweepBegin(
+                                    context,
+                                    'status-pop',
+                                    from: 0.0,
+                                    to: 1.0,
+                                  )
+                                : 1.0,
+                            end: 1,
+                          ),
+                          duration: motionDuration(context, Motion.base),
+                          builder: (context, t, child) => Transform.scale(
+                            scale: 1 + 0.05 * math.sin(math.pi * t),
+                            alignment: AlignmentDirectional.centerStart,
+                            child: child,
+                          ),
+                          child: StatusBadge(status: info.status),
+                        ),
                         const SizedBox(height: Space.xs),
                         // design-tokens 2: 20/28 so it fits one line at 360 dp.
                         Text(

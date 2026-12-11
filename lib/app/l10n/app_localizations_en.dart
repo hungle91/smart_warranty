@@ -1572,6 +1572,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The purchase didn\'t go through. Try again later.';
 
   @override
+  String get paywallWelcomeTitle => 'Welcome to Premium';
+
+  @override
+  String get paywallContinue => 'Continue';
+
+  @override
   String get restoreDone => 'Premium restored.';
 
   @override

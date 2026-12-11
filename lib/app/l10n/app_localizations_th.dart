@@ -1547,6 +1547,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get paywallFailed => 'การซื้อไม่สำเร็จ โปรดลองอีกครั้งภายหลัง';
 
   @override
+  String get paywallWelcomeTitle => 'ยินดีต้อนรับสู่ Premium';
+
+  @override
+  String get paywallContinue => 'ต่อไป';
+
+  @override
   String get restoreDone => 'กู้คืน Premium แล้ว';
 
   @override

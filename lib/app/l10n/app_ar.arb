@@ -445,6 +445,8 @@
   "paywallBuying": "جارٍ معالجة عملية الشراء",
   "paywallPending": "عملية الشراء قيد الانتظار. سيُفعَّل Premium عند اكتمالها.",
   "paywallFailed": "لم تتم عملية الشراء. حاول مرة أخرى لاحقًا.",
+  "paywallWelcomeTitle": "مرحبًا بك في Premium",
+  "paywallContinue": "متابعة",
   "restoreDone": "تمت استعادة Premium.",
   "restoreNone": "لم يتم العثور على عملية شراء لاستعادتها.",
   "restoreFailed": "فشلت الاستعادة. لم تتغير بياناتك.",

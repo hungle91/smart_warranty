@@ -445,6 +445,8 @@
   "paywallBuying": "Satın alma işleniyor",
   "paywallPending": "Satın alma beklemede. Premium, tamamlandığında etkinleşir.",
   "paywallFailed": "Satın alma tamamlanamadı. Lütfen daha sonra tekrar deneyin.",
+  "paywallWelcomeTitle": "Premium'a hoş geldiniz",
+  "paywallContinue": "Devam",
   "restoreDone": "Premium geri yüklendi.",
   "restoreNone": "Geri yüklenecek satın alma bulunamadı.",
   "restoreFailed": "Geri yükleme başarısız oldu. Verileriniz değişmedi.",

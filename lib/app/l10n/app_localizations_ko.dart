@@ -1516,6 +1516,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywallFailed => '구매가 완료되지 않았어요. 잠시 후 다시 시도해 주세요.';
 
   @override
+  String get paywallWelcomeTitle => 'Premium에 오신 것을 환영합니다';
+
+  @override
+  String get paywallContinue => '계속';
+
+  @override
   String get restoreDone => 'Premium을 복원했어요.';
 
   @override

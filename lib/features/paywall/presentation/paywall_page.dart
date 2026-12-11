@@ -6,11 +6,13 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../../core/entitlements/purchases_gateway.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../../core/widgets/side_by_side.dart';
@@ -29,9 +31,14 @@ class PaywallPage extends ConsumerStatefulWidget {
 
 enum _Busy { none, buying, restoring }
 
+enum _Welcome { purchased, restored }
+
 class _PaywallPageState extends ConsumerState<PaywallPage> {
   PremiumPlan? _plan;
   var _busy = _Busy.none;
+
+  /// Set once Premium is on: the page then welcomes and only returns true.
+  _Welcome? _welcome;
   bool get _working => _busy != _Busy.none;
 
   PremiumPackage _selected(List<PremiumPackage> packages) =>
@@ -56,7 +63,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     setState(() => _busy = _Busy.none);
     switch (outcome) {
       case Purchased(:final snapshot) when snapshot.isPremium:
-        context.pop(true);
+        setState(() => _welcome = _Welcome.purchased);
       case PurchaseCancelled():
         break;
       case PurchasePending() || Purchased():
@@ -74,7 +81,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     setState(() => _busy = _Busy.none);
     switch (result) {
       case RestoreResult.restored:
-        context.pop(true);
+        setState(() => _welcome = _Welcome.restored);
       case RestoreResult.none:
         showAppSnackBar(ScaffoldMessenger.of(context), l.restoreNone);
       case RestoreResult.failed:
@@ -84,6 +91,20 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
   @override
   Widget build(BuildContext context) {
+    final welcome = _welcome;
+    if (welcome != null) {
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) context.pop(true);
+        },
+        child: _WelcomeView(
+          reason: widget.reason,
+          confetti: welcome == _Welcome.purchased,
+          onContinue: () => context.pop(true),
+        ),
+      );
+    }
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final offerings = ref.watch(offeringsProvider);
@@ -240,15 +261,7 @@ class _Header extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        CircleAvatar(
-          radius: 32,
-          backgroundColor: theme.colorScheme.primaryContainer,
-          child: Icon(
-            AppIcons.shieldCheck,
-            size: 36,
-            color: theme.colorScheme.primary,
-          ),
-        ),
+        const _Badge(),
         const SizedBox(width: Space.lg),
         Expanded(
           child: Column(
@@ -264,6 +277,94 @@ class _Header extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return CircleAvatar(
+      radius: 32,
+      backgroundColor: scheme.primaryContainer,
+      child: Icon(AppIcons.shieldCheck, size: 36, color: scheme.primary),
+    );
+  }
+}
+
+class _WelcomeView extends StatelessWidget {
+  const _WelcomeView({
+    required this.reason,
+    required this.confetti,
+    required this.onContinue,
+  });
+
+  final BlockReason? reason;
+  final bool confetti;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Scaffold(
+      body: Stack(
+        children: [
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.all(Space.lg),
+                    children: [
+                      const SizedBox(height: Space.xl),
+                      Center(
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(
+                            begin: reduceMotion(context) ? 1 : 0.6,
+                            end: 1,
+                          ),
+                          duration: motionDuration(context, Motion.page),
+                          curve: Motion.curve,
+                          builder: (context, scale, child) =>
+                              Transform.scale(scale: scale, child: child),
+                          child: const _Badge(),
+                        ),
+                      ),
+                      const SizedBox(height: Space.lg),
+                      Semantics(
+                        liveRegion: true,
+                        header: true,
+                        child: Text(
+                          l.paywallWelcomeTitle,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.headlineSmall,
+                        ),
+                      ),
+                      const SizedBox(height: Space.lg),
+                      for (final b in benefitsFor(reason))
+                        _BenefitRow(text: _benefitText(l, b)),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(Space.lg),
+                  child: FilledButton(
+                    style: primaryActionStyle,
+                    onPressed: onContinue,
+                    child: Text(l.paywallContinue),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (confetti) const Positioned.fill(child: ConfettiBurst()),
+        ],
+      ),
     );
   }
 }

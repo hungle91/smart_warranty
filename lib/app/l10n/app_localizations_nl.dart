@@ -1576,6 +1576,12 @@ class AppLocalizationsNl extends AppLocalizations {
       'De aankoop is niet gelukt. Probeer het later opnieuw.';
 
   @override
+  String get paywallWelcomeTitle => 'Welkom bij Premium';
+
+  @override
+  String get paywallContinue => 'Doorgaan';
+
+  @override
   String get restoreDone => 'Premium hersteld.';
 
   @override

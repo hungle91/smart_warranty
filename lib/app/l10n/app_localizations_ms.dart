@@ -1560,6 +1560,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get paywallFailed => 'Pembelian tidak berjaya. Cuba lagi nanti.';
 
   @override
+  String get paywallWelcomeTitle => 'Selamat datang ke Premium';
+
+  @override
+  String get paywallContinue => 'Teruskan';
+
+  @override
   String get restoreDone => 'Premium dipulihkan.';
 
   @override

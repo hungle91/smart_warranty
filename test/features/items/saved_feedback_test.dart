@@ -27,6 +27,7 @@ void main() {
   Future<void> saveForm(
     WidgetTester tester, {
     Item? existing,
+    List<Item> items = const [],
     bool? notificationsAllowed = true,
     Map<String, String> settings = const {},
     int attachmentFailures = 0,
@@ -43,8 +44,12 @@ void main() {
         GoRoute(path: '/', builder: (_, _) => const Scaffold()),
         GoRoute(
           path: '/item/:id',
-          builder: (_, state) =>
-              Scaffold(body: Text('detail ${state.pathParameters['id']}')),
+          builder: (_, state) => Scaffold(
+            body: Text(
+              'detail ${state.pathParameters['id']} '
+              'created=${state.uri.queryParameters['created']}',
+            ),
+          ),
         ),
         GoRoute(
           path: '/edit',
@@ -77,7 +82,7 @@ void main() {
             ]),
           ),
           itemRepositoryProvider.overrideWithValue(
-            FakeItemRepo(existing: existing),
+            FakeItemRepo(existing: existing, items: items),
           ),
           draftStoreProvider.overrideWithValue(FakeDraftStore()),
           classifierRepositoryProvider.overrideWith(
@@ -134,6 +139,16 @@ void main() {
     expect(find.byType(ItemFormPage), findsNothing);
     expect(find.text('Saved Fridge'), findsOneWidget);
     expect(find.text('View'), findsNothing);
+  });
+
+  testWidgets('the first item opens its page as the first', (tester) async {
+    await saveForm(tester);
+    expect(find.textContaining('created=first'), findsOneWidget);
+  });
+
+  testWidgets('a later new item opens its page as created', (tester) async {
+    await saveForm(tester, items: [warranted]);
+    expect(find.textContaining('created=item'), findsOneWidget);
   });
 
   testWidgets('an edit closes back and View opens the item', (tester) async {

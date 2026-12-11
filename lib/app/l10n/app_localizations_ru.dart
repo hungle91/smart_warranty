@@ -1583,6 +1583,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paywallFailed => 'Покупка не удалась. Повторите попытку позже.';
 
   @override
+  String get paywallWelcomeTitle => 'Добро пожаловать в Premium';
+
+  @override
+  String get paywallContinue => 'Далее';
+
+  @override
   String get restoreDone => 'Premium восстановлен.';
 
   @override

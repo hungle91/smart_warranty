@@ -445,6 +445,8 @@
   "paywallBuying": "Je aankoop wordt verwerkt",
   "paywallPending": "Je aankoop is in behandeling. Premium wordt actief zodra deze is voltooid.",
   "paywallFailed": "De aankoop is niet gelukt. Probeer het later opnieuw.",
+  "paywallWelcomeTitle": "Welkom bij Premium",
+  "paywallContinue": "Doorgaan",
   "restoreDone": "Premium hersteld.",
   "restoreNone": "Geen aankoop gevonden om te herstellen.",
   "restoreFailed": "Herstellen mislukt. Je gegevens zijn niet gewijzigd.",

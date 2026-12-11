@@ -1555,6 +1555,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Satın alma tamamlanamadı. Lütfen daha sonra tekrar deneyin.';
 
   @override
+  String get paywallWelcomeTitle => 'Premium\'a hoş geldiniz';
+
+  @override
+  String get paywallContinue => 'Devam';
+
+  @override
   String get restoreDone => 'Premium geri yüklendi.';
 
   @override

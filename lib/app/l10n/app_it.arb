@@ -445,6 +445,8 @@
   "paywallBuying": "Elaborazione dell’acquisto",
   "paywallPending": "Il tuo acquisto è in sospeso. Premium si attiverà al suo completamento.",
   "paywallFailed": "L’acquisto non è andato a buon fine. Riprova più tardi.",
+  "paywallWelcomeTitle": "Benvenuto in Premium",
+  "paywallContinue": "Continua",
   "restoreDone": "Premium ripristinato.",
   "restoreNone": "Nessun acquisto da ripristinare.",
   "restoreFailed": "Il ripristino non è riuscito. I tuoi dati non sono stati modificati.",

@@ -9,6 +9,16 @@ import '../../reminders/presentation/next_reminder_text.dart';
 import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/providers.dart';
 import '../domain/item.dart';
+import '../providers.dart';
+
+/// Told to the detail page [finishItemSave] opens, as `?created=<name>`: a new
+/// item's status pops, and the only live item also gets confetti.
+enum ItemCreated {
+  item,
+  first;
+
+  static ItemCreated? fromQuery(String? value) => values.asNameMap()[value];
+}
 
 /// Attaches the files of a saved item, closes its form, then reports it. A new
 /// item's form gives way to its detail page (design section 13.1).
@@ -43,11 +53,20 @@ Future<void> finishItemSave(
       ];
     });
   }
+  ItemCreated? created;
+  if (isNew && context.mounted) {
+    // The item is saved: a failed count only skips the confetti.
+    final live = await ref
+        .read(itemRepositoryProvider)
+        .countLive()
+        .catchError((Object _) => 0);
+    created = live == 1 ? ItemCreated.first : ItemCreated.item;
+  }
   final path = '/item/${item.id}';
   var onItemPage = false;
   if (context.mounted) {
-    if (isNew && router != null) {
-      router.pushReplacement(path);
+    if (created != null && router != null) {
+      router.pushReplacement('$path?created=${created.name}');
       onItemPage = true;
     } else {
       navigator.pop();

@@ -445,6 +445,8 @@
   "paywallBuying": "Przetwarzanie zakupu",
   "paywallPending": "Zakup oczekuje na realizację. Premium włączy się po jego zakończeniu.",
   "paywallFailed": "Zakup się nie powiódł. Spróbuj ponownie później.",
+  "paywallWelcomeTitle": "Witamy w Premium",
+  "paywallContinue": "Dalej",
   "restoreDone": "Przywrócono Premium.",
   "restoreNone": "Nie znaleziono zakupu do przywrócenia.",
   "restoreFailed": "Przywracanie się nie powiodło. Twoje dane nie zostały zmienione.",

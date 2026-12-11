@@ -16,6 +16,7 @@ import '../features/items/domain/item.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
+import '../features/items/presentation/item_saved.dart';
 import '../features/scan/presentation/code_scan_page.dart';
 import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
@@ -203,6 +204,7 @@ GoRouter createRouter({
           final Item item => item,
           _ => null,
         },
+        created: ItemCreated.fromQuery(state.uri.queryParameters['created']),
       ),
     ),
     _reading(

@@ -1557,6 +1557,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'खरीदारी पूरी नहीं हुई। बाद में फिर से कोशिश करें।';
 
   @override
+  String get paywallWelcomeTitle => 'Premium में आपका स्वागत है';
+
+  @override
+  String get paywallContinue => 'आगे बढ़ें';
+
+  @override
   String get restoreDone => 'Premium पुनर्स्थापित हो गया।';
 
   @override

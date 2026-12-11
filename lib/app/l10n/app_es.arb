@@ -445,6 +445,8 @@
   "paywallBuying": "Procesando su compra",
   "paywallPending": "Su compra está pendiente. Premium se activará cuando se complete.",
   "paywallFailed": "La compra no se realizó. Inténtelo más tarde.",
+  "paywallWelcomeTitle": "Bienvenido a Premium",
+  "paywallContinue": "Continuar",
   "restoreDone": "Premium restaurado.",
   "restoreNone": "No se encontró ninguna compra para restaurar.",
   "restoreFailed": "La restauración falló. Sus datos no se modificaron.",

@@ -10,6 +10,7 @@ import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/default_currency.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/core/widgets/confetti_burst.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
 import 'package:smart_warranty/features/backup/application/restore_service.dart';
 import 'package:smart_warranty/features/backup/domain/restore.dart';
@@ -290,6 +291,7 @@ void main() {
     expect(find.text('6 items already here were skipped'), findsOneWidget);
     expect(find.text('2 files could not be restored'), findsOneWidget);
     expect(find.textContaining('damaged records'), findsNothing);
+    expect(find.byType(ConfettiBurst), findsNothing);
     expect(
       find.descendant(
         of: find.byType(ResultHero),
@@ -333,6 +335,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Restored 18 items'), findsOneWidget);
     expect(find.text('3 damaged records cannot be restored'), findsOneWidget);
+    expect(find.byType(ConfettiBurst), findsNothing);
+  });
+
+  testWidgets('a restore that lost nothing celebrates', (tester) async {
+    reader.results.add(Ok(_session()));
+    service.result = const Ok(
+      RestoreSummary(added: 0, replaced: 2, skipped: 6, skippedAttachments: 0),
+    );
+    await pump(tester);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfettiBurst), findsOneWidget);
   });
 
   testWidgets('restoring shows how many files are done', (tester) async {

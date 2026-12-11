@@ -445,6 +445,8 @@
   "paywallBuying": "Memproses pembelian Anda",
   "paywallPending": "Pembelian Anda sedang menunggu. Premium aktif setelah selesai.",
   "paywallFailed": "Pembelian tidak berhasil. Coba lagi nanti.",
+  "paywallWelcomeTitle": "Selamat datang di Premium",
+  "paywallContinue": "Lanjut",
   "restoreDone": "Premium dipulihkan.",
   "restoreNone": "Tidak ada pembelian yang bisa dipulihkan.",
   "restoreFailed": "Pemulihan gagal. Data Anda tidak berubah.",

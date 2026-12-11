@@ -1575,6 +1575,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paywallFailed => 'La compra no se realizó. Inténtelo más tarde.';
 
   @override
+  String get paywallWelcomeTitle => 'Bienvenido a Premium';
+
+  @override
+  String get paywallContinue => 'Continuar';
+
+  @override
   String get restoreDone => 'Premium restaurado.';
 
   @override

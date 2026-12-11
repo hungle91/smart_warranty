@@ -1512,6 +1512,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallFailed => '购买未能完成。请稍后重试。';
 
   @override
+  String get paywallWelcomeTitle => '欢迎使用 Premium';
+
+  @override
+  String get paywallContinue => '继续';
+
+  @override
   String get restoreDone => '已恢复 Premium。';
 
   @override
@@ -4177,6 +4183,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get paywallFailed => '購買未成功。請稍後再試。';
+
+  @override
+  String get paywallWelcomeTitle => '歡迎使用 Premium';
+
+  @override
+  String get paywallContinue => '繼續';
 
   @override
   String get restoreDone => '已還原 Premium。';

@@ -1593,6 +1593,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paywallFailed => 'لم تتم عملية الشراء. حاول مرة أخرى لاحقًا.';
 
   @override
+  String get paywallWelcomeTitle => 'مرحبًا بك في Premium';
+
+  @override
+  String get paywallContinue => 'متابعة';
+
+  @override
   String get restoreDone => 'تمت استعادة Premium.';
 
   @override

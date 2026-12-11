@@ -445,6 +445,8 @@
   "paywallBuying": "正在处理你的购买",
   "paywallPending": "你的购买正在处理中。完成后将自动开启 Premium。",
   "paywallFailed": "购买未能完成。请稍后重试。",
+  "paywallWelcomeTitle": "欢迎使用 Premium",
+  "paywallContinue": "继续",
   "restoreDone": "已恢复 Premium。",
   "restoreNone": "未找到可恢复的购买记录。",
   "restoreFailed": "恢复失败。你的数据没有被更改。",

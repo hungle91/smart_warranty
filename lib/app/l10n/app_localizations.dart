@@ -2690,6 +2690,18 @@ abstract class AppLocalizations {
   /// **'The purchase didn\'t go through. Try again later.'**
   String get paywallFailed;
 
+  /// No description provided for @paywallWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Premium'**
+  String get paywallWelcomeTitle;
+
+  /// No description provided for @paywallContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get paywallContinue;
+
   /// No description provided for @restoreDone.
   ///
   /// In en, this message translates to:

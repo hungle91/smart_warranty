@@ -1073,6 +1073,8 @@
   "paywallBuying": "Processing your purchase",
   "paywallPending": "Your purchase is pending. Premium turns on once it completes.",
   "paywallFailed": "The purchase didn't go through. Try again later.",
+  "paywallWelcomeTitle": "Welcome to Premium",
+  "paywallContinue": "Continue",
   "restoreDone": "Premium restored.",
   "restoreNone": "No purchase found to restore.",
   "restoreFailed": "The restore failed. Your data was not changed.",

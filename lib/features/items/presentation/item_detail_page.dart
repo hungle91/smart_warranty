@@ -11,6 +11,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/destructive.dart';
 import '../../../core/widgets/error_state.dart';
@@ -41,19 +42,28 @@ import '../../scan/providers.dart';
 import '../providers.dart';
 import 'item_delete_flow.dart';
 import 'item_detail_widgets.dart';
+import 'item_saved.dart';
 import 'item_serial_row.dart';
 import 'item_share_text.dart';
 
 enum _MenuAction { duplicate, share, delete }
 
 class ItemDetailPage extends ConsumerStatefulWidget {
-  const ItemDetailPage({super.key, required this.itemId, this.initial});
+  const ItemDetailPage({
+    super.key,
+    required this.itemId,
+    this.initial,
+    this.created,
+  });
 
   final String itemId;
 
   /// The item as the list showed it, drawn until the stored one loads so the
   /// first frame already holds the Hero the list card flies into.
   final Item? initial;
+
+  /// Set when the item was just saved, never when it is opened again.
+  final ItemCreated? created;
 
   @override
   ConsumerState<ItemDetailPage> createState() => _ItemDetailPageState();
@@ -104,6 +114,18 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final page = _page(context);
+    if (widget.created != ItemCreated.first) return page;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        page,
+        const Positioned.fill(child: ConfettiBurst()),
+      ],
+    );
+  }
+
+  Widget _page(BuildContext context) {
     final l = AppLocalizations.of(context);
     final leaving = _leaving;
     if (leaving != null) return _content(context, leaving);
@@ -260,6 +282,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             info: info,
             purchaseDate: item.purchaseDate,
             locale: locale,
+            popStatus: widget.created != null,
             onAddWarranty: () => context.push('/item/${item.id}/edit'),
           ),
           if (receipt != null || hotline != null) ...[

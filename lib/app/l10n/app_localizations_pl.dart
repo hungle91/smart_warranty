@@ -1584,6 +1584,12 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zakup się nie powiódł. Spróbuj ponownie później.';
 
   @override
+  String get paywallWelcomeTitle => 'Witamy w Premium';
+
+  @override
+  String get paywallContinue => 'Dalej';
+
+  @override
   String get restoreDone => 'Przywrócono Premium.';
 
   @override

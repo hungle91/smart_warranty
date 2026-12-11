@@ -445,6 +445,8 @@
   "paywallBuying": "Обработка покупки",
   "paywallPending": "Покупка в обработке. Premium включится после её завершения.",
   "paywallFailed": "Покупка не удалась. Повторите попытку позже.",
+  "paywallWelcomeTitle": "Добро пожаловать в Premium",
+  "paywallContinue": "Далее",
   "restoreDone": "Premium восстановлен.",
   "restoreNone": "Покупок для восстановления не найдено.",
   "restoreFailed": "Не удалось восстановить. Ваши данные не изменены.",
