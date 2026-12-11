@@ -783,6 +783,8 @@
   "wizardBasicHint": "O nome e a garantia bastam para guardar.",
   "wizardAttachHint": "Uma foto do recibo facilita acionar a garantia.",
   "wizardOptionalHint": "Opcional. Pode preencher mais tarde.",
+  "detailSectionEmpty": "Ainda sem informações",
+  "detailSectionAdd": "Adicionar",
   "codeOpenExisting": "Abrir item existente",
   "codeKeepCode": "Usar este código mesmo assim",
   "noWarrantyTitle": "Ainda sem prazo de garantia",

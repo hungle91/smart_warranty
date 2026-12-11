@@ -15,6 +15,7 @@ import '../features/household/presentation/household_page.dart';
 import '../features/items/domain/item.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
+import '../features/items/application/item_form_state.dart';
 import '../features/items/presentation/item_form_page.dart';
 import '../features/scan/presentation/code_scan_page.dart';
 import '../features/scan/presentation/scan_review_page.dart';
@@ -218,8 +219,10 @@ GoRouter createRouter({
     ),
     _reading(
       path: '/item/:id/edit',
-      builder: (context, state) =>
-          ItemFormPage(itemId: state.pathParameters['id']),
+      builder: (context, state) => ItemFormPage(
+        itemId: state.pathParameters['id'],
+        focus: ItemField.values.asNameMap()[state.uri.queryParameters['focus']],
+      ),
     ),
     GoRoute(
       path: '/attachment/:id',

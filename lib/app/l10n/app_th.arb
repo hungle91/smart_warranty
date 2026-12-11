@@ -783,6 +783,8 @@
   "wizardBasicHint": "มีชื่อและการรับประกันก็บันทึกได้แล้ว",
   "wizardAttachHint": "รูปใบเสร็จช่วยให้เคลมประกันได้ง่ายขึ้น",
   "wizardOptionalHint": "ไม่บังคับ กรอกภายหลังได้",
+  "detailSectionEmpty": "ยังไม่มีข้อมูล",
+  "detailSectionAdd": "เพิ่ม",
   "codeOpenExisting": "เปิดรายการที่มีอยู่",
   "codeKeepCode": "ใช้รหัสนี้ต่อไป",
   "noWarrantyTitle": "ยังไม่มีระยะเวลารับประกัน",

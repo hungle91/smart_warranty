@@ -2636,6 +2636,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wizardOptionalHint => '선택 사항입니다. 나중에 입력할 수 있습니다.';
 
   @override
+  String get detailSectionEmpty => '아직 정보가 없습니다';
+
+  @override
+  String get detailSectionAdd => '추가';
+
+  @override
   String get codeOpenExisting => '저장된 물품 열기';
 
   @override

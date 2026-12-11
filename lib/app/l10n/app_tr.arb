@@ -783,6 +783,8 @@
   "wizardBasicHint": "Kaydetmek için ad ve garanti yeterli.",
   "wizardAttachHint": "Fiş fotoğrafı garanti talebini kolaylaştırır.",
   "wizardOptionalHint": "İsteğe bağlı. Daha sonra doldurabilirsiniz.",
+  "detailSectionEmpty": "Henüz bilgi yok",
+  "detailSectionAdd": "Ekle",
   "codeOpenExisting": "Mevcut eşyayı aç",
   "codeKeepCode": "Yine de bu kodu kullan",
   "noWarrantyTitle": "Henüz garanti süresi yok",

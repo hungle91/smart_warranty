@@ -783,6 +783,8 @@
   "wizardBasicHint": "Nama dan waranti sudah cukup untuk menyimpan.",
   "wizardAttachHint": "Foto resit memudahkan tuntutan waranti.",
   "wizardOptionalHint": "Pilihan. Anda boleh mengisinya kemudian.",
+  "detailSectionEmpty": "Belum ada maklumat",
+  "detailSectionAdd": "Tambah",
   "codeOpenExisting": "Buka barang sedia ada",
   "codeKeepCode": "Tetap guna kod ini",
   "noWarrantyTitle": "Tiada tempoh waranti lagi",

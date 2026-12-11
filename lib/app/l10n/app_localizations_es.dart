@@ -2784,6 +2784,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wizardOptionalHint => 'Opcional. Puedes rellenarlo más tarde.';
 
   @override
+  String get detailSectionEmpty => 'Aún no hay datos';
+
+  @override
+  String get detailSectionAdd => 'Añadir';
+
+  @override
   String get codeOpenExisting => 'Abrir artículo existente';
 
   @override

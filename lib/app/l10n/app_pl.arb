@@ -783,6 +783,8 @@
   "wizardBasicHint": "Do zapisania wystarczą nazwa i gwarancja.",
   "wizardAttachHint": "Zdjęcie paragonu ułatwia reklamację gwarancyjną.",
   "wizardOptionalHint": "Opcjonalne. Możesz uzupełnić to później.",
+  "detailSectionEmpty": "Brak informacji",
+  "detailSectionAdd": "Dodaj",
   "codeOpenExisting": "Otwórz zapisany przedmiot",
   "codeKeepCode": "Mimo to użyj tego kodu",
   "noWarrantyTitle": "Brak okresu gwarancji",

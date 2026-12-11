@@ -783,6 +783,8 @@
   "wizardBasicHint": "الاسم والضمان يكفيان للحفظ.",
   "wizardAttachHint": "صورة الإيصال تسهّل طلب الضمان.",
   "wizardOptionalHint": "اختياري. يمكنك تعبئته لاحقًا.",
+  "detailSectionEmpty": "لا توجد تفاصيل بعد",
+  "detailSectionAdd": "إضافة",
   "codeOpenExisting": "فتح الغرض الموجود",
   "codeKeepCode": "استخدام هذا الرمز على أي حال",
   "noWarrantyTitle": "لا توجد مدة ضمان بعد",

@@ -783,6 +783,8 @@
   "wizardBasicHint": "Nama dan garansi sudah cukup untuk menyimpan.",
   "wizardAttachHint": "Foto struk memudahkan klaim garansi.",
   "wizardOptionalHint": "Opsional. Anda bisa mengisinya nanti.",
+  "detailSectionEmpty": "Belum ada informasi",
+  "detailSectionAdd": "Tambah",
   "codeOpenExisting": "Buka barang yang ada",
   "codeKeepCode": "Tetap gunakan kode ini",
   "noWarrantyTitle": "Belum ada masa garansi",

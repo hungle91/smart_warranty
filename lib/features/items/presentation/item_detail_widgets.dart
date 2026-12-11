@@ -9,6 +9,7 @@ import '../../../app/theme/comfort.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/widgets/form_widgets.dart';
 import 'item_card.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/presentation/attachment_labels.dart';
@@ -173,27 +174,82 @@ class DetailHero extends ConsumerWidget {
   }
 }
 
-class DetailSectionTitle extends StatelessWidget {
-  const DetailSectionTitle(this.text, {super.key, this.trailing});
+/// One group of facts under the same title and icon as its card in the item
+/// form. With no rows it says so and offers [onAdd], so a sparse item shows
+/// what can still be filled in.
+class DetailSection extends StatelessWidget {
+  const DetailSection({
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.rows,
+    required this.onAdd,
+  });
 
-  final String text;
-  final Widget? trailing;
+  final String title;
+  final IconData icon;
+  final List<Widget> rows;
+  final VoidCallback onAdd;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: Space.xl, bottom: Space.sm),
-    child: Row(
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return FormCard(
+      title: title,
+      icon: icon,
       children: [
-        Expanded(
-          child: Text(text, style: Theme.of(context).textTheme.titleMedium),
-        ),
-        ?trailing,
+        if (rows.isEmpty)
+          // One node naming the section: three bare "Add" buttons would be
+          // indistinguishable to a screen reader.
+          Semantics(
+            button: true,
+            label: '$title: ${l.detailSectionEmpty}. ${l.detailSectionAdd}',
+            onTap: onAdd,
+            excludeSemantics: true,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(Radii.md),
+              onTap: onAdd,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: Space.xxxl),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l.detailSectionEmpty,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: Space.md),
+                    Text(
+                      l.detailSectionAdd,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          )
+        else
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, row) in rows.indexed) ...[
+                if (i > 0) const Divider(height: 1),
+                row,
+              ],
+            ],
+          ),
       ],
-    ),
-  );
+    );
+  }
 }
 
-/// The purchase and product facts in one card, rows split by dividers (design 07).
+/// Rows that open other screens, split by dividers.
 class DetailInfoCard extends StatelessWidget {
   const DetailInfoCard({
     super.key,

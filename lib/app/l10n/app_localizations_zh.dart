@@ -2614,6 +2614,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wizardOptionalHint => '选填，可以稍后再填。';
 
   @override
+  String get detailSectionEmpty => '暂无信息';
+
+  @override
+  String get detailSectionAdd => '添加';
+
+  @override
   String get codeOpenExisting => '打开已有物品';
 
   @override
@@ -5296,6 +5302,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get wizardOptionalHint => '選填，可以稍後再填。';
+
+  @override
+  String get detailSectionEmpty => '尚無資訊';
+
+  @override
+  String get detailSectionAdd => '新增';
 
   @override
   String get codeOpenExisting => '開啟已有物品';

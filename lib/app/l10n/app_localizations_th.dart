@@ -2697,6 +2697,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get wizardOptionalHint => 'ไม่บังคับ กรอกภายหลังได้';
 
   @override
+  String get detailSectionEmpty => 'ยังไม่มีข้อมูล';
+
+  @override
+  String get detailSectionAdd => 'เพิ่ม';
+
+  @override
   String get codeOpenExisting => 'เปิดรายการที่มีอยู่';
 
   @override

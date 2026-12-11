@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/core/widgets/confetti_burst.dart';
 import 'package:smart_warranty/core/widgets/delayed_progress.dart';
+import 'package:smart_warranty/core/widgets/form_widgets.dart';
 import 'package:smart_warranty/features/items/presentation/item_serial_row.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_widgets.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
@@ -209,8 +210,14 @@ void main() {
         ),
         GoRoute(
           path: '/item/:id/edit',
-          builder: (context, state) =>
-              Scaffold(body: Text('edit ${state.pathParameters['id']}')),
+          builder: (context, state) => Scaffold(
+            body: Column(
+              children: [
+                Text('edit ${state.pathParameters['id']}'),
+                Text('focus ${state.uri.queryParameters['focus']}'),
+              ],
+            ),
+          ),
         ),
         GoRoute(
           path: '/item/:id/support',
@@ -764,34 +771,56 @@ void main() {
       expect(find.text('Ảnh & giấy tờ (2)'), findsOneWidget);
     });
 
-    testWidgets('purchase and product facts share one card, no headings', (
+    testWidgets('facts sit in the same titled groups as the form', (
       tester,
     ) async {
       await pumpDetail(tester, [
         item(purchase: DateTime.utc(2026, 1, 31), serial: 'SN-0001234'),
       ]);
-      final card = find.byType(DetailInfoCard).first;
+      Finder section(String title) => find.ancestor(
+        of: find.text(title),
+        matching: find.byType(DetailSection),
+      );
       for (final text in ['31/01/2026', 'Điện Máy Xanh', 'HD-0098214']) {
         expect(
-          find.descendant(of: card, matching: find.text(text)),
+          find.descendant(of: section('Mua hàng'), matching: find.text(text)),
+          findsOneWidget,
+        );
+      }
+      final product = section('Chi tiết sản phẩm');
+      for (final text in ['LG', 'GN-D', '893123']) {
+        expect(
+          find.descendant(of: product, matching: find.text(text)),
           findsOneWidget,
         );
       }
       expect(
-        find.descendant(of: card, matching: find.byType(SerialRow)),
+        find.descendant(of: product, matching: find.byType(SerialRow)),
         findsOneWidget,
       );
-      expect(find.text('Mua hàng'), findsNothing);
-      expect(find.text('Sản phẩm'), findsNothing);
     });
 
-    testWidgets('empty sections are not drawn', (tester) async {
+    testWidgets('an empty group says so and opens the edit form', (
+      tester,
+    ) async {
       await pumpDetail(tester, [const Item(id: 'i1', name: 'Quạt')]);
-      expect(find.text('Mua hàng'), findsNothing);
-      expect(find.text('Sản phẩm'), findsNothing);
+      for (final title in [
+        'Mua hàng',
+        'Danh mục & phòng',
+        'Chi tiết sản phẩm',
+      ]) {
+        expect(find.text(title), findsOneWidget);
+      }
+      expect(find.text('Chưa điền thông tin'), findsNWidgets(3));
       expect(find.text('Ghi chú'), findsNothing);
       expect(find.text('Ảnh & giấy tờ (0)'), findsOneWidget);
       expect(find.byType(AddFileTile), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Thêm').last);
+      await tester.tap(find.text('Thêm').last);
+      await tester.pumpAndSettle();
+      expect(find.text('edit i1'), findsOneWidget);
+      expect(find.text('focus brand'), findsOneWidget);
     });
 
     testWidgets('the add tile is gone once the item has files', (tester) async {
@@ -810,7 +839,7 @@ void main() {
       expect(
         find.ancestor(
           of: find.text('Mua cùng bếp từ'),
-          matching: find.byType(Card),
+          matching: find.byType(FormCard),
         ),
         findsOneWidget,
       );

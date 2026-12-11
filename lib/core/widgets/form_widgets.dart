@@ -158,7 +158,8 @@ class LabeledField extends StatelessWidget {
 }
 
 /// White rounded section with a title (design e1 shadow, light theme only).
-/// [icon] is decoration beside the title; [hint] is one line under it.
+/// [icon] is decoration beside the title; [hint] is one line under it;
+/// [trailing] is a control at the end of the title row.
 class FormCard extends StatelessWidget {
   const FormCard({
     super.key,
@@ -166,12 +167,14 @@ class FormCard extends StatelessWidget {
     required this.children,
     this.icon,
     this.hint,
+    this.trailing,
   });
 
   final String title;
   final List<Widget> children;
   final IconData? icon;
   final String? hint;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -214,6 +217,7 @@ class FormCard extends StatelessWidget {
                   Expanded(
                     child: Text(title, style: theme.textTheme.titleMedium),
                   ),
+                  ?trailing,
                 ],
               ),
               if (hint != null) ...[

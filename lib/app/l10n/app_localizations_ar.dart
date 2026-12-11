@@ -2740,6 +2740,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wizardOptionalHint => 'اختياري. يمكنك تعبئته لاحقًا.';
 
   @override
+  String get detailSectionEmpty => 'لا توجد تفاصيل بعد';
+
+  @override
+  String get detailSectionAdd => 'إضافة';
+
+  @override
   String get codeOpenExisting => 'فتح الغرض الموجود';
 
   @override

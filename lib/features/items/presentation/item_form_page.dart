@@ -54,10 +54,18 @@ import '../../scan/domain/serial_from_code.dart';
 import '../../scan/presentation/code_flow.dart';
 
 class ItemFormPage extends ConsumerWidget {
-  const ItemFormPage({super.key, this.itemId, this.fromScan = false});
+  const ItemFormPage({
+    super.key,
+    this.itemId,
+    this.fromScan = false,
+    this.focus,
+  });
 
   final String? itemId;
   final bool fromScan;
+
+  /// The field to scroll to and focus once the form is up.
+  final ItemField? focus;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -73,7 +81,7 @@ class ItemFormPage extends ConsumerWidget {
             child: ErrorState(onRetry: () => ref.invalidate(itemProvider(id))),
           ),
           data: (result) => switch (result) {
-            Ok(:final value) => ItemFormBody(base: value),
+            Ok(:final value) => ItemFormBody(base: value, focus: focus),
             Err(:final failure) => _LoadError(
               child: switch (failure) {
                 CryptoFailure() => DeadEndState(message: l.loadErrCrypto),
@@ -166,10 +174,16 @@ class _LoadError extends StatelessWidget {
 }
 
 class ItemFormBody extends ConsumerStatefulWidget {
-  const ItemFormBody({super.key, required this.base, this.fromScan = false});
+  const ItemFormBody({
+    super.key,
+    required this.base,
+    this.fromScan = false,
+    this.focus,
+  });
 
   final Item? base;
   final bool fromScan;
+  final ItemField? focus;
 
   @override
   ConsumerState<ItemFormBody> createState() => _ItemFormBodyState();
@@ -220,6 +234,8 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     _syncText(initial);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _offerDraft());
+    final focus = widget.focus;
+    if (focus != null) _reveal(focus);
     if (widget.fromScan) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _attachScanned());
     }

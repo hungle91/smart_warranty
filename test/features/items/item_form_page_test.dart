@@ -49,6 +49,7 @@ void main() {
     Size size = const Size(800, 2400),
     bool disableAnimations = false,
     CameraPermission camera = CameraPermission.granted,
+    ItemField? focus,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -93,7 +94,7 @@ void main() {
               body: TextButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => ItemFormPage(itemId: itemId),
+                    builder: (_) => ItemFormPage(itemId: itemId, focus: focus),
                   ),
                 ),
                 child: const Text('open'),
@@ -217,6 +218,21 @@ void main() {
       expect(focused(tester, 'Tên đồ'), isTrue);
       expect(repo.updated, isEmpty);
       await flushDraftTimer(tester);
+    });
+
+    testWidgets('opened for one group, it scrolls there and focuses it', (
+      tester,
+    ) async {
+      await openForm(
+        tester,
+        size: phone,
+        itemId: 'i1',
+        existing: const Item(id: 'i1', name: 'Tủ'),
+        focus: ItemField.brand,
+      );
+      expect(field('Hãng').hitTestable(), findsOneWidget);
+      expect(focused(tester, 'Hãng'), isTrue);
+      expect(field('Tên đồ').hitTestable(), findsNothing);
     });
 
     testWidgets('reduce motion shortens the scroll to the error', (

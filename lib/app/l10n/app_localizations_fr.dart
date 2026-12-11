@@ -2790,6 +2790,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Facultatif. Vous pourrez le remplir plus tard.';
 
   @override
+  String get detailSectionEmpty => 'Aucune information pour l’instant';
+
+  @override
+  String get detailSectionAdd => 'Ajouter';
+
+  @override
   String get codeOpenExisting => 'Ouvrir l’objet existant';
 
   @override

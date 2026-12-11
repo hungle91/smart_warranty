@@ -4718,6 +4718,18 @@ abstract class AppLocalizations {
   /// **'Optional. You can fill this in later.'**
   String get wizardOptionalHint;
 
+  /// No description provided for @detailSectionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No details yet'**
+  String get detailSectionEmpty;
+
+  /// No description provided for @detailSectionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get detailSectionAdd;
+
   /// No description provided for @codeOpenExisting.
   ///
   /// In en, this message translates to:

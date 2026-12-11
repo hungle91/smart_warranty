@@ -2636,6 +2636,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wizardOptionalHint => '任意です。あとで入力できます。';
 
   @override
+  String get detailSectionEmpty => 'まだ情報がありません';
+
+  @override
+  String get detailSectionAdd => '追加';
+
+  @override
   String get codeOpenExisting => '登録済みの持ち物を開く';
 
   @override

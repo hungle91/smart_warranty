@@ -1681,6 +1681,8 @@
   "wizardBasicHint": "A name and the warranty are enough to save.",
   "wizardAttachHint": "A photo of the receipt makes a warranty claim easier.",
   "wizardOptionalHint": "Optional. You can fill this in later.",
+  "detailSectionEmpty": "No details yet",
+  "detailSectionAdd": "Add",
   "codeOpenExisting": "Open existing item",
   "codeKeepCode": "Use this code anyway",
   "noWarrantyTitle": "No warranty period yet",

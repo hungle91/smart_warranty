@@ -2774,6 +2774,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get wizardOptionalHint => 'Optioneel. Je kunt dit later invullen.';
 
   @override
+  String get detailSectionEmpty => 'Nog geen gegevens';
+
+  @override
+  String get detailSectionAdd => 'Toevoegen';
+
+  @override
   String get codeOpenExisting => 'Bestaand item openen';
 
   @override

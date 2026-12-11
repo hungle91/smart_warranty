@@ -2710,6 +2710,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'İsteğe bağlı. Daha sonra doldurabilirsiniz.';
 
   @override
+  String get detailSectionEmpty => 'Henüz bilgi yok';
+
+  @override
+  String get detailSectionAdd => 'Ekle';
+
+  @override
   String get codeOpenExisting => 'Mevcut eşyayı aç';
 
   @override

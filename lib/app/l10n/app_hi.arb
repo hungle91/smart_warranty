@@ -783,6 +783,8 @@
   "wizardBasicHint": "सहेजने के लिए नाम और वारंटी काफ़ी हैं।",
   "wizardAttachHint": "रसीद की फ़ोटो से वारंटी का दावा आसान होता है।",
   "wizardOptionalHint": "वैकल्पिक। आप इसे बाद में भर सकते हैं।",
+  "detailSectionEmpty": "अभी कोई जानकारी नहीं",
+  "detailSectionAdd": "जोड़ें",
   "codeOpenExisting": "मौजूदा वस्तु खोलें",
   "codeKeepCode": "फिर भी यह कोड इस्तेमाल करें",
   "noWarrantyTitle": "अभी वारंटी अवधि नहीं है",

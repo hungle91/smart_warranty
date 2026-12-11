@@ -783,6 +783,8 @@
   "wizardBasicHint": "有名称和保修期就可以保存。",
   "wizardAttachHint": "有小票照片，申请保修更方便。",
   "wizardOptionalHint": "选填，可以稍后再填。",
+  "detailSectionEmpty": "暂无信息",
+  "detailSectionAdd": "添加",
   "codeOpenExisting": "打开已有物品",
   "codeKeepCode": "仍使用此码",
   "noWarrantyTitle": "尚未填写保修期限",

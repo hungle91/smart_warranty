@@ -2676,6 +2676,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wizardOptionalHint => 'Không bắt buộc. Bạn có thể điền sau.';
 
   @override
+  String get detailSectionEmpty => 'Chưa điền thông tin';
+
+  @override
+  String get detailSectionAdd => 'Thêm';
+
+  @override
   String get codeOpenExisting => 'Mở đồ đã có';
 
   @override

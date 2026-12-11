@@ -2756,6 +2756,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wizardOptionalHint => 'Необязательно. Можно заполнить позже.';
 
   @override
+  String get detailSectionEmpty => 'Пока нет данных';
+
+  @override
+  String get detailSectionAdd => 'Добавить';
+
+  @override
   String get codeOpenExisting => 'Открыть сохранённую вещь';
 
   @override

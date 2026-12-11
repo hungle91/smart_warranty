@@ -2761,6 +2761,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get wizardOptionalHint => 'Opcjonalne. Możesz uzupełnić to później.';
 
   @override
+  String get detailSectionEmpty => 'Brak informacji';
+
+  @override
+  String get detailSectionAdd => 'Dodaj';
+
+  @override
   String get codeOpenExisting => 'Otwórz zapisany przedmiot';
 
   @override

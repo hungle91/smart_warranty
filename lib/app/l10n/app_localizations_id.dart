@@ -2719,6 +2719,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get wizardOptionalHint => 'Opsional. Anda bisa mengisinya nanti.';
 
   @override
+  String get detailSectionEmpty => 'Belum ada informasi';
+
+  @override
+  String get detailSectionAdd => 'Tambah';
+
+  @override
   String get codeOpenExisting => 'Buka barang yang ada';
 
   @override

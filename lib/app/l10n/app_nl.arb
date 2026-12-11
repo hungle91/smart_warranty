@@ -783,6 +783,8 @@
   "wizardBasicHint": "Een naam en de garantie zijn genoeg om op te slaan.",
   "wizardAttachHint": "Een foto van de bon maakt een garantieclaim makkelijker.",
   "wizardOptionalHint": "Optioneel. Je kunt dit later invullen.",
+  "detailSectionEmpty": "Nog geen gegevens",
+  "detailSectionAdd": "Toevoegen",
   "codeOpenExisting": "Bestaand item openen",
   "codeKeepCode": "Deze code toch gebruiken",
   "noWarrantyTitle": "Nog geen garantieperiode",

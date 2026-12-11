@@ -783,6 +783,8 @@
   "wizardBasicHint": "Name und Garantie reichen zum Speichern.",
   "wizardAttachHint": "Ein Foto des Belegs erleichtert den Garantiefall.",
   "wizardOptionalHint": "Optional. Du kannst das später ausfüllen.",
+  "detailSectionEmpty": "Noch keine Angaben",
+  "detailSectionAdd": "Hinzufügen",
   "codeOpenExisting": "Vorhandenen Gegenstand öffnen",
   "codeKeepCode": "Code trotzdem verwenden",
   "noWarrantyTitle": "Noch keine Garantiedauer",

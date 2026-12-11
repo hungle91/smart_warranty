@@ -1261,6 +1261,8 @@
   "wizardBasicHint": "Chỉ cần tên và thời hạn bảo hành là đủ để lưu.",
   "wizardAttachHint": "Ảnh hóa đơn giúp bạn yêu cầu bảo hành dễ hơn.",
   "wizardOptionalHint": "Không bắt buộc. Bạn có thể điền sau.",
+  "detailSectionEmpty": "Chưa điền thông tin",
+  "detailSectionAdd": "Thêm",
   "codeOpenExisting": "Mở đồ đã có",
   "codeKeepCode": "Vẫn dùng mã này",
   "noWarrantyTitle": "Chưa có thời hạn bảo hành",

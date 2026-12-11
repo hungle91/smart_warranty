@@ -783,6 +783,8 @@
   "wizardBasicHint": "Nome e garanzia bastano per salvare.",
   "wizardAttachHint": "Una foto dello scontrino semplifica la richiesta di garanzia.",
   "wizardOptionalHint": "Facoltativo. Puoi compilarlo più tardi.",
+  "detailSectionEmpty": "Ancora nessuna informazione",
+  "detailSectionAdd": "Aggiungi",
   "codeOpenExisting": "Apri l’oggetto esistente",
   "codeKeepCode": "Usa comunque questo codice",
   "noWarrantyTitle": "Nessun periodo di garanzia",

@@ -15,6 +15,7 @@ import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/destructive.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -35,6 +36,7 @@ import '../../taxonomy/providers.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../../warranty/presentation/warranty_meter.dart';
 import '../../warranty/providers.dart';
+import '../application/item_form_state.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../../scan/presentation/capture_source.dart';
@@ -213,15 +215,10 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
       if (_has(item.retailer)) (l.fieldRetailer, item.retailer!),
       if (_has(item.invoiceNo)) (l.fieldInvoiceNo, item.invoiceNo!),
     ];
-    final infoRows = [
-      for (final (label, value) in purchaseRows)
-        DetailInfoRow(label: label, value: value),
-      if (_has(item.serial)) SerialRow(serial: item.serial!),
-      if (_has(item.barcode))
-        DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
-      if (member != null)
-        DetailInfoRow(label: l.fieldResponsible, value: member.name),
-    ];
+    void edit([ItemField? focus]) => context.push(
+      '/item/${item.id}/edit${focus == null ? '' : '?focus=${focus.name}'}',
+    );
+    const gap = SizedBox(height: Space.lg);
 
     return Scaffold(
       appBar: AppBar(
@@ -282,7 +279,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             purchaseDate: item.purchaseDate,
             locale: locale,
             popStatus: widget.created,
-            onAddWarranty: () => context.push('/item/${item.id}/edit'),
+            onAddWarranty: () => edit(ItemField.purchaseDate),
           ),
           if (receipt != null || hotline != null) ...[
             const SizedBox(height: Space.lg),
@@ -317,12 +314,56 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               ],
             ),
           ],
-          if (infoRows.isNotEmpty) ...[
-            const SizedBox(height: Space.lg),
-            DetailInfoCard(rows: infoRows),
-          ],
-          DetailSectionTitle(
-            l.attachGridTitle(attachments.length),
+          gap,
+          // Same groups, icons and order as the cards of the item form.
+          DetailSection(
+            title: l.sectionPurchase,
+            icon: AppIcons.receipt,
+            onAdd: () => edit(ItemField.price),
+            rows: [
+              for (final (label, value) in purchaseRows)
+                DetailInfoRow(label: label, value: value),
+            ],
+          ),
+          gap,
+          DetailSection(
+            title: l.categoriesAndRooms,
+            icon: AppIcons.tag,
+            onAdd: () => edit(ItemField.category),
+            rows: [
+              if (category != null)
+                DetailInfoRow(
+                  label: l.fieldCategory,
+                  value: classifierDisplayName(l, category),
+                ),
+              if (room != null)
+                DetailInfoRow(
+                  label: l.fieldRoom,
+                  value: classifierDisplayName(l, room),
+                ),
+              if (member != null)
+                DetailInfoRow(label: l.fieldResponsible, value: member.name),
+            ],
+          ),
+          gap,
+          DetailSection(
+            title: l.sectionProduct,
+            icon: AppIcons.barcode,
+            onAdd: () => edit(ItemField.brand),
+            rows: [
+              if (_has(item.brand))
+                DetailInfoRow(label: l.fieldBrand, value: item.brand!),
+              if (_has(item.model))
+                DetailInfoRow(label: l.fieldModel, value: item.model!),
+              if (_has(item.serial)) SerialRow(serial: item.serial!),
+              if (_has(item.barcode))
+                DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
+            ],
+          ),
+          gap,
+          FormCard(
+            title: l.attachGridTitle(attachments.length),
+            icon: AppIcons.camera,
             trailing: attachments.isEmpty && adding == 0
                 ? null
                 : AppIconButton(
@@ -330,21 +371,25 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                     icon: AppIcons.plus,
                     onPressed: () => _addFile(item),
                   ),
-          ),
-          GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: Space.sm,
-            crossAxisSpacing: Space.sm,
             children: [
-              for (final a in attachments) AttachmentGridTile(attachment: a),
-              for (var i = 0; i < adding; i++) const AddingTile(),
-              if (attachments.isEmpty && adding == 0)
-                AddFileTile(onTap: () => _addFile(item)),
+              GridView.count(
+                crossAxisCount: 3,
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: Space.sm,
+                crossAxisSpacing: Space.sm,
+                children: [
+                  for (final a in attachments)
+                    AttachmentGridTile(attachment: a),
+                  for (var i = 0; i < adding; i++) const AddingTile(),
+                  if (attachments.isEmpty && adding == 0)
+                    AddFileTile(onTap: () => _addFile(item)),
+                ],
+              ),
             ],
           ),
-          const SizedBox(height: Space.xl),
+          gap,
           // Rows that open other screens; "Repair history" joins here in v1.1.
           DetailInfoCard(
             padding: EdgeInsets.zero,
@@ -371,13 +416,11 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             ],
           ),
           if (_has(item.notes)) ...[
-            DetailSectionTitle(l.fieldNotes),
-            Card(
-              margin: EdgeInsets.zero,
-              child: Padding(
-                padding: const EdgeInsets.all(Space.lg),
-                child: Text(item.notes!, style: theme.textTheme.bodyLarge),
-              ),
+            gap,
+            FormCard(
+              title: l.fieldNotes,
+              icon: AppIcons.fileText,
+              children: [Text(item.notes!, style: theme.textTheme.bodyLarge)],
             ),
           ],
         ],

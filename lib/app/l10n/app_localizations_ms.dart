@@ -2719,6 +2719,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get wizardOptionalHint => 'Pilihan. Anda boleh mengisinya kemudian.';
 
   @override
+  String get detailSectionEmpty => 'Belum ada maklumat';
+
+  @override
+  String get detailSectionAdd => 'Tambah';
+
+  @override
   String get codeOpenExisting => 'Buka barang sedia ada';
 
   @override

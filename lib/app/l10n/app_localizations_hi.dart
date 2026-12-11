@@ -2721,6 +2721,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wizardOptionalHint => 'वैकल्पिक। आप इसे बाद में भर सकते हैं।';
 
   @override
+  String get detailSectionEmpty => 'अभी कोई जानकारी नहीं';
+
+  @override
+  String get detailSectionAdd => 'जोड़ें';
+
+  @override
   String get codeOpenExisting => 'मौजूदा वस्तु खोलें';
 
   @override

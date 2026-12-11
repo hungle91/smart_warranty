@@ -783,6 +783,8 @@
   "wizardBasicHint": "Для сохранения достаточно названия и гарантии.",
   "wizardAttachHint": "Фото чека упростит обращение по гарантии.",
   "wizardOptionalHint": "Необязательно. Можно заполнить позже.",
+  "detailSectionEmpty": "Пока нет данных",
+  "detailSectionAdd": "Добавить",
   "codeOpenExisting": "Открыть сохранённую вещь",
   "codeKeepCode": "Всё равно использовать код",
   "noWarrantyTitle": "Срок гарантии не указан",

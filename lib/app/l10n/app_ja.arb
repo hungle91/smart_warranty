@@ -783,6 +783,8 @@
   "wizardBasicHint": "名前と保証期間だけで保存できます。",
   "wizardAttachHint": "レシートの写真があると保証の申請が簡単です。",
   "wizardOptionalHint": "任意です。あとで入力できます。",
+  "detailSectionEmpty": "まだ情報がありません",
+  "detailSectionAdd": "追加",
   "codeOpenExisting": "登録済みの持ち物を開く",
   "codeKeepCode": "このコードをそのまま使う",
   "noWarrantyTitle": "保証期間が未入力です",
