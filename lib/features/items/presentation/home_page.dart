@@ -14,6 +14,7 @@ import '../../../core/utils/result.dart';
 import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/press_scale.dart';
 import '../../backup/presentation/backup_reminder_banner.dart';
 import '../../backup/presentation/key_reset_banner.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
@@ -288,28 +289,30 @@ class _HomePageState extends ConsumerState<HomePage> {
               ),
       ),
       floatingActionButton: showBar && !unreadable
-          ? FloatingActionButton.extended(
-              tooltip: l.fabAddItem,
-              extendedPadding: const EdgeInsetsDirectional.symmetric(
-                horizontal: 16,
+          ? PressScale(
+              child: FloatingActionButton.extended(
+                tooltip: l.fabAddItem,
+                extendedPadding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 16,
+                ),
+                extendedIconLabelSpacing: 0,
+                icon: const Icon(AppIcons.plus),
+                label: AnimatedSize(
+                  duration: motionDuration(context, Motion.base),
+                  curve: Motion.curve,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _fabExtended
+                      ? Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: 12,
+                            end: 4,
+                          ),
+                          child: Text(l.fabAddItem),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                onPressed: () => showQuickAdd(context),
               ),
-              extendedIconLabelSpacing: 0,
-              icon: const Icon(AppIcons.plus),
-              label: AnimatedSize(
-                duration: motionDuration(context, Motion.base),
-                curve: Motion.curve,
-                alignment: AlignmentDirectional.centerStart,
-                child: _fabExtended
-                    ? Padding(
-                        padding: const EdgeInsetsDirectional.only(
-                          start: 12,
-                          end: 4,
-                        ),
-                        child: Text(l.fabAddItem),
-                      )
-                    : const SizedBox.shrink(),
-              ),
-              onPressed: () => showQuickAdd(context),
             )
           : null,
     );

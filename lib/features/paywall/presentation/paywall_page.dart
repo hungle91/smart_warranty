@@ -14,6 +14,7 @@ import '../../../core/entitlements/purchases_gateway.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/press_scale.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../../core/widgets/side_by_side.dart';
 import '../domain/benefits.dart';
@@ -533,7 +534,7 @@ class _PlanCard extends StatelessWidget {
   }
 }
 
-class _BuyButton extends StatelessWidget {
+class _BuyButton extends StatefulWidget {
   const _BuyButton({
     required this.package,
     required this.busy,
@@ -547,7 +548,51 @@ class _BuyButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
+  State<_BuyButton> createState() => _BuyButtonState();
+}
+
+class _BuyButtonState extends State<_BuyButton>
+    with SingleTickerProviderStateMixin {
+  static final _total = Motion.page + Motion.shimmer;
+  late final _shine = AnimationController(vsync: this, duration: _total);
+  late final _sweep = CurvedAnimation(
+    parent: _shine,
+    curve: Interval(
+      Motion.page.inMilliseconds / _total.inMilliseconds,
+      1,
+      curve: Motion.shimmerCurve,
+    ),
+  );
+  bool _shone = false;
+
+  void _maybeShine() {
+    if (_shone || widget.busy || widget.disabled) return;
+    _shone = true;
+    if (!reduceMotion(context)) _shine.forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _maybeShine();
+  }
+
+  @override
+  void didUpdateWidget(_BuyButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _maybeShine();
+  }
+
+  @override
+  void dispose() {
+    _sweep.dispose();
+    _shine.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final _BuyButton(:package, :busy, :disabled, :onPressed) = widget;
     final l = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final days = package.trialDays;
@@ -556,7 +601,7 @@ class _BuyButton extends StatelessWidget {
         : days == null
         ? l.paywallCtaTrial
         : l.paywallCtaTrialDays(days);
-    return FilledButton(
+    final button = FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: scheme.secondary,
         foregroundColor: scheme.onSecondary,
@@ -572,5 +617,67 @@ class _BuyButton extends StatelessWidget {
             )
           : Text(label),
     );
+    return PressScale(
+      enabled: !disabled,
+      child: Stack(
+        children: [
+          button,
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: _shine,
+                builder: (context, _) => _shine.isAnimating
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(Radii.lg),
+                        child: CustomPaint(
+                          painter: _ShinePainter(
+                            _sweep.value,
+                            scheme.onSecondary,
+                            Directionality.of(context),
+                          ),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
+}
+
+class _ShinePainter extends CustomPainter {
+  _ShinePainter(this.progress, this.color, this.direction);
+
+  final double progress;
+  final Color color;
+  final TextDirection direction;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final band = size.width * 0.35;
+    final start = -band + (size.width + band) * progress;
+    final left = direction == TextDirection.rtl
+        ? size.width - start - band
+        : start;
+    final rect = Rect.fromLTWH(left, 0, band, size.height);
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            color.withValues(alpha: 0),
+            color.withValues(alpha: 0.35),
+            color.withValues(alpha: 0),
+          ],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ShinePainter old) =>
+      old.progress != progress ||
+      old.color != color ||
+      old.direction != direction;
 }

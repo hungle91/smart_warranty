@@ -12,6 +12,8 @@ abstract final class Motion {
   static const celebrate = Duration(milliseconds: 2000);
   static const wiggle = Duration(milliseconds: 500);
   static const draw = Duration(milliseconds: 600);
+  static const shimmer = Duration(milliseconds: 1200);
+  static const shimmerCurve = Curves.easeInOut;
   static const drawCurve = Curves.easeInOutCubic;
   static const fastCurve = Curves.easeOut;
   static const curve = Curves.easeOutCubic;
