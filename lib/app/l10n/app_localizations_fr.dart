@@ -2778,6 +2778,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get wizardNext => 'Suivant';
 
   @override
+  String get wizardBasicHint =>
+      'Un nom et la garantie suffisent pour enregistrer.';
+
+  @override
+  String get wizardAttachHint =>
+      'Une photo du reçu facilite la demande de garantie.';
+
+  @override
+  String get wizardOptionalHint =>
+      'Facultatif. Vous pourrez le remplir plus tard.';
+
+  @override
   String get codeOpenExisting => 'Ouvrir l’objet existant';
 
   @override

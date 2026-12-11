@@ -30,11 +30,9 @@ enum ItemField {
 
 const basicFields = {
   ItemField.name,
-  ItemField.category,
-  ItemField.room,
-  ItemField.price,
-  ItemField.retailer,
-  ItemField.invoiceNo,
+  ItemField.purchaseDate,
+  ItemField.warrantyMonths,
+  ItemField.warrantyEnd,
 };
 
 const detailsFields = {

@@ -158,15 +158,27 @@ class LabeledField extends StatelessWidget {
 }
 
 /// White rounded section with a title (design e1 shadow, light theme only).
+/// [icon] is decoration beside the title; [hint] is one line under it.
 class FormCard extends StatelessWidget {
-  const FormCard({super.key, required this.title, required this.children});
+  const FormCard({
+    super.key,
+    required this.title,
+    required this.children,
+    this.icon,
+    this.hint,
+  });
 
   final String title;
   final List<Widget> children;
+  final IconData? icon;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final icon = this.icon;
+    final hint = this.hint;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLowest,
@@ -180,7 +192,39 @@ class FormCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(title, style: theme.textTheme.titleMedium),
+              Row(
+                children: [
+                  if (icon != null) ...[
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: scheme.primaryContainer,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.sm),
+                        child: Icon(
+                          icon,
+                          size: 20,
+                          color: scheme.onPrimaryContainer,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: Text(title, style: theme.textTheme.titleMedium),
+                  ),
+                ],
+              ),
+              if (hint != null) ...[
+                const SizedBox(height: Space.sm),
+                Text(
+                  hint,
+                  style: theme.textTheme.bodyMedium!.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
               for (final c in children) ...[const SizedBox(height: 12), c],
             ],
           ),
@@ -495,64 +539,6 @@ class PrimaryBar extends StatelessWidget {
                 ),
         ),
       ),
-    );
-  }
-}
-
-class CollapsibleSection extends StatelessWidget {
-  const CollapsibleSection({
-    super.key,
-    required this.title,
-    required this.expanded,
-    required this.onToggle,
-    required this.children,
-  });
-
-  final String title;
-  final bool expanded;
-  final VoidCallback onToggle;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Divider(height: 1, color: theme.colorScheme.outlineVariant),
-        Semantics(
-          expanded: expanded,
-          child: ListTile(
-            contentPadding: EdgeInsets.zero,
-            minTileHeight: 52,
-            title: Text(title, style: theme.textTheme.labelLarge),
-            trailing: Icon(
-              expanded ? AppIcons.caretUp : AppIcons.caretDown,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-            onTap: onToggle,
-          ),
-        ),
-        AnimatedSize(
-          duration: motionDuration(context, Motion.base),
-          curve: Motion.curve,
-          alignment: Alignment.topCenter,
-          child: expanded
-              ? Padding(
-                  padding: const EdgeInsets.only(top: 4, bottom: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final (i, c) in children.indexed) ...[
-                        if (i > 0) const SizedBox(height: Space.md),
-                        c,
-                      ],
-                    ],
-                  ),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
-      ],
     );
   }
 }

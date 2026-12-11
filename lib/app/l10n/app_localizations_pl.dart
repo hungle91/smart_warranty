@@ -2751,6 +2751,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get wizardNext => 'Dalej';
 
   @override
+  String get wizardBasicHint => 'Do zapisania wystarczą nazwa i gwarancja.';
+
+  @override
+  String get wizardAttachHint =>
+      'Zdjęcie paragonu ułatwia reklamację gwarancyjną.';
+
+  @override
+  String get wizardOptionalHint => 'Opcjonalne. Możesz uzupełnić to później.';
+
+  @override
   String get codeOpenExisting => 'Otwórz zapisany przedmiot';
 
   @override

@@ -2665,6 +2665,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wizardNext => 'Tiếp';
 
   @override
+  String get wizardBasicHint =>
+      'Chỉ cần tên và thời hạn bảo hành là đủ để lưu.';
+
+  @override
+  String get wizardAttachHint =>
+      'Ảnh hóa đơn giúp bạn yêu cầu bảo hành dễ hơn.';
+
+  @override
+  String get wizardOptionalHint => 'Không bắt buộc. Bạn có thể điền sau.';
+
+  @override
   String get codeOpenExisting => 'Mở đồ đã có';
 
   @override

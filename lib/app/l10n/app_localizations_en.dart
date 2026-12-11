@@ -2749,6 +2749,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardNext => 'Next';
 
   @override
+  String get wizardBasicHint => 'A name and the warranty are enough to save.';
+
+  @override
+  String get wizardAttachHint =>
+      'A photo of the receipt makes a warranty claim easier.';
+
+  @override
+  String get wizardOptionalHint => 'Optional. You can fill this in later.';
+
+  @override
   String get codeOpenExisting => 'Open existing item';
 
   @override

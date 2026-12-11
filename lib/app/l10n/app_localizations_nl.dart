@@ -2763,6 +2763,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get wizardNext => 'Volgende';
 
   @override
+  String get wizardBasicHint =>
+      'Een naam en de garantie zijn genoeg om op te slaan.';
+
+  @override
+  String get wizardAttachHint =>
+      'Een foto van de bon maakt een garantieclaim makkelijker.';
+
+  @override
+  String get wizardOptionalHint => 'Optioneel. Je kunt dit later invullen.';
+
+  @override
   String get codeOpenExisting => 'Bestaand item openen';
 
   @override

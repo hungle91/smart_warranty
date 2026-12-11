@@ -2767,6 +2767,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wizardNext => 'Avanti';
 
   @override
+  String get wizardBasicHint => 'Nome e garanzia bastano per salvare.';
+
+  @override
+  String get wizardAttachHint =>
+      'Una foto dello scontrino semplifica la richiesta di garanzia.';
+
+  @override
+  String get wizardOptionalHint => 'Facoltativo. Puoi compilarlo più tardi.';
+
+  @override
   String get codeOpenExisting => 'Apri l’oggetto esistente';
 
   @override

@@ -2605,6 +2605,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get wizardNext => '下一步';
 
   @override
+  String get wizardBasicHint => '有名称和保修期就可以保存。';
+
+  @override
+  String get wizardAttachHint => '有小票照片，申请保修更方便。';
+
+  @override
+  String get wizardOptionalHint => '选填，可以稍后再填。';
+
+  @override
   String get codeOpenExisting => '打开已有物品';
 
   @override
@@ -5278,6 +5287,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get wizardNext => '下一步';
+
+  @override
+  String get wizardBasicHint => '有名稱和保固期就可以儲存。';
+
+  @override
+  String get wizardAttachHint => '有收據照片，申請保固更方便。';
+
+  @override
+  String get wizardOptionalHint => '選填，可以稍後再填。';
 
   @override
   String get codeOpenExisting => '開啟已有物品';

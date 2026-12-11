@@ -4700,6 +4700,24 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get wizardNext;
 
+  /// No description provided for @wizardBasicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A name and the warranty are enough to save.'**
+  String get wizardBasicHint;
+
+  /// No description provided for @wizardAttachHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo of the receipt makes a warranty claim easier.'**
+  String get wizardAttachHint;
+
+  /// No description provided for @wizardOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. You can fill this in later.'**
+  String get wizardOptionalHint;
+
   /// No description provided for @codeOpenExisting.
   ///
   /// In en, this message translates to:

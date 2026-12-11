@@ -2710,6 +2710,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get wizardNext => 'Berikutnya';
 
   @override
+  String get wizardBasicHint => 'Nama dan garansi sudah cukup untuk menyimpan.';
+
+  @override
+  String get wizardAttachHint => 'Foto struk memudahkan klaim garansi.';
+
+  @override
+  String get wizardOptionalHint => 'Opsional. Anda bisa mengisinya nanti.';
+
+  @override
   String get codeOpenExisting => 'Buka barang yang ada';
 
   @override

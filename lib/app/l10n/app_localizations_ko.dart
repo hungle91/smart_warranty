@@ -2627,6 +2627,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get wizardNext => '다음';
 
   @override
+  String get wizardBasicHint => '이름과 보증 기간만 있으면 저장할 수 있습니다.';
+
+  @override
+  String get wizardAttachHint => '영수증 사진이 있으면 보증 청구가 쉬워집니다.';
+
+  @override
+  String get wizardOptionalHint => '선택 사항입니다. 나중에 입력할 수 있습니다.';
+
+  @override
   String get codeOpenExisting => '저장된 물품 열기';
 
   @override

@@ -2627,6 +2627,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wizardNext => '次へ';
 
   @override
+  String get wizardBasicHint => '名前と保証期間だけで保存できます。';
+
+  @override
+  String get wizardAttachHint => 'レシートの写真があると保証の申請が簡単です。';
+
+  @override
+  String get wizardOptionalHint => '任意です。あとで入力できます。';
+
+  @override
   String get codeOpenExisting => '登録済みの持ち物を開く';
 
   @override

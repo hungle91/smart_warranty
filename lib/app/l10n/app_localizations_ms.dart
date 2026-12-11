@@ -2710,6 +2710,15 @@ class AppLocalizationsMs extends AppLocalizations {
   String get wizardNext => 'Seterusnya';
 
   @override
+  String get wizardBasicHint => 'Nama dan waranti sudah cukup untuk menyimpan.';
+
+  @override
+  String get wizardAttachHint => 'Foto resit memudahkan tuntutan waranti.';
+
+  @override
+  String get wizardOptionalHint => 'Pilihan. Anda boleh mengisinya kemudian.';
+
+  @override
   String get codeOpenExisting => 'Buka barang sedia ada';
 
   @override

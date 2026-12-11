@@ -2699,6 +2699,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wizardNext => 'İleri';
 
   @override
+  String get wizardBasicHint => 'Kaydetmek için ad ve garanti yeterli.';
+
+  @override
+  String get wizardAttachHint =>
+      'Fiş fotoğrafı garanti talebini kolaylaştırır.';
+
+  @override
+  String get wizardOptionalHint =>
+      'İsteğe bağlı. Daha sonra doldurabilirsiniz.';
+
+  @override
   String get codeOpenExisting => 'Mevcut eşyayı aç';
 
   @override

@@ -4,7 +4,8 @@ import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/comfort.dart';
 
 /// Segmented bar over "‹current› of ‹total› · ‹label›". With [onStep] each
-/// segment is a button that jumps to its step.
+/// segment is a button that jumps to its step and carries its own name, in
+/// place of the caption.
 class StepProgress extends StatelessWidget {
   const StepProgress({
     super.key,
@@ -39,6 +40,7 @@ class StepProgress extends StatelessWidget {
       ),
     );
     final bars = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (var i = 1; i <= total; i++) ...[
           if (i > 1) SizedBox(width: jump == null ? 6 : 8),
@@ -53,9 +55,37 @@ class StepProgress extends StatelessWidget {
                     child: InkWell(
                       key: ValueKey('step-$i'),
                       onTap: () => jump(i),
-                      child: SizedBox(
-                        height: isComfort(context) ? comfortTouchTarget : 48,
-                        child: Center(child: bar(i)),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: isComfort(context)
+                              ? comfortTouchTarget
+                              : 48,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              bar(i),
+                              const SizedBox(height: 6),
+                              ExcludeSemantics(
+                                child: Text(
+                                  stepLabels[i - 1],
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelMedium!.copyWith(
+                                    color: i == current
+                                        ? theme.colorScheme.primary
+                                        : theme.colorScheme.onSurfaceVariant,
+                                    fontWeight: i == current
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -74,7 +104,7 @@ class StepProgress extends StatelessWidget {
       children: [
         if (jump == null) ExcludeSemantics(child: bars) else bars,
         if (jump == null) const SizedBox(height: 6),
-        ExcludeSemantics(child: caption),
+        if (jump == null) ExcludeSemantics(child: caption),
       ],
     );
     return Semantics(

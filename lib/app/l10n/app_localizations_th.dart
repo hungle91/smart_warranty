@@ -2688,6 +2688,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get wizardNext => 'ถัดไป';
 
   @override
+  String get wizardBasicHint => 'มีชื่อและการรับประกันก็บันทึกได้แล้ว';
+
+  @override
+  String get wizardAttachHint => 'รูปใบเสร็จช่วยให้เคลมประกันได้ง่ายขึ้น';
+
+  @override
+  String get wizardOptionalHint => 'ไม่บังคับ กรอกภายหลังได้';
+
+  @override
   String get codeOpenExisting => 'เปิดรายการที่มีอยู่';
 
   @override

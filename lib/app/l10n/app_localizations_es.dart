@@ -2773,6 +2773,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wizardNext => 'Siguiente';
 
   @override
+  String get wizardBasicHint =>
+      'Con el nombre y la garantía basta para guardar.';
+
+  @override
+  String get wizardAttachHint =>
+      'Una foto del recibo facilita reclamar la garantía.';
+
+  @override
+  String get wizardOptionalHint => 'Opcional. Puedes rellenarlo más tarde.';
+
+  @override
   String get codeOpenExisting => 'Abrir artículo existente';
 
   @override

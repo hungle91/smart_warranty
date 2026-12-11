@@ -152,11 +152,9 @@ void main() {
   ) async {
     await openForm(tester);
     await type(tester, 'Tên đồ', 'Tủ lạnh');
-    await goStep(tester, 2);
     await tester.tap(find.widgetWithText(InkWell, '12'));
     await tester.pump();
     expect(find.text('Cần ngày mua để tính hạn'), findsOneWidget);
-    await goStep(tester, 1);
 
     await tapSave(tester);
     expect(find.text('Cần ngày mua để tính hạn'), findsOneWidget);
@@ -164,7 +162,7 @@ void main() {
     await flushDraftTimer(tester);
   });
 
-  testWidgets('an error inside a collapsed section opens that section', (
+  testWidgets('editing shows product details open, with their errors', (
     tester,
   ) async {
     await openForm(
@@ -172,18 +170,10 @@ void main() {
       itemId: 'i1',
       existing: const Item(id: 'i1', name: 'Tủ'),
     );
-    expect(field('Hãng'), findsNothing);
-
-    await tester.tap(find.text('Chi tiết sản phẩm'));
-    await tester.pumpAndSettle();
     await type(tester, 'Hãng', 'b' * 81);
-    await tester.tap(find.text('Chi tiết sản phẩm'));
-    await tester.pumpAndSettle();
-    expect(field('Hãng'), findsNothing);
 
     await tapSave(tester);
 
-    expect(field('Hãng'), findsOneWidget);
     expect(find.text('Quá dài (tối đa 80 ký tự)'), findsOneWidget);
     expect(repo.updated, isEmpty);
     await flushDraftTimer(tester);
@@ -193,14 +183,6 @@ void main() {
     const phone = Size(400, 800);
 
     Future<void> scrollToBottom(WidgetTester tester) async {
-      await tester.dragUntilVisible(
-        find.text('Chi tiết sản phẩm'),
-        find.byType(Scrollable).first,
-        const Offset(0, -200),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Chi tiết sản phẩm'));
-      await tester.pumpAndSettle();
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
       await tester.pumpAndSettle();
       expect(field('Tên đồ').hitTestable(), findsNothing);
@@ -267,15 +249,16 @@ void main() {
       expect(find.text('1/3 · Cơ bản'), findsNothing);
       expect(find.textContaining('Cơ bản'), findsOneWidget);
       expect(field('Tên đồ'), findsOneWidget);
-      expect(field('Giá'), findsOneWidget);
-      expect(field('Số hóa đơn'), findsOneWidget);
-      expect(find.byType(DateField), findsNothing);
+      expect(find.byType(DateField), findsOneWidget);
+      expect(field('Giá'), findsNothing);
 
       await tester.tap(find.text('Tiếp'));
       await tester.pumpAndSettle();
       expect(field('Tên đồ'), findsNothing);
-      expect(field('Giá'), findsNothing);
-      expect(find.byType(DateField), findsOneWidget);
+      expect(find.byType(DateField), findsNothing);
+      expect(field('Giá'), findsOneWidget);
+      expect(field('Số hóa đơn'), findsOneWidget);
+      expect(find.text('Danh mục'), findsOneWidget);
       expect(field('Hãng'), findsNothing);
 
       await tester.tap(find.text('Tiếp'));
@@ -298,7 +281,7 @@ void main() {
 
       await tester.tap(find.byIcon(AppIcons.arrowLeft));
       await tester.pumpAndSettle();
-      expect(find.byType(DateField), findsOneWidget);
+      expect(field('Giá'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(field('Tên đồ'), findsOneWidget);
@@ -335,7 +318,6 @@ void main() {
     testWidgets('an item with a warranty saves without asking', (tester) async {
       await openForm(tester);
       await type(tester, 'Tên đồ', 'Tủ');
-      await goStep(tester, 2);
       await tester.tap(find.byType(DateField));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(TextButton, 'OK'));
@@ -366,12 +348,13 @@ void main() {
     testWidgets('code fields are typed as printed', (tester) async {
       await openForm(tester);
       TextField at(String label) => tester.widget<TextField>(field(label));
+      expect(at('Tên đồ').autocorrect, isTrue);
+      await goStep(tester, 2);
       expect(
         at('Số hóa đơn').textCapitalization,
         TextCapitalization.characters,
       );
       expect(at('Số hóa đơn').autocorrect, isFalse);
-      expect(at('Tên đồ').autocorrect, isTrue);
       await goStep(tester, 3);
       for (final label in ['Số serial', 'Mã vạch']) {
         expect(at(label).textCapitalization, TextCapitalization.characters);
@@ -432,18 +415,16 @@ void main() {
   ) async {
     await openForm(tester);
     await type(tester, 'Tên đồ', '  Máy giặt  ');
-    await goStep(tester, 2);
     await tester.tap(find.byType(DateField).first);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'OK'));
     await tester.pumpAndSettle();
-    await goStep(tester, 1);
-    await type(tester, 'Giá', '1.250.000');
-    await type(tester, 'Nơi mua', 'Điện Máy Xanh');
-    await goStep(tester, 2);
     await tester.tap(find.widgetWithText(InkWell, '12'));
     await tester.pump();
     expect(find.text('Hết hạn: 15/06/2027'), findsOneWidget);
+    await goStep(tester, 2);
+    await type(tester, 'Giá', '1.250.000');
+    await type(tester, 'Nơi mua', 'Điện Máy Xanh');
 
     await tapSave(tester);
 
@@ -559,6 +540,7 @@ void main() {
       },
     );
     await type(tester, 'Tên đồ', 'Tivi phòng khách');
+    await goStep(tester, 2);
     expect(find.text('Chưa phân loại'), findsOneWidget);
     expect(find.text('Chưa có phòng'), findsOneWidget);
 
@@ -589,6 +571,7 @@ void main() {
     (tester) async {
       await openForm(tester);
       await type(tester, 'Tên đồ', 'Tủ');
+      await goStep(tester, 2);
       await type(tester, 'Giá', '1250000');
       await tester.tap(field('Nơi mua'));
       await tester.pump();
@@ -610,6 +593,7 @@ void main() {
   ) async {
     await openForm(tester, locale: 'en');
     await type(tester, 'Item name', 'Fridge');
+    await goStep(tester, 2);
     await type(tester, 'Price', '1250.5');
     await tester.tap(field('Retailer'));
     await tester.pump();
@@ -626,6 +610,7 @@ void main() {
     tester,
   ) async {
     await openForm(tester);
+    await goStep(tester, 2);
     final price = tester.getRect(field('Giá'));
     final currency = tester.getRect(currencyBox('VND'));
     expect(find.text('Tiền tệ'), findsOneWidget);
@@ -638,6 +623,7 @@ void main() {
   ) async {
     await openForm(tester);
     await type(tester, 'Tên đồ', 'Tủ');
+    await goStep(tester, 2);
     await type(tester, 'Giá', '-');
     await tapSave(tester);
     expect(find.text('Nhập số tiền hợp lệ'), findsOneWidget);
@@ -982,6 +968,7 @@ void main() {
 
   testWidgets('category and room stack from 130% text', (tester) async {
     await openForm(tester, size: const Size(360, 2400), textScale: 1.3);
+    await goStep(tester, 2);
     expect(
       tester.getTopLeft(find.text('Phòng').first).dy,
       greaterThan(tester.getTopLeft(find.text('Danh mục').first).dy),

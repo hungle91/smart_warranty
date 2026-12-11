@@ -2779,6 +2779,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wizardNext => 'Weiter';
 
   @override
+  String get wizardBasicHint => 'Name und Garantie reichen zum Speichern.';
+
+  @override
+  String get wizardAttachHint =>
+      'Ein Foto des Belegs erleichtert den Garantiefall.';
+
+  @override
+  String get wizardOptionalHint => 'Optional. Du kannst das später ausfüllen.';
+
+  @override
   String get codeOpenExisting => 'Vorhandenen Gegenstand öffnen';
 
   @override

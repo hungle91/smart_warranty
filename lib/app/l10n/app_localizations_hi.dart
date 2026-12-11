@@ -2711,6 +2711,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wizardNext => 'आगे';
 
   @override
+  String get wizardBasicHint => 'सहेजने के लिए नाम और वारंटी काफ़ी हैं।';
+
+  @override
+  String get wizardAttachHint =>
+      'रसीद की फ़ोटो से वारंटी का दावा आसान होता है।';
+
+  @override
+  String get wizardOptionalHint => 'वैकल्पिक। आप इसे बाद में भर सकते हैं।';
+
+  @override
   String get codeOpenExisting => 'मौजूदा वस्तु खोलें';
 
   @override

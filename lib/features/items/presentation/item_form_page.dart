@@ -188,7 +188,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
       if (f != ItemField.category && f != ItemField.room) f: FocusNode(),
   };
   final _scroll = ScrollController();
-  var _detailsOpen = false;
   var _finishing = false;
   var _scanning = false;
   var _asking = false;
@@ -219,7 +218,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
       fromScan: widget.fromScan,
     );
     _syncText(initial);
-    _openSectionsWithContent(initial);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _offerDraft());
     if (widget.fromScan) {
@@ -233,10 +231,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     final values = capture.values;
     if (values != null) {
       _ctrl.restore(values);
-      setState(() {
-        _syncText(values);
-        _openSectionsWithContent(values);
-      });
+      setState(() => _syncText(values));
     }
     final input = capture.input;
     // The review page already staged the photo in this same strip.
@@ -301,10 +296,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     );
     if (use != true || !mounted) return;
     _ctrl.update((v) => v.copyWith(serial: serial));
-    setState(() {
-      _text[ItemField.serial]!.text = serial;
-      _detailsOpen = true;
-    });
+    setState(() => _text[ItemField.serial]!.text = serial);
   }
 
   @override
@@ -344,11 +336,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     });
   }
 
-  void _openSectionsWithContent(ItemFormValues v) {
-    final details = [v.brand, v.model, v.serial, v.barcode, v.notes];
-    if (details.any((s) => s.isNotEmpty)) _detailsOpen = true;
-  }
-
   Future<void> _offerDraft() async {
     // A scan fills the form itself; a draft dialog would stack on its prompts.
     if (widget.fromScan) return;
@@ -378,10 +365,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     if (!mounted) return;
     if (restore == true) {
       _ctrl.restore(draft);
-      setState(() {
-        _syncText(draft);
-        _openSectionsWithContent(draft);
-      });
+      setState(() => _syncText(draft));
     } else {
       await _ctrl.discardDraft();
     }
@@ -425,7 +409,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         ],
       ),
     );
-    if (save == false && mounted) _goStep(1);
+    if (save == false && mounted) _goStep(0);
     return save == true;
   }
 
@@ -488,7 +472,6 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
 
   void _reveal(ItemField field) {
     if (_wizard) _goStep(stepOf(field));
-    if (detailsFields.contains(field)) setState(() => _detailsOpen = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) revealField(context, _keys[field]!, _focus[field]);
     });
@@ -600,228 +583,219 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         months <= 600;
     const gap = SizedBox(height: 16);
     final scheme = Theme.of(context).colorScheme;
-    final basic = <Widget>[
-      AttachmentStrip(itemId: widget.base?.id),
-      gap,
-      FormCard(
-        title: l.detailSectionProduct,
-        children: [
-          _textField(
-            ItemField.name,
-            l.fieldName,
-            (x, t) => x.copyWith(name: t),
-            error: err(ItemField.name),
-            required: true,
-            large: true,
+    final attachments = AttachmentStrip(itemId: widget.base?.id);
+    final name = _textField(
+      ItemField.name,
+      l.fieldName,
+      (x, t) => x.copyWith(name: t),
+      error: err(ItemField.name),
+      required: true,
+      large: true,
+    );
+    final classify = <Widget>[
+      _classifierPair(
+        KeyedSubtree(
+          key: _keys[ItemField.category],
+          child: _ClassifierField(
+            kind: ClassifierKind.category,
+            label: l.fieldCategory,
+            selectedId: v.categoryId,
+            onPicked: (id) => ctrl.update((x) => x.copyWith(categoryId: id)),
           ),
-          _classifierPair(
-            KeyedSubtree(
-              key: _keys[ItemField.category],
-              child: _ClassifierField(
-                kind: ClassifierKind.category,
-                label: l.fieldCategory,
-                selectedId: v.categoryId,
-                onPicked: (id) =>
-                    ctrl.update((x) => x.copyWith(categoryId: id)),
-              ),
-            ),
-            KeyedSubtree(
-              key: _keys[ItemField.room],
-              child: _ClassifierField(
-                kind: ClassifierKind.room,
-                label: l.fieldRoom,
-                selectedId: v.roomId,
-                onPicked: (id) => ctrl.update((x) => x.copyWith(roomId: id)),
-              ),
-            ),
+        ),
+        KeyedSubtree(
+          key: _keys[ItemField.room],
+          child: _ClassifierField(
+            kind: ClassifierKind.room,
+            label: l.fieldRoom,
+            selectedId: v.roomId,
+            onPicked: (id) => ctrl.update((x) => x.copyWith(roomId: id)),
           ),
-          _MemberField(
-            selectedId: v.responsibleMemberId,
-            onPicked: (id) =>
-                ctrl.update((x) => x.copyWith(responsibleMemberId: id)),
-          ),
-        ],
+        ),
       ),
-      gap,
-      FormCard(
-        title: l.sectionPurchase,
-        children: [
-          KeyedSubtree(
-            key: _keys[ItemField.price],
-            child: MoneyField(
-              focusNode: _focus[ItemField.price],
-              controller: _text[ItemField.price]!,
-              label: l.fieldPrice,
-              currency: v.currency,
-              error: err(ItemField.price),
-              onChanged: (t) => ctrl.update((x) => x.copyWith(priceText: t)),
-              onBlur: _blurPrice,
-              onCurrencyChanged: (c) {
-                ctrl.update((x) => x.copyWith(currency: c));
-                _blurPrice();
-              },
-            ),
-          ),
-          _textField(
-            ItemField.retailer,
-            l.fieldRetailer,
-            (x, t) => x.copyWith(retailer: t),
-            error: err(ItemField.retailer),
-          ),
-          _textField(
-            ItemField.invoiceNo,
-            l.fieldInvoiceNo,
-            (x, t) => x.copyWith(invoiceNo: t),
-            error: err(ItemField.invoiceNo),
-          ),
-        ],
+      _MemberField(
+        selectedId: v.responsibleMemberId,
+        onPicked: (id) =>
+            ctrl.update((x) => x.copyWith(responsibleMemberId: id)),
       ),
     ];
-    final purchase = <Widget>[
-      FormCard(
-        title: l.sectionWarranty,
-        children: [
-          KeyedSubtree(
-            key: _keys[ItemField.purchaseDate],
-            child: DateField(
-              focusNode: _focus[ItemField.purchaseDate],
-              label: l.fieldPurchaseDate,
-              value: v.purchaseDate,
-              locale: _locale,
-              lastDate: lastPurchase,
-              clearTooltip: l.clearDate,
-              error: err(ItemField.purchaseDate),
-              onChanged: (d) {
-                ctrl.update((x) => x.copyWith(purchaseDate: d));
-                ctrl.touch(ItemField.purchaseDate);
-              },
-            ),
-          ),
-          SegmentedButton<WarrantyMode>(
-            expandedInsets: EdgeInsets.zero,
-            style: SegmentedButton.styleFrom(
-              selectedBackgroundColor: scheme.primaryContainer,
-              selectedForegroundColor: scheme.onPrimaryContainer,
-              side: BorderSide(color: scheme.outline),
-            ),
-            segments: [
-              ButtonSegment(
-                value: WarrantyMode.months,
-                label: Text(l.modeMonths),
-              ),
-              ButtonSegment(
-                value: WarrantyMode.until,
-                label: Text(l.modeUntil),
-              ),
-            ],
-            selected: {v.mode},
-            onSelectionChanged: (s) =>
-                ctrl.update((x) => x.copyWith(mode: s.first)),
-          ),
-          if (v.mode == WarrantyMode.months) ...[
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final n in _monthChips)
-                  _MonthChip(
-                    months: n,
-                    selected: v.monthsText == '$n',
-                    onTap: () {
-                      AppHaptics.select();
-                      final select = v.monthsText != '$n';
-                      final text = select ? '$n' : '';
-                      _text[ItemField.warrantyMonths]!.text = text;
-                      ctrl.update((x) => x.copyWith(monthsText: text));
-                      if (select) ctrl.touch(ItemField.purchaseDate);
-                    },
-                  ),
-              ],
-            ),
-            _textField(
-              ItemField.warrantyMonths,
-              l.fieldMonths,
-              (x, t) => x.copyWith(monthsText: t),
-              error: err(ItemField.warrantyMonths),
-              keyboardType: TextInputType.number,
-              formatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(4),
-              ],
-              suffix: l.monthsSuffix,
-              onTyped: (t) {
-                if (t.isNotEmpty) ctrl.touch(ItemField.purchaseDate);
-              },
-            ),
-            if (showPreview)
-              WarrantyEndPreview(
-                end: end,
-                today: today,
-                locale: _locale,
-                expiringSoonDays: ref.watch(expiringSoonDaysProvider),
-              ),
-          ] else
-            KeyedSubtree(
-              key: _keys[ItemField.warrantyEnd],
-              child: DateField(
-                focusNode: _focus[ItemField.warrantyEnd],
-                label: l.fieldExpiryDate,
-                value: v.untilDate,
-                locale: _locale,
-                clearTooltip: l.clearDate,
-                error: err(ItemField.warrantyEnd),
-                onChanged: (d) {
-                  ctrl.update((x) => x.copyWith(untilDate: d));
-                  ctrl.touch(ItemField.warrantyEnd);
-                },
-              ),
-            ),
-        ],
-      ),
-      gap,
-      FormCard(
-        title: l.formRemSection,
-        children: [
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.formRemSwitch),
-            value: v.remindersEnabled,
-            onChanged: (on) =>
-                ctrl.update((x) => x.copyWith(remindersEnabled: on)),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            enabled: v.remindersEnabled,
-            title: Text(
-              l.formRemOffsets(
-                ([
-                  ...(v.reminderOffsets ??
-                      ref.watch(reminderSettingsProvider).offsets),
-                ]..sort((a, b) => b.compareTo(a))).join(', '),
-              ),
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
-            ),
-            trailing: const Icon(AppIcons.pencilSimple),
-            onTap: () async {
-              final defaults = ref.read(reminderSettingsProvider).offsets;
-              final choice = await showOffsetsSheet(
-                context,
-                title: l.formRemSection,
-                current: v.reminderOffsets ?? defaults,
-                defaults: defaults,
-                usesDefault: v.reminderOffsets == null,
-              );
-              if (choice != null) {
-                ctrl.update((x) => x.copyWith(reminderOffsets: choice.offsets));
-              }
+    final optional = _wizard ? l.wizardOptionalHint : null;
+    final purchase = FormCard(
+      title: l.sectionPurchase,
+      icon: AppIcons.receipt,
+      hint: optional,
+      children: [
+        KeyedSubtree(
+          key: _keys[ItemField.price],
+          child: MoneyField(
+            focusNode: _focus[ItemField.price],
+            controller: _text[ItemField.price]!,
+            label: l.fieldPrice,
+            currency: v.currency,
+            error: err(ItemField.price),
+            onChanged: (t) => ctrl.update((x) => x.copyWith(priceText: t)),
+            onBlur: _blurPrice,
+            onCurrencyChanged: (c) {
+              ctrl.update((x) => x.copyWith(currency: c));
+              _blurPrice();
             },
           ),
-        ],
-      ),
-    ];
+        ),
+        _textField(
+          ItemField.retailer,
+          l.fieldRetailer,
+          (x, t) => x.copyWith(retailer: t),
+          error: err(ItemField.retailer),
+        ),
+        _textField(
+          ItemField.invoiceNo,
+          l.fieldInvoiceNo,
+          (x, t) => x.copyWith(invoiceNo: t),
+          error: err(ItemField.invoiceNo),
+        ),
+      ],
+    );
+    final warranty = FormCard(
+      title: l.sectionWarranty,
+      icon: AppIcons.shieldCheck,
+      children: [
+        KeyedSubtree(
+          key: _keys[ItemField.purchaseDate],
+          child: DateField(
+            focusNode: _focus[ItemField.purchaseDate],
+            label: l.fieldPurchaseDate,
+            value: v.purchaseDate,
+            locale: _locale,
+            lastDate: lastPurchase,
+            clearTooltip: l.clearDate,
+            error: err(ItemField.purchaseDate),
+            onChanged: (d) {
+              ctrl.update((x) => x.copyWith(purchaseDate: d));
+              ctrl.touch(ItemField.purchaseDate);
+            },
+          ),
+        ),
+        SegmentedButton<WarrantyMode>(
+          expandedInsets: EdgeInsets.zero,
+          style: SegmentedButton.styleFrom(
+            selectedBackgroundColor: scheme.primaryContainer,
+            selectedForegroundColor: scheme.onPrimaryContainer,
+            side: BorderSide(color: scheme.outline),
+          ),
+          segments: [
+            ButtonSegment(
+              value: WarrantyMode.months,
+              label: Text(l.modeMonths),
+            ),
+            ButtonSegment(value: WarrantyMode.until, label: Text(l.modeUntil)),
+          ],
+          selected: {v.mode},
+          onSelectionChanged: (s) =>
+              ctrl.update((x) => x.copyWith(mode: s.first)),
+        ),
+        if (v.mode == WarrantyMode.months) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final n in _monthChips)
+                _MonthChip(
+                  months: n,
+                  selected: v.monthsText == '$n',
+                  onTap: () {
+                    AppHaptics.select();
+                    final select = v.monthsText != '$n';
+                    final text = select ? '$n' : '';
+                    _text[ItemField.warrantyMonths]!.text = text;
+                    ctrl.update((x) => x.copyWith(monthsText: text));
+                    if (select) ctrl.touch(ItemField.purchaseDate);
+                  },
+                ),
+            ],
+          ),
+          _textField(
+            ItemField.warrantyMonths,
+            l.fieldMonths,
+            (x, t) => x.copyWith(monthsText: t),
+            error: err(ItemField.warrantyMonths),
+            keyboardType: TextInputType.number,
+            formatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(4),
+            ],
+            suffix: l.monthsSuffix,
+            onTyped: (t) {
+              if (t.isNotEmpty) ctrl.touch(ItemField.purchaseDate);
+            },
+          ),
+          if (showPreview)
+            WarrantyEndPreview(
+              end: end,
+              today: today,
+              locale: _locale,
+              expiringSoonDays: ref.watch(expiringSoonDaysProvider),
+            ),
+        ] else
+          KeyedSubtree(
+            key: _keys[ItemField.warrantyEnd],
+            child: DateField(
+              focusNode: _focus[ItemField.warrantyEnd],
+              label: l.fieldExpiryDate,
+              value: v.untilDate,
+              locale: _locale,
+              clearTooltip: l.clearDate,
+              error: err(ItemField.warrantyEnd),
+              onChanged: (d) {
+                ctrl.update((x) => x.copyWith(untilDate: d));
+                ctrl.touch(ItemField.warrantyEnd);
+              },
+            ),
+          ),
+      ],
+    );
+    final reminders = FormCard(
+      title: l.formRemSection,
+      icon: AppIcons.bell,
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l.formRemSwitch),
+          value: v.remindersEnabled,
+          onChanged: (on) =>
+              ctrl.update((x) => x.copyWith(remindersEnabled: on)),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          enabled: v.remindersEnabled,
+          title: Text(
+            l.formRemOffsets(
+              ([
+                ...(v.reminderOffsets ??
+                    ref.watch(reminderSettingsProvider).offsets),
+              ]..sort((a, b) => b.compareTo(a))).join(', '),
+            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          trailing: const Icon(AppIcons.pencilSimple),
+          onTap: () async {
+            final defaults = ref.read(reminderSettingsProvider).offsets;
+            final choice = await showOffsetsSheet(
+              context,
+              title: l.formRemSection,
+              current: v.reminderOffsets ?? defaults,
+              defaults: defaults,
+              usesDefault: v.reminderOffsets == null,
+            );
+            if (choice != null) {
+              ctrl.update((x) => x.copyWith(reminderOffsets: choice.offsets));
+            }
+          },
+        ),
+      ],
+    );
     final details = <Widget>[
-      OutlinedButton.icon(
+      FilledButton.tonalIcon(
         onPressed: _scanCode,
         icon: const Icon(AppIcons.barcode),
         label: Text(l.quickAddScanCode),
@@ -859,7 +833,47 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         last: true,
       ),
     ];
-    final stepNames = [l.wizardStepBasic, l.sectionWarranty, l.sectionProduct];
+    // What a reminder needs comes first, so step 1 alone is a complete item.
+    // Editing shows the same cards in the same order on one page.
+    final steps = [
+      [
+        FormCard(
+          title: l.detailSectionProduct,
+          icon: AppIcons.package,
+          hint: _wizard ? l.wizardBasicHint : null,
+          children: [name],
+        ),
+        gap,
+        FormCard(
+          title: l.attachStripLabel,
+          icon: AppIcons.camera,
+          hint: _wizard ? l.wizardAttachHint : null,
+          children: [attachments],
+        ),
+        gap,
+        warranty,
+      ],
+      [
+        purchase,
+        gap,
+        FormCard(
+          title: l.categoriesAndRooms,
+          icon: AppIcons.tag,
+          children: classify,
+        ),
+      ],
+      [
+        FormCard(
+          title: l.sectionProduct,
+          icon: AppIcons.barcode,
+          hint: optional,
+          children: details,
+        ),
+        gap,
+        reminders,
+      ],
+    ];
+    final stepNames = [l.wizardStepBasic, l.sectionPurchase, l.sectionProduct];
     final lastStep = stepNames.length - 1;
     final saving = view.saving || strip.busy;
     final next = _wizard && _step < lastStep;
@@ -905,18 +919,7 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (!_wizard) ...[
-                ...basic,
-                gap,
-                ...purchase,
-                gap,
-                CollapsibleSection(
-                  title: l.sectionProduct,
-                  expanded: _detailsOpen,
-                  onToggle: () => setState(() => _detailsOpen = !_detailsOpen),
-                  children: details,
-                ),
-              ] else ...[
+              if (_wizard) ...[
                 StepProgress(
                   current: _step + 1,
                   total: stepNames.length,
@@ -925,12 +928,12 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
                   onStep: (i) => _goStep(i - 1),
                 ),
                 gap,
-                ...[
-                  basic,
-                  purchase,
-                  [FormCard(title: l.sectionProduct, children: details)],
-                ][_step],
-              ],
+                ...steps[_step],
+              ] else
+                for (final (i, step) in steps.indexed) ...[
+                  if (i > 0) gap,
+                  ...step,
+                ],
             ],
           ),
         ),

@@ -2731,6 +2731,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get wizardNext => 'التالي';
 
   @override
+  String get wizardBasicHint => 'الاسم والضمان يكفيان للحفظ.';
+
+  @override
+  String get wizardAttachHint => 'صورة الإيصال تسهّل طلب الضمان.';
+
+  @override
+  String get wizardOptionalHint => 'اختياري. يمكنك تعبئته لاحقًا.';
+
+  @override
   String get codeOpenExisting => 'فتح الغرض الموجود';
 
   @override

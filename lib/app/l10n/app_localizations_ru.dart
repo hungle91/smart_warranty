@@ -2746,6 +2746,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wizardNext => 'Далее';
 
   @override
+  String get wizardBasicHint =>
+      'Для сохранения достаточно названия и гарантии.';
+
+  @override
+  String get wizardAttachHint => 'Фото чека упростит обращение по гарантии.';
+
+  @override
+  String get wizardOptionalHint => 'Необязательно. Можно заполнить позже.';
+
+  @override
   String get codeOpenExisting => 'Открыть сохранённую вещь';
 
   @override
