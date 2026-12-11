@@ -47,7 +47,8 @@ void main() {
           builder: (_, state) => Scaffold(
             body: Text(
               'detail ${state.pathParameters['id']} '
-              'created=${state.uri.queryParameters['created']}',
+              'created=${state.uri.queryParameters['created']} '
+              'extra=${(state.extra as Item?)?.name}',
             ),
           ),
         ),
@@ -144,6 +145,8 @@ void main() {
   testWidgets('the first item opens its page as the first', (tester) async {
     await saveForm(tester);
     expect(find.textContaining('created=first'), findsOneWidget);
+    // Drawn from the first frame, without a loading step.
+    expect(find.textContaining('extra=Fridge'), findsOneWidget);
   });
 
   testWidgets('a later new item opens its page as created', (tester) async {

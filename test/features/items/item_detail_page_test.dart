@@ -318,12 +318,20 @@ void main() {
       matching: find.byType(CustomPaint),
     );
 
+    /// Lets the page transition end, then samples the chip halfway its pop.
+    Future<double> scaleAfterTransition(WidgetTester tester) async {
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(milliseconds: 110));
+      return badgeScale(tester);
+    }
+
     testWidgets('the first item gets confetti and its status pops', (
       tester,
     ) async {
       await openPage(tester, created: ItemCreated.first);
       expect(confetti(), findsOneWidget);
-      final scale = badgeScale(tester);
+      expect(badgeScale(tester), 1, reason: 'no pop while the page comes in');
+      final scale = await scaleAfterTransition(tester);
       expect(scale, greaterThan(1));
       expect(scale, lessThanOrEqualTo(1.05));
       await tester.pumpAndSettle();
@@ -335,7 +343,7 @@ void main() {
     ) async {
       await openPage(tester, created: ItemCreated.item);
       expect(find.byType(ConfettiBurst), findsNothing);
-      expect(badgeScale(tester), greaterThan(1));
+      expect(await scaleAfterTransition(tester), greaterThan(1));
       await tester.pumpAndSettle();
     });
 
@@ -344,7 +352,7 @@ void main() {
     ) async {
       await openPage(tester);
       expect(find.byType(ConfettiBurst), findsNothing);
-      expect(badgeScale(tester), 1);
+      expect(await scaleAfterTransition(tester), 1);
       await tester.pumpAndSettle();
     });
 
@@ -353,7 +361,7 @@ void main() {
     ) async {
       await openPage(tester, created: ItemCreated.first, reduceMotion: true);
       expect(confetti(), findsNothing);
-      expect(badgeScale(tester), 1);
+      expect(await scaleAfterTransition(tester), 1);
       await tester.pumpAndSettle();
       expect(tester.hasRunningAnimations, isFalse);
     });

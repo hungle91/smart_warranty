@@ -109,26 +109,8 @@ class WarrantyMeter extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        TweenAnimationBuilder<double>(
-                          tween: Tween(
-                            // Stored per route: scrolled back into view, the
-                            // chip does not pop again.
-                            begin: popStatus && !reduceMotion(context)
-                                ? sweepBegin(
-                                    context,
-                                    'status-pop',
-                                    from: 0.0,
-                                    to: 1.0,
-                                  )
-                                : 1.0,
-                            end: 1,
-                          ),
-                          duration: motionDuration(context, Motion.base),
-                          builder: (context, t, child) => Transform.scale(
-                            scale: 1 + 0.05 * math.sin(math.pi * t),
-                            alignment: AlignmentDirectional.centerStart,
-                            child: child,
-                          ),
+                        _StatusPop(
+                          enabled: popStatus,
                           child: StatusBadge(status: info.status),
                         ),
                         const SizedBox(height: Space.xs),
@@ -168,4 +150,71 @@ class WarrantyMeter extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Pops [child] once, up to 1.05 and back, after the route has finished
+/// coming in: during the page transition the pop would not be seen.
+class _StatusPop extends StatefulWidget {
+  const _StatusPop({required this.enabled, required this.child});
+
+  final bool enabled;
+  final Widget child;
+
+  @override
+  State<_StatusPop> createState() => _StatusPopState();
+}
+
+class _StatusPopState extends State<_StatusPop>
+    with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(vsync: this, value: 1);
+  Animation<double>? _route;
+  bool _checked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_checked) return;
+    _checked = true;
+    if (!widget.enabled || reduceMotion(context)) return;
+    // Stored per route: scrolled back into view, the chip does not pop again.
+    if (sweepBegin(context, 'status-pop', from: 0.0, to: 1.0) != 0.0) return;
+    _controller.duration = motionDuration(context, Motion.base);
+    final page = ModalRoute.of(context);
+    // The route's animation only reports its real status once it has been
+    // pushed, after this first frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final route = page?.animation;
+      if (route == null || route.isCompleted) {
+        _controller.forward(from: 0);
+      } else {
+        _route = route..addStatusListener(_onRoute);
+      }
+    });
+  }
+
+  void _onRoute(AnimationStatus status) {
+    if (!status.isCompleted) return;
+    _route?.removeStatusListener(_onRoute);
+    _route = null;
+    _controller.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _route?.removeStatusListener(_onRoute);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (context, child) => Transform.scale(
+      scale: 1 + 0.05 * math.sin(math.pi * _controller.value),
+      alignment: AlignmentDirectional.centerStart,
+      child: child,
+    ),
+    child: widget.child,
+  );
 }

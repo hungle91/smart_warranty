@@ -66,7 +66,7 @@ Future<void> finishItemSave(
   var onItemPage = false;
   if (context.mounted) {
     if (created != null && router != null) {
-      router.pushReplacement('$path?created=${created.name}');
+      router.pushReplacement('$path?created=${created.name}', extra: item);
       onItemPage = true;
     } else {
       navigator.pop();
