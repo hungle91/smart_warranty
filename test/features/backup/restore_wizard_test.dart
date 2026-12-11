@@ -11,6 +11,7 @@ import 'package:smart_warranty/core/default_currency.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/confetti_burst.dart';
+import 'package:smart_warranty/core/widgets/drawn_check.dart';
 import 'package:smart_warranty/features/backup/application/backup_reader.dart';
 import 'package:smart_warranty/features/backup/application/restore_service.dart';
 import 'package:smart_warranty/features/backup/domain/restore.dart';
@@ -21,6 +22,7 @@ import 'package:smart_warranty/features/backup/providers.dart';
 import 'package:smart_warranty/features/onboarding/presentation/onboarding_page.dart';
 
 import '../../support/fakes.dart';
+import '../../support/haptics.dart';
 
 class _Picker implements BackupFilePicker {
   Result<File?> next = Ok(File('/tmp/family.swbackup'));
@@ -319,6 +321,7 @@ void main() {
   testWidgets('damaged rows are told before and after restoring', (
     tester,
   ) async {
+    final buzzes = recordHaptics(tester);
     reader.results.add(Ok(_session(damaged: 3)));
     service.result = const Ok(
       RestoreSummary(
@@ -334,14 +337,18 @@ void main() {
     await enter(tester, 'whatever long');
     expect(find.text('3 damaged records cannot be restored'), findsOneWidget);
 
+    buzzes.clear();
     await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
     await tester.pumpAndSettle();
     expect(find.text('Restored 18 items'), findsOneWidget);
     expect(find.text('3 damaged records cannot be restored'), findsOneWidget);
     expect(find.byType(ConfettiBurst), findsNothing);
+    expect(find.byType(DrawnCheck), findsOneWidget);
+    expect(buzzes, isEmpty);
   });
 
   testWidgets('a restore that lost nothing celebrates', (tester) async {
+    final buzzes = recordHaptics(tester);
     reader.results.add(Ok(_session()));
     service.result = const Ok(
       RestoreSummary(added: 0, replaced: 2, skipped: 6, skippedAttachments: 0),
@@ -349,9 +356,12 @@ void main() {
     await pump(tester);
     await choose(tester);
     await enter(tester, 'whatever long');
+    buzzes.clear();
     await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
     await tester.pumpAndSettle();
     expect(find.byType(ConfettiBurst), findsOneWidget);
+    expect(find.byType(DrawnCheck), findsOneWidget);
+    expect(buzzes, ['HapticFeedbackType.mediumImpact']);
   });
 
   testWidgets('with Reduce motion a clean restore draws no confetti', (

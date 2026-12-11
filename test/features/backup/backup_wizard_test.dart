@@ -13,6 +13,7 @@ import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/confetti_burst.dart';
+import 'package:smart_warranty/core/widgets/drawn_check.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
 import 'package:smart_warranty/features/backup/application/finish_backup.dart';
@@ -24,6 +25,7 @@ import 'package:smart_warranty/features/reminders/providers.dart';
 import '../../support/golden.dart' show loadAppFonts;
 import '../../support/word_breaks.dart';
 import '../../support/fakes.dart';
+import '../../support/haptics.dart';
 
 final _now = DateTime.utc(2026, 6, 15, 9);
 
@@ -459,9 +461,11 @@ void main() {
   });
 
   testWidgets('the done screen says what could not be read', (tester) async {
+    final buzzes = recordHaptics(tester);
     finish.results.add(const Ok('content://x'));
     await pump(tester, entitlement: Entitlement.premium);
     await runToSave(tester);
+    buzzes.clear();
     writer.jobs.single.controller.add(
       const BackupReady('/tmp/b.swbackup', skippedFiles: 2, skippedFields: 1),
     );
@@ -477,16 +481,22 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(ConfettiBurst), findsNothing);
+    expect(find.byType(DrawnCheck), findsOneWidget);
+    expect(buzzes, isEmpty);
   });
 
   testWidgets('a clean backup shows no skipped lines', (tester) async {
+    final buzzes = recordHaptics(tester);
     finish.results.add(const Ok('content://x'));
     await pump(tester, entitlement: Entitlement.premium);
     await runToSave(tester);
+    buzzes.clear();
     writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
     await tester.pumpAndSettle();
     expect(find.textContaining('could not be read'), findsNothing);
     expect(find.byType(ConfettiBurst), findsOneWidget);
+    expect(find.byType(DrawnCheck), findsOneWidget);
+    expect(buzzes, ['HapticFeedbackType.mediumImpact']);
   });
 
   testWidgets('backing out of the picker keeps the file for another try', (

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../application/restore_wizard_controller.dart';
@@ -11,6 +12,15 @@ import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/step_progress.dart';
 import 'backup_widgets.dart';
 import '../../../core/widgets/form_widgets.dart';
+
+/// Restored with nothing lost: only then it celebrates and vibrates
+/// (design 4.4).
+bool _restoredClean(RestoreWizardState s) {
+  final summary = s.stage == RestoreStage.done ? s.summary : null;
+  return summary != null &&
+      summary.damaged == 0 &&
+      summary.skippedAttachments == 0;
+}
 
 class RestoreWizardPage extends ConsumerStatefulWidget {
   const RestoreWizardPage({super.key});
@@ -99,6 +109,9 @@ class _RestoreWizardPageState extends ConsumerState<RestoreWizardPage> {
         _password.clear();
       }
     });
+    ref.listen(restoreWizardProvider.select(_restoredClean), (_, clean) {
+      if (clean) AppHaptics.success();
+    });
     final goesHome =
         state.stage == RestoreStage.done && state.finishedOnboarding;
     // While the file is opening, Back leaves the wizard as before.
@@ -113,12 +126,7 @@ class _RestoreWizardPageState extends ConsumerState<RestoreWizardPage> {
       RestoreStage.working => (4, l.restoreAction),
       RestoreStage.done => null,
     };
-    final summary = state.stage == RestoreStage.done ? state.summary : null;
-    // No celebration when something was lost (design 4.4).
-    final celebrate =
-        summary != null &&
-        summary.damaged == 0 &&
-        summary.skippedAttachments == 0;
+    final celebrate = _restoredClean(state);
     return PopScope(
       canPop: !stepsBack && state.stage != RestoreStage.working && !goesHome,
       onPopInvokedWithResult: (didPop, _) {
