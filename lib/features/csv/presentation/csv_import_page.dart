@@ -4,12 +4,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/count_up.dart';
 import '../../../core/widgets/discard_dialog.dart';
+import '../../../core/widgets/drawn_check.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
@@ -46,6 +49,9 @@ class CsvImportPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final state = ref.watch(csvImportProvider);
+    ref.listen(csvImportProvider.select((s) => s.saved), (_, saved) {
+      if (saved) AppHaptics.success();
+    });
     return PopScope(
       canPop: !state.busy && !state.unsaved,
       onPopInvokedWithResult: (didPop, _) {
@@ -196,27 +202,34 @@ class CsvImportPage extends ConsumerWidget {
   List<Widget> _result(BuildContext context, WidgetRef ref, CsvImportState s) {
     final l = AppLocalizations.of(context);
     final r = s.result!;
-    return [
-      for (final (icon, label, count) in [
-        (
-          AppIcons.checkCircle,
-          s.saved ? l.csvResultAdded : l.csvResultToAdd,
-          r.imported,
-        ),
-        (AppIcons.copy, l.csvResultDuplicates, r.duplicates),
-        (AppIcons.warningCircle, l.csvResultErrors, r.invalid.length),
-      ])
+    final style = Theme.of(context).textTheme.titleLarge;
+    Widget row(IconData icon, String label, int count, {bool live = false}) =>
         MergeSemantics(
-          child: ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: Icon(icon),
-            title: Text(label),
-            trailing: Text(
-              '$count',
-              style: Theme.of(context).textTheme.titleLarge,
+          child: Semantics(
+            liveRegion: live,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(icon),
+              title: Text(label),
+              trailing: s.saved
+                  ? CountUp(value: count, format: (v) => '$v', style: style)
+                  : Text('$count', style: style),
             ),
           ),
-        ),
+        );
+    return [
+      if (s.saved) ...[
+        const Center(child: DrawnCheck(size: 72)),
+        const SizedBox(height: Space.md),
+      ],
+      row(
+        AppIcons.checkCircle,
+        s.saved ? l.csvResultAdded : l.csvResultToAdd,
+        r.imported,
+        live: s.saved,
+      ),
+      row(AppIcons.copy, l.csvResultDuplicates, r.duplicates),
+      row(AppIcons.warningCircle, l.csvResultErrors, r.invalid.length),
       if (r.overLimit > 0) ...[
         const SizedBox(height: Space.lg),
         PaywallCard(

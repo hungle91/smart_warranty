@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
-import '../../../app/theme/status_colors.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/drawn_check.dart';
 import '../../../core/widgets/notice_card.dart';
 
 enum WarningTone { error, caution }
@@ -55,7 +55,8 @@ class NoteCard extends StatelessWidget {
 }
 
 /// The success screen of a wizard. A live region, so a screen reader reads it
-/// when the wizard arrives here.
+/// when the wizard arrives here. The caller vibrates
+/// once on a clean arrival.
 class ResultHero extends StatelessWidget {
   const ResultHero({
     super.key,
@@ -71,23 +72,13 @@ class ResultHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final ok = theme.extension<StatusColors>()!.active;
     return Semantics(
       liveRegion: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: Space.md),
-          Center(
-            child: ExcludeSemantics(
-              child: Container(
-                width: 88,
-                height: 88,
-                decoration: BoxDecoration(color: ok.bg, shape: BoxShape.circle),
-                child: Icon(AppIcons.check, size: 44, color: ok.fg),
-              ),
-            ),
-          ),
+          const Center(child: DrawnCheck(size: 88)),
           const SizedBox(height: Space.md),
           Text(
             title,

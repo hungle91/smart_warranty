@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
@@ -24,6 +25,13 @@ import 'backup_widgets.dart';
 const _tabular = [FontFeature.tabularFigures()];
 
 /// Design 13, 13b, 14 and 15.
+/// Saved with nothing left out: only then it celebrates and vibrates
+/// (design 4.4).
+bool _savedClean(BackupWizardState s) {
+  final saved = s.phase == SavePhase.done ? s.saved : null;
+  return saved != null && saved.skippedFiles == 0 && saved.skippedFields == 0;
+}
+
 class BackupWizardPage extends ConsumerWidget {
   const BackupWizardPage({super.key});
 
@@ -123,6 +131,9 @@ class BackupWizardPage extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final state = ref.watch(backupWizardProvider);
     final controller = ref.read(backupWizardProvider.notifier);
+    ref.listen(backupWizardProvider.select(_savedClean), (_, clean) {
+      if (clean) AppHaptics.success();
+    });
     final labels = [
       l.backupStepContent,
       l.backupStepPassword,
@@ -132,10 +143,7 @@ class BackupWizardPage extends ConsumerWidget {
         state.stage == BackupStage.content ||
         state.phase == SavePhase.done ||
         state.phase == SavePhase.notSaved;
-    final saved = state.phase == SavePhase.done ? state.saved : null;
-    // No celebration when something was left out (design 4.4).
-    final celebrate =
-        saved != null && saved.skippedFiles == 0 && saved.skippedFields == 0;
+    final celebrate = _savedClean(state);
     return PopScope(
       canPop: canPop,
       onPopInvokedWithResult: (didPop, _) {

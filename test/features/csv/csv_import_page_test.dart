@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/core/widgets/count_up.dart';
+import 'package:smart_warranty/core/widgets/drawn_check.dart';
 import 'package:smart_warranty/core/widgets/empty_state.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
 import 'package:smart_warranty/app/theme/phosphor_icons.dart';
@@ -27,6 +29,7 @@ import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 
 import '../../support/fakes.dart';
+import '../../support/haptics.dart';
 
 class _Picker implements CsvFilePicker {
   _Picker(this.next);
@@ -108,6 +111,7 @@ void main() {
     int existing = 0,
     List<String> shared = const [],
     GoRouter? custom,
+    bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -154,6 +158,11 @@ void main() {
           theme: buildTheme(Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
+            child: child!,
+          ),
           routerConfig: router,
         ),
       ),
@@ -454,6 +463,59 @@ void main() {
     await tester.pumpAndSettle();
     expect(importer.calls.last.maxItems, isNull);
     expect(saveButton(tester).enabled, isTrue);
+  });
+
+  Finder count(String label) => find.descendant(
+    of: find.widgetWithText(ListTile, label),
+    matching: find.byType(CountUp),
+  );
+
+  String countText(WidgetTester tester, String label) => tester
+      .widget<Text>(
+        find.descendant(of: count(label), matching: find.byType(Text)),
+      )
+      .data!;
+
+  testWidgets('saving draws a check and counts the result up', (tester) async {
+    final buzzes = recordHaptics(tester);
+    importer.result = _result(imported: 40, duplicates: 5);
+    await pump(tester);
+    await choose(tester);
+    await tapImport(tester);
+    expect(find.byType(DrawnCheck), findsNothing);
+    expect(find.byType(CountUp), findsNothing);
+    buzzes.clear();
+
+    final semantics = tester.ensureSemantics();
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(DrawnCheck), findsOneWidget);
+    expect(countText(tester, 'Added'), isNot('40'));
+    expect(
+      tester.getSemantics(find.widgetWithText(ListTile, 'Added')),
+      isSemantics(label: 'Added\n40', isLiveRegion: true),
+    );
+
+    await tester.pumpAndSettle();
+    expect(countText(tester, 'Added'), '40');
+    expect(countText(tester, 'Duplicates'), '5');
+    expect(countText(tester, 'Errors'), '0');
+    expect(buzzes, ['HapticFeedbackType.mediumImpact']);
+    semantics.dispose();
+  });
+
+  testWidgets('with Reduce motion the saved counts show at once', (
+    tester,
+  ) async {
+    importer.result = _result(imported: 40);
+    await pump(tester, reduceMotion: true);
+    await choose(tester);
+    await tapImport(tester);
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+    await tester.pump();
+    expect(countText(tester, 'Added'), '40');
   });
 
   testWidgets('nothing is written until Save', (tester) async {
