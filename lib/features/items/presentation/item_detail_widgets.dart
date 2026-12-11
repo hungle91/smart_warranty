@@ -88,34 +88,50 @@ class DetailHero extends ConsumerWidget {
       );
     } else {
       // A photo, or one still loading, keeps one size so the page does not jump.
-      child = ConstrainedBox(
-        constraints: const BoxConstraints(maxHeight: 220),
-        child: AspectRatio(
-          aspectRatio: 4 / 3,
-          child: bytes == null
-              ? null
-              : Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ImageFiltered(
-                      imageFilter: ImageFilter.blur(
-                        sigmaX: 24,
-                        sigmaY: 24,
-                        tileMode: TileMode.clamp,
+      const maxHeight = 220.0;
+      final dpr = MediaQuery.devicePixelRatioOf(context);
+      // One decode for both layers, sized for the largest box rather than the
+      // laid-out one: during a Hero flight the size changes every frame and
+      // would decode again each time. A smaller decode for the blurred layer
+      // aliases thin lines into bands, so it shares this one.
+      final decoded = bytes == null
+          ? null
+          : ResizeImage(
+              MemoryImage(bytes),
+              width: (MediaQuery.sizeOf(context).width * dpr).round(),
+              height: (maxHeight * dpr).round(),
+              policy: ResizeImagePolicy.fit,
+            );
+      child = RepaintBoundary(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: maxHeight),
+          child: AspectRatio(
+            aspectRatio: 4 / 3,
+            child: decoded == null
+                ? null
+                : Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ImageFiltered(
+                        imageFilter: ImageFilter.blur(
+                          sigmaX: 24,
+                          sigmaY: 24,
+                          tileMode: TileMode.clamp,
+                        ),
+                        child: Image(
+                          image: decoded,
+                          fit: BoxFit.cover,
+                          gaplessPlayback: true,
+                        ),
                       ),
-                      child: Image.memory(
-                        bytes,
-                        fit: BoxFit.cover,
+                      Image(
+                        image: decoded,
+                        fit: BoxFit.contain,
                         gaplessPlayback: true,
                       ),
-                    ),
-                    Image.memory(
-                      bytes,
-                      fit: BoxFit.contain,
-                      gaplessPlayback: true,
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+          ),
         ),
       );
     }
