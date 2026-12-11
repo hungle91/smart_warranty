@@ -10,6 +10,7 @@ import '../application/restore_wizard_controller.dart';
 import '../domain/restore.dart';
 import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/step_progress.dart';
+import '../../../core/widgets/toggle_icon.dart';
 import 'backup_widgets.dart';
 import '../../../core/widgets/form_widgets.dart';
 
@@ -288,7 +289,9 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
                     tooltip: _visible
                         ? l.backupPasswordHide
                         : l.backupPasswordShow,
-                    icon: Icon(_visible ? AppIcons.eyeSlash : AppIcons.eye),
+                    icon: ToggleIcon(
+                      _visible ? AppIcons.eyeSlash : AppIcons.eye,
+                    ),
                     onPressed: () => setState(() => _visible = !_visible),
                   ),
                 ).copyWith(

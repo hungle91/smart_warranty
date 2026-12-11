@@ -134,6 +134,8 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
   Widget _card(ReminderEntry entry, {required bool actionable}) {
     final entryItemId = entry.reminder.itemId;
     return ReminderCard(
+      // A card's state belongs to its reminder, not to its place in the list.
+      key: ValueKey(entry.reminder.id),
       entry: entry,
       overdue: _segment == _Segment.overdue,
       highlighted: _segment == _Segment.upcoming && entry.dueToday,

@@ -203,6 +203,7 @@ Quy tắc:
 | `motion.celebrate` | 2000 ms | tuyến tính (chuyển động do vật lý hạt, 1,2 s đường bay phát chậm trong 2 s) | `ConfettiBurst` (tầng Ăn mừng) |
 | `motion.wiggle` | 500 ms | dao động sin tắt dần | Lắc nhẹ để gọi chú ý (chuông Reminders) |
 | `motion.draw` | 600 ms | `easeInOutCubic` | `DrawnCheck`: vòng tròn 0–60%, dấu tick 60–100% |
+| `motion.shimmer` | 1200 ms | `easeInOut` | Vệt sáng chạy qua nút mua trên paywall một lần, sau `motion.page` chờ chuyển trang xong |
 
 Chuyển màn và Hero theo nền tảng: thời lượng route Android (450 ms, FadeForwards) và predictive back, qua `MotionPageTransitionsBuilder`. Hero bay theo thời lượng của route, không có token riêng. Khi Reduce motion bật, `MotionPageTransitionsBuilder(reduced: true)` chuyển màn bằng crossfade 100 ms.
 
@@ -223,6 +224,9 @@ Ba tầng hiệu ứng phản hồi:
 Component (`lib/core/widgets/`):
 - `ConfettiBurst`: bắn khi mount; muốn bắn lại thì caller đổi `key`. Lấp đầy widget cha (đặt bằng `Positioned.fill` trong `Stack`), `IgnorePointer`, `RepaintBoundary`. Màu: `primary`, `secondary`, `tertiary` của `ColorScheme` và `StatusColors.ringActive`.
 - `DrawnCheck`: mặc định 72 dp, màu `StatusColors.active.fg`. Không có semantics riêng: câu chữ đi kèm báo kết quả cho TalkBack. Widget không tự rung; caller gọi `AppHaptics.success()` tại chỗ thao tác thành công.
+- `PressScale`: thu nhỏ con về 0,95 khi ngón tay đang nhấn (`motion.fast`). Chỉ nghe pointer nên không chặn thao tác. Chỉ dùng cho FAB Home và CTA chính (nút mua, nút chính của onboarding, nút thêm item ở empty state Home); nút Lưu và nút destructive không dùng. Reduce motion: không thu nhỏ.
+- `ToggleIcon`: icon của nút hai trạng thái (hiện/ẩn mật khẩu): crossfade, icon mới xoay từ −1/8 vòng về 0 (`motion.fast`). Reduce motion: chỉ crossfade.
+- Nút Done của reminder: icon tròn chuyển thành tick (`motion.fast`), card trượt ra và co lại (`motion.exit`), rồi mới đánh dấu Done; lỗi thì card hiện lại. Reduce motion: card chỉ mờ dần.
 - `CountUp`: số nguyên (tiền tính bằng minor unit) với hàm format. Chỉ đếm lần đầu từ 0; giá trị đổi sau đó hiện ngay. TalkBack chỉ đọc giá trị cuối; chữ số dùng tabular figures.
 
 Quy tắc:

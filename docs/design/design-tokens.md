@@ -193,6 +193,7 @@ Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialo
 | `motion.celebrate` | 2000 ms | tuyến tính | `ConfettiBurst` |
 | `motion.wiggle` | 500 ms | sin tắt dần | Lắc nhẹ gọi chú ý |
 | `motion.draw` | 600 ms | `easeInOutCubic` | `DrawnCheck` |
+| `motion.shimmer` | 1200 ms | `easeInOut` | Vệt sáng một lần trên nút mua (paywall) |
 
 Ba tầng: Ăn mừng (`ConfettiBurst`: mua Pro, restore thành công, sao lưu thành công, mỗi item mới), Xác nhận (`DrawnCheck` + haptic), Vi mô (≤ 220 ms, trừ `CountUp` dùng `motion.page`). Không hiệu ứng nào lặp vô hạn; không ăn mừng khi app không chắc thành công; không âm thanh.
 

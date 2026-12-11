@@ -1,15 +1,17 @@
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/shadows.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/destructive.dart';
+import '../../../core/widgets/toggle_icon.dart';
 import '../../items/domain/dates.dart';
 import '../../warranty/domain/remaining_time.dart';
 import '../../warranty/domain/warranty_status.dart';
@@ -24,7 +26,7 @@ String snoozeLabelText(AppLocalizations l, SnoozeLabel label) =>
       SnoozeLabel.untilLastDay => l.notifActionSnoozeToLastDay,
     };
 
-class ReminderCard extends StatelessWidget {
+class ReminderCard extends StatefulWidget {
   const ReminderCard({
     super.key,
     required this.entry,
@@ -54,7 +56,99 @@ class ReminderCard extends StatelessWidget {
   final VoidCallback? onDelete;
 
   @override
+  State<ReminderCard> createState() => _ReminderCardState();
+}
+
+class _ReminderCardState extends State<ReminderCard>
+    with SingleTickerProviderStateMixin {
+  late final _exit = AnimationController(vsync: this);
+  late final _exitCurve = CurvedAnimation(
+    parent: _exit,
+    curve: Motion.exitCurve,
+  );
+
+  bool _leaving = false;
+  bool _marking = false;
+  bool _settled = false;
+
+  @override
+  void didUpdateWidget(ReminderCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_settled && widget.entry.reminder != oldWidget.entry.reminder) {
+      _exit.value = 0;
+      _leaving = _settled = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _exitCurve.dispose();
+    _exit.dispose();
+    super.dispose();
+  }
+
+  /// Ticks, lets the card leave, then marks it done; a failure brings the
+  /// card back. The list drops it once the reminder is done.
+  Future<bool> _pressDone() async {
+    if (_leaving || _marking) return false;
+    setState(() => _leaving = true);
+    await Future<void>.delayed(motionDuration(context, Motion.fast));
+    if (!mounted) return false;
+    _exit.duration = motionDuration(context, Motion.exit);
+    await _exit.forward();
+    if (!mounted) return false;
+    final ok = await _markDone();
+    if (!mounted) return ok;
+    if (ok) {
+      _settled = true;
+    } else {
+      _exit.value = 0;
+      setState(() => _leaving = false);
+    }
+    return ok;
+  }
+
+  /// The button and a swipe share this, so one reminder is marked once.
+  Future<bool> _markDone() async {
+    if (_marking) return false;
+    _marking = true;
+    try {
+      return await widget.onDone!();
+    } finally {
+      _marking = false;
+    }
+  }
+
+  Widget _leaves(BuildContext context, Widget child) {
+    if (reduceMotion(context)) {
+      return FadeTransition(opacity: ReverseAnimation(_exit), child: child);
+    }
+    final end = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
+    return SizeTransition(
+      sizeFactor: ReverseAnimation(_exitCurve),
+      alignment: Alignment.topCenter,
+      child: SlideTransition(
+        position: Tween(
+          begin: Offset.zero,
+          end: Offset(end, 0),
+        ).animate(_exitCurve),
+        child: child,
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final ReminderCard(
+      :entry,
+      :overdue,
+      :highlighted,
+      :onTap,
+      :onDone,
+      :onSnooze,
+      :onEdit,
+      :onDelete,
+    ) = widget;
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final status = theme.extension<StatusColors>()!;
@@ -96,6 +190,14 @@ class ReminderCard extends StatelessWidget {
     final laterText = entry.laterDays.isEmpty || isComfort(context)
         ? null
         : l.remNextDates(entry.laterDays.map(formatDay).join(' · '));
+    final doneLabel = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ToggleIcon(_leaving ? AppIcons.checkCircle : AppIcons.circle),
+        const SizedBox(width: Space.sm),
+        Flexible(child: Text(l.remActionDone)),
+      ],
+    );
     final secondary = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -174,7 +276,7 @@ class ReminderCard extends StatelessWidget {
                     if (onEdit != null && onDelete != null)
                       AppMenuButton<bool>(
                         label: l.menuActionsFor(title),
-                        onSelected: (edit) => edit ? onEdit!() : onDelete!(),
+                        onSelected: (edit) => edit ? onEdit() : onDelete(),
                         itemBuilder: (context) => [
                           PopupMenuItem(value: true, child: Text(l.actionEdit)),
                           PopupMenuItem(
@@ -192,12 +294,12 @@ class ReminderCard extends StatelessWidget {
                       Expanded(
                         child: highlighted || overdue
                             ? FilledButton(
-                                onPressed: done,
-                                child: Text(l.remActionDone),
+                                onPressed: _pressDone,
+                                child: doneLabel,
                               )
                             : FilledButton.tonal(
-                                onPressed: done,
-                                child: Text(l.remActionDone),
+                                onPressed: _pressDone,
+                                child: doneLabel,
                               ),
                       ),
                       if (snoozeLabel != null) ...[
@@ -223,40 +325,47 @@ class ReminderCard extends StatelessWidget {
     );
 
     if (done == null || snooze == null) return card;
-    return Dismissible(
-      key: ValueKey(entry.reminder.id),
-      direction: entry.canSnooze
-          ? DismissDirection.horizontal
-          : DismissDirection.startToEnd,
-      // Above the 0.4 default so a diagonal scroll does not fire an action.
-      dismissThresholds: const {
-        DismissDirection.startToEnd: 0.6,
-        DismissDirection.endToStart: 0.6,
-      },
-      onUpdate: (d) {
-        if (d.reached && !d.previousReached) HapticFeedback.selectionClick();
-      },
-      confirmDismiss: (direction) async {
-        await (direction == DismissDirection.startToEnd ? done() : snooze());
-        return false;
-      },
-      background: _SwipeBackground(
-        icon: AppIcons.checkCircle,
-        label: l.remActionDone,
-        alignment: AlignmentDirectional.centerStart,
-        color: theme.colorScheme.primaryContainer,
-        onColor: theme.colorScheme.onPrimaryContainer,
+    return _leaves(
+      context,
+      Dismissible(
+        key: ValueKey(entry.reminder.id),
+        direction: entry.canSnooze
+            ? DismissDirection.horizontal
+            : DismissDirection.startToEnd,
+        // Above the 0.4 default so a diagonal scroll does not fire an action.
+        dismissThresholds: const {
+          DismissDirection.startToEnd: 0.6,
+          DismissDirection.endToStart: 0.6,
+        },
+        onUpdate: (d) {
+          if (d.reached && !d.previousReached) HapticFeedback.selectionClick();
+        },
+        confirmDismiss: (direction) async {
+          if (direction == DismissDirection.startToEnd) {
+            if (!_leaving) await _markDone();
+          } else {
+            await snooze();
+          }
+          return false;
+        },
+        background: _SwipeBackground(
+          icon: AppIcons.checkCircle,
+          label: l.remActionDone,
+          alignment: AlignmentDirectional.centerStart,
+          color: theme.colorScheme.primaryContainer,
+          onColor: theme.colorScheme.onPrimaryContainer,
+        ),
+        secondaryBackground: snoozeLabel == null
+            ? null
+            : _SwipeBackground(
+                icon: AppIcons.calendarBlank,
+                label: snoozeLabelText(l, snoozeLabel),
+                alignment: AlignmentDirectional.centerEnd,
+                color: theme.colorScheme.surfaceContainerHighest,
+                onColor: theme.colorScheme.onSurface,
+              ),
+        child: card,
       ),
-      secondaryBackground: snoozeLabel == null
-          ? null
-          : _SwipeBackground(
-              icon: AppIcons.calendarBlank,
-              label: snoozeLabelText(l, snoozeLabel),
-              alignment: AlignmentDirectional.centerEnd,
-              color: theme.colorScheme.surfaceContainerHighest,
-              onColor: theme.colorScheme.onSurface,
-            ),
-      child: card,
     );
   }
 }

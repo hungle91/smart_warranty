@@ -9,6 +9,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
+import '../../../core/widgets/press_scale.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../../core/widgets/themed_svg.dart';
 import '../providers.dart';
@@ -117,11 +118,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   const SizedBox(height: Space.lg),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton(
-                    style: primaryActionStyle,
-                    onPressed: onSetup ? _finish : () => _go(_page + 1),
-                    child: Text(
-                      onSetup ? l.onboardingStart : l.onboardingContinue,
+                  child: PressScale(
+                    child: FilledButton(
+                      style: primaryActionStyle,
+                      onPressed: onSetup ? _finish : () => _go(_page + 1),
+                      child: Text(
+                        onSetup ? l.onboardingStart : l.onboardingContinue,
+                      ),
                     ),
                   ),
                 ),

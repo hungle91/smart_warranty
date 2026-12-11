@@ -20,6 +20,7 @@ import '../application/backup_wizard_controller.dart';
 import '../domain/password_strength.dart';
 import '../providers.dart';
 import '../../../core/widgets/step_progress.dart';
+import '../../../core/widgets/toggle_icon.dart';
 import 'backup_widgets.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
@@ -447,7 +448,7 @@ class _PasswordStepState extends ConsumerState<_PasswordStep> {
                           tooltip: _visible
                               ? l.backupPasswordHide
                               : l.backupPasswordShow,
-                          icon: Icon(
+                          icon: ToggleIcon(
                             _visible ? AppIcons.eyeSlash : AppIcons.eye,
                           ),
                           onPressed: () => setState(() => _visible = !_visible),

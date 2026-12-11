@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../core/widgets/press_scale.dart';
 import '../../../core/widgets/themed_svg.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
 
@@ -45,11 +46,13 @@ class HomeEmptyState extends StatelessWidget {
               const SizedBox(height: Space.xl),
               SizedBox(
                 width: double.infinity,
-                child: FilledButton.icon(
-                  style: primaryActionStyle,
-                  icon: const Icon(AppIcons.plus),
-                  label: Text(l.emptyHomeAction),
-                  onPressed: () => showQuickAdd(context),
+                child: PressScale(
+                  child: FilledButton.icon(
+                    style: primaryActionStyle,
+                    icon: const Icon(AppIcons.plus),
+                    label: Text(l.emptyHomeAction),
+                    onPressed: () => showQuickAdd(context),
+                  ),
                 ),
               ),
               const SizedBox(height: Space.sm),

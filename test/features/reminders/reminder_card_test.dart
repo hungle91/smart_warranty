@@ -53,6 +53,8 @@ void main() {
     bool overdue = false,
     bool comfort = false,
     bool highlighted = false,
+    Future<bool> Function()? onDone,
+    bool reduce = false,
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
@@ -66,12 +68,22 @@ void main() {
           ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: reduce),
+          child: child!,
+        ),
         home: Scaffold(
-          body: ReminderCard(
-            entry: entry,
-            overdue: overdue,
-            highlighted: highlighted,
-            onTap: () {},
+          body: Column(
+            children: [
+              ReminderCard(
+                entry: entry,
+                overdue: overdue,
+                highlighted: highlighted,
+                onTap: () {},
+                onDone: onDone,
+                onSnooze: onDone == null ? null : () async => true,
+              ),
+            ],
           ),
         ),
       ),
@@ -296,5 +308,113 @@ void main() {
     await pumpCard(tester, b.upcoming.single.entries.single, comfort: true);
     expect(find.text('Nhắc lần tới: 13/12/2026, 09:00'), findsOneWidget);
     expect(find.textContaining('Các lần nhắc sau'), findsNothing);
+  });
+
+  group('Done', () {
+    late ReminderEntry entry;
+    var calls = 0;
+    var result = true;
+
+    setUp(() {
+      calls = 0;
+      result = true;
+      entry = board([reminder('Tivi QLED', due: tvEnd - 7, end: tvEnd)])
+          .upcoming
+          .single
+          .entries
+          .single;
+    });
+
+    Future<bool> onDone() async {
+      calls++;
+      return result;
+    }
+
+    final done = find.text('Đã xong');
+    Finder inCard(Type type) => find.descendant(
+      of: find.byType(ReminderCard),
+      matching: find.ancestor(
+        of: find.byType(Dismissible),
+        matching: find.byType(type),
+      ),
+    );
+
+    double height(WidgetTester tester) =>
+        tester.getSize(find.byType(ReminderCard)).height;
+
+    testWidgets('ticks, lets the card leave, then marks it done once', (
+      tester,
+    ) async {
+      await pumpCard(tester, entry, onDone: onDone);
+      final full = height(tester);
+      expect(find.byIcon(AppIcons.circle), findsOneWidget);
+
+      await tester.tap(done);
+      await tester.tap(done);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 130));
+      expect(find.byIcon(AppIcons.checkCircle), findsOneWidget);
+      expect(find.byIcon(AppIcons.circle), findsNothing);
+      expect(calls, 0);
+
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(height(tester), lessThan(full));
+      expect(calls, 0);
+
+      await tester.pumpAndSettle();
+      expect(height(tester), 0);
+      expect(calls, 1);
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('a swipe while the card leaves does not mark it again', (
+      tester,
+    ) async {
+      await pumpCard(tester, entry, onDone: onDone);
+      await tester.tap(done);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 130));
+      await tester.drag(find.byType(Dismissible), const Offset(600, 0));
+      await tester.pumpAndSettle();
+      expect(calls, 1);
+    });
+
+    testWidgets('a swipe marks it done once, without the tick', (tester) async {
+      await pumpCard(tester, entry, onDone: onDone);
+      await tester.drag(find.byType(Dismissible), const Offset(600, 0));
+      await tester.pumpAndSettle();
+      expect(calls, 1);
+      expect(find.byIcon(AppIcons.circle), findsOneWidget);
+    });
+
+    testWidgets('a failure brings the card back', (tester) async {
+      result = false;
+      await pumpCard(tester, entry, onDone: onDone);
+      final full = height(tester);
+      await tester.tap(done);
+      await tester.pumpAndSettle();
+      expect(calls, 1);
+      expect(height(tester), full);
+      expect(find.byIcon(AppIcons.circle), findsOneWidget);
+
+      await tester.tap(done);
+      await tester.pumpAndSettle();
+      expect(calls, 2);
+    });
+
+    testWidgets('Reduce motion only fades the card out, in 100 ms', (
+      tester,
+    ) async {
+      await pumpCard(tester, entry, onDone: onDone, reduce: true);
+      await tester.tap(done);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 101));
+      expect(inCard(SlideTransition), findsNothing);
+      expect(inCard(SizeTransition), findsNothing);
+      await tester.pump(const Duration(milliseconds: 101));
+      expect(calls, 1);
+      final fade = tester.widget<FadeTransition>(inCard(FadeTransition));
+      expect(fade.opacity.value, 0);
+    });
   });
 }

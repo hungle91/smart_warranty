@@ -16,6 +16,7 @@ import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
 import 'package:smart_warranty/core/widgets/confetti_burst.dart';
 import 'package:smart_warranty/core/widgets/paywall_card.dart';
+import 'package:smart_warranty/core/widgets/press_scale.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 
 import '../../support/entitlement_fakes.dart';
@@ -369,6 +370,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Chưa mua được. Thử lại sau.'), findsOneWidget);
     expect(find.byType(PaywallPage), findsOneWidget);
+  });
+
+  Finder shine() => find.descendant(
+    of: find.byType(PressScale),
+    matching: find.byType(ClipRRect),
+  );
+
+  testWidgets('a shine runs across the buy button once, then stops', (
+    tester,
+  ) async {
+    await open(tester, settle: false);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(buy('Dùng thử miễn phí 7 ngày'), findsOneWidget);
+    expect(shine(), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1500));
+    expect(shine(), findsNothing);
+
+    await tester.tap(find.textContaining('39.000 ₫').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(shine(), findsNothing);
+    await tester.pumpAndSettle();
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  testWidgets('with Reduce motion the buy button has no shine', (tester) async {
+    await open(tester, settle: false, reduceMotion: true);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(buy('Dùng thử miễn phí 7 ngày'), findsOneWidget);
+    expect(shine(), findsNothing);
   });
 
   testWidgets('buttons are locked while a purchase runs', (tester) async {
