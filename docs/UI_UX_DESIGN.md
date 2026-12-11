@@ -16,7 +16,7 @@ Mục tiêu thiết kế: **dễ dùng, thân thiện, hiện đại**. Đây l�
 | P1 | **Một việc chính mỗi màn hình** | Mỗi màn chỉ có 1 CTA chính, hành động phụ nhẹ hơn | Home: FAB "Thêm đồ". Form: nút "Lưu" cố định ở đáy |
 | P2 | **Chụp trước, gõ sau** | Mọi luồng thêm đồ bắt đầu bằng camera/scan; chỉ bắt buộc nhập tên | Quick Add sheet: Quét hóa đơn · Chọn ảnh/PDF · Nhập tay |
 | P3 | **Hạn bảo hành là nhân vật chính** | Trạng thái và số ngày còn lại luôn thấy được, luôn có icon + chữ, không chỉ màu | Badge "Còn 12 ngày" màu cam + icon đồng hồ |
-| P4 | **Tiết lộ dần** | Mỗi lúc chỉ hiện một nhóm trường; chi tiết để ở bước sau (Thêm) hoặc section thu gọn (Sửa) | Wizard 3 bước (§8.6); "Chi tiết sản phẩm ▸" khi sửa |
+| P4 | **Tiết lộ dần** | Mỗi lúc chỉ hiện một nhóm trường; chi tiết để ở bước sau (Thêm); khi sửa, các nhóm xếp liền nhau trên một trang | Wizard 3 bước (§8.6); Chi tiết item chia theo nhóm (§8.7) |
 | P5 | **Riêng tư nhìn thấy được** | Nói rõ dữ liệu nằm trên máy và được mã hóa, đúng lúc người dùng cần biết | Onboarding màn 3, màn Backup, serial ẩn `••••1234` |
 | P6 | **Không bao giờ mất dữ liệu** | Xóa có Undo; rời form chưa lưu phải xác nhận; backup có wizard | Snackbar "Đã xóa · Hoàn tác" 5 giây |
 | P7 | **Ai cũng dùng được** | Contrast AA, chữ phóng 200% không vỡ, chế độ Comfort View cho người lớn tuổi | Học từ Comfort View của KeepSure |
@@ -337,7 +337,7 @@ flowchart TB
 | **FilterChips** | Hàng chip cuộn ngang: Danh mục ▾ · Phòng ▾ · ‹kiểu sắp xếp› ▾ · Còn dài hạn · Sắp hết · Đã hết | Chip trạng thái được chọn có icon check, chạm lần nữa để bỏ lọc; chip Sắp xếp ghi kiểu đang dùng; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
 | **SearchBar** | M3 `SearchAnchor` ở đầu Home | Gợi ý tìm gần đây; tìm theo tên, brand, model, serial |
 | **AttachmentStrip** | Hàng thumbnail ảnh/hóa đơn + ô "+ Thêm" | Badge "Hóa đơn" trên ảnh loại RECEIPT; PDF hiện icon `FilePdf` + tên file |
-| **FormSection** | Card có tiêu đề; section phụ thu gọn được | Mở/đóng 220 ms; tự mở section nếu có lỗi bên trong |
+| **FormSection** (`FormCard`) | Card có tiêu đề, biểu tượng tròn cạnh tiêu đề, dòng gợi ý và control ở cuối hàng tiêu đề (đều tùy chọn) | Dùng ở form thêm/sửa và Chi tiết item, cùng tiêu đề và biểu tượng ở cả hai; không thu gọn |
 | **TextField** | M3 filled, label luôn hiển thị, helper text, counter khi có giới hạn | Validate khi rời field; lỗi hiện ngay dưới field, có icon `WarningCircle` |
 | **MoneyField** | Số dùng bàn phím `numberWithOptions(decimal: true)`, ký hiệu tiền theo `currency`, format theo locale khi rời field | `1.250.000 ₫`, `$1,250.00` |
 | **DateField** | Mở `showDatePicker` M3; có nút xóa | Không cho chọn ngày tương lai với ngày mua |
@@ -498,18 +498,25 @@ Nhãn trong hai ô được xuống dòng; chữ lớn thì hai ô xếp dọc.
 
 ### 8.6. Form item (thêm / sửa)
 
-**Thêm** là wizard 3 bước:
+**Thêm** là wizard 3 bước. Bước 1 đủ để lưu một món có tên và hạn bảo hành, nên người dùng chỉ cần tên và bảo hành là bấm Lưu được:
 
 ```text
 ┌─────────────────────────────┐
 │ ✕  Thêm đồ                   │  bước 2, 3: ←
-│ ▬▬▬  ───  ───                │  StepProgress, chạm để nhảy bước
-│ 1/3 · Cơ bản                 │
-│ ▢ ▢ [+ Ảnh]  [+ Hóa đơn]     │  AttachmentStrip
-│ Tên đồ *                     │
-│ [                         ]  │
-│ Danh mục        Phòng         │
-│ [Điện tử ▾]     [Phòng khách▾]│
+│ ▬▬▬▬  ────  ────             │  StepProgress, chạm để nhảy bước
+│ Cơ bản  Mua hàng  Chi tiết…  │  tên từng bước dưới vạch, bước hiện tại đậm
+│ ┌ (▢) Sản phẩm ───────────┐ │
+│ │ Chỉ cần tên và thời hạn…  │ │  dòng gợi ý
+│ │ Tên đồ *                  │ │
+│ │ [                      ]  │ │
+│ └─────────────────────────┘ │
+│ ┌ (📷) Tệp đính kèm ──────┐ │  AttachmentStrip
+│ │ [+ Ảnh]  [+ Hóa đơn]      │ │
+│ └─────────────────────────┘ │
+│ ┌ (🛡) Bảo hành ───────────┐ │
+│ │ Ngày mua   [          📅] │ │
+│ │ [Số tháng | Ngày hết hạn] │ │
+│ │ (6) (12) (24) (36)        │ │
 ├─────────────────────────────┤
 │ [          Tiếp          ]   │  PrimaryBar
 │            Lưu               │  bước 3 chỉ có Lưu
@@ -518,19 +525,22 @@ Nhãn trong hai ô được xuống dòng; chữ lớn thì hai ô xếp dọc.
 
 | Bước | Nội dung |
 |---|---|
-| 1. Cơ bản | ảnh/tệp, tên, danh mục, phòng, giá, nơi mua, số hóa đơn |
-| 2. Bảo hành | ngày mua, bảo hành, nhắc nhở |
-| 3. Chi tiết sản phẩm | Quét mã, hãng, model, serial, mã vạch, ghi chú |
+| 1. Cơ bản | tên, ảnh/tệp, bảo hành (ngày mua, số tháng hoặc ngày hết hạn) |
+| 2. Mua hàng | giá, nơi mua, số hóa đơn; danh mục, phòng, người phụ trách |
+| 3. Chi tiết sản phẩm | Quét mã, hãng, model, serial, mã vạch, ghi chú; nhắc nhở |
 
-**Sửa** giữ một trang cuộn, dùng cùng ba nhóm trường theo cùng thứ tự.
+Mỗi bước là các `FormCard` có biểu tượng. Bước 1 có dòng gợi ý ("Chỉ cần tên và thời hạn bảo hành là đủ để lưu", "Ảnh hóa đơn giúp bạn yêu cầu bảo hành dễ hơn"); bước 2 và 3 ghi "Không bắt buộc. Bạn có thể điền sau."
 
-- Lưu đồ mới chưa có thời hạn bảo hành: hỏi một lần [Thêm bảo hành] / [Vẫn lưu].
+**Sửa** giữ một trang cuộn, dùng cùng các thẻ theo thứ tự: Sản phẩm (tên) · Tệp đính kèm · Bảo hành · Mua hàng · Danh mục & phòng · Chi tiết sản phẩm · Nhắc hạn. Không có thanh bước và không có dòng gợi ý; Chi tiết sản phẩm luôn mở, không thu gọn.
+
+- Lưu đồ mới chưa có thời hạn bảo hành: hỏi một lần [Thêm bảo hành] (về bước 1) / [Vẫn lưu].
+- Mở từ nút "Thêm" của một nhóm ở Chi tiết item (§8.7): route `/item/:id/edit?focus=<field>`, form cuộn tới field đó và đặt focus, theo cùng cách cuộn tới field lỗi. Ô chọn (danh mục, ngày) chỉ cuộn tới, không bật bàn phím.
 - Chỉ **Tên đồ** là bắt buộc (dấu `*` + chữ "bắt buộc" đọc cho TalkBack).
 - Danh mục và Phòng: bottom sheet có tìm kiếm, icon theo danh mục, dòng cuối "+ Tạo mới" để tạo ngay tại chỗ.
 - "Nhắc trước ✎" mở sheet chọn mốc (chip 60 · 30 · 14 · 7 · 1 · 0 ngày) với toggle "Dùng mặc định".
 - Bảo hành chế độ "Số tháng" cần ngày mua. Thiếu ngày mua: lỗi dưới field Ngày mua "Cần ngày mua để tính hạn". Chế độ "Ngày hết hạn" không cần ngày mua.
 - Mỗi đồ có một hạn bảo hành. Gia hạn (mua thêm bảo hành mở rộng) thì sửa hạn; chi tiết ghi vào Ghi chú.
-- Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; khi bấm Lưu thì chuyển tới bước (hoặc mở section) chứa field lỗi đầu tiên và cuộn tới đó. "Tiếp" không bị lỗi chặn.
+- Validation khi rời field và khi bấm Lưu. Lỗi hiện dưới field; khi bấm Lưu thì chuyển tới bước chứa field lỗi đầu tiên và cuộn tới đó. "Tiếp" không bị lỗi chặn.
 - Back ở bước 2, 3 lùi một bước, giữ dữ liệu. Back hoặc ✕ ở bước 1 đóng form; có thay đổi thì hỏi "Bỏ thay đổi?".
 - Khôi phục bản nháp thì mở ở bước 1. Mã quét trùng với chính đồ đang sửa không tính là trùng.
 - Bàn phím: `TextInputAction.next` chuyển field; số tiền dùng bàn phím số.
@@ -538,30 +548,38 @@ Nhãn trong hai ô được xuống dòng; chữ lớn thì hai ô xếp dọc.
 
 ### 8.7. Chi tiết item
 
+Mockup: `docs/design/07-item-detail.html` (đủ thông tin), `07b-item-detail-empty.html` (món chỉ có tên).
+
 ```text
 ┌─────────────────────────────┐
 │ ←                    ✎   ⋮  │
 │ [ ảnh chính 4:3 ≤220dp, Hero]│
 │  (chưa có ảnh: hàng "+ Ảnh" 80 dp)
 │ Tivi Samsung 55"             │  titleLarge
-│ Samsung · QA55Q60D           │
+│ Samsung · QA55Q60D · Phòng khách
 │ ┌─────────────────────────┐ │
 │ │ (vòng 60%)  Còn 1 năm    │ │  WarrantyMeter
 │ │   ✓        2 tháng       │ │
 │ │ Hết hạn 12/11/2028       │ │
 │ └─────────────────────────┘ │
 │ [📄 Mở hóa đơn] [☎ Gọi bảo hành]│  2 hành động nhanh (tonal)
-│ Thông tin mua                │
-│ Ngày mua · Giá · Nơi mua · Số HĐ│
-│ Sản phẩm                     │
-│ Serial ••••••1234  [Hiện][Sao chép]│
-│ Ảnh & giấy tờ (3)        +   │
-│ Nhắc hạn (2 sắp tới)     ›   │
-│ Lịch sử sửa chữa (v1.1)  ›   │
-│ Ghi chú                      │
+│ ┌ (🧾) Mua hàng ──────────┐ │
+│ │ Ngày mua · Giá · Nơi mua · Số HĐ│
+│ ┌ (🏷) Danh mục & phòng ───┐ │
+│ │ Danh mục · Phòng · Người phụ trách│
+│ ┌ (▮) Chi tiết sản phẩm ───┐ │
+│ │ Hãng · Model · Serial ••••••1234 [Hiện][Sao chép] · Mã vạch│
+│ ┌ (📷) Ảnh & giấy tờ (3)  + ┐ │
+│ │ [ảnh] [hóa đơn] [phiếu BH]│ │
+│ ┌ Nhắc hạn (2 sắp tới)    ›┐ │
+│ │ Lịch sử sửa chữa (v1.1) ›│ │
+│ ┌ (📄) Ghi chú ────────────┐ │  chỉ hiện khi có ghi chú
 └─────────────────────────────┘
 ```
 
+- Các nhóm Mua hàng, Danh mục & phòng, Chi tiết sản phẩm dùng cùng tiêu đề, biểu tượng và thứ tự với các thẻ của form (§8.6). Hàng nào chưa có giá trị thì không vẽ.
+- Nhóm chưa có hàng nào vẫn hiện, với một dòng "Chưa điền thông tin · Thêm". Cả dòng là một nút (một nút TalkBack, đọc kèm tên nhóm) mở form Sửa tại field đầu của nhóm: Mua hàng → Giá, Danh mục & phòng → Danh mục, Chi tiết sản phẩm → Hãng. "Thêm bảo hành" ở WarrantyMeter mở form Sửa tại Ngày mua. Icon ✎ trên thanh tiêu đề vẫn mở form Sửa từ đầu trang.
+- Ảnh & giấy tờ nằm trong thẻ, nút + ở cuối hàng tiêu đề; khi chưa có tệp, thẻ có một ô "Thêm tệp".
 - Menu ⋮: Nhân bản · Chia sẻ thông tin (text) · Xóa (màu đỏ, tách khỏi mục khác).
 - "Gọi bảo hành" chỉ hiện khi có nhà cung cấp dịch vụ hoặc thông tin hỗ trợ của hãng (v1.1/v1.2).
 - Đã hết hạn: WarrantyMeter đổi sang trạng thái "Hết hạn 3 tháng trước". Gợi ý "Ghi lại sửa chữa" thay cho "Gọi bảo hành".
