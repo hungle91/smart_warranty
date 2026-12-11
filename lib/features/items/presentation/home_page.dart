@@ -148,7 +148,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               query.today,
               expiringSoonDays: soonDays,
             ),
-            onTap: () => context.push('/item/${item.id}'),
+            onTap: () => context.push('/item/${item.id}', extra: item),
             onAction: (a) => switch (a) {
               ItemAction.edit => context.push('/item/${item.id}/edit'),
               ItemAction.delete => _delete(item),

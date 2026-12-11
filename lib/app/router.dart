@@ -12,6 +12,7 @@ import '../features/csv/presentation/csv_export_page.dart';
 import '../features/csv/presentation/csv_import_page.dart';
 import '../features/gallery/design_gallery.dart';
 import '../features/household/presentation/household_page.dart';
+import '../features/items/domain/item.dart';
 import '../features/items/presentation/home_page.dart';
 import '../features/items/presentation/item_detail_page.dart';
 import '../features/items/presentation/item_form_page.dart';
@@ -193,8 +194,13 @@ GoRouter createRouter({
     ),
     _reading(
       path: '/item/:id',
-      builder: (context, state) =>
-          ItemDetailPage(itemId: state.pathParameters['id']!),
+      builder: (context, state) => ItemDetailPage(
+        itemId: state.pathParameters['id']!,
+        initial: switch (state.extra) {
+          final Item item => item,
+          _ => null,
+        },
+      ),
     ),
     _reading(
       path: '/item/:id/reminders',

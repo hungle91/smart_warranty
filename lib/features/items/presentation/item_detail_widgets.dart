@@ -41,6 +41,11 @@ class DetailHero extends ConsumerWidget {
     final a = photo;
     final image = a == null ? null : ref.watch(attachmentBytesProvider(a.id));
     final bytes = image?.value;
+    // Cached from the list, so the Hero flies the picture, not an empty box,
+    // while the full photo is decrypted.
+    final thumb = a != null && image!.isLoading
+        ? ref.watch(attachmentThumbnailProvider(a.id)).value
+        : null;
     final showIcon =
         bytes == null && (a == null || (image != null && !image.isLoading));
     final l = AppLocalizations.of(context);
@@ -94,14 +99,16 @@ class DetailHero extends ConsumerWidget {
       // laid-out one: during a Hero flight the size changes every frame and
       // would decode again each time. A smaller decode for the blurred layer
       // aliases thin lines into bands, so it shares this one.
-      final decoded = bytes == null
-          ? null
-          : ResizeImage(
+      final ImageProvider? decoded = bytes != null
+          ? ResizeImage(
               MemoryImage(bytes),
               width: (MediaQuery.sizeOf(context).width * dpr).round(),
               height: (maxHeight * dpr).round(),
               policy: ResizeImagePolicy.fit,
-            );
+            )
+          : thumb != null
+          ? MemoryImage(thumb)
+          : null;
       child = RepaintBoundary(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: maxHeight),

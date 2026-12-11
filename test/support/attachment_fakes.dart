@@ -203,8 +203,14 @@ class FakeAttachmentBackend {
     attachmentThumbnailProvider.overrideWith(
       (ref, id) => AsyncData(images[id]),
     ),
-    attachmentBytesProvider.overrideWith((ref, id) async => images[id]),
+    attachmentBytesProvider.overrideWith((ref, id) async {
+      await Future<void>.delayed(bytesDelay);
+      return images[id];
+    }),
   ];
+
+  /// How long the full photo takes to decrypt.
+  Duration bytesDelay = Duration.zero;
 }
 
 class FakeAttachmentRepository implements AttachmentRepository {

@@ -13,12 +13,14 @@ import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/taxonomy/presentation/classifier_display.dart';
 import 'package:smart_warranty/features/taxonomy/domain/default_classifiers.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
@@ -33,6 +35,17 @@ import 'package:smart_warranty/features/reminders/domain/notification_plan.dart'
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 
 final today = DateTime(2026, 6, 15, 9);
+
+/// Loads the item a few frames late, as the database does on a device.
+class _SlowItemRepo extends FakeItemRepo {
+  _SlowItemRepo({super.items, super.failSoftDelete});
+
+  @override
+  Stream<Item?> watchOne(String id) async* {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    yield* super.watchOne(id);
+  }
+}
 
 Item item({
   String id = 'i1',
@@ -96,12 +109,20 @@ void main() {
     bool support = false,
     SupportContact? contact,
     bool comfort = false,
+    bool seed = false,
+    bool open = true,
+    bool slowItem = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    repo = FakeItemRepo(items: items, failSoftDelete: failDelete);
+    repo = slowItem
+        ? _SlowItemRepo(items: items, failSoftDelete: failDelete)
+        : FakeItemRepo(items: items, failSoftDelete: failDelete);
     attachments = FakeAttachmentBackend()
+      ..bytesDelay = slowItem
+          ? const Duration(milliseconds: 100)
+          : Duration.zero
       ..existing.addAll(files)
       ..images.addAll(images);
     shared = [];
@@ -141,19 +162,30 @@ void main() {
       routes: [
         GoRoute(
           path: '/',
-          builder: (context, _) => Scaffold(
-            body: Center(
-              child: TextButton(
-                onPressed: () => context.push('/item/$id'),
-                child: const Text('home'),
-              ),
-            ),
+          // Watches the product photos, as Home does under the detail page.
+          builder: (context, _) => Consumer(
+            builder: (context, ref, _) {
+              ref.watch(productPhotosProvider);
+              return Scaffold(
+                body: Center(
+                  child: TextButton(
+                    onPressed: () => context.push(
+                      '/item/$id',
+                      extra: seed ? items.firstWhere((i) => i.id == id) : null,
+                    ),
+                    child: const Text('home'),
+                  ),
+                ),
+              );
+            },
           ),
         ),
         GoRoute(
           path: '/item/:id',
-          builder: (context, state) =>
-              ItemDetailPage(itemId: state.pathParameters['id']!),
+          builder: (context, state) => ItemDetailPage(
+            itemId: state.pathParameters['id']!,
+            initial: state.extra as Item?,
+          ),
         ),
         GoRoute(
           path: '/reminder/new',
@@ -221,6 +253,7 @@ void main() {
         ),
       ),
     );
+    if (!open) return;
     await tester.tap(find.text('home'));
     await tester.pumpAndSettle();
   }
@@ -274,6 +307,74 @@ void main() {
       expect(find.text('Reminders (0 upcoming)'), findsOneWidget);
       expect(find.byTooltip('Add reminder'), findsNothing);
       expect(find.byIcon(AppIcons.caretRight), findsOneWidget);
+    });
+  });
+
+  group('first frame', () {
+    Finder hero() =>
+        find.byWidgetPredicate((w) => w is Hero && w.tag == itemHeroTag('i1'));
+
+    Future<void> openOneFrame(
+      WidgetTester tester, {
+      required bool seed,
+      Map<String, List<Attachment>> files = const {},
+      Map<String, Uint8List> images = const {},
+    }) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: files,
+        images: images,
+        seed: seed,
+        open: false,
+        slowItem: true,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('home'));
+      // The router builds the new page a frame or two after the tap.
+      for (
+        var i = 0;
+        i < 5 && find.byType(ItemDetailPage).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.pump();
+      }
+      expect(find.byType(ItemDetailPage), findsOneWidget);
+    }
+
+    testWidgets('has the Hero when opened from a list item', (tester) async {
+      await openOneFrame(tester, seed: true);
+      expect(hero(), findsOneWidget);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('flies the thumbnail while the photo is decrypted', (
+      tester,
+    ) async {
+      await openOneFrame(
+        tester,
+        seed: true,
+        files: {
+          'i1': [att('p1', AttachmentKind.photo)],
+        },
+        images: {'p1': sampleJpg()},
+      );
+      expect(hero(), findsOneWidget);
+      final shown = find.descendant(
+        of: find.byType(DetailHero),
+        matching: find.byWidgetPredicate(
+          (w) => w is Image && w.image is MemoryImage,
+        ),
+      );
+      expect(shown, findsWidgets);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('waits for the item when opened without one', (tester) async {
+      await openOneFrame(tester, seed: false);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(hero(), findsNothing);
+      await tester.pumpAndSettle();
     });
   });
 

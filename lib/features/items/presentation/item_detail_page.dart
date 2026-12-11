@@ -46,9 +46,13 @@ import 'item_share_text.dart';
 enum _MenuAction { duplicate, share, delete }
 
 class ItemDetailPage extends ConsumerStatefulWidget {
-  const ItemDetailPage({super.key, required this.itemId});
+  const ItemDetailPage({super.key, required this.itemId, this.initial});
 
   final String itemId;
+
+  /// The item as the list showed it, drawn until the stored one loads so the
+  /// first frame already holds the Hero the list card flies into.
+  final Item? initial;
 
   @override
   ConsumerState<ItemDetailPage> createState() => _ItemDetailPageState();
@@ -103,13 +107,16 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     final leaving = _leaving;
     if (leaving != null) return _content(context, leaving);
     final watched = watchedItemProvider(widget.itemId);
+    final initial = widget.initial;
     return ref
         .watch(watched)
         .when(
-          loading: () => Scaffold(
-            appBar: AppBar(),
-            body: const Center(child: CircularProgressIndicator()),
-          ),
+          loading: () => initial != null && initial.id == widget.itemId
+              ? _content(context, initial)
+              : Scaffold(
+                  appBar: AppBar(),
+                  body: const Center(child: CircularProgressIndicator()),
+                ),
           error: (_, _) => Scaffold(
             appBar: AppBar(),
             body: ErrorState(onRetry: () => ref.invalidate(watched)),
@@ -135,7 +142,14 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     );
     final listed = ref.watch(itemAttachmentsProvider(item.id)).value;
     final attachments = listed ?? const <Attachment>[];
-    final photo = productPhotoOf(attachments);
+    // Until the files are listed, the list's photo map (loaded under this
+    // page) says whether there is a photo, so the Hero has its target.
+    final photos = listed == null
+        ? ref.watch(productPhotosProvider).value
+        : null;
+    final photo = listed == null
+        ? (photos?[item.id])
+        : productPhotoOf(attachments);
     final receipt = attachments
         .where((a) => a.kind == AttachmentKind.receipt)
         .firstOrNull;
@@ -232,7 +246,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             photo: photo,
             categoryIconKey: category?.iconKey,
             onAddPhoto: () => _addFile(item),
-            loading: listed == null,
+            loading: listed == null && photos == null,
           ),
           const SizedBox(height: Space.lg),
           Text(item.name, key: _titleKey, style: theme.textTheme.titleLarge),
