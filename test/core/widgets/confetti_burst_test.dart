@@ -35,11 +35,11 @@ void main() {
     matching: find.byType(CustomPaint),
   );
 
-  testWidgets('bursts once for 1200 ms, then draws nothing', (tester) async {
+  testWidgets('bursts once for 2000 ms, then draws nothing', (tester) async {
     await pumpIt(tester);
     expect(drawing, findsOneWidget);
     expect(tester.getSize(drawing), tester.getSize(find.byType(Stack).first));
-    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pump(const Duration(milliseconds: 1900));
     expect(tester.hasRunningAnimations, isTrue);
     await tester.pump(const Duration(milliseconds: 120));
     await tester.pump();

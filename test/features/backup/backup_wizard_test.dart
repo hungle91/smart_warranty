@@ -12,6 +12,7 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/core/widgets/confetti_burst.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
 import 'package:smart_warranty/features/backup/application/finish_backup.dart';
@@ -453,6 +454,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('are not in this file'), findsOneWidget);
     expect(find.text('24 items · 30 KB'), findsOneWidget);
+    // Leaving files out is what a Free backup is, not a loss.
+    expect(find.byType(ConfettiBurst), findsOneWidget);
   });
 
   testWidgets('the done screen says what could not be read', (tester) async {
@@ -473,6 +476,7 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(find.byType(ConfettiBurst), findsNothing);
   });
 
   testWidgets('a clean backup shows no skipped lines', (tester) async {
@@ -482,6 +486,7 @@ void main() {
     writer.jobs.single.controller.add(const BackupReady('/tmp/b.swbackup'));
     await tester.pumpAndSettle();
     expect(find.textContaining('could not be read'), findsNothing);
+    expect(find.byType(ConfettiBurst), findsOneWidget);
   });
 
   testWidgets('backing out of the picker keeps the file for another try', (

@@ -121,10 +121,14 @@ class _BurstPainter extends CustomPainter {
   static const _gravity = 0.9;
   static const _fadeFrom = 0.7;
 
+  /// Seconds of flight the burst plays over [Motion.celebrate]: a longer burst
+  /// falls slower instead of leaving the screen early.
+  static const _flight = 1.2;
+
   @override
   void paint(Canvas canvas, Size size) {
     final p = progress.value;
-    final seconds = p * Motion.celebrate.inMilliseconds / 1000;
+    final seconds = p * _flight;
     final opacity = p < _fadeFrom ? 1.0 : (1 - p) / (1 - _fadeFrom);
     final paint = Paint();
     for (final piece in pieces) {

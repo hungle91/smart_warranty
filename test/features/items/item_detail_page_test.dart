@@ -26,7 +26,6 @@ import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
-import 'package:smart_warranty/features/items/presentation/item_saved.dart';
 import 'package:smart_warranty/features/warranty/presentation/status_badge.dart';
 import 'package:smart_warranty/features/warranty/presentation/warranty_meter.dart';
 import 'package:smart_warranty/features/items/providers.dart';
@@ -119,7 +118,7 @@ void main() {
     bool seed = false,
     bool open = true,
     bool slowItem = false,
-    ItemCreated? created,
+    bool created = false,
     bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = size;
@@ -179,9 +178,7 @@ void main() {
                 body: Center(
                   child: TextButton(
                     onPressed: () => context.push(
-                      created == null
-                          ? '/item/$id'
-                          : '/item/$id?created=${created.name}',
+                      created ? '/item/$id?created=1' : '/item/$id',
                       extra: seed ? items.firstWhere((i) => i.id == id) : null,
                     ),
                     child: const Text('home'),
@@ -196,9 +193,7 @@ void main() {
           builder: (context, state) => ItemDetailPage(
             itemId: state.pathParameters['id']!,
             initial: state.extra as Item?,
-            created: ItemCreated.fromQuery(
-              state.uri.queryParameters['created'],
-            ),
+            created: state.uri.queryParameters['created'] == '1',
           ),
         ),
         GoRoute(
@@ -284,7 +279,7 @@ void main() {
 
     Future<void> openPage(
       WidgetTester tester, {
-      ItemCreated? created,
+      bool created = false,
       bool reduceMotion = false,
     }) async {
       await pumpDetail(
@@ -325,10 +320,8 @@ void main() {
       return badgeScale(tester);
     }
 
-    testWidgets('the first item gets confetti and its status pops', (
-      tester,
-    ) async {
-      await openPage(tester, created: ItemCreated.first);
+    testWidgets('a new item gets confetti and its status pops', (tester) async {
+      await openPage(tester, created: true);
       expect(confetti(), findsOneWidget);
       expect(badgeScale(tester), 1, reason: 'no pop while the page comes in');
       final scale = await scaleAfterTransition(tester);
@@ -336,15 +329,6 @@ void main() {
       expect(scale, lessThanOrEqualTo(1.05));
       await tester.pumpAndSettle();
       expect(badgeScale(tester), 1);
-    });
-
-    testWidgets('a later new item pops its status without confetti', (
-      tester,
-    ) async {
-      await openPage(tester, created: ItemCreated.item);
-      expect(find.byType(ConfettiBurst), findsNothing);
-      expect(await scaleAfterTransition(tester), greaterThan(1));
-      await tester.pumpAndSettle();
     });
 
     testWidgets('opened from Home it neither pops nor celebrates', (
@@ -356,10 +340,8 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('with Reduce motion the first item is shown still', (
-      tester,
-    ) async {
-      await openPage(tester, created: ItemCreated.first, reduceMotion: true);
+    testWidgets('with Reduce motion a new item is shown still', (tester) async {
+      await openPage(tester, created: true, reduceMotion: true);
       expect(confetti(), findsNothing);
       expect(await scaleAfterTransition(tester), 1);
       await tester.pumpAndSettle();

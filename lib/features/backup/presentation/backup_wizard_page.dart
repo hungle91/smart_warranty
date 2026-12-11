@@ -11,6 +11,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
+import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -131,6 +132,10 @@ class BackupWizardPage extends ConsumerWidget {
         state.stage == BackupStage.content ||
         state.phase == SavePhase.done ||
         state.phase == SavePhase.notSaved;
+    final saved = state.phase == SavePhase.done ? state.saved : null;
+    // No celebration when something was left out (design 4.4).
+    final celebrate =
+        saved != null && saved.skippedFiles == 0 && saved.skippedFields == 0;
     return PopScope(
       canPop: canPop,
       onPopInvokedWithResult: (didPop, _) {
@@ -143,25 +148,30 @@ class BackupWizardPage extends ConsumerWidget {
       },
       child: Scaffold(
         appBar: AppBar(title: Text(l.backupTitle)),
-        body: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            Space.lg,
-            Space.sm,
-            Space.lg,
-            Space.xl,
-          ),
+        body: Stack(
           children: [
-            StepProgress(
-              current: state.stage.index + 1,
-              total: 3,
-              label: labels[state.stage.index],
+            ListView(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.lg,
+                Space.sm,
+                Space.lg,
+                Space.xl,
+              ),
+              children: [
+                StepProgress(
+                  current: state.stage.index + 1,
+                  total: 3,
+                  label: labels[state.stage.index],
+                ),
+                const SizedBox(height: Space.lg),
+                switch (state.stage) {
+                  BackupStage.content => _ContentStep(state: state),
+                  BackupStage.password => const _PasswordStep(),
+                  BackupStage.save => _SaveStep(state: state),
+                },
+              ],
             ),
-            const SizedBox(height: Space.lg),
-            switch (state.stage) {
-              BackupStage.content => _ContentStep(state: state),
-              BackupStage.password => const _PasswordStep(),
-              BackupStage.save => _SaveStep(state: state),
-            },
+            if (celebrate) const Positioned.fill(child: ConfettiBurst()),
           ],
         ),
         bottomNavigationBar: _bar(context, ref, state, l),

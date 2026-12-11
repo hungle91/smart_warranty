@@ -200,7 +200,7 @@ Quy tắc:
 | `motion.page` | 300 ms | `easeOutCubic` | Animation trong một màn (cuộn, mở rộng, đổi nội dung, giọt của bottom bar §5.2). Không dùng cho chuyển màn |
 | `motion.loadingDelay` | 300 ms | không | Chờ trước khi hiện spinner của dữ liệu cục bộ (`DelayedProgress`) |
 | `motion.reduced` | 100 ms | `easeOut` | Mọi thời lượng khi Reduce motion bật |
-| `motion.celebrate` | 1200 ms | tuyến tính (chuyển động do vật lý hạt) | `ConfettiBurst` (tầng Ăn mừng) |
+| `motion.celebrate` | 2000 ms | tuyến tính (chuyển động do vật lý hạt, 1,2 s đường bay phát chậm trong 2 s) | `ConfettiBurst` (tầng Ăn mừng) |
 | `motion.wiggle` | 500 ms | dao động sin tắt dần | Lắc nhẹ để gọi chú ý (chuông Reminders) |
 | `motion.draw` | 600 ms | `easeInOutCubic` | `DrawnCheck`: vòng tròn 0–60%, dấu tick 60–100% |
 
@@ -216,7 +216,7 @@ Ba tầng hiệu ứng phản hồi:
 
 | Tầng | Hiệu ứng | Khi nào | Reduce motion |
 |---|---|---|---|
-| Ăn mừng | `ConfettiBurst` (hạt bắn một lần từ giữa cạnh trên, `motion.celebrate`) | Chỉ sự kiện hiếm: mua Pro, restore thành công, item đầu tiên | Không vẽ gì |
+| Ăn mừng | `ConfettiBurst` (hạt bắn một lần từ giữa cạnh trên, `motion.celebrate`) | Mua Pro, restore thành công, sao lưu thành công, mỗi item mới; không khi có dữ liệu bị bỏ sót | Không vẽ gì |
 | Xác nhận | `DrawnCheck` (vòng tròn rồi dấu tick tự vẽ, `motion.draw`) + `AppHaptics.success` | Backup, CSV import, lưu item | Icon `checkCircle` tĩnh, fade 100 ms; haptic giữ nguyên |
 | Vi mô | Nhấn, đổi icon, `CountUp` (đếm số, `motion.page`) | Thao tác thường ngày; tối đa 220 ms, trừ `CountUp` | Hiện trạng thái cuối ngay |
 

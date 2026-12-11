@@ -42,7 +42,6 @@ import '../../scan/providers.dart';
 import '../providers.dart';
 import 'item_delete_flow.dart';
 import 'item_detail_widgets.dart';
-import 'item_saved.dart';
 import 'item_serial_row.dart';
 import 'item_share_text.dart';
 
@@ -53,7 +52,7 @@ class ItemDetailPage extends ConsumerStatefulWidget {
     super.key,
     required this.itemId,
     this.initial,
-    this.created,
+    this.created = false,
   });
 
   final String itemId;
@@ -63,7 +62,7 @@ class ItemDetailPage extends ConsumerStatefulWidget {
   final Item? initial;
 
   /// Set when the item was just saved, never when it is opened again.
-  final ItemCreated? created;
+  final bool created;
 
   @override
   ConsumerState<ItemDetailPage> createState() => _ItemDetailPageState();
@@ -115,7 +114,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
   @override
   Widget build(BuildContext context) {
     final page = _page(context);
-    if (widget.created != ItemCreated.first) return page;
+    if (!widget.created) return page;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -282,7 +281,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             info: info,
             purchaseDate: item.purchaseDate,
             locale: locale,
-            popStatus: widget.created != null,
+            popStatus: widget.created,
             onAddWarranty: () => context.push('/item/${item.id}/edit'),
           ),
           if (receipt != null || hotline != null) ...[

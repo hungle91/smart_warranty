@@ -27,7 +27,6 @@ void main() {
   Future<void> saveForm(
     WidgetTester tester, {
     Item? existing,
-    List<Item> items = const [],
     bool? notificationsAllowed = true,
     Map<String, String> settings = const {},
     int attachmentFailures = 0,
@@ -83,7 +82,7 @@ void main() {
             ]),
           ),
           itemRepositoryProvider.overrideWithValue(
-            FakeItemRepo(existing: existing, items: items),
+            FakeItemRepo(existing: existing),
           ),
           draftStoreProvider.overrideWithValue(FakeDraftStore()),
           classifierRepositoryProvider.overrideWith(
@@ -142,16 +141,13 @@ void main() {
     expect(find.text('View'), findsNothing);
   });
 
-  testWidgets('the first item opens its page as the first', (tester) async {
+  testWidgets('a new item opens its page as just created, with the item', (
+    tester,
+  ) async {
     await saveForm(tester);
-    expect(find.textContaining('created=first'), findsOneWidget);
+    expect(find.textContaining('created=1'), findsOneWidget);
     // Drawn from the first frame, without a loading step.
     expect(find.textContaining('extra=Fridge'), findsOneWidget);
-  });
-
-  testWidgets('a later new item opens its page as created', (tester) async {
-    await saveForm(tester, items: [warranted]);
-    expect(find.textContaining('created=item'), findsOneWidget);
   });
 
   testWidgets('an edit closes back and View opens the item', (tester) async {

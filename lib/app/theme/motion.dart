@@ -9,7 +9,7 @@ abstract final class Motion {
   static const loadingDelay = Duration(milliseconds: 300);
   static const page = Duration(milliseconds: 300);
   static const reduced = Duration(milliseconds: 100);
-  static const celebrate = Duration(milliseconds: 1200);
+  static const celebrate = Duration(milliseconds: 2000);
   static const wiggle = Duration(milliseconds: 500);
   static const draw = Duration(milliseconds: 600);
   static const drawCurve = Curves.easeInOutCubic;
