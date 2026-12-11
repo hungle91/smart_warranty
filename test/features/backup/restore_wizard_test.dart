@@ -135,6 +135,7 @@ void main() {
     bool fromOnboarding = false,
     Size size = const Size(800, 2400),
     double textScale = 1,
+    bool reduceMotion = false,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -175,8 +176,10 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context)
-                .copyWith(textScaler: TextScaler.linear(textScale)),
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(textScale),
+              disableAnimations: reduceMotion,
+            ),
             child: child!,
           ),
           routerConfig: router,
@@ -349,6 +352,31 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
     await tester.pumpAndSettle();
     expect(find.byType(ConfettiBurst), findsOneWidget);
+  });
+
+  testWidgets('with Reduce motion a clean restore draws no confetti', (
+    tester,
+  ) async {
+    reader.results.add(Ok(_session()));
+    service.result = const Ok(
+      RestoreSummary(added: 3, replaced: 0, skipped: 0, skippedAttachments: 0),
+    );
+    await pump(tester, reduceMotion: true);
+    await choose(tester);
+    await enter(tester, 'whatever long');
+    await tester.tap(find.widgetWithText(FilledButton, 'Restore'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(ConfettiBurst), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ConfettiBurst),
+        matching: find.byType(CustomPaint),
+      ),
+      findsNothing,
+    );
+    await tester.pumpAndSettle();
+    expect(tester.hasRunningAnimations, isFalse);
   });
 
   testWidgets('restoring shows how many files are done', (tester) async {
