@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
@@ -51,7 +52,7 @@ class HouseholdPage extends ConsumerWidget {
                       ),
                       children: [for (final m in list) _tile(context, ref, m)],
                     ),
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const DelayedProgress(),
               error: (_, _) =>
                   ErrorState(onRetry: () => ref.invalidate(membersProvider)),
             ),

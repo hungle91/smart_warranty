@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/core/widgets/delayed_progress.dart';
 import 'package:smart_warranty/features/items/presentation/item_serial_row.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_widgets.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
@@ -372,7 +373,8 @@ void main() {
 
     testWidgets('waits for the item when opened without one', (tester) async {
       await openOneFrame(tester, seed: false);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(DelayedProgress), findsOneWidget);
+
       expect(hero(), findsNothing);
       await tester.pumpAndSettle();
     });

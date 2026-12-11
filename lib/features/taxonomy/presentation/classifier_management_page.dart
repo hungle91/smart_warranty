@@ -6,6 +6,7 @@ import '../../../app/theme/spacing.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -88,7 +89,7 @@ class ClassifierTab extends ConsumerWidget {
               ),
           ],
         ),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const DelayedProgress(),
         error: (e, _) => ErrorState(
           onRetry: () => ref.invalidate(classifiersProvider((kind, true))),
         ),

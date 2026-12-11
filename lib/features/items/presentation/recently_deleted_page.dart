@@ -8,6 +8,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -53,7 +54,7 @@ class RecentlyDeletedPage extends ConsumerWidget {
                 ? ErrorState(
                     onRetry: () => ref.invalidate(deletedItemsProvider),
                   )
-                : const Center(child: CircularProgressIndicator())
+                : const DelayedProgress()
           : list.isEmpty
           ? EmptyState(
               icon: AppIcons.trash,

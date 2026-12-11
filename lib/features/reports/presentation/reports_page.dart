@@ -15,6 +15,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
@@ -70,7 +71,7 @@ class ReportsPage extends ConsumerWidget {
                         ),
                       )
                     : _Content(report: r),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const DelayedProgress(),
                 error: (_, _) =>
                     ErrorState(onRetry: () => ref.invalidate(reportProvider)),
               ),

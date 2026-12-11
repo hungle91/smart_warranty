@@ -9,6 +9,7 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_segmented_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/empty_state.dart';
@@ -271,7 +272,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
           title: Text(_isNew ? l.remFormNewTitle : l.remFormEditTitle),
         ),
         body: _loading
-            ? const Center(child: CircularProgressIndicator())
+            ? const DelayedProgress()
             : noItems
             ? EmptyState(
                 icon: AppIcons.bell,

@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/error_state.dart';
 import '../application/diagnostics.dart';
 
@@ -33,7 +34,7 @@ class DiagnosticsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.diagnosticsTitle)),
       body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const DelayedProgress(),
         error: (_, _) =>
             ErrorState(onRetry: () => ref.invalidate(diagnosticsProvider)),
         data: (d) {

@@ -16,6 +16,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
 import '../../../core/widgets/error_state.dart';
@@ -66,10 +67,8 @@ class ItemFormPage extends ConsumerWidget {
     return ref
         .watch(itemProvider(id))
         .when(
-          loading: () => Scaffold(
-            appBar: AppBar(),
-            body: const Center(child: CircularProgressIndicator()),
-          ),
+          loading: () =>
+              Scaffold(appBar: AppBar(), body: const DelayedProgress()),
           error: (_, _) => _LoadError(
             child: ErrorState(onRetry: () => ref.invalidate(itemProvider(id))),
           ),
@@ -151,7 +150,7 @@ class _NewItemGateState extends ConsumerState<_NewItemGate> {
                   ),
                 ),
               )
-            : const Center(child: CircularProgressIndicator()),
+            : const DelayedProgress(),
       );
     },
   );

@@ -11,6 +11,7 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/destructive.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
@@ -113,10 +114,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         .when(
           loading: () => initial != null && initial.id == widget.itemId
               ? _content(context, initial)
-              : Scaffold(
-                  appBar: AppBar(),
-                  body: const Center(child: CircularProgressIndicator()),
-                ),
+              : Scaffold(appBar: AppBar(), body: const DelayedProgress()),
           error: (_, _) => Scaffold(
             appBar: AppBar(),
             body: ErrorState(onRetry: () => ref.invalidate(watched)),

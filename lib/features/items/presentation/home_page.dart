@@ -11,6 +11,7 @@ import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../backup/presentation/backup_reminder_banner.dart';
@@ -267,7 +268,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       null when items.hasError => ErrorState(
                         onRetry: () => ref.invalidate(homeItemsProvider),
                       ),
-                      null => const Center(child: CircularProgressIndicator()),
+                      null => const DelayedProgress(),
                       _ => const HomeEmptyState(),
                     },
                   ),

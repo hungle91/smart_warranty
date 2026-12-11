@@ -9,6 +9,7 @@ import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
+import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_segmented_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
@@ -193,7 +194,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage> {
               ? ErrorState(
                   onRetry: () => ref.invalidate(scheduledRemindersProvider),
                 )
-              : const Center(child: CircularProgressIndicator()),
+              : const DelayedProgress(),
         ),
       ];
     } else {

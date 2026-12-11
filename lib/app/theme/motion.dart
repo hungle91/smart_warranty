@@ -6,6 +6,7 @@ abstract final class Motion {
   static const fast = Duration(milliseconds: 120);
   static const base = Duration(milliseconds: 220);
   static const exit = Duration(milliseconds: 150);
+  static const loadingDelay = Duration(milliseconds: 300);
   static const page = Duration(milliseconds: 300);
   static const reduced = Duration(milliseconds: 100);
   static const fastCurve = Curves.easeOut;
