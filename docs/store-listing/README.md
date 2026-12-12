@@ -16,9 +16,10 @@ Khi app đổi tính năng hoặc giới hạn Free/Premium, sửa `en-US.md` tr
 - Tên "Comfort View" dùng đúng tên trong ARB của từng ngôn ngữ.
 - Từ "hóa đơn": thuật ngữ trong app (Beleg, Reçu, Recibo, Ricevuta, 收据) khác từ người dùng hay tìm (Kassenbon, ticket de caisse, nota fiscal, scontrino, 小票). Các bản dịch dùng cả hai.
 - Gói trọn đời: kiểm tra cách gọi so với chữ trên paywall (vd `nl` "eenmalig", `de` "einmaliger Kauf auf Lebenszeit", `ja` 買い切り).
-- `ar`: Mô tả ngắn giữ chữ "هادئ" của tagline, có thể nghe lạ.
 - `hi`, `id`: mức độ trộn từ tiếng Anh (Hinglish, "scan struk").
-- `fr-FR`, `es-419`, `pt-BR` sát giới hạn ký tự (3892, 3878; Mô tả ngắn `pt-BR` đúng 80).
+- Mô tả ngắn mở đầu bằng từ khoá chính thay cho tagline. Mỗi từ khoá trong bảng dưới có trong văn bản, trừ chỗ ngữ pháp buộc đổi dạng: `de` "Garantie-App", "Garantie-Erinnerung"; `nl` "garantie-app", "Garantieherinneringen", "inventaris van je huis".
+- Câu mới cần xem kỹ: `th` câu mở đầu nhắc ประกันเครื่องใช้ไฟฟ้า; `zh-CN`, `zh-TW` mục quét ghi "收据或发票" / "收據或發票"; `fr-FR` viết tắt "CGU"; `tr-TR` Mô tả ngắn kết bằng "Hesapsız, reklamsız."
+- Sát giới hạn 4000 ký tự: `de-DE` 3996, `fr-FR` 3991, `es-419` 3981, `it-IT` 3980. Sửa thêm thì phải rút chỗ khác.
 
 ## Từ khoá theo ngôn ngữ
 

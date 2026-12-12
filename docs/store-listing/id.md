@@ -8,30 +8,30 @@
 ## Mô tả ngắn
 
 ```text
-Semua garansi di satu tempat. Simpan struk, kartu garansi, dan pengingat
+Catat garansi & simpan struk dengan pengingat garansi habis. Privat, tanpa akun.
 ```
 
 ## Mô tả đầy đủ
 
 ```text
-Smart Warranty adalah aplikasi pencatat garansi dan penyimpan struk untuk rumah Anda. Simpan semua kartu garansi, struk, nota, faktur, dan buku manual di satu tempat, lalu dapatkan pengingat sebelum masa garansi habis.
+Smart Warranty adalah aplikasi untuk catat garansi dan simpan struk di rumah Anda. Simpan semua kartu garansi, struk, nota belanja, faktur, dan buku manual di satu tempat, lalu dapatkan pengingat sebelum masa garansi habis.
 
 Rice cooker rusak seminggu setelah garansinya habis. Struknya sudah pudar di laci. Service center menanyakan nomor seri yang tidak pernah dicatat. Smart Warranty menyiapkan semua itu sebelum Anda membutuhkannya.
 
 TIDAK ADA LAGI GARANSI YANG TERLEWAT
-Tambahkan barang milik Anda beserta tanggal pembelian dan masa garansinya, dalam bulan atau sampai tanggal tertentu. Lihat sekilas barang mana yang masih bergaransi, yang garansinya segera habis atau sudah habis, dan berapa lama waktu tersisa.
+Tambahkan barang milik Anda beserta tanggal pembelian dan masa garansinya, dalam bulan atau sebagai tanggal berakhir garansi. Lihat sekilas barang mana yang masih bergaransi, yang garansinya segera habis atau sudah habis, dan berapa lama waktu tersisa.
 
 DATA ANDA TETAP DI PONSEL ANDA
-Lokal dan privat sejak awal: tanpa akun, tanpa login, tanpa sinkronisasi. Tanpa iklan, tanpa analitik, tanpa laporan crash. Barang, file, dan pengingat Anda tersimpan di ponsel. Aplikasi hanya terhubung ke internet untuk memeriksa pembelian Premium serta memperbarui kebijakan privasi dan ketentuan layanan.
+Aplikasi catat garansi yang lokal dan privat sejak awal: tanpa akun, tanpa login, tanpa sinkronisasi. Tanpa iklan, tanpa analitik, tanpa laporan crash. Barang, file, dan pengingat Anda tersimpan di ponsel. Aplikasi hanya terhubung ke internet untuk memeriksa pembelian Premium serta memperbarui kebijakan privasi dan ketentuan layanan.
 
 FITUR UTAMA
 • Inventaris rumah: TV, ponsel, laptop, peralatan rumah tangga, kendaraan, furnitur, perkakas, perhiasan. Kategori dan ruangan siap pakai, atau buat sendiri. Simpan merek, model, nomor seri, barcode, toko, harga, nomor faktur, dan catatan.
 • Status garansi: masih bergaransi, segera habis, atau garansi habis, ditampilkan dengan ikon dan teks, tidak hanya warna.
-• Pengingat garansi: 60, 30, 14, 7, atau 1 hari sebelum berakhir, atau tepat di hari terakhir. Pilih jamnya dan atur per barang. Tunda atau tandai selesai langsung dari notifikasi.
+• Pengingat garansi: 60, 30, 14, 7, atau 1 hari sebelum tanggal berakhir garansi, atau tepat di hari itu. Pilih jamnya dan atur per barang. Tunda atau tandai selesai langsung dari notifikasi.
 • Pengingat kustom: sekali atau berulang.
 • Scan struk: foto struknya, aplikasi mengisi merek, model, harga, toko, dan tanggal untuk Anda periksa. Pengenalan teks berjalan di perangkat Anda.
 • Pemindai barcode dan QR: buat barang baru, cari barang tersimpan, atau gunakan kodenya sebagai nomor seri.
-• Lampiran: struk, faktur, kartu garansi, buku manual, nota servis, dan foto, dari kamera, galeri, atau PDF.
+• Simpan struk: struk, faktur, kartu garansi, buku manual, nota servis, dan foto untuk setiap barang, dari kamera, galeri, atau PDF. Semua nota belanja dan catatan pembelian Anda lengkap di satu tempat.
 • Anggota keluarga: tambahkan anggota keluarga dan pilih siapa yang mengurus setiap barang.
 • Laporan: total nilai barang Anda, barang yang masih bergaransi, dan grafik garansi yang berakhir dalam 12 bulan ke depan.
 • Laporan PDF untuk asuransi: daftar inventaris rumah lengkap dengan foto dan struk untuk klaim asuransi. Nomor seri bisa disembunyikan.

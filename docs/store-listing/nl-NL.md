@@ -8,7 +8,7 @@
 ## Mô tả ngắn
 
 ```text
-Al je garanties op één rustige plek. Bonnetjes bewaren en garantie herinnering
+Garantie-app: garantiebewijs bewaren, bonnetjes scannen, herinneringen. Privé.
 ```
 
 ## Mô tả đầy đủ
@@ -19,22 +19,22 @@ Smart Warranty is de garantie-app voor je hele huishouden. Bewaar garantiebewijz
 De wasmachine gaat kapot een week nadat de garantie is verlopen. Het bonnetje is in een la vervaagd. De klantenservice vraagt om een serienummer dat je nooit hebt opgeschreven. Smart Warranty heeft het allemaal klaar voordat je het nodig hebt.
 
 NOOIT MEER EEN GARANTIE MISSEN
-Voeg je spullen toe met aankoopdatum en garantietermijn, in maanden of als einddatum. Zie in één oogopslag wat onder garantie valt, binnenkort verloopt of al verlopen is, en hoeveel tijd er nog over is.
+Voeg je spullen toe met aankoopdatum en garantietermijn, in maanden of als vervaldatum. Zie in één oogopslag wat onder garantie valt, binnenkort verloopt of al verlopen is, en hoeveel tijd er nog over is.
 
 JE GEGEVENS BLIJVEN OP JE TELEFOON
-Lokaal en privé: geen account, geen inlog, geen synchronisatie. Geen advertenties, geen analytics, geen crashrapporten. Je items, bestanden en herinneringen staan op je telefoon. De app gaat alleen online om je Premium-aankoop te controleren en het privacybeleid en de voorwaarden bij te werken.
+Een garantie-app die lokaal werkt en je privacy voorop zet: geen account, geen inlog, geen synchronisatie. Geen advertenties, geen analytics, geen crashrapporten. Je items, bestanden en herinneringen staan op je telefoon. De app gaat alleen online om je Premium-aankoop te controleren en het privacybeleid en de voorwaarden bij te werken.
 
 BELANGRIJKSTE FUNCTIES
 • Inventaris van je huis: tv's, telefoons, laptops, huishoudelijke apparaten, voertuigen, meubels, gereedschap, sieraden. Kant-en-klare categorieën en kamers, of je eigen. Bewaar merk, model, serienummer, barcode, winkel, prijs, factuurnummer en notities.
 • Garantiestatus: onder garantie, verloopt binnenkort of verlopen, met een pictogram en tekst, nooit alleen met kleur.
-• Garantieherinneringen: 60, 30, 14, 7 of 1 dag voor het einde, of op de laatste dag. Kies het tijdstip en pas het per item aan. Uitstellen of afvinken vanuit de melding.
+• Garantieherinneringen: 60, 30, 14, 7 of 1 dag voor de vervaldatum, of op de dag zelf. Kies het tijdstip en pas het per item aan. Uitstellen of afvinken vanuit de melding.
 • Eigen herinneringen: eenmalig of herhalend.
-• Bonscanner: maak een foto van de bon en de app vult merk, model, prijs, winkel en datum in, zodat jij ze kunt controleren. Tekstherkenning werkt op je toestel.
+• Bonnetjes scannen: maak een foto van de kassabon en de app vult merk, model, prijs, winkel en datum in, zodat jij ze kunt controleren. Tekstherkenning werkt op je toestel.
 • Barcode- en QR-scanner: maak een nieuw item, vind een opgeslagen item of gebruik de code als serienummer.
-• Bijlagen: bonnen, facturen, garantiekaarten, handleidingen, reparatiebonnen en foto's, via de camera, de galerij of als PDF.
+• Elk bonnetje en garantiebewijs bewaren: kassabonnen, facturen, garantiekaarten, handleidingen, reparatiebonnen en foto's per item, via de camera, de galerij of als PDF. Van elke aankoop het aankoopbewijs, compleet en op één plek.
 • Huishouden: voeg gezinsleden toe en kies wie voor welk item zorgt.
 • Rapporten: totale waarde van je bezittingen, items die nog gedekt zijn en een grafiek van wat de komende 12 maanden verloopt.
-• PDF-rapport voor de verzekering: een inventaris met foto's en bonnen voor een schadeclaim. Serienummers kun je verbergen.
+• PDF-rapport voor de verzekering: een inventaris van je huis met foto's en bonnen voor een schadeclaim bij je inboedelverzekering. Serienummers kun je verbergen.
 • Back-up en herstel: een met wachtwoord beveiligd .swbackup-bestand dat je op dezelfde of een nieuwe telefoon herstelt.
 • CSV-import en -export voor spreadsheets.
 • Zoeken, filteren en sorteren op vervaldatum, naam, aankoopdatum of prijs.

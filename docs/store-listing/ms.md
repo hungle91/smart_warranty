@@ -8,30 +8,30 @@
 ## Mô tả ngắn
 
 ```text
-Semua waranti di satu tempat. Simpan resit dan dapatkan peringatan waranti.
+Penjejak waranti & simpan resit dengan peringatan tamat. Peribadi, tiada akaun.
 ```
 
 ## Mô tả đầy đủ
 
 ```text
-Smart Warranty ialah penjejak waranti dan pengurus resit untuk seisi rumah. Simpan setiap waranti, resit, invois dan manual pengguna di satu tempat, dan terima peringatan sebelum tempoh waranti tamat.
+Smart Warranty ialah penjejak waranti dan pengurus resit untuk seisi rumah. Simpan resit dan setiap waranti, invois serta manual pengguna di satu tempat, dan terima peringatan waranti sebelum perlindungannya tamat.
 
 Aircond rosak seminggu selepas waranti tamat. Resit sudah pudar di dalam laci. Pusat servis pula minta nombor siri yang tidak pernah anda catat. Smart Warranty menyediakan semua ini lebih awal, sebelum anda memerlukannya.
 
 TIDAK LAGI TERLEPAS TARIKH WARANTI
-Tambah barang milik anda bersama tarikh pembelian dan tempoh waranti, sama ada dalam bulan atau sebagai tarikh tamat. Lihat sepintas lalu item mana yang masih dalam waranti, hampir tamat atau sudah tamat, dan berapa lama lagi yang tinggal.
+Tambah barang milik anda bersama tarikh pembelian dan tempoh waranti, sama ada dalam bulan atau sebagai tarikh tamat waranti. Lihat sepintas lalu item mana yang masih dalam waranti, hampir tamat atau sudah tamat, dan berapa lama lagi yang tinggal.
 
 DATA ANDA KEKAL DI TELEFON ANDA
-Simpanan setempat dan privasi diutamakan: tiada akaun, tiada log masuk, tiada penyegerakan. Tiada iklan, tiada analitik, tiada laporan ranap. Item, fail dan peringatan anda disimpan di telefon anda. Aplikasi hanya pergi ke dalam talian untuk menyemak pembelian Premium anda dan mengemas kini dasar privasi serta terma.
+Penjejak waranti dengan simpanan setempat dan privasi diutamakan: tiada akaun, tiada log masuk, tiada penyegerakan. Tiada iklan, tiada analitik, tiada laporan ranap. Item, fail dan peringatan anda disimpan di telefon anda. Aplikasi hanya pergi ke dalam talian untuk menyemak pembelian Premium anda dan mengemas kini dasar privasi serta terma.
 
 CIRI UTAMA
 • Inventori rumah: TV, telefon, komputer riba, perkakas elektrik, kenderaan, perabot, peralatan, barang kemas. Kategori dan bilik sedia ada, atau cipta sendiri. Simpan jenama, model, nombor siri, kod bar, kedai, harga, nombor invois dan nota.
 • Status waranti: dalam waranti, hampir tamat atau tamat, ditunjukkan dengan ikon dan teks, bukan dengan warna semata-mata.
-• Peringatan waranti: 60, 30, 14, 7 atau 1 hari sebelum tamat, atau pada hari terakhir. Pilih masa dan laraskan untuk setiap item. Tangguhkan atau tandakan selesai terus dari pemberitahuan.
+• Peringatan waranti: 60, 30, 14, 7 atau 1 hari sebelum tarikh tamat waranti, atau pada hari itu sendiri. Pilih masa dan laraskan untuk setiap item. Tangguhkan atau tandakan selesai terus dari pemberitahuan.
 • Peringatan tersuai: sekali atau berulang.
 • Pengimbas resit: ambil gambar resit dan aplikasi mengisi jenama, model, harga, kedai dan tarikh untuk anda semak. Pengecaman teks berjalan pada peranti anda.
 • Pengimbas kod bar dan QR: mulakan item baharu, cari item yang disimpan, atau gunakan kod itu sebagai nombor siri.
-• Lampiran: resit, invois, kad waranti, manual, bil servis dan foto, daripada kamera, galeri atau PDF.
+• Pengurus resit: resit, invois, kad waranti, manual, bil servis dan foto untuk setiap item, daripada kamera, galeri atau PDF. Rekod pembelian anda lengkap dan di satu tempat.
 • Isi rumah: tambah ahli keluarga dan pilih siapa yang menjaga setiap item.
 • Laporan: jumlah nilai barang anda, item yang masih dilindungi waranti, dan carta tarikh tamat untuk 12 bulan akan datang.
 • Laporan insurans PDF: inventori rumah lengkap dengan foto dan resit untuk tuntutan insurans. Nombor siri boleh disembunyikan.

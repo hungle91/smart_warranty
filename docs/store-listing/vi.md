@@ -8,13 +8,13 @@
 ## Mô tả ngắn
 
 ```text
-Mọi bảo hành, gọn ở một nơi. Lưu hóa đơn, nhắc hạn bảo hành, quản lý đồ gia dụng
+Quản lý bảo hành, lưu hóa đơn, nhắc hạn bảo hành, quản lý đồ gia dụng. Riêng tư.
 ```
 
 ## Mô tả đầy đủ
 
 ```text
-Smart Warranty là sổ bảo hành điện tử cho cả gia đình. Lưu mọi phiếu bảo hành, hóa đơn và sách hướng dẫn sử dụng ở một nơi, và nhắc bạn trước khi hết hạn bảo hành.
+Smart Warranty là sổ bảo hành điện tử giúp quản lý bảo hành cho cả gia đình. Lưu mọi phiếu bảo hành, hóa đơn và sách hướng dẫn sử dụng ở một nơi, và nhắc bạn trước khi hết hạn bảo hành.
 
 Tủ lạnh hỏng đúng một tuần sau khi hết bảo hành. Hóa đơn đã phai mực trong ngăn kéo. Trung tâm bảo hành hỏi số serial mà bạn chưa từng ghi lại. Smart Warranty giúp bạn chuẩn bị sẵn mọi thứ trước khi cần đến.
 
@@ -22,19 +22,19 @@ KHÔNG BAO GIỜ LỠ HẠN BẢO HÀNH
 Thêm đồ dùng trong nhà kèm ngày mua và thời hạn bảo hành, tính theo tháng hoặc theo ngày hết hạn. Nhìn là biết món nào còn bảo hành, sắp hết hạn hay đã hết hạn, và còn bao lâu.
 
 DỮ LIỆU NẰM TRÊN ĐIỆN THOẠI CỦA BẠN
-Ưu tiên lưu trên máy và quyền riêng tư: không tài khoản, không đăng nhập, không đồng bộ. Không quảng cáo, không analytics, không báo cáo sự cố. Đồ dùng, tệp đính kèm và lời nhắc được lưu trên điện thoại. Ứng dụng chỉ kết nối mạng để kiểm tra gói Premium và cập nhật chính sách quyền riêng tư, điều khoản sử dụng.
+Ứng dụng quản lý bảo hành ưu tiên lưu trên máy và quyền riêng tư: không tài khoản, không đăng nhập, không đồng bộ. Không quảng cáo, không analytics, không báo cáo sự cố. Đồ dùng, tệp đính kèm và lời nhắc được lưu trên điện thoại. Ứng dụng chỉ kết nối mạng để kiểm tra gói Premium và cập nhật chính sách quyền riêng tư, điều khoản sử dụng.
 
 TÍNH NĂNG NỔI BẬT
 • Quản lý đồ gia dụng: tivi, điện thoại, laptop, máy lạnh, máy giặt, tủ lạnh, xe, nội thất, dụng cụ, trang sức. Có sẵn danh mục và phòng, hoặc tự tạo. Lưu hãng, model, số serial, mã vạch, cửa hàng, giá, số hóa đơn và ghi chú.
 • Trạng thái bảo hành: còn hạn, sắp hết hạn hoặc đã hết hạn, hiển thị bằng biểu tượng và chữ, không chỉ dựa vào màu.
-• Nhắc hạn bảo hành: trước 60, 30, 14, 7, 1 ngày hoặc đúng ngày cuối. Chọn giờ nhắc và chỉnh riêng cho từng món. Hoãn hoặc đánh dấu xong ngay trên thông báo.
+• Nhắc hạn bảo hành: trước ngày hết hạn 60, 30, 14, 7, 1 ngày hoặc đúng ngày hết hạn. Chọn giờ nhắc và chỉnh riêng cho từng món. Hoãn hoặc đánh dấu xong ngay trên thông báo.
 • Lời nhắc tùy chỉnh: một lần hoặc lặp lại.
 • Quét hóa đơn: chụp hóa đơn, ứng dụng tự điền hãng, model, giá, cửa hàng và ngày mua để bạn kiểm tra. Nhận dạng chữ chạy ngay trên máy.
 • Quét mã vạch và QR: tạo món mới, tìm món đã lưu, hoặc dùng mã làm số serial.
-• Tệp đính kèm: hóa đơn, phiếu bảo hành, sách hướng dẫn, hóa đơn sửa chữa và ảnh, từ camera, thư viện ảnh hoặc PDF.
+• Lưu hóa đơn và giấy tờ: hóa đơn, phiếu bảo hành, sách hướng dẫn, hóa đơn sửa chữa và ảnh cho từng món, từ camera, thư viện ảnh hoặc PDF. Hồ sơ mua hàng đầy đủ ở một nơi.
 • Gia đình: thêm thành viên và chọn người phụ trách từng món.
 • Báo cáo: tổng giá trị tài sản, số món còn bảo hành và biểu đồ hết hạn 12 tháng tới.
-• Báo cáo PDF cho bảo hiểm: danh sách tài sản kèm ảnh và hóa đơn để yêu cầu bồi thường. Có thể ẩn số serial.
+• Báo cáo PDF cho bảo hiểm: bản kiểm kê tài sản gia đình kèm ảnh và hóa đơn để yêu cầu bồi thường bảo hiểm. Có thể ẩn số serial.
 • Sao lưu và khôi phục: tệp .swbackup bảo vệ bằng mật khẩu, khôi phục trên cùng máy hoặc máy mới.
 • Nhập và xuất CSV để dùng với bảng tính.
 • Tìm kiếm, lọc và sắp xếp theo hạn bảo hành, tên, ngày mua hoặc giá.
