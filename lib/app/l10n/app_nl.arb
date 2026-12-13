@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (tik om in te voeren)",
   "scanReceiptSays": "Op de bon staat: {value}",
   "scanUseValue": "Gebruiken",
+  "scanWarrantyLastTime": "De vorige keer voerde je {duration} in voor {name}",
   "scanNothingRead": "Er kon geen tekst op de bon worden gelezen. Je kunt het nog steeds met de hand invoeren – de foto is bijgevoegd.",
   "scanRetake": "Opnieuw maken",
   "scanMoreDetails": "Meer gegevens",

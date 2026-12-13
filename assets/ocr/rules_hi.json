@@ -109,6 +109,29 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "वारंटी",
+    "गारंटी",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "महीने",
+      "महीना",
+      "माह",
+      "month",
+      "months"
+    ],
+    "year": [
+      "साल",
+      "वर्ष",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -189,40 +212,46 @@
       "keywords": [
         "टीवी",
         "टेलीविजन"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "फ्रिज",
       "keywords": [
         "फ्रिज",
         "रेफ्रिजरेटर"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "वॉशिंग मशीन",
       "keywords": [
         "वॉशिंग मशीन"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "एसी",
       "keywords": [
         "एयर कंडीशनर",
         "एसी"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "मोबाइल",
       "keywords": [
         "मोबाइल",
         "स्मार्टफोन"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "लैपटॉप",
       "keywords": [
         "लैपटॉप"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

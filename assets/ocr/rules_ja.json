@@ -112,6 +112,32 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "保証期間",
+    "保証",
+    "保障",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "ヶ月",
+      "か月",
+      "ヵ月",
+      "カ月",
+      "ケ月",
+      "month",
+      "months"
+    ],
+    "year": [
+      "年間",
+      "年",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -178,40 +204,46 @@
       "keywords": [
         "テレビ",
         "液晶テレビ"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "冷蔵庫",
       "keywords": [
         "冷蔵庫"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "洗濯機",
       "keywords": [
         "洗濯機",
         "ドラム式"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "エアコン",
       "keywords": [
         "エアコン"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "スマートフォン",
       "keywords": [
         "スマートフォン",
         "スマホ"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "ノートパソコン",
       "keywords": [
         "ノートパソコン",
         "ノートPC"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

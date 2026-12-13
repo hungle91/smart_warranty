@@ -1342,6 +1342,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanUseValue => '使用';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return '上次你为$name填写了$duration';
+  }
+
+  @override
   String get scanNothingRead => '无法识别收据上的文字。你仍可手动输入，照片已添加为附件。';
 
   @override
@@ -4028,6 +4033,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scanUseValue => '使用';
+
+  @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return '上次你為$name填寫了$duration';
+  }
 
   @override
   String get scanNothingRead => '無法讀取收據上的任何文字。您仍可手動輸入，相片已附加。';

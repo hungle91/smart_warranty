@@ -111,6 +111,26 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "jaminan",
+    "waranti",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "bulan",
+      "month",
+      "months"
+    ],
+    "year": [
+      "tahun",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -188,27 +208,31 @@
         "televisyen",
         "tv",
         "smart tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Peti sejuk",
       "keywords": [
         "peti sejuk",
         "peti ais"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Mesin basuh",
       "keywords": [
         "mesin basuh"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Penyaman udara",
       "keywords": [
         "penyaman udara",
         "aircond"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Telefon",
@@ -216,14 +240,16 @@
         "telefon pintar",
         "telefon",
         "smartphone"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Komputer riba",
       "keywords": [
         "komputer riba",
         "laptop"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

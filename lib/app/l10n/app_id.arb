@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (ketuk untuk mengisi)",
   "scanReceiptSays": "Tertulis di struk: {value}",
   "scanUseValue": "Gunakan",
+  "scanWarrantyLastTime": "Terakhir kali Anda memasukkan {duration} untuk {name}",
   "scanNothingRead": "Tidak ada teks yang terbaca pada struk. Anda tetap bisa mengisinya manual – foto sudah dilampirkan.",
   "scanRetake": "Ambil ulang",
   "scanMoreDetails": "Detail lainnya",

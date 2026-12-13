@@ -6,6 +6,7 @@ import 'receipt_names.dart';
 import 'receipt_rules.dart';
 import 'receipt_tokens.dart';
 import 'receipt_total.dart';
+import 'receipt_warranty.dart';
 
 class ReceiptParser {
   ReceiptParser({required this.rules, required this.brands}) {
@@ -27,7 +28,9 @@ class ReceiptParser {
     final d = ReceiptDoc(lines, r);
     final total = parseTotal(d, fallbackCurrency);
     final brand = parseBrand(d, brands);
-    final category = parseCategory(d);
+    final matched = matchCategory(d);
+    final category = matched == null ? null : ParsedField(matched.label, 0.6);
+    final categoryId = matched?.categoryId;
     return ParsedReceipt(
       brand: brand,
       model: parseToken(d, r.modelLabels, needDigit: false),
@@ -38,6 +41,8 @@ class ReceiptParser {
       currency: total?.currency,
       retailer: parseRetailer(d),
       suggestedName: suggestName(brand, category),
+      categoryId: categoryId == null ? null : ParsedField(categoryId, 0.6),
+      warranty: parseWarranty(d),
     );
   }
 }

@@ -12,6 +12,7 @@ import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/item_repository.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
@@ -75,6 +76,26 @@ class FakeItemRepo implements ItemRepository {
         .where((i) => i.barcode == code.trim() && i.id != excludingId)
         .lastOrNull,
   );
+
+  @override
+  Future<WarrantyHistory?> lastWarrantyMonths({
+    String? brand,
+    String? categoryId,
+  }) async {
+    int? newest(bool Function(Item) match) => live
+        .where((i) => match(i) && i.warranty is WarrantyMonths)
+        .map((i) => (i.warranty as WarrantyMonths).months)
+        .lastOrNull;
+    final b = foldForSearch(brand ?? '');
+    final byBrand = b.isEmpty
+        ? null
+        : newest((i) => foldForSearch(i.brand ?? '') == b);
+    if (byBrand != null) return (months: byBrand, byBrand: true);
+    final byCategory = categoryId == null
+        ? null
+        : newest((i) => i.categoryId == categoryId);
+    return byCategory == null ? null : (months: byCategory, byBrand: false);
+  }
 
   @override
   Future<Result<Item>> get(String id) async {

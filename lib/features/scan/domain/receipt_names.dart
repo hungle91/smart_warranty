@@ -36,7 +36,7 @@ ParsedField<String>? parseRetailer(ReceiptDoc d) {
   return null;
 }
 
-ParsedField<String>? parseCategory(ReceiptDoc d) {
+CategoryRule? matchCategory(ReceiptDoc d) {
   CategoryRule? best;
   var bestCount = 0;
   for (final c in d.rules.categories) {
@@ -51,7 +51,7 @@ ParsedField<String>? parseCategory(ReceiptDoc d) {
       bestCount = n;
     }
   }
-  return best == null ? null : ParsedField(best.label, 0.6);
+  return best;
 }
 
 ParsedField<String>? suggestName(

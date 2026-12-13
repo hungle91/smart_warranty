@@ -1346,6 +1346,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanUseValue => '사용';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return '지난번에 $name에 $duration을(를) 입력했습니다';
+  }
+
+  @override
   String get scanNothingRead => '영수증에서 글자를 읽지 못했어요. 직접 입력할 수 있고, 사진은 첨부돼 있어요.';
 
   @override

@@ -2390,6 +2390,12 @@ abstract class AppLocalizations {
   /// **'Use'**
   String get scanUseValue;
 
+  /// No description provided for @scanWarrantyLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time you entered {duration} for {name}'**
+  String scanWarrantyLastTime(String duration, String name);
+
   /// No description provided for @scanNothingRead.
   ///
   /// In en, this message translates to:

@@ -1406,6 +1406,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanUseValue => 'Использовать';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'В прошлый раз вы указали $duration для $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Не удалось распознать текст на чеке. Вы можете ввести данные вручную, фото прикреплено.';
 

@@ -109,6 +109,27 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "保固期",
+    "保固",
+    "保修",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "個月",
+      "month",
+      "months"
+    ],
+    "year": [
+      "年",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -176,40 +197,46 @@
       "keywords": [
         "電視機",
         "電視"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "冰箱",
       "keywords": [
         "冰箱"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "洗衣機",
       "keywords": [
         "洗衣機"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "冷氣",
       "keywords": [
         "冷氣",
         "空調"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "手機",
       "keywords": [
         "手機",
         "智慧型手機"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "筆記型電腦",
       "keywords": [
         "筆記型電腦",
         "筆電"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

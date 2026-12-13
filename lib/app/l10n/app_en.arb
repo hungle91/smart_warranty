@@ -936,6 +936,17 @@
   "scanTapToEnter": "—  (tap to enter)",
   "scanReceiptSays": "Receipt says: {value}",
   "scanUseValue": "Use",
+  "scanWarrantyLastTime": "Last time you entered {duration} for {name}",
+  "@scanWarrantyLastTime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scanNothingRead": "Couldn't read any text on the receipt. You can still enter it by hand – the photo is attached.",
   "scanRetake": "Retake",
   "scanMoreDetails": "More details",

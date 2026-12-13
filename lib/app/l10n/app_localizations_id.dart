@@ -1383,6 +1383,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanUseValue => 'Gunakan';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'Terakhir kali Anda memasukkan $duration untuk $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Tidak ada teks yang terbaca pada struk. Anda tetap bisa mengisinya manual – foto sudah dilampirkan.';
 

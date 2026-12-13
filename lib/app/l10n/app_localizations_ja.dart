@@ -1346,6 +1346,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanUseValue => '使用';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return '前回は$nameに$durationを入力しました';
+  }
+
+  @override
   String get scanNothingRead => 'レシートの文字を読み取れませんでした。手動で入力できます。写真は添付されています。';
 
   @override

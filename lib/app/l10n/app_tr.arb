@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (girmek için dokunun)",
   "scanReceiptSays": "Fişte yazan: {value}",
   "scanUseValue": "Kullan",
+  "scanWarrantyLastTime": "Geçen sefer {name} için {duration} girmiştiniz",
   "scanNothingRead": "Fişteki metin okunamadı. Bilgileri elle girebilirsiniz; fotoğraf eklendi.",
   "scanRetake": "Yeniden çek",
   "scanMoreDetails": "Daha fazla ayrıntı",

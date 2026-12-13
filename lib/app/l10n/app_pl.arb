@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (dotknij, aby wpisać)",
   "scanReceiptSays": "Na paragonie: {value}",
   "scanUseValue": "Użyj",
+  "scanWarrantyLastTime": "Ostatnio wpisano {duration} dla {name}",
   "scanNothingRead": "Nie udało się odczytać tekstu z paragonu. Możesz wpisać dane ręcznie, zdjęcie jest dołączone.",
   "scanRetake": "Zrób ponownie",
   "scanMoreDetails": "Więcej szczegółów",

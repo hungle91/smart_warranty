@@ -134,6 +134,26 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "bảo hành",
+    "bh",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "tháng",
+      "month",
+      "months"
+    ],
+    "year": [
+      "năm",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -220,7 +240,8 @@
         "television",
         "oled",
         "qled"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Tủ lạnh",
@@ -230,7 +251,8 @@
         "tủ đông",
         "refrigerator",
         "fridge"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Máy giặt",
@@ -238,7 +260,8 @@
         "máy giặt",
         "máy sấy",
         "washing machine"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Điều hòa",
@@ -247,7 +270,8 @@
         "điều hoà",
         "máy lạnh",
         "air conditioner"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Điện thoại",
@@ -255,7 +279,8 @@
         "điện thoại",
         "smartphone",
         "iphone"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Laptop",
@@ -263,7 +288,8 @@
         "laptop",
         "máy tính xách tay",
         "macbook"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     },
     {
       "label": "Máy tính bảng",
@@ -271,21 +297,24 @@
         "máy tính bảng",
         "tablet",
         "ipad"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Màn hình",
       "keywords": [
         "màn hình",
         "monitor"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Lò vi sóng",
       "keywords": [
         "lò vi sóng",
         "microwave"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Máy rửa bát",
@@ -293,7 +322,8 @@
         "máy rửa bát",
         "máy rửa chén",
         "dishwasher"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Máy hút bụi",
@@ -301,21 +331,24 @@
         "máy hút bụi",
         "robot hút bụi",
         "vacuum"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Máy lọc nước",
       "keywords": [
         "máy lọc nước",
         "water purifier"
-      ]
+      ],
+      "categoryId": "sys_cat_water_purifier"
     },
     {
       "label": "Máy ảnh",
       "keywords": [
         "máy ảnh",
         "camera"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Tai nghe",
@@ -323,7 +356,8 @@
         "tai nghe",
         "headphones",
         "earbuds"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     }
   ]
 }

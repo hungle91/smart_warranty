@@ -1395,6 +1395,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanUseValue => 'Use';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'Last time you entered $duration for $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Couldn\'t read any text on the receipt. You can still enter it by hand – the photo is attached.';
 

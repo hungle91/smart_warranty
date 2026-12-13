@@ -464,4 +464,78 @@ void main() {
       expect(ok(await repo.findByBarcode('  ')), isNull);
     });
   });
+
+  group('lastWarrantyMonths', () {
+    Future<void> add(
+      String name, {
+      String? brand,
+      String? categoryId,
+      WarrantyPeriod warranty = const WarrantyMonths(24),
+    }) async {
+      now = now.add(const Duration(days: 1));
+      ok(
+        await save(
+          draft(
+            name: name,
+          ).copyWith(brand: brand, categoryId: categoryId, warranty: warranty),
+        ),
+      );
+    }
+
+    setUp(() async {
+      await db
+          .into(db.categories)
+          .insert(
+            CategoriesCompanion.insert(
+              id: 'cat',
+              iconKey: 'package',
+              createdAt: 0,
+            ),
+          );
+    });
+
+    test('the newest item of the brand wins, case ignored', () async {
+      await add('Cũ', brand: 'Samsung', warranty: const WarrantyMonths(12));
+      await add('Mới', brand: 'samsung', warranty: const WarrantyMonths(36));
+      final found = await repo.lastWarrantyMonths(brand: ' SAMSUNG ');
+      expect(found, (months: 36, byBrand: true));
+    });
+
+    test('a brand with accents matches whatever its case', () async {
+      await add('Đèn', brand: 'Điện Quang', warranty: const WarrantyMonths(18));
+      final found = await repo.lastWarrantyMonths(brand: 'ĐIỆN QUANG');
+      expect(found, (months: 18, byBrand: true));
+    });
+
+    test('falls back to the category when the brand has no term', () async {
+      await add('Tivi', brand: 'Sony', categoryId: 'cat');
+      final found = await repo.lastWarrantyMonths(
+        brand: 'LG',
+        categoryId: 'cat',
+      );
+      expect(found, (months: 24, byBrand: false));
+    });
+
+    test('skips end-date items and deleted items', () async {
+      await add(
+        'Đến ngày',
+        brand: 'Sony',
+        warranty: WarrantyUntil(DateTime.utc(2030, 1, 1)),
+      );
+      expect(await repo.lastWarrantyMonths(brand: 'Sony'), isNull);
+
+      await add('Xóa', brand: 'Sony');
+      final deleted = (await repo.loadFull()).firstWhere(
+        (i) => i.name == 'Xóa',
+      );
+      await repo.softDelete(deleted.id);
+      expect(await repo.lastWarrantyMonths(brand: 'Sony'), isNull);
+    });
+
+    test('nothing to match on gives null', () async {
+      await add('Tivi', brand: 'Sony', categoryId: 'cat');
+      expect(await repo.lastWarrantyMonths(), isNull);
+      expect(await repo.lastWarrantyMonths(brand: '  '), isNull);
+    });
+  });
 }

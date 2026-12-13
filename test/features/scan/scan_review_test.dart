@@ -16,6 +16,8 @@ import 'package:smart_warranty/features/attachments/application/attachment_strip
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment_picker.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/application/item_form_controller.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
@@ -62,13 +64,14 @@ void main() {
     FakeSettingsStore? store,
     Size size = const Size(800, 2400),
     bool reduceMotion = false,
+    List<Item> items = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     backend = FakeAttachmentBackend();
     if (stageFailure) backend.stageFailure = const UnknownFailure('boom');
-    repo = FakeItemRepo();
+    repo = FakeItemRepo(items: items);
     ocr = FakeOcrGateway()
       ..lines = lines
       ..gate = gate;
@@ -575,6 +578,7 @@ void main() {
     final review = container.read(scanReviewProvider(args).notifier);
     container.listen(scanReviewProvider(args), (_, _) {});
     await review.retake(args.input);
+    await tester.pumpAndSettle();
     final proposal = container
         .read(scanReviewProvider(args))
         .proposals
@@ -582,6 +586,118 @@ void main() {
     expect(proposal.fromReceipt, 'LG');
     review.acceptProposal(proposal);
     expect(container.read(itemFormProvider(args.form)).values.brand, 'LG');
+  });
+
+  group('warranty term from the receipt', () {
+    const withTerm = [..._receipt, 'Bảo hành 24 tháng'];
+
+    bool selected(WidgetTester tester, String label) => tester
+        .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label))
+        .selected;
+
+    testWidgets('is offered, never filled, and used on request', (
+      tester,
+    ) async {
+      await pumpReview(tester, lines: withTerm);
+      expect(find.text('Hóa đơn ghi: 24 tháng'), findsOneWidget);
+      expect(selected(tester, '24 tháng'), isFalse);
+
+      await tester.tap(find.text('Dùng'));
+      await tester.pumpAndSettle();
+      expect(selected(tester, '24 tháng'), isTrue);
+      expect(find.text('Hóa đơn ghi: 24 tháng'), findsNothing);
+      expect(find.byType(WarrantyEndPreview), findsOneWidget);
+    });
+
+    testWidgets('goes away once the same months are picked by hand', (
+      tester,
+    ) async {
+      await pumpReview(tester, lines: withTerm);
+      await tester.tap(find.text('24 tháng'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hóa đơn ghi: 24 tháng'), findsNothing);
+    });
+
+    testWidgets('two different terms offer nothing', (tester) async {
+      await pumpReview(
+        tester,
+        lines: const [
+          ..._receipt,
+          'Bảo hành máy 24 tháng',
+          'Bảo hành pin 6 tháng',
+        ],
+      );
+      expect(find.textContaining('Hóa đơn ghi: '), findsNothing);
+    });
+  });
+
+  group('warranty term from history', () {
+    final past = Item(
+      id: 'old',
+      name: 'Tivi cũ',
+      brand: 'samsung',
+      warranty: const WarrantyMonths(36),
+    );
+
+    testWidgets('is offered when the receipt shows none, and used', (
+      tester,
+    ) async {
+      await pumpReview(tester, items: [past]);
+      expect(
+        find.text('Lần trước bạn nhập 36 tháng cho Samsung'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Dùng'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '36 tháng'))
+            .selected,
+        isTrue,
+      );
+      expect(find.textContaining('Lần trước'), findsNothing);
+    });
+
+    testWidgets('is hidden once the user picks a term', (tester) async {
+      await pumpReview(tester, items: [past]);
+      await tester.tap(find.text('12 tháng'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Lần trước'), findsNothing);
+    });
+
+    testWidgets('yields to a term read from the receipt', (tester) async {
+      await pumpReview(
+        tester,
+        items: [past],
+        lines: const [..._receipt, 'Bảo hành 24 tháng'],
+      );
+      expect(find.textContaining('Lần trước'), findsNothing);
+      expect(find.text('Hóa đơn ghi: 24 tháng'), findsOneWidget);
+    });
+
+    testWidgets('nothing to match gives no hint', (tester) async {
+      await pumpReview(tester, lines: const ['Ngày: 12/11/2026']);
+      expect(find.textContaining('Lần trước'), findsNothing);
+    });
+  });
+
+  testWidgets('a warranty proposal alone does not cost a free scan', (
+    tester,
+  ) async {
+    await pumpReview(tester, lines: const ['Bảo hành 24 tháng']);
+    expect(reporter.reports, [false]);
+  });
+
+  testWidgets('a category read from the receipt reaches the saved item', (
+    tester,
+  ) async {
+    await pumpReview(
+      tester,
+      lines: const ['Tivi Samsung 55 inch', 'Ngày: 12/11/2026'],
+    );
+    await tester.tap(find.text('Lưu'));
+    await tester.pumpAndSettle();
+    expect(repo.created.single.categoryId, 'sys_cat_television');
   });
 }
 

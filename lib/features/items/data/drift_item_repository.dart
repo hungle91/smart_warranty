@@ -166,6 +166,36 @@ class DriftItemRepository implements ItemRepository {
   }
 
   @override
+  Future<WarrantyHistory?> lastWarrantyMonths({
+    String? brand,
+    String? categoryId,
+  }) async {
+    final rows =
+        await (_db.select(_db.items)
+              ..where(
+                (t) => t.deletedAt.isNull() & t.warrantyMonths.isNotNull(),
+              )
+              ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+            .get();
+    final wanted = foldForSearch(brand ?? '');
+    if (wanted.isNotEmpty) {
+      for (final r in rows) {
+        if (foldForSearch(r.brand ?? '') == wanted) {
+          return (months: r.warrantyMonths!, byBrand: true);
+        }
+      }
+    }
+    if (categoryId != null) {
+      for (final r in rows) {
+        if (r.categoryId == categoryId) {
+          return (months: r.warrantyMonths!, byBrand: false);
+        }
+      }
+    }
+    return null;
+  }
+
+  @override
   Stream<Item?> watchOne(String id) {
     final service = _cryptoOrNull;
     final query = _db.select(_db.items)

@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (แตะเพื่อกรอก)",
   "scanReceiptSays": "ใบเสร็จระบุว่า: {value}",
   "scanUseValue": "ใช้",
+  "scanWarrantyLastTime": "ครั้งที่แล้วคุณกรอก {duration} สำหรับ {name}",
   "scanNothingRead": "ไม่สามารถอ่านข้อความบนใบเสร็จได้ คุณยังกรอกเองได้ รูปภาพถูกแนบไว้แล้ว",
   "scanRetake": "ถ่ายใหม่",
   "scanMoreDetails": "รายละเอียดเพิ่มเติม",

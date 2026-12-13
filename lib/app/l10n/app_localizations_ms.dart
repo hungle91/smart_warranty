@@ -1383,6 +1383,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanUseValue => 'Guna';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'Kali terakhir anda memasukkan $duration untuk $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Tiada teks pada resit dapat dibaca. Anda masih boleh mengisinya sendiri – foto telah dilampirkan.';
 

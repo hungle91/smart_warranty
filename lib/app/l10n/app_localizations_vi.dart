@@ -1350,6 +1350,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanUseValue => 'Dùng';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'Lần trước bạn nhập $duration cho $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm.';
 

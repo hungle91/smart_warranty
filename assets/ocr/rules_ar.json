@@ -109,6 +109,34 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "ضمان",
+    "الضمان",
+    "كفالة",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "أشهر",
+      "اشهر",
+      "شهرا",
+      "شهور",
+      "شهر",
+      "month",
+      "months"
+    ],
+    "year": [
+      "سنوات",
+      "سنة",
+      "عام",
+      "أعوام",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -202,25 +230,29 @@
       "keywords": [
         "تلفزيون",
         "تلفاز"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "ثلاجة",
       "keywords": [
         "ثلاجة"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "غسالة",
       "keywords": [
         "غسالة"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "مكيف",
       "keywords": [
         "مكيف"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "هاتف",
@@ -228,14 +260,16 @@
         "هاتف",
         "جوال",
         "موبايل"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "لابتوب",
       "keywords": [
         "لابتوب",
         "حاسوب محمول"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

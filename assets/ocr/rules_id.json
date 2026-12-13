@@ -118,6 +118,25 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "garansi",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "bulan",
+      "month",
+      "months"
+    ],
+    "year": [
+      "tahun",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -199,20 +218,23 @@
         "televisi",
         "tv",
         "smart tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Kulkas",
       "keywords": [
         "kulkas",
         "lemari es"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Mesin cuci",
       "keywords": [
         "mesin cuci"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "AC",
@@ -220,7 +242,8 @@
         "ac",
         "pendingin ruangan",
         "air conditioner"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Ponsel",
@@ -228,14 +251,16 @@
         "ponsel",
         "handphone",
         "smartphone"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Laptop",
       "keywords": [
         "laptop",
         "notebook"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

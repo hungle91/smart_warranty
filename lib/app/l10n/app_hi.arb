@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (दर्ज करने के लिए टैप करें)",
   "scanReceiptSays": "रसीद में लिखा है: {value}",
   "scanUseValue": "उपयोग करें",
+  "scanWarrantyLastTime": "पिछली बार आपने {name} के लिए {duration} दर्ज किया था",
   "scanNothingRead": "रसीद पर कोई टेक्स्ट नहीं पढ़ा जा सका। आप हाथ से दर्ज कर सकते हैं – फ़ोटो अटैच है।",
   "scanRetake": "दोबारा खींचें",
   "scanMoreDetails": "और विवरण",

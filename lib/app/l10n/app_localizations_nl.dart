@@ -1397,6 +1397,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanUseValue => 'Gebruiken';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'De vorige keer voerde je $duration in voor $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Er kon geen tekst op de bon worden gelezen. Je kunt het nog steeds met de hand invoeren – de foto is bijgevoegd.';
 

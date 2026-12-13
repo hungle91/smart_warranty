@@ -30,6 +30,9 @@ import '../../items/domain/money.dart';
 import '../../items/presentation/code_field_input.dart';
 import '../../items/presentation/item_error_text.dart';
 import '../../items/presentation/item_saved.dart';
+import '../../taxonomy/domain/classifier.dart';
+import '../../taxonomy/presentation/classifier_display.dart';
+import '../../taxonomy/providers.dart';
 import '../application/scan_review_controller.dart';
 import '../domain/form_merger.dart';
 import '../../warranty/presentation/warranty_end_preview.dart';
@@ -338,6 +341,40 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       return null;
     }
 
+    final warrantyProposal = proposalOf(ReceiptField.warranty);
+    final hint = review.hint;
+    final warrantyEmpty =
+        v.mode == WarrantyMode.months && v.monthsText.trim().isEmpty;
+    final controller = ref.read(scanReviewProvider(_args!).notifier);
+    ({String text, VoidCallback onUse})? warrantyHint;
+    if (warrantyProposal != null &&
+        !(v.mode == WarrantyMode.months &&
+            v.monthsText == '${warrantyProposal.fromReceipt}')) {
+      warrantyHint = (
+        text: l.scanReceiptSays(
+          l.unitMonths(warrantyProposal.fromReceipt as int),
+        ),
+        onUse: () => controller.acceptProposal(warrantyProposal),
+      );
+    } else if (warrantyProposal == null && hint != null && warrantyEmpty) {
+      final name = hint.byBrand
+          ? hint.key
+          : classifierNameOf(
+              l,
+              hint.key,
+              ref
+                  .watch(classifiersProvider((ClassifierKind.category, true)))
+                  .value
+                  ?.where((c) => c.id == hint.key)
+                  .firstOrNull
+                  ?.name,
+            );
+      warrantyHint = (
+        text: l.scanWarrantyLastTime(l.unitMonths(hint.months), name),
+        onUse: () => controller.acceptHint(hint),
+      );
+    }
+
     String show(FieldProposal p) => switch (p.fromReceipt) {
       final DateTime d => formatDate(d, locale),
       final Money m => formatMinor(m.minor, m.currency, locale),
@@ -414,31 +451,39 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
         required: true,
       ),
       gap,
-      LabeledField(
-        label: l.sectionWarranty,
-        mergeSemantics: false,
-        child: Wrap(
-          spacing: Space.sm,
-          runSpacing: Space.sm,
-          children: [
-            for (final n in _monthChips)
-              ChoiceChip(
-                label: Text(l.unitMonths(n)),
-                selected: v.mode == WarrantyMode.months && v.monthsText == '$n',
-                onSelected: (selected) {
-                  AppHaptics.select();
-                  final months = selected ? '$n' : '';
-                  _text[ItemField.warrantyMonths]!.text = months;
-                  form.update(
-                    (x) => x.copyWith(
-                      mode: WarrantyMode.months,
-                      monthsText: months,
-                    ),
-                  );
-                  if (selected) form.touch(ItemField.purchaseDate);
-                },
-              ),
-          ],
+      _FieldRow(
+        found:
+            review.filled[ReceiptField.warranty] ==
+            receiptValueOf(ReceiptField.warranty, v),
+        proposalText: warrantyHint?.text,
+        onUse: warrantyHint?.onUse,
+        child: LabeledField(
+          label: l.sectionWarranty,
+          mergeSemantics: false,
+          child: Wrap(
+            spacing: Space.sm,
+            runSpacing: Space.sm,
+            children: [
+              for (final n in _monthChips)
+                ChoiceChip(
+                  label: Text(l.unitMonths(n)),
+                  selected:
+                      v.mode == WarrantyMode.months && v.monthsText == '$n',
+                  onSelected: (selected) {
+                    AppHaptics.select();
+                    final months = selected ? '$n' : '';
+                    _text[ItemField.warrantyMonths]!.text = months;
+                    form.update(
+                      (x) => x.copyWith(
+                        mode: WarrantyMode.months,
+                        monthsText: months,
+                      ),
+                    );
+                    if (selected) form.touch(ItemField.purchaseDate);
+                  },
+                ),
+            ],
+          ),
         ),
       ),
       if (warrantyEnd != null) ...[

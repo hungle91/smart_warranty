@@ -113,6 +113,28 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "garantie",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "mois",
+      "month",
+      "months"
+    ],
+    "year": [
+      "ans",
+      "an",
+      "années",
+      "année",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -197,7 +219,8 @@
         "téléviseur",
         "télévision",
         "tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Réfrigérateur",
@@ -205,7 +228,8 @@
         "réfrigérateur",
         "frigo",
         "congélateur"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Lave-linge",
@@ -213,14 +237,16 @@
         "lave-linge",
         "machine à laver",
         "sèche-linge"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Climatiseur",
       "keywords": [
         "climatiseur",
         "climatisation"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Téléphone",
@@ -228,14 +254,16 @@
         "téléphone",
         "smartphone",
         "portable"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Ordinateur portable",
       "keywords": [
         "ordinateur portable",
         "laptop"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

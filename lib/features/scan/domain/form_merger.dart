@@ -1,5 +1,6 @@
 import '../../items/domain/item.dart';
 import '../../items/domain/money.dart';
+import '../../items/domain/warranty_period.dart';
 import 'parsed_receipt.dart';
 
 enum ReceiptField {
@@ -11,6 +12,7 @@ enum ReceiptField {
   purchaseDate,
   price,
   retailer,
+  warranty,
 }
 
 class FieldProposal {
@@ -30,7 +32,9 @@ class MergeResult {
 }
 
 /// Fills only empty fields. A field the user already filled with a different
-/// value becomes a [FieldProposal]; the name is only ever suggested.
+/// value becomes a [FieldProposal]; the name is only ever suggested. The
+/// warranty is never filled: a misread term sets a wrong reminder date, so it
+/// is always a proposal (months as `int`) until the user accepts it.
 class FormMerger {
   const FormMerger();
 
@@ -119,6 +123,18 @@ class FormMerger {
       parsed.retailer?.value,
       (i, v) => i.copyWith(retailer: v),
     );
+
+    final categoryId = parsed.categoryId?.value;
+    if (categoryId != null && current.categoryId == null) {
+      merged = merged.copyWith(categoryId: categoryId);
+    }
+
+    final months = parsed.warranty?.value;
+    if (months != null && current.warranty != WarrantyMonths(months)) {
+      proposals.add(
+        FieldProposal(ReceiptField.warranty, current.warranty, months),
+      );
+    }
 
     return MergeResult(merged, filled, proposals);
   }

@@ -114,6 +114,33 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "gwarancja",
+    "gwarancji",
+    "gwarancję",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "miesięcy",
+      "miesiące",
+      "miesiąc",
+      "mies",
+      "month",
+      "months"
+    ],
+    "year": [
+      "lata",
+      "lat",
+      "rok",
+      "roku",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -214,7 +241,8 @@
       "keywords": [
         "telewizor",
         "tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Lodówka",
@@ -222,35 +250,40 @@
         "lodówka",
         "chłodziarka",
         "zamrażarka"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Pralka",
       "keywords": [
         "pralka",
         "suszarka"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Klimatyzator",
       "keywords": [
         "klimatyzator",
         "klimatyzacja"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Smartfon",
       "keywords": [
         "smartfon",
         "telefon"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Laptop",
       "keywords": [
         "laptop",
         "notebook"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

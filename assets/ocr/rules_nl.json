@@ -112,6 +112,27 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "garantie",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "maanden",
+      "maand",
+      "month",
+      "months"
+    ],
+    "year": [
+      "jaren",
+      "jaar",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -188,28 +209,32 @@
         "televisie",
         "tv",
         "smart tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Koelkast",
       "keywords": [
         "koelkast",
         "vriezer"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Wasmachine",
       "keywords": [
         "wasmachine",
         "droger"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Airconditioner",
       "keywords": [
         "airconditioner",
         "airco"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Smartphone",
@@ -217,14 +242,16 @@
         "smartphone",
         "telefoon",
         "mobiel"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Laptop",
       "keywords": [
         "laptop",
         "notebook"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

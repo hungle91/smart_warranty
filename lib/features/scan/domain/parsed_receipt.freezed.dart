@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ParsedReceipt {
 
- ParsedField<String>? get brand; ParsedField<String>? get model; ParsedField<String>? get serial; ParsedField<String>? get invoiceNo; ParsedField<DateTime>? get date; ParsedField<int>? get total; ParsedField<String>? get currency; ParsedField<String>? get retailer; ParsedField<String>? get suggestedName;
+ ParsedField<String>? get brand; ParsedField<String>? get model; ParsedField<String>? get serial; ParsedField<String>? get invoiceNo; ParsedField<DateTime>? get date; ParsedField<int>? get total; ParsedField<String>? get currency; ParsedField<String>? get retailer; ParsedField<String>? get suggestedName; ParsedField<String>? get categoryId; ParsedField<int>? get warranty;
 /// Create a copy of ParsedReceipt
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ParsedReceiptCopyWith<ParsedReceipt> get copyWith => _$ParsedReceiptCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as ParsedReceipt;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParsedReceipt&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.invoiceNo, _this.invoiceNo) || other.invoiceNo == _this.invoiceNo)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.retailer, _this.retailer) || other.retailer == _this.retailer)&&(identical(other.suggestedName, _this.suggestedName) || other.suggestedName == _this.suggestedName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParsedReceipt&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.invoiceNo, _this.invoiceNo) || other.invoiceNo == _this.invoiceNo)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.retailer, _this.retailer) || other.retailer == _this.retailer)&&(identical(other.suggestedName, _this.suggestedName) || other.suggestedName == _this.suggestedName)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.warranty, _this.warranty) || other.warranty == _this.warranty));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ParsedReceipt;
-  return Object.hash(runtimeType,_this.brand,_this.model,_this.serial,_this.invoiceNo,_this.date,_this.total,_this.currency,_this.retailer,_this.suggestedName);
+  return Object.hash(runtimeType,_this.brand,_this.model,_this.serial,_this.invoiceNo,_this.date,_this.total,_this.currency,_this.retailer,_this.suggestedName,_this.categoryId,_this.warranty);
 }
 
 @override
 String toString() {
   final _this = this as ParsedReceipt;
-  return 'ParsedReceipt(brand: ${_this.brand}, model: ${_this.model}, serial: ${_this.serial}, invoiceNo: ${_this.invoiceNo}, date: ${_this.date}, total: ${_this.total}, currency: ${_this.currency}, retailer: ${_this.retailer}, suggestedName: ${_this.suggestedName})';
+  return 'ParsedReceipt(brand: ${_this.brand}, model: ${_this.model}, serial: ${_this.serial}, invoiceNo: ${_this.invoiceNo}, date: ${_this.date}, total: ${_this.total}, currency: ${_this.currency}, retailer: ${_this.retailer}, suggestedName: ${_this.suggestedName}, categoryId: ${_this.categoryId}, warranty: ${_this.warranty})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ParsedReceiptCopyWith<$Res>  {
   factory $ParsedReceiptCopyWith(ParsedReceipt value, $Res Function(ParsedReceipt) _then) = _$ParsedReceiptCopyWithImpl;
 @useResult
 $Res call({
- ParsedField<String>? brand, ParsedField<String>? model, ParsedField<String>? serial, ParsedField<String>? invoiceNo, ParsedField<DateTime>? date, ParsedField<int>? total, ParsedField<String>? currency, ParsedField<String>? retailer, ParsedField<String>? suggestedName
+ ParsedField<String>? brand, ParsedField<String>? model, ParsedField<String>? serial, ParsedField<String>? invoiceNo, ParsedField<DateTime>? date, ParsedField<int>? total, ParsedField<String>? currency, ParsedField<String>? retailer, ParsedField<String>? suggestedName, ParsedField<String>? categoryId, ParsedField<int>? warranty
 });
 
 
@@ -68,7 +68,7 @@ class _$ParsedReceiptCopyWithImpl<$Res>
 
 /// Create a copy of ParsedReceipt
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? invoiceNo = freezed,Object? date = freezed,Object? total = freezed,Object? currency = freezed,Object? retailer = freezed,Object? suggestedName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? invoiceNo = freezed,Object? date = freezed,Object? total = freezed,Object? currency = freezed,Object? retailer = freezed,Object? suggestedName = freezed,Object? categoryId = freezed,Object? warranty = freezed,}) {
   return _then(ParsedReceipt(
 brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
 as ParsedField<String>?,model: freezed == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,9 @@ as ParsedField<DateTime>?,total: freezed == total ? _self.total : total // ignor
 as ParsedField<int>?,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as ParsedField<String>?,retailer: freezed == retailer ? _self.retailer : retailer // ignore: cast_nullable_to_non_nullable
 as ParsedField<String>?,suggestedName: freezed == suggestedName ? _self.suggestedName : suggestedName // ignore: cast_nullable_to_non_nullable
-as ParsedField<String>?,
+as ParsedField<String>?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as ParsedField<String>?,warranty: freezed == warranty ? _self.warranty : warranty // ignore: cast_nullable_to_non_nullable
+as ParsedField<int>?,
   ));
 }
 
@@ -164,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ParsedField<String>? brand,  ParsedField<String>? model,  ParsedField<String>? serial,  ParsedField<String>? invoiceNo,  ParsedField<DateTime>? date,  ParsedField<int>? total,  ParsedField<String>? currency,  ParsedField<String>? retailer,  ParsedField<String>? suggestedName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ParsedField<String>? brand,  ParsedField<String>? model,  ParsedField<String>? serial,  ParsedField<String>? invoiceNo,  ParsedField<DateTime>? date,  ParsedField<int>? total,  ParsedField<String>? currency,  ParsedField<String>? retailer,  ParsedField<String>? suggestedName,  ParsedField<String>? categoryId,  ParsedField<int>? warranty)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ParsedReceipt() when $default != null:
-return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,_that.total,_that.currency,_that.retailer,_that.suggestedName);case _:
+return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,_that.total,_that.currency,_that.retailer,_that.suggestedName,_that.categoryId,_that.warranty);case _:
   return orElse();
 
 }
@@ -185,10 +187,10 @@ return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ParsedField<String>? brand,  ParsedField<String>? model,  ParsedField<String>? serial,  ParsedField<String>? invoiceNo,  ParsedField<DateTime>? date,  ParsedField<int>? total,  ParsedField<String>? currency,  ParsedField<String>? retailer,  ParsedField<String>? suggestedName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ParsedField<String>? brand,  ParsedField<String>? model,  ParsedField<String>? serial,  ParsedField<String>? invoiceNo,  ParsedField<DateTime>? date,  ParsedField<int>? total,  ParsedField<String>? currency,  ParsedField<String>? retailer,  ParsedField<String>? suggestedName,  ParsedField<String>? categoryId,  ParsedField<int>? warranty)  $default,) {final _that = this;
 switch (_that) {
 case _ParsedReceipt():
-return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,_that.total,_that.currency,_that.retailer,_that.suggestedName);case _:
+return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,_that.total,_that.currency,_that.retailer,_that.suggestedName,_that.categoryId,_that.warranty);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +207,10 @@ return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ParsedField<String>? brand,  ParsedField<String>? model,  ParsedField<String>? serial,  ParsedField<String>? invoiceNo,  ParsedField<DateTime>? date,  ParsedField<int>? total,  ParsedField<String>? currency,  ParsedField<String>? retailer,  ParsedField<String>? suggestedName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ParsedField<String>? brand,  ParsedField<String>? model,  ParsedField<String>? serial,  ParsedField<String>? invoiceNo,  ParsedField<DateTime>? date,  ParsedField<int>? total,  ParsedField<String>? currency,  ParsedField<String>? retailer,  ParsedField<String>? suggestedName,  ParsedField<String>? categoryId,  ParsedField<int>? warranty)?  $default,) {final _that = this;
 switch (_that) {
 case _ParsedReceipt() when $default != null:
-return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,_that.total,_that.currency,_that.retailer,_that.suggestedName);case _:
+return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,_that.total,_that.currency,_that.retailer,_that.suggestedName,_that.categoryId,_that.warranty);case _:
   return null;
 
 }
@@ -220,7 +222,7 @@ return $default(_that.brand,_that.model,_that.serial,_that.invoiceNo,_that.date,
 
 
 class _ParsedReceipt extends ParsedReceipt {
-  const _ParsedReceipt({this.brand, this.model, this.serial, this.invoiceNo, this.date, this.total, this.currency, this.retailer, this.suggestedName}): super._();
+  const _ParsedReceipt({this.brand, this.model, this.serial, this.invoiceNo, this.date, this.total, this.currency, this.retailer, this.suggestedName, this.categoryId, this.warranty}): super._();
   
 
 @override final  ParsedField<String>? brand;
@@ -232,6 +234,8 @@ class _ParsedReceipt extends ParsedReceipt {
 @override final  ParsedField<String>? currency;
 @override final  ParsedField<String>? retailer;
 @override final  ParsedField<String>? suggestedName;
+@override final  ParsedField<String>? categoryId;
+@override final  ParsedField<int>? warranty;
 
 /// Create a copy of ParsedReceipt
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +247,18 @@ _$ParsedReceiptCopyWith<_ParsedReceipt> get copyWith => __$ParsedReceiptCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParsedReceipt&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.invoiceNo, invoiceNo) || other.invoiceNo == invoiceNo)&&(identical(other.date, date) || other.date == date)&&(identical(other.total, total) || other.total == total)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.retailer, retailer) || other.retailer == retailer)&&(identical(other.suggestedName, suggestedName) || other.suggestedName == suggestedName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParsedReceipt&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.invoiceNo, invoiceNo) || other.invoiceNo == invoiceNo)&&(identical(other.date, date) || other.date == date)&&(identical(other.total, total) || other.total == total)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.retailer, retailer) || other.retailer == retailer)&&(identical(other.suggestedName, suggestedName) || other.suggestedName == suggestedName)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.warranty, warranty) || other.warranty == warranty));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,brand,model,serial,invoiceNo,date,total,currency,retailer,suggestedName);
+    return Object.hash(runtimeType,brand,model,serial,invoiceNo,date,total,currency,retailer,suggestedName,categoryId,warranty);
 }
 
 @override
 String toString() {
-    return 'ParsedReceipt(brand: $brand, model: $model, serial: $serial, invoiceNo: $invoiceNo, date: $date, total: $total, currency: $currency, retailer: $retailer, suggestedName: $suggestedName)';
+    return 'ParsedReceipt(brand: $brand, model: $model, serial: $serial, invoiceNo: $invoiceNo, date: $date, total: $total, currency: $currency, retailer: $retailer, suggestedName: $suggestedName, categoryId: $categoryId, warranty: $warranty)';
 }
 
 
@@ -265,7 +269,7 @@ abstract mixin class _$ParsedReceiptCopyWith<$Res> implements $ParsedReceiptCopy
   factory _$ParsedReceiptCopyWith(_ParsedReceipt value, $Res Function(_ParsedReceipt) _then) = __$ParsedReceiptCopyWithImpl;
 @override @useResult
 $Res call({
- ParsedField<String>? brand, ParsedField<String>? model, ParsedField<String>? serial, ParsedField<String>? invoiceNo, ParsedField<DateTime>? date, ParsedField<int>? total, ParsedField<String>? currency, ParsedField<String>? retailer, ParsedField<String>? suggestedName
+ ParsedField<String>? brand, ParsedField<String>? model, ParsedField<String>? serial, ParsedField<String>? invoiceNo, ParsedField<DateTime>? date, ParsedField<int>? total, ParsedField<String>? currency, ParsedField<String>? retailer, ParsedField<String>? suggestedName, ParsedField<String>? categoryId, ParsedField<int>? warranty
 });
 
 
@@ -282,7 +286,7 @@ class __$ParsedReceiptCopyWithImpl<$Res>
 
 /// Create a copy of ParsedReceipt
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? invoiceNo = freezed,Object? date = freezed,Object? total = freezed,Object? currency = freezed,Object? retailer = freezed,Object? suggestedName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? invoiceNo = freezed,Object? date = freezed,Object? total = freezed,Object? currency = freezed,Object? retailer = freezed,Object? suggestedName = freezed,Object? categoryId = freezed,Object? warranty = freezed,}) {
   return _then(_ParsedReceipt(
 brand: freezed == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
 as ParsedField<String>?,model: freezed == model ? _self.model : model // ignore: cast_nullable_to_non_nullable
@@ -293,7 +297,9 @@ as ParsedField<DateTime>?,total: freezed == total ? _self.total : total // ignor
 as ParsedField<int>?,currency: freezed == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as ParsedField<String>?,retailer: freezed == retailer ? _self.retailer : retailer // ignore: cast_nullable_to_non_nullable
 as ParsedField<String>?,suggestedName: freezed == suggestedName ? _self.suggestedName : suggestedName // ignore: cast_nullable_to_non_nullable
-as ParsedField<String>?,
+as ParsedField<String>?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as ParsedField<String>?,warranty: freezed == warranty ? _self.warranty : warranty // ignore: cast_nullable_to_non_nullable
+as ParsedField<int>?,
   ));
 }
 

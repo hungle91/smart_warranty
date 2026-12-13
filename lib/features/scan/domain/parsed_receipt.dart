@@ -21,7 +21,7 @@ class ParsedField<T> {
   String toString() => '$value ($confidence)';
 }
 
-/// `total` is in minor units of `currency`.
+/// `total` is in minor units of `currency`, `warranty` in months.
 @freezed
 abstract class ParsedReceipt with _$ParsedReceipt {
   const ParsedReceipt._();
@@ -36,6 +36,8 @@ abstract class ParsedReceipt with _$ParsedReceipt {
     ParsedField<String>? currency,
     ParsedField<String>? retailer,
     ParsedField<String>? suggestedName,
+    ParsedField<String>? categoryId,
+    ParsedField<int>? warranty,
   }) = _ParsedReceipt;
 
   bool get isEmpty =>
@@ -46,5 +48,7 @@ abstract class ParsedReceipt with _$ParsedReceipt {
       date == null &&
       total == null &&
       retailer == null &&
-      suggestedName == null;
+      suggestedName == null &&
+      categoryId == null &&
+      warranty == null;
 }

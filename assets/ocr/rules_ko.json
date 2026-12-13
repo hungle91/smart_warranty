@@ -109,6 +109,30 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "보증기간",
+    "품질보증",
+    "무상보증",
+    "보증",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "개월",
+      "달",
+      "month",
+      "months"
+    ],
+    "year": [
+      "년간",
+      "년",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -176,38 +200,44 @@
         "텔레비전",
         "티비",
         "tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "냉장고",
       "keywords": [
         "냉장고"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "세탁기",
       "keywords": [
         "세탁기"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "에어컨",
       "keywords": [
         "에어컨"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "휴대폰",
       "keywords": [
         "휴대폰",
         "스마트폰"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "노트북",
       "keywords": [
         "노트북"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

@@ -707,6 +707,7 @@
   "scanTapToEnter": "—  (chạm để nhập)",
   "scanReceiptSays": "Hóa đơn ghi: {value}",
   "scanUseValue": "Dùng",
+  "scanWarrantyLastTime": "Lần trước bạn nhập {duration} cho {name}",
   "scanNothingRead": "Không đọc được chữ trên hóa đơn. Bạn vẫn có thể nhập tay – ảnh đã được đính kèm.",
   "scanRetake": "Chụp lại",
   "scanMoreDetails": "Thêm chi tiết",

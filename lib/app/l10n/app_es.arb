@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (toque para introducir)",
   "scanReceiptSays": "El recibo indica: {value}",
   "scanUseValue": "Usar",
+  "scanWarrantyLastTime": "La última vez introdujiste {duration} para {name}",
   "scanNothingRead": "No se pudo leer ningún texto del recibo. Aún puede introducirlo a mano: la foto está adjunta.",
   "scanRetake": "Repetir foto",
   "scanMoreDetails": "Más detalles",

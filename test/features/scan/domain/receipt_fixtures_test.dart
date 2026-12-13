@@ -51,6 +51,7 @@ void main() {
             'currency': r.currency?.value,
             'retailer': r.retailer?.value,
             'suggestedName': r.suggestedName?.value,
+            'warrantyMonths': r.warranty?.value,
           }..removeWhere((_, v) => v == null);
           final want = Map<String, Object?>.of(expected)
             ..remove('fallbackCurrency');

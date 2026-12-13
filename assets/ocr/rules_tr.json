@@ -110,6 +110,27 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "garanti",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "aylık",
+      "ay",
+      "month",
+      "months"
+    ],
+    "year": [
+      "yıl",
+      "sene",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -198,27 +219,31 @@
       "keywords": [
         "televizyon",
         "tv"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Buzdolabı",
       "keywords": [
         "buzdolabı",
         "dondurucu"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Çamaşır makinesi",
       "keywords": [
         "çamaşır makinesi",
         "kurutma makinesi"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Klima",
       "keywords": [
         "klima"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Telefon",
@@ -226,7 +251,8 @@
         "akıllı telefon",
         "cep telefonu",
         "telefon"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Dizüstü bilgisayar",
@@ -234,7 +260,8 @@
         "dizüstü",
         "laptop",
         "notebook"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

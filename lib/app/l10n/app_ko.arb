@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (눌러서 입력)",
   "scanReceiptSays": "영수증 내용: {value}",
   "scanUseValue": "사용",
+  "scanWarrantyLastTime": "지난번에 {name}에 {duration}을(를) 입력했습니다",
   "scanNothingRead": "영수증에서 글자를 읽지 못했어요. 직접 입력할 수 있고, 사진은 첨부돼 있어요.",
   "scanRetake": "다시 촬영",
   "scanMoreDetails": "자세히",

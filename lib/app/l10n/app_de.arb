@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (zum Eingeben tippen)",
   "scanReceiptSays": "Auf dem Beleg: {value}",
   "scanUseValue": "Übernehmen",
+  "scanWarrantyLastTime": "Letztes Mal haben Sie {duration} für {name} eingegeben",
   "scanNothingRead": "Auf dem Beleg konnte kein Text gelesen werden. Sie können die Angaben weiterhin von Hand eingeben – das Foto ist angehängt.",
   "scanRetake": "Neu aufnehmen",
   "scanMoreDetails": "Weitere Details",

@@ -112,6 +112,32 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "гарантия",
+    "гарантии",
+    "гарантийный срок",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "месяцев",
+      "месяца",
+      "месяц",
+      "мес",
+      "month",
+      "months"
+    ],
+    "year": [
+      "лет",
+      "года",
+      "год",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -214,40 +240,46 @@
       "keywords": [
         "телевизор",
         "тв"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Холодильник",
       "keywords": [
         "холодильник",
         "морозильник"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Стиральная машина",
       "keywords": [
         "стиральная машина",
         "сушильная машина"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Кондиционер",
       "keywords": [
         "кондиционер"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Смартфон",
       "keywords": [
         "смартфон",
         "телефон"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Ноутбук",
       "keywords": [
         "ноутбук"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

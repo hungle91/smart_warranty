@@ -1379,6 +1379,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanUseValue => 'उपयोग करें';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'पिछली बार आपने $name के लिए $duration दर्ज किया था';
+  }
+
+  @override
   String get scanNothingRead =>
       'रसीद पर कोई टेक्स्ट नहीं पढ़ा जा सका। आप हाथ से दर्ज कर सकते हैं – फ़ोटो अटैच है।';
 

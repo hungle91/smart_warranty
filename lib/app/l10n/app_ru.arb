@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (нажмите, чтобы ввести)",
   "scanReceiptSays": "В чеке: {value}",
   "scanUseValue": "Использовать",
+  "scanWarrantyLastTime": "В прошлый раз вы указали {duration} для {name}",
   "scanNothingRead": "Не удалось распознать текст на чеке. Вы можете ввести данные вручную, фото прикреплено.",
   "scanRetake": "Переснять",
   "scanMoreDetails": "Дополнительно",

@@ -1406,6 +1406,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scanUseValue => 'Użyj';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'Ostatnio wpisano $duration dla $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'Nie udało się odczytać tekstu z paragonu. Możesz wpisać dane ręcznie, zdjęcie jest dołączone.';
 

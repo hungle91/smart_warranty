@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  （タップして入力）",
   "scanReceiptSays": "レシートの内容：{value}",
   "scanUseValue": "使用",
+  "scanWarrantyLastTime": "前回は{name}に{duration}を入力しました",
   "scanNothingRead": "レシートの文字を読み取れませんでした。手動で入力できます。写真は添付されています。",
   "scanRetake": "撮り直す",
   "scanMoreDetails": "詳細を表示",

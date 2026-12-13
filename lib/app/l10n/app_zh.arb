@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  （点按输入）",
   "scanReceiptSays": "收据上写着：{value}",
   "scanUseValue": "使用",
+  "scanWarrantyLastTime": "上次你为{name}填写了{duration}",
   "scanNothingRead": "无法识别收据上的文字。你仍可手动输入，照片已添加为附件。",
   "scanRetake": "重拍",
   "scanMoreDetails": "更多信息",

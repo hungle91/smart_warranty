@@ -14,6 +14,9 @@ class PurgedItems {
   final List<String> attachmentPaths;
 }
 
+/// A past term found by brand or, failing that, by category.
+typedef WarrantyHistory = ({int months, bool byBrand});
+
 abstract interface class ItemRepository {
   Future<Result<Item>> create(Item item);
   Future<Result<Item>> update(Item item);
@@ -44,6 +47,14 @@ abstract interface class ItemRepository {
 
   /// The newest live item whose barcode equals [code] after trimming.
   Future<Result<Item?>> findByBarcode(String code, {String? excludingId});
+
+  /// The months of the newest live item with a month term and the same [brand]
+  /// (ignoring case and accents), else the same [categoryId]. Items with an end date
+  /// are skipped. Null when nothing matches.
+  Future<WarrantyHistory?> lastWarrantyMonths({
+    String? brand,
+    String? categoryId,
+  });
 
   /// Items deleted within [deletedItemRetention], most recently deleted first.
   Stream<List<Item>> watchDeleted();

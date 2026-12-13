@@ -112,6 +112,26 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "รับประกัน",
+    "ประกัน",
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "เดือน",
+      "month",
+      "months"
+    ],
+    "year": [
+      "ปี",
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -192,26 +212,30 @@
       "keywords": [
         "ทีวี",
         "โทรทัศน์"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "ตู้เย็น",
       "keywords": [
         "ตู้เย็น"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "เครื่องซักผ้า",
       "keywords": [
         "เครื่องซักผ้า"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "แอร์",
       "keywords": [
         "เครื่องปรับอากาศ",
         "แอร์"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "โทรศัพท์",
@@ -219,14 +243,16 @@
         "โทรศัพท์",
         "สมาร์ทโฟน",
         "มือถือ"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "โน้ตบุ๊ก",
       "keywords": [
         "โน้ตบุ๊ก",
         "แล็ปท็อป"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     }
   ]
 }

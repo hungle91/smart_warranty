@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/scan/domain/form_merger.dart';
 import 'package:smart_warranty/features/scan/domain/parsed_receipt.dart';
 
@@ -148,5 +149,57 @@ void main() {
     final r = merger.merge(blank, ParsedReceipt(total: f(5000)));
     expect(r.merged.price, isNull);
     expect(r.filled, isEmpty);
+  });
+
+  group('category', () {
+    final parsed = ParsedReceipt(categoryId: f('sys_cat_television'));
+
+    test('sets an empty category without counting it as a found field', () {
+      final r = merger.merge(blank, parsed);
+      expect(r.merged.categoryId, 'sys_cat_television');
+      expect(r.filled, isEmpty);
+    });
+
+    test('never touches a category the user chose, and never proposes', () {
+      final r = merger.merge(
+        blank.copyWith(categoryId: 'sys_cat_other'),
+        parsed,
+      );
+      expect(r.merged.categoryId, 'sys_cat_other');
+      expect(r.filled, isEmpty);
+      expect(r.proposals, isEmpty);
+    });
+  });
+
+  group('warranty', () {
+    final parsed = ParsedReceipt(warranty: f(24));
+
+    test('is a proposal even when the form is empty, never filled', () {
+      final r = merger.merge(blank, parsed);
+      expect(r.merged.warranty, isNull);
+      expect(r.filled, isEmpty);
+      expect(r.proposals.single.field, ReceiptField.warranty);
+      expect(r.proposals.single.current, isNull);
+      expect(r.proposals.single.fromReceipt, 24);
+    });
+
+    test('same months already in the form: nothing to propose', () {
+      final r = merger.merge(
+        blank.copyWith(warranty: const WarrantyMonths(24)),
+        parsed,
+      );
+      expect(r.proposals, isEmpty);
+    });
+
+    test('other months or an end date: proposal against the current value', () {
+      for (final current in <WarrantyPeriod>[
+        const WarrantyMonths(12),
+        WarrantyUntil(DateTime(2027, 1, 1)),
+      ]) {
+        final r = merger.merge(blank.copyWith(warranty: current), parsed);
+        expect(r.merged.warranty, current);
+        expect(r.proposals.single.current, current);
+      }
+    });
   });
 }

@@ -79,6 +79,22 @@
     "bill no",
     "no.:"
   ],
+  "warrantyLabels": [
+    "warranty",
+    "guarantee"
+  ],
+  "warrantyUnits": {
+    "month": [
+      "month",
+      "months"
+    ],
+    "year": [
+      "year",
+      "years",
+      "yr",
+      "yrs"
+    ]
+  },
   "dateOrder": "dMy",
   "months": {
     "jan": 1,
@@ -142,7 +158,8 @@
         "tv",
         "oled",
         "qled"
-      ]
+      ],
+      "categoryId": "sys_cat_television"
     },
     {
       "label": "Refrigerator",
@@ -150,7 +167,8 @@
         "refrigerator",
         "fridge",
         "freezer"
-      ]
+      ],
+      "categoryId": "sys_cat_refrigerator"
     },
     {
       "label": "Washing machine",
@@ -158,7 +176,8 @@
         "washing machine",
         "washer",
         "dryer"
-      ]
+      ],
+      "categoryId": "sys_cat_washing_machine"
     },
     {
       "label": "Air conditioner",
@@ -166,7 +185,8 @@
         "air conditioner",
         "air conditioning",
         "split ac"
-      ]
+      ],
+      "categoryId": "sys_cat_air_conditioner"
     },
     {
       "label": "Phone",
@@ -175,7 +195,8 @@
         "mobile phone",
         "cell phone",
         "iphone"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Laptop",
@@ -183,59 +204,68 @@
         "laptop",
         "notebook",
         "macbook"
-      ]
+      ],
+      "categoryId": "sys_cat_laptop"
     },
     {
       "label": "Tablet",
       "keywords": [
         "tablet",
         "ipad"
-      ]
+      ],
+      "categoryId": "sys_cat_mobile"
     },
     {
       "label": "Monitor",
       "keywords": [
         "monitor",
         "display"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Microwave",
       "keywords": [
         "microwave"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Dishwasher",
       "keywords": [
         "dishwasher"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Vacuum cleaner",
       "keywords": [
         "vacuum"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Water purifier",
       "keywords": [
         "water purifier",
         "water filter"
-      ]
+      ],
+      "categoryId": "sys_cat_water_purifier"
     },
     {
       "label": "Camera",
       "keywords": [
         "camera"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     },
     {
       "label": "Headphones",
       "keywords": [
         "headphones",
         "earbuds"
-      ]
+      ],
+      "categoryId": "sys_cat_electrical"
     }
   ]
 }

@@ -395,6 +395,7 @@
   "scanTapToEnter": "—  (ketik untuk mengisi)",
   "scanReceiptSays": "Resit tertulis: {value}",
   "scanUseValue": "Guna",
+  "scanWarrantyLastTime": "Kali terakhir anda memasukkan {duration} untuk {name}",
   "scanNothingRead": "Tiada teks pada resit dapat dibaca. Anda masih boleh mengisinya sendiri – foto telah dilampirkan.",
   "scanRetake": "Ambil semula",
   "scanMoreDetails": "Butiran lanjut",

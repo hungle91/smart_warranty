@@ -1377,6 +1377,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanUseValue => 'Kullan';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'Geçen sefer $name için $duration girmiştiniz';
+  }
+
+  @override
   String get scanNothingRead =>
       'Fişteki metin okunamadı. Bilgileri elle girebilirsiniz; fotoğraf eklendi.';
 

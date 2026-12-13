@@ -1417,6 +1417,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanUseValue => 'استخدام';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'في المرة السابقة أدخلت $duration لـ $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'تعذّرت قراءة أي نص على الإيصال. لا يزال بإمكانك إدخاله يدويًا – الصورة مرفقة.';
 

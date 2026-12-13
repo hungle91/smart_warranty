@@ -4,10 +4,13 @@ import '../../../core/utils/text_fold.dart';
 enum DateOrder { dayFirst, monthFirst }
 
 class CategoryRule {
-  const CategoryRule(this.label, this.keywords);
+  const CategoryRule(this.label, this.keywords, [this.categoryId]);
 
   final String label;
   final List<String> keywords;
+
+  /// The system category this label stands for; null when none fits.
+  final String? categoryId;
 }
 
 /// Labels and keywords are stored folded (see [foldChars]) and longest first, so
@@ -22,6 +25,9 @@ class ReceiptRules {
     required this.modelLabels,
     required this.serialLabels,
     required this.invoiceLabels,
+    required this.warrantyLabels,
+    required this.warrantyMonthUnits,
+    required this.warrantyYearUnits,
     required this.months,
     required this.dateConnectors,
     required this.dateMonthWords,
@@ -35,6 +41,9 @@ class ReceiptRules {
     List<String> labels(String key) =>
         _foldedLongestFirst((j[key] as List?)?.cast<String>() ?? const []);
     final words = j['dateWords'] as Map<String, dynamic>? ?? const {};
+    final units = j['warrantyUnits'] as Map<String, dynamic>? ?? const {};
+    List<String> warrantyUnits(String key) =>
+        _foldedLongestFirst((units[key] as List?)?.cast<String>() ?? const []);
     List<String> wordList(String key) =>
         _foldedLongestFirst((words[key] as List?)?.cast<String>() ?? const []);
     return ReceiptRules(
@@ -48,6 +57,9 @@ class ReceiptRules {
       modelLabels: labels('modelLabels'),
       serialLabels: labels('serialLabels'),
       invoiceLabels: labels('invoiceLabels'),
+      warrantyLabels: labels('warrantyLabels'),
+      warrantyMonthUnits: warrantyUnits('month'),
+      warrantyYearUnits: warrantyUnits('year'),
       months: {
         for (final e
             in (j['months'] as Map<String, dynamic>? ?? const {}).entries)
@@ -70,6 +82,7 @@ class ReceiptRules {
           CategoryRule(
             (c as Map<String, dynamic>)['label'] as String,
             _foldedLongestFirst((c['keywords'] as List).cast<String>()),
+            c['categoryId'] as String?,
           ),
       ],
     );
@@ -83,6 +96,9 @@ class ReceiptRules {
   final List<String> modelLabels;
   final List<String> serialLabels;
   final List<String> invoiceLabels;
+  final List<String> warrantyLabels;
+  final List<String> warrantyMonthUnits;
+  final List<String> warrantyYearUnits;
   final Map<String, int> months;
   final List<String> dateConnectors;
   final List<String> dateMonthWords;
@@ -111,6 +127,7 @@ class ReceiptRules {
     modelLabels,
     serialLabels,
     invoiceLabels,
+    warrantyLabels,
   ];
 }
 

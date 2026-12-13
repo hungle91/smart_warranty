@@ -1372,6 +1372,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanUseValue => 'ใช้';
 
   @override
+  String scanWarrantyLastTime(String duration, String name) {
+    return 'ครั้งที่แล้วคุณกรอก $duration สำหรับ $name';
+  }
+
+  @override
   String get scanNothingRead =>
       'ไม่สามารถอ่านข้อความบนใบเสร็จได้ คุณยังกรอกเองได้ รูปภาพถูกแนบไว้แล้ว';
 

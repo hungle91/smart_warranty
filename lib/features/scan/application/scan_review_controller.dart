@@ -10,6 +10,7 @@ import '../../attachments/domain/attachment_picker.dart';
 import '../../items/application/item_form_controller.dart';
 import '../../items/application/item_form_state.dart';
 import '../../items/providers.dart';
+import '../../items/domain/item.dart';
 import '../../items/domain/money.dart';
 import '../domain/form_merger.dart';
 import '../domain/parsed_receipt.dart';
@@ -17,12 +18,23 @@ import '../providers.dart';
 
 enum ScanPhase { reading, found, empty }
 
+/// A past term offered when the receipt shows none. [key] is the brand, or
+/// the category id when [byBrand] is false.
+class WarrantyHint {
+  const WarrantyHint(this.months, this.key, {required this.byBrand});
+
+  final int months;
+  final String key;
+  final bool byBrand;
+}
+
 class ScanReviewState {
   const ScanReviewState({
     required this.image,
     this.phase = ScanPhase.reading,
     this.filled = const {},
     this.proposals = const [],
+    this.hint,
     this.stageFailure,
   });
 
@@ -34,18 +46,22 @@ class ScanReviewState {
   /// receipt" mark shows only while the form still holds that value.
   final Map<ReceiptField, Object> filled;
   final List<FieldProposal> proposals;
+  final WarrantyHint? hint;
 
   ScanReviewState copyWith({
     PickedInput? image,
     ScanPhase? phase,
     Map<ReceiptField, Object>? filled,
     List<FieldProposal>? proposals,
+    WarrantyHint? hint,
+    bool clearHint = false,
     AppFailure? stageFailure,
   }) => ScanReviewState(
     image: image ?? this.image,
     phase: phase ?? this.phase,
     filled: filled ?? this.filled,
     proposals: proposals ?? this.proposals,
+    hint: clearHint ? null : hint ?? this.hint,
     stageFailure: stageFailure ?? this.stageFailure,
   );
 }
@@ -123,6 +139,11 @@ class ScanReviewController extends Notifier<ScanReviewState> {
 
     final values = ref.read(itemFormProvider(args.form)).values;
     final merge = const FormMerger().merge(_form.buildItem(values), parsed);
+    final hint = merge.proposals.any((p) => p.field == ReceiptField.warranty)
+        ? null
+        : await _historyHint(merge.merged);
+    if (!ref.mounted || generation != _generation) return;
+
     _form.update((v) => _fill(v, merge));
     if (!_charged) {
       _charged = merge.filled.isNotEmpty;
@@ -132,6 +153,8 @@ class ScanReviewController extends Notifier<ScanReviewState> {
     }
     final filled = {...state.filled, ..._valuesOf(merge.filled)};
     state = state.copyWith(
+      hint: hint,
+      clearHint: hint == null,
       phase: filled.isEmpty && merge.proposals.isEmpty
           ? ScanPhase.empty
           : ScanPhase.found,
@@ -139,6 +162,16 @@ class ScanReviewController extends Notifier<ScanReviewState> {
       proposals: merge.proposals,
       stageFailure: failure,
     );
+  }
+
+  Future<WarrantyHint?> _historyHint(Item merged) async {
+    if (merged.warranty != null) return null;
+    final found = await ref
+        .read(itemRepositoryProvider)
+        .lastWarrantyMonths(brand: merged.brand, categoryId: merged.categoryId);
+    if (found == null) return null;
+    final key = found.byBrand ? merged.brand!.trim() : merged.categoryId!;
+    return WarrantyHint(found.months, key, byBrand: found.byBrand);
   }
 
   ItemFormValues _fill(ItemFormValues v, MergeResult merge) {
@@ -154,7 +187,12 @@ class ScanReviewController extends Notifier<ScanReviewState> {
         ReceiptField.retailer => out.copyWith(retailer: m.retailer ?? ''),
         ReceiptField.purchaseDate => out.copyWith(purchaseDate: m.purchaseDate),
         ReceiptField.price => _withPrice(out, m.price!),
+        ReceiptField.warranty => out,
       };
+    }
+    // Not in `filled`: the review screen has no category field to mark.
+    if (out.categoryId == null && m.categoryId != null) {
+      out = out.copyWith(categoryId: m.categoryId);
     }
     return out;
   }
@@ -168,6 +206,14 @@ class ScanReviewController extends Notifier<ScanReviewState> {
     priceText: formatMinor(price.minor, price.currency, args.form.locale),
     currency: price.currency,
   );
+
+  ItemFormValues _withMonths(ItemFormValues v, int months) =>
+      v.copyWith(mode: WarrantyMode.months, monthsText: '$months');
+
+  void acceptHint(WarrantyHint hint) {
+    _form.update((v) => _withMonths(v, hint.months));
+    state = state.copyWith(clearHint: true);
+  }
 
   void acceptProposal(FieldProposal proposal) {
     final value = proposal.fromReceipt;
@@ -183,6 +229,7 @@ class ScanReviewController extends Notifier<ScanReviewState> {
           purchaseDate: value as DateTime,
         ),
         ReceiptField.price => _withPrice(v, value as Money),
+        ReceiptField.warranty => _withMonths(v, value as int),
       },
     );
     state = state.copyWith(
@@ -208,4 +255,6 @@ Object receiptValueOf(ReceiptField field, ItemFormValues v) => switch (field) {
   ReceiptField.retailer => v.retailer,
   ReceiptField.purchaseDate => v.purchaseDate ?? '',
   ReceiptField.price => (v.priceText, v.currency),
+  ReceiptField.warranty =>
+    v.mode == WarrantyMode.until ? 'until' : v.monthsText,
 };
