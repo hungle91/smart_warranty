@@ -166,7 +166,7 @@ Khoảng giữa section: 24 dp. Giữa item trong list: 8 dp.
 | `e2` | `0 -4 16 rgba(15,23,42,.10)` | Thanh dính, FAB |
 | `e3` | `0 8 32 rgba(15,23,42,.16)` | Bottom sheet, dialog |
 
-Bottom bar nổi có viền 1 dp `outlineVariant`. Light: nền `surfaceContainerLowest`, elevation 6 của Material (gần `e3`) với màu bóng của `e1`–`e3`. Dark: nền `surfaceContainerHigh`, không bóng.
+Bottom bar nổi tô màu thương hiệu, không viền (nền surface lẫn vào card ở cả hai chế độ). Light: nền `primary`, chữ và icon `onPrimary`, elevation 6 của Material (gần `e3`) với màu bóng của `e1`–`e3`. Dark: nền `primary` 35% trộn trên `surface`, chữ và icon `onSurface`, không bóng. Giọt sau tab đang chọn: màu chữ của bar, 20%.
 
 Dark mode không dùng bóng. Phân lớp bằng màu `surfaceContainer*`. Dialog, picker và bottom sheet ở dark có thêm viền 1 dp `outline` (3.55:1 với nền hộp thoại) để tách khỏi lớp phủ.
 
