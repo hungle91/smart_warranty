@@ -1,0 +1,11 @@
+name,category,room,responsible,brand,model,serial,purchase_date,price,currency,retailer,invoice_no,warranty_months,notes
+Sony WH-1000XM5 Headphones,Other,Living room,Alex,Sony,WH-1000XM5,SN-XM5-001234,2026-11-15,399.00,USD,Best Electronics,INV-1001,36,Noise cancelling headphones
+Samsung 55" QLED TV,TV,Living room,Alex,Samsung,QN55Q80D,SN-Q80D-48213,2025-03-10,899.00,USD,Best Electronics,INV-0870,36,Wall mounted
+LG French Door Refrigerator,Refrigerator,Kitchen,Sam,LG,LRFXS2503S,SN-LG-77120,2025-01-10,1599.00,USD,Home Depot,INV-5521,24,Water filter every 6 months
+Dyson V15 Detect Vacuum,Other,Bedroom,Sam,Dyson,V15 Detect,SN-DY-33901,2025-01-05,749.99,USD,Dyson Store,INV-2210,24,
+MacBook Air 13" M3,Computer,Home office,Alex,Apple,MRXN3LL/A,SN-MBA-90214,2025-06-20,1099.00,USD,Apple Store,INV-9012,12,Expired - AppleCare not purchased
+Daikin Air Conditioner,Air conditioner,Bedroom,Alex,Daikin,FTXS09,SN-DK-11876,2024-07-15,1250.00,USD,CoolAir Pros,INV-3340,60,Clean filter monthly
+Bosch Washing Machine,Washing machine,Balcony,Sam,Bosch,WAT28402UC,SN-BS-55420,2025-09-01,849.00,USD,Best Electronics,INV-0955,24,
+Philips Air Fryer XXL,Other,Kitchen,Sam,Philips,HD9650,SN-PH-20418,2026-08-12,129.99,USD,Target,INV-7781,24,
+iPhone 16 Pro,Phone,Bedroom,Alex,Apple,A3101,SN-IP16-70552,2026-02-14,1099.00,USD,Apple Store,INV-9120,12,
+Xiaomi Water Purifier,Water purifier,Kitchen,Sam,Xiaomi,MR1096,SN-XM-66310,2026-05-03,189.00,USD,Mi Store,INV-4402,12,
