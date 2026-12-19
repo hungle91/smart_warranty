@@ -19,7 +19,9 @@ Khi app đổi tính năng hoặc giới hạn Free/Premium, sửa `en-US.md` tr
 - `hi`, `id`: mức độ trộn từ tiếng Anh (Hinglish, "scan struk").
 - Mô tả ngắn mở đầu bằng từ khoá chính thay cho tagline. Mỗi từ khoá trong bảng dưới có trong văn bản, trừ chỗ ngữ pháp buộc đổi dạng: `de` "Garantie-App", "Garantie-Erinnerung"; `nl` "garantie-app", "Garantieherinneringen", "inventaris van je huis".
 - Câu mới cần xem kỹ: `th` câu mở đầu nhắc ประกันเครื่องใช้ไฟฟ้า; `zh-CN`, `zh-TW` mục quét ghi "收据或发票" / "收據或發票"; `fr-FR` viết tắt "CGU"; `tr-TR` Mô tả ngắn kết bằng "Hesapsız, reklamsız."
-- Sát giới hạn 4000 ký tự: `de-DE` 3996, `fr-FR` 3991, `es-419` 3981, `it-IT` 3980. Sửa thêm thì phải rút chỗ khác.
+- Mục tình huống dùng ("WHEN IT PAYS OFF") thêm theo báo cáo tester (`docs/tester-report/smart_feedback.pdf`, mục ASO), là câu mới ở mọi ngôn ngữ: xem tiêu đề mục và câu "sửa khi còn bảo hành". Câu `de` mục dữ liệu, `fr` "Local et confidentiel :", `it` "Locale e riservata:" là chỗ rút gọn, cần đọc lại.
+- Không thêm lời chứng thực người dùng (đề xuất của tester): chính sách metadata của Google Play không cho dùng testimonial ẩn danh trong mô tả, và app chưa có đánh giá thật để trích.
+- Sát giới hạn 4000 ký tự: `de-DE` 3992, `ms` 3988, `pl-PL` 3985, `id` 3983, `es-419` 3982, `it-IT` 3982, `fr-FR` 3980. Sửa thêm thì phải rút chỗ khác.
 
 ## Từ khoá theo ngôn ngữ
 
