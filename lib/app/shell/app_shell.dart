@@ -190,9 +190,7 @@ class _DropIndicatorState extends State<_DropIndicator>
     key: const ValueKey('nav-drop'),
     painter: _DropPainter(
       repaint: _move,
-      // primaryContainer is one step from the bar's own color and would not
-      // show.
-      color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.16),
+      color: Theme.of(context).navigationBarTheme.indicatorColor!,
       ends: () => _endsTowards(widget.index),
       // Reduce motion: no travel, the drop fades in on the new tab.
       opacity: () => _reduced ? Motion.fastCurve.transform(_move.value) : 1,
@@ -291,8 +289,6 @@ class _FloatingBar extends StatelessWidget {
               surfaceTintColor: Colors.transparent,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(Radii.bar),
-                // Keeps the edge over a card of the same color.
-                side: BorderSide(color: theme.colorScheme.outlineVariant),
               ),
               clipBehavior: Clip.antiAlias,
               // The margin above already clears the system navigation.

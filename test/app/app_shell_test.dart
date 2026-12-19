@@ -173,10 +173,10 @@ void main() {
     await tester.pump(Motion.reduced ~/ 2);
     final (shape, color) = drop(tester);
     expect(shape.outerRect, around(tester, AppIcons.gearFill));
-    expect(color.a, inExclusiveRange(0, 0.16));
+    expect(color.a, inExclusiveRange(0, 0.2));
 
     await tester.pump(Motion.reduced ~/ 2);
-    expect(drop(tester).$2.a, closeTo(0.16, 0.001));
+    expect(drop(tester).$2.a, closeTo(0.2, 0.001));
   });
 
   testWidgets('the drop follows the icon at a large text size', (tester) async {
@@ -282,7 +282,7 @@ void main() {
     expect(snack.right, 384);
   });
 
-  testWidgets('dark mode lifts the bar with an outline, not a shadow', (
+  testWidgets('dark mode sets the bar apart by its color, not a shadow', (
     tester,
   ) async {
     await pumpShell(tester, brightness: Brightness.dark);
@@ -295,6 +295,7 @@ void main() {
           .first,
     );
     expect(pill.elevation, 0);
-    expect((pill.shape! as RoundedRectangleBorder).side.width, 1);
+    final page = Theme.of(tester.element(find.byType(NavigationBar)));
+    expect(pill.color, isNot(page.colorScheme.surface));
   });
 }

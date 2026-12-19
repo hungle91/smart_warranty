@@ -245,6 +245,9 @@ class _StatusTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final labelStyle = theme.textTheme.labelLarge?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: Space.xxxl),
       child: Padding(
@@ -256,18 +259,21 @@ class _StatusTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('$count', style: _countStyle(theme, enabled: enabled)),
+            // The dot rides the label's first line, so tiles whose labels
+            // wrap to different heights keep their dots level.
             Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
               children: [
-                _Dot(dot),
-                const SizedBox(width: Space.xs),
-                Flexible(
-                  child: Text(
-                    label,
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                Text.rich(
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: _Dot(dot),
                   ),
+                  style: labelStyle,
                 ),
+                const SizedBox(width: Space.xs),
+                Flexible(child: Text(label, style: labelStyle)),
               ],
             ),
           ],

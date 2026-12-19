@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/app/theme/color_schemes.dart';
 import 'package:smart_warranty/app/theme/status_colors.dart';
 
@@ -91,6 +92,23 @@ void main() {
           contrast(scheme.outline, bg),
           greaterThanOrEqualTo(3),
           reason: '$mode outline on $bg',
+        );
+      }
+    });
+  }
+
+  for (final brightness in Brightness.values) {
+    test('${brightness.name}: bottom bar labels are at least 4.5:1', () {
+      final bar = buildTheme(brightness).navigationBarTheme;
+      for (final states in [
+        <WidgetState>{},
+        {WidgetState.selected},
+      ]) {
+        final fg = bar.labelTextStyle!.resolve(states)!.color!;
+        expect(
+          contrast(fg, bar.backgroundColor!),
+          greaterThanOrEqualTo(4.5),
+          reason: '$states = ${contrast(fg, bar.backgroundColor!)}',
         );
       }
     });

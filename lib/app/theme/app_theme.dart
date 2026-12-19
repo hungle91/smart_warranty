@@ -26,6 +26,10 @@ ThemeData buildTheme(
     );
   }
   if (comfort) scheme = scheme.copyWith(onSurfaceVariant: scheme.onSurface);
+  final navBar = dark
+      ? Color.alphaBlend(scheme.primary.withValues(alpha: 0.35), scheme.surface)
+      : scheme.primary;
+  final onNavBar = dark ? scheme.onSurface : scheme.onPrimary;
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
@@ -43,18 +47,19 @@ ThemeData buildTheme(
     visualDensity: comfort
         ? const VisualDensity(horizontal: 1, vertical: 2)
         : VisualDensity.standard,
-    // Read by the floating bar of AppShell. Light: the card white, which
-    // stands out from the page, lifted like a modal. design-tokens 3.3: no
-    // shadows in dark mode, so the bar takes a lighter step there.
+    // Read by the floating bar of AppShell. A brand fill, since a surface
+    // tone vanished over the cards in both modes; dark mixes the bright
+    // primary into the page so it does not glare. design-tokens 3.3: no
+    // shadows in dark mode. The drop behind the selected tab is indicatorColor.
     navigationBarTheme: NavigationBarThemeData(
       height: 72,
-      backgroundColor: dark
-          ? scheme.surfaceContainerHigh
-          : scheme.surfaceContainerLowest,
+      backgroundColor: navBar,
+      indicatorColor: onNavBar.withValues(alpha: 0.2),
       elevation: dark ? 0 : 6,
       shadowColor: _shadow,
       surfaceTintColor: Colors.transparent,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      iconTheme: WidgetStatePropertyAll(IconThemeData(color: onNavBar)),
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return TextStyle(
@@ -62,7 +67,7 @@ ThemeData buildTheme(
           height: 16 / 12,
           letterSpacing: 0.5,
           fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
+          color: onNavBar,
         );
       }),
     ),
