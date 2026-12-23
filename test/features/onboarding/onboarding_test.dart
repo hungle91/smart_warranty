@@ -167,6 +167,7 @@ void main() {
       await tapButton(tester, 'Continue');
     }
     await tester.tap(find.text('Add room by room'));
+    await tester.tap(find.text('Add room by room'));
     await tester.pumpAndSettle();
     expect(store.written['onboarding_done'], 'true');
     expect(find.text('Which room are you in?'), findsOneWidget);

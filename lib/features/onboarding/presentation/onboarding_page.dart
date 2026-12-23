@@ -25,6 +25,7 @@ class OnboardingPage extends ConsumerStatefulWidget {
 class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _controller = PageController();
   var _page = 0;
+  var _openingSweep = false;
 
   @override
   void dispose() {
@@ -42,6 +43,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       ref.read(onboardingDoneProvider.notifier).complete();
 
   Future<void> _finishWithSweep() async {
+    if (_openingSweep) return;
+    _openingSweep = true;
     final router = GoRouter.of(context);
     await _finish();
     // Finishing sends the router Home; the page opens on top of that.

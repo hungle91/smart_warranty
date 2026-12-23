@@ -291,7 +291,7 @@ flowchart TB
   QA --> PK["Chọn ảnh/PDF có sẵn"] --> OCR
   F --> SB["Quét mã (bước 3)"] --> F
   QA --> MN["Nhập tay"] --> F
-  QA --> SW["Thêm nhanh theo phòng"] --> F
+  QA --> SW["Thêm nhanh theo phòng"]
   H --> D["Chi tiết item"]
   D --> F
   D --> AV["Xem hóa đơn/ảnh"]
