@@ -17,6 +17,9 @@ class PickedInput {
   final AttachmentSource source;
 }
 
+/// Reads a file only when its turn comes; null when it is gone.
+typedef InputReader = Future<PickedInput?> Function();
+
 abstract interface class AttachmentPicker {
   Future<Result<PickedInput?>> pick(PickSource source);
 

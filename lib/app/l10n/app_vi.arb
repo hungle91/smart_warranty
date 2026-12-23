@@ -1306,5 +1306,15 @@
   "notifReturnTitle": "{days, plural, =0{Hôm nay là ngày cuối để đổi trả} other{Còn {days} ngày để đổi trả}}",
   "notifReturnBody": "{item} đổi trả được đến {date}.",
   "notifHiddenReturnBody": "Một hạn đổi trả sắp hết. Mở ứng dụng để xem.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Tệp được chia sẻ",
+  "sharedCount": "Số tệp: {count}",
+  "sharedLeftOut": "Số tệp bị bỏ qua: {count}. Mỗi lần nhận tối đa 10 ảnh hoặc PDF, mỗi tệp 25 MB.",
+  "sharedCreate": "Tạo đồ mới",
+  "sharedAttach": "Đính vào đồ có sẵn",
+  "sharedPickItem": "Chọn đồ",
+  "sharedAttachAction": "Đính kèm",
+  "sharedWaiting": "Tệp được chia sẻ đang chờ. Tệp sẽ hiện khi bạn xong việc ở đây.",
+  "sharedAttached": "Số tệp đã đính vào {name}: {count}",
+  "sharedAttachedSome": "Đã đính kèm {saved}/{total} tệp"
 }

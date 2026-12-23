@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/lock/presentation/lock_gate.dart';
 import '../features/settings/domain/appearance_settings.dart';
 import '../features/settings/providers.dart';
+import '../features/share_in/presentation/shared_files_listener.dart';
 import 'l10n/app_localizations.dart';
 import 'locale_resolver.dart';
 import 'router.dart';
@@ -46,7 +47,7 @@ class SmartWarrantyApp extends ConsumerWidget {
       builder: (context, child) {
         final gated = LockGate(
           navigatorKey: router.routerDelegate.navigatorKey,
-          child: child!,
+          child: SharedFilesListener(router: router, child: child!),
         );
         if (!settings.comfort) return gated;
         final media = MediaQuery.of(context);

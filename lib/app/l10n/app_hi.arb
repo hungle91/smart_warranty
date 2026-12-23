@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{वापसी का आज आख़िरी दिन} other{वापसी के लिए {days} दिन बाकी}}",
   "notifReturnBody": "{item} को {date} तक वापस किया जा सकता है।",
   "notifHiddenReturnBody": "वापसी की एक अवधि जल्द समाप्त होगी। देखने के लिए ऐप खोलें।",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "साझा की गई फ़ाइलें",
+  "sharedCount": "फ़ाइलें: {count}",
+  "sharedLeftOut": "छोड़ी गई फ़ाइलें: {count}। एक बार में अधिकतम 10 इमेज या PDF, प्रत्येक 25 MB तक।",
+  "sharedCreate": "नया सामान जोड़ें",
+  "sharedAttach": "मौजूदा सामान में अटैच करें",
+  "sharedPickItem": "सामान चुनें",
+  "sharedAttachAction": "अटैच करें",
+  "sharedWaiting": "साझा की गई फ़ाइलें इंतज़ार में हैं। यहाँ का काम पूरा होने पर वे दिखेंगी।",
+  "sharedAttached": "{name} में अटैच की गई फ़ाइलें: {count}",
+  "sharedAttachedSome": "अटैच की गई फ़ाइलें: {total} में से {saved}"
 }

@@ -2892,4 +2892,43 @@ class AppLocalizationsMs extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Fail yang dikongsi';
+
+  @override
+  String sharedCount(int count) {
+    return 'Bilangan fail: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Fail yang ditinggalkan: $count. Maksimum 10 imej atau PDF setiap kali, 25 MB setiap satu.';
+  }
+
+  @override
+  String get sharedCreate => 'Cipta item baharu';
+
+  @override
+  String get sharedAttach => 'Lampirkan pada item sedia ada';
+
+  @override
+  String get sharedPickItem => 'Pilih item';
+
+  @override
+  String get sharedAttachAction => 'Lampirkan';
+
+  @override
+  String get sharedWaiting =>
+      'Fail yang dikongsi sedang menunggu dan akan dipaparkan selepas anda selesai di sini.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'Fail yang dilampirkan pada $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Fail yang dilampirkan: $saved daripada $total';
+  }
 }

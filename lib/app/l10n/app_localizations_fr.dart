@@ -2969,4 +2969,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Fichiers partagés';
+
+  @override
+  String sharedCount(int count) {
+    return 'Fichiers : $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Fichiers ignorés : $count. Jusqu’à 10 images ou PDF par partage, 25 Mo chacun.';
+  }
+
+  @override
+  String get sharedCreate => 'Créer un article';
+
+  @override
+  String get sharedAttach => 'Joindre à un article existant';
+
+  @override
+  String get sharedPickItem => 'Choisir un article';
+
+  @override
+  String get sharedAttachAction => 'Joindre';
+
+  @override
+  String get sharedWaiting =>
+      'Des fichiers partagés sont en attente. Ils s’afficheront quand vous aurez terminé ici.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'Fichiers joints à $name : $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Fichiers joints : $saved sur $total';
+  }
 }

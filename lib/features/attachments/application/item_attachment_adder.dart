@@ -57,6 +57,46 @@ class ItemAttachmentAdder extends Notifier<int> {
     }
   }
 
+  /// Adds files one after another. Stops at the Free limit, which no later
+  /// file can pass; [failure] is the first thing that went wrong.
+  Future<({int saved, AppFailure? failure})> addAll(
+    List<InputReader> files,
+    AttachmentKind kind,
+  ) async {
+    final addAttachment = ref.read(addAttachmentProvider);
+    var saved = 0;
+    AppFailure? failure;
+    state += files.length;
+    var waiting = files.length;
+    try {
+      for (final read in files) {
+        final input = await read();
+        final added = input == null
+            ? const Err<Attachment>(NotFoundFailure('shared file gone'))
+            : await addAttachment(
+                itemId: itemId,
+                bytes: input.bytes,
+                fileName: input.name,
+                kind: kind,
+                source: input.source,
+              );
+        waiting--;
+        if (ref.mounted) state--;
+        switch (added) {
+          case Ok():
+            saved++;
+          case Err(failure: final BlockedFailure blocked):
+            return (saved: saved, failure: blocked);
+          case Err(failure: final f):
+            failure ??= f;
+        }
+      }
+      return (saved: saved, failure: failure);
+    } finally {
+      if (ref.mounted) state -= waiting;
+    }
+  }
+
   @visibleForTesting
   Future<void> recoverLostCapture() async {
     if (!ref.mounted) return;

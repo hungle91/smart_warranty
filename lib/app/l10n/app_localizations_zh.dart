@@ -2780,6 +2780,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => '共享的文件';
+
+  @override
+  String sharedCount(int count) {
+    return '文件数：$count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return '已跳过的文件：$count。每次最多 10 个图片或 PDF，每个不超过 25 MB。';
+  }
+
+  @override
+  String get sharedCreate => '新建物品';
+
+  @override
+  String get sharedAttach => '附加到已有物品';
+
+  @override
+  String get sharedPickItem => '选择物品';
+
+  @override
+  String get sharedAttachAction => '附加';
+
+  @override
+  String get sharedWaiting => '共享的文件正在等待，完成当前操作后会显示。';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return '已附加到“$name”的文件：$count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return '已附加文件：$saved/$total';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5569,5 +5607,43 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String coverageRange(String start, String end) {
     return '$start – $end';
+  }
+
+  @override
+  String get sharedTitle => '分享的檔案';
+
+  @override
+  String sharedCount(int count) {
+    return '檔案數：$count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return '已略過的檔案：$count。每次最多 10 個圖片或 PDF，每個不超過 25 MB。';
+  }
+
+  @override
+  String get sharedCreate => '新增物品';
+
+  @override
+  String get sharedAttach => '附加到現有物品';
+
+  @override
+  String get sharedPickItem => '選擇物品';
+
+  @override
+  String get sharedAttachAction => '附加';
+
+  @override
+  String get sharedWaiting => '分享的檔案正在等候，完成目前操作後會顯示。';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return '已附加到「$name」的檔案：$count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return '已附加檔案：$saved/$total';
   }
 }

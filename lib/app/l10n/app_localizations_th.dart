@@ -2866,4 +2866,43 @@ class AppLocalizationsTh extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'ไฟล์ที่แชร์';
+
+  @override
+  String sharedCount(int count) {
+    return 'จำนวนไฟล์: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'ไฟล์ที่ข้ามไป: $count รับได้ครั้งละไม่เกิน 10 รูปภาพหรือ PDF ไฟล์ละไม่เกิน 25 MB';
+  }
+
+  @override
+  String get sharedCreate => 'สร้างรายการสิ่งของใหม่';
+
+  @override
+  String get sharedAttach => 'แนบกับรายการสิ่งของที่มีอยู่';
+
+  @override
+  String get sharedPickItem => 'เลือกรายการสิ่งของ';
+
+  @override
+  String get sharedAttachAction => 'แนบ';
+
+  @override
+  String get sharedWaiting =>
+      'มีไฟล์ที่แชร์รออยู่ ไฟล์จะแสดงเมื่อคุณทำรายการที่นี่เสร็จ';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'ไฟล์ที่แนบกับ $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'ไฟล์ที่แนบแล้ว: $saved จาก $total';
+  }
 }

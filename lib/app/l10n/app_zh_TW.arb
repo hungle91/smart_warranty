@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{今天是退貨最後一天} other{還剩 {days} 天可退貨}}",
   "notifReturnBody": "{item} 可在 {date} 前退貨。",
   "notifHiddenReturnBody": "有退貨期限即將到期。開啟 App 查看。",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "分享的檔案",
+  "sharedCount": "檔案數：{count}",
+  "sharedLeftOut": "已略過的檔案：{count}。每次最多 10 個圖片或 PDF，每個不超過 25 MB。",
+  "sharedCreate": "新增物品",
+  "sharedAttach": "附加到現有物品",
+  "sharedPickItem": "選擇物品",
+  "sharedAttachAction": "附加",
+  "sharedWaiting": "分享的檔案正在等候，完成目前操作後會顯示。",
+  "sharedAttached": "已附加到「{name}」的檔案：{count}",
+  "sharedAttachedSome": "已附加檔案：{saved}/{total}"
 }

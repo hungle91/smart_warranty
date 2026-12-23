@@ -4,7 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/motion.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/utils/result.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
+import '../../attachments/domain/attachment.dart';
+import '../../attachments/providers.dart';
 import '../../reminders/presentation/next_reminder_text.dart';
 import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/providers.dart';
@@ -28,6 +32,8 @@ Future<void> finishItemSave(
   final router = GoRouter.maybeOf(context);
   final failedFiles = await attach();
   String? next;
+  BlockReason? limit;
+  if (failedFiles > 0 && context.mounted) limit = await _fileLimit(ref, item);
   if (context.mounted) {
     if (failedFiles == 0) AppHaptics.success();
     await maybeShowNotificationPrimer(context, ref, item);
@@ -62,12 +68,30 @@ Future<void> finishItemSave(
       next,
       if (failedFiles > 0) l.attachPartialFail(failedFiles),
     ],
-    // No button when the item's own page is already showing.
-    action: router == null || onItemPage
+    // No View button when the item's own page is already showing.
+    action: limit != null && router != null
+        ? SnackBarAction(
+            label: l.paywallCardAction,
+            onPressed: () => router.push('/paywall?reason=${limit!.code}'),
+          )
+        : router == null || onItemPage
         ? null
         : SnackBarAction(
             label: l.notifActionView,
             onPressed: () => router.push(path),
           ),
   );
+}
+
+/// Why the item takes no more files, when the Free limit is the reason.
+Future<BlockReason?> _fileLimit(WidgetRef ref, Item item) async {
+  try {
+    final failure = await ref.read(attachmentLimitCheckProvider)(
+      item.id,
+      AttachmentKind.receipt,
+    );
+    return failure is BlockedFailure ? failure.reason : null;
+  } on Object {
+    return null;
+  }
 }

@@ -2882,4 +2882,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Paylaşılan dosyalar';
+
+  @override
+  String sharedCount(int count) {
+    return 'Dosya sayısı: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Atlanan dosyalar: $count. Her paylaşımda en fazla 10 görsel veya PDF, her biri 25 MB.';
+  }
+
+  @override
+  String get sharedCreate => 'Yeni eşya oluştur';
+
+  @override
+  String get sharedAttach => 'Mevcut bir eşyaya ekle';
+
+  @override
+  String get sharedPickItem => 'Eşya seçin';
+
+  @override
+  String get sharedAttachAction => 'Ekle';
+
+  @override
+  String get sharedWaiting =>
+      'Paylaşılan dosyalar bekliyor. Buradaki işiniz bitince gösterilecek.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return '$name eşyasına eklenen dosyalar: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Eklenen dosyalar: $saved/$total';
+  }
 }

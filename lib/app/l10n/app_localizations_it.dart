@@ -2963,4 +2963,43 @@ class AppLocalizationsIt extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'File condivisi';
+
+  @override
+  String sharedCount(int count) {
+    return 'File: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'File esclusi: $count. Fino a 10 immagini o PDF per condivisione, 25 MB ciascuno.';
+  }
+
+  @override
+  String get sharedCreate => 'Crea un nuovo oggetto';
+
+  @override
+  String get sharedAttach => 'Allega a un oggetto esistente';
+
+  @override
+  String get sharedPickItem => 'Scegli un oggetto';
+
+  @override
+  String get sharedAttachAction => 'Allega';
+
+  @override
+  String get sharedWaiting =>
+      'Ci sono file condivisi in attesa. Appariranno quando avrai finito qui.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'File allegati a $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'File allegati: $saved di $total';
+  }
 }

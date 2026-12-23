@@ -35,6 +35,12 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
   final String? itemId;
   final _staged = <StagedAttachment>[];
 
+  /// Files that came along with the scanned receipt; retaking it keeps them.
+  final _moreIds = <String>{};
+
+  StagedAttachment? get receipt =>
+      _staged.where((s) => !_moreIds.contains(s.id)).lastOrNull;
+
   @override
   AttachmentStripState build() {
     final discard = ref.read(discardStagedProvider);
@@ -80,7 +86,31 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
     }
   }
 
-  Future<AppFailure?> _stage(PickedInput input, AttachmentKind kind) async {
+  /// Stages files one after another and returns how many failed.
+  Future<int> addMore(List<InputReader> files, AttachmentKind kind) async {
+    if (files.isEmpty) return 0;
+    var failed = 0;
+    state = _with(pending: state.pending + 1);
+    try {
+      for (final read in files) {
+        final input = await read();
+        if (!ref.mounted) return 0;
+        if (input == null || await _stage(input, kind, more: true) != null) {
+          failed++;
+        }
+        if (!ref.mounted) return 0;
+      }
+      return failed;
+    } finally {
+      if (ref.mounted) state = _with(pending: state.pending - 1);
+    }
+  }
+
+  Future<AppFailure?> _stage(
+    PickedInput input,
+    AttachmentKind kind, {
+    bool more = false,
+  }) async {
     final discard = ref.read(discardStagedProvider);
     final staged = await ref.read(stageAttachmentProvider)(
       bytes: input.bytes,
@@ -96,6 +126,7 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
       case Err(:final failure):
         return failure;
       case Ok(:final value):
+        if (more) _moreIds.add(value.id);
         _staged.add(value);
         state = _with(staged: List.of(_staged));
         return null;

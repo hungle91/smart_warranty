@@ -369,13 +369,6 @@ class _AddSheet extends StatefulWidget {
 }
 
 class _AddSheetState extends State<_AddSheet> {
-  static const _kinds = [
-    AttachmentKind.photo,
-    AttachmentKind.receipt,
-    AttachmentKind.warrantyCard,
-    AttachmentKind.manual,
-  ];
-
   late AttachmentKind _kind = widget.initial;
 
   @override
@@ -385,26 +378,9 @@ class _AddSheetState extends State<_AddSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-            child: Text(
-              l.attachKindHeading,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(Space.lg),
-            child: Wrap(
-              spacing: Space.sm,
-              children: [
-                for (final k in _kinds)
-                  ChoiceChip(
-                    label: Text(attachmentKindLabel(l, k)),
-                    selected: _kind == k,
-                    onSelected: (_) => setState(() => _kind = k),
-                  ),
-              ],
-            ),
+          AttachmentKindChips(
+            selected: _kind,
+            onSelected: (k) => setState(() => _kind = k),
           ),
           for (final (icon, text, source) in [
             (AppIcons.camera, l.attachSourceCamera, PickSource.camera),
@@ -420,4 +396,70 @@ class _AddSheetState extends State<_AddSheet> {
       ),
     );
   }
+}
+
+/// The file types a user can give a new file.
+class AttachmentKindChips extends StatelessWidget {
+  const AttachmentKindChips({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  static const _kinds = [
+    AttachmentKind.photo,
+    AttachmentKind.receipt,
+    AttachmentKind.warrantyCard,
+    AttachmentKind.manual,
+  ];
+
+  final AttachmentKind selected;
+  final ValueChanged<AttachmentKind> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          child: Text(
+            l.attachKindHeading,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(Space.lg),
+          child: Wrap(
+            spacing: Space.sm,
+            children: [
+              for (final k in _kinds)
+                ChoiceChip(
+                  label: Text(attachmentKindLabel(l, k)),
+                  selected: selected == k,
+                  onSelected: (_) => onSelected(k),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Stages the files that came with a scanned receipt in the form's strip.
+Future<void> attachMore(
+  BuildContext context,
+  WidgetRef ref,
+  String? itemId,
+  List<InputReader> files,
+) async {
+  if (files.isEmpty) return;
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = await ref
+      .read(attachmentStripProvider(itemId).notifier)
+      .addMore(files, AttachmentKind.receipt);
+  if (failed > 0) showAppSnackBar(messenger, l.sharedLeftOut(failed));
 }

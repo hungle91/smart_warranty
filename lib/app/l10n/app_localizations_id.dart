@@ -2891,4 +2891,43 @@ class AppLocalizationsId extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'File yang dibagikan';
+
+  @override
+  String sharedCount(int count) {
+    return 'Jumlah file: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'File yang dilewati: $count. Maksimal 10 gambar atau PDF sekali berbagi, masing-masing 25 MB.';
+  }
+
+  @override
+  String get sharedCreate => 'Buat barang baru';
+
+  @override
+  String get sharedAttach => 'Lampirkan ke barang yang ada';
+
+  @override
+  String get sharedPickItem => 'Pilih barang';
+
+  @override
+  String get sharedAttachAction => 'Lampirkan';
+
+  @override
+  String get sharedWaiting =>
+      'File yang dibagikan sedang menunggu dan akan muncul setelah Anda selesai di sini.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'File yang dilampirkan ke $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'File yang dilampirkan: $saved dari $total';
+  }
 }

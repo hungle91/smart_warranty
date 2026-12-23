@@ -102,6 +102,11 @@ bool isPdf(Uint8List b) =>
     b[3] == 0x46 &&
     b[4] == 0x2D;
 
+/// Whether [head], the first 12 bytes of a file, is of a type [AttachmentProcessor]
+/// takes.
+bool isSupportedAttachment(Uint8List head) =>
+    isPdf(head) || _imageMime(head) != null;
+
 String? _imageMime(Uint8List b) {
   if (b.length < 12) return null;
   final jpeg = b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF;

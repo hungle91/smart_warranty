@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Последний день для возврата} one{Остался {days} день на возврат} few{Осталось {days} дня на возврат} many{Осталось {days} дней на возврат} other{Осталось {days} дня на возврат}}",
   "notifReturnBody": "{item} можно вернуть до {date}.",
   "notifHiddenReturnBody": "Скоро заканчивается срок возврата. Откройте приложение, чтобы посмотреть.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Полученные файлы",
+  "sharedCount": "Файлов: {count}",
+  "sharedLeftOut": "Пропущено файлов: {count}. За один раз — до 10 изображений или PDF, до 25 МБ каждый.",
+  "sharedCreate": "Создать новую вещь",
+  "sharedAttach": "Прикрепить к имеющейся вещи",
+  "sharedPickItem": "Выберите вещь",
+  "sharedAttachAction": "Прикрепить",
+  "sharedWaiting": "Полученные файлы ожидают. Они появятся, когда вы закончите здесь.",
+  "sharedAttached": "Прикреплено файлов к «{name}»: {count}",
+  "sharedAttachedSome": "Прикреплено файлов: {saved} из {total}"
 }

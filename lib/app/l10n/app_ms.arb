@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Hari terakhir untuk pemulangan} other{{days} hari lagi untuk pemulangan}}",
   "notifReturnBody": "{item} boleh dipulangkan sehingga {date}.",
   "notifHiddenReturnBody": "Satu tempoh pemulangan hampir tamat. Buka aplikasi untuk melihat.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Fail yang dikongsi",
+  "sharedCount": "Bilangan fail: {count}",
+  "sharedLeftOut": "Fail yang ditinggalkan: {count}. Maksimum 10 imej atau PDF setiap kali, 25 MB setiap satu.",
+  "sharedCreate": "Cipta item baharu",
+  "sharedAttach": "Lampirkan pada item sedia ada",
+  "sharedPickItem": "Pilih item",
+  "sharedAttachAction": "Lampirkan",
+  "sharedWaiting": "Fail yang dikongsi sedang menunggu dan akan dipaparkan selepas anda selesai di sini.",
+  "sharedAttached": "Fail yang dilampirkan pada {name}: {count}",
+  "sharedAttachedSome": "Fail yang dilampirkan: {saved} daripada {total}"
 }

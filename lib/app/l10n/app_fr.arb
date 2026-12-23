@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Dernier jour pour le retour} =1{Encore 1 jour pour le retour} other{Encore {days} jours pour le retour}}",
   "notifReturnBody": "{item} peut être retourné jusqu’au {date}.",
   "notifHiddenReturnBody": "Un délai de retour expire bientôt. Ouvrez l’application pour le consulter.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Fichiers partagés",
+  "sharedCount": "Fichiers : {count}",
+  "sharedLeftOut": "Fichiers ignorés : {count}. Jusqu’à 10 images ou PDF par partage, 25 Mo chacun.",
+  "sharedCreate": "Créer un article",
+  "sharedAttach": "Joindre à un article existant",
+  "sharedPickItem": "Choisir un article",
+  "sharedAttachAction": "Joindre",
+  "sharedWaiting": "Des fichiers partagés sont en attente. Ils s’afficheront quand vous aurez terminé ici.",
+  "sharedAttached": "Fichiers joints à {name} : {count}",
+  "sharedAttachedSome": "Fichiers joints : {saved} sur {total}"
 }
