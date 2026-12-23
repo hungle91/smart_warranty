@@ -34,8 +34,8 @@ import kotlin.math.max
 class ShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val uris = sharedUris()
-        if (uris.isEmpty()) {
+        val shared = sharedUris()
+        if (shared.isEmpty()) {
             openApp()
             return
         }
@@ -44,7 +44,7 @@ class ShareActivity : Activity() {
         })
         // The read permission on the URIs lasts only while this activity does.
         Thread {
-            receive(uris)
+            receive(shared)
             runOnUiThread { if (!isFinishing) openApp() }
         }.start()
     }
@@ -55,7 +55,6 @@ class ShareActivity : Activity() {
         finish()
     }
 
-    /** A `file://` URI could point into this app's private folder, so only `content://` counts. */
     private fun sharedUris(): List<Uri> {
         @Suppress("DEPRECATION")
         val found: List<Uri?> = try {
@@ -68,16 +67,18 @@ class ShareActivity : Activity() {
         } catch (e: RuntimeException) {
             emptyList() // Extras another app filled with something else.
         }
-        return found.filterNotNull().filter { it.scheme == "content" }
+        return found.filterNotNull()
     }
 
-    private fun receive(uris: List<Uri>) {
+    private fun receive(shared: List<Uri>) {
+        // A `file://` URI could point into this app's private folder.
+        val uris = shared.filter { it.scheme == "content" }.take(MAX_FILES)
         val root = File(cacheDir, "shared_in")
-        val name = "${System.currentTimeMillis()}_${max(0, uris.size - MAX_FILES)}_${UUID.randomUUID()}"
+        val name = "${System.currentTimeMillis()}_${shared.size - uris.size}_${UUID.randomUUID()}"
         val part = File(root, ".$name")
         try {
             part.mkdirs()
-            uris.take(MAX_FILES).forEachIndexed { index, uri ->
+            uris.forEachIndexed { index, uri ->
                 if (isFinishing) return
                 copy(uri, part, index)
             }

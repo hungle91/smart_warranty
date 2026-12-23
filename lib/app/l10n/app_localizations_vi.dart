@@ -2855,8 +2855,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Số tệp bị bỏ qua: $count. Mỗi lần nhận tối đa 10 ảnh hoặc PDF, mỗi tệp 25 MB.';
+    return 'Số tệp bị bỏ qua: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Mỗi lần nhận tối đa 10 ảnh hoặc PDF, mỗi tệp 25 MB.';
 
   @override
   String get sharedCreate => 'Tạo đồ mới';

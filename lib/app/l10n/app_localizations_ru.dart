@@ -2958,8 +2958,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Пропущено файлов: $count. За один раз — до 10 изображений или PDF, до 25 МБ каждый.';
+    return 'Пропущено файлов: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'За один раз — до 10 изображений или PDF, до 25 МБ каждый.';
 
   @override
   String get sharedCreate => 'Создать новую вещь';

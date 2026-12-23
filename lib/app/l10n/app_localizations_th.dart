@@ -2877,8 +2877,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'ไฟล์ที่ข้ามไป: $count รับได้ครั้งละไม่เกิน 10 รูปภาพหรือ PDF ไฟล์ละไม่เกิน 25 MB';
+    return 'ไฟล์ที่ข้ามไป: $count';
   }
+
+  @override
+  String get sharedLimits =>
+      'รับได้ครั้งละไม่เกิน 10 รูปภาพหรือ PDF ไฟล์ละไม่เกิน 25 MB';
 
   @override
   String get sharedCreate => 'สร้างรายการสิ่งของใหม่';

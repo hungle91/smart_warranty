@@ -2893,8 +2893,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Atlanan dosyalar: $count. Her paylaşımda en fazla 10 görsel veya PDF, her biri 25 MB.';
+    return 'Atlanan dosyalar: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Her paylaşımda en fazla 10 görsel veya PDF, her biri 25 MB.';
 
   @override
   String get sharedCreate => 'Yeni eşya oluştur';

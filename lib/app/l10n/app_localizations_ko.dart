@@ -2813,8 +2813,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return '제외된 파일: $count. 한 번에 이미지 또는 PDF 10개까지, 파일당 25 MB까지 가능합니다.';
+    return '제외된 파일: $count.';
   }
+
+  @override
+  String get sharedLimits => '한 번에 이미지 또는 PDF 10개까지, 파일당 25 MB까지 가능합니다.';
 
   @override
   String get sharedCreate => '새 물품 만들기';

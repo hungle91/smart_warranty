@@ -2813,8 +2813,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return '除外されたファイル：$count。1回の共有につき画像またはPDFを10件まで、各25 MBまでです。';
+    return '除外されたファイル：$count。';
   }
+
+  @override
+  String get sharedLimits => '1回の共有につき画像またはPDFを10件まで、各25 MBまでです。';
 
   @override
   String get sharedCreate => '新しいアイテムを作成';

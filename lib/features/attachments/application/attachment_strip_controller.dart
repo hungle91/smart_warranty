@@ -86,21 +86,29 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
     }
   }
 
-  /// Stages files one after another and returns how many failed.
-  Future<int> addMore(List<InputReader> files, AttachmentKind kind) async {
-    if (files.isEmpty) return 0;
+  /// Stages files one after another; [failure] is the first thing that went
+  /// wrong.
+  Future<({int failed, AppFailure? failure})> addMore(
+    List<InputReader> files,
+    AttachmentKind kind,
+  ) async {
     var failed = 0;
+    AppFailure? failure;
     state = _with(pending: state.pending + 1);
     try {
       for (final read in files) {
         final input = await read();
-        if (!ref.mounted) return 0;
-        if (input == null || await _stage(input, kind, more: true) != null) {
+        if (!ref.mounted) break;
+        final wrong = input == null
+            ? const NotFoundFailure('shared file gone')
+            : await _stage(input, kind, more: true);
+        if (!ref.mounted) break;
+        if (wrong != null) {
           failed++;
+          failure ??= wrong;
         }
-        if (!ref.mounted) return 0;
       }
-      return failed;
+      return (failed: failed, failure: failure);
     } finally {
       if (ref.mounted) state = _with(pending: state.pending - 1);
     }
@@ -127,7 +135,12 @@ class AttachmentStripController extends Notifier<AttachmentStripState> {
         return failure;
       case Ok(:final value):
         if (more) _moreIds.add(value.id);
-        _staged.add(value);
+        // Files are saved in this order until the Free limit, so a retaken
+        // receipt goes ahead of the files that came along.
+        final firstMore = more
+            ? -1
+            : _staged.indexWhere((s) => _moreIds.contains(s.id));
+        _staged.insert(firstMore < 0 ? _staged.length : firstMore, value);
         state = _with(staged: List.of(_staged));
         return null;
     }

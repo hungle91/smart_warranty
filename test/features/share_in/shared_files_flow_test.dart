@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -8,6 +11,7 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/attachment_strip_controller.dart';
+import 'package:smart_warranty/features/attachments/application/item_attachment_adder.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/entitlements/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
@@ -86,6 +90,7 @@ void main() {
     List<Item> items = const [_fridge, _tv],
     Map<String, String> settings = const {onboardingDoneKey: 'true'},
     GateResult scanGate = const Allowed(),
+    GateResult itemGate = const Allowed(),
     AppFailure? openFailure,
   }) async {
     tester.view.physicalSize = const Size(800, 2000);
@@ -107,8 +112,11 @@ void main() {
         authGatewayProvider.overrideWithValue(auth),
         secureWindowProvider.overrideWithValue(FakeSecureWindow()),
         featureGateProvider.overrideWithValue(
-          (feature, {itemId}) async =>
-              feature is ScanReceipt ? scanGate : const Allowed(),
+          (feature, {itemId}) async => switch (feature) {
+            ScanReceipt() => scanGate,
+            AddItem() => itemGate,
+            _ => const Allowed(),
+          },
         ),
         cameraPermissionGatewayProvider.overrideWithValue(
           FakeCameraPermissionGateway()..state = CameraPermission.granted,
@@ -198,7 +206,7 @@ void main() {
         .read(attachmentStripProvider(null))
         .staged
         .map((s) => s.fileName);
-    expect(names, unorderedEquals(['2.jpg', 'photo.jpg']));
+    expect(names, ['photo.jpg', '2.jpg']);
   });
 
   testWidgets('without scans left the form opens with the files', (
@@ -210,6 +218,77 @@ void main() {
     expect(path(), '/item/new');
     expect(ocr.reads, 0);
     expect(container.read(attachmentStripProvider(null)).staged, hasLength(2));
+  });
+
+  testWidgets('at the item limit the upgrade card shows, not the review', (
+    tester,
+  ) async {
+    drop.share('a', ['1.jpg']);
+    await pumpApp(tester, itemGate: const Blocked(BlockReason.itemsLimit));
+    await tap(tester, find.text('Create a new item'));
+    expect(path(), '/item/new');
+    expect(ocr.reads, 0);
+    expect(find.text('See Premium'), findsOneWidget);
+  });
+
+  testWidgets('an unreadable extra file is reported with its reason', (
+    tester,
+  ) async {
+    drop.batches.add(
+      SharedBatch(
+        id: 'a',
+        files: [
+          SharedFile(name: '1.jpg', read: () async => sampleJpg()),
+          SharedFile(name: '2.jpg', read: () async => null),
+        ],
+        leftOut: 0,
+      ),
+    );
+    await pumpApp(tester, scanGate: const Blocked(BlockReason.ocrLimit));
+    await tap(tester, find.text('Create a new item'));
+    expect(container.read(attachmentStripProvider(null)).staged, hasLength(1));
+    expect(find.textContaining('Something went wrong'), findsOneWidget);
+  });
+
+  testWidgets('the item page counts files still being read', (tester) async {
+    final reading = Completer<Uint8List?>();
+    drop.batches.add(
+      SharedBatch(
+        id: 'a',
+        files: [SharedFile(name: '1.jpg', read: () => reading.future)],
+        leftOut: 0,
+      ),
+    );
+    await pumpApp(tester);
+    await tap(tester, find.text('Attach to an existing item'));
+    await tap(tester, find.widgetWithText(ListTile, 'Sony TV'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Attach'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(container.read(itemAttachmentAdderProvider('i2')), 1);
+    reading.complete(sampleJpg());
+    await tester.pumpAndSettle();
+    expect(container.read(itemAttachmentAdderProvider('i2')), 0);
+    expect(backend.added, hasLength(1));
+  });
+
+  testWidgets('the next share waits until the limit message is gone', (
+    tester,
+  ) async {
+    backend.addFailure = const BlockedFailure(BlockReason.attachmentsLimit);
+    drop
+      ..share('a', ['1.jpg'])
+      ..share('b', ['2.jpg']);
+    await pumpApp(tester);
+    await tap(tester, find.text('Attach to an existing item'));
+    await tap(tester, find.widgetWithText(ListTile, 'Sony TV'));
+    await tap(tester, find.widgetWithText(FilledButton, 'Attach'));
+    expect(find.widgetWithText(SnackBarAction, 'See Premium'), findsOneWidget);
+    expect(sheet, findsNothing);
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+    expect(find.text('2.jpg'), findsOneWidget);
   });
 
   testWidgets('attaches to the item found by search, as the chosen type', (
@@ -348,6 +427,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(drop.discarded, isEmpty);
     expect(sheet, findsOneWidget);
+  });
+
+  testWidgets('a notification for the page on screen does not drop the files', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final router = container.read(routerProvider)..push('/item/i1');
+    await tester.pumpAndSettle();
+    drop.share('a', ['1.jpg']);
+    await resume(tester);
+    router
+      ..go('/')
+      ..push('/item/i1');
+    await tester.pumpAndSettle();
+    expect(drop.discarded, isEmpty);
+    expect(sheet, findsOneWidget);
+    await tap(tester, find.byTooltip('Close'));
+    expect(drop.discarded, ['a']);
   });
 
   testWidgets('stays hidden while the data could not be opened', (

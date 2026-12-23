@@ -458,8 +458,13 @@ Future<void> attachMore(
   if (files.isEmpty) return;
   final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
-  final failed = await ref
+  final (:failed, :failure) = await ref
       .read(attachmentStripProvider(itemId).notifier)
       .addMore(files, AttachmentKind.receipt);
-  if (failed > 0) showAppSnackBar(messenger, l.sharedLeftOut(failed));
+  if (failure != null) {
+    showSavedSnackBar(messenger, [
+      l.sharedLeftOut(failed),
+      attachmentErrorText(l, failure),
+    ]);
+  }
 }

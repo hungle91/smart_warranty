@@ -2791,8 +2791,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return '已跳过的文件：$count。每次最多 10 个图片或 PDF，每个不超过 25 MB。';
+    return '已跳过的文件：$count。';
   }
+
+  @override
+  String get sharedLimits => '每次最多 10 个图片或 PDF，每个不超过 25 MB。';
 
   @override
   String get sharedCreate => '新建物品';
@@ -5619,8 +5622,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String sharedLeftOut(int count) {
-    return '已略過的檔案：$count。每次最多 10 個圖片或 PDF，每個不超過 25 MB。';
+    return '已略過的檔案：$count。';
   }
+
+  @override
+  String get sharedLimits => '每次最多 10 個圖片或 PDF，每個不超過 25 MB。';
 
   @override
   String get sharedCreate => '新增物品';

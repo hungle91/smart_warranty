@@ -2964,8 +2964,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Pominięte pliki: $count. Maksymalnie 10 obrazów lub plików PDF naraz, każdy do 25 MB.';
+    return 'Pominięte pliki: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Maksymalnie 10 obrazów lub plików PDF naraz, każdy do 25 MB.';
 
   @override
   String get sharedCreate => 'Utwórz nowy przedmiot';

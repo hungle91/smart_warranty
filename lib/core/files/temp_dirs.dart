@@ -52,7 +52,7 @@ class TempDirs {
       if (dir != sharedIn) await cleanDir(dir);
     }
     await cleanDir(sharedIn, where: (n) => n.startsWith(claimedSharePrefix));
-    await cleanDir(sharedIn, olderThan: now.subtract(staleTempAge));
+    await cleanDir(sharedIn, olderThan: now.subtract(sharedFilesMaxAge));
     await _cleanPickerCopies(now);
   }
 
@@ -60,7 +60,8 @@ class TempDirs {
   /// younger ones may still be read by the running app or a share target.
   Future<void> cleanStale(DateTime now) async {
     for (final dir in all) {
-      await cleanDir(dir, olderThan: now.subtract(staleTempAge));
+      final age = dir == sharedIn ? sharedFilesMaxAge : staleTempAge;
+      await cleanDir(dir, olderThan: now.subtract(age));
     }
     await _cleanPickerCopies(now);
   }
@@ -105,6 +106,9 @@ final _uuidPrefix = RegExp(
 const claimedSharePrefix = '.claimed_';
 
 const staleTempAge = Duration(hours: 1);
+
+/// How long shared files wait for the user's decision.
+const sharedFilesMaxAge = staleTempAge;
 
 /// Empties [dir], or with [olderThan] removes only what was last changed
 /// before it, so files in use by a running app survive. [where] limits it to

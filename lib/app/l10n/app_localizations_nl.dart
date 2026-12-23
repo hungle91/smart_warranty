@@ -2970,8 +2970,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Overgeslagen bestanden: $count. Maximaal 10 afbeeldingen of pdf’s per keer, 25 MB per stuk.';
+    return 'Overgeslagen bestanden: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Maximaal 10 afbeeldingen of pdf’s per keer, 25 MB per stuk.';
 
   @override
   String get sharedCreate => 'Nieuw item maken';

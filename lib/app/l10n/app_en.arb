@@ -1808,7 +1808,7 @@
       }
     }
   },
-  "sharedLeftOut": "Files left out: {count}. Up to 10 images or PDFs per share, 25 MB each.",
+  "sharedLeftOut": "Files left out: {count}.",
   "@sharedLeftOut": {
     "placeholders": {
       "count": {
@@ -1816,6 +1816,7 @@
       }
     }
   },
+  "sharedLimits": "Up to 10 images or PDFs per share, 25 MB each.",
   "sharedCreate": "Create a new item",
   "sharedAttach": "Attach to an existing item",
   "sharedPickItem": "Choose an item",

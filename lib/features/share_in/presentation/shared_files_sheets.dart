@@ -26,6 +26,10 @@ Future<SharedChoice?> showSharedFilesSheet(
   builder: (_) => _SharedFilesSheet(batch: batch),
 );
 
+/// How many files were not taken, and what is accepted.
+String leftOutText(AppLocalizations l, int count) =>
+    [l.sharedLeftOut(count), l.sharedLimits, l.attachErrUnsupported].join('\n');
+
 class _SharedFilesSheet extends ConsumerWidget {
   const _SharedFilesSheet({required this.batch});
 
@@ -59,7 +63,7 @@ class _SharedFilesSheet extends ConsumerWidget {
                 Space.lg,
                 0,
               ),
-              child: Text(l.sharedLeftOut(batch.leftOut)),
+              child: Text(leftOutText(l, batch.leftOut)),
             ),
           const SizedBox(height: Space.sm),
           ListTile(
