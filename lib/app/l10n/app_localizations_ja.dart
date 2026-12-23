@@ -2707,4 +2707,104 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => '延長保証を追加';
+
+  @override
+  String get coverageAddReturn => '返品期限を追加';
+
+  @override
+  String get coverageKindExtended => '延長保証';
+
+  @override
+  String get coverageKindReturn => '返品期限';
+
+  @override
+  String get coverageNameLabel => '名前（任意）';
+
+  @override
+  String get coverageStartLabel => '開始日';
+
+  @override
+  String get coverageEndLabel => '終了日';
+
+  @override
+  String get coverageReturnEndLabel => '返品期限日';
+
+  @override
+  String get coverageProviderLabel => '提供元（任意）';
+
+  @override
+  String get coverageCostLabel => '費用（任意）';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count日';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$countか月';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return '$dateまで';
+  }
+
+  @override
+  String get coverageStateActive => '有効';
+
+  @override
+  String get coverageStateEnded => '終了';
+
+  @override
+  String get coverageStateUpcoming => '開始前';
+
+  @override
+  String get errCoverageEndRequired => '終了日を選択してください';
+
+  @override
+  String get errCoverageEndBeforeStart => '終了日が開始日より前です';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return '1つのアイテムにつき最大$max件まで';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'このアイテムにはすでに返品期限があります';
+
+  @override
+  String get detailSectionCoverage => 'その他の保証';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '返品期限まであと$days日',
+      zero: '今日が返品期限です',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$itemは$dateまで返品できます。';
+  }
+
+  @override
+  String get notifHiddenReturnBody => 'まもなく終了する返品期限があります。アプリを開いて確認してください。';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item：返品期限';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

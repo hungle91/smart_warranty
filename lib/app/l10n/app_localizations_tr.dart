@@ -2785,4 +2785,106 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Uzatılmış garanti ekle';
+
+  @override
+  String get coverageAddReturn => 'İade süresi ekle';
+
+  @override
+  String get coverageKindExtended => 'Uzatılmış garanti';
+
+  @override
+  String get coverageKindReturn => 'İade süresi';
+
+  @override
+  String get coverageNameLabel => 'Ad (isteğe bağlı)';
+
+  @override
+  String get coverageStartLabel => 'Başlangıç tarihi';
+
+  @override
+  String get coverageEndLabel => 'Bitiş tarihi';
+
+  @override
+  String get coverageReturnEndLabel => 'Son iade tarihi';
+
+  @override
+  String get coverageProviderLabel => 'Sağlayıcı (isteğe bağlı)';
+
+  @override
+  String get coverageCostLabel => 'Ücret (isteğe bağlı)';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count ay';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return '$date tarihine kadar';
+  }
+
+  @override
+  String get coverageStateActive => 'Geçerli';
+
+  @override
+  String get coverageStateEnded => 'Sona erdi';
+
+  @override
+  String get coverageStateUpcoming => 'Henüz başlamadı';
+
+  @override
+  String get errCoverageEndRequired => 'Bitiş tarihi seçin';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'Bitiş tarihi başlangıç tarihinden önce';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Öğe başına en fazla $max kapsam';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'Bu öğenin zaten bir iade süresi var';
+
+  @override
+  String get detailSectionCoverage => 'Diğer kapsamlar';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'İade için $days gün kaldı',
+      zero: 'İade için son gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item, $date tarihine kadar iade edilebilir.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Bir iade süresi yakında bitiyor. Görmek için uygulamayı açın.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: iade süresi';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

@@ -77,7 +77,7 @@ class CsvExporter {
           },
           CsvField.warrantyEnd => _isoDate(end),
           CsvField.status => warrantyInfoOf(
-            end,
+            item.coverageEnd,
             today,
             expiringSoonDays: expiringSoonDays,
           ).status.name,

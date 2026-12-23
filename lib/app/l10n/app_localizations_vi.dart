@@ -2748,4 +2748,105 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Thêm bảo hành mở rộng';
+
+  @override
+  String get coverageAddReturn => 'Thêm hạn đổi trả';
+
+  @override
+  String get coverageKindExtended => 'Bảo hành mở rộng';
+
+  @override
+  String get coverageKindReturn => 'Hạn đổi trả';
+
+  @override
+  String get coverageNameLabel => 'Tên (không bắt buộc)';
+
+  @override
+  String get coverageStartLabel => 'Ngày bắt đầu';
+
+  @override
+  String get coverageEndLabel => 'Ngày kết thúc';
+
+  @override
+  String get coverageReturnEndLabel => 'Đổi trả đến ngày';
+
+  @override
+  String get coverageProviderLabel => 'Nhà cung cấp (không bắt buộc)';
+
+  @override
+  String get coverageCostLabel => 'Chi phí (không bắt buộc)';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count ngày';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count tháng';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Đến $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Còn hiệu lực';
+
+  @override
+  String get coverageStateEnded => 'Đã hết';
+
+  @override
+  String get coverageStateUpcoming => 'Chưa bắt đầu';
+
+  @override
+  String get errCoverageEndRequired => 'Chọn ngày kết thúc';
+
+  @override
+  String get errCoverageEndBeforeStart => 'Ngày kết thúc trước ngày bắt đầu';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Mỗi đồ tối đa $max lớp bảo vệ';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'Đồ này đã có hạn đổi trả';
+
+  @override
+  String get detailSectionCoverage => 'Lớp bảo vệ khác';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Còn $days ngày để đổi trả',
+      zero: 'Hôm nay là ngày cuối để đổi trả',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item đổi trả được đến $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Một hạn đổi trả sắp hết. Mở ứng dụng để xem.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: hạn đổi trả';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

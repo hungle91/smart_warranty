@@ -31,6 +31,7 @@ const _strings = ReportStrings(
   statusExpiringSoon: 'Sắp hết',
   statusExpired: 'Hết hạn',
   statusNone: 'Không có thông tin',
+  extendedWarranty: 'Bảo hành mở rộng',
   appendix: 'Phụ lục: hóa đơn',
   receiptOf: 'Hóa đơn: {name}',
   skippedImages: '{count} ảnh không đưa vào được báo cáo này',

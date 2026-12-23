@@ -1,5 +1,6 @@
 import '../../../app/l10n/app_localizations.dart';
 import '../../../core/utils/result.dart';
+import '../domain/coverage.dart';
 import '../domain/item_repository.dart';
 import '../domain/item_validation.dart';
 
@@ -21,6 +22,11 @@ String itemErrorText(AppLocalizations l, ItemError e) => switch (e) {
   ItemError.barcodeTooLong ||
   ItemError.invoiceNoTooLong ||
   ItemError.notesTooLong => l.errFieldTooLong(itemTextLimits[e]!),
+  ItemError.coverageEndBeforeStart => l.errCoverageEndBeforeStart,
+  ItemError.tooManyCoverages => l.errTooManyCoverages(maxCoveragesPerItem),
+  ItemError.returnWindowDuplicate => l.errReturnWindowDuplicate,
+  ItemError.coverageTextTooLong => l.errFieldTooLong(coverageTextLimit),
+  ItemError.coverageCostInvalid => l.errPriceInvalid,
 };
 
 String saveFailureText(AppLocalizations l, AppFailure f) => switch (f) {

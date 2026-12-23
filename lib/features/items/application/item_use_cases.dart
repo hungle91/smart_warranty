@@ -21,9 +21,15 @@ class SaveItem {
     final trimmed = item.copyWith(name: item.name.trim());
     final errors = validateItem(trimmed, dateOnly(_clock()));
     if (errors.isNotEmpty) return Err(ValidationFailure(null, errors));
-    return trimmed.isNew
-        ? _repo.create(trimmed.copyWith(id: _uuid.v4()))
-        : _repo.update(trimmed);
+    final withIds = trimmed.copyWith(
+      coverages: [
+        for (final c in trimmed.coverages)
+          c.id.isEmpty ? c.copyWith(id: _uuid.v4()) : c,
+      ],
+    );
+    return withIds.isNew
+        ? _repo.create(withIds.copyWith(id: _uuid.v4()))
+        : _repo.update(withIds);
   }
 }
 

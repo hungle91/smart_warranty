@@ -24,7 +24,7 @@ class DriftReminderStore implements ReminderStore {
     return ScheduledReminder(
       reminder: reminder,
       itemName: item?.name ?? '',
-      warrantyEnd: item?.warrantyEnd,
+      warrantyEnd: item?.coverageEnd,
     );
   }
 
@@ -48,7 +48,7 @@ class DriftReminderStore implements ReminderStore {
           ScheduledReminder(
             reminder: reminder,
             itemName: item.name,
-            warrantyEnd: item.warrantyEnd,
+            warrantyEnd: item.coverageEnd,
           ),
         );
       }

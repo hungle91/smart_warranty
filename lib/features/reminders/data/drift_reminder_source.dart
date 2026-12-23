@@ -25,7 +25,7 @@ class DriftReminderSource implements ReminderSource {
         ScheduledReminder(
           reminder: reminder,
           itemName: item?.name ?? '',
-          warrantyEnd: item?.warrantyEnd,
+          warrantyEnd: item?.coverageEnd,
         ),
       );
     }

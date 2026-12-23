@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -95,8 +95,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -104,9 +103,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -4843,6 +4840,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No items are affected.} =1{1 item will no longer have a responsible person.} other{{count} items will no longer have a responsible person.}}'**
   String memberDeleteBody(int count);
+
+  /// No description provided for @coverageAddExtended.
+  ///
+  /// In en, this message translates to:
+  /// **'Add extended warranty'**
+  String get coverageAddExtended;
+
+  /// No description provided for @coverageAddReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add return window'**
+  String get coverageAddReturn;
+
+  /// No description provided for @coverageKindExtended.
+  ///
+  /// In en, this message translates to:
+  /// **'Extended warranty'**
+  String get coverageKindExtended;
+
+  /// No description provided for @coverageKindReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return window'**
+  String get coverageKindReturn;
+
+  /// No description provided for @coverageNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get coverageNameLabel;
+
+  /// No description provided for @coverageStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get coverageStartLabel;
+
+  /// No description provided for @coverageEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on'**
+  String get coverageEndLabel;
+
+  /// No description provided for @coverageReturnEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Return by'**
+  String get coverageReturnEndLabel;
+
+  /// No description provided for @coverageProviderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider (optional)'**
+  String get coverageProviderLabel;
+
+  /// No description provided for @coverageCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost (optional)'**
+  String get coverageCostLabel;
+
+  /// No description provided for @coverageDaysChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String coverageDaysChip(int count);
+
+  /// No description provided for @coverageMonthsChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String coverageMonthsChip(int count);
+
+  /// No description provided for @coverageUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String coverageUntil(String date);
+
+  /// No description provided for @coverageStateActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get coverageStateActive;
+
+  /// No description provided for @coverageStateEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get coverageStateEnded;
+
+  /// No description provided for @coverageStateUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get coverageStateUpcoming;
+
+  /// No description provided for @errCoverageEndRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an end date'**
+  String get errCoverageEndRequired;
+
+  /// No description provided for @errCoverageEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date is before the start date'**
+  String get errCoverageEndBeforeStart;
+
+  /// No description provided for @errTooManyCoverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} coverages per item'**
+  String errTooManyCoverages(int max);
+
+  /// No description provided for @errReturnWindowDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This item already has a return window'**
+  String get errReturnWindowDuplicate;
+
+  /// No description provided for @detailSectionCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Other coverage'**
+  String get detailSectionCoverage;
+
+  /// No description provided for @notifReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Last day to return} =1{1 day left to return} other{{days} days left to return}}'**
+  String notifReturnTitle(int days);
+
+  /// No description provided for @notifReturnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} can be returned until {date}.'**
+  String notifReturnBody(String item, String date);
+
+  /// No description provided for @notifHiddenReturnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A return window is closing soon. Open the app to view.'**
+  String get notifHiddenReturnBody;
+
+  /// No description provided for @notifGroupLineReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: return window'**
+  String notifGroupLineReturn(String item);
+
+  /// No description provided for @coverageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String coverageRange(String start, String end);
 }
 
 class _AppLocalizationsDelegate

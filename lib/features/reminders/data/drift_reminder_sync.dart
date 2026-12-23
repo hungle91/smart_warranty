@@ -68,7 +68,7 @@ class DriftReminderSync implements ReminderSync {
     final now = _clock();
     final plan = planWarrantyReminders(
       itemId: itemId,
-      warrantyEnd: item?.warrantyEnd,
+      warrantyEnd: item?.coverageEnd,
       offsets: _offsetsOf(item?.reminderOffsetsOverride) ?? settings.offsets,
       enabled:
           item != null &&

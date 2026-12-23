@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Item {
 
- String get id; String get name; String? get categoryId; String? get roomId; String? get responsibleMemberId; String? get brand; String? get model; String? get serial; String? get barcode; DateTime? get purchaseDate; Money? get price; String? get retailer; String? get invoiceNo; WarrantyPeriod? get warranty; String? get notes; bool get remindersEnabled; List<int>? get reminderOffsetsOverride; DateTime? get createdAt; DateTime? get updatedAt; DateTime? get deletedAt; int get rev; bool get encryptedFieldsLoaded;
+ String get id; String get name; String? get categoryId; String? get roomId; String? get responsibleMemberId; String? get brand; String? get model; String? get serial; String? get barcode; DateTime? get purchaseDate; Money? get price; String? get retailer; String? get invoiceNo; WarrantyPeriod? get warranty; String? get notes; List<Coverage> get coverages; bool get remindersEnabled; List<int>? get reminderOffsetsOverride; DateTime? get createdAt; DateTime? get updatedAt; DateTime? get deletedAt; int get rev; bool get encryptedFieldsLoaded;
 /// Create a copy of Item
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ItemCopyWith<Item> get copyWith => _$ItemCopyWithImpl<Item>(this as Item, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Item;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Item&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.responsibleMemberId, _this.responsibleMemberId) || other.responsibleMemberId == _this.responsibleMemberId)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.barcode, _this.barcode) || other.barcode == _this.barcode)&&(identical(other.purchaseDate, _this.purchaseDate) || other.purchaseDate == _this.purchaseDate)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.retailer, _this.retailer) || other.retailer == _this.retailer)&&(identical(other.invoiceNo, _this.invoiceNo) || other.invoiceNo == _this.invoiceNo)&&(identical(other.warranty, _this.warranty) || other.warranty == _this.warranty)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.remindersEnabled, _this.remindersEnabled) || other.remindersEnabled == _this.remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsetsOverride, _this.reminderOffsetsOverride)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt)&&(identical(other.rev, _this.rev) || other.rev == _this.rev)&&(identical(other.encryptedFieldsLoaded, _this.encryptedFieldsLoaded) || other.encryptedFieldsLoaded == _this.encryptedFieldsLoaded));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Item&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.responsibleMemberId, _this.responsibleMemberId) || other.responsibleMemberId == _this.responsibleMemberId)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.barcode, _this.barcode) || other.barcode == _this.barcode)&&(identical(other.purchaseDate, _this.purchaseDate) || other.purchaseDate == _this.purchaseDate)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.retailer, _this.retailer) || other.retailer == _this.retailer)&&(identical(other.invoiceNo, _this.invoiceNo) || other.invoiceNo == _this.invoiceNo)&&(identical(other.warranty, _this.warranty) || other.warranty == _this.warranty)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&const DeepCollectionEquality().equals(other.coverages, _this.coverages)&&(identical(other.remindersEnabled, _this.remindersEnabled) || other.remindersEnabled == _this.remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsetsOverride, _this.reminderOffsetsOverride)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt)&&(identical(other.rev, _this.rev) || other.rev == _this.rev)&&(identical(other.encryptedFieldsLoaded, _this.encryptedFieldsLoaded) || other.encryptedFieldsLoaded == _this.encryptedFieldsLoaded));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Item;
-  return Object.hashAll([runtimeType,_this.id,_this.name,_this.categoryId,_this.roomId,_this.responsibleMemberId,_this.brand,_this.model,_this.serial,_this.barcode,_this.purchaseDate,_this.price,_this.retailer,_this.invoiceNo,_this.warranty,_this.notes,_this.remindersEnabled,const DeepCollectionEquality().hash(_this.reminderOffsetsOverride),_this.createdAt,_this.updatedAt,_this.deletedAt,_this.rev,_this.encryptedFieldsLoaded]);
+  return Object.hashAll([runtimeType,_this.id,_this.name,_this.categoryId,_this.roomId,_this.responsibleMemberId,_this.brand,_this.model,_this.serial,_this.barcode,_this.purchaseDate,_this.price,_this.retailer,_this.invoiceNo,_this.warranty,_this.notes,const DeepCollectionEquality().hash(_this.coverages),_this.remindersEnabled,const DeepCollectionEquality().hash(_this.reminderOffsetsOverride),_this.createdAt,_this.updatedAt,_this.deletedAt,_this.rev,_this.encryptedFieldsLoaded]);
 }
 
 @override
 String toString() {
   final _this = this as Item;
-  return 'Item(id: ${_this.id}, name: ${_this.name}, categoryId: ${_this.categoryId}, roomId: ${_this.roomId}, responsibleMemberId: ${_this.responsibleMemberId}, brand: ${_this.brand}, model: ${_this.model}, serial: ${_this.serial}, barcode: ${_this.barcode}, purchaseDate: ${_this.purchaseDate}, price: ${_this.price}, retailer: ${_this.retailer}, invoiceNo: ${_this.invoiceNo}, warranty: ${_this.warranty}, notes: ${_this.notes}, remindersEnabled: ${_this.remindersEnabled}, reminderOffsetsOverride: ${_this.reminderOffsetsOverride}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, deletedAt: ${_this.deletedAt}, rev: ${_this.rev}, encryptedFieldsLoaded: ${_this.encryptedFieldsLoaded})';
+  return 'Item(id: ${_this.id}, name: ${_this.name}, categoryId: ${_this.categoryId}, roomId: ${_this.roomId}, responsibleMemberId: ${_this.responsibleMemberId}, brand: ${_this.brand}, model: ${_this.model}, serial: ${_this.serial}, barcode: ${_this.barcode}, purchaseDate: ${_this.purchaseDate}, price: ${_this.price}, retailer: ${_this.retailer}, invoiceNo: ${_this.invoiceNo}, warranty: ${_this.warranty}, notes: ${_this.notes}, coverages: ${_this.coverages}, remindersEnabled: ${_this.remindersEnabled}, reminderOffsetsOverride: ${_this.reminderOffsetsOverride}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, deletedAt: ${_this.deletedAt}, rev: ${_this.rev}, encryptedFieldsLoaded: ${_this.encryptedFieldsLoaded})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ItemCopyWith<$Res>  {
   factory $ItemCopyWith(Item value, $Res Function(Item) _then) = _$ItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? categoryId, String? roomId, String? responsibleMemberId, String? brand, String? model, String? serial, String? barcode, DateTime? purchaseDate, Money? price, String? retailer, String? invoiceNo, WarrantyPeriod? warranty, String? notes, bool remindersEnabled, List<int>? reminderOffsetsOverride, DateTime? createdAt, DateTime? updatedAt, DateTime? deletedAt, int rev, bool encryptedFieldsLoaded
+ String id, String name, String? categoryId, String? roomId, String? responsibleMemberId, String? brand, String? model, String? serial, String? barcode, DateTime? purchaseDate, Money? price, String? retailer, String? invoiceNo, WarrantyPeriod? warranty, String? notes, List<Coverage> coverages, bool remindersEnabled, List<int>? reminderOffsetsOverride, DateTime? createdAt, DateTime? updatedAt, DateTime? deletedAt, int rev, bool encryptedFieldsLoaded
 });
 
 
@@ -68,7 +68,7 @@ class _$ItemCopyWithImpl<$Res>
 
 /// Create a copy of Item
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? responsibleMemberId = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? barcode = freezed,Object? purchaseDate = freezed,Object? price = freezed,Object? retailer = freezed,Object? invoiceNo = freezed,Object? warranty = freezed,Object? notes = freezed,Object? remindersEnabled = null,Object? reminderOffsetsOverride = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? deletedAt = freezed,Object? rev = null,Object? encryptedFieldsLoaded = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? responsibleMemberId = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? barcode = freezed,Object? purchaseDate = freezed,Object? price = freezed,Object? retailer = freezed,Object? invoiceNo = freezed,Object? warranty = freezed,Object? notes = freezed,Object? coverages = null,Object? remindersEnabled = null,Object? reminderOffsetsOverride = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? deletedAt = freezed,Object? rev = null,Object? encryptedFieldsLoaded = null,}) {
   return _then(Item(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -85,7 +85,8 @@ as Money?,retailer: freezed == retailer ? _self.retailer : retailer // ignore: c
 as String?,invoiceNo: freezed == invoiceNo ? _self.invoiceNo : invoiceNo // ignore: cast_nullable_to_non_nullable
 as String?,warranty: freezed == warranty ? _self.warranty : warranty // ignore: cast_nullable_to_non_nullable
 as WarrantyPeriod?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,remindersEnabled: null == remindersEnabled ? _self.remindersEnabled : remindersEnabled // ignore: cast_nullable_to_non_nullable
+as String?,coverages: null == coverages ? _self.coverages : coverages // ignore: cast_nullable_to_non_nullable
+as List<Coverage>,remindersEnabled: null == remindersEnabled ? _self.remindersEnabled : remindersEnabled // ignore: cast_nullable_to_non_nullable
 as bool,reminderOffsetsOverride: freezed == reminderOffsetsOverride ? _self.reminderOffsetsOverride : reminderOffsetsOverride // ignore: cast_nullable_to_non_nullable
 as List<int>?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
@@ -177,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  String? brand,  String? model,  String? serial,  String? barcode,  DateTime? purchaseDate,  Money? price,  String? retailer,  String? invoiceNo,  WarrantyPeriod? warranty,  String? notes,  bool remindersEnabled,  List<int>? reminderOffsetsOverride,  DateTime? createdAt,  DateTime? updatedAt,  DateTime? deletedAt,  int rev,  bool encryptedFieldsLoaded)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  String? brand,  String? model,  String? serial,  String? barcode,  DateTime? purchaseDate,  Money? price,  String? retailer,  String? invoiceNo,  WarrantyPeriod? warranty,  String? notes,  List<Coverage> coverages,  bool remindersEnabled,  List<int>? reminderOffsetsOverride,  DateTime? createdAt,  DateTime? updatedAt,  DateTime? deletedAt,  int rev,  bool encryptedFieldsLoaded)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Item() when $default != null:
-return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.brand,_that.model,_that.serial,_that.barcode,_that.purchaseDate,_that.price,_that.retailer,_that.invoiceNo,_that.warranty,_that.notes,_that.remindersEnabled,_that.reminderOffsetsOverride,_that.createdAt,_that.updatedAt,_that.deletedAt,_that.rev,_that.encryptedFieldsLoaded);case _:
+return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.brand,_that.model,_that.serial,_that.barcode,_that.purchaseDate,_that.price,_that.retailer,_that.invoiceNo,_that.warranty,_that.notes,_that.coverages,_that.remindersEnabled,_that.reminderOffsetsOverride,_that.createdAt,_that.updatedAt,_that.deletedAt,_that.rev,_that.encryptedFieldsLoaded);case _:
   return orElse();
 
 }
@@ -198,10 +199,10 @@ return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  String? brand,  String? model,  String? serial,  String? barcode,  DateTime? purchaseDate,  Money? price,  String? retailer,  String? invoiceNo,  WarrantyPeriod? warranty,  String? notes,  bool remindersEnabled,  List<int>? reminderOffsetsOverride,  DateTime? createdAt,  DateTime? updatedAt,  DateTime? deletedAt,  int rev,  bool encryptedFieldsLoaded)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  String? brand,  String? model,  String? serial,  String? barcode,  DateTime? purchaseDate,  Money? price,  String? retailer,  String? invoiceNo,  WarrantyPeriod? warranty,  String? notes,  List<Coverage> coverages,  bool remindersEnabled,  List<int>? reminderOffsetsOverride,  DateTime? createdAt,  DateTime? updatedAt,  DateTime? deletedAt,  int rev,  bool encryptedFieldsLoaded)  $default,) {final _that = this;
 switch (_that) {
 case _Item():
-return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.brand,_that.model,_that.serial,_that.barcode,_that.purchaseDate,_that.price,_that.retailer,_that.invoiceNo,_that.warranty,_that.notes,_that.remindersEnabled,_that.reminderOffsetsOverride,_that.createdAt,_that.updatedAt,_that.deletedAt,_that.rev,_that.encryptedFieldsLoaded);case _:
+return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.brand,_that.model,_that.serial,_that.barcode,_that.purchaseDate,_that.price,_that.retailer,_that.invoiceNo,_that.warranty,_that.notes,_that.coverages,_that.remindersEnabled,_that.reminderOffsetsOverride,_that.createdAt,_that.updatedAt,_that.deletedAt,_that.rev,_that.encryptedFieldsLoaded);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -218,10 +219,10 @@ return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  String? brand,  String? model,  String? serial,  String? barcode,  DateTime? purchaseDate,  Money? price,  String? retailer,  String? invoiceNo,  WarrantyPeriod? warranty,  String? notes,  bool remindersEnabled,  List<int>? reminderOffsetsOverride,  DateTime? createdAt,  DateTime? updatedAt,  DateTime? deletedAt,  int rev,  bool encryptedFieldsLoaded)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? categoryId,  String? roomId,  String? responsibleMemberId,  String? brand,  String? model,  String? serial,  String? barcode,  DateTime? purchaseDate,  Money? price,  String? retailer,  String? invoiceNo,  WarrantyPeriod? warranty,  String? notes,  List<Coverage> coverages,  bool remindersEnabled,  List<int>? reminderOffsetsOverride,  DateTime? createdAt,  DateTime? updatedAt,  DateTime? deletedAt,  int rev,  bool encryptedFieldsLoaded)?  $default,) {final _that = this;
 switch (_that) {
 case _Item() when $default != null:
-return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.brand,_that.model,_that.serial,_that.barcode,_that.purchaseDate,_that.price,_that.retailer,_that.invoiceNo,_that.warranty,_that.notes,_that.remindersEnabled,_that.reminderOffsetsOverride,_that.createdAt,_that.updatedAt,_that.deletedAt,_that.rev,_that.encryptedFieldsLoaded);case _:
+return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsibleMemberId,_that.brand,_that.model,_that.serial,_that.barcode,_that.purchaseDate,_that.price,_that.retailer,_that.invoiceNo,_that.warranty,_that.notes,_that.coverages,_that.remindersEnabled,_that.reminderOffsetsOverride,_that.createdAt,_that.updatedAt,_that.deletedAt,_that.rev,_that.encryptedFieldsLoaded);case _:
   return null;
 
 }
@@ -233,7 +234,7 @@ return $default(_that.id,_that.name,_that.categoryId,_that.roomId,_that.responsi
 
 
 class _Item extends Item {
-  const _Item({required this.id, required this.name, this.categoryId, this.roomId, this.responsibleMemberId, this.brand, this.model, this.serial, this.barcode, this.purchaseDate, this.price, this.retailer, this.invoiceNo, this.warranty, this.notes, this.remindersEnabled = true,  List<int>? reminderOffsetsOverride, this.createdAt, this.updatedAt, this.deletedAt, this.rev = 0, this.encryptedFieldsLoaded = true}): _reminderOffsetsOverride = reminderOffsetsOverride,super._();
+  const _Item({required this.id, required this.name, this.categoryId, this.roomId, this.responsibleMemberId, this.brand, this.model, this.serial, this.barcode, this.purchaseDate, this.price, this.retailer, this.invoiceNo, this.warranty, this.notes,  List<Coverage> coverages = const <Coverage>[], this.remindersEnabled = true,  List<int>? reminderOffsetsOverride, this.createdAt, this.updatedAt, this.deletedAt, this.rev = 0, this.encryptedFieldsLoaded = true}): _coverages = coverages,_reminderOffsetsOverride = reminderOffsetsOverride,super._();
   
 
 @override final  String id;
@@ -251,6 +252,13 @@ class _Item extends Item {
 @override final  String? invoiceNo;
 @override final  WarrantyPeriod? warranty;
 @override final  String? notes;
+ final  List<Coverage> _coverages;
+@override@JsonKey() List<Coverage> get coverages {
+  if (_coverages is EqualUnmodifiableListView) return _coverages;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_coverages);
+}
+
 @override@JsonKey() final  bool remindersEnabled;
  final  List<int>? _reminderOffsetsOverride;
 @override List<int>? get reminderOffsetsOverride {
@@ -277,18 +285,18 @@ _$ItemCopyWith<_Item> get copyWith => __$ItemCopyWithImpl<_Item>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Item&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.responsibleMemberId, responsibleMemberId) || other.responsibleMemberId == responsibleMemberId)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.purchaseDate, purchaseDate) || other.purchaseDate == purchaseDate)&&(identical(other.price, price) || other.price == price)&&(identical(other.retailer, retailer) || other.retailer == retailer)&&(identical(other.invoiceNo, invoiceNo) || other.invoiceNo == invoiceNo)&&(identical(other.warranty, warranty) || other.warranty == warranty)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.remindersEnabled, remindersEnabled) || other.remindersEnabled == remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsetsOverride, _reminderOffsetsOverride)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.rev, rev) || other.rev == rev)&&(identical(other.encryptedFieldsLoaded, encryptedFieldsLoaded) || other.encryptedFieldsLoaded == encryptedFieldsLoaded));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Item&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.responsibleMemberId, responsibleMemberId) || other.responsibleMemberId == responsibleMemberId)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.barcode, barcode) || other.barcode == barcode)&&(identical(other.purchaseDate, purchaseDate) || other.purchaseDate == purchaseDate)&&(identical(other.price, price) || other.price == price)&&(identical(other.retailer, retailer) || other.retailer == retailer)&&(identical(other.invoiceNo, invoiceNo) || other.invoiceNo == invoiceNo)&&(identical(other.warranty, warranty) || other.warranty == warranty)&&(identical(other.notes, notes) || other.notes == notes)&&const DeepCollectionEquality().equals(other.coverages, _coverages)&&(identical(other.remindersEnabled, remindersEnabled) || other.remindersEnabled == remindersEnabled)&&const DeepCollectionEquality().equals(other.reminderOffsetsOverride, _reminderOffsetsOverride)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt)&&(identical(other.rev, rev) || other.rev == rev)&&(identical(other.encryptedFieldsLoaded, encryptedFieldsLoaded) || other.encryptedFieldsLoaded == encryptedFieldsLoaded));
 }
 
 
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,name,categoryId,roomId,responsibleMemberId,brand,model,serial,barcode,purchaseDate,price,retailer,invoiceNo,warranty,notes,remindersEnabled,const DeepCollectionEquality().hash(_reminderOffsetsOverride),createdAt,updatedAt,deletedAt,rev,encryptedFieldsLoaded]);
+    return Object.hashAll([runtimeType,id,name,categoryId,roomId,responsibleMemberId,brand,model,serial,barcode,purchaseDate,price,retailer,invoiceNo,warranty,notes,const DeepCollectionEquality().hash(_coverages),remindersEnabled,const DeepCollectionEquality().hash(_reminderOffsetsOverride),createdAt,updatedAt,deletedAt,rev,encryptedFieldsLoaded]);
 }
 
 @override
 String toString() {
-    return 'Item(id: $id, name: $name, categoryId: $categoryId, roomId: $roomId, responsibleMemberId: $responsibleMemberId, brand: $brand, model: $model, serial: $serial, barcode: $barcode, purchaseDate: $purchaseDate, price: $price, retailer: $retailer, invoiceNo: $invoiceNo, warranty: $warranty, notes: $notes, remindersEnabled: $remindersEnabled, reminderOffsetsOverride: $reminderOffsetsOverride, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, rev: $rev, encryptedFieldsLoaded: $encryptedFieldsLoaded)';
+    return 'Item(id: $id, name: $name, categoryId: $categoryId, roomId: $roomId, responsibleMemberId: $responsibleMemberId, brand: $brand, model: $model, serial: $serial, barcode: $barcode, purchaseDate: $purchaseDate, price: $price, retailer: $retailer, invoiceNo: $invoiceNo, warranty: $warranty, notes: $notes, coverages: $coverages, remindersEnabled: $remindersEnabled, reminderOffsetsOverride: $reminderOffsetsOverride, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt, rev: $rev, encryptedFieldsLoaded: $encryptedFieldsLoaded)';
 }
 
 
@@ -299,7 +307,7 @@ abstract mixin class _$ItemCopyWith<$Res> implements $ItemCopyWith<$Res> {
   factory _$ItemCopyWith(_Item value, $Res Function(_Item) _then) = __$ItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String? categoryId, String? roomId, String? responsibleMemberId, String? brand, String? model, String? serial, String? barcode, DateTime? purchaseDate, Money? price, String? retailer, String? invoiceNo, WarrantyPeriod? warranty, String? notes, bool remindersEnabled, List<int>? reminderOffsetsOverride, DateTime? createdAt, DateTime? updatedAt, DateTime? deletedAt, int rev, bool encryptedFieldsLoaded
+ String id, String name, String? categoryId, String? roomId, String? responsibleMemberId, String? brand, String? model, String? serial, String? barcode, DateTime? purchaseDate, Money? price, String? retailer, String? invoiceNo, WarrantyPeriod? warranty, String? notes, List<Coverage> coverages, bool remindersEnabled, List<int>? reminderOffsetsOverride, DateTime? createdAt, DateTime? updatedAt, DateTime? deletedAt, int rev, bool encryptedFieldsLoaded
 });
 
 
@@ -316,7 +324,7 @@ class __$ItemCopyWithImpl<$Res>
 
 /// Create a copy of Item
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? responsibleMemberId = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? barcode = freezed,Object? purchaseDate = freezed,Object? price = freezed,Object? retailer = freezed,Object? invoiceNo = freezed,Object? warranty = freezed,Object? notes = freezed,Object? remindersEnabled = null,Object? reminderOffsetsOverride = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? deletedAt = freezed,Object? rev = null,Object? encryptedFieldsLoaded = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? categoryId = freezed,Object? roomId = freezed,Object? responsibleMemberId = freezed,Object? brand = freezed,Object? model = freezed,Object? serial = freezed,Object? barcode = freezed,Object? purchaseDate = freezed,Object? price = freezed,Object? retailer = freezed,Object? invoiceNo = freezed,Object? warranty = freezed,Object? notes = freezed,Object? coverages = null,Object? remindersEnabled = null,Object? reminderOffsetsOverride = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,Object? deletedAt = freezed,Object? rev = null,Object? encryptedFieldsLoaded = null,}) {
   return _then(_Item(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -333,7 +341,8 @@ as Money?,retailer: freezed == retailer ? _self.retailer : retailer // ignore: c
 as String?,invoiceNo: freezed == invoiceNo ? _self.invoiceNo : invoiceNo // ignore: cast_nullable_to_non_nullable
 as String?,warranty: freezed == warranty ? _self.warranty : warranty // ignore: cast_nullable_to_non_nullable
 as WarrantyPeriod?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,remindersEnabled: null == remindersEnabled ? _self.remindersEnabled : remindersEnabled // ignore: cast_nullable_to_non_nullable
+as String?,coverages: null == coverages ? _self._coverages : coverages // ignore: cast_nullable_to_non_nullable
+as List<Coverage>,remindersEnabled: null == remindersEnabled ? _self.remindersEnabled : remindersEnabled // ignore: cast_nullable_to_non_nullable
 as bool,reminderOffsetsOverride: freezed == reminderOffsetsOverride ? _self._reminderOffsetsOverride : reminderOffsetsOverride // ignore: cast_nullable_to_non_nullable
 as List<int>?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable

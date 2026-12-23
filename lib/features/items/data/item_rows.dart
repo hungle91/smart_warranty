@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../../core/db/app_database.dart';
+import '../domain/coverage.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../domain/money.dart';
@@ -48,5 +49,22 @@ Item itemFromRow(
     updatedAt: ms(row.updatedAt),
     deletedAt: row.deletedAt == null ? null : ms(row.deletedAt!),
     rev: row.rev,
+  );
+}
+
+/// Null when the row's kind is one this version does not know.
+Coverage? coverageFromRow(CoverageRow row) {
+  final kind = CoverageKind.fromCode(row.kind);
+  if (kind == null) return null;
+  return Coverage(
+    id: row.id,
+    kind: kind,
+    label: row.label,
+    start: fromEpochDay(row.startDate),
+    end: fromEpochDay(row.endDate),
+    provider: row.provider,
+    cost: row.costMinor == null || row.currency == null
+        ? null
+        : Money(row.costMinor!, row.currency!),
   );
 }

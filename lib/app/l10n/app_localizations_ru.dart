@@ -2832,4 +2832,124 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Добавить расширенную гарантию';
+
+  @override
+  String get coverageAddReturn => 'Добавить срок возврата';
+
+  @override
+  String get coverageKindExtended => 'Расширенная гарантия';
+
+  @override
+  String get coverageKindReturn => 'Срок возврата';
+
+  @override
+  String get coverageNameLabel => 'Название (необязательно)';
+
+  @override
+  String get coverageStartLabel => 'Дата начала';
+
+  @override
+  String get coverageEndLabel => 'Дата окончания';
+
+  @override
+  String get coverageReturnEndLabel => 'Вернуть до';
+
+  @override
+  String get coverageProviderLabel => 'Поставщик (необязательно)';
+
+  @override
+  String get coverageCostLabel => 'Стоимость (необязательно)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count месяца',
+      many: '$count месяцев',
+      few: '$count месяца',
+      one: '$count месяц',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'До $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Действует';
+
+  @override
+  String get coverageStateEnded => 'Истекла';
+
+  @override
+  String get coverageStateUpcoming => 'Ещё не началась';
+
+  @override
+  String get errCoverageEndRequired => 'Выберите дату окончания';
+
+  @override
+  String get errCoverageEndBeforeStart => 'Дата окончания раньше даты начала';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Не более $max покрытий на вещь';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'У этой вещи уже есть срок возврата';
+
+  @override
+  String get detailSectionCoverage => 'Другое покрытие';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Осталось $days дня на возврат',
+      many: 'Осталось $days дней на возврат',
+      few: 'Осталось $days дня на возврат',
+      one: 'Остался $days день на возврат',
+      zero: 'Последний день для возврата',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item можно вернуть до $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Скоро заканчивается срок возврата. Откройте приложение, чтобы посмотреть.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: срок возврата';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

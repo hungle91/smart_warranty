@@ -43,6 +43,7 @@ import '../../scan/presentation/capture_source.dart';
 import '../../scan/providers.dart';
 import '../providers.dart';
 import 'item_delete_flow.dart';
+import 'coverage_text.dart';
 import 'item_detail_widgets.dart';
 import 'item_serial_row.dart';
 import 'item_share_text.dart';
@@ -157,7 +158,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     final locale = Localizations.localeOf(context).languageCode;
     final today = dateOnly(ref.watch(clockProvider)());
     final info = warrantyInfoOf(
-      item.warrantyEnd,
+      item.coverageEnd,
       today,
       expiringSoonDays: ref.watch(expiringSoonDaysProvider),
     );
@@ -325,6 +326,23 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                 DetailInfoRow(label: label, value: value),
             ],
           ),
+          if (item.coverages.isNotEmpty) ...[
+            gap,
+            DetailSection(
+              title: l.detailSectionCoverage,
+              icon: AppIcons.shieldCheck,
+              onAdd: () => edit(ItemField.coverages),
+              rows: [
+                for (final c in item.coverages)
+                  DetailInfoRow(
+                    label: coverageTitle(l, c),
+                    value:
+                        '${coverageRangeText(l, c, locale)}\n'
+                        '${coverageStateText(l, c, today)}',
+                  ),
+              ],
+            ),
+          ],
           gap,
           DetailSection(
             title: l.categoriesAndRooms,
@@ -397,7 +415,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               ListTile(
                 leading: const Icon(AppIcons.bell),
                 title: Text(
-                  item.remindersEnabled || item.warrantyEnd == null
+                  item.remindersEnabled || item.coverageEnd == null
                       ? l.detailRemRow(
                           ref.watch(upcomingRemindersProvider(item.id)),
                         )

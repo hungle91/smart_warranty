@@ -2832,4 +2832,120 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Add extended warranty';
+
+  @override
+  String get coverageAddReturn => 'Add return window';
+
+  @override
+  String get coverageKindExtended => 'Extended warranty';
+
+  @override
+  String get coverageKindReturn => 'Return window';
+
+  @override
+  String get coverageNameLabel => 'Name (optional)';
+
+  @override
+  String get coverageStartLabel => 'Starts on';
+
+  @override
+  String get coverageEndLabel => 'Ends on';
+
+  @override
+  String get coverageReturnEndLabel => 'Return by';
+
+  @override
+  String get coverageProviderLabel => 'Provider (optional)';
+
+  @override
+  String get coverageCostLabel => 'Cost (optional)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Active';
+
+  @override
+  String get coverageStateEnded => 'Ended';
+
+  @override
+  String get coverageStateUpcoming => 'Not started';
+
+  @override
+  String get errCoverageEndRequired => 'Pick an end date';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'The end date is before the start date';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Up to $max coverages per item';
+  }
+
+  @override
+  String get errReturnWindowDuplicate =>
+      'This item already has a return window';
+
+  @override
+  String get detailSectionCoverage => 'Other coverage';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left to return',
+      one: '1 day left to return',
+      zero: 'Last day to return',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item can be returned until $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'A return window is closing soon. Open the app to view.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: return window';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

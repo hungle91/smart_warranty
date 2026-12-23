@@ -2770,4 +2770,105 @@ class AppLocalizationsTh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'เพิ่มการรับประกันเพิ่มเติม';
+
+  @override
+  String get coverageAddReturn => 'เพิ่มกำหนดคืนสินค้า';
+
+  @override
+  String get coverageKindExtended => 'การรับประกันเพิ่มเติม';
+
+  @override
+  String get coverageKindReturn => 'กำหนดคืนสินค้า';
+
+  @override
+  String get coverageNameLabel => 'ชื่อ (ไม่บังคับ)';
+
+  @override
+  String get coverageStartLabel => 'วันที่เริ่ม';
+
+  @override
+  String get coverageEndLabel => 'วันที่สิ้นสุด';
+
+  @override
+  String get coverageReturnEndLabel => 'คืนได้ถึงวันที่';
+
+  @override
+  String get coverageProviderLabel => 'ผู้ให้บริการ (ไม่บังคับ)';
+
+  @override
+  String get coverageCostLabel => 'ค่าใช้จ่าย (ไม่บังคับ)';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count วัน';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count เดือน';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'ถึง $date';
+  }
+
+  @override
+  String get coverageStateActive => 'ยังมีผล';
+
+  @override
+  String get coverageStateEnded => 'สิ้นสุดแล้ว';
+
+  @override
+  String get coverageStateUpcoming => 'ยังไม่เริ่ม';
+
+  @override
+  String get errCoverageEndRequired => 'เลือกวันที่สิ้นสุด';
+
+  @override
+  String get errCoverageEndBeforeStart => 'วันที่สิ้นสุดอยู่ก่อนวันที่เริ่ม';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'สูงสุด $max รายการต่อของหนึ่งชิ้น';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'ของชิ้นนี้มีกำหนดคืนสินค้าแล้ว';
+
+  @override
+  String get detailSectionCoverage => 'ความคุ้มครองอื่น';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'เหลืออีก $days วันในการคืนสินค้า',
+      zero: 'วันสุดท้ายที่คืนสินค้าได้',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item คืนได้ถึงวันที่ $date';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'มีกำหนดคืนสินค้าใกล้หมดเวลา เปิดแอปเพื่อดู';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: กำหนดคืนสินค้า';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

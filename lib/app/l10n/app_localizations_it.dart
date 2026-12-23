@@ -2852,4 +2852,120 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Aggiungi estensione di garanzia';
+
+  @override
+  String get coverageAddReturn => 'Aggiungi termine di reso';
+
+  @override
+  String get coverageKindExtended => 'Estensione di garanzia';
+
+  @override
+  String get coverageKindReturn => 'Termine di reso';
+
+  @override
+  String get coverageNameLabel => 'Nome (facoltativo)';
+
+  @override
+  String get coverageStartLabel => 'Data di inizio';
+
+  @override
+  String get coverageEndLabel => 'Data di fine';
+
+  @override
+  String get coverageReturnEndLabel => 'Reso entro il';
+
+  @override
+  String get coverageProviderLabel => 'Fornitore (facoltativo)';
+
+  @override
+  String get coverageCostLabel => 'Costo (facoltativo)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesi',
+      one: '1 mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Fino al $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Attiva';
+
+  @override
+  String get coverageStateEnded => 'Scaduta';
+
+  @override
+  String get coverageStateUpcoming => 'Non ancora iniziata';
+
+  @override
+  String get errCoverageEndRequired => 'Scegli una data di fine';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'La data di fine precede quella di inizio';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Massimo $max coperture per oggetto';
+  }
+
+  @override
+  String get errReturnWindowDuplicate =>
+      'Questo oggetto ha già un termine di reso';
+
+  @override
+  String get detailSectionCoverage => 'Altre coperture';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Ancora $days giorni per il reso',
+      one: 'Ancora 1 giorno per il reso',
+      zero: 'Ultimo giorno per il reso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item può essere reso fino al $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Un termine di reso sta per scadere. Apri l’app per vederlo.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: termine di reso';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

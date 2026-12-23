@@ -15,6 +15,7 @@ import '../domain/deleted_retention.dart';
 import '../domain/item.dart';
 import '../domain/item_query.dart';
 import '../domain/item_repository.dart';
+import '../domain/coverage.dart';
 import '../domain/warranty_period.dart';
 import 'item_rows.dart';
 
@@ -58,6 +59,7 @@ class DriftItemRepository implements ItemRepository {
     );
     await _db.transaction(() async {
       await _db.into(_db.items).insert(companion);
+      await _writeCoverages(stored);
       await _reminders?.syncItem(item.id);
     });
     await _reminders?.notifyChanged();
@@ -82,6 +84,7 @@ class DriftItemRepository implements ItemRepository {
     await _db.transaction(() async {
       for (final (i, c) in companions.indexed) {
         await _db.into(_db.items).insert(c);
+        await _writeCoverages(items[i].copyWith(updatedAt: now));
         await _reminders?.syncItem(items[i].id);
       }
     });
@@ -125,6 +128,7 @@ class DriftItemRepository implements ItemRepository {
       await (_db.update(
         _db.items,
       )..where((t) => t.id.equals(item.id))).write(companion);
+      await _writeCoverages(stored);
       await _reminders?.syncItem(item.id);
     });
     await _reminders?.notifyChanged();
@@ -137,7 +141,9 @@ class DriftItemRepository implements ItemRepository {
     if (row == null) return const Err(NotFoundFailure('item not found'));
     final crypto = _crypto;
     if (crypto is Err<CryptoService>) return Err(crypto.failure);
-    return _toItem(row, (crypto as Ok<CryptoService>).value);
+    final item = await _toItem(row, (crypto as Ok<CryptoService>).value);
+    if (item is! Ok<Item>) return item;
+    return Ok(_withCoverages(item.value, await _coverages(id)));
   }
 
   @override
@@ -201,18 +207,27 @@ class DriftItemRepository implements ItemRepository {
     final query = _db.select(_db.items)
       ..where((t) => t.id.equals(id) & t.deletedAt.isNull());
     return query.watchSingleOrNull().asyncMap(
-      (row) async => row == null ? null : _toItemLenient(row, service),
+      (row) async => row == null
+          ? null
+          : _withCoverages(
+              await _toItemLenient(row, service),
+              await _coverages(id),
+            ),
     );
   }
 
   @override
-  Stream<List<Item>> watchAll() => _live().watch().map(_listed);
+  Stream<List<Item>> watchAll() => _live().watch().asyncMap(_listed);
 
   @override
   Future<List<Item>> loadFull([ItemQuery? query]) async {
     final service = _cryptoOrNull;
     final rows = await (query == null ? _live() : await _matching(query)).get();
-    return [for (final row in rows) await _toItemLenient(row, service)];
+    final coverages = await _coverages();
+    return [
+      for (final row in rows)
+        _withCoverages(await _toItemLenient(row, service), coverages),
+    ];
   }
 
   SimpleSelectStatement<$ItemsTable, ItemRow> _live() => _db.select(_db.items)
@@ -236,12 +251,12 @@ class DriftItemRepository implements ItemRepository {
         (t) => t.deletedAt.isBiggerThanValue(cutoff.millisecondsSinceEpoch),
       )
       ..orderBy([(t) => OrderingTerm.desc(t.deletedAt)]);
-    return query.watch().map(_listed);
+    return query.watch().asyncMap(_listed);
   }
 
   @override
   Stream<List<Item>> watchList(ItemQuery q) async* {
-    yield* (await _matching(q)).watch().map(_listed);
+    yield* (await _matching(q)).watch().asyncMap(_listed);
   }
 
   Future<SimpleSelectStatement<$ItemsTable, ItemRow>> _matching(
@@ -291,12 +306,12 @@ class DriftItemRepository implements ItemRepository {
     final day = toEpochDay(today);
     final total = i.id.count();
     final active = i.id.count(
-      filter: i.warrantyEnd.isBiggerThanValue(day + expiringSoonDays),
+      filter: i.coverageEnd.isBiggerThanValue(day + expiringSoonDays),
     );
     final soon = i.id.count(
-      filter: i.warrantyEnd.isBetweenValues(day, day + expiringSoonDays),
+      filter: i.coverageEnd.isBetweenValues(day, day + expiringSoonDays),
     );
-    final expired = i.id.count(filter: i.warrantyEnd.isSmallerThanValue(day));
+    final expired = i.id.count(filter: i.coverageEnd.isSmallerThanValue(day));
     final query = _db.selectOnly(i)
       ..addColumns([total, active, soon, expired])
       ..where(i.deletedAt.isNull());
@@ -332,9 +347,9 @@ class DriftItemRepository implements ItemRepository {
     int soonDays,
   ) => switch (status) {
     StatusFilter.all => const Constant(true),
-    StatusFilter.active => t.warrantyEnd.isBiggerThanValue(today + soonDays),
-    StatusFilter.expired => t.warrantyEnd.isSmallerThanValue(today),
-    StatusFilter.expiringSoon => t.warrantyEnd.isBetweenValues(
+    StatusFilter.active => t.coverageEnd.isBiggerThanValue(today + soonDays),
+    StatusFilter.expired => t.coverageEnd.isSmallerThanValue(today),
+    StatusFilter.expiringSoon => t.coverageEnd.isBetweenValues(
       today,
       today + soonDays,
     ),
@@ -367,19 +382,19 @@ class DriftItemRepository implements ItemRepository {
         SortMode.expiry => [
           (t) => OrderingTerm.asc(
             CustomExpression<int>(
-              'CASE WHEN warranty_end IS NULL THEN ${ExpiryGroup.noDate.index} '
-              'WHEN warranty_end > ${today + soonDays} '
+              'CASE WHEN coverage_end IS NULL THEN ${ExpiryGroup.noDate.index} '
+              'WHEN coverage_end > ${today + soonDays} '
               'THEN ${ExpiryGroup.active.index} '
-              'WHEN warranty_end >= ${today - attentionGraceDays} '
+              'WHEN coverage_end >= ${today - attentionGraceDays} '
               'THEN ${ExpiryGroup.attention.index} '
               'ELSE ${ExpiryGroup.expired.index} END',
             ),
           ),
-          (t) => OrderingTerm.asc(t.warrantyEnd.isSmallerThanValue(today)),
+          (t) => OrderingTerm.asc(t.coverageEnd.isSmallerThanValue(today)),
           (t) => OrderingTerm.asc(
             CustomExpression<int>(
-              'CASE WHEN warranty_end >= $today THEN warranty_end '
-              'ELSE -warranty_end END',
+              'CASE WHEN coverage_end >= $today THEN coverage_end '
+              'ELSE -coverage_end END',
             ),
           ),
         ],
@@ -403,10 +418,96 @@ class DriftItemRepository implements ItemRepository {
     ];
   }
 
-  List<Item> _listed(List<ItemRow> rows) => [
-    for (final row in rows)
-      itemFromRow(row).copyWith(encryptedFieldsLoaded: false),
-  ];
+  Future<List<Item>> _listed(List<ItemRow> rows) async {
+    final coverages = await _coverages();
+    return [
+      for (final row in rows)
+        _withCoverages(
+          itemFromRow(row).copyWith(encryptedFieldsLoaded: false),
+          coverages,
+        ),
+    ];
+  }
+
+  static final _knownKinds = [for (final k in CoverageKind.values) k.code];
+
+  SimpleSelectStatement<$CoveragesTable, CoverageRow> _liveCoverages([
+    String? itemId,
+  ]) => _db.select(_db.coverages)
+    ..where(
+      (t) =>
+          t.deletedAt.isNull() &
+          t.kind.isIn(_knownKinds) &
+          (itemId == null ? const Constant(true) : t.itemId.equals(itemId)),
+    )
+    ..orderBy([
+      (t) => OrderingTerm.asc(t.startDate),
+      (t) => OrderingTerm.asc(t.id),
+    ]);
+
+  /// Live coverages by item id. A kind this version does not know is left in
+  /// the table and out of the item.
+  Future<Map<String, List<Coverage>>> _coverages([String? itemId]) async {
+    final byItem = <String, List<Coverage>>{};
+    for (final r in await _liveCoverages(itemId).get()) {
+      byItem.putIfAbsent(r.itemId, () => []).add(coverageFromRow(r)!);
+    }
+    return byItem;
+  }
+
+  Item _withCoverages(Item item, Map<String, List<Coverage>> coverages) =>
+      item.copyWith(coverages: coverages[item.id] ?? const []);
+
+  /// Brings the stored coverages in line with [item]'s and sets its coverage
+  /// end. Runs in the caller's transaction.
+  Future<void> _writeCoverages(Item item) async {
+    final now = item.updatedAt!.millisecondsSinceEpoch;
+    final existing = {
+      for (final r in await _liveCoverages(item.id).get()) r.id: r,
+    };
+    for (final c in item.coverages) {
+      final row = existing.remove(c.id);
+      if (row != null && coverageFromRow(row) == c) continue;
+      final values = CoveragesCompanion(
+        kind: Value(c.kind.code),
+        label: Value(c.label),
+        startDate: Value(toEpochDay(c.start)),
+        endDate: Value(toEpochDay(c.end)),
+        provider: Value(c.provider),
+        costMinor: Value(c.cost?.minor),
+        currency: Value(c.cost?.currency),
+        updatedAt: Value(now),
+        deletedAt: const Value(null),
+      );
+      if (row == null) {
+        // A draft can name a coverage that was dropped since: it comes back.
+        await _db
+            .into(_db.coverages)
+            .insertOnConflictUpdate(
+              values.copyWith(
+                id: Value(c.id),
+                itemId: Value(item.id),
+                createdAt: Value(now),
+              ),
+            );
+      } else {
+        await (_db.update(_db.coverages)..where((t) => t.id.equals(c.id)))
+            .write(values.copyWith(rev: Value(row.rev + 1)));
+      }
+    }
+    for (final gone in existing.values) {
+      await (_db.update(
+        _db.coverages,
+      )..where((t) => t.id.equals(gone.id))).write(
+        CoveragesCompanion(
+          deletedAt: Value(now),
+          updatedAt: Value(now),
+          rev: Value(gone.rev + 1),
+        ),
+      );
+    }
+    await _db.refreshCoverageEnd(item.id);
+  }
 
   @override
   Future<Result<void>> softDelete(String id) => _setDeleted(id, deleted: true);

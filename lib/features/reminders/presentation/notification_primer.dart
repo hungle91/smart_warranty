@@ -14,7 +14,7 @@ Future<void> maybeShowNotificationPrimer(
   Item item,
 ) async {
   final settings = ref.read(reminderSettingsProvider);
-  if (item.warrantyEnd == null ||
+  if (item.coverageEnd == null ||
       !item.remindersEnabled ||
       !settings.enabled ||
       ref.read(notificationPrimerProvider)) {

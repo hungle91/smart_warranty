@@ -1,6 +1,8 @@
 import '../../../core/utils/currencies.dart' show maxPriceMinor;
+import 'coverage.dart';
 import 'dates.dart';
 import 'item.dart';
+import 'money.dart';
 import 'warranty_period.dart';
 
 enum ItemError {
@@ -21,6 +23,11 @@ enum ItemError {
   barcodeTooLong,
   invoiceNoTooLong,
   notesTooLong,
+  coverageEndBeforeStart,
+  tooManyCoverages,
+  returnWindowDuplicate,
+  coverageTextTooLong,
+  coverageCostInvalid,
 }
 
 const itemTextLimits = {
@@ -32,6 +39,8 @@ const itemTextLimits = {
   ItemError.invoiceNoTooLong: 64,
   ItemError.notesTooLong: 2000,
 };
+
+final _currencyCode = RegExp(r'^[A-Z]{3}$');
 
 List<ItemError> validateItem(Item item, DateTime today) {
   final errors = <ItemError>[];
@@ -60,7 +69,7 @@ List<ItemError> validateItem(Item item, DateTime today) {
   if (price != null) {
     if (price.minor < 0) errors.add(ItemError.priceNegative);
     if (price.minor > maxPriceMinor) errors.add(ItemError.priceTooLarge);
-    if (!RegExp(r'^[A-Z]{3}$').hasMatch(price.currency)) {
+    if (!_currencyCode.hasMatch(price.currency)) {
       errors.add(ItemError.currencyInvalid);
     }
   }
@@ -75,5 +84,27 @@ List<ItemError> validateItem(Item item, DateTime today) {
       }
     case null:
   }
+
+  final coverages = item.coverages;
+  bool any(bool Function(Coverage) test) => coverages.any(test);
+  if (any((c) => dateOnly(c.end).isBefore(dateOnly(c.start)))) {
+    errors.add(ItemError.coverageEndBeforeStart);
+  }
+  if (coverages.length > maxCoveragesPerItem) {
+    errors.add(ItemError.tooManyCoverages);
+  }
+  if (coverages.where((c) => c.kind == CoverageKind.returnWindow).length > 1) {
+    errors.add(ItemError.returnWindowDuplicate);
+  }
+  bool tooLong(String? text) => (text?.trim().length ?? 0) > coverageTextLimit;
+  if (any((c) => tooLong(c.label) || tooLong(c.provider))) {
+    errors.add(ItemError.coverageTextTooLong);
+  }
+  bool badCost(Money? cost) =>
+      cost != null &&
+      (cost.minor < 0 ||
+          cost.minor > maxPriceMinor ||
+          !_currencyCode.hasMatch(cost.currency));
+  if (any((c) => badCost(c.cost))) errors.add(ItemError.coverageCostInvalid);
   return errors;
 }

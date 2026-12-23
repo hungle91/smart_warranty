@@ -45,6 +45,7 @@ import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../providers.dart';
 import 'code_field_input.dart';
+import 'coverage_form_section.dart';
 import 'item_error_text.dart';
 import 'item_saved.dart';
 import '../../warranty/providers.dart';
@@ -767,6 +768,22 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
               },
             ),
           ),
+        KeyedSubtree(
+          key: _keys[ItemField.coverages],
+          child: CoverageFormSection(
+            coverages: v.coverages,
+            purchaseDate: v.purchaseDate,
+            warrantyEnd: end,
+            today: today,
+            currency: v.currency,
+            locale: _locale,
+            error: err(ItemField.coverages),
+            onChanged: (list) {
+              ctrl.update((x) => x.copyWith(coverages: list));
+              ctrl.touch(ItemField.coverages);
+            },
+          ),
+        ),
       ],
     );
     final reminders = FormCard(

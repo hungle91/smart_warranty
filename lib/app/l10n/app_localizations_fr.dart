@@ -2865,4 +2865,113 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Ajouter une extension de garantie';
+
+  @override
+  String get coverageAddReturn => 'Ajouter un délai de retour';
+
+  @override
+  String get coverageKindExtended => 'Extension de garantie';
+
+  @override
+  String get coverageKindReturn => 'Délai de retour';
+
+  @override
+  String get coverageNameLabel => 'Nom (facultatif)';
+
+  @override
+  String get coverageStartLabel => 'Date de début';
+
+  @override
+  String get coverageEndLabel => 'Date de fin';
+
+  @override
+  String get coverageReturnEndLabel => 'Retour possible jusqu’au';
+
+  @override
+  String get coverageProviderLabel => 'Fournisseur (facultatif)';
+
+  @override
+  String get coverageCostLabel => 'Coût (facultatif)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count mois';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Jusqu’au $date';
+  }
+
+  @override
+  String get coverageStateActive => 'En cours';
+
+  @override
+  String get coverageStateEnded => 'Terminée';
+
+  @override
+  String get coverageStateUpcoming => 'Pas encore commencée';
+
+  @override
+  String get errCoverageEndRequired => 'Choisissez une date de fin';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'La date de fin précède la date de début';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return '$max couvertures au maximum par objet';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'Cet objet a déjà un délai de retour';
+
+  @override
+  String get detailSectionCoverage => 'Autres couvertures';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Encore $days jours pour le retour',
+      one: 'Encore 1 jour pour le retour',
+      zero: 'Dernier jour pour le retour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item peut être retourné jusqu’au $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Un délai de retour expire bientôt. Ouvrez l’application pour le consulter.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item : délai de retour';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

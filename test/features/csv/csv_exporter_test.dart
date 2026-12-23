@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/features/csv/domain/csv_exporter.dart';
+import 'package:smart_warranty/features/items/domain/coverage.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -53,6 +54,29 @@ void main() {
       _lines(csv)[1],
       'a1,Laptop,Laptop,Office,Mum,Dell,,,,2025-12-31,1299.99,USD,,,24,2027-12-31,'
       'active,',
+    );
+  });
+
+  test('the status follows the coverage end, the end stays the warranty', () {
+    final csv = _export([
+      Item(
+        id: 'a1',
+        name: 'Laptop',
+        purchaseDate: DateTime.utc(2024, 1, 31),
+        warranty: const WarrantyMonths(12),
+        coverages: [
+          Coverage(
+            id: 'c',
+            kind: CoverageKind.extendedWarranty,
+            start: DateTime.utc(2025, 2, 1),
+            end: DateTime.utc(2028, 1, 31),
+          ),
+        ],
+      ),
+    ]);
+    expect(
+      _lines(csv)[1],
+      'a1,Laptop,,,,,,,,2024-01-31,,,,,12,2025-01-31,active,',
     );
   });
 
