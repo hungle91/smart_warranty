@@ -290,6 +290,57 @@ void main() {
         ItemsCompanion(responsibleMemberId: Value(memberId)),
       );
 
+  Future<void> addCoverage(
+    _Env env,
+    String id,
+    String itemId, {
+    required int end,
+    int? deletedAt,
+  }) async {
+    await env.db
+        .into(env.db.coverages)
+        .insert(
+          CoveragesCompanion.insert(
+            id: id,
+            itemId: itemId,
+            kind: 'EXTENDED_WARRANTY',
+            startDate: 1,
+            endDate: end,
+            createdAt: 1,
+            updatedAt: 1,
+            deletedAt: Value(deletedAt),
+          ),
+        );
+    await env.db.refreshCoverageEnd(itemId);
+  }
+
+  test('coverages come back and move the coverage end', () async {
+    final tv = await source.add('TV');
+    await addCoverage(source, _a1, tv.id, end: 30000);
+    await addCoverage(source, _a2, tv.id, end: 40000, deletedAt: 5);
+
+    await restore(await backup(source));
+
+    final coverages = await target.db.select(target.db.coverages).get();
+    expect(
+      [for (final c in coverages) (c.id, c.itemId, c.endDate)],
+      [(_a1, tv.id, 30000)],
+    );
+    final item = await target.db.select(target.db.items).getSingle();
+    expect(item.coverageEnd, 30000);
+  });
+
+  test('restoring twice does not double the coverages', () async {
+    final tv = await source.add('TV');
+    await addCoverage(source, _a1, tv.id, end: 30000);
+    final file = await backup(source);
+
+    await restore(file);
+    await restore(await backup(source));
+
+    expect(await target.db.select(target.db.coverages).get(), hasLength(1));
+  });
+
   test('members come back, matched by name against local ones', () async {
     await addMember(source, 'm1', 'Mum');
     await addMember(source, 'm2', 'Dad');
@@ -1096,6 +1147,82 @@ void main() {
       final summary = (result as Ok<RestoreSummary>).value;
       expect([summary.replaced, summary.damaged], [0, 1]);
       expect((await target.items.get(_i1) as Ok<Item>).value.name, 'Local');
+    });
+
+    test('a backup from before coverages still restores', () async {
+      final f = await handmade(
+        {'schemaVersion': 7},
+        {
+          'data/items.jsonl': itemLine(_i1, {
+            'warrantyEnd': 20000,
+            'categoryId': 'c',
+            'roomId': 'r',
+            'responsibleMemberId': 'm',
+          }),
+          'data/categories.jsonl': utf8.encode(
+            jsonEncode({
+              'id': 'c',
+              'name': 'Bikes',
+              'iconKey': 'k',
+              'isSystem': false,
+              'isHidden': false,
+              'sortOrder': 0,
+              'createdAt': 1,
+            }),
+          ),
+          'data/rooms.jsonl': utf8.encode(
+            jsonEncode({
+              'id': 'r',
+              'name': 'Shed',
+              'iconKey': 'k',
+              'isSystem': false,
+              'isHidden': false,
+              'sortOrder': 0,
+              'createdAt': 1,
+            }),
+          ),
+          'data/household_members.jsonl': utf8.encode(
+            jsonEncode({'id': 'm', 'name': 'Mum', 'createdAt': 1}),
+          ),
+        },
+      );
+      final result = await service(target).apply(await open(f));
+      expect(result, isA<Ok<RestoreSummary>>());
+      final item = await target.db.select(target.db.items).getSingle();
+      expect(
+        (
+          item.coverageEnd,
+          item.categoryId,
+          item.roomId,
+          item.responsibleMemberId,
+        ),
+        (20000, 'c', 'r', 'm'),
+      );
+    });
+
+    test('a coverage of an item that is not there is left out', () async {
+      final f = await handmade({}, {
+        'data/items.jsonl': itemLine(_i1, {}),
+        'data/coverages.jsonl': utf8.encode(
+          [
+            for (final (id, item) in [(_a1, _i1), (_a2, _i2)])
+              jsonEncode({
+                'id': id,
+                'itemId': item,
+                'kind': 'EXTENDED_WARRANTY',
+                'startDate': 1,
+                'endDate': 2,
+                'createdAt': 1,
+                'updatedAt': 1,
+                'rev': 0,
+              }),
+          ].join('\n'),
+        ),
+      });
+      final result = await service(target).apply(await open(f));
+      expect(result, isA<Ok<RestoreSummary>>());
+      final coverages = await target.db.select(target.db.coverages).get();
+      expect([for (final c in coverages) c.id], [_a1]);
     });
 
     test('rows of an older schema go through the migration steps', () async {

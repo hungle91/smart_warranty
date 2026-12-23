@@ -36,6 +36,7 @@ const _keyFields = {
   'items': 'id',
   'reminders': 'id',
   'attachments': 'id',
+  'coverages': 'id',
   'settings': 'key',
 };
 
@@ -43,6 +44,7 @@ final _checks = <String, bool Function(Map<String, dynamic>)>{
   'items': _itemOk,
   'reminders': _reminderOk,
   'attachments': _attachmentOk,
+  'coverages': _coverageOk,
   'household_members': _memberOk,
 };
 
@@ -109,8 +111,22 @@ bool _attachmentOk(Map<String, dynamic> j) {
   return true;
 }
 
+/// An unknown kind stays: a later version of the same schema may have
+/// written it, and the row shows again once the app knows the kind.
+bool _coverageOk(Map<String, dynamic> j) {
+  if (![j['startDate'], j['endDate']].every(_dayInRange) ||
+      ![j['createdAt'], j['updatedAt'], j['deletedAt']].every(_timeInRange)) {
+    return false;
+  }
+  final row = CoverageRow.fromJson(j);
+  return isUuid(row.id) &&
+      row.kind.isNotEmpty &&
+      row.endDate >= row.startDate &&
+      (row.costMinor ?? 0) >= 0;
+}
+
 bool _memberOk(Map<String, dynamic> j) =>
-    _fitsNameCheck(MemberRow.fromJson(j).name, 40);
+    _fitsNameCheck(MemberRow.fromJson({'rev': 0, ...j}).name, 40);
 
 /// Fits the table's CHECK, which measures the name untrimmed and, like
 /// SQLite's length(), only up to the first NUL. A failed insert would roll

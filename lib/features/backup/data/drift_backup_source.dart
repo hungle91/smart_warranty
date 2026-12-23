@@ -89,6 +89,12 @@ class DriftBackupSource implements BackupSource {
               )..where((t) => t.deletedAt.isNull())).get())
               .where((a) => liveIds.contains(a.itemId))
               .toList();
+      final coverages =
+          (await (_db.select(
+            _db.coverages,
+          )..where((t) => t.deletedAt.isNull())).get()).where(
+            (c) => liveIds.contains(c.itemId),
+          );
       final reminders = (await _db.select(_db.reminders).get()).where(
         (r) => r.itemId == null || liveIds.contains(r.itemId),
       );
@@ -140,6 +146,7 @@ class DriftBackupSource implements BackupSource {
                   ),
                 ),
             ],
+            'coverages': [for (final c in coverages) jsonEncode(c.toJson())],
             'reminders': [for (final r in reminders) jsonEncode(r.toJson())],
             'settings': [for (final s in settings) jsonEncode(s.toJson())],
           },

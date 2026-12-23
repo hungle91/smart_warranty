@@ -210,6 +210,38 @@ void main() {
     expect(result.damaged, 4);
   });
 
+  test('coverages that would break the table are dropped', () {
+    Map<String, dynamic> coverage([Map<String, dynamic> extra = const {}]) => {
+      'id': _uuidAt(1),
+      'itemId': _id,
+      'kind': 'EXTENDED_WARRANTY',
+      'startDate': 10,
+      'endDate': 20,
+      'createdAt': 1,
+      'updatedAt': 1,
+      'rev': 0,
+      ...extra,
+    };
+    final kept = [
+      coverage(),
+      coverage({'id': _uuidAt(2), 'kind': 'SOMETHING_NEWER', 'endDate': 10}),
+    ];
+    final result = dropDamagedRows({
+      'coverages': [
+        ...kept,
+        coverage({'label': 'same id again'}),
+        coverage({'id': 'not-a-uuid'}),
+        coverage({'id': _uuidAt(3), 'endDate': 9}),
+        coverage({'id': _uuidAt(4), 'kind': ''}),
+        coverage({'id': _uuidAt(5), 'startDate': 'soon'}),
+        coverage({'id': _uuidAt(6), 'endDate': 99999999}),
+        coverage({'id': _uuidAt(7), 'costMinor': -1}),
+      ],
+    });
+    expect(result.tables['coverages'], kept);
+    expect(result.damaged, 7);
+  });
+
   test('of rows sharing a key the first sound one stays', () {
     final result = dropDamagedRows({
       'items': [

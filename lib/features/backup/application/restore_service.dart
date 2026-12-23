@@ -121,6 +121,9 @@ class RestoreService {
         for (final r in attachmentRows) {
           await db.into(db.attachments).insert(r);
         }
+        for (final r in plan.coverages) {
+          await db.into(db.coverages).insert(r);
+        }
         for (final r in plan.reminders) {
           await db.into(db.reminders).insert(r);
         }
@@ -128,6 +131,7 @@ class RestoreService {
           await db.into(db.settings).insert(r);
         }
         await db.reindexSearchKeys();
+        await db.refreshCoverageEnd();
         await (db.delete(
           db.settings,
         )..where((t) => t.key.equals(keyResetNoticeKey))).go();
@@ -195,7 +199,7 @@ class RestoreService {
     final categories = <CategoriesCompanion>[];
     final seenCategoryNames = {...localCategories.values.nonNulls};
     for (final j in t['categories'] ?? const <Map<String, dynamic>>[]) {
-      final row = CategoryRow.fromJson(j);
+      final row = CategoryRow.fromJson({'rev': 0, ...j});
       if (localCategories.containsKey(row.id)) continue;
       final name = row.name?.toLowerCase();
       if (name != null && seenCategoryNames.contains(name)) {
@@ -212,7 +216,7 @@ class RestoreService {
     final rooms = <RoomsCompanion>[];
     final seenRoomNames = {...localRooms.values.nonNulls};
     for (final j in t['rooms'] ?? const <Map<String, dynamic>>[]) {
-      final row = RoomRow.fromJson(j);
+      final row = RoomRow.fromJson({'rev': 0, ...j});
       if (localRooms.containsKey(row.id)) continue;
       final name = row.name?.toLowerCase();
       if (name != null && seenRoomNames.contains(name)) {
@@ -232,7 +236,7 @@ class RestoreService {
     final memberMap = <String, String>{};
     final members = <HouseholdMembersCompanion>[];
     for (final j in t['household_members'] ?? const <Map<String, dynamic>>[]) {
-      final row = MemberRow.fromJson(j);
+      final row = MemberRow.fromJson({'rev': 0, ...j});
       if (localMembers.containsKey(row.id)) continue;
       final name = row.name.toLowerCase();
       final same = localMembers.entries.where((e) => e.value == name);
@@ -332,6 +336,15 @@ class RestoreService {
     };
     skippedItems += repairable.length - repaired.length;
 
+    final localCoverages = {
+      for (final r in await db.select(db.coverages).get()) r.id,
+    };
+    final coverages = <CoveragesCompanion>[
+      for (final j in t['coverages'] ?? const <Map<String, dynamic>>[])
+        if (!localCoverages.contains(j['id']) && itemIds.contains(j['itemId']))
+          CoverageRow.fromJson(j).toCompanion(false),
+    ];
+
     final reminders = <RemindersCompanion>[
       for (final j in t['reminders'] ?? const <Map<String, dynamic>>[])
         if (!localReminders.contains(j['id']) &&
@@ -356,6 +369,7 @@ class RestoreService {
       skippedItems: skippedItems,
       attachments: attachments,
       skippedAttachments: skippedAttachments,
+      coverages: coverages,
       reminders: reminders,
       settings: settings,
     );
@@ -413,6 +427,7 @@ class _Plan {
     required this.skippedItems,
     required this.attachments,
     required this.skippedAttachments,
+    required this.coverages,
     required this.reminders,
     required this.settings,
   });
@@ -429,6 +444,7 @@ class _Plan {
   final int skippedItems;
   final List<Map<String, dynamic>> attachments;
   final int skippedAttachments;
+  final List<CoveragesCompanion> coverages;
   final List<RemindersCompanion> reminders;
   final List<SettingsCompanion> settings;
 }
