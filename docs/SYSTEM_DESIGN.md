@@ -750,6 +750,17 @@ sequenceDiagram
 
 **iOS (chưa làm).** Share Extension ghi cùng định dạng thư mục vào App Group. Extension không có cách chính thức để tự mở app, nên người dùng có thể mở app muộn hơn nhiều: hằng `sharedFilesMaxAge` phải dài hơn 1 giờ, và nên có hộp chờ trên Trang chủ.
 
+### 6.12. Thêm nhanh theo phòng (`features/items`, #274)
+
+`RoomSweepController` giữ món đang nhập và danh sách id đã thêm trong lượt này; `/item/sweep` có ba trạng thái: chọn phòng, nhập món, tổng kết. Không đổi schema.
+
+- **Lưu.** Mỗi món đi qua `SaveItem`, rồi ảnh được gắn bằng `attachmentStripProvider('sweep')`. Ảnh lỗi không làm mất món.
+- **Ảnh.** Dùng dải ảnh tạm của form thay vì `ItemAttachmentAdder`, vì ảnh có trước món. Khóa `sweep` tách ảnh này khỏi ảnh của form thêm mới.
+- **App bị tắt khi camera đang mở.** `pending_capture` ghi khóa `sweep`; ảnh được lấy lại khi người dùng mở lại trang. Phòng, tên và danh mục của món đó không được giữ.
+- **Giới hạn Free.** Kiểm tra `AddItem` khi mở trang, sau mỗi lần lưu và khi quyền Premium đổi.
+
+**iOS.** Dùng chung toàn bộ phần Dart. Bản iOS cần `NSCameraUsageDescription`. `image_picker` trên iOS không có `getLostData`, nên `retrieveLost()` trả về rỗng.
+
 ---
 
 ## 7. Presentation
@@ -786,7 +797,7 @@ flowchart TB
 
 Route `go_router` (`lib/app/router.dart`):
 - Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
-- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/:id`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
+- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính
@@ -966,5 +977,6 @@ Hướng v2.0 (chưa chốt):
 | FR-18 | `features/share_in`, `ShareActivity.kt` | §6.11 |
 | FR-20 | `features/support_directory` | §6.10 |
 | FR-21 | `features/household` | §4.3 |
+| FR-01 (nhập nhanh, #274) | `features/items` (`RoomSweepController`) | §6.12 |
 | FR-22–25 | `features/onboarding`, `settings` | §7.2 |
 | Premium | `core/entitlements`, `features/paywall` | §5.4, §6.9 |

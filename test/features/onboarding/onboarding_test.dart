@@ -10,6 +10,7 @@ import 'package:smart_warranty/core/utils/money_format.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
+import '../../support/attachment_fakes.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
 
@@ -50,6 +51,7 @@ void main() {
       ProviderScope(
         overrides: [
           ...reminderOverrides(FakeReminderStore()),
+          ...FakeAttachmentBackend().overrides,
           itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
           initialSettingsProvider.overrideWithValue(saved),
           settingsStoreProvider.overrideWithValue(store),
@@ -155,6 +157,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Quick setup'), findsOneWidget);
     expect(store.written['onboarding_done'], isNull);
+  });
+
+  testWidgets('quick setup can go straight to adding room by room', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    for (var i = 0; i < 3; i++) {
+      await tapButton(tester, 'Continue');
+    }
+    await tester.tap(find.text('Add room by room'));
+    await tester.pumpAndSettle();
+    expect(store.written['onboarding_done'], 'true');
+    expect(find.text('Which room are you in?'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text(homeEmpty), findsOneWidget);
+  });
+
+  testWidgets('the empty Home opens adding room by room', (tester) async {
+    await pumpApp(tester, saved: {'onboarding_done': 'true'});
+    await tester.tap(find.text('Add room by room'));
+    await tester.pumpAndSettle();
+    expect(find.text('Which room are you in?'), findsOneWidget);
   });
 
   testWidgets('the empty Home offers a backup below Add item', (tester) async {
