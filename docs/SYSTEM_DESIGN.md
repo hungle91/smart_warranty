@@ -212,8 +212,6 @@ lib/
        (mỗi feature: domain/ application/ data/ presentation/ khi cần, cộng providers.dart)
 ```
 
----
-
 ### 3.5. Chừa chỗ cho iOS
 
 Máy build iOS (Mac mini) đã có nên bản iOS sẽ sớm được triển khai (issue #297). Repo chưa có thư mục `ios/`, và mỗi thay đổi từ nay không được làm việc đó khó hơn:
