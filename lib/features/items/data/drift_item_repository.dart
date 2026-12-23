@@ -273,7 +273,8 @@ class DriftItemRepository implements ItemRepository {
             match &
             _statusClause(t, q.status, today, q.expiringSoonDays) &
             _classifierClause(t.categoryId, q.category) &
-            _classifierClause(t.roomId, q.room);
+            _classifierClause(t.roomId, q.room) &
+            _classifierClause(t.responsibleMemberId, q.responsible);
       })
       ..orderBy(
         _ordering(q.sort, q.primaryCurrency, today, q.expiringSoonDays),

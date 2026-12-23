@@ -113,7 +113,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     final narrowedBeyondStatus =
         filters.text.trim().isNotEmpty ||
         filters.category.narrows ||
-        filters.room.narrows;
+        filters.room.narrows ||
+        filters.responsible.narrows;
     final showOverview =
         !narrowedBeyondStatus &&
         list != null &&

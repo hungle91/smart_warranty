@@ -7,6 +7,8 @@ import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/default_currency.dart';
 import '../../../core/providers.dart';
 import '../../warranty/providers.dart';
+import '../../household/providers.dart';
+import '../../household/domain/household_member.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../domain/item_query.dart';
@@ -18,6 +20,7 @@ class HomeFilters {
     this.status = StatusFilter.all,
     this.category = ClassifierChoice.any,
     this.room = ClassifierChoice.any,
+    this.responsible = ClassifierChoice.any,
     this.sort = SortMode.expiry,
     this.clears = 0,
   });
@@ -26,6 +29,7 @@ class HomeFilters {
   final StatusFilter status;
   final ClassifierChoice category;
   final ClassifierChoice room;
+  final ClassifierChoice responsible;
   final SortMode sort;
 
   /// Counts "clear filters" taps so the search box can drop typing that is
@@ -37,6 +41,7 @@ class HomeFilters {
     StatusFilter? status,
     ClassifierChoice? category,
     ClassifierChoice? room,
+    ClassifierChoice? responsible,
     SortMode? sort,
     int? clears,
   }) => HomeFilters(
@@ -44,6 +49,7 @@ class HomeFilters {
     status: status ?? this.status,
     category: category ?? this.category,
     room: room ?? this.room,
+    responsible: responsible ?? this.responsible,
     sort: sort ?? this.sort,
     clears: clears ?? this.clears,
   );
@@ -60,9 +66,26 @@ class HomeFiltersController extends Notifier<HomeFilters> {
   static const sortSettingKey = 'sort_mode';
 
   @override
-  HomeFilters build() => HomeFilters(
-    sort: SortMode.fromCode(ref.read(initialSettingsProvider)[sortSettingKey]),
-  );
+  HomeFilters build() {
+    ref.listen(membersProvider, (_, next) => _dropGoneMember(next.value));
+    return HomeFilters(
+      sort: SortMode.fromCode(
+        ref.read(initialSettingsProvider)[sortSettingKey],
+      ),
+    );
+  }
+
+  /// The chip is hidden while the household is empty, and a deleted member
+  /// matches no item: either would leave a filter nobody can see.
+  void _dropGoneMember(List<HouseholdMember>? members) {
+    final chosen = state.responsible;
+    if (members == null || !chosen.narrows) return;
+    if (members.isNotEmpty &&
+        (chosen.id == null || members.any((m) => m.id == chosen.id))) {
+      return;
+    }
+    state = state.copyWith(responsible: ClassifierChoice.any);
+  }
 
   void setText(String text) => state = state.copyWith(text: text);
 
@@ -72,6 +95,9 @@ class HomeFiltersController extends Notifier<HomeFilters> {
       state = state.copyWith(category: filter);
 
   void setRoom(ClassifierChoice filter) => state = state.copyWith(room: filter);
+
+  void setResponsible(ClassifierChoice filter) =>
+      state = state.copyWith(responsible: filter);
 
   Future<void> setSort(SortMode sort) async {
     state = state.copyWith(sort: sort);
@@ -155,6 +181,7 @@ final itemQueryProvider = Provider<ItemQuery>((ref) {
     status: f.status,
     category: f.category,
     room: f.room,
+    responsible: f.responsible,
     sort: f.sort,
   );
 });

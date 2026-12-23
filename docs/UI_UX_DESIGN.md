@@ -334,7 +334,7 @@ flowchart TB
 | **StatusBadge** | Pill: icon 16 + chữ ("Còn 1 năm 2 tháng", "Còn 12 ngày", "Hết hạn 3 tháng trước", "Chưa có bảo hành") | Màu theo `StatusColors`; Semantics đọc đầy đủ "Bảo hành còn 12 ngày, hết hạn ngày 3 tháng 12" |
 | **WarrantyMeter** | Vòng tiến trình (detail) hiển thị % thời gian bảo hành đã qua + số ngày còn lại ở giữa | Không phải biểu đồ; luôn kèm chữ ngày hết hạn bên dưới |
 | **WarrantyRing** | Vòng chia đoạn ở thẻ Tổng quan bảo hành (Home): % còn hạn ở giữa | Chú giải bên dưới chạm để lọc nhanh (ví dụ "Sắp hết · 3" → list đã lọc) |
-| **FilterChips** | Hàng chip cuộn ngang: Danh mục ▾ · Phòng ▾ · ‹kiểu sắp xếp› ▾ · Còn dài hạn · Sắp hết · Đã hết | Chip trạng thái được chọn có icon check, chạm lần nữa để bỏ lọc; chip Sắp xếp ghi kiểu đang dùng; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
+| **FilterChips** | Hàng chip cuộn ngang: Danh mục ▾ · Phòng ▾ · Người phụ trách ▾ (chỉ hiện khi có thành viên; chọn một) · ‹kiểu sắp xếp› ▾ · Còn dài hạn · Sắp hết · Đã hết | Chip trạng thái được chọn có icon check, chạm lần nữa để bỏ lọc; chip Sắp xếp ghi kiểu đang dùng; chip dropdown mở bottom sheet chọn nhiều; nút "Xóa lọc" xuất hiện khi có lọc |
 | **SearchBar** | M3 `SearchAnchor` ở đầu Home | Gợi ý tìm gần đây; tìm theo tên, brand, model, serial |
 | **AttachmentStrip** | Hàng thumbnail ảnh/hóa đơn + ô "+ Thêm" | Badge "Hóa đơn" trên ảnh loại RECEIPT; PDF hiện icon `FilePdf` + tên file |
 | **FormSection** (`FormCard`) | Card có tiêu đề, biểu tượng tròn cạnh tiêu đề, dòng gợi ý và control ở cuối hàng tiêu đề (đều tùy chọn) | Dùng ở form thêm/sửa và Chi tiết item, cùng tiêu đề và biểu tượng ở cả hai; không thu gọn |

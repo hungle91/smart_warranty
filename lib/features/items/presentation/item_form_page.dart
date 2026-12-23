@@ -1081,7 +1081,12 @@ class _MemberField extends ConsumerWidget {
       label: l.fieldResponsible,
       text: match?.name ?? l.noResponsible,
       onTap: () async {
-        final pick = await showMemberPicker(context, selectedId: selectedId);
+        final pick = await showMemberPicker(
+          context,
+          selected: selectedId == null
+              ? ClassifierChoice.unassigned
+              : ClassifierChoice.only(selectedId!),
+        );
         if (pick != null) onPicked(pick.id);
       },
     );

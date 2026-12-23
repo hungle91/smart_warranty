@@ -37,6 +37,9 @@ void main() {
     await db.customStatement(
       "INSERT INTO rooms (id, name, icon_key, created_at) VALUES ('room1','R1','x',1),('room2','R2','x',1)",
     );
+    await db.customStatement(
+      "INSERT INTO household_members (id, name, created_at) VALUES ('mem1','Lan',1),('mem2','Minh',1)",
+    );
   });
   tearDown(() => db.close());
 
@@ -52,6 +55,7 @@ void main() {
     String currency = 'VND',
     String? category,
     String? room,
+    String? responsible,
   }) async {
     final r = await save(
       Item(
@@ -66,6 +70,7 @@ void main() {
         warranty: warrantyEnd == null ? null : WarrantyUntil(warrantyEnd),
         categoryId: category,
         roomId: room,
+        responsibleMemberId: responsible,
       ),
     );
     return (r as Ok<Item>).value;
@@ -76,6 +81,7 @@ void main() {
     StatusFilter status = StatusFilter.all,
     ClassifierChoice category = ClassifierChoice.any,
     ClassifierChoice room = ClassifierChoice.any,
+    ClassifierChoice responsible = ClassifierChoice.any,
     SortMode sort = SortMode.name,
     int soonDays = 30,
     String primary = 'VND',
@@ -87,6 +93,7 @@ void main() {
     status: status,
     category: category,
     room: room,
+    responsible: responsible,
     sort: sort,
   );
 
@@ -325,6 +332,26 @@ void main() {
 
     test('unassigned room', () async {
       expect(await names(q(room: ClassifierChoice.unassigned)), ['b1', 'none']);
+    });
+  });
+
+  group('responsible person', () {
+    setUp(() async {
+      await add('lan', responsible: 'mem1');
+      await add('minh', responsible: 'mem2');
+      await add('nobody');
+    });
+
+    test('one member', () async {
+      final query = q(responsible: ClassifierChoice.only('mem1'));
+      expect(await names(query), ['lan']);
+      expect(query.isFiltered, isTrue);
+    });
+
+    test('no one assigned', () async {
+      expect(await names(q(responsible: ClassifierChoice.unassigned)), [
+        'nobody',
+      ]);
     });
   });
 

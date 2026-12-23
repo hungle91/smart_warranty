@@ -8,11 +8,13 @@ import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/household/providers.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/home_filter_bar.dart';
+import 'package:smart_warranty/features/items/presentation/home_overview.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
@@ -44,10 +46,12 @@ Item item(
   String? room,
   String? brand,
   DateTime? end,
+  String? responsible,
 }) => Item(
   id: id,
   name: name,
   roomId: room,
+  responsibleMemberId: responsible,
   brand: brand,
   warranty: end == null ? null : WarrantyUntil(end),
 );
@@ -57,6 +61,7 @@ void main() {
 
   late FakeItemRepo repo;
   late FakeSettingsStore settings;
+  late FakeMemberRepo members;
 
   final items = [
     item(
@@ -65,6 +70,7 @@ void main() {
       room: 'sys_room_kitchen',
       brand: 'LG',
       end: DateTime.utc(2026, 6, 25),
+      responsible: 'm0',
     ),
     item(
       'b',
@@ -83,16 +89,22 @@ void main() {
     String locale = 'vi',
     Brightness brightness = Brightness.light,
     double textScale = 1,
+    List<String> household = const [],
   }) async {
     tester.view.physicalSize = const Size(800, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repo = FakeItemRepo(items: list ?? items);
     settings = FakeSettingsStore();
+    members = FakeMemberRepo();
+    for (final name in household) {
+      await members.create(name, null);
+    }
     final overrides = <Override>[
       settingsStoreProvider.overrideWithValue(settings),
       ...FakeAttachmentBackend().overrides,
       itemRepositoryProvider.overrideWithValue(repo),
+      memberRepositoryProvider.overrideWithValue(members),
       draftStoreProvider.overrideWithValue(FakeDraftStore()),
       classifierRepositoryProvider.overrideWith(
         (ref, kind) => FakeClassifierRepo(
@@ -288,6 +300,86 @@ void main() {
       expect(find.widgetWithText(FilterChip, 'Chưa có phòng'), findsOneWidget);
       expect(row('c'), findsOneWidget);
       expect(row('a'), findsNothing);
+    });
+  });
+
+  group('responsible person', () {
+    Finder filterChip(String label) => find.widgetWithText(FilterChip, label);
+
+    Future<void> open(WidgetTester tester, String label) async {
+      await tester.ensureVisible(filterChip(label));
+      await tester.pumpAndSettle();
+      await tester.tap(filterChip(label));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> pick(WidgetTester tester, String label) async {
+      await tester.tap(
+        find.descendant(of: find.byType(ListTile), matching: find.text(label)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('has no chip while the household is empty', (tester) async {
+      await pumpHome(tester);
+      expect(filterChip('Người phụ trách'), findsNothing);
+    });
+
+    testWidgets('one member can be chosen and cleared again', (tester) async {
+      await pumpHome(tester, household: ['Lan']);
+      await open(tester, 'Người phụ trách');
+      expect(find.text('Tạo mới'), findsNothing);
+
+      await pick(tester, 'Lan');
+      expect(lastQuery().responsible, ClassifierChoice.only('m0'));
+      expect(filterChip('Lan'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Người phụ trách, Lan')), findsOne);
+      expect(row('a'), findsOneWidget);
+      expect(row('b'), findsNothing);
+      expect(find.byType(OverviewCard), findsNothing);
+
+      await open(tester, 'Lan');
+      await pick(tester, 'Tất cả');
+      expect(lastQuery().responsible, ClassifierChoice.any);
+      expect(row('b'), findsOneWidget);
+    });
+
+    testWidgets('filters items with no one assigned', (tester) async {
+      await pumpHome(tester, household: ['Lan']);
+      await open(tester, 'Người phụ trách');
+      await pick(tester, 'Chưa có người phụ trách');
+      expect(lastQuery().responsible, ClassifierChoice.unassigned);
+      expect(filterChip('Chưa có người phụ trách'), findsOneWidget);
+      expect(row('b'), findsOneWidget);
+      expect(row('a'), findsNothing);
+    });
+
+    testWidgets('deleting the chosen member shows everything again', (
+      tester,
+    ) async {
+      await pumpHome(tester, household: ['Lan', 'Minh']);
+      await open(tester, 'Người phụ trách');
+      await pick(tester, 'Lan');
+
+      await members.delete('m0');
+      await tester.pumpAndSettle();
+      expect(lastQuery().responsible, ClassifierChoice.any);
+      expect(filterChip('Người phụ trách'), findsOneWidget);
+      expect(row('b'), findsOneWidget);
+    });
+
+    testWidgets('emptying the household drops a "no one" filter', (
+      tester,
+    ) async {
+      await pumpHome(tester, household: ['Lan']);
+      await open(tester, 'Người phụ trách');
+      await pick(tester, 'Chưa có người phụ trách');
+
+      await members.delete('m0');
+      await tester.pumpAndSettle();
+      expect(lastQuery().responsible, ClassifierChoice.any);
+      expect(filterChip('Chưa có người phụ trách'), findsNothing);
+      expect(row('a'), findsOneWidget);
     });
   });
 

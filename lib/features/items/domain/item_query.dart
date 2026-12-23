@@ -98,6 +98,7 @@ class ItemQuery {
     this.status = StatusFilter.all,
     this.category = ClassifierChoice.any,
     this.room = ClassifierChoice.any,
+    this.responsible = ClassifierChoice.any,
     this.sort = SortMode.expiry,
   });
 
@@ -108,13 +109,15 @@ class ItemQuery {
   final StatusFilter status;
   final ClassifierChoice category;
   final ClassifierChoice room;
+  final ClassifierChoice responsible;
   final SortMode sort;
 
   bool get isFiltered =>
       text.trim().isNotEmpty ||
       status != StatusFilter.all ||
       category.narrows ||
-      room.narrows;
+      room.narrows ||
+      responsible.narrows;
 
   @override
   bool operator ==(Object other) =>
@@ -126,6 +129,7 @@ class ItemQuery {
       other.status == status &&
       other.category == category &&
       other.room == room &&
+      other.responsible == responsible &&
       other.sort == sort;
 
   @override
@@ -137,6 +141,7 @@ class ItemQuery {
     status,
     category,
     room,
+    responsible,
     sort,
   );
 }

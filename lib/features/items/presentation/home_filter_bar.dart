@@ -12,6 +12,8 @@ import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/presentation/classifier_picker.dart';
 import '../../taxonomy/providers.dart';
+import '../../household/presentation/member_picker.dart';
+import '../../household/providers.dart';
 import '../application/home_query.dart';
 import '../domain/item_query.dart';
 
@@ -129,6 +131,10 @@ class HomeFilterChips extends ConsumerWidget {
             filter: filters.room,
             onPicked: controller.setRoom,
           ),
+          _ResponsibleChip(
+            filter: filters.responsible,
+            onPicked: controller.setResponsible,
+          ),
           _SortMenu(current: filters.sort, onSelected: controller.setSort),
           _StatusChip(
             label: l.overviewLegendActive,
@@ -229,32 +235,85 @@ class _ClassifierChip extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final all = ref.watch(classifiersProvider((kind, true))).value;
-    final selectedName = _selectedName(l, all);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: Space.sm),
-      child: FilterChip(
-        label: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(selectedName ?? label),
-            const SizedBox(width: Space.xs),
-            const Icon(AppIcons.caretDown, size: 16),
-          ],
-        ),
-        selected: filter.narrows,
-        showCheckmark: false,
-        onSelected: (_) async {
-          final pick = await showClassifierPicker(
-            context,
-            kind: kind,
-            selected: filter,
-            forFilter: true,
-          );
-          if (pick != null) onPicked(pick);
-        },
-      ),
+    return _DropdownChip(
+      label: _selectedName(l, all) ?? label,
+      selected: filter.narrows,
+      onTap: () async {
+        final pick = await showClassifierPicker(
+          context,
+          kind: kind,
+          selected: filter,
+          forFilter: true,
+        );
+        if (pick != null) onPicked(pick);
+      },
     );
   }
+}
+
+class _ResponsibleChip extends ConsumerWidget {
+  const _ResponsibleChip({required this.filter, required this.onPicked});
+
+  final ClassifierChoice filter;
+  final ValueChanged<ClassifierChoice> onPicked;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final members = ref.watch(membersProvider).value ?? const [];
+    if (members.isEmpty) return const SizedBox.shrink();
+    final name = members.where((m) => m.id == filter.id).firstOrNull?.name;
+    return _DropdownChip(
+      label:
+          name ??
+          (filter == ClassifierChoice.unassigned
+              ? l.noResponsible
+              : l.fieldResponsible),
+      // A name alone does not say which filter it is.
+      semanticsLabel: name == null ? null : '${l.fieldResponsible}, $name',
+      selected: filter.narrows,
+      onTap: () async {
+        final pick = await showMemberPicker(
+          context,
+          selected: filter,
+          forFilter: true,
+        );
+        if (pick != null) onPicked(pick);
+      },
+    );
+  }
+}
+
+class _DropdownChip extends StatelessWidget {
+  const _DropdownChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.semanticsLabel,
+  });
+
+  final String label;
+  final String? semanticsLabel;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(end: Space.sm),
+    child: FilterChip(
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label, semanticsLabel: semanticsLabel),
+          const SizedBox(width: Space.xs),
+          const Icon(AppIcons.caretDown, size: 16),
+        ],
+      ),
+      selected: selected,
+      showCheckmark: false,
+      onSelected: (_) => onTap(),
+    ),
+  );
 }
 
 class _SortMenu extends StatelessWidget {

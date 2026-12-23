@@ -182,7 +182,8 @@ class FakeItemRepo implements ItemRepository {
           !f.narrows || f.id == id;
       return statusOk &&
           classifierOk(q.category, i.categoryId) &&
-          classifierOk(q.room, i.roomId);
+          classifierOk(q.room, i.roomId) &&
+          classifierOk(q.responsible, i.responsibleMemberId);
     }
 
     final found = live.where(matches).toList();

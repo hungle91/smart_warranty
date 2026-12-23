@@ -12,33 +12,32 @@ import 'member_error_text.dart';
 
 Future<ClassifierChoice?> showMemberPicker(
   BuildContext context, {
-  String? selectedId,
+  ClassifierChoice selected = ClassifierChoice.unassigned,
+  bool forFilter = false,
 }) => showAppSheet<ClassifierChoice>(
   context: context,
   isScrollControlled: true,
   title: AppLocalizations.of(context).fieldResponsible,
-  builder: (_) => _MemberPickerSheet(selectedId: selectedId),
+  builder: (_) => _MemberPickerSheet(selected: selected, forFilter: forFilter),
 );
 
 class _MemberPickerSheet extends ConsumerWidget {
-  const _MemberPickerSheet({this.selectedId});
+  const _MemberPickerSheet({required this.selected, required this.forFilter});
 
-  final String? selectedId;
+  final ClassifierChoice selected;
+  final bool forFilter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final members = ref.watch(membersProvider).value ?? const [];
-    Widget option(String? id, String label) {
-      final selected = selectedId == id;
+    Widget option(ClassifierChoice choice, String label) {
+      final checked = selected == choice;
       return ListTile(
         title: Text(label),
-        selected: selected,
-        trailing: selected ? const Icon(AppIcons.check) : null,
-        onTap: () => Navigator.pop(
-          context,
-          id == null ? ClassifierChoice.unassigned : ClassifierChoice.only(id),
-        ),
+        selected: checked,
+        trailing: checked ? const Icon(AppIcons.check) : null,
+        onTap: () => Navigator.pop(context, choice),
       );
     }
 
@@ -49,16 +48,19 @@ class _MemberPickerSheet extends ConsumerWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              option(null, l.noResponsible),
-              for (final m in members) option(m.id, m.name),
+              if (forFilter) option(ClassifierChoice.any, l.filterAll),
+              option(ClassifierChoice.unassigned, l.noResponsible),
+              for (final m in members)
+                option(ClassifierChoice.only(m.id), m.name),
             ],
           ),
         ),
-        ListTile(
-          leading: const Icon(AppIcons.plus),
-          title: Text(l.createNew),
-          onTap: () => _create(context, ref),
-        ),
+        if (!forFilter)
+          ListTile(
+            leading: const Icon(AppIcons.plus),
+            title: Text(l.createNew),
+            onTap: () => _create(context, ref),
+          ),
       ],
     );
   }
