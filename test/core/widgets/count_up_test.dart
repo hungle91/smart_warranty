@@ -33,23 +33,31 @@ void main() {
     expect(tester.hasRunningAnimations, isFalse);
   });
 
-  testWidgets('after the first count a new value shows at once', (
-    tester,
-  ) async {
+  testWidgets('the same value again does not replay', (tester) async {
     await pumpIt(tester, 40);
-    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
     await pumpIt(tester, 40);
     expect(find.text('40 items'), findsOneWidget);
-    await pumpIt(tester, 75);
-    expect(find.text('75 items'), findsOneWidget);
     expect(tester.hasRunningAnimations, isFalse);
   });
 
-  testWidgets('a value that changes mid-count shows at once', (tester) async {
+  testWidgets('a new value counts from the old one', (tester) async {
     await pumpIt(tester, 40);
-    await tester.pump(const Duration(milliseconds: 100));
-    await pumpIt(tester, 75);
-    expect(find.text('75 items'), findsOneWidget);
+    await tester.pumpAndSettle();
+    await pumpIt(tester, 80);
+    expect(find.text('40 items'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 150));
+    final shown = tester.widget<Text>(find.byType(Text)).data!;
+    expect(int.parse(shown.split(' ').first), inExclusiveRange(40, 80));
+    await tester.pumpAndSettle();
+    expect(find.text('80 items'), findsOneWidget);
+  });
+
+  testWidgets('Reduce motion shows a new value at once', (tester) async {
+    await pumpIt(tester, 40, reduce: true);
+    await pumpIt(tester, 80, reduce: true);
+    expect(find.text('80 items'), findsOneWidget);
+    expect(tester.hasRunningAnimations, isFalse);
   });
 
   testWidgets('turning Reduce motion off later does not count again', (

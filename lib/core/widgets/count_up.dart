@@ -4,11 +4,11 @@ import '../../app/theme/motion.dart';
 
 const _tabular = TextStyle(fontFeatures: [FontFeature.tabularFigures()]);
 
-/// A whole number that counts up from 0 once, when first shown (design 4.4).
-/// A later [value] shows at once, and so does every value with Reduce motion
-/// on. TalkBack reads only the final value. Money passes minor units and
+/// A whole number that counts up from 0 when first shown, then from the shown
+/// number to each new [value] (design 4.4). With Reduce motion every value shows
+/// at once. TalkBack reads only the final value. Money passes minor units and
 /// formats them in [format].
-class CountUp extends StatefulWidget {
+class CountUp extends StatelessWidget {
   const CountUp({
     super.key,
     required this.value,
@@ -21,39 +21,15 @@ class CountUp extends StatefulWidget {
   final TextStyle? style;
 
   @override
-  State<CountUp> createState() => _CountUpState();
-}
-
-class _CountUpState extends State<CountUp> {
-  bool _done = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (reduceMotion(context)) _done = true;
-  }
-
-  @override
-  void didUpdateWidget(CountUp oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.value != oldWidget.value) _done = true;
-  }
-
-  Text _text(int v) =>
-      Text(widget.format(v), style: widget.style?.merge(_tabular) ?? _tabular);
-
-  @override
   Widget build(BuildContext context) => Semantics(
-    label: widget.format(widget.value),
+    label: format(value),
     excludeSemantics: true,
-    child: _done
-        ? _text(widget.value)
-        : TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: widget.value.toDouble()),
-            duration: motionDuration(context, Motion.page),
-            curve: Motion.curve,
-            onEnd: () => setState(() => _done = true),
-            builder: (_, v, _) => _text(v.round()),
-          ),
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: value.toDouble()),
+      duration: reduceMotion(context) ? Duration.zero : Motion.page,
+      curve: Motion.curve,
+      builder: (_, v, _) =>
+          Text(format(v.round()), style: style?.merge(_tabular) ?? _tabular),
+    ),
   );
 }

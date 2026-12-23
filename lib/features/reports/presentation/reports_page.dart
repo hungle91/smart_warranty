@@ -15,6 +15,7 @@ import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/entitlements/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/count_up.dart';
 import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
@@ -60,6 +61,9 @@ class ReportsPage extends ConsumerWidget {
             ),
             Expanded(
               child: report.when(
+                // A reload (new day, currency) keeps the numbers on screen, so
+                // they count from the old value instead of replaying from 0.
+                skipLoadingOnReload: true,
                 data: (r) => r.itemCount == 0
                     ? EmptyState(
                         icon: AppIcons.chartBar,
@@ -90,17 +94,21 @@ class _Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    // Not a lazy list: that would drop the value card and replay its count.
+    return SingleChildScrollView(
       padding: withBottomInset(context, const EdgeInsets.all(Space.lg)),
-      children: [
-        _ValueCard(report: report),
-        const SizedBox(height: Space.lg),
-        _BreakdownCard(report: report),
-        const SizedBox(height: Space.lg),
-        _TimelineCard(months: report.months),
-        const SizedBox(height: Space.lg),
-        const _ExportButton(),
-      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _ValueCard(report: report),
+          const SizedBox(height: Space.lg),
+          _BreakdownCard(report: report),
+          const SizedBox(height: Space.lg),
+          _TimelineCard(months: report.months),
+          const SizedBox(height: Space.lg),
+          const _ExportButton(),
+        ],
+      ),
     );
   }
 }
@@ -141,16 +149,29 @@ class _ValueCard extends StatelessWidget {
           else
             for (final (i, t) in report.totals.indexed)
               _OneLine(
-                Text(
-                  formatPrice(t.minor, t.currency, locale),
+                key: ValueKey(t.currency),
+                CountUp(
+                  value: t.minor,
+                  format: (v) => formatPrice(v, t.currency, locale),
                   style: (i == 0 ? text.displaySmall : text.headlineSmall)
-                      ?.copyWith(color: on, fontFeatures: _tabular),
+                      ?.copyWith(color: on),
                 ),
               ),
-          Text(
-            '${l.tileItems(report.itemCount)} · '
-            '${l.reportsActive(report.activeCount)}',
-            style: text.bodyMedium?.copyWith(color: on),
+          MergeSemantics(
+            child: Wrap(
+              children: [
+                CountUp(
+                  value: report.itemCount,
+                  format: (v) => '${l.tileItems(v)} · ',
+                  style: text.bodyMedium?.copyWith(color: on),
+                ),
+                CountUp(
+                  value: report.activeCount,
+                  format: l.reportsActive,
+                  style: text.bodyMedium?.copyWith(color: on),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -160,7 +181,7 @@ class _ValueCard extends StatelessWidget {
 
 /// Shrinks a price that does not fit instead of breaking it apart.
 class _OneLine extends StatelessWidget {
-  const _OneLine(this.child);
+  const _OneLine(this.child, {super.key});
 
   final Widget child;
 
@@ -534,13 +555,16 @@ class _TableRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: Space.sm),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: Text(label, style: style)),
-        const SizedBox(width: Space.md),
-        Text(value, style: style),
-      ],
+    child: SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: Space.md,
+        children: [
+          Text(label, style: style),
+          Text(value, style: style),
+        ],
+      ),
     ),
   );
 }

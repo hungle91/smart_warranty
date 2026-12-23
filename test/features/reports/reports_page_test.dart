@@ -16,7 +16,7 @@ import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 class _FakeReports implements ReportRepository {
   _FakeReports(this.snapshot);
 
-  final ReportSnapshot snapshot;
+  ReportSnapshot snapshot;
 
   @override
   Stream<ReportSnapshot> watch({
@@ -62,21 +62,29 @@ Future<void> _pump(
   Entitlement entitlement = Entitlement.free,
   double textScale = 1,
   Brightness brightness = Brightness.light,
+  bool settle = true,
+  bool reduceMotion = false,
+  _FakeReports? reports,
+  DateTime Function()? now,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         entitlementProvider.overrideWith(() => _Entitlement(entitlement)),
         primaryCurrencyProvider.overrideWithValue('VND'),
-        reportRepositoryProvider.overrideWithValue(_FakeReports(snapshot)),
-        clockProvider.overrideWithValue(() => DateTime.utc(2026, 6, 15)),
+        reportRepositoryProvider.overrideWithValue(
+          reports ?? _FakeReports(snapshot),
+        ),
+        clockProvider.overrideWithValue(now ?? () => DateTime.utc(2026, 6, 15)),
       ],
       child: MaterialApp(
         theme: buildTheme(brightness),
         locale: const Locale('en'),
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(textScale),
+            disableAnimations: reduceMotion,
+          ),
           child: child!,
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -85,7 +93,11 @@ Future<void> _pump(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 void main() {
@@ -95,7 +107,8 @@ void main() {
       find.text('Add a purchase price to see total value'),
       findsOneWidget,
     );
-    expect(find.text('3 items · 2 under warranty'), findsOneWidget);
+    expect(find.text('3 items · '), findsOneWidget);
+    expect(find.text('2 under warranty'), findsOneWidget);
   });
 
   testWidgets('one big total per currency', (tester) async {
@@ -111,6 +124,81 @@ void main() {
     expect(find.textContaining('1,500,000'), findsOneWidget);
     expect(find.textContaining('25.00'), findsOneWidget);
     expect(find.text('Add a purchase price to see total value'), findsNothing);
+  });
+
+  testWidgets('totals and counts count up from 0 on first open', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await _pump(
+      tester,
+      _snapshot(totals: const [CurrencyTotal('VND', 1500000)]),
+      settle: false,
+    );
+    expect(find.text('0 items · '), findsOneWidget);
+    expect(find.textContaining('1,500,000'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('1,500,000')), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1,500,000'), findsOneWidget);
+    expect(find.text('3 items · '), findsOneWidget);
+    expect(find.text('2 under warranty'), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('Reduce motion shows the final totals at once', (tester) async {
+    await _pump(
+      tester,
+      _snapshot(totals: const [CurrencyTotal('VND', 1500000)]),
+      settle: false,
+      reduceMotion: true,
+    );
+    expect(find.textContaining('1,500,000'), findsOneWidget);
+    expect(find.text('2 under warranty'), findsOneWidget);
+  });
+
+  testWidgets('a reload does not replay and counts from the old total', (
+    tester,
+  ) async {
+    final reports = _FakeReports(
+      _snapshot(totals: const [CurrencyTotal('VND', 1500000)]),
+    );
+    var now = DateTime.utc(2026, 6, 15);
+    await _pump(tester, reports.snapshot, reports: reports, now: () => now);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(ReportsPage)),
+    );
+
+    now = DateTime.utc(2026, 6, 16);
+    container.invalidate(todayProvider);
+    await tester.pump();
+    expect(find.textContaining('1,500,000'), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    reports.snapshot = _snapshot(totals: const [CurrencyTotal('VND', 2500000)]);
+    now = DateTime.utc(2026, 6, 17);
+    container.invalidate(todayProvider);
+    await tester.pump();
+    await tester.pump();
+    expect(find.textContaining('1,500,000'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2,500,000'), findsOneWidget);
+  });
+
+  testWidgets('scrolling away and back does not replay', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pump(
+      tester,
+      _snapshot(totals: const [CurrencyTotal('VND', 1500000)]),
+      textScale: 2,
+    );
+    final scrollable = find.byType(Scrollable).first;
+    await tester.drag(scrollable, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    await tester.drag(scrollable, const Offset(0, 3000));
+    await tester.pump();
+    expect(find.textContaining('1,500,000'), findsOneWidget);
   });
 
   testWidgets('timeline names the busiest month', (tester) async {
@@ -131,7 +219,16 @@ void main() {
   ) async {
     await _pump(tester, _snapshot(rooms: [_g('secret', 123456789)]));
     expect(find.text('By room'), findsOneWidget);
-    expect(find.text('PRO'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('By room'),
+          matching: find.byType(Card),
+        ),
+        matching: find.text('PRO'),
+      ),
+      findsOneWidget,
+    );
     expect(
       find.text('See what each room is worth with Premium'),
       findsOneWidget,
@@ -276,6 +373,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('View as table'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('View as table'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

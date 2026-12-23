@@ -227,7 +227,7 @@ Component (`lib/core/widgets/`):
 - `PressScale`: thu nhỏ con về 0,95 khi ngón tay đang nhấn (`motion.fast`). Chỉ nghe pointer nên không chặn thao tác. Chỉ dùng cho FAB Home và CTA chính (nút mua, nút chính của onboarding, nút thêm item ở empty state Home); nút Lưu và nút destructive không dùng. Reduce motion: không thu nhỏ.
 - `ToggleIcon`: icon của nút hai trạng thái (hiện/ẩn mật khẩu): crossfade, icon mới xoay từ −1/8 vòng về 0 (`motion.fast`). Reduce motion: chỉ crossfade.
 - Nút Done của reminder: icon tròn chuyển thành tick (`motion.fast`), card trượt ra và co lại (`motion.exit`), rồi mới đánh dấu Done; lỗi thì card hiện lại. Reduce motion: card chỉ mờ dần.
-- `CountUp`: số nguyên (tiền tính bằng minor unit) với hàm format. Chỉ đếm lần đầu từ 0; giá trị đổi sau đó hiện ngay. TalkBack chỉ đọc giá trị cuối; chữ số dùng tabular figures.
+- `CountUp`: số nguyên (tiền tính bằng minor unit) với hàm format. Lần đầu đếm từ 0; giá trị đổi sau đó đếm từ số cũ sang số mới; cùng giá trị thì không đếm lại. TalkBack chỉ đọc giá trị cuối; chữ số dùng tabular figures.
 
 Quy tắc:
 - Không hiệu ứng nào lặp vô hạn (WCAG 2.2.2).
