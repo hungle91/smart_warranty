@@ -4,7 +4,7 @@ Local-first, privacy-first warranty tracker for household items. Store items, re
 
 Released on [Google Play](https://play.google.com/store/apps/details?id=com.xocami.smart_warranty). Website: <https://smart-warranty.xocami.com>.
 
-Flutter app, Android only for now (`minSdk 26`, app id `com.xocami.smart_warranty`). UI languages: 20, English by default (all but English and Vietnamese are machine-translated).
+Flutter app, Android only for now, iOS planned soon (`minSdk 26`, app id `com.xocami.smart_warranty`). UI languages: 20, English by default (all but English and Vietnamese are machine-translated).
 
 ## Features
 
@@ -12,6 +12,7 @@ Flutter app, Android only for now (`minSdk 26`, app id `com.xocami.smart_warrant
 - Warranty status (active, expiring soon, expired, none), search, filters and sort
 - Warranty reminders at 30/7/0 days (configurable, per-item override), custom reminders, snooze and done from the notification
 - On-device receipt OCR (ML Kit) and barcode/QR scan
+- Receive images and PDFs shared from other apps
 - Insurance PDF report, encrypted backup/restore, CSV import/export
 - App Lock (biometric or device passcode), Comfort View, light/dark theme, dynamic color
 - Premium through RevenueCat; no analytics or crash reporting

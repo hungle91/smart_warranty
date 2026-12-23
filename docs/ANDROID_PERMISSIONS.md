@@ -47,6 +47,10 @@ Không có quyền storage, location, `SYSTEM_ALERT_WINDOW` hay `SCHEDULE_EXACT_
 `allowBackup="false"`, `fullBackupContent="false"`, `dataExtractionRules` loại trừ mọi domain,
 `usesCleartextTraffic="false"`, `networkSecurityConfig` cấm cleartext.
 
+## Activity mở cho app khác
+
+`ShareActivity` có `exported="true"` để nhận ảnh và PDF từ bảng chia sẻ (#273). Nó không cần quyền nào: quyền đọc từng URI do app gửi cấp và chỉ có hiệu lực khi activity còn chạy. Activity chỉ nhận `content://`, từ chối `file://`, tối đa 10 file mỗi lượt. File được chép vào `cache/shared_in` và chờ người dùng quyết định trong app, sau App Lock.
+
 ## Plugin không thêm quyền
 
 `device_info_plus` (đọc model và phiên bản Android cho email phản hồi) không thêm quyền vào manifest merged; `android/permissions.allowlist` giữ nguyên.

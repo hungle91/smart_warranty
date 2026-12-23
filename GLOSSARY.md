@@ -20,6 +20,10 @@ _Tránh_: thẻ BH, warranty card
 Một ảnh hoặc PDF gắn vào một Đồ. Hóa đơn và Phiếu bảo hành là hai loại Tệp đính kèm.
 _Tránh_: file, tài liệu
 
+**Lượt chia sẻ** (code: `SharedBatch`):
+Các ảnh hoặc PDF người dùng gửi sang từ một app khác trong một lần. Một Lượt chia sẻ thuộc về một Đồ: Đồ mới hoặc Đồ có sẵn.
+_Tránh_: share, import
+
 **Thành viên gia đình** (code: `HouseholdMember`):
 Một người trong nhà, chỉ lưu trên máy, không phải tài khoản.
 _Tránh_: người dùng, user

@@ -2,7 +2,7 @@
 
 Phiên bản tài liệu: 1.2 (2026-12-23, cập nhật trạng thái phát hành; đối chiếu với code lần cuối sau S6.8)
 Trạng thái: đã phát hành công khai trên [Google Play](https://play.google.com/store/apps/details?id=com.xocami.smart_warranty)
-Nền tảng: Flutter (Android trước, iOS sau)
+Nền tảng: Flutter (hiện chỉ có Android; iOS sẽ sớm triển khai, xem §3.5)
 Nguồn yêu cầu: phân tích KeepSure, My Warranty, Inventar & Garantie (`APK_FEATURE_ANALYSIS.md`, đã xóa, xem git history)
 
 Tài liệu mô tả kiến trúc, dữ liệu, luồng xử lý và quyết định kỹ thuật cho Smart Warranty. Phần nào là **đề xuất thiết kế** thì ghi rõ; phần nào lấy cảm hứng từ app đã phân tích thì có tham chiếu `[app_0X/Kxx|Mxx|Fxx]`.
@@ -73,7 +73,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | FR-15 | Reminder tùy chỉnh: lặp lại, snooze 7 ngày, mark complete | app_01/K11 | Free |
 | FR-16 | Nhà cung cấp dịch vụ theo item; gọi/email nhanh | app_01/K16 | Free (v1.1) |
 | FR-17 | Document scanner cho hóa đơn | app_01/K07 | Free (v1.1) |
-| FR-18 | Nhận ảnh/PDF qua Share intent | app_01/K06 | Free (v1.1) |
+| FR-18 | Nhận ảnh/PDF qua Share intent | app_01/K06 | Free |
 | FR-19 | Value breakdown theo room/category | app_02/M14 | Premium (v1.1) |
 | FR-20 | Danh bạ hỗ trợ chính hãng theo quốc gia | app_01/K17 | Free (v1.2) |
 | FR-21 | Thành viên gia đình và người phụ trách item | app_01/K18 | Free (v1.2) |
@@ -157,7 +157,7 @@ Kiến trúc theo **feature-first + layered** (Presentation → Application → 
 | PDF | `pdf` + `printing` | Tạo PDF bằng Dart thuần |
 | CSV | `csv` | |
 | Zip | `archive` | Gói backup |
-| Share/File | `share_plus`, `file_picker` (SAF), `receive_sharing_intent` (v1.1, chưa có trong `pubspec.yaml`) | |
+| Share/File | `share_plus`, `file_picker` (SAF); nhận chia sẻ bằng `ShareActivity.kt`, không dùng plugin (§6.11) | |
 | Biometric | `local_auth` | |
 | Quyền | `permission_handler` | Quyền camera (`CameraPermissionGate`) |
 | Mở link | `url_launcher` | Terms/Privacy ở paywall, quản lý gói trong Settings |
@@ -211,6 +211,29 @@ lib/
     └── settings/                  # gồm Diagnostics
        (mỗi feature: domain/ application/ data/ presentation/ khi cần, cộng providers.dart)
 ```
+
+---
+
+### 3.5. Chừa chỗ cho iOS
+
+Máy build iOS (Mac mini) đã có nên bản iOS sẽ sớm được triển khai (issue #297). Repo chưa có thư mục `ios/`, và mỗi thay đổi từ nay không được làm việc đó khó hơn:
+
+1. **Nêu rõ iOS trong thiết kế.** Issue, plan và mô tả PR của một tính năng ghi iOS sẽ làm thế nào: dùng chung, cần mã native riêng, hay không có tương đương.
+2. **Mã nền tảng nằm sau một interface.** Domain, Application và Presentation không gọi `MethodChannel`, không kiểm tra `Platform.isAndroid`. Tầng Data giữ phần đó, để iOS chỉ cần thêm một cài đặt.
+3. **Hợp đồng native được ghi lại.** Tên channel, tham số và định dạng file mà Kotlin và Dart trao đổi phải có mô tả ở phía Dart, đủ để viết bản Swift mà không cần đọc Kotlin.
+4. **Plugin mới phải hỗ trợ iOS**, hoặc có phương án thay thế ghi trong PR.
+5. **Giới hạn của nền tảng là tham số, không phải giả định.** Ví dụ thời gian giữ file, số thông báo đang chờ, tần suất tác vụ nền.
+6. **Không đưa khái niệm chỉ có ở Android vào dữ liệu lưu hoặc `.swbackup`** (URI `content://`, đường dẫn tuyệt đối, resource id): bản sao lưu phải khôi phục được giữa hai nền tảng.
+
+Phần Android đang cần bản iOS tương đương:
+
+| Phần | Android | Ghi chú cho iOS |
+|---|---|---|
+| Channel `…/storage` (`freeBytes`, `syncDirectory`, `saveToDocument`) | `MainActivity.kt` | Viết lại bằng Swift |
+| Channel `…/window` (`setSecure`, `copySensitive`, `openSecuritySettings`, `restartApp`) | `MainActivity.kt` | iOS không có `FLAG_SECURE` và không cho app tự khởi động lại; cần thiết kế khác |
+| Channel `…/crypto` (`pbkdf2Sha256`) | `MainActivity.kt` | Đã có bản Dart thuần làm dự phòng |
+| Nhận file chia sẻ | `ShareActivity.kt` | Share Extension + App Group, cùng định dạng thư mục (§6.11) |
+| Job hằng ngày | `workmanager` | iOS không bảo đảm giờ chạy |
 
 ---
 
@@ -483,7 +506,7 @@ flowchart LR
 - **Preview:** luôn giải mã thẳng vào bộ nhớ (`OpenAttachment` → `AttachmentStore.readBytes`, chạy trong isolate), không tạo bản rõ trên đĩa. Chỉ chia sẻ (`AttachmentShareController`) mới giải mã vào `cache/attachment_cache/` và xóa khi rời màn hình xem. Bản sao còn sót (process bị kill) được dọn khi app khởi động và trong job `workmanager` hằng ngày (xem "Thư mục tạm" bên dưới).
 - **Mất DEK** (DB còn nhưng khóa trong Keystore mất): chỉ các field mã hóa (serial, số hóa đơn, ghi chú), tệp đính kèm và bản nháp không đọc được nữa. Home hiện "Mất khóa mã hóa" kèm nút "Đặt lại khóa": `KeyReset` (`lib/features/settings/application/key_reset.dart`) bỏ những gì khóa cũ đã mã hóa, giữ phần dữ liệu thường, rồi lưu khóa mới (làm lại được nếu bị cắt ngang). Sau đó Home gợi ý restore từ backup để điền lại phần đã mất. Đây là trade-off có chủ ý, giống app_01.
 - Mã hóa/giải mã và SHA-256 của tệp đính kèm chạy trong `Isolate.run` (`AttachmentStore`); field ngắn vẫn mã hóa trên main isolate.
-- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `restore`, `ocr` (ảnh đưa vào ML Kit), `share_plus` và `file_picker` (bản sao do plugin tạo). App khởi động thì xóa sạch; job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. `image_picker` ghi thẳng vào gốc cache (`<uuid>….jpg`, `<uuid>/<tên>`), nên cả hai lúc dọn đều xóa mục ở gốc có tên bắt đầu bằng UUID và cũ hơn 1 giờ; lúc khởi động cũng giữ ngưỡng này để `retrieveLostData` còn lấy được ảnh vừa chụp. Picker xóa bản sao của plugin ngay sau khi đọc (`deletePickedCopy`, chỉ xóa đường dẫn nằm trong cache); bản `.swbackup` đã chọn được giữ đến khi rời wizard khôi phục. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
+- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `restore`, `ocr` (ảnh đưa vào ML Kit), `shared_in` (file nhận từ app khác, §6.11), `share_plus` và `file_picker` (bản sao do plugin tạo). App khởi động thì xóa sạch; job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. `image_picker` ghi thẳng vào gốc cache (`<uuid>….jpg`, `<uuid>/<tên>`), nên cả hai lúc dọn đều xóa mục ở gốc có tên bắt đầu bằng UUID và cũ hơn 1 giờ; lúc khởi động cũng giữ ngưỡng này để `retrieveLostData` còn lấy được ảnh vừa chụp. Picker xóa bản sao của plugin ngay sau khi đọc (`deletePickedCopy`, chỉ xóa đường dẫn nằm trong cache); bản `.swbackup` đã chọn được giữ đến khi rời wizard khôi phục. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
 
 Tùy chọn cân nhắc: dùng SQLCipher để mã hóa toàn bộ DB. **Quyết định MVP:** mã hóa theo field + file. Lý do: giữ được search nhanh trên name/brand và không phụ thuộc native SQLCipher. Đánh giá lại ở v2.0.
 
@@ -705,12 +728,28 @@ sequenceDiagram
 - Thay thế cách scrape HTML của app_01/K17. Lý do: dữ liệu ổn định, kiểm duyệt được, không phụ thuộc cấu trúc website hãng.
 - Các action `tel:`, `mailto:`, mở website (`url_launcher`) phải kiểm tra định dạng trước (regex trong `lib/features/support_directory/domain/support_directory.dart`; app_01/K16 không có regex dùng được).
 
-### 6.11. Share intent (v1.1)
+### 6.11. Nhận file chia sẻ (`features/share_in`, #273)
 
-- Android intent-filter `ACTION_SEND` / `ACTION_SEND_MULTIPLE` với `image/*` và `application/pdf`.
-- Chỉ nhận URI `content://`. Kiểm tra MIME bằng `ContentResolver` và giới hạn kích thước 25 MB (app_01/K06).
-- Luồng: chọn "Item mới" (mở form với hóa đơn đã đính kèm và đề nghị OCR) hoặc "Thêm vào item có sẵn".
-- Nếu App Lock bật: xác thực trước, giữ payload trong bộ nhớ đến khi mở khóa.
+**Nhận file (Android).** `ShareActivity` có intent-filter `ACTION_SEND` / `ACTION_SEND_MULTIPLE` với `image/*` và `application/pdf`, không thêm quyền nào. Filter không đặt trên `MainActivity`, vì bảng chia sẻ luôn mở đích trong một task mới: app sẽ có hai Flutter engine và hai kết nối DB. `ShareActivity` chép file vào cache trong lúc quyền đọc URI còn hiệu lực, rồi mở `MainActivity` bằng intent của launcher; camera hoặc bộ chọn ảnh đang mở phía trên vẫn giữ nguyên.
+
+- Chỉ nhận URI `content://`, tối đa 10 file mỗi lượt.
+- Ảnh được chuyển sang JPEG, cạnh dài tối đa 4000 px (nhờ vậy nhận được HEIC). Android 8 giữ nguyên ảnh gốc, nên không nhận HEIC.
+- File khác được chép tối đa 25 MB + 1 byte, để Dart nhận ra file quá lớn.
+
+**Định dạng thư mục (hợp đồng giữa native và Dart).** `cache/shared_in/<millis>_<số file bị bỏ>_<uuid>/<thứ tự>_<tên hiển thị>`. Tên bắt đầu bằng dấu chấm nghĩa là chưa chép xong, hoặc đã được nhận xử lý (`.claimed_`). File rỗng nghĩa là không đọc được. `FolderSharedDrop` đọc thư mục này.
+
+**Hỏi người dùng.** `SharedFilesListener` kiểm tra thư mục khi app mở, khi quay lại, khi mở khóa, khi xong onboarding và khi đổi màn.
+
+- Bảng chọn chỉ hiện ở 4 tab chính và trang chi tiết đồ, khi không có sheet hay hộp thoại nào mở. Ở màn khác, app báo file đang chờ.
+- App đang khóa, chưa xong onboarding hoặc không mở được DB: file nằm yên, không hiện gì.
+- Nhiều lượt được hỏi lần lượt, cũ trước. Người dùng đóng bảng chọn thì file bị xóa ngay.
+- File chưa xử lý được giữ tối đa 1 giờ (`staleTempAge`), rồi được dọn khi mở app hoặc bởi job hằng ngày.
+
+**Tạo đồ mới.** File đầu tiên đi qua OCR như Quick Add; các file còn lại vào cùng form, loại Hóa đơn. Hết lượt quét thì mở thẳng form. "Chụp lại" chỉ thay hóa đơn đã quét.
+
+**Đính vào đồ có sẵn.** Chọn đồ (có tìm kiếm), chọn loại tệp chung cho cả lượt, rồi lưu từng file. Chạm giới hạn Free thì dừng, báo số file đã lưu và mở lối tới Premium.
+
+**iOS (chưa làm).** Share Extension ghi cùng định dạng thư mục vào App Group. Extension không có cách chính thức để tự mở app, nên người dùng có thể mở app muộn hơn nhiều: `FolderSharedDrop.maxAge` và mốc dọn trong `TempDirs` phải dài hơn 1 giờ, và nên có hộp chờ trên Trang chủ.
 
 ---
 
@@ -749,7 +788,7 @@ flowchart TB
 Route `go_router` (`lib/app/router.dart`):
 - Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
 - Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/:id`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
-- Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`. `source=share` dành cho share intent (v1.1).
+- Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính
 
@@ -780,7 +819,7 @@ Route `go_router` (`lib/app/router.dart`):
 | Backup bị sửa hoặc cắt | AEAD theo frame + end frame + sha256 từng file |
 | CSV injection khi mở bằng Excel | Tiền tố `'` cho giá trị nguy hiểm |
 | Deep link độc hại | Chỉ scheme nội bộ; validate ID; không thực thi action ghi từ link |
-| Share intent độc hại (file lớn, MIME giả) | Kiểm tra MIME bằng ContentResolver, giới hạn 25 MB, decode ảnh trong isolate có try/catch |
+| Share intent độc hại (file lớn, MIME giả, `file://` trỏ vào dữ liệu riêng của app) | Chỉ nhận `content://`; tối đa 10 file; ảnh được giải mã và thu nhỏ khi nhận, file khác bị cắt ở 25 MB; Dart kiểm tra lại loại file theo nội dung; decode trong isolate có try/catch |
 | Dữ liệu support directory giả mạo | Chữ ký Ed25519 + chỉ chấp nhận `https` |
 | Log lộ dữ liệu | Logger tự che serial/invoice/notes; ring buffer chỉ nằm cục bộ |
 
@@ -906,6 +945,7 @@ Hướng v2.0 (chưa chốt):
 | ADR-09 | Không analytics, không crash reporting (đã gỡ Firebase) | Firebase Analytics/Crashlytics opt-in (app_01) | Opt-in cho ít dữ liệu và lệch; nhất quán privacy-first, bớt quyền và khai báo Data safety; crash xem qua Play vitals |
 | ADR-10 | Camera hệ thống cho ảnh thường; xin `CAMERA` chỉ khi bấm Quét, qua `CameraPermissionGate` | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
 | ADR-12 | Bảo hành chính ở lại `items`; lớp thêm (bảo hành mở rộng, hạn đổi trả) ở bảng `coverages`, kèm cột suy ra `items.coverage_end` (#272) | Chuyển cả bảo hành chính vào `coverages`; tính Hạn bảo vệ bằng subquery mỗi lần đọc | Không phải migrate dữ liệu người dùng đang có, `.swbackup`/CSV cũ giữ nguyên nghĩa; lọc và sắp xếp vẫn dùng một cột có index |
+| ADR-13 | Nhận file chia sẻ bằng `ShareActivity` riêng, giao file qua một thư mục trong cache (#273) | Filter trên `MainActivity` với `singleTask`; plugin nhận chia sẻ | Không có engine thứ hai, không đóng camera hay paywall đang mở; định dạng thư mục dùng lại được cho Share Extension của iOS |
 | ADR-11 | Premium và giới hạn Free chỉ kiểm tra ở client: cache `entitlement_cache` có hiệu lực tới `expiresAt` + 3 ngày theo đồng hồ máy, trừ khi đồng hồ sớm hơn lần ghi cache cuối (`updatedAt`, giờ máy); "live" chỉ là CustomerInfo có `requestDate` (giờ server) mới hơn bản đã lưu, CustomerInfo SDK phát lại từ cache của nó không hạ được cache; không giới hạn thời gian offline; form thêm item cho qua khi gate lỗi (fail open) | Server xác thực / nguồn giờ tin cậy; giới hạn số ngày offline; fail closed | Local-first, không có server. Chấp nhận: máy root sửa SQLite, lùi đồng hồ vào khoảng giữa `updatedAt` và `expiresAt` (hoặc kéo dài grace 30 ngày của full backup) khi offline; RevenueCat ghi đè khi online. Ngược lại, nếu đồng hồ chạy nhanh lúc ghi cache rồi được chỉnh lại, người đã trả tiền thành Free khi offline tới lần online kế tiếp. Giới hạn offline sẽ hạ người mua gói năm xuống Free oan; fail closed khóa người dùng khi lỗi DB, trong khi tệ nhất chỉ là thêm item thứ 26 (audit #66) |
 
 ---
@@ -924,7 +964,7 @@ Hướng v2.0 (chưa chốt):
 | FR-11 | `features/csv` | §6.7 |
 | FR-12 | `features/lock` | §6.8 |
 | FR-13, 14, 16 | `features/service_history`, `maintenance`, `providers` | §5.3, §4.3 |
-| FR-18 | `features/attachments` (share) | §6.11 |
+| FR-18 | `features/share_in`, `ShareActivity.kt` | §6.11 |
 | FR-20 | `features/support_directory` | §6.10 |
 | FR-21 | `features/household` | §4.3 |
 | FR-22–25 | `features/onboarding`, `settings` | §7.2 |

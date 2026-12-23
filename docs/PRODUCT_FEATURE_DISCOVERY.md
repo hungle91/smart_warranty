@@ -255,6 +255,8 @@ Các cách kiểm chứng rẻ dùng lặp lại trong mục này:
 
 ### P03. Share-to-App và Capture Inbox
 
+> Cập nhật 2026-12-23: phần nhận chia sẻ đã làm cho Android (#273, `SYSTEM_DESIGN.md` §6.11). Hộp chờ chưa làm.
+
 - **Feature Name:** Share-to-App và Capture Inbox (nhận file chia sẻ, hộp chờ xử lý)
 - **Description:** Smart Warranty xuất hiện trong bảng chia sẻ của Android cho ảnh và PDF. Người dùng chia sẻ hóa đơn điện tử từ email, ảnh chụp màn hình đơn hàng online, ảnh từ thư viện vào app, rồi chọn: tạo món mới (có OCR), đính vào món có sẵn, hoặc để vào hộp chờ xử lý sau.
 - **User Problem / User Value:** `[CODE]` App không có intent filter nhận chia sẻ (`android/app/src/main/AndroidManifest.xml`); nguồn `shareIntent` đã khai báo nhưng không dùng (`lib/features/attachments/domain/attachment.dart`). Muốn đưa hóa đơn PDF từ email vào app, người dùng phải lưu file ra máy rồi mở app và chọn lại. `[HYPOTHESIS]` Phần lớn hóa đơn của hàng mua online tồn tại dưới dạng email hoặc ảnh chụp màn hình, không phải giấy. *Kiểm chứng:* V-interview, hỏi "hóa đơn món gần nhất bạn mua đang nằm ở đâu?".
@@ -939,6 +941,8 @@ P16 nấc C, P17 phương án đám mây và P18 **không nằm trong lộ trìn
 - **Rủi ro chính:** trách nhiệm khi sót thông báo; `[CODE]` khớp hãng đang là khớp chính xác sau chuẩn hóa nên model dễ lệch (`lib/features/support_directory/domain/support_directory.dart`).
 
 ### 8.3 Phiên bản iOS
+
+> Cập nhật 2026-12-23: đã có máy build (Mac mini), bản iOS sẽ sớm triển khai. Quy tắc cho các thay đổi từ nay: `SYSTEM_DESIGN.md` §3.5.
 
 - **Ý tưởng:** phát hành trên iOS.
 - **Giá trị tiềm năng:** mở tệp người dùng mới; `[HYPOTHESIS]` người dùng iOS sẵn lòng trả tiền cho app tiện ích hơn. *Cách thử:* V-landing với nút "Báo tôi khi có bản iOS", đếm đăng ký.
