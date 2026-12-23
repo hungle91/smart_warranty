@@ -16,6 +16,7 @@ part 'app_database.g.dart';
     HouseholdMembers,
     Settings,
     Attachments,
+    Coverages,
     Reminders,
     EntitlementCache,
   ],
@@ -23,7 +24,7 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 7;
+  static const latestSchemaVersion = 8;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -104,6 +105,22 @@ class AppDatabase extends _$AppDatabase {
     // Below v5 the table was just created with this column already in it.
     if (from >= 5 && from < 7) {
       await m.addColumn(entitlementCache, entitlementCache.requestDate);
+    }
+    if (from < 8) {
+      await m.createTable(coverages);
+      await m.createIndex(idxCoveragesItemId);
+      await m.addColumn(items, items.coverageEnd);
+      await m.createIndex(idxItemsCoverageEnd);
+      await customStatement('UPDATE items SET coverage_end = warranty_end');
+      await m.addColumn(categories, categories.deletedAt);
+      await m.addColumn(categories, categories.rev);
+      await m.addColumn(rooms, rooms.deletedAt);
+      await m.addColumn(rooms, rooms.rev);
+    }
+    // Below v6 the table was just created with these columns already in it.
+    if (from >= 6 && from < 8) {
+      await m.addColumn(householdMembers, householdMembers.deletedAt);
+      await m.addColumn(householdMembers, householdMembers.rev);
     }
   }
 
@@ -187,6 +204,20 @@ class AppDatabase extends _$AppDatabase {
     }
     return fixed;
   }
+
+  /// Sets `items.coverage_end` of [itemId], or of every item. Anything that
+  /// writes an item's warranty end or its coverages calls this in the same
+  /// transaction.
+  Future<void> refreshCoverageEnd([String? itemId]) => customUpdate(
+    'UPDATE items SET coverage_end = COALESCE('
+    '(SELECT MAX(MAX(c.end_date), COALESCE(items.warranty_end, '
+    'MAX(c.end_date))) FROM coverages c WHERE c.item_id = items.id '
+    "AND c.kind = 'EXTENDED_WARRANTY' AND c.deleted_at IS NULL), "
+    'warranty_end)'
+    '${itemId == null ? '' : ' WHERE id = ?'}',
+    variables: [if (itemId != null) Variable(itemId)],
+    updates: {items},
+  );
 
   Future<Map<String, String>> readSettings() async {
     final rows = await select(settings).get();

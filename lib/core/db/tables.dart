@@ -11,6 +11,8 @@ class Categories extends Table {
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
   IntColumn get maintenanceDefaultDays => integer().nullable()();
   IntColumn get createdAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -26,6 +28,8 @@ class Rooms extends Table {
   BoolColumn get isHidden => boolean().withDefault(const Constant(false))();
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
   IntColumn get createdAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -40,6 +44,8 @@ class HouseholdMembers extends Table {
   )();
   TextColumn get role => text().nullable()();
   IntColumn get createdAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -48,6 +54,7 @@ class HouseholdMembers extends Table {
 @DataClassName('ItemRow')
 @TableIndex(name: 'idx_items_name', columns: {#name})
 @TableIndex(name: 'idx_items_warranty_end', columns: {#warrantyEnd})
+@TableIndex(name: 'idx_items_coverage_end', columns: {#coverageEnd})
 @TableIndex(name: 'idx_items_category_id', columns: {#categoryId})
 @TableIndex(name: 'idx_items_room_id', columns: {#roomId})
 @TableIndex(name: 'idx_items_barcode', columns: {#barcode})
@@ -92,6 +99,11 @@ class Items extends Table {
   TextColumn get searchKey => text().withDefault(const Constant(''))();
   TextColumn get nameKey => text().withDefault(const Constant(''))();
 
+  /// The furthest of [warrantyEnd] and the item's extended warranties, kept
+  /// by `AppDatabase.refreshCoverageEnd`. Status, sorting and reminders read
+  /// this one.
+  IntColumn get coverageEnd => integer().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -123,6 +135,30 @@ class Attachments extends Table {
   TextColumn get sha256 => text()();
   TextColumn get source => text()();
   IntColumn get createdAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('CoverageRow')
+@TableIndex(name: 'idx_coverages_item_id', columns: {#itemId})
+class Coverages extends Table {
+  TextColumn get id => text()();
+  TextColumn get itemId => text().customConstraint(
+    'NOT NULL REFERENCES items(id) ON DELETE CASCADE',
+  )();
+  TextColumn get kind => text()();
+  TextColumn get label => text().nullable()();
+  IntColumn get startDate => integer()();
+  IntColumn get endDate =>
+      integer().customConstraint('NOT NULL CHECK(end_date >= start_date)')();
+  TextColumn get provider => text().nullable()();
+  IntColumn get costMinor => integer().nullable()();
+  TextColumn get currency => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
   IntColumn get deletedAt => integer().nullable()();
   IntColumn get rev => integer().withDefault(const Constant(0))();
 

@@ -107,7 +107,7 @@ class Categories extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -204,7 +204,7 @@ class Rooms extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -267,7 +267,7 @@ class HouseholdMembers extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -300,7 +300,7 @@ class Items extends Table with TableInfo {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES categories(id)ON DELETE SET NULL',
+    $customConstraints: 'REFERENCES categories(id) ON DELETE SET NULL',
   );
   late final GeneratedColumn<String> roomId = GeneratedColumn<String>(
     'room_id',
@@ -308,7 +308,7 @@ class Items extends Table with TableInfo {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES rooms(id)ON DELETE SET NULL',
+    $customConstraints: 'REFERENCES rooms(id) ON DELETE SET NULL',
   );
   late final GeneratedColumn<String> brand = GeneratedColumn<String>(
     'brand',
@@ -425,7 +425,7 @@ class Items extends Table with TableInfo {
         type: DriftSqlType.string,
         requiredDuringInsert: false,
         $customConstraints:
-            'REFERENCES household_members(id)ON DELETE SET NULL',
+            'REFERENCES household_members(id) ON DELETE SET NULL',
       );
   late final GeneratedColumn<int> remindersEnabled = GeneratedColumn<int>(
     'reminders_enabled',
@@ -544,7 +544,7 @@ class Items extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -590,7 +590,7 @@ class Settings extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY("key")'];
+  List<String> get customConstraints => const ['PRIMARY KEY ("key")'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -614,7 +614,7 @@ class Attachments extends Table with TableInfo {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES items(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES items(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> serviceEventId = GeneratedColumn<String>(
     'service_event_id',
@@ -748,7 +748,7 @@ class Attachments extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -772,7 +772,7 @@ class Reminders extends Table with TableInfo {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES items(id)ON DELETE CASCADE',
+    $customConstraints: 'REFERENCES items(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> type = GeneratedColumn<String>(
     'type',
@@ -899,7 +899,7 @@ class Reminders extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -994,7 +994,7 @@ class EntitlementCache extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
