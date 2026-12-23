@@ -5,7 +5,8 @@ import 'package:path_provider/path_provider.dart';
 
 /// Folders under the temp directory that may hold decrypted or exported
 /// copies: shared attachments, report PDFs and CSVs, backups, restore ZIPs,
-/// OCR input, and the copies `share_plus` and `file_picker` make.
+/// OCR input, files shared from other apps, and the copies `share_plus` and
+/// `file_picker` make.
 class TempDirs {
   TempDirs(this.root)
     : attachmentCache = Directory(p.join(root.path, 'attachment_cache')),
@@ -14,7 +15,8 @@ class TempDirs {
       restore = Directory(p.join(root.path, 'restore')),
       ocr = Directory(p.join(root.path, 'ocr')),
       sharePlus = Directory(p.join(root.path, 'share_plus')),
-      filePicker = Directory(p.join(root.path, 'file_picker'));
+      filePicker = Directory(p.join(root.path, 'file_picker')),
+      sharedIn = Directory(p.join(root.path, 'shared_in'));
 
   static Future<TempDirs> current() async =>
       TempDirs(await getTemporaryDirectory());
@@ -28,6 +30,9 @@ class TempDirs {
   final Directory sharePlus;
   final Directory filePicker;
 
+  /// Written by `ShareActivity.kt`, read by `FolderSharedDrop`.
+  final Directory sharedIn;
+
   List<Directory> get all => [
     attachmentCache,
     exports,
@@ -36,14 +41,18 @@ class TempDirs {
     ocr,
     sharePlus,
     filePicker,
+    sharedIn,
   ];
 
   /// Nothing of a previous process is still in use, except a camera photo
-  /// that `retrieveLostData` may still hand back.
+  /// that `retrieveLostData` may still hand back and shared files the user has
+  /// not decided on.
   Future<void> cleanOnStart(DateTime now) async {
     for (final dir in all) {
-      await cleanDir(dir);
+      if (dir != sharedIn) await cleanDir(dir);
     }
+    await cleanDir(sharedIn, where: (n) => n.startsWith(claimedSharePrefix));
+    await cleanDir(sharedIn, olderThan: now.subtract(staleTempAge));
     await _cleanPickerCopies(now);
   }
 
@@ -91,6 +100,9 @@ class TempDirs {
 final _uuidPrefix = RegExp(
   r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',
 );
+
+/// Marks a folder of shared files the running app has taken.
+const claimedSharePrefix = '.claimed_';
 
 const staleTempAge = Duration(hours: 1);
 

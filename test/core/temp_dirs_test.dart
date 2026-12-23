@@ -98,6 +98,21 @@ void main() {
     },
   );
 
+  test('cleanOnStart keeps shared files the user has not decided on', () async {
+    final temp = TempDirs(tmp);
+    void share(String name) =>
+        File(p.join(temp.sharedIn.path, name, '00_a.pdf'))
+            .createSync(recursive: true);
+    share('1_0_new');
+    share('${claimedSharePrefix}2_0_taken');
+    await temp.cleanOnStart(DateTime.now());
+    expect(temp.sharedIn.listSync().map((e) => p.basename(e.path)), [
+      '1_0_new',
+    ]);
+    await temp.cleanOnStart(DateTime.now().add(staleTempAge * 2));
+    expect(temp.sharedIn.listSync(), isEmpty);
+  });
+
   test('TempDirs lists every folder that may hold plaintext', () {
     final dirs = TempDirs(tmp);
     expect(dirs.all.map((d) => p.basename(d.path)), [
@@ -108,6 +123,7 @@ void main() {
       'ocr',
       'share_plus',
       'file_picker',
+      'shared_in',
     ]);
   });
 

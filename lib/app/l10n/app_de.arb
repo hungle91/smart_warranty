@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Letzter Tag für die Rückgabe} =1{Noch 1 Tag für die Rückgabe} other{Noch {days} Tage für die Rückgabe}}",
   "notifReturnBody": "{item} kann bis {date} zurückgegeben werden.",
   "notifHiddenReturnBody": "Eine Rückgabefrist läuft bald ab. Öffnen Sie die App, um sie anzusehen.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Geteilte Dateien",
+  "sharedCount": "Dateien: {count}",
+  "sharedLeftOut": "Ausgelassene Dateien: {count}. Bis zu 10 Bilder oder PDFs pro Vorgang, je 25 MB.",
+  "sharedCreate": "Neuen Gegenstand anlegen",
+  "sharedAttach": "An vorhandenen Gegenstand anhängen",
+  "sharedPickItem": "Gegenstand wählen",
+  "sharedAttachAction": "Anhängen",
+  "sharedWaiting": "Geteilte Dateien warten. Sie erscheinen, sobald Sie hier fertig sind.",
+  "sharedAttached": "An {name} angehängte Dateien: {count}",
+  "sharedAttachedSome": "Angehängte Dateien: {saved} von {total}"
 }

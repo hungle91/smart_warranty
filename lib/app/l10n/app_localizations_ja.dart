@@ -2802,4 +2802,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => '共有されたファイル';
+
+  @override
+  String sharedCount(int count) {
+    return 'ファイル数：$count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return '除外されたファイル：$count。1回の共有につき画像またはPDFを10件まで、各25 MBまでです。';
+  }
+
+  @override
+  String get sharedCreate => '新しいアイテムを作成';
+
+  @override
+  String get sharedAttach => '既存のアイテムに添付';
+
+  @override
+  String get sharedPickItem => 'アイテムを選択';
+
+  @override
+  String get sharedAttachAction => '添付';
+
+  @override
+  String get sharedWaiting => '共有されたファイルが待機中です。ここでの操作が終わると表示されます。';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return '「$name」に添付したファイル：$count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return '添付したファイル：$saved/$total';
+  }
 }

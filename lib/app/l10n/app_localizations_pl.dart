@@ -2953,4 +2953,43 @@ class AppLocalizationsPl extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Udostępnione pliki';
+
+  @override
+  String sharedCount(int count) {
+    return 'Pliki: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Pominięte pliki: $count. Maksymalnie 10 obrazów lub plików PDF naraz, każdy do 25 MB.';
+  }
+
+  @override
+  String get sharedCreate => 'Utwórz nowy przedmiot';
+
+  @override
+  String get sharedAttach => 'Dołącz do istniejącego przedmiotu';
+
+  @override
+  String get sharedPickItem => 'Wybierz przedmiot';
+
+  @override
+  String get sharedAttachAction => 'Dołącz';
+
+  @override
+  String get sharedWaiting =>
+      'Udostępnione pliki czekają. Pojawią się, gdy skończysz tutaj.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'Pliki dołączone do $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Dołączone pliki: $saved z $total';
+  }
 }

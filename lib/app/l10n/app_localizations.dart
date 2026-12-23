@@ -4990,6 +4990,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{start} – {end}'**
   String coverageRange(String start, String end);
+
+  /// No description provided for @sharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared files'**
+  String get sharedTitle;
+
+  /// No description provided for @sharedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Files: {count}'**
+  String sharedCount(int count);
+
+  /// No description provided for @sharedLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Files left out: {count}. Up to 10 images or PDFs per share, 25 MB each.'**
+  String sharedLeftOut(int count);
+
+  /// No description provided for @sharedCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new item'**
+  String get sharedCreate;
+
+  /// No description provided for @sharedAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach to an existing item'**
+  String get sharedAttach;
+
+  /// No description provided for @sharedPickItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item'**
+  String get sharedPickItem;
+
+  /// No description provided for @sharedAttachAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach'**
+  String get sharedAttachAction;
+
+  /// No description provided for @sharedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared files are waiting. They will show once you finish here.'**
+  String get sharedWaiting;
+
+  /// No description provided for @sharedAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Files attached to {name}: {count}'**
+  String sharedAttached(String name, int count);
+
+  /// No description provided for @sharedAttachedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Files attached: {saved} of {total}'**
+  String sharedAttachedSome(int saved, int total);
 }
 
 class _AppLocalizationsDelegate

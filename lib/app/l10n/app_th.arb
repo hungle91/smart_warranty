@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{วันสุดท้ายที่คืนสินค้าได้} other{เหลืออีก {days} วันในการคืนสินค้า}}",
   "notifReturnBody": "{item} คืนได้ถึงวันที่ {date}",
   "notifHiddenReturnBody": "มีกำหนดคืนสินค้าใกล้หมดเวลา เปิดแอปเพื่อดู",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "ไฟล์ที่แชร์",
+  "sharedCount": "จำนวนไฟล์: {count}",
+  "sharedLeftOut": "ไฟล์ที่ข้ามไป: {count} รับได้ครั้งละไม่เกิน 10 รูปภาพหรือ PDF ไฟล์ละไม่เกิน 25 MB",
+  "sharedCreate": "สร้างรายการสิ่งของใหม่",
+  "sharedAttach": "แนบกับรายการสิ่งของที่มีอยู่",
+  "sharedPickItem": "เลือกรายการสิ่งของ",
+  "sharedAttachAction": "แนบ",
+  "sharedWaiting": "มีไฟล์ที่แชร์รออยู่ ไฟล์จะแสดงเมื่อคุณทำรายการที่นี่เสร็จ",
+  "sharedAttached": "ไฟล์ที่แนบกับ {name}: {count}",
+  "sharedAttachedSome": "ไฟล์ที่แนบแล้ว: {saved} จาก {total}"
 }

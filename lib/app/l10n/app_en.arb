@@ -1798,5 +1798,49 @@
         "type": "String"
       }
     }
+  },
+  "sharedTitle": "Shared files",
+  "sharedCount": "Files: {count}",
+  "@sharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedLeftOut": "Files left out: {count}. Up to 10 images or PDFs per share, 25 MB each.",
+  "@sharedLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedCreate": "Create a new item",
+  "sharedAttach": "Attach to an existing item",
+  "sharedPickItem": "Choose an item",
+  "sharedAttachAction": "Attach",
+  "sharedWaiting": "Shared files are waiting. They will show once you finish here.",
+  "sharedAttached": "Files attached to {name}: {count}",
+  "@sharedAttached": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedAttachedSome": "Files attached: {saved} of {total}",
+  "@sharedAttachedSome": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

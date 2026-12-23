@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Hari terakhir untuk pengembalian} other{{days} hari lagi untuk pengembalian}}",
   "notifReturnBody": "{item} dapat dikembalikan sampai {date}.",
   "notifHiddenReturnBody": "Ada batas pengembalian yang segera berakhir. Buka aplikasi untuk melihat.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "File yang dibagikan",
+  "sharedCount": "Jumlah file: {count}",
+  "sharedLeftOut": "File yang dilewati: {count}. Maksimal 10 gambar atau PDF sekali berbagi, masing-masing 25 MB.",
+  "sharedCreate": "Buat barang baru",
+  "sharedAttach": "Lampirkan ke barang yang ada",
+  "sharedPickItem": "Pilih barang",
+  "sharedAttachAction": "Lampirkan",
+  "sharedWaiting": "File yang dibagikan sedang menunggu dan akan muncul setelah Anda selesai di sini.",
+  "sharedAttached": "File yang dilampirkan ke {name}: {count}",
+  "sharedAttachedSome": "File yang dilampirkan: {saved} dari {total}"
 }

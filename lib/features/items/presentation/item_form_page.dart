@@ -256,11 +256,14 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     final failure = await ref
         .read(attachmentStripProvider(widget.base?.id).notifier)
         .addPicked(input, AttachmentKind.receipt);
-    if (failure == null || !mounted) return;
-    showAppSnackBar(
-      ScaffoldMessenger.of(context),
-      attachmentErrorText(AppLocalizations.of(context), failure),
-    );
+    if (!mounted) return;
+    if (failure != null) {
+      showAppSnackBar(
+        ScaffoldMessenger.of(context),
+        attachmentErrorText(AppLocalizations.of(context), failure),
+      );
+    }
+    await attachMore(context, ref, widget.base?.id, capture.more);
   }
 
   /// A second tap would push a second scanner.

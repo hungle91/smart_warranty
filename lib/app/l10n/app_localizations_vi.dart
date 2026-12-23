@@ -2844,4 +2844,43 @@ class AppLocalizationsVi extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Tệp được chia sẻ';
+
+  @override
+  String sharedCount(int count) {
+    return 'Số tệp: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Số tệp bị bỏ qua: $count. Mỗi lần nhận tối đa 10 ảnh hoặc PDF, mỗi tệp 25 MB.';
+  }
+
+  @override
+  String get sharedCreate => 'Tạo đồ mới';
+
+  @override
+  String get sharedAttach => 'Đính vào đồ có sẵn';
+
+  @override
+  String get sharedPickItem => 'Chọn đồ';
+
+  @override
+  String get sharedAttachAction => 'Đính kèm';
+
+  @override
+  String get sharedWaiting =>
+      'Tệp được chia sẻ đang chờ. Tệp sẽ hiện khi bạn xong việc ở đây.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'Số tệp đã đính vào $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Đã đính kèm $saved/$total tệp';
+  }
 }

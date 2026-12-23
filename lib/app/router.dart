@@ -1,4 +1,5 @@
-import 'package:flutter/widgets.dart' show Listenable, ValueNotifier;
+import 'package:flutter/widgets.dart'
+    show Listenable, NavigatorObserver, ValueNotifier;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,6 +34,7 @@ import '../features/settings/presentation/diagnostics_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/support_directory/presentation/support_page.dart';
 import '../features/taxonomy/presentation/classifier_management_page.dart';
+import 'navigator_changes.dart';
 import 'shell/app_shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -41,6 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = createRouter(
     onboardingDone: () => ref.read(onboardingDoneProvider),
     refreshListenable: refresh,
+    observers: [ref.read(navigatorChangesProvider)],
   );
   ref.onDispose(() {
     router.dispose();
@@ -62,7 +65,9 @@ GoRoute _reading({
 GoRouter createRouter({
   bool Function()? onboardingDone,
   Listenable? refreshListenable,
+  List<NavigatorObserver>? observers,
 }) => GoRouter(
+  observers: observers,
   refreshListenable: refreshListenable,
   redirect: (context, state) {
     final done = onboardingDone?.call() ?? true;

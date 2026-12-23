@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Ultimo giorno per il reso} =1{Ancora 1 giorno per il reso} other{Ancora {days} giorni per il reso}}",
   "notifReturnBody": "{item} può essere reso fino al {date}.",
   "notifHiddenReturnBody": "Un termine di reso sta per scadere. Apri l’app per vederlo.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "File condivisi",
+  "sharedCount": "File: {count}",
+  "sharedLeftOut": "File esclusi: {count}. Fino a 10 immagini o PDF per condivisione, 25 MB ciascuno.",
+  "sharedCreate": "Crea un nuovo oggetto",
+  "sharedAttach": "Allega a un oggetto esistente",
+  "sharedPickItem": "Scegli un oggetto",
+  "sharedAttachAction": "Allega",
+  "sharedWaiting": "Ci sono file condivisi in attesa. Appariranno quando avrai finito qui.",
+  "sharedAttached": "File allegati a {name}: {count}",
+  "sharedAttachedSome": "File allegati: {saved} di {total}"
 }

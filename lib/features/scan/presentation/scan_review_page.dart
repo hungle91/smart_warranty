@@ -22,6 +22,7 @@ import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/application/attachment_strip_controller.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
+import '../../attachments/presentation/attachment_strip.dart';
 import '../../items/application/item_form_controller.dart';
 import '../../items/application/item_form_state.dart';
 import '../../items/domain/dates.dart';
@@ -91,6 +92,11 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
       input: input,
     );
     _syncText(initial);
+    if (capture!.more.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => attachMore(context, ref, null, capture.more),
+      );
+    }
   }
 
   @override
@@ -274,9 +280,10 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
             children: [
               _ReceiptImage(
                 image: review.image,
-                thumbnail: strip.staged.isEmpty
-                    ? null
-                    : strip.staged.last.thumbnail,
+                thumbnail: ref
+                    .read(attachmentStripProvider(null).notifier)
+                    .receipt
+                    ?.thumbnail,
                 reading: reading,
               ),
               const SizedBox(height: Space.md),
@@ -298,7 +305,7 @@ class _ScanReviewPageState extends ConsumerState<ScanReviewPage> {
             : PrimaryBar(
                 docked: true,
                 label: l.actionSave,
-                saving: view.saving,
+                saving: view.saving || strip.busy,
                 onPressed: _save,
                 secondaryLabel: l.scanMoreDetails,
                 onSecondary: _openForm,

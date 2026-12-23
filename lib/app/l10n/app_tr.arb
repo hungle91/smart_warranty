@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{İade için son gün} other{İade için {days} gün kaldı}}",
   "notifReturnBody": "{item}, {date} tarihine kadar iade edilebilir.",
   "notifHiddenReturnBody": "Bir iade süresi yakında bitiyor. Görmek için uygulamayı açın.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Paylaşılan dosyalar",
+  "sharedCount": "Dosya sayısı: {count}",
+  "sharedLeftOut": "Atlanan dosyalar: {count}. Her paylaşımda en fazla 10 görsel veya PDF, her biri 25 MB.",
+  "sharedCreate": "Yeni eşya oluştur",
+  "sharedAttach": "Mevcut bir eşyaya ekle",
+  "sharedPickItem": "Eşya seçin",
+  "sharedAttachAction": "Ekle",
+  "sharedWaiting": "Paylaşılan dosyalar bekliyor. Buradaki işiniz bitince gösterilecek.",
+  "sharedAttached": "{name} eşyasına eklenen dosyalar: {count}",
+  "sharedAttachedSome": "Eklenen dosyalar: {saved}/{total}"
 }

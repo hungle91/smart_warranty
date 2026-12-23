@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Laatste dag om te retourneren} =1{Nog 1 dag om te retourneren} other{Nog {days} dagen om te retourneren}}",
   "notifReturnBody": "{item} kan tot {date} worden geretourneerd.",
   "notifHiddenReturnBody": "Een retourtermijn verloopt binnenkort. Open de app om te bekijken.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Gedeelde bestanden",
+  "sharedCount": "Bestanden: {count}",
+  "sharedLeftOut": "Overgeslagen bestanden: {count}. Maximaal 10 afbeeldingen of pdf’s per keer, 25 MB per stuk.",
+  "sharedCreate": "Nieuw item maken",
+  "sharedAttach": "Aan bestaand item toevoegen",
+  "sharedPickItem": "Kies een item",
+  "sharedAttachAction": "Toevoegen",
+  "sharedWaiting": "Er wachten gedeelde bestanden. Ze verschijnen zodra u hier klaar bent.",
+  "sharedAttached": "Bestanden toegevoegd aan {name}: {count}",
+  "sharedAttachedSome": "Toegevoegde bestanden: {saved} van {total}"
 }

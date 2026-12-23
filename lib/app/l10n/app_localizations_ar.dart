@@ -2933,4 +2933,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'الملفات المشارَكة';
+
+  @override
+  String sharedCount(int count) {
+    return 'عدد الملفات: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'الملفات المستبعدة: $count. الحد الأقصى 10 صور أو ملفات PDF في كل مرة، 25 ميغابايت لكل ملف.';
+  }
+
+  @override
+  String get sharedCreate => 'إنشاء غرض جديد';
+
+  @override
+  String get sharedAttach => 'إرفاق بغرض موجود';
+
+  @override
+  String get sharedPickItem => 'اختيار غرض';
+
+  @override
+  String get sharedAttachAction => 'إرفاق';
+
+  @override
+  String get sharedWaiting =>
+      'هناك ملفات مشارَكة في الانتظار. ستظهر عند الانتهاء هنا.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'الملفات المرفقة بـ $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'الملفات المرفقة: $saved من $total';
+  }
 }

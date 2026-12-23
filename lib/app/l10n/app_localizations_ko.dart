@@ -2802,4 +2802,42 @@ class AppLocalizationsKo extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => '공유된 파일';
+
+  @override
+  String sharedCount(int count) {
+    return '파일 수: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return '제외된 파일: $count. 한 번에 이미지 또는 PDF 10개까지, 파일당 25 MB까지 가능합니다.';
+  }
+
+  @override
+  String get sharedCreate => '새 물품 만들기';
+
+  @override
+  String get sharedAttach => '기존 물품에 첨부';
+
+  @override
+  String get sharedPickItem => '물품 선택';
+
+  @override
+  String get sharedAttachAction => '첨부';
+
+  @override
+  String get sharedWaiting => '공유된 파일이 대기 중입니다. 여기서 작업을 마치면 표시됩니다.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return '$name에 첨부된 파일: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return '첨부된 파일: $saved/$total';
+  }
 }

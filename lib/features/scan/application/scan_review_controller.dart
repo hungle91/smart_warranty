@@ -96,7 +96,7 @@ class ScanReviewController extends Notifier<ScanReviewState> {
   /// Swaps the receipt photo and reads it again. Values the user already has
   /// are never overwritten: a different reading becomes a proposal.
   Future<void> retake(PickedInput input) async {
-    final old = ref.read(attachmentStripProvider(null)).staged;
+    final old = _strip.receipt;
     state = state.copyWith(
       image: input,
       phase: ScanPhase.reading,
@@ -107,13 +107,11 @@ class ScanReviewController extends Notifier<ScanReviewState> {
 
   Future<void> _scan(
     PickedInput input, {
-    required List<StagedAttachment>? replacing,
+    required StagedAttachment? replacing,
   }) async {
     if (!ref.mounted) return;
     final generation = ++_generation;
-    for (final s in replacing ?? const <StagedAttachment>[]) {
-      await _strip.removeStaged(s.id);
-    }
+    if (replacing != null) await _strip.removeStaged(replacing.id);
     if (!ref.mounted) return;
     final staging = _strip.addPicked(input, AttachmentKind.receipt);
     var parsed = const ParsedReceipt();

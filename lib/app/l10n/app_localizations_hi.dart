@@ -2891,4 +2891,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'साझा की गई फ़ाइलें';
+
+  @override
+  String sharedCount(int count) {
+    return 'फ़ाइलें: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'छोड़ी गई फ़ाइलें: $count। एक बार में अधिकतम 10 इमेज या PDF, प्रत्येक 25 MB तक।';
+  }
+
+  @override
+  String get sharedCreate => 'नया सामान जोड़ें';
+
+  @override
+  String get sharedAttach => 'मौजूदा सामान में अटैच करें';
+
+  @override
+  String get sharedPickItem => 'सामान चुनें';
+
+  @override
+  String get sharedAttachAction => 'अटैच करें';
+
+  @override
+  String get sharedWaiting =>
+      'साझा की गई फ़ाइलें इंतज़ार में हैं। यहाँ का काम पूरा होने पर वे दिखेंगी।';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return '$name में अटैच की गई फ़ाइलें: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'अटैच की गई फ़ाइलें: $total में से $saved';
+  }
 }

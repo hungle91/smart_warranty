@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Ostatni dzień na zwrot} one{Został {days} dzień na zwrot} few{Zostały {days} dni na zwrot} many{Zostało {days} dni na zwrot} other{Zostało {days} dnia na zwrot}}",
   "notifReturnBody": "{item} można zwrócić do {date}.",
   "notifHiddenReturnBody": "Termin zwrotu wkrótce się kończy. Otwórz aplikację, aby zobaczyć.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Udostępnione pliki",
+  "sharedCount": "Pliki: {count}",
+  "sharedLeftOut": "Pominięte pliki: {count}. Maksymalnie 10 obrazów lub plików PDF naraz, każdy do 25 MB.",
+  "sharedCreate": "Utwórz nowy przedmiot",
+  "sharedAttach": "Dołącz do istniejącego przedmiotu",
+  "sharedPickItem": "Wybierz przedmiot",
+  "sharedAttachAction": "Dołącz",
+  "sharedWaiting": "Udostępnione pliki czekają. Pojawią się, gdy skończysz tutaj.",
+  "sharedAttached": "Pliki dołączone do {name}: {count}",
+  "sharedAttachedSome": "Dołączone pliki: {saved} z {total}"
 }

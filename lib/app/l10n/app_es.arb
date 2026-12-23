@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{Último día para devolver} =1{Queda 1 día para devolver} other{Quedan {days} días para devolver}}",
   "notifReturnBody": "{item} se puede devolver hasta el {date}.",
   "notifHiddenReturnBody": "Un plazo de devolución vence pronto. Abra la aplicación para verlo.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "Archivos compartidos",
+  "sharedCount": "Archivos: {count}",
+  "sharedLeftOut": "Archivos omitidos: {count}. Hasta 10 imágenes o PDF por envío, de 25 MB cada uno.",
+  "sharedCreate": "Crear un artículo nuevo",
+  "sharedAttach": "Adjuntar a un artículo existente",
+  "sharedPickItem": "Elegir un artículo",
+  "sharedAttachAction": "Adjuntar",
+  "sharedWaiting": "Hay archivos compartidos en espera. Aparecerán cuando termines aquí.",
+  "sharedAttached": "Archivos adjuntados a {name}: {count}",
+  "sharedAttachedSome": "Archivos adjuntados: {saved} de {total}"
 }

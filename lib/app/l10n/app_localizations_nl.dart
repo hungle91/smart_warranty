@@ -2959,4 +2959,43 @@ class AppLocalizationsNl extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Gedeelde bestanden';
+
+  @override
+  String sharedCount(int count) {
+    return 'Bestanden: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Overgeslagen bestanden: $count. Maximaal 10 afbeeldingen of pdf’s per keer, 25 MB per stuk.';
+  }
+
+  @override
+  String get sharedCreate => 'Nieuw item maken';
+
+  @override
+  String get sharedAttach => 'Aan bestaand item toevoegen';
+
+  @override
+  String get sharedPickItem => 'Kies een item';
+
+  @override
+  String get sharedAttachAction => 'Toevoegen';
+
+  @override
+  String get sharedWaiting =>
+      'Er wachten gedeelde bestanden. Ze verschijnen zodra u hier klaar bent.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'Bestanden toegevoegd aan $name: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Toegevoegde bestanden: $saved van $total';
+  }
 }

@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{اليوم آخر يوم للإرجاع} one{بقي يوم واحد للإرجاع} two{بقي يومان للإرجاع} few{بقيت {days} أيام للإرجاع} many{بقي {days} يومًا للإرجاع} other{بقي {days} يوم للإرجاع}}",
   "notifReturnBody": "يمكن إرجاع {item} حتى {date}.",
   "notifHiddenReturnBody": "مهلة إرجاع على وشك الانتهاء. افتح التطبيق للاطلاع.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "الملفات المشارَكة",
+  "sharedCount": "عدد الملفات: {count}",
+  "sharedLeftOut": "الملفات المستبعدة: {count}. الحد الأقصى 10 صور أو ملفات PDF في كل مرة، 25 ميغابايت لكل ملف.",
+  "sharedCreate": "إنشاء غرض جديد",
+  "sharedAttach": "إرفاق بغرض موجود",
+  "sharedPickItem": "اختيار غرض",
+  "sharedAttachAction": "إرفاق",
+  "sharedWaiting": "هناك ملفات مشارَكة في الانتظار. ستظهر عند الانتهاء هنا.",
+  "sharedAttached": "الملفات المرفقة بـ {name}: {count}",
+  "sharedAttachedSome": "الملفات المرفقة: {saved} من {total}"
 }

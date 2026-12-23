@@ -2947,4 +2947,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
+
+  @override
+  String get sharedTitle => 'Полученные файлы';
+
+  @override
+  String sharedCount(int count) {
+    return 'Файлов: $count';
+  }
+
+  @override
+  String sharedLeftOut(int count) {
+    return 'Пропущено файлов: $count. За один раз — до 10 изображений или PDF, до 25 МБ каждый.';
+  }
+
+  @override
+  String get sharedCreate => 'Создать новую вещь';
+
+  @override
+  String get sharedAttach => 'Прикрепить к имеющейся вещи';
+
+  @override
+  String get sharedPickItem => 'Выберите вещь';
+
+  @override
+  String get sharedAttachAction => 'Прикрепить';
+
+  @override
+  String get sharedWaiting =>
+      'Полученные файлы ожидают. Они появятся, когда вы закончите здесь.';
+
+  @override
+  String sharedAttached(String name, int count) {
+    return 'Прикреплено файлов к «$name»: $count';
+  }
+
+  @override
+  String sharedAttachedSome(int saved, int total) {
+    return 'Прикреплено файлов: $saved из $total';
+  }
 }

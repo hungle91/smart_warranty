@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/files/attachment_processor.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/attachments/application/item_attachment_adder.dart';
@@ -67,6 +68,46 @@ void main() {
       isA<StorageFullFailure>(),
     );
     expect(inFlight(), 0);
+  });
+
+  group('addAll', () {
+    Future<PickedInput?> file() async => lostPhoto();
+
+    test('adds every file and counts them down', () async {
+      final adding = ctrl().addAll([file, file], AttachmentKind.receipt);
+      expect(inFlight(), 2);
+      expect(await adding, (saved: 2, failure: null));
+      expect(backend.added, hasLength(2));
+      expect(inFlight(), 0);
+    });
+
+    test('goes on after a file that is gone', () async {
+      final result = await ctrl().addAll([
+        () async => null,
+        file,
+      ], AttachmentKind.receipt);
+      expect(result.saved, 1);
+      expect(result.failure, isA<NotFoundFailure>());
+      expect(inFlight(), 0);
+    });
+
+    test('stops at the Free limit', () async {
+      backend.addFailure = const BlockedFailure(BlockReason.attachmentsLimit);
+      var reads = 0;
+      Future<PickedInput?> counted() async {
+        reads++;
+        return lostPhoto();
+      }
+
+      final result = await ctrl().addAll([
+        counted,
+        counted,
+      ], AttachmentKind.receipt);
+      expect(result.saved, 0);
+      expect(result.failure, isA<BlockedFailure>());
+      expect(reads, 1);
+      expect(inFlight(), 0);
+    });
   });
 
   test('the in-flight count is reset when the picker throws', () async {

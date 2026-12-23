@@ -828,5 +828,15 @@
   "notifReturnTitle": "{days, plural, =0{오늘이 반품 마지막 날입니다} other{반품 기한까지 {days}일 남음}}",
   "notifReturnBody": "{item}: {date}까지 반품할 수 있습니다.",
   "notifHiddenReturnBody": "곧 끝나는 반품 기한이 있어요. 앱을 열어 확인하세요.",
-  "coverageRange": "{start} – {end}"
+  "coverageRange": "{start} – {end}",
+  "sharedTitle": "공유된 파일",
+  "sharedCount": "파일 수: {count}",
+  "sharedLeftOut": "제외된 파일: {count}. 한 번에 이미지 또는 PDF 10개까지, 파일당 25 MB까지 가능합니다.",
+  "sharedCreate": "새 물품 만들기",
+  "sharedAttach": "기존 물품에 첨부",
+  "sharedPickItem": "물품 선택",
+  "sharedAttachAction": "첨부",
+  "sharedWaiting": "공유된 파일이 대기 중입니다. 여기서 작업을 마치면 표시됩니다.",
+  "sharedAttached": "{name}에 첨부된 파일: {count}",
+  "sharedAttachedSome": "첨부된 파일: {saved}/{total}"
 }
