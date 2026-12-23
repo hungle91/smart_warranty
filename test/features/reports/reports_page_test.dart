@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,6 +67,7 @@ Future<void> _pump(
   bool reduceMotion = false,
   _FakeReports? reports,
   DateTime Function()? now,
+  ValueListenable<bool>? tabActive,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -89,7 +91,15 @@ Future<void> _pump(
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const ReportsPage(),
+        // The same wrapping FadingBranches gives an inactive tab.
+        home: ValueListenableBuilder(
+          valueListenable: tabActive ?? const AlwaysStoppedAnimation(true),
+          builder: (_, on, child) => Offstage(
+            offstage: !on,
+            child: TickerMode(enabled: on, child: child!),
+          ),
+          child: const ReportsPage(),
+        ),
       ),
     ),
   );
@@ -183,6 +193,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('2,500,000'), findsOneWidget);
   });
+
+  testWidgets(
+    'returning to the tab does not replay, new data counts from old',
+    (tester) async {
+      final reports = _FakeReports(
+        _snapshot(totals: const [CurrencyTotal('VND', 1500000)]),
+      );
+      final active = ValueNotifier(true);
+      addTearDown(active.dispose);
+      var now = DateTime.utc(2026, 6, 15);
+      await _pump(
+        tester,
+        reports.snapshot,
+        reports: reports,
+        now: () => now,
+        tabActive: active,
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ReportsPage)),
+      );
+
+      active.value = false;
+      await tester.pumpAndSettle();
+      active.value = true;
+      await tester.pump();
+      expect(find.textContaining('1,500,000'), findsOneWidget);
+
+      active.value = false;
+      await tester.pump();
+      reports.snapshot = _snapshot(
+        totals: const [CurrencyTotal('VND', 2500000)],
+      );
+      now = DateTime.utc(2026, 6, 16);
+      container.invalidate(todayProvider);
+      await tester.pumpAndSettle();
+      active.value = true;
+      await tester.pump();
+      expect(find.text('0 items · '), findsNothing);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('2,500,000'), findsOneWidget);
+    },
+  );
 
   testWidgets('scrolling away and back does not replay', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
