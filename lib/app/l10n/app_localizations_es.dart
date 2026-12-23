@@ -2983,8 +2983,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Archivos omitidos: $count. Hasta 10 imágenes o PDF por envío, de 25 MB cada uno.';
+    return 'Archivos omitidos: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Hasta 10 imágenes o PDF por envío, de 25 MB cada uno.';
 
   @override
   String get sharedCreate => 'Crear un artículo nuevo';

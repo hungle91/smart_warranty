@@ -2944,8 +2944,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'الملفات المستبعدة: $count. الحد الأقصى 10 صور أو ملفات PDF في كل مرة، 25 ميغابايت لكل ملف.';
+    return 'الملفات المستبعدة: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'الحد الأقصى 10 صور أو ملفات PDF في كل مرة، 25 ميغابايت لكل ملف.';
 
   @override
   String get sharedCreate => 'إنشاء غرض جديد';

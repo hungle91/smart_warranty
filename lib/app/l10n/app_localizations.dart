@@ -5006,8 +5006,14 @@ abstract class AppLocalizations {
   /// No description provided for @sharedLeftOut.
   ///
   /// In en, this message translates to:
-  /// **'Files left out: {count}. Up to 10 images or PDFs per share, 25 MB each.'**
+  /// **'Files left out: {count}.'**
   String sharedLeftOut(int count);
+
+  /// No description provided for @sharedLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 10 images or PDFs per share, 25 MB each.'**
+  String get sharedLimits;
 
   /// No description provided for @sharedCreate.
   ///

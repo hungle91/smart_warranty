@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -23,6 +24,8 @@ import '../../scan/providers.dart';
 import '../application/shared_batch.dart';
 import '../providers.dart';
 import 'shared_files_sheets.dart';
+
+final _log = Logger('SharedFiles');
 
 /// Asks about files shared from other apps, one share at a time, once the user
 /// is on a screen where nothing is half done. Until then the files wait.
@@ -120,8 +123,10 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
         _again = false;
         await _next();
       } while (_again && mounted);
-    } on Object {
-      // The files stay in place for the next resume.
+    } on Object catch (e) {
+      // The files stay in place for the next resume. Only the type is logged:
+      // a file error names the shared file.
+      _log.warning('shared files check failed: ${e.runtimeType}');
     } finally {
       _running = false;
     }
@@ -145,10 +150,7 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
     if (batch.files.isEmpty) {
       await drop.discard(batch);
       if (context.mounted) {
-        _say(
-          context,
-          AppLocalizations.of(context).sharedLeftOut(batch.leftOut),
-        );
+        _say(context, leftOutText(AppLocalizations.of(context), batch.leftOut));
       }
     } else {
       while (context.mounted && await _ask(context, drop, batch)) {}
@@ -162,14 +164,17 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
     SharedDrop drop,
     SharedBatch batch,
   ) async {
-    final page = widget.router.state.uri;
+    final page = widget.router.routerDelegate.currentConfiguration;
     final choice = await showSharedFilesSheet(context, batch);
     if (!context.mounted) return false;
     switch (choice) {
       case null:
         // A page that goes away (a tapped notification) takes the sheet with
-        // it; only the user closing it means the files are not wanted.
-        if (widget.router.state.uri == page) await drop.discard(batch);
+        // it; only the user closing it means the files are not wanted. The same
+        // page opened again has the same URI but not the same configuration.
+        if (widget.router.routerDelegate.currentConfiguration == page) {
+          await drop.discard(batch);
+        }
         return false;
       case SharedChoice.create:
         final claimed = await drop.claim(batch);
@@ -181,16 +186,16 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
         final kind = await showSharedKindSheet(context, item);
         if (kind == null) return true;
         final claimed = await drop.claim(batch);
-        if (context.mounted) await _attach(context, claimed, item, kind);
-        // Files past the Free limit were never read.
-        if (claimed != null) await drop.discard(claimed);
+        if (context.mounted) await _attach(context, drop, claimed, item, kind);
         return false;
     }
   }
 
   Future<void> _create(BuildContext context, SharedBatch? batch) async {
     final first = await batch?.files.first.take();
-    final ocr = await _ocrAllowed();
+    // The form shows the upgrade card at the item limit; the review does not.
+    final review =
+        await _allowed(const AddItem()) && await _allowed(const ScanReceipt());
     if (!context.mounted) return;
     if (batch == null || first == null) {
       _say(context, AppLocalizations.of(context).attachErrNotFound);
@@ -201,15 +206,16 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
         .put(first, more: _readers(batch.files.skip(1)));
     // Not awaited: push completes when that page closes.
     unawaited(
-      widget.router.push(ocr ? '/item/scan-review' : '/item/new?source=scan'),
+      widget.router.push(
+        review ? '/item/scan-review' : '/item/new?source=scan',
+      ),
     );
   }
 
   /// Fails open, as Quick Add does: a broken counter must not stop a scan.
-  Future<bool> _ocrAllowed() async {
+  Future<bool> _allowed(Feature feature) async {
     try {
-      return await ref.read(featureGateProvider)(const ScanReceipt())
-          is Allowed;
+      return await ref.read(featureGateProvider)(feature) is Allowed;
     } on Object {
       return true;
     }
@@ -217,6 +223,7 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
 
   Future<void> _attach(
     BuildContext context,
+    SharedDrop drop,
     SharedBatch? batch,
     Item item,
     AttachmentKind kind,
@@ -228,6 +235,11 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
       return;
     }
     final path = '/item/${item.id}';
+    // Keeps the count alive until the item page watches it.
+    final inFlight = ref.listenManual(
+      itemAttachmentAdderProvider(item.id),
+      (_, _) {},
+    );
     final adding = ref
         .read(itemAttachmentAdderProvider(item.id).notifier)
         .addAll(_readers(batch.files), kind);
@@ -235,9 +247,11 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
     if (widget.router.state.uri.path != path) {
       unawaited(widget.router.push(path, extra: item));
     }
-    final (:saved, :failure) = await adding;
+    final (:saved, :failure) = await adding.whenComplete(inFlight.close);
+    // Files past the Free limit were never read.
+    await drop.discard(batch);
     final total = batch.files.length;
-    showSavedSnackBar(
+    final bar = showSavedSnackBar(
       messenger,
       [
         if (saved == total)
@@ -254,6 +268,8 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
             )
           : null,
     );
+    // The question about the next share would cover what went wrong.
+    if (failure != null) await bar.closed;
   }
 
   List<InputReader> _readers(Iterable<SharedFile> files) => [

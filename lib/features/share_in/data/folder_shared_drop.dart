@@ -12,8 +12,15 @@ import '../application/shared_batch.dart';
 /// A share extension on iOS has to write the same layout: one folder per share
 /// named `<millis>_<files left out>_<uuid>`, holding `<index>_<display name>`.
 /// A folder whose name starts with a dot is not ready, or already claimed.
+/// The platform side takes at most 10 files, turns images into JPEG with a
+/// longest edge of 4000 px, copies other files up to one byte past
+/// [maxAttachmentBytes], and leaves a file it cannot read empty.
 class FolderSharedDrop implements SharedDrop {
-  const FolderSharedDrop(this.root, this.clock, {this.maxAge = staleTempAge});
+  const FolderSharedDrop(
+    this.root,
+    this.clock, {
+    this.maxAge = sharedFilesMaxAge,
+  });
 
   final Directory root;
   final Clock clock;

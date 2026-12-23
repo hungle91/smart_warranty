@@ -2902,8 +2902,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'छोड़ी गई फ़ाइलें: $count। एक बार में अधिकतम 10 इमेज या PDF, प्रत्येक 25 MB तक।';
+    return 'छोड़ी गई फ़ाइलें: $count।';
   }
+
+  @override
+  String get sharedLimits =>
+      'एक बार में अधिकतम 10 इमेज या PDF, प्रत्येक 25 MB तक।';
 
   @override
   String get sharedCreate => 'नया सामान जोड़ें';

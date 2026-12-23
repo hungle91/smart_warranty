@@ -2980,8 +2980,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Fichiers ignorés : $count. Jusqu’à 10 images ou PDF par partage, 25 Mo chacun.';
+    return 'Fichiers ignorés : $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Jusqu’à 10 images ou PDF par partage, 25 Mo chacun.';
 
   @override
   String get sharedCreate => 'Créer un article';

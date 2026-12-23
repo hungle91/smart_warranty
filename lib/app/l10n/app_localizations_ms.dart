@@ -2903,8 +2903,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Fail yang ditinggalkan: $count. Maksimum 10 imej atau PDF setiap kali, 25 MB setiap satu.';
+    return 'Fail yang ditinggalkan: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Maksimum 10 imej atau PDF setiap kali, 25 MB setiap satu.';
 
   @override
   String get sharedCreate => 'Cipta item baharu';

@@ -191,6 +191,7 @@ lib/
 └── features/
     ├── items/                     # list, detail, form; Money, WarrantyPeriod
     ├── attachments/
+    ├── share_in/                  # nhận ảnh/PDF từ app khác
     ├── taxonomy/                  # category/room: seed, quản lý, picker
     ├── warranty/                  # status calculator
     ├── reminders/                 # planner, scheduler, screens
@@ -504,7 +505,7 @@ flowchart LR
 - **Preview:** luôn giải mã thẳng vào bộ nhớ (`OpenAttachment` → `AttachmentStore.readBytes`, chạy trong isolate), không tạo bản rõ trên đĩa. Chỉ chia sẻ (`AttachmentShareController`) mới giải mã vào `cache/attachment_cache/` và xóa khi rời màn hình xem. Bản sao còn sót (process bị kill) được dọn khi app khởi động và trong job `workmanager` hằng ngày (xem "Thư mục tạm" bên dưới).
 - **Mất DEK** (DB còn nhưng khóa trong Keystore mất): chỉ các field mã hóa (serial, số hóa đơn, ghi chú), tệp đính kèm và bản nháp không đọc được nữa. Home hiện "Mất khóa mã hóa" kèm nút "Đặt lại khóa": `KeyReset` (`lib/features/settings/application/key_reset.dart`) bỏ những gì khóa cũ đã mã hóa, giữ phần dữ liệu thường, rồi lưu khóa mới (làm lại được nếu bị cắt ngang). Sau đó Home gợi ý restore từ backup để điền lại phần đã mất. Đây là trade-off có chủ ý, giống app_01.
 - Mã hóa/giải mã và SHA-256 của tệp đính kèm chạy trong `Isolate.run` (`AttachmentStore`); field ngắn vẫn mã hóa trên main isolate.
-- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `restore`, `ocr` (ảnh đưa vào ML Kit), `shared_in` (file nhận từ app khác, §6.11), `share_plus` và `file_picker` (bản sao do plugin tạo). App khởi động thì xóa sạch; job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. `image_picker` ghi thẳng vào gốc cache (`<uuid>….jpg`, `<uuid>/<tên>`), nên cả hai lúc dọn đều xóa mục ở gốc có tên bắt đầu bằng UUID và cũ hơn 1 giờ; lúc khởi động cũng giữ ngưỡng này để `retrieveLostData` còn lấy được ảnh vừa chụp. Picker xóa bản sao của plugin ngay sau khi đọc (`deletePickedCopy`, chỉ xóa đường dẫn nằm trong cache); bản `.swbackup` đã chọn được giữ đến khi rời wizard khôi phục. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
+- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `restore`, `ocr` (ảnh đưa vào ML Kit), `shared_in` (file nhận từ app khác, §6.11), `share_plus` và `file_picker` (bản sao do plugin tạo). App khởi động thì xóa sạch, trừ lượt chia sẻ người dùng chưa quyết định và chưa quá 1 giờ (§6.11); job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. `image_picker` ghi thẳng vào gốc cache (`<uuid>….jpg`, `<uuid>/<tên>`), nên cả hai lúc dọn đều xóa mục ở gốc có tên bắt đầu bằng UUID và cũ hơn 1 giờ; lúc khởi động cũng giữ ngưỡng này để `retrieveLostData` còn lấy được ảnh vừa chụp. Picker xóa bản sao của plugin ngay sau khi đọc (`deletePickedCopy`, chỉ xóa đường dẫn nằm trong cache); bản `.swbackup` đã chọn được giữ đến khi rời wizard khôi phục. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
 
 Tùy chọn cân nhắc: dùng SQLCipher để mã hóa toàn bộ DB. **Quyết định MVP:** mã hóa theo field + file. Lý do: giữ được search nhanh trên name/brand và không phụ thuộc native SQLCipher. Đánh giá lại ở v2.0.
 
@@ -741,13 +742,13 @@ sequenceDiagram
 - Bảng chọn chỉ hiện ở 4 tab chính và trang chi tiết đồ, khi không có sheet hay hộp thoại nào mở. Ở màn khác, app báo file đang chờ.
 - App đang khóa, chưa xong onboarding hoặc không mở được DB: file nằm yên, không hiện gì.
 - Nhiều lượt được hỏi lần lượt, cũ trước. Người dùng đóng bảng chọn thì file bị xóa ngay.
-- File chưa xử lý được giữ tối đa 1 giờ (`staleTempAge`), rồi được dọn khi mở app hoặc bởi job hằng ngày.
+- File chưa xử lý được giữ tối đa 1 giờ (`sharedFilesMaxAge`), rồi được dọn khi mở app hoặc bởi job hằng ngày.
 
 **Tạo đồ mới.** File đầu tiên đi qua OCR như Quick Add; các file còn lại vào cùng form, loại Hóa đơn. Hết lượt quét thì mở thẳng form. "Chụp lại" chỉ thay hóa đơn đã quét.
 
 **Đính vào đồ có sẵn.** Chọn đồ (có tìm kiếm), chọn loại tệp chung cho cả lượt, rồi lưu từng file. Chạm giới hạn Free thì dừng, báo số file đã lưu và mở lối tới Premium.
 
-**iOS (chưa làm).** Share Extension ghi cùng định dạng thư mục vào App Group. Extension không có cách chính thức để tự mở app, nên người dùng có thể mở app muộn hơn nhiều: `FolderSharedDrop.maxAge` và mốc dọn trong `TempDirs` phải dài hơn 1 giờ, và nên có hộp chờ trên Trang chủ.
+**iOS (chưa làm).** Share Extension ghi cùng định dạng thư mục vào App Group. Extension không có cách chính thức để tự mở app, nên người dùng có thể mở app muộn hơn nhiều: hằng `sharedFilesMaxAge` phải dài hơn 1 giờ, và nên có hộp chờ trên Trang chủ.
 
 ---
 
@@ -915,7 +916,7 @@ MVP (S1–S7) đã phát hành công khai trên Google Play. Nhãn `v1.1`, `v1.2
 | S5 | RevenueCat + FeatureGate + paywall, App Lock | S1 |
 | S6 | PDF report, backup/restore `.swbackup`, CSV import/export | S2, S5 |
 | S7 | i18n đủ 20 ngôn ngữ (NFR-07), Comfort View, onboarding, QA, release MVP | Tất cả |
-| v1.1 | Service history, maintenance, providers, doc scanner, share intent, value breakdown | MVP |
+| v1.1 | Service history, maintenance, providers, doc scanner, share intent (đã có trên Android, #273), value breakdown | MVP |
 | v1.2 | Support directory CDN, household members | v1.1 |
 | v2.0 | E2E sync: thiết kế riêng (bên dưới) | v1.2 |
 

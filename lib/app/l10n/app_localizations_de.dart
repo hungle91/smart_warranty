@@ -2986,8 +2986,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Ausgelassene Dateien: $count. Bis zu 10 Bilder oder PDFs pro Vorgang, je 25 MB.';
+    return 'Ausgelassene Dateien: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Bis zu 10 Bilder oder PDFs pro Vorgang, je 25 MB.';
 
   @override
   String get sharedCreate => 'Neuen Gegenstand anlegen';

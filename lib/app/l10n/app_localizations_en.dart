@@ -2954,8 +2954,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'Files left out: $count. Up to 10 images or PDFs per share, 25 MB each.';
+    return 'Files left out: $count.';
   }
+
+  @override
+  String get sharedLimits => 'Up to 10 images or PDFs per share, 25 MB each.';
 
   @override
   String get sharedCreate => 'Create a new item';

@@ -2902,8 +2902,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String sharedLeftOut(int count) {
-    return 'File yang dilewati: $count. Maksimal 10 gambar atau PDF sekali berbagi, masing-masing 25 MB.';
+    return 'File yang dilewati: $count.';
   }
+
+  @override
+  String get sharedLimits =>
+      'Maksimal 10 gambar atau PDF sekali berbagi, masing-masing 25 MB.';
 
   @override
   String get sharedCreate => 'Buat barang baru';
