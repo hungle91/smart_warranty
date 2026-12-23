@@ -36,7 +36,7 @@ class _QuickAddSheet extends ConsumerStatefulWidget {
   ConsumerState<_QuickAddSheet> createState() => _QuickAddSheetState();
 }
 
-enum _Flow { scan, photo, pdf, manual }
+enum _Flow { scan, photo, pdf, leave }
 
 class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   CameraPermissionGate get _gate => ref.read(cameraPermissionGateProvider);
@@ -104,12 +104,12 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
     }
   }
 
-  void _manual() {
+  void _open(String path) {
     if (_busy) return;
-    _running = _Flow.manual;
+    _running = _Flow.leave;
     final router = GoRouter.of(context);
     Navigator.of(context).pop();
-    router.push('/item/new');
+    router.push(path);
   }
 
   @override
@@ -136,7 +136,13 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
       icon: AppIcons.pencilSimple,
       title: l.quickAddManual,
       subtitle: l.quickAddManualHint,
-      onTap: _busy ? null : _manual,
+      onTap: _busy ? null : () => _open('/item/new'),
+    );
+    final sweep = _Tile(
+      icon: AppIcons.house,
+      title: l.sweepTitle,
+      subtitle: l.sweepHint,
+      onTap: _busy ? null : () => _open('/item/sweep'),
     );
     return SingleChildScrollView(
       padding: const EdgeInsetsDirectional.fromSTEB(
@@ -171,6 +177,8 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
             ),
           const SizedBox(height: Space.md),
           manual,
+          const SizedBox(height: Space.md),
+          sweep,
         ],
       ),
     );

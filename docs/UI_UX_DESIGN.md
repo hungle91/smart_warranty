@@ -291,6 +291,7 @@ flowchart TB
   QA --> PK["Chọn ảnh/PDF có sẵn"] --> OCR
   F --> SB["Quét mã (bước 3)"] --> F
   QA --> MN["Nhập tay"] --> F
+  QA --> SW["Thêm nhanh theo phòng"] --> F
   H --> D["Chi tiết item"]
   D --> F
   D --> AV["Xem hóa đơn/ảnh"]
@@ -398,7 +399,7 @@ Ký hiệu wireframe: `[ ]` nút, `( )` chip, `▸` mở rộng, `▢` ảnh.
 
 Sau bước 3:
 - Màn "Thiết lập nhanh" chọn **tiền tệ** (đoán sẵn theo locale) và bật **Comfort View** nếu muốn (có preview).
-- Sau đó vào Trang chủ với empty state.
+- Sau đó vào Trang chủ với empty state, hoặc mở thẳng "Thêm nhanh theo phòng" (§8.18).
 
 Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item đầu tiên có bảo hành, kèm mồi: "Bật thông báo để Smart Warranty nhắc bạn trước khi hết hạn?" [Bật] [Để sau].
 
@@ -451,6 +452,9 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 │ │ ▢ Chọn    │ │ ✎ Nhập tay │ │
 │ │ ảnh/PDF   │ │           │ │
 │ └───────────┘ └───────────┘ │
+│ ┌─────────────────────────┐ │
+│ │ ⌂ Thêm nhanh theo phòng  │ │  §8.18
+│ └─────────────────────────┘ │
 └─────────────────────────────┘
 ```
 \* Free còn X lượt OCR/tháng, hiện "Còn 7 lượt miễn phí tháng này" thay cho badge PRO.
@@ -674,7 +678,7 @@ Lỗi thường gặp:
 
 | Màn | Tiêu đề | Mô tả | Nút |
 |---|---|---|---|
-| Trang chủ (chưa có đồ) | Bắt đầu với món đồ đắt nhất | Chụp hóa đơn – chúng tôi sẽ tự điền phần còn lại | [Quét hóa đơn] · Nhập tay |
+| Trang chủ (chưa có đồ) | Bắt đầu với món đồ đắt nhất | Chụp hóa đơn – chúng tôi sẽ tự điền phần còn lại | [Quét hóa đơn] · Nhập tay · Thêm nhanh theo phòng |
 | Tìm kiếm không có kết quả | Không tìm thấy "‹từ khóa›" | Thử tên khác hoặc bỏ bớt bộ lọc | [Xóa bộ lọc] |
 | Item không có ảnh | Chưa có ảnh hay hóa đơn | Hóa đơn là bằng chứng khi đi bảo hành | [Thêm hóa đơn] |
 | Nhắc hạn trống | Chưa có nhắc sắp tới | Nhắc bảo hành và nhắc tự tạo sẽ hiện ở đây | — |
@@ -745,6 +749,33 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 | Lịch bảo dưỡng | Thẻ "Lần tới: 15/02/2027 · mỗi 3 tháng" + [Đã bảo dưỡng hôm nay]; gợi ý theo danh mục có nhãn "Gợi ý – bạn có thể đổi" |
 | Hỗ trợ hãng | Thẻ hãng: website, hotline (nút gọi lớn), email, "Xác minh ngày …"; nguồn dữ liệu ghi rõ |
 | Thành viên gia đình | Danh sách tên + vai trò; ghi chú "Chỉ lưu trên máy này, chưa đồng bộ" |
+
+---
+
+### 8.18. Thêm nhanh theo phòng (#274)
+
+```text
+┌─────────────────────────────┐
+│ ✕  Thêm nhanh theo phòng     │
+│ Đã dùng 18/25 đồ miễn phí    │  Premium: "Đã thêm 8 món"
+│ ▓▓▓▓▓▓▓▓▓▓▓░░░░░             │
+│ (⌂ Phòng khách ▾)            │  Chip đổi phòng
+│ ┌─────────────────────────┐ │
+│ │        Chụp ảnh          │ │  Chạm lại để chụp lại
+│ └─────────────────────────┘ │
+│ (Tivi)(Điện thoại)(Máy tính) │  Chip danh mục
+│ Tên đồ * [Tivi             ] │  Tự điền theo danh mục
+├─────────────────────────────┤
+│ [ Xong ]  [ Món tiếp theo ]  │
+└─────────────────────────────┘
+```
+
+- Bước đầu là chọn phòng. Chỉ phòng được giữ lại giữa hai món.
+- Chọn danh mục sẽ tự điền tên nếu người dùng chưa gõ tên. Danh mục "Khác" không điền.
+- Mỗi món lưu ngay. "Xong" lưu cả món đang nhập; thiếu tên thì báo lỗi tại ô tên.
+- Không hỏi "sẽ không nhắc". Thay vào đó, màn kết thúc liệt kê món vừa thêm; món chưa có bảo hành ghi "Thêm bảo hành", chạm để mở form sửa đúng ô thời hạn.
+- Đủ 25 món: phần nhập được thay bằng thẻ Premium, nút "Xong" vẫn dùng được.
+- Thoát khi món đang nhập có dữ liệu thì hỏi trước khi bỏ.
 
 ---
 

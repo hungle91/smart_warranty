@@ -41,6 +41,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   Future<void> _finish() =>
       ref.read(onboardingDoneProvider.notifier).complete();
 
+  Future<void> _finishWithSweep() async {
+    final router = GoRouter.of(context);
+    await _finish();
+    // Finishing sends the router Home; the page opens on top of that.
+    await WidgetsBinding.instance.endOfFrame;
+    router.push('/item/sweep');
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -128,11 +136,16 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     ),
                   ),
                 ),
-                if (onSetup)
+                if (onSetup) ...[
+                  TextButton(
+                    onPressed: _finishWithSweep,
+                    child: Text(l.sweepTitle),
+                  ),
                   TextButton(
                     onPressed: () => context.push('/restore'),
                     child: Text(l.restoreBackupAction),
                   ),
+                ],
                 const SizedBox(height: Space.lg),
                 _Note(
                   icon: noteIcon,

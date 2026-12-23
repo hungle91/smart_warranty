@@ -57,6 +57,10 @@ class HomeEmptyState extends StatelessWidget {
               ),
               const SizedBox(height: Space.sm),
               TextButton(
+                onPressed: () => context.push('/item/sweep'),
+                child: Text(l.sweepTitle),
+              ),
+              TextButton(
                 onPressed: () => context.push('/restore'),
                 child: Text(l.restoreBackupAction),
               ),

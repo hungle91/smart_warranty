@@ -121,6 +121,17 @@ void main() {
   }
 
   group('the sheet', () {
+    testWidgets('it leads to adding room by room', (tester) async {
+      await pumpHome(tester);
+      await openSheet(tester);
+      await tester.tap(find.text('Thêm nhanh theo phòng'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bạn đang ở phòng nào?'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Quét hóa đơn'), findsNothing);
+    });
+
     testWidgets('the FAB opens it with the entry points', (tester) async {
       await pumpHome(tester);
       await openSheet(tester);
