@@ -12,6 +12,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Smart Warranty: local-first, privacy-first warranty tracker for household assets. Flutter, **Android only for now** (only `android/` exists; iOS planned). Package/app id `com.xocami.smart_warranty`, `minSdk = 26`.
 
+The app is publicly released on Google Play (https://play.google.com/store/apps/details?id=com.xocami.smart_warranty). Real users hold data: a schema change needs a tested migration, `.swbackup` files from released versions must still restore, and published files the app downloads (`fonts/v1/`, `legal/*.md`) must stay compatible with old builds.
+
 The MVP sprints S1–S6 are in code (items, taxonomy, attachments, warranty status, reminders + notifications, OCR/barcode scan, FeatureGate/RevenueCat/paywall, App Lock, PDF report, `.swbackup` backup/restore, CSV), plus S7.1 (Comfort View, theme, dynamic color), S7.2 (onboarding), S7.4 (analytics/Firebase, removed again), S7.6 (accessibility + golden tests), S7.7 (flavors, signing, CI). Still empty (`.gitkeep` only): `lib/core/notifications`, `lib/features/{maintenance,providers,service_history}` (v1.1/v1.2). The design docs are the source of truth for what to build:
 
 - `docs/SYSTEM_DESIGN.md` (Vietnamese) — architecture, data model (§4), business rules (§5), components (§6), ADRs (§15), roadmap/sprints (§14), requirement→module trace (§16).

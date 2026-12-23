@@ -1,6 +1,7 @@
 # Smart Warranty – System Design
 
-Phiên bản tài liệu: 1.1 (2026-11-25, đối chiếu lại với code sau S6.8)
+Phiên bản tài liệu: 1.2 (2026-12-23, cập nhật trạng thái phát hành; đối chiếu với code lần cuối sau S6.8)
+Trạng thái: đã phát hành công khai trên [Google Play](https://play.google.com/store/apps/details?id=com.xocami.smart_warranty)
 Nền tảng: Flutter (Android trước, iOS sau)
 Nguồn yêu cầu: phân tích KeepSure, My Warranty, Inventar & Garantie (`APK_FEATURE_ANALYSIS.md`, đã xóa, xem git history)
 
@@ -840,6 +841,8 @@ Golden UI chỉ so trên Linux (CI); ở nơi khác hoặc khi `test/goldens/` c
 ---
 
 ## 14. Lộ trình phát triển
+
+MVP (S1–S7) đã phát hành công khai trên Google Play. Nhãn `v1.1`, `v1.2`, `v2.0` dưới đây là mốc tính năng, không phải `version` trong `pubspec.yaml`.
 
 | Sprint (2 tuần) | Nội dung | Phụ thuộc |
 |---|---|---|

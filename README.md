@@ -2,7 +2,9 @@
 
 Local-first, privacy-first warranty tracker for household items. Store items, receipts and warranty cards on the device (sensitive fields and files encrypted), get reminded before a warranty ends, export an insurance PDF, and back up to an encrypted `.swbackup` file. No account, no backend.
 
-Flutter app, Android only for now (`minSdk 26`, app id `com.xocami.smart_warranty`). UI languages: English (default) and Vietnamese.
+Released on [Google Play](https://play.google.com/store/apps/details?id=com.xocami.smart_warranty). Website: <https://smart-warranty.xocami.com>.
+
+Flutter app, Android only for now (`minSdk 26`, app id `com.xocami.smart_warranty`). UI languages: 20, English by default (all but English and Vietnamese are machine-translated).
 
 ## Features
 

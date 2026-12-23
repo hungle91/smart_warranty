@@ -103,7 +103,7 @@
 
   document.querySelectorAll("[data-store]").forEach(function (a) {
     var u = a.dataset.store === "android" ? cfg.androidUrl : cfg.iosUrl;
-    if (u) { a.href = u; a.removeAttribute("aria-disabled"); a.querySelector("small").hidden = true; }
+    if (u) { a.href = u; a.removeAttribute("aria-disabled"); var s = a.querySelector("small"); if (s) s.hidden = true; }
     else a.addEventListener("click", function (e) { e.preventDefault(); });
   });
 
