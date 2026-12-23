@@ -141,6 +141,23 @@ void main() {
       expect(rows['RETURN_WINDOW']!.rev, 1);
     });
 
+    test('a dropped coverage named again by a draft comes back', () async {
+      final saved = ok(
+        await save(draft().copyWith(coverages: [extended(DateTime.utc(2028))])),
+      );
+      final dropped = saved.coverages.single;
+      final created = (await db.select(db.coverages).getSingle()).createdAt;
+      now = now.add(const Duration(minutes: 1));
+      final emptied = ok(await save(saved.copyWith(coverages: const [])));
+      ok(await save(emptied.copyWith(coverages: [dropped])));
+
+      final row = await db.select(db.coverages).getSingle();
+      expect(
+        (row.id, row.deletedAt, row.rev, row.createdAt),
+        (dropped.id, null, 2, created),
+      );
+    });
+
     test('saving unchanged coverages leaves their rows alone', () async {
       final saved = ok(
         await save(

@@ -210,7 +210,8 @@ void main() {
     );
     expect(text, contains('Active'));
     expect(text, contains('3/9/2028'));
-    expect(text, contains('Extended cover'));
+    expect(text, contains('Extended cover: 1/2/2026'));
+    expect(text, contains('3/9/2028'));
     expect(text, contains('Under warranty: 1'));
   });
 

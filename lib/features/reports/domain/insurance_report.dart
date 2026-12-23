@@ -105,7 +105,7 @@ class ReportStrings {
   final String statusExpired;
   final String statusNone;
 
-  /// Under the end date when an extended warranty sets it.
+  /// Names an extended warranty that has no label of its own.
   final String extendedWarranty;
   final String appendix;
   final String receiptOf;

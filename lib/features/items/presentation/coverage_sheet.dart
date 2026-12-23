@@ -17,7 +17,7 @@ typedef CoverageSheetResult = ({Coverage? coverage});
 const _returnDayChips = [7, 14, 30];
 const _extendedMonthChips = [12, 24, 36];
 
-/// Adds a coverage of [kind], or edits [existing]. Null when dismissed.
+/// Null when dismissed.
 Future<CoverageSheetResult?> showCoverageSheet(
   BuildContext context, {
   required CoverageKind kind,

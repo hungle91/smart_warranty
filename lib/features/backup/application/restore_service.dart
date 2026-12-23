@@ -121,6 +121,13 @@ class RestoreService {
         for (final r in attachmentRows) {
           await db.into(db.attachments).insert(r);
         }
+        // A replaced item takes the backup's coverages in place of its own.
+        await (db.delete(db.coverages)..where(
+              (t) => t.itemId.isIn([
+                for (final r in plan.replacedItems) r.id.value,
+              ]),
+            ))
+            .go();
         for (final r in plan.coverages) {
           await db.into(db.coverages).insert(r);
         }
@@ -336,12 +343,20 @@ class RestoreService {
     };
     skippedItems += repairable.length - repaired.length;
 
+    // Coverages follow their item: an item kept as it is here keeps its own.
+    final replacedIds = {for (final r in replacedItems) r.id.value};
+    final coverageItems = {
+      for (final r in newItems) r.id.value,
+      ...replacedIds,
+    };
     final localCoverages = {
-      for (final r in await db.select(db.coverages).get()) r.id,
+      for (final r in await db.select(db.coverages).get())
+        if (!replacedIds.contains(r.itemId)) r.id,
     };
     final coverages = <CoveragesCompanion>[
       for (final j in t['coverages'] ?? const <Map<String, dynamic>>[])
-        if (!localCoverages.contains(j['id']) && itemIds.contains(j['itemId']))
+        if (!localCoverages.contains(j['id']) &&
+            coverageItems.contains(j['itemId']))
           CoverageRow.fromJson(j).toCompanion(false),
     ];
 

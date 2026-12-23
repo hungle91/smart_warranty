@@ -11,6 +11,7 @@ import '../../../core/utils/clock.dart';
 import '../../../core/utils/isolate_inbox.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
+import '../../items/domain/coverage.dart';
 import '../../items/domain/item.dart';
 import '../../items/domain/item_query.dart'
     show CurrencyTotal, orderCurrencyTotals;
@@ -132,7 +133,11 @@ class InsuranceReportBuilder implements ReportBuilder {
       statusText: [
         label,
         if (end != null) formatDate(end, options.locale),
-        if (end != item.warrantyEnd) strings.extendedWarranty,
+        for (final c in item.coverages)
+          if (c.kind == CoverageKind.extendedWarranty)
+            '${c.label ?? strings.extendedWarranty}: '
+                '${formatDate(c.start, options.locale)} – '
+                '${formatDate(c.end, options.locale)}',
       ].join('\n'),
       photo: images.photo,
       receipts: images.receipts,

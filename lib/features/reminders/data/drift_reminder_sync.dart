@@ -11,7 +11,8 @@ import '../domain/reminder_sync.dart';
 import 'reminder_rows.dart';
 
 /// Brings the stored `WARRANTY_AUTO` and `RETURN_AUTO` reminders in line with
-/// what [planWarrantyReminders] and [planReturnReminders] want. Safe to run any number of times.
+/// what [planWarrantyReminders] and [planReturnReminders] want. Safe to run any
+/// number of times.
 class DriftReminderSync implements ReminderSync {
   DriftReminderSync(this._db, this._clock, {this.onSynced});
 
@@ -54,9 +55,14 @@ class DriftReminderSync implements ReminderSync {
       // An item has at most one live return window.
       final windows = {
         for (final c
-            in await (_db.select(_db.coverages)..where(
-                  (t) => t.kind.equals('RETURN_WINDOW') & t.deletedAt.isNull(),
-                ))
+            in await (_db.select(_db.coverages)
+                  ..where(
+                    (t) =>
+                        t.kind.equals('RETURN_WINDOW') & t.deletedAt.isNull(),
+                  )
+                  // Should a second one exist, the same one wins as in
+                  // syncItem: the smallest id is written last.
+                  ..orderBy([(t) => OrderingTerm.desc(t.id)]))
                 .get())
           c.itemId: c,
       };

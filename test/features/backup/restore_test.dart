@@ -341,6 +341,43 @@ void main() {
     expect(await target.db.select(target.db.coverages).get(), hasLength(1));
   });
 
+  test('an item kept as it is here keeps its own coverages', () async {
+    final tv = await source.add('TV');
+    await restore(await backup(source));
+    await addCoverage(target, _a2, tv.id, end: 25000);
+    await addCoverage(source, _a1, tv.id, end: 30000);
+
+    await restore(await backup(source));
+
+    final coverages = await target.db.select(target.db.coverages).get();
+    expect([for (final c in coverages) (c.id, c.endDate)], [(_a2, 25000)]);
+    final item = await target.db.select(target.db.items).getSingle();
+    expect(item.coverageEnd, 25000);
+  });
+
+  test('an item replaced by a newer one takes its coverages too', () async {
+    final tv = await source.add('TV');
+    await addCoverage(source, _a1, tv.id, end: 30000);
+    await restore(await backup(source));
+    await addCoverage(target, _a2, tv.id, end: 50000);
+    await (source.db.update(source.db.coverages))
+        .write(const CoveragesCompanion(endDate: Value(40000)));
+    await (source.db.update(source.db.items)).write(
+      ItemsCompanion(updatedAt: Value(now.millisecondsSinceEpoch + 1000)),
+    );
+
+    final summary = await restore(
+      await backup(source),
+      options: const RestoreOptions(replaceIfNewer: true),
+    );
+
+    expect(summary.replaced, 1);
+    final coverages = await target.db.select(target.db.coverages).get();
+    expect([for (final c in coverages) (c.id, c.endDate)], [(_a1, 40000)]);
+    final item = await target.db.select(target.db.items).getSingle();
+    expect(item.coverageEnd, 40000);
+  });
+
   test('members come back, matched by name against local ones', () async {
     await addMember(source, 'm1', 'Mum');
     await addMember(source, 'm2', 'Dad');

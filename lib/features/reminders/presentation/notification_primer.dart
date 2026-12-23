@@ -2,11 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../items/domain/coverage.dart';
 import '../../items/domain/item.dart';
 import '../providers.dart';
 
 /// Explains why reminders need notifications, once, right after the first
-/// item with a warranty is saved, then shows the system prompt if the user
+/// item with a warranty or a return window is saved, then shows the system prompt if the user
 /// agrees. Never asked when the app opens.
 Future<void> maybeShowNotificationPrimer(
   BuildContext context,
@@ -14,7 +15,10 @@ Future<void> maybeShowNotificationPrimer(
   Item item,
 ) async {
   final settings = ref.read(reminderSettingsProvider);
-  if (item.coverageEnd == null ||
+  final dated =
+      item.coverageEnd != null ||
+      item.coverages.any((c) => c.kind == CoverageKind.returnWindow);
+  if (!dated ||
       !item.remindersEnabled ||
       !settings.enabled ||
       ref.read(notificationPrimerProvider)) {
