@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/paywall_card.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -32,6 +34,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     int existing = 0,
+    Completer<void>? saveGate,
     double textScale = 1,
     Size size = const Size(800, 1600),
   }) async {
@@ -41,7 +44,8 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     editing = null;
-    repo = FakeItemRepo(
+    repo = _GatedRepo(
+      saveGate,
       items: [
         for (var i = 0; i < existing; i++) Item(id: 'old$i', name: 'Old $i'),
       ],
@@ -198,6 +202,51 @@ void main() {
     expect(repo.created, isEmpty);
   });
 
+  testWidgets('nothing can be typed or picked while an item is saved', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    await pump(tester, saveGate: gate);
+    await tapText(tester, 'Phòng khách');
+    await tap(tester, category('Tivi'));
+    await tester.tap(find.text('Món tiếp theo'));
+    await tester.pump();
+    final name = tester.widget<TextField>(labeledTextField('Tên đồ'));
+    expect(name.readOnly, isTrue);
+    expect(tester.widget<ChoiceChip>(category('Tivi')).onSelected, isNull);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(labeledTextField('Tên đồ')).readOnly,
+      isFalse,
+    );
+  });
+
+  testWidgets('a missing name is announced', (tester) async {
+    final announced = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<Object?>(
+      SystemChannels.accessibility,
+      (message) async {
+        final map = message! as Map;
+        if (map['type'] == 'announce') {
+          announced.add((map['data'] as Map)['message'] as String);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<Object?>(
+            SystemChannels.accessibility,
+            null,
+          ),
+    );
+    await pump(tester);
+    await tapText(tester, 'Phòng khách');
+    await tapText(tester, 'Món tiếp theo');
+    expect(announced, contains('Cần nhập tên'));
+  });
+
   testWidgets('leaving with an unsaved item asks first', (tester) async {
     await pump(tester);
     await tapText(tester, 'Phòng khách');
@@ -259,4 +308,16 @@ void main() {
     await check();
     semantics.dispose();
   });
+}
+
+class _GatedRepo extends FakeItemRepo {
+  _GatedRepo(this.gate, {super.items});
+
+  final Completer<void>? gate;
+
+  @override
+  Future<Result<Item>> create(Item item) async {
+    await gate?.future;
+    return super.create(item);
+  }
 }

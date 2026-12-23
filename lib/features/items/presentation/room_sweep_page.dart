@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -94,7 +95,12 @@ class _RoomSweepPageState extends ConsumerState<RoomSweepPage> {
           if (failedPhotos > 0) l.attachPartialFail(failedPhotos),
         ]);
         return true;
-      case SweepInvalid():
+      case SweepInvalid(:final error):
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          itemErrorText(l, error),
+          Directionality.of(context),
+        );
         await revealField(context, _nameKey, _nameFocus);
       case SweepFailed(:final failure):
         showAppSnackBar(messenger, saveFailureText(l, failure));
@@ -216,7 +222,7 @@ class _RoomSweepPageState extends ConsumerState<RoomSweepPage> {
                 ),
                 _CategoryChips(
                   selected: view.categoryId,
-                  onPicked: _ctrl.pickCategory,
+                  onPicked: view.saving ? null : _ctrl.pickCategory,
                 ),
                 LabeledField(
                   label: l.fieldName,
@@ -227,6 +233,8 @@ class _RoomSweepPageState extends ConsumerState<RoomSweepPage> {
                     child: TextField(
                       controller: _name,
                       focusNode: _nameFocus,
+                      // Saving clears the field for the next item.
+                      readOnly: view.saving,
                       textCapitalization: TextCapitalization.sentences,
                       textInputAction: TextInputAction.done,
                       decoration: boxDecoration(
@@ -268,7 +276,7 @@ class _RoomSweepPageState extends ConsumerState<RoomSweepPage> {
 
     final backToSummary = view.stage == SweepStage.room && started;
     return PopScope(
-      canPop: !view.saving && !backToSummary && (blocked || !_hasInput(view)),
+      canPop: !view.saving && !backToSummary && !_hasInput(view),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _onBack();
       },
@@ -453,7 +461,7 @@ class _PhotoBox extends StatelessWidget {
         children: [
           Icon(
             photo == null ? AppIcons.camera : AppIcons.image,
-            size: 40,
+            size: 32,
             color: scheme.primary,
           ),
           const SizedBox(height: Space.sm),
@@ -500,7 +508,7 @@ class _CategoryChips extends ConsumerWidget {
   const _CategoryChips({required this.selected, required this.onPicked});
 
   final String? selected;
-  final void Function(String? id, String? displayName) onPicked;
+  final void Function(String? id, String? displayName)? onPicked;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -516,7 +524,7 @@ class _CategoryChips extends ConsumerWidget {
       mergeSemantics: false,
       child: Wrap(
         spacing: Space.sm,
-        runSpacing: Space.xs,
+        runSpacing: Space.sm,
         children: [
           for (final c in categories)
             ChoiceChip(
@@ -524,9 +532,14 @@ class _CategoryChips extends ConsumerWidget {
               showCheckmark: false,
               label: Text(classifierDisplayName(l, c)),
               selected: c.id == selected,
-              onSelected: (on) => on
-                  ? onPicked(c.id, classifierDisplayName(l, c))
-                  : onPicked(null, null),
+              onSelected: onPicked == null
+                  ? null
+                  : (on) {
+                      AppHaptics.select();
+                      on
+                          ? onPicked!(c.id, classifierDisplayName(l, c))
+                          : onPicked!(null, null);
+                    },
             ),
         ],
       ),
