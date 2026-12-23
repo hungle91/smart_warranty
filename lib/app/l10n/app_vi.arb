@@ -1306,6 +1306,5 @@
   "notifReturnTitle": "{days, plural, =0{Hôm nay là ngày cuối để đổi trả} other{Còn {days} ngày để đổi trả}}",
   "notifReturnBody": "{item} đổi trả được đến {date}.",
   "notifHiddenReturnBody": "Một hạn đổi trả sắp hết. Mở ứng dụng để xem.",
-  "notifGroupLineReturn": "{item}: hạn đổi trả",
   "coverageRange": "{start} – {end}"
 }

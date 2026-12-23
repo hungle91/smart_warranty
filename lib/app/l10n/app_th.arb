@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{วันสุดท้ายที่คืนสินค้าได้} other{เหลืออีก {days} วันในการคืนสินค้า}}",
   "notifReturnBody": "{item} คืนได้ถึงวันที่ {date}",
   "notifHiddenReturnBody": "มีกำหนดคืนสินค้าใกล้หมดเวลา เปิดแอปเพื่อดู",
-  "notifGroupLineReturn": "{item}: กำหนดคืนสินค้า",
   "coverageRange": "{start} – {end}"
 }

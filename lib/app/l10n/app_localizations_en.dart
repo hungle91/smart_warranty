@@ -2940,11 +2940,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A return window is closing soon. Open the app to view.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: return window';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

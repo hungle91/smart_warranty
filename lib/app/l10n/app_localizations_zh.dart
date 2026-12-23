@@ -2777,11 +2777,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifHiddenReturnBody => '有退货期限即将结束。请打开应用查看。';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item：退货期限';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
@@ -5570,11 +5565,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get notifHiddenReturnBody => '有退貨期限即將到期。開啟 App 查看。';
-
-  @override
-  String notifGroupLineReturn(String item) {
-    return '$item：退貨期限';
-  }
 
   @override
   String coverageRange(String start, String end) {

@@ -20,6 +20,12 @@ class _Texts implements NotificationTexts {
   @override
   String groupLine(String itemName, int daysLeft) => 'L $itemName';
   @override
+  String returnTitle(int daysLeft) => 'return';
+  @override
+  String returnBody(String itemName, DateTime end) => itemName;
+  @override
+  String hiddenReturnBody() => 'hidden return';
+  @override
   String hiddenTitle() => 'HT';
   @override
   String hiddenBody() => 'HB';

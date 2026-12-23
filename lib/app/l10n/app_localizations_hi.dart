@@ -2888,11 +2888,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'वापसी की एक अवधि जल्द समाप्त होगी। देखने के लिए ऐप खोलें।';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: वापसी की अवधि';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

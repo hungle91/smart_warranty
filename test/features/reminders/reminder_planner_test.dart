@@ -170,4 +170,119 @@ void main() {
     expect(id, stableNotificationId('warranty:item-1:7'));
     expect(id, inInclusiveRange(0, 0x7fffffff));
   });
+
+  group('return window', () {
+    PlanResult plan({
+      required int today,
+      int? returnEnd = end,
+      String coverageId = 'c1',
+      List<Reminder> existing = const [],
+      bool enabled = true,
+    }) => planReturnReminders(
+      itemId: itemId,
+      coverageId: coverageId,
+      returnEnd: returnEnd,
+      enabled: enabled,
+      timeOfDay: 540,
+      today: today,
+      now: now,
+      existing: existing,
+    );
+
+    test('reminds 3 days and 1 day before, and on the last day', () {
+      final result = plan(today: end - 7);
+      expect(
+        {for (final r in result.upserts) r.id: (r.dueDate, r.type)},
+        {
+          'return:c1:3': (end - 3, ReminderType.returnAuto),
+          'return:c1:1': (end - 1, ReminderType.returnAuto),
+          'return:c1:0': (end, ReminderType.returnAuto),
+        },
+      );
+      expect(result.upserts.every((r) => r.itemId == itemId), isTrue);
+      expect(returnEndOf(result.upserts.first), end);
+    });
+
+    test('a window added two days before its end starts at 1 day', () {
+      final result = plan(today: end - 2);
+      expect(result.upserts.map((r) => r.id).toSet(), {
+        'return:c1:1',
+        'return:c1:0',
+      });
+    });
+
+    test('leaves the warranty reminders of the item alone', () {
+      final warranty = planWarrantyReminders(
+        itemId: itemId,
+        warrantyEnd: end + 300,
+        offsets: const [30, 0],
+        enabled: true,
+        timeOfDay: 540,
+        today: end - 7,
+        now: now,
+        existing: const [],
+      ).upserts;
+      final result = plan(today: end - 7, existing: warranty);
+      expect(result.deleteIds, isEmpty);
+      final back = planWarrantyReminders(
+        itemId: itemId,
+        warrantyEnd: end + 300,
+        offsets: const [30, 0],
+        enabled: true,
+        timeOfDay: 540,
+        today: end - 7,
+        now: now,
+        existing: [...warranty, ...result.upserts],
+      );
+      expect(back.upserts, isEmpty);
+      expect(back.deleteIds, isEmpty);
+    });
+
+    test('removing the window or switching reminders off deletes them', () {
+      final existing = plan(today: end - 7).upserts;
+      expect(
+        plan(today: end - 7, returnEnd: null, existing: existing).deleteIds,
+        hasLength(3),
+      );
+      expect(
+        plan(today: end - 7, enabled: false, existing: existing).deleteIds,
+        hasLength(3),
+      );
+    });
+
+    test('a window replaced by another drops the old one\'s reminders', () {
+      final existing = plan(today: end - 7).upserts;
+      final result = plan(today: end - 7, coverageId: 'c2', existing: existing);
+      expect(result.deleteIds.toSet(), {
+        'return:c1:3',
+        'return:c1:1',
+        'return:c1:0',
+      });
+      expect(result.upserts.map((r) => r.id).toSet(), {
+        'return:c2:3',
+        'return:c2:1',
+        'return:c2:0',
+      });
+    });
+
+    test('moving the end moves the reminders and reopens them', () {
+      final existing = [
+        for (final r in plan(today: end - 7).upserts)
+          r.copyWith(status: ReminderStatus.done),
+      ];
+      final result = plan(
+        today: end - 7,
+        returnEnd: end + 5,
+        existing: existing,
+      );
+      expect(
+        {for (final r in result.upserts) r.id: (r.dueDate, r.status)},
+        {
+          'return:c1:3': (end + 2, ReminderStatus.open),
+          'return:c1:1': (end + 4, ReminderStatus.open),
+          'return:c1:0': (end + 5, ReminderStatus.open),
+        },
+      );
+    });
+  });
 }

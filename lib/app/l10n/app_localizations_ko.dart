@@ -2799,11 +2799,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notifHiddenReturnBody => '곧 끝나는 반품 기한이 있어요. 앱을 열어 확인하세요.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: 반품 기한';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

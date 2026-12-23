@@ -17,6 +17,9 @@ abstract interface class NotificationTexts {
   String warrantyBody(int daysLeft, String itemName, DateTime end);
   String groupTitle(int count);
   String groupLine(String itemName, int daysLeft);
+  String returnTitle(int daysLeft);
+  String returnBody(String itemName, DateTime end);
+  String hiddenReturnBody();
   String hiddenTitle();
   String hiddenBody();
   String hiddenCustomBody();
@@ -253,6 +256,25 @@ List<PlannedNotification> _notificationsOf(
             NotificationAction.done,
             NotificationAction.snoozeSevenDays,
           ],
+        ),
+      );
+    } else if (r.type == ReminderType.returnAuto) {
+      final end = returnEndOf(r);
+      planned.add(
+        PlannedNotification(
+          id: r.notificationId,
+          fireAt: d.fireAt,
+          title: hideItemName
+              ? texts.hiddenTitle()
+              : texts.returnTitle(end - d.day),
+          body: hideItemName
+              ? texts.hiddenReturnBody()
+              : texts.returnBody(d.source.itemName, fromEpochDay(end)),
+          payload: r.itemId == null
+              ? remindersPayload
+              : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}',
+          channel: NotificationChannelKind.warranty,
+          actions: const [NotificationAction.view, NotificationAction.done],
         ),
       );
     } else {

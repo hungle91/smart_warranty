@@ -2966,11 +2966,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un délai de retour expire bientôt. Ouvrez l’application pour le consulter.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item : délai de retour';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

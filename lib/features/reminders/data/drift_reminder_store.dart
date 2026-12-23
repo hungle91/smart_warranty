@@ -35,7 +35,11 @@ class DriftReminderStore implements ReminderStore {
           innerJoin(_db.items, _db.items.id.equalsExp(_db.reminders.itemId)),
         ])..where(
           _db.items.deletedAt.isNull() &
-              _db.reminders.type.isIn(['WARRANTY_AUTO', 'CUSTOM']) &
+              _db.reminders.type.isIn([
+                'WARRANTY_AUTO',
+                'RETURN_AUTO',
+                'CUSTOM',
+              ]) &
               _db.reminders.status.isIn(['OPEN', 'DONE']),
         );
     return query.watch().map((rows) {

@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{오늘이 반품 마지막 날입니다} other{반품 기한까지 {days}일 남음}}",
   "notifReturnBody": "{item}: {date}까지 반품할 수 있습니다.",
   "notifHiddenReturnBody": "곧 끝나는 반품 기한이 있어요. 앱을 열어 확인하세요.",
-  "notifGroupLineReturn": "{item}: 반품 기한",
   "coverageRange": "{start} – {end}"
 }

@@ -271,4 +271,42 @@ void main() {
     ]);
     expect(b.badge, 2);
   });
+
+  group('return window', () {
+    ScheduledReminder returns(int offset, {required int end}) =>
+        ScheduledReminder(
+          reminder: Reminder(
+            id: returnReminderId('c1', offset),
+            itemId: 'a',
+            type: ReminderType.returnAuto,
+            dueDate: end - offset,
+            notificationId: 1,
+            createdAt: created,
+            updatedAt: created,
+          ),
+          itemName: 'a',
+          warrantyEnd: today + 400,
+        );
+
+    test('shows as one card next to the warranty card of the item', () {
+      final b = board([
+        returns(3, end: today + 4),
+        returns(1, end: today + 4),
+        returns(0, end: today + 4),
+        reminder('a', due: today + 2),
+      ]);
+      final entries = [for (final g in b.upcoming) ...g.entries];
+      expect(entries, hasLength(2));
+      final card = entries.firstWhere((e) => e.isReturn);
+      expect(card.fireDay, today + 1);
+      expect(card.laterDays, [today + 3, today + 4]);
+    });
+
+    test('counts down to the end of the window and cannot be snoozed', () {
+      final b = board([returns(3, end: today + 4)]);
+      final card = b.upcoming.single.entries.single;
+      expect(card.warranty!.daysLeft, 4);
+      expect(card.canSnooze, isFalse);
+    });
+  });
 }

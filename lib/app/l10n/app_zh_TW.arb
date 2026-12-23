@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{今天是退貨最後一天} other{還剩 {days} 天可退貨}}",
   "notifReturnBody": "{item} 可在 {date} 前退貨。",
   "notifHiddenReturnBody": "有退貨期限即將到期。開啟 App 查看。",
-  "notifGroupLineReturn": "{item}：退貨期限",
   "coverageRange": "{start} – {end}"
 }

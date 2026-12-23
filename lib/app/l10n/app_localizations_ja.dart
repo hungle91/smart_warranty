@@ -2799,11 +2799,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifHiddenReturnBody => 'まもなく終了する返品期限があります。アプリを開いて確認してください。';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item：返品期限';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

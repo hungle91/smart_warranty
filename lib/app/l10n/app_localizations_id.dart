@@ -2888,11 +2888,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Ada batas pengembalian yang segera berakhir. Buka aplikasi untuk melihat.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: batas pengembalian';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

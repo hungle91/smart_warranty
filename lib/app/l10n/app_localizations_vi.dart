@@ -2841,11 +2841,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Một hạn đổi trả sắp hết. Mở ứng dụng để xem.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: hạn đổi trả';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

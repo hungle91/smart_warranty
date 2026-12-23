@@ -2930,11 +2930,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'مهلة إرجاع على وشك الانتهاء. افتح التطبيق للاطلاع.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: مهلة الإرجاع';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

@@ -8,6 +8,7 @@ import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/coverage.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/reminders/data/drift_reminder_sync.dart';
@@ -52,6 +53,107 @@ void main() {
     for (final r in await db.select(db.reminders).get())
       if (r.type == 'WARRANTY_AUTO') r.id.split(':').last: r.status,
   };
+
+  group('coverages', () {
+    Coverage returns(DateTime end) => Coverage(
+      id: '',
+      kind: CoverageKind.returnWindow,
+      start: DateTime.utc(2026, 6, 15),
+      end: end,
+    );
+
+    Future<Map<String, int>> returnDays() async => {
+      for (final r in await db.select(db.reminders).get())
+        if (r.type == 'RETURN_AUTO') r.id.split(':').last: r.dueDate,
+    };
+
+    int day(int y, int m, int d) =>
+        DateTime.utc(y, m, d).millisecondsSinceEpoch ~/ 86400000;
+
+    test('a return window gets reminders 3, 1 and 0 days ahead', () async {
+      ok(
+        await save(
+          draft().copyWith(coverages: [returns(DateTime.utc(2026, 6, 22))]),
+        ),
+      );
+      expect(await returnDays(), {
+        '3': day(2026, 6, 19),
+        '1': day(2026, 6, 21),
+        '0': day(2026, 6, 22),
+      });
+      expect(await auto(), {'30': 'OPEN', '7': 'OPEN', '0': 'OPEN'});
+    });
+
+    test('dropping the window drops its reminders', () async {
+      final saved = ok(
+        await save(
+          draft().copyWith(coverages: [returns(DateTime.utc(2026, 6, 22))]),
+        ),
+      );
+      ok(await save(saved.copyWith(coverages: const [])));
+      expect(await returnDays(), isEmpty);
+      expect(await auto(), hasLength(3));
+    });
+
+    test('an item with reminders off gets none for its window', () async {
+      ok(
+        await save(
+          draft(reminders: false)
+              .copyWith(coverages: [returns(DateTime.utc(2026, 6, 22))]),
+        ),
+      );
+      expect(await returnDays(), isEmpty);
+    });
+
+    test('a deleted item loses them, a restored one gets them back', () async {
+      final saved = ok(
+        await save(
+          draft().copyWith(coverages: [returns(DateTime.utc(2026, 6, 22))]),
+        ),
+      );
+      await repo.softDelete(saved.id);
+      expect(await returnDays(), isEmpty);
+      await repo.restore(saved.id);
+      expect(await returnDays(), hasLength(3));
+    });
+
+    test('syncing everything keeps them as they are', () async {
+      ok(
+        await save(
+          draft().copyWith(coverages: [returns(DateTime.utc(2026, 6, 22))]),
+        ),
+      );
+      final before = await db.select(db.reminders).get();
+      await sync.syncAll();
+      expect(await db.select(db.reminders).get(), before);
+    });
+
+    test('warranty reminders count from the extended warranty', () async {
+      ok(
+        await save(
+          draft().copyWith(
+            coverages: [
+              Coverage(
+                id: '',
+                kind: CoverageKind.extendedWarranty,
+                start: DateTime.utc(2026, 9, 16),
+                end: DateTime.utc(2027, 9, 15),
+              ),
+            ],
+          ),
+        ),
+      );
+      final days = {
+        for (final r in await db.select(db.reminders).get())
+          r.id.split(':').last: r.dueDate,
+      };
+      expect(days, {
+        '30': day(2027, 8, 16),
+        '7': day(2027, 9, 8),
+        '0': day(2027, 9, 15),
+      });
+    });
+  });
 
   test(
     'saving an item creates its reminders and notifies the scheduler',

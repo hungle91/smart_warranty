@@ -29,14 +29,69 @@ PlanResult planWarrantyReminders({
   if (!enabled || warrantyEnd == null) {
     return PlanResult(const [], [for (final r in mine) r.id]);
   }
+  return _plan(
+    mine: mine,
+    itemId: itemId,
+    type: ReminderType.warrantyAuto,
+    idOf: (offset) => warrantyReminderId(itemId, offset),
+    end: warrantyEnd,
+    offsets: offsets,
+    timeOfDay: timeOfDay,
+    today: today,
+    now: now,
+  );
+}
 
+/// Desired `RETURN_AUTO` reminders of one item: fixed days before
+/// [returnEnd], the last day of its return window [coverageId]. Reminders of
+/// a window the item no longer has are deleted.
+PlanResult planReturnReminders({
+  required String itemId,
+  required String? coverageId,
+  required int? returnEnd,
+  required bool enabled,
+  required int timeOfDay,
+  required int today,
+  required DateTime now,
+  required List<Reminder> existing,
+}) {
+  final mine = existing.where(
+    (r) => r.type == ReminderType.returnAuto && r.itemId == itemId,
+  );
+  if (!enabled || coverageId == null || returnEnd == null) {
+    return PlanResult(const [], [for (final r in mine) r.id]);
+  }
+  return _plan(
+    mine: mine,
+    itemId: itemId,
+    type: ReminderType.returnAuto,
+    idOf: (offset) => returnReminderId(coverageId, offset),
+    end: returnEnd,
+    offsets: returnReminderOffsets,
+    timeOfDay: timeOfDay,
+    today: today,
+    now: now,
+  );
+}
+
+PlanResult _plan({
+  required Iterable<Reminder> mine,
+  required String itemId,
+  required ReminderType type,
+  required String Function(int offset) idOf,
+  required int end,
+  required List<int> offsets,
+  required int timeOfDay,
+  required int today,
+  required DateTime now,
+}) {
   final wanted = offsets.where((o) => o >= 0).toSet();
   final deleteIds = <String>[];
   final original = <String, Reminder>{};
   final next = <String, Reminder>{};
   for (final r in mine) {
     final offset = int.tryParse(r.id.substring(r.id.lastIndexOf(':') + 1));
-    if (offset == null || !wanted.contains(offset)) {
+    if (offset == null || !wanted.contains(offset) || r.id != idOf(offset)) {
       deleteIds.add(r.id);
     } else {
       original[r.id] = r;
@@ -45,15 +100,15 @@ PlanResult planWarrantyReminders({
   }
 
   for (final offset in wanted) {
-    final id = warrantyReminderId(itemId, offset);
-    final due = warrantyEnd - offset;
+    final id = idOf(offset);
+    final due = end - offset;
     final current = next[id];
     if (current == null) {
       if (due >= today) {
         next[id] = Reminder(
           id: id,
           itemId: itemId,
-          type: ReminderType.warrantyAuto,
+          type: type,
           dueDate: due,
           timeOfDay: timeOfDay,
           notificationId: stableNotificationId(id),
@@ -79,7 +134,7 @@ PlanResult planWarrantyReminders({
 
   final reached = next.values.where((r) => r.dueDate <= today).toList()
     ..sort((a, b) => b.dueDate.compareTo(a.dueDate));
-  final keep = today > warrantyEnd || reached.isEmpty ? null : reached.first.id;
+  final keep = today > end || reached.isEmpty ? null : reached.first.id;
   for (final r in reached) {
     if (r.id == keep || !r.isOpen) continue;
     next[r.id] = r.copyWith(

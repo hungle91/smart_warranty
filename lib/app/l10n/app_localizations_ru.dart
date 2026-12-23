@@ -2944,11 +2944,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Скоро заканчивается срок возврата. Откройте приложение, чтобы посмотреть.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: срок возврата';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

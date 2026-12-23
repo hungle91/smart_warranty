@@ -31,11 +31,24 @@ _Tránh_: chủ sở hữu, owner
 ## Bảo hành
 
 **Hạn bảo hành** (code: `warrantyEnd`):
-Ngày cuối cùng Đồ còn được bảo hành; Đồ vẫn được bảo hành trong chính ngày đó. Mỗi Đồ có tối đa một Hạn bảo hành; gia hạn nghĩa là đổi Hạn bảo hành.
+Ngày cuối cùng Đồ còn được bảo hành theo bảo hành đi kèm lúc mua (bảo hành chính); Đồ vẫn được bảo hành trong chính ngày đó. Mỗi Đồ có tối đa một Hạn bảo hành. Bảo hành mua thêm không đổi Hạn bảo hành: đó là một Bảo hành mở rộng.
 _Tránh_: ngày hết hạn (khi nói về dữ liệu), expiry
 
+**Lớp bảo vệ** (code: `Coverage`):
+Một khoảng thời gian Đồ được bảo vệ ngoài bảo hành chính, có ngày bắt đầu và ngày kết thúc (tính cả hai ngày). Mỗi Đồ có tối đa 10 Lớp bảo vệ. Có hai loại: Bảo hành mở rộng và Hạn đổi trả.
+_Tránh_: gói bảo hành, coverage
+
+**Bảo hành mở rộng** (code: `EXTENDED_WARRANTY`):
+Lớp bảo vệ mua thêm, kéo dài thời gian Đồ được bảo hành. Một Đồ có thể có nhiều Bảo hành mở rộng, chồng nhau hoặc cách quãng, và không cần có bảo hành chính.
+
+**Hạn đổi trả** (code: `RETURN_WINDOW`):
+Lớp bảo vệ cho biết Đồ còn được đổi trả tới ngày nào. Mỗi Đồ có tối đa một Hạn đổi trả. Không tính vào Hạn bảo vệ.
+
+**Hạn bảo vệ** (code: `coverageEnd`):
+Ngày xa nhất trong Hạn bảo hành và ngày kết thúc của các Bảo hành mở rộng. Trạng thái bảo hành, lọc, sắp xếp và Nhắc hạn bảo hành đều tính theo Hạn bảo vệ.
+
 **Trạng thái bảo hành** (code: `WarrantyStatus`):
-Tình trạng bảo hành của một Đồ tại một ngày: Còn bảo hành, Sắp hết, Đã hết, hoặc Chưa có thông tin.
+Tình trạng bảo hành của một Đồ tại một ngày, tính theo Hạn bảo vệ: Còn bảo hành, Sắp hết, Đã hết, hoặc Chưa có thông tin.
 
 ## Gói dịch vụ
 
@@ -52,16 +65,19 @@ Một mốc hẹn được lưu trong ứng dụng, gắn với một ngày, có
 _Tránh_: reminder, thông báo nhắc nhở
 
 **Nhắc hạn bảo hành** (code: `WARRANTY_AUTO`):
-Nhắc hạn ứng dụng tự sinh theo các mốc trước Hạn bảo hành. Mỗi Đồ có tối đa một Nhắc hạn bảo hành đang mở.
+Nhắc hạn ứng dụng tự sinh theo các mốc trước Hạn bảo vệ. Mỗi Đồ có tối đa một Nhắc hạn bảo hành đang mở.
+
+**Nhắc hạn đổi trả** (code: `RETURN_AUTO`):
+Nhắc hạn ứng dụng tự sinh 3 ngày, 1 ngày trước và đúng ngày cuối của Hạn đổi trả. Không hoãn được.
 
 **Đã xong** (code: `DONE`):
 Người dùng xác nhận đã xử lý một Nhắc hạn. Chỉ đóng Nhắc hạn đó, không ảnh hưởng mốc khác.
 
 **Tự đóng** (code: `DISMISSED`):
-Nhắc hạn bị ứng dụng đóng vì mốc sau đã đến hoặc Hạn bảo hành đã qua. Không phải Đã xong.
+Nhắc hạn bị ứng dụng đóng vì mốc sau đã đến hoặc Hạn bảo vệ (với Nhắc hạn đổi trả: Hạn đổi trả) đã qua. Không phải Đã xong.
 
 **Hoãn** (code: `snoozed_until`):
-Dời một Nhắc hạn sang ngày sau, không bao giờ quá Hạn bảo hành.
+Dời một Nhắc hạn sang ngày sau, không bao giờ quá Hạn bảo vệ.
 
 **Thông báo** (code: notification):
 Thứ hệ điều hành hiện ra cho người dùng khi một Nhắc hạn đến lúc. Một Nhắc hạn có thể không sinh Thông báo nào.

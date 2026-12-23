@@ -23,8 +23,8 @@ class ReminderEntry {
   /// Epoch day the reminder is due, or the day it was snoozed to.
   final int fireDay;
 
-  /// Warranty status counted from today, as on Home. Null without a warranty
-  /// end. Notifications count from [fireDay] instead, the day they show.
+  /// Warranty status counted from today, as on Home; of a return reminder,
+  /// the same count to the end of the return window. Null without an end. Notifications count from [fireDay] instead, the day they show.
   final WarrantyInfo? warranty;
 
   /// Null when the reminder cannot be snoozed any further.
@@ -39,6 +39,7 @@ class ReminderEntry {
 
   Reminder get reminder => source.reminder;
   bool get isCustom => reminder.type == ReminderType.custom;
+  bool get isReturn => reminder.type == ReminderType.returnAuto;
   bool get canSnooze => snoozeLabel != null;
 }
 
@@ -77,10 +78,12 @@ ReminderBoard buildReminderBoard(
   ReminderEntry entry(ScheduledReminder s) {
     final r = s.reminder;
     final fireDay = r.snoozedUntil ?? r.dueDate;
-    final end = s.warrantyEnd;
+    final returns = r.type == ReminderType.returnAuto;
+    final end = returns ? returnEndOf(r) : s.warrantyEnd;
     final from = fireDay > today ? fireDay : today;
     final custom = r.type == ReminderType.custom;
-    final canSnooze = custom || (end != null && r.dueDate < end && from < end);
+    final canSnooze =
+        custom || (!returns && end != null && r.dueDate < end && from < end);
     return ReminderEntry(
       source: s,
       fireDay: fireDay,
@@ -109,7 +112,9 @@ ReminderBoard buildReminderBoard(
   final done = <ReminderEntry>[];
   for (final s in reminders) {
     final type = s.reminder.type;
-    if (type != ReminderType.warrantyAuto && type != ReminderType.custom) {
+    if (type != ReminderType.warrantyAuto &&
+        type != ReminderType.custom &&
+        type != ReminderType.returnAuto) {
       continue;
     }
     final e = entry(s);
@@ -141,12 +146,13 @@ ReminderBoard buildReminderBoard(
       : ReminderGroup.later;
 
   final merged = <ReminderEntry>[];
-  final headOf = <String, int>{};
+  final headOf = <(String, ReminderType), int>{};
   for (final e in upcoming) {
     final id = e.reminder.itemId;
-    final head = e.isCustom || id == null ? null : headOf[id];
+    final key = (id ?? '', e.reminder.type);
+    final head = e.isCustom || id == null ? null : headOf[key];
     if (head == null) {
-      if (!e.isCustom && id != null) headOf[id] = merged.length;
+      if (!e.isCustom && id != null) headOf[key] = merged.length;
       merged.add(e);
     } else {
       merged[head].laterDays.add(e.fireDay);

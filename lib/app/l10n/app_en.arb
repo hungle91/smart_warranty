@@ -1788,14 +1788,6 @@
     }
   },
   "notifHiddenReturnBody": "A return window is closing soon. Open the app to view.",
-  "notifGroupLineReturn": "{item}: return window",
-  "@notifGroupLineReturn": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "coverageRange": "{start} – {end}",
   "@coverageRange": {
     "placeholders": {

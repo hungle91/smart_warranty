@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Ostatni dzień na zwrot} one{Został {days} dzień na zwrot} few{Zostały {days} dni na zwrot} many{Zostało {days} dni na zwrot} other{Zostało {days} dnia na zwrot}}",
   "notifReturnBody": "{item} można zwrócić do {date}.",
   "notifHiddenReturnBody": "Termin zwrotu wkrótce się kończy. Otwórz aplikację, aby zobaczyć.",
-  "notifGroupLineReturn": "{item}: termin zwrotu",
   "coverageRange": "{start} – {end}"
 }

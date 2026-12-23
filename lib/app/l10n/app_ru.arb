@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Последний день для возврата} one{Остался {days} день на возврат} few{Осталось {days} дня на возврат} many{Осталось {days} дней на возврат} other{Осталось {days} дня на возврат}}",
   "notifReturnBody": "{item} можно вернуть до {date}.",
   "notifHiddenReturnBody": "Скоро заканчивается срок возврата. Откройте приложение, чтобы посмотреть.",
-  "notifGroupLineReturn": "{item}: срок возврата",
   "coverageRange": "{start} – {end}"
 }

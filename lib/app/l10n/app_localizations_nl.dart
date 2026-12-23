@@ -2956,11 +2956,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een retourtermijn verloopt binnenkort. Open de app om te bekijken.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: retourtermijn';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
