@@ -35,7 +35,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 |---|---|
 | **MVP (v1.0)** | CRUD item; category/room; ảnh và hóa đơn; trạng thái bảo hành; search/filter/sort; reminder 30/7/0 + override theo item; OCR hóa đơn; barcode; PDF bảo hiểm; backup/restore mã hóa; CSV import/export; App Lock; Premium (RevenueCat); đa ngôn ngữ; dark mode; Comfort View |
 | **v1.1** | Lịch sử sửa chữa; lịch bảo dưỡng theo chu kỳ; nhà cung cấp dịch vụ; document scanner; nhận file Share; tổng giá trị (value breakdown) |
-| **v1.2** | Danh bạ hỗ trợ chính hãng (JSON từ CDN); thành viên gia đình (local); audit log |
+| **v1.2** | Danh bạ hỗ trợ chính hãng (JSON từ CDN); thành viên gia đình (local) |
 | **v2.0** | Cloud sync mã hóa end-to-end, chia sẻ gia đình (subscription) |
 
 ### 1.4. Ngoài phạm vi (MVP)
@@ -326,8 +326,6 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 - Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`).
 
 **`entitlement_cache`** (singleton, `id` luôn = 1): `is_premium`, `product_id`, `expires_at`, `will_renew`, `updated_at`, `request_date` (giờ server của CustomerInfo mới nhất đã thấy, chỉ tăng; v7). Cách làm theo app_02/M21: app đọc được trạng thái Premium khi offline.
-
-**`audit_events`** (v1.2): `id`, `entity`, `entity_id`, `action`, `at`. Không lưu giá trị nhạy cảm.
 
 ### 4.4. Migration
 
@@ -853,7 +851,7 @@ Golden UI chỉ so trên Linux (CI); ở nơi khác hoặc khi `test/goldens/` c
 | S6 | PDF report, backup/restore `.swbackup`, CSV import/export | S2, S5 |
 | S7 | i18n đủ 20 ngôn ngữ (NFR-07), Comfort View, onboarding, QA, release MVP | Tất cả |
 | v1.1 | Service history, maintenance, providers, doc scanner, share intent, value breakdown | MVP |
-| v1.2 | Support directory CDN, household members, audit log | v1.1 |
+| v1.2 | Support directory CDN, household members | v1.1 |
 | v2.0 | E2E sync: thiết kế riêng (bên dưới) | v1.2 |
 
 Hướng v2.0 (chưa chốt):
