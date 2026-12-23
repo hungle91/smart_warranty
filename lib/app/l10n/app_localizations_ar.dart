@@ -2815,4 +2815,127 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'إضافة ضمان ممتد';
+
+  @override
+  String get coverageAddReturn => 'إضافة مهلة الإرجاع';
+
+  @override
+  String get coverageKindExtended => 'ضمان ممتد';
+
+  @override
+  String get coverageKindReturn => 'مهلة الإرجاع';
+
+  @override
+  String get coverageNameLabel => 'الاسم (اختياري)';
+
+  @override
+  String get coverageStartLabel => 'تاريخ البدء';
+
+  @override
+  String get coverageEndLabel => 'تاريخ الانتهاء';
+
+  @override
+  String get coverageReturnEndLabel => 'الإرجاع حتى';
+
+  @override
+  String get coverageProviderLabel => 'المزوّد (اختياري)';
+
+  @override
+  String get coverageCostLabel => 'التكلفة (اختياري)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شهر',
+      many: '$count شهرًا',
+      few: '$count أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'حتى $date';
+  }
+
+  @override
+  String get coverageStateActive => 'سارٍ';
+
+  @override
+  String get coverageStateEnded => 'انتهى';
+
+  @override
+  String get coverageStateUpcoming => 'لم يبدأ بعد';
+
+  @override
+  String get errCoverageEndRequired => 'اختر تاريخ الانتهاء';
+
+  @override
+  String get errCoverageEndBeforeStart => 'تاريخ الانتهاء قبل تاريخ البدء';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return '$max تغطيات كحد أقصى لكل غرض';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'لهذا الغرض مهلة إرجاع بالفعل';
+
+  @override
+  String get detailSectionCoverage => 'تغطيات أخرى';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بقي $days يوم للإرجاع',
+      many: 'بقي $days يومًا للإرجاع',
+      few: 'بقيت $days أيام للإرجاع',
+      two: 'بقي يومان للإرجاع',
+      one: 'بقي يوم واحد للإرجاع',
+      zero: 'اليوم آخر يوم للإرجاع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return 'يمكن إرجاع $item حتى $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'مهلة إرجاع على وشك الانتهاء. افتح التطبيق للاطلاع.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: مهلة الإرجاع';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

@@ -80,6 +80,7 @@ class ReportStrings {
     required this.statusExpiringSoon,
     required this.statusExpired,
     required this.statusNone,
+    required this.extendedWarranty,
     required this.appendix,
     required this.receiptOf,
     required this.skippedImages,
@@ -103,6 +104,9 @@ class ReportStrings {
   final String statusExpiringSoon;
   final String statusExpired;
   final String statusNone;
+
+  /// Under the end date when an extended warranty sets it.
+  final String extendedWarranty;
   final String appendix;
   final String receiptOf;
   final String skippedImages;

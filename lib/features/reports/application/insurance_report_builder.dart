@@ -99,8 +99,9 @@ class InsuranceReportBuilder implements ReportBuilder {
       photo: options.includePhotos,
       receipts: receipts,
     );
+    final end = item.coverageEnd;
     final info = warrantyInfoOf(
-      item.warrantyEnd,
+      end,
       options.today,
       expiringSoonDays: options.expiringSoonDays,
     );
@@ -128,9 +129,11 @@ class InsuranceReportBuilder implements ReportBuilder {
               options.locale,
             ),
       status: info.status,
-      statusText: info.end == null
-          ? label
-          : '$label\n${formatDate(info.end!, options.locale)}',
+      statusText: [
+        label,
+        if (end != null) formatDate(end, options.locale),
+        if (end != item.warrantyEnd) strings.extendedWarranty,
+      ].join('\n'),
       photo: images.photo,
       receipts: images.receipts,
       skippedBefore: images.skipped,
@@ -155,7 +158,7 @@ class InsuranceReportBuilder implements ReportBuilder {
   ) {
     final active = items.where((i) {
       final s = warrantyInfoOf(
-        i.warrantyEnd,
+        i.coverageEnd,
         options.today,
         expiringSoonDays: options.expiringSoonDays,
       ).status;

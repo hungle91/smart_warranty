@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/files/pdf_rasterizer.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/items/domain/coverage.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -34,6 +35,7 @@ const _strings = ReportStrings(
   statusExpiringSoon: 'Expiring soon',
   statusExpired: 'Expired',
   statusNone: 'No warranty',
+  extendedWarranty: 'Extended cover',
   appendix: 'Appendix',
   receiptOf: 'Receipt: {name}',
   skippedImages: '{count} images skipped',
@@ -182,6 +184,34 @@ void main() {
 
     final plain = await pdfOf(await run(builder(), items, _options));
     expect(extractPdfText(plain), contains('ABCDEFGH'));
+  });
+
+  test('an extended warranty moves the status and is named', () async {
+    final expired = _item(1)
+        .copyWith(warranty: WarrantyUntil(DateTime.utc(2026, 1, 1)));
+    final covered = expired.copyWith(
+      coverages: [
+        Coverage(
+          id: 'c',
+          kind: CoverageKind.extendedWarranty,
+          start: DateTime.utc(2026, 1, 2),
+          end: DateTime.utc(2028, 3, 9),
+        ),
+      ],
+    );
+    final plain = extractPdfText(
+      await pdfOf(await run(builder(), [expired], _options)),
+    );
+    expect(plain, contains('Expired'));
+    expect(plain, isNot(contains('Extended cover')));
+
+    final text = extractPdfText(
+      await pdfOf(await run(builder(), [covered], _options)),
+    );
+    expect(text, contains('Active'));
+    expect(text, contains('3/9/2028'));
+    expect(text, contains('Extended cover'));
+    expect(text, contains('Under warranty: 1'));
   });
 
   test('a broken image is dropped, counted and noted in the PDF', () async {

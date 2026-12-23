@@ -2794,4 +2794,106 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'विस्तारित वारंटी जोड़ें';
+
+  @override
+  String get coverageAddReturn => 'वापसी की अवधि जोड़ें';
+
+  @override
+  String get coverageKindExtended => 'विस्तारित वारंटी';
+
+  @override
+  String get coverageKindReturn => 'वापसी की अवधि';
+
+  @override
+  String get coverageNameLabel => 'नाम (वैकल्पिक)';
+
+  @override
+  String get coverageStartLabel => 'शुरू होने की तारीख';
+
+  @override
+  String get coverageEndLabel => 'समाप्ति की तारीख';
+
+  @override
+  String get coverageReturnEndLabel => 'इस तारीख तक वापसी';
+
+  @override
+  String get coverageProviderLabel => 'प्रदाता (वैकल्पिक)';
+
+  @override
+  String get coverageCostLabel => 'लागत (वैकल्पिक)';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count दिन';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count महीने';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get coverageStateActive => 'सक्रिय';
+
+  @override
+  String get coverageStateEnded => 'समाप्त';
+
+  @override
+  String get coverageStateUpcoming => 'शुरू नहीं हुआ';
+
+  @override
+  String get errCoverageEndRequired => 'समाप्ति की तारीख चुनें';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'समाप्ति की तारीख शुरू होने की तारीख से पहले है';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'हर वस्तु के लिए अधिकतम $max कवरेज';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'इस वस्तु की वापसी की अवधि पहले से है';
+
+  @override
+  String get detailSectionCoverage => 'अन्य कवरेज';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'वापसी के लिए $days दिन बाकी',
+      zero: 'वापसी का आज आख़िरी दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item को $date तक वापस किया जा सकता है।';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'वापसी की एक अवधि जल्द समाप्त होगी। देखने के लिए ऐप खोलें।';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: वापसी की अवधि';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

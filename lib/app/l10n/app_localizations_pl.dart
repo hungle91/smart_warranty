@@ -2837,4 +2837,125 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Dodaj przedłużoną gwarancję';
+
+  @override
+  String get coverageAddReturn => 'Dodaj termin zwrotu';
+
+  @override
+  String get coverageKindExtended => 'Przedłużona gwarancja';
+
+  @override
+  String get coverageKindReturn => 'Termin zwrotu';
+
+  @override
+  String get coverageNameLabel => 'Nazwa (opcjonalnie)';
+
+  @override
+  String get coverageStartLabel => 'Data rozpoczęcia';
+
+  @override
+  String get coverageEndLabel => 'Data zakończenia';
+
+  @override
+  String get coverageReturnEndLabel => 'Zwrot do dnia';
+
+  @override
+  String get coverageProviderLabel => 'Dostawca (opcjonalnie)';
+
+  @override
+  String get coverageCostLabel => 'Koszt (opcjonalnie)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dnia',
+      many: '$count dni',
+      few: '$count dni',
+      one: '$count dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count miesiąca',
+      many: '$count miesięcy',
+      few: '$count miesiące',
+      one: '$count miesiąc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Do $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Aktywna';
+
+  @override
+  String get coverageStateEnded => 'Zakończona';
+
+  @override
+  String get coverageStateUpcoming => 'Jeszcze nie rozpoczęta';
+
+  @override
+  String get errCoverageEndRequired => 'Wybierz datę zakończenia';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'Data zakończenia jest wcześniejsza niż data rozpoczęcia';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Maksymalnie $max ochron na przedmiot';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'Ten przedmiot ma już termin zwrotu';
+
+  @override
+  String get detailSectionCoverage => 'Inna ochrona';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Zostało $days dnia na zwrot',
+      many: 'Zostało $days dni na zwrot',
+      few: 'Zostały $days dni na zwrot',
+      one: 'Został $days dzień na zwrot',
+      zero: 'Ostatni dzień na zwrot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item można zwrócić do $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Termin zwrotu wkrótce się kończy. Otwórz aplikację, aby zobaczyć.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: termin zwrotu';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

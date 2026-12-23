@@ -18,6 +18,7 @@ ReportStrings reportStringsOf(AppLocalizations l) => ReportStrings(
   statusExpiringSoon: l.statusExpiringSoon,
   statusExpired: l.statusExpired,
   statusNone: l.statusNone,
+  extendedWarranty: l.coverageKindExtended,
   appendix: l.reportPdfAppendix,
   receiptOf: l.reportPdfReceiptOf('{name}'),
   skippedImages: l.reportPdfSkippedImages('{count}'),

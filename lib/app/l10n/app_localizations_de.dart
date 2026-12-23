@@ -2865,4 +2865,119 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Garantieverlängerung hinzufügen';
+
+  @override
+  String get coverageAddReturn => 'Rückgabefrist hinzufügen';
+
+  @override
+  String get coverageKindExtended => 'Garantieverlängerung';
+
+  @override
+  String get coverageKindReturn => 'Rückgabefrist';
+
+  @override
+  String get coverageNameLabel => 'Name (optional)';
+
+  @override
+  String get coverageStartLabel => 'Beginn';
+
+  @override
+  String get coverageEndLabel => 'Ende';
+
+  @override
+  String get coverageReturnEndLabel => 'Rückgabe bis';
+
+  @override
+  String get coverageProviderLabel => 'Anbieter (optional)';
+
+  @override
+  String get coverageCostLabel => 'Kosten (optional)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '1 Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Bis $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Aktiv';
+
+  @override
+  String get coverageStateEnded => 'Abgelaufen';
+
+  @override
+  String get coverageStateUpcoming => 'Noch nicht begonnen';
+
+  @override
+  String get errCoverageEndRequired => 'Enddatum wählen';
+
+  @override
+  String get errCoverageEndBeforeStart => 'Das Ende liegt vor dem Beginn';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Höchstens $max Absicherungen pro Gegenstand';
+  }
+
+  @override
+  String get errReturnWindowDuplicate =>
+      'Dieser Gegenstand hat bereits eine Rückgabefrist';
+
+  @override
+  String get detailSectionCoverage => 'Weitere Absicherung';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Noch $days Tage für die Rückgabe',
+      one: 'Noch 1 Tag für die Rückgabe',
+      zero: 'Letzter Tag für die Rückgabe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item kann bis $date zurückgegeben werden.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Eine Rückgabefrist läuft bald ab. Öffnen Sie die App, um sie anzusehen.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: Rückgabefrist';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

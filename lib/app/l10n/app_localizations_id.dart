@@ -2793,4 +2793,107 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Tambah garansi tambahan';
+
+  @override
+  String get coverageAddReturn => 'Tambah batas pengembalian';
+
+  @override
+  String get coverageKindExtended => 'Garansi tambahan';
+
+  @override
+  String get coverageKindReturn => 'Batas pengembalian';
+
+  @override
+  String get coverageNameLabel => 'Nama (opsional)';
+
+  @override
+  String get coverageStartLabel => 'Tanggal mulai';
+
+  @override
+  String get coverageEndLabel => 'Tanggal berakhir';
+
+  @override
+  String get coverageReturnEndLabel => 'Kembalikan sebelum';
+
+  @override
+  String get coverageProviderLabel => 'Penyedia (opsional)';
+
+  @override
+  String get coverageCostLabel => 'Biaya (opsional)';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count hari';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count bulan';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Sampai $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Aktif';
+
+  @override
+  String get coverageStateEnded => 'Berakhir';
+
+  @override
+  String get coverageStateUpcoming => 'Belum mulai';
+
+  @override
+  String get errCoverageEndRequired => 'Pilih tanggal berakhir';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'Tanggal berakhir sebelum tanggal mulai';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Maksimal $max perlindungan per barang';
+  }
+
+  @override
+  String get errReturnWindowDuplicate =>
+      'Barang ini sudah punya batas pengembalian';
+
+  @override
+  String get detailSectionCoverage => 'Perlindungan lain';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari lagi untuk pengembalian',
+      zero: 'Hari terakhir untuk pengembalian',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item dapat dikembalikan sampai $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Ada batas pengembalian yang segera berakhir. Buka aplikasi untuk melihat.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: batas pengembalian';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

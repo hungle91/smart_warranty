@@ -1,7 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../core/utils/money_format.dart';
+import '../domain/coverage.dart';
 import '../domain/dates.dart';
+import '../domain/money.dart';
 import '../domain/item.dart';
 import '../domain/item_validation.dart';
 import '../domain/warranty_period.dart';
@@ -21,6 +23,7 @@ enum ItemField {
   purchaseDate,
   warrantyMonths,
   warrantyEnd,
+  coverages,
   brand,
   model,
   serial,
@@ -33,6 +36,7 @@ const basicFields = {
   ItemField.purchaseDate,
   ItemField.warrantyMonths,
   ItemField.warrantyEnd,
+  ItemField.coverages,
 };
 
 const detailsFields = {
@@ -67,6 +71,11 @@ ItemField fieldOf(ItemError e) => switch (e) {
   ItemError.barcodeTooLong => ItemField.barcode,
   ItemError.invoiceNoTooLong => ItemField.invoiceNo,
   ItemError.notesTooLong => ItemField.notes,
+  ItemError.coverageEndBeforeStart ||
+  ItemError.tooManyCoverages ||
+  ItemError.returnWindowDuplicate ||
+  ItemError.coverageTextTooLong ||
+  ItemError.coverageCostInvalid => ItemField.coverages,
 };
 
 @freezed
@@ -85,6 +94,7 @@ abstract class ItemFormValues with _$ItemFormValues {
     @Default(WarrantyMode.months) WarrantyMode mode,
     @Default('') String monthsText,
     DateTime? untilDate,
+    @Default(<Coverage>[]) List<Coverage> coverages,
     @Default('') String brand,
     @Default('') String model,
     @Default('') String serial,
@@ -112,6 +122,7 @@ abstract class ItemFormValues with _$ItemFormValues {
       mode: w is WarrantyUntil ? WarrantyMode.until : WarrantyMode.months,
       monthsText: w is WarrantyMonths ? '${w.months}' : '',
       untilDate: w is WarrantyUntil ? w.end : null,
+      coverages: i.coverages,
       brand: i.brand ?? '',
       model: i.model ?? '',
       serial: i.serial ?? '',
@@ -141,6 +152,10 @@ abstract class ItemFormValues with _$ItemFormValues {
       mode: j['mode'] == 'until' ? WarrantyMode.until : WarrantyMode.months,
       monthsText: j['monthsText'] as String? ?? '',
       untilDate: day(j['untilDate']),
+      coverages: [
+        for (final c in j['coverages'] as List? ?? const [])
+          ?_coverageFromJson(c as Map<String, Object?>),
+      ],
       brand: j['brand'] as String? ?? '',
       model: j['model'] as String? ?? '',
       serial: j['serial'] as String? ?? '',
@@ -168,6 +183,7 @@ abstract class ItemFormValues with _$ItemFormValues {
       'mode': mode.name,
       'monthsText': monthsText,
       'untilDate': untilDate == null ? null : toEpochDay(untilDate!),
+      'coverages': [for (final c in coverages) _coverageToJson(c)],
       'brand': brand,
       'model': model,
       'serial': serial,
@@ -178,6 +194,34 @@ abstract class ItemFormValues with _$ItemFormValues {
       'reminderOffsets': reminderOffsets,
     };
   }
+}
+
+Map<String, Object?> _coverageToJson(Coverage c) => {
+  'id': c.id,
+  'kind': c.kind.code,
+  'label': c.label,
+  'start': toEpochDay(c.start),
+  'end': toEpochDay(c.end),
+  'provider': c.provider,
+  'costMinor': c.cost?.minor,
+  'currency': c.cost?.currency,
+};
+
+/// Null for a kind this version does not know.
+Coverage? _coverageFromJson(Map<String, Object?> j) {
+  final kind = CoverageKind.fromCode(j['kind'] as String? ?? '');
+  if (kind == null) return null;
+  final minor = j['costMinor'] as int?;
+  final currency = j['currency'] as String?;
+  return Coverage(
+    id: j['id'] as String? ?? '',
+    kind: kind,
+    label: j['label'] as String?,
+    start: fromEpochDay(j['start'] as int),
+    end: fromEpochDay(j['end'] as int),
+    provider: j['provider'] as String?,
+    cost: minor == null || currency == null ? null : Money(minor, currency),
+  );
 }
 
 @freezed

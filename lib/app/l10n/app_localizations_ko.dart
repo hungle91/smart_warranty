@@ -2707,4 +2707,104 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => '연장 보증 추가';
+
+  @override
+  String get coverageAddReturn => '반품 기한 추가';
+
+  @override
+  String get coverageKindExtended => '연장 보증';
+
+  @override
+  String get coverageKindReturn => '반품 기한';
+
+  @override
+  String get coverageNameLabel => '이름(선택)';
+
+  @override
+  String get coverageStartLabel => '시작일';
+
+  @override
+  String get coverageEndLabel => '종료일';
+
+  @override
+  String get coverageReturnEndLabel => '반품 마감일';
+
+  @override
+  String get coverageProviderLabel => '제공업체(선택)';
+
+  @override
+  String get coverageCostLabel => '비용(선택)';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count일';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count개월';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return '$date까지';
+  }
+
+  @override
+  String get coverageStateActive => '유효';
+
+  @override
+  String get coverageStateEnded => '종료됨';
+
+  @override
+  String get coverageStateUpcoming => '시작 전';
+
+  @override
+  String get errCoverageEndRequired => '종료일을 선택하세요';
+
+  @override
+  String get errCoverageEndBeforeStart => '종료일이 시작일보다 빠릅니다';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return '항목당 최대 $max개까지 가능합니다';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => '이 항목에는 이미 반품 기한이 있습니다';
+
+  @override
+  String get detailSectionCoverage => '기타 보장';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '반품 기한까지 $days일 남음',
+      zero: '오늘이 반품 마지막 날입니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item: $date까지 반품할 수 있습니다.';
+  }
+
+  @override
+  String get notifHiddenReturnBody => '곧 끝나는 반품 기한이 있어요. 앱을 열어 확인하세요.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: 반품 기한';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

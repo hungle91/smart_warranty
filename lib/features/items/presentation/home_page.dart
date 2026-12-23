@@ -151,7 +151,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             roomName: room == null ? null : classifierDisplayName(l, room),
             categoryIconKey: categories[item.categoryId]?.iconKey,
             info: warrantyInfoOf(
-              item.warrantyEnd,
+              item.coverageEnd,
               query.today,
               expiringSoonDays: soonDays,
             ),
@@ -338,7 +338,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   };
 
   static ExpiryGroup _groupOf(Item item, ItemQuery q) =>
-      expiryGroupOf(item.warrantyEnd, q.today, q.expiringSoonDays);
+      expiryGroupOf(item.coverageEnd, q.today, q.expiringSoonDays);
 
   static String _groupTitle(AppLocalizations l, ExpiryGroup group) =>
       switch (group) {

@@ -2685,6 +2685,106 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => '添加延长保修';
+
+  @override
+  String get coverageAddReturn => '添加退货期限';
+
+  @override
+  String get coverageKindExtended => '延长保修';
+
+  @override
+  String get coverageKindReturn => '退货期限';
+
+  @override
+  String get coverageNameLabel => '名称（可选）';
+
+  @override
+  String get coverageStartLabel => '开始日期';
+
+  @override
+  String get coverageEndLabel => '结束日期';
+
+  @override
+  String get coverageReturnEndLabel => '退货截止日期';
+
+  @override
+  String get coverageProviderLabel => '提供方（可选）';
+
+  @override
+  String get coverageCostLabel => '费用（可选）';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count 个月';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return '截至 $date';
+  }
+
+  @override
+  String get coverageStateActive => '有效';
+
+  @override
+  String get coverageStateEnded => '已结束';
+
+  @override
+  String get coverageStateUpcoming => '未开始';
+
+  @override
+  String get errCoverageEndRequired => '请选择结束日期';
+
+  @override
+  String get errCoverageEndBeforeStart => '结束日期早于开始日期';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return '每件物品最多 $max 项保障';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => '此物品已有退货期限';
+
+  @override
+  String get detailSectionCoverage => '其他保障';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '还剩 $days 天可退货',
+      zero: '今天是退货最后一天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item 可在 $date 前退货。';
+  }
+
+  @override
+  String get notifHiddenReturnBody => '有退货期限即将结束。请打开应用查看。';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item：退货期限';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5379,5 +5479,105 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       zero: '沒有物品受影響。',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get coverageAddExtended => '新增延長保固';
+
+  @override
+  String get coverageAddReturn => '新增退貨期限';
+
+  @override
+  String get coverageKindExtended => '延長保固';
+
+  @override
+  String get coverageKindReturn => '退貨期限';
+
+  @override
+  String get coverageNameLabel => '名稱（選填）';
+
+  @override
+  String get coverageStartLabel => '開始日期';
+
+  @override
+  String get coverageEndLabel => '結束日期';
+
+  @override
+  String get coverageReturnEndLabel => '退貨截止日期';
+
+  @override
+  String get coverageProviderLabel => '提供者（選填）';
+
+  @override
+  String get coverageCostLabel => '費用（選填）';
+
+  @override
+  String coverageDaysChip(int count) {
+    return '$count 天';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    return '$count 個月';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return '至 $date';
+  }
+
+  @override
+  String get coverageStateActive => '有效';
+
+  @override
+  String get coverageStateEnded => '已結束';
+
+  @override
+  String get coverageStateUpcoming => '尚未開始';
+
+  @override
+  String get errCoverageEndRequired => '請選擇結束日期';
+
+  @override
+  String get errCoverageEndBeforeStart => '結束日期早於開始日期';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return '每件物品最多 $max 項保障';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => '此物品已有退貨期限';
+
+  @override
+  String get detailSectionCoverage => '其他保障';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '還剩 $days 天可退貨',
+      zero: '今天是退貨最後一天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item 可在 $date 前退貨。';
+  }
+
+  @override
+  String get notifHiddenReturnBody => '有退貨期限即將到期。開啟 App 查看。';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item：退貨期限';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
   }
 }

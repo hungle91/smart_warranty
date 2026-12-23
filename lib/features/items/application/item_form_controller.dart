@@ -117,6 +117,7 @@ class ItemFormController extends Notifier<ItemFormView> {
       price: minor == null ? null : Money(minor, v.currency),
       retailer: text(v.retailer),
       warranty: warranty,
+      coverages: v.coverages,
       brand: text(v.brand),
       model: text(v.model),
       serial: text(v.serial),

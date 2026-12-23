@@ -30,7 +30,7 @@ class DriftReportRepository implements ReportRepository {
     final day = toEpochDay(today);
 
     final count = i.id.count();
-    final active = i.id.count(filter: i.warrantyEnd.isBiggerOrEqualValue(day));
+    final active = i.id.count(filter: i.coverageEnd.isBiggerOrEqualValue(day));
     final counts =
         await (_db.selectOnly(i)
               ..addColumns([count, active])
@@ -52,13 +52,13 @@ class DriftReportRepository implements ReportRepository {
     final end = DateTime.utc(today.year, today.month + reportMonths);
     final ends =
         await (_db.selectOnly(i)
-              ..addColumns([i.warrantyEnd])
+              ..addColumns([i.coverageEnd])
               ..where(
                 i.deletedAt.isNull() &
-                    i.warrantyEnd.isBiggerOrEqualValue(day) &
-                    i.warrantyEnd.isSmallerThanValue(toEpochDay(end)),
+                    i.coverageEnd.isBiggerOrEqualValue(day) &
+                    i.coverageEnd.isSmallerThanValue(toEpochDay(end)),
               ))
-            .map((r) => r.read(i.warrantyEnd)!)
+            .map((r) => r.read(i.coverageEnd)!)
             .get();
     final perMonth = <int, int>{};
     for (final e in ends) {

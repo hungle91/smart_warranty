@@ -16,8 +16,8 @@ void main() {
 
   Future<void> addItem(String id, String name, {int? deletedAt}) =>
       db.customStatement(
-        'INSERT INTO items (id, name, warranty_end, created_at, updated_at, '
-        "deleted_at) VALUES ('$id', '$name', 20000, 1, 1, "
+        'INSERT INTO items (id, name, warranty_end, coverage_end, created_at, '
+        "updated_at, deleted_at) VALUES ('$id', '$name', 15000, 20000, 1, 1, "
         '${deletedAt ?? 'NULL'})',
       );
 

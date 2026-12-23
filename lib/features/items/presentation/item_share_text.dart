@@ -14,7 +14,7 @@ String itemShareText(
   required int expiringSoonDays,
 }) {
   final info = warrantyInfoOf(
-    item.warrantyEnd,
+    item.coverageEnd,
     today,
     expiringSoonDays: expiringSoonDays,
   );

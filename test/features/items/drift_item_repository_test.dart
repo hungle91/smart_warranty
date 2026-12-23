@@ -7,6 +7,8 @@ import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/coverage.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -59,6 +61,164 @@ void main() {
   );
 
   T ok<T>(Result<T> r) => (r as Ok<T>).value;
+
+  group('coverages', () {
+    Coverage extended(DateTime end, {String id = ''}) => Coverage(
+      id: id,
+      kind: CoverageKind.extendedWarranty,
+      label: 'Care+',
+      start: DateTime.utc(2026, 3, 1),
+      end: end,
+      provider: 'Shop',
+      cost: const Money(500000, 'VND'),
+    );
+
+    final returns = Coverage(
+      id: '',
+      kind: CoverageKind.returnWindow,
+      start: DateTime.utc(2026, 1, 31),
+      end: DateTime.utc(2026, 2, 7),
+    );
+
+    Future<int?> storedEnd(String id) async => (await (db.select(
+      db.items,
+    )..where((t) => t.id.equals(id))).getSingle()).coverageEnd;
+
+    test('are saved with the item and read back with it', () async {
+      final saved = ok(
+        await save(
+          draft().copyWith(
+            coverages: [extended(DateTime.utc(2028, 3, 1)), returns],
+          ),
+        ),
+      );
+      final got = ok(await repo.get(saved.id));
+      expect(got.coverages, hasLength(2));
+      expect(got.coverages.every((c) => c.id.isNotEmpty), isTrue);
+      expect(got.coverages.map((c) => c.copyWith(id: '')).toSet(), {
+        extended(DateTime.utc(2028, 3, 1)),
+        returns,
+      });
+      expect(got.coverageEnd, DateTime.utc(2028, 3, 1));
+      expect(await storedEnd(saved.id), toEpochDay(DateTime.utc(2028, 3, 1)));
+      expect((await repo.watchAll().first).single.coverageEnd, got.coverageEnd);
+      expect((await repo.loadFull()).single.coverages, got.coverages);
+      expect((await repo.watchOne(saved.id).first)!.coverages, got.coverages);
+    });
+
+    test('an item without coverages ends with its warranty', () async {
+      final saved = ok(await save(draft()));
+      expect(await storedEnd(saved.id), toEpochDay(DateTime.utc(2026, 2, 28)));
+    });
+
+    test('an edit changes, adds and drops them', () async {
+      final saved = ok(
+        await save(
+          draft().copyWith(
+            coverages: [extended(DateTime.utc(2028, 3, 1)), returns],
+          ),
+        ),
+      );
+      final kept = saved.coverages.firstWhere(
+        (c) => c.kind == CoverageKind.extendedWarranty,
+      );
+      now = now.add(const Duration(hours: 1));
+      final updated = ok(
+        await save(
+          saved.copyWith(
+            coverages: [kept.copyWith(end: DateTime.utc(2027, 3, 1))],
+          ),
+        ),
+      );
+      expect(updated.coverages, [kept.copyWith(end: DateTime.utc(2027, 3, 1))]);
+      expect(await storedEnd(saved.id), toEpochDay(DateTime.utc(2027, 3, 1)));
+      final rows = {
+        for (final r in await db.select(db.coverages).get()) r.kind: r,
+      };
+      expect(rows['EXTENDED_WARRANTY']!.rev, 1);
+      expect(rows['EXTENDED_WARRANTY']!.deletedAt, isNull);
+      expect(rows['RETURN_WINDOW']!.deletedAt, now.millisecondsSinceEpoch);
+      expect(rows['RETURN_WINDOW']!.rev, 1);
+    });
+
+    test('saving unchanged coverages leaves their rows alone', () async {
+      final saved = ok(
+        await save(
+          draft().copyWith(coverages: [extended(DateTime.utc(2028, 3, 1))]),
+        ),
+      );
+      now = now.add(const Duration(hours: 1));
+      await save(saved.copyWith(name: 'Máy sấy'));
+      final row = await db.select(db.coverages).getSingle();
+      expect(
+        (row.rev, row.updatedAt),
+        (0, saved.updatedAt!.millisecondsSinceEpoch),
+      );
+    });
+
+    test('a coverage of a kind this version does not know survives', () async {
+      final saved = ok(await save(draft()));
+      await db
+          .into(db.coverages)
+          .insert(
+            CoveragesCompanion.insert(
+              id: 'later',
+              itemId: saved.id,
+              kind: 'SOMETHING_NEWER',
+              startDate: 1,
+              endDate: 2,
+              createdAt: 1,
+              updatedAt: 1,
+            ),
+          );
+      final got = ok(await repo.get(saved.id));
+      expect(got.coverages, isEmpty);
+      await save(got.copyWith(name: 'Máy sấy'));
+      final row = await db.select(db.coverages).getSingle();
+      expect(row.deletedAt, isNull);
+    });
+
+    test('a duplicate starts without the coverages', () async {
+      final saved = ok(
+        await save(
+          draft().copyWith(coverages: [extended(DateTime.utc(2028, 3, 1))]),
+        ),
+      );
+      final copy = ok(await DuplicateItem(save)(saved, 'Bản sao'));
+      expect(copy.coverages, isEmpty);
+    });
+
+    test('status filters and counts follow the coverage end', () async {
+      // The warranty ended in February 2026; today is 15 June 2026.
+      final saved = ok(
+        await save(
+          draft().copyWith(coverages: [extended(DateTime.utc(2028, 3, 1))]),
+        ),
+      );
+      ItemQuery q(StatusFilter status) => ItemQuery(
+        today: now,
+        expiringSoonDays: 30,
+        primaryCurrency: 'VND',
+        status: status,
+      );
+      expect(
+        [
+          for (final i in await repo.watchList(q(StatusFilter.active)).first)
+            i.id,
+        ],
+        [saved.id],
+      );
+      expect(await repo.watchList(q(StatusFilter.expired)).first, isEmpty);
+      final summary = await repo
+          .watchSummary(
+            today: now,
+            expiringSoonDays: 30,
+            primaryCurrency: 'VND',
+          )
+          .first;
+      expect((summary.active, summary.expired), (1, 0));
+    });
+  });
 
   test('a category or room that no longer exists is saved as none', () async {
     final created = ok(

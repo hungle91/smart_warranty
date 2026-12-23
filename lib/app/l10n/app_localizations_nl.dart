@@ -2849,4 +2849,119 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Verlengde garantie toevoegen';
+
+  @override
+  String get coverageAddReturn => 'Retourtermijn toevoegen';
+
+  @override
+  String get coverageKindExtended => 'Verlengde garantie';
+
+  @override
+  String get coverageKindReturn => 'Retourtermijn';
+
+  @override
+  String get coverageNameLabel => 'Naam (optioneel)';
+
+  @override
+  String get coverageStartLabel => 'Startdatum';
+
+  @override
+  String get coverageEndLabel => 'Einddatum';
+
+  @override
+  String get coverageReturnEndLabel => 'Retourneren tot';
+
+  @override
+  String get coverageProviderLabel => 'Aanbieder (optioneel)';
+
+  @override
+  String get coverageCostLabel => 'Kosten (optioneel)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count maanden',
+      one: '1 maand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Tot $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Actief';
+
+  @override
+  String get coverageStateEnded => 'Verlopen';
+
+  @override
+  String get coverageStateUpcoming => 'Nog niet gestart';
+
+  @override
+  String get errCoverageEndRequired => 'Kies een einddatum';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'De einddatum ligt voor de startdatum';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Maximaal $max dekkingen per item';
+  }
+
+  @override
+  String get errReturnWindowDuplicate => 'Dit item heeft al een retourtermijn';
+
+  @override
+  String get detailSectionCoverage => 'Overige dekking';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Nog $days dagen om te retourneren',
+      one: 'Nog 1 dag om te retourneren',
+      zero: 'Laatste dag om te retourneren',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item kan tot $date worden geretourneerd.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Een retourtermijn verloopt binnenkort. Open de app om te bekijken.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: retourtermijn';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

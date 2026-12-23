@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'coverage.dart';
 import 'dates.dart';
 import 'money.dart';
 import 'warranty_period.dart';
@@ -26,6 +27,7 @@ abstract class Item with _$Item {
     String? invoiceNo,
     WarrantyPeriod? warranty,
     String? notes,
+    @Default(<Coverage>[]) List<Coverage> coverages,
     @Default(true) bool remindersEnabled,
     List<int>? reminderOffsetsOverride,
     DateTime? createdAt,
@@ -43,4 +45,17 @@ abstract class Item with _$Item {
       purchaseDate == null ? null : plusMonths(purchaseDate!, months),
     null => null,
   };
+
+  /// The last day the item is still covered: the furthest of its own
+  /// warranty and its extended warranties. Status and reminders follow this.
+  DateTime? get coverageEnd {
+    var end = warrantyEnd;
+    for (final c in coverages) {
+      if (c.kind == CoverageKind.extendedWarranty &&
+          (end == null || c.end.isAfter(end))) {
+        end = c.end;
+      }
+    }
+    return end;
+  }
 }

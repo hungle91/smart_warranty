@@ -1718,5 +1718,93 @@
         "type": "int"
       }
     }
+  },
+  "coverageAddExtended": "Add extended warranty",
+  "coverageAddReturn": "Add return window",
+  "coverageKindExtended": "Extended warranty",
+  "coverageKindReturn": "Return window",
+  "coverageNameLabel": "Name (optional)",
+  "coverageStartLabel": "Starts on",
+  "coverageEndLabel": "Ends on",
+  "coverageReturnEndLabel": "Return by",
+  "coverageProviderLabel": "Provider (optional)",
+  "coverageCostLabel": "Cost (optional)",
+  "coverageDaysChip": "{count, plural, =1{1 day} other{{count} days}}",
+  "@coverageDaysChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coverageMonthsChip": "{count, plural, =1{1 month} other{{count} months}}",
+  "@coverageMonthsChip": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coverageUntil": "Until {date}",
+  "@coverageUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageStateActive": "Active",
+  "coverageStateEnded": "Ended",
+  "coverageStateUpcoming": "Not started",
+  "errCoverageEndRequired": "Pick an end date",
+  "errCoverageEndBeforeStart": "The end date is before the start date",
+  "errTooManyCoverages": "Up to {max} coverages per item",
+  "@errTooManyCoverages": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "errReturnWindowDuplicate": "This item already has a return window",
+  "detailSectionCoverage": "Other coverage",
+  "notifReturnTitle": "{days, plural, =0{Last day to return} =1{1 day left to return} other{{days} days left to return}}",
+  "@notifReturnTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifReturnBody": "{item} can be returned until {date}.",
+  "@notifReturnBody": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifHiddenReturnBody": "A return window is closing soon. Open the app to view.",
+  "notifGroupLineReturn": "{item}: return window",
+  "@notifGroupLineReturn": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "coverageRange": "{start} – {end}",
+  "@coverageRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
   }
 }

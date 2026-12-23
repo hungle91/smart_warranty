@@ -2861,4 +2861,120 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get coverageAddExtended => 'Añadir garantía extendida';
+
+  @override
+  String get coverageAddReturn => 'Añadir plazo de devolución';
+
+  @override
+  String get coverageKindExtended => 'Garantía extendida';
+
+  @override
+  String get coverageKindReturn => 'Plazo de devolución';
+
+  @override
+  String get coverageNameLabel => 'Nombre (opcional)';
+
+  @override
+  String get coverageStartLabel => 'Fecha de inicio';
+
+  @override
+  String get coverageEndLabel => 'Fecha de fin';
+
+  @override
+  String get coverageReturnEndLabel => 'Devolver antes del';
+
+  @override
+  String get coverageProviderLabel => 'Proveedor (opcional)';
+
+  @override
+  String get coverageCostLabel => 'Coste (opcional)';
+
+  @override
+  String coverageDaysChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageMonthsChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meses',
+      one: '1 mes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coverageUntil(String date) {
+    return 'Hasta el $date';
+  }
+
+  @override
+  String get coverageStateActive => 'Vigente';
+
+  @override
+  String get coverageStateEnded => 'Finalizada';
+
+  @override
+  String get coverageStateUpcoming => 'Aún no empieza';
+
+  @override
+  String get errCoverageEndRequired => 'Elija una fecha de fin';
+
+  @override
+  String get errCoverageEndBeforeStart =>
+      'La fecha de fin es anterior a la de inicio';
+
+  @override
+  String errTooManyCoverages(int max) {
+    return 'Máximo $max coberturas por artículo';
+  }
+
+  @override
+  String get errReturnWindowDuplicate =>
+      'Este artículo ya tiene un plazo de devolución';
+
+  @override
+  String get detailSectionCoverage => 'Otras coberturas';
+
+  @override
+  String notifReturnTitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Quedan $days días para devolver',
+      one: 'Queda 1 día para devolver',
+      zero: 'Último día para devolver',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifReturnBody(String item, String date) {
+    return '$item se puede devolver hasta el $date.';
+  }
+
+  @override
+  String get notifHiddenReturnBody =>
+      'Un plazo de devolución vence pronto. Abra la aplicación para verlo.';
+
+  @override
+  String notifGroupLineReturn(String item) {
+    return '$item: plazo de devolución';
+  }
+
+  @override
+  String coverageRange(String start, String end) {
+    return '$start – $end';
+  }
 }

@@ -168,7 +168,7 @@ class FakeItemRepo implements ItemRepository {
       final key = buildSearchKey(i.name, i.brand, i.model, i.retailer);
       if (!tokens.every(key.contains)) return false;
       final info = warrantyInfoOf(
-        i.warrantyEnd,
+        i.coverageEnd,
         q.today,
         expiringSoonDays: q.expiringSoonDays,
       );
@@ -189,16 +189,16 @@ class FakeItemRepo implements ItemRepository {
     final found = live.where(matches).toList();
     if (q.sort == SortMode.expiry) {
       ExpiryGroup group(Item i) =>
-          expiryGroupOf(i.warrantyEnd, q.today, q.expiringSoonDays);
+          expiryGroupOf(i.coverageEnd, q.today, q.expiringSoonDays);
       // Soonest end first; once expired, the latest first.
       int key(Item i) {
-        final days = toEpochDay(i.warrantyEnd!) - toEpochDay(q.today);
+        final days = toEpochDay(i.coverageEnd!) - toEpochDay(q.today);
         return days >= 0 ? days : 100000 - days;
       }
 
       found.sort((a, b) {
         final g = group(a).index - group(b).index;
-        if (g != 0 || a.warrantyEnd == null) return g;
+        if (g != 0 || a.coverageEnd == null) return g;
         return key(a) - key(b);
       });
     }
@@ -218,7 +218,7 @@ class FakeItemRepo implements ItemRepository {
     final totals = <String, CurrencyTotal>{};
     for (final i in items) {
       switch (warrantyInfoOf(
-        i.warrantyEnd,
+        i.coverageEnd,
         today,
         expiringSoonDays: expiringSoonDays,
       ).status) {
