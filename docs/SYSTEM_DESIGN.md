@@ -60,7 +60,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | FR-02 | Category và room mặc định, cùng category/room tùy chỉnh | app_01/K03, app_02/M02 | Free |
 | FR-03 | Nhiều ảnh item, nhiều hóa đơn (ảnh/PDF) cho mỗi item; nén ≤ 1600 px; xoay theo EXIF; sinh thumbnail | app_02/M03, app_03/F13 | Free |
 | FR-04 | Trạng thái bảo hành `ACTIVE` / `EXPIRING_SOON` / `EXPIRED` / `NONE`, ngưỡng "sắp hết" cấu hình được (mặc định 30 ngày) | app_02/M07, app_03/F04 | Free |
-| FR-05 | Search (name, brand, model, serial, retailer), filter (category, room, status), sort (name, purchase date, price, warranty end); lưu lựa chọn sort | app_01/K30, app_03/F08 | Free |
+| FR-05 | Search (name, brand, model, serial, retailer), filter (category, room, responsible person, status), sort (name, purchase date, price, warranty end); lưu lựa chọn sort | app_01/K30, app_03/F08 | Free |
 | FR-06 | Reminder bảo hành tự động ở các mốc 30/7/0 ngày (cấu hình global) và override theo item; giờ nhắc mặc định 09:00 | app_01/K09, app_02/M08 | Free |
 | FR-07 | OCR hóa đơn: trích brand, model, serial, invoice, ngày, giá; chỉ điền trường trống; người dùng xác nhận | app_01/K07, app_02/M06 | Free (giới hạn lượt) / Premium |
 | FR-08 | Quét barcode/QR: tìm item có cùng code, hoặc điền serial/name | app_02/M05, app_01/K08 | Free |

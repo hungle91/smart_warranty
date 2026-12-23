@@ -1,4 +1,4 @@
-/// What a category or room picker or filter ended up with: no constraint,
+/// What a category, room or member picker or filter ended up with: no constraint,
 /// "nothing assigned", or one specific id.
 class ClassifierChoice {
   const ClassifierChoice._(this.narrows, this.id);
