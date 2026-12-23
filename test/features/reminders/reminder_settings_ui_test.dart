@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/domain/coverage.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -195,6 +196,29 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Get reminded in time'), findsNothing);
       expect(permission.requests, 1);
+    });
+
+    testWidgets('it shows for an item with only a return window', (
+      tester,
+    ) async {
+      final returns = item('a', warranty: false).copyWith(
+        coverages: [
+          Coverage(
+            id: 'c',
+            kind: CoverageKind.returnWindow,
+            start: DateTime.utc(2026, 6, 1),
+            end: DateTime.utc(2026, 6, 30),
+          ),
+        ],
+      );
+      await pumpHost(tester, [returns, item('b', warranty: false)]);
+      await tester.tap(find.text('save b'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsNothing);
+
+      await tester.tap(find.text('save a'));
+      await tester.pumpAndSettle();
+      expect(find.text('Get reminded in time'), findsOneWidget);
     });
 
     testWidgets('Not now does not prompt but counts as shown', (tester) async {

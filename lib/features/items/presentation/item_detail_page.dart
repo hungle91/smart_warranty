@@ -334,11 +334,12 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               onAdd: () => edit(ItemField.coverages),
               rows: [
                 for (final c in item.coverages)
-                  DetailInfoRow(
+                  DetailInfoRow.custom(
                     label: coverageTitle(l, c),
-                    value:
-                        '${coverageRangeText(l, c, locale)}\n'
-                        '${coverageStateText(l, c, today)}',
+                    value: _CoverageValue(
+                      range: coverageRangeText(l, c, locale),
+                      state: coverageStateOf(l, c, today),
+                    ),
                   ),
               ],
             ),
@@ -544,4 +545,36 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
   };
 
   bool _has(String? s) => s != null && s.isNotEmpty;
+}
+
+class _CoverageValue extends StatelessWidget {
+  const _CoverageValue({required this.range, required this.state});
+
+  final String range;
+  final ({String text, IconData icon}) state;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = detailValueStyle(theme);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: '$range\n'),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: ExcludeSemantics(
+              child: Icon(
+                state.icon,
+                size: 16,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          TextSpan(text: ' ${state.text}'),
+        ],
+      ),
+      style: style,
+    );
+  }
 }

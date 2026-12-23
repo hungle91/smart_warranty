@@ -479,11 +479,16 @@ class DriftItemRepository implements ItemRepository {
         updatedAt: Value(now),
         deletedAt: const Value(null),
       );
-      if (row == null) {
-        // A draft can name a coverage that was dropped since: it comes back.
+      // A draft can name a coverage that was dropped since: it comes back.
+      final stored =
+          row ??
+          await (_db.select(_db.coverages)
+                ..where((t) => t.id.equals(c.id) & t.itemId.equals(item.id)))
+              .getSingleOrNull();
+      if (stored == null) {
         await _db
             .into(_db.coverages)
-            .insertOnConflictUpdate(
+            .insert(
               values.copyWith(
                 id: Value(c.id),
                 itemId: Value(item.id),
@@ -492,7 +497,7 @@ class DriftItemRepository implements ItemRepository {
             );
       } else {
         await (_db.update(_db.coverages)..where((t) => t.id.equals(c.id)))
-            .write(values.copyWith(rev: Value(row.rev + 1)));
+            .write(values.copyWith(rev: Value(stored.rev + 1)));
       }
     }
     for (final gone in existing.values) {

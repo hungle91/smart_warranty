@@ -7,7 +7,6 @@ import '../domain/coverage.dart';
 import 'coverage_sheet.dart';
 import 'coverage_text.dart';
 
-/// The item form's list of coverages, with the buttons that add one.
 class CoverageFormSection extends StatelessWidget {
   const CoverageFormSection({
     super.key,

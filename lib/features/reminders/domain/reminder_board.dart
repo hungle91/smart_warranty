@@ -24,7 +24,8 @@ class ReminderEntry {
   final int fireDay;
 
   /// Warranty status counted from today, as on Home; of a return reminder,
-  /// the same count to the end of the return window. Null without an end. Notifications count from [fireDay] instead, the day they show.
+  /// the same count to the end of the return window. Null without an end.
+  /// Notifications count from [fireDay] instead, the day they show.
   final WarrantyInfo? warranty;
 
   /// Null when the reminder cannot be snoozed any further.
