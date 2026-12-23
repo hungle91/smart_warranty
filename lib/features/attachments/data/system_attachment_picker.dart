@@ -78,6 +78,9 @@ class SystemAttachmentPicker implements AttachmentPicker {
         file.readAsBytes,
         AttachmentSource.camera,
       );
+    } on UnimplementedError {
+      // Only Android loses the photo when it kills the app.
+      return const Ok(null);
     } on Exception catch (e) {
       return Err(UnknownFailure('$e'));
     }

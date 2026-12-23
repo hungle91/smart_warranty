@@ -29,6 +29,13 @@ class _Images extends ImagePicker {
   }
 }
 
+/// What `image_picker` does on iOS, which never loses a photo.
+class _NoLostData extends ImagePicker {
+  @override
+  Future<LostDataResponse> retrieveLostData() =>
+      throw UnimplementedError('getLostData() has not been implemented.');
+}
+
 void main() {
   late Directory cache;
 
@@ -72,5 +79,13 @@ void main() {
       tempDirs: () async => TempDirs(cache),
     ).pick(PickSource.gallery);
     expect(images.maxWidth, 4000);
+  });
+
+  test('a platform that cannot lose a photo has nothing to return', () async {
+    final r = await SystemAttachmentPicker(
+      images: _NoLostData(),
+      tempDirs: () async => TempDirs(cache),
+    ).retrieveLost();
+    expect((r as Ok<PickedInput?>).value, isNull);
   });
 }
