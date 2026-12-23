@@ -839,5 +839,13 @@
   "sharedAttachAction": "Anexar",
   "sharedWaiting": "Há arquivos compartilhados aguardando. Eles aparecerão quando você terminar aqui.",
   "sharedAttached": "Arquivos anexados a {name}: {count}",
-  "sharedAttachedSome": "Arquivos anexados: {saved} de {total}"
+  "sharedAttachedSome": "Arquivos anexados: {saved} de {total}",
+  "sweepTitle": "Adicionar cômodo por cômodo",
+  "sweepHint": "Ande pela casa e fotografe um item após o outro",
+  "sweepPickRoom": "Em qual cômodo você está?",
+  "sweepNext": "Próximo item",
+  "sweepAdded": "{count, plural, =1{1 item adicionado} other{{count} itens adicionados}}",
+  "sweepMissing": "{count, plural, =1{1 item ainda não tem garantia. Adicione-a para receber um lembrete antes do vencimento.} other{{count} itens ainda não têm garantia. Adicione-a para receber um lembrete antes do vencimento.}}",
+  "sweepHome": "Ir para o Início",
+  "sweepAnotherRoom": "Adicionar outro cômodo"
 }

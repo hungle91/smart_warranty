@@ -839,5 +839,13 @@
   "sharedAttachAction": "Joindre",
   "sharedWaiting": "Des fichiers partagés sont en attente. Ils s’afficheront quand vous aurez terminé ici.",
   "sharedAttached": "Fichiers joints à {name} : {count}",
-  "sharedAttachedSome": "Fichiers joints : {saved} sur {total}"
+  "sharedAttachedSome": "Fichiers joints : {saved} sur {total}",
+  "sweepTitle": "Ajouter pièce par pièce",
+  "sweepHint": "Faites le tour de la maison et photographiez vos articles un par un",
+  "sweepPickRoom": "Dans quelle pièce êtes-vous ?",
+  "sweepNext": "Article suivant",
+  "sweepAdded": "{count, plural, =1{1 article ajouté} other{{count} articles ajoutés}}",
+  "sweepMissing": "{count, plural, =1{1 article n’a pas encore de garantie. Ajoutez-la pour recevoir un rappel avant son expiration.} other{{count} articles n’ont pas encore de garantie. Ajoutez-la pour recevoir un rappel avant son expiration.}}",
+  "sweepHome": "Aller à l’accueil",
+  "sweepAnotherRoom": "Ajouter une autre pièce"
 }

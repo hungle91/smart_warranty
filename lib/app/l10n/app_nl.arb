@@ -839,5 +839,13 @@
   "sharedAttachAction": "Toevoegen",
   "sharedWaiting": "Er wachten gedeelde bestanden. Ze verschijnen zodra u hier klaar bent.",
   "sharedAttached": "Bestanden toegevoegd aan {name}: {count}",
-  "sharedAttachedSome": "Toegevoegde bestanden: {saved} van {total}"
+  "sharedAttachedSome": "Toegevoegde bestanden: {saved} van {total}",
+  "sweepTitle": "Kamer voor kamer toevoegen",
+  "sweepHint": "Loop door je huis en fotografeer item na item",
+  "sweepPickRoom": "In welke kamer ben je?",
+  "sweepNext": "Volgend item",
+  "sweepAdded": "{count, plural, =1{1 item toegevoegd} other{{count} items toegevoegd}}",
+  "sweepMissing": "{count, plural, =1{1 item heeft nog geen garantie. Voeg die toe om een herinnering te krijgen voordat die verloopt.} other{{count} items hebben nog geen garantie. Voeg die toe om een herinnering te krijgen voordat die verloopt.}}",
+  "sweepHome": "Naar Home",
+  "sweepAnotherRoom": "Nog een kamer toevoegen"
 }

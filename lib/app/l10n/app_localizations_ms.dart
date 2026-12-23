@@ -2935,4 +2935,44 @@ class AppLocalizationsMs extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Fail yang dilampirkan: $saved daripada $total';
   }
+
+  @override
+  String get sweepTitle => 'Tambah mengikut bilik';
+
+  @override
+  String get sweepHint =>
+      'Kelilingi rumah dan ambil gambar item satu demi satu';
+
+  @override
+  String get sweepPickRoom => 'Anda berada di bilik mana?';
+
+  @override
+  String get sweepNext => 'Item seterusnya';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item ditambah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count item belum ada waranti. Tambahkannya untuk diingatkan sebelum tamat tempoh.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Ke Utama';
+
+  @override
+  String get sweepAnotherRoom => 'Tambah bilik lain';
 }

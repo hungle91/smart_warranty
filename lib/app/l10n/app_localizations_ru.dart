@@ -2990,4 +2990,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Прикреплено файлов: $saved из $total';
   }
+
+  @override
+  String get sweepTitle => 'Добавить по комнатам';
+
+  @override
+  String get sweepHint => 'Обойдите дом и снимайте вещи одну за другой';
+
+  @override
+  String get sweepPickRoom => 'В какой вы комнате?';
+
+  @override
+  String get sweepNext => 'Следующая вещь';
+
+  @override
+  String sweepAdded(int count) {
+    return 'Добавлено вещей: $count';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    return 'Вещей без гарантии: $count. Укажите её, чтобы получить напоминание до окончания срока.';
+  }
+
+  @override
+  String get sweepHome => 'На главную';
+
+  @override
+  String get sweepAnotherRoom => 'Добавить другую комнату';
 }

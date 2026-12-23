@@ -2998,4 +2998,45 @@ class AppLocalizationsPt extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Arquivos anexados: $saved de $total';
   }
+
+  @override
+  String get sweepTitle => 'Adicionar cômodo por cômodo';
+
+  @override
+  String get sweepHint => 'Ande pela casa e fotografe um item após o outro';
+
+  @override
+  String get sweepPickRoom => 'Em qual cômodo você está?';
+
+  @override
+  String get sweepNext => 'Próximo item';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens adicionados',
+      one: '1 item adicionado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count itens ainda não têm garantia. Adicione-a para receber um lembrete antes do vencimento.',
+      one: '1 item ainda não tem garantia. Adicione-a para receber um lembrete antes do vencimento.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Ir para o Início';
+
+  @override
+  String get sweepAnotherRoom => 'Adicionar outro cômodo';
 }

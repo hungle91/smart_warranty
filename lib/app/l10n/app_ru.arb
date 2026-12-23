@@ -839,5 +839,13 @@
   "sharedAttachAction": "Прикрепить",
   "sharedWaiting": "Полученные файлы ожидают. Они появятся, когда вы закончите здесь.",
   "sharedAttached": "Прикреплено файлов к «{name}»: {count}",
-  "sharedAttachedSome": "Прикреплено файлов: {saved} из {total}"
+  "sharedAttachedSome": "Прикреплено файлов: {saved} из {total}",
+  "sweepTitle": "Добавить по комнатам",
+  "sweepHint": "Обойдите дом и снимайте вещи одну за другой",
+  "sweepPickRoom": "В какой вы комнате?",
+  "sweepNext": "Следующая вещь",
+  "sweepAdded": "Добавлено вещей: {count}",
+  "sweepMissing": "Вещей без гарантии: {count}. Укажите её, чтобы получить напоминание до окончания срока.",
+  "sweepHome": "На главную",
+  "sweepAnotherRoom": "Добавить другую комнату"
 }

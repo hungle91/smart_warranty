@@ -839,5 +839,13 @@
   "sharedAttachAction": "附加",
   "sharedWaiting": "共享的文件正在等待，完成当前操作后会显示。",
   "sharedAttached": "已附加到“{name}”的文件：{count}",
-  "sharedAttachedSome": "已附加文件：{saved}/{total}"
+  "sharedAttachedSome": "已附加文件：{saved}/{total}",
+  "sweepTitle": "按房间添加",
+  "sweepHint": "在家里走一圈，逐件拍下物品",
+  "sweepPickRoom": "你在哪个房间？",
+  "sweepNext": "下一件",
+  "sweepAdded": "{count, plural, other{已添加 {count} 件物品}}",
+  "sweepMissing": "{count, plural, other{{count} 件物品还没有保修。补充后可在到期前收到提醒。}}",
+  "sweepHome": "返回首页",
+  "sweepAnotherRoom": "添加其他房间"
 }

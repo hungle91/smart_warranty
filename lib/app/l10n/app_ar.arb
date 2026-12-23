@@ -839,5 +839,13 @@
   "sharedAttachAction": "إرفاق",
   "sharedWaiting": "هناك ملفات مشارَكة في الانتظار. ستظهر عند الانتهاء هنا.",
   "sharedAttached": "الملفات المرفقة بـ {name}: {count}",
-  "sharedAttachedSome": "الملفات المرفقة: {saved} من {total}"
+  "sharedAttachedSome": "الملفات المرفقة: {saved} من {total}",
+  "sweepTitle": "إضافة غرفة تلو الأخرى",
+  "sweepHint": "تجوّل في المنزل وصوّر الأغراض واحدًا تلو الآخر",
+  "sweepPickRoom": "في أي غرفة أنت؟",
+  "sweepNext": "الغرض التالي",
+  "sweepAdded": "عدد الأغراض المضافة: {count}",
+  "sweepMissing": "أغراض بلا ضمان: {count}. أضِف الضمان ليصلك تذكير قبل انتهائه.",
+  "sweepHome": "الانتقال إلى الرئيسية",
+  "sweepAnotherRoom": "إضافة غرفة أخرى"
 }

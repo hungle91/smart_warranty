@@ -839,5 +839,13 @@
   "sharedAttachAction": "अटैच करें",
   "sharedWaiting": "साझा की गई फ़ाइलें इंतज़ार में हैं। यहाँ का काम पूरा होने पर वे दिखेंगी।",
   "sharedAttached": "{name} में अटैच की गई फ़ाइलें: {count}",
-  "sharedAttachedSome": "अटैच की गई फ़ाइलें: {total} में से {saved}"
+  "sharedAttachedSome": "अटैच की गई फ़ाइलें: {total} में से {saved}",
+  "sweepTitle": "कमरे के हिसाब से जोड़ें",
+  "sweepHint": "घर में घूमें और एक-एक करके सामान की फ़ोटो लें",
+  "sweepPickRoom": "आप किस कमरे में हैं?",
+  "sweepNext": "अगला सामान",
+  "sweepAdded": "{count, plural, other{{count} सामान जोड़े गए}}",
+  "sweepMissing": "{count, plural, other{{count} सामान की वारंटी अभी दर्ज नहीं है। खत्म होने से पहले याद दिलाने के लिए इसे जोड़ें।}}",
+  "sweepHome": "होम पर जाएँ",
+  "sweepAnotherRoom": "दूसरा कमरा जोड़ें"
 }

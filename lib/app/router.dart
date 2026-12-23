@@ -21,6 +21,7 @@ import '../features/items/presentation/item_form_page.dart';
 import '../features/scan/presentation/code_scan_page.dart';
 import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
+import '../features/items/presentation/room_sweep_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/onboarding/providers.dart';
 import '../features/legal/domain/legal_doc.dart';
@@ -200,6 +201,10 @@ GoRouter createRouter({
     _reading(
       path: '/item/scan-review',
       builder: (context, state) => const ScanReviewPage(),
+    ),
+    _reading(
+      path: '/item/sweep',
+      builder: (context, state) => const RoomSweepPage(),
     ),
     _reading(
       path: '/item/:id',

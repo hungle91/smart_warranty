@@ -2976,4 +2976,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'الملفات المرفقة: $saved من $total';
   }
+
+  @override
+  String get sweepTitle => 'إضافة غرفة تلو الأخرى';
+
+  @override
+  String get sweepHint => 'تجوّل في المنزل وصوّر الأغراض واحدًا تلو الآخر';
+
+  @override
+  String get sweepPickRoom => 'في أي غرفة أنت؟';
+
+  @override
+  String get sweepNext => 'الغرض التالي';
+
+  @override
+  String sweepAdded(int count) {
+    return 'عدد الأغراض المضافة: $count';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    return 'أغراض بلا ضمان: $count. أضِف الضمان ليصلك تذكير قبل انتهائه.';
+  }
+
+  @override
+  String get sweepHome => 'الانتقال إلى الرئيسية';
+
+  @override
+  String get sweepAnotherRoom => 'إضافة غرفة أخرى';
 }

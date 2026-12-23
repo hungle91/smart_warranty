@@ -16,6 +16,7 @@ import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/warranty/domain/warranty_status.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_repository.dart';
+import 'package:smart_warranty/features/taxonomy/domain/default_classifiers.dart';
 
 class FakeItemRepo implements ItemRepository {
   FakeItemRepo({
@@ -307,6 +308,21 @@ class FakeDraftStore implements ItemDraftStore {
   @override
   Future<void> clear(String key) async => drafts.remove(key);
 }
+
+/// The categories or rooms a new install starts with.
+List<Classifier> systemClassifiers(ClassifierKind kind) => [
+  for (final (i, d)
+      in (kind == ClassifierKind.room ? defaultRooms : defaultCategories)
+          .indexed)
+    Classifier(
+      id: d.id,
+      name: null,
+      iconKey: d.iconKey,
+      isSystem: true,
+      isHidden: false,
+      sortOrder: i,
+    ),
+];
 
 class FakeClassifierRepo implements ClassifierRepository {
   FakeClassifierRepo([this.items = const []]);

@@ -3002,4 +3002,45 @@ class AppLocalizationsNl extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Toegevoegde bestanden: $saved van $total';
   }
+
+  @override
+  String get sweepTitle => 'Kamer voor kamer toevoegen';
+
+  @override
+  String get sweepHint => 'Loop door je huis en fotografeer item na item';
+
+  @override
+  String get sweepPickRoom => 'In welke kamer ben je?';
+
+  @override
+  String get sweepNext => 'Volgend item';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items toegevoegd',
+      one: '1 item toegevoegd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items hebben nog geen garantie. Voeg die toe om een herinnering te krijgen voordat die verloopt.',
+      one: '1 item heeft nog geen garantie. Voeg die toe om een herinnering te krijgen voordat die verloopt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Naar Home';
+
+  @override
+  String get sweepAnotherRoom => 'Nog een kamer toevoegen';
 }

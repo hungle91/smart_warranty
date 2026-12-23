@@ -2887,4 +2887,43 @@ class AppLocalizationsVi extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Đã đính kèm $saved/$total tệp';
   }
+
+  @override
+  String get sweepTitle => 'Thêm nhanh theo phòng';
+
+  @override
+  String get sweepHint => 'Đi một vòng quanh nhà, chụp từng món đồ';
+
+  @override
+  String get sweepPickRoom => 'Bạn đang ở phòng nào?';
+
+  @override
+  String get sweepNext => 'Món tiếp theo';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã thêm $count món',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count món chưa có bảo hành. Bổ sung để được nhắc trước khi hết hạn.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Về Trang chủ';
+
+  @override
+  String get sweepAnotherRoom => 'Thêm phòng khác';
 }

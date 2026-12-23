@@ -2934,4 +2934,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'अटैच की गई फ़ाइलें: $total में से $saved';
   }
+
+  @override
+  String get sweepTitle => 'कमरे के हिसाब से जोड़ें';
+
+  @override
+  String get sweepHint => 'घर में घूमें और एक-एक करके सामान की फ़ोटो लें';
+
+  @override
+  String get sweepPickRoom => 'आप किस कमरे में हैं?';
+
+  @override
+  String get sweepNext => 'अगला सामान';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान जोड़े गए',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count सामान की वारंटी अभी दर्ज नहीं है। खत्म होने से पहले याद दिलाने के लिए इसे जोड़ें।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'होम पर जाएँ';
+
+  @override
+  String get sweepAnotherRoom => 'दूसरा कमरा जोड़ें';
 }

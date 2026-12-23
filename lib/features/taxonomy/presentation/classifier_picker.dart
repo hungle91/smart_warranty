@@ -32,6 +32,37 @@ Future<ClassifierChoice?> showClassifierPicker(
   ),
 );
 
+/// Asks for a name and returns the id of the new category or room, or null when
+/// the user backed out.
+Future<String?> createClassifier(
+  BuildContext context,
+  WidgetRef ref,
+  ClassifierKind kind,
+) async {
+  final l = AppLocalizations.of(context);
+  final manage = ref.read(manageClassifierProvider(kind));
+  String? createdId;
+  final saved = await showDialog<bool>(
+    context: context,
+    builder: (_) => ClassifierNameDialog(
+      title: kind == ClassifierKind.category
+          ? l.newCategoryTitle
+          : l.newRoomTitle,
+      submit: (name) async {
+        final r = await manage.create(name, (c) => classifierDisplayName(l, c));
+        return switch (r) {
+          Ok(:final value) => () {
+            createdId = value.id;
+            return null;
+          }(),
+          Err(:final failure) => classifierErrorText(l, failure),
+        };
+      },
+    ),
+  );
+  return saved == true ? createdId : null;
+}
+
 class ClassifierPickerSheet extends ConsumerStatefulWidget {
   const ClassifierPickerSheet({
     super.key,
@@ -52,32 +83,9 @@ class _PickerState extends ConsumerState<ClassifierPickerSheet> {
   var _query = '';
 
   Future<void> _create() async {
-    final l = AppLocalizations.of(context);
-    final manage = ref.read(manageClassifierProvider(widget.kind));
-    String? createdId;
-    final saved = await showDialog<bool>(
-      context: context,
-      builder: (_) => ClassifierNameDialog(
-        title: widget.kind == ClassifierKind.category
-            ? l.newCategoryTitle
-            : l.newRoomTitle,
-        submit: (name) async {
-          final r = await manage.create(
-            name,
-            (c) => classifierDisplayName(l, c),
-          );
-          return switch (r) {
-            Ok(:final value) => () {
-              createdId = value.id;
-              return null;
-            }(),
-            Err(:final failure) => classifierErrorText(l, failure),
-          };
-        },
-      ),
-    );
-    if (saved == true && createdId != null && mounted) {
-      Navigator.pop(context, ClassifierChoice.only(createdId!));
+    final id = await createClassifier(context, ref, widget.kind);
+    if (id != null && mounted) {
+      Navigator.pop(context, ClassifierChoice.only(id));
     }
   }
 

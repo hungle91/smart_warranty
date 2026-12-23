@@ -16,6 +16,7 @@ import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/home_overview.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
+import 'package:smart_warranty/features/items/presentation/room_sweep_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/offsets_sheet.dart';
@@ -279,6 +280,40 @@ void main() {
         );
       },
     );
+
+    for (final done in [false, true]) {
+      final sweepGolden =
+          'room_sweep_${done ? 'done' : 'item'}_${brightness.name}.png';
+      testWidgets(
+        'room sweep ${done ? 'summary' : 'item'} ${brightness.name}',
+        // A new golden waits for its baseline from the Update goldens workflow.
+        skip:
+            _skip != null ||
+            (!_forced && !File('test/goldens/$sweepGolden').existsSync()),
+        (tester) async {
+          useGoldenSurface(tester, size: const Size(420, 900));
+          await tester.pumpWidget(
+            roomSweepScreen(brightness: brightness, now: _today),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Phòng khách'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.widgetWithText(ChoiceChip, 'Tivi'));
+          await tester.pumpAndSettle();
+          if (done) {
+            await tester.tap(find.text('Xong'));
+            await tester.pumpAndSettle();
+            // Past the "saved" snack bar.
+            await tester.pump(const Duration(seconds: 5));
+            await tester.pumpAndSettle();
+          }
+          await expectLater(
+            find.byType(RoomSweepPage),
+            matchesGoldenFile(sweepGolden),
+          );
+        },
+      );
+    }
 
     final lockGolden = 'lock_screen_${brightness.name}.png';
     testWidgets(

@@ -839,5 +839,13 @@
   "sharedAttachAction": "Lampirkan",
   "sharedWaiting": "File yang dibagikan sedang menunggu dan akan muncul setelah Anda selesai di sini.",
   "sharedAttached": "File yang dilampirkan ke {name}: {count}",
-  "sharedAttachedSome": "File yang dilampirkan: {saved} dari {total}"
+  "sharedAttachedSome": "File yang dilampirkan: {saved} dari {total}",
+  "sweepTitle": "Tambah per ruangan",
+  "sweepHint": "Kelilingi rumah dan foto barang satu per satu",
+  "sweepPickRoom": "Anda sedang di ruangan mana?",
+  "sweepNext": "Barang berikutnya",
+  "sweepAdded": "{count, plural, other{{count} barang ditambahkan}}",
+  "sweepMissing": "{count, plural, other{{count} barang belum punya garansi. Tambahkan agar diingatkan sebelum habis.}}",
+  "sweepHome": "Ke Beranda",
+  "sweepAnotherRoom": "Tambah ruangan lain"
 }

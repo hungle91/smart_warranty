@@ -2909,4 +2909,43 @@ class AppLocalizationsTh extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'ไฟล์ที่แนบแล้ว: $saved จาก $total';
   }
+
+  @override
+  String get sweepTitle => 'เพิ่มทีละห้อง';
+
+  @override
+  String get sweepHint => 'เดินรอบบ้านแล้วถ่ายรูปสิ่งของทีละชิ้น';
+
+  @override
+  String get sweepPickRoom => 'คุณอยู่ห้องไหน';
+
+  @override
+  String get sweepNext => 'ชิ้นถัดไป';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'เพิ่มแล้ว $count รายการ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count รายการยังไม่มีการรับประกัน เพิ่มข้อมูลเพื่อรับการเตือนก่อนหมดอายุ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'ไปที่หน้าแรก';
+
+  @override
+  String get sweepAnotherRoom => 'เพิ่มห้องอื่น';
 }

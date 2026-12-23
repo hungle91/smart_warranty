@@ -839,5 +839,13 @@
   "sharedAttachAction": "Lampirkan",
   "sharedWaiting": "Fail yang dikongsi sedang menunggu dan akan dipaparkan selepas anda selesai di sini.",
   "sharedAttached": "Fail yang dilampirkan pada {name}: {count}",
-  "sharedAttachedSome": "Fail yang dilampirkan: {saved} daripada {total}"
+  "sharedAttachedSome": "Fail yang dilampirkan: {saved} daripada {total}",
+  "sweepTitle": "Tambah mengikut bilik",
+  "sweepHint": "Kelilingi rumah dan ambil gambar item satu demi satu",
+  "sweepPickRoom": "Anda berada di bilik mana?",
+  "sweepNext": "Item seterusnya",
+  "sweepAdded": "{count, plural, other{{count} item ditambah}}",
+  "sweepMissing": "{count, plural, other{{count} item belum ada waranti. Tambahkannya untuk diingatkan sebelum tamat tempoh.}}",
+  "sweepHome": "Ke Utama",
+  "sweepAnotherRoom": "Tambah bilik lain"
 }

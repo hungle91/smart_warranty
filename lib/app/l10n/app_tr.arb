@@ -839,5 +839,13 @@
   "sharedAttachAction": "Ekle",
   "sharedWaiting": "Paylaşılan dosyalar bekliyor. Buradaki işiniz bitince gösterilecek.",
   "sharedAttached": "{name} eşyasına eklenen dosyalar: {count}",
-  "sharedAttachedSome": "Eklenen dosyalar: {saved}/{total}"
+  "sharedAttachedSome": "Eklenen dosyalar: {saved}/{total}",
+  "sweepTitle": "Oda oda ekle",
+  "sweepHint": "Evi dolaşın ve eşyaları tek tek fotoğraflayın",
+  "sweepPickRoom": "Hangi odadasınız?",
+  "sweepNext": "Sonraki eşya",
+  "sweepAdded": "{count, plural, other{{count} eşya eklendi}}",
+  "sweepMissing": "{count, plural, other{{count} eşyanın henüz garantisi yok. Süresi dolmadan hatırlatma almak için ekleyin.}}",
+  "sweepHome": "Ana sayfaya git",
+  "sweepAnotherRoom": "Başka oda ekle"
 }

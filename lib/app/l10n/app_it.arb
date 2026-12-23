@@ -839,5 +839,13 @@
   "sharedAttachAction": "Allega",
   "sharedWaiting": "Ci sono file condivisi in attesa. Appariranno quando avrai finito qui.",
   "sharedAttached": "File allegati a {name}: {count}",
-  "sharedAttachedSome": "File allegati: {saved} di {total}"
+  "sharedAttachedSome": "File allegati: {saved} di {total}",
+  "sweepTitle": "Aggiungi stanza per stanza",
+  "sweepHint": "Fai il giro della casa e fotografa un oggetto dopo l’altro",
+  "sweepPickRoom": "In quale stanza ti trovi?",
+  "sweepNext": "Oggetto successivo",
+  "sweepAdded": "{count, plural, =1{1 oggetto aggiunto} other{{count} oggetti aggiunti}}",
+  "sweepMissing": "{count, plural, =1{1 oggetto non ha ancora una garanzia. Aggiungila per ricevere un promemoria prima della scadenza.} other{{count} oggetti non hanno ancora una garanzia. Aggiungila per ricevere un promemoria prima della scadenza.}}",
+  "sweepHome": "Vai alla Home",
+  "sweepAnotherRoom": "Aggiungi un’altra stanza"
 }

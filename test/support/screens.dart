@@ -18,6 +18,7 @@ import 'package:smart_warranty/features/csv/domain/csv_file_picker.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/csv/providers.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
+import 'package:smart_warranty/features/items/presentation/room_sweep_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/lock/providers.dart';
@@ -158,4 +159,21 @@ Widget lockScreen({Brightness brightness = Brightness.light}) => ProviderScope(
     secureWindowProvider.overrideWithValue(FakeSecureWindow()),
   ],
   child: goldenApp(brightness: brightness, home: const LockScreen()),
+);
+
+/// Room Sweep on its first step; pick "Phòng khách" to reach the item step.
+Widget roomSweepScreen({
+  Brightness brightness = Brightness.light,
+  required DateTime now,
+}) => ProviderScope(
+  overrides: [
+    ...FakeAttachmentBackend().overrides,
+    itemRepositoryProvider.overrideWithValue(FakeItemRepo()),
+    classifierRepositoryProvider.overrideWith(
+      (ref, kind) => FakeClassifierRepo(systemClassifiers(kind)),
+    ),
+    initialSettingsProvider.overrideWithValue(const {}),
+    clockProvider.overrideWithValue(() => now),
+  ],
+  child: goldenApp(brightness: brightness, home: const RoomSweepPage()),
 );
