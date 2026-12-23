@@ -2879,11 +2879,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir iade süresi yakında bitiyor. Görmek için uygulamayı açın.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: iade süresi';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

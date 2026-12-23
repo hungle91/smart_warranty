@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Hari terakhir untuk pemulangan} other{{days} hari lagi untuk pemulangan}}",
   "notifReturnBody": "{item} boleh dipulangkan sehingga {date}.",
   "notifHiddenReturnBody": "Satu tempoh pemulangan hampir tamat. Buka aplikasi untuk melihat.",
-  "notifGroupLineReturn": "{item}: tempoh pemulangan",
   "coverageRange": "{start} – {end}"
 }

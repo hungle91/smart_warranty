@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Laatste dag om te retourneren} =1{Nog 1 dag om te retourneren} other{Nog {days} dagen om te retourneren}}",
   "notifReturnBody": "{item} kan tot {date} worden geretourneerd.",
   "notifHiddenReturnBody": "Een retourtermijn verloopt binnenkort. Open de app om te bekijken.",
-  "notifGroupLineReturn": "{item}: retourtermijn",
   "coverageRange": "{start} – {end}"
 }

@@ -103,7 +103,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
     final end = entry.source.warrantyEnd;
     final offset = end == null ? null : end - entry.reminder.dueDate;
     _tellUser(
-      entry.isCustom || offset == null
+      entry.isCustom || entry.isReturn || offset == null
           ? l.remDoneSnack
           : l.remDoneMilestoneSnack(
               offset <= 0

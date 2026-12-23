@@ -18,6 +18,13 @@ class _Texts implements NotificationTexts {
   @override
   String groupLine(String itemName, int daysLeft) => 'L $itemName $daysLeft';
   @override
+  String returnTitle(int daysLeft) => 'RT$daysLeft';
+  @override
+  String returnBody(String itemName, DateTime end) =>
+      'RB $itemName ${toEpochDay(end)}';
+  @override
+  String hiddenReturnBody() => 'HRB';
+  @override
   String hiddenTitle() => 'HT';
   @override
   String hiddenBody() => 'HB';
@@ -308,6 +315,49 @@ void main() {
 
     test('a custom one is caught up too', () {
       expect(plan([custom('a', due: today)]).single.title, 'Clean');
+    });
+  });
+
+  group('return window', () {
+    ScheduledReminder returns(int offset, {int? end}) {
+      final last = end ?? today + 3;
+      final id = returnReminderId('c1', offset);
+      return ScheduledReminder(
+        reminder: Reminder(
+          id: id,
+          itemId: 'a',
+          type: ReminderType.returnAuto,
+          dueDate: last - offset,
+          notificationId: stableNotificationId(id),
+          createdAt: created,
+          updatedAt: created,
+        ),
+        itemName: 'Item a',
+        // The item's own warranty runs on long after the window closes.
+        warrantyEnd: today + 400,
+      );
+    }
+
+    test('says how long is left to return, with View and Done', () {
+      final n = plan([returns(1)]).single;
+      expect((n.title, n.body), ('RT1', 'RB Item a ${today + 3}'));
+      expect(n.payload, 'sw://item/a?r=return%3Ac1%3A1');
+      expect(n.channel, NotificationChannelKind.warranty);
+      expect(n.actions, [NotificationAction.view, NotificationAction.done]);
+    });
+
+    test('stays out of the warranty group of the same day', () {
+      final planned = plan([
+        returns(0, end: today + 5),
+        reminder('b', 30, end: today + 35),
+        reminder('c', 30, end: today + 35),
+      ]);
+      expect(planned.map((n) => n.title).toSet(), {'RT0', 'G2'});
+    });
+
+    test('hides the item name when asked to', () {
+      final n = plan([returns(3, end: today + 4)], hide: true).single;
+      expect((n.title, n.body), ('HT', 'HRB'));
     });
   });
 }

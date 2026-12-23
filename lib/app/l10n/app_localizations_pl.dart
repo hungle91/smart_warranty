@@ -2950,11 +2950,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Termin zwrotu wkrótce się kończy. Otwórz aplikację, aby zobaczyć.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: termin zwrotu';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

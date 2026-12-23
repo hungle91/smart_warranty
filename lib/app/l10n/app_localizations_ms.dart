@@ -2889,11 +2889,6 @@ class AppLocalizationsMs extends AppLocalizations {
       'Satu tempoh pemulangan hampir tamat. Buka aplikasi untuk melihat.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: tempoh pemulangan';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

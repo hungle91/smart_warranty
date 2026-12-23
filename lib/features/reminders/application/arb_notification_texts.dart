@@ -59,6 +59,16 @@ class ArbNotificationTexts implements NotificationTexts {
       : _l.notifGroupLineDays(itemName, daysLeft);
 
   @override
+  String returnTitle(int daysLeft) => _l.notifReturnTitle(daysLeft);
+
+  @override
+  String returnBody(String itemName, DateTime end) =>
+      _l.notifReturnBody(itemName, DateFormat.yMd(_localeTag).format(end));
+
+  @override
+  String hiddenReturnBody() => _l.notifHiddenReturnBody;
+
+  @override
   String hiddenTitle() => _l.notifHiddenTitle;
 
   @override

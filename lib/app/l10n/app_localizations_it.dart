@@ -2960,11 +2960,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un termine di reso sta per scadere. Apri l’app per vederlo.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: termine di reso';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

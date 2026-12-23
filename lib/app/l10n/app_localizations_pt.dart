@@ -2953,11 +2953,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Um prazo de devolução vence em breve. Abra o app para ver.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: prazo de devolução';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

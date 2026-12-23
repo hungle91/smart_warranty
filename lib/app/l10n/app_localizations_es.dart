@@ -2969,11 +2969,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un plazo de devolución vence pronto. Abra la aplicación para verlo.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: plazo de devolución';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

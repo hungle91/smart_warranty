@@ -2972,11 +2972,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Rückgabefrist läuft bald ab. Öffnen Sie die App, um sie anzusehen.';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: Rückgabefrist';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }

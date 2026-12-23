@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Dernier jour pour le retour} =1{Encore 1 jour pour le retour} other{Encore {days} jours pour le retour}}",
   "notifReturnBody": "{item} peut être retourné jusqu’au {date}.",
   "notifHiddenReturnBody": "Un délai de retour expire bientôt. Ouvrez l’application pour le consulter.",
-  "notifGroupLineReturn": "{item} : délai de retour",
   "coverageRange": "{start} – {end}"
 }

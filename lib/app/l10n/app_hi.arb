@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{वापसी का आज आख़िरी दिन} other{वापसी के लिए {days} दिन बाकी}}",
   "notifReturnBody": "{item} को {date} तक वापस किया जा सकता है।",
   "notifHiddenReturnBody": "वापसी की एक अवधि जल्द समाप्त होगी। देखने के लिए ऐप खोलें।",
-  "notifGroupLineReturn": "{item}: वापसी की अवधि",
   "coverageRange": "{start} – {end}"
 }

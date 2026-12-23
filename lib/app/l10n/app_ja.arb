@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{今日が返品期限です} other{返品期限まであと{days}日}}",
   "notifReturnBody": "{item}は{date}まで返品できます。",
   "notifHiddenReturnBody": "まもなく終了する返品期限があります。アプリを開いて確認してください。",
-  "notifGroupLineReturn": "{item}：返品期限",
   "coverageRange": "{start} – {end}"
 }

@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{İade için son gün} other{İade için {days} gün kaldı}}",
   "notifReturnBody": "{item}, {date} tarihine kadar iade edilebilir.",
   "notifHiddenReturnBody": "Bir iade süresi yakında bitiyor. Görmek için uygulamayı açın.",
-  "notifGroupLineReturn": "{item}: iade süresi",
   "coverageRange": "{start} – {end}"
 }

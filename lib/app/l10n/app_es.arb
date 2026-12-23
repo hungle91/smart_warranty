@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Último día para devolver} =1{Queda 1 día para devolver} other{Quedan {days} días para devolver}}",
   "notifReturnBody": "{item} se puede devolver hasta el {date}.",
   "notifHiddenReturnBody": "Un plazo de devolución vence pronto. Abra la aplicación para verlo.",
-  "notifGroupLineReturn": "{item}: plazo de devolución",
   "coverageRange": "{start} – {end}"
 }

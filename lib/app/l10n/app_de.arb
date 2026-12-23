@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Letzter Tag für die Rückgabe} =1{Noch 1 Tag für die Rückgabe} other{Noch {days} Tage für die Rückgabe}}",
   "notifReturnBody": "{item} kann bis {date} zurückgegeben werden.",
   "notifHiddenReturnBody": "Eine Rückgabefrist läuft bald ab. Öffnen Sie die App, um sie anzusehen.",
-  "notifGroupLineReturn": "{item}: Rückgabefrist",
   "coverageRange": "{start} – {end}"
 }

@@ -8,6 +8,7 @@ const _typeNames = {
   ReminderType.repairWarranty: 'REPAIR_WARRANTY',
   ReminderType.maintenance: 'MAINTENANCE',
   ReminderType.custom: 'CUSTOM',
+  ReminderType.returnAuto: 'RETURN_AUTO',
 };
 
 const _statusNames = {

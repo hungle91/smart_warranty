@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{Ultimo giorno per il reso} =1{Ancora 1 giorno per il reso} other{Ancora {days} giorni per il reso}}",
   "notifReturnBody": "{item} può essere reso fino al {date}.",
   "notifHiddenReturnBody": "Un termine di reso sta per scadere. Apri l’app per vederlo.",
-  "notifGroupLineReturn": "{item}: termine di reso",
   "coverageRange": "{start} – {end}"
 }

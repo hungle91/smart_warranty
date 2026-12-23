@@ -233,6 +233,7 @@ erDiagram
   ROOM ||--o{ ITEM : located
   HOUSEHOLD_MEMBER ||--o{ ITEM : responsible
   ITEM ||--o{ ATTACHMENT : has
+  ITEM ||--o{ COVERAGE : has
   ITEM ||--o{ REMINDER : has
   ITEM ||--o{ SERVICE_EVENT : has
   ITEM ||--o{ SERVICE_PROVIDER : has
@@ -299,9 +300,9 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
-| `id` | TEXT PK | Reminder tự sinh có ID xác định: `warranty:<itemId>:<offset>`; reminder tùy chỉnh: `custom:<uuid>` |
+| `id` | TEXT PK | Reminder tự sinh có ID xác định: `warranty:<itemId>:<offset>`, `return:<coverageId>:<offset>`; reminder tùy chỉnh: `custom:<uuid>` |
 | `item_id` | TEXT FK CASCADE nullable | |
-| `type` | TEXT | `WARRANTY_AUTO`, `REPAIR_WARRANTY`, `MAINTENANCE`, `CUSTOM` |
+| `type` | TEXT | `WARRANTY_AUTO`, `RETURN_AUTO` (v8), `REPAIR_WARRANTY`, `MAINTENANCE`, `CUSTOM` |
 | `title` | TEXT | |
 | `due_date` | INTEGER (epochDay) | |
 | `time_of_day` | INTEGER (phút) | mặc định 540 = 09:00 |
@@ -311,6 +312,25 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 | `last_notified_on` | INTEGER nullable | chống thông báo trùng |
 | `notification_id` | INTEGER | int32 ổn định cho plugin |
 | `created_at`, `updated_at` | INTEGER | |
+
+**`coverages`** (schema v8, #272): Lớp bảo vệ ngoài bảo hành chính của một item.
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | TEXT PK | UUID |
+| `item_id` | TEXT FK → items, `ON DELETE CASCADE` | index |
+| `kind` | TEXT | `EXTENDED_WARRANTY`, `RETURN_WINDOW`; chuỗi mở, loại app chưa biết được giữ nguyên và không hiển thị |
+| `label` | TEXT nullable | ≤ 80 ký tự |
+| `start_date`, `end_date` | INTEGER (epochDay) | `CHECK(end_date >= start_date)`, tính cả hai ngày |
+| `provider` | TEXT nullable | ≤ 80 ký tự |
+| `cost_minor`, `currency` | INTEGER, TEXT nullable | |
+| `created_at`, `updated_at` | INTEGER | |
+| `rev`, `deleted_at` | INTEGER | bỏ một lớp là xóa mềm; không có màn khôi phục |
+
+- Không mã hóa field nào. Tối đa 10 lớp mỗi item, tối đa một `RETURN_WINDOW`.
+- Xóa mềm hay khôi phục item không đụng tới `coverages`; xóa hẳn item thì cascade.
+- `items.coverage_end` (v8, có index) là cột suy ra: ngày xa nhất giữa `warranty_end` và `end_date` của các `EXTENDED_WARRANTY` còn sống. `AppDatabase.refreshCoverageEnd` tính lại sau mỗi lần ghi item/coverage và sau restore. `RETURN_WINDOW` không tính.
+- `.swbackup` có thêm `data/coverages.jsonl` (chỉ lớp còn sống của item còn sống). Bản sao lưu cũ không có file này vẫn restore được.
 
 **`service_events`** (v1.1): `id`, `item_id`, `service_date`, `diagnosis`, `work_performed`, `parts`, `labour_minor`, `parts_minor`, `currency`, `technician`, `provider_id`, `repair_warranty_end`, `verification` (`USER_ENTERED` / `EVIDENCE_ATTACHED`), timestamps.
 
@@ -322,6 +342,8 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 **`household_members`** (v1.2): `id`, `name` (1–40 ký tự, unique `NOCASE`), `role` (chữ tự do, không bắt buộc, tối đa 40), `created_at`. `items.responsible_member_id` tham chiếu bảng này, `ON DELETE SET NULL`.
 
+`categories`, `rooms`, `household_members` có thêm `rev` + `deleted_at` từ v8 (#292, chuẩn bị cho sync); code chưa đọc hai cột này.
+
 **`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa).
 - Hiện code chỉ đọc `locale` (ngôn ngữ notification ở isolate nền), chưa có chỗ ghi.
 - Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`).
@@ -331,7 +353,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 ### 4.4. Migration
 
 - Dùng `drift` schema versioning và `drift_dev schema dump`. Mỗi version có test `SchemaVerifier`.
-- Hiện tại: schema v7 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`; v6 thêm `household_members` và dựng lại `items` từ SQL đang lưu để gắn FK cho `responsible_member_id` (tắt `foreign_keys` trong lúc migrate); v7 thêm `entitlement_cache.request_date`. Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và cài busy handler `installBusyWait` (`lib/core/db/busy_wait.dart`): chờ lock tối đa 5 s theo đồng hồ thật. Không dùng `PRAGMA busy_timeout`: handler mặc định của SQLite cộng các lần ngủ mà không đo, trên Linux chỉ chờ ~1/90 thời gian đặt (#81).
+- Hiện tại: schema v8 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`; v6 thêm `household_members` và dựng lại `items` từ SQL đang lưu để gắn FK cho `responsible_member_id` (tắt `foreign_keys` trong lúc migrate); v7 thêm `entitlement_cache.request_date`; v8 thêm `coverages`, `items.coverage_end` (khởi tạo bằng `warranty_end`) và `rev` + `deleted_at` cho `categories`, `rooms`, `household_members`. Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và cài busy handler `installBusyWait` (`lib/core/db/busy_wait.dart`): chờ lock tối đa 5 s theo đồng hồ thật. Không dùng `PRAGMA busy_timeout`: handler mặc định của SQLite cộng các lần ngủ mà không đo, trên Linux chỉ chờ ~1/90 thời gian đặt (#81).
 - UI isolate và isolate nền có thể cùng mở DB sau khi cập nhật app. Vì vậy các bước migration chạy trong một transaction `BEGIN IMMEDIATE` (chờ lock tối đa 30 s), đọc lại `user_version` bên trong transaction; isolate đến sau thấy version đã mới thì bỏ qua. Lỗi giữa chừng thì rollback. Bước migration chỉ đọc các cột có từ version của nó (`selectOnly`), không dùng query theo schema hiện tại.
 - Không bao giờ drop cột có dữ liệu trong migration tự động. Muốn bỏ cột: tạo bảng mới → copy dữ liệu → rename.
 - Chụp DB trước migration: lưu bản sao `db.sqlite.pre-v<N>` (đã mã hóa field sẵn). Bản sao bị xóa sau khi app khởi động thành công 3 lần.
@@ -383,7 +405,9 @@ WarrantyInfo warrantyInfoOf(
 
 - `plusMonths` cắt ngày về cuối tháng nếu cần (31/01 + 1 tháng = 28 hoặc 29/02).
 - **Hạn bảo hành tính cả ngày cuối:** ngày `end` vẫn còn bảo hành (trạng thái `EXPIRING_SOON`). Từ `end + 1` mới là `EXPIRED`.
-- **Mỗi Đồ có tối đa một Hạn bảo hành.** Gia hạn (ví dụ mua bảo hành mở rộng) nghĩa là sửa `warranty_end`; chi tiết ghi vào Ghi chú. Bảo hành sửa chữa (v1.1) là khái niệm riêng, gắn với `service_event`.
+- **Mỗi Đồ có tối đa một Hạn bảo hành** (bảo hành chính, `warranty_end`). Bảo hành mua thêm là một Lớp bảo vệ `EXTENDED_WARRANTY` trong `coverages`, không sửa `warranty_end`. Bảo hành sửa chữa (v1.1) là khái niệm riêng, gắn với `service_event`.
+- **Hạn bảo vệ** (`Item.coverageEnd`, cột `items.coverage_end`) là ngày xa nhất giữa Hạn bảo hành và các Bảo hành mở rộng. Trạng thái, lọc, sắp xếp, nhắc hạn, trần snooze, PDF và cột `status` của CSV tính theo Hạn bảo vệ. CSV vẫn xuất `warranty_end` là bảo hành chính và không xuất/nhập Lớp bảo vệ.
+- Lớp bảo vệ (#272): `end ≥ start`; cho phép chồng nhau và cách quãng; Bảo hành mở rộng không cần bảo hành chính; Hạn đổi trả (`RETURN_WINDOW`) không cần ngày mua và không tính vào Hạn bảo vệ. Tối đa 10 lớp, tối đa một Hạn đổi trả, nhãn và nơi bán ≤ 80 ký tự.
 - Validation:
   - Name là bắt buộc.
   - Chế độ "Số tháng" (`warranty_months` có giá trị) bắt buộc có `purchase_date`. Chế độ "Ngày hết hạn" không cần ngày mua.
@@ -404,7 +428,8 @@ WarrantyInfo warrantyInfoOf(
 5. Khi `due_date` của một `WARRANTY_AUTO` thay đổi (người dùng sửa Hạn bảo hành), đặt lại `status = OPEN` và xóa `snoozed_until`. Hạn mới thì nhắc lại từ đầu.
 6. **Mỗi Đồ có tối đa một `WARRANTY_AUTO` đang mở.** Khi mốc sau đến hạn, mốc trước đang `OPEN` chuyển sang `DISMISSED` (tự đóng). Qua Hạn bảo hành (`today > warrantyEnd`), mốc cuối cũng tự đóng. Tự đóng không tính là `DONE`.
 7. `DONE` chỉ đóng đúng reminder đó; các mốc sau vẫn nhắc. Muốn tắt hẳn thì dùng `reminders_enabled = 0` trên item.
-8. Snooze không bao giờ vượt Hạn bảo hành: `snoozed_until = min(from + 7, warrantyEnd)`, với `from = max(today, snoozed_until ?? due_date)`: reminder chưa đến hạn được hoãn tính từ ngày nó sẽ bắn, không bao giờ bị kéo sớm hơn. Mốc 0 ngày, và reminder đã hoãn tới đúng Hạn bảo hành, không có snooze.
+8. Snooze không bao giờ vượt Hạn bảo vệ: `snoozed_until = min(from + 7, coverageEnd)`, với `from = max(today, snoozed_until ?? due_date)`: reminder chưa đến hạn được hoãn tính từ ngày nó sẽ bắn, không bao giờ bị kéo sớm hơn. Mốc 0 ngày, và reminder đã hoãn tới đúng Hạn bảo hành, không có snooze.
+9. `planReturnReminders` sinh `RETURN_AUTO` cho Hạn đổi trả của item với mốc cố định 3, 1, 0 ngày, ID `return:<coverageId>:<offset>`, theo cùng công tắc nhắc của item và của app. Bỏ Hạn đổi trả hoặc xóa item thì các reminder này bị xóa. Không snooze; thông báo đứng riêng (không gộp nhóm theo ngày), chỉ có View và Done. Bảo hành mở rộng không có reminder riêng: `planWarrantyReminders` nhận Hạn bảo vệ, ID `warranty:<itemId>:<offset>` giữ nguyên.
 
 Khi item được lưu, xóa, khôi phục hoặc khi settings đổi, app chạy `ReminderSync` cho các item bị ảnh hưởng, sau đó chạy `NotificationScheduler` (§6.3).
 
@@ -880,6 +905,7 @@ Hướng v2.0 (chưa chốt):
 | ADR-08 | Free 25 item | 1 item (app_02) | Cho người dùng trải nghiệm đủ giá trị trước paywall (đề xuất, cần A/B test) |
 | ADR-09 | Không analytics, không crash reporting (đã gỡ Firebase) | Firebase Analytics/Crashlytics opt-in (app_01) | Opt-in cho ít dữ liệu và lệch; nhất quán privacy-first, bớt quyền và khai báo Data safety; crash xem qua Play vitals |
 | ADR-10 | Camera hệ thống cho ảnh thường; xin `CAMERA` chỉ khi bấm Quét, qua `CameraPermissionGate` | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
+| ADR-12 | Bảo hành chính ở lại `items`; lớp thêm (bảo hành mở rộng, hạn đổi trả) ở bảng `coverages`, kèm cột suy ra `items.coverage_end` (#272) | Chuyển cả bảo hành chính vào `coverages`; tính Hạn bảo vệ bằng subquery mỗi lần đọc | Không phải migrate dữ liệu người dùng đang có, `.swbackup`/CSV cũ giữ nguyên nghĩa; lọc và sắp xếp vẫn dùng một cột có index |
 | ADR-11 | Premium và giới hạn Free chỉ kiểm tra ở client: cache `entitlement_cache` có hiệu lực tới `expiresAt` + 3 ngày theo đồng hồ máy, trừ khi đồng hồ sớm hơn lần ghi cache cuối (`updatedAt`, giờ máy); "live" chỉ là CustomerInfo có `requestDate` (giờ server) mới hơn bản đã lưu, CustomerInfo SDK phát lại từ cache của nó không hạ được cache; không giới hạn thời gian offline; form thêm item cho qua khi gate lỗi (fail open) | Server xác thực / nguồn giờ tin cậy; giới hạn số ngày offline; fail closed | Local-first, không có server. Chấp nhận: máy root sửa SQLite, lùi đồng hồ vào khoảng giữa `updatedAt` và `expiresAt` (hoặc kéo dài grace 30 ngày của full backup) khi offline; RevenueCat ghi đè khi online. Ngược lại, nếu đồng hồ chạy nhanh lúc ghi cache rồi được chỉnh lại, người đã trả tiền thành Free khi offline tới lần online kế tiếp. Giới hạn offline sẽ hạ người mua gói năm xuống Free oan; fail closed khóa người dùng khi lỗi DB, trong khi tệ nhất chỉ là thêm item thứ 26 (audit #66) |
 
 ---

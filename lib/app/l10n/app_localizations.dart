@@ -4985,12 +4985,6 @@ abstract class AppLocalizations {
   /// **'A return window is closing soon. Open the app to view.'**
   String get notifHiddenReturnBody;
 
-  /// No description provided for @notifGroupLineReturn.
-  ///
-  /// In en, this message translates to:
-  /// **'{item}: return window'**
-  String notifGroupLineReturn(String item);
-
   /// No description provided for @coverageRange.
   ///
   /// In en, this message translates to:

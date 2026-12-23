@@ -2,7 +2,13 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'reminder.freezed.dart';
 
-enum ReminderType { warrantyAuto, repairWarranty, maintenance, custom }
+enum ReminderType {
+  warrantyAuto,
+  repairWarranty,
+  maintenance,
+  custom,
+  returnAuto,
+}
 
 enum ReminderStatus { open, done, dismissed }
 
@@ -33,6 +39,18 @@ abstract class Reminder with _$Reminder {
 
 String warrantyReminderId(String itemId, int offset) =>
     'warranty:$itemId:$offset';
+
+/// Days before the end of a return window that get a reminder.
+const returnReminderOffsets = [3, 1, 0];
+
+String returnReminderId(String coverageId, int offset) =>
+    'return:$coverageId:$offset';
+
+int _offsetOf(Reminder r) =>
+    int.tryParse(r.id.substring(r.id.lastIndexOf(':') + 1)) ?? 0;
+
+/// Epoch day the return window of a `RETURN_AUTO` reminder closes.
+int returnEndOf(Reminder r) => r.dueDate + _offsetOf(r);
 
 /// FNV-1a folded to 31 bits: stable across runs and a valid positive int32.
 int stableNotificationId(String id) {

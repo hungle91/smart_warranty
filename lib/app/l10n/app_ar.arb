@@ -828,6 +828,5 @@
   "notifReturnTitle": "{days, plural, =0{اليوم آخر يوم للإرجاع} one{بقي يوم واحد للإرجاع} two{بقي يومان للإرجاع} few{بقيت {days} أيام للإرجاع} many{بقي {days} يومًا للإرجاع} other{بقي {days} يوم للإرجاع}}",
   "notifReturnBody": "يمكن إرجاع {item} حتى {date}.",
   "notifHiddenReturnBody": "مهلة إرجاع على وشك الانتهاء. افتح التطبيق للاطلاع.",
-  "notifGroupLineReturn": "{item}: مهلة الإرجاع",
   "coverageRange": "{start} – {end}"
 }

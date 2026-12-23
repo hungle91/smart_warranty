@@ -2863,11 +2863,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'มีกำหนดคืนสินค้าใกล้หมดเวลา เปิดแอปเพื่อดู';
 
   @override
-  String notifGroupLineReturn(String item) {
-    return '$item: กำหนดคืนสินค้า';
-  }
-
-  @override
   String coverageRange(String start, String end) {
     return '$start – $end';
   }
