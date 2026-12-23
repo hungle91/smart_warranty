@@ -182,6 +182,8 @@ class _SharedFilesListenerState extends ConsumerState<SharedFilesListener>
         if (kind == null) return true;
         final claimed = await drop.claim(batch);
         if (context.mounted) await _attach(context, claimed, item, kind);
+        // Files past the Free limit were never read.
+        if (claimed != null) await drop.discard(claimed);
         return false;
     }
   }

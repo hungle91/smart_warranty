@@ -84,6 +84,8 @@ void main() {
     expect(input.source, AttachmentSource.shareIntent);
     expect(root.listSync(recursive: true).whereType<File>(), isEmpty);
     expect(await claimed.files.single.take(), isNull);
+    await drop.discard(claimed);
+    expect(root.listSync(), isEmpty);
   });
 
   test('claiming a share whose files are gone gives null', () async {

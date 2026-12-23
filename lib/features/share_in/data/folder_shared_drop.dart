@@ -43,7 +43,12 @@ class FolderSharedDrop implements SharedDrop {
     try {
       final claimed = await _dir(batch)
           .rename(p.join(root.path, '$claimedSharePrefix${batch.id}'));
-      return await _batch(claimed, batch.leftOut, id: batch.id);
+      final moved = await _batch(claimed, 0);
+      return SharedBatch(
+        id: moved.id,
+        files: moved.files,
+        leftOut: batch.leftOut,
+      );
     } on FileSystemException {
       return null;
     }
@@ -60,7 +65,7 @@ class FolderSharedDrop implements SharedDrop {
 
   Directory _dir(SharedBatch batch) => Directory(p.join(root.path, batch.id));
 
-  Future<SharedBatch> _batch(Directory dir, int over, {String? id}) async {
+  Future<SharedBatch> _batch(Directory dir, int over) async {
     final files = [
       await for (final f in dir.list())
         if (f is File) f,
@@ -70,7 +75,7 @@ class FolderSharedDrop implements SharedDrop {
         if (await _usable(f)) f,
     ];
     return SharedBatch(
-      id: id ?? p.basename(dir.path),
+      id: p.basename(dir.path),
       files: [
         for (final f in usable)
           SharedFile(
@@ -78,8 +83,7 @@ class FolderSharedDrop implements SharedDrop {
             read: () => _take(f),
           ),
       ],
-      // A claimed batch was counted before.
-      leftOut: id == null ? over + files.length - usable.length : over,
+      leftOut: over + files.length - usable.length,
     );
   }
 
