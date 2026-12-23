@@ -839,5 +839,13 @@
   "sharedAttachAction": "添付",
   "sharedWaiting": "共有されたファイルが待機中です。ここでの操作が終わると表示されます。",
   "sharedAttached": "「{name}」に添付したファイル：{count}",
-  "sharedAttachedSome": "添付したファイル：{saved}/{total}"
+  "sharedAttachedSome": "添付したファイル：{saved}/{total}",
+  "sweepTitle": "部屋ごとに追加",
+  "sweepHint": "家の中を回って、アイテムを1つずつ撮影",
+  "sweepPickRoom": "今いる部屋はどこですか？",
+  "sweepNext": "次のアイテム",
+  "sweepAdded": "{count, plural, other{{count}件のアイテムを追加しました}}",
+  "sweepMissing": "{count, plural, other{{count}件のアイテムに保証がありません。期限前に通知を受け取るには追加してください。}}",
+  "sweepHome": "ホームへ",
+  "sweepAnotherRoom": "別の部屋を追加"
 }

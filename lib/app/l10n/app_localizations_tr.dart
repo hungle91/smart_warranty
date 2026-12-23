@@ -2925,4 +2925,43 @@ class AppLocalizationsTr extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Eklenen dosyalar: $saved/$total';
   }
+
+  @override
+  String get sweepTitle => 'Oda oda ekle';
+
+  @override
+  String get sweepHint => 'Evi dolaşın ve eşyaları tek tek fotoğraflayın';
+
+  @override
+  String get sweepPickRoom => 'Hangi odadasınız?';
+
+  @override
+  String get sweepNext => 'Sonraki eşya';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşya eklendi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count eşyanın henüz garantisi yok. Süresi dolmadan hatırlatma almak için ekleyin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Ana sayfaya git';
+
+  @override
+  String get sweepAnotherRoom => 'Başka oda ekle';
 }

@@ -3012,4 +3012,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Fichiers joints : $saved sur $total';
   }
+
+  @override
+  String get sweepTitle => 'Ajouter pièce par pièce';
+
+  @override
+  String get sweepHint =>
+      'Faites le tour de la maison et photographiez vos articles un par un';
+
+  @override
+  String get sweepPickRoom => 'Dans quelle pièce êtes-vous ?';
+
+  @override
+  String get sweepNext => 'Article suivant';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles ajoutés',
+      one: '1 article ajouté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count articles n’ont pas encore de garantie. Ajoutez-la pour recevoir un rappel avant son expiration.',
+      one: '1 article n’a pas encore de garantie. Ajoutez-la pour recevoir un rappel avant son expiration.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Aller à l’accueil';
+
+  @override
+  String get sweepAnotherRoom => 'Ajouter une autre pièce';
 }

@@ -2996,4 +2996,32 @@ class AppLocalizationsPl extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Dołączone pliki: $saved z $total';
   }
+
+  @override
+  String get sweepTitle => 'Dodawaj pokój po pokoju';
+
+  @override
+  String get sweepHint => 'Obejdź dom i fotografuj przedmioty jeden po drugim';
+
+  @override
+  String get sweepPickRoom => 'W którym pokoju jesteś?';
+
+  @override
+  String get sweepNext => 'Następny przedmiot';
+
+  @override
+  String sweepAdded(int count) {
+    return 'Dodane przedmioty: $count';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    return 'Przedmioty bez gwarancji: $count. Uzupełnij ją, aby dostać przypomnienie przed jej końcem.';
+  }
+
+  @override
+  String get sweepHome => 'Przejdź do ekranu Start';
+
+  @override
+  String get sweepAnotherRoom => 'Dodaj kolejny pokój';
 }

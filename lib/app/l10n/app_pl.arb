@@ -839,5 +839,13 @@
   "sharedAttachAction": "Dołącz",
   "sharedWaiting": "Udostępnione pliki czekają. Pojawią się, gdy skończysz tutaj.",
   "sharedAttached": "Pliki dołączone do {name}: {count}",
-  "sharedAttachedSome": "Dołączone pliki: {saved} z {total}"
+  "sharedAttachedSome": "Dołączone pliki: {saved} z {total}",
+  "sweepTitle": "Dodawaj pokój po pokoju",
+  "sweepHint": "Obejdź dom i fotografuj przedmioty jeden po drugim",
+  "sweepPickRoom": "W którym pokoju jesteś?",
+  "sweepNext": "Następny przedmiot",
+  "sweepAdded": "Dodane przedmioty: {count}",
+  "sweepMissing": "Przedmioty bez gwarancji: {count}. Uzupełnij ją, aby dostać przypomnienie przed jej końcem.",
+  "sweepHome": "Przejdź do ekranu Start",
+  "sweepAnotherRoom": "Dodaj kolejny pokój"
 }

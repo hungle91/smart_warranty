@@ -2985,4 +2985,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'Files attached: $saved of $total';
   }
+
+  @override
+  String get sweepTitle => 'Add room by room';
+
+  @override
+  String get sweepHint => 'Walk around and snap one item after another';
+
+  @override
+  String get sweepPickRoom => 'Which room are you in?';
+
+  @override
+  String get sweepNext => 'Next item';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added',
+      one: '1 item added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items have no warranty yet. Add it to get a reminder before it expires.',
+      one: '1 item has no warranty yet. Add it to get a reminder before it expires.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Go to Home';
+
+  @override
+  String get sweepAnotherRoom => 'Add another room';
 }

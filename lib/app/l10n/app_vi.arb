@@ -1317,5 +1317,13 @@
   "sharedAttachAction": "Đính kèm",
   "sharedWaiting": "Tệp được chia sẻ đang chờ. Tệp sẽ hiện khi bạn xong việc ở đây.",
   "sharedAttached": "Số tệp đã đính vào {name}: {count}",
-  "sharedAttachedSome": "Đã đính kèm {saved}/{total} tệp"
+  "sharedAttachedSome": "Đã đính kèm {saved}/{total} tệp",
+  "sweepTitle": "Thêm nhanh theo phòng",
+  "sweepHint": "Đi một vòng quanh nhà, chụp từng món đồ",
+  "sweepPickRoom": "Bạn đang ở phòng nào?",
+  "sweepNext": "Món tiếp theo",
+  "sweepAdded": "{count, plural, other{Đã thêm {count} món}}",
+  "sweepMissing": "{count, plural, other{{count} món chưa có bảo hành. Bổ sung để được nhắc trước khi hết hạn.}}",
+  "sweepHome": "Về Trang chủ",
+  "sweepAnotherRoom": "Thêm phòng khác"
 }

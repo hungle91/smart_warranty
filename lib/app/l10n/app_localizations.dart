@@ -5056,6 +5056,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Files attached: {saved} of {total}'**
   String sharedAttachedSome(int saved, int total);
+
+  /// No description provided for @sweepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add room by room'**
+  String get sweepTitle;
+
+  /// No description provided for @sweepHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk around and snap one item after another'**
+  String get sweepHint;
+
+  /// No description provided for @sweepPickRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Which room are you in?'**
+  String get sweepPickRoom;
+
+  /// No description provided for @sweepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next item'**
+  String get sweepNext;
+
+  /// No description provided for @sweepAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item added} other{{count} items added}}'**
+  String sweepAdded(int count);
+
+  /// No description provided for @sweepMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item has no warranty yet. Add it to get a reminder before it expires.} other{{count} items have no warranty yet. Add it to get a reminder before it expires.}}'**
+  String sweepMissing(int count);
+
+  /// No description provided for @sweepHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get sweepHome;
+
+  /// No description provided for @sweepAnotherRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another room'**
+  String get sweepAnotherRoom;
 }
 
 class _AppLocalizationsDelegate

@@ -839,5 +839,13 @@
   "sharedAttachAction": "แนบ",
   "sharedWaiting": "มีไฟล์ที่แชร์รออยู่ ไฟล์จะแสดงเมื่อคุณทำรายการที่นี่เสร็จ",
   "sharedAttached": "ไฟล์ที่แนบกับ {name}: {count}",
-  "sharedAttachedSome": "ไฟล์ที่แนบแล้ว: {saved} จาก {total}"
+  "sharedAttachedSome": "ไฟล์ที่แนบแล้ว: {saved} จาก {total}",
+  "sweepTitle": "เพิ่มทีละห้อง",
+  "sweepHint": "เดินรอบบ้านแล้วถ่ายรูปสิ่งของทีละชิ้น",
+  "sweepPickRoom": "คุณอยู่ห้องไหน",
+  "sweepNext": "ชิ้นถัดไป",
+  "sweepAdded": "{count, plural, other{เพิ่มแล้ว {count} รายการ}}",
+  "sweepMissing": "{count, plural, other{{count} รายการยังไม่มีการรับประกัน เพิ่มข้อมูลเพื่อรับการเตือนก่อนหมดอายุ}}",
+  "sweepHome": "ไปที่หน้าแรก",
+  "sweepAnotherRoom": "เพิ่มห้องอื่น"
 }

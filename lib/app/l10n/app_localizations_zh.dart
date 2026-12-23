@@ -2821,6 +2821,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return '已附加文件：$saved/$total';
   }
+
+  @override
+  String get sweepTitle => '按房间添加';
+
+  @override
+  String get sweepHint => '在家里走一圈，逐件拍下物品';
+
+  @override
+  String get sweepPickRoom => '你在哪个房间？';
+
+  @override
+  String get sweepNext => '下一件';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已添加 $count 件物品',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品还没有保修。补充后可在到期前收到提醒。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => '返回首页';
+
+  @override
+  String get sweepAnotherRoom => '添加其他房间';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5652,4 +5690,42 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String sharedAttachedSome(int saved, int total) {
     return '已附加檔案：$saved/$total';
   }
+
+  @override
+  String get sweepTitle => '依房間新增';
+
+  @override
+  String get sweepHint => '在家裡走一圈，逐件拍下物品';
+
+  @override
+  String get sweepPickRoom => '您在哪個房間？';
+
+  @override
+  String get sweepNext => '下一件';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已新增 $count 件物品',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品還沒有保固。補充後可在到期前收到提醒。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => '返回首頁';
+
+  @override
+  String get sweepAnotherRoom => '新增其他房間';
 }

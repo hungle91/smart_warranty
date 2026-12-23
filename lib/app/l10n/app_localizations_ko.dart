@@ -2843,4 +2843,42 @@ class AppLocalizationsKo extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return '첨부된 파일: $saved/$total';
   }
+
+  @override
+  String get sweepTitle => '방별로 추가';
+
+  @override
+  String get sweepHint => '집을 둘러보며 물품을 하나씩 촬영하세요';
+
+  @override
+  String get sweepPickRoom => '지금 어느 방에 계세요?';
+
+  @override
+  String get sweepNext => '다음 물품';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품 $count개 추가됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '물품 $count개에 보증이 없습니다. 만료 전에 알림을 받으려면 추가하세요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => '홈으로';
+
+  @override
+  String get sweepAnotherRoom => '다른 방 추가';
 }

@@ -2843,4 +2843,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return '添付したファイル：$saved/$total';
   }
+
+  @override
+  String get sweepTitle => '部屋ごとに追加';
+
+  @override
+  String get sweepHint => '家の中を回って、アイテムを1つずつ撮影';
+
+  @override
+  String get sweepPickRoom => '今いる部屋はどこですか？';
+
+  @override
+  String get sweepNext => '次のアイテム';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のアイテムを追加しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件のアイテムに保証がありません。期限前に通知を受け取るには追加してください。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'ホームへ';
+
+  @override
+  String get sweepAnotherRoom => '別の部屋を追加';
 }

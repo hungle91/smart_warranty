@@ -1843,5 +1843,27 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sweepTitle": "Add room by room",
+  "sweepHint": "Walk around and snap one item after another",
+  "sweepPickRoom": "Which room are you in?",
+  "sweepNext": "Next item",
+  "sweepAdded": "{count, plural, =1{1 item added} other{{count} items added}}",
+  "@sweepAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sweepMissing": "{count, plural, =1{1 item has no warranty yet. Add it to get a reminder before it expires.} other{{count} items have no warranty yet. Add it to get a reminder before it expires.}}",
+  "@sweepMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sweepHome": "Go to Home",
+  "sweepAnotherRoom": "Add another room"
 }

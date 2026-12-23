@@ -2934,4 +2934,43 @@ class AppLocalizationsId extends AppLocalizations {
   String sharedAttachedSome(int saved, int total) {
     return 'File yang dilampirkan: $saved dari $total';
   }
+
+  @override
+  String get sweepTitle => 'Tambah per ruangan';
+
+  @override
+  String get sweepHint => 'Kelilingi rumah dan foto barang satu per satu';
+
+  @override
+  String get sweepPickRoom => 'Anda sedang di ruangan mana?';
+
+  @override
+  String get sweepNext => 'Barang berikutnya';
+
+  @override
+  String sweepAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang ditambahkan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sweepMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count barang belum punya garansi. Tambahkan agar diingatkan sebelum habis.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sweepHome => 'Ke Beranda';
+
+  @override
+  String get sweepAnotherRoom => 'Tambah ruangan lain';
 }

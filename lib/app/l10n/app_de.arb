@@ -839,5 +839,13 @@
   "sharedAttachAction": "Anhängen",
   "sharedWaiting": "Geteilte Dateien warten. Sie erscheinen, sobald Sie hier fertig sind.",
   "sharedAttached": "An {name} angehängte Dateien: {count}",
-  "sharedAttachedSome": "Angehängte Dateien: {saved} von {total}"
+  "sharedAttachedSome": "Angehängte Dateien: {saved} von {total}",
+  "sweepTitle": "Raum für Raum hinzufügen",
+  "sweepHint": "Durch die Wohnung gehen und Gegenstände nacheinander fotografieren",
+  "sweepPickRoom": "In welchem Raum sind Sie?",
+  "sweepNext": "Nächster Gegenstand",
+  "sweepAdded": "{count, plural, =1{1 Gegenstand hinzugefügt} other{{count} Gegenstände hinzugefügt}}",
+  "sweepMissing": "{count, plural, =1{1 Gegenstand hat noch keine Garantie. Ergänzen Sie sie, um rechtzeitig vor Ablauf erinnert zu werden.} other{{count} Gegenstände haben noch keine Garantie. Ergänzen Sie sie, um rechtzeitig vor Ablauf erinnert zu werden.}}",
+  "sweepHome": "Zu „Start“",
+  "sweepAnotherRoom": "Weiteren Raum hinzufügen"
 }
