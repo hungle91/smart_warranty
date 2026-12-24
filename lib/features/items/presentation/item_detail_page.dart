@@ -315,6 +315,14 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               ],
             ),
           ],
+          if (receipt != null) ...[
+            const SizedBox(height: Space.sm),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/item/${item.id}/same-receipt'),
+              icon: const Icon(AppIcons.plus, size: 20),
+              label: Text(l.sameReceiptTitle),
+            ),
+          ],
           gap,
           // Same groups, icons and order as the cards of the item form.
           DetailSection(

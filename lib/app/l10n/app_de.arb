@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, =1{1 Gegenstand hinzugefügt} other{{count} Gegenstände hinzugefügt}}",
   "sweepMissing": "{count, plural, =1{1 Gegenstand hat noch keine Garantie. Ergänzen Sie sie, um rechtzeitig vor Ablauf erinnert zu werden.} other{{count} Gegenstände haben noch keine Garantie. Ergänzen Sie sie, um rechtzeitig vor Ablauf erinnert zu werden.}}",
   "sweepHome": "Zu „Start“",
-  "sweepAnotherRoom": "Weiteren Raum hinzufügen"
+  "sweepAnotherRoom": "Weiteren Raum hinzufügen",
+  "sameReceiptTitle": "Gegenstand vom selben Beleg",
+  "sameReceiptPriceOf": "Preis von {name}",
+  "sameReceiptPriceHint": "Das ist möglicherweise die Gesamtsumme des Belegs. Ändern Sie sie in den Preis dieses einzelnen Gegenstands."
 }

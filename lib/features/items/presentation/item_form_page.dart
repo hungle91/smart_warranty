@@ -15,11 +15,9 @@ import '../../../core/default_currency.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
-import '../../../core/utils/result.dart';
 import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/discard_dialog.dart';
-import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
@@ -48,13 +46,14 @@ import 'code_field_input.dart';
 import 'coverage_form_section.dart';
 import 'item_error_text.dart';
 import 'item_saved.dart';
+import 'loaded_item.dart';
 import '../../warranty/providers.dart';
 import '../../warranty/presentation/warranty_end_preview.dart';
 import '../../../core/widgets/step_progress.dart';
 import '../../scan/domain/serial_from_code.dart';
 import '../../scan/presentation/code_flow.dart';
 
-class ItemFormPage extends ConsumerWidget {
+class ItemFormPage extends StatelessWidget {
   const ItemFormPage({
     super.key,
     this.itemId,
@@ -69,31 +68,13 @@ class ItemFormPage extends ConsumerWidget {
   final ItemField? focus;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final id = itemId;
     if (id == null) return _NewItemGate(fromScan: fromScan);
-    final l = AppLocalizations.of(context);
-    return ref
-        .watch(itemProvider(id))
-        .when(
-          loading: () =>
-              Scaffold(appBar: AppBar(), body: const DelayedProgress()),
-          error: (_, _) => _LoadError(
-            child: ErrorState(onRetry: () => ref.invalidate(itemProvider(id))),
-          ),
-          data: (result) => switch (result) {
-            Ok(:final value) => ItemFormBody(base: value, focus: focus),
-            Err(:final failure) => _LoadError(
-              child: switch (failure) {
-                CryptoFailure() => DeadEndState(message: l.loadErrCrypto),
-                NotFoundFailure() => DeadEndState(message: l.loadErrNotFound),
-                _ => ErrorState(
-                  onRetry: () => ref.invalidate(itemProvider(id)),
-                ),
-              },
-            ),
-          },
-        );
+    return LoadedItem(
+      itemId: id,
+      builder: (item) => ItemFormBody(base: item, focus: focus),
+    );
   }
 }
 
@@ -163,15 +144,6 @@ class _NewItemGateState extends ConsumerState<_NewItemGate> {
       );
     },
   );
-}
-
-class _LoadError extends StatelessWidget {
-  const _LoadError({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(appBar: AppBar(), body: child);
 }
 
 class ItemFormBody extends ConsumerStatefulWidget {

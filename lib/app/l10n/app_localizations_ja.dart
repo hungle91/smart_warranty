@@ -2881,4 +2881,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => '別の部屋を追加';
+
+  @override
+  String get sameReceiptTitle => '同じレシートのアイテムを追加';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return '$nameの価格';
+  }
+
+  @override
+  String get sameReceiptPriceHint => 'レシートの合計金額の可能性があります。このアイテムだけの価格に変更してください。';
 }

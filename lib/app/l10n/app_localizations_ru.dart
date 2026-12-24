@@ -3018,4 +3018,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Добавить другую комнату';
+
+  @override
+  String get sameReceiptTitle => 'Добавить вещь из этого чека';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Цена: $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Возможно, это общая сумма чека. Укажите цену только этой вещи.';
 }

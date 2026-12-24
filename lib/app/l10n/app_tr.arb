@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{{count} eşya eklendi}}",
   "sweepMissing": "{count, plural, other{{count} eşyanın henüz garantisi yok. Süresi dolmadan hatırlatma almak için ekleyin.}}",
   "sweepHome": "Ana sayfaya git",
-  "sweepAnotherRoom": "Başka oda ekle"
+  "sweepAnotherRoom": "Başka oda ekle",
+  "sameReceiptTitle": "Bu fişten eşya ekle",
+  "sameReceiptPriceOf": "{name} fiyatı",
+  "sameReceiptPriceHint": "Bu, fişin toplamı olabilir. Yalnızca bu eşyanın fiyatıyla değiştirin."
 }

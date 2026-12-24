@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{{count}件のアイテムを追加しました}}",
   "sweepMissing": "{count, plural, other{{count}件のアイテムに保証がありません。期限前に通知を受け取るには追加してください。}}",
   "sweepHome": "ホームへ",
-  "sweepAnotherRoom": "別の部屋を追加"
+  "sweepAnotherRoom": "別の部屋を追加",
+  "sameReceiptTitle": "同じレシートのアイテムを追加",
+  "sameReceiptPriceOf": "{name}の価格",
+  "sameReceiptPriceHint": "レシートの合計金額の可能性があります。このアイテムだけの価格に変更してください。"
 }

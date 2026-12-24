@@ -1865,5 +1865,15 @@
     }
   },
   "sweepHome": "Go to Home",
-  "sweepAnotherRoom": "Add another room"
+  "sweepAnotherRoom": "Add another room",
+  "sameReceiptTitle": "Add item from this receipt",
+  "sameReceiptPriceOf": "Price of {name}",
+  "@sameReceiptPriceOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sameReceiptPriceHint": "This may be the receipt total. Change it to the price of this item alone."
 }

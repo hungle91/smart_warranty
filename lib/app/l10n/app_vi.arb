@@ -1325,5 +1325,8 @@
   "sweepAdded": "{count, plural, other{Đã thêm {count} món}}",
   "sweepMissing": "{count, plural, other{{count} món chưa có bảo hành. Bổ sung để được nhắc trước khi hết hạn.}}",
   "sweepHome": "Về Trang chủ",
-  "sweepAnotherRoom": "Thêm phòng khác"
+  "sweepAnotherRoom": "Thêm phòng khác",
+  "sameReceiptTitle": "Thêm món cùng hóa đơn",
+  "sameReceiptPriceOf": "Giá của {name}",
+  "sameReceiptPriceHint": "Giá này có thể là tổng hóa đơn. Hãy sửa thành giá riêng của món này."
 }

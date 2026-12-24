@@ -2881,4 +2881,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => '다른 방 추가';
+
+  @override
+  String get sameReceiptTitle => '같은 영수증의 물품 추가';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return '$name 가격';
+  }
+
+  @override
+  String get sameReceiptPriceHint => '영수증 합계일 수 있습니다. 이 물품만의 가격으로 바꿔 주세요.';
 }

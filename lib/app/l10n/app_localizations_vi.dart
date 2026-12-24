@@ -2926,4 +2926,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Thêm phòng khác';
+
+  @override
+  String get sameReceiptTitle => 'Thêm món cùng hóa đơn';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Giá của $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Giá này có thể là tổng hóa đơn. Hãy sửa thành giá riêng của món này.';
 }

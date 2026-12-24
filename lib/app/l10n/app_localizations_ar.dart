@@ -3004,4 +3004,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'إضافة غرفة أخرى';
+
+  @override
+  String get sameReceiptTitle => 'إضافة غرض من هذا الإيصال';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'سعر $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'قد يكون هذا إجمالي الإيصال. غيِّره إلى سعر هذا الغرض وحده.';
 }

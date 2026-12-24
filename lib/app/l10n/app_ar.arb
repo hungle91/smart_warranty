@@ -847,5 +847,8 @@
   "sweepAdded": "عدد الأغراض المضافة: {count}",
   "sweepMissing": "أغراض بلا ضمان: {count}. أضِف الضمان ليصلك تذكير قبل انتهائه.",
   "sweepHome": "الانتقال إلى الرئيسية",
-  "sweepAnotherRoom": "إضافة غرفة أخرى"
+  "sweepAnotherRoom": "إضافة غرفة أخرى",
+  "sameReceiptTitle": "إضافة غرض من هذا الإيصال",
+  "sameReceiptPriceOf": "سعر {name}",
+  "sameReceiptPriceHint": "قد يكون هذا إجمالي الإيصال. غيِّره إلى سعر هذا الغرض وحده."
 }

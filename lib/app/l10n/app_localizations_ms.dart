@@ -2975,4 +2975,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Tambah bilik lain';
+
+  @override
+  String get sameReceiptTitle => 'Tambah item daripada resit ini';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Harga $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Ini mungkin jumlah resit. Tukar kepada harga item ini sahaja.';
 }

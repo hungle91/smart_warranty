@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{เพิ่มแล้ว {count} รายการ}}",
   "sweepMissing": "{count, plural, other{{count} รายการยังไม่มีการรับประกัน เพิ่มข้อมูลเพื่อรับการเตือนก่อนหมดอายุ}}",
   "sweepHome": "ไปที่หน้าแรก",
-  "sweepAnotherRoom": "เพิ่มห้องอื่น"
+  "sweepAnotherRoom": "เพิ่มห้องอื่น",
+  "sameReceiptTitle": "เพิ่มรายการจากใบเสร็จนี้",
+  "sameReceiptPriceOf": "ราคาของ {name}",
+  "sameReceiptPriceHint": "นี่อาจเป็นยอดรวมของใบเสร็จ โปรดแก้เป็นราคาของชิ้นนี้เท่านั้น"
 }

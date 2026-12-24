@@ -847,5 +847,8 @@
   "sweepAdded": "Добавлено вещей: {count}",
   "sweepMissing": "Вещей без гарантии: {count}. Укажите её, чтобы получить напоминание до окончания срока.",
   "sweepHome": "На главную",
-  "sweepAnotherRoom": "Добавить другую комнату"
+  "sweepAnotherRoom": "Добавить другую комнату",
+  "sameReceiptTitle": "Добавить вещь из этого чека",
+  "sameReceiptPriceOf": "Цена: {name}",
+  "sameReceiptPriceHint": "Возможно, это общая сумма чека. Укажите цену только этой вещи."
 }

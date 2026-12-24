@@ -2973,4 +2973,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Tambah ruangan lain';
+
+  @override
+  String get sameReceiptTitle => 'Tambah barang dari struk ini';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Harga $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Ini mungkin total struk. Ubah menjadi harga barang ini saja.';
 }

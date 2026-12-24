@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, =1{1 item toegevoegd} other{{count} items toegevoegd}}",
   "sweepMissing": "{count, plural, =1{1 item heeft nog geen garantie. Voeg die toe om een herinnering te krijgen voordat die verloopt.} other{{count} items hebben nog geen garantie. Voeg die toe om een herinnering te krijgen voordat die verloopt.}}",
   "sweepHome": "Naar Home",
-  "sweepAnotherRoom": "Nog een kamer toevoegen"
+  "sweepAnotherRoom": "Nog een kamer toevoegen",
+  "sameReceiptTitle": "Item van deze bon toevoegen",
+  "sameReceiptPriceOf": "Prijs van {name}",
+  "sameReceiptPriceHint": "Dit is mogelijk het totaal van de bon. Wijzig het in de prijs van alleen dit item."
 }
