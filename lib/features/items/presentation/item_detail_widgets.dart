@@ -184,12 +184,16 @@ class DetailSection extends StatelessWidget {
     required this.icon,
     required this.rows,
     required this.onAdd,
+    this.action,
   });
 
   final String title;
   final IconData icon;
   final List<Widget> rows;
   final VoidCallback onAdd;
+
+  /// A button below the rows.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -244,6 +248,8 @@ class DetailSection extends StatelessWidget {
               ],
             ],
           ),
+        if (action case final action?)
+          Align(alignment: AlignmentDirectional.centerStart, child: action),
       ],
     );
   }

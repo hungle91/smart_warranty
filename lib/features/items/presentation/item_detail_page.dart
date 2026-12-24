@@ -40,6 +40,8 @@ import '../application/item_form_state.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
 import '../../scan/presentation/capture_source.dart';
+import '../../scan/presentation/read_button.dart';
+import '../../scan/presentation/read_flow.dart';
 import '../../scan/providers.dart';
 import '../providers.dart';
 import 'item_delete_flow.dart';
@@ -386,6 +388,17 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
               if (_has(item.barcode))
                 DetailInfoRow(label: l.fieldBarcode, value: item.barcode!),
             ],
+            action: _has(item.serial) && _has(item.model)
+                ? null
+                : ReadButton(
+                    label: l.scanLabelAction,
+                    icon: AppIcons.scan,
+                    onPressed: (context, ref) async {
+                      final values = await scanLabel(context, ref, item);
+                      if (values == null || !context.mounted) return;
+                      await storeReadValues(context, ref, item.id, values);
+                    },
+                  ),
           ),
           gap,
           FormCard(

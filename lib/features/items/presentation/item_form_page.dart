@@ -51,7 +51,10 @@ import '../../warranty/providers.dart';
 import '../../warranty/presentation/warranty_end_preview.dart';
 import '../../../core/widgets/step_progress.dart';
 import '../../scan/domain/serial_from_code.dart';
+import '../../scan/application/scan_review_controller.dart';
 import '../../scan/presentation/code_flow.dart';
+import '../../scan/presentation/read_button.dart';
+import '../../scan/presentation/read_flow.dart';
 
 class ItemFormPage extends StatelessWidget {
   const ItemFormPage({
@@ -264,6 +267,20 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
     setState(() => _text[ItemField.barcode]!.text = code);
     final serial = serialFromCode(code);
     if (serial != null) await _offerSerial(serial);
+  }
+
+  Future<void> _scanLabel(BuildContext context, WidgetRef ref) async {
+    final item = _ctrl.buildItem(ref.read(itemFormProvider(_args)).values);
+    final read = await scanLabel(context, ref, item);
+    if (read == null || !mounted) return;
+    _ctrl.update((v) {
+      for (final MapEntry(key: field, :value) in read.entries) {
+        v = withReceiptValue(v, field, value, _locale);
+      }
+      return v;
+    });
+    setState(() => _syncText(ref.read(itemFormProvider(_args)).values));
+    ref.read(ocrUsageReporterProvider).report(filled: true);
   }
 
   Future<void> _offerSerial(String serial) async {
@@ -807,6 +824,11 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         onPressed: _scanCode,
         icon: const Icon(AppIcons.barcode),
         label: Text(l.quickAddScanCode),
+      ),
+      ReadButton(
+        label: l.scanLabelAction,
+        icon: AppIcons.scan,
+        onPressed: _scanLabel,
       ),
       _textField(
         ItemField.brand,

@@ -15,6 +15,8 @@ import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../../core/widgets/undo_delete.dart';
+import '../../scan/presentation/read_button.dart';
+import '../../scan/presentation/read_flow.dart';
 import '../application/attachment_share_controller.dart';
 import '../domain/attachment.dart';
 import '../providers.dart';
@@ -282,6 +284,16 @@ class _Actions extends ConsumerWidget {
             icon: const Icon(AppIcons.shareNetwork),
             label: Text(l.viewerActionShare),
           ),
+          if (attachment.kind == AttachmentKind.receipt ||
+              attachment.kind == AttachmentKind.warrantyCard)
+            ReadButton(
+              style: style,
+              label: l.readAgainAction,
+              icon: AppIcons.scan,
+              onPressed: readable
+                  ? (context, ref) => rereadAttachment(context, ref, attachment)
+                  : null,
+            ),
           TextButton.icon(
             style: style,
             onPressed: () => _changeKind(context, ref),
