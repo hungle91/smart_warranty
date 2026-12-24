@@ -8,7 +8,10 @@ import 'package:smart_warranty/app/notification_links.dart';
 import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_health.dart';
+import 'package:smart_warranty/features/items/presentation/home_overview.dart';
 import 'package:smart_warranty/features/items/presentation/home_page.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
@@ -64,7 +67,17 @@ void main() {
     String? payload, {
     bool exists = true,
   }) async {
-    await openNotificationLink(router, (_) async => exists, payload);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MaterialApp)),
+    );
+    await openNotificationLink(
+      router,
+      (_) async => exists,
+      payload,
+      clearHomeFilters: container
+          .read(homeFiltersProvider.notifier)
+          .clearFilters,
+    );
     await tester.pumpAndSettle();
   }
 
@@ -137,6 +150,28 @@ void main() {
     await tester.pumpAndSettle();
     final page = tester.widget<RemindersPage>(find.byType(RemindersPage));
     expect(page.itemId, isNull);
+  });
+
+  testWidgets('only the monthly digest clears the Home filters', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MaterialApp)),
+    );
+    container
+        .read(homeFiltersProvider.notifier)
+        .showMissing(MissingInfo.receipt);
+    router.go('/settings');
+    await tester.pumpAndSettle();
+
+    await open(tester, 'sw://item/$id');
+    expect(container.read(homeFiltersProvider).missing, MissingInfo.receipt);
+
+    await open(tester, 'sw://home');
+    expect(location(), '/');
+    expect(container.read(homeFiltersProvider).missing, isNull);
+    expect(find.byType(OverviewCard), findsOneWidget);
   });
 
   testWidgets('the reminders payload opens the reminders tab', (tester) async {

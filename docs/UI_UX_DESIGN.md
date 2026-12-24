@@ -839,7 +839,7 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 - Chip "Còn thiếu" đứng sau Người phụ trách, mở bảng chọn: Tất cả, Thiếu bảo hành, Thiếu hóa đơn, Thiếu ảnh, Thiếu số serial, kèm số món. Kết hợp được với các bộ lọc khác.
 - Khi đang lọc "Còn thiếu", chạm một món mở thẳng form sửa ở chỗ thiếu: ngày mua (hoặc số tháng nếu đã có ngày mua), Tệp đính kèm, hoặc serial. Lưu xong quay lại danh sách đã lọc.
 - Cài đặt, nhóm Nhắc hạn: công tắc "Bản tin hằng tháng", mờ đi khi tắt nhắc hạn.
-- Chạm Thông báo bản tin mở Trang chủ và không đổi bộ lọc. Số "sắp hết" ở đó theo ngưỡng người dùng chọn nên có thể khác số 60 ngày trong bản tin.
+- Chạm Thông báo bản tin mở Trang chủ và xóa các bộ lọc đang bật (giữ cách sắp xếp), để thấy thẻ Tổng quan. Các Thông báo khác không đổi bộ lọc. Số "sắp hết" ở đó theo ngưỡng người dùng chọn nên có thể khác số 60 ngày trong bản tin.
 
 ---
 

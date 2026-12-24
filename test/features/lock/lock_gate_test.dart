@@ -67,7 +67,12 @@ void main() {
         clockProvider.overrideWithValue(() => now),
         linkOpenerProvider.overrideWithValue((payload) async {
           opened.add(payload);
-          await openNotificationLink(router, (_) async => true, payload);
+          await openNotificationLink(
+            router,
+            (_) async => true,
+            payload,
+            clearHomeFilters: () {},
+          );
         }),
         rescheduleNotificationsProvider.overrideWithValue(() async {}),
       ],

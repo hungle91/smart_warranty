@@ -39,6 +39,7 @@ import 'core/settings_store.dart';
 import 'core/utils/result.dart';
 import 'features/attachments/application/attachment_use_cases.dart';
 import 'features/attachments/data/drift_attachment_repository.dart';
+import 'features/items/application/home_query.dart';
 import 'features/lock/data/platform_secure_window.dart';
 import 'features/lock/providers.dart';
 import 'features/onboarding/providers.dart';
@@ -155,6 +156,9 @@ Future<void> bootstrap() async {
         container.read(routerProvider),
         (id) => itemIsLive(db, id),
         payload,
+        clearHomeFilters: container
+            .read(homeFiltersProvider.notifier)
+            .clearFilters,
       );
     } on Object {
       // Staying on the current screen beats a crash from a bad link.
