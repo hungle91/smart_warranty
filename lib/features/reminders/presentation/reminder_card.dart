@@ -51,7 +51,7 @@ class ReminderCard extends StatefulWidget {
   final Future<bool> Function()? onDone;
   final Future<bool> Function()? onSnooze;
 
-  /// Only a custom reminder that is still open can be edited or deleted.
+  /// Only a reminder the user made that is still open can be edited or deleted.
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
 
@@ -154,7 +154,7 @@ class _ReminderCardState extends State<ReminderCard>
     final status = theme.extension<StatusColors>()!;
     final locale = Localizations.localeOf(context).toString();
     final name = entry.source.itemName;
-    final title = entry.isCustom ? entry.reminder.title : name;
+    final title = entry.isUserMade ? entry.reminder.title : name;
     final warranty = entry.warranty;
     String formatDate(DateTime d) => DateFormat.yMd(locale).format(d);
     String formatDay(int epochDay) => formatDate(fromEpochDay(epochDay));
@@ -184,9 +184,9 @@ class _ReminderCardState extends State<ReminderCard>
     final snooze = onSnooze;
 
     // Overdue shows through the icon and "Reminded" line; color is the warranty.
-    final tone = !entry.isCustom && warranty?.status == WarrantyStatus.expired
+    final tone = !entry.isUserMade && warranty?.status == WarrantyStatus.expired
         ? status.expired
-        : !entry.isCustom && warranty?.status == WarrantyStatus.expiringSoon
+        : !entry.isUserMade && warranty?.status == WarrantyStatus.expiringSoon
         ? status.expiringSoon
         : StatusTone(
             theme.colorScheme.onPrimaryContainer,
@@ -258,7 +258,7 @@ class _ReminderCardState extends State<ReminderCard>
                           Text(title, style: theme.textTheme.titleMedium),
                           const SizedBox(height: Space.xs),
                           for (final (i, line) in [
-                            if (entry.isCustom) ...[
+                            if (entry.isUserMade) ...[
                               name,
                               fireText ?? '${formatDay(entry.fireDay)} · $time',
                               if (entry.reminder.repeatDays > 0)

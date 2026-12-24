@@ -103,7 +103,7 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
     final end = entry.source.warrantyEnd;
     final offset = end == null ? null : end - entry.reminder.dueDate;
     _tellUser(
-      entry.isCustom || entry.hasOwnEnd || offset == null
+      entry.isUserMade || entry.hasOwnEnd || offset == null
           ? l.remDoneSnack
           : l.remDoneMilestoneSnack(
               offset <= 0
@@ -145,12 +145,12 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
           : () => context.push('/item/$entryItemId'),
       onDone: actionable ? () => _done(entry) : null,
       onSnooze: actionable ? () => _snooze(entry) : null,
-      onEdit: actionable && entry.isCustom
+      onEdit: actionable && entry.isUserMade
           ? () => context.push(
               '/reminder/${Uri.encodeComponent(entry.reminder.id)}/edit',
             )
           : null,
-      onDelete: actionable && entry.isCustom ? () => _delete(entry) : null,
+      onDelete: actionable && entry.isUserMade ? () => _delete(entry) : null,
     );
   }
 
