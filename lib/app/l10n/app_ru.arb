@@ -980,5 +980,6 @@
   "notifRepairTitle": "Гарантия на ремонт скоро закончится",
   "notifRepairTitleToday": "Гарантия на ремонт заканчивается сегодня",
   "notifRepairBody": "{item}: гарантия на ремонт действует до {date}.",
-  "repairRemindPro": "Напоминания доступны в Premium"
+  "repairRemindPro": "Напоминания доступны в Premium",
+  "benefitMaintenance": "Планы обслуживания без ограничений"
 }

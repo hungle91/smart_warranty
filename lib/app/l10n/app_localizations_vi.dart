@@ -3394,4 +3394,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Bật nhắc với Premium';
+
+  @override
+  String get benefitMaintenance => 'Không giới hạn kế hoạch bảo dưỡng';
 }

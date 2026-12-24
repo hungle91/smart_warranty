@@ -980,5 +980,6 @@
   "notifRepairTitle": "La garanzia della riparazione sta per scadere",
   "notifRepairTitleToday": "La garanzia della riparazione scade oggi",
   "notifRepairBody": "{item}: la riparazione è coperta fino al {date}.",
-  "repairRemindPro": "Ricevi un promemoria con Premium"
+  "repairRemindPro": "Ricevi un promemoria con Premium",
+  "benefitMaintenance": "Piani di manutenzione illimitati"
 }

@@ -3526,4 +3526,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Krijg een herinnering met Premium';
+
+  @override
+  String get benefitMaintenance => 'Onbeperkt onderhoudsplannen';
 }

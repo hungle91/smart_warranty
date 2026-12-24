@@ -12,8 +12,6 @@ enum CustomReminderError {
   repeatOutOfRange,
 }
 
-String customReminderId(String uuid) => 'custom:$uuid';
-
 /// [dueDay] and [today] are epoch days. A date in the past is only refused
 /// for a new reminder, so an old one can still be edited.
 List<CustomReminderError> validateCustomReminder({
@@ -45,10 +43,11 @@ Reminder newCustomReminder({
   required int timeOfDay,
   required int repeatDays,
   required DateTime now,
+  ReminderType type = ReminderType.custom,
 }) => Reminder(
   id: id,
   itemId: itemId,
-  type: ReminderType.custom,
+  type: type,
   title: title.trim(),
   dueDate: dueDay,
   timeOfDay: timeOfDay,

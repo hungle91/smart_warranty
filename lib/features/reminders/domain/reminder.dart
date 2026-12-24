@@ -35,7 +35,20 @@ abstract class Reminder with _$Reminder {
   }) = _Reminder;
 
   bool get isOpen => status == ReminderStatus.open;
+
+  /// Made by the user, not derived from a warranty: the planner never touches
+  /// it, and only the user deletes it.
+  bool get isUserMade =>
+      type == ReminderType.custom || type == ReminderType.maintenance;
 }
+
+String customReminderId(String uuid) => 'custom:$uuid';
+
+String maintenanceReminderId(String uuid) => 'maintenance:$uuid';
+
+/// Id of the service event that finishing a `MAINTENANCE` reminder records.
+String maintenanceEventIdOf(Reminder r) =>
+    r.id.substring(r.id.indexOf(':') + 1);
 
 String warrantyReminderId(String itemId, int offset) =>
     'warranty:$itemId:$offset';

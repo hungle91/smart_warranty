@@ -9,6 +9,7 @@ enum Benefit {
   attachments,
   csv,
   breakdown,
+  maintenance,
 }
 
 const _defaultBenefits = [
@@ -28,6 +29,7 @@ Benefit _forReason(BlockReason reason) => switch (reason) {
   BlockReason.csvExport => Benefit.csv,
   BlockReason.appLock => Benefit.appLock,
   BlockReason.valueBreakdown => Benefit.breakdown,
+  BlockReason.maintenanceLimit => Benefit.maintenance,
 };
 
 /// The benefit behind the reason that opened the paywall comes first.

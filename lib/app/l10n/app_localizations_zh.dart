@@ -3317,6 +3317,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repairRemindPro => '升级 Premium 获取提醒';
+
+  @override
+  String get benefitMaintenance => '无限保养计划';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6644,4 +6647,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get repairRemindPro => '升級 Premium 取得提醒';
+
+  @override
+  String get benefitMaintenance => '無限保養計畫';
 }

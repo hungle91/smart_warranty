@@ -106,6 +106,25 @@ void main() {
     });
   });
 
+  group('maintenance', () {
+    FeatureGateContext items(int others, {bool planned = false}) =>
+        FeatureGateContext(
+          isPremium: false,
+          otherMaintainedItems: others,
+          alreadyMaintained: planned,
+        );
+
+    test('Free plans for 3 items, not for a fourth', () {
+      allowed(const AddMaintenance(), items(2));
+      blocked(const AddMaintenance(), items(3), BlockReason.maintenanceLimit);
+    });
+
+    test('an item with a plan takes more, even after a downgrade', () {
+      allowed(const AddMaintenance(), items(2, planned: true));
+      allowed(const AddMaintenance(), items(9, planned: true));
+    });
+  });
+
   group('ocr', () {
     test(
       '9 uses allow a scan',
@@ -147,6 +166,7 @@ void main() {
         attachmentCount: 99,
         hasReceipt: true,
         ocrUsesThisMonth: 99,
+        otherMaintainedItems: 99,
         appLockEnabled: false,
       );
       for (final f in const <Feature>[
@@ -157,6 +177,7 @@ void main() {
         PdfReport(),
         CsvExport(),
         ValueBreakdown(),
+        AddMaintenance(),
         EnableAppLock(),
         DisableAppLock(),
       ]) {

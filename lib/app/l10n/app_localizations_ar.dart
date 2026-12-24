@@ -3446,4 +3446,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'احصل على تذكير مع Premium';
+
+  @override
+  String get benefitMaintenance => 'خطط صيانة غير محدودة';
 }

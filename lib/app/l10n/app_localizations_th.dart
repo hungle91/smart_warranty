@@ -3415,4 +3415,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'รับการเตือนด้วย Premium';
+
+  @override
+  String get benefitMaintenance => 'แผนบำรุงรักษาไม่จำกัด';
 }

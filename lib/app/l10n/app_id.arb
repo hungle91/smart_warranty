@@ -980,5 +980,6 @@
   "notifRepairTitle": "Garansi perbaikan segera berakhir",
   "notifRepairTitleToday": "Garansi perbaikan berakhir hari ini",
   "notifRepairBody": "{item}: perbaikan dijamin sampai {date}.",
-  "repairRemindPro": "Dapatkan pengingat dengan Premium"
+  "repairRemindPro": "Dapatkan pengingat dengan Premium",
+  "benefitMaintenance": "Rencana perawatan tanpa batas"
 }
