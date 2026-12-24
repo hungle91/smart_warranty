@@ -97,12 +97,14 @@ class ReminderController {
     await _schedule();
   }
 
-  /// Creates a custom reminder, or updates [base] when given. Moving the date
+  /// Creates a custom reminder, or a maintenance plan when [type] says so, or
+  /// updates [base] when given. Moving the date
   /// of an existing one clears its snooze. The edit lands on the stored
   /// reminder, so a status changed from a notification meanwhile is kept;
   /// null when it was deleted meanwhile.
   Future<model.Reminder?> saveCustom({
     model.Reminder? base,
+    model.ReminderType type = model.ReminderType.custom,
     required String itemId,
     required String title,
     required int dueDay,
@@ -113,13 +115,16 @@ class ReminderController {
     final model.Reminder saved;
     if (base == null) {
       saved = newCustomReminder(
-        id: model.customReminderId(_newId()),
+        id: type == model.ReminderType.maintenance
+            ? model.maintenanceReminderId(_newId())
+            : model.customReminderId(_newId()),
         itemId: itemId,
         title: title,
         dueDay: dueDay,
         timeOfDay: timeOfDay,
         repeatDays: repeatDays,
         now: now,
+        type: type,
       );
     } else {
       final stored = (await _store.find(base.id))?.reminder;

@@ -46,14 +46,23 @@ _Field _fieldOf(CustomReminderError e) => switch (e) {
   CustomReminderError.repeatOutOfRange => _Field.repeat,
 };
 
-/// Creates a custom reminder, or edits the one in [reminderId].
+/// Creates a custom reminder or a maintenance plan, or edits the one in
+/// [reminderId]. A plan always repeats and stays with its item.
 class ReminderFormPage extends ConsumerStatefulWidget {
-  const ReminderFormPage({super.key, this.reminderId, this.itemId});
+  const ReminderFormPage({
+    super.key,
+    this.reminderId,
+    this.itemId,
+    this.maintenance = false,
+  });
 
   final String? reminderId;
 
   /// Item to pick when creating, for example the one being viewed.
   final String? itemId;
+
+  /// Creates a maintenance plan. An existing reminder keeps its own type.
+  final bool maintenance;
 
   @override
   ConsumerState<ReminderFormPage> createState() => _ReminderFormPageState();
@@ -67,7 +76,8 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
   String? _itemId;
   DateTime? _date;
   late int _timeOfDay;
-  bool _repeats = false;
+  late bool _repeats = widget.maintenance;
+  late bool _maintenance = widget.maintenance;
   bool _submitted = false;
   bool _saving = false;
   _Values? _initial;
@@ -115,7 +125,8 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
       _title.text = r.title;
       _date = fromEpochDay(r.dueDate);
       _timeOfDay = r.timeOfDay;
-      _repeats = r.repeatDays > 0;
+      _maintenance = r.type == ReminderType.maintenance;
+      _repeats = _maintenance || r.repeatDays > 0;
       _repeatDays.text = r.repeatDays > 0 ? '${r.repeatDays}' : '';
       _initial = _values;
       _loading = false;
@@ -179,6 +190,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
           .read(reminderControllerProvider)
           .saveCustom(
             base: _base,
+            type: _maintenance ? ReminderType.maintenance : ReminderType.custom,
             itemId: itemId,
             title: _title.text,
             dueDay: dueDay,
@@ -292,6 +304,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                     child: DropdownMenu<String>(
                       key: _keys[_Field.item],
                       focusNode: _focus[_Field.item],
+                      enabled: !_maintenance,
                       expandedInsets: EdgeInsets.zero,
                       initialSelection: _itemId,
                       errorText: errorOf({CustomReminderError.itemRequired}),
@@ -361,26 +374,28 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
                     ),
                   ),
                   const SizedBox(height: Space.md),
-                  LabeledField(
-                    label: l.remFieldRepeat,
-                    mergeSemantics: false,
-                    child: AppSegmentedButton<bool>(
-                      segments: [
-                        ButtonSegment(
-                          value: false,
-                          label: Text(l.remRepeatNone),
-                        ),
-                        ButtonSegment(
-                          value: true,
-                          label: Text(l.remRepeatEveryN),
-                        ),
-                      ],
-                      selected: _repeats,
-                      onChanged: (v) => setState(() => _repeats = v),
+                  if (!_maintenance) ...[
+                    LabeledField(
+                      label: l.remFieldRepeat,
+                      mergeSemantics: false,
+                      child: AppSegmentedButton<bool>(
+                        segments: [
+                          ButtonSegment(
+                            value: false,
+                            label: Text(l.remRepeatNone),
+                          ),
+                          ButtonSegment(
+                            value: true,
+                            label: Text(l.remRepeatEveryN),
+                          ),
+                        ],
+                        selected: _repeats,
+                        onChanged: (v) => setState(() => _repeats = v),
+                      ),
                     ),
-                  ),
+                    if (_repeats) const SizedBox(height: Space.md),
+                  ],
                   if (_repeats) ...[
-                    const SizedBox(height: Space.md),
                     LabeledField(
                       label: l.remRepeatDaysField,
                       child: TextField(

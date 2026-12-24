@@ -253,6 +253,33 @@ void main() {
     ]);
   });
 
+  test('maintenance plans of one day notify apart, on their own channel', () {
+    ScheduledReminder due(String id) => ScheduledReminder(
+      reminder: custom(id, due: today + 2, title: 'Clean $id').reminder
+          .copyWith(
+            id: 'maintenance:$id',
+            itemId: 'item-1',
+            type: ReminderType.maintenance,
+            notificationId: stableNotificationId('maintenance:$id'),
+          ),
+      itemName: 'AC',
+      warrantyEnd: today + 30,
+    );
+    final result = plan([due('a'), due('b')]);
+    expect(result.map((n) => n.title), ['Clean a', 'Clean b']);
+    for (final n in result) {
+      expect((n.channel, n.body), (NotificationChannelKind.maintenance, 'AC'));
+      expect(n.payload, startsWith('sw://item/item-1?r=maintenance%3A'));
+      expect(n.actions, [
+        NotificationAction.view,
+        NotificationAction.done,
+        NotificationAction.snoozeSevenDays,
+      ]);
+    }
+    final hidden = plan([due('a')], hide: true).single;
+    expect((hidden.title, hidden.body), ('HT', 'HCB'));
+  });
+
   test('a warranty reminder offers the check-up on every milestone', () {
     for (final offset in [30, 7, 0]) {
       final n = plan([reminder('a', offset, end: today + 40)]).single;

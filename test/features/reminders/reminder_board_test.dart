@@ -122,11 +122,16 @@ void main() {
     expect(b.upcomingCount, 2);
   });
 
-  test('other reminder types are not listed', () {
+  test('each maintenance plan is a card and counts for the badge', () {
     final b = board([
-      reminder('a', due: today + 2, type: ReminderType.maintenance),
+      reminder('a', due: today - 1, type: ReminderType.maintenance),
+      reminder('a', due: today, offset: 1, type: ReminderType.maintenance),
+      reminder('a', due: today + 9, offset: 2, type: ReminderType.maintenance),
+      reminder('a', due: today + 9, offset: 3, type: ReminderType.maintenance),
     ]);
-    expect(b.upcomingCount, 0);
+    expect((b.overdue.length, b.upcomingCount, b.badge), (1, 3, 2));
+    expect(b.overdue.single.isUserMade, isTrue);
+    expect(b.overdue.single.snoozeLabel, SnoozeLabel.sevenDays);
   });
 
   test('upcoming groups follow today, this week, this month, later', () {
@@ -259,7 +264,7 @@ void main() {
       reminder('a', due: today + 2, type: ReminderType.custom, end: today),
     ]);
     final e = b.upcoming.single.entries.single;
-    expect(e.isCustom, isTrue);
+    expect(e.isUserMade, isTrue);
     expect(e.snoozeLabel, SnoozeLabel.sevenDays);
   });
 

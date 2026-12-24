@@ -256,7 +256,7 @@ List<PlannedNotification> _notificationsOf(
   final planned = <PlannedNotification>[];
   for (final d in window) {
     final r = d.source.reminder;
-    if (r.type == ReminderType.custom) {
+    if (r.isUserMade) {
       planned.add(
         PlannedNotification(
           id: r.notificationId,
@@ -266,7 +266,9 @@ List<PlannedNotification> _notificationsOf(
           payload: r.itemId == null
               ? remindersPayload
               : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}',
-          channel: NotificationChannelKind.custom,
+          channel: r.type == ReminderType.maintenance
+              ? NotificationChannelKind.maintenance
+              : NotificationChannelKind.custom,
           actions: const [
             NotificationAction.view,
             NotificationAction.done,
@@ -327,11 +329,6 @@ List<PlannedNotification> _notificationsOf(
       final payload = r.itemId == null
           ? remindersPayload
           : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}';
-      final channel = switch (r.type) {
-        ReminderType.maintenance => NotificationChannelKind.maintenance,
-        ReminderType.custom => NotificationChannelKind.custom,
-        _ => NotificationChannelKind.warranty,
-      };
       final left = daysLeft(s);
       planned.add(
         PlannedNotification(
@@ -348,7 +345,7 @@ List<PlannedNotification> _notificationsOf(
                       : fromEpochDay(s.warrantyEnd!),
                 ),
           payload: payload,
-          channel: channel,
+          channel: NotificationChannelKind.warranty,
           actions: r.type == ReminderType.warrantyAuto && s.warrantyEnd != null
               ? _actionsFor(left)
               : const [],
