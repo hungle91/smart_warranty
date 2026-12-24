@@ -38,6 +38,7 @@ class DriftReminderStore implements ReminderStore {
               _db.reminders.type.isIn([
                 'WARRANTY_AUTO',
                 'RETURN_AUTO',
+                'REPAIR_WARRANTY',
                 'CUSTOM',
               ]) &
               _db.reminders.status.isIn(['OPEN', 'DONE']),
