@@ -777,6 +777,33 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 - Đủ 25 món: phần nhập được thay bằng thẻ Premium, nút "Xong" vẫn dùng được.
 - Thoát khi món đang nhập có dữ liệu thì hỏi trước khi bỏ.
 
+### 8.19. Món cùng hóa đơn (#275)
+
+```text
+┌─────────────────────────────┐
+│ ✕  Thêm món cùng hóa đơn     │
+│ ┌─ Mua hàng ──────────────┐ │
+│ │ Ngày mua      01/06/2026 │ │  Chỉ đọc
+│ │ Nơi mua    Điện Máy Xanh │ │
+│ │ Giá của Tivi [30.000.000]│ │  Sửa được
+│ │ Giá này có thể là tổng…  │ │
+│ └─────────────────────────┘ │
+│ ┌─ Sản phẩm ──────────────┐ │
+│ │ Tên đồ *  [            ] │ │
+│ │ Giá       [            ] │ │
+│ │ Số tháng BH [          ] │ │
+│ └─────────────────────────┘ │
+├─────────────────────────────┤
+│ [ Xong ]  [ Món tiếp theo ]  │
+└─────────────────────────────┘
+```
+
+- Mở bằng nút "Thêm món cùng hóa đơn" ở trang chi tiết, chỉ hiện khi món có Hóa đơn.
+- Món gốc thiếu ngày mua: thêm ô "Ngày mua" trong thẻ Sản phẩm, giữ nguyên giữa các món.
+- "Xong" lưu cả món đang nhập rồi quay về món gốc, báo "Đã thêm N món". Không có màn tổng kết.
+- Đủ 25 món: thẻ Sản phẩm được thay bằng thẻ Premium; giá món gốc và "Xong" vẫn dùng được.
+- Thoát khi có dữ liệu chưa lưu thì hỏi trước khi bỏ. Không lưu nháp.
+
 ---
 
 ## 9. Responsive & thích ứng
