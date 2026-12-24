@@ -945,5 +945,12 @@
   "claimClosedSnack": "Reclamación cerrada",
   "claimDelete": "Eliminar reclamación",
   "claimDeleteConfirm": "¿Eliminar esta reclamación y sus fotos del fallo?",
-  "claimCheckFailed": "No está bien: {text}"
+  "claimCheckFailed": "No está bien: {text}",
+  "claimPackTitle": "Expediente de reclamación de garantía",
+  "claimPackAction": "Exportar expediente",
+  "claimPackMainWarranty": "Garantía principal",
+  "claimPackWarning": "Este archivo contiene el número de serie, el recibo y sus fotos del fallo. Compártalo solo con el fabricante o la tienda.",
+  "claimPackSave": "Guardar en el dispositivo",
+  "claimLookup": "Consultar la garantía en la web del fabricante",
+  "claimLookupHint": "Se copiará su número de serie"
 }

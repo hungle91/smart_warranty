@@ -3382,4 +3382,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Not OK: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Warranty claim file';
+
+  @override
+  String get claimPackAction => 'Export claim file';
+
+  @override
+  String get claimPackMainWarranty => 'Main warranty';
+
+  @override
+  String get claimPackWarning =>
+      'This file contains the serial number, the receipt and your fault photos. Share it only with the maker or the shop.';
+
+  @override
+  String get claimPackSave => 'Save to device';
+
+  @override
+  String get claimLookup => 'Check the warranty on the maker\'s site';
+
+  @override
+  String get claimLookupHint => 'Your serial number is copied for you';
 }

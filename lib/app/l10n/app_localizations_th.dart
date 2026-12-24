@@ -3299,4 +3299,26 @@ class AppLocalizationsTh extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'มีปัญหา: $text';
   }
+
+  @override
+  String get claimPackTitle => 'เอกสารเคลมประกัน';
+
+  @override
+  String get claimPackAction => 'ส่งออกเอกสาร';
+
+  @override
+  String get claimPackMainWarranty => 'การรับประกันหลัก';
+
+  @override
+  String get claimPackWarning =>
+      'ไฟล์นี้มีหมายเลขซีเรียล ใบเสร็จ และรูปอาการเสียของคุณ โปรดแชร์ให้ผู้ผลิตหรือร้านค้าเท่านั้น';
+
+  @override
+  String get claimPackSave => 'บันทึกลงอุปกรณ์';
+
+  @override
+  String get claimLookup => 'ตรวจสอบการรับประกันบนเว็บไซต์ผู้ผลิต';
+
+  @override
+  String get claimLookupHint => 'ระบบจะคัดลอกหมายเลขซีเรียลให้คุณ';
 }

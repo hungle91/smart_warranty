@@ -945,5 +945,12 @@
   "claimClosedSnack": "申請を完了しました",
   "claimDelete": "申請を削除",
   "claimDeleteConfirm": "この申請と不具合の写真を削除しますか？",
-  "claimCheckFailed": "問題あり：{text}"
+  "claimCheckFailed": "問題あり：{text}",
+  "claimPackTitle": "保証申請書類",
+  "claimPackAction": "書類を書き出す",
+  "claimPackMainWarranty": "本体保証",
+  "claimPackWarning": "このファイルにはシリアル番号、レシート、不具合の写真が含まれます。メーカーまたは販売店にのみ共有してください。",
+  "claimPackSave": "端末に保存",
+  "claimLookup": "メーカーのサイトで保証を確認",
+  "claimLookupHint": "シリアル番号を自動でコピーします"
 }

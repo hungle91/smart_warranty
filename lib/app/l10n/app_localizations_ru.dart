@@ -3345,4 +3345,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Не в порядке: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Документы для гарантийного обращения';
+
+  @override
+  String get claimPackAction => 'Экспортировать документы';
+
+  @override
+  String get claimPackMainWarranty => 'Основная гарантия';
+
+  @override
+  String get claimPackWarning =>
+      'Этот файл содержит серийный номер, чек и ваши фото неисправности. Передавайте его только производителю или магазину.';
+
+  @override
+  String get claimPackSave => 'Сохранить на устройстве';
+
+  @override
+  String get claimLookup => 'Проверить гарантию на сайте производителя';
+
+  @override
+  String get claimLookupHint => 'Серийный номер будет скопирован';
 }

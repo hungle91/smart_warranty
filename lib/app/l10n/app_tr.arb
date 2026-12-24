@@ -945,5 +945,12 @@
   "claimClosedSnack": "Talep kapatıldı",
   "claimDelete": "Talebi sil",
   "claimDeleteConfirm": "Bu talep ve arıza fotoğrafları silinsin mi?",
-  "claimCheckFailed": "Sorunlu: {text}"
+  "claimCheckFailed": "Sorunlu: {text}",
+  "claimPackTitle": "Garanti talebi dosyası",
+  "claimPackAction": "Dosyayı dışa aktar",
+  "claimPackMainWarranty": "Ana garanti",
+  "claimPackWarning": "Bu dosyada seri numarası, fiş ve arıza fotoğraflarınız bulunur. Yalnızca üretici veya mağaza ile paylaşın.",
+  "claimPackSave": "Cihaza kaydet",
+  "claimLookup": "Garantiyi üreticinin sitesinde sorgula",
+  "claimLookupHint": "Seri numaranız sizin için kopyalanır"
 }

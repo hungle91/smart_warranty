@@ -945,5 +945,12 @@
   "claimClosedSnack": "Zgłoszenie zamknięte",
   "claimDelete": "Usuń zgłoszenie",
   "claimDeleteConfirm": "Usunąć to zgłoszenie i zdjęcia usterki?",
-  "claimCheckFailed": "Nie w porządku: {text}"
+  "claimCheckFailed": "Nie w porządku: {text}",
+  "claimPackTitle": "Dokumenty zgłoszenia gwarancyjnego",
+  "claimPackAction": "Eksportuj dokumenty",
+  "claimPackMainWarranty": "Gwarancja główna",
+  "claimPackWarning": "Ten plik zawiera numer seryjny, paragon i zdjęcia usterki. Udostępniaj go tylko producentowi lub sklepowi.",
+  "claimPackSave": "Zapisz na urządzeniu",
+  "claimLookup": "Sprawdź gwarancję na stronie producenta",
+  "claimLookupHint": "Numer seryjny zostanie skopiowany"
 }

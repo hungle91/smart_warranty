@@ -945,5 +945,12 @@
   "claimClosedSnack": "Garantiefall abgeschlossen",
   "claimDelete": "Garantiefall löschen",
   "claimDeleteConfirm": "Diesen Garantiefall und seine Fehlerfotos löschen?",
-  "claimCheckFailed": "Nicht in Ordnung: {text}"
+  "claimCheckFailed": "Nicht in Ordnung: {text}",
+  "claimPackTitle": "Unterlagen zum Garantiefall",
+  "claimPackAction": "Unterlagen exportieren",
+  "claimPackMainWarranty": "Hauptgarantie",
+  "claimPackWarning": "Diese Datei enthält die Seriennummer, den Beleg und Ihre Fehlerfotos. Geben Sie sie nur an den Hersteller oder den Händler weiter.",
+  "claimPackSave": "Auf dem Gerät speichern",
+  "claimLookup": "Garantie auf der Herstellerseite prüfen",
+  "claimLookupHint": "Ihre Seriennummer wird für Sie kopiert"
 }

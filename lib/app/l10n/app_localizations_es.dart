@@ -3419,4 +3419,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'No está bien: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Expediente de reclamación de garantía';
+
+  @override
+  String get claimPackAction => 'Exportar expediente';
+
+  @override
+  String get claimPackMainWarranty => 'Garantía principal';
+
+  @override
+  String get claimPackWarning =>
+      'Este archivo contiene el número de serie, el recibo y sus fotos del fallo. Compártalo solo con el fabricante o la tienda.';
+
+  @override
+  String get claimPackSave => 'Guardar en el dispositivo';
+
+  @override
+  String get claimLookup => 'Consultar la garantía en la web del fabricante';
+
+  @override
+  String get claimLookupHint => 'Se copiará su número de serie';
 }

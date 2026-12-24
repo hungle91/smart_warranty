@@ -945,5 +945,12 @@
   "claimClosedSnack": "दावा बंद किया गया",
   "claimDelete": "दावा हटाएं",
   "claimDeleteConfirm": "यह दावा और इसकी खराबी की फ़ोटो हटाएं?",
-  "claimCheckFailed": "ठीक नहीं: {text}"
+  "claimCheckFailed": "ठीक नहीं: {text}",
+  "claimPackTitle": "वारंटी दावे की फ़ाइल",
+  "claimPackAction": "फ़ाइल एक्सपोर्ट करें",
+  "claimPackMainWarranty": "मुख्य वारंटी",
+  "claimPackWarning": "इस फ़ाइल में सीरियल नंबर, रसीद और खराबी की फ़ोटो हैं। इसे केवल निर्माता या दुकान के साथ साझा करें।",
+  "claimPackSave": "डिवाइस में सहेजें",
+  "claimLookup": "निर्माता की साइट पर वारंटी जांचें",
+  "claimLookupHint": "आपका सीरियल नंबर अपने आप कॉपी हो जाएगा"
 }

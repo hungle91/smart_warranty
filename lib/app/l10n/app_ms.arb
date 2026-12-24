@@ -945,5 +945,12 @@
   "claimClosedSnack": "Tuntutan ditutup",
   "claimDelete": "Padam tuntutan",
   "claimDeleteConfirm": "Padam tuntutan ini dan foto kerosakannya?",
-  "claimCheckFailed": "Bermasalah: {text}"
+  "claimCheckFailed": "Bermasalah: {text}",
+  "claimPackTitle": "Fail tuntutan waranti",
+  "claimPackAction": "Eksport fail",
+  "claimPackMainWarranty": "Waranti utama",
+  "claimPackWarning": "Fail ini mengandungi nombor siri, resit dan foto kerosakan anda. Kongsikan hanya dengan pengeluar atau kedai.",
+  "claimPackSave": "Simpan ke peranti",
+  "claimLookup": "Semak waranti di laman pengeluar",
+  "claimLookupHint": "Nombor siri anda disalin untuk anda"
 }

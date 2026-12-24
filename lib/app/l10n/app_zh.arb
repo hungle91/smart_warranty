@@ -945,5 +945,12 @@
   "claimClosedSnack": "申请已关闭",
   "claimDelete": "删除申请",
   "claimDeleteConfirm": "要删除此申请及其故障照片吗？",
-  "claimCheckFailed": "有问题：{text}"
+  "claimCheckFailed": "有问题：{text}",
+  "claimPackTitle": "保修申请资料",
+  "claimPackAction": "导出资料",
+  "claimPackMainWarranty": "主保修",
+  "claimPackWarning": "此文件包含序列号、收据和故障照片。请仅分享给厂商或商店。",
+  "claimPackSave": "保存到设备",
+  "claimLookup": "在厂商网站查询保修",
+  "claimLookupHint": "序列号会自动复制"
 }

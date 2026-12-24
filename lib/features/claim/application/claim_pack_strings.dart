@@ -1,0 +1,30 @@
+import '../../../app/l10n/app_localizations.dart';
+import '../domain/claim_pack.dart';
+
+ClaimPackStrings claimPackStringsOf(AppLocalizations l) => ClaimPackStrings(
+  title: l.claimPackTitle,
+  generated: l.reportPdfGenerated('{date}'),
+  owner: l.reportPdfOwner('{name}'),
+  product: l.sectionProduct,
+  itemName: l.fieldName,
+  brand: l.fieldBrand,
+  model: l.fieldModel,
+  serial: l.fieldSerial,
+  purchased: l.fieldPurchaseDate,
+  retailer: l.fieldRetailer,
+  invoiceNo: l.fieldInvoiceNo,
+  warranty: l.reportPdfColumnStatus,
+  mainWarranty: l.claimPackMainWarranty,
+  extendedWarranty: l.coverageKindExtended,
+  returnWindow: l.coverageKindReturn,
+  until: l.coverageUntil('{date}'),
+  range: l.coverageRange('{start}', '{end}'),
+  fault: l.claimFaultTitle,
+  dateSent: l.claimFieldDate,
+  reference: l.claimFieldReference,
+  faultPhotos: l.kindFaultPhoto,
+  receipt: l.kindReceipt,
+  warrantyCard: l.kindWarrantyCard,
+  skippedImages: l.reportPdfSkippedImages('{count}'),
+  page: l.reportPdfPage('{page}', '{total}'),
+);

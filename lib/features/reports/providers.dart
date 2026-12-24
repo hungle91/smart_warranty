@@ -44,8 +44,17 @@ final reportFontStoreProvider = Provider<ReportFontStore>(
   ),
 );
 
+/// Loads the fonts a PDF embeds, with the given downloaded CJK fonts.
+final reportFontLoaderProvider =
+    Provider<Future<ReportFonts> Function(List<FontPack> cjk)>((ref) {
+      final store = ref.watch(reportFontStoreProvider);
+      return (packs) async => loadReportFonts(
+        (asset) async => Uint8List.sublistView(await rootBundle.load(asset)),
+        cjk: [for (final p in packs) ?await store.read(p)],
+      );
+    });
+
 final reportBuilderProvider = Provider<ReportBuilder>((ref) {
-  final store = ref.watch(reportFontStoreProvider);
   return InsuranceReportBuilder(
     exportsDir: ref.watch(reportExportsDirProvider),
     assets: AttachmentReportAssets(
@@ -53,10 +62,7 @@ final reportBuilderProvider = Provider<ReportBuilder>((ref) {
       open: ref.watch(openAttachmentProvider),
       rasterizer: ref.watch(pdfRasterizerProvider),
     ),
-    loadFonts: (packs) async => loadReportFonts(
-      (asset) async => Uint8List.sublistView(await rootBundle.load(asset)),
-      cjk: [for (final p in packs) ?await store.read(p)],
-    ),
+    loadFonts: ref.watch(reportFontLoaderProvider),
     storage: const PlatformDeviceStorage(),
     rasterizer: ref.watch(pdfRasterizerProvider),
     clock: ref.watch(clockProvider),

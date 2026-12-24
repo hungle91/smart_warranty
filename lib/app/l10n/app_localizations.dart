@@ -5692,6 +5692,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not OK: {text}'**
   String claimCheckFailed(String text);
+
+  /// No description provided for @claimPackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty claim file'**
+  String get claimPackTitle;
+
+  /// No description provided for @claimPackAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export claim file'**
+  String get claimPackAction;
+
+  /// No description provided for @claimPackMainWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Main warranty'**
+  String get claimPackMainWarranty;
+
+  /// No description provided for @claimPackWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This file contains the serial number, the receipt and your fault photos. Share it only with the maker or the shop.'**
+  String get claimPackWarning;
+
+  /// No description provided for @claimPackSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to device'**
+  String get claimPackSave;
+
+  /// No description provided for @claimLookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the warranty on the maker\'s site'**
+  String get claimLookup;
+
+  /// No description provided for @claimLookupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your serial number is copied for you'**
+  String get claimLookupHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1423,5 +1423,12 @@
   "claimClosedSnack": "Đã đóng yêu cầu",
   "claimDelete": "Xóa yêu cầu",
   "claimDeleteConfirm": "Xóa yêu cầu này và ảnh lỗi của nó?",
-  "claimCheckFailed": "Không đạt: {text}"
+  "claimCheckFailed": "Không đạt: {text}",
+  "claimPackTitle": "Hồ sơ yêu cầu bảo hành",
+  "claimPackAction": "Xuất hồ sơ",
+  "claimPackMainWarranty": "Bảo hành chính",
+  "claimPackWarning": "File này có số serial, hóa đơn và ảnh lỗi. Chỉ gửi cho hãng hoặc nơi bán.",
+  "claimPackSave": "Lưu vào máy",
+  "claimLookup": "Tra cứu bảo hành trên web hãng",
+  "claimLookupHint": "Số serial sẽ được chép sẵn"
 }

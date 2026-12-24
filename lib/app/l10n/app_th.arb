@@ -945,5 +945,12 @@
   "claimClosedSnack": "ปิดการเคลมแล้ว",
   "claimDelete": "ลบการเคลม",
   "claimDeleteConfirm": "ลบการเคลมนี้และรูปอาการเสียหรือไม่?",
-  "claimCheckFailed": "มีปัญหา: {text}"
+  "claimCheckFailed": "มีปัญหา: {text}",
+  "claimPackTitle": "เอกสารเคลมประกัน",
+  "claimPackAction": "ส่งออกเอกสาร",
+  "claimPackMainWarranty": "การรับประกันหลัก",
+  "claimPackWarning": "ไฟล์นี้มีหมายเลขซีเรียล ใบเสร็จ และรูปอาการเสียของคุณ โปรดแชร์ให้ผู้ผลิตหรือร้านค้าเท่านั้น",
+  "claimPackSave": "บันทึกลงอุปกรณ์",
+  "claimLookup": "ตรวจสอบการรับประกันบนเว็บไซต์ผู้ผลิต",
+  "claimLookupHint": "ระบบจะคัดลอกหมายเลขซีเรียลให้คุณ"
 }

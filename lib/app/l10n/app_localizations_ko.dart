@@ -3227,4 +3227,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String claimCheckFailed(String text) {
     return '문제 있음: $text';
   }
+
+  @override
+  String get claimPackTitle => '보증 청구 서류';
+
+  @override
+  String get claimPackAction => '서류 내보내기';
+
+  @override
+  String get claimPackMainWarranty => '기본 보증';
+
+  @override
+  String get claimPackWarning =>
+      '이 파일에는 일련번호, 영수증, 고장 사진이 들어 있습니다. 제조사나 판매점에만 공유하세요.';
+
+  @override
+  String get claimPackSave => '기기에 저장';
+
+  @override
+  String get claimLookup => '제조사 사이트에서 보증 조회';
+
+  @override
+  String get claimLookupHint => '일련번호가 자동으로 복사됩니다';
 }

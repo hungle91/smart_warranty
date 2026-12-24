@@ -3328,4 +3328,26 @@ class AppLocalizationsId extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Bermasalah: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Berkas klaim garansi';
+
+  @override
+  String get claimPackAction => 'Ekspor berkas';
+
+  @override
+  String get claimPackMainWarranty => 'Garansi utama';
+
+  @override
+  String get claimPackWarning =>
+      'Berkas ini berisi nomor seri, struk, dan foto kerusakan Anda. Bagikan hanya kepada produsen atau toko.';
+
+  @override
+  String get claimPackSave => 'Simpan ke perangkat';
+
+  @override
+  String get claimLookup => 'Cek garansi di situs produsen';
+
+  @override
+  String get claimLookupHint => 'Nomor seri Anda disalin otomatis';
 }

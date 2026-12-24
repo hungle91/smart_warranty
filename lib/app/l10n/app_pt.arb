@@ -945,5 +945,12 @@
   "claimClosedSnack": "Pedido encerrado",
   "claimDelete": "Excluir pedido",
   "claimDeleteConfirm": "Excluir este pedido e as fotos do defeito?",
-  "claimCheckFailed": "Com problema: {text}"
+  "claimCheckFailed": "Com problema: {text}",
+  "claimPackTitle": "Dossiê do pedido de garantia",
+  "claimPackAction": "Exportar dossiê",
+  "claimPackMainWarranty": "Garantia principal",
+  "claimPackWarning": "Este arquivo contém o número de série, o recibo e as fotos do defeito. Compartilhe apenas com o fabricante ou a loja.",
+  "claimPackSave": "Salvar no dispositivo",
+  "claimLookup": "Consultar a garantia no site do fabricante",
+  "claimLookupHint": "Seu número de série é copiado para você"
 }

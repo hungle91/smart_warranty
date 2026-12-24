@@ -945,5 +945,12 @@
   "claimClosedSnack": "Claim gesloten",
   "claimDelete": "Claim verwijderen",
   "claimDeleteConfirm": "Deze claim en de foto’s van het defect verwijderen?",
-  "claimCheckFailed": "Niet in orde: {text}"
+  "claimCheckFailed": "Niet in orde: {text}",
+  "claimPackTitle": "Dossier voor de garantieclaim",
+  "claimPackAction": "Dossier exporteren",
+  "claimPackMainWarranty": "Hoofdgarantie",
+  "claimPackWarning": "Dit bestand bevat het serienummer, de bon en uw foto’s van het defect. Deel het alleen met de fabrikant of de winkel.",
+  "claimPackSave": "Opslaan op apparaat",
+  "claimLookup": "Garantie controleren op de site van de fabrikant",
+  "claimLookupHint": "Uw serienummer wordt voor u gekopieerd"
 }

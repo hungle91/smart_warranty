@@ -945,5 +945,12 @@
   "claimClosedSnack": "أُغلقت المطالبة",
   "claimDelete": "حذف المطالبة",
   "claimDeleteConfirm": "هل تريد حذف هذه المطالبة وصور العطل؟",
-  "claimCheckFailed": "غير سليم: {text}"
+  "claimCheckFailed": "غير سليم: {text}",
+  "claimPackTitle": "ملف مطالبة الضمان",
+  "claimPackAction": "تصدير الملف",
+  "claimPackMainWarranty": "الضمان الأساسي",
+  "claimPackWarning": "يحتوي هذا الملف على الرقم التسلسلي والإيصال وصور العطل. شاركه مع الشركة المصنّعة أو المتجر فقط.",
+  "claimPackSave": "حفظ على الجهاز",
+  "claimLookup": "التحقق من الضمان على موقع الشركة المصنّعة",
+  "claimLookupHint": "سيُنسخ رقمك التسلسلي تلقائيًا"
 }

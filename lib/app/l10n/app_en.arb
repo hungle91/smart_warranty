@@ -2046,5 +2046,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "claimPackTitle": "Warranty claim file",
+  "claimPackAction": "Export claim file",
+  "claimPackMainWarranty": "Main warranty",
+  "claimPackWarning": "This file contains the serial number, the receipt and your fault photos. Share it only with the maker or the shop.",
+  "claimPackSave": "Save to device",
+  "claimLookup": "Check the warranty on the maker's site",
+  "claimLookupHint": "Your serial number is copied for you"
 }

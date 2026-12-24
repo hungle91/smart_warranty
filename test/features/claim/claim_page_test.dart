@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/locale_resolver.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
@@ -28,6 +31,15 @@ import '../../support/golden.dart';
 import '../../support/reminder_fakes.dart';
 
 final _now = DateTime(2026, 12, 24, 9);
+
+class _FakeEntitlement extends EntitlementNotifier {
+  _FakeEntitlement(this.initial);
+
+  final Entitlement initial;
+
+  @override
+  Entitlement build() => initial;
+}
 
 void main() {
   setUpAll(setUpGoldens);
@@ -93,6 +105,7 @@ void main() {
     bool support = false,
     String location = '/item/i1/claim',
     String? prefill,
+    Entitlement entitlement = Entitlement.premium,
     Size size = const Size(420, 2600),
     double textScale = 1,
     Locale locale = const Locale('vi'),
@@ -128,6 +141,8 @@ void main() {
           '/attachment/:id',
           '/item/:id/support',
           '/item/:id/edit',
+          '/item/:id/claim-pack/:claimId',
+          '/paywall',
         ])
           GoRoute(
             path: path,
@@ -143,6 +158,7 @@ void main() {
           ...reminderOverrides(reminders),
           attachmentRepositoryProvider.overrideWithValue(files),
           claimRepositoryProvider.overrideWithValue(claims),
+          entitlementProvider.overrideWith(() => _FakeEntitlement(entitlement)),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(items: [item ?? tv()]),
           ),
@@ -390,6 +406,81 @@ void main() {
     expect(find.text('at /item/i1/support'), findsOneWidget);
   });
 
+  group('warranty lookup', () {
+    late List<String> copied;
+
+    SupportContact lg({String? lookup}) => SupportContact(
+      brandKey: 'lg',
+      aliases: const [],
+      supportUrl: Uri.parse('https://www.lg.com/vn/support'),
+      phones: const ['1800 1503'],
+      email: null,
+      verifiedOn: DateTime.utc(2026, 11, 1),
+      warrantyCheckUrl: lookup == null ? null : Uri.parse(lookup),
+    );
+
+    setUp(() {
+      copied = [];
+      const channel = MethodChannel('com.xocami.smart_warranty/window');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'copySensitive') {
+          copied.add(call.arguments as String);
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    });
+
+    testWidgets('copies the serial, then opens the maker\'s page', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        item: tv(brand: 'LG', serial: 'SN-ABC-1'),
+        support: true,
+        contact: lg(lookup: 'https://www.lg.com/vn/check-warranty'),
+      );
+      expect(find.text('Số serial sẽ được chép sẵn'), findsOneWidget);
+      await tester.tap(find.text('Tra cứu bảo hành trên web hãng'));
+      await tester.pumpAndSettle();
+      expect(copied, ['SN-ABC-1']);
+      expect(
+        launched.single.toString(),
+        'https://www.lg.com/vn/check-warranty',
+      );
+      expect(claims.all, isEmpty);
+    });
+
+    testWidgets('without a serial it just opens the page', (tester) async {
+      await pump(
+        tester,
+        item: tv(brand: 'LG'),
+        support: true,
+        contact: lg(lookup: 'https://www.lg.com/vn/check-warranty'),
+      );
+      expect(find.text('Số serial sẽ được chép sẵn'), findsNothing);
+      await tester.tap(find.text('Tra cứu bảo hành trên web hãng'));
+      await tester.pumpAndSettle();
+      expect(copied, isEmpty);
+      expect(launched, hasLength(1));
+    });
+
+    testWidgets('a brand without a lookup page has no such row', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        item: tv(brand: 'LG', serial: 'SN-ABC-1'),
+        support: true,
+        contact: lg(),
+      );
+      expect(find.text('Tra cứu bảo hành trên web hãng'), findsNothing);
+      expect(find.text('Gọi 1800 1503'), findsOneWidget);
+    });
+  });
+
   testWidgets('calling with nothing typed starts no claim', (tester) async {
     await pump(
       tester,
@@ -422,6 +513,48 @@ void main() {
     expect(claims.all.single.status, ClaimStatus.draft);
     expect(backend.added.single.$1, 'i1');
     expect(backend.added.single.$2, AttachmentKind.faultPhoto);
+  });
+
+  testWidgets('the claim file is offered once there is a claim, and opens '
+      'for Pro', (tester) async {
+    await pump(tester);
+    expect(find.text('Xuất hồ sơ'), findsNothing);
+    await describe(tester, 'Màn hình sọc');
+    await tester.tap(find.text('Xuất hồ sơ'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('at /item/i1/claim-pack/${claims.all.single.id}'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the claim file of an ended claim can still be made', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      stored: [claim('c0', ClaimStatus.resolved)],
+      location: '/item/i1/claim?c=c0',
+    );
+    await tester.tap(find.text('Xuất hồ sơ'));
+    await tester.pumpAndSettle();
+    expect(find.text('at /item/i1/claim-pack/c0'), findsOneWidget);
+  });
+
+  testWidgets('Free is sent to the pdf_report paywall and stays on the '
+      'claim', (tester) async {
+    await pump(
+      tester,
+      stored: [claim('c1', ClaimStatus.draft)],
+      entitlement: Entitlement.free,
+    );
+    await tester.tap(find.text('Xuất hồ sơ'));
+    await tester.pumpAndSettle();
+    expect(find.text('at /paywall?reason=pdf_report'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(ClaimPage), findsOneWidget);
+    expect(find.textContaining('claim-pack'), findsNothing);
   });
 
   testWidgets('deleting asks first, then removes the claim', (tester) async {

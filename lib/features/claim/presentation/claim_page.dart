@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
+import '../../../app/theme/app_theme.dart';
+import '../../../core/clipboard/sensitive_clipboard.dart';
+import '../../../core/entitlements/feature_gate.dart';
+import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
@@ -14,11 +18,14 @@ import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/destructive.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/paywall_card.dart';
+import '../../../core/widgets/pro_badge.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
 import '../../attachments/providers.dart';
+import '../../entitlements/providers.dart';
 import '../../items/application/home_query.dart';
 import '../../items/domain/coverage.dart';
 import '../../items/domain/item.dart';
@@ -180,9 +187,39 @@ class _ClaimPageState extends ConsumerState<ClaimPage> {
         if (claim != null) ...[
           gap,
           open ? _recordCard(l, claim) : _ClosedCard(claim: claim),
+          gap,
+          OutlinedButton.icon(
+            style: primaryActionStyle,
+            onPressed: _busy ? null : () => _exportPack(claim),
+            icon: ref.watch(entitlementProvider) == Entitlement.free
+                ? const ProBadge()
+                : const Icon(AppIcons.filePdf, size: 20),
+            iconAlignment: IconAlignment.end,
+            label: Text(l.claimPackAction),
+          ),
         ],
       ],
     );
+  }
+
+  /// The claim file is a Pro feature, like the insurance PDF.
+  Future<void> _exportPack(Claim claim) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final router = GoRouter.of(context);
+    final saved = await _saveDescription(claim);
+    if (saved == null || !mounted) return;
+    final GateResult gate;
+    try {
+      gate = await ref.read(featureGateProvider)(const PdfReport());
+    } on Object {
+      showAppSnackBar(messenger, l.errGeneric);
+      return;
+    }
+    if (!mounted) return;
+    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
+    if (!mounted) return;
+    router.push('/item/${widget.itemId}/claim-pack/${saved.id}');
   }
 
   Widget _faultCard(AppLocalizations l, Claim? claim, bool open) {
@@ -646,6 +683,8 @@ class _ContactCard extends ConsumerWidget {
         : null;
     final hotline = contact?.phones.firstOrNull;
     final email = contact?.email;
+    final lookup = contact?.warrantyCheckUrl;
+    final serial = item.serial?.trim() ?? '';
     final retailer = item.retailer?.trim() ?? '';
     final messenger = ScaffoldMessenger.of(context);
     Future<void> launch(Uri uri) async {
@@ -673,6 +712,19 @@ class _ContactCard extends ConsumerWidget {
             title: Text(l.supportEmailAction),
             subtitle: Text(email),
             onTap: () => launch(Uri(scheme: 'mailto', path: email)),
+          ),
+        if (lookup != null)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(AppIcons.magnifyingGlass),
+            title: Text(l.claimLookup),
+            subtitle: serial.isEmpty ? null : Text(l.claimLookupHint),
+            trailing: const Icon(AppIcons.arrowSquareOut),
+            // The maker's page asks for the serial first.
+            onTap: () async {
+              if (serial.isNotEmpty) await copySensitive(serial);
+              await launch(lookup);
+            },
           ),
         if (support)
           ListTile(

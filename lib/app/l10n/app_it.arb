@@ -945,5 +945,12 @@
   "claimClosedSnack": "Richiesta chiusa",
   "claimDelete": "Elimina richiesta",
   "claimDeleteConfirm": "Eliminare questa richiesta e le foto del guasto?",
-  "claimCheckFailed": "Non va bene: {text}"
+  "claimCheckFailed": "Non va bene: {text}",
+  "claimPackTitle": "Fascicolo della richiesta di garanzia",
+  "claimPackAction": "Esporta il fascicolo",
+  "claimPackMainWarranty": "Garanzia principale",
+  "claimPackWarning": "Questo file contiene il numero di serie, la ricevuta e le foto del guasto. Lo condivida solo con il produttore o il negozio.",
+  "claimPackSave": "Salva sul dispositivo",
+  "claimLookup": "Verifica la garanzia sul sito del produttore",
+  "claimLookupHint": "Il numero di serie viene copiato per lei"
 }

@@ -3317,4 +3317,26 @@ class AppLocalizationsTr extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Sorunlu: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Garanti talebi dosyası';
+
+  @override
+  String get claimPackAction => 'Dosyayı dışa aktar';
+
+  @override
+  String get claimPackMainWarranty => 'Ana garanti';
+
+  @override
+  String get claimPackWarning =>
+      'Bu dosyada seri numarası, fiş ve arıza fotoğraflarınız bulunur. Yalnızca üretici veya mağaza ile paylaşın.';
+
+  @override
+  String get claimPackSave => 'Cihaza kaydet';
+
+  @override
+  String get claimLookup => 'Garantiyi üreticinin sitesinde sorgula';
+
+  @override
+  String get claimLookupHint => 'Seri numaranız sizin için kopyalanır';
 }

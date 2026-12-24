@@ -3227,4 +3227,26 @@ class AppLocalizationsJa extends AppLocalizations {
   String claimCheckFailed(String text) {
     return '問題あり：$text';
   }
+
+  @override
+  String get claimPackTitle => '保証申請書類';
+
+  @override
+  String get claimPackAction => '書類を書き出す';
+
+  @override
+  String get claimPackMainWarranty => '本体保証';
+
+  @override
+  String get claimPackWarning =>
+      'このファイルにはシリアル番号、レシート、不具合の写真が含まれます。メーカーまたは販売店にのみ共有してください。';
+
+  @override
+  String get claimPackSave => '端末に保存';
+
+  @override
+  String get claimLookup => 'メーカーのサイトで保証を確認';
+
+  @override
+  String get claimLookupHint => 'シリアル番号を自動でコピーします';
 }

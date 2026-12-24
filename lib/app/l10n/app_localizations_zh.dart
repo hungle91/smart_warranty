@@ -3204,6 +3204,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String claimCheckFailed(String text) {
     return '有问题：$text';
   }
+
+  @override
+  String get claimPackTitle => '保修申请资料';
+
+  @override
+  String get claimPackAction => '导出资料';
+
+  @override
+  String get claimPackMainWarranty => '主保修';
+
+  @override
+  String get claimPackWarning => '此文件包含序列号、收据和故障照片。请仅分享给厂商或商店。';
+
+  @override
+  String get claimPackSave => '保存到设备';
+
+  @override
+  String get claimLookup => '在厂商网站查询保修';
+
+  @override
+  String get claimLookupHint => '序列号会自动复制';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6418,4 +6439,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String claimCheckFailed(String text) {
     return '有問題：$text';
   }
+
+  @override
+  String get claimPackTitle => '保固申請資料';
+
+  @override
+  String get claimPackAction => '匯出資料';
+
+  @override
+  String get claimPackMainWarranty => '主保固';
+
+  @override
+  String get claimPackWarning => '此檔案包含序號、收據和故障照片。請僅分享給廠商或商店。';
+
+  @override
+  String get claimPackSave => '儲存到裝置';
+
+  @override
+  String get claimLookup => '在廠商網站查詢保固';
+
+  @override
+  String get claimLookupHint => '序號會自動複製';
 }

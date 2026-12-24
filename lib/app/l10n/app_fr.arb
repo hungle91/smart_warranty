@@ -945,5 +945,12 @@
   "claimClosedSnack": "Demande clôturée",
   "claimDelete": "Supprimer la demande",
   "claimDeleteConfirm": "Supprimer cette demande et ses photos de la panne ?",
-  "claimCheckFailed": "Pas correct : {text}"
+  "claimCheckFailed": "Pas correct : {text}",
+  "claimPackTitle": "Dossier de demande de garantie",
+  "claimPackAction": "Exporter le dossier",
+  "claimPackMainWarranty": "Garantie principale",
+  "claimPackWarning": "Ce fichier contient le numéro de série, le reçu et vos photos de la panne. Ne le partagez qu’avec le fabricant ou le magasin.",
+  "claimPackSave": "Enregistrer sur l’appareil",
+  "claimLookup": "Vérifier la garantie sur le site du fabricant",
+  "claimLookupHint": "Votre numéro de série est copié pour vous"
 }

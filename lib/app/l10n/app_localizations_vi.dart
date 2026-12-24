@@ -3278,4 +3278,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Không đạt: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Hồ sơ yêu cầu bảo hành';
+
+  @override
+  String get claimPackAction => 'Xuất hồ sơ';
+
+  @override
+  String get claimPackMainWarranty => 'Bảo hành chính';
+
+  @override
+  String get claimPackWarning =>
+      'File này có số serial, hóa đơn và ảnh lỗi. Chỉ gửi cho hãng hoặc nơi bán.';
+
+  @override
+  String get claimPackSave => 'Lưu vào máy';
+
+  @override
+  String get claimLookup => 'Tra cứu bảo hành trên web hãng';
+
+  @override
+  String get claimLookupHint => 'Số serial sẽ được chép sẵn';
 }

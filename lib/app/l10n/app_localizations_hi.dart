@@ -3324,4 +3324,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'ठीक नहीं: $text';
   }
+
+  @override
+  String get claimPackTitle => 'वारंटी दावे की फ़ाइल';
+
+  @override
+  String get claimPackAction => 'फ़ाइल एक्सपोर्ट करें';
+
+  @override
+  String get claimPackMainWarranty => 'मुख्य वारंटी';
+
+  @override
+  String get claimPackWarning =>
+      'इस फ़ाइल में सीरियल नंबर, रसीद और खराबी की फ़ोटो हैं। इसे केवल निर्माता या दुकान के साथ साझा करें।';
+
+  @override
+  String get claimPackSave => 'डिवाइस में सहेजें';
+
+  @override
+  String get claimLookup => 'निर्माता की साइट पर वारंटी जांचें';
+
+  @override
+  String get claimLookupHint => 'आपका सीरियल नंबर अपने आप कॉपी हो जाएगा';
 }

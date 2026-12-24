@@ -3328,4 +3328,26 @@ class AppLocalizationsMs extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Bermasalah: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Fail tuntutan waranti';
+
+  @override
+  String get claimPackAction => 'Eksport fail';
+
+  @override
+  String get claimPackMainWarranty => 'Waranti utama';
+
+  @override
+  String get claimPackWarning =>
+      'Fail ini mengandungi nombor siri, resit dan foto kerosakan anda. Kongsikan hanya dengan pengeluar atau kedai.';
+
+  @override
+  String get claimPackSave => 'Simpan ke peranti';
+
+  @override
+  String get claimLookup => 'Semak waranti di laman pengeluar';
+
+  @override
+  String get claimLookupHint => 'Nombor siri anda disalin untuk anda';
 }

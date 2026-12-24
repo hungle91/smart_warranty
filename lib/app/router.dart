@@ -10,6 +10,7 @@ import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/backup/presentation/backup_wizard_page.dart';
 import '../features/backup/presentation/restore_wizard_page.dart';
 import '../features/checkup/presentation/checkup_page.dart';
+import '../features/claim/presentation/claim_pack_page.dart';
 import '../features/claim/presentation/claim_page.dart';
 import '../features/csv/presentation/csv_export_page.dart';
 import '../features/csv/presentation/csv_import_page.dart';
@@ -244,6 +245,13 @@ GoRouter createRouter({
           final String text => text,
           _ => null,
         },
+      ),
+    ),
+    _reading(
+      path: '/item/:id/claim-pack/:claimId',
+      builder: (context, state) => ClaimPackPage(
+        itemId: state.pathParameters['id']!,
+        claimId: state.pathParameters['claimId']!,
       ),
     ),
     _reading(

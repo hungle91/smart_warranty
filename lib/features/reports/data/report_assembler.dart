@@ -6,6 +6,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import '../../warranty/domain/warranty_status.dart';
 import '../domain/insurance_report.dart';
+import 'report_type.dart';
 
 const reportImageEdge = 512;
 
@@ -24,24 +25,20 @@ PdfColor _statusColor(WarrantyStatus s) => switch (s) {
   WarrantyStatus.none => const PdfColor.fromInt(0xFF5F6368),
 };
 
-final _arabicScript = RegExp(
-  r'[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]',
-);
-
-/// Shrinks to [reportImageEdge] and re-encodes; null when the bytes are not
-/// an image.
-Uint8List? shrinkImage(Uint8List bytes) {
+/// Shrinks the longest side to [edge] and re-encodes; null when the bytes are
+/// not an image.
+Uint8List? shrinkImage(Uint8List bytes, {int edge = reportImageEdge}) {
   final decoded = img.decodeImage(bytes);
   if (decoded == null) return null;
   final longest = decoded.width > decoded.height
       ? decoded.width
       : decoded.height;
-  final scaled = longest <= reportImageEdge
+  final scaled = longest <= edge
       ? decoded
       : img.copyResize(
           decoded,
-          width: decoded.width >= decoded.height ? reportImageEdge : null,
-          height: decoded.height > decoded.width ? reportImageEdge : null,
+          width: decoded.width >= decoded.height ? edge : null,
+          height: decoded.height > decoded.width ? edge : null,
         );
   return img.encodeJpg(scaled, quality: 80);
 }
@@ -72,30 +69,9 @@ class ReportAssembler {
   final _rows = <_Prepared>[];
   var skipped = 0;
 
-  pw.Font? _arabic;
-  late pw.Font _regular;
-  late pw.Font _bold;
+  late ReportType _type;
 
-  /// For user data. `pdf` joins Arabic letters only within one span of
-  /// right-to-left text, and every glyph found through `fontFallback` becomes
-  /// a span of its own, so Arabic text gets the Arabic font as its main font.
-  pw.Text _text(String s, [pw.TextStyle? style]) {
-    final arabic = _arabic;
-    if (arabic == null || !_arabicScript.hasMatch(s)) {
-      return pw.Text(s, style: style);
-    }
-    final latin = style?.fontWeight == pw.FontWeight.bold ? _bold : _regular;
-    return pw.Text(
-      s,
-      textDirection: pw.TextDirection.rtl,
-      style: (style ?? const pw.TextStyle()).copyWith(
-        font: arabic,
-        fontNormal: arabic,
-        fontBold: arabic,
-        fontFallback: [latin, ...?style?.fontFallback],
-      ),
-    );
-  }
+  pw.Text _text(String s, [pw.TextStyle? style]) => _type.text(s, style);
 
   void add(ReportRow row) {
     skipped += row.skippedBefore;
@@ -115,26 +91,10 @@ class ReportAssembler {
   }
 
   Future<Uint8List> build() async {
-    List<pw.Font> ttf(List<Uint8List> all) => [
-      for (final f in all) pw.Font.ttf(ByteData.sublistView(f)),
-    ];
-    _regular = pw.Font.ttf(ByteData.sublistView(fonts.regular));
-    _bold = pw.Font.ttf(ByteData.sublistView(fonts.bold));
-    _arabic = fonts.arabic == null
-        ? null
-        : pw.Font.ttf(ByteData.sublistView(fonts.arabic!));
-    final theme = pw.ThemeData.withFont(
-      base: _regular,
-      bold: _bold,
-      fontFallback: ttf(fonts.fallback),
-    );
-    final doc = pw.Document(theme: theme, compress: compress);
+    _type = ReportType(fonts);
+    final doc = pw.Document(theme: _type.theme, compress: compress);
     final small = const pw.TextStyle(fontSize: 8);
-    // A fallback font replaces the weight, so bold text needs its own first.
-    final boldBase = pw.TextStyle(
-      fontWeight: pw.FontWeight.bold,
-      fontFallback: ttf(fonts.boldFallback),
-    );
+    final boldBase = _type.bold;
     final bold = boldBase.copyWith(fontSize: 8);
 
     doc.addPage(

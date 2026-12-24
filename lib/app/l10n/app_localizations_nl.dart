@@ -3409,4 +3409,26 @@ class AppLocalizationsNl extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'Niet in orde: $text';
   }
+
+  @override
+  String get claimPackTitle => 'Dossier voor de garantieclaim';
+
+  @override
+  String get claimPackAction => 'Dossier exporteren';
+
+  @override
+  String get claimPackMainWarranty => 'Hoofdgarantie';
+
+  @override
+  String get claimPackWarning =>
+      'Dit bestand bevat het serienummer, de bon en uw foto’s van het defect. Deel het alleen met de fabrikant of de winkel.';
+
+  @override
+  String get claimPackSave => 'Opslaan op apparaat';
+
+  @override
+  String get claimLookup => 'Garantie controleren op de site van de fabrikant';
+
+  @override
+  String get claimLookupHint => 'Uw serienummer wordt voor u gekopieerd';
 }

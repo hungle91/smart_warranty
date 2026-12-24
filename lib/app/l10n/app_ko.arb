@@ -945,5 +945,12 @@
   "claimClosedSnack": "청구를 종료했습니다",
   "claimDelete": "청구 삭제",
   "claimDeleteConfirm": "이 청구와 고장 사진을 삭제할까요?",
-  "claimCheckFailed": "문제 있음: {text}"
+  "claimCheckFailed": "문제 있음: {text}",
+  "claimPackTitle": "보증 청구 서류",
+  "claimPackAction": "서류 내보내기",
+  "claimPackMainWarranty": "기본 보증",
+  "claimPackWarning": "이 파일에는 일련번호, 영수증, 고장 사진이 들어 있습니다. 제조사나 판매점에만 공유하세요.",
+  "claimPackSave": "기기에 저장",
+  "claimLookup": "제조사 사이트에서 보증 조회",
+  "claimLookupHint": "일련번호가 자동으로 복사됩니다"
 }

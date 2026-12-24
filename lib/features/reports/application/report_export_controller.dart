@@ -17,6 +17,7 @@ import '../../items/providers.dart';
 import '../domain/cjk_fonts.dart';
 import '../domain/insurance_report.dart';
 import '../providers.dart';
+import 'font_download.dart';
 
 const reportOwnerNameKey = 'report_owner_name';
 const reportOwnerNameMaxLength = 80;
@@ -39,7 +40,6 @@ class ReportExportState {
     this.itemCount,
     this.progress,
     this.missingFonts = const [],
-    this.fontProgress,
   });
 
   final ScopeKind scopeKind;
@@ -64,9 +64,6 @@ class ReportExportState {
   /// Fonts the preview lacks; they are fetched on export.
   final List<FontPack> missingFonts;
 
-  /// 0 to 1 while fonts are being fetched.
-  final double? fontProgress;
-
   ReportExportState copyWith({
     ScopeKind? scopeKind,
     String? scopeId,
@@ -84,8 +81,6 @@ class ReportExportState {
     ReportProgress? progress,
     bool clearProgress = false,
     List<FontPack>? missingFonts,
-    double? fontProgress,
-    bool clearFontProgress = false,
   }) => ReportExportState(
     scopeKind: scopeKind ?? this.scopeKind,
     scopeId: clearScopeId ? null : scopeId ?? this.scopeId,
@@ -100,7 +95,6 @@ class ReportExportState {
     itemCount: itemCount ?? this.itemCount,
     progress: clearProgress ? null : progress ?? this.progress,
     missingFonts: missingFonts ?? this.missingFonts,
-    fontProgress: clearFontProgress ? null : fontProgress ?? this.fontProgress,
   );
 }
 
@@ -143,7 +137,6 @@ class ReportExportController extends Notifier<ReportExportState> {
   ReportStrings? _strings;
   var _locale = 'en';
   ReportLabels? _cjkLabels;
-  Completer<void>? _fontCancel;
   var _generation = 0;
   ReportJob? _job;
   var _cancelRequested = false;
@@ -243,25 +236,18 @@ class ReportExportController extends Notifier<ReportExportState> {
     primaryCurrency: ref.read(primaryCurrencyProvider),
   );
 
-  ReportFontStore get _fonts => ref.read(reportFontStoreProvider);
+  FontDownload get _fonts => ref.read(fontDownloadProvider.notifier);
 
   bool get canDownloadFonts => _fonts.canDownload;
-
-  void cancelFontDownload() {
-    final cancel = _fontCancel;
-    if (cancel != null && !cancel.isCompleted) cancel.complete();
-  }
 
   Future<_FontPlan> _fontPlan(List<Item> items) async {
     final texts = [
       state.ownerName,
       for (final i in items) ...[i.name, ?i.brand, ?i.model, ?i.serial],
     ];
-    final have = <FontPack>[];
-    final missing = <FontPack>[];
-    for (final p in cjkFontsFor(texts, _cjkLabels?.locale ?? _locale)) {
-      (await _fonts.has(p) ? have : missing).add(p);
-    }
+    final (:have, :missing) = await _fonts.split(
+      cjkFontsFor(texts, _cjkLabels?.locale ?? _locale),
+    );
     final cjk = _cjkLabels;
     return (
       have: have,
@@ -285,33 +271,12 @@ class ReportExportController extends Notifier<ReportExportState> {
     }
   }
 
-  /// Fetches [packs] one after another and stops at the first failure.
+  /// Fetches [packs], then draws the preview again with them.
   Future<Result<void>> downloadFonts(List<FontPack> packs) async {
-    final total = fontBytes(packs);
-    var done = 0;
-    final cancel = _fontCancel = Completer<void>();
-    state = state.copyWith(fontProgress: 0);
     try {
-      for (final p in packs) {
-        final result = await _fonts.download(
-          p,
-          cancel: cancel.future,
-          onProgress: (received) {
-            if (ref.mounted) {
-              state = state.copyWith(fontProgress: (done + received) / total);
-            }
-          },
-        );
-        if (result is Err) return result;
-        done += p.bytes;
-      }
-      return const Ok(null);
+      return await _fonts.download(packs);
     } finally {
-      _fontCancel = null;
-      if (ref.mounted) {
-        state = state.copyWith(clearFontProgress: true);
-        _schedulePreview(immediately: true);
-      }
+      if (ref.mounted) _schedulePreview(immediately: true);
     }
   }
 

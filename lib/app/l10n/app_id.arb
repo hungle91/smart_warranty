@@ -945,5 +945,12 @@
   "claimClosedSnack": "Klaim ditutup",
   "claimDelete": "Hapus klaim",
   "claimDeleteConfirm": "Hapus klaim ini beserta foto kerusakannya?",
-  "claimCheckFailed": "Bermasalah: {text}"
+  "claimCheckFailed": "Bermasalah: {text}",
+  "claimPackTitle": "Berkas klaim garansi",
+  "claimPackAction": "Ekspor berkas",
+  "claimPackMainWarranty": "Garansi utama",
+  "claimPackWarning": "Berkas ini berisi nomor seri, struk, dan foto kerusakan Anda. Bagikan hanya kepada produsen atau toko.",
+  "claimPackSave": "Simpan ke perangkat",
+  "claimLookup": "Cek garansi di situs produsen",
+  "claimLookupHint": "Nomor seri Anda disalin otomatis"
 }

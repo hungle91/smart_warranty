@@ -3330,4 +3330,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String claimCheckFailed(String text) {
     return 'غير سليم: $text';
   }
+
+  @override
+  String get claimPackTitle => 'ملف مطالبة الضمان';
+
+  @override
+  String get claimPackAction => 'تصدير الملف';
+
+  @override
+  String get claimPackMainWarranty => 'الضمان الأساسي';
+
+  @override
+  String get claimPackWarning =>
+      'يحتوي هذا الملف على الرقم التسلسلي والإيصال وصور العطل. شاركه مع الشركة المصنّعة أو المتجر فقط.';
+
+  @override
+  String get claimPackSave => 'حفظ على الجهاز';
+
+  @override
+  String get claimLookup => 'التحقق من الضمان على موقع الشركة المصنّعة';
+
+  @override
+  String get claimLookupHint => 'سيُنسخ رقمك التسلسلي تلقائيًا';
 }

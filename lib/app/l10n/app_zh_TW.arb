@@ -945,5 +945,12 @@
   "claimClosedSnack": "申請已結案",
   "claimDelete": "刪除申請",
   "claimDeleteConfirm": "要刪除此申請及其故障照片嗎？",
-  "claimCheckFailed": "有問題：{text}"
+  "claimCheckFailed": "有問題：{text}",
+  "claimPackTitle": "保固申請資料",
+  "claimPackAction": "匯出資料",
+  "claimPackMainWarranty": "主保固",
+  "claimPackWarning": "此檔案包含序號、收據和故障照片。請僅分享給廠商或商店。",
+  "claimPackSave": "儲存到裝置",
+  "claimLookup": "在廠商網站查詢保固",
+  "claimLookupHint": "序號會自動複製"
 }
