@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "Padam pembaikan ini dan bilnya?",
   "claimRecordRepairTitle": "Rekodkan pembaikan?",
   "claimRecordRepairBody": "Simpan tarikh, kos dan bil pembaikan ini bersama item.",
-  "claimRecordRepairSkip": "Bukan sekarang"
+  "claimRecordRepairSkip": "Bukan sekarang",
+  "notifRepairTitle": "Waranti pembaikan hampir tamat",
+  "notifRepairTitleToday": "Waranti pembaikan tamat hari ini",
+  "notifRepairBody": "{item}: pembaikan dilindungi hingga {date}.",
+  "repairRemindPro": "Dapatkan peringatan dengan Premium"
 }

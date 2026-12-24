@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "이 수리와 영수증을 삭제할까요?",
   "claimRecordRepairTitle": "수리를 기록할까요?",
   "claimRecordRepairBody": "이 수리의 날짜, 비용, 영수증을 물품과 함께 보관하세요.",
-  "claimRecordRepairSkip": "나중에"
+  "claimRecordRepairSkip": "나중에",
+  "notifRepairTitle": "수리 보증이 곧 만료됩니다",
+  "notifRepairTitleToday": "수리 보증이 오늘 만료됩니다",
+  "notifRepairBody": "{item}: 수리 보증은 {date}까지입니다.",
+  "repairRemindPro": "Premium으로 알림 일정 받기"
 }

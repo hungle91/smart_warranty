@@ -90,4 +90,16 @@ void main() {
     ) as ItemLink;
     expect(link.reminderId, 'custom:$id');
   });
+
+  test('a repair warranty reminder opens the service history', () async {
+    final payload =
+        'sw://item/$id?r=${Uri.encodeQueryComponent('repair:$id:7')}';
+    expect((parseNotificationPayload(payload) as ItemLink).isRepair, isTrue);
+    expect(await notificationRoutes(payload, exists, isCovered: exists), [
+      '/',
+      '/item/$id',
+      '/item/$id/service',
+    ]);
+    expect(await notificationRoutes(payload, gone, isCovered: exists), ['/']);
+  });
 }

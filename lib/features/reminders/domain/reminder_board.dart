@@ -41,6 +41,10 @@ class ReminderEntry {
   Reminder get reminder => source.reminder;
   bool get isCustom => reminder.type == ReminderType.custom;
   bool get isReturn => reminder.type == ReminderType.returnAuto;
+  bool get isRepair => reminder.type == ReminderType.repairWarranty;
+
+  /// Counts to its own last day, not to the item's coverage end.
+  bool get hasOwnEnd => isReturn || isRepair;
   bool get canSnooze => snoozeLabel != null;
 }
 
@@ -79,8 +83,16 @@ ReminderBoard buildReminderBoard(
   ReminderEntry entry(ScheduledReminder s) {
     final r = s.reminder;
     final fireDay = r.snoozedUntil ?? r.dueDate;
-    final returns = r.type == ReminderType.returnAuto;
-    final end = returns ? returnEndOf(r) : s.warrantyEnd;
+    // A return window and a repair warranty end on their own day and are
+    // not snoozed.
+    final returns =
+        r.type == ReminderType.returnAuto ||
+        r.type == ReminderType.repairWarranty;
+    final end = r.type == ReminderType.returnAuto
+        ? returnEndOf(r)
+        : r.type == ReminderType.repairWarranty
+        ? repairWarrantyEndOf(r)
+        : s.warrantyEnd;
     final from = fireDay > today ? fireDay : today;
     final custom = r.type == ReminderType.custom;
     final canSnooze =
@@ -113,11 +125,7 @@ ReminderBoard buildReminderBoard(
   final done = <ReminderEntry>[];
   for (final s in reminders) {
     final type = s.reminder.type;
-    if (type != ReminderType.warrantyAuto &&
-        type != ReminderType.custom &&
-        type != ReminderType.returnAuto) {
-      continue;
-    }
+    if (type == ReminderType.maintenance) continue;
     final e = entry(s);
     switch (s.reminder.status) {
       case ReminderStatus.open:
@@ -150,7 +158,11 @@ ReminderBoard buildReminderBoard(
   final headOf = <(String, ReminderType), int>{};
   for (final e in upcoming) {
     final id = e.reminder.itemId;
-    final key = (id ?? '', e.reminder.type);
+    // Each repair has its own warranty, so each keeps its own card.
+    final key = (
+      e.isRepair ? repairIdOf(e.reminder) : id ?? '',
+      e.reminder.type,
+    );
     final head = e.isCustom || id == null ? null : headOf[key];
     if (head == null) {
       if (!e.isCustom && id != null) headOf[key] = merged.length;

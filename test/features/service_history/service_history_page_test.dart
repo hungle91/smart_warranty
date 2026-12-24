@@ -14,6 +14,7 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
 import 'package:smart_warranty/features/service_history/domain/repair.dart';
 import 'package:smart_warranty/features/service_history/presentation/repair_form_page.dart';
@@ -125,6 +126,7 @@ void main() {
           ...FakeAttachmentBackend().overrides,
           attachmentRepositoryProvider.overrideWithValue(files),
           repairRepositoryProvider.overrideWithValue(repairs),
+          reminderSyncProvider.overrideWithValue(FakeReminderSync()),
           claimRepositoryProvider.overrideWithValue(
             FakeClaimRepository(claims),
           ),
@@ -212,6 +214,32 @@ void main() {
     await tester.tap(find.text('Yêu cầu bảo hành: Đã xong'));
     await tester.pumpAndSettle();
     expect(find.text('at /item/i1/claim?c=c1'), findsOneWidget);
+  });
+
+  testWidgets('Free sees the repair warranty and one way to get reminded', (
+    tester,
+  ) async {
+    final stored = [
+      repair(
+        'r1',
+        DateTime.utc(2026, 12, 1),
+        warrantyEnd: DateTime.utc(2027, 3, 1),
+      ),
+      repair(
+        'r2',
+        DateTime.utc(2026, 3, 1),
+        warrantyEnd: DateTime.utc(2026, 6, 1),
+      ),
+      repair('r3', DateTime.utc(2026, 2, 1)),
+    ];
+    await pump(tester, stored: stored);
+    expect(find.text('Bật nhắc với Premium'), findsNothing);
+
+    await pump(tester, stored: stored, entitlement: Entitlement.free);
+    expect(find.textContaining('Bảo hành sửa đến 01/03/2027'), findsOneWidget);
+    await tester.tap(find.text('Bật nhắc với Premium'));
+    await tester.pumpAndSettle();
+    expect(find.text('at /paywall'), findsOneWidget);
   });
 
   testWidgets('a day and a line of text make a repair', (tester) async {

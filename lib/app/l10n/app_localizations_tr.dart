@@ -3419,4 +3419,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'Şimdi değil';
+
+  @override
+  String get notifRepairTitle => 'Onarım garantisi yakında bitiyor';
+
+  @override
+  String get notifRepairTitleToday => 'Onarım garantisi bugün bitiyor';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: onarım $date tarihine kadar garantili.';
+  }
+
+  @override
+  String get repairRemindPro => 'Premium ile hatırlatma alın';
 }

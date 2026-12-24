@@ -71,6 +71,14 @@ class ArbNotificationTexts implements NotificationTexts {
   String hiddenReturnBody() => _l.notifHiddenReturnBody;
 
   @override
+  String repairTitle(int daysLeft) =>
+      daysLeft <= 0 ? _l.notifRepairTitleToday : _l.notifRepairTitle;
+
+  @override
+  String repairBody(String itemName, DateTime end) =>
+      _l.notifRepairBody(itemName, DateFormat.yMd(_localeTag).format(end));
+
+  @override
   String hiddenTitle() => _l.notifHiddenTitle;
 
   @override

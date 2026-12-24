@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "هل تريد حذف هذا الإصلاح وفواتيره؟",
   "claimRecordRepairTitle": "هل تريد تسجيل الإصلاح؟",
   "claimRecordRepairBody": "احفظ تاريخ هذا الإصلاح وتكلفته وفاتورته مع الغرض.",
-  "claimRecordRepairSkip": "ليس الآن"
+  "claimRecordRepairSkip": "ليس الآن",
+  "notifRepairTitle": "ضمان الإصلاح ينتهي قريبًا",
+  "notifRepairTitleToday": "ضمان الإصلاح ينتهي اليوم",
+  "notifRepairBody": "{item}: الإصلاح مشمول بالضمان حتى {date}.",
+  "repairRemindPro": "احصل على تذكير مع Premium"
 }

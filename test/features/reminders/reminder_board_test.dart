@@ -309,4 +309,40 @@ void main() {
       expect(card.canSnooze, isFalse);
     });
   });
+
+  group('repair warranty', () {
+    ScheduledReminder repair(String repairId, int offset, {required int end}) =>
+        ScheduledReminder(
+          reminder: Reminder(
+            id: repairReminderId(repairId, offset),
+            itemId: 'a',
+            type: ReminderType.repairWarranty,
+            dueDate: end - offset,
+            notificationId: 1,
+            createdAt: created,
+            updatedAt: created,
+          ),
+          itemName: 'a',
+          warrantyEnd: today + 400,
+        );
+
+    test('counts down to the end of the repair warranty, with no snooze', () {
+      final b = board([repair('r1', 7, end: today + 9)]);
+      final card = b.upcoming.single.entries.single;
+      expect((card.isRepair, card.hasOwnEnd), (true, true));
+      expect(card.warranty!.daysLeft, 9);
+      expect(card.canSnooze, isFalse);
+    });
+
+    test('each repair of an item has its own card', () {
+      final b = board([
+        repair('r1', 7, end: today + 9),
+        repair('r1', 0, end: today + 9),
+        repair('r2', 0, end: today + 20),
+      ]);
+      final entries = [for (final g in b.upcoming) ...g.entries];
+      expect(entries, hasLength(2));
+      expect(entries.first.laterDays, [today + 9]);
+    });
+  });
 }

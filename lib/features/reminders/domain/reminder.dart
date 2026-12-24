@@ -46,11 +46,24 @@ const returnReminderOffsets = [3, 1, 0];
 String returnReminderId(String coverageId, int offset) =>
     'return:$coverageId:$offset';
 
+/// Days before the end of a repair's own warranty that get a reminder.
+const repairReminderOffsets = [7, 0];
+
+String repairReminderId(String repairId, int offset) =>
+    'repair:$repairId:$offset';
+
+/// The repair a `REPAIR_WARRANTY` reminder belongs to.
+String repairIdOf(Reminder r) =>
+    r.id.substring(r.id.indexOf(':') + 1, r.id.lastIndexOf(':'));
+
 int _offsetOf(Reminder r) =>
     int.tryParse(r.id.substring(r.id.lastIndexOf(':') + 1)) ?? 0;
 
 /// Epoch day the return window of a `RETURN_AUTO` reminder closes.
 int returnEndOf(Reminder r) => r.dueDate + _offsetOf(r);
+
+/// Epoch day the repair warranty of a `REPAIR_WARRANTY` reminder ends.
+int repairWarrantyEndOf(Reminder r) => r.dueDate + _offsetOf(r);
 
 /// FNV-1a folded to 31 bits: stable across runs and a valid positive int32.
 int stableNotificationId(String id) {

@@ -3327,4 +3327,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => '나중에';
+
+  @override
+  String get notifRepairTitle => '수리 보증이 곧 만료됩니다';
+
+  @override
+  String get notifRepairTitleToday => '수리 보증이 오늘 만료됩니다';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: 수리 보증은 $date까지입니다.';
+  }
+
+  @override
+  String get repairRemindPro => 'Premium으로 알림 일정 받기';
 }

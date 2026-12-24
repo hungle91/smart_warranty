@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "删除这次维修及其单据？",
   "claimRecordRepairTitle": "要记录这次维修吗？",
   "claimRecordRepairBody": "把这次维修的日期、费用和单据与物品保存在一起。",
-  "claimRecordRepairSkip": "以后再说"
+  "claimRecordRepairSkip": "以后再说",
+  "notifRepairTitle": "维修保修即将到期",
+  "notifRepairTitleToday": "维修保修今天到期",
+  "notifRepairBody": "{item}：维修保修至 {date}。",
+  "repairRemindPro": "升级 Premium 获取提醒"
 }

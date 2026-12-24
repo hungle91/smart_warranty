@@ -3523,4 +3523,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'Ahora no';
+
+  @override
+  String get notifRepairTitle => 'La garantía de la reparación termina pronto';
+
+  @override
+  String get notifRepairTitleToday =>
+      'La garantía de la reparación termina hoy';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: la reparación está cubierta hasta el $date.';
+  }
+
+  @override
+  String get repairRemindPro => 'Recibe recordatorios con Premium';
 }

@@ -1454,5 +1454,9 @@
   "repairDeleteConfirm": "Xóa lần sửa này cùng hóa đơn của nó?",
   "claimRecordRepairTitle": "Ghi lại lần sửa?",
   "claimRecordRepairBody": "Giữ ngày, chi phí và hóa đơn của lần sửa này cùng Đồ.",
-  "claimRecordRepairSkip": "Để sau"
+  "claimRecordRepairSkip": "Để sau",
+  "notifRepairTitle": "Bảo hành sửa chữa sắp hết",
+  "notifRepairTitleToday": "Bảo hành sửa chữa hết hôm nay",
+  "notifRepairBody": "{item}: lần sửa được bảo hành đến {date}.",
+  "repairRemindPro": "Bật nhắc với Premium"
 }

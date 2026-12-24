@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "¿Eliminar esta reparación y sus facturas?",
   "claimRecordRepairTitle": "¿Registrar la reparación?",
   "claimRecordRepairBody": "Guarda la fecha, el coste y la factura de esta reparación con el artículo.",
-  "claimRecordRepairSkip": "Ahora no"
+  "claimRecordRepairSkip": "Ahora no",
+  "notifRepairTitle": "La garantía de la reparación termina pronto",
+  "notifRepairTitleToday": "La garantía de la reparación termina hoy",
+  "notifRepairBody": "{item}: la reparación está cubierta hasta el {date}.",
+  "repairRemindPro": "Recibe recordatorios con Premium"
 }

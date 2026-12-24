@@ -285,4 +285,113 @@ void main() {
       );
     });
   });
+
+  group('repair warranty', () {
+    PlanResult plan({
+      required int today,
+      Map<String, int> warrantyEnds = const {'r1': end},
+      List<Reminder> existing = const [],
+      bool enabled = true,
+    }) => planRepairReminders(
+      itemId: itemId,
+      warrantyEnds: warrantyEnds,
+      enabled: enabled,
+      timeOfDay: 540,
+      today: today,
+      now: now,
+      existing: existing,
+    );
+
+    test('reminds 7 days before and on the last day', () {
+      final result = plan(today: end - 30);
+      expect(
+        {for (final r in result.upserts) r.id: (r.dueDate, r.type)},
+        {
+          'repair:r1:7': (end - 7, ReminderType.repairWarranty),
+          'repair:r1:0': (end, ReminderType.repairWarranty),
+        },
+      );
+      expect(result.upserts.every((r) => r.itemId == itemId), isTrue);
+      expect(repairWarrantyEndOf(result.upserts.first), end);
+      expect(repairIdOf(result.upserts.first), 'r1');
+    });
+
+    test('a warranty of under a week only reminds on the last day', () {
+      final result = plan(today: end - 3);
+      expect(result.upserts.map((r) => r.id), ['repair:r1:0']);
+    });
+
+    test('each repair of the item has its own reminders', () {
+      final result = plan(
+        today: end - 30,
+        warrantyEnds: const {'r1': end, 'r2': end + 10},
+      );
+      expect(result.upserts.map((r) => r.id).toSet(), {
+        'repair:r1:7',
+        'repair:r1:0',
+        'repair:r2:7',
+        'repair:r2:0',
+      });
+    });
+
+    test('a moved end moves the reminders and opens them again', () {
+      final first = plan(today: end - 30).upserts;
+      final done = [
+        for (final r in first) r.copyWith(status: ReminderStatus.done),
+      ];
+      final result = plan(
+        today: end - 30,
+        warrantyEnds: const {'r1': end + 5},
+        existing: done,
+      );
+      expect(
+        {for (final r in result.upserts) r.id: (r.dueDate, r.status)},
+        {
+          'repair:r1:7': (end - 2, ReminderStatus.open),
+          'repair:r1:0': (end + 5, ReminderStatus.open),
+        },
+      );
+    });
+
+    test('a repair that is gone or lost its warranty loses its reminders', () {
+      final existing = plan(
+        today: end - 30,
+        warrantyEnds: const {'r1': end, 'r2': end},
+      ).upserts;
+      final result = plan(
+        today: end - 30,
+        warrantyEnds: const {'r2': end},
+        existing: existing,
+      );
+      expect(result.deleteIds.toSet(), {'repair:r1:7', 'repair:r1:0'});
+      expect(result.upserts, isEmpty);
+    });
+
+    test('without Premium or with reminders off nothing stays', () {
+      final existing = plan(today: end - 30).upserts;
+      final result = plan(today: end - 30, existing: existing, enabled: false);
+      expect(result.deleteIds.toSet(), {'repair:r1:7', 'repair:r1:0'});
+      expect(result.upserts, isEmpty);
+      expect(plan(today: end - 30, enabled: false).upserts, isEmpty);
+    });
+
+    test('leaves the warranty reminders of the item alone', () {
+      final warranty = planWarrantyReminders(
+        itemId: itemId,
+        warrantyEnd: end + 300,
+        offsets: const [30, 0],
+        enabled: true,
+        timeOfDay: 540,
+        today: end - 30,
+        now: now,
+        existing: const [],
+      ).upserts;
+      final result = plan(
+        today: end - 30,
+        warrantyEnds: const {},
+        existing: warranty,
+      );
+      expect(result.deleteIds, isEmpty);
+    });
+  });
 }

@@ -3426,4 +3426,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'अभी नहीं';
+
+  @override
+  String get notifRepairTitle => 'मरम्मत की वारंटी जल्द खत्म होगी';
+
+  @override
+  String get notifRepairTitleToday => 'मरम्मत की वारंटी आज खत्म हो रही है';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: मरम्मत $date तक वारंटी में है।';
+  }
+
+  @override
+  String get repairRemindPro => 'Premium के साथ रिमाइंडर पाएं';
 }

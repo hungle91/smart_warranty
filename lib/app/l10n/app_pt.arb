@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "Excluir este reparo e suas notas?",
   "claimRecordRepairTitle": "Registrar o reparo?",
   "claimRecordRepairBody": "Guarde a data, o custo e a nota deste reparo junto com o item.",
-  "claimRecordRepairSkip": "Agora não"
+  "claimRecordRepairSkip": "Agora não",
+  "notifRepairTitle": "A garantia do reparo termina em breve",
+  "notifRepairTitleToday": "A garantia do reparo termina hoje",
+  "notifRepairBody": "{item}: o reparo está coberto até {date}.",
+  "repairRemindPro": "Receba lembretes com o Premium"
 }

@@ -170,6 +170,8 @@ class _ReminderCardState extends State<ReminderCard>
         : entry.isReturn
         ? '${l.coverageKindReturn} · '
               '${l.coverageUntil(formatDate(warranty!.end!))}'
+        : entry.isRepair
+        ? l.repairWarrantyUntil(formatDate(warranty!.end!))
         : '${remainingText(l, remainingTimeOf(warranty!))} · '
               '${l.remExpiresOn(formatDate(warranty.end!))}';
     final fireText = entry.reminder.status == ReminderStatus.done

@@ -3327,4 +3327,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'あとで';
+
+  @override
+  String get notifRepairTitle => '修理保証がまもなく終了します';
+
+  @override
+  String get notifRepairTitleToday => '修理保証は本日終了します';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item：修理の保証は$dateまでです。';
+  }
+
+  @override
+  String get repairRemindPro => 'Premium でリマインダーを受け取る';
 }

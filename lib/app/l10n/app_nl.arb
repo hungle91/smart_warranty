@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "Deze reparatie en de facturen ervan verwijderen?",
   "claimRecordRepairTitle": "Reparatie vastleggen?",
   "claimRecordRepairBody": "Bewaar de datum, de kosten en de factuur van deze reparatie bij het item.",
-  "claimRecordRepairSkip": "Niet nu"
+  "claimRecordRepairSkip": "Niet nu",
+  "notifRepairTitle": "Reparatiegarantie loopt bijna af",
+  "notifRepairTitleToday": "Reparatiegarantie loopt vandaag af",
+  "notifRepairBody": "{item}: de reparatie is gedekt tot {date}.",
+  "repairRemindPro": "Krijg een herinnering met Premium"
 }

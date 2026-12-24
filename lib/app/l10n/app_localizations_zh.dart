@@ -3303,6 +3303,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => '以后再说';
+
+  @override
+  String get notifRepairTitle => '维修保修即将到期';
+
+  @override
+  String get notifRepairTitleToday => '维修保修今天到期';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item：维修保修至 $date。';
+  }
+
+  @override
+  String get repairRemindPro => '升级 Premium 获取提醒';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6616,4 +6630,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get claimRecordRepairSkip => '以後再說';
+
+  @override
+  String get notifRepairTitle => '維修保固即將到期';
+
+  @override
+  String get notifRepairTitleToday => '維修保固今天到期';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item：維修保固至 $date。';
+  }
+
+  @override
+  String get repairRemindPro => '升級 Premium 取得提醒';
 }

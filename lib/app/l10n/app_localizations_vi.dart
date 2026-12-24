@@ -3380,4 +3380,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'Để sau';
+
+  @override
+  String get notifRepairTitle => 'Bảo hành sửa chữa sắp hết';
+
+  @override
+  String get notifRepairTitleToday => 'Bảo hành sửa chữa hết hôm nay';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: lần sửa được bảo hành đến $date.';
+  }
+
+  @override
+  String get repairRemindPro => 'Bật nhắc với Premium';
 }

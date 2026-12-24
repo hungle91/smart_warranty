@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "この修理と請求書を削除しますか？",
   "claimRecordRepairTitle": "修理を記録しますか？",
   "claimRecordRepairBody": "この修理の日付・費用・請求書をアイテムと一緒に保管します。",
-  "claimRecordRepairSkip": "あとで"
+  "claimRecordRepairSkip": "あとで",
+  "notifRepairTitle": "修理保証がまもなく終了します",
+  "notifRepairTitleToday": "修理保証は本日終了します",
+  "notifRepairBody": "{item}：修理の保証は{date}までです。",
+  "repairRemindPro": "Premium でリマインダーを受け取る"
 }

@@ -74,6 +74,51 @@ PlanResult planReturnReminders({
   );
 }
 
+/// Desired `REPAIR_WARRANTY` reminders of one item: fixed days before the end
+/// of each repair's own warranty. [warrantyEnds] maps a repair to that epoch
+/// day. Reminders of a repair that is gone, or that lost its warranty, are
+/// deleted. [enabled] is false without Premium.
+PlanResult planRepairReminders({
+  required String itemId,
+  required Map<String, int> warrantyEnds,
+  required bool enabled,
+  required int timeOfDay,
+  required int today,
+  required DateTime now,
+  required List<Reminder> existing,
+}) {
+  final byRepair = <String, List<Reminder>>{};
+  for (final r in existing) {
+    if (r.type == ReminderType.repairWarranty && r.itemId == itemId) {
+      byRepair.putIfAbsent(repairIdOf(r), () => []).add(r);
+    }
+  }
+  final upserts = <Reminder>[];
+  final deleteIds = <String>[
+    for (final entry in byRepair.entries)
+      if (!enabled || !warrantyEnds.containsKey(entry.key))
+        for (final r in entry.value) r.id,
+  ];
+  if (enabled) {
+    for (final MapEntry(key: repairId, value: end) in warrantyEnds.entries) {
+      final plan = _plan(
+        mine: byRepair[repairId] ?? const [],
+        itemId: itemId,
+        type: ReminderType.repairWarranty,
+        idOf: (offset) => repairReminderId(repairId, offset),
+        end: end,
+        offsets: repairReminderOffsets,
+        timeOfDay: timeOfDay,
+        today: today,
+        now: now,
+      );
+      upserts.addAll(plan.upserts);
+      deleteIds.addAll(plan.deleteIds);
+    }
+  }
+  return PlanResult(upserts, deleteIds);
+}
+
 PlanResult _plan({
   required Iterable<Reminder> mine,
   required String itemId,

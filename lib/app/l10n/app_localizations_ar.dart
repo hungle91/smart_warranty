@@ -3432,4 +3432,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'ليس الآن';
+
+  @override
+  String get notifRepairTitle => 'ضمان الإصلاح ينتهي قريبًا';
+
+  @override
+  String get notifRepairTitleToday => 'ضمان الإصلاح ينتهي اليوم';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: الإصلاح مشمول بالضمان حتى $date.';
+  }
+
+  @override
+  String get repairRemindPro => 'احصل على تذكير مع Premium';
 }

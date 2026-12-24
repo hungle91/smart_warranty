@@ -25,6 +25,11 @@ class _Texts implements NotificationTexts {
   @override
   String hiddenReturnBody() => 'HRB';
   @override
+  String repairTitle(int daysLeft) => 'PT$daysLeft';
+  @override
+  String repairBody(String itemName, DateTime end) =>
+      'PB $itemName ${toEpochDay(end)}';
+  @override
   String hiddenTitle() => 'HT';
   @override
   String hiddenBody() => 'HB';
@@ -374,6 +379,43 @@ void main() {
     test('hides the item name when asked to', () {
       final n = plan([returns(3, end: today + 4)], hide: true).single;
       expect((n.title, n.body), ('HT', 'HRB'));
+    });
+  });
+
+  group('repair warranty', () {
+    ScheduledReminder repair(int offset, {int? end}) {
+      final last = end ?? today + 7;
+      final id = repairReminderId('r1', offset);
+      return ScheduledReminder(
+        reminder: Reminder(
+          id: id,
+          itemId: 'a',
+          type: ReminderType.repairWarranty,
+          dueDate: last - offset,
+          notificationId: stableNotificationId(id),
+          createdAt: created,
+          updatedAt: created,
+        ),
+        itemName: 'Item a',
+        warrantyEnd: today + 400,
+      );
+    }
+
+    test('names the repair warranty and its last day, with View and Done', () {
+      final n = plan([repair(7)]).single;
+      expect((n.title, n.body), ('PT7', 'PB Item a ${today + 7}'));
+      expect(n.payload, 'sw://item/a?r=repair%3Ar1%3A7');
+      expect(n.channel, NotificationChannelKind.warranty);
+      expect(n.actions, [NotificationAction.view, NotificationAction.done]);
+    });
+
+    test('stays out of the warranty group of the same day', () {
+      final planned = plan([
+        repair(0, end: today + 5),
+        reminder('b', 30, end: today + 35),
+        reminder('c', 30, end: today + 35),
+      ]);
+      expect(planned.where((n) => n.title == 'PT0'), hasLength(1));
     });
   });
 }

@@ -8,6 +8,7 @@ import '../../attachments/application/attachment_use_cases.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/domain/attachment_repository.dart';
 import '../../items/domain/money.dart';
+import '../../reminders/domain/reminder_sync.dart';
 import '../domain/repair.dart';
 import '../domain/repair_repository.dart';
 
@@ -17,6 +18,7 @@ class RepairController {
     required this.repairs,
     required this.attachments,
     required this.addAttachment,
+    required this.reminders,
     required this.clock,
     String Function()? newId,
   }) : _newId = newId ?? const Uuid().v4;
@@ -24,6 +26,7 @@ class RepairController {
   final RepairRepository repairs;
   final AttachmentRepository attachments;
   final AddAttachment addAttachment;
+  final ReminderSync reminders;
   final Clock clock;
   final String Function() _newId;
 
@@ -59,16 +62,29 @@ class RepairController {
             );
     final errors = validateRepair(edited, today: today);
     if (errors.isNotEmpty) return Err(ValidationFailure('repair', errors));
-    return repairs.save(edited);
+    final saved = await repairs.save(edited);
+    if (saved is Ok<Repair>) await _syncReminders(itemId);
+    return saved;
   }
 
-  /// Deletes the repair and its bills.
+  /// The repair is stored either way; the next launch syncs again.
+  Future<void> _syncReminders(String itemId) async {
+    try {
+      await reminders.syncItem(itemId);
+      await reminders.notifyChanged();
+    } on Object {
+      // Nothing to undo.
+    }
+  }
+
+  /// Deletes the repair, its bills and its warranty reminders.
   Future<Result<void>> delete(Repair repair) async {
     final deleted = await repairs.softDelete(repair.id);
     if (deleted is Err<void>) return deleted;
     for (final bill in await attachments.watchByEvent(repair.id).first) {
       await attachments.softDelete(bill.id);
     }
+    await _syncReminders(repair.itemId);
     return const Ok(null);
   }
 

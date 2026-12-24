@@ -50,15 +50,18 @@ void main() {
   late FakeRepairRepository repairs;
   late FakeAttachmentRepository files;
   late RepairController controller;
+  late FakeReminderSync sync;
 
   setUp(() {
     repairs = FakeRepairRepository();
     files = FakeAttachmentRepository(const []);
+    sync = FakeReminderSync();
     var ids = 0;
     controller = RepairController(
       repairs: repairs,
       attachments: files,
       addAttachment: _Add(files),
+      reminders: sync,
       clock: () => DateTime(2026, 12, 24, 9),
       newId: () => 'r${ids++}',
     );
@@ -154,5 +157,22 @@ void main() {
     expect(repairs.all.single.id, other.id);
     expect(files.ofEvent(repair.id), isEmpty);
     expect(files.ofEvent(other.id), hasLength(1));
+  });
+
+  test('saving and deleting bring the reminders of the item in line', () async {
+    final repair = (await save() as Ok<Repair>).value;
+    expect(sync.synced, ['i1']);
+    expect(sync.notified, 1);
+    await save(description: ' ');
+    expect(sync.synced, ['i1']);
+    await controller.delete(repair);
+    expect(sync.synced, ['i1', 'i1']);
+    expect(sync.notified, 2);
+  });
+
+  test('a failing sync does not lose the repair', () async {
+    sync.failing = true;
+    expect(await save(), isA<Ok<Repair>>());
+    expect(repairs.all, hasLength(1));
   });
 }

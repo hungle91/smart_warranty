@@ -5878,6 +5878,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get claimRecordRepairSkip;
+
+  /// No description provided for @notifRepairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair warranty ends soon'**
+  String get notifRepairTitle;
+
+  /// No description provided for @notifRepairTitleToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair warranty ends today'**
+  String get notifRepairTitleToday;
+
+  /// No description provided for @notifRepairBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: the repair is covered until {date}.'**
+  String notifRepairBody(String item, String date);
+
+  /// No description provided for @repairRemindPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminded with Premium'**
+  String get repairRemindPro;
 }
 
 class _AppLocalizationsDelegate

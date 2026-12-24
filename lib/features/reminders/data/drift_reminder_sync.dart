@@ -3,21 +3,52 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../../core/entitlements/entitlement_cache_store.dart';
+import '../../../core/entitlements/entitlement_service.dart';
+import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/utils/clock.dart';
 import '../../items/domain/dates.dart';
+import '../../service_history/domain/repair.dart' show repairEventType;
 import '../domain/reminder_planner.dart';
 import '../domain/reminder_settings.dart';
 import '../domain/reminder_sync.dart';
 import 'reminder_rows.dart';
 
-/// Brings the stored `WARRANTY_AUTO` and `RETURN_AUTO` reminders in line with
-/// what [planWarrantyReminders] and [planReturnReminders] want. Safe to run any
-/// number of times.
+/// Brings the stored `WARRANTY_AUTO`, `RETURN_AUTO` and `REPAIR_WARRANTY`
+/// reminders in line with what [planWarrantyReminders], [planReturnReminders]
+/// and [planRepairReminders] want. Safe to run any number of times.
 class DriftReminderSync implements ReminderSync {
-  DriftReminderSync(this._db, this._clock, {this.onSynced});
+  DriftReminderSync(
+    this._db,
+    this._clock, {
+    this.onSynced,
+    Future<bool> Function()? isPremium,
+  }) : _isPremiumNow = isPremium;
 
   final AppDatabase _db;
   final Clock _clock;
+
+  /// Repair warranty reminders are a Premium feature. Without this the
+  /// entitlement cache decides, as in the daily job, which has no
+  /// entitlement service.
+  final Future<bool> Function()? _isPremiumNow;
+
+  Future<bool> _isPremium() async {
+    final given = _isPremiumNow;
+    if (given != null) return given();
+    final cached = await EntitlementCacheStore(_db, _clock).read();
+    return cached != null &&
+        entitlementOfCache(cached, _clock()) == Entitlement.premium;
+  }
+
+  SimpleSelectStatement<$ServiceEventsTable, ServiceEventRow>
+  _repairWarranties() => _db.select(_db.serviceEvents)
+    ..where(
+      (t) =>
+          t.type.equals(repairEventType) &
+          t.deletedAt.isNull() &
+          t.repairWarrantyEnd.isNotNull(),
+    );
 
   /// Hook for the notification scheduler (S3.2), run after every committed
   /// sync.
@@ -34,7 +65,18 @@ class DriftReminderSync implements ReminderSync {
     final window =
         await (_returnWindows()..where((t) => t.itemId.equals(itemId)))
             .getSingleOrNull();
-    await _sync(itemId, item, window, existing, await _settings());
+    final repairs =
+        await (_repairWarranties()..where((t) => t.itemId.equals(itemId)))
+            .get();
+    await _sync(
+      itemId,
+      item,
+      window,
+      repairs,
+      existing,
+      await _settings(),
+      await _isPremium(),
+    );
   });
 
   SimpleSelectStatement<$CoveragesTable, CoverageRow> _returnWindows() =>
@@ -66,13 +108,20 @@ class DriftReminderSync implements ReminderSync {
                 .get())
           c.itemId: c,
       };
+      final repairs = <String, List<ServiceEventRow>>{};
+      for (final r in await _repairWarranties().get()) {
+        repairs.putIfAbsent(r.itemId, () => []).add(r);
+      }
+      final isPremium = await _isPremium();
       for (final item in await _db.select(_db.items).get()) {
         await _sync(
           item.id,
           item,
           windows[item.id],
+          repairs[item.id] ?? const [],
           byItem[item.id] ?? const [],
           settings,
+          isPremium,
         );
       }
     });
@@ -95,8 +144,10 @@ class DriftReminderSync implements ReminderSync {
     String itemId,
     ItemRow? item,
     CoverageRow? returnWindow,
+    List<ServiceEventRow> repairs,
     List<ReminderRow> existing,
     ReminderSettings settings,
+    bool isPremium,
   ) async {
     final now = _clock();
     final enabled =
@@ -121,6 +172,15 @@ class DriftReminderSync implements ReminderSync {
         coverageId: returnWindow?.id,
         returnEnd: returnWindow?.endDate,
         enabled: enabled,
+        timeOfDay: settings.timeOfDay,
+        today: toEpochDay(now),
+        now: now.toUtc(),
+        existing: known,
+      ),
+      planRepairReminders(
+        itemId: itemId,
+        warrantyEnds: {for (final r in repairs) r.id: r.repairWarrantyEnd!},
+        enabled: enabled && isPremium,
         timeOfDay: settings.timeOfDay,
         today: toEpochDay(now),
         now: now.toUtc(),

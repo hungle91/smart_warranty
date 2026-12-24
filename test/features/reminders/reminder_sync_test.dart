@@ -278,4 +278,116 @@ void main() {
     sync.onSynced = () async => throw StateError('no plugin');
     expect(await save(draft()), isA<Ok<Item>>());
   });
+
+  group('repair warranty', () {
+    var premium = true;
+
+    setUp(() {
+      premium = true;
+      sync = DriftReminderSync(db, clock, isPremium: () async => premium);
+    });
+
+    int day(int y, int m, int d) =>
+        DateTime.utc(y, m, d).millisecondsSinceEpoch ~/ 86400000;
+
+    Future<String> item({bool reminders = true}) async =>
+        ok(await save(draft(reminders: reminders))).id;
+
+    Future<void> repair(
+      String id,
+      String itemId, {
+      int? warrantyEnd,
+      int? deletedAt,
+      String type = 'REPAIR',
+    }) => db
+        .into(db.serviceEvents)
+        .insertOnConflictUpdate(
+          ServiceEventsCompanion.insert(
+            id: id,
+            itemId: itemId,
+            type: type,
+            eventDate: day(2026, 6, 1),
+            repairWarrantyEnd: Value(warrantyEnd),
+            deletedAt: Value(deletedAt),
+            createdAt: 1,
+            updatedAt: 1,
+          ),
+        );
+
+    Future<Map<String, int>> repairDays() async => {
+      for (final r in await db.select(db.reminders).get())
+        if (r.type == 'REPAIR_WARRANTY') r.id: r.dueDate,
+    };
+
+    test(
+      'a repair with a warranty gets reminders 7 and 0 days ahead',
+      () async {
+        final id = await item();
+        await repair('r1', id, warrantyEnd: day(2026, 9, 1));
+        await repair('r2', id);
+        await sync.syncItem(id);
+        expect(await repairDays(), {
+          'repair:r1:7': day(2026, 8, 25),
+          'repair:r1:0': day(2026, 9, 1),
+        });
+      },
+    );
+
+    test('Free has none, and they come and go with Premium', () async {
+      final id = await item();
+      await repair('r1', id, warrantyEnd: day(2026, 9, 1));
+      premium = false;
+      await sync.syncAll();
+      expect(await repairDays(), isEmpty);
+      premium = true;
+      await sync.syncAll();
+      expect(await repairDays(), hasLength(2));
+      premium = false;
+      await sync.syncAll();
+      expect(await repairDays(), isEmpty);
+    });
+
+    test(
+      'a deleted repair, a cleared warranty and a claim leave none',
+      () async {
+        final id = await item();
+        await repair('r1', id, warrantyEnd: day(2026, 9, 1));
+        await repair('r2', id, warrantyEnd: day(2026, 9, 1));
+        await repair('c1', id, warrantyEnd: day(2026, 9, 1), type: 'CLAIM');
+        await sync.syncItem(id);
+        expect(await repairDays(), hasLength(4));
+
+        await repair('r1', id, warrantyEnd: day(2026, 9, 1), deletedAt: 5);
+        await repair('r2', id);
+        await sync.syncItem(id);
+        expect(await repairDays(), isEmpty);
+      },
+    );
+
+    test('follows the reminder switch of the item', () async {
+      final id = await item(reminders: false);
+      await repair('r1', id, warrantyEnd: day(2026, 9, 1));
+      await sync.syncItem(id);
+      expect(await repairDays(), isEmpty);
+    });
+
+    test('with no entitlement service the cache decides', () async {
+      sync = DriftReminderSync(db, clock);
+      final id = await item();
+      await repair('r1', id, warrantyEnd: day(2026, 9, 1));
+      await sync.syncItem(id);
+      expect(await repairDays(), isEmpty);
+
+      await db
+          .into(db.entitlementCache)
+          .insert(
+            EntitlementCacheCompanion.insert(
+              isPremium: true,
+              updatedAt: now.millisecondsSinceEpoch,
+            ),
+          );
+      await sync.syncItem(id);
+      expect(await repairDays(), hasLength(2));
+    });
+  });
 }

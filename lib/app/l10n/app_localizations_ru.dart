@@ -3447,4 +3447,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'Не сейчас';
+
+  @override
+  String get notifRepairTitle => 'Гарантия на ремонт скоро закончится';
+
+  @override
+  String get notifRepairTitleToday =>
+      'Гарантия на ремонт заканчивается сегодня';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: гарантия на ремонт действует до $date.';
+  }
+
+  @override
+  String get repairRemindPro => 'Напоминания доступны в Premium';
 }

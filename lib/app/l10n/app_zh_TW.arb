@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "刪除這次維修及其單據？",
   "claimRecordRepairTitle": "要記錄這次維修嗎？",
   "claimRecordRepairBody": "把這次維修的日期、費用和單據與物品保存在一起。",
-  "claimRecordRepairSkip": "以後再說"
+  "claimRecordRepairSkip": "以後再說",
+  "notifRepairTitle": "維修保固即將到期",
+  "notifRepairTitleToday": "維修保固今天到期",
+  "notifRepairBody": "{item}：維修保固至 {date}。",
+  "repairRemindPro": "升級 Premium 取得提醒"
 }

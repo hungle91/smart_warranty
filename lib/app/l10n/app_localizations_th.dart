@@ -3401,4 +3401,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'ไว้ทีหลัง';
+
+  @override
+  String get notifRepairTitle => 'การรับประกันงานซ่อมใกล้หมด';
+
+  @override
+  String get notifRepairTitleToday => 'การรับประกันงานซ่อมหมดวันนี้';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: งานซ่อมรับประกันถึง $date';
+  }
+
+  @override
+  String get repairRemindPro => 'รับการเตือนด้วย Premium';
 }

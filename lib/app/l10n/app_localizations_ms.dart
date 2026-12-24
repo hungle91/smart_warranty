@@ -3430,4 +3430,18 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get claimRecordRepairSkip => 'Bukan sekarang';
+
+  @override
+  String get notifRepairTitle => 'Waranti pembaikan hampir tamat';
+
+  @override
+  String get notifRepairTitleToday => 'Waranti pembaikan tamat hari ini';
+
+  @override
+  String notifRepairBody(String item, String date) {
+    return '$item: pembaikan dilindungi hingga $date.';
+  }
+
+  @override
+  String get repairRemindPro => 'Dapatkan peringatan dengan Premium';
 }

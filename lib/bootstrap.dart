@@ -26,6 +26,7 @@ import 'core/db/db_snapshots.dart';
 import 'core/db/open_database.dart';
 import 'core/entitlements/entitlement_cache_store.dart';
 import 'core/entitlements/entitlement_service.dart';
+import 'core/entitlements/feature_gate.dart';
 import 'core/entitlements/providers.dart';
 import 'core/entitlements/purchases_gateway.dart';
 import 'core/entitlements/revenuecat_gateway.dart';
@@ -142,7 +143,11 @@ Future<void> bootstrap() async {
     apiKey: Env.revenueCatApiKey,
   );
   await entitlements.loadCached();
-  final reminderSync = DriftReminderSync(db, DateTime.now);
+  final reminderSync = DriftReminderSync(
+    db,
+    DateTime.now,
+    isPremium: () async => entitlements.current == Entitlement.premium,
+  );
   late final ProviderContainer container;
   Future<void> openLink(String? payload) async {
     if (container.read(lockControllerProvider).locked) {
@@ -197,13 +202,17 @@ Future<void> bootstrap() async {
       // Search keys are repaired on the next launch.
     }
   });
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
+  Future<void> syncReminders() async {
     try {
       await reminderSync.syncAll();
     } on Object {
       // Reminders are rebuilt on the next launch or the next item save.
     }
-  });
+  }
+
+  WidgetsBinding.instance.addPostFrameCallback((_) => syncReminders());
+  // Repair warranty reminders come and go with Premium.
+  entitlements.stream.listen((_) => syncReminders());
   WidgetsBinding.instance.addPostFrameCallback((_) async {
     try {
       final launch = await gateway.launchedFromNotification();

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
 import 'package:smart_warranty/features/service_history/domain/repair.dart';
 import 'package:smart_warranty/features/service_history/domain/repair_repository.dart';
 
@@ -61,4 +62,22 @@ class FakeRepairRepository implements RepairRepository {
     _changes.add(null);
     return const Ok(null);
   }
+}
+
+class FakeReminderSync implements ReminderSync {
+  final synced = <String>[];
+  var notified = 0;
+  var failing = false;
+
+  @override
+  Future<void> syncItem(String itemId) async {
+    if (failing) throw StateError('database is locked');
+    synced.add(itemId);
+  }
+
+  @override
+  Future<void> syncAll() async {}
+
+  @override
+  Future<void> notifyChanged() async => notified++;
 }

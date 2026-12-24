@@ -189,17 +189,12 @@ class EntitlementService {
   }
 
   Entitlement _fromCache(PremiumSnapshot s) {
-    if (!s.isPremium) return Entitlement.free;
     final now = _clock();
     final cachedAt = s.cachedAt;
-    if (cachedAt != null && now.isBefore(cachedAt)) {
-      // Turning the clock back would otherwise stretch the cache forever.
+    if (s.isPremium && cachedAt != null && now.isBefore(cachedAt)) {
       _log.warning('clock is before the last cache write, cache ignored');
-      return Entitlement.free;
     }
-    final end = s.expiresAt;
-    final valid = end == null || !now.isAfter(end.add(premiumGrace));
-    return valid ? Entitlement.premium : Entitlement.free;
+    return entitlementOfCache(s, now);
   }
 
   void _set(Entitlement next) {
@@ -207,4 +202,17 @@ class EntitlementService {
     _current = next;
     if (!_changes.isClosed) _changes.add(next);
   }
+}
+
+/// What a cached snapshot is worth at [now]. Code with no
+/// [EntitlementService], such as the daily job, reads the cache through this.
+Entitlement entitlementOfCache(PremiumSnapshot s, DateTime now) {
+  if (!s.isPremium) return Entitlement.free;
+  final cachedAt = s.cachedAt;
+  // Turning the clock back would otherwise stretch the cache forever.
+  if (cachedAt != null && now.isBefore(cachedAt)) return Entitlement.free;
+  final end = s.expiresAt;
+  return end == null || !now.isAfter(end.add(premiumGrace))
+      ? Entitlement.premium
+      : Entitlement.free;
 }

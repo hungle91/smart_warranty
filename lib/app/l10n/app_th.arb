@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "ลบการซ่อมนี้และใบเสร็จของมันหรือไม่",
   "claimRecordRepairTitle": "บันทึกการซ่อมไหม",
   "claimRecordRepairBody": "เก็บวันที่ ค่าใช้จ่าย และใบเสร็จของการซ่อมนี้ไว้กับรายการสิ่งของ",
-  "claimRecordRepairSkip": "ไว้ทีหลัง"
+  "claimRecordRepairSkip": "ไว้ทีหลัง",
+  "notifRepairTitle": "การรับประกันงานซ่อมใกล้หมด",
+  "notifRepairTitleToday": "การรับประกันงานซ่อมหมดวันนี้",
+  "notifRepairBody": "{item}: งานซ่อมรับประกันถึง {date}",
+  "repairRemindPro": "รับการเตือนด้วย Premium"
 }

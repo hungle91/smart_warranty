@@ -27,6 +27,11 @@ class _Texts implements NotificationTexts {
   @override
   String hiddenReturnBody() => 'hidden return';
   @override
+  String repairTitle(int daysLeft) => 'PT$daysLeft';
+  @override
+  String repairBody(String itemName, DateTime end) =>
+      'PB $itemName ${toEpochDay(end)}';
+  @override
   String hiddenTitle() => 'HT';
   @override
   String hiddenBody() => 'HB';

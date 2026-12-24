@@ -30,6 +30,8 @@ abstract interface class NotificationTexts {
   String returnTitle(int daysLeft);
   String returnBody(String itemName, DateTime end);
   String hiddenReturnBody();
+  String repairTitle(int daysLeft);
+  String repairBody(String itemName, DateTime end);
   String hiddenTitle();
   String hiddenBody();
   String hiddenCustomBody();
@@ -284,6 +286,25 @@ List<PlannedNotification> _notificationsOf(
           body: hideItemName
               ? texts.hiddenReturnBody()
               : texts.returnBody(d.source.itemName, fromEpochDay(end)),
+          payload: r.itemId == null
+              ? remindersPayload
+              : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}',
+          channel: NotificationChannelKind.warranty,
+          actions: const [NotificationAction.view, NotificationAction.done],
+        ),
+      );
+    } else if (r.type == ReminderType.repairWarranty) {
+      final end = repairWarrantyEndOf(r);
+      planned.add(
+        PlannedNotification(
+          id: r.notificationId,
+          fireAt: d.fireAt,
+          title: hideItemName
+              ? texts.hiddenTitle()
+              : texts.repairTitle(end - d.day),
+          body: hideItemName
+              ? texts.hiddenBody()
+              : texts.repairBody(d.source.itemName, fromEpochDay(end)),
           payload: r.itemId == null
               ? remindersPayload
               : 'sw://item/${r.itemId}?r=${Uri.encodeQueryComponent(r.id)}',

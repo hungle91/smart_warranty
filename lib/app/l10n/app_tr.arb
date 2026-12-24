@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "Bu onarım ve faturaları silinsin mi?",
   "claimRecordRepairTitle": "Onarım kaydedilsin mi?",
   "claimRecordRepairBody": "Bu onarımın tarihini, ücretini ve faturasını eşyayla birlikte saklayın.",
-  "claimRecordRepairSkip": "Şimdi değil"
+  "claimRecordRepairSkip": "Şimdi değil",
+  "notifRepairTitle": "Onarım garantisi yakında bitiyor",
+  "notifRepairTitleToday": "Onarım garantisi bugün bitiyor",
+  "notifRepairBody": "{item}: onarım {date} tarihine kadar garantili.",
+  "repairRemindPro": "Premium ile hatırlatma alın"
 }

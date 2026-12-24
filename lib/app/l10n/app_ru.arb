@@ -976,5 +976,9 @@
   "repairDeleteConfirm": "Удалить этот ремонт и его счета?",
   "claimRecordRepairTitle": "Записать ремонт?",
   "claimRecordRepairBody": "Храните дату, стоимость и счёт этого ремонта вместе с вещью.",
-  "claimRecordRepairSkip": "Не сейчас"
+  "claimRecordRepairSkip": "Не сейчас",
+  "notifRepairTitle": "Гарантия на ремонт скоро закончится",
+  "notifRepairTitleToday": "Гарантия на ремонт заканчивается сегодня",
+  "notifRepairBody": "{item}: гарантия на ремонт действует до {date}.",
+  "repairRemindPro": "Напоминания доступны в Premium"
 }

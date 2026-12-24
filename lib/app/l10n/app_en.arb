@@ -2101,5 +2101,19 @@
   "repairDeleteConfirm": "Delete this repair and its bills?",
   "claimRecordRepairTitle": "Record the repair?",
   "claimRecordRepairBody": "Keep the date, the cost and the bill of this repair with the item.",
-  "claimRecordRepairSkip": "Not now"
+  "claimRecordRepairSkip": "Not now",
+  "notifRepairTitle": "Repair warranty ends soon",
+  "notifRepairTitleToday": "Repair warranty ends today",
+  "notifRepairBody": "{item}: the repair is covered until {date}.",
+  "@notifRepairBody": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repairRemindPro": "Get reminded with Premium"
 }
