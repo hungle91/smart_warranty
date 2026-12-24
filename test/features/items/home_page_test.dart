@@ -57,6 +57,7 @@ void main() {
     Map<String, String> savedSettings = const {},
     Map<String, String> storeValues = const {},
     FakeAttachmentBackend? attachments,
+    DateTime Function()? clock,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -78,7 +79,7 @@ void main() {
         ),
       ),
       initialSettingsProvider.overrideWithValue(savedSettings),
-      clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
+      clockProvider.overrideWithValue(clock ?? () => DateTime(2026, 6, 15, 9)),
     ];
     await tester.pumpWidget(
       ProviderScope(
@@ -170,6 +171,26 @@ void main() {
     expect(find.byTooltip('Cài đặt'), findsNothing);
     // 800 dp window: 40 dp reading-width margin plus the 16 dp padding.
     expect(tester.getTopLeft(find.text('Chào buổi sáng')).dx, 56);
+  });
+
+  testWidgets('the date and greeting move on while the app stays open', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 6, 15, 23, 30);
+    await pumpHome(tester, clock: () => now);
+    expect(find.text('Thứ Hai, 15/6'), findsOneWidget);
+    expect(find.text('Chào buổi tối'), findsOneWidget);
+
+    now = DateTime(2026, 6, 16, 0, 0, 1);
+    await tester.pump(const Duration(minutes: 30, seconds: 1));
+    expect(find.text('Thứ Ba, 16/6'), findsOneWidget);
+
+    now = DateTime(2026, 6, 16, 9);
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(find.text('Chào buổi sáng'), findsOneWidget);
   });
 
   test('greeting follows the hour of the day', () {
