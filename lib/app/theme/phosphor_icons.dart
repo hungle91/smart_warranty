@@ -532,4 +532,10 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const listChecks = IconData(
+    0xeadc,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
 }

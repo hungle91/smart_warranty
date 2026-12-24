@@ -1076,7 +1076,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: check it today';
   }
 
   @override
@@ -1086,7 +1086,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: warranty ends on $date ($days days left)';
+    return '$item: warranty ends on $date ($days days left). Check it before then?';
   }
 
   @override
@@ -3157,4 +3157,123 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setDigestHint =>
       'On the 1st, skipped when there is nothing to report';
+
+  @override
+  String get checkupTitle => 'Check before the warranty ends';
+
+  @override
+  String get checkupOk => 'OK';
+
+  @override
+  String get checkupProblem => 'Problem';
+
+  @override
+  String get checkupAllGood => 'All good';
+
+  @override
+  String get checkupHint => 'Answer every point to finish.';
+
+  @override
+  String get checkupClaim => 'Claim the warranty';
+
+  @override
+  String get checkupContactSeller =>
+      'Contact the shop where you bought it and bring any purchase papers you still have.';
+
+  @override
+  String get checkupDisclaimer =>
+      'These are suggestions for your own check. They do not replace a technician or the maker\'s warranty terms. Do not open the device.';
+
+  @override
+  String get checkupAllGoodSnack => 'Everything looks good';
+
+  @override
+  String get notifActionCheck => 'Check';
+
+  @override
+  String get checkScreen => 'The screen has no dead pixels, lines or stains';
+
+  @override
+  String get checkTvSpeakers => 'The speakers are clear, without crackling';
+
+  @override
+  String get checkTvPorts => 'The HDMI and USB ports detect devices';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi stays connected';
+
+  @override
+  String get checkTvRemote => 'The remote and buttons work';
+
+  @override
+  String get checkTouch => 'Touch responds in every corner';
+
+  @override
+  String get checkBattery => 'The battery does not drain fast or swell';
+
+  @override
+  String get checkCharging => 'It charges steadily';
+
+  @override
+  String get checkSoundAndCamera => 'The speaker, microphone and camera work';
+
+  @override
+  String get checkKeyboard => 'The keyboard and touchpad work';
+
+  @override
+  String get checkLaptopPorts => 'Charging and all ports work';
+
+  @override
+  String get checkLaptopHeat => 'The fan is quiet and it does not overheat';
+
+  @override
+  String get checkCooling => 'It cools quickly and evenly';
+
+  @override
+  String get checkDripping => 'The indoor unit does not drip water';
+
+  @override
+  String get checkNoise => 'There is no unusual noise or vibration';
+
+  @override
+  String get checkSmell => 'There is no unusual smell';
+
+  @override
+  String get checkAcRemote => 'The remote and all modes work';
+
+  @override
+  String get checkWashCycle => 'It washes, rinses and spins to the end';
+
+  @override
+  String get checkWaterLeak => 'There is no water leak';
+
+  @override
+  String get checkDoorSeal => 'The door and its seal close tightly';
+
+  @override
+  String get checkControls => 'The buttons and control panel work';
+
+  @override
+  String get checkFridgeCold => 'The fridge and freezer are cold enough';
+
+  @override
+  String get checkFrost => 'There is no unusual water or frost build-up';
+
+  @override
+  String get checkLightAndPanel => 'The light and control panel work';
+
+  @override
+  String get checkLikeNew => 'It works as well as when it was new';
+
+  @override
+  String get checkDamage => 'Nothing is cracked, loose or bent';
+
+  @override
+  String get checkMovingParts => 'Buttons, locks and moving parts work';
+
+  @override
+  String get checkUnusualSigns => 'There is no unusual noise, smell or heat';
+
+  @override
+  String get checkAccessories => 'The accessories that came with it still work';
 }

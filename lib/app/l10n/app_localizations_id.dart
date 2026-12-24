@@ -1069,7 +1069,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: periksa hari ini';
   }
 
   @override
@@ -1079,7 +1079,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: garansi berakhir pada $date (sisa $days hari)';
+    return '$item: garansi berakhir pada $date (sisa $days hari). Periksa sebelum itu?';
   }
 
   @override
@@ -3100,4 +3100,126 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get setDigestHint =>
       'Setiap tanggal 1, dilewati jika tidak ada yang perlu dilaporkan';
+
+  @override
+  String get checkupTitle => 'Periksa sebelum garansi berakhir';
+
+  @override
+  String get checkupOk => 'Baik';
+
+  @override
+  String get checkupProblem => 'Ada masalah';
+
+  @override
+  String get checkupAllGood => 'Semua baik';
+
+  @override
+  String get checkupHint => 'Jawab semua poin untuk menyelesaikan.';
+
+  @override
+  String get checkupClaim => 'Klaim garansi';
+
+  @override
+  String get checkupContactSeller =>
+      'Hubungi toko tempat Anda membelinya dan bawa dokumen pembelian yang masih ada.';
+
+  @override
+  String get checkupDisclaimer =>
+      'Ini adalah saran untuk pemeriksaan sendiri. Ini tidak menggantikan teknisi atau ketentuan garansi produsen. Jangan membongkar perangkat.';
+
+  @override
+  String get checkupAllGoodSnack => 'Semuanya terlihat baik';
+
+  @override
+  String get notifActionCheck => 'Periksa';
+
+  @override
+  String get checkScreen =>
+      'Layar tidak memiliki piksel mati, garis, atau noda';
+
+  @override
+  String get checkTvSpeakers => 'Speaker jernih, tidak kresek';
+
+  @override
+  String get checkTvPorts => 'Port HDMI dan USB mendeteksi perangkat';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi tetap tersambung';
+
+  @override
+  String get checkTvRemote => 'Remote dan tombol berfungsi';
+
+  @override
+  String get checkTouch => 'Layar sentuh merespons di setiap sudut';
+
+  @override
+  String get checkBattery => 'Baterai tidak cepat habis atau menggembung';
+
+  @override
+  String get checkCharging => 'Pengisian daya stabil';
+
+  @override
+  String get checkSoundAndCamera => 'Speaker, mikrofon, dan kamera berfungsi';
+
+  @override
+  String get checkKeyboard => 'Keyboard dan touchpad berfungsi';
+
+  @override
+  String get checkLaptopPorts => 'Pengisian daya dan semua port berfungsi';
+
+  @override
+  String get checkLaptopHeat => 'Kipas tidak berisik dan tidak terlalu panas';
+
+  @override
+  String get checkCooling => 'Cepat dingin dan merata';
+
+  @override
+  String get checkDripping => 'Unit dalam ruangan tidak meneteskan air';
+
+  @override
+  String get checkNoise => 'Tidak ada suara atau getaran yang tidak biasa';
+
+  @override
+  String get checkSmell => 'Tidak ada bau yang tidak biasa';
+
+  @override
+  String get checkAcRemote => 'Remote dan semua mode berfungsi';
+
+  @override
+  String get checkWashCycle => 'Mencuci, membilas, dan memeras sampai selesai';
+
+  @override
+  String get checkWaterLeak => 'Tidak ada kebocoran air';
+
+  @override
+  String get checkDoorSeal => 'Pintu dan karetnya menutup rapat';
+
+  @override
+  String get checkControls => 'Tombol dan panel kontrol berfungsi';
+
+  @override
+  String get checkFridgeCold => 'Kulkas dan freezer cukup dingin';
+
+  @override
+  String get checkFrost =>
+      'Tidak ada penumpukan air atau bunga es yang tidak biasa';
+
+  @override
+  String get checkLightAndPanel => 'Lampu dan panel kontrol berfungsi';
+
+  @override
+  String get checkLikeNew => 'Berfungsi sebaik saat masih baru';
+
+  @override
+  String get checkDamage => 'Tidak ada yang retak, longgar, atau bengkok';
+
+  @override
+  String get checkMovingParts => 'Tombol, kunci, dan bagian bergerak berfungsi';
+
+  @override
+  String get checkUnusualSigns =>
+      'Tidak ada suara, bau, atau panas yang tidak biasa';
+
+  @override
+  String get checkAccessories => 'Aksesori bawaannya masih berfungsi';
 }

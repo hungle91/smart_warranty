@@ -1037,7 +1037,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item：请在今天检查';
   }
 
   @override
@@ -1047,7 +1047,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item：保修将于 $date 结束（还剩 $days 天）';
+    return '$item：保修将于 $date 结束（还剩 $days 天）。要在此之前检查一下吗？';
   }
 
   @override
@@ -2981,6 +2981,123 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get setDigestHint => '每月 1 日发送，没有内容时跳过';
+
+  @override
+  String get checkupTitle => '保修结束前检查';
+
+  @override
+  String get checkupOk => '正常';
+
+  @override
+  String get checkupProblem => '有问题';
+
+  @override
+  String get checkupAllGood => '一切正常';
+
+  @override
+  String get checkupHint => '回答所有项目后即可完成。';
+
+  @override
+  String get checkupClaim => '申请保修';
+
+  @override
+  String get checkupContactSeller => '请联系购买的商店，并带上您还保留的购买凭证。';
+
+  @override
+  String get checkupDisclaimer => '这些建议供您自行检查，不能代替专业技师或厂商的保修条款。请勿拆开设备。';
+
+  @override
+  String get checkupAllGoodSnack => '一切看起来正常';
+
+  @override
+  String get notifActionCheck => '检查';
+
+  @override
+  String get checkScreen => '屏幕没有坏点、线条或色斑';
+
+  @override
+  String get checkTvSpeakers => '扬声器声音清晰，没有杂音';
+
+  @override
+  String get checkTvPorts => 'HDMI 和 USB 接口能识别设备';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi 连接稳定';
+
+  @override
+  String get checkTvRemote => '遥控器和按键正常';
+
+  @override
+  String get checkTouch => '屏幕各个角落触控灵敏';
+
+  @override
+  String get checkBattery => '电池没有掉电过快或鼓包';
+
+  @override
+  String get checkCharging => '充电稳定';
+
+  @override
+  String get checkSoundAndCamera => '扬声器、麦克风和摄像头正常';
+
+  @override
+  String get checkKeyboard => '键盘和触控板正常';
+
+  @override
+  String get checkLaptopPorts => '充电和所有接口正常';
+
+  @override
+  String get checkLaptopHeat => '风扇安静，没有过热';
+
+  @override
+  String get checkCooling => '制冷快速且均匀';
+
+  @override
+  String get checkDripping => '室内机不滴水';
+
+  @override
+  String get checkNoise => '没有异常噪音或振动';
+
+  @override
+  String get checkSmell => '没有异味';
+
+  @override
+  String get checkAcRemote => '遥控器和所有模式正常';
+
+  @override
+  String get checkWashCycle => '洗涤、漂洗和脱水能完整结束';
+
+  @override
+  String get checkWaterLeak => '没有漏水';
+
+  @override
+  String get checkDoorSeal => '门和密封条关闭严密';
+
+  @override
+  String get checkControls => '按键和控制面板正常';
+
+  @override
+  String get checkFridgeCold => '冷藏室和冷冻室温度够低';
+
+  @override
+  String get checkFrost => '没有异常积水或结霜';
+
+  @override
+  String get checkLightAndPanel => '照明和控制面板正常';
+
+  @override
+  String get checkLikeNew => '使用效果和新买时一样';
+
+  @override
+  String get checkDamage => '没有开裂、松动或变形';
+
+  @override
+  String get checkMovingParts => '按键、锁和活动部件正常';
+
+  @override
+  String get checkUnusualSigns => '没有异常噪音、气味或发热';
+
+  @override
+  String get checkAccessories => '随附配件仍可使用';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4025,7 +4142,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item：請在今天檢查';
   }
 
   @override
@@ -4035,7 +4152,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item：保固將於 $date 到期（剩 $days 天）';
+    return '$item：保固將於 $date 到期（剩 $days 天）。要在那之前檢查一下嗎？';
   }
 
   @override
@@ -5972,4 +6089,121 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get setDigestHint => '每月 1 日傳送，沒有內容時略過';
+
+  @override
+  String get checkupTitle => '保固到期前檢查';
+
+  @override
+  String get checkupOk => '正常';
+
+  @override
+  String get checkupProblem => '有問題';
+
+  @override
+  String get checkupAllGood => '一切正常';
+
+  @override
+  String get checkupHint => '回答所有項目後即可完成。';
+
+  @override
+  String get checkupClaim => '申請保固';
+
+  @override
+  String get checkupContactSeller => '請聯絡購買的商店，並帶上您還保留的購買憑證。';
+
+  @override
+  String get checkupDisclaimer => '這些建議供您自行檢查，不能取代專業技師或原廠的保固條款。請勿拆開裝置。';
+
+  @override
+  String get checkupAllGoodSnack => '一切看起來正常';
+
+  @override
+  String get notifActionCheck => '檢查';
+
+  @override
+  String get checkScreen => '螢幕沒有壞點、線條或色斑';
+
+  @override
+  String get checkTvSpeakers => '喇叭聲音清晰，沒有雜音';
+
+  @override
+  String get checkTvPorts => 'HDMI 和 USB 連接埠能辨識裝置';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi 連線穩定';
+
+  @override
+  String get checkTvRemote => '遙控器和按鍵正常';
+
+  @override
+  String get checkTouch => '螢幕各個角落觸控靈敏';
+
+  @override
+  String get checkBattery => '電池沒有耗電過快或膨脹';
+
+  @override
+  String get checkCharging => '充電穩定';
+
+  @override
+  String get checkSoundAndCamera => '喇叭、麥克風和相機正常';
+
+  @override
+  String get checkKeyboard => '鍵盤和觸控板正常';
+
+  @override
+  String get checkLaptopPorts => '充電和所有連接埠正常';
+
+  @override
+  String get checkLaptopHeat => '風扇安靜，沒有過熱';
+
+  @override
+  String get checkCooling => '冷房快速且均勻';
+
+  @override
+  String get checkDripping => '室內機不滴水';
+
+  @override
+  String get checkNoise => '沒有異常噪音或震動';
+
+  @override
+  String get checkSmell => '沒有異味';
+
+  @override
+  String get checkAcRemote => '遙控器和所有模式正常';
+
+  @override
+  String get checkWashCycle => '洗滌、清洗和脫水能完整結束';
+
+  @override
+  String get checkWaterLeak => '沒有漏水';
+
+  @override
+  String get checkDoorSeal => '門和密封條關閉緊密';
+
+  @override
+  String get checkControls => '按鍵和控制面板正常';
+
+  @override
+  String get checkFridgeCold => '冷藏室和冷凍室溫度夠低';
+
+  @override
+  String get checkFrost => '沒有異常積水或結霜';
+
+  @override
+  String get checkLightAndPanel => '照明和控制面板正常';
+
+  @override
+  String get checkLikeNew => '使用起來和新買時一樣';
+
+  @override
+  String get checkDamage => '沒有裂開、鬆動或變形';
+
+  @override
+  String get checkMovingParts => '按鍵、鎖和活動零件正常';
+
+  @override
+  String get checkUnusualSigns => '沒有異常噪音、氣味或發熱';
+
+  @override
+  String get checkAccessories => '隨附配件仍可使用';
 }

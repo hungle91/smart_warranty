@@ -9,6 +9,7 @@ import '../core/widgets/reading_width.dart';
 import '../features/attachments/presentation/attachment_viewer_page.dart';
 import '../features/backup/presentation/backup_wizard_page.dart';
 import '../features/backup/presentation/restore_wizard_page.dart';
+import '../features/checkup/presentation/checkup_page.dart';
 import '../features/csv/presentation/csv_export_page.dart';
 import '../features/csv/presentation/csv_import_page.dart';
 import '../features/gallery/design_gallery.dart';
@@ -227,6 +228,11 @@ GoRouter createRouter({
       path: '/item/:id/reminders',
       builder: (context, state) =>
           RemindersPage(itemId: state.pathParameters['id']!),
+    ),
+    _reading(
+      path: '/item/:id/checkup',
+      builder: (context, state) =>
+          CheckupPage(itemId: state.pathParameters['id']!),
     ),
     _reading(
       path: '/item/:id/support',

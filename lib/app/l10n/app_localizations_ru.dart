@@ -1090,7 +1090,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: проверьте сегодня';
   }
 
   @override
@@ -1100,7 +1100,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: гарантия заканчивается $date (осталось дней: $days)';
+    return '$item: гарантия заканчивается $date (осталось дней: $days). Проверить до этого срока?';
   }
 
   @override
@@ -3119,4 +3119,123 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get setDigestHint =>
       '1-го числа; пропускается, если сообщать не о чем';
+
+  @override
+  String get checkupTitle => 'Проверка до конца гарантии';
+
+  @override
+  String get checkupOk => 'В порядке';
+
+  @override
+  String get checkupProblem => 'Проблема';
+
+  @override
+  String get checkupAllGood => 'Всё в порядке';
+
+  @override
+  String get checkupHint => 'Ответьте на все пункты, чтобы завершить.';
+
+  @override
+  String get checkupClaim => 'Обратиться по гарантии';
+
+  @override
+  String get checkupContactSeller =>
+      'Обратитесь в магазин, где вы купили вещь, и возьмите сохранившиеся документы о покупке.';
+
+  @override
+  String get checkupDisclaimer =>
+      'Это подсказки для самостоятельной проверки. Они не заменяют мастера и условия гарантии производителя. Не разбирайте устройство.';
+
+  @override
+  String get checkupAllGoodSnack => 'Всё выглядит хорошо';
+
+  @override
+  String get notifActionCheck => 'Проверить';
+
+  @override
+  String get checkScreen => 'На экране нет битых пикселей, полос и пятен';
+
+  @override
+  String get checkTvSpeakers => 'Динамики звучат чисто, без треска';
+
+  @override
+  String get checkTvPorts => 'Порты HDMI и USB распознают устройства';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi не теряет соединение';
+
+  @override
+  String get checkTvRemote => 'Пульт и кнопки работают';
+
+  @override
+  String get checkTouch => 'Сенсор реагирует в каждом углу';
+
+  @override
+  String get checkBattery => 'Батарея не разряжается быстро и не вздулась';
+
+  @override
+  String get checkCharging => 'Зарядка идёт стабильно';
+
+  @override
+  String get checkSoundAndCamera => 'Динамик, микрофон и камера работают';
+
+  @override
+  String get checkKeyboard => 'Клавиатура и тачпад работают';
+
+  @override
+  String get checkLaptopPorts => 'Зарядка и все порты работают';
+
+  @override
+  String get checkLaptopHeat => 'Вентилятор не шумит, перегрева нет';
+
+  @override
+  String get checkCooling => 'Охлаждает быстро и равномерно';
+
+  @override
+  String get checkDripping => 'Из внутреннего блока не капает вода';
+
+  @override
+  String get checkNoise => 'Нет необычного шума и вибрации';
+
+  @override
+  String get checkSmell => 'Нет необычного запаха';
+
+  @override
+  String get checkAcRemote => 'Пульт и все режимы работают';
+
+  @override
+  String get checkWashCycle => 'Стирка, полоскание и отжим проходят до конца';
+
+  @override
+  String get checkWaterLeak => 'Нет протечек воды';
+
+  @override
+  String get checkDoorSeal => 'Дверца и уплотнитель закрываются плотно';
+
+  @override
+  String get checkControls => 'Кнопки и панель управления работают';
+
+  @override
+  String get checkFridgeCold => 'В холодильнике и морозилке достаточно холодно';
+
+  @override
+  String get checkFrost => 'Нет необычного скопления воды или инея';
+
+  @override
+  String get checkLightAndPanel => 'Подсветка и панель управления работают';
+
+  @override
+  String get checkLikeNew => 'Работает так же хорошо, как новая вещь';
+
+  @override
+  String get checkDamage => 'Ничего не треснуло, не расшаталось и не погнулось';
+
+  @override
+  String get checkMovingParts => 'Кнопки, замки и подвижные части работают';
+
+  @override
+  String get checkUnusualSigns => 'Нет необычного шума, запаха и нагрева';
+
+  @override
+  String get checkAccessories => 'Аксессуары из комплекта ещё работают';
 }

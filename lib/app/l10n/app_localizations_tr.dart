@@ -1063,7 +1063,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: bugün kontrol edin';
   }
 
   @override
@@ -1073,7 +1073,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: garanti $date tarihinde bitiyor ($days gün kaldı)';
+    return '$item: garanti $date tarihinde bitiyor ($days gün kaldı). Öncesinde kontrol etmek ister misiniz?';
   }
 
   @override
@@ -3089,4 +3089,125 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setDigestHint => 'Ayın 1’inde; bildirilecek bir şey yoksa atlanır';
+
+  @override
+  String get checkupTitle => 'Garanti bitmeden kontrol edin';
+
+  @override
+  String get checkupOk => 'Sorun yok';
+
+  @override
+  String get checkupProblem => 'Sorun var';
+
+  @override
+  String get checkupAllGood => 'Her şey yolunda';
+
+  @override
+  String get checkupHint => 'Bitirmek için tüm maddeleri yanıtlayın.';
+
+  @override
+  String get checkupClaim => 'Garantiden yararlan';
+
+  @override
+  String get checkupContactSeller =>
+      'Satın aldığınız mağazayla iletişime geçin ve elinizdeki satın alma belgelerini götürün.';
+
+  @override
+  String get checkupDisclaimer =>
+      'Bunlar kendi kontrolünüz için önerilerdir. Teknisyenin veya üreticinin garanti koşullarının yerini tutmaz. Cihazın içini açmayın.';
+
+  @override
+  String get checkupAllGoodSnack => 'Her şey iyi görünüyor';
+
+  @override
+  String get notifActionCheck => 'Kontrol et';
+
+  @override
+  String get checkScreen => 'Ekranda ölü piksel, çizgi veya leke yok';
+
+  @override
+  String get checkTvSpeakers => 'Hoparlörler net, cızırtı yok';
+
+  @override
+  String get checkTvPorts => 'HDMI ve USB girişleri cihazları algılıyor';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi bağlantısı kopmuyor';
+
+  @override
+  String get checkTvRemote => 'Kumanda ve düğmeler çalışıyor';
+
+  @override
+  String get checkTouch => 'Dokunmatik her köşede yanıt veriyor';
+
+  @override
+  String get checkBattery => 'Pil hızlı bitmiyor ve şişmemiş';
+
+  @override
+  String get checkCharging => 'Şarj düzgün ilerliyor';
+
+  @override
+  String get checkSoundAndCamera => 'Hoparlör, mikrofon ve kamera çalışıyor';
+
+  @override
+  String get checkKeyboard => 'Klavye ve dokunmatik yüzey çalışıyor';
+
+  @override
+  String get checkLaptopPorts => 'Şarj ve tüm bağlantı noktaları çalışıyor';
+
+  @override
+  String get checkLaptopHeat => 'Fan sessiz ve aşırı ısınma yok';
+
+  @override
+  String get checkCooling => 'Hızlı ve eşit soğutuyor';
+
+  @override
+  String get checkDripping => 'İç üniteden su damlamıyor';
+
+  @override
+  String get checkNoise => 'Olağan dışı ses veya titreşim yok';
+
+  @override
+  String get checkSmell => 'Olağan dışı koku yok';
+
+  @override
+  String get checkAcRemote => 'Kumanda ve tüm modlar çalışıyor';
+
+  @override
+  String get checkWashCycle =>
+      'Yıkama, durulama ve sıkma sonuna kadar tamamlanıyor';
+
+  @override
+  String get checkWaterLeak => 'Su sızıntısı yok';
+
+  @override
+  String get checkDoorSeal => 'Kapı ve contası sıkıca kapanıyor';
+
+  @override
+  String get checkControls => 'Düğmeler ve kontrol paneli çalışıyor';
+
+  @override
+  String get checkFridgeCold => 'Buzdolabı ve dondurucu yeterince soğuk';
+
+  @override
+  String get checkFrost => 'Olağan dışı su birikmesi veya karlanma yok';
+
+  @override
+  String get checkLightAndPanel => 'Işık ve kontrol paneli çalışıyor';
+
+  @override
+  String get checkLikeNew => 'İlk günkü kadar iyi çalışıyor';
+
+  @override
+  String get checkDamage => 'Çatlak, gevşek veya eğilmiş parça yok';
+
+  @override
+  String get checkMovingParts =>
+      'Düğmeler, kilitler ve hareketli parçalar çalışıyor';
+
+  @override
+  String get checkUnusualSigns => 'Olağan dışı ses, koku veya ısınma yok';
+
+  @override
+  String get checkAccessories => 'Birlikte gelen aksesuarlar hâlâ çalışıyor';
 }

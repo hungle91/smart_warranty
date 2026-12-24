@@ -1066,7 +1066,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: आज ही जांचें';
   }
 
   @override
@@ -1076,7 +1076,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: वारंटी $date को समाप्त होगी ($days दिन बाकी)';
+    return '$item: वारंटी $date को समाप्त होगी ($days दिन बाकी)। उससे पहले जांच लें?';
   }
 
   @override
@@ -3099,4 +3099,123 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get setDigestHint =>
       'महीने की 1 तारीख को, बताने लायक कुछ न हो तो नहीं';
+
+  @override
+  String get checkupTitle => 'वारंटी खत्म होने से पहले जांचें';
+
+  @override
+  String get checkupOk => 'ठीक है';
+
+  @override
+  String get checkupProblem => 'समस्या है';
+
+  @override
+  String get checkupAllGood => 'सब ठीक है';
+
+  @override
+  String get checkupHint => 'पूरा करने के लिए सभी बिंदुओं का जवाब दें।';
+
+  @override
+  String get checkupClaim => 'वारंटी का दावा करें';
+
+  @override
+  String get checkupContactSeller =>
+      'जिस दुकान से खरीदा था उससे संपर्क करें और खरीद के जो कागज़ात आपके पास हों, उन्हें साथ ले जाएं।';
+
+  @override
+  String get checkupDisclaimer =>
+      'ये सुझाव आपकी अपनी जांच के लिए हैं। ये तकनीशियन या निर्माता की वारंटी शर्तों की जगह नहीं लेते। उपकरण को न खोलें।';
+
+  @override
+  String get checkupAllGoodSnack => 'सब कुछ ठीक लग रहा है';
+
+  @override
+  String get notifActionCheck => 'जांचें';
+
+  @override
+  String get checkScreen => 'स्क्रीन पर खराब पिक्सेल, लाइनें या दाग नहीं हैं';
+
+  @override
+  String get checkTvSpeakers => 'स्पीकर की आवाज़ साफ़ है, खरखराहट नहीं है';
+
+  @override
+  String get checkTvPorts => 'HDMI और USB पोर्ट डिवाइस को पहचानते हैं';
+
+  @override
+  String get checkTvWifi => 'वाई-फ़ाई जुड़ा रहता है';
+
+  @override
+  String get checkTvRemote => 'रिमोट और बटन काम करते हैं';
+
+  @override
+  String get checkTouch => 'टच हर कोने में काम करता है';
+
+  @override
+  String get checkBattery => 'बैटरी जल्दी खत्म नहीं होती और फूली नहीं है';
+
+  @override
+  String get checkCharging => 'चार्जिंग लगातार होती है';
+
+  @override
+  String get checkSoundAndCamera => 'स्पीकर, माइक्रोफ़ोन और कैमरा काम करते हैं';
+
+  @override
+  String get checkKeyboard => 'कीबोर्ड और टचपैड काम करते हैं';
+
+  @override
+  String get checkLaptopPorts => 'चार्जिंग और सभी पोर्ट काम करते हैं';
+
+  @override
+  String get checkLaptopHeat => 'पंखा शोर नहीं करता और ज़्यादा गर्मी नहीं होती';
+
+  @override
+  String get checkCooling => 'जल्दी और समान रूप से ठंडा करता है';
+
+  @override
+  String get checkDripping => 'इनडोर यूनिट से पानी नहीं टपकता';
+
+  @override
+  String get checkNoise => 'कोई असामान्य आवाज़ या कंपन नहीं है';
+
+  @override
+  String get checkSmell => 'कोई असामान्य गंध नहीं है';
+
+  @override
+  String get checkAcRemote => 'रिमोट और सभी मोड काम करते हैं';
+
+  @override
+  String get checkWashCycle => 'धुलाई, खंगालना और स्पिन अंत तक पूरे होते हैं';
+
+  @override
+  String get checkWaterLeak => 'पानी का रिसाव नहीं है';
+
+  @override
+  String get checkDoorSeal => 'दरवाज़ा और उसकी सील कसकर बंद होते हैं';
+
+  @override
+  String get checkControls => 'बटन और कंट्रोल पैनल काम करते हैं';
+
+  @override
+  String get checkFridgeCold => 'फ्रिज और फ़्रीज़र पर्याप्त ठंडे हैं';
+
+  @override
+  String get checkFrost => 'असामान्य रूप से पानी या बर्फ़ जमा नहीं है';
+
+  @override
+  String get checkLightAndPanel => 'लाइट और कंट्रोल पैनल काम करते हैं';
+
+  @override
+  String get checkLikeNew => 'नए जैसा ही अच्छा काम करता है';
+
+  @override
+  String get checkDamage => 'कुछ भी टूटा, ढीला या मुड़ा हुआ नहीं है';
+
+  @override
+  String get checkMovingParts => 'बटन, ताले और हिलने वाले हिस्से काम करते हैं';
+
+  @override
+  String get checkUnusualSigns => 'कोई असामान्य आवाज़, गंध या गर्मी नहीं है';
+
+  @override
+  String get checkAccessories => 'साथ मिली एक्सेसरी अब भी काम करती हैं';
 }

@@ -1076,7 +1076,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: verifique hoje';
   }
 
   @override
@@ -1086,7 +1086,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: a garantia termina em $date (faltam $days dias)';
+    return '$item: a garantia termina em $date (faltam $days dias). Verificar antes disso?';
   }
 
   @override
@@ -3170,4 +3170,127 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get setDigestHint =>
       'No dia 1; não é enviado se não houver nada a informar';
+
+  @override
+  String get checkupTitle => 'Verificar antes do fim da garantia';
+
+  @override
+  String get checkupOk => 'Tudo certo';
+
+  @override
+  String get checkupProblem => 'Problema';
+
+  @override
+  String get checkupAllGood => 'Tudo em ordem';
+
+  @override
+  String get checkupHint => 'Responda a todos os itens para concluir.';
+
+  @override
+  String get checkupClaim => 'Acionar a garantia';
+
+  @override
+  String get checkupContactSeller =>
+      'Fale com a loja onde você comprou e leve os documentos de compra que ainda tiver.';
+
+  @override
+  String get checkupDisclaimer =>
+      'São sugestões para a sua própria verificação. Não substituem um técnico nem os termos de garantia do fabricante. Não abra o aparelho.';
+
+  @override
+  String get checkupAllGoodSnack => 'Parece estar tudo em ordem';
+
+  @override
+  String get notifActionCheck => 'Verificar';
+
+  @override
+  String get checkScreen => 'A tela não tem pixels mortos, linhas nem manchas';
+
+  @override
+  String get checkTvSpeakers => 'Os alto-falantes estão nítidos, sem chiado';
+
+  @override
+  String get checkTvPorts => 'As portas HDMI e USB detectam dispositivos';
+
+  @override
+  String get checkTvWifi => 'O Wi-Fi permanece conectado';
+
+  @override
+  String get checkTvRemote => 'O controle remoto e os botões funcionam';
+
+  @override
+  String get checkTouch => 'O toque responde em todos os cantos';
+
+  @override
+  String get checkBattery => 'A bateria não descarrega rápido nem está inchada';
+
+  @override
+  String get checkCharging => 'O carregamento é estável';
+
+  @override
+  String get checkSoundAndCamera =>
+      'O alto-falante, o microfone e a câmera funcionam';
+
+  @override
+  String get checkKeyboard => 'O teclado e o touchpad funcionam';
+
+  @override
+  String get checkLaptopPorts => 'O carregamento e todas as portas funcionam';
+
+  @override
+  String get checkLaptopHeat =>
+      'A ventoinha é silenciosa e não há superaquecimento';
+
+  @override
+  String get checkCooling => 'Resfria rápido e por igual';
+
+  @override
+  String get checkDripping => 'A unidade interna não pinga água';
+
+  @override
+  String get checkNoise => 'Não há ruído nem vibração incomuns';
+
+  @override
+  String get checkSmell => 'Não há cheiro incomum';
+
+  @override
+  String get checkAcRemote => 'O controle remoto e todos os modos funcionam';
+
+  @override
+  String get checkWashCycle => 'Lava, enxágua e centrifuga até o fim';
+
+  @override
+  String get checkWaterLeak => 'Não há vazamento de água';
+
+  @override
+  String get checkDoorSeal => 'A porta e a vedação fecham bem';
+
+  @override
+  String get checkControls => 'Os botões e o painel de controle funcionam';
+
+  @override
+  String get checkFridgeCold =>
+      'A geladeira e o freezer estão frios o suficiente';
+
+  @override
+  String get checkFrost => 'Não há acúmulo incomum de água ou gelo';
+
+  @override
+  String get checkLightAndPanel => 'A luz e o painel de controle funcionam';
+
+  @override
+  String get checkLikeNew => 'Funciona tão bem quanto quando era novo';
+
+  @override
+  String get checkDamage => 'Nada está rachado, solto ou deformado';
+
+  @override
+  String get checkMovingParts => 'Botões, travas e partes móveis funcionam';
+
+  @override
+  String get checkUnusualSigns => 'Não há ruído, cheiro nem calor incomuns';
+
+  @override
+  String get checkAccessories =>
+      'Os acessórios que vieram junto ainda funcionam';
 }

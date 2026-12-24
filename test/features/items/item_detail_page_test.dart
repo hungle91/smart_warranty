@@ -282,6 +282,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('the check-up row shows only while the item is covered', (
+    tester,
+  ) async {
+    Item until(DateTime? end) => Item(
+      id: 'i1',
+      name: 'Tivi',
+      warranty: end == null ? null : WarrantyUntil(end),
+    );
+    const row = 'Kiểm tra trước khi hết bảo hành';
+    final day = DateTime.utc(today.year, today.month, today.day);
+    await pumpDetail(tester, [until(day)]);
+    expect(find.text(row), findsOneWidget);
+    await pumpDetail(tester, [
+      until(day.subtract(const Duration(days: 1))),
+    ], open: false);
+    await tester.pumpAndSettle();
+    expect(find.text(row), findsNothing);
+  });
+
   group('just created', () {
     final item = Item(
       id: 'i1',

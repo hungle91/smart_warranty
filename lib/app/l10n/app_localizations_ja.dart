@@ -1040,7 +1040,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item：今日のうちに点検してください';
   }
 
   @override
@@ -1050,7 +1050,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item：保証は$dateに終了します（残り$days日）';
+    return '$item：保証は$dateに終了します（残り$days日）。その前に点検しませんか？';
   }
 
   @override
@@ -3003,4 +3003,122 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get setDigestHint => '毎月1日。お知らせがない月は送りません';
+
+  @override
+  String get checkupTitle => '保証が切れる前の点検';
+
+  @override
+  String get checkupOk => '問題なし';
+
+  @override
+  String get checkupProblem => '問題あり';
+
+  @override
+  String get checkupAllGood => 'すべて問題なし';
+
+  @override
+  String get checkupHint => 'すべての項目に答えると完了できます。';
+
+  @override
+  String get checkupClaim => '保証を申請する';
+
+  @override
+  String get checkupContactSeller => '購入した店に連絡し、手元にある購入時の書類をお持ちください。';
+
+  @override
+  String get checkupDisclaimer =>
+      'これはご自身で点検するための目安です。専門の技術者やメーカーの保証条件に代わるものではありません。機器を分解しないでください。';
+
+  @override
+  String get checkupAllGoodSnack => 'すべて良好です';
+
+  @override
+  String get notifActionCheck => '点検する';
+
+  @override
+  String get checkScreen => '画面にドット抜け、線、シミがない';
+
+  @override
+  String get checkTvSpeakers => 'スピーカーの音がはっきりしていて、雑音がない';
+
+  @override
+  String get checkTvPorts => 'HDMIとUSBの端子が機器を認識する';
+
+  @override
+  String get checkTvWifi => 'Wi-Fiの接続が安定している';
+
+  @override
+  String get checkTvRemote => 'リモコンとボタンが使える';
+
+  @override
+  String get checkTouch => '画面のどの隅でもタッチが反応する';
+
+  @override
+  String get checkBattery => 'バッテリーの減りが早くなく、膨らんでもいない';
+
+  @override
+  String get checkCharging => '充電が安定している';
+
+  @override
+  String get checkSoundAndCamera => 'スピーカー、マイク、カメラが使える';
+
+  @override
+  String get checkKeyboard => 'キーボードとタッチパッドが使える';
+
+  @override
+  String get checkLaptopPorts => '充電とすべての端子が使える';
+
+  @override
+  String get checkLaptopHeat => 'ファンが静かで、熱くなりすぎない';
+
+  @override
+  String get checkCooling => '早く均一に冷える';
+
+  @override
+  String get checkDripping => '室内機から水が垂れない';
+
+  @override
+  String get checkNoise => '異常な音や振動がない';
+
+  @override
+  String get checkSmell => '異臭がない';
+
+  @override
+  String get checkAcRemote => 'リモコンとすべての運転モードが使える';
+
+  @override
+  String get checkWashCycle => '洗い、すすぎ、脱水が最後まで終わる';
+
+  @override
+  String get checkWaterLeak => '水漏れがない';
+
+  @override
+  String get checkDoorSeal => '扉とパッキンがしっかり閉まる';
+
+  @override
+  String get checkControls => 'ボタンと操作パネルが使える';
+
+  @override
+  String get checkFridgeCold => '冷蔵室と冷凍室が十分に冷えている';
+
+  @override
+  String get checkFrost => '異常な水たまりや霜がない';
+
+  @override
+  String get checkLightAndPanel => '照明と操作パネルが使える';
+
+  @override
+  String get checkLikeNew => '新品のときと同じように使える';
+
+  @override
+  String get checkDamage => 'ひび、ゆるみ、変形がない';
+
+  @override
+  String get checkMovingParts => 'ボタン、鍵、可動部が正常に動く';
+
+  @override
+  String get checkUnusualSigns => '異常な音、におい、熱がない';
+
+  @override
+  String get checkAccessories => '付属品がまだ使える';
 }

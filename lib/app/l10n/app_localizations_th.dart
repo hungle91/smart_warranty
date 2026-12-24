@@ -1060,7 +1060,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: ตรวจสอบวันนี้';
   }
 
   @override
@@ -1070,7 +1070,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: การรับประกันหมดอายุวันที่ $date (เหลือ $days วัน)';
+    return '$item: การรับประกันหมดอายุวันที่ $date (เหลือ $days วัน) ตรวจสอบก่อนถึงวันนั้นไหม';
   }
 
   @override
@@ -3073,4 +3073,124 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get setDigestHint => 'ทุกวันที่ 1 ข้ามเดือนที่ไม่มีเรื่องต้องแจ้ง';
+
+  @override
+  String get checkupTitle => 'ตรวจสอบก่อนหมดประกัน';
+
+  @override
+  String get checkupOk => 'ปกติ';
+
+  @override
+  String get checkupProblem => 'มีปัญหา';
+
+  @override
+  String get checkupAllGood => 'ปกติทั้งหมด';
+
+  @override
+  String get checkupHint => 'ตอบให้ครบทุกข้อเพื่อเสร็จสิ้น';
+
+  @override
+  String get checkupClaim => 'เคลมประกัน';
+
+  @override
+  String get checkupContactSeller =>
+      'ติดต่อร้านที่คุณซื้อและนำเอกสารการซื้อที่ยังมีอยู่ไปด้วย';
+
+  @override
+  String get checkupDisclaimer =>
+      'นี่เป็นคำแนะนำสำหรับตรวจสอบด้วยตนเอง ไม่ได้ใช้แทนช่างหรือเงื่อนไขการรับประกันของผู้ผลิต อย่าแกะเครื่อง';
+
+  @override
+  String get checkupAllGoodSnack => 'ทุกอย่างดูปกติดี';
+
+  @override
+  String get notifActionCheck => 'ตรวจสอบ';
+
+  @override
+  String get checkScreen => 'หน้าจอไม่มีจุดเสีย เส้น หรือรอยด่าง';
+
+  @override
+  String get checkTvSpeakers => 'ลำโพงเสียงชัด ไม่แตกพร่า';
+
+  @override
+  String get checkTvPorts => 'พอร์ต HDMI และ USB ตรวจพบอุปกรณ์';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi เชื่อมต่อได้ต่อเนื่อง';
+
+  @override
+  String get checkTvRemote => 'รีโมตและปุ่มใช้งานได้';
+
+  @override
+  String get checkTouch => 'หน้าจอสัมผัสตอบสนองทุกมุม';
+
+  @override
+  String get checkBattery => 'แบตเตอรี่ไม่หมดเร็วหรือบวม';
+
+  @override
+  String get checkCharging => 'ชาร์จไฟได้ต่อเนื่อง';
+
+  @override
+  String get checkSoundAndCamera => 'ลำโพง ไมโครโฟน และกล้องใช้งานได้';
+
+  @override
+  String get checkKeyboard => 'แป้นพิมพ์และทัชแพดใช้งานได้';
+
+  @override
+  String get checkLaptopPorts => 'การชาร์จและพอร์ตทั้งหมดใช้งานได้';
+
+  @override
+  String get checkLaptopHeat => 'พัดลมไม่ดังและเครื่องไม่ร้อนเกินไป';
+
+  @override
+  String get checkCooling => 'เย็นเร็วและทั่วถึง';
+
+  @override
+  String get checkDripping => 'เครื่องภายในห้องไม่มีน้ำหยด';
+
+  @override
+  String get checkNoise => 'ไม่มีเสียงหรือการสั่นผิดปกติ';
+
+  @override
+  String get checkSmell => 'ไม่มีกลิ่นผิดปกติ';
+
+  @override
+  String get checkAcRemote => 'รีโมตและทุกโหมดใช้งานได้';
+
+  @override
+  String get checkWashCycle => 'ซัก ล้าง และปั่นหมาดได้จนจบ';
+
+  @override
+  String get checkWaterLeak => 'ไม่มีน้ำรั่ว';
+
+  @override
+  String get checkDoorSeal => 'ประตูและขอบยางปิดสนิท';
+
+  @override
+  String get checkControls => 'ปุ่มและแผงควบคุมใช้งานได้';
+
+  @override
+  String get checkFridgeCold => 'ช่องแช่เย็นและช่องแช่แข็งเย็นพอ';
+
+  @override
+  String get checkFrost => 'ไม่มีน้ำขังหรือน้ำแข็งเกาะผิดปกติ';
+
+  @override
+  String get checkLightAndPanel => 'ไฟและแผงควบคุมใช้งานได้';
+
+  @override
+  String get checkLikeNew => 'ใช้งานได้ดีเหมือนตอนซื้อใหม่';
+
+  @override
+  String get checkDamage => 'ไม่มีส่วนที่แตก หลวม หรือบิดงอ';
+
+  @override
+  String get checkMovingParts =>
+      'ปุ่ม ตัวล็อก และชิ้นส่วนที่เคลื่อนไหวใช้งานได้';
+
+  @override
+  String get checkUnusualSigns => 'ไม่มีเสียง กลิ่น หรือความร้อนผิดปกติ';
+
+  @override
+  String get checkAccessories => 'อุปกรณ์เสริมที่มาด้วยยังใช้งานได้';
 }

@@ -1868,7 +1868,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifBodyLastDay.
   ///
   /// In en, this message translates to:
-  /// **'{item}'**
+  /// **'{item}: check it today'**
   String notifBodyLastDay(String item);
 
   /// No description provided for @notifBodyCheck.
@@ -1880,7 +1880,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifBodySoon.
   ///
   /// In en, this message translates to:
-  /// **'{item}: warranty ends on {date} ({days} days left)'**
+  /// **'{item}: warranty ends on {date} ({days} days left). Check it before then?'**
   String notifBodySoon(String item, String date, int days);
 
   /// No description provided for @notifGroupTitle.
@@ -5266,6 +5266,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the 1st, skipped when there is nothing to report'**
   String get setDigestHint;
+
+  /// No description provided for @checkupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before the warranty ends'**
+  String get checkupTitle;
+
+  /// No description provided for @checkupOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get checkupOk;
+
+  /// No description provided for @checkupProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get checkupProblem;
+
+  /// No description provided for @checkupAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'All good'**
+  String get checkupAllGood;
+
+  /// No description provided for @checkupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer every point to finish.'**
+  String get checkupHint;
+
+  /// No description provided for @checkupClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim the warranty'**
+  String get checkupClaim;
+
+  /// No description provided for @checkupContactSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the shop where you bought it and bring any purchase papers you still have.'**
+  String get checkupContactSeller;
+
+  /// No description provided for @checkupDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'These are suggestions for your own check. They do not replace a technician or the maker\'s warranty terms. Do not open the device.'**
+  String get checkupDisclaimer;
+
+  /// No description provided for @checkupAllGoodSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything looks good'**
+  String get checkupAllGoodSnack;
+
+  /// No description provided for @notifActionCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get notifActionCheck;
+
+  /// No description provided for @checkScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'The screen has no dead pixels, lines or stains'**
+  String get checkScreen;
+
+  /// No description provided for @checkTvSpeakers.
+  ///
+  /// In en, this message translates to:
+  /// **'The speakers are clear, without crackling'**
+  String get checkTvSpeakers;
+
+  /// No description provided for @checkTvPorts.
+  ///
+  /// In en, this message translates to:
+  /// **'The HDMI and USB ports detect devices'**
+  String get checkTvPorts;
+
+  /// No description provided for @checkTvWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi stays connected'**
+  String get checkTvWifi;
+
+  /// No description provided for @checkTvRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'The remote and buttons work'**
+  String get checkTvRemote;
+
+  /// No description provided for @checkTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch responds in every corner'**
+  String get checkTouch;
+
+  /// No description provided for @checkBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'The battery does not drain fast or swell'**
+  String get checkBattery;
+
+  /// No description provided for @checkCharging.
+  ///
+  /// In en, this message translates to:
+  /// **'It charges steadily'**
+  String get checkCharging;
+
+  /// No description provided for @checkSoundAndCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'The speaker, microphone and camera work'**
+  String get checkSoundAndCamera;
+
+  /// No description provided for @checkKeyboard.
+  ///
+  /// In en, this message translates to:
+  /// **'The keyboard and touchpad work'**
+  String get checkKeyboard;
+
+  /// No description provided for @checkLaptopPorts.
+  ///
+  /// In en, this message translates to:
+  /// **'Charging and all ports work'**
+  String get checkLaptopPorts;
+
+  /// No description provided for @checkLaptopHeat.
+  ///
+  /// In en, this message translates to:
+  /// **'The fan is quiet and it does not overheat'**
+  String get checkLaptopHeat;
+
+  /// No description provided for @checkCooling.
+  ///
+  /// In en, this message translates to:
+  /// **'It cools quickly and evenly'**
+  String get checkCooling;
+
+  /// No description provided for @checkDripping.
+  ///
+  /// In en, this message translates to:
+  /// **'The indoor unit does not drip water'**
+  String get checkDripping;
+
+  /// No description provided for @checkNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no unusual noise or vibration'**
+  String get checkNoise;
+
+  /// No description provided for @checkSmell.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no unusual smell'**
+  String get checkSmell;
+
+  /// No description provided for @checkAcRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'The remote and all modes work'**
+  String get checkAcRemote;
+
+  /// No description provided for @checkWashCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'It washes, rinses and spins to the end'**
+  String get checkWashCycle;
+
+  /// No description provided for @checkWaterLeak.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no water leak'**
+  String get checkWaterLeak;
+
+  /// No description provided for @checkDoorSeal.
+  ///
+  /// In en, this message translates to:
+  /// **'The door and its seal close tightly'**
+  String get checkDoorSeal;
+
+  /// No description provided for @checkControls.
+  ///
+  /// In en, this message translates to:
+  /// **'The buttons and control panel work'**
+  String get checkControls;
+
+  /// No description provided for @checkFridgeCold.
+  ///
+  /// In en, this message translates to:
+  /// **'The fridge and freezer are cold enough'**
+  String get checkFridgeCold;
+
+  /// No description provided for @checkFrost.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no unusual water or frost build-up'**
+  String get checkFrost;
+
+  /// No description provided for @checkLightAndPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'The light and control panel work'**
+  String get checkLightAndPanel;
+
+  /// No description provided for @checkLikeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'It works as well as when it was new'**
+  String get checkLikeNew;
+
+  /// No description provided for @checkDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is cracked, loose or bent'**
+  String get checkDamage;
+
+  /// No description provided for @checkMovingParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons, locks and moving parts work'**
+  String get checkMovingParts;
+
+  /// No description provided for @checkUnusualSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no unusual noise, smell or heat'**
+  String get checkUnusualSigns;
+
+  /// No description provided for @checkAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'The accessories that came with it still work'**
+  String get checkAccessories;
 }
 
 class _AppLocalizationsDelegate

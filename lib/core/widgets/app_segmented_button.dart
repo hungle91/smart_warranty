@@ -14,7 +14,9 @@ class AppSegmentedButton<T> extends StatelessWidget {
   });
 
   final List<ButtonSegment<T>> segments;
-  final T selected;
+
+  /// Null while nothing is chosen yet.
+  final T? selected;
   final ValueChanged<T> onChanged;
 
   @override
@@ -40,7 +42,8 @@ class AppSegmentedButton<T> extends StatelessWidget {
           textStyle: Theme.of(context).textTheme.labelLarge,
         ),
         segments: segments,
-        selected: {selected},
+        emptySelectionAllowed: selected == null,
+        selected: {?selected},
         onSelectionChanged: (s) => onChanged(s.first),
       ),
     );

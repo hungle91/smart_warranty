@@ -1045,7 +1045,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item – kiểm tra ngay hôm nay';
   }
 
   @override
@@ -1055,7 +1055,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item hết bảo hành ngày $date (còn $days ngày)';
+    return '$item hết bảo hành ngày $date (còn $days ngày). Kiểm tra trước nhé?';
   }
 
   @override
@@ -3052,4 +3052,124 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get setDigestHint => 'Vào ngày 1, bỏ qua tháng không có gì cần báo';
+
+  @override
+  String get checkupTitle => 'Kiểm tra trước khi hết bảo hành';
+
+  @override
+  String get checkupOk => 'Ổn';
+
+  @override
+  String get checkupProblem => 'Có vấn đề';
+
+  @override
+  String get checkupAllGood => 'Ổn cả';
+
+  @override
+  String get checkupHint => 'Trả lời hết các mục để hoàn tất.';
+
+  @override
+  String get checkupClaim => 'Yêu cầu bảo hành';
+
+  @override
+  String get checkupContactSeller =>
+      'Hãy liên hệ nơi mua và mang theo giấy tờ mua hàng bạn còn giữ.';
+
+  @override
+  String get checkupDisclaimer =>
+      'Đây là gợi ý để bạn tự kiểm tra, không thay cho thợ hay điều kiện bảo hành của hãng. Đừng tháo máy.';
+
+  @override
+  String get checkupAllGoodSnack => 'Mọi thứ đều ổn';
+
+  @override
+  String get notifActionCheck => 'Kiểm tra';
+
+  @override
+  String get checkScreen => 'Màn hình không có điểm chết, sọc hay ố màu';
+
+  @override
+  String get checkTvSpeakers => 'Loa rõ, không rè';
+
+  @override
+  String get checkTvPorts => 'Cổng HDMI và USB nhận thiết bị';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi kết nối ổn định';
+
+  @override
+  String get checkTvRemote => 'Điều khiển và nút bấm hoạt động';
+
+  @override
+  String get checkTouch => 'Cảm ứng nhạy ở mọi góc';
+
+  @override
+  String get checkBattery => 'Pin không tụt nhanh hay phồng';
+
+  @override
+  String get checkCharging => 'Sạc vào ổn định';
+
+  @override
+  String get checkSoundAndCamera => 'Loa, micro và camera hoạt động';
+
+  @override
+  String get checkKeyboard => 'Bàn phím và bàn di chuột hoạt động';
+
+  @override
+  String get checkLaptopPorts => 'Sạc và các cổng hoạt động';
+
+  @override
+  String get checkLaptopHeat => 'Quạt không ồn, máy không quá nóng';
+
+  @override
+  String get checkCooling => 'Lạnh nhanh và đều';
+
+  @override
+  String get checkDripping => 'Dàn lạnh không chảy nước';
+
+  @override
+  String get checkNoise => 'Không có tiếng ồn hay rung lạ';
+
+  @override
+  String get checkSmell => 'Không có mùi lạ';
+
+  @override
+  String get checkAcRemote => 'Điều khiển và các chế độ hoạt động';
+
+  @override
+  String get checkWashCycle => 'Giặt, xả và vắt hết chu trình';
+
+  @override
+  String get checkWaterLeak => 'Không rò nước';
+
+  @override
+  String get checkDoorSeal => 'Cửa và gioăng kín';
+
+  @override
+  String get checkControls => 'Nút và bảng điều khiển hoạt động';
+
+  @override
+  String get checkFridgeCold => 'Ngăn mát và ngăn đá đủ lạnh';
+
+  @override
+  String get checkFrost => 'Không đọng nước hay đóng tuyết bất thường';
+
+  @override
+  String get checkLightAndPanel => 'Đèn và bảng điều khiển hoạt động';
+
+  @override
+  String get checkLikeNew => 'Dùng được như lúc mới mua';
+
+  @override
+  String get checkDamage => 'Không nứt vỡ, lỏng hay biến dạng';
+
+  @override
+  String get checkMovingParts => 'Nút, khóa và phần chuyển động hoạt động';
+
+  @override
+  String get checkUnusualSigns =>
+      'Không có tiếng ồn, mùi hay độ nóng bất thường';
+
+  @override
+  String get checkAccessories => 'Phụ kiện đi kèm còn dùng được';
 }

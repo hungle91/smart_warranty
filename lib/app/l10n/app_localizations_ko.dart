@@ -1040,7 +1040,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: 오늘 점검하세요';
   }
 
   @override
@@ -1050,7 +1050,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: 보증이 $date에 끝나요($days일 남음)';
+    return '$item: 보증이 $date에 끝나요($days일 남음). 그 전에 점검해 볼까요?';
   }
 
   @override
@@ -3003,4 +3003,122 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get setDigestHint => '매월 1일, 알릴 내용이 없으면 건너뜀';
+
+  @override
+  String get checkupTitle => '보증이 끝나기 전에 점검하기';
+
+  @override
+  String get checkupOk => '이상 없음';
+
+  @override
+  String get checkupProblem => '문제 있음';
+
+  @override
+  String get checkupAllGood => '모두 이상 없음';
+
+  @override
+  String get checkupHint => '모든 항목에 답하면 완료할 수 있어요.';
+
+  @override
+  String get checkupClaim => '보증 청구하기';
+
+  @override
+  String get checkupContactSeller => '구매한 매장에 연락하고 남아 있는 구매 서류를 가져가세요.';
+
+  @override
+  String get checkupDisclaimer =>
+      '직접 점검할 때 참고하는 제안이에요. 기사의 점검이나 제조사의 보증 조건을 대신하지 않아요. 기기를 분해하지 마세요.';
+
+  @override
+  String get checkupAllGoodSnack => '모두 정상으로 보여요';
+
+  @override
+  String get notifActionCheck => '점검하기';
+
+  @override
+  String get checkScreen => '화면에 불량 화소, 줄, 얼룩이 없음';
+
+  @override
+  String get checkTvSpeakers => '스피커 소리가 깨끗하고 잡음이 없음';
+
+  @override
+  String get checkTvPorts => 'HDMI와 USB 포트가 기기를 인식함';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi 연결이 안정적임';
+
+  @override
+  String get checkTvRemote => '리모컨과 버튼이 작동함';
+
+  @override
+  String get checkTouch => '화면 모든 구석에서 터치가 반응함';
+
+  @override
+  String get checkBattery => '배터리가 빨리 닳거나 부풀지 않음';
+
+  @override
+  String get checkCharging => '충전이 안정적임';
+
+  @override
+  String get checkSoundAndCamera => '스피커, 마이크, 카메라가 작동함';
+
+  @override
+  String get checkKeyboard => '키보드와 터치패드가 작동함';
+
+  @override
+  String get checkLaptopPorts => '충전과 모든 포트가 작동함';
+
+  @override
+  String get checkLaptopHeat => '팬이 조용하고 과열되지 않음';
+
+  @override
+  String get checkCooling => '빠르고 고르게 시원해짐';
+
+  @override
+  String get checkDripping => '실내기에서 물이 떨어지지 않음';
+
+  @override
+  String get checkNoise => '이상한 소음이나 진동이 없음';
+
+  @override
+  String get checkSmell => '이상한 냄새가 없음';
+
+  @override
+  String get checkAcRemote => '리모컨과 모든 모드가 작동함';
+
+  @override
+  String get checkWashCycle => '세탁, 헹굼, 탈수가 끝까지 진행됨';
+
+  @override
+  String get checkWaterLeak => '물이 새지 않음';
+
+  @override
+  String get checkDoorSeal => '문과 고무 패킹이 꽉 닫힘';
+
+  @override
+  String get checkControls => '버튼과 조작 패널이 작동함';
+
+  @override
+  String get checkFridgeCold => '냉장실과 냉동실이 충분히 차가움';
+
+  @override
+  String get checkFrost => '물이나 성에가 비정상적으로 생기지 않음';
+
+  @override
+  String get checkLightAndPanel => '조명과 조작 패널이 작동함';
+
+  @override
+  String get checkLikeNew => '새것일 때처럼 잘 작동함';
+
+  @override
+  String get checkDamage => '깨지거나 헐겁거나 휜 곳이 없음';
+
+  @override
+  String get checkMovingParts => '버튼, 잠금장치, 움직이는 부품이 작동함';
+
+  @override
+  String get checkUnusualSigns => '이상한 소음, 냄새, 발열이 없음';
+
+  @override
+  String get checkAccessories => '함께 받은 액세서리가 아직 작동함';
 }

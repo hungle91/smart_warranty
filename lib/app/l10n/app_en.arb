@@ -708,7 +708,7 @@
     }
   },
   "notifTitleSoon": "Warranty ending soon",
-  "notifBodyLastDay": "{item}",
+  "notifBodyLastDay": "{item}: check it today",
   "@notifBodyLastDay": {
     "placeholders": {
       "item": {
@@ -724,7 +724,7 @@
       }
     }
   },
-  "notifBodySoon": "{item}: warranty ends on {date} ({days} days left)",
+  "notifBodySoon": "{item}: warranty ends on {date} ({days} days left). Check it before then?",
   "@notifBodySoon": {
     "placeholders": {
       "item": {
@@ -1937,5 +1937,44 @@
   },
   "digestBackup": "No backup for more than 30 days",
   "setDigest": "Monthly summary",
-  "setDigestHint": "On the 1st, skipped when there is nothing to report"
+  "setDigestHint": "On the 1st, skipped when there is nothing to report",
+  "checkupTitle": "Check before the warranty ends",
+  "checkupOk": "OK",
+  "checkupProblem": "Problem",
+  "checkupAllGood": "All good",
+  "checkupHint": "Answer every point to finish.",
+  "checkupClaim": "Claim the warranty",
+  "checkupContactSeller": "Contact the shop where you bought it and bring any purchase papers you still have.",
+  "checkupDisclaimer": "These are suggestions for your own check. They do not replace a technician or the maker's warranty terms. Do not open the device.",
+  "checkupAllGoodSnack": "Everything looks good",
+  "notifActionCheck": "Check",
+  "checkScreen": "The screen has no dead pixels, lines or stains",
+  "checkTvSpeakers": "The speakers are clear, without crackling",
+  "checkTvPorts": "The HDMI and USB ports detect devices",
+  "checkTvWifi": "Wi-Fi stays connected",
+  "checkTvRemote": "The remote and buttons work",
+  "checkTouch": "Touch responds in every corner",
+  "checkBattery": "The battery does not drain fast or swell",
+  "checkCharging": "It charges steadily",
+  "checkSoundAndCamera": "The speaker, microphone and camera work",
+  "checkKeyboard": "The keyboard and touchpad work",
+  "checkLaptopPorts": "Charging and all ports work",
+  "checkLaptopHeat": "The fan is quiet and it does not overheat",
+  "checkCooling": "It cools quickly and evenly",
+  "checkDripping": "The indoor unit does not drip water",
+  "checkNoise": "There is no unusual noise or vibration",
+  "checkSmell": "There is no unusual smell",
+  "checkAcRemote": "The remote and all modes work",
+  "checkWashCycle": "It washes, rinses and spins to the end",
+  "checkWaterLeak": "There is no water leak",
+  "checkDoorSeal": "The door and its seal close tightly",
+  "checkControls": "The buttons and control panel work",
+  "checkFridgeCold": "The fridge and freezer are cold enough",
+  "checkFrost": "There is no unusual water or frost build-up",
+  "checkLightAndPanel": "The light and control panel work",
+  "checkLikeNew": "It works as well as when it was new",
+  "checkDamage": "Nothing is cracked, loose or bent",
+  "checkMovingParts": "Buttons, locks and moving parts work",
+  "checkUnusualSigns": "There is no unusual noise, smell or heat",
+  "checkAccessories": "The accessories that came with it still work"
 }

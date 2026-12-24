@@ -446,6 +446,13 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                 trailing: const Icon(AppIcons.caretRight),
                 onTap: () => context.push('/item/${item.id}/reminders'),
               ),
+              if (info.daysLeft case final left? when left >= 0)
+                ListTile(
+                  leading: const Icon(AppIcons.listChecks),
+                  title: Text(l.checkupTitle),
+                  trailing: const Icon(AppIcons.caretRight),
+                  onTap: () => context.push('/item/${item.id}/checkup'),
+                ),
               if (showSupport)
                 ListTile(
                   leading: const Icon(AppIcons.headset),

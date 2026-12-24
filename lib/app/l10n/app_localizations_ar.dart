@@ -1102,7 +1102,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: افحصه اليوم';
   }
 
   @override
@@ -1112,7 +1112,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: ينتهي الضمان في $date (يتبقى $days يوم)';
+    return '$item: ينتهي الضمان في $date (يتبقى $days يوم). هل تريد فحصه قبل ذلك؟';
   }
 
   @override
@@ -3105,4 +3105,123 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get setDigestHint =>
       'في اليوم الأول من الشهر، ولا يُرسل إن لم يوجد ما يستدعي';
+
+  @override
+  String get checkupTitle => 'الفحص قبل انتهاء الضمان';
+
+  @override
+  String get checkupOk => 'سليم';
+
+  @override
+  String get checkupProblem => 'توجد مشكلة';
+
+  @override
+  String get checkupAllGood => 'كل شيء سليم';
+
+  @override
+  String get checkupHint => 'أجب عن جميع النقاط للإنهاء.';
+
+  @override
+  String get checkupClaim => 'المطالبة بالضمان';
+
+  @override
+  String get checkupContactSeller =>
+      'تواصل مع المتجر الذي اشتريت منه وأحضر ما لديك من أوراق الشراء.';
+
+  @override
+  String get checkupDisclaimer =>
+      'هذه اقتراحات لفحصك الشخصي، ولا تغني عن الفني أو شروط ضمان الشركة المصنّعة. لا تفتح الجهاز.';
+
+  @override
+  String get checkupAllGoodSnack => 'يبدو كل شيء سليمًا';
+
+  @override
+  String get notifActionCheck => 'فحص';
+
+  @override
+  String get checkScreen => 'الشاشة خالية من البكسلات الميتة والخطوط والبقع';
+
+  @override
+  String get checkTvSpeakers => 'صوت السماعات واضح دون تشويش';
+
+  @override
+  String get checkTvPorts => 'منافذ HDMI وUSB تتعرف على الأجهزة';
+
+  @override
+  String get checkTvWifi => 'يبقى اتصال Wi-Fi مستقرًا';
+
+  @override
+  String get checkTvRemote => 'جهاز التحكم والأزرار تعمل';
+
+  @override
+  String get checkTouch => 'اللمس يستجيب في كل الزوايا';
+
+  @override
+  String get checkBattery => 'البطارية لا تنفد بسرعة وليست منتفخة';
+
+  @override
+  String get checkCharging => 'الشحن مستقر';
+
+  @override
+  String get checkSoundAndCamera => 'السماعة والميكروفون والكاميرا تعمل';
+
+  @override
+  String get checkKeyboard => 'لوحة المفاتيح ولوحة اللمس تعملان';
+
+  @override
+  String get checkLaptopPorts => 'الشحن وجميع المنافذ تعمل';
+
+  @override
+  String get checkLaptopHeat => 'المروحة هادئة ولا توجد سخونة زائدة';
+
+  @override
+  String get checkCooling => 'يبرّد بسرعة وبشكل متساوٍ';
+
+  @override
+  String get checkDripping => 'الوحدة الداخلية لا يقطر منها ماء';
+
+  @override
+  String get checkNoise => 'لا يوجد صوت أو اهتزاز غير معتاد';
+
+  @override
+  String get checkSmell => 'لا توجد رائحة غير معتادة';
+
+  @override
+  String get checkAcRemote => 'جهاز التحكم وجميع الأوضاع تعمل';
+
+  @override
+  String get checkWashCycle => 'الغسل والشطف والعصر تكتمل حتى النهاية';
+
+  @override
+  String get checkWaterLeak => 'لا يوجد تسرب للماء';
+
+  @override
+  String get checkDoorSeal => 'الباب والحشية المطاطية يُغلقان بإحكام';
+
+  @override
+  String get checkControls => 'الأزرار ولوحة التحكم تعمل';
+
+  @override
+  String get checkFridgeCold => 'الثلاجة والمجمّد باردان بما يكفي';
+
+  @override
+  String get checkFrost => 'لا يوجد تجمع غير معتاد للماء أو الصقيع';
+
+  @override
+  String get checkLightAndPanel => 'الإضاءة ولوحة التحكم تعملان';
+
+  @override
+  String get checkLikeNew => 'يعمل بكفاءة كما كان جديدًا';
+
+  @override
+  String get checkDamage => 'لا يوجد شيء متشقق أو مرتخٍ أو منثنٍ';
+
+  @override
+  String get checkMovingParts => 'الأزرار والأقفال والأجزاء المتحركة تعمل';
+
+  @override
+  String get checkUnusualSigns => 'لا يوجد صوت أو رائحة أو سخونة غير معتادة';
+
+  @override
+  String get checkAccessories => 'الملحقات المرفقة ما زالت تعمل';
 }

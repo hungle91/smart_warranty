@@ -1069,7 +1069,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String notifBodyLastDay(String item) {
-    return '$item';
+    return '$item: semak hari ini';
   }
 
   @override
@@ -1079,7 +1079,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String notifBodySoon(String item, String date, int days) {
-    return '$item: waranti tamat pada $date (baki $days hari)';
+    return '$item: waranti tamat pada $date (baki $days hari). Semak sebelum itu?';
   }
 
   @override
@@ -3101,4 +3101,125 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get setDigestHint =>
       'Pada 1 hari bulan, dilangkau jika tiada apa-apa untuk dilaporkan';
+
+  @override
+  String get checkupTitle => 'Semak sebelum waranti tamat';
+
+  @override
+  String get checkupOk => 'Baik';
+
+  @override
+  String get checkupProblem => 'Ada masalah';
+
+  @override
+  String get checkupAllGood => 'Semua baik';
+
+  @override
+  String get checkupHint => 'Jawab semua perkara untuk selesai.';
+
+  @override
+  String get checkupClaim => 'Tuntut waranti';
+
+  @override
+  String get checkupContactSeller =>
+      'Hubungi kedai tempat anda membelinya dan bawa dokumen pembelian yang masih ada.';
+
+  @override
+  String get checkupDisclaimer =>
+      'Ini cadangan untuk semakan anda sendiri. Ia tidak menggantikan juruteknik atau syarat waranti pengeluar. Jangan buka peranti.';
+
+  @override
+  String get checkupAllGoodSnack => 'Semuanya kelihatan baik';
+
+  @override
+  String get notifActionCheck => 'Semak';
+
+  @override
+  String get checkScreen => 'Skrin tiada piksel mati, garisan atau tompok';
+
+  @override
+  String get checkTvSpeakers => 'Pembesar suara jelas, tidak berdesir';
+
+  @override
+  String get checkTvPorts => 'Port HDMI dan USB mengesan peranti';
+
+  @override
+  String get checkTvWifi => 'Wi-Fi kekal bersambung';
+
+  @override
+  String get checkTvRemote => 'Alat kawalan jauh dan butang berfungsi';
+
+  @override
+  String get checkTouch => 'Skrin sentuh bertindak balas di setiap sudut';
+
+  @override
+  String get checkBattery => 'Bateri tidak cepat habis atau kembung';
+
+  @override
+  String get checkCharging => 'Pengecasan stabil';
+
+  @override
+  String get checkSoundAndCamera =>
+      'Pembesar suara, mikrofon dan kamera berfungsi';
+
+  @override
+  String get checkKeyboard => 'Papan kekunci dan pad sentuh berfungsi';
+
+  @override
+  String get checkLaptopPorts => 'Pengecasan dan semua port berfungsi';
+
+  @override
+  String get checkLaptopHeat => 'Kipas senyap dan tidak terlalu panas';
+
+  @override
+  String get checkCooling => 'Cepat sejuk dan sekata';
+
+  @override
+  String get checkDripping => 'Unit dalaman tidak menitiskan air';
+
+  @override
+  String get checkNoise => 'Tiada bunyi atau getaran luar biasa';
+
+  @override
+  String get checkSmell => 'Tiada bau luar biasa';
+
+  @override
+  String get checkAcRemote => 'Alat kawalan jauh dan semua mod berfungsi';
+
+  @override
+  String get checkWashCycle => 'Membasuh, membilas dan memutar hingga selesai';
+
+  @override
+  String get checkWaterLeak => 'Tiada kebocoran air';
+
+  @override
+  String get checkDoorSeal => 'Pintu dan getahnya tertutup rapat';
+
+  @override
+  String get checkControls => 'Butang dan panel kawalan berfungsi';
+
+  @override
+  String get checkFridgeCold => 'Peti sejuk dan penyejuk beku cukup sejuk';
+
+  @override
+  String get checkFrost => 'Tiada pengumpulan air atau fros yang luar biasa';
+
+  @override
+  String get checkLightAndPanel => 'Lampu dan panel kawalan berfungsi';
+
+  @override
+  String get checkLikeNew => 'Berfungsi sebaik ketika masih baharu';
+
+  @override
+  String get checkDamage => 'Tiada yang retak, longgar atau bengkok';
+
+  @override
+  String get checkMovingParts =>
+      'Butang, kunci dan bahagian bergerak berfungsi';
+
+  @override
+  String get checkUnusualSigns => 'Tiada bunyi, bau atau haba luar biasa';
+
+  @override
+  String get checkAccessories => 'Aksesori yang disertakan masih berfungsi';
 }

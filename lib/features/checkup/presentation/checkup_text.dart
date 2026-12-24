@@ -1,0 +1,35 @@
+import '../../../app/l10n/app_localizations.dart';
+import '../domain/checkup.dart';
+
+String checkupPointText(AppLocalizations l, CheckupPoint point) =>
+    switch (point) {
+      CheckupPoint.screen => l.checkScreen,
+      CheckupPoint.tvSpeakers => l.checkTvSpeakers,
+      CheckupPoint.tvPorts => l.checkTvPorts,
+      CheckupPoint.tvWifi => l.checkTvWifi,
+      CheckupPoint.tvRemote => l.checkTvRemote,
+      CheckupPoint.touch => l.checkTouch,
+      CheckupPoint.battery => l.checkBattery,
+      CheckupPoint.charging => l.checkCharging,
+      CheckupPoint.soundAndCamera => l.checkSoundAndCamera,
+      CheckupPoint.keyboard => l.checkKeyboard,
+      CheckupPoint.laptopPorts => l.checkLaptopPorts,
+      CheckupPoint.laptopHeat => l.checkLaptopHeat,
+      CheckupPoint.cooling => l.checkCooling,
+      CheckupPoint.dripping => l.checkDripping,
+      CheckupPoint.noise => l.checkNoise,
+      CheckupPoint.smell => l.checkSmell,
+      CheckupPoint.acRemote => l.checkAcRemote,
+      CheckupPoint.washCycle => l.checkWashCycle,
+      CheckupPoint.waterLeak => l.checkWaterLeak,
+      CheckupPoint.doorSeal => l.checkDoorSeal,
+      CheckupPoint.controls => l.checkControls,
+      CheckupPoint.fridgeCold => l.checkFridgeCold,
+      CheckupPoint.frost => l.checkFrost,
+      CheckupPoint.lightAndPanel => l.checkLightAndPanel,
+      CheckupPoint.likeNew => l.checkLikeNew,
+      CheckupPoint.damage => l.checkDamage,
+      CheckupPoint.movingParts => l.checkMovingParts,
+      CheckupPoint.unusualSigns => l.checkUnusualSigns,
+      CheckupPoint.accessories => l.checkAccessories,
+    };
