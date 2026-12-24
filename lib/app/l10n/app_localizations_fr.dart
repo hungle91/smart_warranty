@@ -1291,6 +1291,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Smart Warranty peut vous envoyer une notification avant la fin d’une garantie. Les rappels restent sur cet appareil.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty peut vous envoyer une notification quand un rappel arrive à échéance. Les rappels restent sur cet appareil.';
+
+  @override
   String get primerAllow => 'Autoriser';
 
   @override

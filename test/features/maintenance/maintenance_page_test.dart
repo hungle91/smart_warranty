@@ -17,6 +17,7 @@ import 'package:smart_warranty/features/reminders/domain/custom_reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
 
 import '../../support/fakes.dart';
 import '../../support/finders.dart';
@@ -65,6 +66,7 @@ void main() {
     Size size = const Size(420, 1600),
     double textScale = 1,
     Locale locale = const Locale('en'),
+    bool? notifications,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -102,6 +104,9 @@ void main() {
         key: UniqueKey(),
         overrides: [
           ...reminderOverrides(store),
+          notificationPermissionProvider.overrideWithValue(
+            FakeNotificationPermission(notifications),
+          ),
           entitlementProvider.overrideWith(() => _Entitlement(entitlement)),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
@@ -163,6 +168,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.all, isEmpty);
     expect(find.text('Add'), findsNWidgets(2));
+  });
+
+  testWidgets('the first plan asks for notifications once, then offers Undo', (
+    tester,
+  ) async {
+    await pump(tester, notifications: false);
+    await tester.tap(find.text('Add').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Get reminded in time'), findsOneWidget);
+    expect(find.textContaining('when a reminder is due'), findsOneWidget);
+    expect(store.all, hasLength(1));
+    expect(find.text('Undo'), findsNothing);
+
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsOneWidget);
+
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get reminded in time'), findsNothing);
+    expect(store.all, hasLength(2));
   });
 
   testWidgets('Done plans the next one from today', (tester) async {

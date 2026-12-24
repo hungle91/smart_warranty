@@ -1304,6 +1304,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكن لـ Smart Warranty إشعارك قبل انتهاء الضمان. تبقى التذكيرات على هذا الجهاز.';
 
   @override
+  String get primerBodyReminder =>
+      'يمكن لـ Smart Warranty إشعارك عندما يحين موعد التذكير. تبقى التذكيرات على هذا الجهاز.';
+
+  @override
   String get primerAllow => 'سماح';
 
   @override

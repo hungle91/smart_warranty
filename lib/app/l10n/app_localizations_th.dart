@@ -1263,6 +1263,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'Smart Warranty แจ้งเตือนคุณก่อนการรับประกันสิ้นสุดได้ การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty แจ้งเตือนคุณเมื่อถึงกำหนดการเตือนได้ การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น';
+
+  @override
   String get primerAllow => 'อนุญาต';
 
   @override

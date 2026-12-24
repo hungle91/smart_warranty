@@ -1285,6 +1285,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Smart Warranty can notify you before a warranty ends. Reminders stay on this device.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty can notify you when a reminder is due. Reminders stay on this device.';
+
+  @override
   String get primerAllow => 'Allow';
 
   @override

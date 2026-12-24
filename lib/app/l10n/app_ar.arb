@@ -363,6 +363,7 @@
   "remBannerEnable": "تفعيل",
   "primerTitle": "احصل على التذكير في الوقت المناسب",
   "primerBody": "يمكن لـ Smart Warranty إشعارك قبل انتهاء الضمان. تبقى التذكيرات على هذا الجهاز.",
+  "primerBodyReminder": "يمكن لـ Smart Warranty إشعارك عندما يحين موعد التذكير. تبقى التذكيرات على هذا الجهاز.",
   "primerAllow": "سماح",
   "primerLater": "ليس الآن",
   "notifHiddenCustomBody": "لديك تذكير. افتح التطبيق للاطلاع.",

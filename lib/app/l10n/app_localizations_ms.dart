@@ -1273,6 +1273,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Smart Warranty boleh memberitahu anda sebelum waranti tamat. Peringatan kekal pada peranti ini.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty boleh memberitahu anda apabila tiba masa peringatan. Peringatan kekal pada peranti ini.';
+
+  @override
   String get primerAllow => 'Benarkan';
 
   @override

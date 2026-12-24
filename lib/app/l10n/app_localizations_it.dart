@@ -1289,6 +1289,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Smart Warranty può inviarti una notifica prima che una garanzia termini. I promemoria restano su questo dispositivo.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty può inviarti una notifica quando un promemoria è in scadenza. I promemoria restano su questo dispositivo.';
+
+  @override
   String get primerAllow => 'Consenti';
 
   @override

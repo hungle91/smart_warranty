@@ -1239,6 +1239,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Smart Warranty가 보증이 끝나기 전에 알려 드려요. 알림 일정은 이 기기에만 저장돼요.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty가 알림 일정이 되면 알려 드려요. 알림 일정은 이 기기에만 저장돼요.';
+
+  @override
   String get primerAllow => '허용';
 
   @override

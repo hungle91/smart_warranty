@@ -363,6 +363,7 @@
   "remBannerEnable": "चालू करें",
   "primerTitle": "समय पर याद दिलवाएं",
   "primerBody": "वारंटी समाप्त होने से पहले Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।",
+  "primerBodyReminder": "रिमाइंडर का समय आने पर Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।",
   "primerAllow": "अनुमति दें",
   "primerLater": "अभी नहीं",
   "notifHiddenCustomBody": "आपका एक रिमाइंडर है। देखने के लिए ऐप खोलें।",

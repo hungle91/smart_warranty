@@ -363,6 +363,7 @@
   "remBannerEnable": "Aç",
   "primerTitle": "Zamanında hatırlatma alın",
   "primerBody": "Smart Warranty, garanti bitmeden önce size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.",
+  "primerBodyReminder": "Smart Warranty, bir hatırlatıcının zamanı geldiğinde size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.",
   "primerAllow": "İzin ver",
   "primerLater": "Şimdi değil",
   "notifHiddenCustomBody": "Bir hatırlatıcınız var. Görmek için uygulamayı açın.",

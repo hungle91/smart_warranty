@@ -1246,6 +1246,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Smart Warranty có thể báo trước khi bảo hành hết hạn. Nhắc hạn chỉ nằm trên máy này.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty có thể báo khi một nhắc hạn đến ngày. Nhắc hạn chỉ nằm trên máy này.';
+
+  @override
   String get primerAllow => 'Cho phép';
 
   @override

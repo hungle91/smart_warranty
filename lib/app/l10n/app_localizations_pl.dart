@@ -1294,6 +1294,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Smart Warranty może powiadomić Cię przed końcem gwarancji. Przypomnienia pozostają na tym urządzeniu.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty może powiadomić Cię, gdy nadejdzie termin przypomnienia. Przypomnienia pozostają na tym urządzeniu.';
+
+  @override
   String get primerAllow => 'Zezwól';
 
   @override

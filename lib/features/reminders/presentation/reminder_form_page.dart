@@ -22,6 +22,7 @@ import '../domain/custom_reminder.dart';
 import '../domain/reminder.dart';
 import '../providers.dart';
 import 'next_reminder_text.dart';
+import 'notification_primer.dart';
 
 final _log = Logger('ReminderFormPage');
 
@@ -207,6 +208,7 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
     if (saved == null) {
       showAppSnackBar(messenger, l.errGeneric);
     } else {
+      if (_base == null && mounted) await maybeShowReminderPrimer(context, ref);
       final done = [saved];
       final next = mounted
           ? await nextReminderText(context, ref, () async => done)

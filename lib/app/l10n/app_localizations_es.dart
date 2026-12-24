@@ -1288,6 +1288,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Smart Warranty puede avisarle antes de que termine una garantía. Los recordatorios permanecen en este dispositivo.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty puede avisarle cuando llegue la fecha de un recordatorio. Los recordatorios permanecen en este dispositivo.';
+
+  @override
   String get primerAllow => 'Permitir';
 
   @override

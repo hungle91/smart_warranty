@@ -363,6 +363,7 @@
   "remBannerEnable": "Aanzetten",
   "primerTitle": "Word op tijd herinnerd",
   "primerBody": "Smart Warranty kan je een melding sturen voordat een garantie eindigt. Herinneringen blijven op dit apparaat.",
+  "primerBodyReminder": "Smart Warranty kan je een melding sturen wanneer het tijd is voor een herinnering. Herinneringen blijven op dit apparaat.",
   "primerAllow": "Toestaan",
   "primerLater": "Niet nu",
   "notifHiddenCustomBody": "Je hebt een herinnering. Open de app om te bekijken.",

@@ -1269,6 +1269,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'वारंटी समाप्त होने से पहले Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।';
 
   @override
+  String get primerBodyReminder =>
+      'रिमाइंडर का समय आने पर Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।';
+
+  @override
   String get primerAllow => 'अनुमति दें';
 
   @override

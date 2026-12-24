@@ -1267,6 +1267,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Smart Warranty, garanti bitmeden önce size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty, bir hatırlatıcının zamanı geldiğinde size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.';
+
+  @override
   String get primerAllow => 'İzin ver';
 
   @override

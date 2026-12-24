@@ -363,6 +363,7 @@
   "remBannerEnable": "开启",
   "primerTitle": "及时收到提醒",
   "primerBody": "Smart Warranty 可以在保修结束前通知你。提醒仅保存在此设备上。",
+  "primerBodyReminder": "Smart Warranty 可以在提醒到期时通知你。提醒仅保存在此设备上。",
   "primerAllow": "允许",
   "primerLater": "暂不",
   "notifHiddenCustomBody": "你有一条提醒。请打开应用查看。",

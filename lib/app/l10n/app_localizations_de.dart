@@ -1290,6 +1290,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Smart Warranty kann Sie vor Ablauf einer Garantie benachrichtigen. Erinnerungen bleiben auf diesem Gerät.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty kann Sie benachrichtigen, wenn eine Erinnerung fällig ist. Erinnerungen bleiben auf diesem Gerät.';
+
+  @override
   String get primerAllow => 'Erlauben';
 
   @override

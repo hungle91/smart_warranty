@@ -363,6 +363,7 @@
   "remBannerEnable": "オンにする",
   "primerTitle": "期限前にお知らせします",
   "primerBody": "Smart Warranty は保証の終了前に通知できます。リマインダーはこの端末内にのみ保存されます。",
+  "primerBodyReminder": "Smart Warranty はリマインダーの期日に通知できます。リマインダーはこの端末内にのみ保存されます。",
   "primerAllow": "許可",
   "primerLater": "今はしない",
   "notifHiddenCustomBody": "リマインダーがあります。アプリを開いて確認してください。",

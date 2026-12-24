@@ -20,6 +20,7 @@ import '../../items/providers.dart';
 import '../../reminders/domain/notification_plan.dart';
 import '../../reminders/domain/reminder.dart';
 import '../../reminders/domain/reminder_board.dart';
+import '../../reminders/presentation/notification_primer.dart';
 import '../../reminders/presentation/reminder_actions_mixin.dart';
 import '../../reminders/presentation/reminder_card.dart';
 import '../../reminders/providers.dart';
@@ -196,6 +197,9 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage>
       repeatDays: task.days,
     );
     if (saved == null || !mounted) return;
+    // Before the snack bar, so its Undo is not used up behind the dialog.
+    await maybeShowReminderPrimer(context, ref);
+    if (!mounted) return;
     tellUser(l.maintAdded(saved.title), undo: () => controller.delete(saved));
   });
 

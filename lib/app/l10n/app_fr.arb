@@ -363,6 +363,7 @@
   "remBannerEnable": "Activer",
   "primerTitle": "Soyez prévenu à temps",
   "primerBody": "Smart Warranty peut vous envoyer une notification avant la fin d’une garantie. Les rappels restent sur cet appareil.",
+  "primerBodyReminder": "Smart Warranty peut vous envoyer une notification quand un rappel arrive à échéance. Les rappels restent sur cet appareil.",
   "primerAllow": "Autoriser",
   "primerLater": "Plus tard",
   "notifHiddenCustomBody": "Vous avez un rappel. Ouvrez l’application pour le consulter.",

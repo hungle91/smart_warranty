@@ -1286,6 +1286,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'O Smart Warranty pode notificar você antes de uma garantia terminar. Os lembretes ficam neste dispositivo.';
 
   @override
+  String get primerBodyReminder =>
+      'O Smart Warranty pode notificar você quando chegar a data de um lembrete. Os lembretes ficam neste dispositivo.';
+
+  @override
   String get primerAllow => 'Permitir';
 
   @override

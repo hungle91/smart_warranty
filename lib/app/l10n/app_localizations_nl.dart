@@ -1287,6 +1287,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Smart Warranty kan je een melding sturen voordat een garantie eindigt. Herinneringen blijven op dit apparaat.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty kan je een melding sturen wanneer het tijd is voor een herinnering. Herinneringen blijven op dit apparaat.';
+
+  @override
   String get primerAllow => 'Toestaan';
 
   @override
