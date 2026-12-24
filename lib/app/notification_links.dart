@@ -33,3 +33,12 @@ Future<void> openNotificationLink(
   // After the move, so that Home serves it as the screen in front.
   if (link is HomeRequestLink) askHome?.call(link.request);
 }
+
+/// A launcher shortcut only opens Home until setup is done, and while the
+/// data cannot be read or written: there is nothing to add to or search.
+/// Other links pass through.
+String? shortcutOrHome(String? payload, {required bool allowed}) =>
+    switch (parseNotificationPayload(payload)) {
+      AddLink() || HomeRequestLink() when !allowed => null,
+      _ => payload,
+    };

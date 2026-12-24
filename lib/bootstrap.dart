@@ -46,7 +46,6 @@ import 'features/lock/providers.dart';
 import 'features/onboarding/providers.dart';
 import 'features/settings/application/diagnostics.dart';
 import 'features/reminders/background_task.dart';
-import 'features/reminders/domain/notification_link.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
@@ -154,11 +153,13 @@ Future<void> bootstrap() async {
   late final ProviderContainer container;
   const shortcuts = QuickActionsGateway();
   Future<void> openLink(String? payload) async {
-    // Nothing can be added while the data cannot be read or written.
-    if (parseNotificationPayload(payload) is AddLink &&
-        container.read(dataUnreadableProvider)) {
-      payload = null;
-    }
+    payload = shortcutOrHome(
+      payload,
+      allowed:
+          container.read(onboardingDoneProvider) &&
+          !container.read(dataUnreadableProvider) &&
+          container.read(openFailureProvider) == null,
+    );
     if (container.read(lockControllerProvider).locked) {
       if (payload != null) {
         container.read(pendingLinkProvider.notifier).hold(payload);

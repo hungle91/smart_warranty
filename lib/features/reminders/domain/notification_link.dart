@@ -24,7 +24,6 @@ class RemindersLink extends NotificationLink {
   const RemindersLink();
 }
 
-/// Launcher shortcut "Add item".
 class AddLink extends NotificationLink {
   const AddLink();
 }

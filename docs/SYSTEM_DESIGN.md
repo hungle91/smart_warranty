@@ -894,9 +894,9 @@ Phần widget màn hình chính của #282 tách sang #309.
 **Lối tắt.** Nhấn giữ icon app hiện ba lối tắt, theo thứ tự của `AppShortcut`: Quét hóa đơn (`sw://scan`), Thêm đồ (`sw://add`), Tìm (`sw://search`).
 
 - Lối tắt là động, đăng ký qua plugin `quick_actions` sau `ShortcutGateway` (`QuickActionsGateway`). `ShortcutLabels` (trong `MaterialApp.builder`) đăng ký lại mỗi khi ngôn ngữ hiển thị đổi, nên nhãn theo ngôn ngữ của app, không theo ngôn ngữ máy. Nhãn dùng lại chuỗi sẵn có (`quickAddScanReceipt`, `fabAddItem`, `searchHint`). Hệ quả: máy chưa mở app lần nào thì chưa có lối tắt.
-- Một lối tắt mở như một link thông báo: `bootstrap` đưa `AppShortcut.link` vào `openLink`, nên App Lock giữ link tới khi mở khóa và onboarding vẫn chặn trước như mọi link khác.
+- Một lối tắt mở như một link thông báo: `bootstrap` đưa `AppShortcut.link` vào `openLink`, nên App Lock giữ link tới khi mở khóa.
 - `sw://add` mở `/item/new` trên Home. `sw://scan` và `sw://search` về Home rồi gửi một `HomeRequest` qua `homeRequestProvider`; Home lấy yêu cầu đúng một lần (`take`), kể cả khi nó được dựng sau lúc yêu cầu tới (app khởi động từ lối tắt). `quickAdd` mở sheet Thêm nhanh, nên hạn mức OCR, paywall và quyền camera đi đúng luồng cũ. `search` xóa bộ lọc Home rồi đưa con trỏ vào ô tìm; Home chưa có đồ nào thì không làm gì.
-- Khi dữ liệu không đọc hoặc không ghi được (`dataUnreadableProvider`, `openFailureProvider`) lối tắt chỉ mở Home.
+- Khi onboarding chưa xong, hoặc dữ liệu không đọc hoặc không ghi được (`dataUnreadableProvider`, `openFailureProvider`), lối tắt chỉ mở Home và không để lại yêu cầu nào (`shortcutOrHome`, gọi trong `openLink`).
 - Hợp đồng native: `AppShortcut.name` là mã loại của lối tắt, `AppShortcut.icon` là tên ảnh do nền tảng giữ. Android: `res/drawable/ic_shortcut_scan|add|search.xml`, được giữ lại trong `res/raw/keep.xml` vì plugin tìm theo tên lúc chạy và bản release có `shrinkResources`.
 
 **Thêm vào lịch.** Trang chi tiết có dòng "Thêm vào lịch" khi đồ còn trong hạn (`daysLeft >= 0`). Ngày được thêm là `Item.coverageEnd`, sự kiện cả ngày, tiêu đề `calendarEventTitle` ("<tên đồ>: hết bảo hành"). Không có serial, giá hay ghi chú.

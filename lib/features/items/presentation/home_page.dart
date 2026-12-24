@@ -73,18 +73,12 @@ class _HomePageState extends ConsumerState<HomePage> {
     super.dispose();
   }
 
-  /// Does what a launcher shortcut asked for. Nothing can be added while the
-  /// data cannot be read or written.
+  /// Does what a launcher shortcut asked for.
   void _serveRequest() {
     if (!mounted) return;
     final requests = ref.read(homeRequestProvider.notifier);
     final request = ref.read(homeRequestProvider);
     if (request == null) return;
-    if (ref.read(dataUnreadableProvider) ||
-        ref.read(openFailureProvider) != null) {
-      requests.take();
-      return;
-    }
     switch (request) {
       case HomeRequest.quickAdd:
         requests.take();

@@ -269,6 +269,15 @@ void main() {
     expect(container.read(homeRequestProvider), isNull);
   });
 
+  test('a shortcut only opens Home while nothing can be added', () {
+    for (final payload in ['sw://add', 'sw://scan', 'sw://search']) {
+      expect(shortcutOrHome(payload, allowed: false), isNull);
+      expect(shortcutOrHome(payload, allowed: true), payload);
+    }
+    expect(shortcutOrHome('sw://item/$id', allowed: false), 'sw://item/$id');
+    expect(shortcutOrHome(null, allowed: false), isNull);
+  });
+
   test('a request to Home is served once', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);

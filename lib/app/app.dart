@@ -46,11 +46,12 @@ class SmartWarrantyApp extends ConsumerWidget {
       },
       routerConfig: router,
       builder: (context, child) {
-        final locked = LockGate(
-          navigatorKey: router.routerDelegate.navigatorKey,
-          child: SharedFilesListener(router: router, child: child!),
+        final gated = ShortcutLabels(
+          child: LockGate(
+            navigatorKey: router.routerDelegate.navigatorKey,
+            child: SharedFilesListener(router: router, child: child!),
+          ),
         );
-        final gated = ShortcutLabels(child: locked);
         if (!settings.comfort) return gated;
         final media = MediaQuery.of(context);
         return MediaQuery(
