@@ -10,6 +10,7 @@ import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/coverage.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -145,6 +146,37 @@ void main() {
           'sw://item/$other?r=${Uri.encodeQueryComponent('warranty:${item.id}:30')}',
     );
     expect(await statuses(), {30: 'OPEN', 7: 'OPEN', 0: 'OPEN'});
+  });
+
+  test('done on a return notification closes that reminder only', () async {
+    await SaveItem(repo, clock)(
+      Item(
+        id: '',
+        name: 'Tai nghe',
+        coverages: [
+          Coverage(
+            id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+            kind: CoverageKind.returnWindow,
+            start: DateTime.utc(2026, 7, 13),
+            end: DateTime.utc(2026, 7, 27),
+          ),
+        ],
+      ),
+    );
+    final shown = gateway.pending.values
+        .where((n) => n.payload.contains('return'))
+        .reduce((a, b) => a.fireAt.isBefore(b.fireAt) ? a : b);
+    expect(shown.actions, contains(NotificationAction.done));
+
+    await handler.handle(actionId: 'done', payload: shown.payload);
+    final rows = await (db.select(
+      db.reminders,
+    )..where((t) => t.type.equals('RETURN_AUTO'))).get();
+    expect(
+      {for (final r in rows) int.parse(r.id.split(':').last): r.status},
+      {3: 'DONE', 1: 'OPEN', 0: 'OPEN'},
+    );
+    expect(gateway.pending, isNot(contains(shown.id)));
   });
 
   group('custom reminders', () {

@@ -25,7 +25,7 @@ class RemindersLink extends NotificationLink {
 
 final _idPattern = RegExp(r'^[0-9a-f-]{36}$');
 final _reminderIdPattern = RegExp(
-  r'^(warranty:[0-9a-f-]{36}:\d+|custom:[0-9a-f-]{36})$',
+  r'^((warranty|return):[0-9a-f-]{36}:\d+|custom:[0-9a-f-]{36})$',
 );
 
 /// Null when the payload is not one of ours or carries a malformed id.
