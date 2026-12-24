@@ -860,9 +860,55 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 
 - Mở từ Thông báo bảo hành của một món (chạm hoặc nút "Kiểm tra"), hoặc từ dòng cùng tên ở trang chi tiết khi Đồ còn trong Hạn bảo vệ. Back về trang chi tiết.
 - Năm mục, mỗi mục chọn "Ổn" hoặc "Có vấn đề", ban đầu chưa chọn gì. Phải trả lời hết thì "Ổn cả" mới bấm được; dòng gợi ý phía trên nút nói lý do.
-- Có một "Có vấn đề" thì nút đổi thành "Yêu cầu bảo hành", mở sheet: Mở hóa đơn, Gọi, Hỗ trợ hãng, hoặc lời khuyên liên hệ nơi mua.
+- Có một "Có vấn đề" thì nút đổi thành "Yêu cầu bảo hành", mở trang "Đồ hỏng?" (8.23) với mô tả điền sẵn các mục có vấn đề.
 - "Ổn cả" quay về, báo "Đã đánh dấu xong" kèm Hoàn tác nếu có Nhắc hạn được đóng, không thì "Mọi thứ đều ổn".
 - Câu miễn trừ luôn hiện ở cuối danh sách. Rời trang thì mất câu trả lời.
+
+---
+
+### 8.23. Đồ hỏng? (Yêu cầu bảo hành, #279)
+
+```text
+┌─────────────────────────────┐
+│ ‹                        🗑 │
+│ Đồ hỏng?                    │
+│ Tivi Sony                   │
+│ ┌ Còn bảo hành không? ────┐ │
+│ │ Còn 20 ngày             │ │
+│ │ Đang trong bảo hành chính│ │
+│ └─────────────────────────┘ │
+│ ┌ Giấy tờ ────────────────┐ │
+│ │ ✓ Hóa đơn        Đã có ›│ │
+│ │ ⚠ Phiếu bảo hành  Thiếu +│ │
+│ │ ⚠ Số serial       Thiếu +│ │
+│ └─────────────────────────┘ │
+│ ┌ Liên hệ ────────────────┐ │
+│ │ ☎ Gọi 1800 1503         │ │
+│ │ 🎧 Hỗ trợ hãng         ›│ │
+│ └─────────────────────────┘ │
+│ ┌ Mô tả lỗi ──────────────┐ │
+│ │ [ Màn hình sọc dọc…   ] │ │
+│ │ Ảnh lỗi (1/5)  [▣] [+]  │ │
+│ │ [         Lưu         ] │ │
+│ └─────────────────────────┘ │
+│ ┌ Ghi lại yêu cầu ────────┐ │
+│ │ Chưa gửi                │ │
+│ │ Ngày gửi   [24/12/2026] │ │
+│ │ Mã phiếu   [          ] │ │
+│ │ Nhắc tôi theo dõi   (●) │ │
+│ │ Ngày nhắc  [31/12/2026] │ │
+│ │ [   Đánh dấu đã gửi   ] │ │
+│ └─────────────────────────┘ │
+└─────────────────────────────┘
+```
+
+- Mở từ dòng "Đồ hỏng?" ở trang chi tiết (luôn có), hoặc từ "Yêu cầu bảo hành" của trang Kiểm tra (8.22). Back về trang trước; chữ đã gõ được lưu, không hỏi.
+- Một trang cuộn. Người đang vội bấm thẳng "Gọi" mà không phải đi qua bước nào.
+- Giấy tờ: biểu tượng và chữ "Đã có" / "Còn thiếu", không chỉ dùng màu. Dòng đã có mở file; dòng thiếu mở sheet thêm file (loại chọn sẵn) hoặc form sửa ở ô serial.
+- Không có hotline và email trong danh bạ đã tải: "Mua tại <nơi mua>" và lời khuyên liên hệ nơi mua.
+- Thẻ "Ghi lại yêu cầu" chỉ hiện khi yêu cầu đã được lưu. Sau "Đánh dấu đã gửi": nút đổi thành "Lưu", công tắc nhắc ẩn đi, thêm hai nút "Đã xong" và "Bị từ chối". Đóng thì quay về, snackbar "Đã đóng yêu cầu" kèm Hoàn tác.
+- Yêu cầu đã đóng: mô tả, ảnh lỗi, trạng thái, ngày gửi, mã phiếu, tất cả chỉ đọc; thùng rác vẫn còn.
+- Thùng rác hỏi "Xóa yêu cầu này và ảnh lỗi của nó?" trước khi xóa.
 
 ---
 

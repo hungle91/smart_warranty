@@ -40,3 +40,8 @@ Ghi chú: ở `ko`, "Nhắc hạn" dùng 알림 일정 để tránh trùng với
 ## Kiểm tra trước khi hết bảo hành (`checkup*`, `check*`)
 
 Câu ngắn, mô tả trạng thái tốt ("Không rò nước"), để "Ổn" luôn nghĩa là đúng như câu đó. Cần người bản ngữ rà các từ kỹ thuật: điểm chết màn hình (dead pixel, Pixelfehler, ドット抜け, 坏点), gioăng cửa (door seal, Dichtung, パッキン, 密封条), dàn lạnh (indoor unit, Innengerät, 室内機, 室内机), đóng tuyết (frost, Eisbildung, 霜, 结霜), vắt (spin, Schleudern, 脱水). Câu miễn trừ `checkupDisclaimer` phải giữ đủ ba ý: chỉ là gợi ý, không thay thợ hay điều kiện của hãng, không tháo máy.
+
+## Yêu cầu bảo hành (`claim*`, `kindFaultPhoto`)
+
+"Đồ hỏng?" (`claimTitle`) là câu hỏi ngắn, đời thường, không phải thuật ngữ. "Yêu cầu bảo hành" dịch theo cách người dùng ở thị trường đó gọi việc mang đồ đi bảo hành (warranty claim, Garantiefall, 保証申請, 保修申请), không dịch thành "khiếu nại". Bốn trạng thái (`claimStatus*`) phải phân biệt rõ "chưa gửi" với "đã gửi" và "đã xong" với "bị từ chối". `claimFollowUpTitle` là tiêu đề của một Nhắc hạn, tối đa 80 ký tự. `claimCheckFailed` đứng trước một câu của check-up vốn mô tả trạng thái tốt, nên phải mang nghĩa "không đạt".
+

@@ -310,7 +310,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 | `id` | TEXT PK | |
 | `item_id` | TEXT FK CASCADE | |
 | `service_event_id` | TEXT FK nullable | chứng từ sửa chữa |
-| `kind` | TEXT | `PHOTO`, `RECEIPT`, `WARRANTY_CARD`, `MANUAL`, `SERVICE_BILL`, `OTHER` |
+| `kind` | TEXT | `PHOTO`, `RECEIPT`, `WARRANTY_CARD`, `MANUAL`, `SERVICE_BILL`, `FAULT_PHOTO` (v9, ảnh lỗi của một Yêu cầu bảo hành, luôn có `service_event_id`), `OTHER` |
 | `mime_type` | TEXT | `image/jpeg` (ảnh JPEG/PNG/WebP đầu vào đều được mã lại thành JPEG), `application/pdf` |
 | `file_name` | TEXT | tên hiển thị |
 | `blob_path` | TEXT UNIQUE | đường dẫn tương đối `attachments/<id>.enc` (khi đang ở form chưa lưu: `staging/<id>.enc`) |
@@ -356,7 +356,25 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 - `items.coverage_end` (v8, có index) là cột suy ra: ngày xa nhất giữa `warranty_end` và `end_date` của các `EXTENDED_WARRANTY` còn sống. `AppDatabase.refreshCoverageEnd` tính lại sau mỗi lần ghi item/coverage và sau restore. `RETURN_WINDOW` không tính.
 - `.swbackup` có thêm `data/coverages.jsonl` (chỉ lớp còn sống của item còn sống). Bản sao lưu cũ không có file này vẫn restore được.
 
-**`service_events`** (v1.1): `id`, `item_id`, `service_date`, `diagnosis`, `work_performed`, `parts`, `labour_minor`, `parts_minor`, `currency`, `technician`, `provider_id`, `repair_warranty_end`, `verification` (`USER_ENTERED` / `EVIDENCE_ATTACHED`), timestamps.
+**`service_events`** (schema v9, #279): một việc xảy ra với Đồ sau khi mua. Hiện chỉ ghi Yêu cầu bảo hành; sửa chữa, bảo trì (#280, #281) thêm cột của mình bằng migration riêng, không đoán trước ở đây.
+
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| `id` | TEXT PK | UUID |
+| `item_id` | TEXT FK CASCADE | |
+| `type` | TEXT | `CLAIM`. Loại mới chỉ thêm, không đổi tên |
+| `event_date` | INTEGER | epoch day. Với `CLAIM`: ngày tạo khi còn nháp, ngày gửi khi đã gửi |
+| `status` | TEXT nullable | của `CLAIM`: `DRAFT`, `SUBMITTED`, `RESOLVED`, `REJECTED`. Nullable vì loại khác có thể không có trạng thái |
+| `description_enc` | BLOB nullable | mô tả lỗi, mã hóa như `notes_enc` (AAD `service_events:description_enc:<id>`) |
+| `reference_enc` | BLOB nullable | mã phiếu của hãng, mã hóa cùng cách |
+| `follow_up_reminder_id` | TEXT nullable | id Nhắc hạn tự tạo dùng để theo dõi; không FK |
+| `created_at`, `updated_at`, `deleted_at`, `rev` | | `rev` + `deleted_at` để sẵn cho sync |
+
+- Mỗi Đồ có nhiều Yêu cầu bảo hành nhưng chỉ một cái đang mở (`DRAFT` hoặc `SUBMITTED`); `DriftClaimRepository.save` từ chối cái thứ hai trong cùng transaction.
+- Ảnh lỗi là `attachments` loại `FAULT_PHOTO` có `service_event_id`. `watchByItem` và ảnh đại diện bỏ qua mọi file có `service_event_id`, nên chúng không lẫn vào file của Đồ và không tính vào giới hạn Free 3 file. Tối đa 5 ảnh mỗi yêu cầu (`maxFaultPhotos`).
+- Xóa mềm hay khôi phục item không đụng tới `service_events`; xóa hẳn item thì cascade (file của ảnh lỗi được dọn cùng các file khác của item).
+- `.swbackup` có thêm `data/service_events.jsonl`: chỉ sự kiện còn sống của item còn sống, mô tả và mã phiếu ở dạng đã giải mã. Bản sao lưu cũ không có file này vẫn restore được. Khi restore, sự kiện gộp theo id như file đính kèm; một Yêu cầu đang mở trong bản sao lưu bị bỏ qua (cùng ảnh lỗi của nó) nếu Đồ đó đã có một cái đang mở.
+- `KeyReset` xóa trắng `description_enc` và `reference_enc`, giữ dòng (ngày, trạng thái).
 
 **`maintenance_plans`** (v1.1): `item_id` PK, `interval_days`, `last_service_date`, `next_due_date`, `source` (`SUGGESTED` / `USER`).
 
@@ -377,7 +395,7 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 ### 4.4. Migration
 
 - Dùng `drift` schema versioning và `drift_dev schema dump`. Mỗi version có test `SchemaVerifier`.
-- Hiện tại: schema v8 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`; v6 thêm `household_members` và dựng lại `items` từ SQL đang lưu để gắn FK cho `responsible_member_id` (tắt `foreign_keys` trong lúc migrate); v7 thêm `entitlement_cache.request_date`; v8 thêm `coverages`, `items.coverage_end` (khởi tạo bằng `warranty_end`) và `rev` + `deleted_at` cho `categories`, `rooms`, `household_members`. Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và cài busy handler `installBusyWait` (`lib/core/db/busy_wait.dart`): chờ lock tối đa 5 s theo đồng hồ thật. Không dùng `PRAGMA busy_timeout`: handler mặc định của SQLite cộng các lần ngủ mà không đo, trên Linux chỉ chờ ~1/90 thời gian đặt (#81).
+- Hiện tại: schema v9 (`AppDatabase.latestSchemaVersion`). v1 `categories`, `rooms`, `items`, `settings`; v2 thêm `attachments`; v3 thêm `items.search_key`, `items.name_key`; v4 thêm `reminders`; v5 thêm `entitlement_cache`; v6 thêm `household_members` và dựng lại `items` từ SQL đang lưu để gắn FK cho `responsible_member_id` (tắt `foreign_keys` trong lúc migrate); v7 thêm `entitlement_cache.request_date`; v8 thêm `coverages`, `items.coverage_end` (khởi tạo bằng `warranty_end`) và `rev` + `deleted_at` cho `categories`, `rooms`, `household_members`. v9 thêm `service_events`. Dump nằm ở `drift_schemas/drift_schema_v<N>.json`, helper sinh ra ở `test/generated_migrations/`, test ở `test/core/schema_test.dart`. Mỗi lần mở DB bật `PRAGMA foreign_keys = ON` và cài busy handler `installBusyWait` (`lib/core/db/busy_wait.dart`): chờ lock tối đa 5 s theo đồng hồ thật. Không dùng `PRAGMA busy_timeout`: handler mặc định của SQLite cộng các lần ngủ mà không đo, trên Linux chỉ chờ ~1/90 thời gian đặt (#81).
 - UI isolate và isolate nền có thể cùng mở DB sau khi cập nhật app. Vì vậy các bước migration chạy trong một transaction `BEGIN IMMEDIATE` (chờ lock tối đa 30 s), đọc lại `user_version` bên trong transaction; isolate đến sau thấy version đã mới thì bỏ qua. Lỗi giữa chừng thì rollback. Bước migration chỉ đọc các cột có từ version của nó (`selectOnly`), không dùng query theo schema hiện tại.
 - Không bao giờ drop cột có dữ liệu trong migration tự động. Muốn bỏ cột: tạo bảng mới → copy dữ liệu → rename.
 - Chụp DB trước migration: lưu bản sao `db.sqlite.pre-v<N>` (đã mã hóa field sẵn). Bản sao bị xóa sau khi app khởi động thành công 3 lần.
@@ -808,13 +826,28 @@ Không đổi schema, không cần giải mã, Free.
 ### 6.15. Kiểm tra trước khi hết bảo hành (`features/checkup`, #278)
 
 - Danh sách nằm ở `checkup/domain/checkup.dart`: 6 danh mục hệ thống (TV, điện thoại, laptop, điều hòa, máy giặt, tủ lạnh) có 5 mục riêng, còn lại (danh mục khác, tự tạo, chưa chọn) dùng danh sách chung. Câu chữ nằm trong ARB (`check*`), nên test khóa ARB bắt được bản dịch thiếu. Mỗi câu mô tả trạng thái tốt.
-- Câu trả lời chỉ sống cùng trang: không đổi schema, không vào `.swbackup`. Khi có `service_events` (#279, #280) thì ghi thành sự kiện loại "kiểm tra".
+- Câu trả lời chỉ sống cùng trang: không đổi schema, không vào `.swbackup`. Ghi thành sự kiện loại "kiểm tra" trong `service_events` là việc của #280; `type` là TEXT nên không cần migration.
 - "Ổn cả" đóng Nhắc hạn bảo hành đang mở đã đến ngày của Đồ đó (`dueWarrantyReminder`) như "Đã xong", có Hoàn tác. Không dùng id trong payload, vì mốc của Thông báo cũ có thể đã bị mốc sau thay. Chưa mốc nào đến thì không đóng gì.
-- "Có vấn đề" không đóng Nhắc hạn. Nó mở những gì app đã có: Hóa đơn, hotline, Hỗ trợ hãng; thiếu cả ba thì khuyên liên hệ nơi mua. Claim Assistant (#279) sẽ thay chỗ này (`_ClaimHelp`).
+- "Có vấn đề" không đóng Nhắc hạn. Nó mở trang "Đồ hỏng?" (§6.16) với mô tả điền sẵn: mỗi mục bị đánh dấu có vấn đề thành một dòng `claimCheckFailed`. Chuỗi đi qua `extra` của route, không lưu ở đâu.
 - Payload không đổi. `notificationRoutes` mở thêm `/item/:id/checkup` trên trang chi tiết khi `r` là `warranty:…` và Đồ còn trong Hạn bảo vệ (`itemIsCovered`), nên Thông báo do bản cũ lên lịch vẫn mở đúng. Nhắc hạn đổi trả, nhắc tự tạo và Thông báo gộp giữ nguyên.
 - Hành động `check` thay `view` ở mọi mốc bảo hành; `NotificationAction.opensApp` cho biết hành động nào mở app.
 
 **iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Khi làm các nút Thông báo trên iOS (#297), `check` cần tùy chọn foreground giống `view`, theo `opensApp`.
+
+### 6.16. Yêu cầu bảo hành: trang "Đồ hỏng?" (`features/claim`, `features/service_history`, #279)
+
+- Chia việc: `service_history` giữ thực thể `Claim`, quy tắc thuần (`describeClaim`, `submitClaim`, `closeClaim`, `openClaimOf`) và `ClaimRepository`, để #280 dùng tiếp cùng bảng. `claim` giữ `ClaimController`, quy tắc lớp đang che (`claim_cover.dart`) và trang `/item/:id/claim` (`?c=<id>` mở một yêu cầu cụ thể, thường là cái đã đóng).
+- Trang là một danh sách cuộn, không phải wizard: (1) còn bảo hành không, theo lớp nào, còn đổi trả không; (2) giấy tờ: Hóa đơn, Phiếu bảo hành, Serial, mỗi dòng có hay thiếu; (3) liên hệ; (4) mô tả lỗi và ảnh lỗi; (5) ghi lại yêu cầu. Ba mục đầu chỉ đọc.
+- Liên hệ chỉ đọc cache danh bạ (`cachedSupportContactProvider`), như nút "Gọi" ở trang chi tiết: trang không tự gọi mạng. Dòng "Hỗ trợ hãng" mở trang hỗ trợ sẵn có. Không có hotline và email thì hiện nơi mua và lời khuyên liên hệ nơi mua.
+- Dòng `service_events` được tạo khi bấm Lưu ở mục mô tả, hoặc khi thêm ảnh lỗi đầu tiên, ở trạng thái `DRAFT`. Chữ đã gõ còn được lưu khi rời trang và trước khi mở cuộc gọi hay email, vì app có thể bị đóng trong lúc gọi. Mở trang rồi gọi mà chưa gõ gì thì không tạo yêu cầu. Mô tả điền sẵn từ check-up chỉ được lưu khi người dùng sửa, bấm Lưu, thêm ảnh hoặc liên hệ.
+- Trạng thái: `DRAFT` → `SUBMITTED` → `RESOLVED` hoặc `REJECTED`. "Đánh dấu đã gửi" ghi ngày gửi, mã phiếu và tạo nhắc theo dõi; yêu cầu đã gửi vẫn sửa được ngày và mã phiếu. Chỉ yêu cầu đã gửi mới đóng được. Đóng là chốt (có Hoàn tác trên snackbar, so `updated_at` như `ReminderUndo`); yêu cầu đã đóng chỉ xem và xóa được, không mở lại.
+- Nhắc theo dõi là một Nhắc hạn tự tạo bình thường (`ReminderController.saveCustom`, mặc định sau `claimFollowUpDays` = 7 ngày, không lặp), nên bảng `reminders`, payload và trang Nhắc hạn không đổi. Yêu cầu giữ id của nó: đóng yêu cầu thì `markDone`, xóa yêu cầu thì xóa nhắc. Tạo nhắc lỗi không làm hỏng việc ghi yêu cầu.
+- Xóa: hỏi lại một lần, rồi xóa mềm dòng và các ảnh lỗi. Không có thùng rác riêng.
+- Trang chi tiết: dòng "Đồ hỏng?" đứng đầu nhóm điều hướng và luôn hiện, kể cả khi hết Hạn bảo vệ. Có yêu cầu đang mở thì dòng đổi thành "Yêu cầu bảo hành: <trạng thái>"; các yêu cầu đã đóng liệt kê ngay dưới. #280 mở rộng chỗ này thành lịch sử dịch vụ.
+- Free và Pro như nhau ở phần này. Xuất Claim Pack PDF (Pro, cổng `PdfReport`) và URL tra cứu bảo hành trong danh bạ là hai PR sau của #279.
+- Giới hạn đã biết: ảnh chụp bằng camera cho yêu cầu không được khôi phục nếu Android đóng app khi camera đang mở (file của Đồ thì có, qua `PendingCaptureStore`). Trình xem file vẫn cho xóa ảnh lỗi của một yêu cầu đã đóng.
+
+**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. `tel:` và `mailto:` đi qua `url_launcher` đang dùng; khi có `ios/` cần khai `LSApplicationQueriesSchemes` cho `tel` và `mailto`. Dữ liệu lưu và `.swbackup` không chứa khái niệm riêng của Android.
 
 ---
 

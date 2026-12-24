@@ -84,6 +84,17 @@ Người dùng xác nhận đã xử lý một Nhắc hạn. Chỉ đóng Nhắc
 Danh sách ngắn để người dùng tự xem Đồ còn tốt không khi vẫn còn trong Hạn bảo vệ. Không phải bảo dưỡng, không lưu kết quả.
 _Tránh_: "kiểm tra máy" (không hợp với nội thất, trang sức)
 
+**Sự kiện dịch vụ** (code: `service_event`):
+Một việc xảy ra với Đồ sau khi mua và được ghi lại: hiện chỉ có Yêu cầu bảo hành; sửa chữa và bảo trì sẽ là các loại khác của cùng bảng.
+_Tránh_: "lịch sử" (đó là danh sách các Sự kiện dịch vụ, không phải một sự kiện)
+
+**Yêu cầu bảo hành** (code: `claim`, loại `CLAIM`):
+Một Sự kiện dịch vụ ghi lại việc người dùng yêu cầu hãng hoặc nơi bán xử lý một lỗi: mô tả, ảnh lỗi, ngày gửi, mã phiếu, trạng thái (Chưa gửi, Đã gửi, Đã xong, Bị từ chối). Mỗi Đồ có tối đa một Yêu cầu bảo hành đang mở (Chưa gửi hoặc Đã gửi). Trên giao diện, lối vào là "Đồ hỏng?".
+_Tránh_: "khiếu nại", "ticket" (mã của hãng gọi là mã phiếu)
+
+**Ảnh lỗi** (code: `FAULT_PHOTO`):
+Ảnh chụp chỗ hỏng, thuộc về một Yêu cầu bảo hành. Không nằm trong file của Đồ, không làm ảnh đại diện, không tính vào giới hạn file của gói Free.
+
 **Tự đóng** (code: `DISMISSED`):
 Nhắc hạn bị ứng dụng đóng vì mốc sau đã đến hoặc Hạn bảo vệ (với Nhắc hạn đổi trả: Hạn đổi trả) đã qua. Không phải Đã xong.
 
