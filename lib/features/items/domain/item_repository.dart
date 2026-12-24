@@ -1,6 +1,7 @@
 import '../../../core/utils/result.dart';
 import 'deleted_retention.dart';
 import 'item.dart';
+import 'item_health.dart';
 import 'item_query.dart';
 
 const staleRevisionMessage = 'stale item revision';
@@ -64,6 +65,7 @@ abstract interface class ItemRepository {
     required int expiringSoonDays,
     required String primaryCurrency,
   });
+  Stream<ItemHealth> watchHealth();
   Future<Result<void>> softDelete(String id);
   Future<Result<void>> restore(String id);
 

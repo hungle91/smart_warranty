@@ -1,13 +1,16 @@
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/crypto/crypto_service.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_health.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier_choice.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
@@ -82,6 +85,7 @@ void main() {
     ClassifierChoice category = ClassifierChoice.any,
     ClassifierChoice room = ClassifierChoice.any,
     ClassifierChoice responsible = ClassifierChoice.any,
+    MissingInfo? missing,
     SortMode sort = SortMode.name,
     int soonDays = 30,
     String primary = 'VND',
@@ -94,12 +98,90 @@ void main() {
     category: category,
     room: room,
     responsible: responsible,
+    missing: missing,
     sort: sort,
   );
 
   Future<List<String>> names(ItemQuery query) async => [
     for (final i in await repo.watchList(query).first) i.name,
   ];
+
+  group('missing information', () {
+    Future<void> attach(
+      Item item,
+      AttachmentKind kind, {
+      String mime = 'image/jpeg',
+      bool deleted = false,
+    }) => db
+        .into(db.attachments)
+        .insert(
+          AttachmentsCompanion.insert(
+            id: '${item.id}-${kind.code}-$mime',
+            itemId: item.id,
+            kind: kind.code,
+            mimeType: mime,
+            fileName: 'f',
+            blobPath: '${item.id}-${kind.code}-$mime',
+            sizeBytes: 1,
+            sha256: 'x',
+            source: 'CAMERA',
+            createdAt: 1,
+            deletedAt: Value(deleted ? 1 : null),
+          ),
+        );
+
+    test('each filter lists the items without that detail', () async {
+      final full = await add('Full', serial: 'SN1', warrantyEnd: today);
+      await attach(full, AttachmentKind.receipt);
+      await attach(full, AttachmentKind.photo);
+      final card = await add('Card', category: 'cat1');
+      await attach(card, AttachmentKind.warrantyCard);
+      await attach(card, AttachmentKind.receipt, deleted: true);
+      await attach(card, AttachmentKind.photo, mime: 'application/pdf');
+
+      for (final m in MissingInfo.values) {
+        expect(await names(q(missing: m)), ['Card'], reason: m.name);
+      }
+      expect(
+        await names(
+          q(missing: .receipt, category: ClassifierChoice.only('cat2')),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('the counts match the filters and leave deleted items out', () async {
+      final full = await add('Full', warrantyEnd: today);
+      await attach(full, AttachmentKind.receipt);
+      await attach(full, AttachmentKind.photo);
+      await add('Bare');
+      final gone = await add('Gone');
+      await repo.softDelete(gone.id);
+
+      final health = await repo.watchHealth().first;
+      expect(health.total, 2);
+      expect(health.incomplete, 1);
+      expect(health.percent, 50);
+      for (final m in MissingInfo.values) {
+        expect(
+          health.countOf(m),
+          (await names(q(missing: m))).length,
+          reason: m.name,
+        );
+      }
+    });
+
+    test('a new file updates the counts and the filtered list', () async {
+      final item = await add('Bare');
+      final counts = repo.watchHealth().map((h) => h.missingReceipt);
+      final list = repo.watchList(q(missing: .receipt)).map((l) => l.length);
+      final counted = expectLater(counts, emitsInOrder([1, 0]));
+      final listed = expectLater(list, emitsInOrder([1, 0]));
+      await pumpEventQueue();
+      await attach(item, AttachmentKind.receipt);
+      await Future.wait([counted, listed]);
+    });
+  });
 
   group('search', () {
     setUp(() async {

@@ -11,6 +11,7 @@ import '../../household/providers.dart';
 import '../../household/domain/household_member.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
+import '../domain/item_health.dart';
 import '../domain/item_query.dart';
 import '../providers.dart';
 
@@ -21,6 +22,7 @@ class HomeFilters {
     this.category = ClassifierChoice.any,
     this.room = ClassifierChoice.any,
     this.responsible = ClassifierChoice.any,
+    this.missing,
     this.sort = SortMode.expiry,
     this.clears = 0,
   });
@@ -30,6 +32,7 @@ class HomeFilters {
   final ClassifierChoice category;
   final ClassifierChoice room;
   final ClassifierChoice responsible;
+  final MissingInfo? missing;
   final SortMode sort;
 
   /// Counts "clear filters" taps so the search box can drop typing that is
@@ -42,6 +45,7 @@ class HomeFilters {
     ClassifierChoice? category,
     ClassifierChoice? room,
     ClassifierChoice? responsible,
+    MissingInfo? Function()? missing,
     SortMode? sort,
     int? clears,
   }) => HomeFilters(
@@ -50,6 +54,7 @@ class HomeFilters {
     category: category ?? this.category,
     room: room ?? this.room,
     responsible: responsible ?? this.responsible,
+    missing: missing == null ? this.missing : missing(),
     sort: sort ?? this.sort,
     clears: clears ?? this.clears,
   );
@@ -99,6 +104,9 @@ class HomeFiltersController extends Notifier<HomeFilters> {
   void setResponsible(ClassifierChoice filter) =>
       state = state.copyWith(responsible: filter);
 
+  void setMissing(MissingInfo? missing) =>
+      state = state.copyWith(missing: () => missing);
+
   Future<void> setSort(SortMode sort) async {
     state = state.copyWith(sort: sort);
     try {
@@ -112,6 +120,15 @@ class HomeFiltersController extends Notifier<HomeFilters> {
   void showStatus(StatusFilter status) {
     state = HomeFilters(
       status: status,
+      sort: state.sort,
+      clears: state.clears + 1,
+    );
+  }
+
+  /// Shows exactly what the completeness row counts.
+  void showMissing(MissingInfo missing) {
+    state = HomeFilters(
+      missing: missing,
       sort: state.sort,
       clears: state.clears + 1,
     );
@@ -182,6 +199,7 @@ final itemQueryProvider = Provider<ItemQuery>((ref) {
     category: f.category,
     room: f.room,
     responsible: f.responsible,
+    missing: f.missing,
     sort: f.sort,
   );
 });
@@ -199,4 +217,8 @@ final summaryProvider = StreamProvider.autoDispose<ItemSummary>(
         expiringSoonDays: ref.watch(expiringSoonDaysProvider),
         primaryCurrency: ref.watch(primaryCurrencyProvider),
       ),
+);
+
+final itemHealthProvider = StreamProvider.autoDispose<ItemHealth>(
+  (ref) => ref.watch(itemRepositoryProvider).watchHealth(),
 );

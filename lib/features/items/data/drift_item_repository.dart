@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
+import '../../attachments/domain/attachment.dart';
 import '../../reminders/domain/reminder_sync.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/crypto/crypto_service.dart';
@@ -13,6 +14,7 @@ import '../../../core/utils/text_fold.dart';
 import '../domain/dates.dart';
 import '../domain/deleted_retention.dart';
 import '../domain/item.dart';
+import '../domain/item_health.dart';
 import '../domain/item_query.dart';
 import '../domain/item_repository.dart';
 import '../domain/coverage.dart';
@@ -289,7 +291,8 @@ class DriftItemRepository implements ItemRepository {
             _statusClause(t, q.status, today, q.expiringSoonDays) &
             _classifierClause(t.categoryId, q.category) &
             _classifierClause(t.roomId, q.room) &
-            _classifierClause(t.responsibleMemberId, q.responsible);
+            _classifierClause(t.responsibleMemberId, q.responsible) &
+            _missingClause(t, q.missing);
       })
       ..orderBy(
         _ordering(q.sort, q.primaryCurrency, today, q.expiringSoonDays),
@@ -335,6 +338,65 @@ class DriftItemRepository implements ItemRepository {
         values: orderCurrencyTotals(totals, primaryCurrency),
       );
     });
+  }
+
+  @override
+  Stream<ItemHealth> watchHealth() {
+    final i = _db.items;
+    final total = i.id.count();
+    final missing = {
+      for (final m in MissingInfo.values)
+        m: i.id.count(filter: _missingClause(i, m)),
+    };
+    final incomplete = i.id.count(
+      filter:
+          _missingClause(i, MissingInfo.warranty) |
+          _missingClause(i, MissingInfo.receipt) |
+          _missingClause(i, MissingInfo.photo),
+    );
+    final query = _db.selectOnly(i)
+      ..addColumns([total, ...missing.values, incomplete])
+      ..where(i.deletedAt.isNull());
+    return query.watchSingle().map((row) {
+      int read(Expression<int> column) => row.read(column) ?? 0;
+      return ItemHealth(
+        total: read(total),
+        missingWarranty: read(missing[MissingInfo.warranty]!),
+        missingReceipt: read(missing[MissingInfo.receipt]!),
+        missingPhoto: read(missing[MissingInfo.photo]!),
+        missingSerial: read(missing[MissingInfo.serial]!),
+        incomplete: read(incomplete),
+      );
+    });
+  }
+
+  Expression<bool> _missingClause($ItemsTable t, MissingInfo? missing) =>
+      switch (missing) {
+        null => const Constant(true),
+        MissingInfo.warranty => t.coverageEnd.isNull(),
+        MissingInfo.serial => t.serialHash.isNull(),
+        MissingInfo.receipt => _hasNoFile(t, (a) => _isKind(a, .receipt)),
+        // The same photos as `watchProductPhotos`: a PDF is no picture.
+        MissingInfo.photo => _hasNoFile(
+          t,
+          (a) =>
+              _isKind(a, .photo) & a.mimeType.equals('application/pdf').not(),
+        ),
+      };
+
+  static Expression<bool> _isKind($AttachmentsTable a, AttachmentKind kind) =>
+      a.kind.equals(kind.code);
+
+  Expression<bool> _hasNoFile(
+    $ItemsTable t,
+    Expression<bool> Function($AttachmentsTable a) test,
+  ) {
+    final a = _db.attachments;
+    return t.id.isNotInQuery(
+      _db.selectOnly(a)
+        ..addColumns([a.itemId])
+        ..where(a.deletedAt.isNull() & test(a)),
+    );
   }
 
   static String _escapeLike(String s) =>

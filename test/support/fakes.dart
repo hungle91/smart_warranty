@@ -6,7 +6,9 @@ import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_draft_store.dart';
 import 'package:smart_warranty/features/items/application/item_form_state.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_health.dart';
 import 'package:smart_warranty/core/utils/text_fold.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
@@ -184,7 +186,8 @@ class FakeItemRepo implements ItemRepository {
       return statusOk &&
           classifierOk(q.category, i.categoryId) &&
           classifierOk(q.room, i.roomId) &&
-          classifierOk(q.responsible, i.responsibleMemberId);
+          classifierOk(q.responsible, i.responsibleMemberId) &&
+          (q.missing == null || _lacks(i, q.missing!));
     }
 
     final found = live.where(matches).toList();
@@ -247,6 +250,38 @@ class FakeItemRepo implements ItemRepository {
       expiringSoon: soon,
       expired: expired,
       values: orderCurrencyTotals(totals.values, primaryCurrency),
+    );
+  });
+
+  /// Kinds of the files each item has, by item id.
+  final fileKinds = <String, Set<AttachmentKind>>{};
+
+  bool _lacks(Item i, MissingInfo info) => switch (info) {
+    MissingInfo.warranty => i.coverageEnd == null,
+    MissingInfo.serial => i.serial == null,
+    MissingInfo.receipt =>
+      !(fileKinds[i.id]?.contains(AttachmentKind.receipt) ?? false),
+    MissingInfo.photo =>
+      !(fileKinds[i.id]?.contains(AttachmentKind.photo) ?? false),
+  };
+
+  @override
+  Stream<ItemHealth> watchHealth() => _watch(() {
+    int count(MissingInfo info) => live.where((i) => _lacks(i, info)).length;
+    return ItemHealth(
+      total: live.length,
+      missingWarranty: count(MissingInfo.warranty),
+      missingReceipt: count(MissingInfo.receipt),
+      missingPhoto: count(MissingInfo.photo),
+      missingSerial: count(MissingInfo.serial),
+      incomplete: live
+          .where(
+            (i) =>
+                _lacks(i, MissingInfo.warranty) ||
+                _lacks(i, MissingInfo.receipt) ||
+                _lacks(i, MissingInfo.photo),
+          )
+          .length,
     );
   });
 

@@ -1,5 +1,6 @@
 import '../../taxonomy/domain/classifier_choice.dart';
 import 'dates.dart';
+import 'item_health.dart';
 
 enum StatusFilter { all, active, expiringSoon, expired }
 
@@ -99,6 +100,7 @@ class ItemQuery {
     this.category = ClassifierChoice.any,
     this.room = ClassifierChoice.any,
     this.responsible = ClassifierChoice.any,
+    this.missing,
     this.sort = SortMode.expiry,
   });
 
@@ -110,6 +112,7 @@ class ItemQuery {
   final ClassifierChoice category;
   final ClassifierChoice room;
   final ClassifierChoice responsible;
+  final MissingInfo? missing;
   final SortMode sort;
 
   bool get isFiltered =>
@@ -117,7 +120,8 @@ class ItemQuery {
       status != StatusFilter.all ||
       category.narrows ||
       room.narrows ||
-      responsible.narrows;
+      responsible.narrows ||
+      missing != null;
 
   @override
   bool operator ==(Object other) =>
@@ -130,6 +134,7 @@ class ItemQuery {
       other.category == category &&
       other.room == room &&
       other.responsible == responsible &&
+      other.missing == missing &&
       other.sort == sort;
 
   @override
@@ -142,6 +147,7 @@ class ItemQuery {
     category,
     room,
     responsible,
+    missing,
     sort,
   );
 }
