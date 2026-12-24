@@ -80,6 +80,10 @@ Nhắc hạn ứng dụng tự sinh 3 ngày, 1 ngày trước và đúng ngày c
 **Đã xong** (code: `DONE`):
 Người dùng xác nhận đã xử lý một Nhắc hạn. Chỉ đóng Nhắc hạn đó, không ảnh hưởng mốc khác.
 
+**Kiểm tra trước khi hết bảo hành** (code: `checkup`):
+Danh sách ngắn để người dùng tự xem Đồ còn tốt không khi vẫn còn trong Hạn bảo vệ. Không phải bảo dưỡng, không lưu kết quả.
+_Tránh_: "kiểm tra máy" (không hợp với nội thất, trang sức)
+
 **Tự đóng** (code: `DISMISSED`):
 Nhắc hạn bị ứng dụng đóng vì mốc sau đã đến hoặc Hạn bảo vệ (với Nhắc hạn đổi trả: Hạn đổi trả) đã qua. Không phải Đã xong.
 

@@ -204,6 +204,7 @@ lib/
     ├── reports/                   # PDF, value breakdown
     ├── backup/                    # .swbackup export/restore
     ├── csv/                       # import/export
+    ├── checkup/                   # kiểm tra trước khi hết bảo hành (#278)
     ├── lock/                      # App Lock
     ├── paywall/
     ├── onboarding/
@@ -804,6 +805,17 @@ Không đổi schema, không cần giải mã, Free.
 
 **iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Vì được lên lịch trước, bản tin không cần job nền chạy đúng ngày. Nó chiếm một chỗ trong 64 thông báo đang chờ. Nội dung nhiều dòng nằm sẵn trong `body` vì iOS không có `InboxStyle`; iOS cũng không có kênh, nên chỉ tắt riêng được bằng công tắc trong app.
 
+### 6.15. Kiểm tra trước khi hết bảo hành (`features/checkup`, #278)
+
+- Danh sách nằm ở `checkup/domain/checkup.dart`: 6 danh mục hệ thống (TV, điện thoại, laptop, điều hòa, máy giặt, tủ lạnh) có 5 mục riêng, còn lại (danh mục khác, tự tạo, chưa chọn) dùng danh sách chung. Câu chữ nằm trong ARB (`check*`), nên test khóa ARB bắt được bản dịch thiếu. Mỗi câu mô tả trạng thái tốt.
+- Câu trả lời chỉ sống cùng trang: không đổi schema, không vào `.swbackup`. Khi có `service_events` (#279, #280) thì ghi thành sự kiện loại "kiểm tra".
+- "Ổn cả" đóng Nhắc hạn bảo hành đang mở đã đến ngày của Đồ đó (`dueWarrantyReminder`) như "Đã xong", có Hoàn tác. Không dùng id trong payload, vì mốc của Thông báo cũ có thể đã bị mốc sau thay. Chưa mốc nào đến thì không đóng gì.
+- "Có vấn đề" không đóng Nhắc hạn. Nó mở những gì app đã có: Hóa đơn, hotline, Hỗ trợ hãng; thiếu cả ba thì khuyên liên hệ nơi mua. Claim Assistant (#279) sẽ thay chỗ này (`_ClaimHelp`).
+- Payload không đổi. `notificationRoutes` mở thêm `/item/:id/checkup` trên trang chi tiết khi `r` là `warranty:…` và Đồ còn trong Hạn bảo vệ (`itemIsCovered`), nên Thông báo do bản cũ lên lịch vẫn mở đúng. Nhắc hạn đổi trả, nhắc tự tạo và Thông báo gộp giữ nguyên.
+- Hành động `check` thay `view` ở mọi mốc bảo hành; `NotificationAction.opensApp` cho biết hành động nào mở app.
+
+**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Khi làm các nút Thông báo trên iOS (#297), `check` cần tùy chọn foreground giống `view`, theo `opensApp`.
+
 ---
 
 ## 7. Presentation
@@ -840,7 +852,7 @@ flowchart TB
 
 Route `go_router` (`lib/app/router.dart`):
 - Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
-- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
+- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính

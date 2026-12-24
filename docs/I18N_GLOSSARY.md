@@ -36,3 +36,7 @@ Nguồn: `GLOSSARY.md` (gốc repo) và `UI_UX_DESIGN.md` §12.2. Bản dịch t
 | nl | Item | Bon | Garantiekaart | Garantie | Garantie verlopen | Herinnering | Melding | Back-up | Herstellen | Kamer | Categorie |
 
 Ghi chú: ở `ko`, "Nhắc hạn" dùng 알림 일정 để tránh trùng với 알림 (Thông báo); ở `th`, การเตือน (Nhắc hạn) khác การแจ้งเตือน (Thông báo).
+
+## Kiểm tra trước khi hết bảo hành (`checkup*`, `check*`)
+
+Câu ngắn, mô tả trạng thái tốt ("Không rò nước"), để "Ổn" luôn nghĩa là đúng như câu đó. Cần người bản ngữ rà các từ kỹ thuật: điểm chết màn hình (dead pixel, Pixelfehler, ドット抜け, 坏点), gioăng cửa (door seal, Dichtung, パッキン, 密封条), dàn lạnh (indoor unit, Innengerät, 室内機, 室内机), đóng tuyết (frost, Eisbildung, 霜, 结霜), vắt (spin, Schleudern, 脱水). Câu miễn trừ `checkupDisclaimer` phải giữ đủ ba ý: chỉ là gợi ý, không thay thợ hay điều kiện của hãng, không tháo máy.

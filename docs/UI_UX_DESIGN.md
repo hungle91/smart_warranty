@@ -841,6 +841,29 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 - Cài đặt, nhóm Nhắc hạn: công tắc "Bản tin hằng tháng", mờ đi khi tắt nhắc hạn.
 - Chạm Thông báo bản tin mở Trang chủ và xóa các bộ lọc đang bật (giữ cách sắp xếp), để thấy thẻ Tổng quan. Các Thông báo khác không đổi bộ lọc. Số "sắp hết" ở đó theo ngưỡng người dùng chọn nên có thể khác số 60 ngày trong bản tin.
 
+### 8.22. Kiểm tra trước khi hết bảo hành (#278)
+
+```text
+┌─────────────────────────────┐
+│ ‹                           │
+│ Kiểm tra trước khi hết      │
+│ bảo hành                    │
+│ Tivi Sony                   │
+│ Còn 20 ngày                 │
+│ ┌ Loa rõ, không rè ───────┐ │
+│ │ [✓ Ổn] [⚠ Có vấn đề]    │ │
+│ └─────────────────────────┘ │
+│ …                           │
+│ [          Ổn cả          ] │
+└─────────────────────────────┘
+```
+
+- Mở từ Thông báo bảo hành của một món (chạm hoặc nút "Kiểm tra"), hoặc từ dòng cùng tên ở trang chi tiết khi Đồ còn trong Hạn bảo vệ. Back về trang chi tiết.
+- Năm mục, mỗi mục chọn "Ổn" hoặc "Có vấn đề", ban đầu chưa chọn gì. Phải trả lời hết thì "Ổn cả" mới bấm được; dòng gợi ý phía trên nút nói lý do.
+- Có một "Có vấn đề" thì nút đổi thành "Yêu cầu bảo hành", mở sheet: Mở hóa đơn, Gọi, Hỗ trợ hãng, hoặc lời khuyên liên hệ nơi mua.
+- "Ổn cả" quay về, báo "Đã đánh dấu xong" kèm Hoàn tác nếu có Nhắc hạn được đóng, không thì "Mọi thứ đều ổn".
+- Câu miễn trừ luôn hiện ở cuối danh sách. Rời trang thì mất câu trả lời.
+
 ---
 
 ## 9. Responsive & thích ứng
@@ -863,16 +886,16 @@ Tất cả thanh cố định tôn trọng `SafeArea`. Trong 4 tab, nội dung c
 
 | Loại | Tiêu đề | Nội dung | Action |
 |---|---|---|---|
-| Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày) | Xem · Hoãn 7 ngày · Không cần nhắc nữa |
-| Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Xem · Đã xong |
-| Bảo hành, đúng ngày | Hôm nay là ngày cuối bảo hành | Tivi Samsung 55" | Xem |
+| Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày). Kiểm tra trước nhé? | Kiểm tra · Hoãn 7 ngày · Không cần nhắc nữa |
+| Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Kiểm tra · Đã xong · Hoãn đến ngày cuối |
+| Bảo hành, đúng ngày | Hôm nay là ngày cuối bảo hành | Tivi Samsung 55" – kiểm tra ngay hôm nay | Kiểm tra |
 | Bảo dưỡng | Đến lịch bảo dưỡng | Máy lạnh Daikin – vệ sinh định kỳ 3 tháng | Đã làm · Hoãn 7 ngày |
-| Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Xem |
+| Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Như khi không khóa |
 
 - Icon notification là silhouette khiên đơn sắc; accent color `primary`.
 - Nhiều nhắc trong cùng ngày được gộp: "3 bảo hành sắp hết hạn" (InboxStyle).
 - "Không cần nhắc nữa" tắt nhắc hạn của đồ đó (`reminders_enabled = 0`). "Hoãn" không vượt hạn bảo hành (§8.9).
-- Chạm "Xem" → `Chi tiết item` (back stack có Trang chủ). Action "Đã xong"/"Hoãn" chạy nền và cập nhật badge.
+- Chạm "Xem" → `Chi tiết item` (back stack có Trang chủ). Chạm Thông báo bảo hành hoặc "Kiểm tra" → trang Kiểm tra (8.22) trên `Chi tiết item`. Action "Đã xong"/"Hoãn" chạy nền và cập nhật badge.
 
 ---
 
