@@ -40,6 +40,7 @@ Một số sai còn tệ hơn không có số: chỉ thêm nước khi kiểm ch
       "support_url": "https://...",
       "phone": ["1800 ...."],
       "email": "...",
+      "warranty_check_url": "https://...",
       "verified_on": "2026-11-29"
     }
   ]
@@ -56,13 +57,33 @@ Một số sai còn tệ hơn không có số: chỉ thêm nước khi kiểm ch
 | `support_url` | Bắt buộc, phải `https://`. |
 | `phone` | Danh sách số; số đầu tiên là hotline chính (nút "Gọi bảo hành"). Chỉ gồm chữ số, khoảng trắng, `.`, `-`, `()` và `+` ở đầu. Số chữ kiểu Mỹ (`1-800-SAMSUNG`) phải đổi sang chữ số (`1-800-726-7864`). |
 | `email` | Tùy chọn, có thể bỏ hẳn. |
+| `warranty_check_url` | Tùy chọn, phải `https://`. Trang **của chính hãng** cho gõ serial (hoặc IMEI) để xem tình trạng bảo hành **mà không cần đăng nhập**. Trang chỉ giải thích điều khoản, trang đăng ký sản phẩm, hay trang bắt đăng nhập thì không ghi. App hiện dòng "Tra cứu bảo hành trên web hãng" ở trang "Đồ hỏng?", chép sẵn serial rồi mở trang này. Bản app cũ bỏ qua trường này. |
 | `verified_on` | Ngày đã kiểm tra, dạng `YYYY-MM-DD`: gọi thử (VN), hoặc đối chiếu trên **trang hỗ trợ chính hãng của đúng nước đó** (US, châu Âu). App hiện ngày này cho người dùng, nên chỉ ghi số đã kiểm tra thật. |
 
 Hãng chỉ có trang hỗ trợ chung cho cả EU thì vẫn thêm entry vào file của từng nước, dùng chung `support_url`.
 
-App bỏ qua entry sai mà không báo; lệnh `sign` (bước 4) thì từ chối ký nếu có entry sai, nên lỗi được bắt trước khi lên server.
+App bỏ qua entry sai mà không báo; lệnh `sign` (bước 4) thì từ chối ký nếu có entry sai, nên lỗi được bắt trước khi lên server. Riêng `warranty_check_url` sai thì app vẫn giữ entry và chỉ bỏ liên kết; `sign` vẫn từ chối.
 
 **Không đưa lên server file chưa có entry nào.** Thư mục `support/v1/` được deploy nguyên vẹn. File rỗng mà đã ký thì người dùng nước đó thấy "Chưa có thông tin hỗ trợ cho <hãng>" với mọi hãng. File rỗng chưa ký thì app báo lỗi tải. Không có file thì app báo đúng "Chưa có danh bạ cho quốc gia này". Vì vậy chỉ tạo file khi đã có dữ liệu; lệnh `sign` từ chối file rỗng.
+
+### Liên kết tra cứu bảo hành đã có (kiểm ngày 2026-12-24)
+
+| Nước | Hãng | Ghi chú |
+|---|---|---|
+| US, GB, DE, VN | Apple | `checkcoverage.apple.com/?locale=<locale>`. Địa chỉ trần chỉ là trang chọn nước. |
+| VN | Samsung | Trên `samsung.com/vn`. |
+| VN | LG | `sw.lgvn.com.vn`: tên miền riêng của LG Việt Nam, trang bảo hành trên `lg.com/vn` dẫn tới. |
+| VN | Toshiba | Trên `toshiba-lifestyle.com/vn`. |
+| VN | Daikin | `18006777.com.vn`: cổng eWarranty, trang Dịch vụ trên `daikin.com.vn` dẫn tới. |
+| VN | Sharp | `e-warranty.sharp.vn/tracuubaohanh`, `vn.sharp` dẫn tới cổng này. |
+
+Chưa ghi, cần xem lại khi cập nhật:
+
+- **Panasonic VN** có trang tra cứu (`csx.panasonic.com/customer/s/check-warranty-status?language=vi`), nhưng một máy khách kiểm chứng chỉ nghiêm đã báo thiếu chứng chỉ trung gian. Thử trên điện thoại Android thật trước khi thêm.
+- **Electrolux VN, Xiaomi VN**: không thấy công cụ tra cứu công khai.
+- **US, GB, DE ngoài Apple** (Samsung, LG, Whirlpool, GE, Dyson, KitchenAid, Maytag, Frigidaire, Bosch, Siemens, Hotpoint, Beko, Miele, AEG): chỉ thấy trang điều khoản, đăng ký sản phẩm hoặc trang cần đăng nhập. Một số trang chính hãng không mở được lúc kiểm (Dyson, Bosch US, Frigidaire), nên đây là "chưa tìm thấy", không phải "chắc chắn không có".
+
+Hãng nằm trên tên miền khác tên miền chính (LG VN, Daikin VN) chỉ được ghi khi trang chính hãng của nước đó dẫn tới nó.
 
 ## Thiết lập lần đầu (làm theo thứ tự)
 

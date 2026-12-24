@@ -92,6 +92,10 @@ _Tránh_: "lịch sử" (đó là danh sách các Sự kiện dịch vụ, khôn
 Một Sự kiện dịch vụ ghi lại việc người dùng yêu cầu hãng hoặc nơi bán xử lý một lỗi: mô tả, ảnh lỗi, ngày gửi, mã phiếu, trạng thái (Chưa gửi, Đã gửi, Đã xong, Bị từ chối). Mỗi Đồ có tối đa một Yêu cầu bảo hành đang mở (Chưa gửi hoặc Đã gửi). Trên giao diện, lối vào là "Đồ hỏng?".
 _Tránh_: "khiếu nại", "ticket" (mã của hãng gọi là mã phiếu)
 
+**Hồ sơ yêu cầu bảo hành** (code: `ClaimPack`):
+File PDF của một Yêu cầu bảo hành, gồm thông tin Đồ với serial đầy đủ, bảo hành, mô tả lỗi, Ảnh lỗi, Hóa đơn và Phiếu bảo hành. Dành cho gói Pro. Khác Báo cáo bảo hiểm, vốn liệt kê nhiều Đồ và có giá.
+_Tránh_: "báo cáo" (đó là PDF bảo hiểm)
+
 **Ảnh lỗi** (code: `FAULT_PHOTO`):
 Ảnh chụp chỗ hỏng, thuộc về một Yêu cầu bảo hành. Không nằm trong file của Đồ, không làm ảnh đại diện, không tính vào giới hạn file của gói Free.
 

@@ -750,7 +750,7 @@ sequenceDiagram
 ### 6.10. Support directory (v1.2)
 
 - Nguồn: file JSON tĩnh trên CDN (`/support/v1/<country>.json`), được ký **Ed25519**. App kiểm tra chữ ký bằng public key nhúng sẵn trước khi dùng.
-- Nội dung mỗi entry: `brand_key`, `aliases[]`, `support_url` (bắt buộc `https`), `phone[]`, `email`, `verified_on`.
+- Nội dung mỗi entry: `brand_key`, `aliases[]`, `support_url` (bắt buộc `https`), `phone[]`, `email`, `verified_on`, và từ #279 thêm `warranty_check_url` (tùy chọn, `https`): trang của hãng cho tra cứu bảo hành theo serial. Giá trị sai chỉ làm mất liên kết đó, entry vẫn dùng được. Bản app phát hành trước #279 chỉ đọc các khóa nó biết nên bỏ qua trường này.
 - Tải khi người dùng mở màn Support (không tải ngầm); cache 30 ngày; có ETag. Payload `{"format":1,"country","version","entries"}`: từ chối file sai chữ ký, lệch `country`, hoặc `version` nhỏ hơn bản cache (chống rollback). Tải lỗi thì giữ bản cũ.
 - Quốc gia: region của locale thiết bị, đổi được trong màn Support (setting `support_country`). Picker liệt kê mọi nước ISO (tên tiếng Anh + tên bản địa, `countries.dart`); nước chưa có file thì server trả 404. Thêm nước chỉ cần thêm file, không cần bản app mới. Thị trường chính: US, châu Âu.
 - Khớp `items.brand` với `brand_key`/`aliases` sau `foldForSearch`, bằng tuyệt đối.
@@ -844,10 +844,20 @@ Không đổi schema, không cần giải mã, Free.
 - Nhắc theo dõi là một Nhắc hạn tự tạo bình thường (`ReminderController.saveCustom`, mặc định sau `claimFollowUpDays` = 7 ngày, không lặp), nên bảng `reminders`, payload và trang Nhắc hạn không đổi. Yêu cầu giữ id của nó: đóng yêu cầu thì `markDone`, xóa yêu cầu thì xóa nhắc. Tạo nhắc lỗi không làm hỏng việc ghi yêu cầu.
 - Xóa: hỏi lại một lần, rồi xóa mềm dòng và các ảnh lỗi. Không có thùng rác riêng.
 - Trang chi tiết: dòng "Đồ hỏng?" đứng đầu nhóm điều hướng và luôn hiện, kể cả khi hết Hạn bảo vệ. Có yêu cầu đang mở thì dòng đổi thành "Yêu cầu bảo hành: <trạng thái>"; các yêu cầu đã đóng liệt kê ngay dưới. #280 mở rộng chỗ này thành lịch sử dịch vụ.
-- Free và Pro như nhau ở phần này. Xuất Claim Pack PDF (Pro, cổng `PdfReport`) và URL tra cứu bảo hành trong danh bạ là hai PR sau của #279.
+- Hãng có `warranty_check_url` trong danh bạ đã tải thì mục liên hệ có thêm dòng "Tra cứu bảo hành trên web hãng": app chép serial bằng `copySensitive` (Android ẩn bản xem trước và tự xóa sau một phút) rồi mở trang đó ở trình duyệt. Đồ chưa có serial thì chỉ mở trang. Dòng này chỉ có ở trang "Đồ hỏng?".
+- Free và Pro như nhau ở mọi phần trên. Riêng Hồ sơ yêu cầu bảo hành (Claim Pack) là của Pro, xem dưới.
+
+**Hồ sơ yêu cầu bảo hành (Claim Pack).** Một file PDF cho một yêu cầu, để gửi hãng hoặc đưa trung tâm bảo hành.
+
+- Nút "Xuất hồ sơ" ở cuối trang "Đồ hỏng?" hiện với mọi người khi yêu cầu đã được lưu, kể cả nháp và yêu cầu đã đóng. Cổng là `PdfReport` với lý do `pdf_report`, như PDF bảo hiểm: Free thấy paywall. Trang `/item/:id/claim-pack/:claimId` tự kiểm tra cổng lần nữa, nên mở bằng đường dẫn cũng không qua được.
+- Nội dung (`claimPackContentOf`): tên Đồ, hãng, model, serial đầy đủ (không che: trung tâm bảo hành cần đúng số), ngày mua, nơi mua, số hóa đơn, tên chủ nếu đã đặt ở trang xuất PDF bảo hiểm (`report_owner_name`); Hạn bảo hành chính và mọi Lớp bảo vệ; ngày gửi và mã phiếu (yêu cầu nháp thì bỏ ngày); mô tả lỗi; ảnh lỗi, hai ảnh một hàng; rồi Hóa đơn và Phiếu bảo hành, mỗi trang một ảnh. Không có dòng giá, không kèm sách hướng dẫn, ảnh sản phẩm hay file loại khác.
+- Ảnh: ảnh lỗi thu về cạnh dài 800 px, giấy tờ 1600 px (PDF bảo hiểm dùng 512 px, không đủ để đọc hóa đơn). File PDF gốc lấy tối đa 5 trang đầu (`claimPackPagesPerFile`). Ảnh không đọc được thì bỏ, đếm và ghi một dòng trong file.
+- `ClaimPackAssets` đọc file trên isolate chính (cần DEK); `assembleClaimPack` giải mã, thu nhỏ ảnh và dựng PDF trong `Isolate.run`. File nằm trong bộ nhớ (`ClaimPack`) cho tới khi người dùng chọn Chia sẻ hoặc Lưu vào máy; lúc đó mới ghi ra `cache/exports/`, đưa cho share sheet hoặc hộp "lưu thành" của hệ thống, rồi xóa. Không có bản nào nằm lại trên đĩa.
+- Trang xem trước là bước xác nhận trước khi chia sẻ: ảnh trang 1, danh sách những gì có trong file (serial, hóa đơn, phiếu bảo hành, ảnh lỗi: có hay thiếu) và lời nhắc chỉ gửi cho hãng hoặc nơi bán. Không có công tắc bật tắt từng phần.
+- Dùng lại của PDF bảo hiểm (§6.5): font và cách đặt chữ Ả Rập (`ReportType`), `shrinkImage`, bộ nạp font (`reportFontLoaderProvider`) và luồng hỏi rồi tải font CJK (`fontDownloadProvider`, `ensureReportFonts`). Font CJK được chọn từ mọi chữ người dùng gõ, kể cả mô tả lỗi và mã phiếu. Nhãn theo `pdfLocale`: hi và ar dùng nhãn tiếng Anh; ja, zh, zh_TW, ko dùng nhãn của mình khi font đã có trên máy.
 - Giới hạn đã biết: ảnh chụp bằng camera cho yêu cầu không được khôi phục nếu Android đóng app khi camera đang mở (file của Đồ thì có, qua `PendingCaptureStore`). Trình xem file vẫn cho xóa ảnh lỗi của một yêu cầu đã đóng.
 
-**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. `tel:` và `mailto:` đi qua `url_launcher` đang dùng; khi có `ios/` cần khai `LSApplicationQueriesSchemes` cho `tel` và `mailto`. Dữ liệu lưu và `.swbackup` không chứa khái niệm riêng của Android.
+**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. `tel:` và `mailto:` đi qua `url_launcher` đang dùng; khi có `ios/` cần khai `LSApplicationQueriesSchemes` cho `tel` và `mailto`. Dữ liệu lưu và `.swbackup` không chứa khái niệm riêng của Android. `copySensitive` trên iOS rơi về chép thường (`Clipboard.setData`); muốn có hạn tự xóa thì dùng `UIPasteboard` với `expirationDate` sau interface sẵn có. Claim Pack: dựng PDF và share sheet (`share_plus`) chạy được trên iOS như PDF bảo hiểm. "Lưu vào máy" đi qua interface `BackupSaver`; bản Android dùng kênh `saveToDocument`, bản iOS cần một cài đặt của interface đó (`UIDocumentPickerViewController` ở chế độ export), cùng việc với sao lưu.
 
 ---
 

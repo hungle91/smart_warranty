@@ -906,9 +906,40 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 - Một trang cuộn. Người đang vội bấm thẳng "Gọi" mà không phải đi qua bước nào.
 - Giấy tờ: biểu tượng và chữ "Đã có" / "Còn thiếu", không chỉ dùng màu. Dòng đã có mở file; dòng thiếu mở sheet thêm file (loại chọn sẵn) hoặc form sửa ở ô serial.
 - Không có hotline và email trong danh bạ đã tải: "Mua tại <nơi mua>" và lời khuyên liên hệ nơi mua.
+- Hãng có trang tra cứu: thêm dòng "Tra cứu bảo hành trên web hãng" với biểu tượng mở ra ngoài; có serial thì dòng phụ "Số serial sẽ được chép sẵn".
 - Thẻ "Ghi lại yêu cầu" chỉ hiện khi yêu cầu đã được lưu. Sau "Đánh dấu đã gửi": nút đổi thành "Lưu", công tắc nhắc ẩn đi, thêm hai nút "Đã xong" và "Bị từ chối". Đóng thì quay về, snackbar "Đã đóng yêu cầu" kèm Hoàn tác.
 - Yêu cầu đã đóng: mô tả, ảnh lỗi, trạng thái, ngày gửi, mã phiếu, tất cả chỉ đọc; thùng rác vẫn còn.
 - Thùng rác hỏi "Xóa yêu cầu này và ảnh lỗi của nó?" trước khi xóa.
+- Cuối trang, khi yêu cầu đã được lưu: nút viền "Xuất hồ sơ", với huy hiệu PRO cho người dùng Free (mở paywall), biểu tượng PDF cho Pro (mở 8.24).
+
+---
+
+### 8.24. Hồ sơ yêu cầu bảo hành (Claim Pack, #279)
+
+```text
+┌─────────────────────────────┐
+│ ‹ Hồ sơ yêu cầu bảo hành    │
+│ ┌─────────────────────────┐ │
+│ │                         │ │
+│ │   (ảnh trang 1, A4)     │ │
+│ │                         │ │
+│ └─────────────────────────┘ │
+│ ⚠ File này có số serial,    │
+│   hóa đơn và ảnh lỗi. Chỉ   │
+│   gửi cho hãng hoặc nơi bán.│
+│ ✓ Số serial          Đã có  │
+│ ✓ Hóa đơn            Đã có  │
+│ ⊖ Phiếu bảo hành  Còn thiếu │
+│ ✓ Ảnh lỗi            Đã có  │
+│ [ Lưu vào máy ] [ Chia sẻ ] │
+└─────────────────────────────┘
+```
+
+- Chỉ Pro. File được dựng ngay khi mở trang; trong lúc đó khung xem trước hiện vòng chờ và hai nút chưa bấm được.
+- Đây là bước xác nhận: chưa có gì rời app cho tới khi bấm "Chia sẻ" (share sheet) hoặc "Lưu vào máy" (hộp lưu của hệ thống). Lưu xong báo "Đã lưu"; thoát hộp lưu thì không báo gì.
+- Danh sách nói thứ gì có trong file bằng biểu tượng và chữ. Muốn bổ sung thì quay lại trang "Đồ hỏng?".
+- Chữ CJK mà máy chưa có font: hỏi tải font như trang xuất PDF bảo hiểm; từ chối thì quay về.
+- Dựng lỗi: khung báo "Không tạo được PDF" kèm "Thử lại". Có ảnh bị bỏ: snackbar nêu số ảnh.
 
 ---
 

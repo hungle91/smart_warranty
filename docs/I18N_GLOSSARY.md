@@ -45,3 +45,6 @@ Câu ngắn, mô tả trạng thái tốt ("Không rò nước"), để "Ổn" l
 
 "Đồ hỏng?" (`claimTitle`) là câu hỏi ngắn, đời thường, không phải thuật ngữ. "Yêu cầu bảo hành" dịch theo cách người dùng ở thị trường đó gọi việc mang đồ đi bảo hành (warranty claim, Garantiefall, 保証申請, 保修申请), không dịch thành "khiếu nại". Bốn trạng thái (`claimStatus*`) phải phân biệt rõ "chưa gửi" với "đã gửi" và "đã xong" với "bị từ chối". `claimFollowUpTitle` là tiêu đề của một Nhắc hạn, tối đa 80 ký tự. `claimCheckFailed` đứng trước một câu của check-up vốn mô tả trạng thái tốt, nên phải mang nghĩa "không đạt".
 
+Hồ sơ yêu cầu bảo hành (`claimPack*`): tiêu đề `claimPackTitle` cũng là tiêu đề in trong PDF, nên phải đọc được như tên một bộ giấy tờ (claim file, Unterlagen, 書類, 资料), không phải "báo cáo". Các nhãn khác trong PDF lấy từ chuỗi sẵn có (`field*`, `kind*`, `coverage*`, `reportPdf*`). `claimPackWarning` phải giữ đủ hai ý: file có serial, hóa đơn và ảnh lỗi; chỉ gửi cho hãng hoặc nơi bán.
+
+`claimLookup` và `claimLookupHint` đi cùng nhau: dòng đầu nói mở trang của hãng, dòng phụ nói serial được chép sẵn (thì tương lai, vì hiện trước khi bấm).
