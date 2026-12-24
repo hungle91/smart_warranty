@@ -2991,4 +2991,54 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get readNothingNew => 'ไม่มีอะไรใหม่: รายละเอียดเหล่านี้บันทึกไว้แล้ว';
+
+  @override
+  String get missingLabel => 'ยังขาด';
+
+  @override
+  String get missingWarranty => 'ไม่มีการรับประกัน';
+
+  @override
+  String get missingReceipt => 'ไม่มีใบเสร็จ';
+
+  @override
+  String get missingPhoto => 'ไม่มีรูปภาพ';
+
+  @override
+  String get missingSerial => 'ไม่มีหมายเลขซีเรียล';
+
+  @override
+  String healthScore(int percent) {
+    return 'ข้อมูลครบ $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการไม่มีการรับประกัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการไม่มีใบเสร็จ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการไม่มีรูปภาพ',
+    );
+    return '$_temp0';
+  }
 }

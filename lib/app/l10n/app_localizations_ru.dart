@@ -3061,4 +3061,39 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readNothingNew => 'Ничего нового: эти данные уже сохранены.';
+
+  @override
+  String get missingLabel => 'Не хватает';
+
+  @override
+  String get missingWarranty => 'Без гарантии';
+
+  @override
+  String get missingReceipt => 'Без чека';
+
+  @override
+  String get missingPhoto => 'Без фото';
+
+  @override
+  String get missingSerial => 'Без серийного номера';
+
+  @override
+  String healthScore(int percent) {
+    return 'Данные заполнены на $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    return 'Вещей без гарантии: $count';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    return 'Вещей без чека: $count';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    return 'Вещей без фото: $count';
+  }
 }

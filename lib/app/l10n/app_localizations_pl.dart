@@ -3067,4 +3067,39 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get readNothingNew => 'Nic nowego: te dane są już zapisane.';
+
+  @override
+  String get missingLabel => 'Brakuje';
+
+  @override
+  String get missingWarranty => 'Bez gwarancji';
+
+  @override
+  String get missingReceipt => 'Bez paragonu';
+
+  @override
+  String get missingPhoto => 'Bez zdjęcia';
+
+  @override
+  String get missingSerial => 'Bez numeru seryjnego';
+
+  @override
+  String healthScore(int percent) {
+    return 'Dane kompletne w $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    return 'Przedmioty bez gwarancji: $count';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    return 'Przedmioty bez paragonu: $count';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    return 'Przedmioty bez zdjęcia: $count';
+  }
 }

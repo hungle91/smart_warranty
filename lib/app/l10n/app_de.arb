@@ -859,5 +859,14 @@
   "readReceiptTotal": "Gesamtbetrag des Belegs",
   "readApply": "Übernehmen",
   "readNothing": "Es konnten keine Angaben gelesen werden. Am besten klappt es mit einem scharfen Foto aus der Nähe.",
-  "readNothingNew": "Nichts Neues: Diese Angaben sind bereits gespeichert."
+  "readNothingNew": "Nichts Neues: Diese Angaben sind bereits gespeichert.",
+  "missingLabel": "Fehlt",
+  "missingWarranty": "Ohne Garantie",
+  "missingReceipt": "Ohne Beleg",
+  "missingPhoto": "Ohne Foto",
+  "missingSerial": "Ohne Seriennummer",
+  "healthScore": "Angaben zu {percent} % vollständig",
+  "healthNoWarranty": "{count, plural, =1{1 Gegenstand ohne Garantie} other{{count} Gegenstände ohne Garantie}}",
+  "healthNoReceipt": "{count, plural, =1{1 Gegenstand ohne Beleg} other{{count} Gegenstände ohne Beleg}}",
+  "healthNoPhoto": "{count, plural, =1{1 Gegenstand ohne Foto} other{{count} Gegenstände ohne Foto}}"
 }

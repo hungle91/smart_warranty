@@ -859,5 +859,14 @@
   "readReceiptTotal": "Сумма чека",
   "readApply": "Применить",
   "readNothing": "Не удалось прочитать данные. Лучше всего подходит чёткое фото вблизи.",
-  "readNothingNew": "Ничего нового: эти данные уже сохранены."
+  "readNothingNew": "Ничего нового: эти данные уже сохранены.",
+  "missingLabel": "Не хватает",
+  "missingWarranty": "Без гарантии",
+  "missingReceipt": "Без чека",
+  "missingPhoto": "Без фото",
+  "missingSerial": "Без серийного номера",
+  "healthScore": "Данные заполнены на {percent}%",
+  "healthNoWarranty": "Вещей без гарантии: {count}",
+  "healthNoReceipt": "Вещей без чека: {count}",
+  "healthNoPhoto": "Вещей без фото: {count}"
 }

@@ -3007,4 +3007,54 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get readNothingNew => 'Yeni bir şey yok: bu bilgiler zaten kayıtlı.';
+
+  @override
+  String get missingLabel => 'Eksik';
+
+  @override
+  String get missingWarranty => 'Garantisi yok';
+
+  @override
+  String get missingReceipt => 'Fişi yok';
+
+  @override
+  String get missingPhoto => 'Fotoğrafı yok';
+
+  @override
+  String get missingSerial => 'Seri numarası yok';
+
+  @override
+  String healthScore(int percent) {
+    return 'Kayıtlar %$percent tamam';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşyanın garantisi yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşyanın fişi yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşyanın fotoğrafı yok',
+    );
+    return '$_temp0';
+  }
 }

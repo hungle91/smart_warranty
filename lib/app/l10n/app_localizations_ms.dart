@@ -3018,4 +3018,54 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get readNothingNew => 'Tiada yang baharu: butiran ini sudah disimpan.';
+
+  @override
+  String get missingLabel => 'Belum ada';
+
+  @override
+  String get missingWarranty => 'Tiada waranti';
+
+  @override
+  String get missingReceipt => 'Tiada resit';
+
+  @override
+  String get missingPhoto => 'Tiada foto';
+
+  @override
+  String get missingSerial => 'Tiada nombor siri';
+
+  @override
+  String healthScore(int percent) {
+    return 'Rekod $percent% lengkap';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tiada waranti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tiada resit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item tiada foto',
+    );
+    return '$_temp0';
+  }
 }

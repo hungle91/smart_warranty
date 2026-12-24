@@ -859,5 +859,14 @@
   "readReceiptTotal": "रसीद का कुल",
   "readApply": "लागू करें",
   "readNothing": "कोई जानकारी पढ़ी नहीं जा सकी। पास से ली गई साफ़ फ़ोटो सबसे अच्छी रहती है।",
-  "readNothingNew": "कुछ नया नहीं: यह जानकारी पहले से सहेजी हुई है।"
+  "readNothingNew": "कुछ नया नहीं: यह जानकारी पहले से सहेजी हुई है।",
+  "missingLabel": "क्या बाकी है",
+  "missingWarranty": "वारंटी नहीं",
+  "missingReceipt": "रसीद नहीं",
+  "missingPhoto": "फ़ोटो नहीं",
+  "missingSerial": "सीरियल नंबर नहीं",
+  "healthScore": "जानकारी {percent}% पूरी",
+  "healthNoWarranty": "{count, plural, other{{count} सामान की वारंटी नहीं है}}",
+  "healthNoReceipt": "{count, plural, other{{count} सामान की रसीद नहीं है}}",
+  "healthNoPhoto": "{count, plural, other{{count} सामान की फ़ोटो नहीं है}}"
 }

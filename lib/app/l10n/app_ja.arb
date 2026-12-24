@@ -859,5 +859,14 @@
   "readReceiptTotal": "レシートの合計",
   "readApply": "適用",
   "readNothing": "情報を読み取れませんでした。近くからはっきり撮った写真が最適です。",
-  "readNothingNew": "新しい情報はありません。すべて保存済みです。"
+  "readNothingNew": "新しい情報はありません。すべて保存済みです。",
+  "missingLabel": "不足",
+  "missingWarranty": "保証なし",
+  "missingReceipt": "レシートなし",
+  "missingPhoto": "写真なし",
+  "missingSerial": "シリアル番号なし",
+  "healthScore": "記録の完成度 {percent}%",
+  "healthNoWarranty": "{count, plural, other{保証のないアイテム {count}件}}",
+  "healthNoReceipt": "{count, plural, other{レシートのないアイテム {count}件}}",
+  "healthNoPhoto": "{count, plural, other{写真のないアイテム {count}件}}"
 }

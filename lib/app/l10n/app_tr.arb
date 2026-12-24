@@ -859,5 +859,14 @@
   "readReceiptTotal": "Fiş toplamı",
   "readApply": "Uygula",
   "readNothing": "Hiçbir bilgi okunamadı. Net ve yakından çekilmiş bir fotoğraf en iyi sonucu verir.",
-  "readNothingNew": "Yeni bir şey yok: bu bilgiler zaten kayıtlı."
+  "readNothingNew": "Yeni bir şey yok: bu bilgiler zaten kayıtlı.",
+  "missingLabel": "Eksik",
+  "missingWarranty": "Garantisi yok",
+  "missingReceipt": "Fişi yok",
+  "missingPhoto": "Fotoğrafı yok",
+  "missingSerial": "Seri numarası yok",
+  "healthScore": "Kayıtlar %{percent} tamam",
+  "healthNoWarranty": "{count, plural, other{{count} eşyanın garantisi yok}}",
+  "healthNoReceipt": "{count, plural, other{{count} eşyanın fişi yok}}",
+  "healthNoPhoto": "{count, plural, other{{count} eşyanın fotoğrafı yok}}"
 }

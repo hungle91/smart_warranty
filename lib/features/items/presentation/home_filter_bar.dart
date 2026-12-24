@@ -15,7 +15,9 @@ import '../../taxonomy/providers.dart';
 import '../../household/presentation/member_picker.dart';
 import '../../household/providers.dart';
 import '../application/home_query.dart';
+import '../domain/item_health.dart';
 import '../domain/item_query.dart';
+import 'missing_info.dart';
 
 const searchDebounce = Duration(milliseconds: 300);
 
@@ -135,6 +137,10 @@ class HomeFilterChips extends ConsumerWidget {
             filter: filters.responsible,
             onPicked: controller.setResponsible,
           ),
+          _MissingChip(
+            missing: filters.missing,
+            onPicked: controller.setMissing,
+          ),
           _SortMenu(current: filters.sort, onSelected: controller.setSort),
           _StatusChip(
             label: l.overviewLegendActive,
@@ -157,27 +163,22 @@ class HomeFilterChips extends ConsumerWidget {
   }
 }
 
-class _StatusChip extends ConsumerStatefulWidget {
-  const _StatusChip({
-    required this.label,
-    required this.value,
-    required this.current,
-  });
+/// A filter set from the overview can pick a chip scrolled off the row.
+class _RevealWhenSelected extends StatefulWidget {
+  const _RevealWhenSelected({required this.selected, required this.child});
 
-  final String label;
-  final StatusFilter value;
-  final StatusFilter current;
+  final bool selected;
+  final Widget child;
 
   @override
-  ConsumerState<_StatusChip> createState() => _StatusChipState();
+  State<_RevealWhenSelected> createState() => _RevealWhenSelectedState();
 }
 
-class _StatusChipState extends ConsumerState<_StatusChip> {
-  /// A filter set from the overview can pick a chip scrolled off the row.
+class _RevealWhenSelectedState extends State<_RevealWhenSelected> {
   @override
-  void didUpdateWidget(_StatusChip old) {
+  void didUpdateWidget(_RevealWhenSelected old) {
     super.didUpdateWidget(old);
-    if (widget.current != widget.value || old.current == widget.value) return;
+    if (!widget.selected || old.selected) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final box = context.findRenderObject();
       if (!mounted || box == null) return;
@@ -191,22 +192,40 @@ class _StatusChipState extends ConsumerState<_StatusChip> {
   }
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.only(end: Space.sm),
-    child: ChoiceChip(
-      label: Text(widget.label),
-      selected: widget.current == widget.value,
-      // The checkmark takes its room at once: the scroll above measures the
-      // chip in the frame it is chosen and would stop short of a growing one.
-      chipAnimationStyle: ChipAnimationStyle(
-        avatarDrawerAnimation: AnimationStyle.noAnimation,
+  Widget build(BuildContext context) => widget.child;
+}
+
+class _StatusChip extends ConsumerWidget {
+  const _StatusChip({
+    required this.label,
+    required this.value,
+    required this.current,
+  });
+
+  final String label;
+  final StatusFilter value;
+  final StatusFilter current;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _RevealWhenSelected(
+    selected: current == value,
+    child: Padding(
+      padding: const EdgeInsetsDirectional.only(end: Space.sm),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: current == value,
+        // The checkmark takes its room at once: the scroll above measures the
+        // chip in the frame it is chosen and would stop short of a growing one.
+        chipAnimationStyle: ChipAnimationStyle(
+          avatarDrawerAnimation: AnimationStyle.noAnimation,
+        ),
+        onSelected: (selected) {
+          AppHaptics.select();
+          ref
+              .read(homeFiltersProvider.notifier)
+              .setStatus(selected ? value : StatusFilter.all);
+        },
       ),
-      onSelected: (selected) {
-        AppHaptics.select();
-        ref
-            .read(homeFiltersProvider.notifier)
-            .setStatus(selected ? widget.value : StatusFilter.all);
-      },
     ),
   );
 }
@@ -280,6 +299,30 @@ class _ResponsibleChip extends ConsumerWidget {
         );
         if (pick != null) onPicked(pick);
       },
+    );
+  }
+}
+
+class _MissingChip extends StatelessWidget {
+  const _MissingChip({required this.missing, required this.onPicked});
+
+  final MissingInfo? missing;
+  final ValueChanged<MissingInfo?> onPicked;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final missing = this.missing;
+    return _RevealWhenSelected(
+      selected: missing != null,
+      child: _DropdownChip(
+        label: missing == null ? l.missingLabel : missingInfoLabel(l, missing),
+        selected: missing != null,
+        onTap: () async {
+          final pick = await showMissingInfoPicker(context, selected: missing);
+          if (pick != null) onPicked(pick.missing);
+        },
+      ),
     );
   }
 }

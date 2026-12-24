@@ -3016,4 +3016,54 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get readNothingNew => 'कुछ नया नहीं: यह जानकारी पहले से सहेजी हुई है।';
+
+  @override
+  String get missingLabel => 'क्या बाकी है';
+
+  @override
+  String get missingWarranty => 'वारंटी नहीं';
+
+  @override
+  String get missingReceipt => 'रसीद नहीं';
+
+  @override
+  String get missingPhoto => 'फ़ोटो नहीं';
+
+  @override
+  String get missingSerial => 'सीरियल नंबर नहीं';
+
+  @override
+  String healthScore(int percent) {
+    return 'जानकारी $percent% पूरी';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान की वारंटी नहीं है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान की रसीद नहीं है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान की फ़ोटो नहीं है',
+    );
+    return '$_temp0';
+  }
 }

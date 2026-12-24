@@ -175,7 +175,12 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
   final _keys = {for (final f in ItemField.values) f: GlobalKey()};
   final _focus = {
     for (final f in ItemField.values)
-      if (f != ItemField.category && f != ItemField.room) f: FocusNode(),
+      if (!const {
+        ItemField.category,
+        ItemField.room,
+        ItemField.attachments,
+      }.contains(f))
+        f: FocusNode(),
   };
   final _scroll = ScrollController();
   var _finishing = false;
@@ -592,7 +597,10 @@ class _ItemFormBodyState extends ConsumerState<ItemFormBody>
         months <= 600;
     const gap = SizedBox(height: 16);
     final scheme = Theme.of(context).colorScheme;
-    final attachments = AttachmentStrip(itemId: widget.base?.id);
+    final attachments = KeyedSubtree(
+      key: _keys[ItemField.attachments],
+      child: AttachmentStrip(itemId: widget.base?.id),
+    );
     final name = _textField(
       ItemField.name,
       l.fieldName,

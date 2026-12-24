@@ -1891,5 +1891,34 @@
   "readReceiptTotal": "Receipt total",
   "readApply": "Apply",
   "readNothing": "No details could be read. A sharp, close-up photo works best.",
-  "readNothingNew": "Nothing new: these details are already saved."
+  "readNothingNew": "Nothing new: these details are already saved.",
+  "missingLabel": "Missing",
+  "missingWarranty": "No warranty",
+  "missingReceipt": "No receipt",
+  "missingPhoto": "No photo",
+  "missingSerial": "No serial number",
+  "healthScore": "Records {percent}% complete",
+  "@healthScore": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "healthNoWarranty": "{count, plural, =1{1 item has no warranty} other{{count} items have no warranty}}",
+  "@healthNoWarranty": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "healthNoReceipt": "{count, plural, =1{1 item has no receipt} other{{count} items have no receipt}}",
+  "@healthNoReceipt": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "healthNoPhoto": "{count, plural, =1{1 item has no photo} other{{count} items have no photo}}",
+  "@healthNoPhoto": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

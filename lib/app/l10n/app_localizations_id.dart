@@ -3017,4 +3017,54 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get readNothingNew =>
       'Tidak ada yang baru: detail ini sudah tersimpan.';
+
+  @override
+  String get missingLabel => 'Belum ada';
+
+  @override
+  String get missingWarranty => 'Tanpa garansi';
+
+  @override
+  String get missingReceipt => 'Tanpa struk';
+
+  @override
+  String get missingPhoto => 'Tanpa foto';
+
+  @override
+  String get missingSerial => 'Tanpa nomor seri';
+
+  @override
+  String healthScore(int percent) {
+    return 'Data $percent% lengkap';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang tanpa garansi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang tanpa struk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count barang tanpa foto',
+    );
+    return '$_temp0';
+  }
 }

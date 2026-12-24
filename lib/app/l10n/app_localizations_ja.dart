@@ -2921,4 +2921,54 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get readNothingNew => '新しい情報はありません。すべて保存済みです。';
+
+  @override
+  String get missingLabel => '不足';
+
+  @override
+  String get missingWarranty => '保証なし';
+
+  @override
+  String get missingReceipt => 'レシートなし';
+
+  @override
+  String get missingPhoto => '写真なし';
+
+  @override
+  String get missingSerial => 'シリアル番号なし';
+
+  @override
+  String healthScore(int percent) {
+    return '記録の完成度 $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '保証のないアイテム $count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'レシートのないアイテム $count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真のないアイテム $count件',
+    );
+    return '$_temp0';
+  }
 }

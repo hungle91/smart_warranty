@@ -859,5 +859,14 @@
   "readReceiptTotal": "إجمالي الإيصال",
   "readApply": "تطبيق",
   "readNothing": "تعذّرت قراءة أي تفاصيل. الصورة الواضحة والقريبة تعطي أفضل نتيجة.",
-  "readNothingNew": "لا جديد: هذه التفاصيل محفوظة بالفعل."
+  "readNothingNew": "لا جديد: هذه التفاصيل محفوظة بالفعل.",
+  "missingLabel": "الناقص",
+  "missingWarranty": "بلا ضمان",
+  "missingReceipt": "بلا إيصال",
+  "missingPhoto": "بلا صورة",
+  "missingSerial": "بلا رقم تسلسلي",
+  "healthScore": "اكتمال البيانات {percent}%",
+  "healthNoWarranty": "أغراض بلا ضمان: {count}",
+  "healthNoReceipt": "أغراض بلا إيصال: {count}",
+  "healthNoPhoto": "أغراض بلا صورة: {count}"
 }

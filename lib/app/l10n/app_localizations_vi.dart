@@ -2970,4 +2970,54 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get readNothingNew =>
       'Không có gì mới: các thông tin này đã được lưu.';
+
+  @override
+  String get missingLabel => 'Còn thiếu';
+
+  @override
+  String get missingWarranty => 'Thiếu bảo hành';
+
+  @override
+  String get missingReceipt => 'Thiếu hóa đơn';
+
+  @override
+  String get missingPhoto => 'Thiếu ảnh';
+
+  @override
+  String get missingSerial => 'Thiếu số serial';
+
+  @override
+  String healthScore(int percent) {
+    return 'Hồ sơ đầy đủ $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count món thiếu bảo hành',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count món thiếu hóa đơn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count món thiếu ảnh',
+    );
+    return '$_temp0';
+  }
 }

@@ -859,5 +859,14 @@
   "readReceiptTotal": "영수증 합계",
   "readApply": "적용",
   "readNothing": "정보를 읽지 못했습니다. 가까이에서 선명하게 찍은 사진이 가장 좋습니다.",
-  "readNothingNew": "새로운 정보가 없습니다. 이미 저장된 내용입니다."
+  "readNothingNew": "새로운 정보가 없습니다. 이미 저장된 내용입니다.",
+  "missingLabel": "누락",
+  "missingWarranty": "보증 없음",
+  "missingReceipt": "영수증 없음",
+  "missingPhoto": "사진 없음",
+  "missingSerial": "일련번호 없음",
+  "healthScore": "기록 {percent}% 완성",
+  "healthNoWarranty": "{count, plural, other{보증 없는 물품 {count}개}}",
+  "healthNoReceipt": "{count, plural, other{영수증 없는 물품 {count}개}}",
+  "healthNoPhoto": "{count, plural, other{사진 없는 물품 {count}개}}"
 }

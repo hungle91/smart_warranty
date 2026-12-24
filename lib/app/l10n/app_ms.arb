@@ -859,5 +859,14 @@
   "readReceiptTotal": "Jumlah resit",
   "readApply": "Guna",
   "readNothing": "Tiada butiran dapat dibaca. Foto yang jelas dan dekat memberi hasil terbaik.",
-  "readNothingNew": "Tiada yang baharu: butiran ini sudah disimpan."
+  "readNothingNew": "Tiada yang baharu: butiran ini sudah disimpan.",
+  "missingLabel": "Belum ada",
+  "missingWarranty": "Tiada waranti",
+  "missingReceipt": "Tiada resit",
+  "missingPhoto": "Tiada foto",
+  "missingSerial": "Tiada nombor siri",
+  "healthScore": "Rekod {percent}% lengkap",
+  "healthNoWarranty": "{count, plural, other{{count} item tiada waranti}}",
+  "healthNoReceipt": "{count, plural, other{{count} item tiada resit}}",
+  "healthNoPhoto": "{count, plural, other{{count} item tiada foto}}"
 }

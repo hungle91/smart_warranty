@@ -859,5 +859,14 @@
   "readReceiptTotal": "Suma z paragonu",
   "readApply": "Zastosuj",
   "readNothing": "Nie udało się odczytać żadnych danych. Najlepiej działa ostre zdjęcie z bliska.",
-  "readNothingNew": "Nic nowego: te dane są już zapisane."
+  "readNothingNew": "Nic nowego: te dane są już zapisane.",
+  "missingLabel": "Brakuje",
+  "missingWarranty": "Bez gwarancji",
+  "missingReceipt": "Bez paragonu",
+  "missingPhoto": "Bez zdjęcia",
+  "missingSerial": "Bez numeru seryjnego",
+  "healthScore": "Dane kompletne w {percent}%",
+  "healthNoWarranty": "Przedmioty bez gwarancji: {count}",
+  "healthNoReceipt": "Przedmioty bez paragonu: {count}",
+  "healthNoPhoto": "Przedmioty bez zdjęcia: {count}"
 }

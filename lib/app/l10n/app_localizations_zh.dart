@@ -2899,6 +2899,56 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get readNothingNew => '没有新内容：这些信息已保存。';
+
+  @override
+  String get missingLabel => '缺少';
+
+  @override
+  String get missingWarranty => '无保修';
+
+  @override
+  String get missingReceipt => '无收据';
+
+  @override
+  String get missingPhoto => '无照片';
+
+  @override
+  String get missingSerial => '无序列号';
+
+  @override
+  String healthScore(int percent) {
+    return '资料完整度 $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品缺少保修',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品缺少收据',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品缺少照片',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5808,4 +5858,54 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get readNothingNew => '沒有新內容：這些資訊已儲存。';
+
+  @override
+  String get missingLabel => '缺少';
+
+  @override
+  String get missingWarranty => '無保固';
+
+  @override
+  String get missingReceipt => '無收據';
+
+  @override
+  String get missingPhoto => '無照片';
+
+  @override
+  String get missingSerial => '無序號';
+
+  @override
+  String healthScore(int percent) {
+    return '資料完整度 $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品缺少保固',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品缺少收據',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品缺少照片',
+    );
+    return '$_temp0';
+  }
 }

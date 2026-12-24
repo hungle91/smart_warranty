@@ -2921,4 +2921,54 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get readNothingNew => '새로운 정보가 없습니다. 이미 저장된 내용입니다.';
+
+  @override
+  String get missingLabel => '누락';
+
+  @override
+  String get missingWarranty => '보증 없음';
+
+  @override
+  String get missingReceipt => '영수증 없음';
+
+  @override
+  String get missingPhoto => '사진 없음';
+
+  @override
+  String get missingSerial => '일련번호 없음';
+
+  @override
+  String healthScore(int percent) {
+    return '기록 $percent% 완성';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '보증 없는 물품 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '영수증 없는 물품 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '사진 없는 물품 $count개',
+    );
+    return '$_temp0';
+  }
 }

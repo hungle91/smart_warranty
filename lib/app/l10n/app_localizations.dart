@@ -5176,6 +5176,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing new: these details are already saved.'**
   String get readNothingNew;
+
+  /// No description provided for @missingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get missingLabel;
+
+  /// No description provided for @missingWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranty'**
+  String get missingWarranty;
+
+  /// No description provided for @missingReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt'**
+  String get missingReceipt;
+
+  /// No description provided for @missingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get missingPhoto;
+
+  /// No description provided for @missingSerial.
+  ///
+  /// In en, this message translates to:
+  /// **'No serial number'**
+  String get missingSerial;
+
+  /// No description provided for @healthScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Records {percent}% complete'**
+  String healthScore(int percent);
+
+  /// No description provided for @healthNoWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item has no warranty} other{{count} items have no warranty}}'**
+  String healthNoWarranty(int count);
+
+  /// No description provided for @healthNoReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item has no receipt} other{{count} items have no receipt}}'**
+  String healthNoReceipt(int count);
+
+  /// No description provided for @healthNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item has no photo} other{{count} items have no photo}}'**
+  String healthNoPhoto(int count);
 }
 
 class _AppLocalizationsDelegate

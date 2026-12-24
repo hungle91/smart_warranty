@@ -3104,4 +3104,57 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get readNothingNew =>
       'Nichts Neues: Diese Angaben sind bereits gespeichert.';
+
+  @override
+  String get missingLabel => 'Fehlt';
+
+  @override
+  String get missingWarranty => 'Ohne Garantie';
+
+  @override
+  String get missingReceipt => 'Ohne Beleg';
+
+  @override
+  String get missingPhoto => 'Ohne Foto';
+
+  @override
+  String get missingSerial => 'Ohne Seriennummer';
+
+  @override
+  String healthScore(int percent) {
+    return 'Angaben zu $percent % vollständig';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände ohne Garantie',
+      one: '1 Gegenstand ohne Garantie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände ohne Beleg',
+      one: '1 Gegenstand ohne Beleg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Gegenstände ohne Foto',
+      one: '1 Gegenstand ohne Foto',
+    );
+    return '$_temp0';
+  }
 }

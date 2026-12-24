@@ -859,5 +859,14 @@
   "readReceiptTotal": "ยอดรวมในใบเสร็จ",
   "readApply": "นำไปใช้",
   "readNothing": "อ่านรายละเอียดไม่ได้ ภาพที่คมชัดและถ่ายใกล้จะได้ผลดีที่สุด",
-  "readNothingNew": "ไม่มีอะไรใหม่: รายละเอียดเหล่านี้บันทึกไว้แล้ว"
+  "readNothingNew": "ไม่มีอะไรใหม่: รายละเอียดเหล่านี้บันทึกไว้แล้ว",
+  "missingLabel": "ยังขาด",
+  "missingWarranty": "ไม่มีการรับประกัน",
+  "missingReceipt": "ไม่มีใบเสร็จ",
+  "missingPhoto": "ไม่มีรูปภาพ",
+  "missingSerial": "ไม่มีหมายเลขซีเรียล",
+  "healthScore": "ข้อมูลครบ {percent}%",
+  "healthNoWarranty": "{count, plural, other{{count} รายการไม่มีการรับประกัน}}",
+  "healthNoReceipt": "{count, plural, other{{count} รายการไม่มีใบเสร็จ}}",
+  "healthNoPhoto": "{count, plural, other{{count} รายการไม่มีรูปภาพ}}"
 }

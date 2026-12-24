@@ -24,6 +24,7 @@ enum ItemField {
   warrantyMonths,
   warrantyEnd,
   coverages,
+  attachments,
   brand,
   model,
   serial,
@@ -37,6 +38,7 @@ const basicFields = {
   ItemField.warrantyMonths,
   ItemField.warrantyEnd,
   ItemField.coverages,
+  ItemField.attachments,
 };
 
 const detailsFields = {

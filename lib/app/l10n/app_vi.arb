@@ -1337,5 +1337,14 @@
   "readReceiptTotal": "Tổng hóa đơn",
   "readApply": "Áp dụng",
   "readNothing": "Không đọc được thông tin nào. Ảnh rõ nét, chụp gần sẽ dễ đọc hơn.",
-  "readNothingNew": "Không có gì mới: các thông tin này đã được lưu."
+  "readNothingNew": "Không có gì mới: các thông tin này đã được lưu.",
+  "missingLabel": "Còn thiếu",
+  "missingWarranty": "Thiếu bảo hành",
+  "missingReceipt": "Thiếu hóa đơn",
+  "missingPhoto": "Thiếu ảnh",
+  "missingSerial": "Thiếu số serial",
+  "healthScore": "Hồ sơ đầy đủ {percent}%",
+  "healthNoWarranty": "{count, plural, other{{count} món thiếu bảo hành}}",
+  "healthNoReceipt": "{count, plural, other{{count} món thiếu hóa đơn}}",
+  "healthNoPhoto": "{count, plural, other{{count} món thiếu ảnh}}"
 }

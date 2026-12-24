@@ -3047,4 +3047,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get readNothingNew => 'لا جديد: هذه التفاصيل محفوظة بالفعل.';
+
+  @override
+  String get missingLabel => 'الناقص';
+
+  @override
+  String get missingWarranty => 'بلا ضمان';
+
+  @override
+  String get missingReceipt => 'بلا إيصال';
+
+  @override
+  String get missingPhoto => 'بلا صورة';
+
+  @override
+  String get missingSerial => 'بلا رقم تسلسلي';
+
+  @override
+  String healthScore(int percent) {
+    return 'اكتمال البيانات $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    return 'أغراض بلا ضمان: $count';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    return 'أغراض بلا إيصال: $count';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    return 'أغراض بلا صورة: $count';
+  }
 }

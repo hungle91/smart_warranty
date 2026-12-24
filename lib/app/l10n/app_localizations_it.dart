@@ -3091,4 +3091,57 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get readNothingNew => 'Niente di nuovo: questi dati sono già salvati.';
+
+  @override
+  String get missingLabel => 'Mancante';
+
+  @override
+  String get missingWarranty => 'Senza garanzia';
+
+  @override
+  String get missingReceipt => 'Senza ricevuta';
+
+  @override
+  String get missingPhoto => 'Senza foto';
+
+  @override
+  String get missingSerial => 'Senza numero di serie';
+
+  @override
+  String healthScore(int percent) {
+    return 'Dati completi al $percent%';
+  }
+
+  @override
+  String healthNoWarranty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti senza garanzia',
+      one: '1 oggetto senza garanzia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoReceipt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti senza ricevuta',
+      one: '1 oggetto senza ricevuta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String healthNoPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti senza foto',
+      one: '1 oggetto senza foto',
+    );
+    return '$_temp0';
+  }
 }

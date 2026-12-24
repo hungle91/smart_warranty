@@ -859,5 +859,14 @@
   "readReceiptTotal": "Totaal van de bon",
   "readApply": "Toepassen",
   "readNothing": "Er konden geen gegevens worden gelezen. Een scherpe foto van dichtbij werkt het best.",
-  "readNothingNew": "Niets nieuws: deze gegevens zijn al opgeslagen."
+  "readNothingNew": "Niets nieuws: deze gegevens zijn al opgeslagen.",
+  "missingLabel": "Ontbreekt",
+  "missingWarranty": "Zonder garantie",
+  "missingReceipt": "Zonder bon",
+  "missingPhoto": "Zonder foto",
+  "missingSerial": "Zonder serienummer",
+  "healthScore": "Gegevens {percent}% compleet",
+  "healthNoWarranty": "{count, plural, =1{1 item zonder garantie} other{{count} items zonder garantie}}",
+  "healthNoReceipt": "{count, plural, =1{1 item zonder bon} other{{count} items zonder bon}}",
+  "healthNoPhoto": "{count, plural, =1{1 item zonder foto} other{{count} items zonder foto}}"
 }

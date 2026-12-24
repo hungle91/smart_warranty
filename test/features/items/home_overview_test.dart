@@ -12,12 +12,17 @@ import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/attachments/domain/attachment.dart';
+import 'package:smart_warranty/features/items/domain/item_health.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
+import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/home_filter_bar.dart';
 import 'package:smart_warranty/features/items/presentation/home_overview.dart';
+import 'package:smart_warranty/features/items/application/item_form_state.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
+import 'package:smart_warranty/features/items/presentation/missing_info.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/taxonomy/domain/classifier.dart';
 import 'package:smart_warranty/features/warranty/presentation/warranty_ring.dart';
@@ -61,11 +66,12 @@ void main() {
     bool comfort = false,
     Size size = const Size(800, 2400),
     List<Override> extra = const [],
+    Map<String, Set<AttachmentKind>> files = const {},
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    repo = FakeItemRepo(items: list ?? items);
+    repo = FakeItemRepo(items: list ?? items)..fileKinds.addAll(files);
     settings = FakeSettingsStore();
     final overrides = <Override>[
       settingsStoreProvider.overrideWithValue(settings),
@@ -448,6 +454,87 @@ void main() {
     });
   });
 
+  group('completeness', () {
+    const both = {AttachmentKind.receipt, AttachmentKind.photo};
+
+    testWidgets('the row says how complete the records are and filters by '
+        'what is missing', (tester) async {
+      await pumpHome(tester, files: const {'a': both, 'b': both, 'c': both});
+      expect(find.text('Hồ sơ đầy đủ 75%'), findsOne);
+      expect(find.text('1 món thiếu bảo hành'), findsOne);
+      await tester.tap(find.textContaining('Hồ sơ đầy đủ'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.missing, MissingInfo.warranty);
+      expect(row('d'), findsOneWidget);
+      expect(row('a'), findsNothing);
+      expect(card(), findsNothing);
+      expect(find.widgetWithText(FilterChip, 'Thiếu bảo hành'), findsOne);
+    });
+
+    testWidgets('the row leaves once nothing is missing, serials aside', (
+      tester,
+    ) async {
+      await pumpHome(tester, list: [items.first], files: const {'a': both});
+      expect(card(), findsOneWidget);
+      expect(find.textContaining('Hồ sơ đầy đủ'), findsNothing);
+    });
+
+    testWidgets('the chip offers every missing detail with its count', (
+      tester,
+    ) async {
+      await pumpHome(tester, files: const {'a': both});
+      await tester.tap(find.widgetWithText(FilterChip, 'Còn thiếu'));
+      await tester.pumpAndSettle();
+      expect(find.text('Thiếu bảo hành · 1'), findsOneWidget);
+      expect(find.text('Thiếu ảnh · 3'), findsOneWidget);
+      expect(find.text('Thiếu số serial · 4'), findsOneWidget);
+      await tester.tap(find.text('Thiếu hóa đơn · 3'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.missing, MissingInfo.receipt);
+      expect(row('a'), findsNothing);
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Thiếu hóa đơn'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tất cả'));
+      await tester.pumpAndSettle();
+      expect(repo.queries.last.missing, isNull);
+      expect(row('a'), findsOneWidget);
+    });
+
+    testWidgets('an item of that list opens its form at the missing detail', (
+      tester,
+    ) async {
+      await pumpHome(tester);
+      await tester.tap(find.widgetWithText(FilterChip, 'Còn thiếu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Thiếu hóa đơn · 4'));
+      await tester.pumpAndSettle();
+      await tester.tap(row('a'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<ItemFormPage>(find.byType(ItemFormPage)).focus,
+        ItemField.attachments,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    test('a missing warranty starts at the purchase date', () {
+      final bare = item('d', 'Điện thoại');
+      expect(
+        missingInfoField(bare, MissingInfo.warranty),
+        ItemField.purchaseDate,
+      );
+      expect(
+        missingInfoField(
+          bare.copyWith(purchaseDate: DateTime.utc(2026)),
+          MissingInfo.warranty,
+        ),
+        ItemField.warrantyMonths,
+      );
+      expect(missingInfoField(bare, MissingInfo.serial), ItemField.serial);
+    });
+  });
+
   group('at 360 x 803 dp (#92)', () {
     setUpAll(loadAppFonts);
     const phone = Size(360, 803);
@@ -469,7 +556,8 @@ void main() {
     testWidgets('an item card shows on the first screen', (tester) async {
       await pumpHome(tester, list: many, size: phone);
       expect(onScreen(tester, find.byType(ItemCard).first), isTrue);
-      expect(tester.getSize(card()).height, lessThanOrEqualTo(176));
+      // 176 for the overview itself, 56 for the completeness row (#277).
+      expect(tester.getSize(card()).height, lessThanOrEqualTo(232));
     });
 
     testWidgets('a tile with nothing to show cannot empty the list', (

@@ -859,5 +859,14 @@
   "readReceiptTotal": "Total du reçu",
   "readApply": "Appliquer",
   "readNothing": "Aucune information n’a pu être lue. Une photo nette et rapprochée fonctionne mieux.",
-  "readNothingNew": "Rien de nouveau : ces informations sont déjà enregistrées."
+  "readNothingNew": "Rien de nouveau : ces informations sont déjà enregistrées.",
+  "missingLabel": "Manquant",
+  "missingWarranty": "Sans garantie",
+  "missingReceipt": "Sans reçu",
+  "missingPhoto": "Sans photo",
+  "missingSerial": "Sans numéro de série",
+  "healthScore": "Fiches complètes à {percent} %",
+  "healthNoWarranty": "{count, plural, =1{1 article sans garantie} other{{count} articles sans garantie}}",
+  "healthNoReceipt": "{count, plural, =1{1 article sans reçu} other{{count} articles sans reçu}}",
+  "healthNoPhoto": "{count, plural, =1{1 article sans photo} other{{count} articles sans photo}}"
 }

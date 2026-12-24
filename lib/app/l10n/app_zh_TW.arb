@@ -859,5 +859,14 @@
   "readReceiptTotal": "收據總額",
   "readApply": "套用",
   "readNothing": "無法讀取任何資訊。清晰的近距離照片效果最好。",
-  "readNothingNew": "沒有新內容：這些資訊已儲存。"
+  "readNothingNew": "沒有新內容：這些資訊已儲存。",
+  "missingLabel": "缺少",
+  "missingWarranty": "無保固",
+  "missingReceipt": "無收據",
+  "missingPhoto": "無照片",
+  "missingSerial": "無序號",
+  "healthScore": "資料完整度 {percent}%",
+  "healthNoWarranty": "{count, plural, other{{count} 件物品缺少保固}}",
+  "healthNoReceipt": "{count, plural, other{{count} 件物品缺少收據}}",
+  "healthNoPhoto": "{count, plural, other{{count} 件物品缺少照片}}"
 }

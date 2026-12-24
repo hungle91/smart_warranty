@@ -859,5 +859,14 @@
   "readReceiptTotal": "Total struk",
   "readApply": "Terapkan",
   "readNothing": "Tidak ada detail yang terbaca. Foto yang tajam dan dekat memberi hasil terbaik.",
-  "readNothingNew": "Tidak ada yang baru: detail ini sudah tersimpan."
+  "readNothingNew": "Tidak ada yang baru: detail ini sudah tersimpan.",
+  "missingLabel": "Belum ada",
+  "missingWarranty": "Tanpa garansi",
+  "missingReceipt": "Tanpa struk",
+  "missingPhoto": "Tanpa foto",
+  "missingSerial": "Tanpa nomor seri",
+  "healthScore": "Data {percent}% lengkap",
+  "healthNoWarranty": "{count, plural, other{{count} barang tanpa garansi}}",
+  "healthNoReceipt": "{count, plural, other{{count} barang tanpa struk}}",
+  "healthNoPhoto": "{count, plural, other{{count} barang tanpa foto}}"
 }

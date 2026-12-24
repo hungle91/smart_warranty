@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/comfort.dart';
+import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../app/theme/status_colors.dart';
 import '../application/home_query.dart';
+import '../domain/item_health.dart';
 import '../domain/item_query.dart';
 import '../../warranty/presentation/warranty_ring.dart';
 
@@ -23,16 +25,18 @@ class OverviewCard extends ConsumerWidget {
   const OverviewCard({
     super.key,
     required this.summary,
+    this.health = const ItemHealth(),
     this.activeStatus = StatusFilter.all,
     this.onStatusPicked,
   });
 
   final ItemSummary summary;
+  final ItemHealth health;
 
   /// The status filter in force, so its tile can show it is on.
   final StatusFilter activeStatus;
 
-  /// Called after a tile changed the filter, so the page can bring the
+  /// Called after a tile or the completeness row changed the filter, so the page can bring the
   /// results into view.
   final VoidCallback? onStatusPicked;
 
@@ -54,6 +58,7 @@ class OverviewCard extends ConsumerWidget {
     final rows = textScaleAtLeast(context, comfortTextFactor);
     final tracked = summary.tracked;
     final inWarranty = summary.inWarranty;
+    final nextMissing = health.next;
     final percent = tracked == 0 ? 0 : (inWarranty * 100 / tracked).round();
 
     final statuses = <_Status>[
@@ -161,7 +166,85 @@ class OverviewCard extends ConsumerWidget {
                   ),
                 ),
             ],
+            if (nextMissing != null) ...[
+              const SizedBox(height: Space.sm),
+              _HealthRow(
+                health: health,
+                missing: nextMissing,
+                onTap: () {
+                  filters.showMissing(nextMissing);
+                  onStatusPicked?.call();
+                },
+              ),
+            ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// How complete the records are and what to add first. One line, so the list
+/// still starts on the first screen (#92).
+class _HealthRow extends StatelessWidget {
+  const _HealthRow({
+    required this.health,
+    required this.missing,
+    required this.onTap,
+  });
+
+  final ItemHealth health;
+  final MissingInfo missing;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final count = health.countOf(missing);
+    final need = switch (missing) {
+      MissingInfo.warranty => l.healthNoWarranty(count),
+      MissingInfo.receipt => l.healthNoReceipt(count),
+      MissingInfo.photo => l.healthNoPhoto(count),
+      MissingInfo.serial => l.missingSerial,
+    };
+    return Semantics(
+      button: true,
+      label: '${l.healthScore(health.percent)}. $need',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(Radii.md),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: Space.xxxl),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.healthScore(health.percent),
+                      style: theme.textTheme.labelLarge,
+                    ),
+                    Text(
+                      need,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: Space.sm),
+              Icon(
+                AppIcons.caretRight,
+                size: 20,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );

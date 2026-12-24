@@ -859,5 +859,14 @@
   "readReceiptTotal": "Totale della ricevuta",
   "readApply": "Applica",
   "readNothing": "Non è stato possibile leggere alcun dato. Una foto nitida e ravvicinata funziona meglio.",
-  "readNothingNew": "Niente di nuovo: questi dati sono già salvati."
+  "readNothingNew": "Niente di nuovo: questi dati sono già salvati.",
+  "missingLabel": "Mancante",
+  "missingWarranty": "Senza garanzia",
+  "missingReceipt": "Senza ricevuta",
+  "missingPhoto": "Senza foto",
+  "missingSerial": "Senza numero di serie",
+  "healthScore": "Dati completi al {percent}%",
+  "healthNoWarranty": "{count, plural, =1{1 oggetto senza garanzia} other{{count} oggetti senza garanzia}}",
+  "healthNoReceipt": "{count, plural, =1{1 oggetto senza ricevuta} other{{count} oggetti senza ricevuta}}",
+  "healthNoPhoto": "{count, plural, =1{1 oggetto senza foto} other{{count} oggetti senza foto}}"
 }

@@ -26,6 +26,7 @@ import '../../taxonomy/providers.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../application/home_query.dart';
 import '../domain/item.dart';
+import '../domain/item_health.dart';
 import '../domain/item_query.dart';
 import '../providers.dart';
 import 'home_empty_state.dart';
@@ -34,6 +35,7 @@ import 'home_header.dart';
 import 'home_overview.dart';
 import 'item_card.dart';
 import 'item_delete_flow.dart';
+import 'missing_info.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -109,17 +111,21 @@ class _HomePageState extends ConsumerState<HomePage> {
         list != null &&
         (list.isNotEmpty || query.isFiltered || items.isLoading);
     final summary = ref.watch(summaryProvider).value;
+    final health = ref.watch(itemHealthProvider);
     final filters = ref.watch(homeFiltersProvider);
     final narrowedBeyondStatus =
         filters.text.trim().isNotEmpty ||
         filters.category.narrows ||
         filters.room.narrows ||
-        filters.responsible.narrows;
+        filters.responsible.narrows ||
+        filters.missing != null;
     final showOverview =
         !narrowedBeyondStatus &&
         list != null &&
         list.isNotEmpty &&
-        summary != null;
+        summary != null &&
+        // Without it the card would grow a frame later and push the list.
+        (health.hasValue || health.hasError);
     // Headers say why a just-expired item comes before ones still covered;
     // a single group, as under most status filters, needs none.
     final groups = query.sort == SortMode.expiry && list != null
@@ -155,7 +161,13 @@ class _HomePageState extends ConsumerState<HomePage> {
               query.today,
               expiringSoonDays: soonDays,
             ),
-            onTap: () => context.push('/item/${item.id}', extra: item),
+            onTap: () => switch (query.missing) {
+              null => context.push('/item/${item.id}', extra: item),
+              final missing => context.push(
+                '/item/${item.id}/edit'
+                '?focus=${missingInfoField(item, missing).name}',
+              ),
+            },
             onAction: (a) => switch (a) {
               ItemAction.edit => context.push('/item/${item.id}/edit'),
               ItemAction.delete => _delete(item),
@@ -215,6 +227,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                                         _inset(
                                           OverviewCard(
                                             summary: summary,
+                                            health:
+                                                health.value ??
+                                                const ItemHealth(),
                                             activeStatus: query.status,
                                             onStatusPicked: _showResults,
                                           ),
