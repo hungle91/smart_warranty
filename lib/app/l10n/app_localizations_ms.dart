@@ -3447,4 +3447,82 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get benefitMaintenance => 'Pelan penyelenggaraan tanpa had';
+
+  @override
+  String get maintTitle => 'Penyelenggaraan';
+
+  @override
+  String maintRow(int count) {
+    return 'Penyelenggaraan ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Lihat keperluan berkala item ini';
+
+  @override
+  String get maintSuggestHint => 'Cadangan – anda boleh ubah';
+
+  @override
+  String get maintAdd => 'Tambah';
+
+  @override
+  String get maintAddOwn => 'Tambah tugas lain';
+
+  @override
+  String maintAdded(String title) {
+    return '$title ditambah';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Tiada penyelenggaraan dirancang';
+
+  @override
+  String get maintEmptyBody =>
+      'Tambah tugas berulang, seperti pembersihan atau pemeriksaan.';
+
+  @override
+  String get maintRecordDate => 'Tarikh dilakukan';
+
+  @override
+  String get maintRecordPlace => 'Dilakukan oleh';
+
+  @override
+  String get maintRecordDelete => 'Padam rekod penyelenggaraan';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Padam rekod penyelenggaraan ini? Pelan akan kekal.';
+
+  @override
+  String get taskAcFilter => 'Bersihkan penapis udara';
+
+  @override
+  String get taskAcService => 'Servis penuh penyaman udara';
+
+  @override
+  String get taskWaterFilter => 'Tukar penapis air';
+
+  @override
+  String get taskWaterTank => 'Bersihkan tangki air';
+
+  @override
+  String get taskWasherDrum => 'Bersihkan dram';
+
+  @override
+  String get taskWasherFilter => 'Bersihkan penapis saliran';
+
+  @override
+  String get taskFridgeSeal => 'Bersihkan getah pintu';
+
+  @override
+  String get taskFridgeCoil => 'Bersihkan gegelung kondenser';
+
+  @override
+  String get taskTyres => 'Periksa tayar';
+
+  @override
+  String get taskVehicleService => 'Servis berkala kenderaan';
+
+  @override
+  String get taskLaptopVents => 'Bersihkan lubang pengudaraan';
 }

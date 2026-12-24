@@ -2116,5 +2116,43 @@
     }
   },
   "repairRemindPro": "Get reminded with Premium",
-  "benefitMaintenance": "Unlimited maintenance plans"
+  "benefitMaintenance": "Unlimited maintenance plans",
+  "maintTitle": "Maintenance",
+  "maintRow": "Maintenance ({count})",
+  "@maintRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "maintSuggestRow": "See what this item needs regularly",
+  "maintSuggestHint": "Suggestions – you can change them",
+  "maintAdd": "Add",
+  "maintAddOwn": "Add another task",
+  "maintAdded": "Added {title}",
+  "@maintAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "maintEmptyTitle": "No maintenance planned",
+  "maintEmptyBody": "Add a task that comes back, such as cleaning or a check.",
+  "maintRecordDate": "Date done",
+  "maintRecordPlace": "Done by",
+  "maintRecordDelete": "Delete maintenance record",
+  "maintRecordDeleteConfirm": "Delete this maintenance record? The plan stays.",
+  "taskAcFilter": "Clean the air filter",
+  "taskAcService": "Full air conditioner service",
+  "taskWaterFilter": "Replace the water filter",
+  "taskWaterTank": "Clean the water tank",
+  "taskWasherDrum": "Clean the drum",
+  "taskWasherFilter": "Clean the drain filter",
+  "taskFridgeSeal": "Clean the door seal",
+  "taskFridgeCoil": "Clean the condenser coils",
+  "taskTyres": "Check the tyres",
+  "taskVehicleService": "Regular vehicle service",
+  "taskLaptopVents": "Clean the cooling vents"
 }

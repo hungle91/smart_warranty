@@ -1,4 +1,3 @@
-import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,16 +12,15 @@ import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/app_segmented_button.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
-import '../../../core/widgets/saved_snack_bar.dart';
 import '../../items/application/home_query.dart';
 import '../../../core/utils/result.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../items/domain/dates.dart';
 import '../../items/providers.dart';
 import '../../warranty/providers.dart';
-import '../domain/reminder_actions.dart';
 import '../domain/reminder_board.dart';
 import '../providers.dart';
+import 'reminder_actions_mixin.dart';
 import 'reminder_card.dart';
 
 enum _Segment { upcoming, overdue, done }
@@ -38,7 +36,7 @@ class RemindersPage extends ConsumerStatefulWidget {
 }
 
 class _RemindersPageState extends ConsumerState<RemindersPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, ReminderActions {
   _Segment _segment = _Segment.upcoming;
   final _scroll = ScrollController();
   final _offsets = <_Segment, double>{};
@@ -71,66 +69,6 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
     });
   }
 
-  void _tellUser(String message, {VoidCallback? undo}) {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final view = View.of(context);
-    final direction = Directionality.of(context);
-    showAppSnackBar(
-      messenger,
-      message,
-      action: undo == null
-          ? null
-          : SnackBarAction(label: l.actionUndo, onPressed: undo),
-    );
-    SemanticsService.sendAnnouncement(
-      view,
-      undo == null ? message : '$message. ${l.actionUndo}',
-      direction,
-    );
-  }
-
-  Future<bool> _done(ReminderEntry entry) async {
-    final l = AppLocalizations.of(context);
-    final controller = ref.read(reminderControllerProvider);
-    final undo = await controller.markDone(entry.source);
-    if (undo != null) AppHaptics.select();
-    if (!mounted) return undo != null;
-    if (undo == null) {
-      _tellUser(l.errGeneric);
-      return false;
-    }
-    final end = entry.source.warrantyEnd;
-    final offset = end == null ? null : end - entry.reminder.dueDate;
-    _tellUser(
-      entry.isUserMade || entry.hasOwnEnd || offset == null
-          ? l.remDoneSnack
-          : l.remDoneMilestoneSnack(
-              offset <= 0
-                  ? l.remOffsetOnDay
-                  : l.remOffsetsValue(offset.toString()),
-            ),
-      undo: () => controller.undo(undo),
-    );
-    return true;
-  }
-
-  Future<bool> _snooze(ReminderEntry entry) async {
-    final l = AppLocalizations.of(context);
-    final controller = ref.read(reminderControllerProvider);
-    final result = await controller.snooze(entry.source);
-    if (!mounted) return result != null;
-    if (result == null) {
-      _tellUser(l.errGeneric);
-      return false;
-    }
-    _tellUser(switch (result.label) {
-      SnoozeLabel.sevenDays => l.remSnoozedSevenDays,
-      SnoozeLabel.untilLastDay => l.remSnoozedToLastDay,
-    }, undo: () => controller.undo(result.undo));
-    return true;
-  }
-
   Widget _card(ReminderEntry entry, {required bool actionable}) {
     final entryItemId = entry.reminder.itemId;
     return ReminderCard(
@@ -143,24 +81,13 @@ class _RemindersPageState extends ConsumerState<RemindersPage>
       onTap: entryItemId == null || widget.itemId != null
           ? null
           : () => context.push('/item/$entryItemId'),
-      onDone: actionable ? () => _done(entry) : null,
-      onSnooze: actionable ? () => _snooze(entry) : null,
-      onEdit: actionable && entry.isUserMade
-          ? () => context.push(
-              '/reminder/${Uri.encodeComponent(entry.reminder.id)}/edit',
-            )
+      onDone: actionable ? () => markReminderDone(entry) : null,
+      onSnooze: actionable ? () => snoozeReminder(entry) : null,
+      onEdit: actionable && entry.isUserMade ? () => editReminder(entry) : null,
+      onDelete: actionable && entry.isUserMade
+          ? () => deleteReminder(entry)
           : null,
-      onDelete: actionable && entry.isUserMade ? () => _delete(entry) : null,
     );
-  }
-
-  Future<void> _delete(ReminderEntry entry) async {
-    final l = AppLocalizations.of(context);
-    final controller = ref.read(reminderControllerProvider);
-    final reminder = entry.reminder;
-    await controller.delete(reminder);
-    if (!mounted) return;
-    _tellUser(l.remDeletedSnack, undo: () => controller.restore(reminder));
   }
 
   String _groupTitle(AppLocalizations l, ReminderGroup group) =>

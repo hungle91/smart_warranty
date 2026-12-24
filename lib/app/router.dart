@@ -26,6 +26,7 @@ import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
 import '../features/items/presentation/room_sweep_page.dart';
 import '../features/items/presentation/same_receipt_page.dart';
+import '../features/maintenance/presentation/maintenance_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/onboarding/providers.dart';
 import '../features/legal/domain/legal_doc.dart';
@@ -35,6 +36,7 @@ import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
 import '../features/reports/presentation/report_export_page.dart';
 import '../features/reports/presentation/reports_page.dart';
+import '../features/service_history/presentation/maintenance_record_page.dart';
 import '../features/service_history/presentation/repair_form_page.dart';
 import '../features/service_history/presentation/service_history_page.dart';
 import '../features/settings/presentation/diagnostics_page.dart';
@@ -187,8 +189,10 @@ GoRouter createRouter({
     ),
     _reading(
       path: '/reminder/new',
-      builder: (context, state) =>
-          ReminderFormPage(itemId: state.uri.queryParameters['item']),
+      builder: (context, state) => ReminderFormPage(
+        itemId: state.uri.queryParameters['item'],
+        maintenance: state.uri.queryParameters['type'] == 'maintenance',
+      ),
     ),
     _reading(
       path: '/reminder/:id/edit',
@@ -271,6 +275,18 @@ GoRouter createRouter({
           _ => null,
         },
       ),
+    ),
+    _reading(
+      path: '/item/:id/service/maintenance/:recordId',
+      builder: (context, state) => MaintenanceRecordPage(
+        itemId: state.pathParameters['id']!,
+        recordId: state.pathParameters['recordId']!,
+      ),
+    ),
+    _reading(
+      path: '/item/:id/maintenance',
+      builder: (context, state) =>
+          MaintenancePage(itemId: state.pathParameters['id']!),
     ),
     _reading(
       path: '/item/:id/support',

@@ -23,6 +23,7 @@ import '../../attachments/domain/attachment.dart';
 import '../../attachments/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../claim/presentation/claim_text.dart';
+import '../../maintenance/domain/maintenance_task.dart';
 import '../../reminders/providers.dart';
 import '../../service_history/domain/claim.dart';
 import '../../service_history/providers.dart';
@@ -192,7 +193,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     final openClaim = openClaimOf(claims);
     final serviceCount =
         claims.where((c) => !c.isOpen).length +
-        (ref.watch(itemRepairsProvider(item.id)).value?.length ?? 0);
+        (ref.watch(itemRepairsProvider(item.id)).value?.length ?? 0) +
+        (ref.watch(itemMaintenanceProvider(item.id)).value?.length ?? 0);
+    final planCount = ref.watch(maintenancePlansProvider(item.id));
     final adding = ref.watch(itemAttachmentAdderProvider(item.id));
     final showSupport = ref.watch(supportEnabledProvider) && _has(item.brand);
     final hotline = showSupport
@@ -457,6 +460,19 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                 ),
                 trailing: const Icon(AppIcons.caretRight),
                 onTap: () => context.push('/item/${item.id}/service'),
+              ),
+              ListTile(
+                leading: const Icon(AppIcons.calendarBlank),
+                title: Text(
+                  planCount == 0 ? l.maintTitle : l.maintRow(planCount),
+                ),
+                subtitle:
+                    planCount == 0 &&
+                        maintenanceTasksOf(item.categoryId).isNotEmpty
+                    ? Text(l.maintSuggestRow)
+                    : null,
+                trailing: const Icon(AppIcons.caretRight),
+                onTap: () => context.push('/item/${item.id}/maintenance'),
               ),
               ListTile(
                 leading: const Icon(AppIcons.bell),
