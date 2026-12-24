@@ -57,6 +57,7 @@ class _FakeStage implements StageAttachment {
     required String fileName,
     required AttachmentKind kind,
     required AttachmentSource source,
+    bool keepBytes = false,
   }) async {
     final failure = backend.stageFailure;
     if (failure != null) return Err(failure);
@@ -155,6 +156,21 @@ class _FakeApply implements ApplyAttachmentChanges {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _FakeCopyReceipts implements CopyReceipts {
+  _FakeCopyReceipts(this.backend);
+  final FakeAttachmentBackend backend;
+
+  @override
+  Future<int> call(String fromItemId, String toItemId) async {
+    backend.receiptCopies.add((fromItemId, toItemId));
+    if (backend.copyThrows) throw StateError('no database');
+    return backend.copyFailures;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 class FakePendingCaptureStore implements PendingCaptureStore {
   PendingCapture? value;
 
@@ -183,6 +199,9 @@ class FakeAttachmentBackend {
   AppFailure? addFailure;
   Completer<void>? applyGate;
   int applyFailures = 0;
+  final receiptCopies = <(String, String)>[];
+  int copyFailures = 0;
+  bool copyThrows = false;
 
   List<Override> get overrides => [
     attachmentPickerProvider.overrideWithValue(picker),
@@ -191,6 +210,7 @@ class FakeAttachmentBackend {
     discardStagedProvider.overrideWithValue(_FakeDiscard(this)),
     addAttachmentProvider.overrideWithValue(_FakeAdd(this)),
     applyAttachmentChangesProvider.overrideWithValue(_FakeApply(this)),
+    copyReceiptsProvider.overrideWithValue(_FakeCopyReceipts(this)),
     itemAttachmentsProvider.overrideWith(
       (ref, id) => Stream.value(existing[id] ?? const []),
     ),

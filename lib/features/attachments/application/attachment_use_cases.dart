@@ -58,10 +58,13 @@ class StageAttachment {
     required String fileName,
     required AttachmentKind kind,
     required AttachmentSource source,
+    bool keepBytes = false,
   }) async {
     final s = store;
     if (s is Err<AttachmentStore>) return Err(s.failure);
-    final processed = await processor.process(bytes);
+    final processed = keepBytes
+        ? await processor.describe(bytes)
+        : await processor.process(bytes);
     if (processed is Err<ProcessedAttachment>) return Err(processed.failure);
     final p = (processed as Ok<ProcessedAttachment>).value;
 
@@ -196,6 +199,49 @@ class AddAttachment {
     );
     if (staged is Err<StagedAttachment>) return Err(staged.failure);
     return commit(itemId, (staged as Ok<StagedAttachment>).value);
+  }
+}
+
+/// Gives an item its own copy of every receipt of another item (#275), so
+/// deleting one item never takes the receipt of the other. The stored bytes are
+/// kept: encoding the photo again would lose quality with every copy.
+class CopyReceipts {
+  CopyReceipts({
+    required this.repo,
+    required this.open,
+    required this.stage,
+    required this.commit,
+  });
+
+  final AttachmentRepository repo;
+  final OpenAttachment open;
+  final StageAttachment stage;
+  final CommitStagedAttachment commit;
+
+  /// Returns how many receipts could not be copied.
+  Future<int> call(String fromItemId, String toItemId) async {
+    final files = await repo.watchByItem(fromItemId).first;
+    var failed = 0;
+    for (final a in files) {
+      if (a.kind != AttachmentKind.receipt) continue;
+      if (await _copy(a, toItemId) is Err) failed++;
+    }
+    return failed;
+  }
+
+  Future<Result<Attachment>> _copy(Attachment a, String toItemId) async {
+    final content = await open(a.id);
+    if (content is Err<AttachmentContent>) return Err(content.failure);
+    final staged = await stage(
+      bytes:
+          ((content as Ok<AttachmentContent>).value as InMemoryContent).bytes,
+      fileName: a.fileName,
+      kind: a.kind,
+      source: a.source,
+      keepBytes: true,
+    );
+    if (staged is Err<StagedAttachment>) return Err(staged.failure);
+    return commit(toItemId, (staged as Ok<StagedAttachment>).value);
   }
 }
 
