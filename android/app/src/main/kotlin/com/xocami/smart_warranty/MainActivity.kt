@@ -1,5 +1,6 @@
 package com.xocami.smart_warranty
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -13,6 +14,7 @@ import android.os.PersistableBundle
 import android.net.Uri
 import android.os.StatFs
 import android.system.Os
+import android.provider.CalendarContract
 import android.provider.Settings
 import android.system.OsConstants
 import android.view.WindowManager
@@ -153,6 +155,26 @@ class MainActivity : FlutterFragmentActivity() {
                         }
                     }
                     else -> result.notImplemented()
+                }
+            }
+        // Contract: lib/features/calendar/domain/calendar_gateway.dart.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.xocami.smart_warranty/calendar")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "insertAllDayEvent") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val day = (call.argument<Number>("day"))!!.toLong()
+                val insert = Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
+                    .putExtra(CalendarContract.Events.TITLE, call.argument<String>("title"))
+                    .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
+                    .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, day)
+                    .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, day + 24 * 60 * 60 * 1000L)
+                try {
+                    startActivity(insert)
+                    result.success(true)
+                } catch (e: ActivityNotFoundException) {
+                    result.success(false)
                 }
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.xocami.smart_warranty/pdf")

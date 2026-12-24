@@ -980,5 +980,7 @@
   "notifRepairTitle": "การรับประกันงานซ่อมใกล้หมด",
   "notifRepairTitleToday": "การรับประกันงานซ่อมหมดวันนี้",
   "notifRepairBody": "{item}: งานซ่อมรับประกันถึง {date}",
-  "repairRemindPro": "รับการเตือนด้วย Premium"
+  "repairRemindPro": "รับการเตือนด้วย Premium",
+  "calendarAdd": "เพิ่มลงในปฏิทิน",
+  "calendarEventTitle": "{item}: หมดประกัน"
 }

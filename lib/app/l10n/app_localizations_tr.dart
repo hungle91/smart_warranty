@@ -3433,4 +3433,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium ile hatırlatma alın';
+
+  @override
+  String get calendarAdd => 'Takvime ekle';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: garanti bitiyor';
+  }
 }

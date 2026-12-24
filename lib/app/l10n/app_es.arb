@@ -980,5 +980,7 @@
   "notifRepairTitle": "La garantía de la reparación termina pronto",
   "notifRepairTitleToday": "La garantía de la reparación termina hoy",
   "notifRepairBody": "{item}: la reparación está cubierta hasta el {date}.",
-  "repairRemindPro": "Recibe recordatorios con Premium"
+  "repairRemindPro": "Recibe recordatorios con Premium",
+  "calendarAdd": "Añadir al calendario",
+  "calendarEventTitle": "{item}: fin de la garantía"
 }

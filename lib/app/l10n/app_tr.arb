@@ -980,5 +980,7 @@
   "notifRepairTitle": "Onarım garantisi yakında bitiyor",
   "notifRepairTitleToday": "Onarım garantisi bugün bitiyor",
   "notifRepairBody": "{item}: onarım {date} tarihine kadar garantili.",
-  "repairRemindPro": "Premium ile hatırlatma alın"
+  "repairRemindPro": "Premium ile hatırlatma alın",
+  "calendarAdd": "Takvime ekle",
+  "calendarEventTitle": "{item}: garanti bitiyor"
 }

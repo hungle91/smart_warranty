@@ -3394,4 +3394,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Bật nhắc với Premium';
+
+  @override
+  String get calendarAdd => 'Thêm vào lịch';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: hết bảo hành';
+  }
 }

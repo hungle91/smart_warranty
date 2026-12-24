@@ -3444,4 +3444,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Dapatkan pengingat dengan Premium';
+
+  @override
+  String get calendarAdd => 'Tambahkan ke kalender';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: garansi berakhir';
+  }
 }

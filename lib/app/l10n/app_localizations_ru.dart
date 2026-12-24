@@ -3462,4 +3462,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Напоминания доступны в Premium';
+
+  @override
+  String get calendarAdd => 'Добавить в календарь';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: гарантия заканчивается';
+  }
 }

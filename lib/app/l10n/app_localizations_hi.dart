@@ -3440,4 +3440,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium के साथ रिमाइंडर पाएं';
+
+  @override
+  String get calendarAdd => 'कैलेंडर में जोड़ें';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: वारंटी समाप्त';
+  }
 }

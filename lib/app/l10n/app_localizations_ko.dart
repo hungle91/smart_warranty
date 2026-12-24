@@ -3341,4 +3341,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium으로 알림 일정 받기';
+
+  @override
+  String get calendarAdd => '캘린더에 추가';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: 보증 종료';
+  }
 }

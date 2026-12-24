@@ -3533,4 +3533,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Ricevi un promemoria con Premium';
+
+  @override
+  String get calendarAdd => 'Aggiungi al calendario';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: fine della garanzia';
+  }
 }

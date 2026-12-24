@@ -3341,4 +3341,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium でリマインダーを受け取る';
+
+  @override
+  String get calendarAdd => 'カレンダーに追加';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item：保証終了';
+  }
 }

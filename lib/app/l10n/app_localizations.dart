@@ -5902,6 +5902,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get reminded with Premium'**
   String get repairRemindPro;
+
+  /// No description provided for @calendarAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get calendarAdd;
+
+  /// No description provided for @calendarEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: warranty ends'**
+  String calendarEventTitle(String item);
 }
 
 class _AppLocalizationsDelegate

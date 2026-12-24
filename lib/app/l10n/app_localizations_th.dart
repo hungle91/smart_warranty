@@ -3415,4 +3415,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'รับการเตือนด้วย Premium';
+
+  @override
+  String get calendarAdd => 'เพิ่มลงในปฏิทิน';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: หมดประกัน';
+  }
 }

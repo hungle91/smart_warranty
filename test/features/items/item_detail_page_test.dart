@@ -1234,4 +1234,43 @@ void main() {
     expect(find.byType(AddFileTile), findsOneWidget);
     expect(find.byTooltip('Thêm tệp'), findsNothing);
   });
+
+  testWidgets('Add to calendar hands the last day of cover to the calendar', (
+    tester,
+  ) async {
+    const channel = MethodChannel('com.xocami.smart_warranty/calendar');
+    final calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      calls.add(call);
+      return true;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+    await pumpDetail(tester, [
+      item(warranty: WarrantyUntil(DateTime(2026, 9, 1))),
+    ]);
+
+    await tester.tap(find.text('Thêm vào lịch'));
+    await tester.pumpAndSettle();
+    expect(calls.single.method, 'insertAllDayEvent');
+    expect(calls.single.arguments, {
+      'title': 'Tủ lạnh LG: hết bảo hành',
+      'day': DateTime.utc(2026, 9, 1).millisecondsSinceEpoch,
+    });
+  });
+
+  testWidgets('an item whose cover is over has nothing to add to a calendar', (
+    tester,
+  ) async {
+    await pumpDetail(tester, [
+      item(warranty: WarrantyUntil(DateTime(2026, 6, 1))),
+    ]);
+    expect(find.text('Thêm vào lịch'), findsNothing);
+  });
 }

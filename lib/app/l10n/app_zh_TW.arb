@@ -980,5 +980,7 @@
   "notifRepairTitle": "維修保固即將到期",
   "notifRepairTitleToday": "維修保固今天到期",
   "notifRepairBody": "{item}：維修保固至 {date}。",
-  "repairRemindPro": "升級 Premium 取得提醒"
+  "repairRemindPro": "升級 Premium 取得提醒",
+  "calendarAdd": "加入行事曆",
+  "calendarEventTitle": "{item}：保固到期"
 }

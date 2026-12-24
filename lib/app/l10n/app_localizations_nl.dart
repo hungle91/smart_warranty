@@ -3526,4 +3526,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Krijg een herinnering met Premium';
+
+  @override
+  String get calendarAdd => 'Toevoegen aan agenda';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: garantie eindigt';
+  }
 }

@@ -3317,6 +3317,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repairRemindPro => '升级 Premium 获取提醒';
+
+  @override
+  String get calendarAdd => '添加到日历';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item：保修到期';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6644,4 +6652,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get repairRemindPro => '升級 Premium 取得提醒';
+
+  @override
+  String get calendarAdd => '加入行事曆';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item：保固到期';
+  }
 }
