@@ -9,6 +9,7 @@ import '../features/settings/domain/appearance_settings.dart';
 import '../features/settings/providers.dart';
 import '../features/share_in/presentation/shared_files_listener.dart';
 import 'l10n/app_localizations.dart';
+import '../features/shortcuts/presentation/shortcut_labels.dart';
 import 'locale_resolver.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -45,10 +46,11 @@ class SmartWarrantyApp extends ConsumerWidget {
       },
       routerConfig: router,
       builder: (context, child) {
-        final gated = LockGate(
+        final locked = LockGate(
           navigatorKey: router.routerDelegate.navigatorKey,
           child: SharedFilesListener(router: router, child: child!),
         );
+        final gated = ShortcutLabels(child: locked);
         if (!settings.comfort) return gated;
         final media = MediaQuery.of(context);
         return MediaQuery(

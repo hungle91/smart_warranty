@@ -46,11 +46,14 @@ import 'features/lock/providers.dart';
 import 'features/onboarding/providers.dart';
 import 'features/settings/application/diagnostics.dart';
 import 'features/reminders/background_task.dart';
+import 'features/reminders/domain/notification_link.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
 import 'features/backup/providers.dart';
 import 'features/reminders/providers.dart';
+import 'features/shortcuts/data/quick_actions_gateway.dart';
+import 'features/shortcuts/providers.dart';
 import 'features/reports/providers.dart';
 import 'features/taxonomy/data/seed_defaults.dart';
 
@@ -149,7 +152,13 @@ Future<void> bootstrap() async {
     isPremium: () async => entitlements.current == Entitlement.premium,
   );
   late final ProviderContainer container;
+  const shortcuts = QuickActionsGateway();
   Future<void> openLink(String? payload) async {
+    // Nothing can be added while the data cannot be read or written.
+    if (parseNotificationPayload(payload) is AddLink &&
+        container.read(dataUnreadableProvider)) {
+      payload = null;
+    }
     if (container.read(lockControllerProvider).locked) {
       if (payload != null) {
         container.read(pendingLinkProvider.notifier).hold(payload);
@@ -165,6 +174,7 @@ Future<void> bootstrap() async {
         clearHomeFilters: container
             .read(homeFiltersProvider.notifier)
             .clearFilters,
+        askHome: container.read(homeRequestProvider.notifier).ask,
       );
     } on Object {
       // Staying on the current screen beats a crash from a bad link.
@@ -219,6 +229,13 @@ Future<void> bootstrap() async {
       if (launch != null) await openLink(launch.payload);
     } on Object {
       // Opening Home is the fallback when the launch link cannot be read.
+    }
+  });
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    try {
+      await shortcuts.start((shortcut) => openLink(shortcut.link));
+    } on Object {
+      // The app works without launcher shortcuts.
     }
   });
   WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -311,6 +328,7 @@ Future<void> bootstrap() async {
       entitlementServiceProvider.overrideWithValue(entitlements),
       secureWindowProvider.overrideWithValue(secureWindow),
       linkOpenerProvider.overrideWithValue(openLink),
+      shortcutGatewayProvider.overrideWithValue(shortcuts),
     ],
   );
   runApp(

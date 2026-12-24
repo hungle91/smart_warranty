@@ -16,6 +16,7 @@ import 'package:smart_warranty/features/items/presentation/home_overview.dart';
 import 'package:smart_warranty/features/items/presentation/home_page.dart';
 import 'package:smart_warranty/features/items/presentation/item_detail_page.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_link.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
@@ -23,19 +24,34 @@ import '../support/attachment_fakes.dart';
 import '../support/fakes.dart';
 import '../support/reminder_fakes.dart';
 
+class _Asked extends HomeRequestController {
+  _Asked(this._request);
+
+  final HomeRequest _request;
+
+  @override
+  HomeRequest? build() => _request;
+}
+
 void main() {
   setUpAll(() => initializeDateFormatting('en'));
 
   const id = '0f8fad5b-d9cb-469f-a165-70867728950e';
   late GoRouter router;
 
-  Future<void> pumpApp(WidgetTester tester, {List<Item>? items}) async {
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    List<Item>? items,
+    HomeRequest? asked,
+  }) async {
     router = createRouter();
     final attachments = FakeAttachmentBackend();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           ...attachments.overrides,
+          if (asked != null)
+            homeRequestProvider.overrideWith(() => _Asked(asked)),
           ...reminderOverrides(FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
@@ -80,6 +96,7 @@ void main() {
       clearHomeFilters: container
           .read(homeFiltersProvider.notifier)
           .clearFilters,
+      askHome: container.read(homeRequestProvider.notifier).ask,
     );
     await tester.pumpAndSettle();
   }
@@ -194,5 +211,72 @@ void main() {
     await pumpApp(tester);
     await open(tester, 'sw://reminders');
     expect(location(), '/reminders');
+  });
+
+  testWidgets('the scan shortcut opens the quick add sheet on Home', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    router.go('/settings');
+    await tester.pumpAndSettle();
+
+    await open(tester, 'sw://scan');
+    expect(location(), '/');
+    expect(find.text('Add an item'), findsOneWidget);
+  });
+
+  testWidgets('the search shortcut clears the filters and focuses search', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MaterialApp)),
+    );
+    container
+        .read(homeFiltersProvider.notifier)
+        .showMissing(MissingInfo.receipt);
+    router.go('/settings');
+    await tester.pumpAndSettle();
+
+    await open(tester, 'sw://search');
+    await tester.pump(const Duration(seconds: 1));
+    expect(location(), '/');
+    expect(container.read(homeFiltersProvider).missing, isNull);
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(SearchBar),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isTrue);
+  });
+
+  testWidgets('a shortcut that starts the app is served once Home has loaded', (
+    tester,
+  ) async {
+    await pumpApp(tester, asked: HomeRequest.search);
+    await tester.pump(const Duration(seconds: 1));
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MaterialApp)),
+    );
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byType(SearchBar),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.focusNode.hasFocus, isTrue);
+    expect(container.read(homeRequestProvider), isNull);
+  });
+
+  test('a request to Home is served once', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(homeRequestProvider.notifier).ask(HomeRequest.quickAdd);
+    expect(
+      container.read(homeRequestProvider.notifier).take(),
+      HomeRequest.quickAdd,
+    );
+    expect(container.read(homeRequestProvider.notifier).take(), isNull);
   });
 }

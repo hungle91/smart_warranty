@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +25,7 @@ import '../../taxonomy/domain/classifier.dart';
 import '../../taxonomy/presentation/classifier_display.dart';
 import '../../taxonomy/providers.dart';
 import '../../warranty/domain/warranty_status.dart';
+import '../../reminders/domain/notification_link.dart';
 import '../application/home_query.dart';
 import '../domain/item.dart';
 import '../domain/item_health.dart';
@@ -50,6 +52,61 @@ class _HomePageState extends ConsumerState<HomePage> {
   /// Drag distance in the current direction; negative is towards the top.
   var _dragTravel = 0.0;
   final _chipsKey = GlobalKey();
+  final _searchFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _serveRequestSoon();
+  }
+
+  /// A frame later: while another tab is in front Home cannot take the focus.
+  void _serveRequestSoon() {
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) => _serveRequest())
+      ..ensureVisualUpdate();
+  }
+
+  @override
+  void dispose() {
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  /// Does what a launcher shortcut asked for. Nothing can be added while the
+  /// data cannot be read or written.
+  void _serveRequest() {
+    if (!mounted) return;
+    final requests = ref.read(homeRequestProvider.notifier);
+    final request = ref.read(homeRequestProvider);
+    if (request == null) return;
+    if (ref.read(dataUnreadableProvider) ||
+        ref.read(openFailureProvider) != null) {
+      requests.take();
+      return;
+    }
+    switch (request) {
+      case HomeRequest.quickAdd:
+        requests.take();
+        showQuickAdd(context);
+      case HomeRequest.search:
+        // The bar is built once the list has loaded; with no items there is
+        // none, and the focus must not land on it when one is added later.
+        if (_searchFocus.context == null) {
+          if (!ref.read(homeItemsProvider).isLoading) requests.take();
+          return;
+        }
+        requests.take();
+        _searchFocus.requestFocus();
+        // shortcut: Android drops a keyboard asked for while the app is
+        // still starting, so ask once more; drop this when it no longer does.
+        Future.delayed(const Duration(milliseconds: 700), () {
+          if (mounted && _searchFocus.hasFocus) {
+            SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+          }
+        });
+    }
+  }
 
   /// After a tile in the overview filters the list, the results start right
   /// below the chips, which may be off screen on a short phone.
@@ -92,6 +149,12 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    ref.listen(homeRequestProvider, (_, next) {
+      if (next != null) _serveRequestSoon();
+    });
+    ref.listen(homeItemsProvider, (_, _) {
+      if (ref.read(homeRequestProvider) != null) _serveRequestSoon();
+    });
     final items = ref.watch(homeItemsProvider);
     final query = ref.watch(itemQueryProvider);
     final soonDays = query.expiringSoonDays;
@@ -207,7 +270,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       animationStyle: motionStyle(context),
                       child: ColoredBox(
                         color: Theme.of(context).scaffoldBackgroundColor,
-                        child: const HomeSearchBar(),
+                        child: HomeSearchBar(focusNode: _searchFocus),
                       ),
                     ),
                     SliverToBoxAdapter(

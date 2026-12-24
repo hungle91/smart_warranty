@@ -22,7 +22,9 @@ import 'missing_info.dart';
 const searchDebounce = Duration(milliseconds: 300);
 
 class HomeSearchBar extends ConsumerStatefulWidget {
-  const HomeSearchBar({super.key});
+  const HomeSearchBar({super.key, this.focusNode});
+
+  final FocusNode? focusNode;
 
   @override
   ConsumerState<HomeSearchBar> createState() => _HomeSearchBarState();
@@ -88,6 +90,7 @@ class _HomeSearchBarState extends ConsumerState<HomeSearchBar> {
         ),
         shape: const WidgetStatePropertyAll(StadiumBorder()),
         controller: _text,
+        focusNode: widget.focusNode,
         hintText: l.homeSearchHint,
         leading: const Icon(AppIcons.magnifyingGlass),
         textInputAction: TextInputAction.search,
