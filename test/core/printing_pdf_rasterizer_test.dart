@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/files/printing_pdf_rasterizer.dart';
 
 const _channel = MethodChannel('net.nfet.printing');
+const _pdfChannel = MethodChannel('com.xocami.smart_warranty/pdf');
 
 /// Stands in for the Android side of `printing`: it renders every page it is
 /// asked for, cannot be paused or cancelled, and fails a page index outside
@@ -100,6 +101,45 @@ void main() {
       [2],
       [3],
     ]);
+  });
+
+  void platformCounts(Future<Object?> Function(MethodCall) handler) {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(_pdfChannel, handler);
+    addTearDown(() => messenger.setMockMethodCallHandler(_pdfChannel, null));
+  }
+
+  test('a known page count stops before a page past the end', () async {
+    final fake = native(3);
+    final calls = <MethodCall>[];
+    platformCounts((call) async {
+      calls.add(call);
+      return 3;
+    });
+    final pages = await rasterizer.pages(pdf, limit: 100).toList();
+
+    expect(pages, hasLength(3));
+    expect(fake.requests, [
+      [0],
+      [1],
+      [2],
+    ]);
+    expect(calls.single.method, 'pageCount');
+    expect(calls.single.arguments, pdf);
+  });
+
+  test('a known page count over the limit still shows the cut', () async {
+    final fake = native(10);
+    platformCounts((_) async => 10);
+    expect(await rasterizer.pages(pdf, limit: 3).toList(), hasLength(4));
+    expect(fake.requests, hasLength(4));
+  });
+
+  test('a page count that fails still yields all pages', () async {
+    native(3);
+    platformCounts((_) async => throw PlatformException(code: 'pdf'));
+    expect(await rasterizer.pages(pdf, limit: 100).toList(), hasLength(3));
   });
 
   test('a longer document is cut one page after the limit', () async {
