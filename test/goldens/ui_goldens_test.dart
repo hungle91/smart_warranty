@@ -11,6 +11,7 @@ import 'package:smart_warranty/features/csv/application/csv_import_controller.da
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/gallery/design_gallery.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
+import 'package:smart_warranty/features/items/domain/item_health.dart';
 import 'package:smart_warranty/features/items/domain/item_query.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/presentation/home_overview.dart';
@@ -153,6 +154,13 @@ void main() {
                   active: 5,
                   expiringSoon: 2,
                   expired: 2,
+                ),
+                health: ItemHealth(
+                  total: 10,
+                  missingWarranty: 1,
+                  missingReceipt: 5,
+                  missingPhoto: 4,
+                  incomplete: 6,
                 ),
                 activeStatus: StatusFilter.expiringSoon,
               ),
