@@ -595,6 +595,17 @@ flowchart LR
 
 **`OcrService`** (S4.3): `ocrScriptFor(locale)` chọn recognizer; `ru`, `ar`, `th` dùng Latin vì `google_mlkit_text_recognition` 1.0.3 chỉ có Latin, Chinese, Japanese, Korean, Devanagari. Model các script phi-Latin gắn sẵn trong app qua `implementation` trong `android/app/build.gradle.kts`, không tải lúc chạy, và plugin không thêm quyền manifest nào. Kết quả rỗng thì thử lại một lần với Latin + rules `en`; lỗi hoặc quá 10 giây coi như không đọc được. PDF dựng trang 1 ở 200 dpi.
 
+**Quét nhãn máy và Đọc lại cho món đã có** (#276):
+
+- `ReceiptParser.parseLabel` (`receipt_label.dart`) chỉ trả về hãng, model và serial. Ngày trên nhãn là ngày sản xuất nên không bao giờ thành ngày mua. Hàm dùng lại `modelLabels`/`serialLabels` của rules, cộng `E-Nr.` và `Service Tag`; các từ này không nằm trong rules nên kết quả đọc hóa đơn không đổi.
+- Serial in thành nhóm (`45612 00789`) được giữ đủ nhóm; thông số điện, khối lượng và năm đứng sau mã bị bỏ. Hàng nhãn nhiều cột ghép với hàng giá trị theo vị trí, chỉ khi số giá trị bằng số nhãn. Mã không có nhãn thì không đoán. IMEI chỉ dùng khi không có serial.
+- `suggestionsFor` (`read_suggestions.dart`) đổi kết quả `FormMerger` thành đề xuất. Ô trống được chọn sẵn. Ô đã có giá trị khác, thời hạn bảo hành và giá thì không: tổng hóa đơn có thể gồm nhiều món (§6.13). Tên và danh mục không được đề xuất.
+- `showReadSheet` cho chọn và sửa từng giá trị. Từ trang chi tiết và trình xem, `ApplyReadValues` đọc lại món rồi lưu. Từ form, giá trị chỉ được điền vào form.
+- Lượt quét hóa đơn chỉ bị trừ khi áp dụng ít nhất một trường (với món đã lưu: sau khi lưu xong). Hết lượt thì mở paywall `ocr_limit` trước khi chụp hoặc đọc.
+- Ảnh nhãn chỉ để đọc, không lưu thành tệp đính kèm. Nếu Android đóng app khi đang chụp thì người dùng chụp lại.
+- Giới hạn: "Đọc lại" chỉ đọc trang đầu của PDF, và ảnh đã lưu có cạnh dài tối đa 1600 px nên có thể đọc kém hơn lần quét đầu (4000 px).
+- iOS: dùng chung toàn bộ mã Dart. Phần nền tảng vẫn chỉ là `OcrGateway`, `AttachmentPicker` và `CameraPermissionGateway`; không có channel mới.
+
 **Document scanner** (v1.1): `google_mlkit_document_scanner` trên Android. Trên iOS dùng `VNDocumentCameraViewController` qua plugin hoặc Platform Channel. Output là PDF hoặc JPEG, đưa vào attachment pipeline.
 
 ### 6.5. Báo cáo PDF bảo hiểm

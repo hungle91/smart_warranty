@@ -27,6 +27,8 @@ import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
+import 'package:smart_warranty/features/scan/domain/parsed_receipt.dart';
+import 'package:smart_warranty/features/scan/presentation/read_sheet.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 
 import 'attachment_fakes.dart';
@@ -207,5 +209,36 @@ Widget sameReceiptScreen({
   child: goldenApp(
     brightness: brightness,
     home: const SameReceiptPage(itemId: 'tv'),
+  ),
+);
+
+/// Tap "open" for the sheet that confirms what was read from a receipt.
+Widget readSheetScreen({
+  Brightness brightness = Brightness.light,
+  required DateTime now,
+}) => ProviderScope(
+  overrides: [clockProvider.overrideWithValue(() => now)],
+  child: goldenApp(
+    brightness: brightness,
+    home: Scaffold(
+      body: Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showReadSheet(
+            context,
+            item: const Item(id: 'tv', name: 'Tivi Samsung', serial: '0AB128'),
+            reading: Future.value(
+              ParsedReceipt(
+                model: const ParsedField('UA55AU7700K', 0.9),
+                serial: const ParsedField('0AB123', 0.9),
+                date: ParsedField(DateTime.utc(2026, 6), 0.9),
+                total: const ParsedField(14990000, 0.9),
+                currency: const ParsedField('VND', 0.9),
+              ),
+            ),
+          ),
+          child: const Text('open'),
+        ),
+      ),
+    ),
   ),
 );

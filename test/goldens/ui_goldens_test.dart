@@ -316,6 +316,27 @@ void main() {
       );
     }
 
+    final readSheetGolden = 'read_sheet_${brightness.name}.png';
+    testWidgets(
+      'read sheet ${brightness.name}',
+      // A new golden waits for its baseline from the Update goldens workflow.
+      skip:
+          _skip != null ||
+          (!_forced && !File('test/goldens/$readSheetGolden').existsSync()),
+      (tester) async {
+        useGoldenSurface(tester, size: const Size(420, 900));
+        await tester.pumpWidget(
+          readSheetScreen(brightness: brightness, now: _today),
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(readSheetGolden),
+        );
+      },
+    );
+
     final sameReceiptGolden = 'same_receipt_${brightness.name}.png';
     testWidgets(
       'same receipt ${brightness.name}',

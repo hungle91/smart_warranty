@@ -804,6 +804,26 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 - Đủ 25 món: thẻ Sản phẩm được thay bằng thẻ Premium; giá món gốc và "Xong" vẫn dùng được.
 - Thoát khi có dữ liệu chưa lưu thì hỏi trước khi bỏ. Không lưu nháp.
 
+### 8.20. Quét nhãn máy và Đọc lại (#276)
+
+```text
+┌─────────────────────────────┐
+│ Thông tin đọc được        ✕ │
+│ So từng mã với bản in: 0 và │
+│ O, 1 và I rất dễ nhầm.      │
+│ ☑ Model  [UA55AU7700K     ] │  Ô trống: chọn sẵn
+│ ☐ Serial [0AB123          ] │  Khác giá trị đã lưu
+│   Hiện có: 0AB128           │
+│ ☐ Tổng hóa đơn [14.990.000] │  Không bao giờ chọn sẵn
+│ [         Áp dụng         ] │
+└─────────────────────────────┘
+```
+
+- "Quét nhãn máy" ở thẻ Sản phẩm của trang chi tiết (chỉ khi thiếu serial hoặc model) và ở form, dưới nút quét mã. Chọn chụp ảnh hoặc ảnh có sẵn, không có PDF.
+- "Đọc lại" ở trình xem tệp, chỉ với Hóa đơn và Phiếu bảo hành.
+- Sửa một ô thì ô đó tự được chọn. "Áp dụng" tắt khi không có ô nào được chọn.
+- Không đọc được: báo lỗi, quét nhãn có thêm nút "Chụp lại". Đọc được nhưng đã lưu hết: báo "Không có gì mới". Cả hai đều không trừ lượt.
+
 ---
 
 ## 9. Responsive & thích ứng

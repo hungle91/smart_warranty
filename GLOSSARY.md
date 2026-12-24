@@ -60,7 +60,7 @@ Tình trạng bảo hành của một Đồ tại một ngày, tính theo Hạn 
 Số Đồ tối đa người dùng Free được thêm mới. Đồ đã xóa không tính. Vượt giới hạn (do hạ cấp hoặc khôi phục) chỉ chặn thêm Đồ mới, không khóa Đồ nào.
 
 **Lượt quét hóa đơn** (code: `ocr_free_uses`):
-Một lần quét hóa đơn điền được ít nhất một trường. Free có số lượt cố định mỗi tháng lịch.
+Một lần quét hóa đơn, quét nhãn máy hoặc đọc lại chứng từ điền được ít nhất một trường. Free có số lượt cố định mỗi tháng lịch.
 
 ## Nhắc nhở
 
