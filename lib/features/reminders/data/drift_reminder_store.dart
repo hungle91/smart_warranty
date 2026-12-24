@@ -1,9 +1,11 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/db/app_database.dart';
+import '../../service_history/domain/maintenance_record.dart';
 import '../domain/notification_plan.dart';
 import '../domain/notification_ports.dart';
 import '../domain/reminder.dart';
+import '../domain/reminder_actions.dart';
 import 'reminder_rows.dart';
 
 class DriftReminderStore implements ReminderStore {
@@ -39,6 +41,7 @@ class DriftReminderStore implements ReminderStore {
                 'WARRANTY_AUTO',
                 'RETURN_AUTO',
                 'REPAIR_WARRANTY',
+                'MAINTENANCE',
                 'CUSTOM',
               ]) &
               _db.reminders.status.isIn(['OPEN', 'DONE']),
@@ -67,11 +70,44 @@ class DriftReminderStore implements ReminderStore {
       .insertOnConflictUpdate(reminderToCompanion(reminder));
 
   @override
-  Future<void> saveAll(List<Reminder> reminders) => _db.transaction(() async {
-    for (final r in reminders) {
-      await save(r);
-    }
+  Future<void> complete(CompletionOutcome outcome) => _db.transaction(() async {
+    final closed = outcome.closed;
+    final next = outcome.next;
+    await save(closed);
+    if (next != null) await save(next);
+    final itemId = closed.itemId;
+    if (closed.type != ReminderType.maintenance || itemId == null) return;
+    // No encrypted field: a notification action has no key. The history
+    // reads the title from the closed reminder.
+    final now = closed.updatedAt.millisecondsSinceEpoch;
+    await _db
+        .into(_db.serviceEvents)
+        .insertOnConflictUpdate(
+          ServiceEventsCompanion.insert(
+            id: maintenanceEventIdOf(closed),
+            itemId: itemId,
+            type: maintenanceEventType,
+            eventDate: outcome.doneOn,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
   });
+
+  @override
+  Future<void> reopen(Reminder previous, {String? nextId}) =>
+      _db.transaction(() async {
+        await save(previous);
+        if (nextId != null) await delete(nextId);
+        if (previous.type == ReminderType.maintenance) {
+          await (_db.delete(_db.serviceEvents)..where(
+                (t) =>
+                    t.id.equals(maintenanceEventIdOf(previous)) &
+                    t.type.equals(maintenanceEventType),
+              ))
+              .go();
+        }
+      });
 
   @override
   Future<void> delete(String reminderId) =>

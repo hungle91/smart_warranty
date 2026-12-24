@@ -5,6 +5,7 @@ import 'package:smart_warranty/features/reminders/domain/notification_permission
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_ports.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_actions.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
 
 class FakeReminderStore implements ReminderStore {
@@ -31,10 +32,15 @@ class FakeReminderStore implements ReminderStore {
       _reminders.where((r) => r.reminder.id == reminderId).firstOrNull;
 
   @override
-  Future<void> saveAll(List<Reminder> reminders) async {
-    for (final r in reminders) {
-      await save(r);
-    }
+  Future<void> complete(CompletionOutcome outcome) async {
+    await save(outcome.closed);
+    if (outcome.next case final next?) await save(next);
+  }
+
+  @override
+  Future<void> reopen(Reminder previous, {String? nextId}) async {
+    await save(previous);
+    if (nextId != null) await delete(nextId);
   }
 
   @override

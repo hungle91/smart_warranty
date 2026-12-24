@@ -26,12 +26,15 @@ Result<Reminder> markDone(Reminder reminder, DateTime now) {
 }
 
 class CompletionOutcome {
-  const CompletionOutcome(this.closed, this.next);
+  const CompletionOutcome(this.closed, this.next, {required this.doneOn});
 
   final Reminder closed;
 
   /// The following occurrence of a repeating reminder.
   final Reminder? next;
+
+  /// Epoch day it was done.
+  final int doneOn;
 }
 
 /// Marks a reminder done. A repeating custom reminder also gets its next
@@ -49,7 +52,7 @@ Result<CompletionOutcome> completeReminder(
   if (done is! Ok<Reminder>) return Err((done as Err<Reminder>).failure);
   final every = reminder.repeatDays;
   if (!reminder.isUserMade || every <= 0) {
-    return Ok(CompletionOutcome(done.value, null));
+    return Ok(CompletionOutcome(done.value, null, doneOn: today));
   }
   final maintenance = reminder.type == ReminderType.maintenance;
   var due = (maintenance ? today : reminder.dueDate) + every;
@@ -74,6 +77,7 @@ Result<CompletionOutcome> completeReminder(
         createdAt: now,
         updatedAt: now,
       ),
+      doneOn: today,
     ),
   );
 }

@@ -82,7 +82,7 @@ class NotificationActionHandler {
       newId: newId,
     );
     if (outcome case Ok(:final value)) {
-      await store.saveAll([value.closed, ?value.next]);
+      await store.complete(value);
     }
   }
 }
