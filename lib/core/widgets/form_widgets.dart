@@ -249,19 +249,25 @@ class MoneyField extends StatelessWidget {
     required this.onBlur,
     this.error,
     this.focusNode,
+    this.readOnly = false,
   });
 
   final TextEditingController controller;
   final FocusNode? focusNode;
   final String label;
   final String currency;
-  final ValueChanged<String> onCurrencyChanged;
+
+  /// Null for a fixed currency, shown inside the price box.
+  final ValueChanged<String>? onCurrencyChanged;
   final ValueChanged<String> onChanged;
   final VoidCallback onBlur;
   final Widget? error;
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context) {
+    final onCurrencyChanged = this.onCurrencyChanged;
+    final fixed = onCurrencyChanged == null;
     final price = Focus(
       onFocusChange: (focused) {
         if (!focused) onBlur();
@@ -276,10 +282,22 @@ class MoneyField extends StatelessWidget {
           LengthLimitingTextInputFormatter(24),
         ],
         style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
-        decoration: boxDecoration(context, error: error),
+        readOnly: readOnly,
+        decoration:
+            boxDecoration(
+              context,
+              error: error,
+              suffixText: fixed ? currency : null,
+            ).copyWith(
+              // Otherwise the suffix is hidden while the box is empty.
+              floatingLabelBehavior: fixed
+                  ? FloatingLabelBehavior.always
+                  : null,
+            ),
         onChanged: onChanged,
       ),
     );
+    if (fixed) return LabeledField(label: label, child: price);
     final theme = Theme.of(context);
     final picker = Semantics(
       button: true,

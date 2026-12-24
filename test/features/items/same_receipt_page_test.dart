@@ -7,6 +7,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
+import 'package:smart_warranty/core/entitlements/feature_gate.dart';
+import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
@@ -36,11 +38,13 @@ void main() {
 
   late FakeItemRepo repo;
   late FakeAttachmentBackend files;
+  late _Entitlement entitlement;
 
   Future<void> pump(
     WidgetTester tester, {
     Item? source,
     int others = 0,
+    bool premium = false,
     Completer<void>? saveGate,
     String id = 'tv',
     double textScale = 1,
@@ -59,6 +63,9 @@ void main() {
       ],
     );
     files = FakeAttachmentBackend();
+    entitlement = _Entitlement(
+      premium ? Entitlement.premium : Entitlement.free,
+    );
     final router = GoRouter(
       routes: [
         GoRoute(
@@ -84,6 +91,7 @@ void main() {
           ...files.overrides,
           ...reminderOverrides(FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(repo),
+          entitlementProvider.overrideWith(() => entitlement),
           initialSettingsProvider.overrideWithValue(const {}),
           clockProvider.overrideWithValue(() => DateTime(2026, 6, 15, 9)),
         ],
@@ -216,6 +224,24 @@ void main() {
     expect(find.text('Đã lưu Tivi'), findsOneWidget);
   });
 
+  testWidgets('Done asks before it drops an item typed before the limit', (
+    tester,
+  ) async {
+    await pump(tester, others: 24, premium: true);
+    await enter(tester, 'Tên đồ', 'Loa');
+    entitlement.lapse();
+    await tester.pumpAndSettle();
+    expect(find.byType(PaywallCard), findsOneWidget);
+    await tapText(tester, 'Xong');
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tapText(tester, 'Tiếp tục sửa');
+    expect(find.byType(SameReceiptPage), findsOneWidget);
+    await tapText(tester, 'Xong');
+    await tapText(tester, 'Bỏ');
+    expect(find.text('open'), findsOneWidget);
+    expect(repo.created, isEmpty);
+  });
+
   testWidgets('an item that is gone shows why', (tester) async {
     await pump(tester, id: 'missing');
     expect(find.byType(TextField), findsNothing);
@@ -239,6 +265,17 @@ void main() {
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     semantics.dispose();
   });
+}
+
+class _Entitlement extends EntitlementNotifier {
+  _Entitlement(this.initial);
+
+  final Entitlement initial;
+
+  @override
+  Entitlement build() => initial;
+
+  void lapse() => state = Entitlement.free;
 }
 
 class _GatedRepo extends FakeItemRepo {

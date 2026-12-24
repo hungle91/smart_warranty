@@ -228,6 +228,16 @@ void main() {
     });
   });
 
+  test('a picked date counts as input until an item takes it', () async {
+    await start(source: _tv.copyWith(purchaseDate: null));
+    expect(ctrl().hasInput, isFalse);
+    ctrl().setPurchaseDate(DateTime.utc(2026, 5, 1));
+    expect(ctrl().hasInput, isTrue);
+    ctrl().setName('Loa');
+    await ctrl().save();
+    expect(ctrl().hasInput, isFalse);
+  });
+
   group('receipts that cannot be copied', () {
     test('are reported and the item stays', () async {
       await start();

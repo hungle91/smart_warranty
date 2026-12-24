@@ -3,7 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/core/widgets/form_widgets.dart';
 
-Future<List<String>> _pump(WidgetTester tester, double scale) async {
+Future<List<String>> _pump(
+  WidgetTester tester,
+  double scale, {
+  bool fixedCurrency = false,
+}) async {
   final picked = <String>[];
   final controller = TextEditingController();
   addTearDown(controller.dispose);
@@ -24,7 +28,7 @@ Future<List<String>> _pump(WidgetTester tester, double scale) async {
           controller: controller,
           label: 'Price',
           currency: 'VND',
-          onCurrencyChanged: picked.add,
+          onCurrencyChanged: fixedCurrency ? null : picked.add,
           onChanged: (_) {},
           onBlur: () {},
         ),
@@ -84,5 +88,17 @@ void main() {
     await tester.tap(find.text('USD'));
     await tester.pumpAndSettle();
     expect(picked, ['USD']);
+  });
+
+  testWidgets('a fixed currency shows in the empty box, with no picker', (
+    tester,
+  ) async {
+    await _pump(tester, 1, fixedCurrency: true);
+    final shown = find.ancestor(
+      of: find.text('VND'),
+      matching: find.byType(AnimatedOpacity),
+    );
+    expect(tester.widget<AnimatedOpacity>(shown.first).opacity, 1);
+    expect(find.text('Currency'), findsNothing);
   });
 }
