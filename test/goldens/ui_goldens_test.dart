@@ -17,6 +17,7 @@ import 'package:smart_warranty/features/items/presentation/home_overview.dart';
 import 'package:smart_warranty/features/items/presentation/item_card.dart';
 import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/presentation/room_sweep_page.dart';
+import 'package:smart_warranty/features/items/presentation/same_receipt_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/offsets_sheet.dart';
@@ -314,6 +315,28 @@ void main() {
         },
       );
     }
+
+    final sameReceiptGolden = 'same_receipt_${brightness.name}.png';
+    testWidgets(
+      'same receipt ${brightness.name}',
+      // A new golden waits for its baseline from the Update goldens workflow.
+      skip:
+          _skip != null ||
+          (!_forced && !File('test/goldens/$sameReceiptGolden').existsSync()),
+      (tester) async {
+        useGoldenSurface(tester, size: const Size(420, 900));
+        await tester.pumpWidget(
+          sameReceiptScreen(brightness: brightness, now: _today),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField).at(1), 'Loa Sony');
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(SameReceiptPage),
+          matchesGoldenFile(sameReceiptGolden),
+        );
+      },
+    );
 
     final lockGolden = 'lock_screen_${brightness.name}.png';
     testWidgets(

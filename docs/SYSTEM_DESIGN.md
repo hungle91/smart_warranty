@@ -761,6 +761,18 @@ sequenceDiagram
 
 **iOS.** Dùng chung toàn bộ phần Dart. Bản iOS cần `NSCameraUsageDescription`. `image_picker` trên iOS không có `getLostData`, nên `retrieveLost()` trả về rỗng.
 
+### 6.13. Món cùng hóa đơn (`features/items`, #275)
+
+Trang chi tiết của món có Hóa đơn mở `/item/:id/same-receipt`. `SameReceiptController` giữ món đang nhập và giá của món gốc. Không đổi schema.
+
+- **Dữ liệu mang sang.** `itemOnSameReceipt` chỉ lấy ngày mua, nơi mua và số hóa đơn. Loại tiền theo giá món gốc. Món gốc thiếu ngày mua thì trang hỏi thêm ngày mua cho các món mới, không ghi ngược về món gốc.
+- **Giá món gốc.** OCR điền tổng hóa đơn vào giá món đầu, nên trang cho sửa giá đó để tổng giá trị không bị tính hai lần. Giá được ghi trước món mới, trên bản vừa đọc lại; ghi lỗi thì dừng.
+- **Tệp.** `CopyReceipts` cho mỗi món một bản sao riêng của mọi Hóa đơn, giữ nguyên byte (`AttachmentProcessor.describe`) để ảnh không bị nén lại. Tệp lỗi không làm mất món. Bản sao lưu lớn thêm theo số món.
+- **Giới hạn Free.** Kiểm tra `AddItem` khi mở trang, sau mỗi lần lưu và khi quyền Premium đổi. Không dùng Lượt quét hóa đơn. Hóa đơn đầu tiên của mỗi món không tính vào giới hạn tệp.
+- **Ngoài phạm vi.** Các món không liên kết với nhau: sửa ngày mua ở một món không đổi món khác. Không tự tách dòng hàng, không đối chiếu tổng giá.
+
+**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới.
+
 ---
 
 ## 7. Presentation
@@ -797,7 +809,7 @@ flowchart TB
 
 Route `go_router` (`lib/app/router.dart`):
 - Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
-- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
+- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính
@@ -978,5 +990,6 @@ Hướng v2.0 (chưa chốt):
 | FR-20 | `features/support_directory` | §6.10 |
 | FR-21 | `features/household` | §4.3 |
 | FR-01 (nhập nhanh, #274) | `features/items` (`RoomSweepController`) | §6.12 |
+| FR-01 (món cùng hóa đơn, #275) | `features/items` (`SameReceiptController`), `features/attachments` (`CopyReceipts`) | §6.13 |
 | FR-22–25 | `features/onboarding`, `settings` | §7.2 |
 | Premium | `core/entitlements`, `features/paywall` | §5.4, §6.9 |
