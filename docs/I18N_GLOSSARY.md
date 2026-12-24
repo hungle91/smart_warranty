@@ -48,3 +48,8 @@ Câu ngắn, mô tả trạng thái tốt ("Không rò nước"), để "Ổn" l
 Hồ sơ yêu cầu bảo hành (`claimPack*`): tiêu đề `claimPackTitle` cũng là tiêu đề in trong PDF, nên phải đọc được như tên một bộ giấy tờ (claim file, Unterlagen, 書類, 资料), không phải "báo cáo". Các nhãn khác trong PDF lấy từ chuỗi sẵn có (`field*`, `kind*`, `coverage*`, `reportPdf*`). `claimPackWarning` phải giữ đủ hai ý: file có serial, hóa đơn và ảnh lỗi; chỉ gửi cho hãng hoặc nơi bán.
 
 `claimLookup` và `claimLookupHint` đi cùng nhau: dòng đầu nói mở trang của hãng, dòng phụ nói serial được chép sẵn (thì tương lai, vì hiện trước khi bấm).
+
+## Lịch sử dịch vụ và Lần sửa (`service*`, `repair*`, `notifRepair*`)
+
+"Lần sửa" là một lần Đồ được sửa (repair, Reparatur, 修理, 维修), khác "Yêu cầu bảo hành". "Bảo hành sửa chữa" (`repairFieldWarrantyEnd`, `repairWarrantyUntil`, `notifRepair*`) phải luôn kèm ý "của lần sửa" để không lẫn với bảo hành chính của Đồ. "Hóa đơn sửa" (`repairAddBill`, `kindServiceBill`) là chứng từ của lần sửa, không dùng từ của Hóa đơn mua hàng nếu ngôn ngữ phân biệt (bill, Rechnung, 請求書, 单据). `repairRemindPro` giữ nguyên chữ `Premium`. `notifRepairTitle` và `notifRepairTitleToday` là tiêu đề Thông báo, ngắn, không đếm ngày; `notifRepairBody` giữ đủ tên Đồ và ngày. Chip số tháng dùng lại `coverageMonthsChip`.
+

@@ -85,7 +85,7 @@ Danh sách ngắn để người dùng tự xem Đồ còn tốt không khi vẫ
 _Tránh_: "kiểm tra máy" (không hợp với nội thất, trang sức)
 
 **Sự kiện dịch vụ** (code: `service_event`):
-Một việc xảy ra với Đồ sau khi mua và được ghi lại: hiện chỉ có Yêu cầu bảo hành; sửa chữa và bảo trì sẽ là các loại khác của cùng bảng.
+Một việc xảy ra với Đồ sau khi mua và được ghi lại: Yêu cầu bảo hành hoặc Lần sửa; bảo trì sẽ là một loại khác của cùng bảng.
 _Tránh_: "lịch sử" (đó là danh sách các Sự kiện dịch vụ, không phải một sự kiện)
 
 **Yêu cầu bảo hành** (code: `claim`, loại `CLAIM`):
@@ -99,8 +99,26 @@ _Tránh_: "báo cáo" (đó là PDF bảo hiểm)
 **Ảnh lỗi** (code: `FAULT_PHOTO`):
 Ảnh chụp chỗ hỏng, thuộc về một Yêu cầu bảo hành. Không nằm trong file của Đồ, không làm ảnh đại diện, không tính vào giới hạn file của gói Free.
 
+**Lần sửa** (code: `Repair`, loại `REPAIR`):
+Một Sự kiện dịch vụ ghi lại một lần Đồ được sửa: ngày sửa, việc đã làm, và tùy chọn nơi sửa, chi phí, Bảo hành sửa chữa, Hóa đơn sửa. Một Đồ có bao nhiêu Lần sửa cũng được. Không liên kết với Yêu cầu bảo hành.
+_Tránh_: "sửa chữa" như một danh từ đếm được, "phiếu sửa"
+
+**Bảo hành sửa chữa** (code: `repair_warranty_end`):
+Ngày cuối cùng một Lần sửa còn được nơi sửa bảo hành. Thuộc về Lần sửa đó, không phải Lớp bảo vệ: không tính vào Hạn bảo vệ và không đổi trạng thái của Đồ.
+_Tránh_: "bảo hành" không kèm chữ "sửa" (đó là bảo hành chính của Đồ)
+
+**Hóa đơn sửa** (code: `SERVICE_BILL`):
+File chứng từ của một Lần sửa. Không nằm trong file của Đồ, không tính vào giới hạn file của gói Free; gói Free giữ một file mỗi Lần sửa, gói Pro năm.
+_Tránh_: "Hóa đơn" không kèm chữ "sửa" (đó là hóa đơn mua Đồ, `RECEIPT`)
+
+**Lịch sử dịch vụ**:
+Trang liệt kê các Lần sửa và các Yêu cầu bảo hành đã đóng của một Đồ, mới nhất trước. Yêu cầu đang mở không nằm ở đây mà ở "Đồ hỏng?".
+
+**Nhắc bảo hành sửa** (code: `REPAIR_WARRANTY`):
+Nhắc hạn ứng dụng tự sinh 7 ngày trước và đúng ngày cuối của Bảo hành sửa chữa. Không hoãn được. Dành cho gói Pro.
+
 **Tự đóng** (code: `DISMISSED`):
-Nhắc hạn bị ứng dụng đóng vì mốc sau đã đến hoặc Hạn bảo vệ (với Nhắc hạn đổi trả: Hạn đổi trả) đã qua. Không phải Đã xong.
+Nhắc hạn bị ứng dụng đóng vì mốc sau đã đến hoặc Hạn bảo vệ (với Nhắc hạn đổi trả: Hạn đổi trả; với Nhắc bảo hành sửa: Bảo hành sửa chữa) đã qua. Không phải Đã xong.
 
 **Hoãn** (code: `snoozed_until`):
 Dời một Nhắc hạn sang ngày sau, không bao giờ quá Hạn bảo vệ.
