@@ -3367,4 +3367,84 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Серийный номер будет скопирован';
+
+  @override
+  String get serviceTitle => 'История обслуживания';
+
+  @override
+  String serviceRow(int count) {
+    return 'История обслуживания ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Ремонтов пока нет';
+
+  @override
+  String get serviceEmptyBody =>
+      'Запишите ремонт, чтобы хранить его дату, стоимость и счёт вместе с этой вещью.';
+
+  @override
+  String get repairTitle => 'Ремонт';
+
+  @override
+  String get repairAdd => 'Добавить ремонт';
+
+  @override
+  String get repairFieldDate => 'Дата ремонта';
+
+  @override
+  String get repairFieldDescription => 'Что было сделано';
+
+  @override
+  String get repairDescriptionHint => 'Например: заменена плата питания';
+
+  @override
+  String get repairErrDescription => 'Опишите, что было сделано';
+
+  @override
+  String get repairMoreDetails => 'Добавить подробности';
+
+  @override
+  String get repairFieldProvider => 'Кто ремонтировал';
+
+  @override
+  String get repairFieldCost => 'Стоимость';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Гарантия на ремонт до';
+
+  @override
+  String get repairErrWarrantyEnd => 'Не может быть раньше даты ремонта';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Гарантия на ремонт до $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count из $max';
+  }
+
+  @override
+  String get repairAddBill => 'Добавить счёт';
+
+  @override
+  String get repairSaved => 'Ремонт сохранён';
+
+  @override
+  String get repairDelete => 'Удалить ремонт';
+
+  @override
+  String get repairDeleteConfirm => 'Удалить этот ремонт и его счета?';
+
+  @override
+  String get claimRecordRepairTitle => 'Записать ремонт?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Храните дату, стоимость и счёт этого ремонта вместе с вещью.';
+
+  @override
+  String get claimRecordRepairSkip => 'Не сейчас';
 }

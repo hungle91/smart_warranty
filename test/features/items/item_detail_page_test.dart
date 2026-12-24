@@ -31,6 +31,7 @@ import 'package:smart_warranty/features/warranty/presentation/status_badge.dart'
 import 'package:smart_warranty/features/warranty/presentation/warranty_meter.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
+import 'package:smart_warranty/features/service_history/domain/repair.dart';
 import 'package:smart_warranty/features/service_history/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 import 'package:smart_warranty/features/support_directory/domain/support_directory.dart';
@@ -40,6 +41,7 @@ import '../../support/attachment_fakes.dart';
 import '../../support/claim_fakes.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
+import '../../support/repair_fakes.dart';
 
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
@@ -125,6 +127,7 @@ void main() {
     bool created = false,
     bool reduceMotion = false,
     List<Claim> claims = const [],
+    List<Repair> repairs = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -233,6 +236,10 @@ void main() {
           builder: (_, state) => Scaffold(body: Text('claim ${state.uri}')),
         ),
         GoRoute(
+          path: '/item/:id/service',
+          builder: (_, state) => Scaffold(body: Text('service ${state.uri}')),
+        ),
+        GoRoute(
           path: '/item/:id/same-receipt',
           builder: (_, state) => Scaffold(
             body: Text('same receipt ${state.pathParameters['id']}'),
@@ -253,6 +260,9 @@ void main() {
           itemRepositoryProvider.overrideWithValue(repo),
           claimRepositoryProvider.overrideWithValue(
             FakeClaimRepository(claims),
+          ),
+          repairRepositoryProvider.overrideWithValue(
+            FakeRepairRepository(repairs),
           ),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),
@@ -467,8 +477,8 @@ void main() {
       expect(find.text('claim /item/i1/claim'), findsOneWidget);
     });
 
-    testWidgets('the open claim shows its status, ended ones follow with '
-        'their date', (tester) async {
+    testWidgets('the open claim shows its status; ended ones and repairs '
+        'count on the service history row', (tester) async {
       await pumpDetail(
         tester,
         [item()],
@@ -476,14 +486,29 @@ void main() {
           claim('c1', ClaimStatus.submitted, DateTime.utc(2026, 5, 2)),
           claim('c0', ClaimStatus.rejected, DateTime.utc(2025, 3, 9)),
         ],
+        repairs: [
+          Repair(
+            id: 'r1',
+            itemId: 'i1',
+            date: DateTime.utc(2026, 3, 1),
+            description: 'Thay bo nguồn',
+            createdAt: DateTime.utc(2026, 3, 1),
+            updatedAt: DateTime.utc(2026, 3, 1),
+          ),
+        ],
       );
       expect(find.text('Đồ hỏng?'), findsNothing);
       expect(find.text('Yêu cầu bảo hành: Đã gửi'), findsOneWidget);
-      expect(find.text('09/03/2025'), findsOneWidget);
+      expect(find.text('Yêu cầu bảo hành: Bị từ chối'), findsNothing);
 
-      await tester.tap(find.text('Yêu cầu bảo hành: Bị từ chối'));
+      await tester.tap(find.text('Lịch sử dịch vụ (2)'));
       await tester.pumpAndSettle();
-      expect(find.text('claim /item/i1/claim?c=c0'), findsOneWidget);
+      expect(find.text('service /item/i1/service'), findsOneWidget);
+    });
+
+    testWidgets('with no history the row has no count', (tester) async {
+      await pumpDetail(tester, [item()]);
+      expect(find.text('Lịch sử dịch vụ'), findsOneWidget);
     });
   });
 

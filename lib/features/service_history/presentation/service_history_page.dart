@@ -1,0 +1,133 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/phosphor_icons.dart';
+import '../../../app/theme/spacing.dart';
+import '../../../core/utils/money_format.dart';
+import '../../../core/widgets/delayed_progress.dart';
+import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/form_widgets.dart';
+import '../../claim/presentation/claim_text.dart';
+import '../../items/presentation/item_detail_widgets.dart';
+import '../../items/providers.dart';
+import '../domain/service_timeline.dart';
+import '../providers.dart';
+
+/// What happened to an item after it was bought: its repairs and its closed
+/// warranty claims, newest first (design section 6.17).
+class ServiceHistoryPage extends ConsumerWidget {
+  const ServiceHistoryPage({super.key, required this.itemId});
+
+  final String itemId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final watched = ref.watch(watchedItemProvider(itemId));
+    final repairs = ref.watch(itemRepairsProvider(itemId));
+    final claims = ref.watch(itemClaimsProvider(itemId));
+    void addRepair() => context.push('/item/$itemId/service/repair');
+    final Widget body;
+    var ready = false;
+    if (watched.hasError || repairs.hasError || claims.hasError) {
+      body = ErrorState(
+        onRetry: () {
+          ref.invalidate(watchedItemProvider(itemId));
+          ref.invalidate(itemRepairsProvider(itemId));
+          ref.invalidate(itemClaimsProvider(itemId));
+        },
+      );
+    } else if (!watched.hasValue || !repairs.hasValue || !claims.hasValue) {
+      body = const DelayedProgress();
+    } else if (watched.value case final item?) {
+      ready = true;
+      final entries = serviceTimeline(repairs.value!, claims.value!);
+      body = entries.isEmpty
+          ? EmptyState(
+              icon: AppIcons.wrench,
+              title: l.serviceEmptyTitle,
+              description: l.serviceEmptyBody,
+            )
+          : ListView(
+              padding: const EdgeInsets.all(Space.lg),
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l.serviceTitle,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+                const SizedBox(height: Space.xs),
+                Text(item.name, style: theme.textTheme.bodyLarge),
+                const SizedBox(height: Space.lg),
+                DetailInfoCard(
+                  padding: EdgeInsets.zero,
+                  rows: [
+                    for (final entry in entries)
+                      switch (entry) {
+                        RepairEntry(:final repair) => ListTile(
+                          leading: const Icon(AppIcons.wrench),
+                          title: Text(
+                            repair.description,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text(
+                            [
+                              [
+                                formatDate(repair.date, locale),
+                                ?repair.provider,
+                                if (repair.cost case final cost?)
+                                  formatPrice(
+                                    cost.minor,
+                                    cost.currency,
+                                    locale,
+                                  ),
+                              ].join(' · '),
+                              if (repair.warrantyEnd case final end?)
+                                l.repairWarrantyUntil(formatDate(end, locale)),
+                            ].join('\n'),
+                          ),
+                          trailing: const Icon(AppIcons.caretRight),
+                          onTap: () => context.push(
+                            '/item/$itemId/service/repair?r=${repair.id}',
+                          ),
+                        ),
+                        ClaimEntry(:final claim) => ListTile(
+                          leading: const Icon(AppIcons.warning),
+                          title: Text(
+                            l.claimRow(claimStatusText(l, claim.status)),
+                          ),
+                          subtitle: Text(formatDate(claim.date, locale)),
+                          trailing: const Icon(AppIcons.caretRight),
+                          onTap: () =>
+                              context.push('/item/$itemId/claim?c=${claim.id}'),
+                        ),
+                      },
+                  ],
+                ),
+              ],
+            );
+    } else {
+      body = DeadEndState(message: l.loadErrNotFound);
+    }
+    return Scaffold(
+      appBar: AppBar(),
+      body: body,
+      bottomNavigationBar: ready
+          ? PrimaryBar(
+              docked: true,
+              label: l.repairAdd,
+              saving: false,
+              onPressed: addRepair,
+            )
+          : null,
+    );
+  }
+}

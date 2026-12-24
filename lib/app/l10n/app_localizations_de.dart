@@ -3448,4 +3448,85 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Ihre Seriennummer wird für Sie kopiert';
+
+  @override
+  String get serviceTitle => 'Serviceverlauf';
+
+  @override
+  String serviceRow(int count) {
+    return 'Serviceverlauf ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Noch keine Reparaturen';
+
+  @override
+  String get serviceEmptyBody =>
+      'Erfassen Sie eine Reparatur, um Datum, Kosten und Rechnung bei diesem Gegenstand aufzubewahren.';
+
+  @override
+  String get repairTitle => 'Reparatur';
+
+  @override
+  String get repairAdd => 'Reparatur hinzufügen';
+
+  @override
+  String get repairFieldDate => 'Reparaturdatum';
+
+  @override
+  String get repairFieldDescription => 'Was wurde gemacht';
+
+  @override
+  String get repairDescriptionHint => 'Zum Beispiel: Netzteilplatine ersetzt';
+
+  @override
+  String get repairErrDescription => 'Beschreiben Sie, was gemacht wurde';
+
+  @override
+  String get repairMoreDetails => 'Details hinzufügen';
+
+  @override
+  String get repairFieldProvider => 'Repariert von';
+
+  @override
+  String get repairFieldCost => 'Kosten';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Reparaturgarantie bis';
+
+  @override
+  String get repairErrWarrantyEnd => 'Darf nicht vor dem Reparaturdatum liegen';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Reparaturgarantie bis $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count von $max';
+  }
+
+  @override
+  String get repairAddBill => 'Rechnung hinzufügen';
+
+  @override
+  String get repairSaved => 'Reparatur gespeichert';
+
+  @override
+  String get repairDelete => 'Reparatur löschen';
+
+  @override
+  String get repairDeleteConfirm =>
+      'Diese Reparatur und ihre Rechnungen löschen?';
+
+  @override
+  String get claimRecordRepairTitle => 'Reparatur erfassen?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Bewahren Sie Datum, Kosten und Rechnung dieser Reparatur beim Gegenstand auf.';
+
+  @override
+  String get claimRecordRepairSkip => 'Nicht jetzt';
 }

@@ -3225,6 +3225,84 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get claimLookupHint => '序列号会自动复制';
+
+  @override
+  String get serviceTitle => '维修记录';
+
+  @override
+  String serviceRow(int count) {
+    return '维修记录（$count）';
+  }
+
+  @override
+  String get serviceEmptyTitle => '还没有维修记录';
+
+  @override
+  String get serviceEmptyBody => '记录一次维修，把日期、费用和单据与此物品保存在一起。';
+
+  @override
+  String get repairTitle => '维修';
+
+  @override
+  String get repairAdd => '添加维修';
+
+  @override
+  String get repairFieldDate => '维修日期';
+
+  @override
+  String get repairFieldDescription => '维修内容';
+
+  @override
+  String get repairDescriptionHint => '例如：更换了电源板';
+
+  @override
+  String get repairErrDescription => '请填写维修内容';
+
+  @override
+  String get repairMoreDetails => '添加详情';
+
+  @override
+  String get repairFieldProvider => '维修方';
+
+  @override
+  String get repairFieldCost => '费用';
+
+  @override
+  String get repairFieldWarrantyEnd => '维修保修至';
+
+  @override
+  String get repairErrWarrantyEnd => '不能早于维修日期';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return '维修保修至 $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get repairAddBill => '添加单据';
+
+  @override
+  String get repairSaved => '维修已保存';
+
+  @override
+  String get repairDelete => '删除维修';
+
+  @override
+  String get repairDeleteConfirm => '删除这次维修及其单据？';
+
+  @override
+  String get claimRecordRepairTitle => '要记录这次维修吗？';
+
+  @override
+  String get claimRecordRepairBody => '把这次维修的日期、费用和单据与物品保存在一起。';
+
+  @override
+  String get claimRecordRepairSkip => '以后再说';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6460,4 +6538,82 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get claimLookupHint => '序號會自動複製';
+
+  @override
+  String get serviceTitle => '維修紀錄';
+
+  @override
+  String serviceRow(int count) {
+    return '維修紀錄（$count）';
+  }
+
+  @override
+  String get serviceEmptyTitle => '還沒有維修紀錄';
+
+  @override
+  String get serviceEmptyBody => '記錄一次維修，把日期、費用和單據與此物品保存在一起。';
+
+  @override
+  String get repairTitle => '維修';
+
+  @override
+  String get repairAdd => '新增維修';
+
+  @override
+  String get repairFieldDate => '維修日期';
+
+  @override
+  String get repairFieldDescription => '維修內容';
+
+  @override
+  String get repairDescriptionHint => '例如：更換了電源板';
+
+  @override
+  String get repairErrDescription => '請填寫維修內容';
+
+  @override
+  String get repairMoreDetails => '新增詳情';
+
+  @override
+  String get repairFieldProvider => '維修方';
+
+  @override
+  String get repairFieldCost => '費用';
+
+  @override
+  String get repairFieldWarrantyEnd => '維修保固至';
+
+  @override
+  String get repairErrWarrantyEnd => '不能早於維修日期';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return '維修保固至 $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get repairAddBill => '新增單據';
+
+  @override
+  String get repairSaved => '維修已儲存';
+
+  @override
+  String get repairDelete => '刪除維修';
+
+  @override
+  String get repairDeleteConfirm => '刪除這次維修及其單據？';
+
+  @override
+  String get claimRecordRepairTitle => '要記錄這次維修嗎？';
+
+  @override
+  String get claimRecordRepairBody => '把這次維修的日期、費用和單據與物品保存在一起。';
+
+  @override
+  String get claimRecordRepairSkip => '以後再說';
 }

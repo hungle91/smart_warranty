@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../attachments/providers.dart';
+import 'application/repair_controller.dart';
 import 'data/drift_claim_repository.dart';
 import 'data/drift_repair_repository.dart';
 import 'domain/claim.dart';
@@ -35,3 +37,12 @@ final itemRepairsProvider = StreamProvider.autoDispose
     .family<List<Repair>, String>(
       (ref, itemId) => ref.watch(repairRepositoryProvider).watchByItem(itemId),
     );
+
+final repairControllerProvider = Provider<RepairController>(
+  (ref) => RepairController(
+    repairs: ref.watch(repairRepositoryProvider),
+    attachments: ref.watch(attachmentRepositoryProvider),
+    addAttachment: ref.watch(addAttachmentProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);

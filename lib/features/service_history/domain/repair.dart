@@ -11,6 +11,13 @@ const repairEventType = 'REPAIR';
 const repairDescriptionMax = 2000;
 const repairProviderMax = 120;
 
+/// Bills of one repair. They do not count toward the item's file limit.
+const freeRepairBills = 1;
+const maxRepairBills = 5;
+
+int repairBillLimit({required bool isPremium}) =>
+    isPremium ? maxRepairBills : freeRepairBills;
+
 enum RepairError {
   descriptionEmpty,
   descriptionTooLong,
@@ -18,6 +25,7 @@ enum RepairError {
   dateInFuture,
   costOutOfRange,
   warrantyBeforeRepair,
+  tooManyBills,
 }
 
 /// A repair of one item: a service event of type [repairEventType].

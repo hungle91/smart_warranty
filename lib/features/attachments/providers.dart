@@ -33,8 +33,12 @@ final pdfRasterizerProvider = Provider<PdfRasterizer>(
 final attachmentLimitCheckProvider = Provider<AttachmentLimitCheck>((ref) {
   final check = ref.watch(featureGateProvider);
   return (itemId, kind) async {
-    // Fault photos belong to a claim, which has its own cap.
-    if (kind == AttachmentKind.faultPhoto) return null;
+    // Fault photos belong to a claim and bills to a repair; each has its own
+    // cap.
+    if (kind == AttachmentKind.faultPhoto ||
+        kind == AttachmentKind.serviceBill) {
+      return null;
+    }
     return switch (await check(
       AttachFile(isReceipt: kind == AttachmentKind.receipt),
       itemId: itemId,

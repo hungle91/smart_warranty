@@ -3350,4 +3350,84 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Nomor seri Anda disalin otomatis';
+
+  @override
+  String get serviceTitle => 'Riwayat servis';
+
+  @override
+  String serviceRow(int count) {
+    return 'Riwayat servis ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Belum ada perbaikan';
+
+  @override
+  String get serviceEmptyBody =>
+      'Catat perbaikan untuk menyimpan tanggal, biaya, dan notanya bersama barang ini.';
+
+  @override
+  String get repairTitle => 'Perbaikan';
+
+  @override
+  String get repairAdd => 'Tambah perbaikan';
+
+  @override
+  String get repairFieldDate => 'Tanggal perbaikan';
+
+  @override
+  String get repairFieldDescription => 'Apa yang dikerjakan';
+
+  @override
+  String get repairDescriptionHint => 'Contoh: papan daya diganti';
+
+  @override
+  String get repairErrDescription => 'Jelaskan apa yang dikerjakan';
+
+  @override
+  String get repairMoreDetails => 'Tambah detail';
+
+  @override
+  String get repairFieldProvider => 'Diperbaiki oleh';
+
+  @override
+  String get repairFieldCost => 'Biaya';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Garansi perbaikan sampai';
+
+  @override
+  String get repairErrWarrantyEnd => 'Tidak boleh sebelum tanggal perbaikan';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Garansi perbaikan sampai $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count dari $max';
+  }
+
+  @override
+  String get repairAddBill => 'Tambah nota';
+
+  @override
+  String get repairSaved => 'Perbaikan disimpan';
+
+  @override
+  String get repairDelete => 'Hapus perbaikan';
+
+  @override
+  String get repairDeleteConfirm => 'Hapus perbaikan ini beserta notanya?';
+
+  @override
+  String get claimRecordRepairTitle => 'Catat perbaikannya?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Simpan tanggal, biaya, dan nota perbaikan ini bersama barang.';
+
+  @override
+  String get claimRecordRepairSkip => 'Nanti saja';
 }

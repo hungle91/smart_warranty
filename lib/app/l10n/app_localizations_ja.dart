@@ -3249,4 +3249,82 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'シリアル番号を自動でコピーします';
+
+  @override
+  String get serviceTitle => '修理・サービス履歴';
+
+  @override
+  String serviceRow(int count) {
+    return '修理・サービス履歴（$count）';
+  }
+
+  @override
+  String get serviceEmptyTitle => '修理の記録はまだありません';
+
+  @override
+  String get serviceEmptyBody => '修理を記録すると、日付・費用・請求書をこのアイテムと一緒に保管できます。';
+
+  @override
+  String get repairTitle => '修理';
+
+  @override
+  String get repairAdd => '修理を追加';
+
+  @override
+  String get repairFieldDate => '修理日';
+
+  @override
+  String get repairFieldDescription => '修理内容';
+
+  @override
+  String get repairDescriptionHint => '例：電源基板を交換';
+
+  @override
+  String get repairErrDescription => '修理内容を入力してください';
+
+  @override
+  String get repairMoreDetails => '詳細を追加';
+
+  @override
+  String get repairFieldProvider => '修理した店';
+
+  @override
+  String get repairFieldCost => '費用';
+
+  @override
+  String get repairFieldWarrantyEnd => '修理保証の期限';
+
+  @override
+  String get repairErrWarrantyEnd => '修理日以降の日付にしてください';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return '修理保証：$dateまで';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get repairAddBill => '請求書を追加';
+
+  @override
+  String get repairSaved => '修理を保存しました';
+
+  @override
+  String get repairDelete => '修理を削除';
+
+  @override
+  String get repairDeleteConfirm => 'この修理と請求書を削除しますか？';
+
+  @override
+  String get claimRecordRepairTitle => '修理を記録しますか？';
+
+  @override
+  String get claimRecordRepairBody => 'この修理の日付・費用・請求書をアイテムと一緒に保管します。';
+
+  @override
+  String get claimRecordRepairSkip => 'あとで';
 }

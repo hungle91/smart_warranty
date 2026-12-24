@@ -3421,4 +3421,86 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Seu número de série é copiado para você';
+
+  @override
+  String get serviceTitle => 'Histórico de serviço';
+
+  @override
+  String serviceRow(int count) {
+    return 'Histórico de serviço ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Ainda não há reparos';
+
+  @override
+  String get serviceEmptyBody =>
+      'Registre um reparo para guardar a data, o custo e a nota junto com este item.';
+
+  @override
+  String get repairTitle => 'Reparo';
+
+  @override
+  String get repairAdd => 'Adicionar um reparo';
+
+  @override
+  String get repairFieldDate => 'Data do reparo';
+
+  @override
+  String get repairFieldDescription => 'O que foi feito';
+
+  @override
+  String get repairDescriptionHint =>
+      'Por exemplo: placa de alimentação trocada';
+
+  @override
+  String get repairErrDescription => 'Descreva o que foi feito';
+
+  @override
+  String get repairMoreDetails => 'Adicionar detalhes';
+
+  @override
+  String get repairFieldProvider => 'Reparado por';
+
+  @override
+  String get repairFieldCost => 'Custo';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Garantia do reparo até';
+
+  @override
+  String get repairErrWarrantyEnd =>
+      'Deve ser igual ou posterior à data do reparo';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Garantia do reparo até $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count de $max';
+  }
+
+  @override
+  String get repairAddBill => 'Adicionar uma nota';
+
+  @override
+  String get repairSaved => 'Reparo salvo';
+
+  @override
+  String get repairDelete => 'Excluir reparo';
+
+  @override
+  String get repairDeleteConfirm => 'Excluir este reparo e suas notas?';
+
+  @override
+  String get claimRecordRepairTitle => 'Registrar o reparo?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Guarde a data, o custo e a nota deste reparo junto com o item.';
+
+  @override
+  String get claimRecordRepairSkip => 'Agora não';
 }

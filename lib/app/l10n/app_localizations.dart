@@ -5734,6 +5734,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your serial number is copied for you'**
   String get claimLookupHint;
+
+  /// No description provided for @serviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service history'**
+  String get serviceTitle;
+
+  /// No description provided for @serviceRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Service history ({count})'**
+  String serviceRow(int count);
+
+  /// No description provided for @serviceEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No repairs yet'**
+  String get serviceEmptyTitle;
+
+  /// No description provided for @serviceEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a repair to keep its date, cost and bill with this item.'**
+  String get serviceEmptyBody;
+
+  /// No description provided for @repairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get repairTitle;
+
+  /// No description provided for @repairAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a repair'**
+  String get repairAdd;
+
+  /// No description provided for @repairFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair date'**
+  String get repairFieldDate;
+
+  /// No description provided for @repairFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done'**
+  String get repairFieldDescription;
+
+  /// No description provided for @repairDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: replaced the power board'**
+  String get repairDescriptionHint;
+
+  /// No description provided for @repairErrDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what was done'**
+  String get repairErrDescription;
+
+  /// No description provided for @repairMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get repairMoreDetails;
+
+  /// No description provided for @repairFieldProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaired by'**
+  String get repairFieldProvider;
+
+  /// No description provided for @repairFieldCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get repairFieldCost;
+
+  /// No description provided for @repairFieldWarrantyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair warranty until'**
+  String get repairFieldWarrantyEnd;
+
+  /// No description provided for @repairErrWarrantyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be on or after the repair date'**
+  String get repairErrWarrantyEnd;
+
+  /// No description provided for @repairWarrantyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair warranty until {date}'**
+  String repairWarrantyUntil(String date);
+
+  /// No description provided for @repairBillsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max}'**
+  String repairBillsCount(int count, int max);
+
+  /// No description provided for @repairAddBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bill'**
+  String get repairAddBill;
+
+  /// No description provided for @repairSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair saved'**
+  String get repairSaved;
+
+  /// No description provided for @repairDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete repair'**
+  String get repairDelete;
+
+  /// No description provided for @repairDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this repair and its bills?'**
+  String get repairDeleteConfirm;
+
+  /// No description provided for @claimRecordRepairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the repair?'**
+  String get claimRecordRepairTitle;
+
+  /// No description provided for @claimRecordRepairBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the date, the cost and the bill of this repair with the item.'**
+  String get claimRecordRepairBody;
+
+  /// No description provided for @claimRecordRepairSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get claimRecordRepairSkip;
 }
 
 class _AppLocalizationsDelegate

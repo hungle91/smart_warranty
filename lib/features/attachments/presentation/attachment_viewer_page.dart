@@ -295,7 +295,7 @@ class _Actions extends ConsumerWidget {
                   ? (context, ref) => rereadAttachment(context, ref, attachment)
                   : null,
             ),
-          if (attachment.kind != AttachmentKind.faultPhoto)
+          if (attachment.serviceEventId == null)
             TextButton.icon(
               style: style,
               onPressed: () => _changeKind(context, ref),

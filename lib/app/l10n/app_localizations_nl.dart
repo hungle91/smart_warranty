@@ -3431,4 +3431,85 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Uw serienummer wordt voor u gekopieerd';
+
+  @override
+  String get serviceTitle => 'Servicegeschiedenis';
+
+  @override
+  String serviceRow(int count) {
+    return 'Servicegeschiedenis ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Nog geen reparaties';
+
+  @override
+  String get serviceEmptyBody =>
+      'Leg een reparatie vast om de datum, de kosten en de factuur bij dit item te bewaren.';
+
+  @override
+  String get repairTitle => 'Reparatie';
+
+  @override
+  String get repairAdd => 'Reparatie toevoegen';
+
+  @override
+  String get repairFieldDate => 'Reparatiedatum';
+
+  @override
+  String get repairFieldDescription => 'Wat er is gedaan';
+
+  @override
+  String get repairDescriptionHint => 'Bijvoorbeeld: voedingsprint vervangen';
+
+  @override
+  String get repairErrDescription => 'Beschrijf wat er is gedaan';
+
+  @override
+  String get repairMoreDetails => 'Details toevoegen';
+
+  @override
+  String get repairFieldProvider => 'Gerepareerd door';
+
+  @override
+  String get repairFieldCost => 'Kosten';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Reparatiegarantie tot';
+
+  @override
+  String get repairErrWarrantyEnd => 'Mag niet vóór de reparatiedatum liggen';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Reparatiegarantie tot $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count van $max';
+  }
+
+  @override
+  String get repairAddBill => 'Factuur toevoegen';
+
+  @override
+  String get repairSaved => 'Reparatie opgeslagen';
+
+  @override
+  String get repairDelete => 'Reparatie verwijderen';
+
+  @override
+  String get repairDeleteConfirm =>
+      'Deze reparatie en de facturen ervan verwijderen?';
+
+  @override
+  String get claimRecordRepairTitle => 'Reparatie vastleggen?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Bewaar de datum, de kosten en de factuur van deze reparatie bij het item.';
+
+  @override
+  String get claimRecordRepairSkip => 'Niet nu';
 }

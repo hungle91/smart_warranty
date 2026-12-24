@@ -3376,4 +3376,85 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Numer seryjny zostanie skopiowany';
+
+  @override
+  String get serviceTitle => 'Historia serwisowa';
+
+  @override
+  String serviceRow(int count) {
+    return 'Historia serwisowa ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Brak napraw';
+
+  @override
+  String get serviceEmptyBody =>
+      'Zapisz naprawę, aby zachować jej datę, koszt i rachunek przy tym przedmiocie.';
+
+  @override
+  String get repairTitle => 'Naprawa';
+
+  @override
+  String get repairAdd => 'Dodaj naprawę';
+
+  @override
+  String get repairFieldDate => 'Data naprawy';
+
+  @override
+  String get repairFieldDescription => 'Co zrobiono';
+
+  @override
+  String get repairDescriptionHint => 'Na przykład: wymieniono płytę zasilacza';
+
+  @override
+  String get repairErrDescription => 'Opisz, co zrobiono';
+
+  @override
+  String get repairMoreDetails => 'Dodaj szczegóły';
+
+  @override
+  String get repairFieldProvider => 'Naprawił';
+
+  @override
+  String get repairFieldCost => 'Koszt';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Gwarancja na naprawę do';
+
+  @override
+  String get repairErrWarrantyEnd =>
+      'Nie może być wcześniejsza niż data naprawy';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Gwarancja na naprawę do $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count z $max';
+  }
+
+  @override
+  String get repairAddBill => 'Dodaj rachunek';
+
+  @override
+  String get repairSaved => 'Zapisano naprawę';
+
+  @override
+  String get repairDelete => 'Usuń naprawę';
+
+  @override
+  String get repairDeleteConfirm => 'Usunąć tę naprawę i jej rachunki?';
+
+  @override
+  String get claimRecordRepairTitle => 'Zapisać naprawę?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Zachowaj datę, koszt i rachunek tej naprawy przy przedmiocie.';
+
+  @override
+  String get claimRecordRepairSkip => 'Nie teraz';
 }

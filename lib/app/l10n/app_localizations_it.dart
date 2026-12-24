@@ -3434,4 +3434,87 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Il numero di serie viene copiato per lei';
+
+  @override
+  String get serviceTitle => 'Cronologia assistenza';
+
+  @override
+  String serviceRow(int count) {
+    return 'Cronologia assistenza ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Ancora nessuna riparazione';
+
+  @override
+  String get serviceEmptyBody =>
+      'Registra una riparazione per conservarne data, costo e fattura con questo oggetto.';
+
+  @override
+  String get repairTitle => 'Riparazione';
+
+  @override
+  String get repairAdd => 'Aggiungi una riparazione';
+
+  @override
+  String get repairFieldDate => 'Data della riparazione';
+
+  @override
+  String get repairFieldDescription => 'Cosa è stato fatto';
+
+  @override
+  String get repairDescriptionHint =>
+      'Ad esempio: sostituita la scheda di alimentazione';
+
+  @override
+  String get repairErrDescription => 'Descrivi cosa è stato fatto';
+
+  @override
+  String get repairMoreDetails => 'Aggiungi dettagli';
+
+  @override
+  String get repairFieldProvider => 'Riparato da';
+
+  @override
+  String get repairFieldCost => 'Costo';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Garanzia della riparazione fino al';
+
+  @override
+  String get repairErrWarrantyEnd =>
+      'Deve essere uguale o successiva alla data della riparazione';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Garanzia della riparazione fino al $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count di $max';
+  }
+
+  @override
+  String get repairAddBill => 'Aggiungi una fattura';
+
+  @override
+  String get repairSaved => 'Riparazione salvata';
+
+  @override
+  String get repairDelete => 'Elimina riparazione';
+
+  @override
+  String get repairDeleteConfirm =>
+      'Eliminare questa riparazione e le sue fatture?';
+
+  @override
+  String get claimRecordRepairTitle => 'Registrare la riparazione?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Conserva data, costo e fattura di questa riparazione con l\'oggetto.';
+
+  @override
+  String get claimRecordRepairSkip => 'Non ora';
 }

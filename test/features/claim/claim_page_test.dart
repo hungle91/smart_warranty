@@ -142,6 +142,7 @@ void main() {
           '/item/:id/support',
           '/item/:id/edit',
           '/item/:id/claim-pack/:claimId',
+          '/item/:id/service/repair',
           '/paywall',
         ])
           GoRoute(
@@ -315,6 +316,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(claims.all.single.status, ClaimStatus.submitted);
     expect(reminders.all, isEmpty);
+  });
+
+  testWidgets('a claim that was honoured offers to record the repair', (
+    tester,
+  ) async {
+    await pump(tester, stored: [claim('c1', ClaimStatus.submitted)]);
+    await tester.tap(find.text('Đã xong'));
+    await tester.pumpAndSettle();
+    expect(claims.all.single.status, ClaimStatus.resolved);
+    expect(find.text('Ghi lại lần sửa?'), findsOneWidget);
+
+    await tester.tap(find.text('Thêm lần sửa'));
+    await tester.pumpAndSettle();
+    expect(find.text('at /item/i1/service/repair'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('home'), findsOneWidget);
+  });
+
+  testWidgets('declining the repair just leaves the page', (tester) async {
+    await pump(tester, stored: [claim('c1', ClaimStatus.submitted)]);
+    await tester.tap(find.text('Đã xong'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Để sau'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ClaimPage), findsNothing);
+    expect(find.text('home'), findsOneWidget);
   });
 
   testWidgets('closing leaves the page, ends the reminder and can be undone', (

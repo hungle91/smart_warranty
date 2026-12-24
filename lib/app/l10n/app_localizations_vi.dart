@@ -3300,4 +3300,84 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Số serial sẽ được chép sẵn';
+
+  @override
+  String get serviceTitle => 'Lịch sử dịch vụ';
+
+  @override
+  String serviceRow(int count) {
+    return 'Lịch sử dịch vụ ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Chưa có lần sửa nào';
+
+  @override
+  String get serviceEmptyBody =>
+      'Ghi lại một lần sửa để giữ ngày, chi phí và hóa đơn cùng Đồ này.';
+
+  @override
+  String get repairTitle => 'Lần sửa';
+
+  @override
+  String get repairAdd => 'Thêm lần sửa';
+
+  @override
+  String get repairFieldDate => 'Ngày sửa';
+
+  @override
+  String get repairFieldDescription => 'Đã làm gì';
+
+  @override
+  String get repairDescriptionHint => 'Ví dụ: thay bo nguồn';
+
+  @override
+  String get repairErrDescription => 'Hãy mô tả việc đã làm';
+
+  @override
+  String get repairMoreDetails => 'Thêm chi tiết';
+
+  @override
+  String get repairFieldProvider => 'Nơi sửa';
+
+  @override
+  String get repairFieldCost => 'Chi phí';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Bảo hành sửa đến';
+
+  @override
+  String get repairErrWarrantyEnd => 'Phải từ ngày sửa trở đi';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Bảo hành sửa đến $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get repairAddBill => 'Thêm hóa đơn';
+
+  @override
+  String get repairSaved => 'Đã lưu lần sửa';
+
+  @override
+  String get repairDelete => 'Xóa lần sửa';
+
+  @override
+  String get repairDeleteConfirm => 'Xóa lần sửa này cùng hóa đơn của nó?';
+
+  @override
+  String get claimRecordRepairTitle => 'Ghi lại lần sửa?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Giữ ngày, chi phí và hóa đơn của lần sửa này cùng Đồ.';
+
+  @override
+  String get claimRecordRepairSkip => 'Để sau';
 }

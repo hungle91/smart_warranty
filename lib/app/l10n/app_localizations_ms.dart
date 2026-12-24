@@ -3350,4 +3350,84 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Nombor siri anda disalin untuk anda';
+
+  @override
+  String get serviceTitle => 'Sejarah servis';
+
+  @override
+  String serviceRow(int count) {
+    return 'Sejarah servis ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Belum ada pembaikan';
+
+  @override
+  String get serviceEmptyBody =>
+      'Rekodkan pembaikan untuk menyimpan tarikh, kos dan bilnya bersama item ini.';
+
+  @override
+  String get repairTitle => 'Pembaikan';
+
+  @override
+  String get repairAdd => 'Tambah pembaikan';
+
+  @override
+  String get repairFieldDate => 'Tarikh pembaikan';
+
+  @override
+  String get repairFieldDescription => 'Apa yang dilakukan';
+
+  @override
+  String get repairDescriptionHint => 'Contohnya: papan kuasa diganti';
+
+  @override
+  String get repairErrDescription => 'Terangkan apa yang dilakukan';
+
+  @override
+  String get repairMoreDetails => 'Tambah butiran';
+
+  @override
+  String get repairFieldProvider => 'Dibaiki oleh';
+
+  @override
+  String get repairFieldCost => 'Kos';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Waranti pembaikan hingga';
+
+  @override
+  String get repairErrWarrantyEnd => 'Tidak boleh sebelum tarikh pembaikan';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Waranti pembaikan hingga $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count daripada $max';
+  }
+
+  @override
+  String get repairAddBill => 'Tambah bil';
+
+  @override
+  String get repairSaved => 'Pembaikan disimpan';
+
+  @override
+  String get repairDelete => 'Padam pembaikan';
+
+  @override
+  String get repairDeleteConfirm => 'Padam pembaikan ini dan bilnya?';
+
+  @override
+  String get claimRecordRepairTitle => 'Rekodkan pembaikan?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Simpan tarikh, kos dan bil pembaikan ini bersama item.';
+
+  @override
+  String get claimRecordRepairSkip => 'Bukan sekarang';
 }

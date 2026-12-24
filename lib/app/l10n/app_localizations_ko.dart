@@ -3249,4 +3249,82 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get claimLookupHint => '일련번호가 자동으로 복사됩니다';
+
+  @override
+  String get serviceTitle => '서비스 기록';
+
+  @override
+  String serviceRow(int count) {
+    return '서비스 기록 ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => '아직 수리 기록이 없습니다';
+
+  @override
+  String get serviceEmptyBody => '수리를 기록하면 날짜, 비용, 영수증을 이 물품과 함께 보관할 수 있습니다.';
+
+  @override
+  String get repairTitle => '수리';
+
+  @override
+  String get repairAdd => '수리 추가';
+
+  @override
+  String get repairFieldDate => '수리 날짜';
+
+  @override
+  String get repairFieldDescription => '수리 내용';
+
+  @override
+  String get repairDescriptionHint => '예: 전원 보드 교체';
+
+  @override
+  String get repairErrDescription => '수리 내용을 입력하세요';
+
+  @override
+  String get repairMoreDetails => '세부 정보 추가';
+
+  @override
+  String get repairFieldProvider => '수리한 곳';
+
+  @override
+  String get repairFieldCost => '비용';
+
+  @override
+  String get repairFieldWarrantyEnd => '수리 보증 만료일';
+
+  @override
+  String get repairErrWarrantyEnd => '수리 날짜 이후여야 합니다';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return '수리 보증: $date까지';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get repairAddBill => '영수증 추가';
+
+  @override
+  String get repairSaved => '수리를 저장했습니다';
+
+  @override
+  String get repairDelete => '수리 삭제';
+
+  @override
+  String get repairDeleteConfirm => '이 수리와 영수증을 삭제할까요?';
+
+  @override
+  String get claimRecordRepairTitle => '수리를 기록할까요?';
+
+  @override
+  String get claimRecordRepairBody => '이 수리의 날짜, 비용, 영수증을 물품과 함께 보관하세요.';
+
+  @override
+  String get claimRecordRepairSkip => '나중에';
 }

@@ -35,6 +35,8 @@ import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
 import '../features/reports/presentation/report_export_page.dart';
 import '../features/reports/presentation/reports_page.dart';
+import '../features/service_history/presentation/repair_form_page.dart';
+import '../features/service_history/presentation/service_history_page.dart';
 import '../features/settings/presentation/diagnostics_page.dart';
 import '../features/settings/presentation/settings_page.dart';
 import '../features/support_directory/presentation/support_page.dart';
@@ -252,6 +254,22 @@ GoRouter createRouter({
       builder: (context, state) => ClaimPackPage(
         itemId: state.pathParameters['id']!,
         claimId: state.pathParameters['claimId']!,
+      ),
+    ),
+    _reading(
+      path: '/item/:id/service',
+      builder: (context, state) =>
+          ServiceHistoryPage(itemId: state.pathParameters['id']!),
+    ),
+    _reading(
+      path: '/item/:id/service/repair',
+      builder: (context, state) => RepairFormPage(
+        itemId: state.pathParameters['id']!,
+        repairId: state.uri.queryParameters['r'],
+        date: switch (state.extra) {
+          final DateTime date => date,
+          _ => null,
+        },
       ),
     ),
     _reading(

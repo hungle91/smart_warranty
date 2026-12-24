@@ -3339,4 +3339,84 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Seri numaranız sizin için kopyalanır';
+
+  @override
+  String get serviceTitle => 'Servis geçmişi';
+
+  @override
+  String serviceRow(int count) {
+    return 'Servis geçmişi ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'Henüz onarım yok';
+
+  @override
+  String get serviceEmptyBody =>
+      'Tarihini, ücretini ve faturasını bu eşyayla birlikte saklamak için bir onarım kaydedin.';
+
+  @override
+  String get repairTitle => 'Onarım';
+
+  @override
+  String get repairAdd => 'Onarım ekle';
+
+  @override
+  String get repairFieldDate => 'Onarım tarihi';
+
+  @override
+  String get repairFieldDescription => 'Ne yapıldı';
+
+  @override
+  String get repairDescriptionHint => 'Örneğin: güç kartı değiştirildi';
+
+  @override
+  String get repairErrDescription => 'Ne yapıldığını yazın';
+
+  @override
+  String get repairMoreDetails => 'Ayrıntı ekle';
+
+  @override
+  String get repairFieldProvider => 'Onaran';
+
+  @override
+  String get repairFieldCost => 'Ücret';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Onarım garantisi bitişi';
+
+  @override
+  String get repairErrWarrantyEnd => 'Onarım tarihinden önce olamaz';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Onarım garantisi bitişi: $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String get repairAddBill => 'Fatura ekle';
+
+  @override
+  String get repairSaved => 'Onarım kaydedildi';
+
+  @override
+  String get repairDelete => 'Onarımı sil';
+
+  @override
+  String get repairDeleteConfirm => 'Bu onarım ve faturaları silinsin mi?';
+
+  @override
+  String get claimRecordRepairTitle => 'Onarım kaydedilsin mi?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Bu onarımın tarihini, ücretini ve faturasını eşyayla birlikte saklayın.';
+
+  @override
+  String get claimRecordRepairSkip => 'Şimdi değil';
 }

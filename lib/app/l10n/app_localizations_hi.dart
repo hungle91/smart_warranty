@@ -3346,4 +3346,84 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'आपका सीरियल नंबर अपने आप कॉपी हो जाएगा';
+
+  @override
+  String get serviceTitle => 'सर्विस इतिहास';
+
+  @override
+  String serviceRow(int count) {
+    return 'सर्विस इतिहास ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'अभी कोई मरम्मत नहीं';
+
+  @override
+  String get serviceEmptyBody =>
+      'मरम्मत दर्ज करें ताकि उसकी तारीख, खर्च और बिल इस सामान के साथ रहे।';
+
+  @override
+  String get repairTitle => 'मरम्मत';
+
+  @override
+  String get repairAdd => 'मरम्मत जोड़ें';
+
+  @override
+  String get repairFieldDate => 'मरम्मत की तारीख';
+
+  @override
+  String get repairFieldDescription => 'क्या किया गया';
+
+  @override
+  String get repairDescriptionHint => 'उदाहरण: पावर बोर्ड बदला गया';
+
+  @override
+  String get repairErrDescription => 'बताएं कि क्या किया गया';
+
+  @override
+  String get repairMoreDetails => 'विवरण जोड़ें';
+
+  @override
+  String get repairFieldProvider => 'किसने मरम्मत की';
+
+  @override
+  String get repairFieldCost => 'खर्च';
+
+  @override
+  String get repairFieldWarrantyEnd => 'मरम्मत की वारंटी कब तक';
+
+  @override
+  String get repairErrWarrantyEnd => 'मरम्मत की तारीख से पहले नहीं हो सकती';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'मरम्मत की वारंटी $date तक';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$max में से $count';
+  }
+
+  @override
+  String get repairAddBill => 'बिल जोड़ें';
+
+  @override
+  String get repairSaved => 'मरम्मत सहेजी गई';
+
+  @override
+  String get repairDelete => 'मरम्मत हटाएं';
+
+  @override
+  String get repairDeleteConfirm => 'यह मरम्मत और इसके बिल हटाएं?';
+
+  @override
+  String get claimRecordRepairTitle => 'मरम्मत दर्ज करें?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'इस मरम्मत की तारीख, खर्च और बिल सामान के साथ रखें।';
+
+  @override
+  String get claimRecordRepairSkip => 'अभी नहीं';
 }

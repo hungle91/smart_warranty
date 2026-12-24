@@ -3404,4 +3404,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'Your serial number is copied for you';
+
+  @override
+  String get serviceTitle => 'Service history';
+
+  @override
+  String serviceRow(int count) {
+    return 'Service history ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'No repairs yet';
+
+  @override
+  String get serviceEmptyBody =>
+      'Record a repair to keep its date, cost and bill with this item.';
+
+  @override
+  String get repairTitle => 'Repair';
+
+  @override
+  String get repairAdd => 'Add a repair';
+
+  @override
+  String get repairFieldDate => 'Repair date';
+
+  @override
+  String get repairFieldDescription => 'What was done';
+
+  @override
+  String get repairDescriptionHint => 'For example: replaced the power board';
+
+  @override
+  String get repairErrDescription => 'Describe what was done';
+
+  @override
+  String get repairMoreDetails => 'Add details';
+
+  @override
+  String get repairFieldProvider => 'Repaired by';
+
+  @override
+  String get repairFieldCost => 'Cost';
+
+  @override
+  String get repairFieldWarrantyEnd => 'Repair warranty until';
+
+  @override
+  String get repairErrWarrantyEnd => 'Must be on or after the repair date';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'Repair warranty until $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count of $max';
+  }
+
+  @override
+  String get repairAddBill => 'Add a bill';
+
+  @override
+  String get repairSaved => 'Repair saved';
+
+  @override
+  String get repairDelete => 'Delete repair';
+
+  @override
+  String get repairDeleteConfirm => 'Delete this repair and its bills?';
+
+  @override
+  String get claimRecordRepairTitle => 'Record the repair?';
+
+  @override
+  String get claimRecordRepairBody =>
+      'Keep the date, the cost and the bill of this repair with the item.';
+
+  @override
+  String get claimRecordRepairSkip => 'Not now';
 }

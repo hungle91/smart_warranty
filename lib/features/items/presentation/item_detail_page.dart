@@ -190,6 +190,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     final claims =
         ref.watch(itemClaimsProvider(item.id)).value ?? const <Claim>[];
     final openClaim = openClaimOf(claims);
+    final serviceCount =
+        claims.where((c) => !c.isOpen).length +
+        (ref.watch(itemRepairsProvider(item.id)).value?.length ?? 0);
     final adding = ref.watch(itemAttachmentAdderProvider(item.id));
     final showSupport = ref.watch(supportEnabledProvider) && _has(item.brand);
     final hotline = showSupport
@@ -431,8 +434,7 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             ],
           ),
           gap,
-          // Rows that open other screens. The claims grow into the service
-          // history (#280).
+          // Rows that open other screens.
           DetailInfoCard(
             padding: EdgeInsets.zero,
             rows: [
@@ -446,14 +448,16 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                 trailing: const Icon(AppIcons.caretRight),
                 onTap: () => context.push('/item/${item.id}/claim'),
               ),
-              for (final c in claims.where((c) => !c.isOpen))
-                ListTile(
-                  leading: const SizedBox(width: 24),
-                  title: Text(l.claimRow(claimStatusText(l, c.status))),
-                  subtitle: Text(formatDate(c.date, locale)),
-                  trailing: const Icon(AppIcons.caretRight),
-                  onTap: () => context.push('/item/${item.id}/claim?c=${c.id}'),
+              ListTile(
+                leading: const Icon(AppIcons.clock),
+                title: Text(
+                  serviceCount == 0
+                      ? l.serviceTitle
+                      : l.serviceRow(serviceCount),
                 ),
+                trailing: const Icon(AppIcons.caretRight),
+                onTap: () => context.push('/item/${item.id}/service'),
+              ),
               ListTile(
                 leading: const Icon(AppIcons.bell),
                 title: Text(

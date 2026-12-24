@@ -446,7 +446,33 @@ class _ClaimPageState extends ConsumerState<ClaimPage> {
     );
     if (!mounted) return;
     setState(() => _touched = false);
-    router.canPop() ? router.pop() : router.go('/item/${widget.itemId}');
+    // A claim that was honoured usually ended in a repair worth keeping.
+    final record =
+        outcome == ClaimStatus.resolved &&
+        await showDialog<bool>(
+              context: context,
+              builder: (dialog) => AlertDialog(
+                title: Text(l.claimRecordRepairTitle),
+                content: Text(l.claimRecordRepairBody),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialog, false),
+                    child: Text(l.claimRecordRepairSkip),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(dialog, true),
+                    child: Text(l.repairAdd),
+                  ),
+                ],
+              ),
+            ) ==
+            true;
+    if (!mounted) return;
+    if (record) {
+      router.pushReplacement('/item/${widget.itemId}/service/repair');
+    } else {
+      router.canPop() ? router.pop() : router.go('/item/${widget.itemId}');
+    }
   }
 
   Future<void> _delete(Claim claim) async {

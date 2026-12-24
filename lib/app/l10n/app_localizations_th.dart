@@ -3321,4 +3321,84 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'ระบบจะคัดลอกหมายเลขซีเรียลให้คุณ';
+
+  @override
+  String get serviceTitle => 'ประวัติการซ่อม';
+
+  @override
+  String serviceRow(int count) {
+    return 'ประวัติการซ่อม ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'ยังไม่มีการซ่อม';
+
+  @override
+  String get serviceEmptyBody =>
+      'บันทึกการซ่อมเพื่อเก็บวันที่ ค่าใช้จ่าย และใบเสร็จไว้กับรายการสิ่งของนี้';
+
+  @override
+  String get repairTitle => 'การซ่อม';
+
+  @override
+  String get repairAdd => 'เพิ่มการซ่อม';
+
+  @override
+  String get repairFieldDate => 'วันที่ซ่อม';
+
+  @override
+  String get repairFieldDescription => 'ทำอะไรไปบ้าง';
+
+  @override
+  String get repairDescriptionHint => 'เช่น เปลี่ยนแผงจ่ายไฟ';
+
+  @override
+  String get repairErrDescription => 'โปรดอธิบายสิ่งที่ทำ';
+
+  @override
+  String get repairMoreDetails => 'เพิ่มรายละเอียด';
+
+  @override
+  String get repairFieldProvider => 'ซ่อมโดย';
+
+  @override
+  String get repairFieldCost => 'ค่าใช้จ่าย';
+
+  @override
+  String get repairFieldWarrantyEnd => 'รับประกันงานซ่อมถึง';
+
+  @override
+  String get repairErrWarrantyEnd => 'ต้องไม่ก่อนวันที่ซ่อม';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'รับประกันงานซ่อมถึง $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count จาก $max';
+  }
+
+  @override
+  String get repairAddBill => 'เพิ่มใบเสร็จ';
+
+  @override
+  String get repairSaved => 'บันทึกการซ่อมแล้ว';
+
+  @override
+  String get repairDelete => 'ลบการซ่อม';
+
+  @override
+  String get repairDeleteConfirm => 'ลบการซ่อมนี้และใบเสร็จของมันหรือไม่';
+
+  @override
+  String get claimRecordRepairTitle => 'บันทึกการซ่อมไหม';
+
+  @override
+  String get claimRecordRepairBody =>
+      'เก็บวันที่ ค่าใช้จ่าย และใบเสร็จของการซ่อมนี้ไว้กับรายการสิ่งของ';
+
+  @override
+  String get claimRecordRepairSkip => 'ไว้ทีหลัง';
 }

@@ -2053,5 +2053,53 @@
   "claimPackWarning": "This file contains the serial number, the receipt and your fault photos. Share it only with the maker or the shop.",
   "claimPackSave": "Save to device",
   "claimLookup": "Check the warranty on the maker's site",
-  "claimLookupHint": "Your serial number is copied for you"
+  "claimLookupHint": "Your serial number is copied for you",
+  "serviceTitle": "Service history",
+  "serviceRow": "Service history ({count})",
+  "@serviceRow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "serviceEmptyTitle": "No repairs yet",
+  "serviceEmptyBody": "Record a repair to keep its date, cost and bill with this item.",
+  "repairTitle": "Repair",
+  "repairAdd": "Add a repair",
+  "repairFieldDate": "Repair date",
+  "repairFieldDescription": "What was done",
+  "repairDescriptionHint": "For example: replaced the power board",
+  "repairErrDescription": "Describe what was done",
+  "repairMoreDetails": "Add details",
+  "repairFieldProvider": "Repaired by",
+  "repairFieldCost": "Cost",
+  "repairFieldWarrantyEnd": "Repair warranty until",
+  "repairErrWarrantyEnd": "Must be on or after the repair date",
+  "repairWarrantyUntil": "Repair warranty until {date}",
+  "@repairWarrantyUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repairBillsCount": "{count} of {max}",
+  "@repairBillsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "repairAddBill": "Add a bill",
+  "repairSaved": "Repair saved",
+  "repairDelete": "Delete repair",
+  "repairDeleteConfirm": "Delete this repair and its bills?",
+  "claimRecordRepairTitle": "Record the repair?",
+  "claimRecordRepairBody": "Keep the date, the cost and the bill of this repair with the item.",
+  "claimRecordRepairSkip": "Not now"
 }

@@ -3352,4 +3352,84 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get claimLookupHint => 'سيُنسخ رقمك التسلسلي تلقائيًا';
+
+  @override
+  String get serviceTitle => 'سجل الصيانة';
+
+  @override
+  String serviceRow(int count) {
+    return 'سجل الصيانة ($count)';
+  }
+
+  @override
+  String get serviceEmptyTitle => 'لا توجد إصلاحات بعد';
+
+  @override
+  String get serviceEmptyBody =>
+      'سجّل إصلاحًا لحفظ تاريخه وتكلفته وفاتورته مع هذا الغرض.';
+
+  @override
+  String get repairTitle => 'إصلاح';
+
+  @override
+  String get repairAdd => 'إضافة إصلاح';
+
+  @override
+  String get repairFieldDate => 'تاريخ الإصلاح';
+
+  @override
+  String get repairFieldDescription => 'ما الذي تم';
+
+  @override
+  String get repairDescriptionHint => 'مثال: تم تبديل لوحة الطاقة';
+
+  @override
+  String get repairErrDescription => 'صف ما تم عمله';
+
+  @override
+  String get repairMoreDetails => 'إضافة تفاصيل';
+
+  @override
+  String get repairFieldProvider => 'جهة الإصلاح';
+
+  @override
+  String get repairFieldCost => 'التكلفة';
+
+  @override
+  String get repairFieldWarrantyEnd => 'ضمان الإصلاح حتى';
+
+  @override
+  String get repairErrWarrantyEnd => 'يجب ألا يسبق تاريخ الإصلاح';
+
+  @override
+  String repairWarrantyUntil(String date) {
+    return 'ضمان الإصلاح حتى $date';
+  }
+
+  @override
+  String repairBillsCount(int count, int max) {
+    return '$count من $max';
+  }
+
+  @override
+  String get repairAddBill => 'إضافة فاتورة';
+
+  @override
+  String get repairSaved => 'تم حفظ الإصلاح';
+
+  @override
+  String get repairDelete => 'حذف الإصلاح';
+
+  @override
+  String get repairDeleteConfirm => 'هل تريد حذف هذا الإصلاح وفواتيره؟';
+
+  @override
+  String get claimRecordRepairTitle => 'هل تريد تسجيل الإصلاح؟';
+
+  @override
+  String get claimRecordRepairBody =>
+      'احفظ تاريخ هذا الإصلاح وتكلفته وفاتورته مع الغرض.';
+
+  @override
+  String get claimRecordRepairSkip => 'ليس الآن';
 }
