@@ -117,7 +117,11 @@ class CommitStagedAttachment {
   final Clock clock;
   final AttachmentLimitCheck limitCheck;
 
-  Future<Result<Attachment>> call(String itemId, StagedAttachment s) async {
+  Future<Result<Attachment>> call(
+    String itemId,
+    StagedAttachment s, {
+    String? serviceEventId,
+  }) async {
     final st = store;
     if (st is Err<AttachmentStore>) return Err(st.failure);
     final files = (st as Ok<AttachmentStore>).value;
@@ -133,6 +137,7 @@ class CommitStagedAttachment {
       Attachment(
         id: s.id,
         itemId: itemId,
+        serviceEventId: serviceEventId,
         kind: s.kind,
         mimeType: s.mimeType,
         fileName: s.fileName,
@@ -182,6 +187,7 @@ class AddAttachment {
     required String fileName,
     required AttachmentKind kind,
     required AttachmentSource source,
+    String? serviceEventId,
   }) async {
     switch (await items.get(itemId)) {
       case Err(:final failure):
@@ -198,7 +204,11 @@ class AddAttachment {
       source: source,
     );
     if (staged is Err<StagedAttachment>) return Err(staged.failure);
-    return commit(itemId, (staged as Ok<StagedAttachment>).value);
+    return commit(
+      itemId,
+      (staged as Ok<StagedAttachment>).value,
+      serviceEventId: serviceEventId,
+    );
   }
 }
 

@@ -30,11 +30,14 @@ import 'package:smart_warranty/features/items/presentation/item_detail_page.dart
 import 'package:smart_warranty/features/warranty/presentation/status_badge.dart';
 import 'package:smart_warranty/features/warranty/presentation/warranty_meter.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/service_history/domain/claim.dart';
+import 'package:smart_warranty/features/service_history/providers.dart';
 import 'package:smart_warranty/features/taxonomy/providers.dart';
 import 'package:smart_warranty/features/support_directory/domain/support_directory.dart';
 import 'package:smart_warranty/features/support_directory/providers.dart';
 
 import '../../support/attachment_fakes.dart';
+import '../../support/claim_fakes.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
 
@@ -121,6 +124,7 @@ void main() {
     bool slowItem = false,
     bool created = false,
     bool reduceMotion = false,
+    List<Claim> claims = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -225,6 +229,10 @@ void main() {
               Scaffold(body: Text('support ${state.pathParameters['id']}')),
         ),
         GoRoute(
+          path: '/item/:id/claim',
+          builder: (_, state) => Scaffold(body: Text('claim ${state.uri}')),
+        ),
+        GoRoute(
           path: '/item/:id/same-receipt',
           builder: (_, state) => Scaffold(
             body: Text('same receipt ${state.pathParameters['id']}'),
@@ -243,6 +251,9 @@ void main() {
           ...attachments.overrides,
           ...reminderOverrides(reminders ?? FakeReminderStore()),
           itemRepositoryProvider.overrideWithValue(repo),
+          claimRepositoryProvider.overrideWithValue(
+            FakeClaimRepository(claims),
+          ),
           classifierRepositoryProvider.overrideWith(
             (ref, kind) => FakeClassifierRepo(),
           ),
@@ -429,7 +440,50 @@ void main() {
       await pumpDetail(tester, [item()], locale: 'en');
       expect(find.text('Reminders (0 upcoming)'), findsOneWidget);
       expect(find.byTooltip('Add reminder'), findsNothing);
-      expect(find.byIcon(AppIcons.caretRight), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Reminders (0 upcoming)'),
+          matching: find.byIcon(AppIcons.caretRight),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('claims rows', () {
+    Claim claim(String id, ClaimStatus status, DateTime date) => Claim(
+      id: id,
+      itemId: 'i1',
+      date: date,
+      status: status,
+      createdAt: date,
+      updatedAt: date,
+    );
+
+    testWidgets('an item with no claim offers to start one', (tester) async {
+      await pumpDetail(tester, [item()]);
+      await tester.tap(find.text('Đồ hỏng?'));
+      await tester.pumpAndSettle();
+      expect(find.text('claim /item/i1/claim'), findsOneWidget);
+    });
+
+    testWidgets('the open claim shows its status, ended ones follow with '
+        'their date', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        claims: [
+          claim('c1', ClaimStatus.submitted, DateTime.utc(2026, 5, 2)),
+          claim('c0', ClaimStatus.rejected, DateTime.utc(2025, 3, 9)),
+        ],
+      );
+      expect(find.text('Đồ hỏng?'), findsNothing);
+      expect(find.text('Yêu cầu bảo hành: Đã gửi'), findsOneWidget);
+      expect(find.text('09/03/2025'), findsOneWidget);
+
+      await tester.tap(find.text('Yêu cầu bảo hành: Bị từ chối'));
+      await tester.pumpAndSettle();
+      expect(find.text('claim /item/i1/claim?c=c0'), findsOneWidget);
     });
   });
 

@@ -3121,4 +3121,110 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get checkAccessories => '함께 받은 액세서리가 아직 작동함';
+
+  @override
+  String get claimTitle => '고장 났나요?';
+
+  @override
+  String claimRow(String status) {
+    return '보증 청구: $status';
+  }
+
+  @override
+  String get claimStatusDraft => '미접수';
+
+  @override
+  String get claimStatusSubmitted => '접수됨';
+
+  @override
+  String get claimStatusResolved => '완료';
+
+  @override
+  String get claimStatusRejected => '거절됨';
+
+  @override
+  String get claimCoverTitle => '아직 보증 기간인가요?';
+
+  @override
+  String get claimCoverOwn => '기본 보증으로 보장됩니다';
+
+  @override
+  String claimReturnOpen(String date) {
+    return '$date까지 반품할 수 있습니다';
+  }
+
+  @override
+  String get claimPapersTitle => '서류';
+
+  @override
+  String get claimPaperHave => '있음';
+
+  @override
+  String get claimPaperMissing => '없음';
+
+  @override
+  String get claimContactTitle => '연락처';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return '구매처: $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => '고장 내용';
+
+  @override
+  String get claimFaultHint => '고장 내용과 발생 시점을 적어 주세요';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return '고장 사진 ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => '사진 추가';
+
+  @override
+  String get kindFaultPhoto => '고장 사진';
+
+  @override
+  String get claimRecordTitle => '청구 기록';
+
+  @override
+  String get claimFieldStatus => '상태';
+
+  @override
+  String get claimFieldDate => '접수일';
+
+  @override
+  String get claimFieldReference => '접수 번호';
+
+  @override
+  String get claimFollowUp => '진행 상황 확인을 알려 주기';
+
+  @override
+  String get claimFollowUpDate => '알림 날짜';
+
+  @override
+  String get claimFollowUpTitle => '보증 청구 진행 상황 확인';
+
+  @override
+  String get claimMarkSent => '접수됨으로 표시';
+
+  @override
+  String get claimSaved => '저장했습니다';
+
+  @override
+  String get claimClosedSnack => '청구를 종료했습니다';
+
+  @override
+  String get claimDelete => '청구 삭제';
+
+  @override
+  String get claimDeleteConfirm => '이 청구와 고장 사진을 삭제할까요?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return '문제 있음: $text';
+  }
 }

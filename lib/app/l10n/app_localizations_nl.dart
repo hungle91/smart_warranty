@@ -3302,4 +3302,111 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get checkAccessories => 'De meegeleverde accessoires werken nog';
+
+  @override
+  String get claimTitle => 'Iets kapot?';
+
+  @override
+  String claimRow(String status) {
+    return 'Garantieclaim: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Niet verzonden';
+
+  @override
+  String get claimStatusSubmitted => 'Verzonden';
+
+  @override
+  String get claimStatusResolved => 'Afgehandeld';
+
+  @override
+  String get claimStatusRejected => 'Afgewezen';
+
+  @override
+  String get claimCoverTitle => 'Valt het nog onder garantie?';
+
+  @override
+  String get claimCoverOwn => 'Gedekt door de eigen garantie';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Kan nog worden geretourneerd tot $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Papieren';
+
+  @override
+  String get claimPaperHave => 'Aanwezig';
+
+  @override
+  String get claimPaperMissing => 'Ontbreekt';
+
+  @override
+  String get claimContactTitle => 'Contact';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Gekocht bij $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Wat is er mis';
+
+  @override
+  String get claimFaultHint => 'Beschrijf het defect en wanneer het optreedt';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Foto’s van het defect ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Foto toevoegen';
+
+  @override
+  String get kindFaultPhoto => 'Foto van het defect';
+
+  @override
+  String get claimRecordTitle => 'Claim vastleggen';
+
+  @override
+  String get claimFieldStatus => 'Status';
+
+  @override
+  String get claimFieldDate => 'Verzonden op';
+
+  @override
+  String get claimFieldReference => 'Zaaknummer';
+
+  @override
+  String get claimFollowUp => 'Herinner mij aan opvolging';
+
+  @override
+  String get claimFollowUpDate => 'Herinneringsdatum';
+
+  @override
+  String get claimFollowUpTitle => 'Garantieclaim opvolgen';
+
+  @override
+  String get claimMarkSent => 'Markeren als verzonden';
+
+  @override
+  String get claimSaved => 'Opgeslagen';
+
+  @override
+  String get claimClosedSnack => 'Claim gesloten';
+
+  @override
+  String get claimDelete => 'Claim verwijderen';
+
+  @override
+  String get claimDeleteConfirm =>
+      'Deze claim en de foto’s van het defect verwijderen?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Niet in orde: $text';
+  }
 }

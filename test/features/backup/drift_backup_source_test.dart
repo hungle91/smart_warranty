@@ -18,6 +18,8 @@ import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/service_history/data/drift_claim_repository.dart';
+import 'package:smart_warranty/features/service_history/domain/claim.dart';
 
 class _Storage implements DeviceStorage {
   @override
@@ -42,13 +44,14 @@ void main() {
   late DriftBackupSource source;
   late DriftItemRepository items;
   late SaveItem save;
+  late CryptoService crypto;
   final now = DateTime.utc(2026, 6, 15, 10);
   final key = SecretKey(List.filled(32, 3));
 
   setUp(() async {
     db = AppDatabase(NativeDatabase.memory());
     tmp = await Directory.systemTemp.createTemp('backup_source');
-    final crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
+    crypto = CryptoService(Uint8List.fromList(List.filled(32, 7)));
     store = AttachmentStore(
       root: Directory('${tmp.path}/files'),
       cache: Directory('${tmp.path}/cache'),
@@ -124,6 +127,43 @@ void main() {
     expect(item['priceMinor'], 1000);
     expect(item.keys, isNot(contains('serialEnc')));
     expect(item.keys, isNot(contains('serialHash')));
+  });
+
+  test('claims carry their decrypted text; deleted ones stay out', () async {
+    final tv = await add('TV');
+    final gone = await add('Old');
+    await items.softDelete(gone.id);
+    final claims = DriftClaimRepository(db, Ok(crypto), () => now);
+    Claim claim(String id, String itemId, ClaimStatus status) => Claim(
+      id: id,
+      itemId: itemId,
+      date: DateTime.utc(2026, 6, 1),
+      status: status,
+      description: 'Màn hình sọc',
+      reference: 'RMA-7',
+      followUpReminderId: 'custom:r1',
+      createdAt: now,
+      updatedAt: now,
+    );
+    await claims.save(claim(_a1, tv.id, ClaimStatus.submitted));
+    await claims.save(claim(_a2, tv.id, ClaimStatus.resolved));
+    await claims.softDelete(_a2);
+    await claims.save(claim(_a3, gone.id, ClaimStatus.draft));
+
+    final row = rows(await read(), 'service_events').single;
+    expect(
+      (
+        row['id'],
+        row['type'],
+        row['status'],
+        row['description'],
+        row['reference'],
+        row['followUpReminderId'],
+      ),
+      (_a1, 'CLAIM', 'SUBMITTED', 'Màn hình sọc', 'RMA-7', 'custom:r1'),
+    );
+    expect(row.containsKey('descriptionEnc'), isFalse);
+    expect(row.containsKey('referenceEnc'), isFalse);
   });
 
   test('deleted items, their files and unrelated settings stay out', () async {

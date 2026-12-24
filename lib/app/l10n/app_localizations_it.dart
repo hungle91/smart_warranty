@@ -3305,4 +3305,111 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Gli accessori inclusi funzionano ancora';
+
+  @override
+  String get claimTitle => 'Qualcosa si è rotto?';
+
+  @override
+  String claimRow(String status) {
+    return 'Richiesta di garanzia: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Non inviata';
+
+  @override
+  String get claimStatusSubmitted => 'Inviata';
+
+  @override
+  String get claimStatusResolved => 'Conclusa';
+
+  @override
+  String get claimStatusRejected => 'Respinta';
+
+  @override
+  String get claimCoverTitle => 'È ancora in garanzia?';
+
+  @override
+  String get claimCoverOwn => 'Coperto dalla propria garanzia';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Reso ancora possibile fino al $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Documenti';
+
+  @override
+  String get claimPaperHave => 'Presente';
+
+  @override
+  String get claimPaperMissing => 'Mancante';
+
+  @override
+  String get claimContactTitle => 'Contatti';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Acquistato da $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Che cosa non va';
+
+  @override
+  String get claimFaultHint => 'Descriva il guasto e quando si verifica';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Foto del guasto ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Aggiungi una foto';
+
+  @override
+  String get kindFaultPhoto => 'Foto del guasto';
+
+  @override
+  String get claimRecordTitle => 'Registra la richiesta';
+
+  @override
+  String get claimFieldStatus => 'Stato';
+
+  @override
+  String get claimFieldDate => 'Data di invio';
+
+  @override
+  String get claimFieldReference => 'Numero di pratica';
+
+  @override
+  String get claimFollowUp => 'Ricordami di verificare';
+
+  @override
+  String get claimFollowUpDate => 'Data del promemoria';
+
+  @override
+  String get claimFollowUpTitle => 'Verificare la richiesta di garanzia';
+
+  @override
+  String get claimMarkSent => 'Segna come inviata';
+
+  @override
+  String get claimSaved => 'Salvato';
+
+  @override
+  String get claimClosedSnack => 'Richiesta chiusa';
+
+  @override
+  String get claimDelete => 'Elimina richiesta';
+
+  @override
+  String get claimDeleteConfirm =>
+      'Eliminare questa richiesta e le foto del guasto?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Non va bene: $text';
+  }
 }

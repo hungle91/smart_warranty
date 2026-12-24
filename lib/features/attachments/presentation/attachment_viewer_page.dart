@@ -151,15 +151,16 @@ class _ViewerState extends ConsumerState<_Viewer> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     ref.watch(attachmentShareProvider);
-    final list = ref.watch(itemAttachmentsProvider(widget.initial.itemId));
+    // A claim's fault photos page among themselves, not among the item's.
+    final eventId = widget.initial.serviceEventId;
+    final siblings = eventId == null
+        ? itemAttachmentsProvider(widget.initial.itemId)
+        : eventAttachmentsProvider(eventId);
+    final list = ref.watch(siblings);
     return list.when(
       loading: () => const _Frame(child: CircularProgressIndicator()),
-      error: (_, _) => _Frame(
-        child: ErrorState(
-          onRetry: () =>
-              ref.invalidate(itemAttachmentsProvider(widget.initial.itemId)),
-        ),
-      ),
+      error: (_, _) =>
+          _Frame(child: ErrorState(onRetry: () => ref.invalidate(siblings))),
       data: (attachments) {
         _sync(attachments);
         final controller = _controller;
@@ -294,12 +295,13 @@ class _Actions extends ConsumerWidget {
                   ? (context, ref) => rereadAttachment(context, ref, attachment)
                   : null,
             ),
-          TextButton.icon(
-            style: style,
-            onPressed: () => _changeKind(context, ref),
-            icon: const Icon(AppIcons.tag),
-            label: Text(l.viewerActionChangeKind),
-          ),
+          if (attachment.kind != AttachmentKind.faultPhoto)
+            TextButton.icon(
+              style: style,
+              onPressed: () => _changeKind(context, ref),
+              icon: const Icon(AppIcons.tag),
+              label: Text(l.viewerActionChangeKind),
+            ),
           TextButton.icon(
             style: TextButton.styleFrom(foregroundColor: ViewerColors.danger),
             onPressed: () => _delete(context, ref),

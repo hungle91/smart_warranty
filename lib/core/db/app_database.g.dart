@@ -4842,6 +4842,733 @@ class CoveragesCompanion extends UpdateCompanion<CoverageRow> {
   }
 }
 
+class $ServiceEventsTable extends ServiceEvents
+    with TableInfo<$ServiceEventsTable, ServiceEventRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ServiceEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL REFERENCES items(id) ON DELETE CASCADE',
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _eventDateMeta = const VerificationMeta(
+    'eventDate',
+  );
+  @override
+  late final GeneratedColumn<int> eventDate = GeneratedColumn<int>(
+    'event_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _descriptionEncMeta = const VerificationMeta(
+    'descriptionEnc',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> descriptionEnc =
+      GeneratedColumn<Uint8List>(
+        'description_enc',
+        aliasedName,
+        true,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _referenceEncMeta = const VerificationMeta(
+    'referenceEnc',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> referenceEnc =
+      GeneratedColumn<Uint8List>(
+        'reference_enc',
+        aliasedName,
+        true,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _followUpReminderIdMeta =
+      const VerificationMeta('followUpReminderId');
+  @override
+  late final GeneratedColumn<String> followUpReminderId =
+      GeneratedColumn<String>(
+        'follow_up_reminder_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<int> deletedAt = GeneratedColumn<int>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _revMeta = const VerificationMeta('rev');
+  @override
+  late final GeneratedColumn<int> rev = GeneratedColumn<int>(
+    'rev',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    itemId,
+    type,
+    eventDate,
+    status,
+    descriptionEnc,
+    referenceEnc,
+    followUpReminderId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    rev,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'service_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ServiceEventRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('event_date')) {
+      context.handle(
+        _eventDateMeta,
+        eventDate.isAcceptableOrUnknown(data['event_date']!, _eventDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventDateMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('description_enc')) {
+      context.handle(
+        _descriptionEncMeta,
+        descriptionEnc.isAcceptableOrUnknown(
+          data['description_enc']!,
+          _descriptionEncMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reference_enc')) {
+      context.handle(
+        _referenceEncMeta,
+        referenceEnc.isAcceptableOrUnknown(
+          data['reference_enc']!,
+          _referenceEncMeta,
+        ),
+      );
+    }
+    if (data.containsKey('follow_up_reminder_id')) {
+      context.handle(
+        _followUpReminderIdMeta,
+        followUpReminderId.isAcceptableOrUnknown(
+          data['follow_up_reminder_id']!,
+          _followUpReminderIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('rev')) {
+      context.handle(
+        _revMeta,
+        rev.isAcceptableOrUnknown(data['rev']!, _revMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ServiceEventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ServiceEventRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      eventDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}event_date'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      ),
+      descriptionEnc: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}description_enc'],
+      ),
+      referenceEnc: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}reference_enc'],
+      ),
+      followUpReminderId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}follow_up_reminder_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      rev: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rev'],
+      )!,
+    );
+  }
+
+  @override
+  $ServiceEventsTable createAlias(String alias) {
+    return $ServiceEventsTable(attachedDatabase, alias);
+  }
+}
+
+class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
+  final String id;
+  final String itemId;
+  final String type;
+  final int eventDate;
+  final String? status;
+  final Uint8List? descriptionEnc;
+  final Uint8List? referenceEnc;
+  final String? followUpReminderId;
+  final int createdAt;
+  final int updatedAt;
+  final int? deletedAt;
+  final int rev;
+  const ServiceEventRow({
+    required this.id,
+    required this.itemId,
+    required this.type,
+    required this.eventDate,
+    this.status,
+    this.descriptionEnc,
+    this.referenceEnc,
+    this.followUpReminderId,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.rev,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['item_id'] = Variable<String>(itemId);
+    map['type'] = Variable<String>(type);
+    map['event_date'] = Variable<int>(eventDate);
+    if (!nullToAbsent || status != null) {
+      map['status'] = Variable<String>(status);
+    }
+    if (!nullToAbsent || descriptionEnc != null) {
+      map['description_enc'] = Variable<Uint8List>(descriptionEnc);
+    }
+    if (!nullToAbsent || referenceEnc != null) {
+      map['reference_enc'] = Variable<Uint8List>(referenceEnc);
+    }
+    if (!nullToAbsent || followUpReminderId != null) {
+      map['follow_up_reminder_id'] = Variable<String>(followUpReminderId);
+    }
+    map['created_at'] = Variable<int>(createdAt);
+    map['updated_at'] = Variable<int>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<int>(deletedAt);
+    }
+    map['rev'] = Variable<int>(rev);
+    return map;
+  }
+
+  ServiceEventsCompanion toCompanion(bool nullToAbsent) {
+    return ServiceEventsCompanion(
+      id: Value(id),
+      itemId: Value(itemId),
+      type: Value(type),
+      eventDate: Value(eventDate),
+      status: status == null && nullToAbsent
+          ? const Value.absent()
+          : Value(status),
+      descriptionEnc: descriptionEnc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(descriptionEnc),
+      referenceEnc: referenceEnc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(referenceEnc),
+      followUpReminderId: followUpReminderId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(followUpReminderId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      rev: Value(rev),
+    );
+  }
+
+  factory ServiceEventRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ServiceEventRow(
+      id: serializer.fromJson<String>(json['id']),
+      itemId: serializer.fromJson<String>(json['itemId']),
+      type: serializer.fromJson<String>(json['type']),
+      eventDate: serializer.fromJson<int>(json['eventDate']),
+      status: serializer.fromJson<String?>(json['status']),
+      descriptionEnc: serializer.fromJson<Uint8List?>(json['descriptionEnc']),
+      referenceEnc: serializer.fromJson<Uint8List?>(json['referenceEnc']),
+      followUpReminderId: serializer.fromJson<String?>(
+        json['followUpReminderId'],
+      ),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+      deletedAt: serializer.fromJson<int?>(json['deletedAt']),
+      rev: serializer.fromJson<int>(json['rev']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'itemId': serializer.toJson<String>(itemId),
+      'type': serializer.toJson<String>(type),
+      'eventDate': serializer.toJson<int>(eventDate),
+      'status': serializer.toJson<String?>(status),
+      'descriptionEnc': serializer.toJson<Uint8List?>(descriptionEnc),
+      'referenceEnc': serializer.toJson<Uint8List?>(referenceEnc),
+      'followUpReminderId': serializer.toJson<String?>(followUpReminderId),
+      'createdAt': serializer.toJson<int>(createdAt),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+      'deletedAt': serializer.toJson<int?>(deletedAt),
+      'rev': serializer.toJson<int>(rev),
+    };
+  }
+
+  ServiceEventRow copyWith({
+    String? id,
+    String? itemId,
+    String? type,
+    int? eventDate,
+    Value<String?> status = const Value.absent(),
+    Value<Uint8List?> descriptionEnc = const Value.absent(),
+    Value<Uint8List?> referenceEnc = const Value.absent(),
+    Value<String?> followUpReminderId = const Value.absent(),
+    int? createdAt,
+    int? updatedAt,
+    Value<int?> deletedAt = const Value.absent(),
+    int? rev,
+  }) => ServiceEventRow(
+    id: id ?? this.id,
+    itemId: itemId ?? this.itemId,
+    type: type ?? this.type,
+    eventDate: eventDate ?? this.eventDate,
+    status: status.present ? status.value : this.status,
+    descriptionEnc: descriptionEnc.present
+        ? descriptionEnc.value
+        : this.descriptionEnc,
+    referenceEnc: referenceEnc.present ? referenceEnc.value : this.referenceEnc,
+    followUpReminderId: followUpReminderId.present
+        ? followUpReminderId.value
+        : this.followUpReminderId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    rev: rev ?? this.rev,
+  );
+  ServiceEventRow copyWithCompanion(ServiceEventsCompanion data) {
+    return ServiceEventRow(
+      id: data.id.present ? data.id.value : this.id,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      type: data.type.present ? data.type.value : this.type,
+      eventDate: data.eventDate.present ? data.eventDate.value : this.eventDate,
+      status: data.status.present ? data.status.value : this.status,
+      descriptionEnc: data.descriptionEnc.present
+          ? data.descriptionEnc.value
+          : this.descriptionEnc,
+      referenceEnc: data.referenceEnc.present
+          ? data.referenceEnc.value
+          : this.referenceEnc,
+      followUpReminderId: data.followUpReminderId.present
+          ? data.followUpReminderId.value
+          : this.followUpReminderId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      rev: data.rev.present ? data.rev.value : this.rev,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceEventRow(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('type: $type, ')
+          ..write('eventDate: $eventDate, ')
+          ..write('status: $status, ')
+          ..write('descriptionEnc: $descriptionEnc, ')
+          ..write('referenceEnc: $referenceEnc, ')
+          ..write('followUpReminderId: $followUpReminderId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rev: $rev')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    itemId,
+    type,
+    eventDate,
+    status,
+    $driftBlobEquality.hash(descriptionEnc),
+    $driftBlobEquality.hash(referenceEnc),
+    followUpReminderId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    rev,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ServiceEventRow &&
+          other.id == this.id &&
+          other.itemId == this.itemId &&
+          other.type == this.type &&
+          other.eventDate == this.eventDate &&
+          other.status == this.status &&
+          $driftBlobEquality.equals(
+            other.descriptionEnc,
+            this.descriptionEnc,
+          ) &&
+          $driftBlobEquality.equals(other.referenceEnc, this.referenceEnc) &&
+          other.followUpReminderId == this.followUpReminderId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.rev == this.rev);
+}
+
+class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
+  final Value<String> id;
+  final Value<String> itemId;
+  final Value<String> type;
+  final Value<int> eventDate;
+  final Value<String?> status;
+  final Value<Uint8List?> descriptionEnc;
+  final Value<Uint8List?> referenceEnc;
+  final Value<String?> followUpReminderId;
+  final Value<int> createdAt;
+  final Value<int> updatedAt;
+  final Value<int?> deletedAt;
+  final Value<int> rev;
+  final Value<int> rowid;
+  const ServiceEventsCompanion({
+    this.id = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.eventDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.descriptionEnc = const Value.absent(),
+    this.referenceEnc = const Value.absent(),
+    this.followUpReminderId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rev = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ServiceEventsCompanion.insert({
+    required String id,
+    required String itemId,
+    required String type,
+    required int eventDate,
+    this.status = const Value.absent(),
+    this.descriptionEnc = const Value.absent(),
+    this.referenceEnc = const Value.absent(),
+    this.followUpReminderId = const Value.absent(),
+    required int createdAt,
+    required int updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rev = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       itemId = Value(itemId),
+       type = Value(type),
+       eventDate = Value(eventDate),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ServiceEventRow> custom({
+    Expression<String>? id,
+    Expression<String>? itemId,
+    Expression<String>? type,
+    Expression<int>? eventDate,
+    Expression<String>? status,
+    Expression<Uint8List>? descriptionEnc,
+    Expression<Uint8List>? referenceEnc,
+    Expression<String>? followUpReminderId,
+    Expression<int>? createdAt,
+    Expression<int>? updatedAt,
+    Expression<int>? deletedAt,
+    Expression<int>? rev,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (itemId != null) 'item_id': itemId,
+      if (type != null) 'type': type,
+      if (eventDate != null) 'event_date': eventDate,
+      if (status != null) 'status': status,
+      if (descriptionEnc != null) 'description_enc': descriptionEnc,
+      if (referenceEnc != null) 'reference_enc': referenceEnc,
+      if (followUpReminderId != null)
+        'follow_up_reminder_id': followUpReminderId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rev != null) 'rev': rev,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ServiceEventsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? itemId,
+    Value<String>? type,
+    Value<int>? eventDate,
+    Value<String?>? status,
+    Value<Uint8List?>? descriptionEnc,
+    Value<Uint8List?>? referenceEnc,
+    Value<String?>? followUpReminderId,
+    Value<int>? createdAt,
+    Value<int>? updatedAt,
+    Value<int?>? deletedAt,
+    Value<int>? rev,
+    Value<int>? rowid,
+  }) {
+    return ServiceEventsCompanion(
+      id: id ?? this.id,
+      itemId: itemId ?? this.itemId,
+      type: type ?? this.type,
+      eventDate: eventDate ?? this.eventDate,
+      status: status ?? this.status,
+      descriptionEnc: descriptionEnc ?? this.descriptionEnc,
+      referenceEnc: referenceEnc ?? this.referenceEnc,
+      followUpReminderId: followUpReminderId ?? this.followUpReminderId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rev: rev ?? this.rev,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (eventDate.present) {
+      map['event_date'] = Variable<int>(eventDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (descriptionEnc.present) {
+      map['description_enc'] = Variable<Uint8List>(descriptionEnc.value);
+    }
+    if (referenceEnc.present) {
+      map['reference_enc'] = Variable<Uint8List>(referenceEnc.value);
+    }
+    if (followUpReminderId.present) {
+      map['follow_up_reminder_id'] = Variable<String>(followUpReminderId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(deletedAt.value);
+    }
+    if (rev.present) {
+      map['rev'] = Variable<int>(rev.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('type: $type, ')
+          ..write('eventDate: $eventDate, ')
+          ..write('status: $status, ')
+          ..write('descriptionEnc: $descriptionEnc, ')
+          ..write('referenceEnc: $referenceEnc, ')
+          ..write('followUpReminderId: $followUpReminderId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rev: $rev, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $RemindersTable extends Reminders
     with TableInfo<$RemindersTable, ReminderRow> {
   @override
@@ -6082,6 +6809,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SettingsTable settings = $SettingsTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $CoveragesTable coverages = $CoveragesTable(this);
+  late final $ServiceEventsTable serviceEvents = $ServiceEventsTable(this);
   late final $RemindersTable reminders = $RemindersTable(this);
   late final $EntitlementCacheTable entitlementCache = $EntitlementCacheTable(
     this,
@@ -6142,6 +6870,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_coverages_item_id',
     'CREATE INDEX idx_coverages_item_id ON coverages (item_id)',
   );
+  late final Index idxServiceEventsItemId = Index(
+    'idx_service_events_item_id',
+    'CREATE INDEX idx_service_events_item_id ON service_events (item_id)',
+  );
   late final Index idxRemindersItemId = Index(
     'idx_reminders_item_id',
     'CREATE INDEX idx_reminders_item_id ON reminders (item_id)',
@@ -6158,6 +6890,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     settings,
     attachments,
     coverages,
+    serviceEvents,
     reminders,
     entitlementCache,
     idxItemsName,
@@ -6174,6 +6907,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxAttachmentsItemId,
     idxAttachmentsDeletedAt,
     idxCoveragesItemId,
+    idxServiceEventsItemId,
     idxRemindersItemId,
   ];
   @override
@@ -6212,6 +6946,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('coverages', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('service_events', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -7471,6 +8212,24 @@ final class $$ItemsTableReferences
     );
   }
 
+  static MultiTypedResultKey<$ServiceEventsTable, List<ServiceEventRow>>
+  _serviceEventsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.serviceEvents,
+    aliasName: 'items__id__service_events__item_id',
+  );
+
+  $$ServiceEventsTableProcessedTableManager get serviceEventsRefs {
+    final manager = $$ServiceEventsTableTableManager(
+      $_db,
+      $_db.serviceEvents,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_serviceEventsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$RemindersTable, List<ReminderRow>>
   _remindersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.reminders,
@@ -7728,6 +8487,31 @@ class $$ItemsTableFilterComposer extends Composer<_$AppDatabase, $ItemsTable> {
           }) => $$CoveragesTableFilterComposer(
             $db: $db,
             $table: $db.coverages,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> serviceEventsRefs(
+    Expression<bool> Function($$ServiceEventsTableFilterComposer f) f,
+  ) {
+    final $$ServiceEventsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serviceEvents,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServiceEventsTableFilterComposer(
+            $db: $db,
+            $table: $db.serviceEvents,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8180,6 +8964,31 @@ class $$ItemsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> serviceEventsRefs<T extends Object>(
+    Expression<T> Function($$ServiceEventsTableAnnotationComposer a) f,
+  ) {
+    final $$ServiceEventsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serviceEvents,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServiceEventsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.serviceEvents,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> remindersRefs<T extends Object>(
     Expression<T> Function($$RemindersTableAnnotationComposer a) f,
   ) {
@@ -8225,6 +9034,7 @@ class $$ItemsTableTableManager
             bool responsibleMemberId,
             bool attachmentsRefs,
             bool coveragesRefs,
+            bool serviceEventsRefs,
             bool remindersRefs,
           })
         > {
@@ -8374,6 +9184,7 @@ class $$ItemsTableTableManager
                 responsibleMemberId = false,
                 attachmentsRefs = false,
                 coveragesRefs = false,
+                serviceEventsRefs = false,
                 remindersRefs = false,
               }) {
                 return PrefetchHooks(
@@ -8381,6 +9192,7 @@ class $$ItemsTableTableManager
                   explicitlyWatchedTables: [
                     if (attachmentsRefs) db.attachments,
                     if (coveragesRefs) db.coverages,
+                    if (serviceEventsRefs) db.serviceEvents,
                     if (remindersRefs) db.reminders,
                   ],
                   addJoins:
@@ -8477,6 +9289,26 @@ class $$ItemsTableTableManager
                           referencedColumn: 'item_id',
                           typedResults: items,
                         ),
+                      if (serviceEventsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ItemRow,
+                          $ItemsTable,
+                          ServiceEventRow,
+                          $ServiceEventsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ItemsTableReferences
+                              ._serviceEventsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).serviceEventsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
                       if (remindersRefs)
                         await $_getPrefetchedDataByColumns<
                           ItemRow,
@@ -8523,6 +9355,7 @@ typedef $$ItemsTableProcessedTableManager =
         bool responsibleMemberId,
         bool attachmentsRefs,
         bool coveragesRefs,
+        bool serviceEventsRefs,
         bool remindersRefs,
       })
     >;
@@ -9616,6 +10449,465 @@ typedef $$CoveragesTableProcessedTableManager =
       CoverageRow,
       PrefetchHooks Function({bool itemId})
     >;
+typedef $$ServiceEventsTableCreateCompanionBuilder =
+    ServiceEventsCompanion Function({
+      required String id,
+      required String itemId,
+      required String type,
+      required int eventDate,
+      Value<String?> status,
+      Value<Uint8List?> descriptionEnc,
+      Value<Uint8List?> referenceEnc,
+      Value<String?> followUpReminderId,
+      required int createdAt,
+      required int updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rev,
+      Value<int> rowid,
+    });
+typedef $$ServiceEventsTableUpdateCompanionBuilder =
+    ServiceEventsCompanion Function({
+      Value<String> id,
+      Value<String> itemId,
+      Value<String> type,
+      Value<int> eventDate,
+      Value<String?> status,
+      Value<Uint8List?> descriptionEnc,
+      Value<Uint8List?> referenceEnc,
+      Value<String?> followUpReminderId,
+      Value<int> createdAt,
+      Value<int> updatedAt,
+      Value<int?> deletedAt,
+      Value<int> rev,
+      Value<int> rowid,
+    });
+
+final class $$ServiceEventsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $ServiceEventsTable, ServiceEventRow> {
+  $$ServiceEventsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ItemsTable _itemIdTable(_$AppDatabase db) =>
+      db.items.createAlias('service_events__item_id__items__id');
+
+  $$ItemsTableProcessedTableManager get itemId {
+    final $_column = $_itemColumn<String>('item_id')!;
+
+    final manager = $$ItemsTableTableManager(
+      $_db,
+      $_db.items,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ServiceEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $ServiceEventsTable> {
+  $$ServiceEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get eventDate => $composableBuilder(
+    column: $table.eventDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get descriptionEnc => $composableBuilder(
+    column: $table.descriptionEnc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get referenceEnc => $composableBuilder(
+    column: $table.referenceEnc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get followUpReminderId => $composableBuilder(
+    column: $table.followUpReminderId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rev => $composableBuilder(
+    column: $table.rev,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ItemsTableFilterComposer get itemId {
+    final $$ItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServiceEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ServiceEventsTable> {
+  $$ServiceEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get eventDate => $composableBuilder(
+    column: $table.eventDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get descriptionEnc => $composableBuilder(
+    column: $table.descriptionEnc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get referenceEnc => $composableBuilder(
+    column: $table.referenceEnc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get followUpReminderId => $composableBuilder(
+    column: $table.followUpReminderId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rev => $composableBuilder(
+    column: $table.rev,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ItemsTableOrderingComposer get itemId {
+    final $$ItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServiceEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ServiceEventsTable> {
+  $$ServiceEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<int> get eventDate =>
+      $composableBuilder(column: $table.eventDate, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get descriptionEnc => $composableBuilder(
+    column: $table.descriptionEnc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<Uint8List> get referenceEnc => $composableBuilder(
+    column: $table.referenceEnc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get followUpReminderId => $composableBuilder(
+    column: $table.followUpReminderId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get rev =>
+      $composableBuilder(column: $table.rev, builder: (column) => column);
+
+  $$ItemsTableAnnotationComposer get itemId {
+    final $$ItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServiceEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ServiceEventsTable,
+          ServiceEventRow,
+          $$ServiceEventsTableFilterComposer,
+          $$ServiceEventsTableOrderingComposer,
+          $$ServiceEventsTableAnnotationComposer,
+          $$ServiceEventsTableCreateCompanionBuilder,
+          $$ServiceEventsTableUpdateCompanionBuilder,
+          (ServiceEventRow, $$ServiceEventsTableReferences),
+          ServiceEventRow,
+          PrefetchHooks Function({bool itemId})
+        > {
+  $$ServiceEventsTableTableManager(_$AppDatabase db, $ServiceEventsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ServiceEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ServiceEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ServiceEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<int> eventDate = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<Uint8List?> descriptionEnc = const Value.absent(),
+                Value<Uint8List?> referenceEnc = const Value.absent(),
+                Value<String?> followUpReminderId = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rev = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ServiceEventsCompanion(
+                id: id,
+                itemId: itemId,
+                type: type,
+                eventDate: eventDate,
+                status: status,
+                descriptionEnc: descriptionEnc,
+                referenceEnc: referenceEnc,
+                followUpReminderId: followUpReminderId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rev: rev,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String itemId,
+                required String type,
+                required int eventDate,
+                Value<String?> status = const Value.absent(),
+                Value<Uint8List?> descriptionEnc = const Value.absent(),
+                Value<Uint8List?> referenceEnc = const Value.absent(),
+                Value<String?> followUpReminderId = const Value.absent(),
+                required int createdAt,
+                required int updatedAt,
+                Value<int?> deletedAt = const Value.absent(),
+                Value<int> rev = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ServiceEventsCompanion.insert(
+                id: id,
+                itemId: itemId,
+                type: type,
+                eventDate: eventDate,
+                status: status,
+                descriptionEnc: descriptionEnc,
+                referenceEnc: referenceEnc,
+                followUpReminderId: followUpReminderId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rev: rev,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ServiceEventsTable, ServiceEventRow>(table),
+                  $$ServiceEventsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({itemId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (itemId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.itemId,
+                        referencedTable: $$ServiceEventsTableReferences
+                            ._itemIdTable(db),
+                        referencedColumn: $$ServiceEventsTableReferences
+                            ._itemIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ServiceEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ServiceEventsTable,
+      ServiceEventRow,
+      $$ServiceEventsTableFilterComposer,
+      $$ServiceEventsTableOrderingComposer,
+      $$ServiceEventsTableAnnotationComposer,
+      $$ServiceEventsTableCreateCompanionBuilder,
+      $$ServiceEventsTableUpdateCompanionBuilder,
+      (ServiceEventRow, $$ServiceEventsTableReferences),
+      ServiceEventRow,
+      PrefetchHooks Function({bool itemId})
+    >;
 typedef $$RemindersTableCreateCompanionBuilder = RemindersCompanion Function({
   required String id,
   Value<String?> itemId,
@@ -10362,6 +11654,8 @@ class $AppDatabaseManager {
       $$AttachmentsTableTableManager(_db, _db.attachments);
   $$CoveragesTableTableManager get coverages =>
       $$CoveragesTableTableManager(_db, _db.coverages);
+  $$ServiceEventsTableTableManager get serviceEvents =>
+      $$ServiceEventsTableTableManager(_db, _db.serviceEvents);
   $$RemindersTableTableManager get reminders =>
       $$RemindersTableTableManager(_db, _db.reminders);
   $$EntitlementCacheTableTableManager get entitlementCache =>

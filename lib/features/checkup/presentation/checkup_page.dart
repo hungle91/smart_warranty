@@ -9,21 +9,16 @@ import '../../../app/theme/shadows.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/app_segmented_button.dart';
-import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/delayed_progress.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
-import '../../attachments/domain/attachment.dart';
-import '../../attachments/providers.dart';
 import '../../items/application/home_query.dart';
 import '../../items/domain/dates.dart';
 import '../../items/domain/item.dart';
 import '../../items/providers.dart';
 import '../../reminders/application/reminder_controller.dart';
 import '../../reminders/providers.dart';
-import '../../support_directory/domain/support_directory.dart';
-import '../../support_directory/providers.dart';
 import '../../warranty/domain/remaining_time.dart';
 import '../../warranty/domain/warranty_status.dart';
 import '../../warranty/presentation/remaining_text.dart';
@@ -116,11 +111,14 @@ class _CheckupPageState extends ConsumerState<CheckupPage> {
         docked: true,
         label: l.checkupClaim,
         saving: false,
-        onPressed: () => showAppSheet<void>(
-          context: context,
-          isScrollControlled: true,
-          title: l.checkupClaim,
-          builder: (_) => _ClaimHelp(item: item),
+        // The Claim Assistant starts with what was found here.
+        onPressed: () => context.push(
+          '/item/${item.id}/claim',
+          extra: [
+            for (final p in checkupPointsOf(item.categoryId))
+              if (_answers[p] == _Answer.problem)
+                l.claimCheckFailed(checkupPointText(l, p)),
+          ].join('\n'),
         ),
       );
     }
@@ -230,76 +228,6 @@ class _PointCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// What the app can already offer for a claim. The Claim Assistant (#279)
-/// takes this place.
-class _ClaimHelp extends ConsumerWidget {
-  const _ClaimHelp({required this.item});
-
-  final Item item;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final receipt = ref
-        .watch(itemAttachmentsProvider(item.id))
-        .value
-        ?.where((a) => a.kind == AttachmentKind.receipt)
-        .firstOrNull;
-    final brand = item.brand?.trim() ?? '';
-    final support = ref.watch(supportEnabledProvider) && brand.isNotEmpty;
-    final hotline = support
-        ? ref
-              .watch(cachedSupportContactProvider(brand))
-              .value
-              ?.phones
-              .firstOrNull
-        : null;
-    final messenger = ScaffoldMessenger.of(context);
-    final router = GoRouter.of(context);
-    void open(String location) {
-      Navigator.of(context).pop();
-      router.push(location);
-    }
-
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (receipt == null && !support)
-            Padding(
-              padding: const EdgeInsets.all(Space.lg),
-              child: Text(l.checkupContactSeller),
-            ),
-          if (receipt != null)
-            ListTile(
-              leading: const Icon(AppIcons.receipt),
-              title: Text(l.openInvoice),
-              onTap: () => open('/attachment/${receipt.id}'),
-            ),
-          if (hotline != null)
-            ListTile(
-              leading: const Icon(AppIcons.phone),
-              title: Text(l.supportCallNumber(hotline)),
-              onTap: () async {
-                Navigator.of(context).pop();
-                if (!await ref.read(urlLauncherProvider)(telUri(hotline))) {
-                  showAppSnackBar(messenger, l.errGeneric);
-                }
-              },
-            ),
-          if (support)
-            ListTile(
-              leading: const Icon(AppIcons.headset),
-              title: Text(l.supportTitle),
-              onTap: () => open('/item/${item.id}/support'),
-            ),
-        ],
       ),
     );
   }

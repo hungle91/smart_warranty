@@ -38,6 +38,14 @@ class KeyReset {
                 notesEnc: Value(null),
               ),
             );
+        await db
+            .update(db.serviceEvents)
+            .write(
+              const ServiceEventsCompanion(
+                descriptionEnc: Value(null),
+                referenceEnc: Value(null),
+              ),
+            );
         await db.delete(db.attachments).go();
         await (db.delete(
           db.settings,

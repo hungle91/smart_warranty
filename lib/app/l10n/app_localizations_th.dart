@@ -3193,4 +3193,110 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get checkAccessories => 'อุปกรณ์เสริมที่มาด้วยยังใช้งานได้';
+
+  @override
+  String get claimTitle => 'ของเสียหรือเปล่า?';
+
+  @override
+  String claimRow(String status) {
+    return 'เคลมประกัน: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'ยังไม่ได้ส่ง';
+
+  @override
+  String get claimStatusSubmitted => 'ส่งแล้ว';
+
+  @override
+  String get claimStatusResolved => 'เสร็จสิ้น';
+
+  @override
+  String get claimStatusRejected => 'ถูกปฏิเสธ';
+
+  @override
+  String get claimCoverTitle => 'ยังอยู่ในประกันไหม?';
+
+  @override
+  String get claimCoverOwn => 'อยู่ในการรับประกันของสินค้าเอง';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'ยังคืนสินค้าได้ถึง $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'เอกสาร';
+
+  @override
+  String get claimPaperHave => 'มีแล้ว';
+
+  @override
+  String get claimPaperMissing => 'ยังขาด';
+
+  @override
+  String get claimContactTitle => 'ติดต่อ';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'ซื้อที่ $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'อาการเสีย';
+
+  @override
+  String get claimFaultHint => 'อธิบายอาการเสียและเกิดขึ้นเมื่อใด';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'รูปอาการเสีย ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'เพิ่มรูป';
+
+  @override
+  String get kindFaultPhoto => 'รูปอาการเสีย';
+
+  @override
+  String get claimRecordTitle => 'บันทึกการเคลม';
+
+  @override
+  String get claimFieldStatus => 'สถานะ';
+
+  @override
+  String get claimFieldDate => 'วันที่ส่ง';
+
+  @override
+  String get claimFieldReference => 'เลขที่ใบงาน';
+
+  @override
+  String get claimFollowUp => 'เตือนให้ฉันติดตาม';
+
+  @override
+  String get claimFollowUpDate => 'วันที่เตือน';
+
+  @override
+  String get claimFollowUpTitle => 'ติดตามการเคลมประกัน';
+
+  @override
+  String get claimMarkSent => 'ทำเครื่องหมายว่าส่งแล้ว';
+
+  @override
+  String get claimSaved => 'บันทึกแล้ว';
+
+  @override
+  String get claimClosedSnack => 'ปิดการเคลมแล้ว';
+
+  @override
+  String get claimDelete => 'ลบการเคลม';
+
+  @override
+  String get claimDeleteConfirm => 'ลบการเคลมนี้และรูปอาการเสียหรือไม่?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'มีปัญหา: $text';
+  }
 }

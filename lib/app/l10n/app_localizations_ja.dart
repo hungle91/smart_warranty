@@ -3121,4 +3121,110 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get checkAccessories => '付属品がまだ使える';
+
+  @override
+  String get claimTitle => '故障しましたか？';
+
+  @override
+  String claimRow(String status) {
+    return '保証申請：$status';
+  }
+
+  @override
+  String get claimStatusDraft => '未送信';
+
+  @override
+  String get claimStatusSubmitted => '送信済み';
+
+  @override
+  String get claimStatusResolved => '完了';
+
+  @override
+  String get claimStatusRejected => '却下';
+
+  @override
+  String get claimCoverTitle => 'まだ保証期間内ですか？';
+
+  @override
+  String get claimCoverOwn => '本体の保証の対象です';
+
+  @override
+  String claimReturnOpen(String date) {
+    return '$dateまで返品できます';
+  }
+
+  @override
+  String get claimPapersTitle => '書類';
+
+  @override
+  String get claimPaperHave => 'あり';
+
+  @override
+  String get claimPaperMissing => 'なし';
+
+  @override
+  String get claimContactTitle => '連絡先';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return '購入先：$retailer';
+  }
+
+  @override
+  String get claimFaultTitle => '不具合の内容';
+
+  @override
+  String get claimFaultHint => '不具合の内容と発生する状況を入力してください';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return '不具合の写真（$count/$max）';
+  }
+
+  @override
+  String get claimAddPhoto => '写真を追加';
+
+  @override
+  String get kindFaultPhoto => '不具合の写真';
+
+  @override
+  String get claimRecordTitle => '申請を記録';
+
+  @override
+  String get claimFieldStatus => '状態';
+
+  @override
+  String get claimFieldDate => '送信日';
+
+  @override
+  String get claimFieldReference => '受付番号';
+
+  @override
+  String get claimFollowUp => 'フォローアップを通知する';
+
+  @override
+  String get claimFollowUpDate => '通知日';
+
+  @override
+  String get claimFollowUpTitle => '保証申請の状況を確認する';
+
+  @override
+  String get claimMarkSent => '送信済みにする';
+
+  @override
+  String get claimSaved => '保存しました';
+
+  @override
+  String get claimClosedSnack => '申請を完了しました';
+
+  @override
+  String get claimDelete => '申請を削除';
+
+  @override
+  String get claimDeleteConfirm => 'この申請と不具合の写真を削除しますか？';
+
+  @override
+  String claimCheckFailed(String text) {
+    return '問題あり：$text';
+  }
 }

@@ -3318,4 +3318,112 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Das mitgelieferte Zubehör funktioniert noch';
+
+  @override
+  String get claimTitle => 'Etwas kaputt?';
+
+  @override
+  String claimRow(String status) {
+    return 'Garantiefall: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Nicht gesendet';
+
+  @override
+  String get claimStatusSubmitted => 'Gesendet';
+
+  @override
+  String get claimStatusResolved => 'Erledigt';
+
+  @override
+  String get claimStatusRejected => 'Abgelehnt';
+
+  @override
+  String get claimCoverTitle => 'Besteht noch Garantie?';
+
+  @override
+  String get claimCoverOwn => 'Durch die eigene Garantie gedeckt';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Rückgabe noch möglich bis $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Unterlagen';
+
+  @override
+  String get claimPaperHave => 'Vorhanden';
+
+  @override
+  String get claimPaperMissing => 'Fehlt';
+
+  @override
+  String get claimContactTitle => 'Kontakt';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Gekauft bei $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Was ist defekt';
+
+  @override
+  String get claimFaultHint =>
+      'Beschreiben Sie den Fehler und wann er auftritt';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Fehlerfotos ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Foto hinzufügen';
+
+  @override
+  String get kindFaultPhoto => 'Fehlerfoto';
+
+  @override
+  String get claimRecordTitle => 'Garantiefall festhalten';
+
+  @override
+  String get claimFieldStatus => 'Status';
+
+  @override
+  String get claimFieldDate => 'Gesendet am';
+
+  @override
+  String get claimFieldReference => 'Vorgangsnummer';
+
+  @override
+  String get claimFollowUp => 'An Nachfassen erinnern';
+
+  @override
+  String get claimFollowUpDate => 'Erinnerungsdatum';
+
+  @override
+  String get claimFollowUpTitle => 'Beim Garantiefall nachfassen';
+
+  @override
+  String get claimMarkSent => 'Als gesendet markieren';
+
+  @override
+  String get claimSaved => 'Gespeichert';
+
+  @override
+  String get claimClosedSnack => 'Garantiefall abgeschlossen';
+
+  @override
+  String get claimDelete => 'Garantiefall löschen';
+
+  @override
+  String get claimDeleteConfirm =>
+      'Diesen Garantiefall und seine Fehlerfotos löschen?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Nicht in Ordnung: $text';
+  }
 }

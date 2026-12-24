@@ -242,6 +242,43 @@ void main() {
     expect(result.damaged, 7);
   });
 
+  test('service events that would break the table are dropped', () {
+    Map<String, dynamic> event([Map<String, dynamic> extra = const {}]) => {
+      'id': _uuidAt(1),
+      'itemId': _id,
+      'type': 'CLAIM',
+      'eventDate': 20000,
+      'status': 'DRAFT',
+      'description': 'Màn hình sọc',
+      'reference': null,
+      'followUpReminderId': null,
+      'createdAt': 1,
+      'updatedAt': 1,
+      'deletedAt': null,
+      'rev': 0,
+      ...extra,
+    };
+    final kept = [
+      event(),
+      event({'id': _uuidAt(2), 'type': 'REPAIR', 'status': null}),
+      event({'id': _uuidAt(3), 'status': 'SOMETHING_NEWER'}),
+    ];
+    final result = dropDamagedRows({
+      'service_events': [
+        ...kept,
+        event({'reference': 'same id again'}),
+        event({'id': 'not-a-uuid'}),
+        event({'id': _uuidAt(4), 'type': ''}),
+        event({'id': _uuidAt(5), 'eventDate': 'soon'}),
+        event({'id': _uuidAt(6), 'eventDate': 99999999}),
+        event({'id': _uuidAt(7), 'description': 7}),
+        event({'id': _uuidAt(8), 'itemId': null}),
+      ],
+    });
+    expect(result.tables['service_events'], kept);
+    expect(result.damaged, 7);
+  });
+
   test('of rows sharing a key the first sound one stays', () {
     final result = dropDamagedRows({
       'items': [

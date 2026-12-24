@@ -3276,4 +3276,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get checkAccessories => 'The accessories that came with it still work';
+
+  @override
+  String get claimTitle => 'Something broke?';
+
+  @override
+  String claimRow(String status) {
+    return 'Warranty claim: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Not sent';
+
+  @override
+  String get claimStatusSubmitted => 'Sent';
+
+  @override
+  String get claimStatusResolved => 'Done';
+
+  @override
+  String get claimStatusRejected => 'Rejected';
+
+  @override
+  String get claimCoverTitle => 'Is it still covered?';
+
+  @override
+  String get claimCoverOwn => 'Covered by its own warranty';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Can still be returned until $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Papers';
+
+  @override
+  String get claimPaperHave => 'Ready';
+
+  @override
+  String get claimPaperMissing => 'Missing';
+
+  @override
+  String get claimContactTitle => 'Contact';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Bought at $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'What is wrong';
+
+  @override
+  String get claimFaultHint => 'Describe the fault and when it happens';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Fault photos ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Add a photo';
+
+  @override
+  String get kindFaultPhoto => 'Fault photo';
+
+  @override
+  String get claimRecordTitle => 'Record the claim';
+
+  @override
+  String get claimFieldStatus => 'Status';
+
+  @override
+  String get claimFieldDate => 'Date sent';
+
+  @override
+  String get claimFieldReference => 'Ticket number';
+
+  @override
+  String get claimFollowUp => 'Remind me to follow up';
+
+  @override
+  String get claimFollowUpDate => 'Reminder date';
+
+  @override
+  String get claimFollowUpTitle => 'Follow up on the warranty claim';
+
+  @override
+  String get claimMarkSent => 'Mark as sent';
+
+  @override
+  String get claimSaved => 'Saved';
+
+  @override
+  String get claimClosedSnack => 'Claim closed';
+
+  @override
+  String get claimDelete => 'Delete claim';
+
+  @override
+  String get claimDeleteConfirm => 'Delete this claim and its fault photos?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Not OK: $text';
+  }
 }

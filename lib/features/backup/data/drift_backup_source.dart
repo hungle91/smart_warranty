@@ -5,6 +5,7 @@ import '../../../core/db/app_database.dart';
 import '../../../core/files/attachment_store.dart';
 import '../../../core/utils/result.dart';
 import '../../attachments/domain/attachment.dart';
+import '../../service_history/data/drift_claim_repository.dart';
 import '../domain/backup.dart';
 
 const _thumbEstimateBytes = 64 * 1024;
@@ -38,6 +39,7 @@ class DriftBackupSource implements BackupSource {
     'serialHash',
   ];
   static const _deviceAttachmentColumns = ['blobPath', 'thumbPath'];
+  static const _deviceEventColumns = ['descriptionEnc', 'referenceEnc'];
 
   @override
   Future<Result<BackupData>> read(BackupOptions options) async {
@@ -95,6 +97,35 @@ class DriftBackupSource implements BackupSource {
           )..where((t) => t.deletedAt.isNull())).get()).where(
             (c) => liveIds.contains(c.itemId),
           );
+      final eventLines = <String>[];
+      final events = await (_db.select(
+        _db.serviceEvents,
+      )..where((t) => t.deletedAt.isNull())).get();
+      for (final row in events.where((e) => liveIds.contains(e.itemId))) {
+        final json = row.toJson()
+          ..removeWhere((k, _) => _deviceEventColumns.contains(k));
+        final fields = [
+          (
+            'description',
+            DriftClaimRepository.descriptionColumn,
+            row.descriptionEnc,
+          ),
+          ('reference', DriftClaimRepository.referenceColumn, row.referenceEnc),
+        ];
+        for (final (name, column, blob) in fields) {
+          final plain = blob == null
+              ? null
+              : await crypto.value.decryptField(
+                  blob,
+                  DriftClaimRepository.table,
+                  column,
+                  row.id,
+                );
+          json[name] = plain is Ok<String> ? plain.value : null;
+          if (blob != null && plain is! Ok<String>) skippedFields++;
+        }
+        eventLines.add(jsonEncode(json));
+      }
       final reminders = (await _db.select(_db.reminders).get()).where(
         (r) => r.itemId == null || liveIds.contains(r.itemId),
       );
@@ -147,6 +178,7 @@ class DriftBackupSource implements BackupSource {
                 ),
             ],
             'coverages': [for (final c in coverages) jsonEncode(c.toJson())],
+            'service_events': eventLines,
             'reminders': [for (final r in reminders) jsonEncode(r.toJson())],
             'settings': [for (final s in settings) jsonEncode(s.toJson())],
           },

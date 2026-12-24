@@ -4,6 +4,10 @@ enum AttachmentKind {
   warrantyCard('WARRANTY_CARD'),
   manual('MANUAL'),
   serviceBill('SERVICE_BILL'),
+
+  /// A photo of what is wrong, kept with a warranty claim: it always has a
+  /// `serviceEventId` and never shows among the item's own files.
+  faultPhoto('FAULT_PHOTO'),
   other('OTHER');
 
   const AttachmentKind(this.code);

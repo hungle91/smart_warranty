@@ -52,6 +52,21 @@ void main() {
           ),
         );
     await db
+        .into(db.serviceEvents)
+        .insert(
+          ServiceEventsCompanion.insert(
+            id: 'c1',
+            itemId: 'i1',
+            type: 'CLAIM',
+            eventDate: 20800,
+            status: const Value('SUBMITTED'),
+            descriptionEnc: Value(blob),
+            referenceEnc: Value(blob),
+            createdAt: 1,
+            updatedAt: 2,
+          ),
+        );
+    await db
         .into(db.settings)
         .insert(
           SettingsCompanion.insert(key: 'draft_item_new', value: 'secret'),
@@ -86,6 +101,11 @@ void main() {
       item.notesEnc,
     ], everyElement(isNull));
     expect(await db.select(db.attachments).get(), isEmpty);
+    final claim = await db.select(db.serviceEvents).getSingle();
+    expect(
+      (claim.status, claim.eventDate, claim.descriptionEnc, claim.referenceEnc),
+      ('SUBMITTED', 20800, null, null),
+    );
     final settings = await db.readSettings();
     expect(settings.containsKey('draft_item_new'), isFalse);
     expect(settings['onboarding_done'], 'true');

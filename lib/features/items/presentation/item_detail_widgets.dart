@@ -457,14 +457,17 @@ class AttachmentGridTile extends StatelessWidget {
 
 /// Stands in for the empty grid so adding the first file is one tap.
 class AddFileTile extends StatelessWidget {
-  const AddFileTile({super.key, required this.onTap});
+  const AddFileTile({super.key, required this.onTap, this.label});
 
   final VoidCallback onTap;
+
+  /// Defaults to "Add a file".
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = AppLocalizations.of(context).attachSheetTitle;
+    final label = this.label ?? AppLocalizations.of(context).attachSheetTitle;
     return Semantics(
       button: true,
       label: label,

@@ -10,6 +10,7 @@ String attachmentKindLabel(AppLocalizations l, AttachmentKind kind) =>
       AttachmentKind.warrantyCard => l.kindWarrantyCard,
       AttachmentKind.manual => l.kindManual,
       AttachmentKind.serviceBill => l.kindServiceBill,
+      AttachmentKind.faultPhoto => l.kindFaultPhoto,
       AttachmentKind.other => l.kindOther,
     };
 

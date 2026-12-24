@@ -8,6 +8,8 @@ import '../../../core/files/attachment_store.dart';
 import '../../../core/settings_store.dart';
 import '../../../core/utils/result.dart';
 import '../../reminders/domain/reminder_sync.dart';
+import '../../service_history/data/drift_claim_repository.dart';
+import '../../service_history/domain/claim.dart';
 import '../data/zip_entry_reader.dart';
 import '../domain/backup.dart';
 import '../domain/restore.dart';
@@ -130,6 +132,9 @@ class RestoreService {
             .go();
         for (final r in plan.coverages) {
           await db.into(db.coverages).insert(r);
+        }
+        for (final r in plan.serviceEvents) {
+          await db.into(db.serviceEvents).insert(r);
         }
         for (final r in plan.reminders) {
           await db.into(db.reminders).insert(r);
@@ -323,11 +328,62 @@ class RestoreService {
       itemIds.add(id);
     }
 
+    // Events merge by id, like files. An item keeps one open claim: an open
+    // one from the backup is left out when the item already has one.
+    final localEvents = await db.select(db.serviceEvents).get();
+    final eventIds = {for (final r in localEvents) r.id};
+    final openClaimItems = {
+      for (final r in localEvents)
+        if (r.deletedAt == null && _isOpenClaim(r.type, r.status)) r.itemId,
+    };
+    final serviceEvents = <ServiceEventsCompanion>[];
+    for (final j in t['service_events'] ?? const <Map<String, dynamic>>[]) {
+      final id = j['id'] as String;
+      if (eventIds.contains(id) || !itemIds.contains(j['itemId'])) continue;
+      final row = ServiceEventRow.fromJson(j);
+      if (_isOpenClaim(row.type, row.status) &&
+          !openClaimItems.add(row.itemId)) {
+        continue;
+      }
+      eventIds.add(id);
+      final description = _text(j['description']);
+      final reference = _text(j['reference']);
+      serviceEvents.add(
+        row
+            .toCompanion(false)
+            .copyWith(
+              descriptionEnc: Value(
+                description == null
+                    ? null
+                    : await crypto.encryptField(
+                        description,
+                        DriftClaimRepository.table,
+                        DriftClaimRepository.descriptionColumn,
+                        id,
+                      ),
+              ),
+              referenceEnc: Value(
+                reference == null
+                    ? null
+                    : await crypto.encryptField(
+                        reference,
+                        DriftClaimRepository.table,
+                        DriftClaimRepository.referenceColumn,
+                        id,
+                      ),
+              ),
+            ),
+      );
+    }
+
     final attachments = <Map<String, dynamic>>[];
     var skippedAttachments = 0;
     for (final a in t['attachments'] ?? const <Map<String, dynamic>>[]) {
       if (localAttachments.contains(a['id']) ||
-          !itemIds.contains(a['itemId'])) {
+          !itemIds.contains(a['itemId']) ||
+          // The file of an event that was left out would never show.
+          (a['serviceEventId'] != null &&
+              !eventIds.contains(a['serviceEventId']))) {
         continue;
       }
       if (session.usableFiles.containsKey(a['id'])) {
@@ -385,10 +441,14 @@ class RestoreService {
       attachments: attachments,
       skippedAttachments: skippedAttachments,
       coverages: coverages,
+      serviceEvents: serviceEvents,
       reminders: reminders,
       settings: settings,
     );
   }
+
+  static bool _isOpenClaim(String type, String? status) =>
+      type == claimEventType && (ClaimStatus.fromCode(status)?.isOpen ?? false);
 
   /// The backup's plain serial, invoice number and notes, encrypted with
   /// this phone's key.
@@ -443,6 +503,7 @@ class _Plan {
     required this.attachments,
     required this.skippedAttachments,
     required this.coverages,
+    required this.serviceEvents,
     required this.reminders,
     required this.settings,
   });
@@ -460,6 +521,7 @@ class _Plan {
   final List<Map<String, dynamic>> attachments;
   final int skippedAttachments;
   final List<CoveragesCompanion> coverages;
+  final List<ServiceEventsCompanion> serviceEvents;
   final List<RemindersCompanion> reminders;
   final List<SettingsCompanion> settings;
 }

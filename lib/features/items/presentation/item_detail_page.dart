@@ -7,7 +7,6 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
 import '../../../core/entitlements/feature_gate.dart';
-import '../../../core/entitlements/providers.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/utils/result.dart';
@@ -19,14 +18,14 @@ import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
-import '../../attachments/application/attachment_gate.dart';
 import '../../attachments/application/item_attachment_adder.dart';
 import '../../attachments/domain/attachment.dart';
-import '../../attachments/presentation/attachment_labels.dart';
-import '../../attachments/presentation/attachment_strip.dart';
 import '../../attachments/providers.dart';
 import '../../entitlements/providers.dart';
+import '../../claim/presentation/claim_text.dart';
 import '../../reminders/providers.dart';
+import '../../service_history/domain/claim.dart';
+import '../../service_history/providers.dart';
 import '../../support_directory/domain/support_directory.dart';
 import '../../support_directory/providers.dart';
 import '../../household/providers.dart';
@@ -39,11 +38,10 @@ import '../../warranty/providers.dart';
 import '../application/item_form_state.dart';
 import '../domain/dates.dart';
 import '../domain/item.dart';
-import '../../scan/presentation/capture_source.dart';
 import '../../scan/presentation/read_button.dart';
 import '../../scan/presentation/read_flow.dart';
-import '../../scan/providers.dart';
 import '../providers.dart';
+import 'item_add_file.dart';
 import 'item_delete_flow.dart';
 import 'coverage_text.dart';
 import 'item_detail_widgets.dart';
@@ -189,6 +187,9 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         ?.where((m) => m.id == item.responsibleMemberId)
         .firstOrNull;
     final theme = Theme.of(context);
+    final claims =
+        ref.watch(itemClaimsProvider(item.id)).value ?? const <Claim>[];
+    final openClaim = openClaimOf(claims);
     final adding = ref.watch(itemAttachmentAdderProvider(item.id));
     final showSupport = ref.watch(supportEnabledProvider) && _has(item.brand);
     final hotline = showSupport
@@ -430,10 +431,29 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
             ],
           ),
           gap,
-          // Rows that open other screens; "Repair history" joins here in v1.1.
+          // Rows that open other screens. The claims grow into the service
+          // history (#280).
           DetailInfoCard(
             padding: EdgeInsets.zero,
             rows: [
+              ListTile(
+                leading: const Icon(AppIcons.wrench),
+                title: Text(
+                  openClaim == null
+                      ? l.claimTitle
+                      : l.claimRow(claimStatusText(l, openClaim.status)),
+                ),
+                trailing: const Icon(AppIcons.caretRight),
+                onTap: () => context.push('/item/${item.id}/claim'),
+              ),
+              for (final c in claims.where((c) => !c.isOpen))
+                ListTile(
+                  leading: const SizedBox(width: 24),
+                  title: Text(l.claimRow(claimStatusText(l, c.status))),
+                  subtitle: Text(formatDate(c.date, locale)),
+                  trailing: const Icon(AppIcons.caretRight),
+                  onTap: () => context.push('/item/${item.id}/claim?c=${c.id}'),
+                ),
               ListTile(
                 leading: const Icon(AppIcons.bell),
                 title: Text(
@@ -539,34 +559,8 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
     }
   }
 
-  Future<void> _addFile(Item item) async {
-    final choice = await showAddAttachmentSheet(context, AttachmentKind.photo);
-    if (choice == null || !mounted) return;
-    final saved =
-        ref.read(itemAttachmentsProvider(item.id)).value ??
-        const <Attachment>[];
-    final gate = checkAttach(ref.read(entitlementProvider), [
-      for (final a in saved) a.kind,
-      for (var i = 0; i < ref.read(itemAttachmentAdderProvider(item.id)); i++)
-        AttachmentKind.photo,
-    ], choice.$1);
-    if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
-    if (!mounted) return;
-    final source = await resolveAttachmentSource(
-      context,
-      ref.read(cameraPermissionGateProvider),
-      choice.$2,
-    );
-    if (source == null || !mounted) return;
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final failure = await ref
-        .read(itemAttachmentAdderProvider(item.id).notifier)
-        .add(source, choice.$1);
-    if (failure != null) {
-      showAppSnackBar(messenger, attachmentErrorText(l, failure));
-    }
-  }
+  Future<void> _addFile(Item item) =>
+      addItemFile(context, ref, item.id, AttachmentKind.photo);
 
   Map<String, Classifier> _byId(AsyncValue<List<Classifier>> value) => {
     for (final c in value.value ?? const <Classifier>[]) c.id: c,

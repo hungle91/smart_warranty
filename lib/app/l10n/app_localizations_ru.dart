@@ -3238,4 +3238,111 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Аксессуары из комплекта ещё работают';
+
+  @override
+  String get claimTitle => 'Что-то сломалось?';
+
+  @override
+  String claimRow(String status) {
+    return 'Гарантийное обращение: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Не отправлено';
+
+  @override
+  String get claimStatusSubmitted => 'Отправлено';
+
+  @override
+  String get claimStatusResolved => 'Завершено';
+
+  @override
+  String get claimStatusRejected => 'Отклонено';
+
+  @override
+  String get claimCoverTitle => 'Гарантия ещё действует?';
+
+  @override
+  String get claimCoverOwn => 'Действует собственная гарантия';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Возврат возможен до $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Документы';
+
+  @override
+  String get claimPaperHave => 'Есть';
+
+  @override
+  String get claimPaperMissing => 'Нет';
+
+  @override
+  String get claimContactTitle => 'Контакты';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Куплено в $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Что не так';
+
+  @override
+  String get claimFaultHint => 'Опишите неисправность и когда она проявляется';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Фото неисправности ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Добавить фото';
+
+  @override
+  String get kindFaultPhoto => 'Фото неисправности';
+
+  @override
+  String get claimRecordTitle => 'Записать обращение';
+
+  @override
+  String get claimFieldStatus => 'Статус';
+
+  @override
+  String get claimFieldDate => 'Дата отправки';
+
+  @override
+  String get claimFieldReference => 'Номер обращения';
+
+  @override
+  String get claimFollowUp => 'Напомнить проверить ход';
+
+  @override
+  String get claimFollowUpDate => 'Дата напоминания';
+
+  @override
+  String get claimFollowUpTitle => 'Проверить гарантийное обращение';
+
+  @override
+  String get claimMarkSent => 'Отметить как отправленное';
+
+  @override
+  String get claimSaved => 'Сохранено';
+
+  @override
+  String get claimClosedSnack => 'Обращение закрыто';
+
+  @override
+  String get claimDelete => 'Удалить обращение';
+
+  @override
+  String get claimDeleteConfirm =>
+      'Удалить это обращение и фото неисправности?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Не в порядке: $text';
+  }
 }

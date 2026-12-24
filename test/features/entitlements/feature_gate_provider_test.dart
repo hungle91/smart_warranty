@@ -85,6 +85,10 @@ void main() {
     expect((failure as BlockedFailure).reason, BlockReason.attachmentsLimit);
   });
 
+  test('a fault photo of a claim is outside the file limit', () async {
+    expect(await add(container(photos), AttachmentKind.faultPhoto), isNull);
+  });
+
   test('with an invoice already stored a second invoice is blocked', () async {
     final c = container([...photos, AttachmentKind.receipt]);
     expect(await add(c, AttachmentKind.receipt), isA<BlockedFailure>());

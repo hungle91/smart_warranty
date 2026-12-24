@@ -95,6 +95,7 @@ class _FakeAdd implements AddAttachment {
     required String fileName,
     required AttachmentKind kind,
     required AttachmentSource source,
+    String? serviceEventId,
   }) async {
     final failure = backend.addFailure;
     if (failure != null) return Err(failure);
@@ -241,7 +242,13 @@ class FakeAttachmentRepository implements AttachmentRepository {
 
   List<Attachment> live(String itemId) => [
     for (final a in all)
-      if (a.itemId == itemId && a.deletedAt == null) a,
+      if (a.itemId == itemId && a.serviceEventId == null && a.deletedAt == null)
+        a,
+  ];
+
+  List<Attachment> ofEvent(String eventId) => [
+    for (final a in all)
+      if (a.serviceEventId == eventId && a.deletedAt == null) a,
   ];
 
   Attachment _replace(
@@ -252,6 +259,7 @@ class FakeAttachmentRepository implements AttachmentRepository {
   }) => Attachment(
     id: a.id,
     itemId: a.itemId,
+    serviceEventId: a.serviceEventId,
     kind: kind ?? a.kind,
     mimeType: a.mimeType,
     fileName: a.fileName,
@@ -287,15 +295,26 @@ class FakeAttachmentRepository implements AttachmentRepository {
   }
 
   @override
-  Stream<List<Attachment>> watchByItem(String itemId) {
+  Stream<List<Attachment>> watchByItem(String itemId) =>
+      _watch(() => live(itemId));
+
+  @override
+  Stream<List<Attachment>> watchByEvent(String serviceEventId) =>
+      _watch(() => ofEvent(serviceEventId));
+
+  Stream<List<Attachment>> _watch(List<Attachment> Function() read) {
     late StreamController<List<Attachment>> controller;
     StreamSubscription<void>? sub;
     controller = StreamController<List<Attachment>>(
       onListen: () {
-        controller.add(live(itemId));
-        sub = _changes.stream.listen((_) => controller.add(live(itemId)));
+        controller.add(read());
+        sub = _changes.stream.listen((_) => controller.add(read()));
       },
-      onCancel: () => sub?.cancel(),
+      // Not returned: that future completes outside a widget test's fake
+      // clock and would leave `stream.first` waiting.
+      onCancel: () {
+        sub?.cancel();
+      },
     );
     return controller.stream;
   }

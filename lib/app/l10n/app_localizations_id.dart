@@ -3222,4 +3222,110 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Aksesori bawaannya masih berfungsi';
+
+  @override
+  String get claimTitle => 'Ada yang rusak?';
+
+  @override
+  String claimRow(String status) {
+    return 'Klaim garansi: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Belum dikirim';
+
+  @override
+  String get claimStatusSubmitted => 'Terkirim';
+
+  @override
+  String get claimStatusResolved => 'Selesai';
+
+  @override
+  String get claimStatusRejected => 'Ditolak';
+
+  @override
+  String get claimCoverTitle => 'Masih bergaransi?';
+
+  @override
+  String get claimCoverOwn => 'Ditanggung garansi barang ini';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Masih bisa dikembalikan sampai $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Dokumen';
+
+  @override
+  String get claimPaperHave => 'Ada';
+
+  @override
+  String get claimPaperMissing => 'Belum ada';
+
+  @override
+  String get claimContactTitle => 'Kontak';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Dibeli di $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Apa yang rusak';
+
+  @override
+  String get claimFaultHint => 'Jelaskan kerusakan dan kapan terjadinya';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Foto kerusakan ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Tambah foto';
+
+  @override
+  String get kindFaultPhoto => 'Foto kerusakan';
+
+  @override
+  String get claimRecordTitle => 'Catat klaim';
+
+  @override
+  String get claimFieldStatus => 'Status';
+
+  @override
+  String get claimFieldDate => 'Tanggal dikirim';
+
+  @override
+  String get claimFieldReference => 'Nomor tiket';
+
+  @override
+  String get claimFollowUp => 'Ingatkan saya untuk menindaklanjuti';
+
+  @override
+  String get claimFollowUpDate => 'Tanggal pengingat';
+
+  @override
+  String get claimFollowUpTitle => 'Tindak lanjuti klaim garansi';
+
+  @override
+  String get claimMarkSent => 'Tandai sudah dikirim';
+
+  @override
+  String get claimSaved => 'Tersimpan';
+
+  @override
+  String get claimClosedSnack => 'Klaim ditutup';
+
+  @override
+  String get claimDelete => 'Hapus klaim';
+
+  @override
+  String get claimDeleteConfirm => 'Hapus klaim ini beserta foto kerusakannya?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Bermasalah: $text';
+  }
 }

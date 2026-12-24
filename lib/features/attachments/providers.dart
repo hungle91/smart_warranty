@@ -32,12 +32,16 @@ final pdfRasterizerProvider = Provider<PdfRasterizer>(
 
 final attachmentLimitCheckProvider = Provider<AttachmentLimitCheck>((ref) {
   final check = ref.watch(featureGateProvider);
-  return (itemId, kind) async => switch (await check(
-    AttachFile(isReceipt: kind == AttachmentKind.receipt),
-    itemId: itemId,
-  )) {
-    Blocked(:final reason) => BlockedFailure(reason),
-    Allowed() => null,
+  return (itemId, kind) async {
+    // Fault photos belong to a claim, which has its own cap.
+    if (kind == AttachmentKind.faultPhoto) return null;
+    return switch (await check(
+      AttachFile(isReceipt: kind == AttachmentKind.receipt),
+      itemId: itemId,
+    )) {
+      Blocked(:final reason) => BlockedFailure(reason),
+      Allowed() => null,
+    };
   };
 });
 
@@ -137,6 +141,13 @@ final attachmentPickerProvider = Provider<AttachmentPicker>(
 final itemAttachmentsProvider = StreamProvider.autoDispose
     .family<List<Attachment>, String>(
       (ref, itemId) => ref.watch(watchAttachmentsProvider)(itemId),
+    );
+
+/// Files of a service event, such as the fault photos of a claim.
+final eventAttachmentsProvider = StreamProvider.autoDispose
+    .family<List<Attachment>, String>(
+      (ref, eventId) =>
+          ref.watch(attachmentRepositoryProvider).watchByEvent(eventId),
     );
 
 final watchProductPhotosProvider = Provider<WatchProductPhotos>(

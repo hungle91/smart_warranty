@@ -34,6 +34,8 @@ import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/reminders/data/reminder_rows.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
+import 'package:smart_warranty/features/service_history/data/drift_claim_repository.dart';
+import 'package:smart_warranty/features/service_history/domain/claim.dart';
 import 'package:smart_warranty/features/settings/application/key_reset.dart';
 
 import '../../support/attachment_fakes.dart';
@@ -313,6 +315,76 @@ void main() {
         );
     await env.db.refreshCoverageEnd(itemId);
   }
+
+  DriftClaimRepository claimsOf(_Env env) =>
+      DriftClaimRepository(env.db, Ok(env.crypto), () => now);
+
+  Claim claim(String id, String itemId, ClaimStatus status) => Claim(
+    id: id,
+    itemId: itemId,
+    date: DateTime.utc(2026, 6, 1),
+    status: status,
+    description: 'Màn hình sọc',
+    reference: 'RMA-7',
+    createdAt: now,
+    updatedAt: now,
+  );
+
+  test('claims come back readable, with their fault photos', () async {
+    final tv = await source.add('TV');
+    await claimsOf(source).save(claim(_a1, tv.id, ClaimStatus.submitted));
+    await source.attach(_photo, tv.id, sampleJpg(), kind: 'FAULT_PHOTO');
+    await (source.db.update(source.db.attachments))
+        .write(const AttachmentsCompanion(serviceEventId: Value(_a1)));
+
+    await restore(await backup(source));
+
+    final back = await claimsOf(target).find(_a1);
+    expect(
+      (back!.status, back.description, back.reference, back.date),
+      (
+        ClaimStatus.submitted,
+        'Màn hình sọc',
+        'RMA-7',
+        DateTime.utc(2026, 6, 1),
+      ),
+    );
+    final file = await target.db.select(target.db.attachments).getSingle();
+    expect((file.kind, file.serviceEventId), ('FAULT_PHOTO', _a1));
+  });
+
+  test('restoring twice does not double the claims', () async {
+    final tv = await source.add('TV');
+    await claimsOf(source).save(claim(_a1, tv.id, ClaimStatus.resolved));
+    final file = await backup(source);
+
+    await restore(file);
+    await restore(await backup(source));
+
+    expect(await target.db.select(target.db.serviceEvents).get(), hasLength(1));
+  });
+
+  test('an item keeps one open claim: the backup\'s second one and its '
+      'photo are left out, its closed ones come in', () async {
+    final tv = await source.add('TV');
+    await restore(await backup(source));
+    await claimsOf(target).save(claim(_a2, tv.id, ClaimStatus.draft));
+    await claimsOf(source).save(claim(_legacy, tv.id, ClaimStatus.resolved));
+    await claimsOf(source).save(claim(_a1, tv.id, ClaimStatus.submitted));
+    await source.attach(_photo, tv.id, sampleJpg(), kind: 'FAULT_PHOTO');
+    await (source.db.update(source.db.attachments))
+        .write(const AttachmentsCompanion(serviceEventId: Value(_a1)));
+
+    await restore(await backup(source));
+
+    final events = await target.db.select(target.db.serviceEvents).get();
+    expect({for (final e in events) e.id}, {_a2, _legacy});
+    expect(await target.db.select(target.db.attachments).get(), isEmpty);
+    expect(
+      await claimsOf(target).save(claim(_a2, tv.id, ClaimStatus.submitted)),
+      isA<Ok<Claim>>(),
+    );
+  });
 
   test('coverages come back and move the coverage end', () async {
     final tv = await source.add('TV');
@@ -1235,6 +1307,8 @@ void main() {
         ),
         (20000, 'c', 'r', 'm'),
       );
+      // It has no data/service_events.jsonl either.
+      expect(await target.db.select(target.db.serviceEvents).get(), isEmpty);
     });
 
     test('a coverage of an item that is not there is left out', () async {

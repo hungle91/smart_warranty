@@ -17,6 +17,7 @@ part 'app_database.g.dart';
     Settings,
     Attachments,
     Coverages,
+    ServiceEvents,
     Reminders,
     EntitlementCache,
   ],
@@ -24,7 +25,7 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 8;
+  static const latestSchemaVersion = 9;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -121,6 +122,10 @@ class AppDatabase extends _$AppDatabase {
     if (from >= 6 && from < 8) {
       await m.addColumn(householdMembers, householdMembers.deletedAt);
       await m.addColumn(householdMembers, householdMembers.rev);
+    }
+    if (from < 9) {
+      await m.createTable(serviceEvents);
+      await m.createIndex(idxServiceEventsItemId);
     }
   }
 

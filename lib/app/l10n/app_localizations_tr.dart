@@ -3210,4 +3210,111 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Birlikte gelen aksesuarlar hâlâ çalışıyor';
+
+  @override
+  String get claimTitle => 'Bir şey mi bozuldu?';
+
+  @override
+  String claimRow(String status) {
+    return 'Garanti talebi: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Gönderilmedi';
+
+  @override
+  String get claimStatusSubmitted => 'Gönderildi';
+
+  @override
+  String get claimStatusResolved => 'Tamamlandı';
+
+  @override
+  String get claimStatusRejected => 'Reddedildi';
+
+  @override
+  String get claimCoverTitle => 'Garantisi sürüyor mu?';
+
+  @override
+  String get claimCoverOwn => 'Kendi garantisi kapsamında';
+
+  @override
+  String claimReturnOpen(String date) {
+    return '$date tarihine kadar iade edilebilir';
+  }
+
+  @override
+  String get claimPapersTitle => 'Belgeler';
+
+  @override
+  String get claimPaperHave => 'Var';
+
+  @override
+  String get claimPaperMissing => 'Eksik';
+
+  @override
+  String get claimContactTitle => 'İletişim';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return '$retailer mağazasından alındı';
+  }
+
+  @override
+  String get claimFaultTitle => 'Sorun ne';
+
+  @override
+  String get claimFaultHint => 'Arızayı ve ne zaman olduğunu açıklayın';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Arıza fotoğrafları ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Fotoğraf ekle';
+
+  @override
+  String get kindFaultPhoto => 'Arıza fotoğrafı';
+
+  @override
+  String get claimRecordTitle => 'Talebi kaydet';
+
+  @override
+  String get claimFieldStatus => 'Durum';
+
+  @override
+  String get claimFieldDate => 'Gönderim tarihi';
+
+  @override
+  String get claimFieldReference => 'Kayıt numarası';
+
+  @override
+  String get claimFollowUp => 'Takip etmemi hatırlat';
+
+  @override
+  String get claimFollowUpDate => 'Hatırlatma tarihi';
+
+  @override
+  String get claimFollowUpTitle => 'Garanti talebini takip et';
+
+  @override
+  String get claimMarkSent => 'Gönderildi olarak işaretle';
+
+  @override
+  String get claimSaved => 'Kaydedildi';
+
+  @override
+  String get claimClosedSnack => 'Talep kapatıldı';
+
+  @override
+  String get claimDelete => 'Talebi sil';
+
+  @override
+  String get claimDeleteConfirm =>
+      'Bu talep ve arıza fotoğrafları silinsin mi?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Sorunlu: $text';
+  }
 }

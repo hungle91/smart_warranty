@@ -3098,6 +3098,112 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get checkAccessories => '随附配件仍可使用';
+
+  @override
+  String get claimTitle => '东西坏了？';
+
+  @override
+  String claimRow(String status) {
+    return '保修申请：$status';
+  }
+
+  @override
+  String get claimStatusDraft => '未提交';
+
+  @override
+  String get claimStatusSubmitted => '已提交';
+
+  @override
+  String get claimStatusResolved => '已完成';
+
+  @override
+  String get claimStatusRejected => '被拒绝';
+
+  @override
+  String get claimCoverTitle => '还在保修期内吗？';
+
+  @override
+  String get claimCoverOwn => '在自带保修范围内';
+
+  @override
+  String claimReturnOpen(String date) {
+    return '$date前仍可退货';
+  }
+
+  @override
+  String get claimPapersTitle => '资料';
+
+  @override
+  String get claimPaperHave => '已有';
+
+  @override
+  String get claimPaperMissing => '缺少';
+
+  @override
+  String get claimContactTitle => '联系方式';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return '购于$retailer';
+  }
+
+  @override
+  String get claimFaultTitle => '故障描述';
+
+  @override
+  String get claimFaultHint => '描述故障以及何时出现';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return '故障照片（$count/$max）';
+  }
+
+  @override
+  String get claimAddPhoto => '添加照片';
+
+  @override
+  String get kindFaultPhoto => '故障照片';
+
+  @override
+  String get claimRecordTitle => '记录申请';
+
+  @override
+  String get claimFieldStatus => '状态';
+
+  @override
+  String get claimFieldDate => '提交日期';
+
+  @override
+  String get claimFieldReference => '工单号';
+
+  @override
+  String get claimFollowUp => '提醒我跟进';
+
+  @override
+  String get claimFollowUpDate => '提醒日期';
+
+  @override
+  String get claimFollowUpTitle => '跟进保修申请';
+
+  @override
+  String get claimMarkSent => '标记为已提交';
+
+  @override
+  String get claimSaved => '已保存';
+
+  @override
+  String get claimClosedSnack => '申请已关闭';
+
+  @override
+  String get claimDelete => '删除申请';
+
+  @override
+  String get claimDeleteConfirm => '要删除此申请及其故障照片吗？';
+
+  @override
+  String claimCheckFailed(String text) {
+    return '有问题：$text';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6206,4 +6312,110 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get checkAccessories => '隨附配件仍可使用';
+
+  @override
+  String get claimTitle => '東西壞了？';
+
+  @override
+  String claimRow(String status) {
+    return '保固申請：$status';
+  }
+
+  @override
+  String get claimStatusDraft => '未送出';
+
+  @override
+  String get claimStatusSubmitted => '已送出';
+
+  @override
+  String get claimStatusResolved => '已完成';
+
+  @override
+  String get claimStatusRejected => '被拒絕';
+
+  @override
+  String get claimCoverTitle => '還在保固期內嗎？';
+
+  @override
+  String get claimCoverOwn => '在本身保固範圍內';
+
+  @override
+  String claimReturnOpen(String date) {
+    return '$date前仍可退貨';
+  }
+
+  @override
+  String get claimPapersTitle => '文件';
+
+  @override
+  String get claimPaperHave => '已有';
+
+  @override
+  String get claimPaperMissing => '缺少';
+
+  @override
+  String get claimContactTitle => '聯絡方式';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return '購於$retailer';
+  }
+
+  @override
+  String get claimFaultTitle => '故障描述';
+
+  @override
+  String get claimFaultHint => '描述故障以及何時發生';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return '故障照片（$count/$max）';
+  }
+
+  @override
+  String get claimAddPhoto => '新增照片';
+
+  @override
+  String get kindFaultPhoto => '故障照片';
+
+  @override
+  String get claimRecordTitle => '記錄申請';
+
+  @override
+  String get claimFieldStatus => '狀態';
+
+  @override
+  String get claimFieldDate => '送出日期';
+
+  @override
+  String get claimFieldReference => '案件編號';
+
+  @override
+  String get claimFollowUp => '提醒我追蹤';
+
+  @override
+  String get claimFollowUpDate => '提醒日期';
+
+  @override
+  String get claimFollowUpTitle => '追蹤保固申請';
+
+  @override
+  String get claimMarkSent => '標記為已送出';
+
+  @override
+  String get claimSaved => '已儲存';
+
+  @override
+  String get claimClosedSnack => '申請已結案';
+
+  @override
+  String get claimDelete => '刪除申請';
+
+  @override
+  String get claimDeleteConfirm => '要刪除此申請及其故障照片嗎？';
+
+  @override
+  String claimCheckFailed(String text) {
+    return '有問題：$text';
+  }
 }

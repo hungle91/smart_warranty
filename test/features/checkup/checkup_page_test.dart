@@ -88,11 +88,11 @@ void main() {
           builder: (_, state) =>
               CheckupPage(itemId: state.pathParameters['id']!),
         ),
-        for (final path in ['/attachment/:id', '/item/:id/support'])
-          GoRoute(
-            path: path,
-            builder: (_, state) => Scaffold(body: Text('at ${state.uri}')),
-          ),
+        GoRoute(
+          path: '/item/:id/claim',
+          builder: (_, state) =>
+              Scaffold(body: Text('at ${state.uri}: ${state.extra}')),
+        ),
       ],
     );
     await tester.pumpWidget(
@@ -196,66 +196,25 @@ void main() {
     expect(enabled(tester), isTrue);
   });
 
-  testWidgets('one problem is enough to offer the claim, reminder stays open', (
-    tester,
-  ) async {
-    await pump(
-      tester,
-      item: tv(brand: 'LG'),
-      reminders: [reminder(30, due: toEpochDay(_now))],
-      support: true,
-      contact: SupportContact(
-        brandKey: 'lg',
-        aliases: const [],
-        supportUrl: Uri.parse('https://www.lg.com/vn/support'),
-        phones: const ['1800 1503'],
-        email: null,
-        verifiedOn: DateTime.utc(2026, 11, 1),
-      ),
-      files: [
-        Attachment(
-          id: 'r1',
-          itemId: 'i1',
-          kind: AttachmentKind.receipt,
-          mimeType: 'image/jpeg',
-          fileName: 'r1.jpg',
-          blobPath: 'attachments/r1.enc',
-          sizeBytes: 10,
-          sha256: 'x',
-          source: AttachmentSource.gallery,
-          createdAt: DateTime.utc(2026),
-        ),
-      ],
-    );
+  testWidgets('one problem opens the Claim Assistant with what failed, and '
+      'the reminder stays open', (tester) async {
+    await pump(tester, reminders: [reminder(30, due: toEpochDay(_now))]);
     await tester.tap(find.text('Có vấn đề').first);
+    await tester.pump();
+    await tester.tap(find.text('Có vấn đề').at(2));
     await tester.pump();
     expect(finish(), findsNothing);
-    final claim = find.widgetWithText(FilledButton, 'Yêu cầu bảo hành');
-    await tester.tap(claim);
+    await tester.tap(find.widgetWithText(FilledButton, 'Yêu cầu bảo hành'));
     await tester.pumpAndSettle();
-    expect(find.text('Hỗ trợ hãng'), findsOneWidget);
-    expect(find.textContaining('nơi mua'), findsNothing);
-    await tester.tap(find.text('Gọi 1800 1503'));
-    await tester.pumpAndSettle();
-    expect(launched, hasLength(1));
-
-    await tester.tap(claim);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Mở hóa đơn'));
-    await tester.pumpAndSettle();
-    expect(find.text('at /attachment/r1'), findsOneWidget);
+    expect(
+      find.text(
+        'at /item/i1/claim: '
+        'Không đạt: Màn hình không có điểm chết, sọc hay ố màu\n'
+        'Không đạt: Cổng HDMI và USB nhận thiết bị',
+      ),
+      findsOneWidget,
+    );
     expect(store.saves, 0);
-  });
-
-  testWidgets('without papers or support it points to the seller', (
-    tester,
-  ) async {
-    await pump(tester);
-    await tester.tap(find.text('Có vấn đề').first);
-    await tester.pump();
-    await tester.tap(find.text('Yêu cầu bảo hành'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('nơi mua'), findsOneWidget);
   });
 
   testWidgets('fits a small phone at 200% text in every language', (

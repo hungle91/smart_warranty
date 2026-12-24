@@ -166,6 +166,31 @@ class Coverages extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// One thing that happened to an item after it was bought. Only warranty
+/// claims (`CLAIM`) are written so far; repairs and maintenance add their own
+/// columns when they arrive (design section 4).
+@DataClassName('ServiceEventRow')
+@TableIndex(name: 'idx_service_events_item_id', columns: {#itemId})
+class ServiceEvents extends Table {
+  TextColumn get id => text()();
+  TextColumn get itemId => text().customConstraint(
+    'NOT NULL REFERENCES items(id) ON DELETE CASCADE',
+  )();
+  TextColumn get type => text()();
+  IntColumn get eventDate => integer()();
+  TextColumn get status => text().nullable()();
+  BlobColumn get descriptionEnc => blob().nullable()();
+  BlobColumn get referenceEnc => blob().nullable()();
+  TextColumn get followUpReminderId => text().nullable()();
+  IntColumn get createdAt => integer()();
+  IntColumn get updatedAt => integer()();
+  IntColumn get deletedAt => integer().nullable()();
+  IntColumn get rev => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DataClassName('ReminderRow')
 @TableIndex(name: 'idx_reminders_item_id', columns: {#itemId})
 class Reminders extends Table {

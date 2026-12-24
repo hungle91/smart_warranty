@@ -3218,4 +3218,110 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get checkAccessories => 'साथ मिली एक्सेसरी अब भी काम करती हैं';
+
+  @override
+  String get claimTitle => 'कुछ खराब हो गया?';
+
+  @override
+  String claimRow(String status) {
+    return 'वारंटी दावा: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'भेजा नहीं गया';
+
+  @override
+  String get claimStatusSubmitted => 'भेजा गया';
+
+  @override
+  String get claimStatusResolved => 'पूरा हुआ';
+
+  @override
+  String get claimStatusRejected => 'अस्वीकृत';
+
+  @override
+  String get claimCoverTitle => 'क्या वारंटी अभी बाकी है?';
+
+  @override
+  String get claimCoverOwn => 'इसकी अपनी वारंटी में शामिल';
+
+  @override
+  String claimReturnOpen(String date) {
+    return '$date तक वापस किया जा सकता है';
+  }
+
+  @override
+  String get claimPapersTitle => 'कागज़ात';
+
+  @override
+  String get claimPaperHave => 'मौजूद';
+
+  @override
+  String get claimPaperMissing => 'नहीं है';
+
+  @override
+  String get claimContactTitle => 'संपर्क';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return '$retailer से खरीदा';
+  }
+
+  @override
+  String get claimFaultTitle => 'क्या खराबी है';
+
+  @override
+  String get claimFaultHint => 'खराबी और वह कब होती है, बताएं';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'खराबी की फ़ोटो ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'फ़ोटो जोड़ें';
+
+  @override
+  String get kindFaultPhoto => 'खराबी की फ़ोटो';
+
+  @override
+  String get claimRecordTitle => 'दावा दर्ज करें';
+
+  @override
+  String get claimFieldStatus => 'स्थिति';
+
+  @override
+  String get claimFieldDate => 'भेजने की तारीख';
+
+  @override
+  String get claimFieldReference => 'टिकट नंबर';
+
+  @override
+  String get claimFollowUp => 'मुझे फ़ॉलो-अप की याद दिलाएं';
+
+  @override
+  String get claimFollowUpDate => 'रिमाइंडर की तारीख';
+
+  @override
+  String get claimFollowUpTitle => 'वारंटी दावे का फ़ॉलो-अप करें';
+
+  @override
+  String get claimMarkSent => 'भेजा गया के रूप में चिह्नित करें';
+
+  @override
+  String get claimSaved => 'सहेजा गया';
+
+  @override
+  String get claimClosedSnack => 'दावा बंद किया गया';
+
+  @override
+  String get claimDelete => 'दावा हटाएं';
+
+  @override
+  String get claimDeleteConfirm => 'यह दावा और इसकी खराबी की फ़ोटो हटाएं?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'ठीक नहीं: $text';
+  }
 }

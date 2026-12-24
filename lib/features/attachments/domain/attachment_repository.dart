@@ -7,8 +7,12 @@ abstract interface class AttachmentRepository {
   /// Returns soft-deleted rows too; callers decide what to do with them.
   Future<Result<Attachment>> get(String id);
 
-  /// Live attachments of an item, oldest first.
+  /// Live files of an item itself, oldest first. Those of a service event
+  /// are left out.
   Stream<List<Attachment>> watchByItem(String itemId);
+
+  /// Live files of a service event, oldest first.
+  Stream<List<Attachment>> watchByEvent(String serviceEventId);
 
   /// Each item's product photo ([productPhotoOf]) by item id, for lists of
   /// many items: one query instead of one per item.

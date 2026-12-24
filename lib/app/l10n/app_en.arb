@@ -1976,5 +1976,75 @@
   "checkDamage": "Nothing is cracked, loose or bent",
   "checkMovingParts": "Buttons, locks and moving parts work",
   "checkUnusualSigns": "There is no unusual noise, smell or heat",
-  "checkAccessories": "The accessories that came with it still work"
+  "checkAccessories": "The accessories that came with it still work",
+  "claimTitle": "Something broke?",
+  "claimRow": "Warranty claim: {status}",
+  "@claimRow": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "claimStatusDraft": "Not sent",
+  "claimStatusSubmitted": "Sent",
+  "claimStatusResolved": "Done",
+  "claimStatusRejected": "Rejected",
+  "claimCoverTitle": "Is it still covered?",
+  "claimCoverOwn": "Covered by its own warranty",
+  "claimReturnOpen": "Can still be returned until {date}",
+  "@claimReturnOpen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "claimPapersTitle": "Papers",
+  "claimPaperHave": "Ready",
+  "claimPaperMissing": "Missing",
+  "claimContactTitle": "Contact",
+  "claimContactSeller": "Bought at {retailer}",
+  "@claimContactSeller": {
+    "placeholders": {
+      "retailer": {
+        "type": "String"
+      }
+    }
+  },
+  "claimFaultTitle": "What is wrong",
+  "claimFaultHint": "Describe the fault and when it happens",
+  "claimFaultPhotos": "Fault photos ({count}/{max})",
+  "@claimFaultPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "claimAddPhoto": "Add a photo",
+  "kindFaultPhoto": "Fault photo",
+  "claimRecordTitle": "Record the claim",
+  "claimFieldStatus": "Status",
+  "claimFieldDate": "Date sent",
+  "claimFieldReference": "Ticket number",
+  "claimFollowUp": "Remind me to follow up",
+  "claimFollowUpDate": "Reminder date",
+  "claimFollowUpTitle": "Follow up on the warranty claim",
+  "claimMarkSent": "Mark as sent",
+  "claimSaved": "Saved",
+  "claimClosedSnack": "Claim closed",
+  "claimDelete": "Delete claim",
+  "claimDeleteConfirm": "Delete this claim and its fault photos?",
+  "claimCheckFailed": "Not OK: {text}",
+  "@claimCheckFailed": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
 }

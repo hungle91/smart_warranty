@@ -3248,4 +3248,110 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Dołączone akcesoria nadal działają';
+
+  @override
+  String get claimTitle => 'Coś się zepsuło?';
+
+  @override
+  String claimRow(String status) {
+    return 'Zgłoszenie gwarancyjne: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Niewysłane';
+
+  @override
+  String get claimStatusSubmitted => 'Wysłane';
+
+  @override
+  String get claimStatusResolved => 'Zakończone';
+
+  @override
+  String get claimStatusRejected => 'Odrzucone';
+
+  @override
+  String get claimCoverTitle => 'Czy gwarancja jeszcze obowiązuje?';
+
+  @override
+  String get claimCoverOwn => 'Objęte własną gwarancją';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Zwrot możliwy do $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Dokumenty';
+
+  @override
+  String get claimPaperHave => 'Jest';
+
+  @override
+  String get claimPaperMissing => 'Brak';
+
+  @override
+  String get claimContactTitle => 'Kontakt';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Kupiono w $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Co nie działa';
+
+  @override
+  String get claimFaultHint => 'Opisz usterkę i kiedy występuje';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Zdjęcia usterki ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Dodaj zdjęcie';
+
+  @override
+  String get kindFaultPhoto => 'Zdjęcie usterki';
+
+  @override
+  String get claimRecordTitle => 'Zapisz zgłoszenie';
+
+  @override
+  String get claimFieldStatus => 'Status';
+
+  @override
+  String get claimFieldDate => 'Data wysłania';
+
+  @override
+  String get claimFieldReference => 'Numer zgłoszenia';
+
+  @override
+  String get claimFollowUp => 'Przypomnij mi o sprawdzeniu';
+
+  @override
+  String get claimFollowUpDate => 'Data przypomnienia';
+
+  @override
+  String get claimFollowUpTitle => 'Sprawdzić zgłoszenie gwarancyjne';
+
+  @override
+  String get claimMarkSent => 'Oznacz jako wysłane';
+
+  @override
+  String get claimSaved => 'Zapisano';
+
+  @override
+  String get claimClosedSnack => 'Zgłoszenie zamknięte';
+
+  @override
+  String get claimDelete => 'Usuń zgłoszenie';
+
+  @override
+  String get claimDeleteConfirm => 'Usunąć to zgłoszenie i zdjęcia usterki?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Nie w porządku: $text';
+  }
 }

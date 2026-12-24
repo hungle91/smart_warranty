@@ -3224,4 +3224,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkAccessories => 'الملحقات المرفقة ما زالت تعمل';
+
+  @override
+  String get claimTitle => 'هل تعطّل شيء؟';
+
+  @override
+  String claimRow(String status) {
+    return 'مطالبة الضمان: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'لم تُرسل';
+
+  @override
+  String get claimStatusSubmitted => 'أُرسلت';
+
+  @override
+  String get claimStatusResolved => 'انتهت';
+
+  @override
+  String get claimStatusRejected => 'مرفوضة';
+
+  @override
+  String get claimCoverTitle => 'هل ما زال الضمان ساريًا؟';
+
+  @override
+  String get claimCoverOwn => 'مشمول بضمانه الأصلي';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'يمكن إرجاعه حتى $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'المستندات';
+
+  @override
+  String get claimPaperHave => 'متوفر';
+
+  @override
+  String get claimPaperMissing => 'ناقص';
+
+  @override
+  String get claimContactTitle => 'التواصل';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'تم الشراء من $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'ما العطل';
+
+  @override
+  String get claimFaultHint => 'صف العطل ومتى يحدث';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'صور العطل ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'إضافة صورة';
+
+  @override
+  String get kindFaultPhoto => 'صورة العطل';
+
+  @override
+  String get claimRecordTitle => 'تسجيل المطالبة';
+
+  @override
+  String get claimFieldStatus => 'الحالة';
+
+  @override
+  String get claimFieldDate => 'تاريخ الإرسال';
+
+  @override
+  String get claimFieldReference => 'رقم الطلب';
+
+  @override
+  String get claimFollowUp => 'ذكّرني بالمتابعة';
+
+  @override
+  String get claimFollowUpDate => 'تاريخ التذكير';
+
+  @override
+  String get claimFollowUpTitle => 'متابعة مطالبة الضمان';
+
+  @override
+  String get claimMarkSent => 'وضع علامة «أُرسلت»';
+
+  @override
+  String get claimSaved => 'تم الحفظ';
+
+  @override
+  String get claimClosedSnack => 'أُغلقت المطالبة';
+
+  @override
+  String get claimDelete => 'حذف المطالبة';
+
+  @override
+  String get claimDeleteConfirm => 'هل تريد حذف هذه المطالبة وصور العطل؟';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'غير سليم: $text';
+  }
 }

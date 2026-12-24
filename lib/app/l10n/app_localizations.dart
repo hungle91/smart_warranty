@@ -5500,6 +5500,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The accessories that came with it still work'**
   String get checkAccessories;
+
+  /// No description provided for @claimTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something broke?'**
+  String get claimTitle;
+
+  /// No description provided for @claimRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty claim: {status}'**
+  String claimRow(String status);
+
+  /// No description provided for @claimStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get claimStatusDraft;
+
+  /// No description provided for @claimStatusSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get claimStatusSubmitted;
+
+  /// No description provided for @claimStatusResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get claimStatusResolved;
+
+  /// No description provided for @claimStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get claimStatusRejected;
+
+  /// No description provided for @claimCoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it still covered?'**
+  String get claimCoverTitle;
+
+  /// No description provided for @claimCoverOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered by its own warranty'**
+  String get claimCoverOwn;
+
+  /// No description provided for @claimReturnOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Can still be returned until {date}'**
+  String claimReturnOpen(String date);
+
+  /// No description provided for @claimPapersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get claimPapersTitle;
+
+  /// No description provided for @claimPaperHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get claimPaperHave;
+
+  /// No description provided for @claimPaperMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get claimPaperMissing;
+
+  /// No description provided for @claimContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get claimContactTitle;
+
+  /// No description provided for @claimContactSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought at {retailer}'**
+  String claimContactSeller(String retailer);
+
+  /// No description provided for @claimFaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong'**
+  String get claimFaultTitle;
+
+  /// No description provided for @claimFaultHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the fault and when it happens'**
+  String get claimFaultHint;
+
+  /// No description provided for @claimFaultPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Fault photos ({count}/{max})'**
+  String claimFaultPhotos(int count, int max);
+
+  /// No description provided for @claimAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get claimAddPhoto;
+
+  /// No description provided for @kindFaultPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Fault photo'**
+  String get kindFaultPhoto;
+
+  /// No description provided for @claimRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the claim'**
+  String get claimRecordTitle;
+
+  /// No description provided for @claimFieldStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get claimFieldStatus;
+
+  /// No description provided for @claimFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date sent'**
+  String get claimFieldDate;
+
+  /// No description provided for @claimFieldReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket number'**
+  String get claimFieldReference;
+
+  /// No description provided for @claimFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to follow up'**
+  String get claimFollowUp;
+
+  /// No description provided for @claimFollowUpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder date'**
+  String get claimFollowUpDate;
+
+  /// No description provided for @claimFollowUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up on the warranty claim'**
+  String get claimFollowUpTitle;
+
+  /// No description provided for @claimMarkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get claimMarkSent;
+
+  /// No description provided for @claimSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get claimSaved;
+
+  /// No description provided for @claimClosedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim closed'**
+  String get claimClosedSnack;
+
+  /// No description provided for @claimDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete claim'**
+  String get claimDelete;
+
+  /// No description provided for @claimDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this claim and its fault photos?'**
+  String get claimDeleteConfirm;
+
+  /// No description provided for @claimCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not OK: {text}'**
+  String claimCheckFailed(String text);
 }
 
 class _AppLocalizationsDelegate

@@ -37,6 +37,7 @@ const _keyFields = {
   'reminders': 'id',
   'attachments': 'id',
   'coverages': 'id',
+  'service_events': 'id',
   'settings': 'key',
 };
 
@@ -45,6 +46,7 @@ final _checks = <String, bool Function(Map<String, dynamic>)>{
   'reminders': _reminderOk,
   'attachments': _attachmentOk,
   'coverages': _coverageOk,
+  'service_events': _eventOk,
   'household_members': _memberOk,
 };
 
@@ -123,6 +125,18 @@ bool _coverageOk(Map<String, dynamic> j) {
       row.kind.isNotEmpty &&
       row.endDate >= row.startDate &&
       (row.costMinor ?? 0) >= 0;
+}
+
+/// An unknown type or status stays, for the same reason as a coverage kind.
+bool _eventOk(Map<String, dynamic> j) {
+  if (!_dayInRange(j['eventDate']) ||
+      ![j['createdAt'], j['updatedAt'], j['deletedAt']].every(_timeInRange)) {
+    return false;
+  }
+  final row = ServiceEventRow.fromJson(j);
+  return isUuid(row.id) &&
+      row.type.isNotEmpty &&
+      [j['description'], j['reference']].every((v) => v == null || v is String);
 }
 
 bool _memberOk(Map<String, dynamic> j) =>

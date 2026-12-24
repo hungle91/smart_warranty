@@ -3222,4 +3222,110 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Aksesori yang disertakan masih berfungsi';
+
+  @override
+  String get claimTitle => 'Ada yang rosak?';
+
+  @override
+  String claimRow(String status) {
+    return 'Tuntutan waranti: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Belum dihantar';
+
+  @override
+  String get claimStatusSubmitted => 'Dihantar';
+
+  @override
+  String get claimStatusResolved => 'Selesai';
+
+  @override
+  String get claimStatusRejected => 'Ditolak';
+
+  @override
+  String get claimCoverTitle => 'Masih dalam waranti?';
+
+  @override
+  String get claimCoverOwn => 'Dilindungi waranti item ini';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Masih boleh dipulangkan hingga $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Dokumen';
+
+  @override
+  String get claimPaperHave => 'Ada';
+
+  @override
+  String get claimPaperMissing => 'Tiada';
+
+  @override
+  String get claimContactTitle => 'Hubungi';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Dibeli di $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Apa yang rosak';
+
+  @override
+  String get claimFaultHint => 'Terangkan kerosakan dan bila ia berlaku';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Foto kerosakan ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Tambah foto';
+
+  @override
+  String get kindFaultPhoto => 'Foto kerosakan';
+
+  @override
+  String get claimRecordTitle => 'Rekod tuntutan';
+
+  @override
+  String get claimFieldStatus => 'Status';
+
+  @override
+  String get claimFieldDate => 'Tarikh dihantar';
+
+  @override
+  String get claimFieldReference => 'Nombor tiket';
+
+  @override
+  String get claimFollowUp => 'Ingatkan saya untuk susulan';
+
+  @override
+  String get claimFollowUpDate => 'Tarikh peringatan';
+
+  @override
+  String get claimFollowUpTitle => 'Susuli tuntutan waranti';
+
+  @override
+  String get claimMarkSent => 'Tandakan sebagai dihantar';
+
+  @override
+  String get claimSaved => 'Disimpan';
+
+  @override
+  String get claimClosedSnack => 'Tuntutan ditutup';
+
+  @override
+  String get claimDelete => 'Padam tuntutan';
+
+  @override
+  String get claimDeleteConfirm => 'Padam tuntutan ini dan foto kerosakannya?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Bermasalah: $text';
+  }
 }

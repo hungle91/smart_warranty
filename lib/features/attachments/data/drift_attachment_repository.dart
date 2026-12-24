@@ -58,9 +58,18 @@ class DriftAttachmentRepository implements AttachmentRepository {
   }
 
   @override
-  Stream<List<Attachment>> watchByItem(String itemId) {
+  Stream<List<Attachment>> watchByItem(String itemId) =>
+      _watch((t) => t.itemId.equals(itemId) & t.serviceEventId.isNull());
+
+  @override
+  Stream<List<Attachment>> watchByEvent(String serviceEventId) =>
+      _watch((t) => t.serviceEventId.equals(serviceEventId));
+
+  Stream<List<Attachment>> _watch(
+    Expression<bool> Function($AttachmentsTable t) owner,
+  ) {
     final query = _db.select(_db.attachments)
-      ..where((t) => t.itemId.equals(itemId) & t.deletedAt.isNull())
+      ..where((t) => owner(t) & t.deletedAt.isNull())
       ..orderBy([
         (t) => OrderingTerm.asc(t.createdAt),
         (t) => OrderingTerm.asc(t.id),
@@ -74,6 +83,7 @@ class DriftAttachmentRepository implements AttachmentRepository {
       ..where(
         (t) =>
             t.kind.equals(AttachmentKind.photo.code) &
+            t.serviceEventId.isNull() &
             t.mimeType.equals('application/pdf').not() &
             t.deletedAt.isNull(),
       )

@@ -3172,4 +3172,110 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get checkAccessories => 'Phụ kiện đi kèm còn dùng được';
+
+  @override
+  String get claimTitle => 'Đồ hỏng?';
+
+  @override
+  String claimRow(String status) {
+    return 'Yêu cầu bảo hành: $status';
+  }
+
+  @override
+  String get claimStatusDraft => 'Chưa gửi';
+
+  @override
+  String get claimStatusSubmitted => 'Đã gửi';
+
+  @override
+  String get claimStatusResolved => 'Đã xong';
+
+  @override
+  String get claimStatusRejected => 'Bị từ chối';
+
+  @override
+  String get claimCoverTitle => 'Còn bảo hành không?';
+
+  @override
+  String get claimCoverOwn => 'Đang trong bảo hành chính';
+
+  @override
+  String claimReturnOpen(String date) {
+    return 'Còn đổi trả được đến $date';
+  }
+
+  @override
+  String get claimPapersTitle => 'Giấy tờ';
+
+  @override
+  String get claimPaperHave => 'Đã có';
+
+  @override
+  String get claimPaperMissing => 'Còn thiếu';
+
+  @override
+  String get claimContactTitle => 'Liên hệ';
+
+  @override
+  String claimContactSeller(String retailer) {
+    return 'Mua tại $retailer';
+  }
+
+  @override
+  String get claimFaultTitle => 'Mô tả lỗi';
+
+  @override
+  String get claimFaultHint => 'Mô tả lỗi và khi nào xảy ra';
+
+  @override
+  String claimFaultPhotos(int count, int max) {
+    return 'Ảnh lỗi ($count/$max)';
+  }
+
+  @override
+  String get claimAddPhoto => 'Thêm ảnh';
+
+  @override
+  String get kindFaultPhoto => 'Ảnh lỗi';
+
+  @override
+  String get claimRecordTitle => 'Ghi lại yêu cầu';
+
+  @override
+  String get claimFieldStatus => 'Trạng thái';
+
+  @override
+  String get claimFieldDate => 'Ngày gửi';
+
+  @override
+  String get claimFieldReference => 'Mã phiếu';
+
+  @override
+  String get claimFollowUp => 'Nhắc tôi theo dõi';
+
+  @override
+  String get claimFollowUpDate => 'Ngày nhắc';
+
+  @override
+  String get claimFollowUpTitle => 'Theo dõi yêu cầu bảo hành';
+
+  @override
+  String get claimMarkSent => 'Đánh dấu đã gửi';
+
+  @override
+  String get claimSaved => 'Đã lưu';
+
+  @override
+  String get claimClosedSnack => 'Đã đóng yêu cầu';
+
+  @override
+  String get claimDelete => 'Xóa yêu cầu';
+
+  @override
+  String get claimDeleteConfirm => 'Xóa yêu cầu này và ảnh lỗi của nó?';
+
+  @override
+  String claimCheckFailed(String text) {
+    return 'Không đạt: $text';
+  }
 }
