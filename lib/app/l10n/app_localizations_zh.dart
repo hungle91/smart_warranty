@@ -2859,6 +2859,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => '添加其他房间';
+
+  @override
+  String get sameReceiptTitle => '添加同一收据的物品';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return '$name的价格';
+  }
+
+  @override
+  String get sameReceiptPriceHint => '这可能是收据总额。请改为该物品单独的价格。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5728,4 +5739,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get sweepAnotherRoom => '新增其他房間';
+
+  @override
+  String get sameReceiptTitle => '新增同一收據的物品';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return '$name的價格';
+  }
+
+  @override
+  String get sameReceiptPriceHint => '這可能是收據總額。請改為該物品單獨的價格。';
 }

@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{{count} सामान जोड़े गए}}",
   "sweepMissing": "{count, plural, other{{count} सामान की वारंटी अभी दर्ज नहीं है। खत्म होने से पहले याद दिलाने के लिए इसे जोड़ें।}}",
   "sweepHome": "होम पर जाएँ",
-  "sweepAnotherRoom": "दूसरा कमरा जोड़ें"
+  "sweepAnotherRoom": "दूसरा कमरा जोड़ें",
+  "sameReceiptTitle": "इसी रसीद का सामान जोड़ें",
+  "sameReceiptPriceOf": "{name} की कीमत",
+  "sameReceiptPriceHint": "यह रसीद का कुल योग हो सकता है। इसे बदलकर सिर्फ़ इस सामान की कीमत डालें।"
 }

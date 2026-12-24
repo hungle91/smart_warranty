@@ -3043,4 +3043,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Nog een kamer toevoegen';
+
+  @override
+  String get sameReceiptTitle => 'Item van deze bon toevoegen';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Prijs van $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Dit is mogelijk het totaal van de bon. Wijzig het in de prijs van alleen dit item.';
 }

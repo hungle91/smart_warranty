@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{물품 {count}개 추가됨}}",
   "sweepMissing": "{count, plural, other{물품 {count}개에 보증이 없습니다. 만료 전에 알림을 받으려면 추가하세요.}}",
   "sweepHome": "홈으로",
-  "sweepAnotherRoom": "다른 방 추가"
+  "sweepAnotherRoom": "다른 방 추가",
+  "sameReceiptTitle": "같은 영수증의 물품 추가",
+  "sameReceiptPriceOf": "{name} 가격",
+  "sameReceiptPriceHint": "영수증 합계일 수 있습니다. 이 물품만의 가격으로 바꿔 주세요."
 }

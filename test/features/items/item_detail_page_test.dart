@@ -225,6 +225,12 @@ void main() {
               Scaffold(body: Text('support ${state.pathParameters['id']}')),
         ),
         GoRoute(
+          path: '/item/:id/same-receipt',
+          builder: (_, state) => Scaffold(
+            body: Text('same receipt ${state.pathParameters['id']}'),
+          ),
+        ),
+        GoRoute(
           path: '/attachment/:id',
           builder: (context, state) =>
               Scaffold(body: Text('viewer ${state.pathParameters['id']}')),
@@ -582,6 +588,19 @@ void main() {
       expect(find.text('viewer r1'), findsOneWidget);
     });
 
+    testWidgets('offers to add the other items of the receipt', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        files: {
+          'i1': [att('r1', AttachmentKind.receipt, pdf: true)],
+        },
+      );
+      await tester.tap(find.text('Thêm món cùng hóa đơn'));
+      await tester.pumpAndSettle();
+      expect(find.text('same receipt i1'), findsOneWidget);
+    });
+
     testWidgets('is hidden without a receipt', (tester) async {
       await pumpDetail(
         tester,
@@ -591,6 +610,7 @@ void main() {
         },
       );
       expect(find.text('Mở hóa đơn'), findsNothing);
+      expect(find.text('Thêm món cùng hóa đơn'), findsNothing);
     });
   });
 

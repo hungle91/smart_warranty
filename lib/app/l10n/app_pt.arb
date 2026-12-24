@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, =1{1 item adicionado} other{{count} itens adicionados}}",
   "sweepMissing": "{count, plural, =1{1 item ainda não tem garantia. Adicione-a para receber um lembrete antes do vencimento.} other{{count} itens ainda não têm garantia. Adicione-a para receber um lembrete antes do vencimento.}}",
   "sweepHome": "Ir para o Início",
-  "sweepAnotherRoom": "Adicionar outro cômodo"
+  "sweepAnotherRoom": "Adicionar outro cômodo",
+  "sameReceiptTitle": "Adicionar item deste recibo",
+  "sameReceiptPriceOf": "Preço de {name}",
+  "sameReceiptPriceHint": "Este pode ser o total do recibo. Altere para o preço apenas deste item."
 }

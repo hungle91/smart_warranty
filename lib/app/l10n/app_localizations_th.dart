@@ -2948,4 +2948,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'เพิ่มห้องอื่น';
+
+  @override
+  String get sameReceiptTitle => 'เพิ่มรายการจากใบเสร็จนี้';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'ราคาของ $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'นี่อาจเป็นยอดรวมของใบเสร็จ โปรดแก้เป็นราคาของชิ้นนี้เท่านั้น';
 }

@@ -3039,4 +3039,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Adicionar outro cômodo';
+
+  @override
+  String get sameReceiptTitle => 'Adicionar item deste recibo';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Preço de $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Este pode ser o total do recibo. Altere para o preço apenas deste item.';
 }

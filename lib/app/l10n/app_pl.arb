@@ -847,5 +847,8 @@
   "sweepAdded": "Dodane przedmioty: {count}",
   "sweepMissing": "Przedmioty bez gwarancji: {count}. Uzupełnij ją, aby dostać przypomnienie przed jej końcem.",
   "sweepHome": "Przejdź do ekranu Start",
-  "sweepAnotherRoom": "Dodaj kolejny pokój"
+  "sweepAnotherRoom": "Dodaj kolejny pokój",
+  "sameReceiptTitle": "Dodaj przedmiot z tego paragonu",
+  "sameReceiptPriceOf": "Cena: {name}",
+  "sameReceiptPriceHint": "To może być suma z paragonu. Zmień ją na cenę samego przedmiotu."
 }

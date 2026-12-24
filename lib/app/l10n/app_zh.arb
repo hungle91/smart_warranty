@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{已添加 {count} 件物品}}",
   "sweepMissing": "{count, plural, other{{count} 件物品还没有保修。补充后可在到期前收到提醒。}}",
   "sweepHome": "返回首页",
-  "sweepAnotherRoom": "添加其他房间"
+  "sweepAnotherRoom": "添加其他房间",
+  "sameReceiptTitle": "添加同一收据的物品",
+  "sameReceiptPriceOf": "{name}的价格",
+  "sameReceiptPriceHint": "这可能是收据总额。请改为该物品单独的价格。"
 }

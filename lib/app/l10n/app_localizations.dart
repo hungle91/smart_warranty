@@ -5104,6 +5104,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add another room'**
   String get sweepAnotherRoom;
+
+  /// No description provided for @sameReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item from this receipt'**
+  String get sameReceiptTitle;
+
+  /// No description provided for @sameReceiptPriceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of {name}'**
+  String sameReceiptPriceOf(String name);
+
+  /// No description provided for @sameReceiptPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This may be the receipt total. Change it to the price of this item alone.'**
+  String get sameReceiptPriceHint;
 }
 
 class _AppLocalizationsDelegate

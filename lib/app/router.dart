@@ -22,6 +22,7 @@ import '../features/scan/presentation/code_scan_page.dart';
 import '../features/scan/presentation/scan_review_page.dart';
 import '../features/items/presentation/recently_deleted_page.dart';
 import '../features/items/presentation/room_sweep_page.dart';
+import '../features/items/presentation/same_receipt_page.dart';
 import '../features/onboarding/presentation/onboarding_page.dart';
 import '../features/onboarding/providers.dart';
 import '../features/legal/domain/legal_doc.dart';
@@ -216,6 +217,11 @@ GoRouter createRouter({
         },
         created: state.uri.queryParameters['created'] == '1',
       ),
+    ),
+    _reading(
+      path: '/item/:id/same-receipt',
+      builder: (context, state) =>
+          SameReceiptPage(itemId: state.pathParameters['id']!),
     ),
     _reading(
       path: '/item/:id/reminders',

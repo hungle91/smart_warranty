@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{{count} item ditambah}}",
   "sweepMissing": "{count, plural, other{{count} item belum ada waranti. Tambahkannya untuk diingatkan sebelum tamat tempoh.}}",
   "sweepHome": "Ke Utama",
-  "sweepAnotherRoom": "Tambah bilik lain"
+  "sweepAnotherRoom": "Tambah bilik lain",
+  "sameReceiptTitle": "Tambah item daripada resit ini",
+  "sameReceiptPriceOf": "Harga {name}",
+  "sameReceiptPriceHint": "Ini mungkin jumlah resit. Tukar kepada harga item ini sahaja."
 }

@@ -2973,4 +2973,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'दूसरा कमरा जोड़ें';
+
+  @override
+  String get sameReceiptTitle => 'इसी रसीद का सामान जोड़ें';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return '$name की कीमत';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'यह रसीद का कुल योग हो सकता है। इसे बदलकर सिर्फ़ इस सामान की कीमत डालें।';
 }

@@ -3024,4 +3024,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Dodaj kolejny pokój';
+
+  @override
+  String get sameReceiptTitle => 'Dodaj przedmiot z tego paragonu';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return 'Cena: $name';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'To może być suma z paragonu. Zmień ją na cenę samego przedmiotu.';
 }

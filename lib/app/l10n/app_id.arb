@@ -847,5 +847,8 @@
   "sweepAdded": "{count, plural, other{{count} barang ditambahkan}}",
   "sweepMissing": "{count, plural, other{{count} barang belum punya garansi. Tambahkan agar diingatkan sebelum habis.}}",
   "sweepHome": "Ke Beranda",
-  "sweepAnotherRoom": "Tambah ruangan lain"
+  "sweepAnotherRoom": "Tambah ruangan lain",
+  "sameReceiptTitle": "Tambah barang dari struk ini",
+  "sameReceiptPriceOf": "Harga {name}",
+  "sameReceiptPriceHint": "Ini mungkin total struk. Ubah menjadi harga barang ini saja."
 }

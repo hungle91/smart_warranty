@@ -2964,4 +2964,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sweepAnotherRoom => 'Başka oda ekle';
+
+  @override
+  String get sameReceiptTitle => 'Bu fişten eşya ekle';
+
+  @override
+  String sameReceiptPriceOf(String name) {
+    return '$name fiyatı';
+  }
+
+  @override
+  String get sameReceiptPriceHint =>
+      'Bu, fişin toplamı olabilir. Yalnızca bu eşyanın fiyatıyla değiştirin.';
 }
