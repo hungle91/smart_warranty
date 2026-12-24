@@ -2960,4 +2960,35 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'นี่อาจเป็นยอดรวมของใบเสร็จ โปรดแก้เป็นราคาของชิ้นนี้เท่านั้น';
+
+  @override
+  String get scanLabelAction => 'สแกนฉลากเครื่อง';
+
+  @override
+  String get readAgainAction => 'อ่านอีกครั้ง';
+
+  @override
+  String get readSheetTitle => 'รายละเอียดที่พบ';
+
+  @override
+  String get readCheckHint =>
+      'เทียบรหัสแต่ละตัวกับต้นฉบับ: 0 กับ O และ 1 กับ I สับสนได้ง่าย';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'ที่บันทึกไว้: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'ยอดรวมในใบเสร็จ';
+
+  @override
+  String get readApply => 'นำไปใช้';
+
+  @override
+  String get readNothing =>
+      'อ่านรายละเอียดไม่ได้ ภาพที่คมชัดและถ่ายใกล้จะได้ผลดีที่สุด';
+
+  @override
+  String get readNothingNew => 'ไม่มีอะไรใหม่: รายละเอียดเหล่านี้บันทึกไว้แล้ว';
 }

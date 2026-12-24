@@ -1328,5 +1328,14 @@
   "sweepAnotherRoom": "Thêm phòng khác",
   "sameReceiptTitle": "Thêm món cùng hóa đơn",
   "sameReceiptPriceOf": "Giá của {name}",
-  "sameReceiptPriceHint": "Giá này có thể là tổng hóa đơn. Hãy sửa thành giá riêng của món này."
+  "sameReceiptPriceHint": "Giá này có thể là tổng hóa đơn. Hãy sửa thành giá riêng của món này.",
+  "scanLabelAction": "Quét nhãn máy",
+  "readAgainAction": "Đọc lại",
+  "readSheetTitle": "Thông tin đọc được",
+  "readCheckHint": "So từng mã với bản in: 0 và O, 1 và I rất dễ nhầm.",
+  "readCurrentValue": "Hiện có: {value}",
+  "readReceiptTotal": "Tổng hóa đơn",
+  "readApply": "Áp dụng",
+  "readNothing": "Không đọc được thông tin nào. Ảnh rõ nét, chụp gần sẽ dễ đọc hơn.",
+  "readNothingNew": "Không có gì mới: các thông tin này đã được lưu."
 }

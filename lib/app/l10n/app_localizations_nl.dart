@@ -3055,4 +3055,36 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Dit is mogelijk het totaal van de bon. Wijzig het in de prijs van alleen dit item.';
+
+  @override
+  String get scanLabelAction => 'Apparaatlabel scannen';
+
+  @override
+  String get readAgainAction => 'Opnieuw lezen';
+
+  @override
+  String get readSheetTitle => 'Gevonden gegevens';
+
+  @override
+  String get readCheckHint =>
+      'Vergelijk elke code met het origineel: 0 en O, 1 en I zijn makkelijk te verwarren.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Opgeslagen: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Totaal van de bon';
+
+  @override
+  String get readApply => 'Toepassen';
+
+  @override
+  String get readNothing =>
+      'Er konden geen gegevens worden gelezen. Een scherpe foto van dichtbij werkt het best.';
+
+  @override
+  String get readNothingNew =>
+      'Niets nieuws: deze gegevens zijn al opgeslagen.';
 }

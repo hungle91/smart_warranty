@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Weiteren Raum hinzufügen",
   "sameReceiptTitle": "Gegenstand vom selben Beleg",
   "sameReceiptPriceOf": "Preis von {name}",
-  "sameReceiptPriceHint": "Das ist möglicherweise die Gesamtsumme des Belegs. Ändern Sie sie in den Preis dieses einzelnen Gegenstands."
+  "sameReceiptPriceHint": "Das ist möglicherweise die Gesamtsumme des Belegs. Ändern Sie sie in den Preis dieses einzelnen Gegenstands.",
+  "scanLabelAction": "Typenschild scannen",
+  "readAgainAction": "Erneut lesen",
+  "readSheetTitle": "Gefundene Angaben",
+  "readCheckHint": "Vergleichen Sie jeden Code mit dem Original: 0 und O, 1 und I werden leicht verwechselt.",
+  "readCurrentValue": "Gespeichert: {value}",
+  "readReceiptTotal": "Gesamtbetrag des Belegs",
+  "readApply": "Übernehmen",
+  "readNothing": "Es konnten keine Angaben gelesen werden. Am besten klappt es mit einem scharfen Foto aus der Nähe.",
+  "readNothingNew": "Nichts Neues: Diese Angaben sind bereits gespeichert."
 }

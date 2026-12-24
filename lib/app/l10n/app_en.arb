@@ -1875,5 +1875,21 @@
       }
     }
   },
-  "sameReceiptPriceHint": "This may be the receipt total. Change it to the price of this item alone."
+  "sameReceiptPriceHint": "This may be the receipt total. Change it to the price of this item alone.",
+  "scanLabelAction": "Scan device label",
+  "readAgainAction": "Read again",
+  "readSheetTitle": "Details found",
+  "readCheckHint": "Compare each code with the label: 0 and O, 1 and I are easy to mix up.",
+  "readCurrentValue": "Saved now: {value}",
+  "@readCurrentValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "readReceiptTotal": "Receipt total",
+  "readApply": "Apply",
+  "readNothing": "No details could be read. A sharp, close-up photo works best.",
+  "readNothingNew": "Nothing new: these details are already saved."
 }

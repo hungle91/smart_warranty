@@ -184,7 +184,12 @@ class ScanReviewController extends Notifier<ScanReviewState> {
         ReceiptField.invoiceNo => out.copyWith(invoiceNo: m.invoiceNo ?? ''),
         ReceiptField.retailer => out.copyWith(retailer: m.retailer ?? ''),
         ReceiptField.purchaseDate => out.copyWith(purchaseDate: m.purchaseDate),
-        ReceiptField.price => _withPrice(out, m.price!),
+        ReceiptField.price => withReceiptValue(
+          out,
+          field,
+          m.price!,
+          args.form.locale,
+        ),
         ReceiptField.warranty => out,
       };
     }
@@ -200,35 +205,26 @@ class ScanReviewController extends Notifier<ScanReviewState> {
     return {for (final f in fields) f: receiptValueOf(f, v)};
   }
 
-  ItemFormValues _withPrice(ItemFormValues v, Money price) => v.copyWith(
-    priceText: formatMinor(price.minor, price.currency, args.form.locale),
-    currency: price.currency,
-  );
-
-  ItemFormValues _withMonths(ItemFormValues v, int months) =>
-      v.copyWith(mode: WarrantyMode.months, monthsText: '$months');
-
   void acceptHint(WarrantyHint hint) {
-    _form.update((v) => _withMonths(v, hint.months));
+    _form.update(
+      (v) => withReceiptValue(
+        v,
+        ReceiptField.warranty,
+        hint.months,
+        args.form.locale,
+      ),
+    );
     state = state.copyWith(clearHint: true);
   }
 
   void acceptProposal(FieldProposal proposal) {
-    final value = proposal.fromReceipt;
     _form.update(
-      (v) => switch (proposal.field) {
-        ReceiptField.name => v.copyWith(name: value as String),
-        ReceiptField.brand => v.copyWith(brand: value as String),
-        ReceiptField.model => v.copyWith(model: value as String),
-        ReceiptField.serial => v.copyWith(serial: value as String),
-        ReceiptField.invoiceNo => v.copyWith(invoiceNo: value as String),
-        ReceiptField.retailer => v.copyWith(retailer: value as String),
-        ReceiptField.purchaseDate => v.copyWith(
-          purchaseDate: value as DateTime,
-        ),
-        ReceiptField.price => _withPrice(v, value as Money),
-        ReceiptField.warranty => _withMonths(v, value as int),
-      },
+      (v) => withReceiptValue(
+        v,
+        proposal.field,
+        proposal.fromReceipt,
+        args.form.locale,
+      ),
     );
     state = state.copyWith(
       proposals: [
@@ -255,4 +251,30 @@ Object receiptValueOf(ReceiptField field, ItemFormValues v) => switch (field) {
   ReceiptField.price => (v.priceText, v.currency),
   ReceiptField.warranty =>
     v.mode == WarrantyMode.until ? 'until' : v.monthsText,
+};
+
+/// [v] with [value] typed into [field].
+ItemFormValues withReceiptValue(
+  ItemFormValues v,
+  ReceiptField field,
+  Object value,
+  String locale,
+) => switch (field) {
+  ReceiptField.name => v.copyWith(name: value as String),
+  ReceiptField.brand => v.copyWith(brand: value as String),
+  ReceiptField.model => v.copyWith(model: value as String),
+  ReceiptField.serial => v.copyWith(serial: value as String),
+  ReceiptField.invoiceNo => v.copyWith(invoiceNo: value as String),
+  ReceiptField.retailer => v.copyWith(retailer: value as String),
+  ReceiptField.purchaseDate => v.copyWith(purchaseDate: value as DateTime),
+  ReceiptField.price => switch (value as Money) {
+    final price => v.copyWith(
+      priceText: formatMinor(price.minor, price.currency, locale),
+      currency: price.currency,
+    ),
+  },
+  ReceiptField.warranty => v.copyWith(
+    mode: WarrantyMode.months,
+    monthsText: '${value as int}',
+  ),
 };

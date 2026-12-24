@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/l10n/app_localizations.dart';
@@ -14,13 +13,11 @@ import '../../../core/widgets/pro_badge.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/domain/attachment_picker.dart';
 import '../../attachments/presentation/attachment_labels.dart';
-import '../../entitlements/providers.dart';
 import '../application/camera_permission_gate.dart';
 import '../providers.dart';
 import 'capture_source.dart';
+import 'read_flow.dart';
 import '../../../core/widgets/app_sheet.dart';
-
-final _log = Logger('QuickAdd');
 
 Future<void> showQuickAdd(BuildContext context) => showAppSheet<void>(
   context: context,
@@ -58,18 +55,8 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   VoidCallback? _tap(_Flow flow, Future<void> Function() run) =>
       _busy ? null : () => _once(flow, run);
 
-  /// Fails open: a broken counter must not stop a scan.
-  Future<GateResult> _scanGate() async {
-    try {
-      return await ref.read(featureGateProvider)(const ScanReceipt());
-    } on Object catch (e) {
-      _log.warning('scan gate failed, allowing the scan', e);
-      return const Allowed();
-    }
-  }
-
   Future<void> _scan() async {
-    final gate = await _scanGate();
+    final gate = await scanGate(ref);
     if (!mounted) return;
     if (gate is Blocked && !await openPaywall(context, gate.reason)) return;
     if (!mounted) return;
@@ -78,7 +65,7 @@ class _QuickAddSheetState extends ConsumerState<_QuickAddSheet> {
   }
 
   Future<void> _chooseExisting(PickSource source) async {
-    final ocr = await _scanGate() is Allowed;
+    final ocr = await scanGate(ref) is Allowed;
     if (!mounted) return;
     await _pick(source, ocr: ocr);
   }

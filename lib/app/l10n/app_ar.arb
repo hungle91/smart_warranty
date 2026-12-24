@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "إضافة غرفة أخرى",
   "sameReceiptTitle": "إضافة غرض من هذا الإيصال",
   "sameReceiptPriceOf": "سعر {name}",
-  "sameReceiptPriceHint": "قد يكون هذا إجمالي الإيصال. غيِّره إلى سعر هذا الغرض وحده."
+  "sameReceiptPriceHint": "قد يكون هذا إجمالي الإيصال. غيِّره إلى سعر هذا الغرض وحده.",
+  "scanLabelAction": "مسح ملصق الجهاز",
+  "readAgainAction": "القراءة مجددًا",
+  "readSheetTitle": "التفاصيل التي عُثر عليها",
+  "readCheckHint": "قارن كل رمز بالأصل: من السهل الخلط بين 0 وO وبين 1 وI.",
+  "readCurrentValue": "المحفوظ حاليًا: {value}",
+  "readReceiptTotal": "إجمالي الإيصال",
+  "readApply": "تطبيق",
+  "readNothing": "تعذّرت قراءة أي تفاصيل. الصورة الواضحة والقريبة تعطي أفضل نتيجة.",
+  "readNothingNew": "لا جديد: هذه التفاصيل محفوظة بالفعل."
 }

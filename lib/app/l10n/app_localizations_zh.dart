@@ -2870,6 +2870,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sameReceiptPriceHint => '这可能是收据总额。请改为该物品单独的价格。';
+
+  @override
+  String get scanLabelAction => '扫描设备标签';
+
+  @override
+  String get readAgainAction => '重新读取';
+
+  @override
+  String get readSheetTitle => '识别到的信息';
+
+  @override
+  String get readCheckHint => '请将每个编码与原件核对：0 和 O、1 和 I 很容易混淆。';
+
+  @override
+  String readCurrentValue(String value) {
+    return '已保存：$value';
+  }
+
+  @override
+  String get readReceiptTotal => '收据总额';
+
+  @override
+  String get readApply => '应用';
+
+  @override
+  String get readNothing => '未能读取任何信息。清晰的近距离照片效果最好。';
+
+  @override
+  String get readNothingNew => '没有新内容：这些信息已保存。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5750,4 +5779,33 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get sameReceiptPriceHint => '這可能是收據總額。請改為該物品單獨的價格。';
+
+  @override
+  String get scanLabelAction => '掃描裝置標籤';
+
+  @override
+  String get readAgainAction => '重新讀取';
+
+  @override
+  String get readSheetTitle => '辨識到的資訊';
+
+  @override
+  String get readCheckHint => '請將每個代碼與原件核對：0 和 O、1 和 I 很容易混淆。';
+
+  @override
+  String readCurrentValue(String value) {
+    return '已儲存：$value';
+  }
+
+  @override
+  String get readReceiptTotal => '收據總額';
+
+  @override
+  String get readApply => '套用';
+
+  @override
+  String get readNothing => '無法讀取任何資訊。清晰的近距離照片效果最好。';
+
+  @override
+  String get readNothingNew => '沒有新內容：這些資訊已儲存。';
 }

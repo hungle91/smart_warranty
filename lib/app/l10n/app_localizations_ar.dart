@@ -3016,4 +3016,35 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'قد يكون هذا إجمالي الإيصال. غيِّره إلى سعر هذا الغرض وحده.';
+
+  @override
+  String get scanLabelAction => 'مسح ملصق الجهاز';
+
+  @override
+  String get readAgainAction => 'القراءة مجددًا';
+
+  @override
+  String get readSheetTitle => 'التفاصيل التي عُثر عليها';
+
+  @override
+  String get readCheckHint =>
+      'قارن كل رمز بالأصل: من السهل الخلط بين 0 وO وبين 1 وI.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'المحفوظ حاليًا: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'إجمالي الإيصال';
+
+  @override
+  String get readApply => 'تطبيق';
+
+  @override
+  String get readNothing =>
+      'تعذّرت قراءة أي تفاصيل. الصورة الواضحة والقريبة تعطي أفضل نتيجة.';
+
+  @override
+  String get readNothingNew => 'لا جديد: هذه التفاصيل محفوظة بالفعل.';
 }

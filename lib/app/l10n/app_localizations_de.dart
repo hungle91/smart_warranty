@@ -3072,4 +3072,36 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Das ist möglicherweise die Gesamtsumme des Belegs. Ändern Sie sie in den Preis dieses einzelnen Gegenstands.';
+
+  @override
+  String get scanLabelAction => 'Typenschild scannen';
+
+  @override
+  String get readAgainAction => 'Erneut lesen';
+
+  @override
+  String get readSheetTitle => 'Gefundene Angaben';
+
+  @override
+  String get readCheckHint =>
+      'Vergleichen Sie jeden Code mit dem Original: 0 und O, 1 und I werden leicht verwechselt.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Gespeichert: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Gesamtbetrag des Belegs';
+
+  @override
+  String get readApply => 'Übernehmen';
+
+  @override
+  String get readNothing =>
+      'Es konnten keine Angaben gelesen werden. Am besten klappt es mit einem scharfen Foto aus der Nähe.';
+
+  @override
+  String get readNothingNew =>
+      'Nichts Neues: Diese Angaben sind bereits gespeichert.';
 }

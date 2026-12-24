@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Başka oda ekle",
   "sameReceiptTitle": "Bu fişten eşya ekle",
   "sameReceiptPriceOf": "{name} fiyatı",
-  "sameReceiptPriceHint": "Bu, fişin toplamı olabilir. Yalnızca bu eşyanın fiyatıyla değiştirin."
+  "sameReceiptPriceHint": "Bu, fişin toplamı olabilir. Yalnızca bu eşyanın fiyatıyla değiştirin.",
+  "scanLabelAction": "Cihaz etiketini tara",
+  "readAgainAction": "Yeniden oku",
+  "readSheetTitle": "Bulunan bilgiler",
+  "readCheckHint": "Her kodu aslıyla karşılaştırın: 0 ile O, 1 ile I kolayca karışır.",
+  "readCurrentValue": "Kayıtlı: {value}",
+  "readReceiptTotal": "Fiş toplamı",
+  "readApply": "Uygula",
+  "readNothing": "Hiçbir bilgi okunamadı. Net ve yakından çekilmiş bir fotoğraf en iyi sonucu verir.",
+  "readNothingNew": "Yeni bir şey yok: bu bilgiler zaten kayıtlı."
 }

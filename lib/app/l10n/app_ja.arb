@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "別の部屋を追加",
   "sameReceiptTitle": "同じレシートのアイテムを追加",
   "sameReceiptPriceOf": "{name}の価格",
-  "sameReceiptPriceHint": "レシートの合計金額の可能性があります。このアイテムだけの価格に変更してください。"
+  "sameReceiptPriceHint": "レシートの合計金額の可能性があります。このアイテムだけの価格に変更してください。",
+  "scanLabelAction": "本体ラベルをスキャン",
+  "readAgainAction": "もう一度読み取る",
+  "readSheetTitle": "読み取った情報",
+  "readCheckHint": "コードを現物と見比べてください。0とO、1とIは間違えやすい文字です。",
+  "readCurrentValue": "保存済み: {value}",
+  "readReceiptTotal": "レシートの合計",
+  "readApply": "適用",
+  "readNothing": "情報を読み取れませんでした。近くからはっきり撮った写真が最適です。",
+  "readNothingNew": "新しい情報はありません。すべて保存済みです。"
 }

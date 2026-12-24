@@ -3066,4 +3066,36 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Il s’agit peut-être du total du reçu. Remplacez-le par le prix de cet article seul.';
+
+  @override
+  String get scanLabelAction => 'Scanner l’étiquette de l’appareil';
+
+  @override
+  String get readAgainAction => 'Relire';
+
+  @override
+  String get readSheetTitle => 'Informations trouvées';
+
+  @override
+  String get readCheckHint =>
+      'Comparez chaque code à l’original : 0 et O, 1 et I se confondent facilement.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Enregistré : $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Total du reçu';
+
+  @override
+  String get readApply => 'Appliquer';
+
+  @override
+  String get readNothing =>
+      'Aucune information n’a pu être lue. Une photo nette et rapprochée fonctionne mieux.';
+
+  @override
+  String get readNothingNew =>
+      'Rien de nouveau : ces informations sont déjà enregistrées.';
 }

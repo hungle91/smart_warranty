@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Nog een kamer toevoegen",
   "sameReceiptTitle": "Item van deze bon toevoegen",
   "sameReceiptPriceOf": "Prijs van {name}",
-  "sameReceiptPriceHint": "Dit is mogelijk het totaal van de bon. Wijzig het in de prijs van alleen dit item."
+  "sameReceiptPriceHint": "Dit is mogelijk het totaal van de bon. Wijzig het in de prijs van alleen dit item.",
+  "scanLabelAction": "Apparaatlabel scannen",
+  "readAgainAction": "Opnieuw lezen",
+  "readSheetTitle": "Gevonden gegevens",
+  "readCheckHint": "Vergelijk elke code met het origineel: 0 en O, 1 en I zijn makkelijk te verwarren.",
+  "readCurrentValue": "Opgeslagen: {value}",
+  "readReceiptTotal": "Totaal van de bon",
+  "readApply": "Toepassen",
+  "readNothing": "Er konden geen gegevens worden gelezen. Een scherpe foto van dichtbij werkt het best.",
+  "readNothingNew": "Niets nieuws: deze gegevens zijn al opgeslagen."
 }

@@ -3030,4 +3030,35 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Возможно, это общая сумма чека. Укажите цену только этой вещи.';
+
+  @override
+  String get scanLabelAction => 'Сканировать этикетку устройства';
+
+  @override
+  String get readAgainAction => 'Прочитать снова';
+
+  @override
+  String get readSheetTitle => 'Найденные данные';
+
+  @override
+  String get readCheckHint =>
+      'Сверьте каждый код с оригиналом: 0 и O, 1 и I легко перепутать.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Сохранено: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Сумма чека';
+
+  @override
+  String get readApply => 'Применить';
+
+  @override
+  String get readNothing =>
+      'Не удалось прочитать данные. Лучше всего подходит чёткое фото вблизи.';
+
+  @override
+  String get readNothingNew => 'Ничего нового: эти данные уже сохранены.';
 }

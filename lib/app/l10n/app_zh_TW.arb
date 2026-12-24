@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "新增其他房間",
   "sameReceiptTitle": "新增同一收據的物品",
   "sameReceiptPriceOf": "{name}的價格",
-  "sameReceiptPriceHint": "這可能是收據總額。請改為該物品單獨的價格。"
+  "sameReceiptPriceHint": "這可能是收據總額。請改為該物品單獨的價格。",
+  "scanLabelAction": "掃描裝置標籤",
+  "readAgainAction": "重新讀取",
+  "readSheetTitle": "辨識到的資訊",
+  "readCheckHint": "請將每個代碼與原件核對：0 和 O、1 和 I 很容易混淆。",
+  "readCurrentValue": "已儲存：{value}",
+  "readReceiptTotal": "收據總額",
+  "readApply": "套用",
+  "readNothing": "無法讀取任何資訊。清晰的近距離照片效果最好。",
+  "readNothingNew": "沒有新內容：這些資訊已儲存。"
 }

@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "दूसरा कमरा जोड़ें",
   "sameReceiptTitle": "इसी रसीद का सामान जोड़ें",
   "sameReceiptPriceOf": "{name} की कीमत",
-  "sameReceiptPriceHint": "यह रसीद का कुल योग हो सकता है। इसे बदलकर सिर्फ़ इस सामान की कीमत डालें।"
+  "sameReceiptPriceHint": "यह रसीद का कुल योग हो सकता है। इसे बदलकर सिर्फ़ इस सामान की कीमत डालें।",
+  "scanLabelAction": "डिवाइस का लेबल स्कैन करें",
+  "readAgainAction": "फिर से पढ़ें",
+  "readSheetTitle": "मिली जानकारी",
+  "readCheckHint": "हर कोड को मूल से मिलाएँ: 0 और O, 1 और I में आसानी से भ्रम होता है।",
+  "readCurrentValue": "सहेजा गया: {value}",
+  "readReceiptTotal": "रसीद का कुल",
+  "readApply": "लागू करें",
+  "readNothing": "कोई जानकारी पढ़ी नहीं जा सकी। पास से ली गई साफ़ फ़ोटो सबसे अच्छी रहती है।",
+  "readNothingNew": "कुछ नया नहीं: यह जानकारी पहले से सहेजी हुई है।"
 }

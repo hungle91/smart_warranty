@@ -2976,4 +2976,35 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Bu, fişin toplamı olabilir. Yalnızca bu eşyanın fiyatıyla değiştirin.';
+
+  @override
+  String get scanLabelAction => 'Cihaz etiketini tara';
+
+  @override
+  String get readAgainAction => 'Yeniden oku';
+
+  @override
+  String get readSheetTitle => 'Bulunan bilgiler';
+
+  @override
+  String get readCheckHint =>
+      'Her kodu aslıyla karşılaştırın: 0 ile O, 1 ile I kolayca karışır.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Kayıtlı: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Fiş toplamı';
+
+  @override
+  String get readApply => 'Uygula';
+
+  @override
+  String get readNothing =>
+      'Hiçbir bilgi okunamadı. Net ve yakından çekilmiş bir fotoğraf en iyi sonucu verir.';
+
+  @override
+  String get readNothingNew => 'Yeni bir şey yok: bu bilgiler zaten kayıtlı.';
 }

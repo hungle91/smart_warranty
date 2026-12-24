@@ -2892,4 +2892,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sameReceiptPriceHint => 'レシートの合計金額の可能性があります。このアイテムだけの価格に変更してください。';
+
+  @override
+  String get scanLabelAction => '本体ラベルをスキャン';
+
+  @override
+  String get readAgainAction => 'もう一度読み取る';
+
+  @override
+  String get readSheetTitle => '読み取った情報';
+
+  @override
+  String get readCheckHint => 'コードを現物と見比べてください。0とO、1とIは間違えやすい文字です。';
+
+  @override
+  String readCurrentValue(String value) {
+    return '保存済み: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'レシートの合計';
+
+  @override
+  String get readApply => '適用';
+
+  @override
+  String get readNothing => '情報を読み取れませんでした。近くからはっきり撮った写真が最適です。';
+
+  @override
+  String get readNothingNew => '新しい情報はありません。すべて保存済みです。';
 }

@@ -2987,4 +2987,35 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Ini mungkin jumlah resit. Tukar kepada harga item ini sahaja.';
+
+  @override
+  String get scanLabelAction => 'Imbas label peranti';
+
+  @override
+  String get readAgainAction => 'Baca semula';
+
+  @override
+  String get readSheetTitle => 'Butiran ditemui';
+
+  @override
+  String get readCheckHint =>
+      'Bandingkan setiap kod dengan yang asal: 0 dan O, 1 dan I mudah tertukar.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Disimpan: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Jumlah resit';
+
+  @override
+  String get readApply => 'Guna';
+
+  @override
+  String get readNothing =>
+      'Tiada butiran dapat dibaca. Foto yang jelas dan dekat memberi hasil terbaik.';
+
+  @override
+  String get readNothingNew => 'Tiada yang baharu: butiran ini sudah disimpan.';
 }

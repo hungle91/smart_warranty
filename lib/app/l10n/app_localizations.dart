@@ -5122,6 +5122,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This may be the receipt total. Change it to the price of this item alone.'**
   String get sameReceiptPriceHint;
+
+  /// No description provided for @scanLabelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan device label'**
+  String get scanLabelAction;
+
+  /// No description provided for @readAgainAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get readAgainAction;
+
+  /// No description provided for @readSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details found'**
+  String get readSheetTitle;
+
+  /// No description provided for @readCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare each code with the label: 0 and O, 1 and I are easy to mix up.'**
+  String get readCheckHint;
+
+  /// No description provided for @readCurrentValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved now: {value}'**
+  String readCurrentValue(String value);
+
+  /// No description provided for @readReceiptTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt total'**
+  String get readReceiptTotal;
+
+  /// No description provided for @readApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get readApply;
+
+  /// No description provided for @readNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No details could be read. A sharp, close-up photo works best.'**
+  String get readNothing;
+
+  /// No description provided for @readNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new: these details are already saved.'**
+  String get readNothingNew;
 }
 
 class _AppLocalizationsDelegate

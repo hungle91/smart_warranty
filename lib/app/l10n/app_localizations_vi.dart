@@ -2938,4 +2938,36 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Giá này có thể là tổng hóa đơn. Hãy sửa thành giá riêng của món này.';
+
+  @override
+  String get scanLabelAction => 'Quét nhãn máy';
+
+  @override
+  String get readAgainAction => 'Đọc lại';
+
+  @override
+  String get readSheetTitle => 'Thông tin đọc được';
+
+  @override
+  String get readCheckHint =>
+      'So từng mã với bản in: 0 và O, 1 và I rất dễ nhầm.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Hiện có: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Tổng hóa đơn';
+
+  @override
+  String get readApply => 'Áp dụng';
+
+  @override
+  String get readNothing =>
+      'Không đọc được thông tin nào. Ảnh rõ nét, chụp gần sẽ dễ đọc hơn.';
+
+  @override
+  String get readNothingNew =>
+      'Không có gì mới: các thông tin này đã được lưu.';
 }

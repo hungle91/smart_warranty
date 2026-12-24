@@ -2892,4 +2892,33 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sameReceiptPriceHint => '영수증 합계일 수 있습니다. 이 물품만의 가격으로 바꿔 주세요.';
+
+  @override
+  String get scanLabelAction => '기기 라벨 스캔';
+
+  @override
+  String get readAgainAction => '다시 읽기';
+
+  @override
+  String get readSheetTitle => '찾은 정보';
+
+  @override
+  String get readCheckHint => '코드를 원본과 비교하세요. 0과 O, 1과 I는 혼동하기 쉽습니다.';
+
+  @override
+  String readCurrentValue(String value) {
+    return '저장된 값: $value';
+  }
+
+  @override
+  String get readReceiptTotal => '영수증 합계';
+
+  @override
+  String get readApply => '적용';
+
+  @override
+  String get readNothing => '정보를 읽지 못했습니다. 가까이에서 선명하게 찍은 사진이 가장 좋습니다.';
+
+  @override
+  String get readNothingNew => '새로운 정보가 없습니다. 이미 저장된 내용입니다.';
 }

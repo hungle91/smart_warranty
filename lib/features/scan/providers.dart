@@ -7,9 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/entitlements/feature_gate.dart';
 import '../../core/entitlements/providers.dart';
 import '../attachments/providers.dart';
+import '../items/providers.dart';
 
 import 'package:material_ui/material_ui.dart' show Widget;
 
+import 'application/apply_read_values.dart';
 import 'application/camera_permission_gate.dart';
 import 'application/pick_receipt.dart';
 import 'application/scan_handoff.dart';
@@ -77,6 +79,14 @@ final ocrUsageReporterProvider = Provider<OcrUsageReporter>(
   (ref) => QuotaOcrUsageReporter(
     ref.watch(ocrQuotaCounterProvider),
     () => ref.read(entitlementProvider) == Entitlement.premium,
+  ),
+);
+
+final applyReadValuesProvider = Provider<ApplyReadValues>(
+  (ref) => ApplyReadValues(
+    ref.watch(itemRepositoryProvider),
+    ref.watch(saveItemProvider),
+    ref.watch(ocrUsageReporterProvider),
   ),
 );
 

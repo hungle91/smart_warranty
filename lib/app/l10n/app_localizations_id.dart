@@ -2985,4 +2985,36 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'Ini mungkin total struk. Ubah menjadi harga barang ini saja.';
+
+  @override
+  String get scanLabelAction => 'Pindai label perangkat';
+
+  @override
+  String get readAgainAction => 'Baca ulang';
+
+  @override
+  String get readSheetTitle => 'Detail yang ditemukan';
+
+  @override
+  String get readCheckHint =>
+      'Bandingkan setiap kode dengan aslinya: 0 dan O, 1 dan I mudah tertukar.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Tersimpan: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Total struk';
+
+  @override
+  String get readApply => 'Terapkan';
+
+  @override
+  String get readNothing =>
+      'Tidak ada detail yang terbaca. Foto yang tajam dan dekat memberi hasil terbaik.';
+
+  @override
+  String get readNothingNew =>
+      'Tidak ada yang baru: detail ini sudah tersimpan.';
 }

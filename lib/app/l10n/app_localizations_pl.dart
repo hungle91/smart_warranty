@@ -3036,4 +3036,35 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'To może być suma z paragonu. Zmień ją na cenę samego przedmiotu.';
+
+  @override
+  String get scanLabelAction => 'Skanuj etykietę urządzenia';
+
+  @override
+  String get readAgainAction => 'Odczytaj ponownie';
+
+  @override
+  String get readSheetTitle => 'Znalezione dane';
+
+  @override
+  String get readCheckHint =>
+      'Porównaj każdy kod z oryginałem: 0 i O oraz 1 i I łatwo pomylić.';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'Zapisane: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'Suma z paragonu';
+
+  @override
+  String get readApply => 'Zastosuj';
+
+  @override
+  String get readNothing =>
+      'Nie udało się odczytać żadnych danych. Najlepiej działa ostre zdjęcie z bliska.';
+
+  @override
+  String get readNothingNew => 'Nic nowego: te dane są już zapisane.';
 }

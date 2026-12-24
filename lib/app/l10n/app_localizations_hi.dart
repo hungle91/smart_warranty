@@ -2985,4 +2985,35 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get sameReceiptPriceHint =>
       'यह रसीद का कुल योग हो सकता है। इसे बदलकर सिर्फ़ इस सामान की कीमत डालें।';
+
+  @override
+  String get scanLabelAction => 'डिवाइस का लेबल स्कैन करें';
+
+  @override
+  String get readAgainAction => 'फिर से पढ़ें';
+
+  @override
+  String get readSheetTitle => 'मिली जानकारी';
+
+  @override
+  String get readCheckHint =>
+      'हर कोड को मूल से मिलाएँ: 0 और O, 1 और I में आसानी से भ्रम होता है।';
+
+  @override
+  String readCurrentValue(String value) {
+    return 'सहेजा गया: $value';
+  }
+
+  @override
+  String get readReceiptTotal => 'रसीद का कुल';
+
+  @override
+  String get readApply => 'लागू करें';
+
+  @override
+  String get readNothing =>
+      'कोई जानकारी पढ़ी नहीं जा सकी। पास से ली गई साफ़ फ़ोटो सबसे अच्छी रहती है।';
+
+  @override
+  String get readNothingNew => 'कुछ नया नहीं: यह जानकारी पहले से सहेजी हुई है।';
 }

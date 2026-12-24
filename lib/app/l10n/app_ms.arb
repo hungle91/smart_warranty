@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Tambah bilik lain",
   "sameReceiptTitle": "Tambah item daripada resit ini",
   "sameReceiptPriceOf": "Harga {name}",
-  "sameReceiptPriceHint": "Ini mungkin jumlah resit. Tukar kepada harga item ini sahaja."
+  "sameReceiptPriceHint": "Ini mungkin jumlah resit. Tukar kepada harga item ini sahaja.",
+  "scanLabelAction": "Imbas label peranti",
+  "readAgainAction": "Baca semula",
+  "readSheetTitle": "Butiran ditemui",
+  "readCheckHint": "Bandingkan setiap kod dengan yang asal: 0 dan O, 1 dan I mudah tertukar.",
+  "readCurrentValue": "Disimpan: {value}",
+  "readReceiptTotal": "Jumlah resit",
+  "readApply": "Guna",
+  "readNothing": "Tiada butiran dapat dibaca. Foto yang jelas dan dekat memberi hasil terbaik.",
+  "readNothingNew": "Tiada yang baharu: butiran ini sudah disimpan."
 }

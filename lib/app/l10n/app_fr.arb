@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Ajouter une autre pièce",
   "sameReceiptTitle": "Ajouter un article de ce reçu",
   "sameReceiptPriceOf": "Prix de {name}",
-  "sameReceiptPriceHint": "Il s’agit peut-être du total du reçu. Remplacez-le par le prix de cet article seul."
+  "sameReceiptPriceHint": "Il s’agit peut-être du total du reçu. Remplacez-le par le prix de cet article seul.",
+  "scanLabelAction": "Scanner l’étiquette de l’appareil",
+  "readAgainAction": "Relire",
+  "readSheetTitle": "Informations trouvées",
+  "readCheckHint": "Comparez chaque code à l’original : 0 et O, 1 et I se confondent facilement.",
+  "readCurrentValue": "Enregistré : {value}",
+  "readReceiptTotal": "Total du reçu",
+  "readApply": "Appliquer",
+  "readNothing": "Aucune information n’a pu être lue. Une photo nette et rapprochée fonctionne mieux.",
+  "readNothingNew": "Rien de nouveau : ces informations sont déjà enregistrées."
 }

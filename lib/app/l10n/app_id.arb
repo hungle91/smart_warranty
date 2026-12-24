@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Tambah ruangan lain",
   "sameReceiptTitle": "Tambah barang dari struk ini",
   "sameReceiptPriceOf": "Harga {name}",
-  "sameReceiptPriceHint": "Ini mungkin total struk. Ubah menjadi harga barang ini saja."
+  "sameReceiptPriceHint": "Ini mungkin total struk. Ubah menjadi harga barang ini saja.",
+  "scanLabelAction": "Pindai label perangkat",
+  "readAgainAction": "Baca ulang",
+  "readSheetTitle": "Detail yang ditemukan",
+  "readCheckHint": "Bandingkan setiap kode dengan aslinya: 0 dan O, 1 dan I mudah tertukar.",
+  "readCurrentValue": "Tersimpan: {value}",
+  "readReceiptTotal": "Total struk",
+  "readApply": "Terapkan",
+  "readNothing": "Tidak ada detail yang terbaca. Foto yang tajam dan dekat memberi hasil terbaik.",
+  "readNothingNew": "Tidak ada yang baru: detail ini sudah tersimpan."
 }

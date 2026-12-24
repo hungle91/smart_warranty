@@ -850,5 +850,14 @@
   "sweepAnotherRoom": "Dodaj kolejny pokój",
   "sameReceiptTitle": "Dodaj przedmiot z tego paragonu",
   "sameReceiptPriceOf": "Cena: {name}",
-  "sameReceiptPriceHint": "To może być suma z paragonu. Zmień ją na cenę samego przedmiotu."
+  "sameReceiptPriceHint": "To może być suma z paragonu. Zmień ją na cenę samego przedmiotu.",
+  "scanLabelAction": "Skanuj etykietę urządzenia",
+  "readAgainAction": "Odczytaj ponownie",
+  "readSheetTitle": "Znalezione dane",
+  "readCheckHint": "Porównaj każdy kod z oryginałem: 0 i O oraz 1 i I łatwo pomylić.",
+  "readCurrentValue": "Zapisane: {value}",
+  "readReceiptTotal": "Suma z paragonu",
+  "readApply": "Zastosuj",
+  "readNothing": "Nie udało się odczytać żadnych danych. Najlepiej działa ostre zdjęcie z bliska.",
+  "readNothingNew": "Nic nowego: te dane są już zapisane."
 }
