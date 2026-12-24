@@ -1458,5 +1458,6 @@
   "notifRepairTitle": "Bảo hành sửa chữa sắp hết",
   "notifRepairTitleToday": "Bảo hành sửa chữa hết hôm nay",
   "notifRepairBody": "{item}: lần sửa được bảo hành đến {date}.",
-  "repairRemindPro": "Bật nhắc với Premium"
+  "repairRemindPro": "Bật nhắc với Premium",
+  "benefitMaintenance": "Không giới hạn kế hoạch bảo dưỡng"
 }

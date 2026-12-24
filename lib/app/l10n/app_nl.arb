@@ -980,5 +980,6 @@
   "notifRepairTitle": "Reparatiegarantie loopt bijna af",
   "notifRepairTitleToday": "Reparatiegarantie loopt vandaag af",
   "notifRepairBody": "{item}: de reparatie is gedekt tot {date}.",
-  "repairRemindPro": "Krijg een herinnering met Premium"
+  "repairRemindPro": "Krijg een herinnering met Premium",
+  "benefitMaintenance": "Onbeperkt onderhoudsplannen"
 }

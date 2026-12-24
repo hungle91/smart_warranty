@@ -3444,4 +3444,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Dapatkan peringatan dengan Premium';
+
+  @override
+  String get benefitMaintenance => 'Pelan penyelenggaraan tanpa had';
 }

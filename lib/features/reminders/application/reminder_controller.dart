@@ -30,7 +30,7 @@ class ReminderController {
     this._reschedule,
     this._clock, {
     String Function()? newId,
-  }) : _newId = newId ?? (() => customReminderId(const Uuid().v4()));
+  }) : _newId = newId ?? const Uuid().v4;
 
   final ReminderStore _store;
   final Future<void> Function() _reschedule;
@@ -115,7 +115,7 @@ class ReminderController {
     final model.Reminder saved;
     if (base == null) {
       saved = newCustomReminder(
-        id: _newId(),
+        id: model.customReminderId(_newId()),
         itemId: itemId,
         title: title,
         dueDay: dueDay,

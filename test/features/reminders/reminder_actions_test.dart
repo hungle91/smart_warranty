@@ -121,7 +121,7 @@ void main() {
           custom(repeat: 90),
           now: now,
           today: 5000,
-          newId: () => 'custom:c2',
+          newId: () => 'c2',
         ),
       );
       expect(outcome.closed.status, ReminderStatus.done);
@@ -141,7 +141,7 @@ void main() {
           custom(repeat: 30),
           now: now,
           today: 5100,
-          newId: () => 'custom:c2',
+          newId: () => 'c2',
         ),
       );
       expect(outcome.next!.dueDate, 5120);
@@ -149,12 +149,7 @@ void main() {
 
     test('without a repeat it only closes', () {
       final outcome = ok(
-        completeReminder(
-          custom(),
-          now: now,
-          today: 5000,
-          newId: () => 'custom:c2',
-        ),
+        completeReminder(custom(), now: now, today: 5000, newId: () => 'c2'),
       );
       expect(outcome.closed.status, ReminderStatus.done);
       expect(outcome.next, isNull);
@@ -189,6 +184,54 @@ void main() {
         snooze(custom(), today: 5000, warrantyEnd: 4000, now: now),
       );
       expect(past.reminder.snoozedUntil, 5007);
+    });
+  });
+
+  group('maintenance plans', () {
+    Reminder plan({int due = 5000}) => Reminder(
+      id: 'maintenance:m1',
+      itemId: 'i',
+      type: ReminderType.maintenance,
+      title: 'Clean the filter',
+      dueDate: due,
+      timeOfDay: 600,
+      repeatDays: 90,
+      notificationId: 1,
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    Reminder nextAfter(int today) =>
+        ok(completeReminder(plan(), now: now, today: today, newId: () => 'm2'))
+            .next!;
+
+    test('the next one counts from the day it was done', () {
+      expect(nextAfter(5000).dueDate, 5090);
+      expect(nextAfter(5020).dueDate, 5110);
+      expect(nextAfter(4990).dueDate, 5080);
+    });
+
+    test('the next one is a plan of its own with the same settings', () {
+      final next = nextAfter(5000);
+      expect(
+        (next.id, next.type),
+        ('maintenance:m2', ReminderType.maintenance),
+      );
+      expect((next.title, next.timeOfDay), ('Clean the filter', 600));
+      expect((next.repeatDays, next.itemId, next.isOpen), (90, 'i', true));
+      expect(next.notificationId, stableNotificationId('maintenance:m2'));
+    });
+
+    test('snoozes a week, past the end of the warranty too', () {
+      final result = ok(
+        snooze(plan(), today: 5000, warrantyEnd: 4000, now: now),
+      );
+      expect(result.reminder.snoozedUntil, 5007);
+      expect(result.label, SnoozeLabel.sevenDays);
+    });
+
+    test('names the service event it records', () {
+      expect(maintenanceEventIdOf(plan()), 'm1');
     });
   });
 }

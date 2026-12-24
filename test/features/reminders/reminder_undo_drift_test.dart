@@ -59,7 +59,7 @@ void main() {
       store,
       () async {},
       () => now,
-      newId: () => 'custom:next',
+      newId: () => 'next',
     );
   });
   tearDown(() => db.close());

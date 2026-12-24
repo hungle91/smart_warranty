@@ -5902,6 +5902,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get reminded with Premium'**
   String get repairRemindPro;
+
+  /// No description provided for @benefitMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited maintenance plans'**
+  String get benefitMaintenance;
 }
 
 class _AppLocalizationsDelegate

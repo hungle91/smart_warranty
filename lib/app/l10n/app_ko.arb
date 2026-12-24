@@ -980,5 +980,6 @@
   "notifRepairTitle": "수리 보증이 곧 만료됩니다",
   "notifRepairTitleToday": "수리 보증이 오늘 만료됩니다",
   "notifRepairBody": "{item}: 수리 보증은 {date}까지입니다.",
-  "repairRemindPro": "Premium으로 알림 일정 받기"
+  "repairRemindPro": "Premium으로 알림 일정 받기",
+  "benefitMaintenance": "무제한 관리 계획"
 }

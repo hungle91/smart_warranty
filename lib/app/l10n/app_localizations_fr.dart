@@ -3541,4 +3541,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Recevez un rappel avec Premium';
+
+  @override
+  String get benefitMaintenance => 'Plans d’entretien illimités';
 }

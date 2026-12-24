@@ -980,5 +980,6 @@
   "notifRepairTitle": "Reparaturgarantie endet bald",
   "notifRepairTitleToday": "Reparaturgarantie endet heute",
   "notifRepairBody": "{item}: Die Reparatur ist bis {date} abgedeckt.",
-  "repairRemindPro": "Mit Premium erinnern lassen"
+  "repairRemindPro": "Mit Premium erinnern lassen",
+  "benefitMaintenance": "Unbegrenzte Wartungspläne"
 }

@@ -980,5 +980,6 @@
   "notifRepairTitle": "Gwarancja na naprawę wkrótce się kończy",
   "notifRepairTitleToday": "Gwarancja na naprawę kończy się dziś",
   "notifRepairBody": "{item}: naprawa jest objęta gwarancją do {date}.",
-  "repairRemindPro": "Włącz przypomnienia w Premium"
+  "repairRemindPro": "Włącz przypomnienia w Premium",
+  "benefitMaintenance": "Nieograniczone plany konserwacji"
 }

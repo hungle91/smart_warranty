@@ -3433,4 +3433,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium ile hatırlatma alın';
+
+  @override
+  String get benefitMaintenance => 'Sınırsız bakım planı';
 }

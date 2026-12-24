@@ -3462,4 +3462,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Напоминания доступны в Premium';
+
+  @override
+  String get benefitMaintenance => 'Планы обслуживания без ограничений';
 }

@@ -3341,4 +3341,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium으로 알림 일정 받기';
+
+  @override
+  String get benefitMaintenance => '무제한 관리 계획';
 }

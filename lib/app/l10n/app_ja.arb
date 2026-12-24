@@ -980,5 +980,6 @@
   "notifRepairTitle": "修理保証がまもなく終了します",
   "notifRepairTitleToday": "修理保証は本日終了します",
   "notifRepairBody": "{item}：修理の保証は{date}までです。",
-  "repairRemindPro": "Premium でリマインダーを受け取る"
+  "repairRemindPro": "Premium でリマインダーを受け取る",
+  "benefitMaintenance": "メンテナンス計画が無制限"
 }

@@ -980,5 +980,6 @@
   "notifRepairTitle": "Waranti pembaikan hampir tamat",
   "notifRepairTitleToday": "Waranti pembaikan tamat hari ini",
   "notifRepairBody": "{item}: pembaikan dilindungi hingga {date}.",
-  "repairRemindPro": "Dapatkan peringatan dengan Premium"
+  "repairRemindPro": "Dapatkan peringatan dengan Premium",
+  "benefitMaintenance": "Pelan penyelenggaraan tanpa had"
 }

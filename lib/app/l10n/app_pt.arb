@@ -980,5 +980,6 @@
   "notifRepairTitle": "A garantia do reparo termina em breve",
   "notifRepairTitleToday": "A garantia do reparo termina hoje",
   "notifRepairBody": "{item}: o reparo está coberto até {date}.",
-  "repairRemindPro": "Receba lembretes com o Premium"
+  "repairRemindPro": "Receba lembretes com o Premium",
+  "benefitMaintenance": "Planos de manutenção ilimitados"
 }

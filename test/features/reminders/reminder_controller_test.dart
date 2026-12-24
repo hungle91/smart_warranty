@@ -22,12 +22,8 @@ void main() {
   ScheduledReminder scheduled(Reminder r) =>
       ScheduledReminder(reminder: r, itemName: 'Máy lọc', warrantyEnd: null);
 
-  ReminderController controller(FakeReminderStore store) => ReminderController(
-    store,
-    () async {},
-    () => now,
-    newId: () => 'custom:next',
-  );
+  ReminderController controller(FakeReminderStore store) =>
+      ReminderController(store, () async {}, () => now, newId: () => 'next');
 
   group('acting on a reminder another isolate already changed', () {
     test('done is not repeated and no second occurrence is made', () async {

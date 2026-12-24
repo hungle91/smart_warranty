@@ -980,5 +980,6 @@
   "notifRepairTitle": "ضمان الإصلاح ينتهي قريبًا",
   "notifRepairTitleToday": "ضمان الإصلاح ينتهي اليوم",
   "notifRepairBody": "{item}: الإصلاح مشمول بالضمان حتى {date}.",
-  "repairRemindPro": "احصل على تذكير مع Premium"
+  "repairRemindPro": "احصل على تذكير مع Premium",
+  "benefitMaintenance": "خطط صيانة غير محدودة"
 }

@@ -3341,4 +3341,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Premium でリマインダーを受け取る';
+
+  @override
+  String get benefitMaintenance => 'メンテナンス計画が無制限';
 }

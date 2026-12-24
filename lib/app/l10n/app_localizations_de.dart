@@ -3543,4 +3543,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get repairRemindPro => 'Mit Premium erinnern lassen';
+
+  @override
+  String get benefitMaintenance => 'Unbegrenzte Wartungspläne';
 }
