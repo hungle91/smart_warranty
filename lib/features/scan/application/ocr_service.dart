@@ -16,6 +16,12 @@ abstract interface class OcrGateway {
 
 typedef ParseRunner = Future<ParsedReceipt> Function(ParsedReceipt Function());
 
+typedef _Parse = ParsedReceipt Function(
+  ReceiptParser parser,
+  List<String> lines,
+  String rulesLocale,
+);
+
 const _pdfOcrDpi = 200.0;
 
 /// Never throws: a failed, empty or slow read is an empty [ParsedReceipt], so
@@ -40,14 +46,35 @@ class OcrService {
     required String locale,
     required String fallbackCurrency,
     required DateTime today,
-  }) async {
+  }) => _guarded(
+    input,
+    locale,
+    (parser, lines, rulesLocale) => parser.parse(
+      lines: lines,
+      locale: rulesLocale,
+      today: today,
+      fallbackCurrency: fallbackCurrency,
+    ),
+  );
+
+  /// Reads the rating plate of a device instead of a receipt.
+  Future<ParsedReceipt> readLabel(
+    PickedInput input, {
+    required String locale,
+  }) => _guarded(
+    input,
+    locale,
+    (parser, lines, rulesLocale) =>
+        parser.parseLabel(lines: lines, locale: rulesLocale),
+  );
+
+  Future<ParsedReceipt> _guarded(
+    PickedInput input,
+    String locale,
+    _Parse parse,
+  ) async {
     try {
-      return await _read(
-        input,
-        locale,
-        fallbackCurrency,
-        today,
-      ).timeout(timeout);
+      return await _read(input, locale, parse).timeout(timeout);
     } catch (_) {
       return const ParsedReceipt();
     }
@@ -56,8 +83,7 @@ class OcrService {
   Future<ParsedReceipt> _read(
     PickedInput input,
     String locale,
-    String fallbackCurrency,
-    DateTime today,
+    _Parse parseLines,
   ) async {
     final image = isPdf(input.bytes)
         ? await rasterizer.firstPage(input.bytes, dpi: _pdfOcrDpi)
@@ -69,15 +95,9 @@ class OcrService {
 
     // Off the UI isolate: a long receipt parses synchronously, and the
     // `timeout` above cannot interrupt that.
+    final parser = this.parser;
     Future<ParsedReceipt> parse(List<String> lines, String rulesLocale) =>
-        runParse(
-          () => parser.parse(
-            lines: lines,
-            locale: rulesLocale,
-            today: today,
-            fallbackCurrency: fallbackCurrency,
-          ),
-        );
+        runParse(() => parseLines(parser, lines, rulesLocale));
 
     final script = ocrScriptFor(locale);
     final lines = await gateway.recognize(image, script);

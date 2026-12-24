@@ -2,6 +2,7 @@ import 'brand_catalog.dart';
 import 'parsed_receipt.dart';
 import 'receipt_dates.dart';
 import 'receipt_doc.dart';
+import 'receipt_label.dart';
 import 'receipt_names.dart';
 import 'receipt_rules.dart';
 import 'receipt_tokens.dart';
@@ -43,6 +44,21 @@ class ReceiptParser {
       suggestedName: suggestName(brand, category),
       categoryId: categoryId == null ? null : ParsedField(categoryId, 0.6),
       warranty: parseWarranty(d),
+    );
+  }
+
+  /// Reads the rating plate of a device: only brand, model and serial. The
+  /// date on it is when the device was made, so it is never a purchase date.
+  ParsedReceipt parseLabel({
+    required List<String> lines,
+    required String locale,
+  }) {
+    final d = ReceiptDoc(lines, resolveReceiptRules(rules, locale));
+    final (:model, :serial) = parseLabelCodes(d);
+    return ParsedReceipt(
+      brand: parseBrand(d, brands),
+      model: model == null ? null : ParsedField(model, 0.9),
+      serial: serial == null ? null : ParsedField(serial, 0.9),
     );
   }
 }

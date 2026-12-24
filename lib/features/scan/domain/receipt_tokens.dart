@@ -7,7 +7,7 @@ final _tokenRe = RegExp(r'(?<![\d.,])[A-Za-z0-9][A-Za-z0-9\-/._]*');
 final _dateLike = RegExp(r'^\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}$');
 final _yearLike = RegExp(r'^(19|20)\d{2}$');
 
-String? _pickToken(String rest, ReceiptDoc d, {required bool needDigit}) {
+String? pickToken(String rest, ReceiptDoc d, {required bool needDigit}) {
   final tokens = <String>[];
   for (final m in _tokenRe.allMatches(rest)) {
     final t = m.group(0)!.replaceFirst(RegExp(r'[.\-/_]+$'), '');
@@ -34,7 +34,7 @@ ParsedField<String>? parseToken(
   for (var i = 0; i < d.length; i++) {
     final hit = findLabel(d.folded[i], labels);
     if (hit == null) continue;
-    final same = _pickToken(
+    final same = pickToken(
       d.text[i].substring(hit.end),
       d,
       needDigit: needDigit,
@@ -42,7 +42,7 @@ ParsedField<String>? parseToken(
     if (same != null) {
       values.add((same, false));
     } else if (i + 1 < d.length && !d.hasLabel(i + 1)) {
-      final next = _pickToken(d.text[i + 1], d, needDigit: needDigit);
+      final next = pickToken(d.text[i + 1], d, needDigit: needDigit);
       if (next != null) values.add((next, true));
     }
   }

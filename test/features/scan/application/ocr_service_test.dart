@@ -130,6 +130,15 @@ void main() {
     },
   );
 
+  test('a device label gives only its codes', () async {
+    final gateway = _Gateway(
+      (_, _) async => ['Samsung', 'S/N: 0B2X5DBR', 'Date: 12/11/2026'],
+    );
+    final parsed = await service(gateway).readLabel(_photo(), locale: 'vi');
+    expect(parsed.serial?.value, '0B2X5DBR');
+    expect(parsed.date, isNull);
+  });
+
   test('a recognizer failure reads as nothing found', () async {
     final gateway = _Gateway((_, _) => throw StateError('mlkit'));
     final parsed = await service(gateway)
