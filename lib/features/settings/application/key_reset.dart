@@ -44,6 +44,7 @@ class KeyReset {
               const ServiceEventsCompanion(
                 descriptionEnc: Value(null),
                 referenceEnc: Value(null),
+                providerEnc: Value(null),
               ),
             );
         await db.delete(db.attachments).go();

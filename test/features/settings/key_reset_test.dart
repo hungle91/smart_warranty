@@ -62,6 +62,8 @@ void main() {
             status: const Value('SUBMITTED'),
             descriptionEnc: Value(blob),
             referenceEnc: Value(blob),
+            providerEnc: Value(blob),
+            costMinor: const Value(350000),
             createdAt: 1,
             updatedAt: 2,
           ),
@@ -106,6 +108,7 @@ void main() {
       (claim.status, claim.eventDate, claim.descriptionEnc, claim.referenceEnc),
       ('SUBMITTED', 20800, null, null),
     );
+    expect((claim.providerEnc, claim.costMinor), (null, 350000));
     final settings = await db.readSettings();
     expect(settings.containsKey('draft_item_new'), isFalse);
     expect(settings['onboarding_done'], 'true');
