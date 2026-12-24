@@ -56,7 +56,7 @@ class ReminderController {
     );
     if (outcome is! Ok<actions.CompletionOutcome>) return null;
     final value = outcome.value;
-    await _store.saveAll([value.closed, ?value.next]);
+    await _store.complete(value);
     await _schedule();
     return ReminderUndo(
       current.reminder,
@@ -93,9 +93,7 @@ class ReminderController {
         undo.writtenAt.millisecondsSinceEpoch) {
       return;
     }
-    await _store.save(undo.previous);
-    final remove = undo.removeId;
-    if (remove != null) await _store.delete(remove);
+    await _store.reopen(undo.previous, nextId: undo.removeId);
     await _schedule();
   }
 

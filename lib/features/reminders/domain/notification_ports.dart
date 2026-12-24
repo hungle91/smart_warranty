@@ -1,5 +1,6 @@
 import 'notification_plan.dart';
 import 'reminder.dart';
+import 'reminder_actions.dart';
 
 abstract interface class NotificationGateway {
   /// Called at the start of every scheduling run, before any other call: the
@@ -27,8 +28,13 @@ abstract interface class ReminderStore {
   Future<ScheduledReminder?> find(String reminderId);
   Future<void> save(Reminder reminder);
 
-  /// Writes all of them or none, for a reminder and its next occurrence.
-  Future<void> saveAll(List<Reminder> reminders);
+  /// Writes a finished reminder and its next occurrence, or neither. A
+  /// maintenance plan also gets its record in the service history.
+  Future<void> complete(CompletionOutcome outcome);
+
+  /// Takes [complete] back: puts [previous] in place again and removes the
+  /// next occurrence [nextId] and the maintenance record.
+  Future<void> reopen(Reminder previous, {String? nextId});
 
   Future<void> delete(String reminderId);
 

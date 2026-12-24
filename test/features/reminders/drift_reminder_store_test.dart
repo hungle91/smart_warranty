@@ -19,19 +19,24 @@ void main() {
   });
   tearDown(() => db.close());
 
-  test('the Reminders tab gets the repair warranty reminders', () async {
-    await store.save(
-      Reminder(
-        id: repairReminderId('r1', 7),
-        itemId: 'i1',
-        type: ReminderType.repairWarranty,
-        dueDate: 21000,
-        notificationId: 1,
-        createdAt: now,
-        updatedAt: now,
-      ),
-    );
+  test('the Reminders tab gets every type of reminder', () async {
+    for (final type in ReminderType.values) {
+      await store.save(
+        Reminder(
+          id: type.name,
+          itemId: 'i1',
+          type: type,
+          dueDate: 21000,
+          notificationId: type.index,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    }
     final shown = await store.watchReminders().first;
-    expect(shown.map((s) => s.reminder.type), [ReminderType.repairWarranty]);
+    expect(
+      shown.map((s) => s.reminder.type),
+      unorderedEquals(ReminderType.values),
+    );
   });
 }
