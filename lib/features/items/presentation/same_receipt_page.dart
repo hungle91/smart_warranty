@@ -102,8 +102,8 @@ class _SameReceiptBodyState extends ConsumerState<_SameReceiptBody> {
     if (!mounted) return null;
     switch (outcome) {
       case final SameReceiptSaved saved:
-        if (saved.failedFiles == 0) AppHaptics.success();
         if (saved.item case final item?) {
+          if (saved.failedFiles == 0) AppHaptics.success();
           await maybeShowNotificationPrimer(context, ref, item);
         }
         return saved;
@@ -157,6 +157,13 @@ class _SameReceiptBodyState extends ConsumerState<_SameReceiptBody> {
     try {
       final l = AppLocalizations.of(context);
       final messenger = ScaffoldMessenger.of(context);
+      final view = ref.read(sameReceiptProvider(_args!));
+      // Typed before the limit was reached; it can no longer be added.
+      if (view.gate is Blocked &&
+          !view.blank &&
+          !await confirmDiscard(context, title: l.discardTitle)) {
+        return;
+      }
       final priceChanged = _ctrl.sourcePriceChanged;
       final saved = await _save(finishing: true);
       if (saved == null || !mounted) return;
@@ -201,21 +208,24 @@ class _SameReceiptBodyState extends ConsumerState<_SameReceiptBody> {
     required SameReceiptState view,
     required ItemError? error,
     required ValueChanged<String> onChanged,
-  }) => _field(
+  }) => KeyedSubtree(
     key: key,
-    focus: focus,
-    controller: controller,
-    label: label,
-    view: view,
-    error: error,
-    onChanged: onChanged,
-    onBlur: () => _formatPrice(controller, view.currency, onChanged),
-    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-    formatters: [
-      FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
-      LengthLimitingTextInputFormatter(24),
-    ],
-    suffix: view.currency,
+    child: MoneyField(
+      controller: controller,
+      focusNode: focus,
+      label: label,
+      currency: view.currency,
+      onCurrencyChanged: null,
+      readOnly: view.saving,
+      error: error == null
+          ? null
+          : fieldError(
+              context,
+              itemErrorText(AppLocalizations.of(context), error),
+            ),
+      onChanged: onChanged,
+      onBlur: () => _formatPrice(controller, view.currency, onChanged),
+    ),
   );
 
   Widget _field({
@@ -226,7 +236,6 @@ class _SameReceiptBodyState extends ConsumerState<_SameReceiptBody> {
     required SameReceiptState view,
     required ItemError? error,
     required ValueChanged<String> onChanged,
-    VoidCallback? onBlur,
     TextInputType? keyboardType,
     List<TextInputFormatter>? formatters,
     String? suffix,
@@ -240,29 +249,24 @@ class _SameReceiptBodyState extends ConsumerState<_SameReceiptBody> {
       requiredHint: required ? l.requiredMark : null,
       child: KeyedSubtree(
         key: key,
-        child: Focus(
-          onFocusChange: (focused) {
-            if (!focused) onBlur?.call();
-          },
-          child: TextField(
-            controller: controller,
-            focusNode: focus,
-            // Saving clears the fields for the next item.
-            readOnly: view.saving,
-            keyboardType: keyboardType,
-            inputFormatters: formatters,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: last ? TextInputAction.done : TextInputAction.next,
-            decoration: boxDecoration(
-              context,
-              large: required,
-              suffixText: suffix,
-              error: error == null
-                  ? null
-                  : fieldError(context, itemErrorText(l, error)),
-            ),
-            onChanged: onChanged,
+        child: TextField(
+          controller: controller,
+          focusNode: focus,
+          // Saving clears the fields for the next item.
+          readOnly: view.saving,
+          keyboardType: keyboardType,
+          inputFormatters: formatters,
+          textCapitalization: TextCapitalization.sentences,
+          textInputAction: last ? TextInputAction.done : TextInputAction.next,
+          decoration: boxDecoration(
+            context,
+            large: required,
+            suffixText: suffix,
+            error: error == null
+                ? null
+                : fieldError(context, itemErrorText(l, error)),
           ),
+          onChanged: onChanged,
         ),
       ),
     );

@@ -99,6 +99,9 @@ class SameReceiptController extends Notifier<SameReceiptState> {
   /// What the source's price is known to be in the database.
   late Money? _storedPrice = args.source.price;
 
+  /// The picked date the last added item took.
+  DateTime? _usedDate;
+
   @override
   SameReceiptState build() {
     ref.listen(entitlementProvider, (_, _) => _checkLimit());
@@ -162,7 +165,8 @@ class SameReceiptController extends Notifier<SameReceiptState> {
   }
 
   /// Something would be lost by leaving now.
-  bool get hasInput => !state.blank || sourcePriceChanged;
+  bool get hasInput =>
+      !state.blank || sourcePriceChanged || state.purchaseDate != _usedDate;
 
   Item _buildItem() {
     final source = args.source;
@@ -246,6 +250,7 @@ class SameReceiptController extends Notifier<SameReceiptState> {
           }
           await _checkLimit();
           if (ref.mounted) {
+            _usedDate = state.purchaseDate;
             state = state.copyWith(
               name: '',
               priceText: '',
