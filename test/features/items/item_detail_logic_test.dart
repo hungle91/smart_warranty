@@ -94,6 +94,20 @@ void main() {
       expect(copy.reminderOffsetsOverride, [7]);
     });
 
+    test('another item on the same receipt takes only the purchase', () {
+      final other = itemOnSameReceipt(original, name: 'Loa');
+      expect(
+        other,
+        Item(
+          id: '',
+          name: 'Loa',
+          purchaseDate: d(2026, 1, 1),
+          retailer: 'DMX',
+          invoiceNo: 'HD-1',
+        ),
+      );
+    });
+
     test('DuplicateItem saves the copy as a new item', () async {
       final repo = FakeItemRepo();
       final saved = await DuplicateItem(

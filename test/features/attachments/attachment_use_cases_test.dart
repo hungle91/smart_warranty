@@ -536,4 +536,63 @@ void main() {
       ]),
     );
   });
+
+  group('receipts copied to another item', () {
+    late String otherId;
+
+    CopyReceipts copier() => CopyReceipts(
+      repo: repo,
+      open: OpenAttachment(repo, Ok(store)),
+      stage: stager(),
+      commit: committer(),
+    );
+
+    Future<List<Attachment>> copies() => repo.watchByItem(otherId).first;
+
+    setUp(() async {
+      otherId = ok(await items.create(const Item(id: 'other', name: 'Loa'))).id;
+    });
+
+    test('hold the same bytes, and only receipts are copied', () async {
+      final receipt = await addJpg();
+      await addJpg(name: 'tv.jpg', kind: AttachmentKind.photo);
+      final open = OpenAttachment(repo, Ok(store));
+
+      expect(await copier()(itemId, otherId), 0);
+
+      final copy = (await copies()).single;
+      expect(copy.id, isNot(receipt.id));
+      expect(copy.kind, AttachmentKind.receipt);
+      expect(copy.fileName, 'bill.jpg');
+      expect(copy.source, AttachmentSource.gallery);
+      expect(copy.thumbPath, isNotNull);
+      final before = ok(await open(receipt.id)) as InMemoryContent;
+      final after = ok(await open(copy.id)) as InMemoryContent;
+      expect(after.bytes, before.bytes);
+    });
+
+    test('outlive the item they came from', () async {
+      final receipt = await addJpg();
+      await copier()(itemId, otherId);
+      await store.delete([receipt.blobPath, ?receipt.thumbPath]);
+      final copy = (await copies()).single;
+      expect(await OpenAttachment(repo, Ok(store))(copy.id), isA<Ok<Object>>());
+    });
+
+    test('a file that cannot be read is counted, the rest is copied', () async {
+      final broken = await addJpg(name: 'page1.jpg');
+      await addJpg(name: 'page2.jpg');
+      await store.delete([broken.blobPath]);
+
+      expect(await copier()(itemId, otherId), 1);
+      expect((await copies()).single.fileName, 'page2.jpg');
+    });
+
+    test('a file over the Free limit is counted', () async {
+      await addJpg();
+      limit = const BlockedFailure(BlockReason.attachmentsLimit);
+      expect(await copier()(itemId, otherId), 1);
+      expect(await copies(), isEmpty);
+    });
+  });
 }

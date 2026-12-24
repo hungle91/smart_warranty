@@ -69,6 +69,15 @@ final addAttachmentProvider = Provider<AddAttachment>(
   ),
 );
 
+final copyReceiptsProvider = Provider<CopyReceipts>(
+  (ref) => CopyReceipts(
+    repo: ref.watch(attachmentRepositoryProvider),
+    open: ref.watch(openAttachmentProvider),
+    stage: ref.watch(stageAttachmentProvider),
+    commit: ref.watch(commitStagedAttachmentProvider),
+  ),
+);
+
 final applyAttachmentChangesProvider = Provider<ApplyAttachmentChanges>(
   (ref) => ApplyAttachmentChanges(
     ref.watch(commitStagedAttachmentProvider),
