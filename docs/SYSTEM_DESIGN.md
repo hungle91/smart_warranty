@@ -192,6 +192,8 @@ lib/
     ├── items/                     # list, detail, form; Money, WarrantyPeriod
     ├── attachments/
     ├── share_in/                  # nhận ảnh/PDF từ app khác
+    ├── shortcuts/                 # lối tắt ở icon app (#282)
+    ├── calendar/                  # "Thêm vào lịch": intent tạo sự kiện, file .ics (#282)
     ├── taxonomy/                  # category/room: seed, quản lý, picker
     ├── warranty/                  # status calculator
     ├── reminders/                 # planner, scheduler, screens
@@ -233,6 +235,8 @@ Phần Android đang cần bản iOS tương đương:
 | Channel `…/window` (`setSecure`, `copySensitive`, `openSecuritySettings`, `restartApp`) | `MainActivity.kt` | iOS không có `FLAG_SECURE` và không cho app tự khởi động lại; cần thiết kế khác |
 | Channel `…/crypto` (`pbkdf2Sha256`) | `MainActivity.kt` | Đã có bản Dart thuần làm dự phòng |
 | Channel `…/pdf` (`pageCount`) | `MainActivity.kt` | Không bắt buộc: thiếu channel thì `PrintingPdfRasterizer` đọc đến khi hết trang. Bản Swift: `CGPDFDocument.numberOfPages` |
+| Channel `…/calendar` (`insertAllDayEvent`) | `MainActivity.kt` | `EKEventEditViewController`, hoặc bỏ qua để chia sẻ file `.ics` (§6.18) |
+| Lối tắt ở icon app | `quick_actions` + `res/drawable/ic_shortcut_*.xml` | Plugin dùng chung; thêm ba image set cùng tên (§6.18) |
 | Nhận file chia sẻ | `ShareActivity.kt` | Share Extension + App Group, cùng định dạng thư mục (§6.11) |
 | Job hằng ngày | `workmanager` | iOS không bảo đảm giờ chạy |
 
@@ -883,6 +887,27 @@ Không đổi schema, không cần giải mã, Free.
 
 **iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Bộ chọn ảnh, camera và PDF đi qua `AttachmentPicker` sẵn có ở tầng Data. Dữ liệu lưu và `.swbackup` không chứa khái niệm riêng của Android. Nhắc bảo hành sửa dùng chung planner và payload; trên iOS chúng tính vào 64 thông báo đang chờ như mọi Nhắc hạn khác.
 
+### 6.18. Lối tắt ở icon app và "Thêm vào lịch" (`features/shortcuts`, `features/calendar`, #282)
+
+Phần widget màn hình chính của #282 tách sang #309.
+
+**Lối tắt.** Nhấn giữ icon app hiện ba lối tắt, theo thứ tự của `AppShortcut`: Quét hóa đơn (`sw://scan`), Thêm đồ (`sw://add`), Tìm (`sw://search`).
+
+- Lối tắt là động, đăng ký qua plugin `quick_actions` sau `ShortcutGateway` (`QuickActionsGateway`). `ShortcutLabels` (trong `MaterialApp.builder`) đăng ký lại mỗi khi ngôn ngữ hiển thị đổi, nên nhãn theo ngôn ngữ của app, không theo ngôn ngữ máy. Nhãn dùng lại chuỗi sẵn có (`quickAddScanReceipt`, `fabAddItem`, `searchHint`). Hệ quả: máy chưa mở app lần nào thì chưa có lối tắt.
+- Một lối tắt mở như một link thông báo: `bootstrap` đưa `AppShortcut.link` vào `openLink`, nên App Lock giữ link tới khi mở khóa và onboarding vẫn chặn trước như mọi link khác.
+- `sw://add` mở `/item/new` trên Home. `sw://scan` và `sw://search` về Home rồi gửi một `HomeRequest` qua `homeRequestProvider`; Home lấy yêu cầu đúng một lần (`take`), kể cả khi nó được dựng sau lúc yêu cầu tới (app khởi động từ lối tắt). `quickAdd` mở sheet Thêm nhanh, nên hạn mức OCR, paywall và quyền camera đi đúng luồng cũ. `search` xóa bộ lọc Home rồi đưa con trỏ vào ô tìm; Home chưa có đồ nào thì không làm gì.
+- Khi dữ liệu không đọc hoặc không ghi được (`dataUnreadableProvider`, `openFailureProvider`) lối tắt chỉ mở Home.
+- Hợp đồng native: `AppShortcut.name` là mã loại của lối tắt, `AppShortcut.icon` là tên ảnh do nền tảng giữ. Android: `res/drawable/ic_shortcut_scan|add|search.xml`, được giữ lại trong `res/raw/keep.xml` vì plugin tìm theo tên lúc chạy và bản release có `shrinkResources`.
+
+**Thêm vào lịch.** Trang chi tiết có dòng "Thêm vào lịch" khi đồ còn trong hạn (`daysLeft >= 0`). Ngày được thêm là `Item.coverageEnd`, sự kiện cả ngày, tiêu đề `calendarEventTitle` ("<tên đồ>: hết bảo hành"). Không có serial, giá hay ghi chú.
+
+- `AddToCalendar` gọi `CalendarGateway.insertAllDayEvent`; Android mở màn tạo sự kiện của app lịch bằng `Intent.ACTION_INSERT` trên `CalendarContract.Events` (channel `com.xocami.smart_warranty/calendar`). Người dùng tự bấm lưu trong app lịch, nên app không cần quyền lịch và không biết sự kiện có được lưu hay không.
+- Máy không có app nào nhận intent đó thì `AddToCalendar` ghi `exports/warranty-<itemId>.ics` (`warrantyEndIcs`, RFC 5545) và mở bảng chia sẻ. File có `UID` cố định theo đồ (`<itemId>@smart-warranty`), `SEQUENCE` tăng theo phút xuất, và một `VALARM` trước hạn số ngày lớn nhất trong các mốc nhắc của đồ (không có thì của cài đặt chung); mốc 0 thì báo 09:00 đúng ngày.
+- Vì sao không dùng `.ics` làm đường chính: đo trên Xiaomi (HyperOS) và emulator Pixel, không app lịch nào nhận `ACTION_SEND` hay `ACTION_VIEW` với `text/calendar`, còn `ACTION_INSERT` thì Google Calendar, Xiaomi Calendar và Outlook đều nhận. Đổi lại, sự kiện tạo qua intent không mang `UID` và nhắc trước: thêm lần hai sẽ có hai sự kiện, và lời nhắc theo mặc định của app lịch.
+- Chưa làm: lịch bảo trì (#281) và hạn đổi trả. `AddToCalendar` và `warrantyEndIcs` hiện chỉ nhận hạn bảo hành.
+
+**iOS.** `quick_actions` hỗ trợ iOS: chỉ cần ba image set cùng tên trong asset catalog. Phần Dart của lịch dùng chung; cần một bản Swift của channel `…/calendar` bằng `EKEventEditViewController` (từ iOS 17 không cần quyền), hoặc bỏ channel để dùng đường `.ics`, vốn mở được bằng Lịch của iOS. Không có gì của hai phần này nằm trong dữ liệu lưu hay `.swbackup`.
+
 ---
 
 ## 7. Presentation
@@ -1097,6 +1122,7 @@ Hướng v2.0 (chưa chốt):
 | FR-12 | `features/lock` | §6.8 |
 | FR-13, 14, 16 | `features/service_history` (FR-13: §4.3, §5.2 mục 10, §6.17), `maintenance`, `providers` | §5.3, §4.3 |
 | FR-18 | `features/share_in`, `ShareActivity.kt` | §6.11 |
+| Lối tắt và "Thêm vào lịch" (#282) | `features/shortcuts`, `features/calendar`, `notification_link.dart` | §6.18 |
 | FR-20 | `features/support_directory` | §6.10 |
 | FR-21 | `features/household` | §4.3 |
 | FR-01 (nhập nhanh, #274) | `features/items` (`RoomSweepController`) | §6.12 |
