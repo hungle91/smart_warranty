@@ -5908,6 +5908,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlimited maintenance plans'**
   String get benefitMaintenance;
+
+  /// No description provided for @maintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get maintTitle;
+
+  /// No description provided for @maintRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance ({count})'**
+  String maintRow(int count);
+
+  /// No description provided for @maintSuggestRow.
+  ///
+  /// In en, this message translates to:
+  /// **'See what this item needs regularly'**
+  String get maintSuggestRow;
+
+  /// No description provided for @maintSuggestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions – you can change them'**
+  String get maintSuggestHint;
+
+  /// No description provided for @maintAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get maintAdd;
+
+  /// No description provided for @maintAddOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another task'**
+  String get maintAddOwn;
+
+  /// No description provided for @maintAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {title}'**
+  String maintAdded(String title);
+
+  /// No description provided for @maintEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance planned'**
+  String get maintEmptyTitle;
+
+  /// No description provided for @maintEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task that comes back, such as cleaning or a check.'**
+  String get maintEmptyBody;
+
+  /// No description provided for @maintRecordDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date done'**
+  String get maintRecordDate;
+
+  /// No description provided for @maintRecordPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Done by'**
+  String get maintRecordPlace;
+
+  /// No description provided for @maintRecordDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete maintenance record'**
+  String get maintRecordDelete;
+
+  /// No description provided for @maintRecordDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this maintenance record? The plan stays.'**
+  String get maintRecordDeleteConfirm;
+
+  /// No description provided for @taskAcFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the air filter'**
+  String get taskAcFilter;
+
+  /// No description provided for @taskAcService.
+  ///
+  /// In en, this message translates to:
+  /// **'Full air conditioner service'**
+  String get taskAcService;
+
+  /// No description provided for @taskWaterFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the water filter'**
+  String get taskWaterFilter;
+
+  /// No description provided for @taskWaterTank.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the water tank'**
+  String get taskWaterTank;
+
+  /// No description provided for @taskWasherDrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the drum'**
+  String get taskWasherDrum;
+
+  /// No description provided for @taskWasherFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the drain filter'**
+  String get taskWasherFilter;
+
+  /// No description provided for @taskFridgeSeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the door seal'**
+  String get taskFridgeSeal;
+
+  /// No description provided for @taskFridgeCoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the condenser coils'**
+  String get taskFridgeCoil;
+
+  /// No description provided for @taskTyres.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the tyres'**
+  String get taskTyres;
+
+  /// No description provided for @taskVehicleService.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular vehicle service'**
+  String get taskVehicleService;
+
+  /// No description provided for @taskLaptopVents.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the cooling vents'**
+  String get taskLaptopVents;
 }
 
 class _AppLocalizationsDelegate

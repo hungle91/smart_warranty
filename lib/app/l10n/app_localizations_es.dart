@@ -3541,4 +3541,82 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get benefitMaintenance => 'Planes de mantenimiento ilimitados';
+
+  @override
+  String get maintTitle => 'Mantenimiento';
+
+  @override
+  String maintRow(int count) {
+    return 'Mantenimiento ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Ver qué necesita con regularidad';
+
+  @override
+  String get maintSuggestHint => 'Sugerencias: puedes cambiarlas';
+
+  @override
+  String get maintAdd => 'Añadir';
+
+  @override
+  String get maintAddOwn => 'Añadir otra tarea';
+
+  @override
+  String maintAdded(String title) {
+    return 'Se añadió $title';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Sin mantenimiento previsto';
+
+  @override
+  String get maintEmptyBody =>
+      'Añade una tarea que se repite, como una limpieza o una revisión.';
+
+  @override
+  String get maintRecordDate => 'Fecha de realización';
+
+  @override
+  String get maintRecordPlace => 'Realizado por';
+
+  @override
+  String get maintRecordDelete => 'Eliminar registro de mantenimiento';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      '¿Eliminar este registro de mantenimiento? El plan se conserva.';
+
+  @override
+  String get taskAcFilter => 'Limpiar el filtro de aire';
+
+  @override
+  String get taskAcService => 'Revisión completa del aire acondicionado';
+
+  @override
+  String get taskWaterFilter => 'Cambiar el filtro de agua';
+
+  @override
+  String get taskWaterTank => 'Limpiar el depósito de agua';
+
+  @override
+  String get taskWasherDrum => 'Limpiar el tambor';
+
+  @override
+  String get taskWasherFilter => 'Limpiar el filtro de desagüe';
+
+  @override
+  String get taskFridgeSeal => 'Limpiar la junta de la puerta';
+
+  @override
+  String get taskFridgeCoil => 'Limpiar el condensador';
+
+  @override
+  String get taskTyres => 'Revisar los neumáticos';
+
+  @override
+  String get taskVehicleService => 'Revisión periódica del vehículo';
+
+  @override
+  String get taskLaptopVents => 'Limpiar las rejillas de ventilación';
 }

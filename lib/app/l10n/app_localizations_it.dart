@@ -3536,4 +3536,82 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get benefitMaintenance => 'Piani di manutenzione illimitati';
+
+  @override
+  String get maintTitle => 'Manutenzione';
+
+  @override
+  String maintRow(int count) {
+    return 'Manutenzione ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Vedi cosa serve regolarmente';
+
+  @override
+  String get maintSuggestHint => 'Suggerimenti – puoi modificarli';
+
+  @override
+  String get maintAdd => 'Aggiungi';
+
+  @override
+  String get maintAddOwn => 'Aggiungi un’altra attività';
+
+  @override
+  String maintAdded(String title) {
+    return '$title: aggiunto';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Nessuna manutenzione prevista';
+
+  @override
+  String get maintEmptyBody =>
+      'Aggiungi un’attività che si ripete, come una pulizia o un controllo.';
+
+  @override
+  String get maintRecordDate => 'Data di esecuzione';
+
+  @override
+  String get maintRecordPlace => 'Eseguito da';
+
+  @override
+  String get maintRecordDelete => 'Elimina registrazione di manutenzione';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Eliminare questa registrazione di manutenzione? Il piano resta.';
+
+  @override
+  String get taskAcFilter => 'Pulire il filtro dell’aria';
+
+  @override
+  String get taskAcService => 'Manutenzione completa del climatizzatore';
+
+  @override
+  String get taskWaterFilter => 'Sostituire il filtro dell’acqua';
+
+  @override
+  String get taskWaterTank => 'Pulire il serbatoio dell’acqua';
+
+  @override
+  String get taskWasherDrum => 'Pulire il cestello';
+
+  @override
+  String get taskWasherFilter => 'Pulire il filtro di scarico';
+
+  @override
+  String get taskFridgeSeal => 'Pulire la guarnizione della porta';
+
+  @override
+  String get taskFridgeCoil => 'Pulire il condensatore';
+
+  @override
+  String get taskTyres => 'Controllare gli pneumatici';
+
+  @override
+  String get taskVehicleService => 'Tagliando periodico del veicolo';
+
+  @override
+  String get taskLaptopVents => 'Pulire le prese d’aria';
 }

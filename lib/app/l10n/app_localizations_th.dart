@@ -3418,4 +3418,82 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get benefitMaintenance => 'แผนบำรุงรักษาไม่จำกัด';
+
+  @override
+  String get maintTitle => 'การบำรุงรักษา';
+
+  @override
+  String maintRow(int count) {
+    return 'การบำรุงรักษา ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'ดูสิ่งที่ควรทำเป็นประจำ';
+
+  @override
+  String get maintSuggestHint => 'คำแนะนำ – คุณเปลี่ยนได้';
+
+  @override
+  String get maintAdd => 'เพิ่ม';
+
+  @override
+  String get maintAddOwn => 'เพิ่มงานอื่น';
+
+  @override
+  String maintAdded(String title) {
+    return 'เพิ่ม $title แล้ว';
+  }
+
+  @override
+  String get maintEmptyTitle => 'ยังไม่มีแผนบำรุงรักษา';
+
+  @override
+  String get maintEmptyBody =>
+      'เพิ่มงานที่ทำซ้ำ เช่น การทำความสะอาดหรือการตรวจ';
+
+  @override
+  String get maintRecordDate => 'วันที่ทำ';
+
+  @override
+  String get maintRecordPlace => 'ผู้ดำเนินการ';
+
+  @override
+  String get maintRecordDelete => 'ลบบันทึกการบำรุงรักษา';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'ลบบันทึกการบำรุงรักษานี้ไหม แผนจะยังอยู่';
+
+  @override
+  String get taskAcFilter => 'ล้างแผ่นกรองอากาศ';
+
+  @override
+  String get taskAcService => 'ล้างแอร์ทั้งระบบ';
+
+  @override
+  String get taskWaterFilter => 'เปลี่ยนไส้กรองน้ำ';
+
+  @override
+  String get taskWaterTank => 'ล้างถังน้ำ';
+
+  @override
+  String get taskWasherDrum => 'ล้างถังซัก';
+
+  @override
+  String get taskWasherFilter => 'ล้างตัวกรองน้ำทิ้ง';
+
+  @override
+  String get taskFridgeSeal => 'ทำความสะอาดขอบยางประตู';
+
+  @override
+  String get taskFridgeCoil => 'ทำความสะอาดคอยล์ร้อน';
+
+  @override
+  String get taskTyres => 'ตรวจยางรถ';
+
+  @override
+  String get taskVehicleService => 'เช็กระยะรถตามกำหนด';
+
+  @override
+  String get taskLaptopVents => 'ทำความสะอาดช่องระบายความร้อน';
 }

@@ -7,6 +7,8 @@ import '../../core/settings_store.dart';
 import '../attachments/attachment_repository_provider.dart';
 import '../attachments/domain/attachment.dart';
 import '../items/providers.dart';
+import '../reminders/domain/reminder.dart';
+import '../reminders/providers.dart';
 
 /// Read on every build, so it needs no async context.
 final valueBreakdownAllowedProvider = Provider<bool>(
@@ -32,10 +34,21 @@ final featureGateProvider = Provider<GateCheck>((ref) {
     final files = feature is AttachFile && itemId != null
         ? await ref.read(attachmentRepositoryProvider).watchByItem(itemId).first
         : const <Attachment>[];
+    final maintained = feature is AddMaintenance
+        ? {
+            for (final s
+                in await ref.read(reminderStoreProvider).watchReminders().first)
+              if (s.reminder.isOpen &&
+                  s.reminder.type == ReminderType.maintenance)
+                s.reminder.itemId,
+          }
+        : const <String?>{};
     return gate.check(
       feature,
       FeatureGateContext(
         isPremium: false,
+        otherMaintainedItems: maintained.where((id) => id != itemId).length,
+        alreadyMaintained: maintained.contains(itemId),
         itemCount: feature is AddItem
             ? await ref.read(itemRepositoryProvider).countLive()
             : 0,

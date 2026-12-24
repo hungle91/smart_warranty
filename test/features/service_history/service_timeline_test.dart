@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
+import 'package:smart_warranty/features/service_history/domain/maintenance_record.dart';
 import 'package:smart_warranty/features/service_history/domain/repair.dart';
 import 'package:smart_warranty/features/service_history/domain/service_timeline.dart';
 
@@ -25,6 +26,7 @@ void main() {
   String idOf(ServiceEntry e) => switch (e) {
     RepairEntry(:final repair) => repair.id,
     ClaimEntry(:final claim) => claim.id,
+    MaintenanceEntry(:final record) => record.id,
   };
 
   test('repairs and closed claims mix by day, newest first', () {
@@ -40,6 +42,24 @@ void main() {
     );
     expect(entries.map(idOf), ['r2', 'c1', 'r1', 'c2']);
     expect(entries.first.date, DateTime.utc(2026, 9, 1));
+  });
+
+  test('finished maintenance joins the list', () {
+    final entries = serviceTimeline(
+      [repair('r1', DateTime.utc(2026, 3, 1))],
+      const [],
+      [
+        MaintenanceRecord(
+          id: 'm1',
+          itemId: 'i1',
+          title: 'Clean',
+          date: DateTime.utc(2026, 4, 1),
+          createdAt: DateTime.utc(2026, 12, 24),
+          updatedAt: DateTime.utc(2026, 12, 24),
+        ),
+      ],
+    );
+    expect(entries.map(idOf), ['m1', 'r1']);
   });
 
   test('open claims stay out', () {

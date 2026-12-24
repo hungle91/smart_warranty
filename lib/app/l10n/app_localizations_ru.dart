@@ -3465,4 +3465,82 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get benefitMaintenance => 'Планы обслуживания без ограничений';
+
+  @override
+  String get maintTitle => 'Обслуживание';
+
+  @override
+  String maintRow(int count) {
+    return 'Обслуживание ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Что нужно делать регулярно';
+
+  @override
+  String get maintSuggestHint => 'Рекомендации – их можно изменить';
+
+  @override
+  String get maintAdd => 'Добавить';
+
+  @override
+  String get maintAddOwn => 'Добавить другую задачу';
+
+  @override
+  String maintAdded(String title) {
+    return 'Добавлено: $title';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Обслуживание не запланировано';
+
+  @override
+  String get maintEmptyBody =>
+      'Добавьте повторяющуюся задачу, например чистку или проверку.';
+
+  @override
+  String get maintRecordDate => 'Дата выполнения';
+
+  @override
+  String get maintRecordPlace => 'Кто выполнил';
+
+  @override
+  String get maintRecordDelete => 'Удалить запись об обслуживании';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Удалить эту запись об обслуживании? План останется.';
+
+  @override
+  String get taskAcFilter => 'Очистить воздушный фильтр';
+
+  @override
+  String get taskAcService => 'Полное обслуживание кондиционера';
+
+  @override
+  String get taskWaterFilter => 'Заменить фильтр для воды';
+
+  @override
+  String get taskWaterTank => 'Очистить бак для воды';
+
+  @override
+  String get taskWasherDrum => 'Очистить барабан';
+
+  @override
+  String get taskWasherFilter => 'Очистить сливной фильтр';
+
+  @override
+  String get taskFridgeSeal => 'Очистить уплотнитель двери';
+
+  @override
+  String get taskFridgeCoil => 'Очистить конденсатор';
+
+  @override
+  String get taskTyres => 'Проверить шины';
+
+  @override
+  String get taskVehicleService => 'Плановое ТО автомобиля';
+
+  @override
+  String get taskLaptopVents => 'Очистить вентиляционные отверстия';
 }

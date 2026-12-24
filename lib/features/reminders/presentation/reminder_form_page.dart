@@ -281,7 +281,13 @@ class _ReminderFormPageState extends ConsumerState<ReminderFormPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_isNew ? l.remFormNewTitle : l.remFormEditTitle),
+          title: Text(
+            !_isNew
+                ? l.remFormEditTitle
+                : _maintenance
+                ? l.maintAddOwn
+                : l.remFormNewTitle,
+          ),
         ),
         body: _loading
             ? const DelayedProgress()
