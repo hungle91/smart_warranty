@@ -4,9 +4,11 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.pdf.PdfRenderer
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import android.os.PersistableBundle
 import android.net.Uri
 import android.os.StatFs
@@ -32,6 +34,19 @@ class MainActivity : FlutterFragmentActivity() {
         File(applicationInfo.dataDir, "shared_prefs").listFiles()
             ?.filter { it.name.endsWith(".xml") }
             ?.forEach { getSharedPreferences(it.name.removeSuffix(".xml"), MODE_PRIVATE).edit().commit() }
+    }
+
+    private fun pdfPageCount(pdf: ByteArray): Int {
+        // PdfRenderer needs a file. TempDirs sweeps this folder if we are killed.
+        val dir = File(cacheDir, "attachment_cache").apply { mkdirs() }
+        val file = File.createTempFile("count", ".pdf", dir)
+        try {
+            file.writeBytes(pdf)
+            return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+                .use { fd -> PdfRenderer(fd).use { it.pageCount } }
+        } finally {
+            file.delete()
+        }
     }
 
     private val createDocument =
@@ -139,6 +154,22 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                     else -> result.notImplemented()
                 }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.xocami.smart_warranty/pdf")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "pageCount") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val pdf = call.arguments as ByteArray
+                Thread {
+                    try {
+                        val count = pdfPageCount(pdf)
+                        runOnUiThread { result.success(count) }
+                    } catch (e: Exception) {
+                        runOnUiThread { result.error("pdf", e.message, null) }
+                    }
+                }.start()
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.xocami.smart_warranty/crypto")
             .setMethodCallHandler { call, result ->

@@ -1,5 +1,4 @@
-import 'dart:typed_data';
-
+import 'package:flutter/services.dart';
 import 'package:printing/printing.dart';
 
 import 'pdf_rasterizer.dart';
@@ -8,6 +7,10 @@ class PrintingPdfRasterizer implements PdfRasterizer {
   const PrintingPdfRasterizer();
 
   static const _viewerDpi = 144.0;
+
+  /// Method `pageCount`: takes the bytes of a PDF, returns its number of pages
+  /// as an int, or an error when it cannot be opened.
+  static const _channel = MethodChannel('com.xocami.smart_warranty/pdf');
 
   static Future<void> _pending = Future.value();
 
@@ -30,6 +33,15 @@ class PrintingPdfRasterizer implements PdfRasterizer {
       return page;
     }
     return null;
+  }
+
+  /// Null when the platform cannot tell; [pages] then reads until a page fails.
+  static Future<int?> _pageCount(Uint8List pdf) async {
+    try {
+      return await _channel.invokeMethod<int>('pageCount', pdf);
+    } on Object {
+      return null;
+    }
   }
 
   @override
@@ -56,6 +68,9 @@ class PrintingPdfRasterizer implements PdfRasterizer {
 
   @override
   Stream<PdfPageImage> pages(Uint8List pdf, {required int limit}) async* {
+    // Android logs a page past the end as a fatal exception and leaks the open
+    // document, so stop at the last page when the count is known.
+    final count = await _queued(() => _pageCount(pdf));
     for (var i = 0; i <= limit; i++) {
       final image = await page(pdf, index: i);
       if (image == null) {
@@ -63,6 +78,7 @@ class PrintingPdfRasterizer implements PdfRasterizer {
         return;
       }
       yield image;
+      if (i + 1 == count) return;
     }
   }
 }

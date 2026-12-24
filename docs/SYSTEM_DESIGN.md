@@ -231,6 +231,7 @@ Phần Android đang cần bản iOS tương đương:
 | Channel `…/storage` (`freeBytes`, `syncDirectory`, `saveToDocument`) | `MainActivity.kt` | Viết lại bằng Swift |
 | Channel `…/window` (`setSecure`, `copySensitive`, `openSecuritySettings`, `restartApp`) | `MainActivity.kt` | iOS không có `FLAG_SECURE` và không cho app tự khởi động lại; cần thiết kế khác |
 | Channel `…/crypto` (`pbkdf2Sha256`) | `MainActivity.kt` | Đã có bản Dart thuần làm dự phòng |
+| Channel `…/pdf` (`pageCount`) | `MainActivity.kt` | Không bắt buộc: thiếu channel thì `PrintingPdfRasterizer` đọc đến khi hết trang. Bản Swift: `CGPDFDocument.numberOfPages` |
 | Nhận file chia sẻ | `ShareActivity.kt` | Share Extension + App Group, cùng định dạng thư mục (§6.11) |
 | Job hằng ngày | `workmanager` | iOS không bảo đảm giờ chạy |
 
