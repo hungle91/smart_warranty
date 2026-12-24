@@ -8,6 +8,7 @@ import 'package:smart_warranty/app/notification_links.dart';
 import 'package:smart_warranty/app/router.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/checkup/presentation/checkup_page.dart';
 import 'package:smart_warranty/features/items/application/home_query.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/item_health.dart';
@@ -66,6 +67,7 @@ void main() {
     WidgetTester tester,
     String? payload, {
     bool exists = true,
+    bool covered = false,
   }) async {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(MaterialApp)),
@@ -74,6 +76,7 @@ void main() {
       router,
       (_) async => exists,
       payload,
+      isCovered: (_) async => covered,
       clearHomeFilters: container
           .read(homeFiltersProvider.notifier)
           .clearFilters,
@@ -95,6 +98,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ItemDetailPage), findsNothing);
     expect(find.byType(HomePage), findsOneWidget);
+  });
+
+  testWidgets('a warranty reminder opens the check-up over the detail', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await open(tester, 'sw://item/$id?r=warranty%3A$id%3A30', covered: true);
+    expect(find.byType(CheckupPage), findsOneWidget);
+
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.byType(CheckupPage), findsNothing);
+    expect(find.byType(ItemDetailPage), findsOneWidget);
   });
 
   testWidgets('a malformed id is refused and lands on Home', (tester) async {

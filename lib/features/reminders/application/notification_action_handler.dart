@@ -36,6 +36,7 @@ class NotificationActionHandler {
     if (link is! ItemLink || action == null) return;
     switch (action) {
       case NotificationAction.view:
+      case NotificationAction.check:
         return;
       case NotificationAction.mute:
         await items.setRemindersEnabled(link.itemId, false);

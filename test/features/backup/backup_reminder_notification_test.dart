@@ -22,9 +22,13 @@ void main() {
   });
 
   test('tapping it opens backup over Home', () async {
-    expect(await notificationRoutes(backupPayload, (_) async => false), [
-      '/',
-      '/backup',
-    ]);
+    expect(
+      await notificationRoutes(
+        backupPayload,
+        (_) async => false,
+        isCovered: (_) async => false,
+      ),
+      ['/', '/backup'],
+    );
   });
 }

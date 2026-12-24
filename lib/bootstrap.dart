@@ -156,6 +156,7 @@ Future<void> bootstrap() async {
         container.read(routerProvider),
         (id) => itemIsLive(db, id),
         payload,
+        isCovered: (id) => itemIsCovered(db, id, DateTime.now()),
         clearHomeFilters: container
             .read(homeFiltersProvider.notifier)
             .clearFilters,

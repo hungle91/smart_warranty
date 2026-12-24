@@ -10,9 +10,14 @@ Future<void> openNotificationLink(
   GoRouter router,
   Future<bool> Function(String itemId) itemExists,
   String? payload, {
+  required Future<bool> Function(String itemId) isCovered,
   required void Function() clearHomeFilters,
 }) async {
-  final routes = await notificationRoutes(payload, itemExists);
+  final routes = await notificationRoutes(
+    payload,
+    itemExists,
+    isCovered: isCovered,
+  );
   if (parseNotificationPayload(payload) is HomeLink) clearHomeFilters();
   router.go(routes.first);
   for (final route in routes.skip(1)) {

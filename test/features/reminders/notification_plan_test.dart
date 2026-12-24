@@ -248,6 +248,14 @@ void main() {
     ]);
   });
 
+  test('a warranty reminder offers the check-up on every milestone', () {
+    for (final offset in [30, 7, 0]) {
+      final n = plan([reminder('a', offset, end: today + 40)]).single;
+      expect(n.actions.first, NotificationAction.check, reason: '$offset');
+      expect(n.actions, isNot(contains(NotificationAction.view)));
+    }
+  });
+
   test('custom reminders are never merged with others on the same day', () {
     final end = today + 10;
     final result = plan([

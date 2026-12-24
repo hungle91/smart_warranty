@@ -33,22 +33,55 @@ void main() {
   );
 
   test('routes keep Home underneath the item', () async {
-    expect(await notificationRoutes('sw://item/$id', exists), [
+    expect(await notificationRoutes('sw://item/$id', exists, isCovered: gone), [
       '/',
       '/item/$id',
     ]);
   });
 
+  test(
+    'a warranty reminder opens the check-up while the item is covered',
+    () async {
+      final payload = 'sw://item/$id?r=$reminder';
+      expect(await notificationRoutes(payload, exists, isCovered: exists), [
+        '/',
+        '/item/$id',
+        '/item/$id/checkup',
+      ]);
+      expect(await notificationRoutes(payload, exists, isCovered: gone), [
+        '/',
+        '/item/$id',
+      ]);
+      expect(await notificationRoutes(payload, gone, isCovered: exists), ['/']);
+      for (final other in ['custom:$id', 'return:$id:3']) {
+        expect(
+          await notificationRoutes(
+            'sw://item/$id?r=${Uri.encodeQueryComponent(other)}',
+            exists,
+            isCovered: exists,
+          ),
+          ['/', '/item/$id'],
+        );
+      }
+    },
+  );
+
   test('bad ids and missing items go Home, reminders opens its tab', () async {
-    expect(await notificationRoutes('sw://item/xyz', exists), ['/']);
-    expect(await notificationRoutes('sw://item/$id', gone), ['/']);
-    expect(await notificationRoutes(null, exists), ['/']);
-    expect(await notificationRoutes('sw://reminders', gone), ['/reminders']);
+    expect(await notificationRoutes('sw://item/xyz', exists, isCovered: gone), [
+      '/',
+    ]);
+    expect(await notificationRoutes('sw://item/$id', gone, isCovered: gone), [
+      '/',
+    ]);
+    expect(await notificationRoutes(null, exists, isCovered: gone), ['/']);
+    expect(await notificationRoutes('sw://reminders', gone, isCovered: gone), [
+      '/reminders',
+    ]);
   });
 
   test('the monthly digest opens Home', () async {
     expect(parseNotificationPayload('sw://home'), isA<HomeLink>());
-    expect(await notificationRoutes('sw://home', gone), ['/']);
+    expect(await notificationRoutes('sw://home', gone, isCovered: gone), ['/']);
   });
 
   test('a custom reminder id is accepted', () {

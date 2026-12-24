@@ -9,6 +9,7 @@ import '../backup/data/drift_backup_reminder_source.dart';
 import '../backup/domain/backup.dart';
 import '../backup/domain/backup_reminder.dart';
 import '../items/data/drift_item_repository.dart';
+import '../items/domain/dates.dart';
 import 'application/arb_notification_texts.dart';
 import 'application/notification_scheduler.dart';
 import 'data/drift_reminder_source.dart';
@@ -124,5 +125,16 @@ Future<bool> itemIsLive(AppDatabase db, String id) async {
   final query = db.selectOnly(db.items)
     ..addColumns([db.items.id])
     ..where(db.items.id.equals(id) & db.items.deletedAt.isNull());
+  return (await query.get()).isNotEmpty;
+}
+
+/// The last day of cover still counts.
+Future<bool> itemIsCovered(AppDatabase db, String id, DateTime now) async {
+  final query = db.selectOnly(db.items)
+    ..addColumns([db.items.id])
+    ..where(
+      db.items.id.equals(id) &
+          db.items.coverageEnd.isBiggerOrEqualValue(toEpochDay(now)),
+    );
   return (await query.get()).isNotEmpty;
 }

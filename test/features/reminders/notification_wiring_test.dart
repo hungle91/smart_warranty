@@ -105,4 +105,29 @@ void main() {
       expect(await digest(), isNull);
     });
   });
+
+  test('an item is covered through the last day of its coverage', () async {
+    final now = DateTime(2026, 12, 24, 9);
+    final today = toEpochDay(now);
+    for (final (id, end) in [
+      ('last-day', today),
+      ('over', today - 1),
+      ('none', null),
+    ]) {
+      await db
+          .into(db.items)
+          .insert(
+            ItemsCompanion.insert(
+              id: id,
+              name: id,
+              coverageEnd: Value(end),
+              createdAt: 0,
+              updatedAt: 0,
+            ),
+          );
+    }
+    expect(await itemIsCovered(db, 'last-day', now), isTrue);
+    expect(await itemIsCovered(db, 'over', now), isFalse);
+    expect(await itemIsCovered(db, 'none', now), isFalse);
+  });
 }

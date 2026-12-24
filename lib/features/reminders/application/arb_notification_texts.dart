@@ -26,6 +26,7 @@ class ArbNotificationTexts implements NotificationTexts {
   @override
   String actionLabel(NotificationAction action) => switch (action) {
     NotificationAction.view => _l.notifActionView,
+    NotificationAction.check => _l.notifActionCheck,
     NotificationAction.snoozeSevenDays => _l.notifActionSnoozeSevenDays,
     NotificationAction.snoozeToLastDay => _l.notifActionSnoozeToLastDay,
     NotificationAction.done => _l.notifActionDone,

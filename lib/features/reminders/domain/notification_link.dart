@@ -15,6 +15,8 @@ class ItemLink extends NotificationLink {
 
   final String itemId;
   final String? reminderId;
+
+  bool get isWarranty => reminderId?.startsWith('warranty:') ?? false;
 }
 
 class RemindersLink extends NotificationLink {
@@ -47,18 +49,25 @@ NotificationLink? parseNotificationPayload(String? payload) {
 }
 
 /// Locations to open, in order. The first is a `go`, the rest are pushed on
-/// top so Back from an item returns to Home.
+/// top so Back from an item returns to Home. A warranty reminder also opens
+/// the check-up while [isCovered] says the item still has cover.
 Future<List<String>> notificationRoutes(
   String? payload,
-  Future<bool> Function(String itemId) itemExists,
-) async {
+  Future<bool> Function(String itemId) itemExists, {
+  required Future<bool> Function(String itemId) isCovered,
+}) async {
   switch (parseNotificationPayload(payload)) {
     case RemindersLink():
       return const ['/reminders'];
     case BackupLink():
       return const ['/', '/backup'];
-    case ItemLink(:final itemId):
-      return await itemExists(itemId) ? ['/', '/item/$itemId'] : const ['/'];
+    case ItemLink(:final itemId, :final isWarranty):
+      if (!await itemExists(itemId)) return const ['/'];
+      return [
+        '/',
+        '/item/$itemId',
+        if (isWarranty && await isCovered(itemId)) '/item/$itemId/checkup',
+      ];
     case HomeLink():
     case null:
       return const ['/'];

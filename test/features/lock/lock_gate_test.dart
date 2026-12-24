@@ -71,6 +71,7 @@ void main() {
             router,
             (_) async => true,
             payload,
+            isCovered: (_) async => false,
             clearHomeFilters: () {},
           );
         }),

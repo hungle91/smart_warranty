@@ -6,7 +6,17 @@ const notificationWindow = 50;
 enum NotificationChannelKind { warranty, maintenance, custom, backup, digest }
 
 /// The enum name is the action id the plugin sends back.
-enum NotificationAction { view, snoozeSevenDays, snoozeToLastDay, done, mute }
+enum NotificationAction {
+  view,
+  check,
+  snoozeSevenDays,
+  snoozeToLastDay,
+  done,
+  mute;
+
+  /// The others are handled in the background.
+  bool get opensApp => this == view || this == check;
+}
 
 const _snoozeLimitDays = 7;
 
@@ -352,16 +362,16 @@ List<PlannedNotification> _notificationsOf(
 }
 
 List<NotificationAction> _actionsFor(int daysLeft) {
-  if (daysLeft <= 0) return const [NotificationAction.view];
+  if (daysLeft <= 0) return const [NotificationAction.check];
   if (daysLeft <= _snoozeLimitDays) {
     return const [
-      NotificationAction.view,
+      NotificationAction.check,
       NotificationAction.done,
       NotificationAction.snoozeToLastDay,
     ];
   }
   return const [
-    NotificationAction.view,
+    NotificationAction.check,
     NotificationAction.snoozeSevenDays,
     NotificationAction.mute,
   ];

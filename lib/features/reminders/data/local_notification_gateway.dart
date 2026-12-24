@@ -53,7 +53,9 @@ class LocalNotificationGateway implements NotificationGateway {
   }
 
   bool _opensApp(NotificationResponse response) =>
-      response.actionId == NotificationAction.view.name ||
+      NotificationAction.values.any(
+        (a) => a.opensApp && a.name == response.actionId,
+      ) ||
       (response.actionId == null &&
           response.notificationResponseType ==
               NotificationResponseType.selectedNotification);
@@ -138,7 +140,7 @@ class LocalNotificationGateway implements NotificationGateway {
               AndroidNotificationAction(
                 action.name,
                 _actionLabels[action]!,
-                showsUserInterface: action == NotificationAction.view,
+                showsUserInterface: action.opensApp,
               ),
           ],
           styleInformation: notification.lines.isEmpty
