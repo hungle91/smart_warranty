@@ -18,6 +18,7 @@ class SupportContact {
     required this.phones,
     required this.email,
     required this.verifiedOn,
+    this.warrantyCheckUrl,
   });
 
   final String brandKey;
@@ -28,6 +29,9 @@ class SupportContact {
   final List<String> phones;
   final String? email;
   final DateTime verifiedOn;
+
+  /// The maker's page that tells the warranty status from a serial number.
+  final Uri? warrantyCheckUrl;
 }
 
 class SupportDirectory {
@@ -89,9 +93,7 @@ SupportContact? _contact(Object? e) {
   if (e is! Map<String, Object?>) return null;
   final key = e['brand_key'];
   final aliases = e['aliases'] ?? const <Object?>[];
-  final url = Uri.tryParse(
-    e['support_url'] is String ? e['support_url'] as String : '',
-  );
+  final url = _httpsUrl(e['support_url']);
   final phones = e['phone'] ?? const <Object?>[];
   final email = e['email'] == '' ? null : e['email'];
   final verified = _date(e['verified_on']);
@@ -100,8 +102,6 @@ SupportContact? _contact(Object? e) {
       aliases is! List ||
       aliases.any((a) => a is! String) ||
       url == null ||
-      url.scheme != 'https' ||
-      url.host.isEmpty ||
       phones is! List ||
       phones.any((p) => p is! String || !_phone.hasMatch(p)) ||
       (email != null && (email is! String || !_email.hasMatch(email))) ||
@@ -115,7 +115,17 @@ SupportContact? _contact(Object? e) {
     phones: phones.cast<String>(),
     email: email as String?,
     verifiedOn: verified,
+    // Optional, and added after the first release: a bad one costs the entry
+    // only this link.
+    warrantyCheckUrl: _httpsUrl(e['warranty_check_url']),
   );
+}
+
+Uri? _httpsUrl(Object? value) {
+  final url = value is String ? Uri.tryParse(value) : null;
+  return url != null && url.scheme == 'https' && url.host.isNotEmpty
+      ? url
+      : null;
 }
 
 DateTime? _date(Object? value) {

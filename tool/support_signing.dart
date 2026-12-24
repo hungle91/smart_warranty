@@ -83,8 +83,15 @@ List<String> checkSupportFile(String path, List<int> bytes) {
     if (raw.isEmpty) '$path: no entries; publish a country only with data',
     if (raw.length != dir.entries.length)
       '$path: ${raw.length - dir.entries.length} invalid entries',
+    // The app shows such an entry without its lookup link.
+    if (_withLookup(raw) !=
+        dir.entries.where((e) => e.warrantyCheckUrl != null).length)
+      '$path: a warranty_check_url is not an https URL',
   ];
 }
+
+int _withLookup(List<Object?> raw) =>
+    raw.where((e) => e is Map && e['warranty_check_url'] != null).length;
 
 Never _fail(String message) {
   stderr.writeln(message);

@@ -41,6 +41,45 @@ void main() {
       expect(c.verifiedOn, DateTime.utc(2026, 11, 1));
     });
 
+    test('reads the optional warranty lookup link', () {
+      final dir = parseSupportDirectory(
+        file(
+          entries: [
+            entry({'warranty_check_url': 'https://checkcoverage.apple.com/'}),
+            entry({'brand_key': 'lg'}),
+          ],
+        ),
+        country: 'VN',
+      )!;
+      expect(
+        dir.entries.first.warrantyCheckUrl,
+        Uri.parse('https://checkcoverage.apple.com/'),
+      );
+      expect(dir.entries.last.warrantyCheckUrl, isNull);
+    });
+
+    test('a bad warranty lookup link costs only the link', () {
+      final dir = parseSupportDirectory(
+        file(
+          entries: [
+            for (final (i, bad) in <Object?>[
+              'http://example.com/check',
+              'not a url',
+              'https://',
+              '',
+              42,
+              ['https://example.com'],
+            ].indexed)
+              entry({'brand_key': 'b$i', 'warranty_check_url': bad}),
+          ],
+        ),
+        country: 'VN',
+      )!;
+      expect(dir.entries, hasLength(6));
+      expect(dir.entries.map((e) => e.warrantyCheckUrl), everyElement(isNull));
+      expect(dir.entries.first.phones, ['1800 588 889']);
+    });
+
     test('refuses a file for another country', () {
       expect(parseSupportDirectory(file(country: 'US'), country: 'VN'), isNull);
     });
