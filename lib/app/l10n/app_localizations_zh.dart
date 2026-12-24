@@ -1235,6 +1235,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get primerBody => 'Smart Warranty 可以在保修结束前通知你。提醒仅保存在此设备上。';
 
   @override
+  String get primerBodyReminder => 'Smart Warranty 可以在提醒到期时通知你。提醒仅保存在此设备上。';
+
+  @override
   String get primerAllow => '允许';
 
   @override
@@ -4636,6 +4639,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get primerBody => 'Smart Warranty 可以在保固結束前通知您。提醒只會儲存在此裝置上。';
+
+  @override
+  String get primerBodyReminder => 'Smart Warranty 可以在提醒到期時通知您。提醒只會儲存在此裝置上。';
 
   @override
   String get primerAllow => '允許';

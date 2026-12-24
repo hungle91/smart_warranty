@@ -675,6 +675,7 @@
   "remBannerEnable": "Bật lại",
   "primerTitle": "Nhận nhắc đúng lúc",
   "primerBody": "Smart Warranty có thể báo trước khi bảo hành hết hạn. Nhắc hạn chỉ nằm trên máy này.",
+  "primerBodyReminder": "Smart Warranty có thể báo khi một nhắc hạn đến ngày. Nhắc hạn chỉ nằm trên máy này.",
   "primerAllow": "Cho phép",
   "primerLater": "Để sau",
   "notifHiddenCustomBody": "Bạn có một nhắc hạn. Mở ứng dụng để xem.",

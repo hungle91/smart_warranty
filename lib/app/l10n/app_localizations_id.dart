@@ -1273,6 +1273,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Smart Warranty dapat memberi tahu Anda sebelum garansi berakhir. Pengingat tetap ada di perangkat ini.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty dapat memberi tahu Anda saat pengingat jatuh tempo. Pengingat tetap ada di perangkat ini.';
+
+  @override
   String get primerAllow => 'Izinkan';
 
   @override

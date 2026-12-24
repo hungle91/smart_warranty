@@ -363,6 +363,7 @@
   "remBannerEnable": "Hidupkan",
   "primerTitle": "Dapatkan peringatan tepat pada masanya",
   "primerBody": "Smart Warranty boleh memberitahu anda sebelum waranti tamat. Peringatan kekal pada peranti ini.",
+  "primerBodyReminder": "Smart Warranty boleh memberitahu anda apabila tiba masa peringatan. Peringatan kekal pada peranti ini.",
   "primerAllow": "Benarkan",
   "primerLater": "Bukan sekarang",
   "notifHiddenCustomBody": "Anda mempunyai peringatan. Buka aplikasi untuk melihat.",

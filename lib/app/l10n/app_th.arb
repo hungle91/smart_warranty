@@ -363,6 +363,7 @@
   "remBannerEnable": "เปิด",
   "primerTitle": "รับการเตือนทันเวลา",
   "primerBody": "Smart Warranty แจ้งเตือนคุณก่อนการรับประกันสิ้นสุดได้ การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น",
+  "primerBodyReminder": "Smart Warranty แจ้งเตือนคุณเมื่อถึงกำหนดการเตือนได้ การเตือนจะอยู่บนอุปกรณ์นี้เท่านั้น",
   "primerAllow": "อนุญาต",
   "primerLater": "ไว้ทีหลัง",
   "notifHiddenCustomBody": "คุณมีการเตือน เปิดแอปเพื่อดู",

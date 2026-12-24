@@ -6,9 +6,8 @@ import '../../items/domain/coverage.dart';
 import '../../items/domain/item.dart';
 import '../providers.dart';
 
-/// Explains why reminders need notifications, once, right after the first
-/// item with a warranty or a return window is saved, then shows the system prompt if the user
-/// agrees. Never asked when the app opens.
+/// Asks for notifications right after the first item with a warranty or a
+/// return window is saved. Never asked when the app opens.
 Future<void> maybeShowNotificationPrimer(
   BuildContext context,
   WidgetRef ref,
@@ -18,12 +17,19 @@ Future<void> maybeShowNotificationPrimer(
   final dated =
       item.coverageEnd != null ||
       item.coverages.any((c) => c.kind == CoverageKind.returnWindow);
-  if (!dated ||
-      !item.remindersEnabled ||
-      !settings.enabled ||
-      ref.read(notificationPrimerProvider)) {
-    return;
-  }
+  if (!dated || !item.remindersEnabled || !settings.enabled) return;
+  await _askOnce(context, ref, AppLocalizations.of(context).primerBody);
+}
+
+/// The same after the user adds a reminder or a maintenance plan. The warranty
+/// reminder switches do not count here: they never stop these.
+Future<void> maybeShowReminderPrimer(BuildContext context, WidgetRef ref) =>
+    _askOnce(context, ref, AppLocalizations.of(context).primerBodyReminder);
+
+/// Explains why reminders need notifications, once for the whole app, then
+/// shows the system prompt if the user agrees.
+Future<void> _askOnce(BuildContext context, WidgetRef ref, String body) async {
+  if (ref.read(notificationPrimerProvider)) return;
   final flag = ref.read(notificationPrimerProvider.notifier);
   final permission = ref.read(notificationPermissionProvider);
   if (await permission.isEnabled() ?? true) {
@@ -36,7 +42,7 @@ Future<void> maybeShowNotificationPrimer(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l.primerTitle),
-      content: Text(l.primerBody),
+      content: Text(body),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),

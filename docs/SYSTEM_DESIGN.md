@@ -589,9 +589,9 @@ Thiết kế **rolling window**:
 4. Nội dung notification:
    - App Lock tắt: `"<Item name>: bảo hành hết hạn sau 7 ngày"`.
    - App Lock bật: `"Một bảo hành sắp hết hạn"` – không lộ tên (app_02/M09).
-5. Payload: `sw://item/<id>?r=<reminderId>` hoặc `sw://reminders`. `parseNotificationPayload` kiểm tra ID item theo regex `^[0-9a-f-]{36}$` và ID reminder theo `warranty:<uuid>:<n>` / `custom:<uuid>` trước khi điều hướng (app_01/K14).
+5. Payload: `sw://item/<id>?r=<reminderId>` hoặc `sw://reminders`. `parseNotificationPayload` kiểm tra ID item theo regex `^[0-9a-f-]{36}$` và ID reminder theo `warranty:<uuid>:<n>` / `custom:<uuid>` / `maintenance:<uuid>` trước khi điều hướng (app_01/K14).
 6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate: đọc lại reminder trong DB trước khi ghi (không dùng dữ liệu cũ trong payload), cập nhật DB, chạy lại scheduler, rồi báo cho UI isolate qua `notifyDbChanged` (`lib/core/db/db_change_signal.dart`) để màn đang mở cập nhật ngay.
-7. Android 13+: xin `POST_NOTIFICATIONS` ngay sau khi người dùng lưu đồ đầu tiên có bảo hành, qua màn mồi (`maybeShowNotificationPrimer`, chỉ một lần, cờ `notif_primer_done`); không xin ngay khi mở app. Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
+7. Android 13+: xin `POST_NOTIFICATIONS` ngay sau khi người dùng lưu đồ đầu tiên có bảo hành (`maybeShowNotificationPrimer`), hoặc thêm nhắc tự tạo hay kế hoạch bảo dưỡng đầu tiên (`maybeShowReminderPrimer`), tùy cái nào đến trước, qua một màn mồi (chỉ một lần cho cả app, cờ `notif_primer_done`); không xin ngay khi mở app. Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
 
 Notification channels: `warranty` (importance default), `maintenance`, `custom`, `backup` (§6.6), `digest` (§6.14).
 

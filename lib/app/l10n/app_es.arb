@@ -363,6 +363,7 @@
   "remBannerEnable": "Activar",
   "primerTitle": "Reciba avisos a tiempo",
   "primerBody": "Smart Warranty puede avisarle antes de que termine una garantía. Los recordatorios permanecen en este dispositivo.",
+  "primerBodyReminder": "Smart Warranty puede avisarle cuando llegue la fecha de un recordatorio. Los recordatorios permanecen en este dispositivo.",
   "primerAllow": "Permitir",
   "primerLater": "Ahora no",
   "notifHiddenCustomBody": "Tiene un recordatorio. Abra la aplicación para verlo.",

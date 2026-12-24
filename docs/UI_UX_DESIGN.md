@@ -361,7 +361,7 @@ flowchart TB
 | Lưu | Form có nút "Lưu" rõ ràng (không auto-save ngầm). Bản nháp được giữ khi app bị kill (khôi phục khi mở lại form "Bạn có bản nháp chưa lưu"). |
 | Xóa | Xóa item → snackbar "Đã xóa ‹tên› · Hoàn tác" (soft delete 30 ngày, §SYSTEM_DESIGN 4.1). Không hỏi xác nhận cho xóa có Undo. |
 | Rời form | Có thay đổi → dialog "Bỏ thay đổi?" với nút "Tiếp tục sửa" (mặc định) / "Bỏ". |
-| Quyền | Xin quyền theo ngữ cảnh, có màn giải thích trước (camera khi bấm Quét; thông báo khi lưu item đầu tiên có bảo hành). Bị từ chối → banner hướng dẫn, không chặn tính năng khác. |
+| Quyền | Xin quyền theo ngữ cảnh, có màn giải thích trước (camera khi bấm Quét; thông báo khi lưu item đầu tiên có bảo hành, hoặc thêm nhắc hạn hay kế hoạch bảo dưỡng đầu tiên). Bị từ chối → banner hướng dẫn, không chặn tính năng khác. |
 | Loading | < 300 ms: không hiện gì. 300 ms – 2 s: skeleton/spinner trong nút. > 2 s (PDF, backup): progress có % và nút Hủy. |
 | Lỗi | Nêu nguyên nhân + cách sửa: "Bộ nhớ gần đầy. Xóa bớt ảnh hoặc giải phóng dung lượng rồi thử lại." Luôn có hành động (Thử lại / Mở cài đặt). |
 | Offline | App không cần mạng. Chỉ màn Premium và Hỗ trợ hãng hiện "Cần kết nối mạng" kèm nút Thử lại. |
@@ -401,7 +401,7 @@ Sau bước 3:
 - Màn "Thiết lập nhanh" chọn **tiền tệ** (đoán sẵn theo locale) và bật **Comfort View** nếu muốn (có preview).
 - Sau đó vào Trang chủ với empty state, hoặc mở thẳng "Thêm nhanh theo phòng" (§8.18).
 
-Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item đầu tiên có bảo hành, kèm mồi: "Bật thông báo để Smart Warranty nhắc bạn trước khi hết hạn?" [Bật] [Để sau].
+Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item đầu tiên có bảo hành, hoặc thêm nhắc hạn hay kế hoạch bảo dưỡng đầu tiên, kèm mồi: "Bật thông báo để Smart Warranty nhắc bạn trước khi hết hạn?" [Bật] [Để sau].
 
 ### 8.2. Trang chủ
 

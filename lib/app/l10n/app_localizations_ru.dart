@@ -1294,6 +1294,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Smart Warranty может присылать уведомления до окончания гарантии. Напоминания хранятся на этом устройстве.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty может присылать уведомления, когда наступает срок напоминания. Напоминания хранятся на этом устройстве.';
+
+  @override
   String get primerAllow => 'Разрешить';
 
   @override

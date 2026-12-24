@@ -363,6 +363,7 @@
   "remBannerEnable": "Aktifkan",
   "primerTitle": "Dapatkan pengingat tepat waktu",
   "primerBody": "Smart Warranty dapat memberi tahu Anda sebelum garansi berakhir. Pengingat tetap ada di perangkat ini.",
+  "primerBodyReminder": "Smart Warranty dapat memberi tahu Anda saat pengingat jatuh tempo. Pengingat tetap ada di perangkat ini.",
   "primerAllow": "Izinkan",
   "primerLater": "Nanti saja",
   "notifHiddenCustomBody": "Anda punya pengingat. Buka aplikasi untuk melihat.",

@@ -2195,6 +2195,12 @@ abstract class AppLocalizations {
   /// **'Smart Warranty can notify you before a warranty ends. Reminders stay on this device.'**
   String get primerBody;
 
+  /// No description provided for @primerBodyReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty can notify you when a reminder is due. Reminders stay on this device.'**
+  String get primerBodyReminder;
+
   /// No description provided for @primerAllow.
   ///
   /// In en, this message translates to:

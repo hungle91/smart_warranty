@@ -363,6 +363,7 @@
   "remBannerEnable": "Attiva",
   "primerTitle": "Ricevi un avviso in tempo",
   "primerBody": "Smart Warranty può inviarti una notifica prima che una garanzia termini. I promemoria restano su questo dispositivo.",
+  "primerBodyReminder": "Smart Warranty può inviarti una notifica quando un promemoria è in scadenza. I promemoria restano su questo dispositivo.",
   "primerAllow": "Consenti",
   "primerLater": "Non ora",
   "notifHiddenCustomBody": "Hai un promemoria. Apri l’app per vederlo.",

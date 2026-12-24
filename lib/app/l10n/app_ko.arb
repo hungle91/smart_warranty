@@ -363,6 +363,7 @@
   "remBannerEnable": "켜기",
   "primerTitle": "제때 알림을 받아 보세요",
   "primerBody": "Smart Warranty가 보증이 끝나기 전에 알려 드려요. 알림 일정은 이 기기에만 저장돼요.",
+  "primerBodyReminder": "Smart Warranty가 알림 일정이 되면 알려 드려요. 알림 일정은 이 기기에만 저장돼요.",
   "primerAllow": "허용",
   "primerLater": "나중에",
   "notifHiddenCustomBody": "알림 일정이 있어요. 앱을 열어 확인하세요.",

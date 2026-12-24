@@ -363,6 +363,7 @@
   "remBannerEnable": "Ativar",
   "primerTitle": "Seja lembrado a tempo",
   "primerBody": "O Smart Warranty pode notificar você antes de uma garantia terminar. Os lembretes ficam neste dispositivo.",
+  "primerBodyReminder": "O Smart Warranty pode notificar você quando chegar a data de um lembrete. Os lembretes ficam neste dispositivo.",
   "primerAllow": "Permitir",
   "primerLater": "Agora não",
   "notifHiddenCustomBody": "Você tem um lembrete. Abra o app para ver.",

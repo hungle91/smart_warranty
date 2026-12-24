@@ -1239,6 +1239,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Smart Warranty は保証の終了前に通知できます。リマインダーはこの端末内にのみ保存されます。';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty はリマインダーの期日に通知できます。リマインダーはこの端末内にのみ保存されます。';
+
+  @override
   String get primerAllow => '許可';
 
   @override
