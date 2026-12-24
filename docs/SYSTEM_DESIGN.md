@@ -69,7 +69,7 @@ Smart Warranty là **"hộ chiếu tài sản gia đình" local-first**:
 | FR-11 | CSV export/import, khử trùng bằng UUID hoặc khóa tổ hợp | app_03/F15–F17 | Premium (export), Free (import) |
 | FR-12 | App Lock (biometric/passcode); ẩn tên item trong notification khi khóa | app_02/M09–M10 | Premium |
 | FR-13 | Lịch sử sửa chữa: ngày, việc đã làm, nơi sửa, chi phí, bảo hành sửa chữa, hóa đơn sửa (#280; chẩn đoán, phụ tùng và kỹ thuật viên gộp vào một ô mô tả) | app_01/K15 | Free ghi, Premium nhắc bảo hành sửa |
-| FR-14 | Lịch bảo dưỡng theo chu kỳ (1/3/6/12 tháng hoặc custom), tính lần kế tiếp từ lần service cuối, gợi ý theo category | app_01/K10 | Premium (v1.1) |
+| FR-14 | Lịch bảo dưỡng theo chu kỳ (1–365 ngày), tính lần kế tiếp từ ngày bấm Xong, gợi ý theo category | app_01/K10 | Free 3 đồ, Premium không giới hạn (v1.1) |
 | FR-15 | Reminder tùy chỉnh: lặp lại, snooze 7 ngày, mark complete | app_01/K11 | Free |
 | FR-16 | Nhà cung cấp dịch vụ theo item; gọi/email nhanh | app_01/K16 | Free (v1.1) |
 | FR-17 | Document scanner cho hóa đơn | app_01/K07 | Free (v1.1) |
@@ -197,7 +197,7 @@ lib/
     ├── reminders/                 # planner, scheduler, screens
     ├── scan/                      # OCR, barcode, document scan
     ├── service_history/           # v1.1
-    ├── maintenance/               # v1.1
+    ├── maintenance/               # kế hoạch bảo dưỡng: gợi ý, trang của item (#281)
     ├── providers/                 # service providers (v1.1)
     ├── support_directory/         # v1.2
     ├── household/                 # v1.2
@@ -261,7 +261,6 @@ erDiagram
   ITEM ||--o{ REMINDER : has
   ITEM ||--o{ SERVICE_EVENT : has
   ITEM ||--o{ SERVICE_PROVIDER : has
-  ITEM ||--o| MAINTENANCE_PLAN : has
   SERVICE_EVENT ||--o{ ATTACHMENT : evidence
   SUPPORT_CONTACT }o--o{ ITEM : "match by brand"
 ```
@@ -324,13 +323,13 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
-| `id` | TEXT PK | Reminder tự sinh có ID xác định: `warranty:<itemId>:<offset>`, `return:<coverageId>:<offset>`, `repair:<repairId>:<offset>`; reminder tùy chỉnh: `custom:<uuid>` |
+| `id` | TEXT PK | Reminder tự sinh có ID xác định: `warranty:<itemId>:<offset>`, `return:<coverageId>:<offset>`, `repair:<repairId>:<offset>`; reminder tùy chỉnh: `custom:<uuid>`; kế hoạch bảo dưỡng: `maintenance:<uuid>` |
 | `item_id` | TEXT FK CASCADE nullable | |
 | `type` | TEXT | `WARRANTY_AUTO`, `RETURN_AUTO` (v8), `REPAIR_WARRANTY`, `MAINTENANCE`, `CUSTOM` |
 | `title` | TEXT | |
 | `due_date` | INTEGER (epochDay) | |
 | `time_of_day` | INTEGER (phút) | mặc định 540 = 09:00 |
-| `repeat_days` | INTEGER | 0 = không lặp |
+| `repeat_days` | INTEGER | 0 = không lặp; `MAINTENANCE` luôn 1–365 |
 | `status` | TEXT | `OPEN`, `DONE`, `DISMISSED` |
 | `snoozed_until` | INTEGER nullable | |
 | `last_notified_on` | INTEGER nullable | chống thông báo trùng |
@@ -356,20 +355,20 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 - `items.coverage_end` (v8, có index) là cột suy ra: ngày xa nhất giữa `warranty_end` và `end_date` của các `EXTENDED_WARRANTY` còn sống. `AppDatabase.refreshCoverageEnd` tính lại sau mỗi lần ghi item/coverage và sau restore. `RETURN_WINDOW` không tính.
 - `.swbackup` có thêm `data/coverages.jsonl` (chỉ lớp còn sống của item còn sống). Bản sao lưu cũ không có file này vẫn restore được.
 
-**`service_events`** (schema v9, #279; cột của Lần sửa từ v10, #280): một việc xảy ra với Đồ sau khi mua. Hiện ghi Yêu cầu bảo hành và Lần sửa; bảo trì (#281) thêm cột của mình bằng migration riêng, không đoán trước ở đây.
+**`service_events`** (schema v9, #279; cột của Lần sửa từ v10, #280): một việc xảy ra với Đồ sau khi mua. Ghi Yêu cầu bảo hành, Lần sửa và Lần bảo dưỡng (#281, dùng lại các cột có sẵn, không đổi schema).
 
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
-| `id` | TEXT PK | UUID |
+| `id` | TEXT PK | UUID. Với `MAINTENANCE`: đúng UUID của reminder `maintenance:<uuid>` đã đóng |
 | `item_id` | TEXT FK CASCADE | |
-| `type` | TEXT | `CLAIM`, `REPAIR` (v10). Loại mới chỉ thêm, không đổi tên |
-| `event_date` | INTEGER | epoch day. Với `CLAIM`: ngày tạo khi còn nháp, ngày gửi khi đã gửi. Với `REPAIR`: ngày sửa |
-| `status` | TEXT nullable | của `CLAIM`: `DRAFT`, `SUBMITTED`, `RESOLVED`, `REJECTED`. `REPAIR` không có trạng thái (NULL) |
-| `description_enc` | BLOB nullable | mô tả lỗi của `CLAIM`, việc đã làm của `REPAIR`; mã hóa như `notes_enc` (AAD `service_events:description_enc:<id>`) |
+| `type` | TEXT | `CLAIM`, `REPAIR` (v10), `MAINTENANCE`. Loại mới chỉ thêm, không đổi tên |
+| `event_date` | INTEGER | epoch day. Với `CLAIM`: ngày tạo khi còn nháp, ngày gửi khi đã gửi. Với `REPAIR`: ngày sửa. Với `MAINTENANCE`: ngày làm |
+| `status` | TEXT nullable | của `CLAIM`: `DRAFT`, `SUBMITTED`, `RESOLVED`, `REJECTED`. `REPAIR` và `MAINTENANCE` không có trạng thái (NULL) |
+| `description_enc` | BLOB nullable | mô tả lỗi của `CLAIM`, việc đã làm của `REPAIR`, ghi chú của `MAINTENANCE`; mã hóa như `notes_enc` (AAD `service_events:description_enc:<id>`) |
 | `reference_enc` | BLOB nullable | mã phiếu của hãng, mã hóa cùng cách |
 | `follow_up_reminder_id` | TEXT nullable | id Nhắc hạn tự tạo dùng để theo dõi; không FK |
-| `provider_enc` | BLOB nullable | v10, của `REPAIR`: nơi sửa, mã hóa cùng cách (AAD `service_events:provider_enc:<id>`) |
-| `cost_minor` | INTEGER nullable | v10, của `REPAIR`: chi phí theo đơn vị nhỏ nhất, 0..`maxPriceMinor`. Không mã hóa, như `items.price_minor`, để cộng được |
+| `provider_enc` | BLOB nullable | v10, của `REPAIR` và `MAINTENANCE`: nơi sửa, nơi làm; mã hóa cùng cách (AAD `service_events:provider_enc:<id>`) |
+| `cost_minor` | INTEGER nullable | v10, của `REPAIR` và `MAINTENANCE`: chi phí theo đơn vị nhỏ nhất, 0..`maxPriceMinor`. Không mã hóa, như `items.price_minor`, để cộng được |
 | `currency` | TEXT nullable | v10: mã tiền tệ của `cost_minor`, lưu theo từng sự kiện |
 | `repair_warranty_end` | INTEGER nullable | v10, của `REPAIR`: epoch day cuối cùng lần sửa còn được bảo hành. Không tính vào `items.coverage_end` |
 | `created_at`, `updated_at`, `deleted_at`, `rev` | | `rev` + `deleted_at` để sẵn cho sync |
@@ -377,12 +376,13 @@ Index: `name` (cột `COLLATE NOCASE`), `warranty_end`, `category_id`, `room_id`
 - Mỗi Đồ có nhiều Yêu cầu bảo hành nhưng chỉ một cái đang mở (`DRAFT` hoặc `SUBMITTED`); `DriftClaimRepository.save` từ chối cái thứ hai trong cùng transaction.
 - Ảnh lỗi là `attachments` loại `FAULT_PHOTO` có `service_event_id`. `watchByItem` và ảnh đại diện bỏ qua mọi file có `service_event_id`, nên chúng không lẫn vào file của Đồ và không tính vào giới hạn Free 3 file. Tối đa 5 ảnh mỗi yêu cầu (`maxFaultPhotos`).
 - Lần sửa (`Repair`, `RepairRepository`): một Đồ có bao nhiêu cũng được. `DriftRepairRepository` chỉ đọc và ghi dòng `REPAIR`: nó từ chối lưu đè hay xóa một dòng loại khác. Mô tả bắt buộc, tối đa 2000 ký tự; nơi sửa tối đa 120; ngày sửa không ở tương lai và không bị ràng buộc với ngày mua; `repair_warranty_end` không trước ngày sửa (`validateRepair`).
+- Lần bảo dưỡng (`MaintenanceRecord`, `MaintenanceRepository`): dòng chỉ được tạo khi bấm Xong (`ReminderStore.complete`), kho này chỉ đọc, sửa và xóa mềm dòng `MAINTENANCE`. Tên việc không nằm trong dòng mà đọc từ `reminders.title` của kế hoạch đã đóng; không còn reminder đó thì giao diện hiện "Bảo dưỡng". Ghi chú tối đa 2000 ký tự, nơi làm 120, ngày không ở tương lai (`validateMaintenanceRecord`).
 - Hóa đơn sửa là `attachments` loại `SERVICE_BILL` có `service_event_id`, nên cũng nằm ngoài file của Đồ và ngoài giới hạn Free 3 file. Giới hạn đếm theo từng Lần sửa: Free 1, Premium 5 (`repairBillLimit`); `attachmentLimitCheckProvider` bỏ qua loại này và `RepairController.addBill` tự đếm.
 - Xóa mềm hay khôi phục item không đụng tới `service_events`; xóa hẳn item thì cascade (file của ảnh lỗi và hóa đơn sửa được dọn cùng các file khác của item).
 - `.swbackup` có thêm `data/service_events.jsonl`: chỉ sự kiện còn sống của item còn sống, mô tả, mã phiếu và nơi sửa (`provider`) ở dạng đã giải mã. Dòng thiếu các khóa của v10 (bản sao lưu từ schema v9) đọc thành NULL. Bản app ở schema v9 không đọc được bản sao lưu v10: `BackupReader` từ chối `schemaVersion` lớn hơn của mình. Bản sao lưu cũ không có file này vẫn restore được. Khi restore, sự kiện gộp theo id như file đính kèm; một Yêu cầu đang mở trong bản sao lưu bị bỏ qua (cùng ảnh lỗi của nó) nếu Đồ đó đã có một cái đang mở.
 - `KeyReset` xóa trắng `description_enc`, `reference_enc` và `provider_enc`, giữ dòng (ngày, trạng thái, chi phí, hạn bảo hành sửa).
 
-**`maintenance_plans`** (v1.1): `item_id` PK, `interval_days`, `last_service_date`, `next_due_date`, `source` (`SUGGESTED` / `USER`).
+Không có bảng `maintenance_plans`: một Kế hoạch bảo dưỡng là một dòng `reminders` loại `MAINTENANCE` đang `OPEN` (§5.3). `categories.maintenance_default_days` không được dùng.
 
 **`service_providers`** (v1.1): `id`, `item_id`, `name`, `phone`, `email`, `website`, `address`, `notes`.
 
@@ -471,8 +471,8 @@ WarrantyInfo warrantyInfoOf(
 
 1. Lấy offsets: `item.reminderOffsetsOverride ?? settings.reminderOffsets` (mặc định `[30, 7, 0]`).
 2. Với mỗi offset, nếu `warrantyEnd - offset ≥ today`, sinh reminder `WARRANTY_AUTO` với ID `warranty:<itemId>:<offset>`.
-3. Thêm `REPAIR_WARRANTY` từ `service_events.repair_warranty_end` (mục 10), và `MAINTENANCE` từ `maintenance_plans.next_due_date` (#281, chưa làm).
-4. `ReminderSync` so sánh tập mong muốn với DB. Reminder mới thì insert. Reminder có due/title đổi thì update. Reminder tự sinh không còn hợp lệ thì xóa. `CUSTOM` không bao giờ bị xóa.
+3. Thêm `REPAIR_WARRANTY` từ `service_events.repair_warranty_end` (mục 10). `MAINTENANCE` do người dùng tạo (§5.3), planner không sinh ra.
+4. `ReminderSync` so sánh tập mong muốn với DB. Reminder mới thì insert. Reminder có due/title đổi thì update. Reminder tự sinh không còn hợp lệ thì xóa. `CUSTOM` và `MAINTENANCE` không bao giờ bị planner đụng tới.
 5. Khi `due_date` của một `WARRANTY_AUTO` thay đổi (người dùng sửa Hạn bảo hành), đặt lại `status = OPEN` và xóa `snoozed_until`. Hạn mới thì nhắc lại từ đầu.
 6. **Mỗi Đồ có tối đa một `WARRANTY_AUTO` đang mở.** Khi mốc sau đến hạn, mốc trước đang `OPEN` chuyển sang `DISMISSED` (tự đóng). Qua Hạn bảo hành (`today > warrantyEnd`), mốc cuối cũng tự đóng. Tự đóng không tính là `DONE`.
 7. `DONE` chỉ đóng đúng reminder đó; các mốc sau vẫn nhắc. Muốn tắt hẳn thì dùng `reminders_enabled = 0` trên item.
@@ -482,11 +482,15 @@ WarrantyInfo warrantyInfoOf(
 
 Khi item được lưu, xóa, khôi phục, khi một Lần sửa được lưu hoặc xóa, khi settings hoặc entitlement đổi, app chạy `ReminderSync` cho các item bị ảnh hưởng, sau đó chạy `NotificationScheduler` (§6.3).
 
-### 5.3. Maintenance (v1.1)
+### 5.3. Bảo dưỡng (#281)
 
-- `next_due = last_service_date + interval_days`.
-- Khi đánh dấu một reminder `MAINTENANCE` là DONE: tạo `service_event` (tùy chọn), set `last_service_date = today`, tính lại `next_due`.
-- Category có `maintenance_default_days` → gợi ý "Recommended care" (app_01/K10). Người dùng phải xác nhận thì mới tạo plan.
+- Một Kế hoạch bảo dưỡng là một reminder `MAINTENANCE` đang `OPEN` với `repeat_days` 1–365. Một Đồ có bao nhiêu kế hoạch cũng được, mỗi việc một kế hoạch.
+- Bấm Xong (trong app hoặc trên Thông báo) làm ba việc trong một transaction (`ReminderStore.complete`): đóng reminder; ghi một `service_events` loại `MAINTENANCE` ngày hôm nay với id là UUID của reminder đó; tạo reminder kế tiếp hạn `hôm nay + repeat_days`. Tính từ hôm nay, không từ hạn cũ: làm trễ thì lần sau lùi theo.
+- Dòng sự kiện không có chữ nào cần mã hóa, vì hành động trên Thông báo chạy ở isolate nền không có DEK. Tên việc đọc từ reminder đã đóng.
+- Hoàn tác (`ReminderStore.reopen`) mở lại reminder cũ, xóa reminder kế tiếp và sự kiện.
+- Xóa kế hoạch chỉ xóa reminder đang mở; các Lần bảo dưỡng giữ nguyên. Sửa ngày của một Lần bảo dưỡng không dời hạn kế tiếp.
+- Công tắc nhắc của item và của app không ảnh hưởng tới kế hoạch, giống `CUSTOM`. Đổi danh mục không đổi kế hoạch; nhân bản item không chép kế hoạch.
+- Gợi ý theo danh mục là hằng số Dart (`maintenanceTasksOf`), tên việc trong ARB. Ngày: máy lạnh 90/180, máy lọc nước 180/180, máy giặt 30/90, tủ lạnh 90/180, xe 30/180, laptop 180. Kế hoạch chỉ được tạo khi người dùng chạm "Thêm".
 
 ### 5.4. Free vs Premium
 
@@ -503,13 +507,15 @@ Khi item được lưu, xóa, khôi phục, khi một Lần sửa được lưu 
 | App Lock | — | ✅ |
 | Lịch sử dịch vụ: ghi Lần sửa (#280) | ✅ không giới hạn, 1 hóa đơn sửa mỗi lần | ✅ 5 hóa đơn sửa mỗi lần |
 | Nhắc bảo hành sửa chữa (#280) | — (vẫn nhập và thấy hạn) | ✅ |
-| Lịch bảo dưỡng (#281) | — | ✅ |
+| Kế hoạch bảo dưỡng (#281) | 3 item còn sống có kế hoạch đang mở; item đã có kế hoạch thì thêm việc không giới hạn | ✅ không giới hạn |
+| Lịch sử và chi phí bảo dưỡng (#281) | ✅ | ✅ |
 
-`FeatureGate.check(Feature f, FeatureGateContext c)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `attachments_limit`, `ocr_limit`, `backup_full`, `pdf_report`, `csv_export`, `app_lock`), theo cách `paywallReason_*` của app_02.
+`FeatureGate.check(Feature f, FeatureGateContext c)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `attachments_limit`, `ocr_limit`, `backup_full`, `pdf_report`, `csv_export`, `app_lock`, `maintenance_limit`), theo cách `paywallReason_*` của app_02.
 
 Quy tắc khi vượt giới hạn (hạ cấp, khôi phục backup, Hoàn tác xóa): **chỉ chặn hành động mới, không khóa dữ liệu đã có.**
 - Không xóa dữ liệu, không khóa item nào. Chỉ chặn thêm item mới khi số item ≥ 25.
 - Tệp đính kèm đã có được giữ nguyên; chỉ chặn thêm tệp mới.
+- Kế hoạch bảo dưỡng đã có vẫn nhắc, vẫn Xong, sửa và lặp tiếp; chỉ chặn kế hoạch cho item chưa có kế hoạch nào.
 - Khôi phục `.swbackup` luôn khôi phục đủ, kể cả khi vượt 25 item. CSV import vẫn giới hạn 25 (§6.7).
 - App Lock đang bật vẫn tiếp tục hoạt động. Người dùng tự tắt được, nhưng bật lại cần Premium.
 - Backup đầy đủ (kèm tệp) vẫn dùng được trong 30 ngày sau khi hết Premium (grace period).
@@ -878,10 +884,24 @@ Không đổi schema, không cần giải mã, Free.
 - Trang chi tiết có một dòng "Lịch sử dịch vụ (n)" trong nhóm điều hướng, n là số Lần sửa cộng số Yêu cầu đã đóng; không có gì thì dòng không kèm số.
 - Free có Lần sửa còn trong hạn bảo hành sửa thấy một dòng "Bật nhắc với Premium" ngay dưới Lần sửa đó, mở `/paywall`. Không có banner hay hộp thoại nào khác.
 - Thông báo của Nhắc bảo hành sửa (§5.2 mục 10) giữ payload `sw://item/<id>?r=repair:<repairId>:<offset>`; `notificationRoutes` mở `/item/:id/service` trên trang chi tiết. Tiêu đề chỉ có hai dạng, "sắp hết" và "hết hôm nay", vì chỉ có hai mốc và không hoãn.
-- Chưa làm trong #280: Lần sửa trong PDF bảo hiểm, Claim Pack và CSV; tổng chi phí (P14); sự kiện "kiểm tra" và bảo trì (#281).
+- Chưa làm trong #280: Lần sửa trong PDF bảo hiểm, Claim Pack và CSV; tổng chi phí (P14); sự kiện "kiểm tra". Lần bảo dưỡng (#281) nằm chung danh sách, xem §6.18.
 - Giới hạn đã biết: như ảnh lỗi, ảnh hóa đơn chụp bằng camera không được khôi phục nếu Android đóng app khi camera đang mở. Sau `KeyReset` một Lần sửa còn ngày và chi phí nhưng mất mô tả, nên hiện với dòng tiêu đề trống cho tới khi được sửa lại.
 
 **iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Bộ chọn ảnh, camera và PDF đi qua `AttachmentPicker` sẵn có ở tầng Data. Dữ liệu lưu và `.swbackup` không chứa khái niệm riêng của Android. Nhắc bảo hành sửa dùng chung planner và payload; trên iOS chúng tính vào 64 thông báo đang chờ như mọi Nhắc hạn khác.
+
+### 6.18. Bảo dưỡng (`features/maintenance`, #281)
+
+- Chia việc: `maintenance` giữ gợi ý (`MaintenanceTask`, `maintenanceTasksOf`) và trang của item. Kế hoạch là reminder nên lưu, Xong, Hoãn, Xóa, Hoàn tác đi qua `ReminderController`; phần nút bấm và snack bar dùng chung với tab Nhắc hạn qua mixin `ReminderActions`. Lần bảo dưỡng ở `service_history`. Quy tắc ở §5.3.
+- Lối vào duy nhất là dòng "Bảo dưỡng (n)" ở trang chi tiết. Chưa có kế hoạch mà danh mục có gợi ý thì dòng có thêm một câu gợi mở. Không hỏi gì sau khi lưu item.
+- `/item/:id/maintenance` (`MaintenancePage`): thẻ của từng kế hoạch, rồi các gợi ý chưa dùng kèm "Gợi ý – bạn có thể đổi". "Thêm" tạo kế hoạch ngay (hạn đầu = hôm nay + chu kỳ), có Hoàn tác. Gợi ý bị ẩn khi có kế hoạch đang mở cùng tên; đổi tên kế hoạch hoặc đổi ngôn ngữ thì gợi ý hiện lại.
+- Việc tự đặt và sửa kế hoạch dùng form Nhắc hạn (`/reminder/new?type=maintenance&item=`, `/reminder/:id/edit`): luôn lặp, không đổi được item.
+- Cổng `AddMaintenance` chỉ hỏi khi thêm; hết lượt Free thì mở paywall với `maintenance_limit`.
+- Mỗi kế hoạch một Thông báo riêng, kênh `maintenance`, nút Xem, Xong, Hoãn 7 ngày; bật App Lock thì ẩn tên việc và tên item. `notificationRoutes` mở `/item/:id/maintenance` trên trang chi tiết. Kế hoạch cũng nằm ở tab Nhắc hạn và tính vào số trên tab, không vào Bản tin tháng.
+- `/item/:id/service/maintenance/:recordId` (`MaintenanceRecordPage`): sửa ngày làm, chi phí, nơi làm, ghi chú, hoặc xóa. Tên việc chỉ đọc. Không có hóa đơn hay bảo hành riêng.
+- `.swbackup` không đổi định dạng: kế hoạch nằm trong `reminders`, Lần bảo dưỡng trong `service_events`.
+- Chưa làm: vật tư tiêu hao, Lần bảo dưỡng trong PDF và CSV (#307).
+
+**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Thông báo đi qua gateway sẵn có. iOS không có kênh thông báo, nên muốn ngừng một việc thì xóa kế hoạch; kế hoạch tính vào 64 thông báo đang chờ.
 
 ---
 
@@ -907,7 +927,7 @@ flowchart TB
   Detail --> Form
   Detail --> Att["Attachment viewer"]
   Detail --> Svc["Service history (v1.1)"]
-  Detail --> Maint["Maintenance plan (v1.1)"]
+  Detail --> Maint["Maintenance plans"]
   Detail --> Sup["Brand support (v1.2)"]
   Set --> Backup["Backup & Restore"]
   Set --> CSV["Import/Export CSV"]
@@ -919,7 +939,7 @@ flowchart TB
 
 Route `go_router` (`lib/app/router.dart`):
 - Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
-- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
+- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/maintenance`, `/item/:id/service/maintenance/:recordId`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính
@@ -1095,7 +1115,7 @@ Hướng v2.0 (chưa chốt):
 | FR-10 | `features/backup` | §6.6 |
 | FR-11 | `features/csv` | §6.7 |
 | FR-12 | `features/lock` | §6.8 |
-| FR-13, 14, 16 | `features/service_history` (FR-13: §4.3, §5.2 mục 10, §6.17), `maintenance`, `providers` | §5.3, §4.3 |
+| FR-13, 14, 16 | `features/service_history` (FR-13: §4.3, §5.2 mục 10, §6.17), `maintenance` (FR-14: §5.3, §6.18), `providers` | §4.3 |
 | FR-18 | `features/share_in`, `ShareActivity.kt` | §6.11 |
 | FR-20 | `features/support_directory` | §6.10 |
 | FR-21 | `features/household` | §4.3 |

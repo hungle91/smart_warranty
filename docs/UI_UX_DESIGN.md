@@ -296,7 +296,7 @@ flowchart TB
   D --> F
   D --> AV["Xem hóa đơn/ảnh"]
   D --> SH["Lịch sử sửa chữa (v1.1)"]
-  D --> MP["Lịch bảo dưỡng (v1.1)"]
+  D --> MP["Bảo dưỡng"]
   D --> SP["Hỗ trợ hãng (v1.2)"]
   V --> PDF["Xuất PDF bảo hiểm"]
   S --> BK["Sao lưu & khôi phục"]
@@ -746,7 +746,7 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 |---|---|
 | Lịch sử sửa chữa | Timeline dọc: ngày · chẩn đoán · chi phí (tabular) · badge "Có chứng từ"/"Tự ghi"; tổng chi phí sửa ở đầu |
 | Ghi lại sửa chữa | Form theo section: Ngày & người sửa · Công việc · Chi phí (nhân công + phụ tùng) · Bảo hành sửa chữa · Chứng từ |
-| Lịch bảo dưỡng | Thẻ "Lần tới: 15/02/2027 · mỗi 3 tháng" + [Đã bảo dưỡng hôm nay]; gợi ý theo danh mục có nhãn "Gợi ý – bạn có thể đổi" |
+| Bảo dưỡng | Thẻ như tab Nhắc hạn cho từng việc: hạn tới, chu kỳ, [Xong], [Hoãn], menu Sửa/Xóa; dưới là gợi ý theo danh mục có nhãn "Gợi ý – bạn có thể đổi", mỗi dòng một nút [Thêm]; thanh dưới "Thêm việc khác" |
 | Hỗ trợ hãng | Thẻ hãng: website, hotline (nút gọi lớn), email, "Xác minh ngày …"; nguồn dữ liệu ghi rõ |
 | Thành viên gia đình | Danh sách tên + vai trò; ghi chú "Chỉ lưu trên máy này, chưa đồng bộ" |
 
@@ -966,7 +966,7 @@ Tất cả thanh cố định tôn trọng `SafeArea`. Trong 4 tab, nội dung c
 | Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày). Kiểm tra trước nhé? | Kiểm tra · Hoãn 7 ngày · Không cần nhắc nữa |
 | Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Kiểm tra · Đã xong · Hoãn đến ngày cuối |
 | Bảo hành, đúng ngày | Hôm nay là ngày cuối bảo hành | Tivi Samsung 55" – kiểm tra ngay hôm nay | Kiểm tra |
-| Bảo dưỡng | Đến lịch bảo dưỡng | Máy lạnh Daikin – vệ sinh định kỳ 3 tháng | Đã làm · Hoãn 7 ngày |
+| Bảo dưỡng | Tên việc, ví dụ: Vệ sinh lưới lọc | Máy lạnh Daikin | Xem · Xong · Hoãn 7 ngày |
 | Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Như khi không khóa |
 
 - Icon notification là silhouette khiên đơn sắc; accent color `primary`.
