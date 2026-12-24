@@ -730,7 +730,7 @@ Lỗi thường gặp:
 Nhóm (list M3, mỗi nhóm một tiêu đề):
 
 1. **Premium** – trạng thái gói / nút nâng cấp.
-2. **Nhắc hạn** – bật/tắt · mốc mặc định (30, 7, 0) · giờ nhắc (09:00) · ngưỡng "sắp hết" (30 ngày).
+2. **Nhắc hạn** – bật/tắt · mốc mặc định (30, 7, 0) · giờ nhắc (09:00) · ngưỡng "sắp hết" (30 ngày) · bản tin hằng tháng (§8.21).
 3. **Bảo mật** – Khóa ứng dụng · thời gian tự khóa.
 4. **Giao diện** – Chủ đề (Hệ thống/Sáng/Tối) · Comfort View (preview) · Màu động · Ngôn ngữ · Tiền tệ.
 5. **Dữ liệu** – Sao lưu · Khôi phục · Nhập CSV · Xuất CSV · Danh mục & phòng.
@@ -823,6 +823,23 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 - "Đọc lại" ở trình xem tệp, chỉ với Hóa đơn và Phiếu bảo hành.
 - Sửa một ô thì ô đó tự được chọn. "Áp dụng" tắt khi không có ô nào được chọn.
 - Không đọc được: báo lỗi, quét nhãn có thêm nút "Chụp lại". Đọc được nhưng đã lưu hết: báo "Không có gì mới". Cả hai đều không trừ lượt.
+
+### 8.21. Hồ sơ đầy đủ và Bản tin tháng (#277)
+
+```text
+┌─────────────────────────────┐
+│ 7/9 đồ có hạn còn bảo hành ◯│
+│ [5 Còn dài][2 Sắp hết][2 Hết]│
+│ Hồ sơ đầy đủ 66%           ›│
+│ 1 món thiếu bảo hành        │
+└─────────────────────────────┘
+```
+
+- Dòng cuối của thẻ Tổng quan nêu điểm và một mục thiếu, theo thứ tự bảo hành, hóa đơn, ảnh. Dòng ẩn khi không thiếu gì. Chạm vào thì xóa các bộ lọc khác và lọc đúng những món được đếm.
+- Chip "Còn thiếu" đứng sau Người phụ trách, mở bảng chọn: Tất cả, Thiếu bảo hành, Thiếu hóa đơn, Thiếu ảnh, Thiếu số serial, kèm số món. Kết hợp được với các bộ lọc khác.
+- Khi đang lọc "Còn thiếu", chạm một món mở thẳng form sửa ở chỗ thiếu: ngày mua (hoặc số tháng nếu đã có ngày mua), Tệp đính kèm, hoặc serial. Lưu xong quay lại danh sách đã lọc.
+- Cài đặt, nhóm Nhắc hạn: công tắc "Bản tin hằng tháng", mờ đi khi tắt nhắc hạn.
+- Chạm Thông báo bản tin mở Trang chủ và không đổi bộ lọc. Số "sắp hết" ở đó theo ngưỡng người dùng chọn nên có thể khác số 60 ngày trong bản tin.
 
 ---
 

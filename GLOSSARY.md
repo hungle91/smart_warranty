@@ -62,6 +62,9 @@ Số Đồ tối đa người dùng Free được thêm mới. Đồ đã xóa k
 **Lượt quét hóa đơn** (code: `ocr_free_uses`):
 Một lần quét hóa đơn, quét nhãn máy hoặc đọc lại chứng từ điền được ít nhất một trường. Free có số lượt cố định mỗi tháng lịch.
 
+**Hồ sơ đầy đủ** (code: `ItemHealth`):
+Một Đồ có đủ bảo hành, Hóa đơn và ảnh. Serial không tính.
+
 ## Nhắc nhở
 
 **Nhắc hạn** (code: `Reminder`):
@@ -86,3 +89,6 @@ Dời một Nhắc hạn sang ngày sau, không bao giờ quá Hạn bảo vệ.
 **Thông báo** (code: notification):
 Thứ hệ điều hành hiện ra cho người dùng khi một Nhắc hạn đến lúc. Một Nhắc hạn có thể không sinh Thông báo nào.
 _Tránh_: dùng "thông báo" để chỉ Nhắc hạn
+
+**Bản tin tháng** (code: `digest`):
+Thông báo tổng hợp gửi ngày 1 hằng tháng, chỉ có số. Không gắn với một Nhắc hạn nào.

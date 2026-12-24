@@ -559,7 +559,7 @@ Thiết kế **rolling window**:
 6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate: đọc lại reminder trong DB trước khi ghi (không dùng dữ liệu cũ trong payload), cập nhật DB, chạy lại scheduler, rồi báo cho UI isolate qua `notifyDbChanged` (`lib/core/db/db_change_signal.dart`) để màn đang mở cập nhật ngay.
 7. Android 13+: xin `POST_NOTIFICATIONS` ngay sau khi người dùng lưu đồ đầu tiên có bảo hành, qua màn mồi (`maybeShowNotificationPrimer`, chỉ một lần, cờ `notif_primer_done`); không xin ngay khi mở app. Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
 
-Notification channels: `warranty` (importance default), `maintenance`, `custom`, `backup` (§6.6).
+Notification channels: `warranty` (importance default), `maintenance`, `custom`, `backup` (§6.6), `digest` (§6.14).
 
 Timezone: lịch nhắc dùng timezone của máy. Nếu id không có trong IANA DB đi kèm (ví dụ máy đặt tay `GMT+07:00`), `resolveLocalLocation` (`lib/features/reminders/data/local_location.dart`) dùng một zone cố định theo offset hiện tại. Zone này không có DST; khi offset đổi, lần chạy scheduler sau lên lịch lại toàn bộ. Gateway đọc lại timezone, nhãn action và tên channel ở đầu mỗi lần chạy (`NotificationGateway.prepare`), nên đổi múi giờ hay đổi ngôn ngữ khi process còn sống cũng được lên lịch lại theo giá trị mới; đổi ngôn ngữ trong app chạy scheduler ngay.
 
@@ -785,6 +785,25 @@ Trang chi tiết của món có Hóa đơn mở `/item/:id/same-receipt`. `SameR
 
 **iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới.
 
+### 6.14. Hồ sơ đầy đủ và Bản tin tháng (`features/items`, `features/reminders`, #277)
+
+Không đổi schema, không cần giải mã, Free.
+
+**Điểm hồ sơ** (`ItemHealth`, `ItemRepository.watchHealth`):
+
+- Ba tiêu chí bằng nhau: bảo hành (`coverage_end` có giá trị), hóa đơn (đính kèm `RECEIPT`; Phiếu bảo hành không tính), ảnh (đính kèm `PHOTO` không phải PDF). Điểm tính trên mọi Đồ chưa xóa, kể cả Đồ đã hết bảo hành, và làm tròn xuống để 100% nghĩa là không thiếu gì.
+- Serial (`serial_hash`) có bộ lọc nhưng không trừ điểm: nhiều Đồ không có serial và không có chỗ lưu điều đó.
+- Bộ lọc `ItemQuery.missing` dùng chung điều kiện SQL (`_missingClause`) với các con số, nên danh sách luôn khớp số đếm. Nó đọc bảng `attachments`, nên thêm tệp là danh sách cập nhật.
+
+**Bản tin tháng** (`monthly_digest.dart`, `plannedDigest`):
+
+- Được `NotificationScheduler` lên lịch trước cho ngày 1 theo giờ nhắc trong settings, giống nhắc backup, và tính lại ở mỗi lần scheduler chạy. Job hằng ngày chỉ là một trong các lần đó. Nếu app và job đều không chạy trong thời gian dài thì con số có thể cũ.
+- Nội dung chỉ có số, không có tên Đồ, nên App Lock không cần bản riêng: số bảo hành hết hạn trong 60 ngày (`digestExpiringDays`) kể từ ngày 1, số Đồ thiếu ít nhất một trong ba tiêu chí, và một dòng khi backup đã quá 30 ngày (cùng quy tắc với banner). Hai số đầu đều bằng 0 thì bỏ qua tháng đó; backup cũ không đủ để gửi vì đã có thông báo riêng.
+- Mỗi tháng một id (`digestIdOf`). Alarm inexact có thể tới trễ: bản tin tháng này còn pending thì giữ nguyên, không dời sang tháng sau. Đã hiện rồi thì ledger giữ id tới hết tháng, nên đổi giờ nhắc trong ngày 1 không gửi lần hai.
+- Kênh `digest`, payload `sw://home`. Công tắc `monthly_digest` bật mặc định và phụ thuộc công tắc nhắc hạn chung.
+
+**iOS.** Dùng chung toàn bộ phần Dart, không có mã native, plugin hay quyền mới. Vì được lên lịch trước, bản tin không cần job nền chạy đúng ngày. Nó chiếm một chỗ trong 64 thông báo đang chờ. Nội dung nhiều dòng nằm sẵn trong `body` vì iOS không có `InboxStyle`; iOS cũng không có kênh, nên chỉ tắt riêng được bằng công tắc trong app.
+
 ---
 
 ## 7. Presentation
@@ -1003,5 +1022,6 @@ Hướng v2.0 (chưa chốt):
 | FR-21 | `features/household` | §4.3 |
 | FR-01 (nhập nhanh, #274) | `features/items` (`RoomSweepController`) | §6.12 |
 | FR-01 (món cùng hóa đơn, #275) | `features/items` (`SameReceiptController`), `features/attachments` (`CopyReceipts`) | §6.13 |
+| FR-04, FR-06 (hồ sơ đầy đủ, bản tin tháng, #277) | `features/items` (`ItemHealth`), `features/reminders` (`monthly_digest.dart`) | §6.14 |
 | FR-22–25 | `features/onboarding`, `settings` | §7.2 |
 | Premium | `core/entitlements`, `features/paywall` | §5.4, §6.9 |
