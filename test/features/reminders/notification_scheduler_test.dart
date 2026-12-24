@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/reminders/application/notification_scheduler.dart';
+import 'package:smart_warranty/features/reminders/domain/monthly_digest.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_ports.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
@@ -37,6 +38,14 @@ class _Texts implements NotificationTexts {
   String backupTitle() => 'BT';
   @override
   String backupBody() => 'BB';
+  @override
+  String digestTitle() => 'DT';
+  @override
+  String digestExpiring(int count, int days) => 'DE$count/$days';
+  @override
+  String digestIncomplete(int count) => 'DI$count';
+  @override
+  String digestBackup() => 'DB';
 }
 
 class _Gateway implements NotificationGateway {
@@ -463,4 +472,65 @@ void main() {
       expect(gateway.pending.keys, [backupId]);
     },
   );
+
+  group('monthly digest', () {
+    final june = digestIdOf(DateTime(2026, 6));
+    final july = digestIdOf(DateTime(2026, 7));
+    late int timeOfDay;
+
+    setUp(() {
+      timeOfDay = 9 * 60;
+      scheduler = NotificationScheduler(
+        gateway: gateway,
+        source: source,
+        ledger: ledger,
+        texts: () async => _Texts(),
+        clock: () => clockNow,
+        digest: (now, texts, {required pending, required fired}) async =>
+            planDigest(
+              fireAt: nextDigestAt(
+                now: now,
+                timeOfDay: timeOfDay,
+                pending: pending,
+                fired: fired,
+              ),
+              expiring: 1,
+              incomplete: 0,
+              backupDue: false,
+              texts: texts,
+            ),
+      );
+    });
+
+    test('a late alarm keeps its place after its time has passed', () async {
+      clockNow = DateTime(2026, 6, 1, 8);
+      await scheduler.run();
+      clockNow = DateTime(2026, 6, 1, 9, 5);
+      await scheduler.run();
+      expect(gateway.cancelled, isEmpty);
+      expect(gateway.scheduled, [june]);
+      expect(gateway.pending.keys, [june]);
+    });
+
+    test('once shown it stays on screen and the next one is planned', () async {
+      clockNow = DateTime(2026, 6, 1, 8);
+      await scheduler.run();
+      gateway.pending.clear();
+      clockNow = DateTime(2026, 6, 1, 9, 30);
+      await scheduler.run();
+      await scheduler.run();
+      expect(gateway.cancelled, isEmpty);
+      expect(gateway.scheduled, [june, july]);
+    });
+
+    test('a later reminder time on the 1st does not show it twice', () async {
+      clockNow = DateTime(2026, 6, 1, 8);
+      await scheduler.run();
+      gateway.pending.clear();
+      clockNow = DateTime(2026, 6, 1, 12);
+      timeOfDay = 20 * 60;
+      await scheduler.run();
+      expect(gateway.pending.keys, [july]);
+    });
+  });
 }

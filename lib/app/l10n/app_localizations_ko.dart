@@ -2971,4 +2971,36 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => '이달의 요약';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '앞으로 $days일 안에 끝나는 보증 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '정보가 부족한 물품 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => '30일 넘게 백업하지 않음';
+
+  @override
+  String get setDigest => '월간 요약';
+
+  @override
+  String get setDigestHint => '매월 1일, 알릴 내용이 없으면 건너뜀';
 }

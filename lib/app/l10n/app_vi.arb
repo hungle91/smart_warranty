@@ -1346,5 +1346,11 @@
   "healthScore": "Hồ sơ đầy đủ {percent}%",
   "healthNoWarranty": "{count, plural, other{{count} món thiếu bảo hành}}",
   "healthNoReceipt": "{count, plural, other{{count} món thiếu hóa đơn}}",
-  "healthNoPhoto": "{count, plural, other{{count} món thiếu ảnh}}"
+  "healthNoPhoto": "{count, plural, other{{count} món thiếu ảnh}}",
+  "digestTitle": "Tổng kết tháng",
+  "digestExpiring": "{count, plural, other{{count} bảo hành hết hạn trong {days} ngày tới}}",
+  "digestIncomplete": "{count, plural, other{{count} món cần hoàn thiện hồ sơ}}",
+  "digestBackup": "Hơn 30 ngày chưa sao lưu",
+  "setDigest": "Bản tin hằng tháng",
+  "setDigestHint": "Vào ngày 1, bỏ qua tháng không có gì cần báo"
 }

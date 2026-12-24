@@ -868,5 +868,11 @@
   "healthScore": "Dados {percent}% completos",
   "healthNoWarranty": "{count, plural, =1{1 item sem garantia} other{{count} itens sem garantia}}",
   "healthNoReceipt": "{count, plural, =1{1 item sem recibo} other{{count} itens sem recibo}}",
-  "healthNoPhoto": "{count, plural, =1{1 item sem foto} other{{count} itens sem foto}}"
+  "healthNoPhoto": "{count, plural, =1{1 item sem foto} other{{count} itens sem foto}}",
+  "digestTitle": "Seu resumo mensal",
+  "digestExpiring": "{count, plural, =1{1 garantia vence nos próximos {days} dias} other{{count} garantias vencem nos próximos {days} dias}}",
+  "digestIncomplete": "{count, plural, =1{1 item com dados incompletos} other{{count} itens com dados incompletos}}",
+  "digestBackup": "Mais de 30 dias sem backup",
+  "setDigest": "Resumo mensal",
+  "setDigestHint": "No dia 1; não é enviado se não houver nada a informar"
 }

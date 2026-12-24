@@ -868,5 +868,11 @@
   "healthScore": "Данные заполнены на {percent}%",
   "healthNoWarranty": "Вещей без гарантии: {count}",
   "healthNoReceipt": "Вещей без чека: {count}",
-  "healthNoPhoto": "Вещей без фото: {count}"
+  "healthNoPhoto": "Вещей без фото: {count}",
+  "digestTitle": "Итоги месяца",
+  "digestExpiring": "Гарантий закончится в ближайшие {days} дней: {count}",
+  "digestIncomplete": "Вещей с неполными данными: {count}",
+  "digestBackup": "Нет резервной копии более 30 дней",
+  "setDigest": "Ежемесячная сводка",
+  "setDigestHint": "1-го числа; пропускается, если сообщать не о чем"
 }

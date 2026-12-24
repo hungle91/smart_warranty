@@ -868,5 +868,11 @@
   "healthScore": "Gegevens {percent}% compleet",
   "healthNoWarranty": "{count, plural, =1{1 item zonder garantie} other{{count} items zonder garantie}}",
   "healthNoReceipt": "{count, plural, =1{1 item zonder bon} other{{count} items zonder bon}}",
-  "healthNoPhoto": "{count, plural, =1{1 item zonder foto} other{{count} items zonder foto}}"
+  "healthNoPhoto": "{count, plural, =1{1 item zonder foto} other{{count} items zonder foto}}",
+  "digestTitle": "Uw maandoverzicht",
+  "digestExpiring": "{count, plural, =1{1 garantie verloopt in de komende {days} dagen} other{{count} garanties verlopen in de komende {days} dagen}}",
+  "digestIncomplete": "{count, plural, =1{1 item met onvolledige gegevens} other{{count} items met onvolledige gegevens}}",
+  "digestBackup": "Al meer dan 30 dagen geen back-up",
+  "setDigest": "Maandoverzicht",
+  "setDigestHint": "Op de 1e, overgeslagen als er niets te melden is"
 }

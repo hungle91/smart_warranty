@@ -141,6 +141,13 @@ class _ReminderGroup extends ConsumerWidget {
           value: l.daysCount(days),
           onTap: () => _pickThreshold(context, ref, days),
         ),
+        SettingsSwitchRow(
+          icon: AppIcons.envelopeSimple,
+          title: l.setDigest,
+          subtitle: l.setDigestHint,
+          value: reminders.digest,
+          onChanged: reminders.enabled ? ctrl.setDigest : null,
+        ),
       ],
     );
   }

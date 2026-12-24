@@ -3057,4 +3057,36 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'Aylık özetiniz';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Önümüzdeki $days günde $count garanti bitiyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eşyanın bilgileri eksik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => '30 günden uzun süredir yedek yok';
+
+  @override
+  String get setDigest => 'Aylık özet';
+
+  @override
+  String get setDigestHint => 'Ayın 1’inde; bildirilecek bir şey yoksa atlanır';
 }

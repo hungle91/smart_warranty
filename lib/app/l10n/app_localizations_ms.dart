@@ -3068,4 +3068,37 @@ class AppLocalizationsMs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'Ringkasan bulanan anda';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waranti tamat dalam $days hari akan datang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count item dengan rekod tidak lengkap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => 'Lebih 30 hari tanpa sandaran';
+
+  @override
+  String get setDigest => 'Ringkasan bulanan';
+
+  @override
+  String get setDigestHint =>
+      'Pada 1 hari bulan, dilangkau jika tiada apa-apa untuk dilaporkan';
 }

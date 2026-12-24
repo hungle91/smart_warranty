@@ -868,5 +868,11 @@
   "healthScore": "اكتمال البيانات {percent}%",
   "healthNoWarranty": "أغراض بلا ضمان: {count}",
   "healthNoReceipt": "أغراض بلا إيصال: {count}",
-  "healthNoPhoto": "أغراض بلا صورة: {count}"
+  "healthNoPhoto": "أغراض بلا صورة: {count}",
+  "digestTitle": "ملخصك الشهري",
+  "digestExpiring": "ضمانات تنتهي خلال {days} يومًا القادمة: {count}",
+  "digestIncomplete": "أغراض بياناتها ناقصة: {count}",
+  "digestBackup": "لا توجد نسخة احتياطية منذ أكثر من 30 يومًا",
+  "setDigest": "الملخص الشهري",
+  "setDigestHint": "في اليوم الأول من الشهر، ولا يُرسل إن لم يوجد ما يستدعي"
 }

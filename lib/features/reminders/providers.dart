@@ -69,6 +69,10 @@ class ReminderSettingsController extends Notifier<ReminderSettings> {
     {ReminderSettings.enabledKey: enabled ? '1' : '0'},
   );
 
+  Future<void> setDigest(bool on) => _apply(state.copyWith(digest: on), {
+    ReminderSettings.digestKey: on ? '1' : '0',
+  });
+
   Future<void> setOffsets(List<int> offsets) async {
     if (offsets.isEmpty) return;
     final sorted = ({...offsets}.toList()..sort((a, b) => b.compareTo(a)));

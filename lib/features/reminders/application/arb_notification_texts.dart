@@ -20,6 +20,7 @@ class ArbNotificationTexts implements NotificationTexts {
     NotificationChannelKind.maintenance => _l.notifChannelMaintenance,
     NotificationChannelKind.custom => _l.notifChannelCustom,
     NotificationChannelKind.backup => _l.backupTitle,
+    NotificationChannelKind.digest => _l.setDigest,
   };
 
   @override
@@ -85,6 +86,18 @@ class ArbNotificationTexts implements NotificationTexts {
 
   @override
   String backupBody() => _l.backupBannerBody;
+
+  @override
+  String digestTitle() => _l.digestTitle;
+
+  @override
+  String digestExpiring(int count, int days) => _l.digestExpiring(count, days);
+
+  @override
+  String digestIncomplete(int count) => _l.digestIncomplete(count);
+
+  @override
+  String digestBackup() => _l.digestBackup;
 }
 
 /// The scheduler also runs in a background isolate, so the language comes from

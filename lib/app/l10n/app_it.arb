@@ -868,5 +868,11 @@
   "healthScore": "Dati completi al {percent}%",
   "healthNoWarranty": "{count, plural, =1{1 oggetto senza garanzia} other{{count} oggetti senza garanzia}}",
   "healthNoReceipt": "{count, plural, =1{1 oggetto senza ricevuta} other{{count} oggetti senza ricevuta}}",
-  "healthNoPhoto": "{count, plural, =1{1 oggetto senza foto} other{{count} oggetti senza foto}}"
+  "healthNoPhoto": "{count, plural, =1{1 oggetto senza foto} other{{count} oggetti senza foto}}",
+  "digestTitle": "Il tuo riepilogo mensile",
+  "digestExpiring": "{count, plural, =1{1 garanzia scade nei prossimi {days} giorni} other{{count} garanzie scadono nei prossimi {days} giorni}}",
+  "digestIncomplete": "{count, plural, =1{1 oggetto con dati incompleti} other{{count} oggetti con dati incompleti}}",
+  "digestBackup": "Nessun backup da più di 30 giorni",
+  "setDigest": "Riepilogo mensile",
+  "setDigestHint": "Il giorno 1, saltato se non c’è nulla da segnalare"
 }

@@ -3066,4 +3066,37 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'आपका मासिक सारांश';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अगले $days दिनों में $count वारंटी समाप्त होंगी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सामान की जानकारी अधूरी है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => '30 दिन से ज़्यादा समय से बैकअप नहीं';
+
+  @override
+  String get setDigest => 'मासिक सारांश';
+
+  @override
+  String get setDigestHint =>
+      'महीने की 1 तारीख को, बताने लायक कुछ न हो तो नहीं';
 }

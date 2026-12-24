@@ -1,4 +1,5 @@
 import '../../../core/utils/clock.dart';
+import '../domain/monthly_digest.dart';
 import '../domain/notification_plan.dart';
 import '../domain/notification_ports.dart';
 import '../domain/reminder.dart';
@@ -13,6 +14,7 @@ class NotificationScheduler {
     Future<bool> Function()? hideItemName,
     this.recordError,
     this.backupReminder,
+    this.digest,
   }) : hideItemName = hideItemName ?? (() async => false);
 
   final NotificationGateway gateway;
@@ -26,6 +28,16 @@ class NotificationScheduler {
     NotificationTexts texts,
   )?
   backupReminder;
+
+  /// The next monthly digest. [pending] and [fired] tell about the one of the
+  /// current month, see `nextDigestAt`.
+  final Future<PlannedNotification?> Function(
+    DateTime now,
+    NotificationTexts texts, {
+    required bool pending,
+    required bool fired,
+  })?
+  digest;
   final Future<void> Function(Object error)? recordError;
 
   Future<void> _last = Future.value();
@@ -67,7 +79,20 @@ class NotificationScheduler {
       scheduledIds: known.keys.toSet(),
       pendingIds: pending,
     );
-    final planned = [...upcoming, ?await backupReminder?.call(now, words)];
+    final digestId = digestIdOf(now);
+    final digestFired =
+        known.containsKey(digestId) && !pending.contains(digestId);
+    final nextDigest = await digest?.call(
+      now,
+      words,
+      pending: pending.contains(digestId),
+      fired: digestFired,
+    );
+    final planned = [
+      ...upcoming,
+      ?await backupReminder?.call(now, words),
+      ?nextDigest,
+    ];
     final wanted = {for (final n in planned) n.id: _fingerprint(n, zone)};
     // A notification that fired stays on screen until its reminder closes or
     // what it says changes (App Lock, rename, language).
@@ -82,6 +107,9 @@ class NotificationScheduler {
       ))
         if (!wanted.containsKey(n.id) && known[n.id] == _fingerprint(n, zone))
           n.id: known[n.id]!,
+      // This month's digest stays until the next month. Its entry is also what
+      // says that it was shown.
+      if (digestFired) digestId: known[digestId]!,
     };
     // Removed from screen but kept until the day ends, so a reminder of today
     // that already showed is not caught up again.

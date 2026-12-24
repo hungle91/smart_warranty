@@ -3140,4 +3140,39 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'Uw maandoverzicht';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count garanties verlopen in de komende $days dagen',
+      one: '1 garantie verloopt in de komende $days dagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items met onvolledige gegevens',
+      one: '1 item met onvolledige gegevens',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => 'Al meer dan 30 dagen geen back-up';
+
+  @override
+  String get setDigest => 'Maandoverzicht';
+
+  @override
+  String get setDigestHint =>
+      'Op de 1e, overgeslagen als er niets te melden is';
 }

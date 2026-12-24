@@ -3144,4 +3144,39 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'Il tuo riepilogo mensile';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count garanzie scadono nei prossimi $days giorni',
+      one: '1 garanzia scade nei prossimi $days giorni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oggetti con dati incompleti',
+      one: '1 oggetto con dati incompleti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => 'Nessun backup da più di 30 giorni';
+
+  @override
+  String get setDigest => 'Riepilogo mensile';
+
+  @override
+  String get setDigestHint =>
+      'Il giorno 1, saltato se non c’è nulla da segnalare';
 }

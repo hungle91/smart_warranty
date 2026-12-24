@@ -3020,4 +3020,36 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'Tổng kết tháng';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bảo hành hết hạn trong $days ngày tới',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count món cần hoàn thiện hồ sơ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => 'Hơn 30 ngày chưa sao lưu';
+
+  @override
+  String get setDigest => 'Bản tin hằng tháng';
+
+  @override
+  String get setDigestHint => 'Vào ngày 1, bỏ qua tháng không có gì cần báo';
 }

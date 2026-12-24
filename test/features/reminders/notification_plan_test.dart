@@ -36,6 +36,14 @@ class _Texts implements NotificationTexts {
   String backupTitle() => 'BT';
   @override
   String backupBody() => 'BB';
+  @override
+  String digestTitle() => 'DT';
+  @override
+  String digestExpiring(int count, int days) => 'DE$count/$days';
+  @override
+  String digestIncomplete(int count) => 'DI$count';
+  @override
+  String digestBackup() => 'DB';
 }
 
 void main() {

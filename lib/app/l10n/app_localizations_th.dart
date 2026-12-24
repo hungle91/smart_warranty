@@ -3041,4 +3041,36 @@ class AppLocalizationsTh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'สรุปประจำเดือนของคุณ';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'การรับประกัน $count รายการจะหมดใน $days วันข้างหน้า',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รายการมีข้อมูลไม่ครบ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => 'ไม่ได้สำรองข้อมูลเกิน 30 วัน';
+
+  @override
+  String get setDigest => 'สรุปประจำเดือน';
+
+  @override
+  String get setDigestHint => 'ทุกวันที่ 1 ข้ามเดือนที่ไม่มีเรื่องต้องแจ้ง';
 }

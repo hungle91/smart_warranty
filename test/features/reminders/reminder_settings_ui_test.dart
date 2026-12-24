@@ -102,6 +102,22 @@ void main() {
       expect(sync.syncAlls, 1);
     });
 
+    testWidgets('the monthly summary turns off in one tap', (tester) async {
+      await pumpSettings(tester);
+      final row = find.widgetWithText(SwitchListTile, 'Monthly summary');
+      expect(tester.widget<SwitchListTile>(row).value, isTrue);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(settingsStore.written['monthly_digest'], '0');
+      expect(sync.syncAlls, 1);
+
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, 'Warranty reminders'),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(row).onChanged, isNull);
+    });
+
     testWidgets('the default offsets are chosen from chips', (tester) async {
       await pumpSettings(tester);
       expect(find.text('30, 7, 0 days before'), findsOneWidget);

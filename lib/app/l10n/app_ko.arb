@@ -868,5 +868,11 @@
   "healthScore": "기록 {percent}% 완성",
   "healthNoWarranty": "{count, plural, other{보증 없는 물품 {count}개}}",
   "healthNoReceipt": "{count, plural, other{영수증 없는 물품 {count}개}}",
-  "healthNoPhoto": "{count, plural, other{사진 없는 물품 {count}개}}"
+  "healthNoPhoto": "{count, plural, other{사진 없는 물품 {count}개}}",
+  "digestTitle": "이달의 요약",
+  "digestExpiring": "{count, plural, other{앞으로 {days}일 안에 끝나는 보증 {count}개}}",
+  "digestIncomplete": "{count, plural, other{정보가 부족한 물품 {count}개}}",
+  "digestBackup": "30일 넘게 백업하지 않음",
+  "setDigest": "월간 요약",
+  "setDigestHint": "매월 1일, 알릴 내용이 없으면 건너뜀"
 }

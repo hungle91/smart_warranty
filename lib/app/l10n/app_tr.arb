@@ -868,5 +868,11 @@
   "healthScore": "Kayıtlar %{percent} tamam",
   "healthNoWarranty": "{count, plural, other{{count} eşyanın garantisi yok}}",
   "healthNoReceipt": "{count, plural, other{{count} eşyanın fişi yok}}",
-  "healthNoPhoto": "{count, plural, other{{count} eşyanın fotoğrafı yok}}"
+  "healthNoPhoto": "{count, plural, other{{count} eşyanın fotoğrafı yok}}",
+  "digestTitle": "Aylık özetiniz",
+  "digestExpiring": "{count, plural, other{Önümüzdeki {days} günde {count} garanti bitiyor}}",
+  "digestIncomplete": "{count, plural, other{{count} eşyanın bilgileri eksik}}",
+  "digestBackup": "30 günden uzun süredir yedek yok",
+  "setDigest": "Aylık özet",
+  "setDigestHint": "Ayın 1’inde; bildirilecek bir şey yoksa atlanır"
 }

@@ -868,5 +868,11 @@
   "healthScore": "記録の完成度 {percent}%",
   "healthNoWarranty": "{count, plural, other{保証のないアイテム {count}件}}",
   "healthNoReceipt": "{count, plural, other{レシートのないアイテム {count}件}}",
-  "healthNoPhoto": "{count, plural, other{写真のないアイテム {count}件}}"
+  "healthNoPhoto": "{count, plural, other{写真のないアイテム {count}件}}",
+  "digestTitle": "今月のまとめ",
+  "digestExpiring": "{count, plural, other{今後{days}日以内に終了する保証 {count}件}}",
+  "digestIncomplete": "{count, plural, other{情報が不足しているアイテム {count}件}}",
+  "digestBackup": "30日以上バックアップしていません",
+  "setDigest": "月次まとめ",
+  "setDigestHint": "毎月1日。お知らせがない月は送りません"
 }

@@ -5230,6 +5230,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item has no photo} other{{count} items have no photo}}'**
   String healthNoPhoto(int count);
+
+  /// No description provided for @digestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your monthly summary'**
+  String get digestTitle;
+
+  /// No description provided for @digestExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 warranty ends in the next {days} days} other{{count} warranties end in the next {days} days}}'**
+  String digestExpiring(int count, int days);
+
+  /// No description provided for @digestIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item has incomplete records} other{{count} items have incomplete records}}'**
+  String digestIncomplete(int count);
+
+  /// No description provided for @digestBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup for more than 30 days'**
+  String get digestBackup;
+
+  /// No description provided for @setDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly summary'**
+  String get setDigest;
+
+  /// No description provided for @setDigestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the 1st, skipped when there is nothing to report'**
+  String get setDigestHint;
 }
 
 class _AppLocalizationsDelegate

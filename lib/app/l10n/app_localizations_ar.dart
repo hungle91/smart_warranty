@@ -3082,4 +3082,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String healthNoPhoto(int count) {
     return 'أغراض بلا صورة: $count';
   }
+
+  @override
+  String get digestTitle => 'ملخصك الشهري';
+
+  @override
+  String digestExpiring(int count, int days) {
+    return 'ضمانات تنتهي خلال $days يومًا القادمة: $count';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    return 'أغراض بياناتها ناقصة: $count';
+  }
+
+  @override
+  String get digestBackup => 'لا توجد نسخة احتياطية منذ أكثر من 30 يومًا';
+
+  @override
+  String get setDigest => 'الملخص الشهري';
+
+  @override
+  String get setDigestHint =>
+      'في اليوم الأول من الشهر، ولا يُرسل إن لم يوجد ما يستدعي';
 }

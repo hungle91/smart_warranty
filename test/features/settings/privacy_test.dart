@@ -65,6 +65,10 @@ void main() {
     await openSettings(tester);
     final version = find.text('Version');
     await tester.scrollUntilVisible(version, 200);
+    // The list may still be gliding from the last drag.
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(version);
+    await tester.pumpAndSettle();
     for (var i = 0; i < 6; i++) {
       await tester.tap(version);
     }

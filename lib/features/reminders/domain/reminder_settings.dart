@@ -5,6 +5,7 @@ class ReminderSettings {
     this.offsets = defaultOffsets,
     this.timeOfDay = defaultReminderTimeOfDay,
     this.enabled = true,
+    this.digest = true,
   });
 
   static const defaultOffsets = [30, 7, 0];
@@ -12,19 +13,25 @@ class ReminderSettings {
   static const offsetsKey = 'reminder_offsets';
   static const timeOfDayKey = 'reminder_time';
   static const enabledKey = 'reminders_enabled';
+  static const digestKey = 'monthly_digest';
 
   final List<int> offsets;
   final int timeOfDay;
   final bool enabled;
 
+  /// The monthly digest. It also needs [enabled].
+  final bool digest;
+
   ReminderSettings copyWith({
     List<int>? offsets,
     int? timeOfDay,
     bool? enabled,
+    bool? digest,
   }) => ReminderSettings(
     offsets: offsets ?? this.offsets,
     timeOfDay: timeOfDay ?? this.timeOfDay,
     enabled: enabled ?? this.enabled,
+    digest: digest ?? this.digest,
   );
 
   factory ReminderSettings.fromMap(Map<String, String> map) {
@@ -35,6 +42,7 @@ class ReminderSettings {
           ? time
           : defaultReminderTimeOfDay,
       enabled: map[enabledKey] != '0',
+      digest: map[digestKey] != '0',
     );
   }
 

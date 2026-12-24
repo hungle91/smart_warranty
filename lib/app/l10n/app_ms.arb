@@ -868,5 +868,11 @@
   "healthScore": "Rekod {percent}% lengkap",
   "healthNoWarranty": "{count, plural, other{{count} item tiada waranti}}",
   "healthNoReceipt": "{count, plural, other{{count} item tiada resit}}",
-  "healthNoPhoto": "{count, plural, other{{count} item tiada foto}}"
+  "healthNoPhoto": "{count, plural, other{{count} item tiada foto}}",
+  "digestTitle": "Ringkasan bulanan anda",
+  "digestExpiring": "{count, plural, other{{count} waranti tamat dalam {days} hari akan datang}}",
+  "digestIncomplete": "{count, plural, other{{count} item dengan rekod tidak lengkap}}",
+  "digestBackup": "Lebih 30 hari tanpa sandaran",
+  "setDigest": "Ringkasan bulanan",
+  "setDigestHint": "Pada 1 hari bulan, dilangkau jika tiada apa-apa untuk dilaporkan"
 }

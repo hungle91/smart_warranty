@@ -6,6 +6,10 @@ class BackupLink extends NotificationLink {
   const BackupLink();
 }
 
+class HomeLink extends NotificationLink {
+  const HomeLink();
+}
+
 class ItemLink extends NotificationLink {
   const ItemLink(this.itemId, this.reminderId);
 
@@ -29,6 +33,7 @@ NotificationLink? parseNotificationPayload(String? payload) {
   if (uri == null || uri.scheme != 'sw') return null;
   if (uri.host == 'reminders') return const RemindersLink();
   if (uri.host == 'backup') return const BackupLink();
+  if (uri.host == 'home') return const HomeLink();
   if (uri.host != 'item' || uri.pathSegments.length != 1) return null;
   final itemId = uri.pathSegments.single;
   if (!_idPattern.hasMatch(itemId)) return null;
@@ -54,6 +59,7 @@ Future<List<String>> notificationRoutes(
       return const ['/', '/backup'];
     case ItemLink(:final itemId):
       return await itemExists(itemId) ? ['/', '/item/$itemId'] : const ['/'];
+    case HomeLink():
     case null:
       return const ['/'];
   }

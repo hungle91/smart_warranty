@@ -2971,4 +2971,36 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => '今月のまとめ';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '今後$days日以内に終了する保証 $count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '情報が不足しているアイテム $count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => '30日以上バックアップしていません';
+
+  @override
+  String get setDigest => '月次まとめ';
+
+  @override
+  String get setDigestHint => '毎月1日。お知らせがない月は送りません';
 }

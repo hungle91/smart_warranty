@@ -1920,5 +1920,22 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "digestTitle": "Your monthly summary",
+  "digestExpiring": "{count, plural, =1{1 warranty ends in the next {days} days} other{{count} warranties end in the next {days} days}}",
+  "@digestExpiring": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "digestIncomplete": "{count, plural, =1{1 item has incomplete records} other{{count} items have incomplete records}}",
+  "@digestIncomplete": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "digestBackup": "No backup for more than 30 days",
+  "setDigest": "Monthly summary",
+  "setDigestHint": "On the 1st, skipped when there is nothing to report"
 }

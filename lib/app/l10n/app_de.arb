@@ -868,5 +868,11 @@
   "healthScore": "Angaben zu {percent} % vollständig",
   "healthNoWarranty": "{count, plural, =1{1 Gegenstand ohne Garantie} other{{count} Gegenstände ohne Garantie}}",
   "healthNoReceipt": "{count, plural, =1{1 Gegenstand ohne Beleg} other{{count} Gegenstände ohne Beleg}}",
-  "healthNoPhoto": "{count, plural, =1{1 Gegenstand ohne Foto} other{{count} Gegenstände ohne Foto}}"
+  "healthNoPhoto": "{count, plural, =1{1 Gegenstand ohne Foto} other{{count} Gegenstände ohne Foto}}",
+  "digestTitle": "Ihre Monatsübersicht",
+  "digestExpiring": "{count, plural, =1{1 Garantie endet in den nächsten {days} Tagen} other{{count} Garantien enden in den nächsten {days} Tagen}}",
+  "digestIncomplete": "{count, plural, =1{1 Gegenstand mit unvollständigen Angaben} other{{count} Gegenstände mit unvollständigen Angaben}}",
+  "digestBackup": "Seit über 30 Tagen keine Sicherung",
+  "setDigest": "Monatsübersicht",
+  "setDigestHint": "Am 1. des Monats, entfällt, wenn nichts anliegt"
 }

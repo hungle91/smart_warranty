@@ -46,6 +46,11 @@ void main() {
     expect(await notificationRoutes('sw://reminders', gone), ['/reminders']);
   });
 
+  test('the monthly digest opens Home', () async {
+    expect(parseNotificationPayload('sw://home'), isA<HomeLink>());
+    expect(await notificationRoutes('sw://home', gone), ['/']);
+  });
+
   test('a custom reminder id is accepted', () {
     final link = parseNotificationPayload(
       'sw://item/$id?r=${Uri.encodeQueryComponent('custom:$id')}',

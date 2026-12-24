@@ -3102,4 +3102,27 @@ class AppLocalizationsPl extends AppLocalizations {
   String healthNoPhoto(int count) {
     return 'Przedmioty bez zdjęcia: $count';
   }
+
+  @override
+  String get digestTitle => 'Podsumowanie miesiąca';
+
+  @override
+  String digestExpiring(int count, int days) {
+    return 'Gwarancje kończące się w ciągu $days dni: $count';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    return 'Przedmioty z niepełnymi danymi: $count';
+  }
+
+  @override
+  String get digestBackup => 'Brak kopii zapasowej od ponad 30 dni';
+
+  @override
+  String get setDigest => 'Podsumowanie miesięczne';
+
+  @override
+  String get setDigestHint =>
+      '1. dnia miesiąca, pomijane, gdy nie ma o czym informować';
 }

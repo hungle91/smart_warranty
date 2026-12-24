@@ -868,5 +868,11 @@
   "healthScore": "资料完整度 {percent}%",
   "healthNoWarranty": "{count, plural, other{{count} 件物品缺少保修}}",
   "healthNoReceipt": "{count, plural, other{{count} 件物品缺少收据}}",
-  "healthNoPhoto": "{count, plural, other{{count} 件物品缺少照片}}"
+  "healthNoPhoto": "{count, plural, other{{count} 件物品缺少照片}}",
+  "digestTitle": "本月摘要",
+  "digestExpiring": "{count, plural, other{{count} 项保修将在未来 {days} 天内结束}}",
+  "digestIncomplete": "{count, plural, other{{count} 件物品资料不完整}}",
+  "digestBackup": "已超过 30 天未备份",
+  "setDigest": "每月摘要",
+  "setDigestHint": "每月 1 日发送，没有内容时跳过"
 }

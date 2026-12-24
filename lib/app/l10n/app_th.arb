@@ -868,5 +868,11 @@
   "healthScore": "ข้อมูลครบ {percent}%",
   "healthNoWarranty": "{count, plural, other{{count} รายการไม่มีการรับประกัน}}",
   "healthNoReceipt": "{count, plural, other{{count} รายการไม่มีใบเสร็จ}}",
-  "healthNoPhoto": "{count, plural, other{{count} รายการไม่มีรูปภาพ}}"
+  "healthNoPhoto": "{count, plural, other{{count} รายการไม่มีรูปภาพ}}",
+  "digestTitle": "สรุปประจำเดือนของคุณ",
+  "digestExpiring": "{count, plural, other{การรับประกัน {count} รายการจะหมดใน {days} วันข้างหน้า}}",
+  "digestIncomplete": "{count, plural, other{{count} รายการมีข้อมูลไม่ครบ}}",
+  "digestBackup": "ไม่ได้สำรองข้อมูลเกิน 30 วัน",
+  "setDigest": "สรุปประจำเดือน",
+  "setDigestHint": "ทุกวันที่ 1 ข้ามเดือนที่ไม่มีเรื่องต้องแจ้ง"
 }

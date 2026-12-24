@@ -868,5 +868,11 @@
   "healthScore": "जानकारी {percent}% पूरी",
   "healthNoWarranty": "{count, plural, other{{count} सामान की वारंटी नहीं है}}",
   "healthNoReceipt": "{count, plural, other{{count} सामान की रसीद नहीं है}}",
-  "healthNoPhoto": "{count, plural, other{{count} सामान की फ़ोटो नहीं है}}"
+  "healthNoPhoto": "{count, plural, other{{count} सामान की फ़ोटो नहीं है}}",
+  "digestTitle": "आपका मासिक सारांश",
+  "digestExpiring": "{count, plural, other{अगले {days} दिनों में {count} वारंटी समाप्त होंगी}}",
+  "digestIncomplete": "{count, plural, other{{count} सामान की जानकारी अधूरी है}}",
+  "digestBackup": "30 दिन से ज़्यादा समय से बैकअप नहीं",
+  "setDigest": "मासिक सारांश",
+  "setDigestHint": "महीने की 1 तारीख को, बताने लायक कुछ न हो तो नहीं"
 }

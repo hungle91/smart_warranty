@@ -1,8 +1,14 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/settings_store.dart';
+import 'package:smart_warranty/features/backup/domain/backup.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/reminders/application/arb_notification_texts.dart';
+import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_ports.dart';
+import 'package:smart_warranty/features/reminders/domain/reminder_settings.dart';
 import 'package:smart_warranty/features/reminders/notification_wiring.dart';
 
 class _Gateway implements NotificationGateway {
@@ -34,4 +40,69 @@ void main() {
       expect(await scheduler.hideItemName(), isFalse);
     },
   );
+
+  group('monthly digest', () {
+    final now = DateTime(2026, 6, 15, 10);
+    late NotificationTexts texts;
+
+    setUp(() async {
+      texts = await loadNotificationTexts(() async => {'locale': 'en'});
+    });
+
+    Future<void> addItem(String id, {DateTime? end}) => db
+        .into(db.items)
+        .insert(
+          ItemsCompanion.insert(
+            id: id,
+            name: id,
+            createdAt: DateTime(2026).millisecondsSinceEpoch,
+            updatedAt: 1,
+            coverageEnd: Value(end == null ? null : toEpochDay(end)),
+          ),
+        );
+
+    Future<PlannedNotification?> digest() =>
+        plannedDigest(db, now, texts, pending: false, fired: false);
+
+    test('is left out for a month with nothing to report', () async {
+      expect(await digest(), isNull);
+    });
+
+    test('counts the 60 days after the 1st and the incomplete items', () async {
+      await addItem('before', end: DateTime.utc(2026, 6, 30));
+      await addItem('first', end: DateTime.utc(2026, 7, 1));
+      await addItem('last', end: DateTime.utc(2026, 8, 30));
+      await addItem('after', end: DateTime.utc(2026, 8, 31));
+      final planned = (await digest())!;
+      expect(planned.fireAt, DateTime(2026, 7, 1, 9));
+      expect(planned.lines, [
+        '2 warranties end in the next 60 days',
+        '4 items have incomplete records',
+      ]);
+      expect(planned.payload, 'sw://home');
+      expect(planned.channel, NotificationChannelKind.digest);
+    });
+
+    test('names an overdue backup only next to something else', () async {
+      for (var i = 0; i < 5; i++) {
+        await addItem('i$i');
+      }
+      expect((await digest())!.lines.last, 'No backup for more than 30 days');
+      await SettingsStore(db)
+          .write(backupLastAtKey, '2026-06-14T00:00:00.000Z');
+      expect((await digest())!.lines, isEmpty);
+      expect((await digest())!.body, '5 items have incomplete records');
+    });
+
+    test('follows its own switch and the global one', () async {
+      await addItem('a');
+      final store = SettingsStore(db);
+      await store.write(ReminderSettings.digestKey, '0');
+      expect(await digest(), isNull);
+      await store.write(ReminderSettings.digestKey, '1');
+      expect(await digest(), isNotNull);
+      await store.write(ReminderSettings.enabledKey, '0');
+      expect(await digest(), isNull);
+    });
+  });
 }

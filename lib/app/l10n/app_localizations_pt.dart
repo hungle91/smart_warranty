@@ -3135,4 +3135,39 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => 'Seu resumo mensal';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count garantias vencem nos próximos $days dias',
+      one: '1 garantia vence nos próximos $days dias',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens com dados incompletos',
+      one: '1 item com dados incompletos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => 'Mais de 30 dias sem backup';
+
+  @override
+  String get setDigest => 'Resumo mensal';
+
+  @override
+  String get setDigestHint =>
+      'No dia 1; não é enviado se não houver nada a informar';
 }

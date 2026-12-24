@@ -2949,6 +2949,38 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => '本月摘要';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 项保修将在未来 $days 天内结束',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品资料不完整',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => '已超过 30 天未备份';
+
+  @override
+  String get setDigest => '每月摘要';
+
+  @override
+  String get setDigestHint => '每月 1 日发送，没有内容时跳过';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5908,4 +5940,36 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String get digestTitle => '本月摘要';
+
+  @override
+  String digestExpiring(int count, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 項保固將在未來 $days 天內到期',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件物品資料不完整',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get digestBackup => '已超過 30 天未備份';
+
+  @override
+  String get setDigest => '每月摘要';
+
+  @override
+  String get setDigestHint => '每月 1 日傳送，沒有內容時略過';
 }

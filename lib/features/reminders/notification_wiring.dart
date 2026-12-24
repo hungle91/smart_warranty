@@ -4,13 +4,16 @@ import '../../core/db/app_database.dart';
 import '../../core/error_stamp.dart';
 import '../../core/settings_store.dart';
 import '../../core/utils/clock.dart';
+import '../../core/utils/result.dart';
 import '../backup/data/drift_backup_reminder_source.dart';
 import '../backup/domain/backup.dart';
 import '../backup/domain/backup_reminder.dart';
+import '../items/data/drift_item_repository.dart';
 import 'application/arb_notification_texts.dart';
 import 'application/notification_scheduler.dart';
 import 'data/drift_reminder_source.dart';
 import 'data/settings_schedule_ledger.dart';
+import 'domain/monthly_digest.dart';
 import 'domain/notification_plan.dart';
 import 'domain/notification_ports.dart';
 import 'domain/reminder.dart';
@@ -31,6 +34,8 @@ NotificationScheduler buildNotificationScheduler(
   texts: notificationTextsLoader(db),
   clock: clock,
   backupReminder: (now, texts) => plannedBackupReminder(db, now, texts),
+  digest: (now, texts, {required pending, required fired}) =>
+      plannedDigest(db, now, texts, pending: pending, fired: fired),
   hideItemName: () async =>
       (await db.readSettings())[appLockEnabledKey] == 'true',
   recordError: (e) => recordErrorStamp(
@@ -66,6 +71,52 @@ Future<PlannedNotification?> plannedBackupReminder(
     body: texts.backupBody(),
     payload: backupPayload,
     channel: NotificationChannelKind.backup,
+  );
+}
+
+/// Follows the global reminder switch too, and counts as of the day it shows.
+Future<PlannedNotification?> plannedDigest(
+  AppDatabase db,
+  DateTime now,
+  NotificationTexts texts, {
+  required bool pending,
+  required bool fired,
+}) async {
+  final stored = await db.readSettings();
+  final settings = ReminderSettings.fromMap(stored);
+  if (!settings.enabled || !settings.digest) return null;
+  final fireAt = nextDigestAt(
+    now: now,
+    timeOfDay: settings.timeOfDay,
+    pending: pending,
+    fired: fired,
+  );
+  // Counting needs no decryption key.
+  final items = DriftItemRepository(
+    db,
+    const Err(CryptoFailure('not loaded')),
+    () => now,
+  );
+  final summary = await items
+      .watchSummary(
+        today: fireAt,
+        expiringSoonDays: digestExpiringDays,
+        primaryCurrency: '',
+      )
+      .first;
+  final health = await items.watchHealth().first;
+  final stats = await DriftBackupReminderSource(db).liveItems();
+  return planDigest(
+    fireAt: fireAt,
+    expiring: summary.expiringSoon,
+    incomplete: health.incomplete,
+    backupDue: shouldShowBackupBanner(
+      items: stats.items,
+      now: fireAt,
+      lastBackupAt: DateTime.tryParse(stored[backupLastAtKey] ?? ''),
+      oldestItemAt: stats.oldest,
+    ),
+    texts: texts,
   );
 }
 

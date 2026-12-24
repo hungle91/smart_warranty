@@ -868,5 +868,11 @@
   "healthScore": "Dane kompletne w {percent}%",
   "healthNoWarranty": "Przedmioty bez gwarancji: {count}",
   "healthNoReceipt": "Przedmioty bez paragonu: {count}",
-  "healthNoPhoto": "Przedmioty bez zdjęcia: {count}"
+  "healthNoPhoto": "Przedmioty bez zdjęcia: {count}",
+  "digestTitle": "Podsumowanie miesiąca",
+  "digestExpiring": "Gwarancje kończące się w ciągu {days} dni: {count}",
+  "digestIncomplete": "Przedmioty z niepełnymi danymi: {count}",
+  "digestBackup": "Brak kopii zapasowej od ponad 30 dni",
+  "setDigest": "Podsumowanie miesięczne",
+  "setDigestHint": "1. dnia miesiąca, pomijane, gdy nie ma o czym informować"
 }

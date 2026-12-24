@@ -3096,4 +3096,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String healthNoPhoto(int count) {
     return 'Вещей без фото: $count';
   }
+
+  @override
+  String get digestTitle => 'Итоги месяца';
+
+  @override
+  String digestExpiring(int count, int days) {
+    return 'Гарантий закончится в ближайшие $days дней: $count';
+  }
+
+  @override
+  String digestIncomplete(int count) {
+    return 'Вещей с неполными данными: $count';
+  }
+
+  @override
+  String get digestBackup => 'Нет резервной копии более 30 дней';
+
+  @override
+  String get setDigest => 'Ежемесячная сводка';
+
+  @override
+  String get setDigestHint =>
+      '1-го числа; пропускается, если сообщать не о чем';
 }
