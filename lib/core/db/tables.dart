@@ -166,9 +166,9 @@ class Coverages extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-/// One thing that happened to an item after it was bought. Only warranty
-/// claims (`CLAIM`) are written so far; repairs and maintenance add their own
-/// columns when they arrive (design section 4).
+/// One thing that happened to an item after it was bought: a warranty claim
+/// (`CLAIM`) or a repair (`REPAIR`, whose columns came with v10). Maintenance
+/// adds its own columns when it arrives (design section 4).
 @DataClassName('ServiceEventRow')
 @TableIndex(name: 'idx_service_events_item_id', columns: {#itemId})
 class ServiceEvents extends Table {
@@ -182,6 +182,10 @@ class ServiceEvents extends Table {
   BlobColumn get descriptionEnc => blob().nullable()();
   BlobColumn get referenceEnc => blob().nullable()();
   TextColumn get followUpReminderId => text().nullable()();
+  BlobColumn get providerEnc => blob().nullable()();
+  IntColumn get costMinor => integer().nullable()();
+  TextColumn get currency => text().nullable()();
+  IntColumn get repairWarrantyEnd => integer().nullable()();
   IntColumn get createdAt => integer()();
   IntColumn get updatedAt => integer()();
   IntColumn get deletedAt => integer().nullable()();

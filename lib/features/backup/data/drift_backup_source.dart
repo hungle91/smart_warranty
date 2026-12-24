@@ -6,6 +6,7 @@ import '../../../core/files/attachment_store.dart';
 import '../../../core/utils/result.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../service_history/data/drift_claim_repository.dart';
+import '../../service_history/data/drift_repair_repository.dart';
 import '../domain/backup.dart';
 
 const _thumbEstimateBytes = 64 * 1024;
@@ -39,7 +40,11 @@ class DriftBackupSource implements BackupSource {
     'serialHash',
   ];
   static const _deviceAttachmentColumns = ['blobPath', 'thumbPath'];
-  static const _deviceEventColumns = ['descriptionEnc', 'referenceEnc'];
+  static const _deviceEventColumns = [
+    'descriptionEnc',
+    'referenceEnc',
+    'providerEnc',
+  ];
 
   @override
   Future<Result<BackupData>> read(BackupOptions options) async {
@@ -111,6 +116,7 @@ class DriftBackupSource implements BackupSource {
             row.descriptionEnc,
           ),
           ('reference', DriftClaimRepository.referenceColumn, row.referenceEnc),
+          ('provider', DriftRepairRepository.providerColumn, row.providerEnc),
         ];
         for (final (name, column, blob) in fields) {
           final plain = blob == null

@@ -1,4 +1,5 @@
 import '../../../core/db/app_database.dart';
+import '../../../core/utils/currencies.dart' show maxPriceMinor;
 import '../../../core/utils/ids.dart';
 import '../../items/data/item_rows.dart';
 import '../../items/domain/dates.dart';
@@ -129,14 +130,21 @@ bool _coverageOk(Map<String, dynamic> j) {
 
 /// An unknown type or status stays, for the same reason as a coverage kind.
 bool _eventOk(Map<String, dynamic> j) {
-  if (!_dayInRange(j['eventDate']) ||
+  if (![j['eventDate'], j['repairWarrantyEnd']].every(_dayInRange) ||
       ![j['createdAt'], j['updatedAt'], j['deletedAt']].every(_timeInRange)) {
     return false;
   }
   final row = ServiceEventRow.fromJson(j);
+  final cost = row.costMinor ?? 0;
   return isUuid(row.id) &&
       row.type.isNotEmpty &&
-      [j['description'], j['reference']].every((v) => v == null || v is String);
+      cost >= 0 &&
+      cost <= maxPriceMinor &&
+      [
+        j['description'],
+        j['reference'],
+        j['provider'],
+      ].every((v) => v == null || v is String);
 }
 
 bool _memberOk(Map<String, dynamic> j) =>

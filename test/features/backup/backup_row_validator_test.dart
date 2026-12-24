@@ -262,6 +262,15 @@ void main() {
       event(),
       event({'id': _uuidAt(2), 'type': 'REPAIR', 'status': null}),
       event({'id': _uuidAt(3), 'status': 'SOMETHING_NEWER'}),
+      event({
+        'id': _uuidAt(9),
+        'type': 'REPAIR',
+        'status': null,
+        'provider': 'Tiệm Ba',
+        'costMinor': 350000,
+        'currency': 'VND',
+        'repairWarrantyEnd': 20090,
+      }),
     ];
     final result = dropDamagedRows({
       'service_events': [
@@ -273,10 +282,14 @@ void main() {
         event({'id': _uuidAt(6), 'eventDate': 99999999}),
         event({'id': _uuidAt(7), 'description': 7}),
         event({'id': _uuidAt(8), 'itemId': null}),
+        event({'id': _uuidAt(10), 'provider': 7}),
+        event({'id': _uuidAt(11), 'costMinor': -1}),
+        event({'id': _uuidAt(12), 'costMinor': 1000000000001}),
+        event({'id': _uuidAt(13), 'repairWarrantyEnd': 99999999}),
       ],
     });
     expect(result.tables['service_events'], kept);
-    expect(result.damaged, 7);
+    expect(result.damaged, 11);
   });
 
   test('of rows sharing a key the first sound one stays', () {

@@ -11,27 +11,28 @@ import '../generated_migrations/schema_v5.dart' as v5;
 import '../generated_migrations/schema_v6.dart' as v6;
 import '../generated_migrations/schema_v7.dart' as v7;
 import '../generated_migrations/schema_v8.dart' as v8;
+import '../generated_migrations/schema_v9.dart' as v9;
 
 void main() {
   late SchemaVerifier verifier;
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('schema v9 matches dump', () async {
-    final connection = await verifier.startAt(9);
+  test('schema v10 matches dump', () async {
+    final connection = await verifier.startAt(10);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
-  test('migrates v1 to v9', () async {
+  test('migrates v1 to v10', () async {
     final connection = await verifier.startAt(1);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
-  test('v1 items keep their data and get search keys up to v9', () async {
+  test('v1 items keep their data and get search keys up to v10', () async {
     final schema = await verifier.schemaAt(1);
     final old = v1.DatabaseAtV1(schema.newConnection());
     await old.customStatement(
@@ -42,7 +43,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
     final row = await db.select(db.items).getSingle();
     expect(row.name, 'Máy Giặt');
     expect(row.updatedAt, 2);
@@ -62,7 +63,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
     final keys = {
       for (final r in await db.select(db.items).get()) r.id: r.searchKey,
     };
@@ -73,32 +74,32 @@ void main() {
     expect(names, {'a': 'tu lanh', 'b': 'quat'});
   });
 
-  test('migrates v2 to v9', () async {
+  test('migrates v2 to v10', () async {
     final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
-  test('migrates v3 to v9', () async {
+  test('migrates v3 to v10', () async {
     final connection = await verifier.startAt(3);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
-  test('migrates v4 to v9', () async {
+  test('migrates v4 to v10', () async {
     final connection = await verifier.startAt(4);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
-  test('migrates v5 to v9', () async {
+  test('migrates v5 to v10', () async {
     final connection = await verifier.startAt(5);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
   test('v5 to v6 rebuilds items without losing them or their files', () async {
@@ -123,7 +124,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
     final item = await db.select(db.items).getSingle();
     expect((item.name, item.brand, item.updatedAt), ('Máy Giặt', 'LG', 2));
     expect(await db.select(db.attachments).get(), hasLength(1));
@@ -146,11 +147,11 @@ void main() {
     expect(item.responsibleMemberId, isNull);
   });
 
-  test('migrates v6 to v9', () async {
+  test('migrates v6 to v10', () async {
     final connection = await verifier.startAt(6);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
   test('v6 to v7 keeps the entitlement cache, with no request date', () async {
@@ -164,7 +165,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
     final row = await db.select(db.entitlementCache).getSingle();
     expect(row.isPremium, isTrue);
     expect(row.expiresAt, 500);
@@ -172,11 +173,11 @@ void main() {
     expect(row.requestDate, isNull);
   });
 
-  test('migrates v7 to v9', () async {
+  test('migrates v7 to v10', () async {
     final connection = await verifier.startAt(7);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
   test('v7 to v8 starts the coverage end at the warranty end', () async {
@@ -200,7 +201,7 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
     final ends = {
       for (final r in await db.select(db.items).get()) r.id: r.coverageEnd,
     };
@@ -214,11 +215,11 @@ void main() {
     expect((member.rev, member.deletedAt), (0, null));
   });
 
-  test('migrates v8 to v9', () async {
+  test('migrates v8 to v10', () async {
     final connection = await verifier.startAt(8);
     final db = AppDatabase(connection);
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
   });
 
   test('v8 to v9 keeps items and files and starts with no events', () async {
@@ -238,10 +239,46 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 9);
+    await verifier.migrateAndValidate(db, 10);
     expect((await db.select(db.items).getSingle()).updatedAt, 2);
     expect(await db.select(db.attachments).get(), hasLength(1));
     expect(await db.select(db.serviceEvents).get(), isEmpty);
+  });
+
+  test('migrates v9 to v10', () async {
+    final connection = await verifier.startAt(9);
+    final db = AppDatabase(connection);
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 10);
+  });
+
+  test('v9 to v10 keeps claims and leaves the repair columns empty', () async {
+    final schema = await verifier.schemaAt(9);
+    final old = v9.DatabaseAtV9(schema.newConnection());
+    await old.customStatement(
+      "INSERT INTO items (id, name, created_at, updated_at) "
+      "VALUES ('a', 'Tủ Lạnh', 1, 2)",
+    );
+    await old.customStatement(
+      "INSERT INTO service_events (id, item_id, type, event_date, status, "
+      "reference_enc, created_at, updated_at, rev) "
+      "VALUES ('c', 'a', 'CLAIM', 20000, 'SUBMITTED', x'0102', 3, 4, 5)",
+    );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 10);
+    final row = await db.select(db.serviceEvents).getSingle();
+    expect(
+      (row.id, row.status, row.eventDate, row.rev),
+      ('c', 'SUBMITTED', 20000, 5),
+    );
+    expect(row.referenceEnc, [1, 2]);
+    expect(
+      (row.providerEnc, row.costMinor, row.currency, row.repairWarrantyEnd),
+      (null, null, null, null),
+    );
   });
 
   test('deleting an item deletes its service events', () async {

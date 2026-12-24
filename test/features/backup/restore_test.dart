@@ -35,7 +35,9 @@ import 'package:smart_warranty/features/reminders/data/reminder_rows.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
 import 'package:smart_warranty/features/service_history/data/drift_claim_repository.dart';
+import 'package:smart_warranty/features/service_history/data/drift_repair_repository.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
+import 'package:smart_warranty/features/service_history/domain/repair.dart';
 import 'package:smart_warranty/features/settings/application/key_reset.dart';
 
 import '../../support/attachment_fakes.dart';
@@ -318,6 +320,8 @@ void main() {
 
   DriftClaimRepository claimsOf(_Env env) =>
       DriftClaimRepository(env.db, Ok(env.crypto), () => now);
+  DriftRepairRepository repairsOf(_Env env) =>
+      DriftRepairRepository(env.db, Ok(env.crypto), () => now);
 
   Claim claim(String id, String itemId, ClaimStatus status) => Claim(
     id: id,
@@ -351,6 +355,31 @@ void main() {
     );
     final file = await target.db.select(target.db.attachments).getSingle();
     expect((file.kind, file.serviceEventId), ('FAULT_PHOTO', _a1));
+  });
+
+  test('a repair comes back with every field', () async {
+    final tv = await source.add('TV');
+    final repair = Repair(
+      id: _a1,
+      itemId: tv.id,
+      date: DateTime.utc(2026, 6, 1),
+      description: 'Thay bo nguồn',
+      provider: 'Tiệm Ba',
+      cost: const Money(350000, 'VND'),
+      warrantyEnd: DateTime.utc(2026, 9, 1),
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+    await repairsOf(source).save(repair);
+
+    await restore(await backup(source));
+
+    final back = await repairsOf(target).find(_a1);
+    expect(
+      (back!.date, back.description, back.provider, back.cost),
+      (repair.date, repair.description, repair.provider, repair.cost),
+    );
+    expect(back.warrantyEnd, repair.warrantyEnd);
   });
 
   test('restoring twice does not double the claims', () async {

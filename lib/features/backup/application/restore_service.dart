@@ -9,6 +9,7 @@ import '../../../core/settings_store.dart';
 import '../../../core/utils/result.dart';
 import '../../reminders/domain/reminder_sync.dart';
 import '../../service_history/data/drift_claim_repository.dart';
+import '../../service_history/data/drift_repair_repository.dart';
 import '../../service_history/domain/claim.dart';
 import '../data/zip_entry_reader.dart';
 import '../domain/backup.dart';
@@ -348,6 +349,7 @@ class RestoreService {
       eventIds.add(id);
       final description = _text(j['description']);
       final reference = _text(j['reference']);
+      final provider = _text(j['provider']);
       serviceEvents.add(
         row
             .toCompanion(false)
@@ -369,6 +371,16 @@ class RestoreService {
                         reference,
                         DriftClaimRepository.table,
                         DriftClaimRepository.referenceColumn,
+                        id,
+                      ),
+              ),
+              providerEnc: Value(
+                provider == null
+                    ? null
+                    : await crypto.encryptField(
+                        provider,
+                        DriftClaimRepository.table,
+                        DriftRepairRepository.providerColumn,
                         id,
                       ),
               ),

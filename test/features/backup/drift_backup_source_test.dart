@@ -16,10 +16,13 @@ import 'package:smart_warranty/features/backup/data/drift_backup_source.dart';
 import 'package:smart_warranty/features/backup/domain/backup.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/service_history/data/drift_claim_repository.dart';
+import 'package:smart_warranty/features/service_history/data/drift_repair_repository.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
+import 'package:smart_warranty/features/service_history/domain/repair.dart';
 
 class _Storage implements DeviceStorage {
   @override
@@ -164,6 +167,46 @@ void main() {
     );
     expect(row.containsKey('descriptionEnc'), isFalse);
     expect(row.containsKey('referenceEnc'), isFalse);
+  });
+
+  test('a repair carries its decrypted text, cost and warranty end', () async {
+    final tv = await add('TV');
+    await DriftRepairRepository(db, Ok(crypto), () => now).save(
+      Repair(
+        id: _a1,
+        itemId: tv.id,
+        date: DateTime.utc(2026, 6, 1),
+        description: 'Thay bo nguồn',
+        provider: 'Tiệm Ba',
+        cost: const Money(350000, 'VND'),
+        warrantyEnd: DateTime.utc(2026, 9, 1),
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+
+    final row = rows(await read(), 'service_events').single;
+    expect(
+      (
+        row['type'],
+        row['status'],
+        row['description'],
+        row['provider'],
+        row['costMinor'],
+        row['currency'],
+        row['repairWarrantyEnd'],
+      ),
+      (
+        'REPAIR',
+        null,
+        'Thay bo nguồn',
+        'Tiệm Ba',
+        350000,
+        'VND',
+        toEpochDay(DateTime.utc(2026, 9, 1)),
+      ),
+    );
+    expect(row.containsKey('providerEnc'), isFalse);
   });
 
   test('deleted items, their files and unrelated settings stay out', () async {

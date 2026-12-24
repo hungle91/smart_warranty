@@ -25,7 +25,7 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  static const latestSchemaVersion = 9;
+  static const latestSchemaVersion = 10;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -126,6 +126,13 @@ class AppDatabase extends _$AppDatabase {
     if (from < 9) {
       await m.createTable(serviceEvents);
       await m.createIndex(idxServiceEventsItemId);
+    }
+    // Below v9 the table was just created with these columns already in it.
+    if (from >= 9 && from < 10) {
+      await m.addColumn(serviceEvents, serviceEvents.providerEnc);
+      await m.addColumn(serviceEvents, serviceEvents.costMinor);
+      await m.addColumn(serviceEvents, serviceEvents.currency);
+      await m.addColumn(serviceEvents, serviceEvents.repairWarrantyEnd);
     }
   }
 

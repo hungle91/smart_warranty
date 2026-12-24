@@ -4931,6 +4931,51 @@ class $ServiceEventsTable extends ServiceEvents
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _providerEncMeta = const VerificationMeta(
+    'providerEnc',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> providerEnc =
+      GeneratedColumn<Uint8List>(
+        'provider_enc',
+        aliasedName,
+        true,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _costMinorMeta = const VerificationMeta(
+    'costMinor',
+  );
+  @override
+  late final GeneratedColumn<int> costMinor = GeneratedColumn<int>(
+    'cost_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _repairWarrantyEndMeta = const VerificationMeta(
+    'repairWarrantyEnd',
+  );
+  @override
+  late final GeneratedColumn<int> repairWarrantyEnd = GeneratedColumn<int>(
+    'repair_warranty_end',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -4984,6 +5029,10 @@ class $ServiceEventsTable extends ServiceEvents
     descriptionEnc,
     referenceEnc,
     followUpReminderId,
+    providerEnc,
+    costMinor,
+    currency,
+    repairWarrantyEnd,
     createdAt,
     updatedAt,
     deletedAt,
@@ -5063,6 +5112,36 @@ class $ServiceEventsTable extends ServiceEvents
         ),
       );
     }
+    if (data.containsKey('provider_enc')) {
+      context.handle(
+        _providerEncMeta,
+        providerEnc.isAcceptableOrUnknown(
+          data['provider_enc']!,
+          _providerEncMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cost_minor')) {
+      context.handle(
+        _costMinorMeta,
+        costMinor.isAcceptableOrUnknown(data['cost_minor']!, _costMinorMeta),
+      );
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    }
+    if (data.containsKey('repair_warranty_end')) {
+      context.handle(
+        _repairWarrantyEndMeta,
+        repairWarrantyEnd.isAcceptableOrUnknown(
+          data['repair_warranty_end']!,
+          _repairWarrantyEndMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -5132,6 +5211,22 @@ class $ServiceEventsTable extends ServiceEvents
         DriftSqlType.string,
         data['${effectivePrefix}follow_up_reminder_id'],
       ),
+      providerEnc: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}provider_enc'],
+      ),
+      costMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cost_minor'],
+      ),
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      ),
+      repairWarrantyEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}repair_warranty_end'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}created_at'],
@@ -5166,6 +5261,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
   final Uint8List? descriptionEnc;
   final Uint8List? referenceEnc;
   final String? followUpReminderId;
+  final Uint8List? providerEnc;
+  final int? costMinor;
+  final String? currency;
+  final int? repairWarrantyEnd;
   final int createdAt;
   final int updatedAt;
   final int? deletedAt;
@@ -5179,6 +5278,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
     this.descriptionEnc,
     this.referenceEnc,
     this.followUpReminderId,
+    this.providerEnc,
+    this.costMinor,
+    this.currency,
+    this.repairWarrantyEnd,
     required this.createdAt,
     required this.updatedAt,
     this.deletedAt,
@@ -5202,6 +5305,18 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
     }
     if (!nullToAbsent || followUpReminderId != null) {
       map['follow_up_reminder_id'] = Variable<String>(followUpReminderId);
+    }
+    if (!nullToAbsent || providerEnc != null) {
+      map['provider_enc'] = Variable<Uint8List>(providerEnc);
+    }
+    if (!nullToAbsent || costMinor != null) {
+      map['cost_minor'] = Variable<int>(costMinor);
+    }
+    if (!nullToAbsent || currency != null) {
+      map['currency'] = Variable<String>(currency);
+    }
+    if (!nullToAbsent || repairWarrantyEnd != null) {
+      map['repair_warranty_end'] = Variable<int>(repairWarrantyEnd);
     }
     map['created_at'] = Variable<int>(createdAt);
     map['updated_at'] = Variable<int>(updatedAt);
@@ -5230,6 +5345,18 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
       followUpReminderId: followUpReminderId == null && nullToAbsent
           ? const Value.absent()
           : Value(followUpReminderId),
+      providerEnc: providerEnc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(providerEnc),
+      costMinor: costMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(costMinor),
+      currency: currency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currency),
+      repairWarrantyEnd: repairWarrantyEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(repairWarrantyEnd),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       deletedAt: deletedAt == null && nullToAbsent
@@ -5255,6 +5382,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
       followUpReminderId: serializer.fromJson<String?>(
         json['followUpReminderId'],
       ),
+      providerEnc: serializer.fromJson<Uint8List?>(json['providerEnc']),
+      costMinor: serializer.fromJson<int?>(json['costMinor']),
+      currency: serializer.fromJson<String?>(json['currency']),
+      repairWarrantyEnd: serializer.fromJson<int?>(json['repairWarrantyEnd']),
       createdAt: serializer.fromJson<int>(json['createdAt']),
       updatedAt: serializer.fromJson<int>(json['updatedAt']),
       deletedAt: serializer.fromJson<int?>(json['deletedAt']),
@@ -5273,6 +5404,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
       'descriptionEnc': serializer.toJson<Uint8List?>(descriptionEnc),
       'referenceEnc': serializer.toJson<Uint8List?>(referenceEnc),
       'followUpReminderId': serializer.toJson<String?>(followUpReminderId),
+      'providerEnc': serializer.toJson<Uint8List?>(providerEnc),
+      'costMinor': serializer.toJson<int?>(costMinor),
+      'currency': serializer.toJson<String?>(currency),
+      'repairWarrantyEnd': serializer.toJson<int?>(repairWarrantyEnd),
       'createdAt': serializer.toJson<int>(createdAt),
       'updatedAt': serializer.toJson<int>(updatedAt),
       'deletedAt': serializer.toJson<int?>(deletedAt),
@@ -5289,6 +5424,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
     Value<Uint8List?> descriptionEnc = const Value.absent(),
     Value<Uint8List?> referenceEnc = const Value.absent(),
     Value<String?> followUpReminderId = const Value.absent(),
+    Value<Uint8List?> providerEnc = const Value.absent(),
+    Value<int?> costMinor = const Value.absent(),
+    Value<String?> currency = const Value.absent(),
+    Value<int?> repairWarrantyEnd = const Value.absent(),
     int? createdAt,
     int? updatedAt,
     Value<int?> deletedAt = const Value.absent(),
@@ -5306,6 +5445,12 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
     followUpReminderId: followUpReminderId.present
         ? followUpReminderId.value
         : this.followUpReminderId,
+    providerEnc: providerEnc.present ? providerEnc.value : this.providerEnc,
+    costMinor: costMinor.present ? costMinor.value : this.costMinor,
+    currency: currency.present ? currency.value : this.currency,
+    repairWarrantyEnd: repairWarrantyEnd.present
+        ? repairWarrantyEnd.value
+        : this.repairWarrantyEnd,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
@@ -5327,6 +5472,14 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
       followUpReminderId: data.followUpReminderId.present
           ? data.followUpReminderId.value
           : this.followUpReminderId,
+      providerEnc: data.providerEnc.present
+          ? data.providerEnc.value
+          : this.providerEnc,
+      costMinor: data.costMinor.present ? data.costMinor.value : this.costMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      repairWarrantyEnd: data.repairWarrantyEnd.present
+          ? data.repairWarrantyEnd.value
+          : this.repairWarrantyEnd,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
@@ -5345,6 +5498,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
           ..write('descriptionEnc: $descriptionEnc, ')
           ..write('referenceEnc: $referenceEnc, ')
           ..write('followUpReminderId: $followUpReminderId, ')
+          ..write('providerEnc: $providerEnc, ')
+          ..write('costMinor: $costMinor, ')
+          ..write('currency: $currency, ')
+          ..write('repairWarrantyEnd: $repairWarrantyEnd, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
@@ -5363,6 +5520,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
     $driftBlobEquality.hash(descriptionEnc),
     $driftBlobEquality.hash(referenceEnc),
     followUpReminderId,
+    $driftBlobEquality.hash(providerEnc),
+    costMinor,
+    currency,
+    repairWarrantyEnd,
     createdAt,
     updatedAt,
     deletedAt,
@@ -5383,6 +5544,10 @@ class ServiceEventRow extends DataClass implements Insertable<ServiceEventRow> {
           ) &&
           $driftBlobEquality.equals(other.referenceEnc, this.referenceEnc) &&
           other.followUpReminderId == this.followUpReminderId &&
+          $driftBlobEquality.equals(other.providerEnc, this.providerEnc) &&
+          other.costMinor == this.costMinor &&
+          other.currency == this.currency &&
+          other.repairWarrantyEnd == this.repairWarrantyEnd &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.deletedAt == this.deletedAt &&
@@ -5398,6 +5563,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
   final Value<Uint8List?> descriptionEnc;
   final Value<Uint8List?> referenceEnc;
   final Value<String?> followUpReminderId;
+  final Value<Uint8List?> providerEnc;
+  final Value<int?> costMinor;
+  final Value<String?> currency;
+  final Value<int?> repairWarrantyEnd;
   final Value<int> createdAt;
   final Value<int> updatedAt;
   final Value<int?> deletedAt;
@@ -5412,6 +5581,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
     this.descriptionEnc = const Value.absent(),
     this.referenceEnc = const Value.absent(),
     this.followUpReminderId = const Value.absent(),
+    this.providerEnc = const Value.absent(),
+    this.costMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.repairWarrantyEnd = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
@@ -5427,6 +5600,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
     this.descriptionEnc = const Value.absent(),
     this.referenceEnc = const Value.absent(),
     this.followUpReminderId = const Value.absent(),
+    this.providerEnc = const Value.absent(),
+    this.costMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.repairWarrantyEnd = const Value.absent(),
     required int createdAt,
     required int updatedAt,
     this.deletedAt = const Value.absent(),
@@ -5447,6 +5624,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
     Expression<Uint8List>? descriptionEnc,
     Expression<Uint8List>? referenceEnc,
     Expression<String>? followUpReminderId,
+    Expression<Uint8List>? providerEnc,
+    Expression<int>? costMinor,
+    Expression<String>? currency,
+    Expression<int>? repairWarrantyEnd,
     Expression<int>? createdAt,
     Expression<int>? updatedAt,
     Expression<int>? deletedAt,
@@ -5463,6 +5644,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
       if (referenceEnc != null) 'reference_enc': referenceEnc,
       if (followUpReminderId != null)
         'follow_up_reminder_id': followUpReminderId,
+      if (providerEnc != null) 'provider_enc': providerEnc,
+      if (costMinor != null) 'cost_minor': costMinor,
+      if (currency != null) 'currency': currency,
+      if (repairWarrantyEnd != null) 'repair_warranty_end': repairWarrantyEnd,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
@@ -5480,6 +5665,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
     Value<Uint8List?>? descriptionEnc,
     Value<Uint8List?>? referenceEnc,
     Value<String?>? followUpReminderId,
+    Value<Uint8List?>? providerEnc,
+    Value<int?>? costMinor,
+    Value<String?>? currency,
+    Value<int?>? repairWarrantyEnd,
     Value<int>? createdAt,
     Value<int>? updatedAt,
     Value<int?>? deletedAt,
@@ -5495,6 +5684,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
       descriptionEnc: descriptionEnc ?? this.descriptionEnc,
       referenceEnc: referenceEnc ?? this.referenceEnc,
       followUpReminderId: followUpReminderId ?? this.followUpReminderId,
+      providerEnc: providerEnc ?? this.providerEnc,
+      costMinor: costMinor ?? this.costMinor,
+      currency: currency ?? this.currency,
+      repairWarrantyEnd: repairWarrantyEnd ?? this.repairWarrantyEnd,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       deletedAt: deletedAt ?? this.deletedAt,
@@ -5530,6 +5723,18 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
     if (followUpReminderId.present) {
       map['follow_up_reminder_id'] = Variable<String>(followUpReminderId.value);
     }
+    if (providerEnc.present) {
+      map['provider_enc'] = Variable<Uint8List>(providerEnc.value);
+    }
+    if (costMinor.present) {
+      map['cost_minor'] = Variable<int>(costMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (repairWarrantyEnd.present) {
+      map['repair_warranty_end'] = Variable<int>(repairWarrantyEnd.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<int>(createdAt.value);
     }
@@ -5559,6 +5764,10 @@ class ServiceEventsCompanion extends UpdateCompanion<ServiceEventRow> {
           ..write('descriptionEnc: $descriptionEnc, ')
           ..write('referenceEnc: $referenceEnc, ')
           ..write('followUpReminderId: $followUpReminderId, ')
+          ..write('providerEnc: $providerEnc, ')
+          ..write('costMinor: $costMinor, ')
+          ..write('currency: $currency, ')
+          ..write('repairWarrantyEnd: $repairWarrantyEnd, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
@@ -10459,6 +10668,10 @@ typedef $$ServiceEventsTableCreateCompanionBuilder =
       Value<Uint8List?> descriptionEnc,
       Value<Uint8List?> referenceEnc,
       Value<String?> followUpReminderId,
+      Value<Uint8List?> providerEnc,
+      Value<int?> costMinor,
+      Value<String?> currency,
+      Value<int?> repairWarrantyEnd,
       required int createdAt,
       required int updatedAt,
       Value<int?> deletedAt,
@@ -10475,6 +10688,10 @@ typedef $$ServiceEventsTableUpdateCompanionBuilder =
       Value<Uint8List?> descriptionEnc,
       Value<Uint8List?> referenceEnc,
       Value<String?> followUpReminderId,
+      Value<Uint8List?> providerEnc,
+      Value<int?> costMinor,
+      Value<String?> currency,
+      Value<int?> repairWarrantyEnd,
       Value<int> createdAt,
       Value<int> updatedAt,
       Value<int?> deletedAt,
@@ -10550,6 +10767,26 @@ class $$ServiceEventsTableFilterComposer
 
   ColumnFilters<String> get followUpReminderId => $composableBuilder(
     column: $table.followUpReminderId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get providerEnc => $composableBuilder(
+    column: $table.providerEnc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get costMinor => $composableBuilder(
+    column: $table.costMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get repairWarrantyEnd => $composableBuilder(
+    column: $table.repairWarrantyEnd,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10641,6 +10878,26 @@ class $$ServiceEventsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<Uint8List> get providerEnc => $composableBuilder(
+    column: $table.providerEnc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get costMinor => $composableBuilder(
+    column: $table.costMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get repairWarrantyEnd => $composableBuilder(
+    column: $table.repairWarrantyEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -10721,6 +10978,22 @@ class $$ServiceEventsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<Uint8List> get providerEnc => $composableBuilder(
+    column: $table.providerEnc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get costMinor =>
+      $composableBuilder(column: $table.costMinor, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<int> get repairWarrantyEnd => $composableBuilder(
+    column: $table.repairWarrantyEnd,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
@@ -10793,6 +11066,10 @@ class $$ServiceEventsTableTableManager
                 Value<Uint8List?> descriptionEnc = const Value.absent(),
                 Value<Uint8List?> referenceEnc = const Value.absent(),
                 Value<String?> followUpReminderId = const Value.absent(),
+                Value<Uint8List?> providerEnc = const Value.absent(),
+                Value<int?> costMinor = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<int?> repairWarrantyEnd = const Value.absent(),
                 Value<int> createdAt = const Value.absent(),
                 Value<int> updatedAt = const Value.absent(),
                 Value<int?> deletedAt = const Value.absent(),
@@ -10807,6 +11084,10 @@ class $$ServiceEventsTableTableManager
                 descriptionEnc: descriptionEnc,
                 referenceEnc: referenceEnc,
                 followUpReminderId: followUpReminderId,
+                providerEnc: providerEnc,
+                costMinor: costMinor,
+                currency: currency,
+                repairWarrantyEnd: repairWarrantyEnd,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
@@ -10823,6 +11104,10 @@ class $$ServiceEventsTableTableManager
                 Value<Uint8List?> descriptionEnc = const Value.absent(),
                 Value<Uint8List?> referenceEnc = const Value.absent(),
                 Value<String?> followUpReminderId = const Value.absent(),
+                Value<Uint8List?> providerEnc = const Value.absent(),
+                Value<int?> costMinor = const Value.absent(),
+                Value<String?> currency = const Value.absent(),
+                Value<int?> repairWarrantyEnd = const Value.absent(),
                 required int createdAt,
                 required int updatedAt,
                 Value<int?> deletedAt = const Value.absent(),
@@ -10837,6 +11122,10 @@ class $$ServiceEventsTableTableManager
                 descriptionEnc: descriptionEnc,
                 referenceEnc: referenceEnc,
                 followUpReminderId: followUpReminderId,
+                providerEnc: providerEnc,
+                costMinor: costMinor,
+                currency: currency,
+                repairWarrantyEnd: repairWarrantyEnd,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
