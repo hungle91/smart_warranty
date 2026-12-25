@@ -15,6 +15,8 @@ import 'package:smart_warranty/features/service_history/data/drift_maintenance_r
 import 'package:smart_warranty/features/service_history/data/drift_repair_repository.dart';
 import 'package:smart_warranty/features/service_history/domain/maintenance_record.dart';
 
+import '../../support/ciphertext.dart';
+
 void main() {
   late AppDatabase db;
   late DateTime now;
@@ -132,7 +134,7 @@ void main() {
       ),
     );
     final row = await db.select(db.serviceEvents).getSingle();
-    expect(String.fromCharCodes(row.providerEnc!), isNot(contains('Ba')));
+    expect(row.providerEnc!, hides('Tiệm Ba'));
     final next = (await store.find('maintenance:m2'))!.reminder;
     expect(next.dueDate, toEpochDay(DateTime(2026, 12, 24)) + 90);
   });

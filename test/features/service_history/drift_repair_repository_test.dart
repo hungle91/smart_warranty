@@ -11,6 +11,8 @@ import 'package:smart_warranty/features/service_history/data/drift_repair_reposi
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
 import 'package:smart_warranty/features/service_history/domain/repair.dart';
 
+import '../../support/ciphertext.dart';
+
 void main() {
   late AppDatabase db;
   late DateTime now;
@@ -62,8 +64,8 @@ void main() {
     final row = await db.select(db.serviceEvents).getSingle();
     expect((row.type, row.status, row.rev), ('REPAIR', null, 0));
     expect((row.costMinor, row.currency), (350000, 'VND'));
-    expect(String.fromCharCodes(row.descriptionEnc!), isNot(contains('bo')));
-    expect(String.fromCharCodes(row.providerEnc!), isNot(contains('Ba')));
+    expect(row.descriptionEnc!, hides('Thay bo nguồn'));
+    expect(row.providerEnc!, hides('Tiệm Ba'));
     final read = await repo.find('r1');
     expect(
       (

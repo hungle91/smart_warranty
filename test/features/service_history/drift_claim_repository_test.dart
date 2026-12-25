@@ -8,6 +8,8 @@ import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/service_history/data/drift_claim_repository.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
 
+import '../../support/ciphertext.dart';
+
 void main() {
   late AppDatabase db;
   late DateTime now;
@@ -52,8 +54,8 @@ void main() {
     expect(saved, isA<Ok<Claim>>());
     final row = await db.select(db.serviceEvents).getSingle();
     expect((row.type, row.status, row.rev), ('CLAIM', 'SUBMITTED', 0));
-    expect(String.fromCharCodes(row.descriptionEnc!), isNot(contains('sọc')));
-    expect(String.fromCharCodes(row.referenceEnc!), isNot(contains('RMA')));
+    expect(row.descriptionEnc!, hides('Màn hình sọc'));
+    expect(row.referenceEnc!, hides('RMA-7'));
     final read = await repo.find('c1');
     expect(
       (read!.description, read.reference, read.date, read.status),
