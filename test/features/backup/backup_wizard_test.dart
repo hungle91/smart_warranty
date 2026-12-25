@@ -17,6 +17,7 @@ import 'package:smart_warranty/core/widgets/drawn_check.dart';
 import 'package:smart_warranty/features/attachments/providers.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
 import 'package:smart_warranty/features/backup/application/finish_backup.dart';
+import 'package:smart_warranty/features/backup/domain/auto_backup.dart';
 import 'package:smart_warranty/features/backup/domain/backup.dart';
 import 'package:smart_warranty/features/backup/presentation/backup_wizard_page.dart';
 import 'package:smart_warranty/features/backup/providers.dart';
@@ -129,6 +130,7 @@ void main() {
     WidgetTester tester, {
     Entitlement entitlement = Entitlement.free,
     DateTime? premiumEndedAt,
+    bool autoBackupOn = false,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -146,6 +148,10 @@ void main() {
           ),
         ),
         GoRoute(path: '/backup', builder: (_, _) => const BackupWizardPage()),
+        GoRoute(
+          path: '/settings/auto-backup',
+          builder: (_, _) => const Scaffold(body: Text('automatic')),
+        ),
         GoRoute(
           path: '/paywall',
           builder: (_, _) => const Scaffold(body: Text('paywall')),
@@ -167,7 +173,8 @@ void main() {
             FakeSettingsStore()
               ..written[backupLastAtKey] = _now
                   .subtract(const Duration(days: 12))
-                  .toIso8601String(),
+                  .toIso8601String()
+              ..written[AutoBackupConfig.enabledKey] = '$autoBackupOn',
           ),
           fileSharerProvider.overrideWithValue(
             (file, {required name, required mimeType}) async =>
@@ -444,6 +451,50 @@ void main() {
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     expect(finish.discarded, ['/tmp/b.swbackup']);
+  });
+
+  group('the done screen and automatic backups', () {
+    Future<void> toDone(WidgetTester tester) async {
+      await runToSave(tester);
+      writer.jobs.single.controller.add(
+        const BackupReady('/tmp/b.swbackup', bytes: 2 * 1024 * 1024),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('offers them, and opens their page in place of the wizard', (
+      tester,
+    ) async {
+      finish.results.add(const Ok('content://x'));
+      await pump(tester, entitlement: Entitlement.premium);
+      await toDone(tester);
+
+      await tester.tap(find.text('Turn on automatic backup'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('automatic'), findsOneWidget);
+      expect(find.byType(BackupWizardPage), findsNothing);
+    });
+
+    testWidgets('Free is shown the paywall for them', (tester) async {
+      finish.results.add(const Ok('content://x'));
+      await pump(tester);
+      await toDone(tester);
+
+      await tester.tap(find.text('Turn on automatic backup'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('paywall'), findsOneWidget);
+    });
+
+    testWidgets('says nothing of them once they are on', (tester) async {
+      finish.results.add(const Ok('content://x'));
+      await pump(tester, entitlement: Entitlement.premium, autoBackupOn: true);
+      await toDone(tester);
+
+      expect(find.text('Backed up 24 items'), findsOneWidget);
+      expect(find.text('Turn on automatic backup'), findsNothing);
+    });
   });
 
   testWidgets('a Free backup says the files are not in it', (tester) async {

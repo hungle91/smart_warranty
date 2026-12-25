@@ -5,6 +5,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
+import 'package:smart_warranty/features/backup/domain/auto_backup.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/settings_store.dart';
 import 'package:smart_warranty/core/utils/result.dart';
@@ -128,6 +129,23 @@ void main() {
     })();
     expect(replaced, 1);
     await expectCleared();
+  });
+
+  test('pauses automatic backups, so the ones that still hold the files '
+      'stay in the folder', () async {
+    await SettingsStore(db).write(AutoBackupConfig.enabledKey, 'true');
+
+    await reset(() async {})();
+
+    final config = AutoBackupConfig.fromMap(await db.readSettings());
+    expect((config.enabled, config.paused), (true, true));
+  });
+
+  test('leaves automatic backups that are off as they are', () async {
+    await reset(() async {})();
+
+    final settings = await db.readSettings();
+    expect(settings.containsKey(AutoBackupConfig.pausedKey), isFalse);
   });
 
   test('a reset cut short before the new key can simply run again', () async {

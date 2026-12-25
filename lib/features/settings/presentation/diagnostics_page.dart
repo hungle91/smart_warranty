@@ -54,6 +54,7 @@ class DiagnosticsPage extends ConsumerWidget {
               ),
               errorTile(l.diagnosticsSchedulerError, d.lastSchedulerError),
               errorTile(l.diagnosticsAppError, d.lastAppError),
+              errorTile(l.diagnosticsAutoBackupError, d.autoBackupError),
               ListTile(
                 title: Text(l.diagnosticsDataSize),
                 subtitle: Text(formatBytes(d.dataBytes, locale)),

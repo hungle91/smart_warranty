@@ -142,7 +142,7 @@ void main() {
     for (final other in [
       'Báo cáo PDF cho bảo hiểm',
       'Không giới hạn đồ vật',
-      'Sao lưu kèm ảnh và hóa đơn',
+      'Sao lưu tự động, giữ nhiều phiên bản',
       'Khóa ứng dụng',
     ]) {
       expect(first, lessThan(top(tester, other)));

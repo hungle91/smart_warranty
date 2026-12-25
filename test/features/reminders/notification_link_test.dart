@@ -32,6 +32,15 @@ void main() {
     },
   );
 
+  test('the notice of failing automatic backups opens their page', () async {
+    expect(parseNotificationPayload('sw://backup/auto'), isA<AutoBackupLink>());
+    expect(parseNotificationPayload('sw://backup'), isA<BackupLink>());
+    expect(
+      await notificationRoutes('sw://backup/auto', gone, isCovered: gone),
+      ['/settings/auto-backup'],
+    );
+  });
+
   test('routes keep Home underneath the item', () async {
     expect(await notificationRoutes('sw://item/$id', exists, isCovered: gone), [
       '/',

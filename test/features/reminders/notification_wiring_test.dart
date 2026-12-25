@@ -3,7 +3,10 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/settings_store.dart';
+import 'package:smart_warranty/features/backup/data/settings_auto_backup_store.dart';
+import 'package:smart_warranty/features/backup/domain/auto_backup.dart';
 import 'package:smart_warranty/features/backup/domain/backup.dart';
+import 'package:smart_warranty/features/backup/domain/backup_folder.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/reminders/application/arb_notification_texts.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
@@ -103,6 +106,117 @@ void main() {
       expect(await digest(), isNotNull);
       await store.write(ReminderSettings.enabledKey, '0');
       expect(await digest(), isNull);
+    });
+  });
+
+  group('the reminder to back up', () {
+    final now = DateTime(2026, 6, 15, 9);
+    late NotificationTexts texts;
+
+    setUp(() async {
+      texts = await loadNotificationTexts(() async => {'locale': 'en'});
+      for (var i = 0; i < 5; i++) {
+        await db
+            .into(db.items)
+            .insert(
+              ItemsCompanion.insert(
+                id: 'item-$i',
+                name: 'item-$i',
+                createdAt: DateTime(2026).millisecondsSinceEpoch,
+                updatedAt: 1,
+              ),
+            );
+      }
+    });
+
+    Future<void> automatic(BackupPlace place) =>
+        SettingsAutoBackupStore(SettingsStore(db)).writeConfig(
+          AutoBackupConfig(
+            enabled: true,
+            folder: BackupFolderInfo(token: 't', name: 'B', place: place),
+            installTag: 'k3x9',
+          ),
+        );
+
+    test('says the usual with no automatic backups', () async {
+      final reminder = (await plannedBackupReminder(db, now, texts))!;
+
+      expect(reminder.body, contains('It has been over 30 days'));
+    });
+
+    test('says why it still comes when they are kept on the phone', () async {
+      await automatic(BackupPlace.device);
+
+      final reminder = (await plannedBackupReminder(db, now, texts))!;
+
+      expect(
+        reminder.body,
+        'Automatic backups are saved on this phone. Save one more backup '
+        'somewhere else.',
+      );
+    });
+
+    test('says the usual when they are kept elsewhere', () async {
+      await automatic(BackupPlace.removable);
+
+      final reminder = (await plannedBackupReminder(db, now, texts))!;
+
+      expect(reminder.body, contains('It has been over 30 days'));
+    });
+  });
+
+  group('the notice of failing automatic backups', () {
+    final since = DateTime(2026, 6, 10, 8);
+    late NotificationTexts texts;
+
+    setUp(() async {
+      texts = await loadNotificationTexts(() async => {'locale': 'en'});
+    });
+
+    Future<void> note(AutoBackupProblem? problem, {bool enabled = true}) async {
+      final store = SettingsAutoBackupStore(SettingsStore(db));
+      await store.writeConfig(AutoBackupConfig(enabled: enabled));
+      await store.writeState(
+        problem == null
+            ? const AutoBackupState()
+            : const AutoBackupState().failed(at: since, problem: problem),
+      );
+    }
+
+    test('is not planned while all is well, or when they are off', () async {
+      expect(await plannedAutoBackupAlert(db, texts), isNull);
+      await note(null);
+      expect(await plannedAutoBackupAlert(db, texts), isNull);
+      await note(AutoBackupProblem.folderLost, enabled: false);
+      expect(await plannedAutoBackupAlert(db, texts), isNull);
+    });
+
+    test('comes at once when the user has to act', () async {
+      await note(AutoBackupProblem.folderLost);
+
+      final alert = (await plannedAutoBackupAlert(db, texts))!;
+
+      expect(alert.fireAt, since);
+      expect(alert.title, 'Automatic backup is not working');
+      expect(alert.body, contains('choose the backup folder again'));
+      expect(alert.payload, 'sw://backup/auto');
+      expect(alert.channel, NotificationChannelKind.backup);
+    });
+
+    test('comes after three days when it may pass', () async {
+      await note(AutoBackupProblem.temporary);
+
+      final alert = (await plannedAutoBackupAlert(db, texts))!;
+
+      expect(alert.fireAt, since.add(const Duration(days: 3)));
+      expect(alert.body, contains('for 3 days'));
+    });
+
+    test('does not follow the reminder switch', () async {
+      await SettingsStore(db).write(ReminderSettings.enabledKey, '0');
+      await note(AutoBackupProblem.keyLost);
+
+      expect(await plannedAutoBackupAlert(db, texts), isNotNull);
     });
   });
 

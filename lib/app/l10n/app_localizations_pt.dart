@@ -3615,4 +3615,204 @@ class AppLocalizationsPt extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'O backup automático não está funcionando';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Abra o app para escolher a pasta de backup de novo ou digitar a senha do backup.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Nenhum backup pôde ser salvo há 3 dias. Abra o app para verificar a pasta de backup.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Backups automáticos, com várias versões guardadas';
+
+  @override
+  String get autoBackupTitle => 'Backup automático';
+
+  @override
+  String get autoBackupRowOff =>
+      'Salva backups sozinho em uma pasta que você escolhe';
+
+  @override
+  String get autoBackupRowPaused => 'Em pausa';
+
+  @override
+  String get autoBackupRowNotWorking => 'Não está funcionando';
+
+  @override
+  String get autoBackupIntro =>
+      'O Smart Warranty salva um backup criptografado em uma pasta que você escolhe, todo dia ou toda semana, quando seus dados mudaram. Ninguém consegue abrir os arquivos sem a sua senha.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Em pausa depois que a chave de criptografia foi redefinida';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Os backups que já estão na pasta ainda guardam suas fotos e recibos. Restaure um deles antes, se precisar: os backups novos vão substituindo os antigos.';
+
+  @override
+  String get autoBackupResume => 'Continuar os backups';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Em pausa porque o Premium terminou';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Sua pasta, sua senha e os backups salvos continuam guardados. Os backups automáticos voltam quando você renovar o Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'Não foi possível acessar a pasta de backup';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'O app não tem mais acesso à pasta, ou a pasta foi removida. Escolha uma pasta de novo. Sua senha continua a mesma.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Defina de novo a senha do backup';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Este celular não guarda mais a chave dos seus backups automáticos. Defina a senha de novo para continuar.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Há vários dias nenhum backup pôde ser salvo. Verifique se a pasta ainda existe e tem espaço livre e depois faça o backup agora.';
+
+  @override
+  String get autoBackupRetrying =>
+      'O último backup não pôde ser salvo. O app vai tentar de novo sozinho.';
+
+  @override
+  String get autoBackupOnDeviceTitle => 'Os backups estão neste mesmo celular';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Se o celular for perdido ou quebrar, eles se perdem junto. Escolha uma pasta em um cartão de memória, ou uma que outro app sincronize com a nuvem, ou salve de vez em quando um backup em outro lugar.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count backups na pasta',
+      one: '1 backup na pasta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Fazer backup agora';
+
+  @override
+  String get autoBackupRunning => 'Fazendo backup…';
+
+  @override
+  String get autoBackupSaved => 'Backup salvo';
+
+  @override
+  String get autoBackupUpToDate => 'Já está atualizado';
+
+  @override
+  String get autoBackupBusy =>
+      'Outro backup ou restauração está em andamento. Tente de novo daqui a pouco.';
+
+  @override
+  String get autoBackupFailed => 'Não foi possível salvar o backup';
+
+  @override
+  String get autoBackupOptions => 'Agenda e conteúdo';
+
+  @override
+  String get autoBackupFrequency => 'Frequência';
+
+  @override
+  String get autoBackupDaily => 'Todo dia';
+
+  @override
+  String get autoBackupWeekly => 'Toda semana';
+
+  @override
+  String get autoBackupKeep => 'Backups a manter';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Cerca de $size por backup × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Pasta e senha';
+
+  @override
+  String get autoBackupFolder => 'Pasta';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Trocar de pasta?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Os backups da pasta atual continuam lá. O app salva um backup completo na pasta nova.';
+
+  @override
+  String get autoBackupChooseFolder => 'Escolher pasta';
+
+  @override
+  String get autoBackupCheckPassword => 'Conferir a senha';
+
+  @override
+  String get autoBackupCheckRight => 'A senha está certa';
+
+  @override
+  String get autoBackupCheckWrong => 'Esta não é a senha do backup';
+
+  @override
+  String get autoBackupChangePassword => 'Trocar a senha';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'A senha nova vale para os backups feitos a partir de agora. Os que já estão na pasta continuam abrindo com a senha antiga.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Senha alterada';
+
+  @override
+  String get autoBackupOffTitle => 'Desativar o backup automático?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Os backups salvos continuam na pasta. Para ativar de novo, você vai definir uma senha e escolher uma pasta outra vez.';
+
+  @override
+  String get autoBackupOffConfirm => 'Desativar';
+
+  @override
+  String get autoBackupFolderHeading => 'Escolha para onde vão os backups';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Crie ou escolha uma pasta só para isso, por exemplo Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Para ficar seguro se perder o celular, escolha uma pasta em um cartão de memória, ou uma que outro app sincronize com a nuvem.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Os backups automáticos estão salvos neste celular. Salve mais um backup em outro lugar.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Nenhum backup novo é salvo até você dar uma olhada.';
+
+  @override
+  String get autoBackupInvite => 'Ativar o backup automático';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Erro do backup automático';
 }

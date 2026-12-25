@@ -7,6 +7,8 @@ import '../core/entitlements/feature_gate.dart';
 import '../core/env.dart';
 import '../core/widgets/reading_width.dart';
 import '../features/attachments/presentation/attachment_viewer_page.dart';
+import '../features/backup/presentation/auto_backup_page.dart';
+import '../features/backup/presentation/auto_backup_setup_page.dart';
 import '../features/backup/presentation/backup_wizard_page.dart';
 import '../features/backup/presentation/restore_wizard_page.dart';
 import '../features/checkup/presentation/checkup_page.dart';
@@ -14,6 +16,7 @@ import '../features/claim/presentation/claim_pack_page.dart';
 import '../features/claim/presentation/claim_page.dart';
 import '../features/csv/presentation/csv_export_page.dart';
 import '../features/csv/presentation/csv_import_page.dart';
+import '../features/gallery/backup_folder_lab.dart';
 import '../features/gallery/design_gallery.dart';
 import '../features/household/presentation/household_page.dart';
 import '../features/items/domain/item.dart';
@@ -145,6 +148,10 @@ GoRouter createRouter({
                   builder: (context, state) => const CsvExportPage(),
                 ),
                 GoRoute(
+                  path: 'auto-backup',
+                  builder: (context, state) => const AutoBackupPage(),
+                ),
+                GoRoute(
                   path: 'diagnostics',
                   builder: (context, state) => const DiagnosticsPage(),
                 ),
@@ -163,11 +170,22 @@ GoRouter createRouter({
       path: '/settings/csv-import',
       builder: (context, state) => const CsvImportPage(),
     ),
-    if (Env.isDevFlavor)
+    _reading(
+      path: autoBackupSetupPath,
+      builder: (context, state) => AutoBackupSetupPage(
+        passwordOnly: state.uri.queryParameters['password'] == '1',
+      ),
+    ),
+    if (Env.isDevFlavor) ...[
       GoRoute(
         path: '/design-gallery',
         builder: (context, state) => const DesignGalleryPage(),
       ),
+      GoRoute(
+        path: '/backup-folder-lab',
+        builder: (context, state) => const BackupFolderLabPage(),
+      ),
+    ],
     _reading(
       path: '/reports/export',
       builder: (context, state) => const ReportExportPage(),

@@ -37,7 +37,14 @@ abstract interface class NotificationTexts {
   String hiddenCustomBody();
   String groupHiddenBody();
   String backupTitle();
-  String backupBody();
+
+  /// [onThisPhone] is automatic backups kept on the phone itself: they do
+  /// not count, and the reminder says why it still comes.
+  String backupBody({bool onThisPhone = false});
+  String autoBackupTitle();
+
+  /// [needsAction] is a failure that lasts until the user does something.
+  String autoBackupBody({required bool needsAction});
   String digestTitle();
   String digestExpiring(int count, int days);
   String digestIncomplete(int count);
@@ -86,6 +93,7 @@ class PlannedNotification {
 
 const remindersPayload = 'sw://reminders';
 const backupPayload = 'sw://backup';
+const autoBackupPayload = 'sw://backup/auto';
 
 DateTime fireTimeOf(Reminder reminder) {
   final date = fromEpochDay(reminder.snoozedUntil ?? reminder.dueDate);

@@ -3636,4 +3636,209 @@ class AppLocalizationsEs extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle =>
+      'La copia de seguridad automática no funciona';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Abra la aplicación para volver a elegir la carpeta de copias o introducir la contraseña de la copia de seguridad.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'No se ha podido guardar ninguna copia de seguridad en 3 días. Abra la aplicación para revisar la carpeta de copias.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Copias de seguridad automáticas, con varias versiones';
+
+  @override
+  String get autoBackupTitle => 'Copia de seguridad automática';
+
+  @override
+  String get autoBackupRowOff =>
+      'Guarda copias por sí sola en una carpeta que usted elija';
+
+  @override
+  String get autoBackupRowPaused => 'En pausa';
+
+  @override
+  String get autoBackupRowNotWorking => 'No funciona';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty guarda una copia de seguridad cifrada en una carpeta que usted elija, cada día o cada semana, cuando sus datos han cambiado. Nadie puede abrir los archivos sin su contraseña.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'En pausa tras restablecer la clave de cifrado';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Las copias que ya están en la carpeta conservan sus fotos y recibos. Restaure una primero si las necesita: las copias nuevas irán sustituyendo a las antiguas.';
+
+  @override
+  String get autoBackupResume => 'Seguir con las copias';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'En pausa porque Premium ha terminado';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Se conservan su carpeta, su contraseña y las copias guardadas. Las copias automáticas se reanudan cuando renueve Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'No se puede acceder a la carpeta de copias';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'La aplicación ya no tiene acceso a la carpeta, o la carpeta se ha eliminado. Vuelva a elegir una carpeta. Su contraseña sigue siendo la misma.';
+
+  @override
+  String get autoBackupKeyLostTitle =>
+      'Vuelva a establecer la contraseña de las copias';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Este teléfono ya no guarda la clave de sus copias automáticas. Vuelva a establecer la contraseña para continuar.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'No se ha podido guardar ninguna copia desde hace varios días. Compruebe que la carpeta sigue existiendo y tiene espacio libre, y luego haga una copia ahora.';
+
+  @override
+  String get autoBackupRetrying =>
+      'No se pudo guardar la última copia. La aplicación volverá a intentarlo por sí sola.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Las copias están en este mismo teléfono';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Si el teléfono se pierde o se estropea, se pierden con él. Elija una carpeta en una tarjeta de memoria, o una que otra aplicación sincronice con la nube, o guarde de vez en cuando una copia en otro lugar.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count copias en la carpeta',
+      one: '1 copia en la carpeta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Hacer copia ahora';
+
+  @override
+  String get autoBackupRunning => 'Haciendo la copia…';
+
+  @override
+  String get autoBackupSaved => 'Copia guardada';
+
+  @override
+  String get autoBackupUpToDate => 'Ya está al día';
+
+  @override
+  String get autoBackupBusy =>
+      'Hay otra copia o restauración en curso. Inténtelo de nuevo en un momento.';
+
+  @override
+  String get autoBackupFailed => 'No se pudo guardar la copia';
+
+  @override
+  String get autoBackupOptions => 'Programación y contenido';
+
+  @override
+  String get autoBackupFrequency => 'Frecuencia';
+
+  @override
+  String get autoBackupDaily => 'Cada día';
+
+  @override
+  String get autoBackupWeekly => 'Cada semana';
+
+  @override
+  String get autoBackupKeep => 'Copias que se conservan';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Unos $size por copia × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Carpeta y contraseña';
+
+  @override
+  String get autoBackupFolder => 'Carpeta';
+
+  @override
+  String get autoBackupChangeFolderTitle => '¿Cambiar de carpeta?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Las copias de la carpeta actual se quedan allí. La aplicación guarda una copia completa en la carpeta nueva.';
+
+  @override
+  String get autoBackupChooseFolder => 'Elegir carpeta';
+
+  @override
+  String get autoBackupCheckPassword => 'Comprobar la contraseña';
+
+  @override
+  String get autoBackupCheckRight => 'La contraseña es correcta';
+
+  @override
+  String get autoBackupCheckWrong => 'Esta no es la contraseña de las copias';
+
+  @override
+  String get autoBackupChangePassword => 'Cambiar la contraseña';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'La contraseña nueva vale para las copias que se hagan a partir de ahora. Las que ya están en la carpeta se siguen abriendo con la contraseña anterior.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Contraseña cambiada';
+
+  @override
+  String get autoBackupOffTitle =>
+      '¿Desactivar la copia de seguridad automática?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Las copias guardadas se quedan en la carpeta. Para volver a activarla, tendrá que establecer una contraseña y elegir una carpeta otra vez.';
+
+  @override
+  String get autoBackupOffConfirm => 'Desactivar';
+
+  @override
+  String get autoBackupFolderHeading => 'Elija dónde se guardan las copias';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Cree o elija una carpeta propia, por ejemplo Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Para estar a salvo si pierde el teléfono, elija una carpeta en una tarjeta de memoria, o una que otra aplicación sincronice con la nube.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Las copias automáticas se guardan en este teléfono. Guarde una copia más en otro lugar.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'No se guardan copias nuevas hasta que lo revise.';
+
+  @override
+  String get autoBackupInvite => 'Activar la copia de seguridad automática';
+
+  @override
+  String get diagnosticsAutoBackupError =>
+      'Error de la copia de seguridad automática';
 }

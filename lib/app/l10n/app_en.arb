@@ -2175,5 +2175,78 @@
         "type": "String"
       }
     }
-  }
+  },
+  "notifAutoBackupTitle": "Automatic backup is not working",
+  "notifAutoBackupBodyAction": "Open the app to choose the backup folder again or enter the backup password.",
+  "notifAutoBackupBodyWaiting": "No backup could be saved for 3 days. Open the app to check the backup folder.",
+  "benefitAutoBackup": "Automatic backups, several versions kept",
+  "autoBackupTitle": "Automatic backup",
+  "autoBackupRowOff": "Saves backups by itself to a folder you choose",
+  "autoBackupRowPaused": "Paused",
+  "autoBackupRowNotWorking": "Not working",
+  "autoBackupIntro": "Smart Warranty saves an encrypted backup to a folder you choose, daily or weekly, when your data has changed. Nobody can open the files without your password.",
+  "autoBackupPausedTitle": "Paused after the encryption key was reset",
+  "autoBackupPausedBody": "The backups already in the folder still hold your photos and receipts. Restore one first if you need them: new backups will push the old ones out.",
+  "autoBackupResume": "Continue backing up",
+  "autoBackupNoPremiumTitle": "Paused because Premium has ended",
+  "autoBackupNoPremiumBody": "Your folder, your password and the saved backups are kept. Automatic backups start again when you renew Premium.",
+  "autoBackupFolderLostTitle": "The backup folder cannot be reached",
+  "autoBackupFolderLostBody": "The app no longer has access to the folder, or the folder was removed. Choose a folder again. Your password stays the same.",
+  "autoBackupKeyLostTitle": "Set the backup password again",
+  "autoBackupKeyLostBody": "This phone no longer holds the key of your automatic backups. Set the password again to go on.",
+  "autoBackupFailingBody": "No backup could be saved for several days. Check that the folder still exists and has free space, then back up now.",
+  "autoBackupRetrying": "The last backup could not be saved. The app will try again by itself.",
+  "autoBackupOnDeviceTitle": "The backups are on this phone itself",
+  "autoBackupOnDeviceBody": "If the phone is lost or breaks, they are lost with it. Choose a folder on a memory card, or one that another app syncs to the cloud, or save a backup somewhere else from time to time.",
+  "autoBackupVersions": "{count, plural, =1{1 backup in the folder} other{{count} backups in the folder}}",
+  "@autoBackupVersions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoBackupNow": "Back up now",
+  "autoBackupRunning": "Backing up…",
+  "autoBackupSaved": "Backup saved",
+  "autoBackupUpToDate": "Already up to date",
+  "autoBackupBusy": "Another backup or restore is running. Try again in a moment.",
+  "autoBackupFailed": "The backup could not be saved",
+  "autoBackupOptions": "Schedule and content",
+  "autoBackupFrequency": "How often",
+  "autoBackupDaily": "Daily",
+  "autoBackupWeekly": "Weekly",
+  "autoBackupKeep": "Backups to keep",
+  "autoBackupKeepEstimate": "About {size} each × {count}",
+  "@autoBackupKeepEstimate": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoBackupFolderSection": "Folder and password",
+  "autoBackupFolder": "Folder",
+  "autoBackupChangeFolderTitle": "Change the folder?",
+  "autoBackupChangeFolderBody": "The backups in the current folder stay there. The app saves a full backup to the new folder.",
+  "autoBackupChooseFolder": "Choose a folder",
+  "autoBackupCheckPassword": "Check the password",
+  "autoBackupCheckRight": "The password is right",
+  "autoBackupCheckWrong": "This is not the backup password",
+  "autoBackupChangePassword": "Change the password",
+  "autoBackupChangePasswordNote": "The new password is for the backups made from now on. Those already in the folder still open with the old password.",
+  "autoBackupPasswordChanged": "Password changed",
+  "autoBackupOffTitle": "Turn off automatic backup?",
+  "autoBackupOffBody": "The saved backups stay in the folder. To turn it on again, you set a password and choose a folder once more.",
+  "autoBackupOffConfirm": "Turn off",
+  "autoBackupFolderHeading": "Choose where the backups go",
+  "autoBackupFolderHintOwn": "Create or choose a folder of its own, for example Documents/SmartWarranty.",
+  "autoBackupFolderHintSafe": "To stay safe if the phone is lost, choose a folder on a memory card, or one that another app syncs to the cloud.",
+  "backupBannerBodyOnDevice": "Automatic backups are saved on this phone. Save one more backup somewhere else.",
+  "autoBackupNoticeBody": "No new backups are being saved until you take a look.",
+  "autoBackupInvite": "Turn on automatic backup",
+  "diagnosticsAutoBackupError": "Automatic backup error"
 }

@@ -57,7 +57,7 @@ final featureGateProvider = Provider<GateCheck>((ref) {
         ocrUsesThisMonth: feature is ScanReceipt
             ? await ref.read(ocrQuotaCounterProvider).used()
             : 0,
-        premiumEndedAt: feature is FullBackup
+        premiumEndedAt: feature is FullBackup || feature is AutoBackup
             ? await ref.read(entitlementServiceProvider)?.premiumEndedAt()
             : null,
         now: ref.read(clockProvider)(),

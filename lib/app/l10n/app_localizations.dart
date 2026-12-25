@@ -6076,6 +6076,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{item}: {task}'**
   String calendarTaskTitle(String item, String task);
+
+  /// No description provided for @notifAutoBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup is not working'**
+  String get notifAutoBackupTitle;
+
+  /// No description provided for @notifAutoBackupBodyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to choose the backup folder again or enter the backup password.'**
+  String get notifAutoBackupBodyAction;
+
+  /// No description provided for @notifAutoBackupBodyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup could be saved for 3 days. Open the app to check the backup folder.'**
+  String get notifAutoBackupBodyWaiting;
+
+  /// No description provided for @benefitAutoBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups, several versions kept'**
+  String get benefitAutoBackup;
+
+  /// No description provided for @autoBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup'**
+  String get autoBackupTitle;
+
+  /// No description provided for @autoBackupRowOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves backups by itself to a folder you choose'**
+  String get autoBackupRowOff;
+
+  /// No description provided for @autoBackupRowPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get autoBackupRowPaused;
+
+  /// No description provided for @autoBackupRowNotWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Not working'**
+  String get autoBackupRowNotWorking;
+
+  /// No description provided for @autoBackupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Warranty saves an encrypted backup to a folder you choose, daily or weekly, when your data has changed. Nobody can open the files without your password.'**
+  String get autoBackupIntro;
+
+  /// No description provided for @autoBackupPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused after the encryption key was reset'**
+  String get autoBackupPausedTitle;
+
+  /// No description provided for @autoBackupPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The backups already in the folder still hold your photos and receipts. Restore one first if you need them: new backups will push the old ones out.'**
+  String get autoBackupPausedBody;
+
+  /// No description provided for @autoBackupResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue backing up'**
+  String get autoBackupResume;
+
+  /// No description provided for @autoBackupNoPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused because Premium has ended'**
+  String get autoBackupNoPremiumTitle;
+
+  /// No description provided for @autoBackupNoPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your folder, your password and the saved backups are kept. Automatic backups start again when you renew Premium.'**
+  String get autoBackupNoPremiumBody;
+
+  /// No description provided for @autoBackupFolderLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup folder cannot be reached'**
+  String get autoBackupFolderLostTitle;
+
+  /// No description provided for @autoBackupFolderLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app no longer has access to the folder, or the folder was removed. Choose a folder again. Your password stays the same.'**
+  String get autoBackupFolderLostBody;
+
+  /// No description provided for @autoBackupKeyLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the backup password again'**
+  String get autoBackupKeyLostTitle;
+
+  /// No description provided for @autoBackupKeyLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone no longer holds the key of your automatic backups. Set the password again to go on.'**
+  String get autoBackupKeyLostBody;
+
+  /// No description provided for @autoBackupFailingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup could be saved for several days. Check that the folder still exists and has free space, then back up now.'**
+  String get autoBackupFailingBody;
+
+  /// No description provided for @autoBackupRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'The last backup could not be saved. The app will try again by itself.'**
+  String get autoBackupRetrying;
+
+  /// No description provided for @autoBackupOnDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The backups are on this phone itself'**
+  String get autoBackupOnDeviceTitle;
+
+  /// No description provided for @autoBackupOnDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If the phone is lost or breaks, they are lost with it. Choose a folder on a memory card, or one that another app syncs to the cloud, or save a backup somewhere else from time to time.'**
+  String get autoBackupOnDeviceBody;
+
+  /// No description provided for @autoBackupVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 backup in the folder} other{{count} backups in the folder}}'**
+  String autoBackupVersions(int count);
+
+  /// No description provided for @autoBackupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get autoBackupNow;
+
+  /// No description provided for @autoBackupRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Backing up…'**
+  String get autoBackupRunning;
+
+  /// No description provided for @autoBackupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get autoBackupSaved;
+
+  /// No description provided for @autoBackupUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already up to date'**
+  String get autoBackupUpToDate;
+
+  /// No description provided for @autoBackupBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another backup or restore is running. Try again in a moment.'**
+  String get autoBackupBusy;
+
+  /// No description provided for @autoBackupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved'**
+  String get autoBackupFailed;
+
+  /// No description provided for @autoBackupOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule and content'**
+  String get autoBackupOptions;
+
+  /// No description provided for @autoBackupFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get autoBackupFrequency;
+
+  /// No description provided for @autoBackupDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get autoBackupDaily;
+
+  /// No description provided for @autoBackupWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get autoBackupWeekly;
+
+  /// No description provided for @autoBackupKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups to keep'**
+  String get autoBackupKeep;
+
+  /// No description provided for @autoBackupKeepEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'About {size} each × {count}'**
+  String autoBackupKeepEstimate(String size, int count);
+
+  /// No description provided for @autoBackupFolderSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder and password'**
+  String get autoBackupFolderSection;
+
+  /// No description provided for @autoBackupFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder'**
+  String get autoBackupFolder;
+
+  /// No description provided for @autoBackupChangeFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the folder?'**
+  String get autoBackupChangeFolderTitle;
+
+  /// No description provided for @autoBackupChangeFolderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The backups in the current folder stay there. The app saves a full backup to the new folder.'**
+  String get autoBackupChangeFolderBody;
+
+  /// No description provided for @autoBackupChooseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder'**
+  String get autoBackupChooseFolder;
+
+  /// No description provided for @autoBackupCheckPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the password'**
+  String get autoBackupCheckPassword;
+
+  /// No description provided for @autoBackupCheckRight.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is right'**
+  String get autoBackupCheckRight;
+
+  /// No description provided for @autoBackupCheckWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the backup password'**
+  String get autoBackupCheckWrong;
+
+  /// No description provided for @autoBackupChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the password'**
+  String get autoBackupChangePassword;
+
+  /// No description provided for @autoBackupChangePasswordNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password is for the backups made from now on. Those already in the folder still open with the old password.'**
+  String get autoBackupChangePasswordNote;
+
+  /// No description provided for @autoBackupPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get autoBackupPasswordChanged;
+
+  /// No description provided for @autoBackupOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off automatic backup?'**
+  String get autoBackupOffTitle;
+
+  /// No description provided for @autoBackupOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved backups stay in the folder. To turn it on again, you set a password and choose a folder once more.'**
+  String get autoBackupOffBody;
+
+  /// No description provided for @autoBackupOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get autoBackupOffConfirm;
+
+  /// No description provided for @autoBackupFolderHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where the backups go'**
+  String get autoBackupFolderHeading;
+
+  /// No description provided for @autoBackupFolderHintOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or choose a folder of its own, for example Documents/SmartWarranty.'**
+  String get autoBackupFolderHintOwn;
+
+  /// No description provided for @autoBackupFolderHintSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'To stay safe if the phone is lost, choose a folder on a memory card, or one that another app syncs to the cloud.'**
+  String get autoBackupFolderHintSafe;
+
+  /// No description provided for @backupBannerBodyOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backups are saved on this phone. Save one more backup somewhere else.'**
+  String get backupBannerBodyOnDevice;
+
+  /// No description provided for @autoBackupNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No new backups are being saved until you take a look.'**
+  String get autoBackupNoticeBody;
+
+  /// No description provided for @autoBackupInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on automatic backup'**
+  String get autoBackupInvite;
+
+  /// No description provided for @diagnosticsAutoBackupError.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic backup error'**
+  String get diagnosticsAutoBackupError;
 }
 
 class _AppLocalizationsDelegate

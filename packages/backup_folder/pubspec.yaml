@@ -1,0 +1,21 @@
+name: backup_folder
+description: "Long-term access to a folder the user picks, for automatic backups."
+publish_to: 'none'
+version: 0.0.1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+# Native code only. The Dart side and the contract of the channel are in the
+# app: lib/features/backup/domain/backup_folder.dart.
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.xocami.backup_folder
+        pluginClass: BackupFolderPlugin

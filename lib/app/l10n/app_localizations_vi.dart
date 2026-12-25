@@ -3492,4 +3492,195 @@ class AppLocalizationsVi extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Sao lưu tự động đang không chạy';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Mở ứng dụng để chọn lại thư mục sao lưu hoặc nhập mật khẩu sao lưu.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Đã 3 ngày không lưu được bản sao lưu nào. Mở ứng dụng để kiểm tra thư mục sao lưu.';
+
+  @override
+  String get benefitAutoBackup => 'Sao lưu tự động, giữ nhiều phiên bản';
+
+  @override
+  String get autoBackupTitle => 'Sao lưu tự động';
+
+  @override
+  String get autoBackupRowOff => 'Tự lưu bản sao lưu vào thư mục bạn chọn';
+
+  @override
+  String get autoBackupRowPaused => 'Đang tạm dừng';
+
+  @override
+  String get autoBackupRowNotWorking => 'Đang không chạy';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty tự lưu một bản sao lưu đã mã hóa vào thư mục bạn chọn, hằng ngày hoặc hằng tuần, khi dữ liệu có thay đổi. Không có mật khẩu của bạn thì không ai mở được các tệp này.';
+
+  @override
+  String get autoBackupPausedTitle => 'Đã tạm dừng sau khi đặt lại khóa mã hóa';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Các bản sao lưu đã có trong thư mục vẫn giữ ảnh và hóa đơn của bạn. Hãy khôi phục trước nếu bạn cần chúng: các bản mới sẽ thay dần các bản cũ.';
+
+  @override
+  String get autoBackupResume => 'Tiếp tục sao lưu';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Đã tạm dừng vì Premium đã hết';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Thư mục, mật khẩu và các bản đã lưu vẫn được giữ. Sao lưu tự động sẽ chạy lại khi bạn gia hạn Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle => 'Không vào được thư mục sao lưu';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'Ứng dụng không còn quyền vào thư mục, hoặc thư mục đã bị xóa. Hãy chọn lại thư mục. Mật khẩu của bạn vẫn giữ nguyên.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Hãy đặt lại mật khẩu sao lưu';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Điện thoại này không còn giữ khóa của các bản sao lưu tự động. Hãy đặt lại mật khẩu để tiếp tục.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Đã nhiều ngày không lưu được bản sao lưu nào. Hãy kiểm tra xem thư mục còn đó và còn chỗ trống không, rồi bấm Sao lưu ngay.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Lần sao lưu gần nhất chưa lưu được. Ứng dụng sẽ tự thử lại.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Bản sao lưu nằm trên chính điện thoại này';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Mất hoặc hỏng máy thì mất luôn các bản này. Hãy chọn thư mục trên thẻ nhớ, hoặc thư mục được một ứng dụng khác đồng bộ lên đám mây, hoặc thỉnh thoảng lưu thêm một bản ra nơi khác.';
+
+  @override
+  String autoBackupVersions(int count) {
+    return '$count bản sao lưu trong thư mục';
+  }
+
+  @override
+  String get autoBackupNow => 'Sao lưu ngay';
+
+  @override
+  String get autoBackupRunning => 'Đang sao lưu…';
+
+  @override
+  String get autoBackupSaved => 'Đã lưu bản sao lưu';
+
+  @override
+  String get autoBackupUpToDate => 'Đã là bản mới nhất';
+
+  @override
+  String get autoBackupBusy =>
+      'Đang có một lần sao lưu hoặc khôi phục khác chạy. Hãy thử lại sau ít phút.';
+
+  @override
+  String get autoBackupFailed => 'Không lưu được bản sao lưu';
+
+  @override
+  String get autoBackupOptions => 'Lịch và nội dung';
+
+  @override
+  String get autoBackupFrequency => 'Tần suất';
+
+  @override
+  String get autoBackupDaily => 'Hằng ngày';
+
+  @override
+  String get autoBackupWeekly => 'Hằng tuần';
+
+  @override
+  String get autoBackupKeep => 'Số bản giữ lại';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Khoảng $size mỗi bản × $count bản';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Thư mục và mật khẩu';
+
+  @override
+  String get autoBackupFolder => 'Thư mục';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Đổi thư mục?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Các bản sao lưu ở thư mục hiện tại vẫn nằm ở đó. Ứng dụng sẽ lưu một bản đầy đủ vào thư mục mới.';
+
+  @override
+  String get autoBackupChooseFolder => 'Chọn thư mục';
+
+  @override
+  String get autoBackupCheckPassword => 'Kiểm tra mật khẩu';
+
+  @override
+  String get autoBackupCheckRight => 'Mật khẩu đúng';
+
+  @override
+  String get autoBackupCheckWrong => 'Đây không phải mật khẩu sao lưu';
+
+  @override
+  String get autoBackupChangePassword => 'Đổi mật khẩu';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Mật khẩu mới dùng cho các bản sao lưu từ bây giờ. Các bản đã có trong thư mục vẫn mở bằng mật khẩu cũ.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Đã đổi mật khẩu';
+
+  @override
+  String get autoBackupOffTitle => 'Tắt sao lưu tự động?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Các bản đã lưu vẫn ở trong thư mục. Muốn bật lại, bạn sẽ đặt mật khẩu và chọn thư mục lần nữa.';
+
+  @override
+  String get autoBackupOffConfirm => 'Tắt';
+
+  @override
+  String get autoBackupFolderHeading => 'Chọn nơi lưu các bản sao lưu';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Hãy tạo hoặc chọn một thư mục riêng, ví dụ Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Để an toàn khi mất máy, hãy chọn thư mục trên thẻ nhớ, hoặc thư mục được một ứng dụng khác đồng bộ lên đám mây.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Bản sao lưu tự động đang nằm trên máy này. Hãy lưu thêm một bản ra ngoài.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Chưa có bản sao lưu mới nào được lưu cho đến khi bạn xem lại.';
+
+  @override
+  String get autoBackupInvite => 'Bật sao lưu tự động';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Lỗi sao lưu tự động';
 }

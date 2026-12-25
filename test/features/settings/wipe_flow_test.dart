@@ -32,6 +32,7 @@ void main() {
         tempDirs: const [],
         cancelNotifications: () async {},
         cancelDailyJob: () async {},
+        forgetAutoBackup: () async {},
         closeDb: () => db.close(),
         deleteKey: () => KeyManager().delete(),
       )();

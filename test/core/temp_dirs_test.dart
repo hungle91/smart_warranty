@@ -113,12 +113,33 @@ void main() {
     expect(temp.sharedIn.listSync(), isEmpty);
   });
 
+  test(
+    'cleanOnStart leaves an automatic backup that is being written',
+    () async {
+      final temp = TempDirs(tmp);
+      final running = File(p.join(temp.autoBackup.path, 'now.swbackup.part'))
+        ..createSync(recursive: true);
+      final left = File(p.join(temp.autoBackup.path, 'old.swbackup'))
+        ..createSync()
+        ..setLastModifiedSync(DateTime.now().subtract(staleTempAge * 2));
+      final manual = File(p.join(temp.backups.path, 'a.swbackup'))
+        ..createSync(recursive: true);
+
+      await temp.cleanOnStart(DateTime.now());
+
+      expect(running.existsSync(), isTrue);
+      expect(left.existsSync(), isFalse);
+      expect(manual.existsSync(), isFalse);
+    },
+  );
+
   test('TempDirs lists every folder that may hold plaintext', () {
     final dirs = TempDirs(tmp);
     expect(dirs.all.map((d) => p.basename(d.path)), [
       'attachment_cache',
       'exports',
       'backups',
+      'auto_backup',
       'restore',
       'ocr',
       'share_plus',

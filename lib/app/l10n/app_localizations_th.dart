@@ -3513,4 +3513,197 @@ class AppLocalizationsTh extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'การสำรองข้อมูลอัตโนมัติไม่ทำงาน';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'เปิดแอปเพื่อเลือกโฟลเดอร์สำรองข้อมูลอีกครั้ง หรือป้อนรหัสผ่านสำรองข้อมูล';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'ไม่สามารถบันทึกข้อมูลสำรองได้มา 3 วันแล้ว เปิดแอปเพื่อตรวจสอบโฟลเดอร์สำรองข้อมูล';
+
+  @override
+  String get benefitAutoBackup => 'สำรองข้อมูลอัตโนมัติ เก็บไว้หลายเวอร์ชัน';
+
+  @override
+  String get autoBackupTitle => 'สำรองข้อมูลอัตโนมัติ';
+
+  @override
+  String get autoBackupRowOff => 'บันทึกข้อมูลสำรองเองลงในโฟลเดอร์ที่คุณเลือก';
+
+  @override
+  String get autoBackupRowPaused => 'หยุดชั่วคราว';
+
+  @override
+  String get autoBackupRowNotWorking => 'ไม่ทำงาน';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty จะบันทึกข้อมูลสำรองที่เข้ารหัสลงในโฟลเดอร์ที่คุณเลือก ทุกวันหรือทุกสัปดาห์ เมื่อข้อมูลของคุณมีการเปลี่ยนแปลง ไม่มีใครเปิดไฟล์ได้หากไม่มีรหัสผ่านของคุณ';
+
+  @override
+  String get autoBackupPausedTitle => 'หยุดชั่วคราวหลังรีเซ็ตคีย์เข้ารหัส';
+
+  @override
+  String get autoBackupPausedBody =>
+      'ข้อมูลสำรองที่มีอยู่ในโฟลเดอร์ยังเก็บรูปภาพและใบเสร็จของคุณไว้ หากต้องการใช้ ให้กู้คืนก่อน เพราะข้อมูลสำรองใหม่จะเข้ามาแทนที่ของเก่า';
+
+  @override
+  String get autoBackupResume => 'สำรองข้อมูลต่อ';
+
+  @override
+  String get autoBackupNoPremiumTitle =>
+      'หยุดชั่วคราวเพราะ Premium สิ้นสุดแล้ว';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'โฟลเดอร์ รหัสผ่าน และข้อมูลสำรองที่บันทึกไว้ยังคงอยู่ การสำรองข้อมูลอัตโนมัติจะกลับมาทำงานเมื่อคุณต่ออายุ Premium';
+
+  @override
+  String get autoBackupFolderLostTitle => 'เข้าถึงโฟลเดอร์สำรองข้อมูลไม่ได้';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'แอปไม่มีสิทธิ์เข้าถึงโฟลเดอร์แล้ว หรือโฟลเดอร์ถูกลบไป โปรดเลือกโฟลเดอร์อีกครั้ง รหัสผ่านของคุณยังคงเดิม';
+
+  @override
+  String get autoBackupKeyLostTitle => 'ตั้งรหัสผ่านสำรองข้อมูลอีกครั้ง';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'โทรศัพท์เครื่องนี้ไม่ได้เก็บคีย์ของการสำรองข้อมูลอัตโนมัติไว้แล้ว โปรดตั้งรหัสผ่านอีกครั้งเพื่อดำเนินการต่อ';
+
+  @override
+  String get autoBackupFailingBody =>
+      'บันทึกข้อมูลสำรองไม่ได้มาหลายวันแล้ว โปรดตรวจสอบว่าโฟลเดอร์ยังอยู่และมีพื้นที่ว่าง แล้วสำรองข้อมูลตอนนี้';
+
+  @override
+  String get autoBackupRetrying =>
+      'บันทึกข้อมูลสำรองครั้งล่าสุดไม่ได้ แอปจะลองใหม่เอง';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'ข้อมูลสำรองอยู่ในโทรศัพท์เครื่องนี้เอง';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'หากโทรศัพท์หายหรือเสีย ข้อมูลสำรองจะหายไปด้วย โปรดเลือกโฟลเดอร์ในการ์ดหน่วยความจำ หรือโฟลเดอร์ที่แอปอื่นซิงค์ขึ้นคลาวด์ หรือบันทึกข้อมูลสำรองไว้ที่อื่นเป็นครั้งคราว';
+
+  @override
+  String autoBackupVersions(int count) {
+    return 'ข้อมูลสำรอง $count ชุดในโฟลเดอร์';
+  }
+
+  @override
+  String get autoBackupNow => 'สำรองข้อมูลตอนนี้';
+
+  @override
+  String get autoBackupRunning => 'กำลังสำรองข้อมูล…';
+
+  @override
+  String get autoBackupSaved => 'บันทึกข้อมูลสำรองแล้ว';
+
+  @override
+  String get autoBackupUpToDate => 'เป็นข้อมูลล่าสุดอยู่แล้ว';
+
+  @override
+  String get autoBackupBusy =>
+      'มีการสำรองข้อมูลหรือการกู้คืนอื่นกำลังทำงานอยู่ โปรดลองอีกครั้งในอีกสักครู่';
+
+  @override
+  String get autoBackupFailed => 'บันทึกข้อมูลสำรองไม่ได้';
+
+  @override
+  String get autoBackupOptions => 'กำหนดเวลาและเนื้อหา';
+
+  @override
+  String get autoBackupFrequency => 'ความถี่';
+
+  @override
+  String get autoBackupDaily => 'ทุกวัน';
+
+  @override
+  String get autoBackupWeekly => 'ทุกสัปดาห์';
+
+  @override
+  String get autoBackupKeep => 'จำนวนข้อมูลสำรองที่เก็บไว้';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'ประมาณ $size ต่อชุด × $count ชุด';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'โฟลเดอร์และรหัสผ่าน';
+
+  @override
+  String get autoBackupFolder => 'โฟลเดอร์';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'เปลี่ยนโฟลเดอร์ใช่ไหม';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'ข้อมูลสำรองในโฟลเดอร์ปัจจุบันจะยังอยู่ที่เดิม แอปจะบันทึกข้อมูลสำรองฉบับเต็มลงในโฟลเดอร์ใหม่';
+
+  @override
+  String get autoBackupChooseFolder => 'เลือกโฟลเดอร์';
+
+  @override
+  String get autoBackupCheckPassword => 'ตรวจสอบรหัสผ่าน';
+
+  @override
+  String get autoBackupCheckRight => 'รหัสผ่านถูกต้อง';
+
+  @override
+  String get autoBackupCheckWrong => 'นี่ไม่ใช่รหัสผ่านสำรองข้อมูล';
+
+  @override
+  String get autoBackupChangePassword => 'เปลี่ยนรหัสผ่าน';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'รหัสผ่านใหม่ใช้กับข้อมูลสำรองที่สร้างนับจากนี้ ส่วนข้อมูลสำรองที่อยู่ในโฟลเดอร์แล้วยังเปิดด้วยรหัสผ่านเดิม';
+
+  @override
+  String get autoBackupPasswordChanged => 'เปลี่ยนรหัสผ่านแล้ว';
+
+  @override
+  String get autoBackupOffTitle => 'ปิดการสำรองข้อมูลอัตโนมัติใช่ไหม';
+
+  @override
+  String get autoBackupOffBody =>
+      'ข้อมูลสำรองที่บันทึกไว้จะยังอยู่ในโฟลเดอร์ หากต้องการเปิดอีกครั้ง คุณจะต้องตั้งรหัสผ่านและเลือกโฟลเดอร์ใหม่';
+
+  @override
+  String get autoBackupOffConfirm => 'ปิด';
+
+  @override
+  String get autoBackupFolderHeading => 'เลือกที่เก็บข้อมูลสำรอง';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'สร้างหรือเลือกโฟลเดอร์แยกต่างหาก เช่น Documents/SmartWarranty';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'เพื่อความปลอดภัยหากโทรศัพท์หาย โปรดเลือกโฟลเดอร์ในการ์ดหน่วยความจำ หรือโฟลเดอร์ที่แอปอื่นซิงค์ขึ้นคลาวด์';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'ข้อมูลสำรองอัตโนมัติถูกบันทึกไว้ในโทรศัพท์เครื่องนี้ โปรดบันทึกข้อมูลสำรองอีกชุดไว้ที่อื่น';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'จะไม่มีการบันทึกข้อมูลสำรองใหม่จนกว่าคุณจะเข้ามาดู';
+
+  @override
+  String get autoBackupInvite => 'เปิดการสำรองข้อมูลอัตโนมัติ';
+
+  @override
+  String get diagnosticsAutoBackupError =>
+      'ข้อผิดพลาดของการสำรองข้อมูลอัตโนมัติ';
 }

@@ -7,6 +7,7 @@ import '../../../core/db/app_database.dart';
 import '../../../core/settings_store.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
+import '../../backup/domain/auto_backup.dart';
 import 'data_wiper.dart';
 
 /// Recovers from a lost DEK without losing the plain data: what the old key
@@ -57,6 +58,11 @@ class KeyReset {
           '${clock().millisecondsSinceEpoch}',
         );
         await settings.write(keyResetNoticeKey, 'true');
+        // The files are gone: backups made now would push the ones that
+        // still hold them out of the folder. The user lifts this.
+        if (await settings.read(AutoBackupConfig.enabledKey) == 'true') {
+          await settings.write(AutoBackupConfig.pausedKey, 'true');
+        }
       });
       for (final name in DataWiper.attachmentDirs) {
         final d = Directory(p.join(dataDir.path, name));

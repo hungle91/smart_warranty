@@ -3538,4 +3538,204 @@ class AppLocalizationsHi extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'स्वचालित बैकअप काम नहीं कर रहा है';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'बैकअप फ़ोल्डर फिर से चुनने या बैकअप पासवर्ड डालने के लिए ऐप खोलें।';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      '3 दिनों से कोई बैकअप सहेजा नहीं जा सका। बैकअप फ़ोल्डर जाँचने के लिए ऐप खोलें।';
+
+  @override
+  String get benefitAutoBackup => 'स्वचालित बैकअप, कई संस्करण सुरक्षित';
+
+  @override
+  String get autoBackupTitle => 'स्वचालित बैकअप';
+
+  @override
+  String get autoBackupRowOff =>
+      'आपके चुने हुए फ़ोल्डर में बैकअप अपने आप सहेजता है';
+
+  @override
+  String get autoBackupRowPaused => 'रुका हुआ है';
+
+  @override
+  String get autoBackupRowNotWorking => 'काम नहीं कर रहा';
+
+  @override
+  String get autoBackupIntro =>
+      'जब आपका डेटा बदलता है, तो Smart Warranty हर दिन या हर हफ़्ते आपके चुने हुए फ़ोल्डर में एक एन्क्रिप्टेड बैकअप सहेजता है। आपके पासवर्ड के बिना कोई भी ये फ़ाइलें नहीं खोल सकता।';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'एन्क्रिप्शन कुंजी रीसेट होने के बाद रुका हुआ है';
+
+  @override
+  String get autoBackupPausedBody =>
+      'फ़ोल्डर में पहले से मौजूद बैकअप में आपकी फ़ोटो और रसीदें अब भी हैं। ज़रूरत हो तो पहले उनमें से एक पुनर्स्थापित करें: नए बैकअप धीरे-धीरे पुराने बैकअप की जगह ले लेंगे।';
+
+  @override
+  String get autoBackupResume => 'बैकअप जारी रखें';
+
+  @override
+  String get autoBackupNoPremiumTitle =>
+      'Premium समाप्त होने के कारण रुका हुआ है';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'आपका फ़ोल्डर, पासवर्ड और सहेजे गए बैकअप सुरक्षित रहते हैं। Premium का नवीनीकरण करने पर स्वचालित बैकअप फिर शुरू हो जाएगा।';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'बैकअप फ़ोल्डर तक पहुँच नहीं हो पा रही';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'ऐप के पास अब फ़ोल्डर की पहुँच नहीं है, या फ़ोल्डर हटा दिया गया है। फ़ोल्डर फिर से चुनें। आपका पासवर्ड वही रहेगा।';
+
+  @override
+  String get autoBackupKeyLostTitle => 'बैकअप पासवर्ड फिर से सेट करें';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'इस फ़ोन में अब आपके स्वचालित बैकअप की कुंजी नहीं है। जारी रखने के लिए पासवर्ड फिर से सेट करें।';
+
+  @override
+  String get autoBackupFailingBody =>
+      'कई दिनों से कोई बैकअप सहेजा नहीं जा सका। जाँचें कि फ़ोल्डर अब भी मौजूद है और उसमें खाली जगह है, फिर अभी बैकअप लें।';
+
+  @override
+  String get autoBackupRetrying =>
+      'पिछला बैकअप सहेजा नहीं जा सका। ऐप अपने आप फिर से कोशिश करेगा।';
+
+  @override
+  String get autoBackupOnDeviceTitle => 'बैकअप इसी फ़ोन पर रखे हैं';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'अगर फ़ोन खो जाए या ख़राब हो जाए, तो ये भी उसके साथ खो जाएँगे। मेमोरी कार्ड का कोई फ़ोल्डर चुनें, या ऐसा फ़ोल्डर जिसे कोई दूसरा ऐप क्लाउड से सिंक करता हो, या समय-समय पर एक बैकअप कहीं और भी सहेजें।';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'फ़ोल्डर में $count बैकअप',
+      one: 'फ़ोल्डर में 1 बैकअप',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'अभी बैकअप लें';
+
+  @override
+  String get autoBackupRunning => 'बैकअप लिया जा रहा है…';
+
+  @override
+  String get autoBackupSaved => 'बैकअप सहेजा गया';
+
+  @override
+  String get autoBackupUpToDate => 'पहले से अद्यतित है';
+
+  @override
+  String get autoBackupBusy =>
+      'कोई दूसरा बैकअप या पुनर्स्थापन चल रहा है। थोड़ी देर में फिर कोशिश करें।';
+
+  @override
+  String get autoBackupFailed => 'बैकअप सहेजा नहीं जा सका';
+
+  @override
+  String get autoBackupOptions => 'समय-सारणी और सामग्री';
+
+  @override
+  String get autoBackupFrequency => 'कितनी बार';
+
+  @override
+  String get autoBackupDaily => 'हर दिन';
+
+  @override
+  String get autoBackupWeekly => 'हर हफ़्ते';
+
+  @override
+  String get autoBackupKeep => 'कितने बैकअप रखने हैं';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'हर बैकअप लगभग $size × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'फ़ोल्डर और पासवर्ड';
+
+  @override
+  String get autoBackupFolder => 'फ़ोल्डर';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'फ़ोल्डर बदलें?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'मौजूदा फ़ोल्डर के बैकअप वहीं रहेंगे। ऐप नए फ़ोल्डर में एक पूरा बैकअप सहेजेगा।';
+
+  @override
+  String get autoBackupChooseFolder => 'फ़ोल्डर चुनें';
+
+  @override
+  String get autoBackupCheckPassword => 'पासवर्ड जाँचें';
+
+  @override
+  String get autoBackupCheckRight => 'पासवर्ड सही है';
+
+  @override
+  String get autoBackupCheckWrong => 'यह बैकअप पासवर्ड नहीं है';
+
+  @override
+  String get autoBackupChangePassword => 'पासवर्ड बदलें';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'नया पासवर्ड अब से बनने वाले बैकअप के लिए है। फ़ोल्डर में पहले से मौजूद बैकअप पुराने पासवर्ड से ही खुलेंगे।';
+
+  @override
+  String get autoBackupPasswordChanged => 'पासवर्ड बदल दिया गया';
+
+  @override
+  String get autoBackupOffTitle => 'स्वचालित बैकअप बंद करें?';
+
+  @override
+  String get autoBackupOffBody =>
+      'सहेजे गए बैकअप फ़ोल्डर में ही रहेंगे। इसे फिर से चालू करने के लिए आपको दोबारा पासवर्ड सेट करना और फ़ोल्डर चुनना होगा।';
+
+  @override
+  String get autoBackupOffConfirm => 'बंद करें';
+
+  @override
+  String get autoBackupFolderHeading => 'चुनें कि बैकअप कहाँ सहेजे जाएँ';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'एक अलग फ़ोल्डर बनाएँ या चुनें, जैसे Documents/SmartWarranty।';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'फ़ोन खो जाने पर भी सुरक्षित रहने के लिए मेमोरी कार्ड का कोई फ़ोल्डर चुनें, या ऐसा फ़ोल्डर जिसे कोई दूसरा ऐप क्लाउड से सिंक करता हो।';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'स्वचालित बैकअप इसी फ़ोन पर सहेजे जा रहे हैं। एक और बैकअप कहीं और सहेजें।';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'जब तक आप देख नहीं लेते, कोई नया बैकअप सहेजा नहीं जाएगा।';
+
+  @override
+  String get autoBackupInvite => 'स्वचालित बैकअप चालू करें';
+
+  @override
+  String get diagnosticsAutoBackupError => 'स्वचालित बैकअप की त्रुटि';
 }

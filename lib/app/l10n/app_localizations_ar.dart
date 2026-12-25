@@ -3543,4 +3543,198 @@ class AppLocalizationsAr extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'النسخ الاحتياطي التلقائي لا يعمل';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'افتح التطبيق لاختيار مجلد النسخ الاحتياطي من جديد أو لإدخال كلمة مرور النسخ الاحتياطي.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'لم يُحفظ أي نسخ احتياطي منذ 3 أيام. افتح التطبيق للتحقق من مجلد النسخ الاحتياطي.';
+
+  @override
+  String get benefitAutoBackup => 'نسخ احتياطي تلقائي مع الاحتفاظ بعدة إصدارات';
+
+  @override
+  String get autoBackupTitle => 'النسخ الاحتياطي التلقائي';
+
+  @override
+  String get autoBackupRowOff =>
+      'يحفظ النسخ الاحتياطية تلقائيًا في مجلد تختاره';
+
+  @override
+  String get autoBackupRowPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get autoBackupRowNotWorking => 'لا يعمل';
+
+  @override
+  String get autoBackupIntro =>
+      'يحفظ Smart Warranty نسخة احتياطية مشفّرة في مجلد تختاره، يوميًا أو أسبوعيًا، كلما تغيّرت بياناتك. لا يستطيع أحد فتح الملفات بدون كلمة مرورك.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'متوقف مؤقتًا بعد إعادة تعيين مفتاح التشفير';
+
+  @override
+  String get autoBackupPausedBody =>
+      'النسخ الاحتياطية الموجودة في المجلد ما زالت تحتفظ بصورك وإيصالاتك. استعد إحداها أولًا إن احتجت إليها، فالنسخ الجديدة ستحلّ تدريجيًا محل القديمة.';
+
+  @override
+  String get autoBackupResume => 'متابعة النسخ الاحتياطي';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'متوقف مؤقتًا لأن Premium انتهى';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'يبقى مجلدك وكلمة مرورك والنسخ المحفوظة كما هي. يعود النسخ الاحتياطي التلقائي إلى العمل عند تجديد Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'تعذّر الوصول إلى مجلد النسخ الاحتياطي';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'لم يعد للتطبيق إذن بالوصول إلى المجلد، أو أن المجلد أُزيل. اختر مجلدًا من جديد. كلمة مرورك تبقى كما هي.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'عيّن كلمة مرور النسخ الاحتياطي من جديد';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'لم يعد هذا الهاتف يحتفظ بمفتاح نسخك الاحتياطية التلقائية. عيّن كلمة المرور من جديد للمتابعة.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'تعذّر حفظ أي نسخة احتياطية منذ عدة أيام. تأكد من أن المجلد ما زال موجودًا وفيه مساحة فارغة، ثم انسخ احتياطيًا الآن.';
+
+  @override
+  String get autoBackupRetrying =>
+      'تعذّر حفظ آخر نسخة احتياطية. سيحاول التطبيق مجددًا من تلقاء نفسه.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'النسخ الاحتياطية موجودة على هذا الهاتف نفسه';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'إذا فُقد الهاتف أو تعطّل، ضاعت النسخ معه. اختر مجلدًا على بطاقة ذاكرة، أو مجلدًا يزامنه تطبيق آخر مع السحابة، أو احفظ نسخة احتياطية في مكان آخر من حين لآخر.';
+
+  @override
+  String autoBackupVersions(int count) {
+    return 'عدد النسخ الاحتياطية في المجلد: $count';
+  }
+
+  @override
+  String get autoBackupNow => 'انسخ احتياطيًا الآن';
+
+  @override
+  String get autoBackupRunning => 'جارٍ النسخ الاحتياطي…';
+
+  @override
+  String get autoBackupSaved => 'تم حفظ النسخة الاحتياطية';
+
+  @override
+  String get autoBackupUpToDate => 'محدّثة بالفعل';
+
+  @override
+  String get autoBackupBusy =>
+      'هناك عملية نسخ احتياطي أو استعادة أخرى قيد التنفيذ. حاول مجددًا بعد قليل.';
+
+  @override
+  String get autoBackupFailed => 'تعذّر حفظ النسخة الاحتياطية';
+
+  @override
+  String get autoBackupOptions => 'الجدول والمحتوى';
+
+  @override
+  String get autoBackupFrequency => 'التكرار';
+
+  @override
+  String get autoBackupDaily => 'يوميًا';
+
+  @override
+  String get autoBackupWeekly => 'أسبوعيًا';
+
+  @override
+  String get autoBackupKeep => 'عدد النسخ المحتفَظ بها';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'نحو $size لكل نسخة × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'المجلد وكلمة المرور';
+
+  @override
+  String get autoBackupFolder => 'المجلد';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'تغيير المجلد؟';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'تبقى النسخ الاحتياطية في المجلد الحالي كما هي. يحفظ التطبيق نسخة كاملة في المجلد الجديد.';
+
+  @override
+  String get autoBackupChooseFolder => 'اختيار مجلد';
+
+  @override
+  String get autoBackupCheckPassword => 'التحقق من كلمة المرور';
+
+  @override
+  String get autoBackupCheckRight => 'كلمة المرور صحيحة';
+
+  @override
+  String get autoBackupCheckWrong => 'هذه ليست كلمة مرور النسخ الاحتياطي';
+
+  @override
+  String get autoBackupChangePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'كلمة المرور الجديدة تُستخدم للنسخ التي تُنشأ من الآن فصاعدًا. أما النسخ الموجودة في المجلد فتُفتح بكلمة المرور القديمة.';
+
+  @override
+  String get autoBackupPasswordChanged => 'تم تغيير كلمة المرور';
+
+  @override
+  String get autoBackupOffTitle => 'إيقاف النسخ الاحتياطي التلقائي؟';
+
+  @override
+  String get autoBackupOffBody =>
+      'تبقى النسخ المحفوظة في المجلد. لتشغيله مجددًا ستعيّن كلمة مرور وتختار مجلدًا مرة أخرى.';
+
+  @override
+  String get autoBackupOffConfirm => 'إيقاف';
+
+  @override
+  String get autoBackupFolderHeading => 'اختر مكان حفظ النسخ الاحتياطية';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'أنشئ مجلدًا خاصًا أو اختره، مثل Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'لتبقى في أمان إذا فُقد الهاتف، اختر مجلدًا على بطاقة ذاكرة، أو مجلدًا يزامنه تطبيق آخر مع السحابة.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'النسخ الاحتياطية التلقائية محفوظة على هذا الهاتف. احفظ نسخة أخرى في مكان آخر.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'لن تُحفظ نسخ احتياطية جديدة حتى تراجع الأمر.';
+
+  @override
+  String get autoBackupInvite => 'تشغيل النسخ الاحتياطي التلقائي';
+
+  @override
+  String get diagnosticsAutoBackupError => 'خطأ النسخ الاحتياطي التلقائي';
 }

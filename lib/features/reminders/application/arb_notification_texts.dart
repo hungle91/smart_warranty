@@ -94,7 +94,16 @@ class ArbNotificationTexts implements NotificationTexts {
   String backupTitle() => _l.backupBannerTitle;
 
   @override
-  String backupBody() => _l.backupBannerBody;
+  String backupBody({bool onThisPhone = false}) =>
+      onThisPhone ? _l.backupBannerBodyOnDevice : _l.backupBannerBody;
+
+  @override
+  String autoBackupTitle() => _l.notifAutoBackupTitle;
+
+  @override
+  String autoBackupBody({required bool needsAction}) => needsAction
+      ? _l.notifAutoBackupBodyAction
+      : _l.notifAutoBackupBodyWaiting;
 
   @override
   String digestTitle() => _l.digestTitle;

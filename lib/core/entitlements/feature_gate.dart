@@ -20,7 +20,8 @@ enum BlockReason {
   csvExport('csv_export'),
   appLock('app_lock'),
   valueBreakdown('value_breakdown'),
-  maintenanceLimit('maintenance_limit');
+  maintenanceLimit('maintenance_limit'),
+  autoBackup('auto_backup');
 
   const BlockReason(this.code);
   final String code;
@@ -52,6 +53,11 @@ class ScanReceipt extends Feature {
 
 class FullBackup extends Feature {
   const FullBackup();
+}
+
+/// Backups written by themselves into a folder the user picked (#283).
+class AutoBackup extends Feature {
+  const AutoBackup();
 }
 
 class PdfReport extends Feature {
@@ -147,6 +153,12 @@ class FeatureGate {
         _lapsedRecently(c)
             ? const Allowed()
             : const Blocked(BlockReason.backupFull),
+      // Goes on for as long as full backups do, so a lapse does not end it
+      // from one day to the next.
+      AutoBackup() =>
+        _lapsedRecently(c)
+            ? const Allowed()
+            : const Blocked(BlockReason.autoBackup),
       PdfReport() => const Blocked(BlockReason.pdfReport),
       CsvExport() => const Blocked(BlockReason.csvExport),
       ValueBreakdown() => const Blocked(BlockReason.valueBreakdown),

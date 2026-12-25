@@ -3437,4 +3437,191 @@ class AppLocalizationsJa extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item：$task';
   }
+
+  @override
+  String get notifAutoBackupTitle => '自動バックアップが動作していません';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'アプリを開いて、バックアップ先のフォルダを選び直すか、バックアップのパスワードを入力してください。';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      '3 日間バックアップを保存できていません。アプリを開いて、バックアップ先のフォルダを確認してください。';
+
+  @override
+  String get benefitAutoBackup => '自動バックアップ（複数のバージョンを保存）';
+
+  @override
+  String get autoBackupTitle => '自動バックアップ';
+
+  @override
+  String get autoBackupRowOff => '選んだフォルダにバックアップを自動で保存します';
+
+  @override
+  String get autoBackupRowPaused => '一時停止中';
+
+  @override
+  String get autoBackupRowNotWorking => '動作していません';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty は、データに変更があったときに、毎日または毎週、選んだフォルダに暗号化したバックアップを保存します。パスワードがなければ、誰もファイルを開けません。';
+
+  @override
+  String get autoBackupPausedTitle => '暗号化キーのリセット後、一時停止しています';
+
+  @override
+  String get autoBackupPausedBody =>
+      'フォルダにすでにあるバックアップには、写真とレシートが残っています。必要な場合は先に復元してください。新しいバックアップは古いものを置き換えていきます。';
+
+  @override
+  String get autoBackupResume => 'バックアップを再開';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Premium が終了したため一時停止しています';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'フォルダ、パスワード、保存済みのバックアップはそのまま残ります。Premium を更新すると、自動バックアップが再開します。';
+
+  @override
+  String get autoBackupFolderLostTitle => 'バックアップ先のフォルダにアクセスできません';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'アプリがフォルダにアクセスできなくなったか、フォルダが削除されました。フォルダを選び直してください。パスワードは変わりません。';
+
+  @override
+  String get autoBackupKeyLostTitle => 'バックアップのパスワードを設定し直してください';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'このスマホには、自動バックアップのキーが残っていません。続けるには、パスワードを設定し直してください。';
+
+  @override
+  String get autoBackupFailingBody =>
+      '数日間、バックアップを保存できていません。フォルダが残っていて空き容量があるか確認してから、今すぐバックアップしてください。';
+
+  @override
+  String get autoBackupRetrying => '前回のバックアップを保存できませんでした。アプリが自動で再試行します。';
+
+  @override
+  String get autoBackupOnDeviceTitle => 'バックアップはこのスマホ本体にあります';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'スマホを紛失したり故障したりすると、バックアップも失われます。SDカード上のフォルダか、別のアプリがクラウドに同期するフォルダを選ぶか、ときどき別の場所にもバックアップを保存してください。';
+
+  @override
+  String autoBackupVersions(int count) {
+    return 'フォルダ内のバックアップ：$count件';
+  }
+
+  @override
+  String get autoBackupNow => '今すぐバックアップ';
+
+  @override
+  String get autoBackupRunning => 'バックアップ中…';
+
+  @override
+  String get autoBackupSaved => 'バックアップを保存しました';
+
+  @override
+  String get autoBackupUpToDate => 'すでに最新です';
+
+  @override
+  String get autoBackupBusy => '別のバックアップまたは復元を実行中です。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get autoBackupFailed => 'バックアップを保存できませんでした';
+
+  @override
+  String get autoBackupOptions => 'スケジュールと内容';
+
+  @override
+  String get autoBackupFrequency => '頻度';
+
+  @override
+  String get autoBackupDaily => '毎日';
+
+  @override
+  String get autoBackupWeekly => '毎週';
+
+  @override
+  String get autoBackupKeep => '保存するバックアップの数';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return '1件あたり約 $size × $count件';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'フォルダとパスワード';
+
+  @override
+  String get autoBackupFolder => 'フォルダ';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'フォルダを変更しますか？';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      '現在のフォルダにあるバックアップはそのまま残ります。新しいフォルダには完全なバックアップを保存します。';
+
+  @override
+  String get autoBackupChooseFolder => 'フォルダを選ぶ';
+
+  @override
+  String get autoBackupCheckPassword => 'パスワードを確認';
+
+  @override
+  String get autoBackupCheckRight => 'パスワードは正しいです';
+
+  @override
+  String get autoBackupCheckWrong => 'バックアップのパスワードではありません';
+
+  @override
+  String get autoBackupChangePassword => 'パスワードを変更';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      '新しいパスワードは、これから作成するバックアップに使われます。すでにフォルダにあるバックアップは、これまでのパスワードで開きます。';
+
+  @override
+  String get autoBackupPasswordChanged => 'パスワードを変更しました';
+
+  @override
+  String get autoBackupOffTitle => '自動バックアップをオフにしますか？';
+
+  @override
+  String get autoBackupOffBody =>
+      '保存済みのバックアップはフォルダに残ります。もう一度オンにするには、パスワードの設定とフォルダの選択が再度必要です。';
+
+  @override
+  String get autoBackupOffConfirm => 'オフにする';
+
+  @override
+  String get autoBackupFolderHeading => 'バックアップの保存先を選んでください';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      '専用のフォルダを作成するか選んでください（例：Documents/SmartWarranty）。';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'スマホを紛失しても安全なように、SDカード上のフォルダか、別のアプリがクラウドに同期するフォルダを選んでください。';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      '自動バックアップはこのスマホに保存されています。別の場所にもバックアップを保存してください。';
+
+  @override
+  String get autoBackupNoticeBody => '確認するまで、新しいバックアップは保存されません。';
+
+  @override
+  String get autoBackupInvite => '自動バックアップをオンにする';
+
+  @override
+  String get diagnosticsAutoBackupError => '自動バックアップのエラー';
 }

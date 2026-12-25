@@ -6,7 +6,9 @@ import '../../core/settings_store.dart';
 import '../../core/utils/clock.dart';
 import '../../core/utils/result.dart';
 import '../backup/data/drift_backup_reminder_source.dart';
+import '../backup/domain/auto_backup.dart';
 import '../backup/domain/backup.dart';
+import '../backup/domain/backup_folder.dart';
 import '../backup/domain/backup_reminder.dart';
 import '../items/data/drift_item_repository.dart';
 import '../items/domain/dates.dart';
@@ -35,6 +37,7 @@ NotificationScheduler buildNotificationScheduler(
   texts: notificationTextsLoader(db),
   clock: clock,
   backupReminder: (now, texts) => plannedBackupReminder(db, now, texts),
+  autoBackupAlert: (texts) => plannedAutoBackupAlert(db, texts),
   digest: (now, texts, {required pending, required fired}) =>
       plannedDigest(db, now, texts, pending: pending, fired: fired),
   hideItemName: () async =>
@@ -65,12 +68,37 @@ Future<PlannedNotification?> plannedBackupReminder(
     oldestItemAt: stats.oldest,
   );
   if (at == null) return null;
+  final automatic = AutoBackupConfig.fromMap(stored);
   return PlannedNotification(
     id: stableNotificationId('backup'),
     fireAt: at,
     title: texts.backupTitle(),
-    body: texts.backupBody(),
+    body: texts.backupBody(
+      onThisPhone:
+          automatic.enabled && automatic.folder?.place == BackupPlace.device,
+    ),
     payload: backupPayload,
+    channel: NotificationChannelKind.backup,
+  );
+}
+
+/// The notice of failing automatic backups, from what the last runs noted. It
+/// does not follow the reminder switch: it tells of something that broke, and
+/// has the backup channel for those who want it silent.
+Future<PlannedNotification?> plannedAutoBackupAlert(
+  AppDatabase db,
+  NotificationTexts texts,
+) async {
+  final stored = await db.readSettings();
+  final state = AutoBackupState.fromMap(stored);
+  final at = state.alertAt;
+  if (at == null || !AutoBackupConfig.fromMap(stored).enabled) return null;
+  return PlannedNotification(
+    id: stableNotificationId('auto_backup'),
+    fireAt: at.toLocal(),
+    title: texts.autoBackupTitle(),
+    body: texts.autoBackupBody(needsAction: state.problem!.needsAction),
+    payload: autoBackupPayload,
     channel: NotificationChannelKind.backup,
   );
 }

@@ -3437,4 +3437,191 @@ class AppLocalizationsKo extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => '자동 백업이 작동하지 않습니다';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      '앱을 열어 백업 폴더를 다시 선택하거나 백업 비밀번호를 입력하세요.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      '3일 동안 백업을 저장하지 못했습니다. 앱을 열어 백업 폴더를 확인하세요.';
+
+  @override
+  String get benefitAutoBackup => '자동 백업, 여러 버전 보관';
+
+  @override
+  String get autoBackupTitle => '자동 백업';
+
+  @override
+  String get autoBackupRowOff => '선택한 폴더에 백업을 알아서 저장합니다';
+
+  @override
+  String get autoBackupRowPaused => '일시 중지됨';
+
+  @override
+  String get autoBackupRowNotWorking => '작동하지 않음';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty는 데이터가 바뀌면 매일 또는 매주, 선택한 폴더에 암호화된 백업을 저장합니다. 비밀번호 없이는 누구도 파일을 열 수 없습니다.';
+
+  @override
+  String get autoBackupPausedTitle => '암호화 키 재설정 후 일시 중지됨';
+
+  @override
+  String get autoBackupPausedBody =>
+      '폴더에 이미 있는 백업에는 사진과 영수증이 그대로 들어 있습니다. 필요하면 먼저 복원하세요. 새 백업이 오래된 백업을 차례로 대체합니다.';
+
+  @override
+  String get autoBackupResume => '백업 계속하기';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Premium이 종료되어 일시 중지됨';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      '폴더, 비밀번호, 저장된 백업은 그대로 유지됩니다. Premium을 갱신하면 자동 백업이 다시 시작됩니다.';
+
+  @override
+  String get autoBackupFolderLostTitle => '백업 폴더에 접근할 수 없습니다';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      '앱이 더 이상 폴더에 접근할 수 없거나 폴더가 삭제되었습니다. 폴더를 다시 선택하세요. 비밀번호는 그대로입니다.';
+
+  @override
+  String get autoBackupKeyLostTitle => '백업 비밀번호를 다시 설정하세요';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      '이 휴대폰에 자동 백업의 키가 더 이상 없습니다. 계속하려면 비밀번호를 다시 설정하세요.';
+
+  @override
+  String get autoBackupFailingBody =>
+      '며칠 동안 백업을 저장하지 못했습니다. 폴더가 아직 있고 여유 공간이 있는지 확인한 다음 지금 백업하세요.';
+
+  @override
+  String get autoBackupRetrying => '마지막 백업을 저장하지 못했습니다. 앱이 알아서 다시 시도합니다.';
+
+  @override
+  String get autoBackupOnDeviceTitle => '백업이 이 휴대폰 자체에 있습니다';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      '휴대폰을 잃어버리거나 고장 나면 백업도 함께 사라집니다. 메모리 카드의 폴더나 다른 앱이 클라우드에 동기화하는 폴더를 선택하거나, 가끔 다른 곳에도 백업을 저장하세요.';
+
+  @override
+  String autoBackupVersions(int count) {
+    return '폴더에 백업 $count개';
+  }
+
+  @override
+  String get autoBackupNow => '지금 백업';
+
+  @override
+  String get autoBackupRunning => '백업 중…';
+
+  @override
+  String get autoBackupSaved => '백업을 저장했습니다';
+
+  @override
+  String get autoBackupUpToDate => '이미 최신 상태입니다';
+
+  @override
+  String get autoBackupBusy => '다른 백업 또는 복원이 진행 중입니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get autoBackupFailed => '백업을 저장하지 못했습니다';
+
+  @override
+  String get autoBackupOptions => '일정 및 내용';
+
+  @override
+  String get autoBackupFrequency => '주기';
+
+  @override
+  String get autoBackupDaily => '매일';
+
+  @override
+  String get autoBackupWeekly => '매주';
+
+  @override
+  String get autoBackupKeep => '보관할 백업 수';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return '백업당 약 $size × $count개';
+  }
+
+  @override
+  String get autoBackupFolderSection => '폴더 및 비밀번호';
+
+  @override
+  String get autoBackupFolder => '폴더';
+
+  @override
+  String get autoBackupChangeFolderTitle => '폴더를 변경할까요?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      '현재 폴더의 백업은 그대로 남습니다. 새 폴더에는 전체 백업을 저장합니다.';
+
+  @override
+  String get autoBackupChooseFolder => '폴더 선택';
+
+  @override
+  String get autoBackupCheckPassword => '비밀번호 확인';
+
+  @override
+  String get autoBackupCheckRight => '비밀번호가 맞습니다';
+
+  @override
+  String get autoBackupCheckWrong => '백업 비밀번호가 아닙니다';
+
+  @override
+  String get autoBackupChangePassword => '비밀번호 변경';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      '새 비밀번호는 지금부터 만드는 백업에 적용됩니다. 폴더에 이미 있는 백업은 이전 비밀번호로 열립니다.';
+
+  @override
+  String get autoBackupPasswordChanged => '비밀번호를 변경했습니다';
+
+  @override
+  String get autoBackupOffTitle => '자동 백업을 끌까요?';
+
+  @override
+  String get autoBackupOffBody =>
+      '저장된 백업은 폴더에 그대로 남습니다. 다시 켜려면 비밀번호를 설정하고 폴더를 한 번 더 선택해야 합니다.';
+
+  @override
+  String get autoBackupOffConfirm => '끄기';
+
+  @override
+  String get autoBackupFolderHeading => '백업을 저장할 위치를 선택하세요';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      '전용 폴더를 만들거나 선택하세요. 예: Documents/SmartWarranty';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      '휴대폰을 잃어버려도 안전하도록 메모리 카드의 폴더나 다른 앱이 클라우드에 동기화하는 폴더를 선택하세요.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      '자동 백업이 이 휴대폰에 저장되어 있습니다. 다른 곳에도 백업을 하나 더 저장하세요.';
+
+  @override
+  String get autoBackupNoticeBody => '확인하기 전까지 새 백업이 저장되지 않습니다.';
+
+  @override
+  String get autoBackupInvite => '자동 백업 켜기';
+
+  @override
+  String get diagnosticsAutoBackupError => '자동 백업 오류';
 }

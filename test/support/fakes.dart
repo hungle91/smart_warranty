@@ -324,6 +324,13 @@ class FakeSettingsStore implements SettingsStore {
 
   @override
   Future<void> write(String key, String value) async => written[key] = value;
+
+  @override
+  Future<Map<String, String>> readAll() async => Map.of(written);
+
+  @override
+  Future<void> writeAll(Map<String, String> values) async =>
+      written.addAll(values);
 }
 
 class FakeDraftStore implements ItemDraftStore {

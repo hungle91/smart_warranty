@@ -3569,4 +3569,205 @@ class AppLocalizationsPl extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Automatyczna kopia zapasowa nie działa';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Otwórz aplikację, aby ponownie wybrać folder kopii zapasowych lub wpisać hasło kopii zapasowej.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Od 3 dni nie udało się zapisać żadnej kopii zapasowej. Otwórz aplikację, aby sprawdzić folder kopii zapasowych.';
+
+  @override
+  String get benefitAutoBackup => 'Automatyczne kopie zapasowe, kilka wersji';
+
+  @override
+  String get autoBackupTitle => 'Automatyczna kopia zapasowa';
+
+  @override
+  String get autoBackupRowOff => 'Sama zapisuje kopie w wybranym folderze';
+
+  @override
+  String get autoBackupRowPaused => 'Wstrzymana';
+
+  @override
+  String get autoBackupRowNotWorking => 'Nie działa';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty zapisuje zaszyfrowaną kopię zapasową w wybranym folderze, codziennie lub co tydzień, gdy dane się zmieniły. Bez Twojego hasła nikt nie otworzy tych plików.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Wstrzymana po zresetowaniu klucza szyfrowania';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Kopie, które są już w folderze, nadal zawierają Twoje zdjęcia i paragony. Jeśli ich potrzebujesz, najpierw przywróć jedną z nich: nowe kopie będą wypierać stare.';
+
+  @override
+  String get autoBackupResume => 'Wznów tworzenie kopii';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Wstrzymana, bo Premium wygasło';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Folder, hasło i zapisane kopie zostają zachowane. Automatyczne kopie ruszą ponownie, gdy odnowisz Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'Brak dostępu do folderu kopii zapasowych';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'Aplikacja nie ma już dostępu do folderu albo folder został usunięty. Wybierz folder ponownie. Hasło pozostaje to samo.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Ustaw ponownie hasło kopii zapasowej';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Ten telefon nie przechowuje już klucza automatycznych kopii zapasowych. Ustaw hasło ponownie, aby kontynuować.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Od kilku dni nie udało się zapisać żadnej kopii. Sprawdź, czy folder nadal istnieje i ma wolne miejsce, a potem utwórz kopię teraz.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Nie udało się zapisać ostatniej kopii. Aplikacja spróbuje ponownie sama.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Kopie zapasowe są na tym samym telefonie';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Jeśli telefon zginie lub się zepsuje, przepadną razem z nim. Wybierz folder na karcie pamięci albo taki, który inna aplikacja synchronizuje z chmurą, albo co jakiś czas zapisz kopię w innym miejscu.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kopii w folderze',
+      many: '$count kopii w folderze',
+      few: '$count kopie w folderze',
+      one: '1 kopia w folderze',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Utwórz kopię teraz';
+
+  @override
+  String get autoBackupRunning => 'Tworzenie kopii…';
+
+  @override
+  String get autoBackupSaved => 'Kopia zapisana';
+
+  @override
+  String get autoBackupUpToDate => 'Kopia jest już aktualna';
+
+  @override
+  String get autoBackupBusy =>
+      'Trwa inne tworzenie kopii lub przywracanie. Spróbuj ponownie za chwilę.';
+
+  @override
+  String get autoBackupFailed => 'Nie udało się zapisać kopii';
+
+  @override
+  String get autoBackupOptions => 'Harmonogram i zawartość';
+
+  @override
+  String get autoBackupFrequency => 'Częstotliwość';
+
+  @override
+  String get autoBackupDaily => 'Codziennie';
+
+  @override
+  String get autoBackupWeekly => 'Co tydzień';
+
+  @override
+  String get autoBackupKeep => 'Liczba przechowywanych kopii';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Około $size na kopię × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Folder i hasło';
+
+  @override
+  String get autoBackupFolder => 'Folder';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Zmienić folder?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Kopie w obecnym folderze tam zostaną. Aplikacja zapisze pełną kopię w nowym folderze.';
+
+  @override
+  String get autoBackupChooseFolder => 'Wybierz folder';
+
+  @override
+  String get autoBackupCheckPassword => 'Sprawdź hasło';
+
+  @override
+  String get autoBackupCheckRight => 'Hasło jest poprawne';
+
+  @override
+  String get autoBackupCheckWrong => 'To nie jest hasło kopii zapasowej';
+
+  @override
+  String get autoBackupChangePassword => 'Zmień hasło';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Nowe hasło dotyczy kopii tworzonych od teraz. Kopie, które są już w folderze, nadal otwiera stare hasło.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Hasło zmienione';
+
+  @override
+  String get autoBackupOffTitle => 'Wyłączyć automatyczną kopię zapasową?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Zapisane kopie zostaną w folderze. Aby włączyć ją ponownie, trzeba będzie znów ustawić hasło i wybrać folder.';
+
+  @override
+  String get autoBackupOffConfirm => 'Wyłącz';
+
+  @override
+  String get autoBackupFolderHeading => 'Wybierz, gdzie mają trafiać kopie';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Utwórz lub wybierz osobny folder, na przykład Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Aby kopie przetrwały utratę telefonu, wybierz folder na karcie pamięci albo taki, który inna aplikacja synchronizuje z chmurą.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Automatyczne kopie zapasowe są zapisane na tym telefonie. Zapisz jeszcze jedną kopię w innym miejscu.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Nowe kopie nie są zapisywane, dopóki tego nie sprawdzisz.';
+
+  @override
+  String get autoBackupInvite => 'Włącz automatyczną kopię zapasową';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Błąd automatycznej kopii zapasowej';
 }

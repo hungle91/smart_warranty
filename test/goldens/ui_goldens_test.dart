@@ -20,6 +20,7 @@ import 'package:smart_warranty/features/items/presentation/item_form_page.dart';
 import 'package:smart_warranty/features/items/presentation/room_sweep_page.dart';
 import 'package:smart_warranty/features/items/presentation/same_receipt_page.dart';
 import 'package:smart_warranty/features/lock/presentation/lock_screen.dart';
+import 'package:smart_warranty/features/backup/presentation/auto_backup_page.dart';
 import 'package:smart_warranty/features/paywall/presentation/paywall_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/offsets_sheet.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
@@ -456,6 +457,18 @@ void main() {
       await expectLater(
         find.byType(PaywallPage),
         matchesGoldenFile('paywall_${brightness.name}.png'),
+      );
+    });
+
+    testWidgets('auto backup ${brightness.name}', skip: _skip != null, (
+      tester,
+    ) async {
+      useGoldenSurface(tester, size: const Size(420, 1300));
+      await tester.pumpWidget(autoBackupScreen(brightness: brightness));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(AutoBackupPage),
+        matchesGoldenFile('auto_backup_${brightness.name}.png'),
       );
     });
   }

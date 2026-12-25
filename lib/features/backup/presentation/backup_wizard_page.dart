@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart' show TextInput;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,18 +8,18 @@ import '../../../app/theme/comfort.dart';
 import '../../../app/theme/motion.dart';
 import '../../../app/theme/phosphor_icons.dart';
 import '../../../app/theme/spacing.dart';
-import '../../../app/theme/status_colors.dart';
 import '../../../core/entitlements/feature_gate.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/confetti_burst.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/saved_snack_bar.dart';
+import '../application/auto_backup_controller.dart';
 import '../application/backup_wizard_controller.dart';
-import '../domain/password_strength.dart';
 import '../providers.dart';
 import '../../../core/widgets/step_progress.dart';
-import '../../../core/widgets/toggle_icon.dart';
+import 'auto_backup_page.dart';
+import 'backup_password_form.dart';
 import 'backup_widgets.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
@@ -381,228 +380,27 @@ class _PasswordStep extends ConsumerStatefulWidget {
 }
 
 class _PasswordStepState extends ConsumerState<_PasswordStep> {
-  late final TextEditingController _password;
-  late final TextEditingController _confirm;
   late final ProviderContainer _container;
-  var _visible = false;
 
   @override
   void initState() {
     super.initState();
     _container = ProviderScope.containerOf(context, listen: false);
-    final state = ref.read(backupWizardProvider);
-    _password = TextEditingController(text: state.password);
-    _confirm = TextEditingController(text: state.confirm);
-  }
-
-  @override
-  void dispose() {
-    if (_container.read(backupWizardProvider).stage == BackupStage.save) {
-      TextInput.finishAutofillContext();
-    }
-    _password.dispose();
-    _confirm.dispose();
-    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final state = ref.watch(backupWizardProvider);
     final controller = ref.read(backupWizardProvider.notifier);
-    final showTooShort = state.password.isNotEmpty && !state.passwordLongEnough;
-    final showMismatch = state.confirm.isNotEmpty && !state.passwordsMatch;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(l.backupPasswordHeading, style: theme.textTheme.titleLarge),
-        const SizedBox(height: Space.lg),
-        WarningCard(
-          tone: WarningTone.caution,
-          strong: true,
-          text: l.backupPasswordWarning,
-        ),
-        const SizedBox(height: Space.lg),
-        AutofillGroup(
-          onDisposeAction: AutofillContextAction.cancel,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              LabeledField(
-                large: true,
-                label: l.backupPasswordLabel,
-                child: TextField(
-                  key: const Key('backup-password'),
-                  controller: _password,
-                  obscureText: !_visible,
-                  autofillHints: const [AutofillHints.newPassword],
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  onChanged: controller.setPassword,
-                  decoration:
-                      boxDecoration(
-                        context,
-                        large: true,
-                        suffixIcon: IconButton(
-                          tooltip: _visible
-                              ? l.backupPasswordHide
-                              : l.backupPasswordShow,
-                          icon: ToggleIcon(
-                            _visible ? AppIcons.eyeSlash : AppIcons.eye,
-                          ),
-                          onPressed: () => setState(() => _visible = !_visible),
-                        ),
-                      ).copyWith(
-                        helperText: l.backupPasswordHelp,
-                        errorText: showTooShort
-                            ? l.backupPasswordTooShort
-                            : null,
-                      ),
-                ),
-              ),
-              const SizedBox(height: Space.sm),
-              _StrengthMeter(password: state.password),
-              const SizedBox(height: Space.lg),
-              LabeledField(
-                large: true,
-                label: l.backupPasswordConfirm,
-                child: TextField(
-                  key: const Key('backup-password-confirm'),
-                  controller: _confirm,
-                  obscureText: !_visible,
-                  autofillHints: const [AutofillHints.newPassword],
-                  enableSuggestions: false,
-                  autocorrect: false,
-                  onChanged: controller.setConfirm,
-                  decoration: boxDecoration(context, large: true).copyWith(
-                    errorText: showMismatch ? l.backupPasswordMismatch : null,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: Space.sm),
-        CheckboxListTile(
-          contentPadding: EdgeInsets.zero,
-          controlAffinity: ListTileControlAffinity.leading,
-          title: Text(l.backupPasswordSaved),
-          value: state.acknowledged,
-          onChanged: (v) => controller.setAcknowledged(v ?? false),
-        ),
-        _Requirement(
-          met: state.passwordLongEnough,
-          text: l.backupMissingLength,
-        ),
-        _Requirement(
-          met: state.confirm.isNotEmpty && state.passwordsMatch,
-          text: l.backupMissingConfirm,
-        ),
-        _Requirement(met: state.acknowledged, text: l.backupMissingTick),
-      ],
-    );
-  }
-}
-
-class _Requirement extends StatelessWidget {
-  const _Requirement({required this.met, required this.text});
-
-  final bool met;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurfaceVariant;
-    return Padding(
-      padding: const EdgeInsets.only(top: Space.xs),
-      child: MergeSemantics(
-        child: Semantics(
-          checked: met,
-          child: Row(
-            children: [
-              ExcludeSemantics(
-                child: Icon(
-                  met ? AppIcons.checkCircle : AppIcons.circle,
-                  size: 20,
-                  color: met
-                      ? theme.extension<StatusColors>()!.active.fg
-                      : muted,
-                ),
-              ),
-              const SizedBox(width: Space.sm),
-              Expanded(
-                child: Text(
-                  text,
-                  style: theme.textTheme.bodyMedium!.copyWith(color: muted),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _StrengthMeter extends StatelessWidget {
-  const _StrengthMeter({required this.password});
-
-  final String password;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final status = theme.extension<StatusColors>()!;
-    final strength = passwordStrength(password);
-    final (filled, color, text) = password.isEmpty
-        ? (0, theme.colorScheme.outlineVariant, '')
-        : switch (strength) {
-            PasswordStrength.weak => (
-              1,
-              status.expired.fg,
-              l.backupStrengthWeak,
-            ),
-            PasswordStrength.fair => (
-              2,
-              status.expiringSoon.fg,
-              l.backupStrengthFair,
-            ),
-            PasswordStrength.strong => (
-              3,
-              status.active.fg,
-              l.backupStrengthStrong,
-            ),
-          };
-    return Row(
-      children: [
-        Expanded(
-          child: ExcludeSemantics(
-            child: Row(
-              children: [
-                for (var i = 0; i < 3; i++) ...[
-                  if (i > 0) const SizedBox(width: Space.xs),
-                  Expanded(
-                    child: Container(
-                      height: 6,
-                      decoration: BoxDecoration(
-                        color: i < filled
-                            ? color
-                            : theme.colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(width: Space.sm),
-        Text(text, style: theme.textTheme.labelLarge!.copyWith(color: color)),
-      ],
+    return BackupPasswordForm(
+      password: state.password,
+      confirm: state.confirm,
+      acknowledged: state.acknowledged,
+      onPassword: controller.setPassword,
+      onConfirm: controller.setConfirm,
+      onAcknowledged: controller.setAcknowledged,
+      committed: () =>
+          _container.read(backupWizardProvider).stage == BackupStage.save,
     );
   }
 }
@@ -676,13 +474,13 @@ class _SaveStep extends StatelessWidget {
   }
 }
 
-class _Done extends StatelessWidget {
+class _Done extends ConsumerWidget {
   const _Done({required this.state});
 
   final BackupWizardState state;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final full = state.full ?? false;
@@ -762,6 +560,19 @@ class _Done extends StatelessWidget {
         ),
         const SizedBox(height: Space.lg),
         NoteCard(icon: AppIcons.info, text: l.backupDoneTip),
+        // Gone once they are on; also while that is not known yet.
+        if (ref.watch(autoBackupProvider).value?.config.enabled == false) ...[
+          const SizedBox(height: Space.sm),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              // Leaves the wizard: the page is on the Settings tab.
+              onPressed: () => openAutoBackup(context, ref, replace: true),
+              icon: const Icon(AppIcons.clockCounterClockwise),
+              label: Text(l.autoBackupInvite),
+            ),
+          ),
+        ],
       ],
     );
   }

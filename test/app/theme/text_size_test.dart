@@ -22,6 +22,7 @@ void main() {
     'csv import': csvImportScreen,
     'paywall': paywallScreen,
     'lock screen': lockScreen,
+    'automatic backup': autoBackupScreen,
   };
 
   for (final scale in [1.0, 1.3, 1.5, 2.0]) {

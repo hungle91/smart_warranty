@@ -130,7 +130,7 @@ void main() {
     expect(find.text('None'), findsNothing);
     expect(find.text('Try again'), findsOneWidget);
     await retry(tester);
-    expect(find.text('None'), findsNWidgets(2));
+    expect(find.text('None'), findsNWidgets(3));
   });
 
   group('Detail', () {

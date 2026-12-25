@@ -3641,4 +3641,209 @@ class AppLocalizationsDe extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle =>
+      'Automatische Sicherung funktioniert nicht';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Öffnen Sie die App, um den Sicherungsordner neu auszuwählen oder das Sicherungspasswort einzugeben.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Seit 3 Tagen konnte keine Sicherung gespeichert werden. Öffnen Sie die App, um den Sicherungsordner zu prüfen.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Automatische Sicherungen mit mehreren Versionen';
+
+  @override
+  String get autoBackupTitle => 'Automatische Sicherung';
+
+  @override
+  String get autoBackupRowOff =>
+      'Speichert Sicherungen von selbst in einem Ordner Ihrer Wahl';
+
+  @override
+  String get autoBackupRowPaused => 'Pausiert';
+
+  @override
+  String get autoBackupRowNotWorking => 'Funktioniert nicht';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty speichert täglich oder wöchentlich eine verschlüsselte Sicherung in einem Ordner Ihrer Wahl, wenn sich Ihre Daten geändert haben. Ohne Ihr Passwort kann niemand die Dateien öffnen.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Pausiert, weil der Verschlüsselungsschlüssel zurückgesetzt wurde';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Die Sicherungen im Ordner enthalten noch Ihre Fotos und Belege. Stellen Sie zuerst eine wieder her, wenn Sie sie brauchen: Neue Sicherungen verdrängen die alten.';
+
+  @override
+  String get autoBackupResume => 'Sicherung fortsetzen';
+
+  @override
+  String get autoBackupNoPremiumTitle =>
+      'Pausiert, weil Premium abgelaufen ist';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Ihr Ordner, Ihr Passwort und die gespeicherten Sicherungen bleiben erhalten. Die automatische Sicherung läuft weiter, sobald Sie Premium verlängern.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'Der Sicherungsordner ist nicht erreichbar';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'Die App hat keinen Zugriff mehr auf den Ordner, oder der Ordner wurde entfernt. Wählen Sie erneut einen Ordner aus. Ihr Passwort bleibt gleich.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Sicherungspasswort neu festlegen';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Dieses Telefon hat den Schlüssel Ihrer automatischen Sicherungen nicht mehr. Legen Sie das Passwort neu fest, um fortzufahren.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Seit mehreren Tagen konnte keine Sicherung gespeichert werden. Prüfen Sie, ob der Ordner noch vorhanden ist und freien Speicher hat, und sichern Sie dann jetzt.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Die letzte Sicherung konnte nicht gespeichert werden. Die App versucht es von selbst erneut.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Die Sicherungen liegen auf diesem Telefon selbst';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Geht das Telefon verloren oder kaputt, sind sie mit verloren. Wählen Sie einen Ordner auf einer Speicherkarte oder einen, den eine andere App mit der Cloud synchronisiert, oder speichern Sie ab und zu eine Sicherung an einem anderen Ort.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sicherungen im Ordner',
+      one: '1 Sicherung im Ordner',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Jetzt sichern';
+
+  @override
+  String get autoBackupRunning => 'Sicherung läuft…';
+
+  @override
+  String get autoBackupSaved => 'Sicherung gespeichert';
+
+  @override
+  String get autoBackupUpToDate => 'Bereits aktuell';
+
+  @override
+  String get autoBackupBusy =>
+      'Es läuft gerade eine andere Sicherung oder Wiederherstellung. Versuchen Sie es gleich noch einmal.';
+
+  @override
+  String get autoBackupFailed =>
+      'Die Sicherung konnte nicht gespeichert werden';
+
+  @override
+  String get autoBackupOptions => 'Zeitplan und Inhalt';
+
+  @override
+  String get autoBackupFrequency => 'Häufigkeit';
+
+  @override
+  String get autoBackupDaily => 'Täglich';
+
+  @override
+  String get autoBackupWeekly => 'Wöchentlich';
+
+  @override
+  String get autoBackupKeep => 'Sicherungen behalten';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Etwa $size pro Sicherung × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Ordner und Passwort';
+
+  @override
+  String get autoBackupFolder => 'Ordner';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Ordner ändern?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Die Sicherungen im bisherigen Ordner bleiben dort. Die App speichert eine vollständige Sicherung im neuen Ordner.';
+
+  @override
+  String get autoBackupChooseFolder => 'Ordner auswählen';
+
+  @override
+  String get autoBackupCheckPassword => 'Passwort prüfen';
+
+  @override
+  String get autoBackupCheckRight => 'Das Passwort stimmt';
+
+  @override
+  String get autoBackupCheckWrong => 'Das ist nicht das Sicherungspasswort';
+
+  @override
+  String get autoBackupChangePassword => 'Passwort ändern';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Das neue Passwort gilt für die Sicherungen ab jetzt. Die Sicherungen, die schon im Ordner liegen, lassen sich weiter mit dem alten Passwort öffnen.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Passwort geändert';
+
+  @override
+  String get autoBackupOffTitle => 'Automatische Sicherung ausschalten?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Die gespeicherten Sicherungen bleiben im Ordner. Zum erneuten Einschalten legen Sie wieder ein Passwort fest und wählen einen Ordner aus.';
+
+  @override
+  String get autoBackupOffConfirm => 'Ausschalten';
+
+  @override
+  String get autoBackupFolderHeading =>
+      'Wählen Sie, wohin die Sicherungen gehen';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Erstellen oder wählen Sie einen eigenen Ordner, zum Beispiel Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Damit die Sicherungen einen Verlust des Telefons überstehen, wählen Sie einen Ordner auf einer Speicherkarte oder einen, den eine andere App mit der Cloud synchronisiert.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Die automatischen Sicherungen liegen auf diesem Telefon. Speichern Sie eine weitere Sicherung an einem anderen Ort.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Es werden keine neuen Sicherungen gespeichert, bis Sie nachsehen.';
+
+  @override
+  String get autoBackupInvite => 'Automatische Sicherung einschalten';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Fehler der automatischen Sicherung';
 }

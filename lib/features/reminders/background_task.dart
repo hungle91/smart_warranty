@@ -12,10 +12,16 @@ import '../../core/crypto/key_manager.dart';
 import '../../core/db/app_database.dart';
 import '../../core/db/db_change_signal.dart';
 import '../../core/db/open_database.dart';
+import '../../core/env.dart';
 import '../../core/files/attachment_store.dart';
 import '../../core/files/device_storage.dart';
 import '../../core/files/temp_dirs.dart';
 import '../../core/utils/result.dart';
+import '../backup/auto_backup_wiring.dart';
+import '../backup/data/drift_backup_source.dart';
+import '../backup/data/workmanager_auto_backup_trigger.dart';
+import '../backup/domain/auto_backup.dart';
+import '../gallery/backup_folder_probe.dart';
 import '../items/application/item_use_cases.dart';
 import '../items/data/drift_item_repository.dart';
 import '../items/domain/deleted_retention.dart';
@@ -29,7 +35,13 @@ const dailyTaskName = 'smart_warranty.daily';
 void backgroundDispatcher() {
   Workmanager().executeTask((task, inputData) async {
     try {
-      await runDailyJob();
+      if (task == autoBackupTaskName) {
+        await runAutoBackupJob();
+      } else if (Env.isDevFlavor && task == backupProbeTask) {
+        await runBackupProbeTask(inputData);
+      } else {
+        await runDailyJob();
+      }
       return true;
     } on Object {
       return false;
@@ -66,6 +78,62 @@ Future<void> runDailyJob() async {
     ).run;
     await sync.syncAll();
     await _purgeDeletedItems(db, dir, temp);
+    await _askForAutoBackup(db);
+  } finally {
+    await db.close();
+    notifyDbChanged();
+  }
+}
+
+/// The daily job does not back up itself: that would eat into the minutes it
+/// has for reminders. It asks for the same job as leaving the app does, in
+/// case that one never got to run.
+Future<void> _askForAutoBackup(AppDatabase db) async {
+  try {
+    final settings = await db.readSettings();
+    if (settings[AutoBackupConfig.enabledKey] != 'true') return;
+    await const WorkmanagerAutoBackupTrigger(delay: Duration.zero).request();
+  } on Object {
+    // Opening the app catches up on a backup that is overdue.
+  }
+}
+
+/// An automatic backup if one is due, then the notifications again: the run
+/// may have begun or ended a spell of failures that the user is told about.
+Future<void> runAutoBackupJob() async {
+  final temp = await TempDirs.current();
+  await initializeDateFormatting();
+  final dir = await getApplicationDocumentsDirectory();
+  final db = await openDatabaseInBackground(
+    File(p.join(dir.path, 'db.sqlite')),
+  );
+  if (db == null) return;
+  try {
+    final key = await KeyManager().loadOrCreate(dbExists: true);
+    final Result<CryptoService> crypto = switch (key) {
+      Ok(:final value) => Ok(CryptoService(value)),
+      Err(:final failure) => Err(failure),
+    };
+    final Result<AttachmentStore> store = switch (crypto) {
+      Ok(:final value) => Ok(
+        AttachmentStore(
+          root: dir,
+          cache: temp.attachmentCache,
+          cipher: FileCipher(value.fileKey),
+          storage: const PlatformDeviceStorage(),
+        ),
+      ),
+      Err(:final failure) => Err(failure),
+    };
+    await buildAutoBackupRunner(
+      db: db,
+      source: DriftBackupSource(db, crypto, store),
+      temp: temp,
+    ).run();
+    await buildNotificationScheduler(
+      db,
+      gateway: createNotificationGateway(),
+    ).run();
   } finally {
     await db.close();
     notifyDbChanged();

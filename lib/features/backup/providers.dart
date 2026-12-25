@@ -2,19 +2,30 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/crypto/backup_key.dart';
 import '../../core/files/device_storage.dart';
 import '../../core/providers.dart';
+import '../../core/utils/result.dart';
 import '../attachments/providers.dart';
 import '../reminders/providers.dart';
 import '../../core/files/attachment_processor.dart';
+import 'application/auto_backup_runner.dart';
 import 'application/backup_reader.dart';
 import 'application/backup_writer.dart';
 import 'application/restore_service.dart';
 import 'application/finish_backup.dart';
 import 'data/drift_backup_source.dart';
 import 'data/drift_backup_reminder_source.dart';
+import 'auto_backup_wiring.dart';
+import 'data/backup_key_isolate.dart';
+import 'data/platform_backup_folder.dart';
 import 'data/platform_backup_saver.dart';
+import 'data/secure_backup_key_vault.dart';
+import 'data/settings_auto_backup_store.dart';
+import 'data/workmanager_auto_backup_trigger.dart';
+import 'domain/auto_backup.dart';
 import 'domain/backup.dart';
+import 'domain/backup_folder.dart';
 import 'domain/backup_reminder.dart';
 import 'data/system_backup_file_picker.dart';
 import 'domain/restore.dart';
@@ -76,6 +87,68 @@ final restoreServiceProvider = Provider<RestoreService>(
 final backupFilePickerProvider = Provider<BackupFilePicker>(
   (ref) => const SystemBackupFilePicker(),
 );
+
+final backupFolderProvider = Provider<BackupFolder>(
+  (ref) => const PlatformBackupFolder(),
+);
+
+final autoBackupTriggerProvider = Provider<AutoBackupTrigger>(
+  (ref) => const WorkmanagerAutoBackupTrigger(),
+);
+
+final autoBackupRunnerProvider = Provider<AutoBackupRunner>(
+  (ref) => buildAutoBackupRunner(
+    db: ref.watch(appDatabaseProvider),
+    source: DriftBackupSource(
+      ref.watch(appDatabaseProvider),
+      ref.watch(cryptoServiceProvider),
+      ref.watch(attachmentStoreProvider),
+    ),
+    temp: ref.watch(tempDirsProvider),
+    openFailure: ref.watch(openFailureProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+/// One automatic backup, as `AutoBackupRunner.run`.
+final autoBackupRunProvider =
+    Provider<Future<AutoBackupOutcome> Function({bool asked})>(
+      (ref) => ref.watch(autoBackupRunnerProvider).run,
+    );
+
+final autoBackupStoreProvider = Provider<AutoBackupStore>(
+  (ref) => SettingsAutoBackupStore(ref.watch(settingsStoreProvider)),
+);
+
+final backupKeyVaultProvider = Provider<BackupKeyVault>(
+  (ref) => SecureBackupKeyVault(),
+);
+
+/// The key a password opens, under a new salt.
+final backupKeyMakerProvider =
+    Provider<Future<BackupKey> Function(String password)>(
+      (ref) => deriveBackupKey,
+    );
+
+/// Whether a password is the one a key was made from.
+final backupKeyCheckProvider =
+    Provider<Future<bool> Function(BackupKey key, String password)>(
+      (ref) => backupKeyOpens,
+    );
+
+/// Size of one automatic backup with or without full-size photos. Only the
+/// files are counted, so with none of them there is nothing to tell: null,
+/// as when it cannot be read.
+final autoBackupEstimateProvider = FutureProvider.autoDispose
+    .family<int?, bool>((ref, thumbnailsOnly) async {
+      final estimate = await ref
+          .watch(backupWriterProvider)
+          .estimate(BackupOptions(thumbnailsOnly: thumbnailsOnly));
+      return switch (estimate) {
+        Ok(:final value) when value.bytes > 0 => value.bytes,
+        _ => null,
+      };
+    });
 
 final backupReminderSourceProvider = Provider<BackupReminderSource>(
   (ref) => DriftBackupReminderSource(ref.watch(appDatabaseProvider)),

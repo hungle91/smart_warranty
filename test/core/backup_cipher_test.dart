@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/crypto/backup_cipher.dart';
+import 'package:smart_warranty/core/crypto/backup_key.dart';
 
 const _password = 'correct horse battery';
 
@@ -151,6 +152,122 @@ void main() {
       out.add(c);
     }
     expect(out.takeBytes(), _data(10));
+  });
+
+  test('a backup made before keys could be kept still opens', () async {
+    // Written by the released cipher with 1000 rounds and this password.
+    const released =
+        '5357424b0101000003e833aec45db5688f3d30b8ffe433734d1aa759e7aea41a4f20'
+        '0000001d6d7a6fef73fceab21a5d407fb5db7e1ca1396e5ccd43eee217f57aa90007'
+        'a39a9eff0b23b31ebf1d21267a56c4000000000d5f679f99953d5082549adf83216831';
+    final sealed = Uint8List.fromList([
+      for (var i = 0; i < released.length; i += 2)
+        int.parse(released.substring(i, i + 2), radix: 16),
+    ]);
+    expect(
+      String.fromCharCodes(await decrypt(sealed)),
+      'made before automatic backups',
+    );
+  });
+
+  group('a key made once from the password', () {
+    Future<Uint8List> seal(
+      BackupCipher c,
+      BackupKey key,
+      Uint8List plain,
+    ) async {
+      final out = BytesBuilder();
+      await for (final b in c.encryptWithKey(Stream.value(plain), key)) {
+        out.add(b);
+      }
+      return out.takeBytes();
+    }
+
+    // Stands in for a platform PBKDF2 that disagrees with Dart's.
+    Future<List<int>?> odd(String p, List<int> salt, int rounds) async =>
+        List.filled(32, p.length);
+
+    test('what it seals opens with the password, on any cipher', () async {
+      final key = await cipher.deriveKey(_password);
+      final sealed = await seal(BackupCipher(iterations: 7), key, _data(70000));
+
+      expect(await decrypt(sealed), _data(70000));
+      await expectLater(
+        decrypt(sealed, password: 'another password'),
+        throwsA(isA<WrongPasswordException>()),
+      );
+    });
+
+    test('each file repeats its salt and rounds under a new nonce', () async {
+      final key = await cipher.deriveKey(_password);
+      final a = await seal(cipher, key, _data(10));
+      final b = await seal(cipher, key, _data(10));
+
+      expect(key.iterations, 1000);
+      expect(ByteData.sublistView(a).getUint32(6), 1000);
+      for (final sealed in [a, b]) {
+        expect(sealed.sublist(10, 26), key.salt);
+        expect(await decrypt(sealed), _data(10));
+      }
+      expect(a.sublist(26, 34), isNot(b.sublist(26, 34)));
+      expect(a.sublist(34), isNot(b.sublist(34)));
+    });
+
+    test('a new key has a new salt', () async {
+      final a = await cipher.deriveKey(_password);
+      final b = await cipher.deriveKey(_password);
+
+      expect(a.salt, isNot(b.salt));
+      expect(a.bytes, isNot(b.bytes));
+      expect(a.mark, isNot(b.mark));
+    });
+
+    test('only the password that made it opens it', () async {
+      final key = await cipher.deriveKey(_password);
+
+      expect(await cipher.opens(key, _password), isTrue);
+      expect(await cipher.opens(key, 'another password'), isFalse);
+    });
+
+    test('a key made by Dart is known where the platform differs', () async {
+      final key = await BackupCipher(iterations: 1000).deriveKey(_password);
+      final here = BackupCipher(iterations: 1000, nativeKdf: odd);
+
+      expect(await here.opens(key, _password), isTrue);
+      expect(await here.opens(key, 'another password'), isFalse);
+    });
+
+    test('the platform keys a plain password, Dart any other', () async {
+      final here = BackupCipher(iterations: 1000, nativeKdf: odd);
+      final dart = BackupCipher(iterations: 1000);
+
+      final plain = await here.deriveKey(_password);
+      expect(plain.bytes, List.filled(32, _password.length));
+
+      const accented = 'mật khẩu đủ dài';
+      final other = await here.deriveKey(accented);
+      expect(other.bytes, isNot(List.filled(32, accented.length)));
+      expect(await dart.opens(other, accented), isTrue);
+    });
+
+    test('a key of the wrong shape seals nothing', () async {
+      final key = await cipher.deriveKey(_password);
+      for (final bad in [
+        BackupKey(bytes: Uint8List(31), salt: key.salt, iterations: 1000),
+        BackupKey(bytes: key.bytes, salt: Uint8List(8), iterations: 1000),
+        BackupKey(bytes: key.bytes, salt: key.salt, iterations: 0),
+        BackupKey(
+          bytes: key.bytes,
+          salt: key.salt,
+          iterations: BackupCipher.maxIterations + 1,
+        ),
+      ]) {
+        expect(
+          () => cipher.encryptWithKey(Stream.value(_data(1)), bad),
+          throwsArgumentError,
+        );
+      }
+    });
   });
 
   group('native key derivation', () {

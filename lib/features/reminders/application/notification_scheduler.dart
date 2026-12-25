@@ -15,6 +15,7 @@ class NotificationScheduler {
     this.recordError,
     this.backupReminder,
     this.digest,
+    this.autoBackupAlert,
   }) : hideItemName = hideItemName ?? (() async => false);
 
   final NotificationGateway gateway;
@@ -38,6 +39,14 @@ class NotificationScheduler {
     required bool fired,
   })?
   digest;
+
+  /// The notice of failing automatic backups. Its time is when the failures
+  /// became worth telling, which is in the past by the time anything runs. So
+  /// unlike the others it counts as up to date once it fired, and is left
+  /// alone for as long as it is planned unchanged: scheduling it again would
+  /// show it again.
+  final Future<PlannedNotification?> Function(NotificationTexts texts)?
+  autoBackupAlert;
   final Future<void> Function(Object error)? recordError;
 
   Future<void> _last = Future.value();
@@ -88,10 +97,12 @@ class NotificationScheduler {
       pending: pending.contains(digestId),
       fired: digestFired,
     );
+    final alert = await autoBackupAlert?.call(words);
     final planned = [
       ...upcoming,
       ?await backupReminder?.call(now, words),
       ?nextDigest,
+      ?alert,
     ];
     final wanted = {for (final n in planned) n.id: _fingerprint(n, zone)};
     // A notification that fired stays on screen until its reminder closes or
@@ -134,7 +145,9 @@ class NotificationScheduler {
     final scheduled = <int, String>{...firedToday, ...shown};
     for (final n in planned) {
       final fingerprint = wanted[n.id]!;
-      final upToDate = known[n.id] == fingerprint && pending.contains(n.id);
+      final upToDate =
+          known[n.id] == fingerprint &&
+          (pending.contains(n.id) || n.id == alert?.id);
       try {
         if (!upToDate) {
           // A reminder snoozed in the app leaves no stale copy on screen; the

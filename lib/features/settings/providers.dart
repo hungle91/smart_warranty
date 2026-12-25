@@ -8,6 +8,7 @@ import '../../app/locale_resolver.dart';
 import '../../core/crypto/key_manager.dart';
 import '../../core/providers.dart';
 import '../../core/utils/result.dart';
+import '../backup/providers.dart';
 import '../reminders/background_task.dart';
 import '../reminders/providers.dart';
 import 'application/data_wiper.dart';
@@ -77,6 +78,19 @@ final dataWiperProvider = Provider<DataWiper>((ref) {
     tempDirs: ref.watch(tempDirsProvider).all,
     cancelNotifications: () => FlutterLocalNotificationsPlugin().cancelAll(),
     cancelDailyJob: () => Workmanager().cancelByUniqueName(dailyTaskName),
+    forgetAutoBackup: () async {
+      final folder =
+          (await ref.read(autoBackupStoreProvider).read()).config.folder;
+      await ref.read(autoBackupTriggerProvider).cancel();
+      if (folder != null) {
+        await ref.read(backupFolderProvider).release(folder.token);
+      }
+      if (await ref.read(backupKeyVaultProvider).delete() case Err(
+        :final failure,
+      )) {
+        throw StateError('backup key not removed: ${failure.message}');
+      }
+    },
     closeDb: () => ref.read(appDatabaseProvider).close(),
     deleteKey: () => KeyManager().delete(),
   );

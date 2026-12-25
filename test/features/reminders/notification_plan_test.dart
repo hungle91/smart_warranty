@@ -40,7 +40,12 @@ class _Texts implements NotificationTexts {
   @override
   String backupTitle() => 'BT';
   @override
-  String backupBody() => 'BB';
+  String backupBody({bool onThisPhone = false}) => 'BB';
+  @override
+  String autoBackupTitle() => 'AT';
+  @override
+  String autoBackupBody({required bool needsAction}) =>
+      needsAction ? 'AA' : 'AW';
   @override
   String digestTitle() => 'DT';
   @override

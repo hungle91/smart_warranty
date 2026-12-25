@@ -3639,4 +3639,209 @@ class AppLocalizationsFr extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item : $task';
   }
+
+  @override
+  String get notifAutoBackupTitle =>
+      'La sauvegarde automatique ne fonctionne pas';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Ouvrez l’application pour choisir à nouveau le dossier de sauvegarde ou saisir le mot de passe de sauvegarde.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Aucune sauvegarde n’a pu être enregistrée depuis 3 jours. Ouvrez l’application pour vérifier le dossier de sauvegarde.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Sauvegardes automatiques, plusieurs versions conservées';
+
+  @override
+  String get autoBackupTitle => 'Sauvegarde automatique';
+
+  @override
+  String get autoBackupRowOff =>
+      'Enregistre seule des sauvegardes dans un dossier de votre choix';
+
+  @override
+  String get autoBackupRowPaused => 'En pause';
+
+  @override
+  String get autoBackupRowNotWorking => 'Ne fonctionne pas';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty enregistre une sauvegarde chiffrée dans un dossier de votre choix, chaque jour ou chaque semaine, lorsque vos données ont changé. Personne ne peut ouvrir les fichiers sans votre mot de passe.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'En pause après la réinitialisation de la clé de chiffrement';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Les sauvegardes déjà présentes dans le dossier contiennent encore vos photos et vos reçus. Restaurez-en une d’abord si vous en avez besoin : les nouvelles sauvegardes remplaceront peu à peu les anciennes.';
+
+  @override
+  String get autoBackupResume => 'Reprendre les sauvegardes';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'En pause, car Premium a pris fin';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Votre dossier, votre mot de passe et les sauvegardes enregistrées sont conservés. Les sauvegardes automatiques reprennent quand vous renouvelez Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'Le dossier de sauvegarde est inaccessible';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'L’application n’a plus accès au dossier, ou le dossier a été supprimé. Choisissez à nouveau un dossier. Votre mot de passe reste le même.';
+
+  @override
+  String get autoBackupKeyLostTitle =>
+      'Définissez à nouveau le mot de passe de sauvegarde';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Ce téléphone ne détient plus la clé de vos sauvegardes automatiques. Définissez à nouveau le mot de passe pour continuer.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Aucune sauvegarde n’a pu être enregistrée depuis plusieurs jours. Vérifiez que le dossier existe toujours et qu’il reste de la place, puis sauvegardez maintenant.';
+
+  @override
+  String get autoBackupRetrying =>
+      'La dernière sauvegarde n’a pas pu être enregistrée. L’application réessaiera d’elle-même.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Les sauvegardes sont sur ce téléphone même';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Si le téléphone est perdu ou tombe en panne, elles sont perdues avec lui. Choisissez un dossier sur une carte mémoire, ou un dossier qu’une autre application synchronise avec le cloud, ou enregistrez de temps en temps une sauvegarde ailleurs.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sauvegardes dans le dossier',
+      one: '1 sauvegarde dans le dossier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Sauvegarder maintenant';
+
+  @override
+  String get autoBackupRunning => 'Sauvegarde en cours…';
+
+  @override
+  String get autoBackupSaved => 'Sauvegarde enregistrée';
+
+  @override
+  String get autoBackupUpToDate => 'Déjà à jour';
+
+  @override
+  String get autoBackupBusy =>
+      'Une autre sauvegarde ou restauration est en cours. Réessayez dans un instant.';
+
+  @override
+  String get autoBackupFailed => 'La sauvegarde n’a pas pu être enregistrée';
+
+  @override
+  String get autoBackupOptions => 'Planification et contenu';
+
+  @override
+  String get autoBackupFrequency => 'Fréquence';
+
+  @override
+  String get autoBackupDaily => 'Chaque jour';
+
+  @override
+  String get autoBackupWeekly => 'Chaque semaine';
+
+  @override
+  String get autoBackupKeep => 'Sauvegardes à conserver';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Environ $size par sauvegarde × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Dossier et mot de passe';
+
+  @override
+  String get autoBackupFolder => 'Dossier';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Changer de dossier ?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Les sauvegardes du dossier actuel y restent. L’application enregistre une sauvegarde complète dans le nouveau dossier.';
+
+  @override
+  String get autoBackupChooseFolder => 'Choisir un dossier';
+
+  @override
+  String get autoBackupCheckPassword => 'Vérifier le mot de passe';
+
+  @override
+  String get autoBackupCheckRight => 'Le mot de passe est correct';
+
+  @override
+  String get autoBackupCheckWrong =>
+      'Ce n’est pas le mot de passe de sauvegarde';
+
+  @override
+  String get autoBackupChangePassword => 'Changer le mot de passe';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Le nouveau mot de passe vaut pour les sauvegardes faites à partir de maintenant. Celles qui sont déjà dans le dossier s’ouvrent toujours avec l’ancien mot de passe.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Mot de passe modifié';
+
+  @override
+  String get autoBackupOffTitle => 'Désactiver la sauvegarde automatique ?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Les sauvegardes enregistrées restent dans le dossier. Pour la réactiver, vous devrez à nouveau définir un mot de passe et choisir un dossier.';
+
+  @override
+  String get autoBackupOffConfirm => 'Désactiver';
+
+  @override
+  String get autoBackupFolderHeading => 'Choisissez où vont les sauvegardes';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Créez ou choisissez un dossier à part, par exemple Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Pour rester à l’abri si le téléphone est perdu, choisissez un dossier sur une carte mémoire, ou un dossier qu’une autre application synchronise avec le cloud.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Les sauvegardes automatiques sont enregistrées sur ce téléphone. Enregistrez une sauvegarde de plus ailleurs.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Aucune nouvelle sauvegarde n’est enregistrée tant que vous n’y avez pas regardé.';
+
+  @override
+  String get autoBackupInvite => 'Activer la sauvegarde automatique';
+
+  @override
+  String get diagnosticsAutoBackupError =>
+      'Erreur de la sauvegarde automatique';
 }

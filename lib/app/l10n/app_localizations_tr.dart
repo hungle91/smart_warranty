@@ -3531,4 +3531,200 @@ class AppLocalizationsTr extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Otomatik yedekleme çalışmıyor';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Yedekleme klasörünü yeniden seçmek veya yedek parolasını girmek için uygulamayı açın.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      '3 gündür hiçbir yedek kaydedilemedi. Yedekleme klasörünü kontrol etmek için uygulamayı açın.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Otomatik yedekleme, birden çok sürüm saklanır';
+
+  @override
+  String get autoBackupTitle => 'Otomatik yedekleme';
+
+  @override
+  String get autoBackupRowOff =>
+      'Yedekleri seçtiğiniz bir klasöre kendiliğinden kaydeder';
+
+  @override
+  String get autoBackupRowPaused => 'Duraklatıldı';
+
+  @override
+  String get autoBackupRowNotWorking => 'Çalışmıyor';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty, verileriniz değiştiğinde her gün veya her hafta seçtiğiniz bir klasöre şifreli bir yedek kaydeder. Parolanız olmadan dosyaları kimse açamaz.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Şifreleme anahtarı sıfırlandığı için duraklatıldı';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Klasördeki mevcut yedekler fotoğraflarınızı ve fişlerinizi hâlâ içeriyor. Onlara ihtiyacınız varsa önce birini geri yükleyin: yeni yedekler eskilerin yerini alacaktır.';
+
+  @override
+  String get autoBackupResume => 'Yedeklemeye devam et';
+
+  @override
+  String get autoBackupNoPremiumTitle =>
+      'Premium sona erdiği için duraklatıldı';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Klasörünüz, parolanız ve kaydedilen yedekler saklanır. Premium’u yenilediğinizde otomatik yedekleme yeniden başlar.';
+
+  @override
+  String get autoBackupFolderLostTitle => 'Yedekleme klasörüne ulaşılamıyor';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'Uygulamanın klasöre erişimi kalmadı veya klasör kaldırıldı. Klasörü yeniden seçin. Parolanız aynı kalır.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Yedek parolasını yeniden belirleyin';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Bu telefonda otomatik yedeklerinizin anahtarı artık yok. Devam etmek için parolayı yeniden belirleyin.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Birkaç gündür hiçbir yedek kaydedilemedi. Klasörün hâlâ var olduğunu ve boş alanı bulunduğunu kontrol edin, ardından şimdi yedekleyin.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Son yedek kaydedilemedi. Uygulama kendiliğinden yeniden deneyecek.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Yedekler bu telefonun kendisinde duruyor';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Telefon kaybolur veya bozulursa yedekler de onunla birlikte gider. Hafıza kartında bir klasör ya da başka bir uygulamanın buluta eşitlediği bir klasör seçin veya ara sıra başka bir yere yedek kaydedin.';
+
+  @override
+  String autoBackupVersions(int count) {
+    return 'Klasörde $count yedek';
+  }
+
+  @override
+  String get autoBackupNow => 'Şimdi yedekle';
+
+  @override
+  String get autoBackupRunning => 'Yedekleniyor…';
+
+  @override
+  String get autoBackupSaved => 'Yedek kaydedildi';
+
+  @override
+  String get autoBackupUpToDate => 'Zaten güncel';
+
+  @override
+  String get autoBackupBusy =>
+      'Başka bir yedekleme veya geri yükleme sürüyor. Birazdan yeniden deneyin.';
+
+  @override
+  String get autoBackupFailed => 'Yedek kaydedilemedi';
+
+  @override
+  String get autoBackupOptions => 'Zamanlama ve içerik';
+
+  @override
+  String get autoBackupFrequency => 'Sıklık';
+
+  @override
+  String get autoBackupDaily => 'Her gün';
+
+  @override
+  String get autoBackupWeekly => 'Her hafta';
+
+  @override
+  String get autoBackupKeep => 'Saklanacak yedek sayısı';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Yedek başına yaklaşık $size × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Klasör ve parola';
+
+  @override
+  String get autoBackupFolder => 'Klasör';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Klasör değiştirilsin mi?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Şimdiki klasördeki yedekler orada kalır. Uygulama yeni klasöre tam bir yedek kaydeder.';
+
+  @override
+  String get autoBackupChooseFolder => 'Klasör seç';
+
+  @override
+  String get autoBackupCheckPassword => 'Parolayı kontrol et';
+
+  @override
+  String get autoBackupCheckRight => 'Parola doğru';
+
+  @override
+  String get autoBackupCheckWrong => 'Bu, yedek parolası değil';
+
+  @override
+  String get autoBackupChangePassword => 'Parolayı değiştir';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Yeni parola bundan sonra alınan yedekler için geçerlidir. Klasörde zaten bulunan yedekler eski parolayla açılmaya devam eder.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Parola değiştirildi';
+
+  @override
+  String get autoBackupOffTitle => 'Otomatik yedekleme kapatılsın mı?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Kaydedilen yedekler klasörde kalır. Yeniden açmak için bir kez daha parola belirleyip klasör seçersiniz.';
+
+  @override
+  String get autoBackupOffConfirm => 'Kapat';
+
+  @override
+  String get autoBackupFolderHeading =>
+      'Yedeklerin nereye kaydedileceğini seçin';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Ayrı bir klasör oluşturun veya seçin, örneğin Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Telefon kaybolursa güvende olmak için hafıza kartında bir klasör ya da başka bir uygulamanın buluta eşitlediği bir klasör seçin.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Otomatik yedekler bu telefona kaydediliyor. Başka bir yere bir yedek daha kaydedin.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Siz bakana kadar yeni yedek kaydedilmiyor.';
+
+  @override
+  String get autoBackupInvite => 'Otomatik yedeklemeyi aç';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Otomatik yedekleme hatası';
 }

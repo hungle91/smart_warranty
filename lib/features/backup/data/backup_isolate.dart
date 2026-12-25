@@ -7,13 +7,15 @@ import 'package:cryptography/cryptography.dart';
 import 'package:flutter/services.dart' show RootIsolateToken;
 
 import '../../../core/crypto/backup_cipher.dart';
+import '../../../core/crypto/backup_key.dart';
 import '../../../core/crypto/native_kdf.dart';
 import '../domain/backup.dart';
 import 'zip_stream_writer.dart';
 
 class BackupInit {
   const BackupInit({
-    required this.password,
+    this.password,
+    this.key,
     required this.iterations,
     required this.outputPath,
     required this.createdAt,
@@ -24,9 +26,14 @@ class BackupInit {
     required this.appVersion,
     required this.attachmentsIncluded,
     this.token,
-  });
+  }) : assert((password == null) != (key == null));
 
-  final String password;
+  /// What the backup is keyed from, or null when [key] is given.
+  final String? password;
+
+  /// A key made earlier, for a backup that nobody is there to type a
+  /// password for.
+  final BackupKey? key;
   final int iterations;
   final String outputPath;
   final DateTime createdAt;
@@ -170,10 +177,15 @@ Future<void> backupIsolateMain(BackupInit init) async {
   final part = File('${init.outputPath}.part');
   IOSink? sink;
   try {
-    await for (final bytes in BackupCipher(
+    final cipher = BackupCipher(
       iterations: init.iterations,
       nativeKdf: enableNativeKdf(init.token),
-    ).encrypt(zipPieces(), init.password)) {
+    );
+    final key = init.key;
+    final sealed = key == null
+        ? cipher.encrypt(zipPieces(), init.password!)
+        : cipher.encryptWithKey(zipPieces(), key);
+    await for (final bytes in sealed) {
       // Opened with the first bytes, which only come after the key is made:
       // a worker stopped during that long step has no file to leave behind.
       sink ??= part.openWrite();

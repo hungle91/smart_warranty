@@ -8,6 +8,7 @@ import 'package:archive/archive.dart' hide Sha256;
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/core/crypto/backup_cipher.dart';
+import 'package:smart_warranty/core/crypto/backup_key.dart';
 import 'package:smart_warranty/core/files/device_storage.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/backup/application/backup_writer.dart';
@@ -394,6 +395,39 @@ void main() {
     expect(failure, isA<ValidationFailure>());
     expect((failure as ValidationFailure).errors, [BackupLimitError.tooLarge]);
     expect(dir.existsSync() ? dir.listSync() : const [], isEmpty);
+  });
+
+  test(
+    'a backup under a kept key opens with the password of that key',
+    () async {
+      final files = {'f1': _bytes(120000, 1)};
+      final key = await BackupCipher(iterations: 1000).deriveKey(_password);
+
+      final events = await writer(_Source(files: files))
+          .startWithKey(key, const BackupOptions())
+          .events
+          .toList();
+
+      final zip = await open(events.last as BackupReady);
+      expect(zip.findFile('files/f1')!.content, files['f1']);
+      expect(manifest(zip)['counts']['items'], 1);
+    },
+  );
+
+  test('a kept key of the wrong shape fails and leaves no file', () async {
+    final key = BackupKey(
+      bytes: Uint8List(5),
+      salt: Uint8List(16),
+      iterations: 1000,
+    );
+
+    final events = await writer(_Source())
+        .startWithKey(key, const BackupOptions())
+        .events
+        .toList();
+
+    expect(events.single, isA<BackupFailed>());
+    expect(dir.listSync(), isEmpty);
   });
 }
 

@@ -234,6 +234,7 @@ String _benefitText(AppLocalizations l, Benefit b) => switch (b) {
   Benefit.csv => l.benefitCsv,
   Benefit.breakdown => l.benefitBreakdown,
   Benefit.maintenance => l.benefitMaintenance,
+  Benefit.autoBackup => l.benefitAutoBackup,
 };
 
 String _priceLine(AppLocalizations l, PremiumPackage p) => switch (p.plan) {

@@ -139,6 +139,7 @@ void main() {
   group('premium-only features', () {
     test('Free is blocked', () {
       blocked(const FullBackup(), free(), BlockReason.backupFull);
+      blocked(const AutoBackup(), free(), BlockReason.autoBackup);
       blocked(const PdfReport(), free(), BlockReason.pdfReport);
       blocked(const CsvExport(), free(), BlockReason.csvExport);
       blocked(const ValueBreakdown(), free(), BlockReason.valueBreakdown);
@@ -154,6 +155,9 @@ void main() {
       allowed(const FullBackup(), lapsed(10));
       allowed(const FullBackup(), lapsed(30));
       blocked(const FullBackup(), lapsed(40), BlockReason.backupFull);
+      // Automatic backups go on for as long, so they do not stop overnight.
+      allowed(const AutoBackup(), lapsed(30));
+      blocked(const AutoBackup(), lapsed(40), BlockReason.autoBackup);
       blocked(const PdfReport(), lapsed(10), BlockReason.pdfReport);
       blocked(const ValueBreakdown(), lapsed(10), BlockReason.valueBreakdown);
       blocked(const FullBackup(), free(), BlockReason.backupFull);
@@ -174,6 +178,7 @@ void main() {
         AttachFile(isReceipt: false),
         ScanReceipt(),
         FullBackup(),
+        AutoBackup(),
         PdfReport(),
         CsvExport(),
         ValueBreakdown(),

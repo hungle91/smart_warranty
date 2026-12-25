@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_warranty/app/l10n/app_localizations.dart';
 import 'package:smart_warranty/app/theme/app_theme.dart';
 import 'package:smart_warranty/core/providers.dart';
+import 'package:smart_warranty/features/backup/domain/auto_backup.dart';
+import 'package:smart_warranty/features/backup/domain/backup_folder.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
@@ -60,6 +62,7 @@ void main() {
     WidgetTester tester, {
     String locale = 'en',
     AppFailure? openFailure,
+    Map<String, String> stored = const {},
   }) async {
     tester.view.physicalSize = const Size(800, 6000);
     tester.view.devicePixelRatio = 1;
@@ -75,7 +78,9 @@ void main() {
         overrides: [
           initialSettingsProvider.overrideWithValue(const {}),
           openFailureProvider.overrideWithValue(openFailure),
-          settingsStoreProvider.overrideWithValue(FakeSettingsStore()),
+          settingsStoreProvider.overrideWithValue(
+            FakeSettingsStore()..written.addAll(stored),
+          ),
           reminderSyncProvider.overrideWithValue(_NoSync()),
           dataWiperProvider.overrideWithValue(wiper),
           appRestarterProvider.overrideWithValue(() async => restarts++),
@@ -177,6 +182,7 @@ void main() {
 
   const dbTiles = [
     'Back up',
+    'Automatic backup',
     'Restore',
     'Import CSV',
     'Categories & rooms',
@@ -192,6 +198,39 @@ void main() {
     expect(find.text('Add items from a spreadsheet'), findsOneWidget);
     expect(find.text('Save your item list as a spreadsheet'), findsOneWidget);
     expect(find.textContaining('Save your items to a file · '), findsOneWidget);
+  });
+
+  testWidgets('automatic backup says what it is while off', (tester) async {
+    await pump(tester);
+
+    expect(
+      find.text('Saves backups by itself to a folder you choose'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('automatic backup says where it stands once on', (tester) async {
+    await pump(
+      tester,
+      stored: {
+        ...const AutoBackupConfig(
+          enabled: true,
+          folder: BackupFolderInfo(
+            token: 't',
+            name: 'Backups',
+            place: BackupPlace.removable,
+          ),
+          installTag: 'k3x9',
+          paused: true,
+        ).toMap(),
+      },
+    );
+
+    expect(find.text('Paused'), findsOneWidget);
+    expect(
+      find.text('Saves backups by itself to a folder you choose'),
+      findsNothing,
+    );
   });
 
   testWidgets('data rows are open normally', (tester) async {

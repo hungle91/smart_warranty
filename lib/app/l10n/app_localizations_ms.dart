@@ -3542,4 +3542,197 @@ class AppLocalizationsMs extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Sandaran automatik tidak berfungsi';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Buka aplikasi untuk memilih semula folder sandaran atau memasukkan kata laluan sandaran.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Tiada sandaran dapat disimpan selama 3 hari. Buka aplikasi untuk menyemak folder sandaran.';
+
+  @override
+  String get benefitAutoBackup => 'Sandaran automatik, beberapa versi disimpan';
+
+  @override
+  String get autoBackupTitle => 'Sandaran automatik';
+
+  @override
+  String get autoBackupRowOff =>
+      'Menyimpan sandaran sendiri ke folder pilihan anda';
+
+  @override
+  String get autoBackupRowPaused => 'Dijeda';
+
+  @override
+  String get autoBackupRowNotWorking => 'Tidak berfungsi';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty menyimpan sandaran yang disulitkan ke folder pilihan anda, setiap hari atau setiap minggu, apabila data anda berubah. Tanpa kata laluan anda, tiada sesiapa boleh membuka fail tersebut.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Dijeda selepas kunci penyulitan ditetapkan semula';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Sandaran yang sudah ada dalam folder masih menyimpan foto dan resit anda. Pulihkan salah satu dahulu jika anda memerlukannya: sandaran baharu akan menggantikan yang lama.';
+
+  @override
+  String get autoBackupResume => 'Teruskan sandaran';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Dijeda kerana Premium telah tamat';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Folder, kata laluan dan sandaran yang disimpan dikekalkan. Sandaran automatik bermula semula apabila anda memperbaharui Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle => 'Folder sandaran tidak dapat dicapai';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'Aplikasi tidak lagi mempunyai akses ke folder, atau folder telah dialih keluar. Pilih folder sekali lagi. Kata laluan anda kekal sama.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Tetapkan semula kata laluan sandaran';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Telefon ini tidak lagi menyimpan kunci sandaran automatik anda. Tetapkan kata laluan sekali lagi untuk meneruskan.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Sudah beberapa hari tiada sandaran dapat disimpan. Semak sama ada folder masih wujud dan mempunyai ruang kosong, kemudian sandarkan sekarang.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Sandaran terakhir tidak dapat disimpan. Aplikasi akan mencuba lagi dengan sendirinya.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Sandaran berada pada telefon ini sendiri';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Jika telefon hilang atau rosak, sandaran turut hilang. Pilih folder pada kad memori, atau folder yang diselaraskan oleh aplikasi lain ke awan, atau sekali-sekala simpan sandaran di tempat lain.';
+
+  @override
+  String autoBackupVersions(int count) {
+    return '$count sandaran dalam folder';
+  }
+
+  @override
+  String get autoBackupNow => 'Sandarkan sekarang';
+
+  @override
+  String get autoBackupRunning => 'Sedang menyandarkan…';
+
+  @override
+  String get autoBackupSaved => 'Sandaran disimpan';
+
+  @override
+  String get autoBackupUpToDate => 'Sudah yang terkini';
+
+  @override
+  String get autoBackupBusy =>
+      'Sandaran atau pemulihan lain sedang berjalan. Cuba lagi sebentar lagi.';
+
+  @override
+  String get autoBackupFailed => 'Sandaran tidak dapat disimpan';
+
+  @override
+  String get autoBackupOptions => 'Jadual dan kandungan';
+
+  @override
+  String get autoBackupFrequency => 'Kekerapan';
+
+  @override
+  String get autoBackupDaily => 'Setiap hari';
+
+  @override
+  String get autoBackupWeekly => 'Setiap minggu';
+
+  @override
+  String get autoBackupKeep => 'Bilangan sandaran disimpan';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Kira-kira $size setiap sandaran × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Folder dan kata laluan';
+
+  @override
+  String get autoBackupFolder => 'Folder';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Tukar folder?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Sandaran dalam folder semasa kekal di situ. Aplikasi menyimpan sandaran penuh ke folder baharu.';
+
+  @override
+  String get autoBackupChooseFolder => 'Pilih folder';
+
+  @override
+  String get autoBackupCheckPassword => 'Semak kata laluan';
+
+  @override
+  String get autoBackupCheckRight => 'Kata laluan betul';
+
+  @override
+  String get autoBackupCheckWrong => 'Ini bukan kata laluan sandaran';
+
+  @override
+  String get autoBackupChangePassword => 'Tukar kata laluan';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Kata laluan baharu digunakan untuk sandaran yang dibuat mulai sekarang. Sandaran yang sudah ada dalam folder masih dibuka dengan kata laluan lama.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Kata laluan ditukar';
+
+  @override
+  String get autoBackupOffTitle => 'Matikan sandaran automatik?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Sandaran yang disimpan kekal dalam folder. Untuk menghidupkannya semula, anda perlu menetapkan kata laluan dan memilih folder sekali lagi.';
+
+  @override
+  String get autoBackupOffConfirm => 'Matikan';
+
+  @override
+  String get autoBackupFolderHeading => 'Pilih tempat sandaran disimpan';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Cipta atau pilih folder tersendiri, contohnya Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Supaya selamat jika telefon hilang, pilih folder pada kad memori, atau folder yang diselaraskan oleh aplikasi lain ke awan.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Sandaran automatik disimpan pada telefon ini. Simpan satu lagi sandaran di tempat lain.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Tiada sandaran baharu disimpan sehingga anda menyemaknya.';
+
+  @override
+  String get autoBackupInvite => 'Hidupkan sandaran automatik';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Ralat sandaran automatik';
 }

@@ -74,6 +74,9 @@ dependencies:
   device_info_plus: ^13.3.0
   flutter_svg: ^2.5.0
   quick_actions: ^1.1.1
+  # Native code that a background job can reach (design section 6.6, #283).
+  backup_folder:
+    path: packages/backup_folder
 
 dev_dependencies:
   flutter_test:

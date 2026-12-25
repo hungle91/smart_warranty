@@ -29,4 +29,14 @@ class SettingsStore {
   Future<void> write(String key, String value) => _db
       .into(_db.settings)
       .insertOnConflictUpdate(SettingsCompanion.insert(key: key, value: value));
+
+  Future<Map<String, String>> readAll() => _db.readSettings();
+
+  /// All or nothing: values that belong together are never half written.
+  Future<void> writeAll(Map<String, String> values) =>
+      _db.transaction(() async {
+        for (final e in values.entries) {
+          await write(e.key, e.value);
+        }
+      });
 }

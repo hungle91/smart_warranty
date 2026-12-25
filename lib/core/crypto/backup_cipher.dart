@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 
+import 'backup_key.dart';
 import 'native_kdf.dart';
 
 sealed class BackupCipherException implements Exception {
@@ -65,7 +66,7 @@ class BackupCipher {
 
   static const _magic = [0x53, 0x57, 0x42, 0x4b, 0x01];
   static const _kdfPbkdf2 = 0x01;
-  static const _saltLength = 16;
+  static const _saltLength = BackupKey.saltLength;
   static const _prefixLength = 8;
   static const _tagLength = 16;
   static const _headerLength = 5 + 1 + 4 + _saltLength + _prefixLength;
@@ -115,17 +116,70 @@ class BackupCipher {
     return out;
   }
 
+  /// The key that [password] opens, under a new salt. A password with
+  /// characters outside ASCII is always keyed by Dart: the platform may read
+  /// such a password differently, and this key has to open on any platform
+  /// for as long as it is kept.
+  Future<BackupKey> deriveKey(String password) async {
+    final salt = _randomBytes(_saltLength);
+    final key = password.codeUnits.every((unit) => unit < 0x80)
+        ? (await _key(password, salt, iterations)).$1
+        : await _dartKey(password, salt, iterations);
+    return BackupKey(
+      bytes: Uint8List.fromList(await key.extractBytes()),
+      salt: salt,
+      iterations: iterations,
+    );
+  }
+
+  /// Whether [password] is the one [key] was made from.
+  Future<bool> opens(BackupKey key, String password) async {
+    final (made, native) = await _key(password, key.salt, key.iterations);
+    if (_same(await made.extractBytes(), key.bytes)) return true;
+    if (!native) return false;
+    final dart = await _dartKey(password, key.salt, key.iterations);
+    return _same(await dart.extractBytes(), key.bytes);
+  }
+
+  static bool _same(List<int> a, List<int> b) {
+    if (a.length != b.length) return false;
+    var difference = 0;
+    for (var i = 0; i < a.length; i++) {
+      difference |= a[i] ^ b[i];
+    }
+    return difference == 0;
+  }
+
   Stream<Uint8List> encrypt(Stream<List<int>> plain, String password) async* {
     final salt = _randomBytes(_saltLength);
+    final (key, _) = await _key(password, salt, iterations);
+    yield* _seal(plain, key, salt, iterations);
+  }
+
+  /// As [encrypt], under a key made earlier by [deriveKey], so no password is
+  /// needed. The header repeats that key's salt, and a new nonce prefix keeps
+  /// the files of one key apart.
+  Stream<Uint8List> encryptWithKey(Stream<List<int>> plain, BackupKey key) {
+    if (!key.isWellFormed || key.iterations > maxIterations) {
+      throw ArgumentError('not a backup key');
+    }
+    return _seal(plain, SecretKeyData(key.bytes), key.salt, key.iterations);
+  }
+
+  Stream<Uint8List> _seal(
+    Stream<List<int>> plain,
+    SecretKey key,
+    List<int> salt,
+    int rounds,
+  ) async* {
     final prefix = _randomBytes(_prefixLength);
     final header = Uint8List(_headerLength)
       ..setRange(0, 5, _magic)
       ..[5] = _kdfPbkdf2;
-    ByteData.sublistView(header).setUint32(6, iterations);
+    ByteData.sublistView(header).setUint32(6, rounds);
     header
       ..setRange(10, 10 + _saltLength, salt)
       ..setRange(10 + _saltLength, _headerLength, prefix);
-    final (key, _) = await _key(password, salt, iterations);
     yield header;
 
     var counter = 0;

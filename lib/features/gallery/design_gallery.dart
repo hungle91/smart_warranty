@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/l10n/app_localizations.dart';
@@ -124,6 +125,16 @@ class DesignGalleryPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
+          section(
+            'Dev tools',
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.tonal(
+                onPressed: () => context.push('/backup-folder-lab'),
+                child: const Text('Backup folder lab'),
+              ),
+            ),
+          ),
           section('ItemCard', GalleryItemCards(today: DateTime.now())),
           section('StatusBadge', const GalleryBadges()),
           section('WarrantyRing', const GalleryWarrantyRing()),

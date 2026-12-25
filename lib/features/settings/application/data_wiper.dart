@@ -10,6 +10,7 @@ class DataWiper {
     required this.tempDirs,
     required this.cancelNotifications,
     required this.cancelDailyJob,
+    required this.forgetAutoBackup,
     required this.closeDb,
     required this.deleteKey,
     this.dbName = 'db.sqlite',
@@ -21,6 +22,10 @@ class DataWiper {
   final List<Directory> tempDirs;
   final Future<void> Function() cancelNotifications;
   final Future<void> Function() cancelDailyJob;
+
+  /// Stops automatic backups, gives their folder back and removes their key.
+  /// The backups already in the folder are the user's and stay.
+  final Future<void> Function() forgetAutoBackup;
   final Future<void> Function() closeDb;
   final Future<void> Function() deleteKey;
   final String dbName;
@@ -30,6 +35,8 @@ class DataWiper {
   Future<bool> call() async {
     final notificationsGone = await _quiet(cancelNotifications);
     final jobGone = await _quiet(cancelDailyJob);
+    // Before the database goes: it says which folder to give back.
+    final autoBackupGone = await _quiet(forgetAutoBackup);
     final dbGone = await _quiet(() async {
       await closeDb();
       if (!await dataDir.exists()) return;
@@ -46,7 +53,7 @@ class DataWiper {
     for (final dir in tempDirs) {
       await _quiet(() => _deleteDir(dir));
     }
-    return dbGone && keyGone && notificationsGone && jobGone;
+    return dbGone && keyGone && notificationsGone && jobGone && autoBackupGone;
   }
 
   Future<void> _deleteDir(Directory dir) async {

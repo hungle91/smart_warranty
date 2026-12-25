@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_warranty/app/locale_resolver.dart';
+import 'package:smart_warranty/features/backup/domain/auto_backup.dart';
 
 const _dir = 'lib/app/l10n';
 
@@ -45,6 +46,16 @@ void main() {
       expect(
         arb['menuActionsFor'] as String,
         contains(arb['menuActions'] as String),
+        reason: tag,
+      );
+    }
+  });
+
+  test('the failing backup notice names the days the rule waits', () {
+    for (final tag in appLocaleTags) {
+      expect(
+        _load(tag)['notifAutoBackupBodyWaiting'] as String,
+        contains('${autoBackupAlertAfter.inDays}'),
         reason: tag,
       );
     }

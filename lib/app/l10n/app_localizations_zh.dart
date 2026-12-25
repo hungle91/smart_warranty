@@ -3412,6 +3412,185 @@ class AppLocalizationsZh extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item：$task';
   }
+
+  @override
+  String get notifAutoBackupTitle => '自动备份未在运行';
+
+  @override
+  String get notifAutoBackupBodyAction => '请打开应用，重新选择备份文件夹或输入备份密码。';
+
+  @override
+  String get notifAutoBackupBodyWaiting => '已有 3 天无法保存备份。请打开应用检查备份文件夹。';
+
+  @override
+  String get benefitAutoBackup => '自动备份，保留多个版本';
+
+  @override
+  String get autoBackupTitle => '自动备份';
+
+  @override
+  String get autoBackupRowOff => '自动将备份保存到你选择的文件夹';
+
+  @override
+  String get autoBackupRowPaused => '已暂停';
+
+  @override
+  String get autoBackupRowNotWorking => '未在运行';
+
+  @override
+  String get autoBackupIntro =>
+      '当数据发生变化时，Smart Warranty 会每天或每周将一份加密备份保存到你选择的文件夹。没有你的密码，任何人都无法打开这些文件。';
+
+  @override
+  String get autoBackupPausedTitle => '重置加密密钥后已暂停';
+
+  @override
+  String get autoBackupPausedBody =>
+      '文件夹中已有的备份仍保留着你的照片和收据。如有需要，请先恢复其中一份：新的备份会逐渐取代旧的备份。';
+
+  @override
+  String get autoBackupResume => '继续备份';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Premium 已结束，备份已暂停';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      '你的文件夹、密码和已保存的备份都会保留。续订 Premium 后，自动备份会重新开始。';
+
+  @override
+  String get autoBackupFolderLostTitle => '无法访问备份文件夹';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      '应用已无权访问该文件夹，或文件夹已被删除。请重新选择文件夹。你的密码保持不变。';
+
+  @override
+  String get autoBackupKeyLostTitle => '请重新设置备份密码';
+
+  @override
+  String get autoBackupKeyLostBody => '这部手机已不再保存自动备份的密钥。请重新设置密码以继续。';
+
+  @override
+  String get autoBackupFailingBody => '已有数天无法保存备份。请检查文件夹是否仍然存在并有可用空间，然后立即备份。';
+
+  @override
+  String get autoBackupRetrying => '上一次备份未能保存。应用会自动重试。';
+
+  @override
+  String get autoBackupOnDeviceTitle => '备份就保存在这部手机上';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      '如果手机丢失或损坏，备份也会一并丢失。请选择存储卡上的文件夹，或由其他应用同步到云端的文件夹，或者不时在别处另存一份备份。';
+
+  @override
+  String autoBackupVersions(int count) {
+    return '文件夹中有 $count 份备份';
+  }
+
+  @override
+  String get autoBackupNow => '立即备份';
+
+  @override
+  String get autoBackupRunning => '正在备份…';
+
+  @override
+  String get autoBackupSaved => '备份已保存';
+
+  @override
+  String get autoBackupUpToDate => '已是最新';
+
+  @override
+  String get autoBackupBusy => '另一项备份或恢复正在进行。请稍后重试。';
+
+  @override
+  String get autoBackupFailed => '备份未能保存';
+
+  @override
+  String get autoBackupOptions => '计划和内容';
+
+  @override
+  String get autoBackupFrequency => '频率';
+
+  @override
+  String get autoBackupDaily => '每天';
+
+  @override
+  String get autoBackupWeekly => '每周';
+
+  @override
+  String get autoBackupKeep => '保留的备份数量';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return '每份约 $size × $count 份';
+  }
+
+  @override
+  String get autoBackupFolderSection => '文件夹和密码';
+
+  @override
+  String get autoBackupFolder => '文件夹';
+
+  @override
+  String get autoBackupChangeFolderTitle => '要更改文件夹吗？';
+
+  @override
+  String get autoBackupChangeFolderBody => '当前文件夹中的备份会留在原处。应用会在新文件夹中保存一份完整备份。';
+
+  @override
+  String get autoBackupChooseFolder => '选择文件夹';
+
+  @override
+  String get autoBackupCheckPassword => '检查密码';
+
+  @override
+  String get autoBackupCheckRight => '密码正确';
+
+  @override
+  String get autoBackupCheckWrong => '这不是备份密码';
+
+  @override
+  String get autoBackupChangePassword => '更改密码';
+
+  @override
+  String get autoBackupChangePasswordNote => '新密码用于从现在起创建的备份。文件夹中已有的备份仍用旧密码打开。';
+
+  @override
+  String get autoBackupPasswordChanged => '密码已更改';
+
+  @override
+  String get autoBackupOffTitle => '要关闭自动备份吗？';
+
+  @override
+  String get autoBackupOffBody => '已保存的备份会留在文件夹中。再次开启时，需要重新设置密码并选择文件夹。';
+
+  @override
+  String get autoBackupOffConfirm => '关闭';
+
+  @override
+  String get autoBackupFolderHeading => '选择备份的保存位置';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      '请创建或选择一个专用文件夹，例如 Documents/SmartWarranty。';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      '为了在手机丢失时仍然安全，请选择存储卡上的文件夹，或由其他应用同步到云端的文件夹。';
+
+  @override
+  String get backupBannerBodyOnDevice => '自动备份保存在这部手机上。请在别处再保存一份备份。';
+
+  @override
+  String get autoBackupNoticeBody => '在你查看之前，不会保存新的备份。';
+
+  @override
+  String get autoBackupInvite => '开启自动备份';
+
+  @override
+  String get diagnosticsAutoBackupError => '自动备份错误';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6834,4 +7013,184 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String calendarTaskTitle(String item, String task) {
     return '$item：$task';
   }
+
+  @override
+  String get notifAutoBackupTitle => '自動備份未在執行';
+
+  @override
+  String get notifAutoBackupBodyAction => '請開啟應用程式，重新選擇備份資料夾或輸入備份密碼。';
+
+  @override
+  String get notifAutoBackupBodyWaiting => '已有 3 天無法儲存備份。請開啟應用程式檢查備份資料夾。';
+
+  @override
+  String get benefitAutoBackup => '自動備份，保留多個版本';
+
+  @override
+  String get autoBackupTitle => '自動備份';
+
+  @override
+  String get autoBackupRowOff => '自動將備份儲存到您選擇的資料夾';
+
+  @override
+  String get autoBackupRowPaused => '已暫停';
+
+  @override
+  String get autoBackupRowNotWorking => '未在執行';
+
+  @override
+  String get autoBackupIntro =>
+      '當資料有變更時，Smart Warranty 會每天或每週將一份加密備份儲存到您選擇的資料夾。沒有您的密碼，任何人都無法開啟這些檔案。';
+
+  @override
+  String get autoBackupPausedTitle => '重設加密金鑰後已暫停';
+
+  @override
+  String get autoBackupPausedBody =>
+      '資料夾中現有的備份仍保留著您的相片和收據。如有需要，請先還原其中一份：新的備份會逐漸取代舊的備份。';
+
+  @override
+  String get autoBackupResume => '繼續備份';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Premium 已結束，備份已暫停';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      '您的資料夾、密碼和已儲存的備份都會保留。續訂 Premium 後，自動備份會重新開始。';
+
+  @override
+  String get autoBackupFolderLostTitle => '無法存取備份資料夾';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      '應用程式已無權存取該資料夾，或資料夾已被刪除。請重新選擇資料夾。您的密碼維持不變。';
+
+  @override
+  String get autoBackupKeyLostTitle => '請重新設定備份密碼';
+
+  @override
+  String get autoBackupKeyLostBody => '這支手機已不再保存自動備份的金鑰。請重新設定密碼以繼續。';
+
+  @override
+  String get autoBackupFailingBody => '已有數天無法儲存備份。請確認資料夾仍然存在且有可用空間，然後立即備份。';
+
+  @override
+  String get autoBackupRetrying => '上一次備份未能儲存。應用程式會自動重試。';
+
+  @override
+  String get autoBackupOnDeviceTitle => '備份就存放在這支手機上';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      '如果手機遺失或損壞，備份也會一併消失。請選擇記憶卡上的資料夾，或由其他應用程式同步到雲端的資料夾，或者不時在別處另存一份備份。';
+
+  @override
+  String autoBackupVersions(int count) {
+    return '資料夾中有 $count 份備份';
+  }
+
+  @override
+  String get autoBackupNow => '立即備份';
+
+  @override
+  String get autoBackupRunning => '正在備份…';
+
+  @override
+  String get autoBackupSaved => '備份已儲存';
+
+  @override
+  String get autoBackupUpToDate => '已是最新';
+
+  @override
+  String get autoBackupBusy => '另一項備份或還原正在進行。請稍後再試。';
+
+  @override
+  String get autoBackupFailed => '備份未能儲存';
+
+  @override
+  String get autoBackupOptions => '排程與內容';
+
+  @override
+  String get autoBackupFrequency => '頻率';
+
+  @override
+  String get autoBackupDaily => '每天';
+
+  @override
+  String get autoBackupWeekly => '每週';
+
+  @override
+  String get autoBackupKeep => '保留的備份數量';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return '每份約 $size × $count 份';
+  }
+
+  @override
+  String get autoBackupFolderSection => '資料夾與密碼';
+
+  @override
+  String get autoBackupFolder => '資料夾';
+
+  @override
+  String get autoBackupChangeFolderTitle => '要變更資料夾嗎？';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      '目前資料夾中的備份會留在原處。應用程式會在新資料夾中儲存一份完整備份。';
+
+  @override
+  String get autoBackupChooseFolder => '選擇資料夾';
+
+  @override
+  String get autoBackupCheckPassword => '檢查密碼';
+
+  @override
+  String get autoBackupCheckRight => '密碼正確';
+
+  @override
+  String get autoBackupCheckWrong => '這不是備份密碼';
+
+  @override
+  String get autoBackupChangePassword => '變更密碼';
+
+  @override
+  String get autoBackupChangePasswordNote => '新密碼用於從現在起建立的備份。資料夾中現有的備份仍以舊密碼開啟。';
+
+  @override
+  String get autoBackupPasswordChanged => '密碼已變更';
+
+  @override
+  String get autoBackupOffTitle => '要關閉自動備份嗎？';
+
+  @override
+  String get autoBackupOffBody => '已儲存的備份會留在資料夾中。再次開啟時，需要重新設定密碼並選擇資料夾。';
+
+  @override
+  String get autoBackupOffConfirm => '關閉';
+
+  @override
+  String get autoBackupFolderHeading => '選擇備份的儲存位置';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      '請建立或選擇一個專用資料夾，例如 Documents/SmartWarranty。';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      '為了在手機遺失時仍然安全，請選擇記憶卡上的資料夾，或由其他應用程式同步到雲端的資料夾。';
+
+  @override
+  String get backupBannerBodyOnDevice => '自動備份存放在這支手機上。請在別處再儲存一份備份。';
+
+  @override
+  String get autoBackupNoticeBody => '在您查看之前，不會儲存新的備份。';
+
+  @override
+  String get autoBackupInvite => '開啟自動備份';
+
+  @override
+  String get diagnosticsAutoBackupError => '自動備份錯誤';
 }

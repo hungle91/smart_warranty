@@ -14,6 +14,11 @@ import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/entitlements/purchases_gateway.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/core/utils/result.dart';
+import 'package:smart_warranty/features/backup/domain/auto_backup.dart';
+import 'package:smart_warranty/features/backup/domain/backup_folder.dart';
+import 'package:smart_warranty/features/backup/presentation/auto_backup_page.dart';
+import 'package:smart_warranty/features/backup/providers.dart';
+import 'package:smart_warranty/features/entitlements/providers.dart';
 import 'package:smart_warranty/features/csv/domain/csv_file_picker.dart';
 import 'package:smart_warranty/features/csv/presentation/csv_import_page.dart';
 import 'package:smart_warranty/features/csv/providers.dart';
@@ -128,6 +133,47 @@ Widget paywallScreen({Brightness brightness = Brightness.light}) {
       brightness: brightness,
       home: const PaywallPage(reason: BlockReason.ocrLimit),
     ),
+  );
+}
+
+/// Automatic backups turned on, into a folder on the phone itself, which is
+/// the state with the most on the page.
+Widget autoBackupScreen({Brightness brightness = Brightness.light}) {
+  final now = DateTime(2026, 6, 15, 9);
+  final settings = FakeSettingsStore()
+    ..written.addAll(
+      const AutoBackupConfig(
+        enabled: true,
+        folder: BackupFolderInfo(
+          token: 'folder',
+          name: 'SmartWarranty',
+          place: BackupPlace.device,
+        ),
+        installTag: 'k3x9',
+      ).toMap(),
+    )
+    ..written.addAll(
+      const AutoBackupState()
+          .succeeded(
+            at: now.subtract(const Duration(days: 2)),
+            digest: 'digest',
+            bytes: 5 * 1024 * 1024,
+            versions: 3,
+          )
+          .toMap(),
+    );
+  return ProviderScope(
+    overrides: [
+      settingsStoreProvider.overrideWithValue(settings),
+      clockProvider.overrideWithValue(() => now),
+      featureGateProvider.overrideWithValue(
+        (feature, {itemId}) async => const Allowed(),
+      ),
+      autoBackupEstimateProvider.overrideWith(
+        (ref, thumbnailsOnly) async => (thumbnailsOnly ? 2 : 12) * 1024 * 1024,
+      ),
+    ],
+    child: goldenApp(brightness: brightness, home: const AutoBackupPage()),
   );
 }
 

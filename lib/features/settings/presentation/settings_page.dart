@@ -10,6 +10,8 @@ import '../../../core/entitlements/providers.dart';
 import '../../../core/env.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../backup/application/auto_backup_controller.dart';
+import '../../backup/presentation/auto_backup_page.dart';
 import '../../backup/presentation/backup_widgets.dart';
 import '../../backup/providers.dart';
 import '../../csv/presentation/csv_export_page.dart';
@@ -222,6 +224,20 @@ class _DataGroup extends ConsumerWidget {
               subtitle: unavailable ?? backupSub,
               enabled: !openFailed,
               onTap: () => context.push('/backup'),
+            ),
+            SettingsRow(
+              icon: AppIcons.clockCounterClockwise,
+              title: l.autoBackupTitle,
+              subtitle:
+                  unavailable ??
+                  autoBackupSummary(
+                    l,
+                    ref.watch(autoBackupProvider).value,
+                    ref.read(clockProvider)(),
+                  ),
+              enabled: !openFailed,
+              trailing: free ? const ProBadge() : null,
+              onTap: () => openAutoBackup(context, ref),
             ),
             SettingsRow(
               icon: AppIcons.downloadSimple,

@@ -3560,4 +3560,209 @@ class AppLocalizationsRu extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle =>
+      'Автоматическое резервное копирование не работает';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Откройте приложение, чтобы заново выбрать папку для резервных копий или ввести пароль резервной копии.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Уже 3 дня не удаётся сохранить резервную копию. Откройте приложение, чтобы проверить папку для резервных копий.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Автоматические резервные копии, несколько версий';
+
+  @override
+  String get autoBackupTitle => 'Автоматическое резервное копирование';
+
+  @override
+  String get autoBackupRowOff => 'Само сохраняет копии в выбранную вами папку';
+
+  @override
+  String get autoBackupRowPaused => 'Приостановлено';
+
+  @override
+  String get autoBackupRowNotWorking => 'Не работает';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty сохраняет зашифрованную резервную копию в выбранную вами папку, раз в день или раз в неделю, когда данные изменились. Без вашего пароля никто не откроет эти файлы.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Приостановлено после сброса ключа шифрования';
+
+  @override
+  String get autoBackupPausedBody =>
+      'В копиях, которые уже лежат в папке, ваши фото и чеки сохранились. Если они нужны, сначала восстановите одну из них: новые копии постепенно вытеснят старые.';
+
+  @override
+  String get autoBackupResume => 'Продолжить копирование';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Приостановлено: срок Premium истёк';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Папка, пароль и сохранённые копии остаются. Автоматическое копирование возобновится, когда вы продлите Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle => 'Нет доступа к папке резервных копий';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'У приложения больше нет доступа к папке, или папка удалена. Выберите папку заново. Пароль остаётся прежним.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Задайте пароль резервной копии заново';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'На этом телефоне больше нет ключа автоматических резервных копий. Задайте пароль заново, чтобы продолжить.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Уже несколько дней не удаётся сохранить резервную копию. Проверьте, что папка на месте и в ней есть свободное место, затем создайте копию сейчас.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Последнюю копию не удалось сохранить. Приложение повторит попытку само.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'Резервные копии лежат на этом же телефоне';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Если телефон потеряется или сломается, они пропадут вместе с ним. Выберите папку на карте памяти или папку, которую другое приложение синхронизирует с облаком, либо время от времени сохраняйте копию в другом месте.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count копии в папке',
+      many: '$count копий в папке',
+      few: '$count копии в папке',
+      one: '$count копия в папке',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Создать копию сейчас';
+
+  @override
+  String get autoBackupRunning => 'Создание копии…';
+
+  @override
+  String get autoBackupSaved => 'Копия сохранена';
+
+  @override
+  String get autoBackupUpToDate => 'Копия уже актуальна';
+
+  @override
+  String get autoBackupBusy =>
+      'Сейчас идёт другое копирование или восстановление. Повторите попытку чуть позже.';
+
+  @override
+  String get autoBackupFailed => 'Не удалось сохранить копию';
+
+  @override
+  String get autoBackupOptions => 'Расписание и содержимое';
+
+  @override
+  String get autoBackupFrequency => 'Как часто';
+
+  @override
+  String get autoBackupDaily => 'Каждый день';
+
+  @override
+  String get autoBackupWeekly => 'Каждую неделю';
+
+  @override
+  String get autoBackupKeep => 'Сколько копий хранить';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Примерно $size на копию × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Папка и пароль';
+
+  @override
+  String get autoBackupFolder => 'Папка';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Сменить папку?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Копии в текущей папке останутся там. Приложение сохранит полную копию в новую папку.';
+
+  @override
+  String get autoBackupChooseFolder => 'Выбрать папку';
+
+  @override
+  String get autoBackupCheckPassword => 'Проверить пароль';
+
+  @override
+  String get autoBackupCheckRight => 'Пароль верный';
+
+  @override
+  String get autoBackupCheckWrong => 'Это не пароль резервной копии';
+
+  @override
+  String get autoBackupChangePassword => 'Сменить пароль';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Новый пароль действует для копий, которые создаются с этого момента. Копии, уже лежащие в папке, по-прежнему открываются старым паролем.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Пароль изменён';
+
+  @override
+  String get autoBackupOffTitle =>
+      'Отключить автоматическое резервное копирование?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Сохранённые копии останутся в папке. Чтобы включить его снова, нужно будет ещё раз задать пароль и выбрать папку.';
+
+  @override
+  String get autoBackupOffConfirm => 'Отключить';
+
+  @override
+  String get autoBackupFolderHeading => 'Выберите, куда сохранять копии';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Создайте или выберите отдельную папку, например Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Чтобы копии пережили потерю телефона, выберите папку на карте памяти или папку, которую другое приложение синхронизирует с облаком.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Автоматические резервные копии сохраняются на этом телефоне. Сохраните ещё одну копию в другом месте.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Новые копии не сохраняются, пока вы не проверите настройки.';
+
+  @override
+  String get autoBackupInvite =>
+      'Включить автоматическое резервное копирование';
+
+  @override
+  String get diagnosticsAutoBackupError =>
+      'Ошибка автоматического резервного копирования';
 }

@@ -17,7 +17,7 @@ void main() {
       expect(benefitsFor(null), [
         Benefit.pdfReport,
         Benefit.items,
-        Benefit.backup,
+        Benefit.autoBackup,
         Benefit.appLock,
         Benefit.ocr,
       ]);
@@ -37,6 +37,11 @@ void main() {
         Benefit.attachments,
       );
       expect(benefitsFor(BlockReason.csvExport).first, Benefit.csv);
+      // Full backups left the default list to automatic ones.
+      expect(benefitsFor(BlockReason.backupFull), hasLength(6));
+      expect(benefitsFor(BlockReason.backupFull).first, Benefit.backup);
+      expect(benefitsFor(BlockReason.autoBackup), hasLength(5));
+      expect(benefitsFor(BlockReason.autoBackup).first, Benefit.autoBackup);
       expect(benefitsFor(BlockReason.valueBreakdown).first, Benefit.breakdown);
     });
   });

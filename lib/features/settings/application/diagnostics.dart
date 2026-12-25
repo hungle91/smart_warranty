@@ -7,6 +7,8 @@ import '../../../core/error_stamp.dart';
 export '../../../core/error_stamp.dart' show ErrorStamp;
 import '../../../core/providers.dart';
 import '../../../core/settings_store.dart';
+import '../../backup/domain/auto_backup.dart';
+import '../../backup/providers.dart';
 import '../../reminders/data/settings_schedule_ledger.dart';
 
 /// Root folder of the database and attachments; null in tests.
@@ -22,6 +24,7 @@ class Diagnostics {
     required this.scheduledReminders,
     required this.lastSchedulerError,
     required this.lastAppError,
+    this.autoBackupError,
     required this.dataBytes,
   });
 
@@ -30,6 +33,9 @@ class Diagnostics {
   /// Null when nothing failed.
   final ErrorStamp? lastSchedulerError;
   final ErrorStamp? lastAppError;
+
+  /// What automatic backups are failing on now, since when.
+  final ErrorStamp? autoBackupError;
   final int dataBytes;
 }
 
@@ -48,12 +54,21 @@ final diagnosticsProvider = FutureProvider.autoDispose<Diagnostics>((
   final db = ref.watch(appDatabaseProvider);
   final scheduled = await SettingsScheduleLedger(db).read();
   final store = ref.read(settingsStoreProvider);
+  final backups = (await ref.read(autoBackupStoreProvider).read()).state;
   return Diagnostics(
     scheduledReminders: scheduled.length,
     lastSchedulerError: parseErrorStamp(
       await store.read(lastSchedulerErrorKey),
     ),
     lastAppError: parseErrorStamp(await store.read(lastAppErrorKey)),
+    // The kind of failure only: its message can hold the folder's address.
+    autoBackupError: switch (backups) {
+      AutoBackupState(:final failingSince?, :final problem?, :final detail) => (
+        at: failingSince.toLocal(),
+        type: '${problem.name}, ${detail.split(':').first}',
+      ),
+      _ => null,
+    },
     dataBytes: await directorySize(ref.read(appDataDirProvider)),
   );
 });

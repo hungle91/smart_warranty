@@ -10,12 +10,13 @@ enum Benefit {
   csv,
   breakdown,
   maintenance,
+  autoBackup,
 }
 
 const _defaultBenefits = [
   Benefit.pdfReport,
   Benefit.items,
-  Benefit.backup,
+  Benefit.autoBackup,
   Benefit.appLock,
   Benefit.ocr,
 ];
@@ -30,6 +31,7 @@ Benefit _forReason(BlockReason reason) => switch (reason) {
   BlockReason.appLock => Benefit.appLock,
   BlockReason.valueBreakdown => Benefit.breakdown,
   BlockReason.maintenanceLimit => Benefit.maintenance,
+  BlockReason.autoBackup => Benefit.autoBackup,
 };
 
 /// The benefit behind the reason that opened the paywall comes first.

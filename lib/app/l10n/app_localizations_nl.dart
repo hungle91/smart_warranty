@@ -3624,4 +3624,205 @@ class AppLocalizationsNl extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Automatische back-up werkt niet';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Open de app om de back-upmap opnieuw te kiezen of het back-upwachtwoord in te voeren.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Er kon 3 dagen geen back-up worden opgeslagen. Open de app om de back-upmap te controleren.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Automatische back-ups, meerdere versies bewaard';
+
+  @override
+  String get autoBackupTitle => 'Automatische back-up';
+
+  @override
+  String get autoBackupRowOff =>
+      'Slaat zelf back-ups op in een map die je kiest';
+
+  @override
+  String get autoBackupRowPaused => 'Gepauzeerd';
+
+  @override
+  String get autoBackupRowNotWorking => 'Werkt niet';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty slaat dagelijks of wekelijks een versleutelde back-up op in een map die je kiest, wanneer je gegevens zijn veranderd. Zonder je wachtwoord kan niemand de bestanden openen.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Gepauzeerd nadat de versleutelingssleutel opnieuw is ingesteld';
+
+  @override
+  String get autoBackupPausedBody =>
+      'De back-ups die al in de map staan, bevatten je foto’s en bonnen nog. Herstel er eerst een als je ze nodig hebt: nieuwe back-ups verdringen de oude.';
+
+  @override
+  String get autoBackupResume => 'Doorgaan met back-ups';
+
+  @override
+  String get autoBackupNoPremiumTitle =>
+      'Gepauzeerd omdat Premium is afgelopen';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Je map, je wachtwoord en de opgeslagen back-ups blijven bewaard. Automatische back-ups gaan weer verder zodra je Premium verlengt.';
+
+  @override
+  String get autoBackupFolderLostTitle => 'De back-upmap is niet bereikbaar';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'De app heeft geen toegang meer tot de map, of de map is verwijderd. Kies opnieuw een map. Je wachtwoord blijft hetzelfde.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Stel het back-upwachtwoord opnieuw in';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Deze telefoon heeft de sleutel van je automatische back-ups niet meer. Stel het wachtwoord opnieuw in om door te gaan.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Er kon al een aantal dagen geen back-up worden opgeslagen. Controleer of de map nog bestaat en vrije ruimte heeft, en maak dan nu een back-up.';
+
+  @override
+  String get autoBackupRetrying =>
+      'De laatste back-up kon niet worden opgeslagen. De app probeert het vanzelf opnieuw.';
+
+  @override
+  String get autoBackupOnDeviceTitle =>
+      'De back-ups staan op deze telefoon zelf';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Raakt de telefoon kwijt of gaat hij kapot, dan ben je ze ook kwijt. Kies een map op een geheugenkaart, of een map die een andere app met de cloud synchroniseert, of sla af en toe ergens anders een back-up op.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count back-ups in de map',
+      one: '1 back-up in de map',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Nu back-up maken';
+
+  @override
+  String get autoBackupRunning => 'Back-up wordt gemaakt…';
+
+  @override
+  String get autoBackupSaved => 'Back-up opgeslagen';
+
+  @override
+  String get autoBackupUpToDate => 'Al bijgewerkt';
+
+  @override
+  String get autoBackupBusy =>
+      'Er loopt al een andere back-up of herstelactie. Probeer het zo meteen opnieuw.';
+
+  @override
+  String get autoBackupFailed => 'De back-up kon niet worden opgeslagen';
+
+  @override
+  String get autoBackupOptions => 'Schema en inhoud';
+
+  @override
+  String get autoBackupFrequency => 'Hoe vaak';
+
+  @override
+  String get autoBackupDaily => 'Dagelijks';
+
+  @override
+  String get autoBackupWeekly => 'Wekelijks';
+
+  @override
+  String get autoBackupKeep => 'Back-ups om te bewaren';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Ongeveer $size per back-up × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Map en wachtwoord';
+
+  @override
+  String get autoBackupFolder => 'Map';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Map wijzigen?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'De back-ups in de huidige map blijven daar staan. De app slaat een volledige back-up op in de nieuwe map.';
+
+  @override
+  String get autoBackupChooseFolder => 'Map kiezen';
+
+  @override
+  String get autoBackupCheckPassword => 'Wachtwoord controleren';
+
+  @override
+  String get autoBackupCheckRight => 'Het wachtwoord klopt';
+
+  @override
+  String get autoBackupCheckWrong => 'Dit is niet het back-upwachtwoord';
+
+  @override
+  String get autoBackupChangePassword => 'Wachtwoord wijzigen';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Het nieuwe wachtwoord geldt voor de back-ups vanaf nu. De back-ups die al in de map staan, open je nog met het oude wachtwoord.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Wachtwoord gewijzigd';
+
+  @override
+  String get autoBackupOffTitle => 'Automatische back-up uitzetten?';
+
+  @override
+  String get autoBackupOffBody =>
+      'De opgeslagen back-ups blijven in de map staan. Om het weer aan te zetten, stel je opnieuw een wachtwoord in en kies je een map.';
+
+  @override
+  String get autoBackupOffConfirm => 'Uitzetten';
+
+  @override
+  String get autoBackupFolderHeading => 'Kies waar de back-ups komen';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Maak of kies een eigen map, bijvoorbeeld Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Kies een map op een geheugenkaart, of een map die een andere app met de cloud synchroniseert. Dan ben je veilig als de telefoon kwijtraakt.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'De automatische back-ups staan op deze telefoon. Sla nog een back-up ergens anders op.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Er worden geen nieuwe back-ups opgeslagen tot je ernaar kijkt.';
+
+  @override
+  String get autoBackupInvite => 'Automatische back-up aanzetten';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Fout bij automatische back-up';
 }

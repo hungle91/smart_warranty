@@ -49,6 +49,8 @@ import 'features/reminders/background_task.dart';
 import 'features/reminders/data/drift_reminder_sync.dart';
 import 'features/reminders/notification_background.dart';
 import 'features/reminders/notification_wiring.dart';
+import 'features/backup/application/auto_backup_controller.dart';
+import 'features/backup/domain/auto_backup.dart';
 import 'features/backup/providers.dart';
 import 'features/reminders/providers.dart';
 import 'features/shortcuts/data/quick_actions_gateway.dart';
@@ -189,21 +191,75 @@ Future<void> bootstrap() async {
   final reschedule = rescheduleOf(dbFailure, scheduler.run);
   reminderSync.onSynced = reschedule;
   // Other isolates write reminders and items, which streams cannot see.
-  void refreshFromOtherIsolates() => db.notifyUpdates({
-    TableUpdate.onTable(db.reminders),
-    TableUpdate.onTable(db.items),
-  });
+  // A backup made in the background changes what the app says of them. Set
+  // once the providers exist: a signal can come before that.
+  void Function()? refreshAutoBackup;
+  void refreshFromOtherIsolates() {
+    db.notifyUpdates({
+      TableUpdate.onTable(db.reminders),
+      TableUpdate.onTable(db.items),
+    });
+    refreshAutoBackup?.call();
+  }
+
   listenForDbChanges(refreshFromOtherIsolates);
-  WidgetsBinding.instance.addObserver(
-    _ResumeObserver(() async {
-      await entitlements.refresh();
-      try {
-        refreshFromOtherIsolates();
-        await reschedule();
-      } on Object {
-        // The next sync or the daily job schedules again.
+  // Automatic backups (design section 6.6). A run is asked for whenever the
+  // app is left. The system may put that off for long, or never run it, so a
+  // backup that is due is also made here while the app is open, at most once
+  // an hour: finding nothing new still means reading everything.
+  DateTime? autoBackupTried;
+  Future<void> backUpIfDue() async {
+    final now = DateTime.now();
+    final tried = autoBackupTried;
+    if (dbFailure != null ||
+        (tried != null && now.difference(tried) < const Duration(hours: 1))) {
+      return;
+    }
+    autoBackupTried = now;
+    try {
+      final outcome = await container.read(autoBackupRunnerProvider).run();
+      // Data that needs no new backup may still end a run of failures.
+      if (outcome case AutoBackupSkipped(:final reason)
+          when reason != AutoBackupSkip.unchanged) {
+        return;
       }
-    }),
+      container.invalidate(autoBackupProvider);
+      container.invalidate(lastBackupAtProvider);
+      await reschedule();
+    } on Object catch (e) {
+      recordAppError(e);
+    }
+  }
+
+  Future<void> askForAutoBackup() async {
+    if (dbFailure != null) return;
+    try {
+      if (await settingsStore.read(AutoBackupConfig.enabledKey) == 'true') {
+        await container.read(autoBackupTriggerProvider).request();
+      }
+    } on Object {
+      // The daily job asks again.
+    }
+  }
+
+  WidgetsBinding.instance.addObserver(
+    _LifecycleObserver(
+      onResume: () async {
+        await entitlements.refresh();
+        try {
+          refreshFromOtherIsolates();
+          await reschedule();
+        } on Object {
+          // The next sync or the daily job schedules again.
+        }
+        await backUpIfDue();
+      },
+      onPause: askForAutoBackup,
+    ),
+  );
+  // After the first screens have settled: it reads every item.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => Future<void>.delayed(const Duration(seconds: 5), backUpIfDue),
   );
   WidgetsBinding.instance.addPostFrameCallback((_) => entitlements.init());
   WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -332,6 +388,7 @@ Future<void> bootstrap() async {
       shortcutGatewayProvider.overrideWithValue(shortcuts),
     ],
   );
+  refreshAutoBackup = () => container.invalidate(autoBackupProvider);
   runApp(
     UncontrolledProviderScope(
       container: container,
@@ -433,13 +490,15 @@ class DebugPremiumGateway implements PurchasesGateway {
       Purchased(const PremiumSnapshot(isPremium: true));
 }
 
-class _ResumeObserver with WidgetsBindingObserver {
-  _ResumeObserver(this._onResume);
+class _LifecycleObserver with WidgetsBindingObserver {
+  _LifecycleObserver({required this.onResume, required this.onPause});
 
-  final Future<void> Function() _onResume;
+  final Future<void> Function() onResume;
+  final Future<void> Function() onPause;
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _onResume();
+    if (state == AppLifecycleState.resumed) onResume();
+    if (state == AppLifecycleState.paused) onPause();
   }
 }

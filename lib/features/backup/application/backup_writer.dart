@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:path/path.dart' as p;
 
 import '../../../core/crypto/backup_cipher.dart';
+import '../../../core/crypto/backup_key.dart';
 import '../../../core/crypto/native_kdf.dart';
 import '../../../core/files/device_storage.dart';
 import '../../../core/utils/clock.dart';
@@ -50,17 +51,26 @@ class BackupWriter {
   }
 
   BackupJob start(String password, BackupOptions options) {
-    final job = _Job(this, password, options);
+    final job = _Job(this, options, password: password);
+    job._run();
+    return job;
+  }
+
+  /// A backup under a key made earlier from the password, for when nobody is
+  /// there to type it. The password that made [key] opens the file.
+  BackupJob startWithKey(BackupKey key, BackupOptions options) {
+    final job = _Job(this, options, key: key);
     job._run();
     return job;
   }
 }
 
 class _Job implements BackupJob {
-  _Job(this._writer, this._password, this._options);
+  _Job(this._writer, this._options, {this._password, this._key});
 
   final BackupWriter _writer;
-  final String _password;
+  final String? _password;
+  final BackupKey? _key;
   final BackupOptions _options;
   final _events = StreamController<BackupEvent>();
   final _inbox = IsolateInbox();
@@ -138,7 +148,8 @@ class _Job implements BackupJob {
   Future<void> _execute() async {
     final w = _writer;
     if (w.openFailure case final failure?) return _end(BackupFailed(failure));
-    final tooShort = checkBackupPassword(_password);
+    final password = _password;
+    final tooShort = password == null ? null : checkBackupPassword(password);
     if (tooShort != null) return _end(BackupFailed(tooShort));
 
     final read = await w.source.read(_options);
@@ -191,6 +202,7 @@ class _Job implements BackupJob {
         backupIsolateMain,
         BackupInit(
           password: _password,
+          key: _key,
           iterations: w.iterations,
           outputPath: _path!,
           createdAt: now,

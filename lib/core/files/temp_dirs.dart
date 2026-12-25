@@ -5,13 +5,14 @@ import 'package:path_provider/path_provider.dart';
 
 /// Folders under the temp directory that may hold decrypted or exported
 /// copies: shared attachments, report PDFs and CSVs, backups, restore ZIPs,
-/// OCR input, files shared from other apps, and the copies `share_plus` and
-/// `file_picker` make.
+/// OCR input, files shared from other apps, the copies `share_plus` and
+/// `file_picker` make, and the automatic backup on its way to its folder.
 class TempDirs {
   TempDirs(this.root)
     : attachmentCache = Directory(p.join(root.path, 'attachment_cache')),
       exports = Directory(p.join(root.path, 'exports')),
       backups = Directory(p.join(root.path, 'backups')),
+      autoBackup = Directory(p.join(root.path, 'auto_backup')),
       restore = Directory(p.join(root.path, 'restore')),
       ocr = Directory(p.join(root.path, 'ocr')),
       sharePlus = Directory(p.join(root.path, 'share_plus')),
@@ -25,6 +26,9 @@ class TempDirs {
   final Directory attachmentCache;
   final Directory exports;
   final Directory backups;
+
+  /// Written by a run that may be a background job, while the app starts.
+  final Directory autoBackup;
   final Directory restore;
   final Directory ocr;
   final Directory sharePlus;
@@ -37,6 +41,7 @@ class TempDirs {
     attachmentCache,
     exports,
     backups,
+    autoBackup,
     restore,
     ocr,
     sharePlus,
@@ -45,14 +50,16 @@ class TempDirs {
   ];
 
   /// Nothing of a previous process is still in use, except a camera photo
-  /// that `retrieveLostData` may still hand back and shared files the user has
-  /// not decided on.
+  /// that `retrieveLostData` may still hand back, shared files the user has
+  /// not decided on, and an automatic backup that a background job is
+  /// writing right now.
   Future<void> cleanOnStart(DateTime now) async {
     for (final dir in all) {
-      if (dir != sharedIn) await cleanDir(dir);
+      if (dir != sharedIn && dir != autoBackup) await cleanDir(dir);
     }
     await cleanDir(sharedIn, where: (n) => n.startsWith(claimedSharePrefix));
     await cleanDir(sharedIn, olderThan: now.subtract(sharedFilesMaxAge));
+    await cleanDir(autoBackup, olderThan: now.subtract(staleTempAge));
     await _cleanPickerCopies(now);
   }
 

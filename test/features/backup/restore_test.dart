@@ -647,6 +647,38 @@ void main() {
     await session.dispose();
   });
 
+  test(
+    'a backup written under a kept key restores with its password',
+    () async {
+      final washer = await source.add('Washer', serial: 'SN-SECRET-9');
+      await source.attach(_a1, washer.id, sampleJpg());
+      final key = await BackupCipher(iterations: 1000).deriveKey(_password);
+      // The writer's own iteration count plays no part: the key brings its own.
+      final events = await BackupWriter(
+        source: DriftBackupSource(
+          source.db,
+          Ok(source.crypto),
+          Ok(source.store),
+        ),
+        dir: Directory('${work.path}/backups'),
+        storage: _Storage(),
+        clock: () => now,
+      ).startWithKey(key, const BackupOptions()).events.toList();
+      final file = File((events.last as BackupReady).path);
+
+      final summary = await restore(file);
+
+      expect([summary.added, summary.replaced, summary.skipped], [1, 0, 0]);
+      final back = (await target.items.get(washer.id) as Ok<Item>).value;
+      expect(back.serial, 'SN-SECRET-9');
+      expect(await target.db.select(target.db.attachments).get(), hasLength(1));
+      expect(
+        errorOf(await reader().open(file, 'another long password')),
+        RestoreError.wrongPassword,
+      );
+    },
+  );
+
   test('items, fields and files come back and match', () async {
     final washer = await source.add(
       'Washer',

@@ -6,6 +6,11 @@ class BackupLink extends NotificationLink {
   const BackupLink();
 }
 
+/// The notice that automatic backups keep failing.
+class AutoBackupLink extends NotificationLink {
+  const AutoBackupLink();
+}
+
 class HomeLink extends NotificationLink {
   const HomeLink();
 }
@@ -49,7 +54,9 @@ NotificationLink? parseNotificationPayload(String? payload) {
   final uri = Uri.tryParse(payload);
   if (uri == null || uri.scheme != 'sw') return null;
   if (uri.host == 'reminders') return const RemindersLink();
-  if (uri.host == 'backup') return const BackupLink();
+  if (uri.host == 'backup') {
+    return uri.path == '/auto' ? const AutoBackupLink() : const BackupLink();
+  }
   if (uri.host == 'home') return const HomeLink();
   if (uri.host == 'add') return const AddLink();
   if (uri.host == 'scan') return const HomeRequestLink(HomeRequest.quickAdd);
@@ -81,6 +88,9 @@ Future<List<String>> notificationRoutes(
       return const ['/reminders'];
     case BackupLink():
       return const ['/', '/backup'];
+    case AutoBackupLink():
+      // A page of the Settings tab, which a `go` puts under it.
+      return const ['/settings/auto-backup'];
     case ItemLink(
       :final itemId,
       :final isWarranty,

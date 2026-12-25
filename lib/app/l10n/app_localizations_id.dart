@@ -3542,4 +3542,198 @@ class AppLocalizationsId extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Pencadangan otomatis tidak berjalan';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Buka aplikasi untuk memilih ulang folder cadangan atau memasukkan kata sandi cadangan.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'Sudah 3 hari tidak ada cadangan yang tersimpan. Buka aplikasi untuk memeriksa folder cadangan.';
+
+  @override
+  String get benefitAutoBackup =>
+      'Pencadangan otomatis, beberapa versi disimpan';
+
+  @override
+  String get autoBackupTitle => 'Pencadangan otomatis';
+
+  @override
+  String get autoBackupRowOff =>
+      'Menyimpan cadangan sendiri ke folder pilihan Anda';
+
+  @override
+  String get autoBackupRowPaused => 'Dijeda';
+
+  @override
+  String get autoBackupRowNotWorking => 'Tidak berjalan';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty menyimpan cadangan terenkripsi ke folder pilihan Anda, setiap hari atau setiap minggu, saat data Anda berubah. Tanpa kata sandi Anda, tidak ada yang bisa membuka file tersebut.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Dijeda setelah kunci enkripsi diatur ulang';
+
+  @override
+  String get autoBackupPausedBody =>
+      'Cadangan yang sudah ada di folder masih menyimpan foto dan struk Anda. Pulihkan salah satunya dulu jika Anda memerlukannya: cadangan baru akan menggantikan yang lama.';
+
+  @override
+  String get autoBackupResume => 'Lanjutkan pencadangan';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Dijeda karena Premium telah berakhir';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Folder, kata sandi, dan cadangan yang tersimpan tetap disimpan. Pencadangan otomatis berjalan lagi saat Anda memperpanjang Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle =>
+      'Folder cadangan tidak dapat dijangkau';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'Aplikasi tidak lagi punya akses ke folder, atau folder telah dihapus. Pilih folder lagi. Kata sandi Anda tetap sama.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Atur ulang kata sandi cadangan';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'Ponsel ini tidak lagi menyimpan kunci cadangan otomatis Anda. Atur kata sandi lagi untuk melanjutkan.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'Sudah beberapa hari tidak ada cadangan yang bisa disimpan. Periksa apakah folder masih ada dan punya ruang kosong, lalu cadangkan sekarang.';
+
+  @override
+  String get autoBackupRetrying =>
+      'Cadangan terakhir tidak bisa disimpan. Aplikasi akan mencoba lagi dengan sendirinya.';
+
+  @override
+  String get autoBackupOnDeviceTitle => 'Cadangan berada di ponsel ini sendiri';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'Jika ponsel hilang atau rusak, cadangan ikut hilang. Pilih folder di kartu memori, atau folder yang disinkronkan aplikasi lain ke cloud, atau sesekali simpan cadangan di tempat lain.';
+
+  @override
+  String autoBackupVersions(int count) {
+    return '$count cadangan di folder';
+  }
+
+  @override
+  String get autoBackupNow => 'Cadangkan sekarang';
+
+  @override
+  String get autoBackupRunning => 'Mencadangkan…';
+
+  @override
+  String get autoBackupSaved => 'Cadangan disimpan';
+
+  @override
+  String get autoBackupUpToDate => 'Sudah yang terbaru';
+
+  @override
+  String get autoBackupBusy =>
+      'Pencadangan atau pemulihan lain sedang berjalan. Coba lagi sebentar lagi.';
+
+  @override
+  String get autoBackupFailed => 'Cadangan tidak bisa disimpan';
+
+  @override
+  String get autoBackupOptions => 'Jadwal dan isi';
+
+  @override
+  String get autoBackupFrequency => 'Seberapa sering';
+
+  @override
+  String get autoBackupDaily => 'Setiap hari';
+
+  @override
+  String get autoBackupWeekly => 'Setiap minggu';
+
+  @override
+  String get autoBackupKeep => 'Jumlah cadangan yang disimpan';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'Sekitar $size per cadangan × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Folder dan kata sandi';
+
+  @override
+  String get autoBackupFolder => 'Folder';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Ganti folder?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'Cadangan di folder saat ini tetap di sana. Aplikasi menyimpan cadangan lengkap ke folder baru.';
+
+  @override
+  String get autoBackupChooseFolder => 'Pilih folder';
+
+  @override
+  String get autoBackupCheckPassword => 'Periksa kata sandi';
+
+  @override
+  String get autoBackupCheckRight => 'Kata sandi benar';
+
+  @override
+  String get autoBackupCheckWrong => 'Ini bukan kata sandi cadangan';
+
+  @override
+  String get autoBackupChangePassword => 'Ganti kata sandi';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'Kata sandi baru berlaku untuk cadangan yang dibuat mulai sekarang. Cadangan yang sudah ada di folder tetap dibuka dengan kata sandi lama.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Kata sandi diganti';
+
+  @override
+  String get autoBackupOffTitle => 'Matikan pencadangan otomatis?';
+
+  @override
+  String get autoBackupOffBody =>
+      'Cadangan yang tersimpan tetap ada di folder. Untuk menyalakannya lagi, Anda perlu mengatur kata sandi dan memilih folder sekali lagi.';
+
+  @override
+  String get autoBackupOffConfirm => 'Matikan';
+
+  @override
+  String get autoBackupFolderHeading => 'Pilih tempat menyimpan cadangan';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Buat atau pilih folder tersendiri, misalnya Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'Agar aman jika ponsel hilang, pilih folder di kartu memori, atau folder yang disinkronkan aplikasi lain ke cloud.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Cadangan otomatis disimpan di ponsel ini. Simpan satu cadangan lagi di tempat lain.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'Tidak ada cadangan baru yang disimpan sampai Anda memeriksanya.';
+
+  @override
+  String get autoBackupInvite => 'Nyalakan pencadangan otomatis';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Kesalahan pencadangan otomatis';
 }

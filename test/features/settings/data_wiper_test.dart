@@ -33,22 +33,29 @@ void main() {
 
   tearDown(() => root.delete(recursive: true));
 
-  DataWiper wiper({bool failKey = false, List<Directory>? tempDirs}) =>
-      DataWiper(
-        dataDir: data,
-        tempDirs: tempDirs ?? [temp],
-        cancelNotifications: () async => calls.add('notifications'),
-        cancelDailyJob: () async => calls.add('job'),
-        closeDb: () async => calls.add('close'),
-        deleteKey: () async {
-          calls.add('key');
-          if (failKey) throw StateError('keystore');
-        },
-      );
+  DataWiper wiper({
+    bool failKey = false,
+    bool failAutoBackup = false,
+    List<Directory>? tempDirs,
+  }) => DataWiper(
+    dataDir: data,
+    tempDirs: tempDirs ?? [temp],
+    cancelNotifications: () async => calls.add('notifications'),
+    cancelDailyJob: () async => calls.add('job'),
+    forgetAutoBackup: () async {
+      calls.add('auto backup');
+      if (failAutoBackup) throw StateError('keystore');
+    },
+    closeDb: () async => calls.add('close'),
+    deleteKey: () async {
+      calls.add('key');
+      if (failKey) throw StateError('keystore');
+    },
+  );
 
   test('removes the database, files, temp data and the key', () async {
     expect(await wiper()(), isTrue);
-    expect(calls, ['notifications', 'job', 'close', 'key']);
+    expect(calls, ['notifications', 'job', 'auto backup', 'close', 'key']);
     expect(data.listSync().map((e) => p.basename(e.path)).toList(), [
       'keep.txt',
     ]);
@@ -71,6 +78,17 @@ void main() {
     expect(Directory(p.join(data.path, 'attachments')).existsSync(), isFalse);
   });
 
+  test('forgets automatic backups while the database can still say where '
+      'they went', () async {
+    expect(await wiper()(), isTrue);
+    expect(calls.indexOf('auto backup'), lessThan(calls.indexOf('close')));
+  });
+
+  test('a backup key that stays behind is reported', () async {
+    expect(await wiper(failAutoBackup: true)(), isFalse);
+    expect(File(p.join(data.path, 'db.sqlite')).existsSync(), isFalse);
+  });
+
   test(
     'still erases files but reports failure when cancelling fails',
     () async {
@@ -79,6 +97,7 @@ void main() {
         tempDirs: [temp],
         cancelNotifications: () async => throw StateError('plugin'),
         cancelDailyJob: () async => throw StateError('job'),
+        forgetAutoBackup: () async {},
         closeDb: () async {},
         deleteKey: () async {},
       );

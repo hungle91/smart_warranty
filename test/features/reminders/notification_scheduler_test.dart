@@ -42,7 +42,12 @@ class _Texts implements NotificationTexts {
   @override
   String backupTitle() => 'BT';
   @override
-  String backupBody() => 'BB';
+  String backupBody({bool onThisPhone = false}) => 'BB';
+  @override
+  String autoBackupTitle() => 'AT';
+  @override
+  String autoBackupBody({required bool needsAction}) =>
+      needsAction ? 'AA' : 'AW';
   @override
   String digestTitle() => 'DT';
   @override
@@ -477,6 +482,88 @@ void main() {
       expect(gateway.pending.keys, [backupId]);
     },
   );
+
+  group('the notice of failing automatic backups', () {
+    final alertId = stableNotificationId('auto_backup');
+    PlannedNotification? alert;
+
+    PlannedNotification planned({String body = 'AW'}) => PlannedNotification(
+      id: alertId,
+      fireAt: DateTime(2026, 6, 14, 8),
+      title: 'AT',
+      body: body,
+      payload: autoBackupPayload,
+      channel: NotificationChannelKind.backup,
+    );
+
+    setUp(() {
+      alert = planned();
+      scheduler = NotificationScheduler(
+        gateway: gateway,
+        source: source,
+        ledger: ledger,
+        texts: () async => _Texts(),
+        clock: () => clockNow,
+        autoBackupAlert: (texts) async => alert,
+      );
+    });
+
+    test('is shown once though its time has long passed', () async {
+      await scheduler.run();
+      expect(gateway.scheduled, [alertId]);
+
+      // It fired: the system no longer holds it.
+      gateway.pending.clear();
+      gateway.scheduled.clear();
+      clockNow = clockNow.add(const Duration(days: 2));
+      await scheduler.run();
+      await scheduler.run();
+
+      expect(gateway.scheduled, isEmpty);
+      expect(gateway.cancelled, isEmpty);
+      expect(ledger.data.keys, [alertId]);
+    });
+
+    test('is taken away when the failures are over', () async {
+      await scheduler.run();
+      gateway.pending.clear();
+
+      alert = null;
+      await scheduler.run();
+
+      expect(gateway.cancelled, [alertId]);
+      expect(ledger.data, isEmpty);
+    });
+
+    test('is shown again when it has something else to say', () async {
+      await scheduler.run();
+      gateway.pending.clear();
+      gateway.scheduled.clear();
+
+      alert = planned(body: 'AA');
+      await scheduler.run();
+
+      expect(gateway.scheduled, [alertId]);
+    });
+
+    test('that is not due yet waits like any other', () async {
+      alert = PlannedNotification(
+        id: alertId,
+        fireAt: DateTime(2026, 6, 18, 8),
+        title: 'AT',
+        body: 'AW',
+        payload: autoBackupPayload,
+        channel: NotificationChannelKind.backup,
+      );
+
+      await scheduler.run();
+      gateway.scheduled.clear();
+      await scheduler.run();
+
+      expect(gateway.pending.keys, [alertId]);
+      expect(gateway.scheduled, isEmpty);
+    });
+  });
 
   group('monthly digest', () {
     final june = digestIdOf(DateTime(2026, 6));

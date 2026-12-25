@@ -3596,4 +3596,202 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarTaskTitle(String item, String task) {
     return '$item: $task';
   }
+
+  @override
+  String get notifAutoBackupTitle => 'Automatic backup is not working';
+
+  @override
+  String get notifAutoBackupBodyAction =>
+      'Open the app to choose the backup folder again or enter the backup password.';
+
+  @override
+  String get notifAutoBackupBodyWaiting =>
+      'No backup could be saved for 3 days. Open the app to check the backup folder.';
+
+  @override
+  String get benefitAutoBackup => 'Automatic backups, several versions kept';
+
+  @override
+  String get autoBackupTitle => 'Automatic backup';
+
+  @override
+  String get autoBackupRowOff =>
+      'Saves backups by itself to a folder you choose';
+
+  @override
+  String get autoBackupRowPaused => 'Paused';
+
+  @override
+  String get autoBackupRowNotWorking => 'Not working';
+
+  @override
+  String get autoBackupIntro =>
+      'Smart Warranty saves an encrypted backup to a folder you choose, daily or weekly, when your data has changed. Nobody can open the files without your password.';
+
+  @override
+  String get autoBackupPausedTitle =>
+      'Paused after the encryption key was reset';
+
+  @override
+  String get autoBackupPausedBody =>
+      'The backups already in the folder still hold your photos and receipts. Restore one first if you need them: new backups will push the old ones out.';
+
+  @override
+  String get autoBackupResume => 'Continue backing up';
+
+  @override
+  String get autoBackupNoPremiumTitle => 'Paused because Premium has ended';
+
+  @override
+  String get autoBackupNoPremiumBody =>
+      'Your folder, your password and the saved backups are kept. Automatic backups start again when you renew Premium.';
+
+  @override
+  String get autoBackupFolderLostTitle => 'The backup folder cannot be reached';
+
+  @override
+  String get autoBackupFolderLostBody =>
+      'The app no longer has access to the folder, or the folder was removed. Choose a folder again. Your password stays the same.';
+
+  @override
+  String get autoBackupKeyLostTitle => 'Set the backup password again';
+
+  @override
+  String get autoBackupKeyLostBody =>
+      'This phone no longer holds the key of your automatic backups. Set the password again to go on.';
+
+  @override
+  String get autoBackupFailingBody =>
+      'No backup could be saved for several days. Check that the folder still exists and has free space, then back up now.';
+
+  @override
+  String get autoBackupRetrying =>
+      'The last backup could not be saved. The app will try again by itself.';
+
+  @override
+  String get autoBackupOnDeviceTitle => 'The backups are on this phone itself';
+
+  @override
+  String get autoBackupOnDeviceBody =>
+      'If the phone is lost or breaks, they are lost with it. Choose a folder on a memory card, or one that another app syncs to the cloud, or save a backup somewhere else from time to time.';
+
+  @override
+  String autoBackupVersions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count backups in the folder',
+      one: '1 backup in the folder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoBackupNow => 'Back up now';
+
+  @override
+  String get autoBackupRunning => 'Backing up…';
+
+  @override
+  String get autoBackupSaved => 'Backup saved';
+
+  @override
+  String get autoBackupUpToDate => 'Already up to date';
+
+  @override
+  String get autoBackupBusy =>
+      'Another backup or restore is running. Try again in a moment.';
+
+  @override
+  String get autoBackupFailed => 'The backup could not be saved';
+
+  @override
+  String get autoBackupOptions => 'Schedule and content';
+
+  @override
+  String get autoBackupFrequency => 'How often';
+
+  @override
+  String get autoBackupDaily => 'Daily';
+
+  @override
+  String get autoBackupWeekly => 'Weekly';
+
+  @override
+  String get autoBackupKeep => 'Backups to keep';
+
+  @override
+  String autoBackupKeepEstimate(String size, int count) {
+    return 'About $size each × $count';
+  }
+
+  @override
+  String get autoBackupFolderSection => 'Folder and password';
+
+  @override
+  String get autoBackupFolder => 'Folder';
+
+  @override
+  String get autoBackupChangeFolderTitle => 'Change the folder?';
+
+  @override
+  String get autoBackupChangeFolderBody =>
+      'The backups in the current folder stay there. The app saves a full backup to the new folder.';
+
+  @override
+  String get autoBackupChooseFolder => 'Choose a folder';
+
+  @override
+  String get autoBackupCheckPassword => 'Check the password';
+
+  @override
+  String get autoBackupCheckRight => 'The password is right';
+
+  @override
+  String get autoBackupCheckWrong => 'This is not the backup password';
+
+  @override
+  String get autoBackupChangePassword => 'Change the password';
+
+  @override
+  String get autoBackupChangePasswordNote =>
+      'The new password is for the backups made from now on. Those already in the folder still open with the old password.';
+
+  @override
+  String get autoBackupPasswordChanged => 'Password changed';
+
+  @override
+  String get autoBackupOffTitle => 'Turn off automatic backup?';
+
+  @override
+  String get autoBackupOffBody =>
+      'The saved backups stay in the folder. To turn it on again, you set a password and choose a folder once more.';
+
+  @override
+  String get autoBackupOffConfirm => 'Turn off';
+
+  @override
+  String get autoBackupFolderHeading => 'Choose where the backups go';
+
+  @override
+  String get autoBackupFolderHintOwn =>
+      'Create or choose a folder of its own, for example Documents/SmartWarranty.';
+
+  @override
+  String get autoBackupFolderHintSafe =>
+      'To stay safe if the phone is lost, choose a folder on a memory card, or one that another app syncs to the cloud.';
+
+  @override
+  String get backupBannerBodyOnDevice =>
+      'Automatic backups are saved on this phone. Save one more backup somewhere else.';
+
+  @override
+  String get autoBackupNoticeBody =>
+      'No new backups are being saved until you take a look.';
+
+  @override
+  String get autoBackupInvite => 'Turn on automatic backup';
+
+  @override
+  String get diagnosticsAutoBackupError => 'Automatic backup error';
 }

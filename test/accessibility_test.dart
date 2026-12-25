@@ -224,6 +224,14 @@ void main() {
         await expectAccessible(tester);
       });
 
+      testWidgets('automatic backup', (tester) async {
+        useGoldenSurface(tester, size: const Size(420, 1300));
+        await tester.pumpWidget(autoBackupScreen(brightness: brightness));
+        await tester.pumpAndSettle();
+        expect(find.byType(Switch), findsNWidgets(2));
+        await expectAccessible(tester);
+      });
+
       testWidgets('design gallery', (tester) async {
         useGoldenSurface(tester, size: const Size(420, 2600));
         await tester.pumpWidget(
