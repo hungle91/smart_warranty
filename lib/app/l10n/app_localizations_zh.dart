@@ -1235,6 +1235,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get primerBody => 'Smart Warranty 可以在保修结束前通知你。提醒仅保存在此设备上。';
 
   @override
+  String get primerBodyReminder => 'Smart Warranty 可以在提醒到期时通知你。提醒仅保存在此设备上。';
+
+  @override
   String get primerAllow => '允许';
 
   @override
@@ -3319,11 +3322,95 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repairRemindPro => '升级 Premium 获取提醒';
 
   @override
+  String get benefitMaintenance => '无限保养计划';
+
+  @override
+  String get maintTitle => '保养';
+
+  @override
+  String maintRow(int count) {
+    return '保养（$count）';
+  }
+
+  @override
+  String get maintSuggestRow => '查看此物品需要的定期保养';
+
+  @override
+  String get maintSuggestHint => '建议 – 可以修改';
+
+  @override
+  String get maintAdd => '添加';
+
+  @override
+  String get maintAddOwn => '添加其他任务';
+
+  @override
+  String maintAdded(String title) {
+    return '已添加$title';
+  }
+
+  @override
+  String get maintEmptyTitle => '暂无保养计划';
+
+  @override
+  String get maintEmptyBody => '添加一项定期任务，例如清洁或检查。';
+
+  @override
+  String get maintRecordDate => '完成日期';
+
+  @override
+  String get maintRecordPlace => '保养方';
+
+  @override
+  String get maintRecordDelete => '删除保养记录';
+
+  @override
+  String get maintRecordDeleteConfirm => '删除这条保养记录？计划会保留。';
+
+  @override
+  String get taskAcFilter => '清洁空调滤网';
+
+  @override
+  String get taskAcService => '空调全面保养';
+
+  @override
+  String get taskWaterFilter => '更换净水滤芯';
+
+  @override
+  String get taskWaterTank => '清洁水箱';
+
+  @override
+  String get taskWasherDrum => '清洁洗衣机内筒';
+
+  @override
+  String get taskWasherFilter => '清洁排水过滤器';
+
+  @override
+  String get taskFridgeSeal => '清洁门封条';
+
+  @override
+  String get taskFridgeCoil => '清洁冷凝器';
+
+  @override
+  String get taskTyres => '检查轮胎';
+
+  @override
+  String get taskVehicleService => '车辆定期保养';
+
+  @override
+  String get taskLaptopVents => '清洁散热口';
+
+  @override
   String get calendarAdd => '添加到日历';
 
   @override
   String calendarEventTitle(String item) {
     return '$item：保修到期';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item：$task';
   }
 }
 
@@ -4565,6 +4652,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get primerBody => 'Smart Warranty 可以在保固結束前通知您。提醒只會儲存在此裝置上。';
+
+  @override
+  String get primerBodyReminder => 'Smart Warranty 可以在提醒到期時通知您。提醒只會儲存在此裝置上。';
 
   @override
   String get primerAllow => '允許';
@@ -6654,10 +6744,94 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get repairRemindPro => '升級 Premium 取得提醒';
 
   @override
+  String get benefitMaintenance => '無限保養計畫';
+
+  @override
+  String get maintTitle => '保養';
+
+  @override
+  String maintRow(int count) {
+    return '保養（$count）';
+  }
+
+  @override
+  String get maintSuggestRow => '查看此物品需要的定期保養';
+
+  @override
+  String get maintSuggestHint => '建議 – 可以修改';
+
+  @override
+  String get maintAdd => '新增';
+
+  @override
+  String get maintAddOwn => '新增其他工作';
+
+  @override
+  String maintAdded(String title) {
+    return '已新增$title';
+  }
+
+  @override
+  String get maintEmptyTitle => '尚無保養計畫';
+
+  @override
+  String get maintEmptyBody => '新增一項定期工作，例如清潔或檢查。';
+
+  @override
+  String get maintRecordDate => '完成日期';
+
+  @override
+  String get maintRecordPlace => '保養者';
+
+  @override
+  String get maintRecordDelete => '刪除保養紀錄';
+
+  @override
+  String get maintRecordDeleteConfirm => '刪除這筆保養紀錄？計畫會保留。';
+
+  @override
+  String get taskAcFilter => '清潔冷氣濾網';
+
+  @override
+  String get taskAcService => '冷氣全面保養';
+
+  @override
+  String get taskWaterFilter => '更換淨水濾芯';
+
+  @override
+  String get taskWaterTank => '清潔水箱';
+
+  @override
+  String get taskWasherDrum => '清潔洗衣機內槽';
+
+  @override
+  String get taskWasherFilter => '清潔排水過濾器';
+
+  @override
+  String get taskFridgeSeal => '清潔門封條';
+
+  @override
+  String get taskFridgeCoil => '清潔冷凝器';
+
+  @override
+  String get taskTyres => '檢查輪胎';
+
+  @override
+  String get taskVehicleService => '車輛定期保養';
+
+  @override
+  String get taskLaptopVents => '清潔散熱孔';
+
+  @override
   String get calendarAdd => '加入行事曆';
 
   @override
   String calendarEventTitle(String item) {
     return '$item：保固到期';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item：$task';
   }
 }

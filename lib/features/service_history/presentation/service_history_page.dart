@@ -22,8 +22,9 @@ import '../domain/repair.dart';
 import '../domain/service_timeline.dart';
 import '../providers.dart';
 
-/// What happened to an item after it was bought: its repairs and its closed
-/// warranty claims, newest first (design section 6.17).
+/// What happened to an item after it was bought: its repairs, its finished
+/// maintenance and its closed warranty claims, newest first (design section
+/// 6.17).
 class ServiceHistoryPage extends ConsumerWidget {
   const ServiceHistoryPage({super.key, required this.itemId});
 
@@ -37,24 +38,36 @@ class ServiceHistoryPage extends ConsumerWidget {
     final watched = ref.watch(watchedItemProvider(itemId));
     final repairs = ref.watch(itemRepairsProvider(itemId));
     final claims = ref.watch(itemClaimsProvider(itemId));
+    final maintenance = ref.watch(itemMaintenanceProvider(itemId));
     final free = ref.watch(entitlementProvider) == Entitlement.free;
     final today = ref.watch(todayProvider);
     void addRepair() => context.push('/item/$itemId/service/repair');
     final Widget body;
     var ready = false;
-    if (watched.hasError || repairs.hasError || claims.hasError) {
+    if (watched.hasError ||
+        repairs.hasError ||
+        claims.hasError ||
+        maintenance.hasError) {
       body = ErrorState(
         onRetry: () {
           ref.invalidate(watchedItemProvider(itemId));
           ref.invalidate(itemRepairsProvider(itemId));
           ref.invalidate(itemClaimsProvider(itemId));
+          ref.invalidate(itemMaintenanceProvider(itemId));
         },
       );
-    } else if (!watched.hasValue || !repairs.hasValue || !claims.hasValue) {
+    } else if (!watched.hasValue ||
+        !repairs.hasValue ||
+        !claims.hasValue ||
+        !maintenance.hasValue) {
       body = const DelayedProgress();
     } else if (watched.value case final item?) {
       ready = true;
-      final entries = serviceTimeline(repairs.value!, claims.value!);
+      final entries = serviceTimeline(
+        repairs.value!,
+        claims.value!,
+        maintenance.value!,
+      );
       body = entries.isEmpty
           ? EmptyState(
               icon: AppIcons.wrench,
@@ -105,6 +118,26 @@ class ServiceHistoryPage extends ConsumerWidget {
                           trailing: const Icon(AppIcons.caretRight),
                           onTap: () => context.push(
                             '/item/$itemId/service/repair?r=${repair.id}',
+                          ),
+                        ),
+                        MaintenanceEntry(:final record) => ListTile(
+                          leading: const Icon(AppIcons.calendarBlank),
+                          title: Text(
+                            record.title.isEmpty ? l.maintTitle : record.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text(
+                            [
+                              formatDate(record.date, locale),
+                              ?record.provider,
+                              if (record.cost case final cost?)
+                                formatPrice(cost.minor, cost.currency, locale),
+                            ].join(' · '),
+                          ),
+                          trailing: const Icon(AppIcons.caretRight),
+                          onTap: () => context.push(
+                            '/item/$itemId/service/maintenance/${record.id}',
                           ),
                         ),
                         ClaimEntry(:final claim) => ListTile(

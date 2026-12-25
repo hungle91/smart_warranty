@@ -17,6 +17,7 @@ class ItemLink extends NotificationLink {
   final String? reminderId;
 
   bool get isWarranty => reminderId?.startsWith('warranty:') ?? false;
+  bool get isMaintenance => reminderId?.startsWith('maintenance:') ?? false;
   bool get isRepair => reminderId?.startsWith('repair:') ?? false;
 }
 
@@ -39,7 +40,7 @@ enum HomeRequest { quickAdd, search }
 
 final _idPattern = RegExp(r'^[0-9a-f-]{36}$');
 final _reminderIdPattern = RegExp(
-  r'^((warranty|return|repair):[0-9a-f-]{36}:\d+|custom:[0-9a-f-]{36})$',
+  r'^((warranty|return|repair):[0-9a-f-]{36}:\d+|(custom|maintenance):[0-9a-f-]{36})$',
 );
 
 /// Null when the payload is not one of ours or carries a malformed id.
@@ -68,7 +69,8 @@ NotificationLink? parseNotificationPayload(String? payload) {
 /// Locations to open, in order. The first is a `go`, the rest are pushed on
 /// top so Back from an item returns to Home. A warranty reminder also opens
 /// the check-up while [isCovered] says the item still has cover, and a repair
-/// warranty reminder opens the item's service history.
+/// warranty reminder opens the item's service history, and a maintenance
+/// reminder its plans.
 Future<List<String>> notificationRoutes(
   String? payload,
   Future<bool> Function(String itemId) itemExists, {
@@ -79,13 +81,19 @@ Future<List<String>> notificationRoutes(
       return const ['/reminders'];
     case BackupLink():
       return const ['/', '/backup'];
-    case ItemLink(:final itemId, :final isWarranty, :final isRepair):
+    case ItemLink(
+      :final itemId,
+      :final isWarranty,
+      :final isRepair,
+      :final isMaintenance,
+    ):
       if (!await itemExists(itemId)) return const ['/'];
       return [
         '/',
         '/item/$itemId',
         if (isWarranty && await isCovered(itemId)) '/item/$itemId/checkup',
         if (isRepair) '/item/$itemId/service',
+        if (isMaintenance) '/item/$itemId/maintenance',
       ];
     case AddLink():
       return const ['/', '/item/new'];

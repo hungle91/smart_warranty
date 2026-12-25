@@ -4,6 +4,9 @@ abstract final class FreeLimits {
   static const items = 25;
   static const attachmentsPerItem = 3;
   static const ocrScansPerMonth = 10;
+
+  /// Items with a maintenance plan, however many plans each has.
+  static const maintainedItems = 3;
 }
 
 enum Entitlement { free, premium }
@@ -16,7 +19,8 @@ enum BlockReason {
   pdfReport('pdf_report'),
   csvExport('csv_export'),
   appLock('app_lock'),
-  valueBreakdown('value_breakdown');
+  valueBreakdown('value_breakdown'),
+  maintenanceLimit('maintenance_limit');
 
   const BlockReason(this.code);
   final String code;
@@ -63,6 +67,11 @@ class ValueBreakdown extends Feature {
   const ValueBreakdown();
 }
 
+/// Adds a maintenance plan to an item (#281).
+class AddMaintenance extends Feature {
+  const AddMaintenance();
+}
+
 class EnableAppLock extends Feature {
   const EnableAppLock();
 }
@@ -78,6 +87,8 @@ class FeatureGateContext {
     this.attachmentCount = 0,
     this.hasReceipt = false,
     this.ocrUsesThisMonth = 0,
+    this.otherMaintainedItems = 0,
+    this.alreadyMaintained = false,
     this.appLockEnabled = false,
     this.premiumEndedAt,
     this.now,
@@ -88,6 +99,12 @@ class FeatureGateContext {
   final int attachmentCount;
   final bool hasReceipt;
   final int ocrUsesThisMonth;
+
+  /// Live items with an open plan, without the one the plan is for.
+  final int otherMaintainedItems;
+
+  /// Whether that item already has an open plan.
+  final bool alreadyMaintained;
   final bool appLockEnabled;
   final DateTime? premiumEndedAt;
   final DateTime? now;
@@ -133,6 +150,11 @@ class FeatureGate {
       PdfReport() => const Blocked(BlockReason.pdfReport),
       CsvExport() => const Blocked(BlockReason.csvExport),
       ValueBreakdown() => const Blocked(BlockReason.valueBreakdown),
+      AddMaintenance() =>
+        !c.alreadyMaintained &&
+                c.otherMaintainedItems >= FreeLimits.maintainedItems
+            ? const Blocked(BlockReason.maintenanceLimit)
+            : const Allowed(),
       EnableAppLock() =>
         c.appLockEnabled ? const Allowed() : const Blocked(BlockReason.appLock),
       DisableAppLock() => const Allowed(),

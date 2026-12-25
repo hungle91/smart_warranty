@@ -39,7 +39,7 @@ class ReminderEntry {
   final bool dueToday;
 
   Reminder get reminder => source.reminder;
-  bool get isCustom => reminder.type == ReminderType.custom;
+  bool get isUserMade => reminder.isUserMade;
   bool get isReturn => reminder.type == ReminderType.returnAuto;
   bool get isRepair => reminder.type == ReminderType.repairWarranty;
 
@@ -94,7 +94,7 @@ ReminderBoard buildReminderBoard(
         ? repairWarrantyEndOf(r)
         : s.warrantyEnd;
     final from = fireDay > today ? fireDay : today;
-    final custom = r.type == ReminderType.custom;
+    final custom = r.isUserMade;
     final canSnooze =
         custom || (!returns && end != null && r.dueDate < end && from < end);
     return ReminderEntry(
@@ -124,8 +124,6 @@ ReminderBoard buildReminderBoard(
   final overdue = <ReminderEntry>[];
   final done = <ReminderEntry>[];
   for (final s in reminders) {
-    final type = s.reminder.type;
-    if (type == ReminderType.maintenance) continue;
     final e = entry(s);
     switch (s.reminder.status) {
       case ReminderStatus.open:
@@ -163,9 +161,9 @@ ReminderBoard buildReminderBoard(
       e.isRepair ? repairIdOf(e.reminder) : id ?? '',
       e.reminder.type,
     );
-    final head = e.isCustom || id == null ? null : headOf[key];
+    final head = e.isUserMade || id == null ? null : headOf[key];
     if (head == null) {
-      if (!e.isCustom && id != null) headOf[key] = merged.length;
+      if (!e.isUserMade && id != null) headOf[key] = merged.length;
       merged.add(e);
     } else {
       merged[head].laterDays.add(e.fireDay);

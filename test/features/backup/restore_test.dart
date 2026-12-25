@@ -27,14 +27,18 @@ import 'package:smart_warranty/features/backup/domain/backup.dart';
 import 'package:smart_warranty/features/backup/domain/restore.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
-import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
+import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
+import 'package:smart_warranty/features/reminders/application/reminder_controller.dart';
+import 'package:smart_warranty/features/reminders/data/drift_reminder_store.dart';
 import 'package:smart_warranty/features/reminders/data/reminder_rows.dart';
+import 'package:smart_warranty/features/reminders/domain/custom_reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder_sync.dart';
 import 'package:smart_warranty/features/service_history/data/drift_claim_repository.dart';
+import 'package:smart_warranty/features/service_history/data/drift_maintenance_repository.dart';
 import 'package:smart_warranty/features/service_history/data/drift_repair_repository.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
 import 'package:smart_warranty/features/service_history/domain/repair.dart';
@@ -380,6 +384,56 @@ void main() {
       (repair.date, repair.description, repair.provider, repair.cost),
     );
     expect(back.warrantyEnd, repair.warrantyEnd);
+  });
+
+  test('maintenance plans and their records come back', () async {
+    final ac = await source.add('AC');
+    final reminders = DriftReminderStore(source.db);
+    await reminders.save(
+      newCustomReminder(
+        id: maintenanceReminderId(_a1),
+        itemId: ac.id,
+        title: 'Clean the air filter',
+        dueDay: toEpochDay(now),
+        timeOfDay: 540,
+        repeatDays: 90,
+        now: now,
+        type: ReminderType.maintenance,
+      ),
+    );
+    await ReminderController(
+      reminders,
+      () async {},
+      () => now,
+      newId: () => _a2,
+    ).markDone((await reminders.find(maintenanceReminderId(_a1)))!);
+    final before = DriftMaintenanceRepository(
+      source.db,
+      Ok(source.crypto),
+      () => now,
+    );
+    final record = (await before.watchByItem(ac.id).first).single;
+    await before.save(record.copyWith(note: 'Very dusty', provider: 'Ba'));
+
+    await restore(await backup(source));
+
+    final back = await DriftMaintenanceRepository(
+      target.db,
+      Ok(target.crypto),
+      () => now,
+    ).watchByItem(ac.id).first;
+    expect(
+      (back.single.id, back.single.title, back.single.date),
+      (_a1, 'Clean the air filter', record.date),
+    );
+    expect((back.single.note, back.single.provider), ('Very dusty', 'Ba'));
+    final next = (await DriftReminderStore(
+      target.db,
+    ).find(maintenanceReminderId(_a2)))!.reminder;
+    expect(
+      (next.isOpen, next.repeatDays, next.dueDate),
+      (true, 90, toEpochDay(now) + 90),
+    );
   });
 
   test('restoring twice does not double the claims', () async {

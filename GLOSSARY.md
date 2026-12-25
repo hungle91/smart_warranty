@@ -85,7 +85,7 @@ Danh sách ngắn để người dùng tự xem Đồ còn tốt không khi vẫ
 _Tránh_: "kiểm tra máy" (không hợp với nội thất, trang sức)
 
 **Sự kiện dịch vụ** (code: `service_event`):
-Một việc xảy ra với Đồ sau khi mua và được ghi lại: Yêu cầu bảo hành hoặc Lần sửa; bảo trì sẽ là một loại khác của cùng bảng.
+Một việc xảy ra với Đồ sau khi mua và được ghi lại: Yêu cầu bảo hành, Lần sửa hoặc Lần bảo dưỡng.
 _Tránh_: "lịch sử" (đó là danh sách các Sự kiện dịch vụ, không phải một sự kiện)
 
 **Yêu cầu bảo hành** (code: `claim`, loại `CLAIM`):
@@ -111,8 +111,16 @@ _Tránh_: "bảo hành" không kèm chữ "sửa" (đó là bảo hành chính c
 File chứng từ của một Lần sửa. Không nằm trong file của Đồ, không tính vào giới hạn file của gói Free; gói Free giữ một file mỗi Lần sửa, gói Pro năm.
 _Tránh_: "Hóa đơn" không kèm chữ "sửa" (đó là hóa đơn mua Đồ, `RECEIPT`)
 
+**Kế hoạch bảo dưỡng** (code: reminder `MAINTENANCE` đang `OPEN`):
+Một việc chăm sóc Đồ lặp lại sau một số ngày, ví dụ vệ sinh lưới lọc. Là một Nhắc hạn do người dùng tạo, từ gợi ý hoặc tự đặt. Một Đồ có nhiều Kế hoạch bảo dưỡng.
+_Tránh_: "bảo trì"; "lịch bảo dưỡng" (dễ lẫn với các lần đã làm)
+
+**Lần bảo dưỡng** (code: `MaintenanceRecord`, loại `MAINTENANCE`):
+Một Sự kiện dịch vụ ghi lại một lần đã làm xong một Kế hoạch bảo dưỡng, tạo ra khi bấm Xong. Có thể thêm chi phí, nơi làm, ghi chú.
+_Tránh_: "Lần sửa" (đó là khi Đồ hỏng)
+
 **Lịch sử dịch vụ**:
-Trang liệt kê các Lần sửa và các Yêu cầu bảo hành đã đóng của một Đồ, mới nhất trước. Yêu cầu đang mở không nằm ở đây mà ở "Đồ hỏng?".
+Trang liệt kê các Lần sửa, các Lần bảo dưỡng và các Yêu cầu bảo hành đã đóng của một Đồ, mới nhất trước. Yêu cầu đang mở không nằm ở đây mà ở "Đồ hỏng?".
 
 **Nhắc bảo hành sửa** (code: `REPAIR_WARRANTY`):
 Nhắc hạn ứng dụng tự sinh 7 ngày trước và đúng ngày cuối của Bảo hành sửa chữa. Không hoãn được. Dành cho gói Pro.

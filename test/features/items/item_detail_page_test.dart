@@ -41,6 +41,7 @@ import '../../support/attachment_fakes.dart';
 import '../../support/claim_fakes.dart';
 import '../../support/fakes.dart';
 import '../../support/reminder_fakes.dart';
+import '../../support/maintenance_fakes.dart';
 import '../../support/repair_fakes.dart';
 
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
@@ -216,6 +217,11 @@ void main() {
               Scaffold(body: Text('reminders ${state.pathParameters['id']}')),
         ),
         GoRoute(
+          path: '/item/:id/maintenance',
+          builder: (context, state) =>
+              Scaffold(body: Text('maintenance ${state.pathParameters['id']}')),
+        ),
+        GoRoute(
           path: '/item/:id/edit',
           builder: (context, state) => Scaffold(
             body: Column(
@@ -260,6 +266,9 @@ void main() {
           itemRepositoryProvider.overrideWithValue(repo),
           claimRepositoryProvider.overrideWithValue(
             FakeClaimRepository(claims),
+          ),
+          maintenanceRepositoryProvider.overrideWithValue(
+            FakeMaintenanceRepository(),
           ),
           repairRepositoryProvider.overrideWithValue(
             FakeRepairRepository(repairs),
@@ -457,6 +466,52 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+  });
+
+  group('maintenance row', () {
+    ScheduledReminder plan(String id) => ScheduledReminder(
+      reminder: Reminder(
+        id: 'maintenance:$id',
+        itemId: 'i1',
+        type: ReminderType.maintenance,
+        title: 'Clean',
+        dueDate: toEpochDay(DateTime(2027)),
+        repeatDays: 90,
+        notificationId: 1,
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+      ),
+      itemName: 'AC',
+      warrantyEnd: null,
+    );
+
+    testWidgets('counts the plans and opens them', (tester) async {
+      await pumpDetail(
+        tester,
+        [item()],
+        locale: 'en',
+        reminders: FakeReminderStore([plan('a'), plan('b')]),
+      );
+      await tester.tap(find.text('Maintenance (2)'));
+      await tester.pumpAndSettle();
+      expect(find.text('maintenance i1'), findsOneWidget);
+    });
+
+    testWidgets('points to suggestions only when the category has some', (
+      tester,
+    ) async {
+      const hint = 'See what this item needs regularly';
+      await pumpDetail(tester, [
+        item().copyWith(categoryId: 'sys_cat_air_conditioner'),
+      ], locale: 'en');
+      expect(find.text('Maintenance'), findsOneWidget);
+      expect(find.text(hint), findsOneWidget);
+
+      await pumpDetail(tester, [
+        item().copyWith(categoryId: 'sys_cat_jewelry'),
+      ], locale: 'en');
+      expect(find.text(hint), findsNothing);
     });
   });
 

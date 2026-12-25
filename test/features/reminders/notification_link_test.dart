@@ -84,6 +84,16 @@ void main() {
     expect(await notificationRoutes('sw://home', gone, isCovered: gone), ['/']);
   });
 
+  test('a maintenance reminder opens the plans of its item', () async {
+    final payload =
+        'sw://item/$id?r=${Uri.encodeQueryComponent('maintenance:$id')}';
+    expect(await notificationRoutes(payload, exists, isCovered: exists), [
+      '/',
+      '/item/$id',
+      '/item/$id/maintenance',
+    ]);
+  });
+
   test('a custom reminder id is accepted', () {
     final link = parseNotificationPayload(
       'sw://item/$id?r=${Uri.encodeQueryComponent('custom:$id')}',

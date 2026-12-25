@@ -1246,6 +1246,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Smart Warranty có thể báo trước khi bảo hành hết hạn. Nhắc hạn chỉ nằm trên máy này.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty có thể báo khi một nhắc hạn đến ngày. Nhắc hạn chỉ nằm trên máy này.';
+
+  @override
   String get primerAllow => 'Cho phép';
 
   @override
@@ -3396,10 +3400,96 @@ class AppLocalizationsVi extends AppLocalizations {
   String get repairRemindPro => 'Bật nhắc với Premium';
 
   @override
+  String get benefitMaintenance => 'Không giới hạn kế hoạch bảo dưỡng';
+
+  @override
+  String get maintTitle => 'Bảo dưỡng';
+
+  @override
+  String maintRow(int count) {
+    return 'Bảo dưỡng ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Xem việc nên làm định kỳ';
+
+  @override
+  String get maintSuggestHint => 'Gợi ý – bạn có thể đổi';
+
+  @override
+  String get maintAdd => 'Thêm';
+
+  @override
+  String get maintAddOwn => 'Thêm việc khác';
+
+  @override
+  String maintAdded(String title) {
+    return 'Đã thêm $title';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Chưa có kế hoạch bảo dưỡng';
+
+  @override
+  String get maintEmptyBody =>
+      'Thêm một việc lặp lại, như vệ sinh hay kiểm tra.';
+
+  @override
+  String get maintRecordDate => 'Ngày làm';
+
+  @override
+  String get maintRecordPlace => 'Nơi làm';
+
+  @override
+  String get maintRecordDelete => 'Xóa lần bảo dưỡng';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Xóa lần bảo dưỡng này? Kế hoạch vẫn được giữ.';
+
+  @override
+  String get taskAcFilter => 'Vệ sinh lưới lọc';
+
+  @override
+  String get taskAcService => 'Bảo dưỡng toàn bộ máy lạnh';
+
+  @override
+  String get taskWaterFilter => 'Thay lõi lọc nước';
+
+  @override
+  String get taskWaterTank => 'Vệ sinh bình chứa nước';
+
+  @override
+  String get taskWasherDrum => 'Vệ sinh lồng giặt';
+
+  @override
+  String get taskWasherFilter => 'Vệ sinh lọc cặn';
+
+  @override
+  String get taskFridgeSeal => 'Vệ sinh gioăng cửa';
+
+  @override
+  String get taskFridgeCoil => 'Vệ sinh dàn nóng';
+
+  @override
+  String get taskTyres => 'Kiểm tra lốp xe';
+
+  @override
+  String get taskVehicleService => 'Bảo dưỡng xe định kỳ';
+
+  @override
+  String get taskLaptopVents => 'Vệ sinh khe tản nhiệt';
+
+  @override
   String get calendarAdd => 'Thêm vào lịch';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: hết bảo hành';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

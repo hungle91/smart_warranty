@@ -179,6 +179,38 @@ void main() {
     expect(gateway.pending, isNot(contains(shown.id)));
   });
 
+  test('done on a maintenance notification records it without a key', () async {
+    const plan = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
+    final store = DriftReminderStore(db);
+    await store.save(
+      Reminder(
+        id: maintenanceReminderId(plan),
+        itemId: item.id,
+        type: ReminderType.maintenance,
+        title: 'Clean the drum',
+        dueDate: toEpochDay(now) - 2,
+        repeatDays: 30,
+        notificationId: 42,
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+    final payload =
+        'sw://item/${item.id}?r=${Uri.encodeQueryComponent('maintenance:$plan')}';
+    await handler.handle(actionId: 'done', payload: payload);
+    await handler.handle(actionId: 'done', payload: payload);
+    final event = await db.select(db.serviceEvents).getSingle();
+    expect(
+      (event.id, event.type, event.eventDate, event.itemId),
+      (plan, 'MAINTENANCE', toEpochDay(now), item.id),
+    );
+    final open = [
+      for (final r in await db.select(db.reminders).get())
+        if (r.type == 'MAINTENANCE' && r.status == 'OPEN') r,
+    ];
+    expect(open.single.dueDate, toEpochDay(now) + 30);
+  });
+
   group('custom reminders', () {
     String customPayload() =>
         'sw://item/${item.id}?r=${Uri.encodeQueryComponent('custom:${item.id}')}';

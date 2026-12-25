@@ -1285,6 +1285,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Smart Warranty can notify you before a warranty ends. Reminders stay on this device.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty can notify you when a reminder is due. Reminders stay on this device.';
+
+  @override
   String get primerAllow => 'Allow';
 
   @override
@@ -3500,10 +3504,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repairRemindPro => 'Get reminded with Premium';
 
   @override
+  String get benefitMaintenance => 'Unlimited maintenance plans';
+
+  @override
+  String get maintTitle => 'Maintenance';
+
+  @override
+  String maintRow(int count) {
+    return 'Maintenance ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'See what this item needs regularly';
+
+  @override
+  String get maintSuggestHint => 'Suggestions – you can change them';
+
+  @override
+  String get maintAdd => 'Add';
+
+  @override
+  String get maintAddOwn => 'Add another task';
+
+  @override
+  String maintAdded(String title) {
+    return 'Added $title';
+  }
+
+  @override
+  String get maintEmptyTitle => 'No maintenance planned';
+
+  @override
+  String get maintEmptyBody =>
+      'Add a task that comes back, such as cleaning or a check.';
+
+  @override
+  String get maintRecordDate => 'Date done';
+
+  @override
+  String get maintRecordPlace => 'Done by';
+
+  @override
+  String get maintRecordDelete => 'Delete maintenance record';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Delete this maintenance record? The plan stays.';
+
+  @override
+  String get taskAcFilter => 'Clean the air filter';
+
+  @override
+  String get taskAcService => 'Full air conditioner service';
+
+  @override
+  String get taskWaterFilter => 'Replace the water filter';
+
+  @override
+  String get taskWaterTank => 'Clean the water tank';
+
+  @override
+  String get taskWasherDrum => 'Clean the drum';
+
+  @override
+  String get taskWasherFilter => 'Clean the drain filter';
+
+  @override
+  String get taskFridgeSeal => 'Clean the door seal';
+
+  @override
+  String get taskFridgeCoil => 'Clean the condenser coils';
+
+  @override
+  String get taskTyres => 'Check the tyres';
+
+  @override
+  String get taskVehicleService => 'Regular vehicle service';
+
+  @override
+  String get taskLaptopVents => 'Clean the cooling vents';
+
+  @override
   String get calendarAdd => 'Add to calendar';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: warranty ends';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

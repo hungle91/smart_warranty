@@ -1286,6 +1286,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'O Smart Warranty pode notificar você antes de uma garantia terminar. Os lembretes ficam neste dispositivo.';
 
   @override
+  String get primerBodyReminder =>
+      'O Smart Warranty pode notificar você quando chegar a data de um lembrete. Os lembretes ficam neste dispositivo.';
+
+  @override
   String get primerAllow => 'Permitir';
 
   @override
@@ -3519,10 +3523,96 @@ class AppLocalizationsPt extends AppLocalizations {
   String get repairRemindPro => 'Receba lembretes com o Premium';
 
   @override
+  String get benefitMaintenance => 'Planos de manutenção ilimitados';
+
+  @override
+  String get maintTitle => 'Manutenção';
+
+  @override
+  String maintRow(int count) {
+    return 'Manutenção ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Ver o que este item precisa regularmente';
+
+  @override
+  String get maintSuggestHint => 'Sugestões – você pode alterar';
+
+  @override
+  String get maintAdd => 'Adicionar';
+
+  @override
+  String get maintAddOwn => 'Adicionar outra tarefa';
+
+  @override
+  String maintAdded(String title) {
+    return '$title: adicionado';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Nenhuma manutenção planejada';
+
+  @override
+  String get maintEmptyBody =>
+      'Adicione uma tarefa que se repete, como uma limpeza ou verificação.';
+
+  @override
+  String get maintRecordDate => 'Data em que foi feito';
+
+  @override
+  String get maintRecordPlace => 'Feito por';
+
+  @override
+  String get maintRecordDelete => 'Excluir registro de manutenção';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Excluir este registro de manutenção? O plano será mantido.';
+
+  @override
+  String get taskAcFilter => 'Limpar o filtro de ar';
+
+  @override
+  String get taskAcService => 'Revisão completa do ar-condicionado';
+
+  @override
+  String get taskWaterFilter => 'Trocar o filtro de água';
+
+  @override
+  String get taskWaterTank => 'Limpar o reservatório de água';
+
+  @override
+  String get taskWasherDrum => 'Limpar o tambor';
+
+  @override
+  String get taskWasherFilter => 'Limpar o filtro de drenagem';
+
+  @override
+  String get taskFridgeSeal => 'Limpar a borracha da porta';
+
+  @override
+  String get taskFridgeCoil => 'Limpar o condensador';
+
+  @override
+  String get taskTyres => 'Verificar os pneus';
+
+  @override
+  String get taskVehicleService => 'Revisão periódica do veículo';
+
+  @override
+  String get taskLaptopVents => 'Limpar as saídas de ventilação';
+
+  @override
   String get calendarAdd => 'Adicionar ao calendário';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: fim da garantia';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

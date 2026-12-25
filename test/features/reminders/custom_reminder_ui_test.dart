@@ -11,10 +11,12 @@ import 'package:smart_warranty/core/widgets/form_widgets.dart';
 import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/providers.dart';
+import 'package:smart_warranty/features/reminders/domain/custom_reminder.dart';
 import 'package:smart_warranty/features/reminders/domain/notification_plan.dart';
 import 'package:smart_warranty/features/reminders/domain/reminder.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminder_form_page.dart';
 import 'package:smart_warranty/features/reminders/presentation/reminders_page.dart';
+import 'package:smart_warranty/features/reminders/providers.dart';
 
 import '../../support/fakes.dart';
 import '../../support/finders.dart';
@@ -59,6 +61,7 @@ void main() {
     WidgetTester tester,
     List<ScheduledReminder> reminders, {
     List<Item>? items,
+    bool? notifications,
   }) async {
     tester.view.physicalSize = const Size(800, 2400);
     tester.view.devicePixelRatio = 1;
@@ -89,6 +92,9 @@ void main() {
         overrides: [
           ...reminderOverrides(store, reschedule: () async => rescheduled++),
           clockProvider.overrideWithValue(DateTime.now),
+          notificationPermissionProvider.overrideWithValue(
+            FakeNotificationPermission(notifications),
+          ),
           itemRepositoryProvider.overrideWithValue(
             FakeItemRepo(
               items:
@@ -154,6 +160,40 @@ void main() {
     expect(find.textContaining('Repeats every 90 days'), findsOneWidget);
   });
 
+  testWidgets('a new reminder asks for notifications, an edit does not', (
+    tester,
+  ) async {
+    await pumpTab(tester, [custom('c1', due: today + 3)], notifications: false);
+    await tester.tap(find.byTooltip('Actions for Clean the filter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get reminded in time'), findsNothing);
+
+    await tester.tap(find.byTooltip('Add reminder'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownMenu<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Washer').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(labeledTextField('Title'), 'Call the shop');
+    await tester.tap(find.byType(DateField));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get reminded in time'), findsOneWidget);
+    expect(store.all, hasLength(2));
+
+    await tester.tap(find.text('Allow'));
+    await tester.pumpAndSettle();
+    expect(find.text('New reminder'), findsNothing);
+    expect(find.text('Call the shop'), findsOneWidget);
+  });
+
   testWidgets('the form says what is missing', (tester) async {
     await pumpTab(tester, const []);
     await tester.tap(find.byTooltip('Add reminder'));
@@ -192,6 +232,49 @@ void main() {
       );
     }
     expect(find.byIcon(AppIcons.clock), findsOneWidget);
+  });
+
+  testWidgets('a maintenance plan keeps its item and always repeats', (
+    tester,
+  ) async {
+    final day = toEpochDay(DateTime.now()) + 3;
+    await pumpTab(tester, [
+      ScheduledReminder(
+        reminder: newCustomReminder(
+          id: maintenanceReminderId('m1'),
+          itemId: 'i1',
+          title: 'Clean the drum',
+          dueDay: day,
+          timeOfDay: 540,
+          repeatDays: 30,
+          now: DateTime.utc(2026),
+          type: ReminderType.maintenance,
+        ),
+        itemName: 'Washer',
+        warrantyEnd: null,
+      ),
+    ]);
+    expect(find.text('Clean the drum'), findsOneWidget);
+    await tester.tap(find.byTooltip('Actions for Clean the drum'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<DropdownMenu<String>>(find.byType(DropdownMenu<String>))
+          .enabled,
+      isFalse,
+    );
+    expect(find.text('Does not repeat'), findsNothing);
+    await tester.enterText(labeledTextField('Days between reminders'), '');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Use a number from 1 to 365'), findsOneWidget);
+    await tester.enterText(labeledTextField('Days between reminders'), '45');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+    final saved = store.all.single.reminder;
+    expect((saved.type, saved.repeatDays), (ReminderType.maintenance, 45));
   });
 
   testWidgets('deleting a reminder can be undone', (tester) async {

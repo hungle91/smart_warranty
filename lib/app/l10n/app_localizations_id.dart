@@ -1273,6 +1273,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Smart Warranty dapat memberi tahu Anda sebelum garansi berakhir. Pengingat tetap ada di perangkat ini.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty dapat memberi tahu Anda saat pengingat jatuh tempo. Pengingat tetap ada di perangkat ini.';
+
+  @override
   String get primerAllow => 'Izinkan';
 
   @override
@@ -3446,10 +3450,96 @@ class AppLocalizationsId extends AppLocalizations {
   String get repairRemindPro => 'Dapatkan pengingat dengan Premium';
 
   @override
+  String get benefitMaintenance => 'Rencana perawatan tanpa batas';
+
+  @override
+  String get maintTitle => 'Perawatan';
+
+  @override
+  String maintRow(int count) {
+    return 'Perawatan ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Lihat perawatan rutin barang ini';
+
+  @override
+  String get maintSuggestHint => 'Saran – dapat Anda ubah';
+
+  @override
+  String get maintAdd => 'Tambah';
+
+  @override
+  String get maintAddOwn => 'Tambah tugas lain';
+
+  @override
+  String maintAdded(String title) {
+    return '$title ditambahkan';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Belum ada rencana perawatan';
+
+  @override
+  String get maintEmptyBody =>
+      'Tambahkan tugas berulang, seperti pembersihan atau pemeriksaan.';
+
+  @override
+  String get maintRecordDate => 'Tanggal dikerjakan';
+
+  @override
+  String get maintRecordPlace => 'Dikerjakan oleh';
+
+  @override
+  String get maintRecordDelete => 'Hapus catatan perawatan';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Hapus catatan perawatan ini? Rencananya tetap ada.';
+
+  @override
+  String get taskAcFilter => 'Bersihkan filter udara';
+
+  @override
+  String get taskAcService => 'Servis lengkap AC';
+
+  @override
+  String get taskWaterFilter => 'Ganti filter air';
+
+  @override
+  String get taskWaterTank => 'Bersihkan tangki air';
+
+  @override
+  String get taskWasherDrum => 'Bersihkan tabung cuci';
+
+  @override
+  String get taskWasherFilter => 'Bersihkan filter pembuangan';
+
+  @override
+  String get taskFridgeSeal => 'Bersihkan karet pintu';
+
+  @override
+  String get taskFridgeCoil => 'Bersihkan kondensor';
+
+  @override
+  String get taskTyres => 'Periksa ban';
+
+  @override
+  String get taskVehicleService => 'Servis rutin kendaraan';
+
+  @override
+  String get taskLaptopVents => 'Bersihkan ventilasi pendingin';
+
+  @override
   String get calendarAdd => 'Tambahkan ke kalender';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: garansi berakhir';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

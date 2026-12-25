@@ -1,7 +1,7 @@
 {
   "format": 1,
   "country": "DE",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "brand_key": "bosch",
@@ -45,6 +45,7 @@
       "brand_key": "apple",
       "support_url": "https://support.apple.com/de-de/106932",
       "phone": ["0800 6645 451"],
+      "warranty_check_url": "https://checkcoverage.apple.com/?locale=de_DE",
       "verified_on": "2026-11-29"
     }
   ]

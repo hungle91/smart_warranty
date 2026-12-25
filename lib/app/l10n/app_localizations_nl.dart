@@ -1287,6 +1287,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Smart Warranty kan je een melding sturen voordat een garantie eindigt. Herinneringen blijven op dit apparaat.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty kan je een melding sturen wanneer het tijd is voor een herinnering. Herinneringen blijven op dit apparaat.';
+
+  @override
   String get primerAllow => 'Toestaan';
 
   @override
@@ -3528,10 +3532,96 @@ class AppLocalizationsNl extends AppLocalizations {
   String get repairRemindPro => 'Krijg een herinnering met Premium';
 
   @override
+  String get benefitMaintenance => 'Onbeperkt onderhoudsplannen';
+
+  @override
+  String get maintTitle => 'Onderhoud';
+
+  @override
+  String maintRow(int count) {
+    return 'Onderhoud ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Bekijk wat regelmatig nodig is';
+
+  @override
+  String get maintSuggestHint => 'Suggesties – je kunt ze aanpassen';
+
+  @override
+  String get maintAdd => 'Toevoegen';
+
+  @override
+  String get maintAddOwn => 'Andere taak toevoegen';
+
+  @override
+  String maintAdded(String title) {
+    return '$title toegevoegd';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Geen onderhoud gepland';
+
+  @override
+  String get maintEmptyBody =>
+      'Voeg een terugkerende taak toe, zoals schoonmaken of controleren.';
+
+  @override
+  String get maintRecordDate => 'Datum uitgevoerd';
+
+  @override
+  String get maintRecordPlace => 'Uitgevoerd door';
+
+  @override
+  String get maintRecordDelete => 'Onderhoudsregistratie verwijderen';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Deze onderhoudsregistratie verwijderen? Het plan blijft.';
+
+  @override
+  String get taskAcFilter => 'Luchtfilter schoonmaken';
+
+  @override
+  String get taskAcService => 'Volledige onderhoudsbeurt airco';
+
+  @override
+  String get taskWaterFilter => 'Waterfilter vervangen';
+
+  @override
+  String get taskWaterTank => 'Waterreservoir schoonmaken';
+
+  @override
+  String get taskWasherDrum => 'Trommel schoonmaken';
+
+  @override
+  String get taskWasherFilter => 'Afvoerfilter schoonmaken';
+
+  @override
+  String get taskFridgeSeal => 'Deurrubber schoonmaken';
+
+  @override
+  String get taskFridgeCoil => 'Condensor schoonmaken';
+
+  @override
+  String get taskTyres => 'Banden controleren';
+
+  @override
+  String get taskVehicleService => 'Periodieke onderhoudsbeurt voertuig';
+
+  @override
+  String get taskLaptopVents => 'Ventilatieopeningen schoonmaken';
+
+  @override
   String get calendarAdd => 'Toevoegen aan agenda';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: garantie eindigt';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

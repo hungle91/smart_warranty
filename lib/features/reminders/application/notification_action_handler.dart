@@ -4,7 +4,6 @@ import '../../../core/utils/clock.dart';
 import '../../../core/utils/result.dart';
 import '../../items/domain/dates.dart';
 import '../../items/domain/item_repository.dart';
-import '../domain/custom_reminder.dart';
 import '../domain/notification_link.dart';
 import '../domain/notification_plan.dart';
 import '../domain/notification_ports.dart';
@@ -20,7 +19,7 @@ class NotificationActionHandler {
     required this.reschedule,
     required this.clock,
     String Function()? newId,
-  }) : newId = newId ?? (() => customReminderId(const Uuid().v4()));
+  }) : newId = newId ?? const Uuid().v4;
 
   final ReminderStore store;
   final ItemRepository items;
@@ -83,7 +82,7 @@ class NotificationActionHandler {
       newId: newId,
     );
     if (outcome case Ok(:final value)) {
-      await store.saveAll([value.closed, ?value.next]);
+      await store.complete(value);
     }
   }
 }

@@ -26,17 +26,22 @@ Result<Reminder> markDone(Reminder reminder, DateTime now) {
 }
 
 class CompletionOutcome {
-  const CompletionOutcome(this.closed, this.next);
+  const CompletionOutcome(this.closed, this.next, {required this.doneOn});
 
   final Reminder closed;
 
   /// The following occurrence of a repeating reminder.
   final Reminder? next;
+
+  /// Epoch day it was done.
+  final int doneOn;
 }
 
 /// Marks a reminder done. A repeating custom reminder also gets its next
 /// occurrence: the old date plus the interval, moved on by whole intervals
-/// until it is after [today] so finishing late does not leave it overdue.
+/// until it is after [today] so finishing late does not leave it overdue. A
+/// maintenance plan counts from [today], the day the work was really done.
+/// [newId] makes a UUID.
 Result<CompletionOutcome> completeReminder(
   Reminder reminder, {
   required DateTime now,
@@ -46,21 +51,24 @@ Result<CompletionOutcome> completeReminder(
   final done = markDone(reminder, now);
   if (done is! Ok<Reminder>) return Err((done as Err<Reminder>).failure);
   final every = reminder.repeatDays;
-  if (reminder.type != ReminderType.custom || every <= 0) {
-    return Ok(CompletionOutcome(done.value, null));
+  if (!reminder.isUserMade || every <= 0) {
+    return Ok(CompletionOutcome(done.value, null, doneOn: today));
   }
-  var due = reminder.dueDate + every;
+  final maintenance = reminder.type == ReminderType.maintenance;
+  var due = (maintenance ? today : reminder.dueDate) + every;
   while (due <= today) {
     due += every;
   }
-  final id = newId();
+  final id = maintenance
+      ? maintenanceReminderId(newId())
+      : customReminderId(newId());
   return Ok(
     CompletionOutcome(
       done.value,
       Reminder(
         id: id,
         itemId: reminder.itemId,
-        type: ReminderType.custom,
+        type: reminder.type,
         title: reminder.title,
         dueDate: due,
         timeOfDay: reminder.timeOfDay,
@@ -69,6 +77,7 @@ Result<CompletionOutcome> completeReminder(
         createdAt: now,
         updatedAt: now,
       ),
+      doneOn: today,
     ),
   );
 }
@@ -88,7 +97,7 @@ Result<SnoozeOutcome> snooze(
   }
   final fireDay = reminder.snoozedUntil ?? reminder.dueDate;
   final from = fireDay > today ? fireDay : today;
-  if (reminder.type == ReminderType.custom) {
+  if (reminder.isUserMade) {
     return Ok(
       SnoozeOutcome(
         reminder.copyWith(snoozedUntil: from + snoozeDays, updatedAt: now),

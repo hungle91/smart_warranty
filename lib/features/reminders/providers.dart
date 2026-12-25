@@ -11,6 +11,7 @@ import 'data/plugin_notification_permission.dart';
 import 'domain/notification_permission.dart';
 import 'domain/notification_plan.dart';
 import 'domain/notification_ports.dart';
+import 'domain/reminder.dart';
 import 'domain/reminder_board.dart';
 import 'domain/reminder_settings.dart';
 import 'domain/reminder_sync.dart';
@@ -171,4 +172,17 @@ final upcomingRemindersProvider = Provider.family<int, String>((ref, itemId) {
       ).upcoming
       .expand((g) => g.entries)
       .fold(0, (n, e) => n + 1 + e.laterDays.length);
+});
+
+/// Open maintenance plans of one item, for the row on its detail page.
+final maintenancePlansProvider = Provider.family<int, String>((ref, itemId) {
+  final reminders = ref.watch(scheduledRemindersProvider).value ?? const [];
+  return reminders
+      .where(
+        (r) =>
+            r.reminder.itemId == itemId &&
+            r.reminder.type == ReminderType.maintenance &&
+            r.reminder.isOpen,
+      )
+      .length;
 });

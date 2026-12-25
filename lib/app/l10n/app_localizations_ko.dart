@@ -1239,6 +1239,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Smart Warranty가 보증이 끝나기 전에 알려 드려요. 알림 일정은 이 기기에만 저장돼요.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty가 알림 일정이 되면 알려 드려요. 알림 일정은 이 기기에만 저장돼요.';
+
+  @override
   String get primerAllow => '허용';
 
   @override
@@ -3343,10 +3347,94 @@ class AppLocalizationsKo extends AppLocalizations {
   String get repairRemindPro => 'Premium으로 알림 일정 받기';
 
   @override
+  String get benefitMaintenance => '무제한 관리 계획';
+
+  @override
+  String get maintTitle => '정기 관리';
+
+  @override
+  String maintRow(int count) {
+    return '정기 관리($count)';
+  }
+
+  @override
+  String get maintSuggestRow => '정기적으로 필요한 작업 보기';
+
+  @override
+  String get maintSuggestHint => '제안 – 변경할 수 있습니다';
+
+  @override
+  String get maintAdd => '추가';
+
+  @override
+  String get maintAddOwn => '다른 작업 추가';
+
+  @override
+  String maintAdded(String title) {
+    return '$title 추가됨';
+  }
+
+  @override
+  String get maintEmptyTitle => '예정된 관리 없음';
+
+  @override
+  String get maintEmptyBody => '청소나 점검처럼 반복되는 작업을 추가하세요.';
+
+  @override
+  String get maintRecordDate => '완료 날짜';
+
+  @override
+  String get maintRecordPlace => '작업한 곳';
+
+  @override
+  String get maintRecordDelete => '관리 기록 삭제';
+
+  @override
+  String get maintRecordDeleteConfirm => '이 관리 기록을 삭제할까요? 계획은 유지됩니다.';
+
+  @override
+  String get taskAcFilter => '에어컨 필터 청소';
+
+  @override
+  String get taskAcService => '에어컨 전체 점검';
+
+  @override
+  String get taskWaterFilter => '정수 필터 교체';
+
+  @override
+  String get taskWaterTank => '물탱크 청소';
+
+  @override
+  String get taskWasherDrum => '세탁조 청소';
+
+  @override
+  String get taskWasherFilter => '배수 필터 청소';
+
+  @override
+  String get taskFridgeSeal => '문 패킹 청소';
+
+  @override
+  String get taskFridgeCoil => '응축기 코일 청소';
+
+  @override
+  String get taskTyres => '타이어 점검';
+
+  @override
+  String get taskVehicleService => '차량 정기 점검';
+
+  @override
+  String get taskLaptopVents => '통풍구 청소';
+
+  @override
   String get calendarAdd => '캘린더에 추가';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: 보증 종료';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

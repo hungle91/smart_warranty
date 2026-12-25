@@ -1269,6 +1269,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'वारंटी समाप्त होने से पहले Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।';
 
   @override
+  String get primerBodyReminder =>
+      'रिमाइंडर का समय आने पर Smart Warranty आपको सूचना भेज सकता है। रिमाइंडर इसी डिवाइस पर रहते हैं।';
+
+  @override
   String get primerAllow => 'अनुमति दें';
 
   @override
@@ -3442,10 +3446,96 @@ class AppLocalizationsHi extends AppLocalizations {
   String get repairRemindPro => 'Premium के साथ रिमाइंडर पाएं';
 
   @override
+  String get benefitMaintenance => 'असीमित रखरखाव योजनाएँ';
+
+  @override
+  String get maintTitle => 'रखरखाव';
+
+  @override
+  String maintRow(int count) {
+    return 'रखरखाव ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'देखें इसे नियमित रूप से क्या चाहिए';
+
+  @override
+  String get maintSuggestHint => 'सुझाव – आप इन्हें बदल सकते हैं';
+
+  @override
+  String get maintAdd => 'जोड़ें';
+
+  @override
+  String get maintAddOwn => 'दूसरा काम जोड़ें';
+
+  @override
+  String maintAdded(String title) {
+    return '$title जोड़ा गया';
+  }
+
+  @override
+  String get maintEmptyTitle => 'कोई रखरखाव तय नहीं';
+
+  @override
+  String get maintEmptyBody =>
+      'बार-बार होने वाला काम जोड़ें, जैसे सफ़ाई या जाँच।';
+
+  @override
+  String get maintRecordDate => 'करने की तारीख';
+
+  @override
+  String get maintRecordPlace => 'किसने किया';
+
+  @override
+  String get maintRecordDelete => 'रखरखाव रिकॉर्ड हटाएँ';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'यह रखरखाव रिकॉर्ड हटाएँ? योजना बनी रहेगी।';
+
+  @override
+  String get taskAcFilter => 'एयर फ़िल्टर साफ़ करें';
+
+  @override
+  String get taskAcService => 'एसी की पूरी सर्विस';
+
+  @override
+  String get taskWaterFilter => 'पानी का फ़िल्टर बदलें';
+
+  @override
+  String get taskWaterTank => 'पानी की टंकी साफ़ करें';
+
+  @override
+  String get taskWasherDrum => 'ड्रम साफ़ करें';
+
+  @override
+  String get taskWasherFilter => 'ड्रेन फ़िल्टर साफ़ करें';
+
+  @override
+  String get taskFridgeSeal => 'दरवाज़े की सील साफ़ करें';
+
+  @override
+  String get taskFridgeCoil => 'कंडेनसर कॉइल साफ़ करें';
+
+  @override
+  String get taskTyres => 'टायर जाँचें';
+
+  @override
+  String get taskVehicleService => 'वाहन की नियमित सर्विस';
+
+  @override
+  String get taskLaptopVents => 'हवा के छेद साफ़ करें';
+
+  @override
   String get calendarAdd => 'कैलेंडर में जोड़ें';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: वारंटी समाप्त';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

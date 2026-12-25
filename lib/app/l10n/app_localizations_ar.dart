@@ -1304,6 +1304,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكن لـ Smart Warranty إشعارك قبل انتهاء الضمان. تبقى التذكيرات على هذا الجهاز.';
 
   @override
+  String get primerBodyReminder =>
+      'يمكن لـ Smart Warranty إشعارك عندما يحين موعد التذكير. تبقى التذكيرات على هذا الجهاز.';
+
+  @override
   String get primerAllow => 'سماح';
 
   @override
@@ -3448,10 +3452,95 @@ class AppLocalizationsAr extends AppLocalizations {
   String get repairRemindPro => 'احصل على تذكير مع Premium';
 
   @override
+  String get benefitMaintenance => 'خطط صيانة غير محدودة';
+
+  @override
+  String get maintTitle => 'الصيانة';
+
+  @override
+  String maintRow(int count) {
+    return 'الصيانة ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'عرض ما يحتاجه هذا الغرض بانتظام';
+
+  @override
+  String get maintSuggestHint => 'اقتراحات – يمكنك تغييرها';
+
+  @override
+  String get maintAdd => 'إضافة';
+
+  @override
+  String get maintAddOwn => 'إضافة مهمة أخرى';
+
+  @override
+  String maintAdded(String title) {
+    return 'تمت إضافة $title';
+  }
+
+  @override
+  String get maintEmptyTitle => 'لا توجد صيانة مخططة';
+
+  @override
+  String get maintEmptyBody => 'أضف مهمة متكررة، مثل التنظيف أو الفحص.';
+
+  @override
+  String get maintRecordDate => 'تاريخ التنفيذ';
+
+  @override
+  String get maintRecordPlace => 'نُفذت بواسطة';
+
+  @override
+  String get maintRecordDelete => 'حذف سجل الصيانة';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'هل تريد حذف سجل الصيانة هذا؟ ستبقى الخطة.';
+
+  @override
+  String get taskAcFilter => 'تنظيف فلتر الهواء';
+
+  @override
+  String get taskAcService => 'صيانة كاملة للمكيف';
+
+  @override
+  String get taskWaterFilter => 'استبدال فلتر الماء';
+
+  @override
+  String get taskWaterTank => 'تنظيف خزان الماء';
+
+  @override
+  String get taskWasherDrum => 'تنظيف حوض الغسالة';
+
+  @override
+  String get taskWasherFilter => 'تنظيف فلتر التصريف';
+
+  @override
+  String get taskFridgeSeal => 'تنظيف مطاط الباب';
+
+  @override
+  String get taskFridgeCoil => 'تنظيف المكثف';
+
+  @override
+  String get taskTyres => 'فحص الإطارات';
+
+  @override
+  String get taskVehicleService => 'الصيانة الدورية للمركبة';
+
+  @override
+  String get taskLaptopVents => 'تنظيف فتحات التهوية';
+
+  @override
   String get calendarAdd => 'إضافة إلى التقويم';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: انتهاء الضمان';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }

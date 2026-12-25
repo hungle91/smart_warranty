@@ -30,7 +30,7 @@ class ReminderController {
     this._reschedule,
     this._clock, {
     String Function()? newId,
-  }) : _newId = newId ?? (() => customReminderId(const Uuid().v4()));
+  }) : _newId = newId ?? const Uuid().v4;
 
   final ReminderStore _store;
   final Future<void> Function() _reschedule;
@@ -56,7 +56,7 @@ class ReminderController {
     );
     if (outcome is! Ok<actions.CompletionOutcome>) return null;
     final value = outcome.value;
-    await _store.saveAll([value.closed, ?value.next]);
+    await _store.complete(value);
     await _schedule();
     return ReminderUndo(
       current.reminder,
@@ -93,18 +93,18 @@ class ReminderController {
         undo.writtenAt.millisecondsSinceEpoch) {
       return;
     }
-    await _store.save(undo.previous);
-    final remove = undo.removeId;
-    if (remove != null) await _store.delete(remove);
+    await _store.reopen(undo.previous, nextId: undo.removeId);
     await _schedule();
   }
 
-  /// Creates a custom reminder, or updates [base] when given. Moving the date
+  /// Creates a custom reminder, or a maintenance plan when [type] says so, or
+  /// updates [base] when given. Moving the date
   /// of an existing one clears its snooze. The edit lands on the stored
   /// reminder, so a status changed from a notification meanwhile is kept;
   /// null when it was deleted meanwhile.
   Future<model.Reminder?> saveCustom({
     model.Reminder? base,
+    model.ReminderType type = model.ReminderType.custom,
     required String itemId,
     required String title,
     required int dueDay,
@@ -115,13 +115,16 @@ class ReminderController {
     final model.Reminder saved;
     if (base == null) {
       saved = newCustomReminder(
-        id: _newId(),
+        id: type == model.ReminderType.maintenance
+            ? model.maintenanceReminderId(_newId())
+            : model.customReminderId(_newId()),
         itemId: itemId,
         title: title,
         dueDay: dueDay,
         timeOfDay: timeOfDay,
         repeatDays: repeatDays,
         now: now,
+        type: type,
       );
     } else {
       final stored = (await _store.find(base.id))?.reminder;

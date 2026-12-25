@@ -16,7 +16,9 @@ import 'package:smart_warranty/features/items/domain/warranty_period.dart';
 import 'package:smart_warranty/features/items/providers.dart';
 import 'package:smart_warranty/features/reminders/providers.dart';
 import 'package:smart_warranty/features/service_history/domain/claim.dart';
+import 'package:smart_warranty/features/service_history/domain/maintenance_record.dart';
 import 'package:smart_warranty/features/service_history/domain/repair.dart';
+import 'package:smart_warranty/features/service_history/presentation/maintenance_record_page.dart';
 import 'package:smart_warranty/features/service_history/presentation/repair_form_page.dart';
 import 'package:smart_warranty/features/service_history/presentation/service_history_page.dart';
 import 'package:smart_warranty/features/service_history/providers.dart';
@@ -25,6 +27,7 @@ import '../../support/attachment_fakes.dart';
 import '../../support/claim_fakes.dart';
 import '../../support/fakes.dart';
 import '../../support/golden.dart';
+import '../../support/maintenance_fakes.dart';
 import '../../support/repair_fakes.dart';
 
 final _now = DateTime(2026, 12, 24, 9);
@@ -43,6 +46,7 @@ void main() {
   setUpAll(() => initializeDateFormatting());
 
   late FakeRepairRepository repairs;
+  late FakeMaintenanceRepository maintenance;
   late FakeAttachmentRepository files;
 
   Repair repair(
@@ -77,6 +81,7 @@ void main() {
     WidgetTester tester, {
     List<Repair> stored = const [],
     List<Claim> claims = const [],
+    List<MaintenanceRecord> records = const [],
     List<Attachment> bills = const [],
     String location = '/item/i1/service',
     Entitlement entitlement = Entitlement.premium,
@@ -88,6 +93,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     repairs = FakeRepairRepository(stored);
+    maintenance = FakeMaintenanceRepository(records);
     files = FakeAttachmentRepository(bills);
     final router = GoRouter(
       routes: [
@@ -112,6 +118,13 @@ void main() {
             repairId: state.uri.queryParameters['r'],
           ),
         ),
+        GoRoute(
+          path: '/item/:id/service/maintenance/:recordId',
+          builder: (_, state) => MaintenanceRecordPage(
+            itemId: state.pathParameters['id']!,
+            recordId: state.pathParameters['recordId']!,
+          ),
+        ),
         for (final path in ['/item/:id/claim', '/paywall', '/attachment/:id'])
           GoRoute(
             path: path,
@@ -126,6 +139,7 @@ void main() {
           ...FakeAttachmentBackend().overrides,
           attachmentRepositoryProvider.overrideWithValue(files),
           repairRepositoryProvider.overrideWithValue(repairs),
+          maintenanceRepositoryProvider.overrideWithValue(maintenance),
           reminderSyncProvider.overrideWithValue(FakeReminderSync()),
           claimRepositoryProvider.overrideWithValue(
             FakeClaimRepository(claims),
@@ -214,6 +228,82 @@ void main() {
     await tester.tap(find.text('Yêu cầu bảo hành: Đã xong'));
     await tester.pumpAndSettle();
     expect(find.text('at /item/i1/claim?c=c1'), findsOneWidget);
+  });
+
+  MaintenanceRecord record({Money? cost, String? provider}) =>
+      MaintenanceRecord(
+        id: 'm1',
+        itemId: 'i1',
+        title: 'Vệ sinh lưới lọc',
+        date: DateTime.utc(2026, 12, 20),
+        cost: cost,
+        provider: provider,
+        createdAt: DateTime.utc(2026, 12, 20),
+        updatedAt: DateTime.utc(2026, 12, 20),
+      );
+
+  testWidgets('Free adds a cost and a place to finished maintenance', (
+    tester,
+  ) async {
+    await pump(tester, records: [record()], entitlement: Entitlement.free);
+    await tester.tap(find.text('Vệ sinh lưới lọc'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ngày làm'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(0), '150000');
+    await tester.enterText(find.byType(TextField).at(1), 'Tiệm Ba');
+    await tester.tap(saveButton());
+    await tester.pumpAndSettle();
+    final saved = maintenance.all.single;
+    expect(
+      (saved.cost, saved.provider, saved.date),
+      (const Money(150000, 'VND'), 'Tiệm Ba', DateTime.utc(2026, 12, 20)),
+    );
+    expect(find.textContaining('20/12/2026 · Tiệm Ba · '), findsOneWidget);
+  });
+
+  testWidgets('a save that fails keeps the form open', (tester) async {
+    await pump(
+      tester,
+      records: [record()],
+      location: '/item/i1/service/maintenance/m1',
+    );
+    maintenance.failSaves = true;
+    await tester.enterText(find.byType(TextField).at(1), 'Tiệm Ba');
+    await tester.tap(saveButton());
+    await tester.pumpAndSettle();
+    expect(find.text('Tiệm Ba'), findsOneWidget);
+    expect(find.text('Ngày làm'), findsOneWidget);
+  });
+
+  testWidgets('finished maintenance is deleted after a question', (
+    tester,
+  ) async {
+    await pump(tester, records: [record()]);
+    await tester.tap(find.text('Vệ sinh lưới lọc'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Xóa lần bảo dưỡng'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Xóa'));
+    await tester.pumpAndSettle();
+    expect(maintenance.all, isEmpty);
+    expect(find.text('Chưa có lần sửa nào'), findsOneWidget);
+  });
+
+  testWidgets('the maintenance form fits a small phone in every language', (
+    tester,
+  ) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      await pump(
+        tester,
+        records: [record(cost: const Money(1, 'VND'), provider: 'Ba')],
+        location: '/item/i1/service/maintenance/m1',
+        size: const Size(320, 640),
+        textScale: 2,
+        locale: locale,
+      );
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
   });
 
   testWidgets('Free sees the repair warranty and one way to get reminded', (

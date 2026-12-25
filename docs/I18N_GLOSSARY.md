@@ -53,3 +53,6 @@ Hồ sơ yêu cầu bảo hành (`claimPack*`): tiêu đề `claimPackTitle` cũ
 
 "Lần sửa" là một lần Đồ được sửa (repair, Reparatur, 修理, 维修), khác "Yêu cầu bảo hành". "Bảo hành sửa chữa" (`repairFieldWarrantyEnd`, `repairWarrantyUntil`, `notifRepair*`) phải luôn kèm ý "của lần sửa" để không lẫn với bảo hành chính của Đồ. "Hóa đơn sửa" (`repairAddBill`, `kindServiceBill`) là chứng từ của lần sửa, không dùng từ của Hóa đơn mua hàng nếu ngôn ngữ phân biệt (bill, Rechnung, 請求書, 单据). `repairRemindPro` giữ nguyên chữ `Premium`. `notifRepairTitle` và `notifRepairTitleToday` là tiêu đề Thông báo, ngắn, không đếm ngày; `notifRepairBody` giữ đủ tên Đồ và ngày. Chip số tháng dùng lại `coverageMonthsChip`.
 
+## Bảo dưỡng (`maint*`, `task*`, `benefitMaintenance`)
+
+"Bảo dưỡng" là chăm sóc định kỳ khi Đồ còn tốt (maintenance, Wartung, お手入れ, 保养), khác "sửa chữa" và khác "bảo hành". Tên việc (`task*`) vừa là chữ trên trang vừa được lưu làm tiêu đề Nhắc hạn, nên phải ngắn (tối đa 80 ký tự), là một câu mệnh lệnh đứng một mình được trên Thông báo, và không nhắc tên Đồ. `maintSuggestHint` phải giữ ý "gợi ý, đổi được": số ngày không phải khuyến cáo của hãng. Cần người bản ngữ rà các từ kỹ thuật: lưới lọc, lồng giặt, gioăng cửa, dàn ngưng, khe tản nhiệt.

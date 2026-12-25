@@ -296,7 +296,7 @@ flowchart TB
   D --> F
   D --> AV["Xem hóa đơn/ảnh"]
   D --> SH["Lịch sử sửa chữa (v1.1)"]
-  D --> MP["Lịch bảo dưỡng (v1.1)"]
+  D --> MP["Bảo dưỡng"]
   D --> SP["Hỗ trợ hãng (v1.2)"]
   V --> PDF["Xuất PDF bảo hiểm"]
   S --> BK["Sao lưu & khôi phục"]
@@ -361,7 +361,7 @@ flowchart TB
 | Lưu | Form có nút "Lưu" rõ ràng (không auto-save ngầm). Bản nháp được giữ khi app bị kill (khôi phục khi mở lại form "Bạn có bản nháp chưa lưu"). |
 | Xóa | Xóa item → snackbar "Đã xóa ‹tên› · Hoàn tác" (soft delete 30 ngày, §SYSTEM_DESIGN 4.1). Không hỏi xác nhận cho xóa có Undo. |
 | Rời form | Có thay đổi → dialog "Bỏ thay đổi?" với nút "Tiếp tục sửa" (mặc định) / "Bỏ". |
-| Quyền | Xin quyền theo ngữ cảnh, có màn giải thích trước (camera khi bấm Quét; thông báo khi lưu item đầu tiên có bảo hành). Bị từ chối → banner hướng dẫn, không chặn tính năng khác. |
+| Quyền | Xin quyền theo ngữ cảnh, có màn giải thích trước (camera khi bấm Quét; thông báo khi lưu item đầu tiên có bảo hành, hoặc thêm nhắc hạn hay kế hoạch bảo dưỡng đầu tiên). Bị từ chối → banner hướng dẫn, không chặn tính năng khác. |
 | Loading | < 300 ms: không hiện gì. 300 ms – 2 s: skeleton/spinner trong nút. > 2 s (PDF, backup): progress có % và nút Hủy. |
 | Lỗi | Nêu nguyên nhân + cách sửa: "Bộ nhớ gần đầy. Xóa bớt ảnh hoặc giải phóng dung lượng rồi thử lại." Luôn có hành động (Thử lại / Mở cài đặt). |
 | Offline | App không cần mạng. Chỉ màn Premium và Hỗ trợ hãng hiện "Cần kết nối mạng" kèm nút Thử lại. |
@@ -401,7 +401,7 @@ Sau bước 3:
 - Màn "Thiết lập nhanh" chọn **tiền tệ** (đoán sẵn theo locale) và bật **Comfort View** nếu muốn (có preview).
 - Sau đó vào Trang chủ với empty state, hoặc mở thẳng "Thêm nhanh theo phòng" (§8.18).
 
-Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item đầu tiên có bảo hành, kèm mồi: "Bật thông báo để Smart Warranty nhắc bạn trước khi hết hạn?" [Bật] [Để sau].
+Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item đầu tiên có bảo hành, hoặc thêm nhắc hạn hay kế hoạch bảo dưỡng đầu tiên, kèm mồi: "Bật thông báo để Smart Warranty nhắc bạn trước khi hết hạn?" [Bật] [Để sau].
 
 ### 8.2. Trang chủ
 
@@ -746,7 +746,7 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 |---|---|
 | Lịch sử sửa chữa | Timeline dọc: ngày · chẩn đoán · chi phí (tabular) · badge "Có chứng từ"/"Tự ghi"; tổng chi phí sửa ở đầu |
 | Ghi lại sửa chữa | Form theo section: Ngày & người sửa · Công việc · Chi phí (nhân công + phụ tùng) · Bảo hành sửa chữa · Chứng từ |
-| Lịch bảo dưỡng | Thẻ "Lần tới: 15/02/2027 · mỗi 3 tháng" + [Đã bảo dưỡng hôm nay]; gợi ý theo danh mục có nhãn "Gợi ý – bạn có thể đổi" |
+| Bảo dưỡng | Thẻ như tab Nhắc hạn cho từng việc: hạn tới, chu kỳ, [Xong], [Hoãn], menu Sửa/Xóa; dưới là gợi ý theo danh mục có nhãn "Gợi ý – bạn có thể đổi", mỗi dòng một nút [Thêm]; thanh dưới "Thêm việc khác" |
 | Hỗ trợ hãng | Thẻ hãng: website, hotline (nút gọi lớn), email, "Xác minh ngày …"; nguồn dữ liệu ghi rõ |
 | Thành viên gia đình | Danh sách tên + vai trò; ghi chú "Chỉ lưu trên máy này, chưa đồng bộ" |
 
@@ -966,7 +966,7 @@ Tất cả thanh cố định tôn trọng `SafeArea`. Trong 4 tab, nội dung c
 | Bảo hành, 30 ngày | Sắp hết bảo hành | Tivi Samsung 55" hết bảo hành ngày 12/11/2028 (còn 30 ngày). Kiểm tra trước nhé? | Kiểm tra · Hoãn 7 ngày · Không cần nhắc nữa |
 | Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Kiểm tra · Đã xong · Hoãn đến ngày cuối |
 | Bảo hành, đúng ngày | Hôm nay là ngày cuối bảo hành | Tivi Samsung 55" – kiểm tra ngay hôm nay | Kiểm tra |
-| Bảo dưỡng | Đến lịch bảo dưỡng | Máy lạnh Daikin – vệ sinh định kỳ 3 tháng | Đã làm · Hoãn 7 ngày |
+| Bảo dưỡng | Tên việc, ví dụ: Vệ sinh lưới lọc | Máy lạnh Daikin | Xem · Xong · Hoãn 7 ngày |
 | Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Như khi không khóa |
 
 - Icon notification là silhouette khiên đơn sắc; accent color `primary`.

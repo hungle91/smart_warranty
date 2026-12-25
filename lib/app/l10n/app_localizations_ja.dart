@@ -1239,6 +1239,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Smart Warranty は保証の終了前に通知できます。リマインダーはこの端末内にのみ保存されます。';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty はリマインダーの期日に通知できます。リマインダーはこの端末内にのみ保存されます。';
+
+  @override
   String get primerAllow => '許可';
 
   @override
@@ -3343,10 +3347,94 @@ class AppLocalizationsJa extends AppLocalizations {
   String get repairRemindPro => 'Premium でリマインダーを受け取る';
 
   @override
+  String get benefitMaintenance => 'メンテナンス計画が無制限';
+
+  @override
+  String get maintTitle => 'メンテナンス';
+
+  @override
+  String maintRow(int count) {
+    return 'メンテナンス（$count）';
+  }
+
+  @override
+  String get maintSuggestRow => '定期的に必要な作業を見る';
+
+  @override
+  String get maintSuggestHint => '提案 – 変更できます';
+
+  @override
+  String get maintAdd => '追加';
+
+  @override
+  String get maintAddOwn => '別の作業を追加';
+
+  @override
+  String maintAdded(String title) {
+    return '$titleを追加しました';
+  }
+
+  @override
+  String get maintEmptyTitle => 'メンテナンスの予定はありません';
+
+  @override
+  String get maintEmptyBody => '掃除や点検など、繰り返す作業を追加してください。';
+
+  @override
+  String get maintRecordDate => '実施日';
+
+  @override
+  String get maintRecordPlace => '実施者';
+
+  @override
+  String get maintRecordDelete => 'メンテナンス記録を削除';
+
+  @override
+  String get maintRecordDeleteConfirm => 'このメンテナンス記録を削除しますか？計画は残ります。';
+
+  @override
+  String get taskAcFilter => 'エアコンのフィルター掃除';
+
+  @override
+  String get taskAcService => 'エアコンの総合点検';
+
+  @override
+  String get taskWaterFilter => '浄水フィルターの交換';
+
+  @override
+  String get taskWaterTank => '水タンクの掃除';
+
+  @override
+  String get taskWasherDrum => '洗濯槽の掃除';
+
+  @override
+  String get taskWasherFilter => '排水フィルターの掃除';
+
+  @override
+  String get taskFridgeSeal => 'ドアパッキンの掃除';
+
+  @override
+  String get taskFridgeCoil => 'コンデンサーの掃除';
+
+  @override
+  String get taskTyres => 'タイヤの点検';
+
+  @override
+  String get taskVehicleService => '車の定期点検';
+
+  @override
+  String get taskLaptopVents => '通気口の掃除';
+
+  @override
   String get calendarAdd => 'カレンダーに追加';
 
   @override
   String calendarEventTitle(String item) {
     return '$item：保証終了';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item：$task';
   }
 }

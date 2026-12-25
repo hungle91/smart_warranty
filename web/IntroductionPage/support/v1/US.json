@@ -1,7 +1,7 @@
 {
   "format": 1,
   "country": "US",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "brand_key": "samsung",
@@ -34,6 +34,7 @@
       "brand_key": "apple",
       "support_url": "https://support.apple.com/en-us/106932",
       "phone": ["1-800-275-2273"],
+      "warranty_check_url": "https://checkcoverage.apple.com/?locale=en_US",
       "verified_on": "2026-11-29"
     },
     {

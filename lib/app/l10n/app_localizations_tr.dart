@@ -1267,6 +1267,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Smart Warranty, garanti bitmeden önce size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.';
 
   @override
+  String get primerBodyReminder =>
+      'Smart Warranty, bir hatırlatıcının zamanı geldiğinde size bildirim gönderebilir. Hatırlatıcılar bu cihazda kalır.';
+
+  @override
   String get primerAllow => 'İzin ver';
 
   @override
@@ -3435,10 +3439,96 @@ class AppLocalizationsTr extends AppLocalizations {
   String get repairRemindPro => 'Premium ile hatırlatma alın';
 
   @override
+  String get benefitMaintenance => 'Sınırsız bakım planı';
+
+  @override
+  String get maintTitle => 'Bakım';
+
+  @override
+  String maintRow(int count) {
+    return 'Bakım ($count)';
+  }
+
+  @override
+  String get maintSuggestRow => 'Düzenli olarak gerekenleri görün';
+
+  @override
+  String get maintSuggestHint => 'Öneriler – değiştirebilirsiniz';
+
+  @override
+  String get maintAdd => 'Ekle';
+
+  @override
+  String get maintAddOwn => 'Başka bir iş ekle';
+
+  @override
+  String maintAdded(String title) {
+    return '$title eklendi';
+  }
+
+  @override
+  String get maintEmptyTitle => 'Planlanmış bakım yok';
+
+  @override
+  String get maintEmptyBody =>
+      'Temizlik veya kontrol gibi tekrarlanan bir iş ekleyin.';
+
+  @override
+  String get maintRecordDate => 'Yapıldığı tarih';
+
+  @override
+  String get maintRecordPlace => 'Yapan';
+
+  @override
+  String get maintRecordDelete => 'Bakım kaydını sil';
+
+  @override
+  String get maintRecordDeleteConfirm =>
+      'Bu bakım kaydı silinsin mi? Plan kalır.';
+
+  @override
+  String get taskAcFilter => 'Hava filtresini temizle';
+
+  @override
+  String get taskAcService => 'Klimanın tam bakımı';
+
+  @override
+  String get taskWaterFilter => 'Su filtresini değiştir';
+
+  @override
+  String get taskWaterTank => 'Su deposunu temizle';
+
+  @override
+  String get taskWasherDrum => 'Tamburu temizle';
+
+  @override
+  String get taskWasherFilter => 'Tahliye filtresini temizle';
+
+  @override
+  String get taskFridgeSeal => 'Kapı contasını temizle';
+
+  @override
+  String get taskFridgeCoil => 'Kondenseri temizle';
+
+  @override
+  String get taskTyres => 'Lastikleri kontrol et';
+
+  @override
+  String get taskVehicleService => 'Düzenli araç bakımı';
+
+  @override
+  String get taskLaptopVents => 'Havalandırma deliklerini temizle';
+
+  @override
   String get calendarAdd => 'Takvime ekle';
 
   @override
   String calendarEventTitle(String item) {
     return '$item: garanti bitiyor';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
   }
 }
