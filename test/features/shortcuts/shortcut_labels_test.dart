@@ -24,7 +24,10 @@ void main() {
       overrides: [shortcutGatewayProvider.overrideWithValue(gateway)],
       child: MaterialApp(
         locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (_, child) => ShortcutLabels(child: child!),
         home: const SizedBox(),
