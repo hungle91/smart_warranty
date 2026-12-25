@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Smart Warranty** · Effective and last updated: 2026-12-08 · Version 1.3
+**Smart Warranty** · Effective and last updated: 2026-12-25 · Version 1.4
 
 This is the original version. If a translation differs from it, the English version prevails.
 
@@ -44,7 +44,7 @@ We do not sell your data and we do not share it for advertising.
 
 ## 6. Backup, export and sharing
 
-Backup files (`.swbackup`), CSV files and PDF reports are created only when you ask. They may contain your personal data. You choose where to save or send them, and you are responsible for keeping them safe. Once a file leaves the App, this policy no longer governs it.
+CSV files and PDF reports are created only when you ask. Backup files (`.swbackup`) are created when you ask, or on the schedule of automatic backup if you turn it on; it saves them to the folder you chose. They may contain your personal data. You choose where to save or send them, and you are responsible for keeping them safe. Once a file leaves the App, this policy no longer governs it.
 
 ## 7. Permissions
 

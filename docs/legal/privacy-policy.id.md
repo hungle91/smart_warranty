@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-12-08 · Versi 1.3
+**Smart Warranty** · Berlaku dan terakhir diperbarui: 2026-12-25 · Versi 1.4
 
 Ini adalah terjemahan. Versi aslinya adalah bahasa Inggris, yang berlaku jika ada perbedaan.
 
@@ -44,7 +44,7 @@ Kami tidak menjual data Anda dan tidak membagikannya untuk keperluan iklan.
 
 ## 6. Pencadangan, ekspor, dan berbagi
 
-Berkas cadangan (`.swbackup`), berkas CSV, dan laporan PDF hanya dibuat saat Anda memintanya. Berkas tersebut dapat berisi data pribadi Anda. Anda memilih tempat menyimpan atau mengirimnya, dan Anda bertanggung jawab menjaganya tetap aman. Setelah berkas keluar dari Aplikasi, kebijakan ini tidak lagi mengaturnya.
+Berkas CSV dan laporan PDF hanya dibuat saat Anda memintanya. Berkas cadangan (`.swbackup`) dibuat saat Anda memintanya, atau sesuai jadwal pencadangan otomatis jika Anda menyalakannya; berkas itu lalu disimpan di folder yang Anda pilih. Berkas tersebut dapat berisi data pribadi Anda. Anda memilih tempat menyimpan atau mengirimnya, dan Anda bertanggung jawab menjaganya tetap aman. Setelah berkas keluar dari Aplikasi, kebijakan ini tidak lagi mengaturnya.
 
 ## 7. Izin
 

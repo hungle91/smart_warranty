@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-12-08 · Sürüm 1.3
+**Smart Warranty** · Yürürlük ve son güncelleme tarihi: 2026-12-25 · Sürüm 1.4
 
 Bu bir çeviridir. Orijinal sürüm İngilizcedir; tutarsızlık halinde İngilizce sürüm geçerlidir.
 
@@ -44,7 +44,7 @@ Verilerinizi satmayız ve reklam amacıyla paylaşmayız.
 
 ## 6. Yedekleme, dışa aktarma ve paylaşma
 
-Yedek dosyaları (`.swbackup`), CSV dosyaları ve PDF raporlar yalnızca siz istediğinizde oluşturulur. Kişisel verilerinizi içerebilirler. Nereye kaydedeceğinizi veya göndereceğinizi siz seçersiniz ve güvenliklerinden siz sorumlusunuz. Dosya Uygulama'dan çıktıktan sonra bu politika onu artık kapsamaz.
+CSV dosyaları ve PDF raporlar yalnızca siz istediğinizde oluşturulur. Yedek dosyaları (`.swbackup`) siz istediğinizde veya otomatik yedeklemeyi açarsanız onun zamanlamasına göre oluşturulur; bu durumda seçtiğiniz klasöre kaydedilir. Kişisel verilerinizi içerebilirler. Nereye kaydedeceğinizi veya göndereceğinizi siz seçersiniz ve güvenliklerinden siz sorumlusunuz. Dosya Uygulama'dan çıktıktan sonra bu politika onu artık kapsamaz.
 
 ## 7. İzinler
 

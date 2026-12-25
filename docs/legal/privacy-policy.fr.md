@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Smart Warranty** · En vigueur et mise à jour le : 2026-12-08 · Version 1.3
+**Smart Warranty** · En vigueur et mise à jour le : 2026-12-25 · Version 1.4
 
 Ce document est une traduction. La version originale est l'anglais, qui prévaut en cas de divergence.
 
@@ -44,7 +44,7 @@ Nous ne vendons pas vos données et ne les partageons pas à des fins publicitai
 
 ## 6. Sauvegarde, export et partage
 
-Les fichiers de sauvegarde (`.swbackup`), les fichiers CSV et les rapports PDF ne sont créés que sur votre demande. Ils peuvent contenir vos données personnelles. Vous choisissez où les enregistrer ou les envoyer, et vous êtes responsable de leur sécurité. Dès qu'un fichier quitte l'Application, la présente politique ne s'y applique plus.
+Les fichiers CSV et les rapports PDF ne sont créés que sur votre demande. Les fichiers de sauvegarde (`.swbackup`) sont créés sur votre demande, ou selon la planification de la sauvegarde automatique si vous l'activez ; ils sont alors enregistrés dans le dossier que vous avez choisi. Ils peuvent contenir vos données personnelles. Vous choisissez où les enregistrer ou les envoyer, et vous êtes responsable de leur sécurité. Dès qu'un fichier quitte l'Application, la présente politique ne s'y applique plus.
 
 ## 7. Autorisations
 

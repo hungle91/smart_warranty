@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-12-08 · Versão 1.3
+**Smart Warranty** · Em vigor e atualizada pela última vez em: 2026-12-25 · Versão 1.4
 
 Esta é uma tradução. A versão original é a inglesa, que prevalece em caso de divergência.
 
@@ -44,7 +44,7 @@ Não vendemos seus dados nem os compartilhamos para fins publicitários.
 
 ## 6. Backup, exportação e compartilhamento
 
-Arquivos de backup (`.swbackup`), arquivos CSV e relatórios em PDF só são criados quando você solicita. Eles podem conter seus dados pessoais. Você escolhe onde salvá-los ou enviá-los e é responsável por mantê-los seguros. Quando um arquivo sai do App, esta política deixa de regê-lo.
+Arquivos CSV e relatórios em PDF só são criados quando você solicita. Arquivos de backup (`.swbackup`) são criados quando você solicita ou conforme a programação do backup automático, se você o ativar; nesse caso, são salvos na pasta que você escolheu. Eles podem conter seus dados pessoais. Você escolhe onde salvá-los ou enviá-los e é responsável por mantê-los seguros. Quando um arquivo sai do App, esta política deixa de regê-lo.
 
 ## 7. Permissões
 

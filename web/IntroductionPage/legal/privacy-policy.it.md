@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-**Smart Warranty** · In vigore e aggiornata il: 2026-12-08 · Versione 1.3
+**Smart Warranty** · In vigore e aggiornata il: 2026-12-25 · Versione 1.4
 
 Questa è una traduzione. La versione originale è quella inglese, che prevale in caso di discrepanza.
 
@@ -44,7 +44,7 @@ Non vendiamo i tuoi dati e non li condividiamo a fini pubblicitari.
 
 ## 6. Backup, esportazione e condivisione
 
-I file di backup (`.swbackup`), i file CSV e i report PDF vengono creati solo quando li richiedi. Possono contenere i tuoi dati personali. Scegli tu dove salvarli o inviarli e sei responsabile della loro sicurezza. Quando un file esce dall'App, questa informativa non lo disciplina più.
+I file CSV e i report PDF vengono creati solo quando li richiedi. I file di backup (`.swbackup`) vengono creati quando li richiedi, oppure secondo la pianificazione del backup automatico se lo attivi; in tal caso vengono salvati nella cartella che hai scelto. Possono contenere i tuoi dati personali. Scegli tu dove salvarli o inviarli e sei responsabile della loro sicurezza. Quando un file esce dall'App, questa informativa non lo disciplina più.
 
 ## 7. Autorizzazioni
 

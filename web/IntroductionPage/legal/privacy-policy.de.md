@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-12-08 · Version 1.3
+**Smart Warranty** · Gültig und zuletzt aktualisiert am: 2026-12-25 · Version 1.4
 
 Dies ist eine Übersetzung. Die Originalfassung ist die englische; sie hat bei Abweichungen Vorrang.
 
@@ -44,7 +44,7 @@ Wir verkaufen Ihre Daten nicht und geben sie nicht zu Werbezwecken weiter.
 
 ## 6. Backup, Export und Weitergabe
 
-Sicherungsdateien (`.swbackup`), CSV-Dateien und PDF-Berichte werden nur auf Ihre Anforderung erstellt. Sie können personenbezogene Daten enthalten. Sie wählen, wo Sie sie speichern oder hinsenden, und sind für ihre sichere Aufbewahrung verantwortlich. Sobald eine Datei die App verlässt, gilt diese Erklärung nicht mehr für sie.
+CSV-Dateien und PDF-Berichte werden nur auf Ihre Anforderung erstellt. Sicherungsdateien (`.swbackup`) werden auf Ihre Anforderung erstellt oder nach dem Zeitplan der automatischen Sicherung, wenn Sie diese einschalten; sie werden dann in dem von Ihnen gewählten Ordner gespeichert. Sie können personenbezogene Daten enthalten. Sie wählen, wo Sie sie speichern oder hinsenden, und sind für ihre sichere Aufbewahrung verantwortlich. Sobald eine Datei die App verlässt, gilt diese Erklärung nicht mehr für sie.
 
 ## 7. Berechtigungen
 

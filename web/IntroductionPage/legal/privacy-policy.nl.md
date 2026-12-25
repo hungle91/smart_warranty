@@ -1,6 +1,6 @@
 # Privacybeleid
 
-**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-12-08 · Versie 1.3
+**Smart Warranty** · Geldig en laatst bijgewerkt op: 2026-12-25 · Versie 1.4
 
 Dit is een vertaling. De oorspronkelijke versie is het Engels en heeft voorrang bij verschillen.
 
@@ -44,7 +44,7 @@ Wij verkopen je gegevens niet en delen ze niet voor reclamedoeleinden.
 
 ## 6. Back-up, export en delen
 
-Back-upbestanden (`.swbackup`), CSV-bestanden en pdf-rapporten worden alleen gemaakt als je erom vraagt. Ze kunnen je persoonsgegevens bevatten. Jij kiest waar je ze opslaat of naartoe stuurt, en je bent verantwoordelijk voor de veiligheid ervan. Zodra een bestand de App verlaat, valt het niet meer onder dit beleid.
+CSV-bestanden en pdf-rapporten worden alleen gemaakt als je erom vraagt. Back-upbestanden (`.swbackup`) worden gemaakt als je erom vraagt, of volgens het schema van de automatische back-up als je die aanzet; ze worden dan opgeslagen in de map die je hebt gekozen. Ze kunnen je persoonsgegevens bevatten. Jij kiest waar je ze opslaat of naartoe stuurt, en je bent verantwoordelijk voor de veiligheid ervan. Zodra een bestand de App verlaat, valt het niet meer onder dit beleid.
 
 ## 7. Machtigingen
 

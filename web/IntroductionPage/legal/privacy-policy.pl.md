@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-**Smart Warranty** · Obowiązuje i zaktualizowana: 2026-12-08 · Wersja 1.3
+**Smart Warranty** · Obowiązuje i zaktualizowana: 2026-12-25 · Wersja 1.4
 
 To jest tłumaczenie. Wersją oryginalną jest angielska i to ona ma pierwszeństwo w razie rozbieżności.
 
@@ -44,7 +44,7 @@ Nie sprzedajemy Twoich danych i nie udostępniamy ich w celach reklamowych.
 
 ## 6. Kopie zapasowe, eksport i udostępnianie
 
-Pliki kopii zapasowej (`.swbackup`), pliki CSV i raporty PDF powstają tylko na Twoje żądanie. Mogą zawierać Twoje dane osobowe. To Ty wybierasz, gdzie je zapisać lub dokąd wysłać, i odpowiadasz za ich bezpieczeństwo. Gdy plik opuści Aplikację, niniejsza polityka już go nie obejmuje.
+Pliki CSV i raporty PDF powstają tylko na Twoje żądanie. Pliki kopii zapasowej (`.swbackup`) powstają na Twoje żądanie albo zgodnie z harmonogramem automatycznej kopii zapasowej, jeśli ją włączysz; są wtedy zapisywane w wybranym przez Ciebie folderze. Mogą zawierać Twoje dane osobowe. To Ty wybierasz, gdzie je zapisać lub dokąd wysłać, i odpowiadasz za ich bezpieczeństwo. Gdy plik opuści Aplikację, niniejsza polityka już go nie obejmuje.
 
 ## 7. Uprawnienia
 

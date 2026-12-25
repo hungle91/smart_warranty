@@ -1,6 +1,6 @@
 # Dasar Privasi
 
-**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-12-08 · Versi 1.3
+**Smart Warranty** · Berkuat kuasa dan dikemas kini kali terakhir: 2026-12-25 · Versi 1.4
 
 Ini ialah terjemahan. Versi asal ialah bahasa Inggeris, yang diutamakan jika terdapat percanggahan.
 
@@ -44,7 +44,7 @@ Kami tidak menjual data anda dan tidak berkongsinya untuk tujuan pengiklanan.
 
 ## 6. Sandaran, eksport dan perkongsian
 
-Fail sandaran (`.swbackup`), fail CSV dan laporan PDF hanya dicipta apabila anda memintanya. Ia mungkin mengandungi data peribadi anda. Anda memilih tempat menyimpan atau menghantarnya, dan anda bertanggungjawab memastikannya selamat. Setelah fail keluar daripada Aplikasi, dasar ini tidak lagi mengawalnya.
+Fail CSV dan laporan PDF hanya dicipta apabila anda memintanya. Fail sandaran (`.swbackup`) dicipta apabila anda memintanya, atau mengikut jadual sandaran automatik jika anda menghidupkannya; fail itu kemudian disimpan dalam folder yang anda pilih. Ia mungkin mengandungi data peribadi anda. Anda memilih tempat menyimpan atau menghantarnya, dan anda bertanggungjawab memastikannya selamat. Setelah fail keluar daripada Aplikasi, dasar ini tidak lagi mengawalnya.
 
 ## 7. Kebenaran
 

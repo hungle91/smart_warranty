@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư
 
-**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 08/12/2026 · Phiên bản 1.3
+**Smart Warranty** · Có hiệu lực và cập nhật lần cuối: 25/12/2026 · Phiên bản 1.4
 
 Bản gốc là tiếng Anh. Nếu bản dịch khác bản gốc, bản tiếng Anh được ưu tiên.
 
@@ -44,7 +44,7 @@ Chúng tôi không bán dữ liệu và không chia sẻ dữ liệu cho mục �
 
 ## 6. Sao lưu, xuất và chia sẻ
 
-Tệp sao lưu (`.swbackup`), tệp CSV và báo cáo PDF chỉ được tạo khi bạn yêu cầu. Chúng có thể chứa dữ liệu cá nhân. Bạn chọn nơi lưu hoặc gửi, và tự chịu trách nhiệm giữ an toàn. Khi tệp rời khỏi Ứng dụng, chính sách này không còn điều chỉnh nó.
+Tệp CSV và báo cáo PDF chỉ được tạo khi bạn yêu cầu. Tệp sao lưu (`.swbackup`) được tạo khi bạn yêu cầu, hoặc theo lịch sao lưu tự động do bạn bật; khi đó tệp được lưu vào thư mục bạn đã chọn. Chúng có thể chứa dữ liệu cá nhân. Bạn chọn nơi lưu hoặc gửi, và tự chịu trách nhiệm giữ an toàn. Khi tệp rời khỏi Ứng dụng, chính sách này không còn điều chỉnh nó.
 
 ## 7. Quyền truy cập
 
