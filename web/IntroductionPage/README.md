@@ -52,3 +52,5 @@ Sinh `index.html`, `privacy/`, `terms/`, `legal/` (cả `.html` và `.md`; app t
 ## Deploy
 
 Thư mục này là site tĩnh hoàn chỉnh, đưa thẳng lên Cloudflare Pages, Netlify hoặc GitHub Pages (publish directory = `web/IntroductionPage`, không có lệnh build). Chỉ cần `src/` và `tools/` khi muốn build lại.
+
+`404.html` viết tay (không qua `build.mjs`, chỉ có tiếng Anh, đường dẫn tuyệt đối `/assets/...`). Phải giữ nó: thiếu file này site trả trang chủ với mã `200` cho mọi đường dẫn lạ (đã thấy ngày 2026-12-25; Cloudflare Pages coi site không có `404.html` là SPA), trong khi app cần `404` ở `/support/v1/<CC>.json` để biết một nước chưa có danh bạ (`docs/SUPPORT_DIRECTORY.md` bước 6).

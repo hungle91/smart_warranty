@@ -179,6 +179,8 @@ Một nước chưa có file (ví dụ `FR`) phải trả `404`:
 curl.exe -sI https://smart-warranty.xocami.com/support/v1/FR.json
 ```
 
+Nếu lệnh này trả `200` kèm HTML thì host đang trả trang chủ cho mọi đường dẫn lạ, và app sẽ báo lỗi tải thay vì "Chưa có danh bạ cho quốc gia này". File `web/IntroductionPage/404.html` có mặt để host trả `404`; đừng xóa nó.
+
 Host không trả ETag thì app vẫn chạy, chỉ là mỗi lần làm mới (30 ngày một lần) tải lại cả file.
 
 ### Bước 7. Thử trên máy thật
