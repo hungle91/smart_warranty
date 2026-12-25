@@ -300,6 +300,7 @@ flowchart TB
   D --> SP["Hỗ trợ hãng (v1.2)"]
   V --> PDF["Xuất PDF bảo hiểm"]
   S --> BK["Sao lưu & khôi phục"]
+  S --> AB["Sao lưu tự động"]
   S --> CSV["Nhập/Xuất CSV"]
   S --> CAT["Danh mục & phòng"]
   S --> LK["Khóa ứng dụng"]
@@ -436,7 +437,7 @@ Không xin quyền thông báo ở onboarding. Xin khi người dùng lưu item 
 - Tổng giá trị theo tiền tệ mặc định. Item khác tiền tệ không quy đổi; tile hiện "+ 2 tiền tệ khác".
 - FAB: extended "Thêm đồ" khi ở đầu trang, thu thành tròn khi cuộn xuống.
 - Sắp xếp mặc định: **Hết hạn sớm nhất** trước, item không có bảo hành cuối cùng.
-- Banner nhắc backup (§SYSTEM_DESIGN 6.6) nằm dưới thẻ Tổng quan bảo hành, đóng được, mỗi 30 ngày hiện lại tối đa 1 lần.
+- Banner nhắc backup (§SYSTEM_DESIGN 6.6) nằm dưới thẻ Tổng quan bảo hành, đóng được, mỗi 30 ngày hiện lại tối đa 1 lần. Khi sao lưu tự động đang lỗi hoặc tạm dừng sau khi đặt lại khóa, thẻ báo của nó chiếm chỗ này và không đóng được (§8.25).
 
 ### 8.3. Quick Add (bottom sheet từ FAB)
 
@@ -650,7 +651,7 @@ Tạo backup – 3 bước, có thanh tiến trình bước (`multi-step-progres
    - Ô mật khẩu có nút hiện/ẩn, đo độ mạnh, ô xác nhận; cho phép password manager và paste.
    - Cảnh báo nổi bật: "Smart Warranty không thể khôi phục mật khẩu này. Hãy lưu ở nơi an toàn."
    - Checkbox "Tôi đã lưu mật khẩu" bắt buộc.
-3. **Lưu tệp:** mở trình chọn nơi lưu (Drive, Files…). Progress → màn thành công "Đã sao lưu 24 đồ", thẻ tệp (tên, số đồ, số tệp, dung lượng) + gợi ý "Lưu file ở nơi khác điện thoại này". Nút "Chia sẻ" gửi tệp vừa tạo; tệp tạm bị xóa khi rời wizard.
+3. **Lưu tệp:** mở trình chọn nơi lưu (Drive, Files…). Progress → màn thành công "Đã sao lưu 24 đồ", thẻ tệp (tên, số đồ, số tệp, dung lượng) + gợi ý "Lưu file ở nơi khác điện thoại này". Nút "Chia sẻ" gửi tệp vừa tạo; tệp tạm bị xóa khi rời wizard. Dưới gợi ý có nút chữ "Bật sao lưu tự động" (§8.25), ẩn khi đã bật.
 
 Các nút điều hướng của wizard nằm trên thanh dính ở đáy (`PrimaryBar` docked): "Hủy | Tiếp tục", "Quay lại | Tiếp tục", "Chia sẻ | Xong".
 
@@ -708,7 +709,7 @@ Lỗi thường gặp:
 │ Bảo vệ trọn vẹn tài sản gia đình│
 │ ✓ Không giới hạn đồ vật       │
 │ ✓ Báo cáo PDF cho bảo hiểm    │
-│ ✓ Sao lưu kèm ảnh và hóa đơn  │
+│ ✓ Sao lưu tự động, giữ nhiều phiên bản│
 │ ✓ Khóa ứng dụng               │
 │ ✓ Quét hóa đơn không giới hạn │
 │ ┌ Năm ── Tiết kiệm 40% ──────┐│  gói khuyên dùng chọn sẵn
@@ -721,7 +722,7 @@ Lỗi thường gặp:
 ```
 *(Giá chỉ minh họa; giá thật lấy từ offering RevenueCat theo store.)*
 
-- Dòng đầu tiên trong danh sách lợi ích là lý do khiến paywall mở (`reason`).
+- Dòng đầu tiên trong danh sách lợi ích là lý do khiến paywall mở (`reason`). "Sao lưu kèm ảnh và hóa đơn" không nằm trong danh sách mặc định, chỉ hiện ở đầu khi lý do là `backup_full`.
 - Nói rõ điều khoản dùng thử: "Sau 7 ngày, 299.000 ₫/năm. Hủy bất cứ lúc nào trên Google Play."
 - Có nút ✕ đóng ngay, không dùng đếm ngược hay dark pattern.
 
@@ -733,7 +734,7 @@ Nhóm (list M3, mỗi nhóm một tiêu đề):
 2. **Nhắc hạn** – bật/tắt · mốc mặc định (30, 7, 0) · giờ nhắc (09:00) · ngưỡng "sắp hết" (30 ngày) · bản tin hằng tháng (§8.21).
 3. **Bảo mật** – Khóa ứng dụng · thời gian tự khóa.
 4. **Giao diện** – Chủ đề (Hệ thống/Sáng/Tối) · Comfort View (preview) · Màu động · Ngôn ngữ · Tiền tệ.
-5. **Dữ liệu** – Sao lưu · Khôi phục · Nhập CSV · Xuất CSV · Danh mục & phòng.
+5. **Dữ liệu** – Sao lưu · Sao lưu tự động (nhãn PRO cho Free, §8.25) · Khôi phục · Nhập CSV · Xuất CSV · Danh mục & phòng.
 6. **Hỗ trợ** – Gửi phản hồi (email kèm thông tin thiết bị, cho xem trước nội dung) · Đánh giá ứng dụng · Giới thiệu bạn bè.
 7. **Pháp lý** – Chính sách quyền riêng tư · Giấy phép mã nguồn mở · Phiên bản.
 8. **Vùng nguy hiểm** (tách riêng, cuối trang, chữ đỏ) – Xóa toàn bộ dữ liệu. Dialog xác nhận yêu cầu gõ "XÓA". Nhắc rằng file sao lưu đã xuất vẫn còn.
@@ -943,6 +944,64 @@ Hỗ trợ hãng: đồ đã xóa hoặc chưa có hãng thì hiện thông báo
 
 ---
 
+### 8.25. Sao lưu tự động (#283)
+
+```text
+┌─────────────────────────────┐
+│ ‹ Sao lưu tự động           │
+│ ┌ ⚠ Bản sao lưu nằm trên ─┐ │  chỉ khi thư mục ở bộ nhớ máy
+│ │   chính điện thoại này  │ │
+│ └─────────────────────────┘ │
+│ ┌─────────────────────────┐ │
+│ │ Sao lưu tự động     (●) │ │
+│ │ ─────────────────────── │ │
+│ │ Lần sao lưu gần nhất:   │ │
+│ │ Hôm nay                 │ │
+│ │ 3 bản … trong thư mục · 5 MB│
+│ │ [    Sao lưu ngay     ] │ │
+│ └─────────────────────────┘ │
+│ Lịch và nội dung            │
+│ │ Tần suất      Hằng ngày ›│ │
+│ │ Số bản giữ lại        3 ›│ │
+│ │ Chỉ giữ ảnh thu nhỏ (○) │ │
+│ Thư mục và mật khẩu         │
+│ │ Thư mục   SmartWarranty ›│ │
+│ │ Kiểm tra mật khẩu       ›│ │
+│ │ Đổi mật khẩu            ›│ │
+└─────────────────────────────┘
+```
+
+**Vào trang.** Cài đặt, ngay dưới "Sao lưu". Dòng phụ là trạng thái: lần gần nhất, "Đang tạm dừng" hoặc "Đang không chạy". Free chưa bật thì mở paywall (`auto_backup`) trước; đã bật từ trước thì vẫn vào được. Ngoài ra vào từ thẻ ở Trang chủ, thông báo lỗi và màn kết quả của wizard sao lưu.
+
+**Bật.** Hai bước, thanh tiến trình như wizard sao lưu:
+1. Mật khẩu: dùng chung khối với wizard (`BackupPasswordForm`): cảnh báo không khôi phục được, hai ô, độ mạnh, ô xác nhận.
+2. Thư mục: hai gợi ý (tạo thư mục riêng; chọn thẻ nhớ hoặc thư mục được app khác đồng bộ), rồi trình chọn của hệ thống. Không chọn gì thì ở lại bước này.
+
+Bật xong, bản đầu tiên chạy ngay, để thư mục không ghi được lộ ra lúc người dùng còn ở đây.
+
+**Trên trang.**
+- "Sao lưu ngay" báo kết quả bằng snackbar: "Đã lưu bản sao lưu", "Đã là bản mới nhất", hoặc lỗi. Trong lúc chạy: "Đang sao lưu…", công tắc và các dòng thư mục, đổi mật khẩu bị khóa.
+- Số bản giữ lại kèm ước lượng "Khoảng 12 MB mỗi bản × 3 bản". Không ước lượng được thì ẩn, không ghi 0.
+- "Kiểm tra mật khẩu": hộp thoại trả lời đúng hoặc sai ngay, không cần khôi phục.
+- "Đổi mật khẩu" nói rõ các bản đã có vẫn mở bằng mật khẩu cũ. "Đổi thư mục" hỏi trước và nói rõ các bản cũ ở lại chỗ cũ.
+- Tắt thì hỏi trước: các bản đã lưu ở lại, bật lại phải đặt mật khẩu và chọn thư mục lần nữa.
+
+**Trạng thái cần xử lý** (thẻ đầu trang, mỗi lúc một thẻ):
+
+| Trạng thái | Tiêu đề | Hành động | Thẻ ở Trang chủ |
+|---|---|---|---|
+| Sau khi đặt lại khóa | Đã tạm dừng sau khi đặt lại khóa mã hóa | Tiếp tục sao lưu | Có |
+| Hết Premium quá 30 ngày | Đã tạm dừng vì Premium đã hết | Nâng cấp | Không; lời nhắc sao lưu thủ công quay lại |
+| Mất thư mục | Không vào được thư mục sao lưu | Chọn thư mục | Có |
+| Mất khóa | Hãy đặt lại mật khẩu sao lưu | Đổi mật khẩu | Có |
+| Lỗi tạm kéo dài 3 ngày | Sao lưu tự động đang không chạy | Không có nút riêng, dùng "Sao lưu ngay" | Có |
+
+Lỗi tạm chưa đủ 3 ngày chỉ có một dòng nhẹ trên trang: "Ứng dụng sẽ tự thử lại".
+
+**Câu chữ.** Không gọi tính năng này là sao lưu "lên đám mây": app chỉ ghi vào thư mục người dùng chọn. Không nêu tên app đám mây cụ thể khi chưa thử trên máy thật. Không có danh sách phiên bản: khôi phục qua wizard Khôi phục (§8.11), chọn tệp trong thư mục.
+
+---
+
 ## 9. Responsive & thích ứng
 
 | Kích thước | Bố cục |
@@ -967,6 +1026,8 @@ Tất cả thanh cố định tôn trọng `SafeArea`. Trong 4 tab, nội dung c
 | Bảo hành, 7 ngày | Còn 7 ngày bảo hành | Tivi Samsung 55" – kiểm tra máy và gửi bảo hành nếu cần | Kiểm tra · Đã xong · Hoãn đến ngày cuối |
 | Bảo hành, đúng ngày | Hôm nay là ngày cuối bảo hành | Tivi Samsung 55" – kiểm tra ngay hôm nay | Kiểm tra |
 | Bảo dưỡng | Tên việc, ví dụ: Vệ sinh lưới lọc | Máy lạnh Daikin | Xem · Xong · Hoãn 7 ngày |
+| Sao lưu tự động hỏng, cần xử lý | Sao lưu tự động đang không chạy | Mở ứng dụng để chọn lại thư mục sao lưu hoặc nhập mật khẩu sao lưu. | Không có; chạm mở trang 8.25 |
+| Sao lưu tự động hỏng quá 3 ngày | Sao lưu tự động đang không chạy | Đã 3 ngày không lưu được bản sao lưu nào. Mở ứng dụng để kiểm tra thư mục sao lưu. | Không có; chạm mở trang 8.25 |
 | Khi App Lock bật | Smart Warranty | Một bảo hành sắp hết hạn. Mở ứng dụng để xem. | Như khi không khóa |
 
 - Icon notification là silhouette khiên đơn sắc; accent color `primary`.

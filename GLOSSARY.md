@@ -65,6 +65,22 @@ Một lần quét hóa đơn, quét nhãn máy hoặc đọc lại chứng từ 
 **Hồ sơ đầy đủ** (code: `ItemHealth`):
 Một Đồ có đủ bảo hành, Hóa đơn và ảnh. Serial không tính.
 
+## Sao lưu
+
+**Bản sao lưu** (code: tệp `.swbackup`):
+Một tệp mã hóa bằng mật khẩu, chứa dữ liệu của app tại một thời điểm. Khôi phục được trên máy khác.
+_Tránh_: backup (trừ tên tệp), "phiên bản" khi nói về một tệp
+
+**Sao lưu tự động** (code: `AutoBackup`):
+Việc app tự ghi Bản sao lưu vào Thư mục sao lưu theo tần suất người dùng chọn, chỉ khi dữ liệu có thay đổi. Dành cho gói Pro.
+_Tránh_: "sao lưu đám mây", "đồng bộ" (app không tải gì lên)
+
+**Thư mục sao lưu** (code: `BackupFolder`):
+Thư mục người dùng chọn một lần để Sao lưu tự động ghi vào. Có thể nằm trên máy, trên thẻ nhớ hoặc do app khác quản lý. Bản sao lưu nằm trên chính máy không được tính là đã sao lưu khi nhắc.
+
+**Mã bản cài** (code: `installTag`):
+Bốn ký tự ngẫu nhiên trong tên các Bản sao lưu tự động của một lần cài app. App chỉ xóa bản mang mã của chính nó.
+
 ## Nhắc nhở
 
 **Nhắc hạn** (code: `Reminder`):

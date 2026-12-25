@@ -30,13 +30,13 @@ vì gỡ đi làm hỏng chức năng; mục "Manifest Android" của `SYSTEM_DE
 |---|---|---|
 | `USE_FINGERPRINT` | `androidx.biometric` (qua `local_auth`) | Khóa bằng vân tay trên Android 8 và 9 (minSdk 26) |
 | `VIBRATE` | `flutter_local_notifications` | Thông báo rung theo kênh |
-| `WAKE_LOCK` | `androidx.work` (qua `workmanager`) | Job nền hằng ngày làm mới nhắc hạn |
+| `WAKE_LOCK` | `androidx.work` (qua `workmanager`) | Job nền hằng ngày làm mới nhắc hạn, và job sao lưu tự động (#283) |
 | `<app id>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX | Quyền riêng của app, không cấp cho app khác |
 
 ## Đã gỡ khỏi manifest
 
 `FOREGROUND_SERVICE` và `FOREGROUND_SERVICE_SHORT_SERVICE` (do `workmanager` thêm cho foreground worker;
-job hằng ngày không phải foreground worker) bằng `tools:node="remove"`.
+job hằng ngày và job sao lưu tự động đều không phải foreground worker) bằng `tools:node="remove"`.
 
 ## Không có
 
@@ -56,3 +56,5 @@ Không có quyền storage, location, `SYSTEM_ALERT_WINDOW` hay `SCHEDULE_EXACT_
 `device_info_plus` (đọc model và phiên bản Android cho email phản hồi) không thêm quyền vào manifest merged; `android/permissions.allowlist` giữ nguyên.
 
 `quick_actions` (lối tắt ở icon app, #282) không thêm quyền, activity hay receiver vào manifest merged (kiểm bằng `tool/check_manifest.dart` trên bản `prodRelease`). "Thêm vào lịch" mở app lịch bằng `Intent.ACTION_INSERT`: người dùng tự lưu sự kiện ở đó nên app không xin `READ_CALENDAR` / `WRITE_CALENDAR`, và không cần mục `<queries>` vì app chỉ gọi `startActivity` rồi bắt `ActivityNotFoundException`.
+
+`packages/backup_folder` (plugin cục bộ của sao lưu tự động, #283) không khai quyền, activity hay receiver nào (kiểm bằng `tool/check_manifest.dart` trên bản `prodRelease`). Quyền đọc và ghi do người dùng cấp cho đúng một thư mục trong trình chọn của hệ thống (`ACTION_OPEN_DOCUMENT_TREE`), được giữ bằng `takePersistableUriPermission` và trả lại khi đổi thư mục, tắt tính năng hoặc xóa toàn bộ dữ liệu. App không thấy phần còn lại của bộ nhớ.

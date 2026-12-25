@@ -204,7 +204,7 @@ lib/
     ├── support_directory/         # v1.2
     ├── household/                 # v1.2
     ├── reports/                   # PDF, value breakdown
-    ├── backup/                    # .swbackup export/restore
+    ├── backup/                    # .swbackup export/restore, sao lưu tự động (#283)
     ├── csv/                       # import/export
     ├── checkup/                   # kiểm tra trước khi hết bảo hành (#278)
     ├── lock/                      # App Lock
@@ -214,6 +214,8 @@ lib/
     ├── gallery/                   # Design gallery (chỉ flavor dev, dùng cho golden)
     └── settings/                  # gồm Diagnostics
        (mỗi feature: domain/ application/ data/ presentation/ khi cần, cộng providers.dart)
+packages/
+└── backup_folder/                 # plugin cục bộ, chỉ có mã native: thư mục sao lưu (§6.6)
 ```
 
 ### 3.5. Chừa chỗ cho iOS
@@ -236,9 +238,11 @@ Phần Android đang cần bản iOS tương đương:
 | Channel `…/crypto` (`pbkdf2Sha256`) | `MainActivity.kt` | Đã có bản Dart thuần làm dự phòng |
 | Channel `…/pdf` (`pageCount`) | `MainActivity.kt` | Không bắt buộc: thiếu channel thì `PrintingPdfRasterizer` đọc đến khi hết trang. Bản Swift: `CGPDFDocument.numberOfPages` |
 | Channel `…/calendar` (`insertAllDayEvent`) | `MainActivity.kt` | `EKEventEditViewController`, hoặc bỏ qua để chia sẻ file `.ics` (§6.19) |
+| Channel `…/backup_folder` (`pick`, `describe`, `copyIn`, `list`, `delete`, `release`) | Plugin cục bộ `packages/backup_folder` | Thêm bản Swift vào cùng plugin: `UIDocumentPickerViewController` chọn thư mục, security-scoped bookmark làm thẻ thư mục, ghi qua `NSFileCoordinator`. Hợp đồng nằm ở `lib/features/backup/domain/backup_folder.dart` (§6.6) |
 | Lối tắt ở icon app | `quick_actions` + `res/drawable/ic_shortcut_*.xml` | Plugin dùng chung; thêm ba image set cùng tên (§6.19) |
 | Nhận file chia sẻ | `ShareActivity.kt` | Share Extension + App Group, cùng định dạng thư mục (§6.11) |
 | Job hằng ngày | `workmanager` | iOS không bảo đảm giờ chạy |
+| Job sao lưu tự động | `workmanager`, tác vụ một lần sau `AutoBackupTrigger` | `BGProcessingTask` chỉ là cố gắng thêm; đường chính là lần chạy trong app lúc mở (§6.6) |
 
 ---
 
@@ -396,9 +400,9 @@ Không có bảng `maintenance_plans`: một Kế hoạch bảo dưỡng là m�
 
 `categories`, `rooms`, `household_members` có thêm `rev` + `deleted_at` từ v8 (#292, chuẩn bị cho sync); code chưa đọc hai cột này.
 
-**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa).
+**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa), nhóm `auto_backup_*` (cấu hình và trạng thái của sao lưu tự động, §6.6).
 - Hiện code chỉ đọc `locale` (ngôn ngữ notification ở isolate nền), chưa có chỗ ghi.
-- Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`).
+- Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`). Nhóm `auto_backup_*` thuộc về từng máy nên không vào `.swbackup`: khôi phục sang máy mới thì phải bật lại sao lưu tự động.
 
 **`entitlement_cache`** (singleton, `id` luôn = 1): `is_premium`, `product_id`, `expires_at`, `will_renew`, `updated_at`, `request_date` (giờ server của CustomerInfo mới nhất đã thấy, chỉ tăng; v7). Cách làm theo app_02/M21: app đọc được trạng thái Premium khi offline.
 
@@ -506,6 +510,7 @@ Khi item được lưu, xóa, khôi phục, khi một Lần sửa được lưu 
 | Reminder bảo hành | ✅ | ✅ |
 | PDF bảo hiểm, value breakdown | — | ✅ |
 | Backup mã hóa | ✅ không kèm tệp đính kèm | ✅ đầy đủ |
+| Sao lưu tự động (#283) | — | ✅ |
 | CSV export | — | ✅ |
 | CSV import | ✅ (để chuyển từ app khác sang) | ✅ |
 | App Lock | — | ✅ |
@@ -514,7 +519,7 @@ Khi item được lưu, xóa, khôi phục, khi một Lần sửa được lưu 
 | Kế hoạch bảo dưỡng (#281) | 3 item còn sống có kế hoạch đang mở; item đã có kế hoạch thì thêm việc không giới hạn | ✅ không giới hạn |
 | Lịch sử và chi phí bảo dưỡng (#281) | ✅ | ✅ |
 
-`FeatureGate.check(Feature f, FeatureGateContext c)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `attachments_limit`, `ocr_limit`, `backup_full`, `pdf_report`, `csv_export`, `app_lock`, `maintenance_limit`), theo cách `paywallReason_*` của app_02.
+`FeatureGate.check(Feature f, FeatureGateContext c)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `attachments_limit`, `ocr_limit`, `backup_full`, `pdf_report`, `csv_export`, `app_lock`, `value_breakdown`, `maintenance_limit`, `auto_backup`), theo cách `paywallReason_*` của app_02.
 
 Quy tắc khi vượt giới hạn (hạ cấp, khôi phục backup, Hoàn tác xóa): **chỉ chặn hành động mới, không khóa dữ liệu đã có.**
 - Không xóa dữ liệu, không khóa item nào. Chỉ chặn thêm item mới khi số item ≥ 25.
@@ -523,6 +528,7 @@ Quy tắc khi vượt giới hạn (hạ cấp, khôi phục backup, Hoàn tác 
 - Khôi phục `.swbackup` luôn khôi phục đủ, kể cả khi vượt 25 item. CSV import vẫn giới hạn 25 (§6.7).
 - App Lock đang bật vẫn tiếp tục hoạt động. Người dùng tự tắt được, nhưng bật lại cần Premium.
 - Backup đầy đủ (kèm tệp) vẫn dùng được trong 30 ngày sau khi hết Premium (grace period).
+- Sao lưu tự động đang bật chạy tiếp trong cùng 30 ngày đó rồi tạm dừng. Thư mục, khóa và các bản đã ghi được giữ; mua lại thì chạy tiếp.
 
 ---
 
@@ -544,7 +550,7 @@ flowchart LR
 - **Preview:** luôn giải mã thẳng vào bộ nhớ (`OpenAttachment` → `AttachmentStore.readBytes`, chạy trong isolate), không tạo bản rõ trên đĩa. Chỉ chia sẻ (`AttachmentShareController`) mới giải mã vào `cache/attachment_cache/` và xóa khi rời màn hình xem. Bản sao còn sót (process bị kill) được dọn khi app khởi động và trong job `workmanager` hằng ngày (xem "Thư mục tạm" bên dưới).
 - **Mất DEK** (DB còn nhưng khóa trong Keystore mất): chỉ các field mã hóa (serial, số hóa đơn, ghi chú), tệp đính kèm và bản nháp không đọc được nữa. Home hiện "Mất khóa mã hóa" kèm nút "Đặt lại khóa": `KeyReset` (`lib/features/settings/application/key_reset.dart`) bỏ những gì khóa cũ đã mã hóa, giữ phần dữ liệu thường, rồi lưu khóa mới (làm lại được nếu bị cắt ngang). Sau đó Home gợi ý restore từ backup để điền lại phần đã mất. Đây là trade-off có chủ ý, giống app_01.
 - Mã hóa/giải mã và SHA-256 của tệp đính kèm chạy trong `Isolate.run` (`AttachmentStore`); field ngắn vẫn mã hóa trên main isolate.
-- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `restore`, `ocr` (ảnh đưa vào ML Kit), `shared_in` (file nhận từ app khác, §6.11), `share_plus` và `file_picker` (bản sao do plugin tạo). App khởi động thì xóa sạch, trừ lượt chia sẻ người dùng chưa quyết định và chưa quá 1 giờ (§6.11); job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. `image_picker` ghi thẳng vào gốc cache (`<uuid>….jpg`, `<uuid>/<tên>`), nên cả hai lúc dọn đều xóa mục ở gốc có tên bắt đầu bằng UUID và cũ hơn 1 giờ; lúc khởi động cũng giữ ngưỡng này để `retrieveLostData` còn lấy được ảnh vừa chụp. Picker xóa bản sao của plugin ngay sau khi đọc (`deletePickedCopy`, chỉ xóa đường dẫn nằm trong cache); bản `.swbackup` đã chọn được giữ đến khi rời wizard khôi phục. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
+- **Thư mục tạm:** `TempDirs` (`lib/core/files/temp_dirs.dart`) gom các thư mục có thể chứa bản rõ: `attachment_cache`, `exports` (PDF, CSV), `backups`, `auto_backup` (đã mã hóa; lúc khởi động chỉ dọn mục cũ hơn 1 giờ, vì job nền có thể đang ghi), `restore`, `ocr` (ảnh đưa vào ML Kit), `shared_in` (file nhận từ app khác, §6.11), `share_plus` và `file_picker` (bản sao do plugin tạo). App khởi động thì xóa sạch, trừ lượt chia sẻ người dùng chưa quyết định và chưa quá 1 giờ (§6.11); job `workmanager` hằng ngày chỉ xóa mục cũ hơn 1 giờ (`staleTempAge`), vì mục mới hơn có thể đang được app hoặc app nhận share đọc. `image_picker` ghi thẳng vào gốc cache (`<uuid>….jpg`, `<uuid>/<tên>`), nên cả hai lúc dọn đều xóa mục ở gốc có tên bắt đầu bằng UUID và cũ hơn 1 giờ; lúc khởi động cũng giữ ngưỡng này để `retrieveLostData` còn lấy được ảnh vừa chụp. Picker xóa bản sao của plugin ngay sau khi đọc (`deletePickedCopy`, chỉ xóa đường dẫn nằm trong cache); bản `.swbackup` đã chọn được giữ đến khi rời wizard khôi phục. Không dọn ở `paused`/`detached`: share sheet làm app vào `paused`, và Android hầu như không gọi `detached` khi kill process.
 
 Tùy chọn cân nhắc: dùng SQLCipher để mã hóa toàn bộ DB. **Quyết định MVP:** mã hóa theo field + file. Lý do: giữ được search nhanh trên name/brand và không phụ thuộc native SQLCipher. Đánh giá lại ở v2.0.
 
@@ -593,7 +599,7 @@ Thiết kế **rolling window**:
 4. Nội dung notification:
    - App Lock tắt: `"<Item name>: bảo hành hết hạn sau 7 ngày"`.
    - App Lock bật: `"Một bảo hành sắp hết hạn"` – không lộ tên (app_02/M09).
-5. Payload: `sw://item/<id>?r=<reminderId>` hoặc `sw://reminders`. `parseNotificationPayload` kiểm tra ID item theo regex `^[0-9a-f-]{36}$` và ID reminder theo `warranty:<uuid>:<n>` / `custom:<uuid>` / `maintenance:<uuid>` trước khi điều hướng (app_01/K14).
+5. Payload: `sw://item/<id>?r=<reminderId>`, `sw://reminders`, `sw://backup` hoặc `sw://backup/auto` (§6.6). `parseNotificationPayload` kiểm tra ID item theo regex `^[0-9a-f-]{36}$` và ID reminder theo `warranty:<uuid>:<n>` / `custom:<uuid>` / `maintenance:<uuid>` trước khi điều hướng (app_01/K14).
 6. Action trên notification: **Snooze 7 ngày** (giới hạn bởi Hạn bảo hành, §5.2; mốc 0 ngày không có), **Đã xong**. Xử lý trong background isolate: đọc lại reminder trong DB trước khi ghi (không dùng dữ liệu cũ trong payload), cập nhật DB, chạy lại scheduler, rồi báo cho UI isolate qua `notifyDbChanged` (`lib/core/db/db_change_signal.dart`) để màn đang mở cập nhật ngay.
 7. Android 13+: xin `POST_NOTIFICATIONS` ngay sau khi người dùng lưu đồ đầu tiên có bảo hành (`maybeShowNotificationPrimer`), hoặc thêm nhắc tự tạo hay kế hoạch bảo dưỡng đầu tiên (`maybeShowReminderPrimer`), tùy cái nào đến trước, qua một màn mồi (chỉ một lần cho cả app, cờ `notif_primer_done`); không xin ngay khi mở app. Khi bị chặn, banner trong màn Reminders hướng dẫn vào Settings.
 
@@ -719,6 +725,42 @@ end frame: len = 0 (ciphertext rỗng + tag) → phát hiện cắt xén
 Nhắc backup: banner khi chưa backup quá 30 ngày và có ≥ 5 item. Banner dẫn tới wizard backup cho cả Free và Premium; không chặn xem dữ liệu.
 
 Cùng ngưỡng đó, app gửi notification nhắc backup (kênh `backup`, payload `sw://backup`): ngày thứ 31 kể từ lần backup cuối (hoặc từ item cũ nhất nếu chưa backup), sau đó lặp mỗi 30 ngày, theo giờ nhắc trong settings. Tắt nhắc hạn thì không gửi. Bước đầu của wizard backup khuyên lưu tệp ngoài điện thoại (Google Drive, máy tính).
+
+#### Sao lưu tự động (#283)
+
+Premium. Người dùng đặt mật khẩu và chọn một thư mục một lần; từ đó app tự ghi `.swbackup` đầy đủ vào thư mục khi dữ liệu có thay đổi. Định dạng file, `manifest.json` và schema không đổi: bản tự động mở bằng mật khẩu ở wizard khôi phục, trên máy khác và trên các bản app đã phát hành.
+
+**Khi nào chạy.** `AutoBackupRunner` (`application/auto_backup_runner.dart`) là một hàm chạy chung cho app và job nền, nối ở `auto_backup_wiring.dart`. Có ba điểm kích:
+
+1. Rời app: xếp tác vụ WorkManager một lần `smart_warranty.auto_backup`, trễ 10 phút (`autoBackupDelay`), ràng buộc pin không yếu, chính sách `keep` (thay thế sẽ hủy một bản đang ghi).
+2. Job hằng ngày chỉ xếp cùng tác vụ đó, không tự sao lưu.
+3. Mở app (5 giây sau khi khởi động, và mỗi lần quay lại): chạy ngay trong app nếu đã đến hạn, tối đa một lần mỗi giờ.
+
+Hệ thống có thể dời job rất lâu và dừng nó sau 10 phút, nên điểm 3 là đường bảo đảm: bản quá lớn không kịp chạy nền sẽ xong ở lần mở app kế tiếp. Không dùng foreground service.
+
+**Một lần chạy.** Kiểm tra theo thứ tự: đã bật, không tạm dừng, có thư mục, đến hạn (tối đa một bản mỗi ngày hoặc mỗi tuần, tính theo ngày lịch), còn quyền (đọc từ `entitlement_cache`), không có backup, restore hay lần chạy khác đang diễn ra. Sau đó:
+
+1. Đọc dữ liệu và băm SHA-256 (`backupDigest`) cùng tùy chọn và dấu của khóa. Trùng bản gần nhất thì không ghi gì.
+2. Ghi file mã hóa vào `cache/auto_backup`, chép vào thư mục dưới tên `.part` rồi đổi tên. Nơi không cho đổi tên thì ghi thẳng và xóa nếu lỗi.
+3. So kích thước file trong thư mục với file nguồn. Không khớp, hoặc thư mục không cho biết kích thước, thì tính là lỗi. Không đọc lại để giải mã thử.
+4. Khớp rồi mới xóa bản cũ, giữ N bản gần nhất (2 / 3 / 5 / 10, mặc định 3).
+
+Tên file: `SmartWarranty-auto-<mã bản cài 4 ký tự>-<yyyyMMdd-HHmmss>.swbackup`. App chỉ đếm và xóa file mang mã của chính bản cài, nên hai máy dùng chung một thư mục không xóa bản của nhau, và bản sao lưu thủ công không bao giờ bị đụng tới. Khóa một-lần-chạy là file `cache/auto_backup.lock` có nhịp 30 giây; quá 2 phút không có nhịp thì coi như lần chạy đó đã bị dừng.
+
+**Khóa.** App không lưu mật khẩu. Lúc bật, app dẫn xuất khóa một lần (PBKDF2, 600.000 vòng) và cất khóa, salt, số vòng (`BackupKey`) trong `flutter_secure_storage`, cùng kho không tự xóa khi lỗi như DEK. Mỗi file lặp lại salt và số vòng trong header với một tiền tố nonce ngẫu nhiên mới. Mật khẩu có ký tự ngoài ASCII luôn dẫn xuất bằng Dart, để khóa mở được trên mọi nền tảng. Đổi mật khẩu tạo khóa và salt mới; bản cũ vẫn mở bằng mật khẩu cũ.
+
+**Thư mục.** `BackupFolder` (domain) che phần nền tảng. Android dùng `ACTION_OPEN_DOCUMENT_TREE` với quyền URI lâu dài; từ Android 11 hệ thống không cho chọn gốc bộ nhớ và `Download`. Mã native nằm trong plugin cục bộ `packages/backup_folder`, vì engine nền của `workmanager` chỉ có plugin, không gọi được channel của `MainActivity`. Android có thể đóng băng tiến trình phục vụ thư mục khi job nền gọi tới, nên plugin gọi lại đến khi nó trả lời.
+
+Thư mục thuộc một trong ba loại: bộ nhớ của máy, thẻ nhớ hoặc USB, thư mục của app khác. Bản nằm trên chính máy không ghi `last_backup_at`, nên banner và notification nhắc backup vẫn chạy, với câu chữ riêng. Ghi được vào thư mục của một app đám mây không có nghĩa là file đã được tải lên: app không biết và không khẳng định điều đó.
+
+**Lỗi.** `folderLost` (mất quyền hoặc mất thư mục) và `keyLost` cần người dùng xử lý nên báo ngay. Lỗi khác (`temporary`) có thể tự hết: thử lại im lặng, chỉ báo khi kéo dài 3 ngày (`autoBackupAlertAfter`). Báo ở thẻ trên Home, dòng ở Settings, một notification mỗi đợt lỗi (kênh `backup`, payload `sw://backup/auto`, không theo công tắc nhắc hạn) và một dòng ở Diagnostics chỉ có loại lỗi và thời điểm.
+
+**Bảo vệ các bản còn tốt.**
+- Sau "Đặt lại khóa", tệp đính kèm đã mất khỏi app: sao lưu tự động tạm dừng đến khi người dùng cho tiếp tục, để bản mới không đẩy các bản còn ảnh ra khỏi thư mục.
+- "Xóa toàn bộ dữ liệu" hủy job, trả quyền thư mục và xóa khóa. Tắt sao lưu tự động cũng vậy. File đã ghi luôn ở lại.
+- DB mở lỗi thì không sao lưu (§11).
+
+**iOS.** Domain, Application và Presentation dùng chung. Cần bản Swift của `packages/backup_folder` và một cài đặt `AutoBackupTrigger` (§3.5). Khóa cất trong Keychain qua cùng `flutter_secure_storage`. Đường chạy chính là lúc mở app; việc ghi vào thư mục đã chọn từ `BGProcessingTask` chưa được kiểm chứng.
 
 ### 6.7. CSV import/export
 
@@ -964,8 +1006,8 @@ flowchart TB
 ```
 
 Route `go_router` (`lib/app/router.dart`):
-- Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-import`, `/settings/csv-export`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
-- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/maintenance`, `/item/:id/service/maintenance/:recordId`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` (chỉ flavor `dev`, `Env.isDevFlavor`).
+- Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-export`, `/settings/auto-backup`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
+- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/settings/csv-import`, `/settings/auto-backup-setup` (`?password=1` chỉ đổi mật khẩu), `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/maintenance`, `/item/:id/service/maintenance/:recordId`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` và `/backup-folder-lab` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính
@@ -977,7 +1019,7 @@ Route `go_router` (`lib/app/router.dart`):
 | Item detail | Header ảnh, trạng thái, countdown ngày còn lại, các section ở trên, timeline sửa chữa/bảo dưỡng, nhà cung cấp |
 | Reminders | Tab: Sắp tới / Quá hạn / Đã xong; action Snooze/Done; banner khi notification bị chặn |
 | Reports | MVP: tổng giá trị, số đồ, số đồ còn bảo hành, timeline hết hạn 12 tháng, CTA xuất PDF (Premium). v1.1: phân bổ theo phòng/danh mục (FR-19) |
-| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, restore, CSV, xóa toàn bộ), Feedback / Rate / Share, Pháp lý |
+| Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, sao lưu tự động, restore, CSV, xóa toàn bộ), Feedback / Rate / Share, Pháp lý |
 
 ### 7.3. Design system
 
@@ -994,6 +1036,8 @@ Route `go_router` (`lib/app/router.dart`):
 | Đọc DB/file khi máy bị root hoặc bị trích xuất | Field + file mã hóa AES-GCM; DEK bọc Keystore |
 | Người khác cầm máy đang mở khóa | App Lock + `FLAG_SECURE` + ẩn tên trong notification |
 | Backup bị đánh cắp | PBKDF2 600k + AES-GCM; mật khẩu ≥ 8 ký tự |
+| Khóa của sao lưu tự động bị lấy từ máy | Chỉ cất khóa dẫn xuất, không cất mật khẩu, trong cùng kho Keystore với DEK; đổi mật khẩu hoặc tắt thì khóa cũ bị thay hoặc xóa |
+| Bản sao lưu tự động nằm ở nơi người khác đọc được | File luôn mã hóa như `.swbackup` thủ công; app chỉ có quyền trên thư mục người dùng chọn, trả lại quyền khi tắt hoặc đổi thư mục |
 | Backup bị sửa hoặc cắt | AEAD theo frame + end frame + sha256 từng file |
 | CSV injection khi mở bằng Excel | Tiền tố `'` cho giá trị nguy hiểm |
 | Deep link độc hại | Chỉ scheme nội bộ; validate ID; không thực thi action ghi từ link |
@@ -1010,7 +1054,7 @@ Manifest Android:
   - `USE_BIOMETRIC`
   - `CAMERA` – khai báo trong manifest cùng `<uses-feature camera required=false>`. Khi đã khai báo, cả intent camera hệ thống cũng đòi quyền, nên `CameraPermissionGate` (màn mồi → hộp thoại hệ thống → hướng dẫn mở cài đặt khi bị chặn vĩnh viễn) chạy trước mọi lần mở camera; chụp ảnh thường vẫn đi qua intent camera hệ thống như app_03
   - `com.android.vending.BILLING`
-  - Do thư viện kéo vào, không xin lúc chạy: `USE_FINGERPRINT` (`androidx.biometric`, vân tay Android 8–9), `VIBRATE` (`flutter_local_notifications`), `WAKE_LOCK` (`androidx.work`). Danh sách đã duyệt và lý do: `docs/ANDROID_PERMISSIONS.md`; CI so manifest merged với `android/permissions.allowlist`.
+  - Do thư viện kéo vào, không xin lúc chạy: `USE_FINGERPRINT` (`androidx.biometric`, vân tay Android 8–9), `VIBRATE` (`flutter_local_notifications`), `WAKE_LOCK` (`androidx.work`). Sao lưu tự động không thêm quyền nào: quyền ghi do người dùng cấp cho một thư mục trong trình chọn của hệ thống. Danh sách đã duyệt và lý do: `docs/ANDROID_PERMISSIONS.md`; CI so manifest merged với `android/permissions.allowlist`.
 - **Không** xin storage, location hay `SYSTEM_ALERT_WINDOW`.
 
 ---
@@ -1054,8 +1098,8 @@ Manifest Android:
 | DB | Migration từng version (`SchemaVerifier`), DAO query, constraint | `drift_dev` |
 | Widget | Form validation, list filter, paywall gate, lock overlay | `flutter_test` |
 | Integration | Thêm item bằng OCR mock → reminder được lên lịch; backup → xóa dữ liệu → restore → so sánh | `integration_test` |
-| Golden | PDF report (raster trang 1, `integration_test/insurance_report_golden_test.dart`, chạy trên máy/desktop vì `printing` raster native); UI light/dark/comfort: ItemCard, StatusBadge, WarrantyRing, form có lỗi, paywall (`test/goldens/ui_goldens_test.dart`, tag `golden`) | `flutter_test` `matchesGoldenFile`, `image` (so PNG của PDF) |
-| Manual | Notification trên Android 8/13/14, Doze, reboot; Photo Picker; share intent từ Gmail/Files | Device lab |
+| Golden | PDF report (raster trang 1, `integration_test/insurance_report_golden_test.dart`, chạy trên máy/desktop vì `printing` raster native); UI light/dark/comfort: ItemCard, StatusBadge, WarrantyRing, form có lỗi, paywall, Sao lưu tự động (`test/goldens/ui_goldens_test.dart`, tag `golden`) | `flutter_test` `matchesGoldenFile`, `image` (so PNG của PDF) |
+| Manual | Notification trên Android 8/13/14, Doze, reboot; Photo Picker; share intent từ Gmail/Files; sao lưu tự động (thư mục trên máy, thẻ nhớ, app đám mây; job nền khi app đã đóng) bằng trang `/backup-folder-lab` của flavor `dev` | Device lab |
 
 Fixture OCR: thư mục `test/fixtures/ocr/<locale>/*.txt` (kèm `*.expected.json`) chứa output thô của ML Kit, dùng để test parser không cần thiết bị.
 
@@ -1124,6 +1168,7 @@ Hướng v2.0 (chưa chốt):
 | ADR-10 | Camera hệ thống cho ảnh thường; xin `CAMERA` chỉ khi bấm Quét, qua `CameraPermissionGate` | Camera tự quản lý toàn bộ | Ít quyền, đơn giản (app_03) |
 | ADR-12 | Bảo hành chính ở lại `items`; lớp thêm (bảo hành mở rộng, hạn đổi trả) ở bảng `coverages`, kèm cột suy ra `items.coverage_end` (#272) | Chuyển cả bảo hành chính vào `coverages`; tính Hạn bảo vệ bằng subquery mỗi lần đọc | Không phải migrate dữ liệu người dùng đang có, `.swbackup`/CSV cũ giữ nguyên nghĩa; lọc và sắp xếp vẫn dùng một cột có index |
 | ADR-13 | Nhận file chia sẻ bằng `ShareActivity` riêng, giao file qua một thư mục trong cache (#273) | Filter trên `MainActivity` với `singleTask`; plugin nhận chia sẻ | Không có engine thứ hai, không đóng camera hay paywall đang mở; định dạng thư mục dùng lại được cho Share Extension của iOS |
+| ADR-14 | Sao lưu tự động ghi vào một thư mục chọn qua trình chọn của hệ thống, bằng plugin cục bộ, với khóa dẫn xuất cất trên máy (#283) | Google Drive API; Android Auto Backup; cất mật khẩu; foreground service; `saf_util` + `saf_stream` | Không cần tài khoản, server hay quyền mới. Mật khẩu không nằm trên máy. Khai báo foreground service `dataSync` của Play không nhận việc sao lưu chạy hoàn toàn tự động. Mã quyết định an toàn dữ liệu do repo tự giữ, và hai gói kia chỉ có Android |
 | ADR-11 | Premium và giới hạn Free chỉ kiểm tra ở client: cache `entitlement_cache` có hiệu lực tới `expiresAt` + 3 ngày theo đồng hồ máy, trừ khi đồng hồ sớm hơn lần ghi cache cuối (`updatedAt`, giờ máy); "live" chỉ là CustomerInfo có `requestDate` (giờ server) mới hơn bản đã lưu, CustomerInfo SDK phát lại từ cache của nó không hạ được cache; không giới hạn thời gian offline; form thêm item cho qua khi gate lỗi (fail open) | Server xác thực / nguồn giờ tin cậy; giới hạn số ngày offline; fail closed | Local-first, không có server. Chấp nhận: máy root sửa SQLite, lùi đồng hồ vào khoảng giữa `updatedAt` và `expiresAt` (hoặc kéo dài grace 30 ngày của full backup) khi offline; RevenueCat ghi đè khi online. Ngược lại, nếu đồng hồ chạy nhanh lúc ghi cache rồi được chỉnh lại, người đã trả tiền thành Free khi offline tới lần online kế tiếp. Giới hạn offline sẽ hạ người mua gói năm xuống Free oan; fail closed khóa người dùng khi lỗi DB, trong khi tệ nhất chỉ là thêm item thứ 26 (audit #66) |
 
 ---
@@ -1139,6 +1184,7 @@ Hướng v2.0 (chưa chốt):
 | FR-07, 08, 17 | `features/scan` | §6.4 |
 | FR-09, 19 | `features/reports` | §6.5 |
 | FR-10 | `features/backup` | §6.6 |
+| FR-10 (sao lưu tự động, #283) | `features/backup` (`AutoBackupRunner`, `AutoBackupController`), `packages/backup_folder` | §6.6 |
 | FR-11 | `features/csv` | §6.7 |
 | FR-12 | `features/lock` | §6.8 |
 | FR-13, 14, 16 | `features/service_history` (FR-13: §4.3, §5.2 mục 10, §6.17), `maintenance` (FR-14: §5.3, §6.18), `providers` | §4.3 |
