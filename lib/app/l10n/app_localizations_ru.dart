@@ -3765,4 +3765,79 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get diagnosticsAutoBackupError =>
       'Ошибка автоматического резервного копирования';
+
+  @override
+  String get ownershipTitle => 'Стоимость владения';
+
+  @override
+  String get ownershipLocked =>
+      'Узнайте с Premium, во что на самом деле обходятся ваши вещи';
+
+  @override
+  String get ownershipOpen => 'Подробнее';
+
+  @override
+  String get ownershipSpent => 'Всего потрачено';
+
+  @override
+  String get ownershipPurchase => 'Покупка';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount в год';
+  }
+
+  @override
+  String get ownershipByYear => 'Расходы по годам';
+
+  @override
+  String get ownershipByCategory => 'Расходы по категориям';
+
+  @override
+  String get ownershipNoDate => 'Без даты';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '$percent стоимости покупок ещё на гарантии';
+  }
+
+  @override
+  String get ownershipItems => 'Вещи по расходам в год';
+
+  @override
+  String get ownershipEstimate => 'Оценочная текущая стоимость';
+
+  @override
+  String get ownershipEstimateNote =>
+      'Оценка: цена равномерно снижается за срок службы категории. Это не экспертная оценка.';
+
+  @override
+  String ownershipUndated(String items) {
+    return 'Без даты покупки не оценены: $items';
+  }
+
+  @override
+  String get ownershipLifetimes => 'Сроки службы вещей';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count года',
+      many: '$count лет',
+      few: '$count года',
+      one: '$count год',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'На ремонт ушло $percent цены покупки. Сравните с ценой новой вещи.';
+  }
+
+  @override
+  String get benefitOwnership =>
+      'Стоимость владения: ремонт, обслуживание и ценность';
 }

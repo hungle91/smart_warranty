@@ -3727,4 +3727,76 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => 'Otomatik yedekleme hatası';
+
+  @override
+  String get ownershipTitle => 'Sahip olma maliyeti';
+
+  @override
+  String get ownershipLocked =>
+      'Eşyalarınızın gerçek maliyetini Premium ile görün';
+
+  @override
+  String get ownershipOpen => 'Ayrıntıları gör';
+
+  @override
+  String get ownershipSpent => 'Toplam harcama';
+
+  @override
+  String get ownershipPurchase => 'Satın alma';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return 'Yılda $amount';
+  }
+
+  @override
+  String get ownershipByYear => 'Yıllara göre harcama';
+
+  @override
+  String get ownershipByCategory => 'Kategoriye göre harcama';
+
+  @override
+  String get ownershipNoDate => 'Tarihsiz';
+
+  @override
+  String ownershipCovered(String percent) {
+    return 'Satın alma değerinin $percent kadarı hâlâ garantide';
+  }
+
+  @override
+  String get ownershipItems => 'Yıllık maliyete göre eşyalar';
+
+  @override
+  String get ownershipEstimate => 'Tahmini güncel değer';
+
+  @override
+  String get ownershipEstimateNote =>
+      'Fiyatı, kategorisinin kullanım ömrü boyunca eşit olarak düşüren bir tahmindir. Ekspertiz değildir.';
+
+  @override
+  String ownershipUndated(String items) {
+    return 'Satın alma tarihi olmayan $items tahmin edilmedi';
+  }
+
+  @override
+  String get ownershipLifetimes => 'Eşyaların kullanım ömrü';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yıl',
+      one: '1 yıl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'Onarımlar satın alma fiyatının $percent kadarını buldu. Yenisinin fiyatıyla karşılaştırın.';
+  }
+
+  @override
+  String get benefitOwnership => 'Sahip olma maliyeti: onarım, bakım ve değer';
 }

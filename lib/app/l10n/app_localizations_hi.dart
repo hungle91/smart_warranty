@@ -3738,4 +3738,76 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => 'स्वचालित बैकअप की त्रुटि';
+
+  @override
+  String get ownershipTitle => 'स्वामित्व की लागत';
+
+  @override
+  String get ownershipLocked =>
+      'Premium के साथ देखें कि आपका सामान असल में कितना महँगा पड़ता है';
+
+  @override
+  String get ownershipOpen => 'विवरण देखें';
+
+  @override
+  String get ownershipSpent => 'कुल खर्च';
+
+  @override
+  String get ownershipPurchase => 'खरीद';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount प्रति वर्ष';
+  }
+
+  @override
+  String get ownershipByYear => 'साल के अनुसार खर्च';
+
+  @override
+  String get ownershipByCategory => 'श्रेणी के अनुसार खर्च';
+
+  @override
+  String get ownershipNoDate => 'बिना तारीख';
+
+  @override
+  String ownershipCovered(String percent) {
+    return 'खरीद मूल्य का $percent अभी वारंटी में है';
+  }
+
+  @override
+  String get ownershipItems => 'प्रति वर्ष लागत के अनुसार सामान';
+
+  @override
+  String get ownershipEstimate => 'अनुमानित मौजूदा मूल्य';
+
+  @override
+  String get ownershipEstimateNote =>
+      'यह अनुमान श्रेणी की उपयोगी आयु में कीमत को बराबर घटाता है। यह औपचारिक मूल्यांकन नहीं है।';
+
+  @override
+  String ownershipUndated(String items) {
+    return 'खरीद की तारीख न होने से $items का अनुमान नहीं लगाया गया';
+  }
+
+  @override
+  String get ownershipLifetimes => 'सामान की उपयोगी आयु';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count साल',
+      one: '1 साल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'मरम्मत पर खरीद मूल्य का $percent खर्च हो चुका है। नए सामान की कीमत से तुलना करें।';
+  }
+
+  @override
+  String get benefitOwnership => 'स्वामित्व की लागत: मरम्मत, रखरखाव और मूल्य';
 }

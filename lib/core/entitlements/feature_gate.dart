@@ -21,7 +21,8 @@ enum BlockReason {
   appLock('app_lock'),
   valueBreakdown('value_breakdown'),
   maintenanceLimit('maintenance_limit'),
-  autoBackup('auto_backup');
+  autoBackup('auto_backup'),
+  ownership('ownership_insights');
 
   const BlockReason(this.code);
   final String code;
@@ -71,6 +72,11 @@ class CsvExport extends Feature {
 /// Value per room or category on the Reports tab (FR-19).
 class ValueBreakdown extends Feature {
   const ValueBreakdown();
+}
+
+/// What items have cost over time (#284).
+class OwnershipInsights extends Feature {
+  const OwnershipInsights();
 }
 
 /// Adds a maintenance plan to an item (#281).
@@ -162,6 +168,7 @@ class FeatureGate {
       PdfReport() => const Blocked(BlockReason.pdfReport),
       CsvExport() => const Blocked(BlockReason.csvExport),
       ValueBreakdown() => const Blocked(BlockReason.valueBreakdown),
+      OwnershipInsights() => const Blocked(BlockReason.ownership),
       AddMaintenance() =>
         !c.alreadyMaintained &&
                 c.otherMaintainedItems >= FreeLimits.maintainedItems

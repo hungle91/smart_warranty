@@ -3624,4 +3624,74 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => '자동 백업 오류';
+
+  @override
+  String get ownershipTitle => '소유 비용';
+
+  @override
+  String get ownershipLocked => 'Premium으로 물건에 실제로 든 비용을 확인하세요';
+
+  @override
+  String get ownershipOpen => '자세히 보기';
+
+  @override
+  String get ownershipSpent => '총지출';
+
+  @override
+  String get ownershipPurchase => '구매';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '연간 $amount';
+  }
+
+  @override
+  String get ownershipByYear => '연도별 지출';
+
+  @override
+  String get ownershipByCategory => '카테고리별 지출';
+
+  @override
+  String get ownershipNoDate => '날짜 없음';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '구매 금액의 $percent가 아직 보증 기간입니다';
+  }
+
+  @override
+  String get ownershipItems => '연간 비용순 물품';
+
+  @override
+  String get ownershipEstimate => '현재 추정 가치';
+
+  @override
+  String get ownershipEstimateNote =>
+      '카테고리의 사용 수명에 걸쳐 구매가를 균등하게 줄인 추정치입니다. 감정가가 아닙니다.';
+
+  @override
+  String ownershipUndated(String items) {
+    return '구매일이 없는 $items는 추정하지 않았습니다';
+  }
+
+  @override
+  String get ownershipLifetimes => '물품 사용 수명';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count년',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return '수리비가 구매가의 $percent에 달했습니다. 새 제품 가격과 비교해 보세요.';
+  }
+
+  @override
+  String get benefitOwnership => '소유 비용: 수리, 정기 관리, 가치';
 }

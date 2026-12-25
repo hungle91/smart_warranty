@@ -1,5 +1,6 @@
 import '../../items/domain/item_query.dart' as items show CurrencyTotal;
 import '../../items/domain/item_query.dart' show orderCurrencyTotals;
+import 'ownership.dart' show OwnedItem;
 
 class CurrencyTotal {
   const CurrencyTotal(this.currency, this.minor);
@@ -43,6 +44,7 @@ class ReportSnapshot {
     required this.months,
     this.rooms = const [],
     this.categories = const [],
+    this.owned = const [],
   });
 
   final int itemCount;
@@ -58,6 +60,9 @@ class ReportSnapshot {
 
   final List<GroupTotal> rooms;
   final List<GroupTotal> categories;
+
+  /// Items with money spent on them, for the cost of ownership.
+  final List<OwnedItem> owned;
 }
 
 abstract interface class ReportRepository {

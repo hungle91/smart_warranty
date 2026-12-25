@@ -9,6 +9,8 @@ import 'package:smart_warranty/core/entitlements/feature_gate.dart';
 import 'package:smart_warranty/core/entitlements/providers.dart';
 import 'package:smart_warranty/core/providers.dart';
 import 'package:smart_warranty/features/items/application/home_query.dart';
+import 'package:smart_warranty/features/items/domain/money.dart';
+import 'package:smart_warranty/features/reports/domain/ownership.dart';
 import 'package:smart_warranty/features/reports/domain/report.dart';
 import 'package:smart_warranty/features/reports/presentation/reports_page.dart';
 import 'package:smart_warranty/features/reports/providers.dart';
@@ -45,12 +47,14 @@ ReportSnapshot _snapshot({
   int peak = 4,
   List<GroupTotal> rooms = const [],
   List<GroupTotal> categories = const [],
+  List<OwnedItem> owned = const [],
 }) => ReportSnapshot(
   itemCount: itemCount,
   activeCount: activeCount,
   totals: totals,
   rooms: rooms,
   categories: categories,
+  owned: owned,
   months: [
     for (var k = 0; k < 12; k++)
       MonthCount(2026 + (5 + k) ~/ 12, (5 + k) % 12 + 1, k == 2 ? peak : 0),
@@ -466,6 +470,48 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  final owned = [
+    OwnedItem(
+      id: 'a',
+      name: 'A',
+      price: const Money(1500000, 'VND'),
+      purchaseDate: DateTime.utc(2025),
+    ),
+  ];
+
+  testWidgets('too little data, no cost of ownership card', (tester) async {
+    const undated = OwnedItem(id: 'a', name: 'A', price: Money(1, 'VND'));
+    await _pump(
+      tester,
+      _snapshot(owned: const [undated]),
+      entitlement: Entitlement.premium,
+    );
+    expect(find.text('Cost of ownership'), findsNothing);
+  });
+
+  testWidgets('Premium sees what was spent and can open the details', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      _snapshot(owned: owned),
+      entitlement: Entitlement.premium,
+    );
+    expect(find.text('Cost of ownership'), findsOneWidget);
+    expect(find.textContaining('1,500,000'), findsOneWidget);
+    expect(find.text('See details'), findsOneWidget);
+  });
+
+  testWidgets('Free sees the cost of ownership card locked', (tester) async {
+    await _pump(tester, _snapshot(owned: owned));
+    expect(
+      find.text('See what your things really cost with Premium'),
+      findsOneWidget,
+    );
+    expect(find.text('See details'), findsNothing);
+    expect(find.textContaining('1,500,000'), findsNothing);
   });
 
   testWidgets('a failing report shows an error with a retry', (tester) async {

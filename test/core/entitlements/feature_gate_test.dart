@@ -143,6 +143,7 @@ void main() {
       blocked(const PdfReport(), free(), BlockReason.pdfReport);
       blocked(const CsvExport(), free(), BlockReason.csvExport);
       blocked(const ValueBreakdown(), free(), BlockReason.valueBreakdown);
+      blocked(const OwnershipInsights(), free(), BlockReason.ownership);
     });
 
     test('a lapsed Premium keeps full backup for 30 days', () {

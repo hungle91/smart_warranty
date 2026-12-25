@@ -20,6 +20,15 @@ final valueBreakdownAllowedProvider = Provider<bool>(
   ) is Allowed,
 );
 
+final ownershipAllowedProvider = Provider<bool>(
+  (ref) => const FeatureGate().check(
+    const OwnershipInsights(),
+    FeatureGateContext(
+      isPremium: ref.watch(entitlementProvider) == Entitlement.premium,
+    ),
+  ) is Allowed,
+);
+
 typedef GateCheck = Future<GateResult> Function(
   Feature feature, {
   String? itemId,

@@ -3735,4 +3735,75 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => 'Ralat sandaran automatik';
+
+  @override
+  String get ownershipTitle => 'Kos pemilikan';
+
+  @override
+  String get ownershipLocked => 'Lihat kos sebenar barang anda dengan Premium';
+
+  @override
+  String get ownershipOpen => 'Lihat butiran';
+
+  @override
+  String get ownershipSpent => 'Jumlah perbelanjaan';
+
+  @override
+  String get ownershipPurchase => 'Pembelian';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount setahun';
+  }
+
+  @override
+  String get ownershipByYear => 'Perbelanjaan mengikut tahun';
+
+  @override
+  String get ownershipByCategory => 'Perbelanjaan mengikut kategori';
+
+  @override
+  String get ownershipNoDate => 'Tiada tarikh';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '$percent daripada nilai pembelian masih dalam waranti';
+  }
+
+  @override
+  String get ownershipItems => 'Item mengikut kos setahun';
+
+  @override
+  String get ownershipEstimate => 'Anggaran nilai semasa';
+
+  @override
+  String get ownershipEstimateNote =>
+      'Anggaran yang menurunkan harga secara sekata sepanjang hayat guna kategorinya. Ini bukan penilaian rasmi.';
+
+  @override
+  String ownershipUndated(String items) {
+    return '$items tanpa tarikh pembelian tidak dianggarkan';
+  }
+
+  @override
+  String get ownershipLifetimes => 'Hayat guna item';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tahun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'Pembaikan telah menelan $percent daripada harga belian. Bandingkan dengan harga yang baharu.';
+  }
+
+  @override
+  String get benefitOwnership =>
+      'Kos pemilikan: pembaikan, penyelenggaraan dan nilai';
 }

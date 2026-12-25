@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,11 +23,10 @@ import '../../../core/widgets/pro_badge.dart';
 import '../../items/application/home_query.dart';
 import '../../scan/presentation/quick_add_sheet.dart';
 import '../../taxonomy/domain/classifier.dart';
-import '../../taxonomy/presentation/classifier_display.dart';
+import '../domain/ownership.dart';
 import '../domain/report.dart';
 import '../providers.dart';
-
-const _tabular = [FontFeature.tabularFigures()];
+import 'report_bars.dart';
 
 class ReportsPage extends ConsumerWidget {
   const ReportsPage({super.key});
@@ -104,6 +102,10 @@ class _Content extends StatelessWidget {
           const SizedBox(height: Space.lg),
           _BreakdownCard(report: report),
           const SizedBox(height: Space.lg),
+          if (hasOwnershipData(report.owned)) ...[
+            _OwnershipCard(owned: report.owned),
+            const SizedBox(height: Space.lg),
+          ],
           _TimelineCard(months: report.months),
           const SizedBox(height: Space.lg),
           const _ExportButton(),
@@ -148,7 +150,7 @@ class _ValueCard extends StatelessWidget {
             )
           else
             for (final (i, t) in report.totals.indexed)
-              _OneLine(
+              OneLine(
                 key: ValueKey(t.currency),
                 CountUp(
                   value: t.minor,
@@ -177,20 +179,6 @@ class _ValueCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Shrinks a price that does not fit instead of breaking it apart.
-class _OneLine extends StatelessWidget {
-  const _OneLine(this.child, {super.key});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => FittedBox(
-    fit: BoxFit.scaleDown,
-    alignment: AlignmentDirectional.centerStart,
-    child: child,
-  );
 }
 
 typedef _Room = (String Function(AppLocalizations), num);
@@ -264,7 +252,7 @@ class _BreakdownCardState extends ConsumerState<_BreakdownCard> {
                 onSelectionChanged: (s) => setState(() => _kind = s.single),
               ),
               const SizedBox(height: Space.md),
-              _BreakdownBars(
+              BreakdownBars(
                 kind: _kind,
                 breakdown: valueBreakdown(
                   _kind == ClassifierKind.room
@@ -275,82 +263,6 @@ class _BreakdownCardState extends ConsumerState<_BreakdownCard> {
               ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _BreakdownBars extends StatelessWidget {
-  const _BreakdownBars({required this.kind, required this.breakdown});
-
-  final ClassifierKind kind;
-  final Breakdown breakdown;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final currency = breakdown.currency;
-    if (currency == null || breakdown.bars.isEmpty) {
-      return Text(l.reportsAddPrice, style: theme.textTheme.bodyMedium);
-    }
-    final locale = Localizations.localeOf(context).toString();
-    final scale = pow(10, currencyDigits[currency] ?? 2);
-    final compact = NumberFormat.compactSimpleCurrency(
-      locale: locale,
-      name: currency,
-    );
-    final widest = breakdown.bars.map((b) => b.minor).reduce(max);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (i, bar) in breakdown.bars.indexed) ...[
-          if (i > 0) const SizedBox(height: Space.md),
-          _row(l, bar, currency, locale, compact, scale, widest),
-        ],
-        if (breakdown.otherCurrencyItems > 0) ...[
-          const SizedBox(height: Space.md),
-          Text(
-            l.reportsBreakdownOtherCurrency(
-              l.tileItems(breakdown.otherCurrencyItems),
-            ),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _row(
-    AppLocalizations l,
-    BreakdownBar bar,
-    String currency,
-    String locale,
-    NumberFormat compact,
-    num scale,
-    int widest,
-  ) {
-    final name = switch (bar) {
-      GroupBar(:final id, :final name) => classifierNameOf(l, id, name),
-      RestBar(:final groups) => l.reportsBreakdownRest(groups),
-      UnassignedBar() => unassignedLabel(l, kind),
-    };
-    return Semantics(
-      container: true,
-      label: l.reportsBreakdownRow(
-        name,
-        formatPrice(bar.minor, currency, locale),
-        l.tileItems(bar.count),
-      ),
-      child: ExcludeSemantics(
-        child: _BarRow(
-          name: name,
-          amount: compact.format(bar.minor / scale),
-          fraction: widest <= 0 ? 0 : bar.minor / widest,
-          muted: bar is UnassignedBar,
         ),
       ),
     );
@@ -383,7 +295,7 @@ class _LockedBreakdown extends StatelessWidget {
               children: [
                 for (final (i, (name, amount)) in _sampleRooms.indexed) ...[
                   if (i > 0) const SizedBox(height: Space.md),
-                  _BarRow(
+                  BarRow(
                     name: name(l),
                     amount: money.format(amount * scale),
                     fraction: amount / widest,
@@ -411,54 +323,77 @@ class _LockedBreakdown extends StatelessWidget {
   }
 }
 
-class _BarRow extends StatelessWidget {
-  const _BarRow({
-    required this.name,
-    required this.amount,
-    required this.fraction,
-    this.muted = false,
-  });
+/// The way into the cost of ownership.
+class _OwnershipCard extends ConsumerWidget {
+  const _OwnershipCard({required this.owned});
 
-  final String name;
-  final String amount;
-  final double fraction;
-  final bool muted;
+  final List<OwnedItem> owned;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Column(
-      children: [
-        SizedBox(
-          width: double.infinity,
-          child: Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: Space.sm,
-            children: [
-              Text(name, style: theme.textTheme.bodyMedium),
-              _OneLine(
-                Text(
-                  amount,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontFeatures: _tabular,
+    final allowed = ref.watch(ownershipAllowedProvider);
+    final primary = ref.watch(primaryCurrencyProvider);
+    final today = ref.watch(todayProvider);
+    final locale = Localizations.localeOf(context).toString();
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l.ownershipTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
                   ),
                 ),
+                if (!allowed) const ProBadge(),
+              ],
+            ),
+            const SizedBox(height: Space.md),
+            if (!allowed) ...[
+              Text(l.ownershipLocked, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: Space.md),
+              FilledButton.tonal(
+                onPressed: () => openPaywall(context, BlockReason.ownership),
+                child: Text(l.paywallCardAction),
+              ),
+            ] else ...[
+              Text(l.ownershipSpent, style: theme.textTheme.bodyMedium),
+              for (final currency in ownershipCurrencies(owned, primary))
+                OneLine(
+                  Text(
+                    formatPrice(
+                      ownershipOf(
+                        owned,
+                        currency: currency,
+                        today: today,
+                      ).total,
+                      currency,
+                      locale,
+                    ),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontFeatures: tabularFigures,
+                    ),
+                  ),
+                ),
+              const SizedBox(height: Space.md),
+              FilledButton.tonal(
+                onPressed: () => context.push('/reports/ownership'),
+                child: Text(l.ownershipOpen),
               ),
             ],
-          ),
+          ],
         ),
-        const SizedBox(height: Space.xs),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(Radii.full),
-          child: LinearProgressIndicator(
-            value: fraction,
-            minHeight: 10,
-            color: muted ? scheme.outline : scheme.primary,
-            backgroundColor: scheme.surfaceContainer,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -532,7 +467,7 @@ class _TimelineCard extends StatelessWidget {
                       long.format(DateTime(m.year, m.month)),
                       '${m.count}',
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        fontFeatures: _tabular,
+                        fontFeatures: tabularFigures,
                       ),
                     ),
                   ),
@@ -601,7 +536,7 @@ class _Bars extends StatelessWidget {
                     '${m.count}',
                     style: small?.copyWith(
                       fontWeight: FontWeight.w600,
-                      fontFeatures: _tabular,
+                      fontFeatures: tabularFigures,
                     ),
                   ),
                   const SizedBox(height: Space.xs),

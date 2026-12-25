@@ -11,6 +11,7 @@ enum Benefit {
   breakdown,
   maintenance,
   autoBackup,
+  ownership,
 }
 
 const _defaultBenefits = [
@@ -32,6 +33,7 @@ Benefit _forReason(BlockReason reason) => switch (reason) {
   BlockReason.valueBreakdown => Benefit.breakdown,
   BlockReason.maintenanceLimit => Benefit.maintenance,
   BlockReason.autoBackup => Benefit.autoBackup,
+  BlockReason.ownership => Benefit.ownership,
 };
 
 /// The benefit behind the reason that opened the paywall comes first.

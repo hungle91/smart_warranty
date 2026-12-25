@@ -8,6 +8,7 @@ import 'package:smart_warranty/core/db/app_database.dart';
 import 'package:smart_warranty/core/utils/result.dart';
 import 'package:smart_warranty/features/items/application/item_use_cases.dart';
 import 'package:smart_warranty/features/items/data/drift_item_repository.dart';
+import 'package:smart_warranty/features/items/domain/dates.dart';
 import 'package:smart_warranty/features/items/domain/item.dart';
 import 'package:smart_warranty/features/items/domain/money.dart';
 import 'package:smart_warranty/features/items/domain/warranty_period.dart';
@@ -282,5 +283,74 @@ void main() {
         'null|null|USD|50|1',
       ]),
     );
+  });
+
+  Future<void> event(
+    String id,
+    Item item,
+    String type, {
+    int? cost,
+    int? deletedAt,
+  }) => db
+      .into(db.serviceEvents)
+      .insert(
+        ServiceEventsCompanion.insert(
+          id: id,
+          itemId: item.id,
+          type: type,
+          eventDate: toEpochDay(DateTime.utc(2026, 3, 1)),
+          costMinor: Value(cost),
+          currency: Value(cost == null ? null : 'VND'),
+          deletedAt: Value(deletedAt),
+          createdAt: 0,
+          updatedAt: 0,
+        ),
+      );
+
+  test('owned items carry their price and live service costs', () async {
+    await seedDefaults(db, () => now);
+    final tv = await add(
+      name: 'TV',
+      price: const Money(1000, 'VND'),
+      warrantyEnd: DateTime.utc(2027),
+      categoryId: 'sys_cat_television',
+    );
+    final fan = await add(name: 'Fan');
+    await add(name: 'Nothing spent');
+    final gone = await add(name: 'Gone', price: const Money(5, 'VND'));
+    await items.softDelete(gone.id);
+    await event('r', tv, 'REPAIR', cost: 300);
+    await event('m', tv, 'MAINTENANCE', cost: 20);
+    await event('free', tv, 'REPAIR');
+    await event('old', tv, 'REPAIR', cost: 9, deletedAt: 1);
+    await event('c', fan, 'MAINTENANCE', cost: 7);
+
+    final owned = {for (final i in (await load()).owned) i.name: i};
+    expect(owned.keys, unorderedEquals(['TV', 'Fan']));
+    final o = owned['TV']!;
+    expect(o.price, const Money(1000, 'VND'));
+    expect(o.purchaseDate, DateTime.utc(2026, 1, 1));
+    expect(o.coverageEnd, DateTime.utc(2027));
+    expect(o.categoryId, 'sys_cat_television');
+    expect(o.categoryName, isNull);
+    expect(
+      [for (final c in o.costs) (c.cost.minor, c.isRepair, c.date)],
+      unorderedEquals([
+        (300, true, DateTime.utc(2026, 3, 1)),
+        (20, false, DateTime.utc(2026, 3, 1)),
+      ]),
+    );
+    expect(owned['Fan']!.price, isNull);
+  });
+
+  test('a new repair cost reaches the watcher', () async {
+    final tv = await add(price: const Money(1000, 'VND'));
+    final costs = reports
+        .watch(today: now, primaryCurrency: 'VND')
+        .map((r) => r.owned.single.costs.length);
+    final seen = expectLater(costs, emitsInOrder([0, 1]));
+    await pumpEventQueue();
+    await event('r', tv, 'REPAIR', cost: 300);
+    await seen;
   });
 }

@@ -6412,6 +6412,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Automatic backup error'**
   String get diagnosticsAutoBackupError;
+
+  /// No description provided for @ownershipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of ownership'**
+  String get ownershipTitle;
+
+  /// No description provided for @ownershipLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'See what your things really cost with Premium'**
+  String get ownershipLocked;
+
+  /// No description provided for @ownershipOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get ownershipOpen;
+
+  /// No description provided for @ownershipSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get ownershipSpent;
+
+  /// No description provided for @ownershipPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get ownershipPurchase;
+
+  /// No description provided for @ownershipPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per year'**
+  String ownershipPerYear(String amount);
+
+  /// No description provided for @ownershipByYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by year'**
+  String get ownershipByYear;
+
+  /// No description provided for @ownershipByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get ownershipByCategory;
+
+  /// No description provided for @ownershipNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get ownershipNoDate;
+
+  /// No description provided for @ownershipCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the purchase value is still under warranty'**
+  String ownershipCovered(String percent);
+
+  /// No description provided for @ownershipItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items by cost per year'**
+  String get ownershipItems;
+
+  /// No description provided for @ownershipEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated current value'**
+  String get ownershipEstimate;
+
+  /// No description provided for @ownershipEstimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate that lowers each price evenly over the lifetime of its category. It is not a valuation.'**
+  String get ownershipEstimateNote;
+
+  /// items is tileItems, e.g. "3 items".
+  ///
+  /// In en, this message translates to:
+  /// **'{items} without a purchase date not estimated'**
+  String ownershipUndated(String items);
+
+  /// No description provided for @ownershipLifetimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Item lifetimes'**
+  String get ownershipLifetimes;
+
+  /// No description provided for @ownershipYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String ownershipYears(int count);
+
+  /// No description provided for @ownershipRepairShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs have cost {percent} of the purchase price. Compare with the price of a new one.'**
+  String ownershipRepairShare(String percent);
+
+  /// No description provided for @benefitOwnership.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of ownership: repairs, maintenance and value'**
+  String get benefitOwnership;
 }
 
 class _AppLocalizationsDelegate

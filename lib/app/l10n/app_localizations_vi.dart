@@ -3683,4 +3683,75 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => 'Lỗi sao lưu tự động';
+
+  @override
+  String get ownershipTitle => 'Chi phí sở hữu';
+
+  @override
+  String get ownershipLocked => 'Xem đồ đạc thực sự tốn bao nhiêu với Premium';
+
+  @override
+  String get ownershipOpen => 'Xem chi tiết';
+
+  @override
+  String get ownershipSpent => 'Tổng đã chi';
+
+  @override
+  String get ownershipPurchase => 'Mua';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount mỗi năm';
+  }
+
+  @override
+  String get ownershipByYear => 'Chi tiêu theo năm';
+
+  @override
+  String get ownershipByCategory => 'Chi tiêu theo danh mục';
+
+  @override
+  String get ownershipNoDate => 'Không có ngày';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '$percent giá trị mua vẫn còn bảo hành';
+  }
+
+  @override
+  String get ownershipItems => 'Đồ theo chi phí mỗi năm';
+
+  @override
+  String get ownershipEstimate => 'Giá trị hiện tại ước tính';
+
+  @override
+  String get ownershipEstimateNote =>
+      'Ước tính bằng cách giảm đều giá mua theo tuổi thọ của danh mục. Đây không phải định giá.';
+
+  @override
+  String ownershipUndated(String items) {
+    return 'Chưa ước tính $items thiếu ngày mua';
+  }
+
+  @override
+  String get ownershipLifetimes => 'Tuổi thọ đồ vật';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count năm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'Đã chi $percent giá mua cho sửa chữa. Hãy so với giá mua mới.';
+  }
+
+  @override
+  String get benefitOwnership =>
+      'Chi phí sở hữu: sửa chữa, bảo dưỡng và giá trị';
 }

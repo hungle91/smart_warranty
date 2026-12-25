@@ -3825,4 +3825,76 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => 'Fout bij automatische back-up';
+
+  @override
+  String get ownershipTitle => 'Bezitskosten';
+
+  @override
+  String get ownershipLocked => 'Zie met Premium wat je spullen echt kosten';
+
+  @override
+  String get ownershipOpen => 'Details bekijken';
+
+  @override
+  String get ownershipSpent => 'Totaal uitgegeven';
+
+  @override
+  String get ownershipPurchase => 'Aankoop';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount per jaar';
+  }
+
+  @override
+  String get ownershipByYear => 'Uitgaven per jaar';
+
+  @override
+  String get ownershipByCategory => 'Uitgaven per categorie';
+
+  @override
+  String get ownershipNoDate => 'Zonder datum';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '$percent van de aankoopwaarde valt nog onder garantie';
+  }
+
+  @override
+  String get ownershipItems => 'Items op kosten per jaar';
+
+  @override
+  String get ownershipEstimate => 'Geschatte huidige waarde';
+
+  @override
+  String get ownershipEstimateNote =>
+      'Een schatting die de prijs gelijkmatig verlaagt over de levensduur van de categorie. Het is geen taxatie.';
+
+  @override
+  String ownershipUndated(String items) {
+    return '$items zonder aankoopdatum niet geschat';
+  }
+
+  @override
+  String get ownershipLifetimes => 'Levensduur van items';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jaar',
+      one: '1 jaar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'Reparaties hebben $percent van de aankoopprijs gekost. Vergelijk met de prijs van een nieuwe.';
+  }
+
+  @override
+  String get benefitOwnership =>
+      'Bezitskosten: reparaties, onderhoud en waarde';
 }

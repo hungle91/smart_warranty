@@ -31,6 +31,9 @@ import '../../items/presentation/item_detail_widgets.dart';
 import '../../items/providers.dart';
 import '../../scan/presentation/capture_source.dart';
 import '../../scan/providers.dart';
+import '../../entitlements/providers.dart';
+import '../../reports/domain/ownership.dart';
+import '../../reports/presentation/repair_share_notice.dart';
 import '../domain/repair.dart';
 import '../providers.dart';
 
@@ -152,7 +155,7 @@ class _RepairFormPageState extends ConsumerState<RepairFormPage> {
       } else {
         _seed(item, repair);
         ready = true;
-        body = _form(l);
+        body = _form(l, item, list);
       }
     }
     final stored = _stored;
@@ -190,7 +193,19 @@ class _RepairFormPageState extends ConsumerState<RepairFormPage> {
     );
   }
 
-  Widget _form(AppLocalizations l) {
+  /// "Repair or replace?", counting the cost being typed.
+  int? _repairWarning(Item item, List<Repair> repairs) {
+    if (!ref.watch(ownershipAllowedProvider)) return null;
+    final typed = parseMinor(_cost.text, _currency, _locale);
+    if (typed == null || typed < 0) return null;
+    return repairWarning(item.price, [
+      for (final r in repairs)
+        if (r.id != _stored?.id) ?r.cost,
+      Money(typed, _currency),
+    ]);
+  }
+
+  Widget _form(AppLocalizations l, Item item, List<Repair> repairs) {
     final theme = Theme.of(context);
     final today = ref.watch(todayProvider);
     const gap = SizedBox(height: Space.lg);
@@ -281,6 +296,8 @@ class _RepairFormPageState extends ConsumerState<RepairFormPage> {
                   _blurCost();
                 },
               ),
+              if (_repairWarning(item, repairs) case final share?)
+                RepairShareNotice(share),
               DateField(
                 label: l.repairFieldWarrantyEnd,
                 value: _warrantyEnd,

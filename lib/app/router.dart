@@ -37,6 +37,7 @@ import '../features/legal/presentation/legal_page.dart';
 import '../features/paywall/presentation/paywall_page.dart';
 import '../features/reminders/presentation/reminder_form_page.dart';
 import '../features/reminders/presentation/reminders_page.dart';
+import '../features/reports/presentation/ownership_page.dart';
 import '../features/reports/presentation/report_export_page.dart';
 import '../features/reports/presentation/reports_page.dart';
 import '../features/service_history/presentation/maintenance_record_page.dart';
@@ -186,6 +187,10 @@ GoRouter createRouter({
         builder: (context, state) => const BackupFolderLabPage(),
       ),
     ],
+    _reading(
+      path: '/reports/ownership',
+      builder: (context, state) => const OwnershipPage(),
+    ),
     _reading(
       path: '/reports/export',
       builder: (context, state) => const ReportExportPage(),

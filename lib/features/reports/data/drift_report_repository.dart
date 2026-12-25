@@ -4,6 +4,10 @@ import '../../../core/db/app_database.dart';
 import '../../items/domain/dates.dart';
 import '../../items/domain/item_query.dart' as items show CurrencyTotal;
 import '../../items/domain/item_query.dart' show orderCurrencyTotals;
+import '../../items/domain/money.dart';
+import '../../service_history/domain/maintenance_record.dart';
+import '../../service_history/domain/repair.dart';
+import '../domain/ownership.dart';
 import '../domain/report.dart';
 
 const reportMonths = 12;
@@ -20,7 +24,7 @@ class DriftReportRepository implements ReportRepository {
   }) => _db
       .customSelect(
         'SELECT 1',
-        readsFrom: {_db.items, _db.rooms, _db.categories},
+        readsFrom: {_db.items, _db.rooms, _db.categories, _db.serviceEvents},
       )
       .watch()
       .asyncMap((_) => _load(today, primaryCurrency));
@@ -68,6 +72,7 @@ class DriftReportRepository implements ReportRepository {
     }
 
     return ReportSnapshot(
+      owned: await _owned(),
       rooms: await _groups(i.roomId, _db.rooms, _db.rooms.id, _db.rooms.name),
       categories: await _groups(
         i.categoryId,
@@ -93,6 +98,67 @@ class DriftReportRepository implements ReportRepository {
           _month(DateTime.utc(today.year, today.month + k), perMonth),
       ],
     );
+  }
+
+  Future<List<OwnedItem>> _owned() async {
+    final e = _db.serviceEvents;
+    final events =
+        await (_db.select(e)..where(
+              (e) =>
+                  e.deletedAt.isNull() &
+                  e.type.isIn([repairEventType, maintenanceEventType]) &
+                  e.costMinor.isNotNull() &
+                  e.currency.isNotNull(),
+            ))
+            .get();
+    final costs = <String, List<ServiceCost>>{};
+    for (final r in events) {
+      (costs[r.itemId] ??= []).add(
+        ServiceCost(
+          date: fromEpochDay(r.eventDate),
+          cost: Money(r.costMinor!, r.currency!),
+          isRepair: r.type == repairEventType,
+        ),
+      );
+    }
+
+    final i = _db.items;
+    final c = _db.categories;
+    final rows =
+        await (_db.selectOnly(i).join([
+                leftOuterJoin(c, c.id.equalsExp(i.categoryId)),
+              ])
+              ..addColumns([
+                i.id,
+                i.name,
+                i.categoryId,
+                c.name,
+                i.purchaseDate,
+                i.priceMinor,
+                i.currency,
+                i.coverageEnd,
+              ])
+              ..where(i.deletedAt.isNull()))
+            .get();
+    DateTime? day(int? d) => d == null ? null : fromEpochDay(d);
+    return [
+      for (final r in rows)
+        if (costs.containsKey(r.read(i.id)) ||
+            (r.read(i.priceMinor) != null && r.read(i.currency) != null))
+          OwnedItem(
+            id: r.read(i.id)!,
+            name: r.read(i.name)!,
+            categoryId: r.read(i.categoryId),
+            categoryName: r.read(c.name),
+            purchaseDate: day(r.read(i.purchaseDate)),
+            price: switch ((r.read(i.priceMinor), r.read(i.currency))) {
+              (final minor?, final currency?) => Money(minor, currency),
+              _ => null,
+            },
+            coverageEnd: day(r.read(i.coverageEnd)),
+            costs: costs[r.read(i.id)] ?? const [],
+          ),
+    ];
   }
 
   Future<List<GroupTotal>> _groups(

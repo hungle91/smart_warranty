@@ -3706,4 +3706,76 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get diagnosticsAutoBackupError =>
       'ข้อผิดพลาดของการสำรองข้อมูลอัตโนมัติ';
+
+  @override
+  String get ownershipTitle => 'ต้นทุนการเป็นเจ้าของ';
+
+  @override
+  String get ownershipLocked =>
+      'ดูว่าของของคุณมีค่าใช้จ่ายจริงเท่าไรด้วย Premium';
+
+  @override
+  String get ownershipOpen => 'ดูรายละเอียด';
+
+  @override
+  String get ownershipSpent => 'ใช้จ่ายทั้งหมด';
+
+  @override
+  String get ownershipPurchase => 'การซื้อ';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount ต่อปี';
+  }
+
+  @override
+  String get ownershipByYear => 'ค่าใช้จ่ายตามปี';
+
+  @override
+  String get ownershipByCategory => 'ค่าใช้จ่ายตามหมวดหมู่';
+
+  @override
+  String get ownershipNoDate => 'ไม่มีวันที่';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '$percent ของมูลค่าซื้อยังอยู่ในประกัน';
+  }
+
+  @override
+  String get ownershipItems => 'รายการตามค่าใช้จ่ายต่อปี';
+
+  @override
+  String get ownershipEstimate => 'มูลค่าปัจจุบันโดยประมาณ';
+
+  @override
+  String get ownershipEstimateNote =>
+      'ค่าประมาณที่ลดราคาซื้อลงเท่าๆ กันตลอดอายุการใช้งานของหมวดหมู่ ไม่ใช่การประเมินราคา';
+
+  @override
+  String ownershipUndated(String items) {
+    return 'ไม่ได้ประมาณ $items ที่ไม่มีวันที่ซื้อ';
+  }
+
+  @override
+  String get ownershipLifetimes => 'อายุการใช้งานของสิ่งของ';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ปี',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'ค่าซ่อมคิดเป็น $percent ของราคาซื้อแล้ว ลองเทียบกับราคาของใหม่';
+  }
+
+  @override
+  String get benefitOwnership =>
+      'ต้นทุนการเป็นเจ้าของ: การซ่อม การบำรุงรักษา และมูลค่า';
 }

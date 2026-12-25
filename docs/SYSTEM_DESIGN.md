@@ -400,9 +400,9 @@ Không có bảng `maintenance_plans`: một Kế hoạch bảo dưỡng là m�
 
 `categories`, `rooms`, `household_members` có thêm `rev` + `deleted_at` từ v8 (#292, chuẩn bị cho sync); code chưa đọc hai cột này.
 
-**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa), nhóm `auto_backup_*` (cấu hình và trạng thái của sao lưu tự động, §6.6).
+**`settings`** (key–value): `locale`, `currency`, `theme_mode`, `comfort_mode`, `dynamic_color`, `expiring_soon_days` (30), `reminder_offsets` (`[30,7,0]`), `reminder_time` (540), `reminders_enabled`, `app_lock_enabled`, `lock_timeout_sec` (60), `sort_mode`, `onboarding_done`, `ocr_free_uses`, `ocr_free_month` (tháng của bộ đếm), `defaults_seeded` (đã seed danh mục/phòng mặc định), `last_backup_at`, `backup_banner_dismissed_at`, `report_owner_name`, `notif_primer_done`, `notif_scheduled` (sổ các notification đã lên lịch), `pending_capture` (form nào đang chờ kết quả camera, để gắn ảnh nếu app bị kill giữa chừng), `draft_item_<id|new>` (bản nháp form), `last_scheduler_error` và `last_app_error` (cho màn Diagnostics), `key_reset_at` (thời điểm đặt lại khóa sau khi mất DEK), `key_reset_notice` (Home còn gợi ý restore sau khi đặt lại khóa), nhóm `auto_backup_*` (cấu hình và trạng thái của sao lưu tự động, §6.6), `ownership_lifetime_years` (tuổi thọ người dùng đặt theo danh mục, JSON, §6.20).
 - Hiện code chỉ đọc `locale` (ngôn ngữ notification ở isolate nền), chưa có chỗ ghi.
-- Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name` (`backupSettingKeys`). Nhóm `auto_backup_*` thuộc về từng máy nên không vào `.swbackup`: khôi phục sang máy mới thì phải bật lại sao lưu tự động.
+- Backup chỉ mang theo `expiring_soon_days`, `sort_mode`, `reminder_offsets`, `reminder_time`, `reminders_enabled`, `report_owner_name`, `ownership_lifetime_years` (`backupSettingKeys`). Nhóm `auto_backup_*` thuộc về từng máy nên không vào `.swbackup`: khôi phục sang máy mới thì phải bật lại sao lưu tự động.
 
 **`entitlement_cache`** (singleton, `id` luôn = 1): `is_premium`, `product_id`, `expires_at`, `will_renew`, `updated_at`, `request_date` (giờ server của CustomerInfo mới nhất đã thấy, chỉ tăng; v7). Cách làm theo app_02/M21: app đọc được trạng thái Premium khi offline.
 
@@ -511,6 +511,7 @@ Khi item được lưu, xóa, khôi phục, khi một Lần sửa được lưu 
 | PDF bảo hiểm, value breakdown | — | ✅ |
 | Backup mã hóa | ✅ không kèm tệp đính kèm | ✅ đầy đủ |
 | Sao lưu tự động (#283) | — | ✅ |
+| Chi phí sở hữu và gợi ý sửa hay thay (#284) | — | ✅ |
 | CSV export | — | ✅ |
 | CSV import | ✅ (để chuyển từ app khác sang) | ✅ |
 | App Lock | — | ✅ |
@@ -519,7 +520,7 @@ Khi item được lưu, xóa, khôi phục, khi một Lần sửa được lưu 
 | Kế hoạch bảo dưỡng (#281) | 3 item còn sống có kế hoạch đang mở; item đã có kế hoạch thì thêm việc không giới hạn | ✅ không giới hạn |
 | Lịch sử và chi phí bảo dưỡng (#281) | ✅ | ✅ |
 
-`FeatureGate.check(Feature f, FeatureGateContext c)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `attachments_limit`, `ocr_limit`, `backup_full`, `pdf_report`, `csv_export`, `app_lock`, `value_breakdown`, `maintenance_limit`, `auto_backup`), theo cách `paywallReason_*` của app_02.
+`FeatureGate.check(Feature f, FeatureGateContext c)` trả về `Allowed | Blocked(reason)`. Nếu `Blocked`, presentation mở paywall với `reason` (`items_limit`, `attachments_limit`, `ocr_limit`, `backup_full`, `pdf_report`, `csv_export`, `app_lock`, `value_breakdown`, `maintenance_limit`, `auto_backup`, `ownership_insights`), theo cách `paywallReason_*` của app_02.
 
 Quy tắc khi vượt giới hạn (hạ cấp, khôi phục backup, Hoàn tác xóa): **chỉ chặn hành động mới, không khóa dữ liệu đã có.**
 - Không xóa dữ liệu, không khóa item nào. Chỉ chặn thêm item mới khi số item ≥ 25.
@@ -971,6 +972,23 @@ Phần widget màn hình chính của #282 tách sang #309.
 
 **iOS.** `quick_actions` hỗ trợ iOS: chỉ cần ba image set cùng tên trong asset catalog. Phần Dart của lịch dùng chung; cần một bản Swift của channel `…/calendar` bằng `EKEventEditViewController` (từ iOS 17 không cần quyền), hoặc bỏ channel để dùng đường `.ics`, vốn mở được bằng Lịch của iOS. Không có gì của hai phần này nằm trong dữ liệu lưu hay `.swbackup`.
 
+### 6.20. Chi phí sở hữu (`features/reports`, #284)
+
+Premium, cùng ranh giới với phân bổ giá trị (`OwnershipInsights`, lý do paywall `ownership_insights`). Không đổi schema.
+
+- **Dữ liệu:** `ReportSnapshot.owned` là mọi đồ còn sống có giá mua hoặc có chi phí dịch vụ (Lần sửa và lần bảo dưỡng còn sống, có `cost_minor` và `currency`). Yêu cầu bảo hành không có chi phí.
+- **Tính** (`domain/ownership.dart`, hàm thuần): mỗi lần chỉ một tiền tệ, không quy đổi (tiền tệ chính đứng đầu, có chip chọn tiền tệ khi nhiều hơn một).
+  - Tổng = mua + sửa + bảo dưỡng.
+  - Chi phí mỗi năm = tổng / số năm từ ngày mua; dưới một năm tính là một năm. Không có ngày mua thì không có số này.
+  - Chi tiêu theo năm: giá mua vào năm mua, chi phí dịch vụ vào năm làm; giá không có ngày mua nằm ở "Không có ngày".
+  - Theo danh mục: dùng lại `valueBreakdown`.
+  - Tỷ lệ giá trị còn bảo hành = giá mua của đồ có `coverageEnd >= hôm nay` / tổng giá mua.
+  - Giá trị ước tính: khấu hao đường thẳng về 0 theo tuổi thọ danh mục, chỉ cho đồ có ngày mua; màn hình ghi rõ "ước tính" và đếm số đồ bị bỏ ra.
+- **Tuổi thọ:** hằng số theo danh mục mặc định (danh mục tự tạo và không danh mục: 5 năm); người dùng chỉnh 1–30 năm, lưu ở `settings` (`ownership_lifetime_years`) và đi kèm `.swbackup`. Giá trị lạ bị bỏ qua khi đọc.
+- **UI:** thẻ "Chi phí sở hữu" ở tab Báo cáo (chỉ hiện khi có đồ có cả giá lẫn ngày mua, hoặc có chi phí dịch vụ; Free thấy thẻ khóa) mở `/reports/ownership`. Danh sách đồ xếp theo chi phí mỗi năm; chạm một đồ mở bottom sheet dòng tiền.
+- **Sửa hay thay:** khi tiền sửa (cùng tiền tệ với giá mua) đạt 50% giá mua, sheet của đồ, form Lần sửa (tính cả số đang gõ) và trang Lịch sử dịch vụ hiện "Đã chi x% giá mua cho sửa chữa" (chỉ Premium).
+- **iOS:** toàn bộ là Dart, không có mã nền tảng.
+
 ---
 
 ## 7. Presentation
@@ -1007,7 +1025,7 @@ flowchart TB
 
 Route `go_router` (`lib/app/router.dart`):
 - Trong shell 4 tab: `/`, `/reminders?item=`, `/reports`, `/settings` với `/settings/categories-rooms`, `/settings/household`, `/settings/csv-export`, `/settings/auto-backup`, `/settings/recently-deleted`, `/settings/diagnostics` (mở bằng 7 lần chạm dòng Phiên bản trong 3 giây).
-- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/settings/csv-import`, `/settings/auto-backup-setup` (`?password=1` chỉ đổi mật khẩu), `/reports/export`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/maintenance`, `/item/:id/service/maintenance/:recordId`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` và `/backup-folder-lab` (chỉ flavor `dev`, `Env.isDevFlavor`).
+- Ngoài shell (che bottom bar): `/onboarding`, `/backup`, `/restore`, `/settings/csv-import`, `/settings/auto-backup-setup` (`?password=1` chỉ đổi mật khẩu), `/reports/export`, `/reports/ownership`, `/paywall?reason=`, `/reminder/new?item=`, `/reminder/:id/edit`, `/item/new?source=scan`, `/item/scan-code`, `/item/scan-review`, `/item/sweep`, `/item/:id`, `/item/:id/same-receipt`, `/item/:id/checkup`, `/item/:id/maintenance`, `/item/:id/service/maintenance/:recordId`, `/item/:id/edit`, `/attachment/:id`, `/design-gallery` và `/backup-folder-lab` (chỉ flavor `dev`, `Env.isDevFlavor`).
 - Chưa có onboarding thì mọi route chuyển về `/onboarding`. Không có route `/lock`: màn khóa là overlay `LockGate`.
 
 ### 7.2. Màn hình chính
@@ -1018,7 +1036,7 @@ Route `go_router` (`lib/app/router.dart`):
 | Item form | Section: Cơ bản (name, category, room), Sản phẩm (brand, model, serial, barcode), Mua hàng (date, price, retailer, invoice), Bảo hành (tháng hoặc ngày; reminder override), Ảnh & hóa đơn, Notes. Nút "Scan hóa đơn" ở đầu. Guard "Discard changes?" |
 | Item detail | Header ảnh, trạng thái, countdown ngày còn lại, các section ở trên, timeline sửa chữa/bảo dưỡng, nhà cung cấp |
 | Reminders | Tab: Sắp tới / Quá hạn / Đã xong; action Snooze/Done; banner khi notification bị chặn |
-| Reports | MVP: tổng giá trị, số đồ, số đồ còn bảo hành, timeline hết hạn 12 tháng, CTA xuất PDF (Premium). v1.1: phân bổ theo phòng/danh mục (FR-19) |
+| Reports | MVP: tổng giá trị, số đồ, số đồ còn bảo hành, timeline hết hạn 12 tháng, CTA xuất PDF (Premium). v1.1: phân bổ theo phòng/danh mục (FR-19). Chi phí sở hữu (Premium, §6.20) |
 | Settings | Premium, Reminder (offsets, giờ, ngưỡng sắp hết), App Lock, Giao diện (theme, Comfort View, ngôn ngữ, tiền tệ), Dữ liệu (backup, sao lưu tự động, restore, CSV, xóa toàn bộ), Feedback / Rate / Share, Pháp lý |
 
 ### 7.3. Design system
@@ -1183,6 +1201,7 @@ Hướng v2.0 (chưa chốt):
 | FR-06, 15 | `features/reminders` | §5.2, §6.3 |
 | FR-07, 08, 17 | `features/scan` | §6.4 |
 | FR-09, 19 | `features/reports` | §6.5 |
+| Chi phí sở hữu (#284) | `features/reports` | §6.20 |
 | FR-10 | `features/backup` | §6.6 |
 | FR-10 (sao lưu tự động, #283) | `features/backup` (`AutoBackupRunner`, `AutoBackupController`), `packages/backup_folder` | §6.6 |
 | FR-11 | `features/csv` | §6.7 |

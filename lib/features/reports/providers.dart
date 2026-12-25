@@ -16,11 +16,33 @@ import 'data/pdf_font_store.dart';
 import 'data/report_fonts.dart';
 import 'domain/cjk_fonts.dart';
 import 'domain/insurance_report.dart';
+import 'domain/ownership.dart';
 import 'domain/report.dart';
 
 final reportRepositoryProvider = Provider<ReportRepository>(
   (ref) => DriftReportRepository(ref.watch(appDatabaseProvider)),
 );
+
+/// The lifetimes the user chose for the estimated value, by category id.
+final ownershipLifetimesProvider =
+    AsyncNotifierProvider.autoDispose<OwnershipLifetimes, Map<String, int>>(
+      OwnershipLifetimes.new,
+    );
+
+class OwnershipLifetimes extends AsyncNotifier<Map<String, int>> {
+  @override
+  Future<Map<String, int>> build() async => parseLifetimes(
+    await ref.watch(settingsStoreProvider).read(ownershipLifetimesKey),
+  );
+
+  Future<void> choose(String? categoryId, int years) async {
+    final next = {...await future, categoryId ?? '': years};
+    state = AsyncData(next);
+    await ref
+        .read(settingsStoreProvider)
+        .write(ownershipLifetimesKey, encodeLifetimes(next));
+  }
+}
 
 final reportProvider = StreamProvider.autoDispose<ReportSnapshot>(
   (ref) => ref

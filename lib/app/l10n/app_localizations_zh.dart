@@ -3591,6 +3591,75 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => '自动备份错误';
+
+  @override
+  String get ownershipTitle => '拥有成本';
+
+  @override
+  String get ownershipLocked => '升级 Premium 查看物品的真实花费';
+
+  @override
+  String get ownershipOpen => '查看详情';
+
+  @override
+  String get ownershipSpent => '总支出';
+
+  @override
+  String get ownershipPurchase => '购买';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '每年 $amount';
+  }
+
+  @override
+  String get ownershipByYear => '按年份支出';
+
+  @override
+  String get ownershipByCategory => '按分类支出';
+
+  @override
+  String get ownershipNoDate => '无日期';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '购买金额的 $percent 仍在保修期内';
+  }
+
+  @override
+  String get ownershipItems => '按年均成本排列';
+
+  @override
+  String get ownershipEstimate => '当前估计价值';
+
+  @override
+  String get ownershipEstimateNote => '按所属分类的使用年限,将购买价平均递减得出的估计值,并非估价。';
+
+  @override
+  String ownershipUndated(String items) {
+    return '$items没有购买日期,未估算';
+  }
+
+  @override
+  String get ownershipLifetimes => '物品使用年限';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return '维修费用已达购买价的 $percent。请与新品价格比较。';
+  }
+
+  @override
+  String get benefitOwnership => '拥有成本:维修、保养和价值';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7193,4 +7262,74 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get diagnosticsAutoBackupError => '自動備份錯誤';
+
+  @override
+  String get ownershipTitle => '持有成本';
+
+  @override
+  String get ownershipLocked => '升級 Premium 查看物品的實際花費';
+
+  @override
+  String get ownershipOpen => '查看詳情';
+
+  @override
+  String get ownershipSpent => '總支出';
+
+  @override
+  String get ownershipPurchase => '購買';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '每年 $amount';
+  }
+
+  @override
+  String get ownershipByYear => '依年份支出';
+
+  @override
+  String get ownershipByCategory => '依分類支出';
+
+  @override
+  String get ownershipNoDate => '無日期';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '購買金額的 $percent 仍在保固期內';
+  }
+
+  @override
+  String get ownershipItems => '依年均成本排列';
+
+  @override
+  String get ownershipEstimate => '目前估計價值';
+
+  @override
+  String get ownershipEstimateNote => '依所屬分類的使用年限,將購買價平均遞減得出的估計值,並非鑑價。';
+
+  @override
+  String ownershipUndated(String items) {
+    return '$items沒有購買日期,未估算';
+  }
+
+  @override
+  String get ownershipLifetimes => '物品使用年限';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 年',
+      one: '1 年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return '維修費用已達購買價的 $percent。請與新品價格比較。';
+  }
+
+  @override
+  String get benefitOwnership => '持有成本:維修、保養和價值';
 }

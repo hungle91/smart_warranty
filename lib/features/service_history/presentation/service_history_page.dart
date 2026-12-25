@@ -15,9 +15,12 @@ import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../claim/presentation/claim_text.dart';
+import '../../entitlements/providers.dart';
 import '../../items/application/home_query.dart';
 import '../../items/presentation/item_detail_widgets.dart';
 import '../../items/providers.dart';
+import '../../reports/domain/ownership.dart';
+import '../../reports/presentation/repair_share_notice.dart';
 import '../domain/repair.dart';
 import '../domain/service_timeline.dart';
 import '../providers.dart';
@@ -87,6 +90,14 @@ class ServiceHistoryPage extends ConsumerWidget {
                 const SizedBox(height: Space.xs),
                 Text(item.name, style: theme.textTheme.bodyLarge),
                 const SizedBox(height: Space.lg),
+                if (ref.watch(ownershipAllowedProvider))
+                  if (repairWarning(item.price, [
+                        for (final r in repairs.value!) ?r.cost,
+                      ])
+                      case final share?) ...[
+                    RepairShareNotice(share),
+                    const SizedBox(height: Space.lg),
+                  ],
                 DetailInfoCard(
                   padding: EdgeInsets.zero,
                   rows: [

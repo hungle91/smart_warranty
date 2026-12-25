@@ -88,6 +88,7 @@ void main() {
     Size size = const Size(420, 2000),
     double textScale = 1,
     Locale locale = const Locale('vi'),
+    Money price = const Money(12000000, 'VND'),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -151,7 +152,7 @@ void main() {
                 Item(
                   id: 'i1',
                   name: 'Tivi Sony',
-                  price: const Money(12000000, 'VND'),
+                  price: price,
                   warranty: WarrantyUntil(DateTime.utc(2027, 1, 13)),
                 ),
               ],
@@ -241,6 +242,36 @@ void main() {
         createdAt: DateTime.utc(2026, 12, 20),
         updatedAt: DateTime.utc(2026, 12, 20),
       );
+
+  testWidgets('repairs worth half the price suggest weighing a new one', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      stored: [
+        repair('r1', DateTime.utc(2026, 1, 2), cost: const Money(600, 'VND')),
+      ],
+      price: const Money(1000, 'VND'),
+      locale: const Locale('en'),
+    );
+    expect(
+      find.textContaining('Repairs have cost 60% of the purchase price.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Free gets no repair or replace hint', (tester) async {
+    await pump(
+      tester,
+      stored: [
+        repair('r1', DateTime.utc(2026, 1, 2), cost: const Money(600, 'VND')),
+      ],
+      price: const Money(1000, 'VND'),
+      entitlement: Entitlement.free,
+      locale: const Locale('en'),
+    );
+    expect(find.textContaining('Repairs have cost'), findsNothing);
+  });
 
   testWidgets('Free adds a cost and a place to finished maintenance', (
     tester,
@@ -370,6 +401,28 @@ void main() {
       ('Tiệm Ba', const Money(350000, 'VND'), DateTime.utc(2027, 3, 24)),
     );
   });
+
+  for (final entitlement in Entitlement.values) {
+    testWidgets('typing a high repair cost warns ${entitlement.name} users '
+        'only if Premium', (tester) async {
+      await pump(
+        tester,
+        location: '/item/i1/service/repair',
+        price: const Money(600000, 'VND'),
+        entitlement: entitlement,
+      );
+      await tester.tap(find.text('Thêm chi tiết'));
+      await tester.pumpAndSettle();
+      final notice = find.textContaining('Đã chi 58% giá mua');
+      expect(notice, findsNothing);
+      await tester.enterText(find.byType(TextField).at(2), '350000');
+      await tester.pumpAndSettle();
+      expect(
+        notice,
+        entitlement == Entitlement.premium ? findsOneWidget : findsNothing,
+      );
+    });
+  }
 
   testWidgets('an old repair opens with its details and can be deleted', (
     tester,

@@ -43,6 +43,7 @@ void main() {
       expect(benefitsFor(BlockReason.autoBackup), hasLength(5));
       expect(benefitsFor(BlockReason.autoBackup).first, Benefit.autoBackup);
       expect(benefitsFor(BlockReason.valueBreakdown).first, Benefit.breakdown);
+      expect(benefitsFor(BlockReason.ownership).first, Benefit.ownership);
     });
   });
 

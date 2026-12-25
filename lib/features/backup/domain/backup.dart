@@ -17,6 +17,7 @@ const backupSettingKeys = [
   'reminder_time',
   'reminders_enabled',
   'report_owner_name',
+  'ownership_lifetime_years',
 ];
 
 enum BackupPasswordError { tooShort }

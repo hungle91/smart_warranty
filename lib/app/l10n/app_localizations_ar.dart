@@ -3737,4 +3737,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => 'خطأ النسخ الاحتياطي التلقائي';
+
+  @override
+  String get ownershipTitle => 'تكلفة الملكية';
+
+  @override
+  String get ownershipLocked => 'اعرف التكلفة الحقيقية لأغراضك مع Premium';
+
+  @override
+  String get ownershipOpen => 'عرض التفاصيل';
+
+  @override
+  String get ownershipSpent => 'إجمالي الإنفاق';
+
+  @override
+  String get ownershipPurchase => 'الشراء';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '$amount سنويًا';
+  }
+
+  @override
+  String get ownershipByYear => 'الإنفاق حسب السنة';
+
+  @override
+  String get ownershipByCategory => 'الإنفاق حسب الفئة';
+
+  @override
+  String get ownershipNoDate => 'بدون تاريخ';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '$percent من قيمة الشراء لا تزال تحت الضمان';
+  }
+
+  @override
+  String get ownershipItems => 'الأغراض حسب التكلفة السنوية';
+
+  @override
+  String get ownershipEstimate => 'القيمة الحالية التقديرية';
+
+  @override
+  String get ownershipEstimateNote =>
+      'تقدير يخفّض سعر الشراء بالتساوي على مدى العمر الافتراضي للفئة. وليس تقييمًا رسميًا.';
+
+  @override
+  String ownershipUndated(String items) {
+    return 'لم يتم تقدير $items بدون تاريخ شراء';
+  }
+
+  @override
+  String get ownershipLifetimes => 'العمر الافتراضي للأغراض';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سنة',
+      many: '$count سنة',
+      few: '$count سنوات',
+      two: 'سنتان',
+      one: 'سنة واحدة',
+      zero: '$count سنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return 'كلّفت الإصلاحات $percent من سعر الشراء. قارن ذلك بسعر غرض جديد.';
+  }
+
+  @override
+  String get benefitOwnership => 'تكلفة الملكية: الإصلاحات والصيانة والقيمة';
 }

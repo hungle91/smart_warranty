@@ -3624,4 +3624,74 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get diagnosticsAutoBackupError => '自動バックアップのエラー';
+
+  @override
+  String get ownershipTitle => '所有コスト';
+
+  @override
+  String get ownershipLocked => 'Premium で持ち物の本当のコストを確認';
+
+  @override
+  String get ownershipOpen => '詳細を見る';
+
+  @override
+  String get ownershipSpent => '支出の合計';
+
+  @override
+  String get ownershipPurchase => '購入';
+
+  @override
+  String ownershipPerYear(String amount) {
+    return '年あたり $amount';
+  }
+
+  @override
+  String get ownershipByYear => '年別の支出';
+
+  @override
+  String get ownershipByCategory => 'カテゴリ別の支出';
+
+  @override
+  String get ownershipNoDate => '日付なし';
+
+  @override
+  String ownershipCovered(String percent) {
+    return '購入金額の $percent が保証期間内です';
+  }
+
+  @override
+  String get ownershipItems => '年あたりのコスト順';
+
+  @override
+  String get ownershipEstimate => '現在の推定価値';
+
+  @override
+  String get ownershipEstimateNote =>
+      'カテゴリの耐用年数にわたって購入価格を均等に減らした推定値です。査定額ではありません。';
+
+  @override
+  String ownershipUndated(String items) {
+    return '購入日のない$itemsは推定していません';
+  }
+
+  @override
+  String get ownershipLifetimes => '耐用年数';
+
+  @override
+  String ownershipYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count年',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ownershipRepairShare(String percent) {
+    return '修理費が購入価格の $percent になりました。新品の価格と比べてみてください。';
+  }
+
+  @override
+  String get benefitOwnership => '所有コスト:修理・メンテナンス・価値';
 }

@@ -633,6 +633,7 @@ MVP gồm: Tổng giá trị, Bảo hành theo thời gian, CTA xuất PDF. Phâ
 
 - Thẻ **Tổng giá trị** (số lớn, theo tiền tệ), số đồ, số đồ còn bảo hành.
 - **Phân bổ theo phòng / danh mục** (v1.1, Premium): horizontal bar chart (dễ đọc label dài, không dùng pie). Nút chuyển Phòng | Danh mục. Chỉ một tiền tệ (tiền tệ chính, không quy đổi), dòng ghi chú số đồ ở tiền tệ khác. Top 5 theo giá trị, phần còn lại gộp "Khác (n)", nhóm "Chưa có phòng" / "Chưa phân loại" luôn cuối, màu trung tính. Mỗi bar có nhãn giá trị rút gọn; TalkBack đọc tên, số tiền đầy đủ và số đồ của từng bar. Free: bản mẫu làm mờ + PRO + "Xem Premium" (issue #79).
+- **Chi phí sở hữu** (Premium, #284): thẻ chỉ hiện khi có đồ có cả giá lẫn ngày mua, hoặc đã ghi chi phí; tổng đã chi theo từng tiền tệ và nút "Xem chi tiết". Free thấy thẻ khóa. Trang chi tiết: tổng đã chi, tỷ lệ còn bảo hành, giá trị ước tính (ghi rõ "ước tính"), chi tiêu theo năm và danh mục, danh sách đồ theo chi phí mỗi năm; chạm một đồ xem dòng tiền. Khi tiền sửa từ 50% giá mua, hiện gợi ý sửa hay thay.
 - **Bảo hành theo thời gian**: timeline 12 tháng tới, đếm số đồ hết hạn mỗi tháng.
 - CTA **"Xuất báo cáo PDF cho bảo hiểm"** (PRO). Màn tùy chọn:
   - Phạm vi: tất cả / theo phòng / theo danh mục / theo trạng thái.
