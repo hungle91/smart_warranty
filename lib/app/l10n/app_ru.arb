@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Очистить конденсатор",
   "taskTyres": "Проверить шины",
   "taskVehicleService": "Плановое ТО автомобиля",
-  "taskLaptopVents": "Очистить вентиляционные отверстия"
+  "taskLaptopVents": "Очистить вентиляционные отверстия",
+  "calendarAdd": "Добавить в календарь",
+  "calendarEventTitle": "{item}: гарантия заканчивается",
+  "calendarTaskTitle": "{item}: {task}"
 }

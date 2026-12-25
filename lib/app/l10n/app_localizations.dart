@@ -6058,6 +6058,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clean the cooling vents'**
   String get taskLaptopVents;
+
+  /// No description provided for @calendarAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get calendarAdd;
+
+  /// No description provided for @calendarEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: warranty ends'**
+  String calendarEventTitle(String item);
+
+  /// No description provided for @calendarTaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}: {task}'**
+  String calendarTaskTitle(String item, String task);
 }
 
 class _AppLocalizationsDelegate

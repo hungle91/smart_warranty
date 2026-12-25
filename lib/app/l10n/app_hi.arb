@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "कंडेनसर कॉइल साफ़ करें",
   "taskTyres": "टायर जाँचें",
   "taskVehicleService": "वाहन की नियमित सर्विस",
-  "taskLaptopVents": "हवा के छेद साफ़ करें"
+  "taskLaptopVents": "हवा के छेद साफ़ करें",
+  "calendarAdd": "कैलेंडर में जोड़ें",
+  "calendarEventTitle": "{item}: वारंटी समाप्त",
+  "calendarTaskTitle": "{item}: {task}"
 }

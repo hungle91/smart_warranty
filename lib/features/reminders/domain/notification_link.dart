@@ -25,6 +25,19 @@ class RemindersLink extends NotificationLink {
   const RemindersLink();
 }
 
+class AddLink extends NotificationLink {
+  const AddLink();
+}
+
+/// A launcher shortcut that lands on Home and has it do [request].
+class HomeRequestLink extends NotificationLink {
+  const HomeRequestLink(this.request);
+
+  final HomeRequest request;
+}
+
+enum HomeRequest { quickAdd, search }
+
 final _idPattern = RegExp(r'^[0-9a-f-]{36}$');
 final _reminderIdPattern = RegExp(
   r'^((warranty|return|repair):[0-9a-f-]{36}:\d+|(custom|maintenance):[0-9a-f-]{36})$',
@@ -38,6 +51,9 @@ NotificationLink? parseNotificationPayload(String? payload) {
   if (uri.host == 'reminders') return const RemindersLink();
   if (uri.host == 'backup') return const BackupLink();
   if (uri.host == 'home') return const HomeLink();
+  if (uri.host == 'add') return const AddLink();
+  if (uri.host == 'scan') return const HomeRequestLink(HomeRequest.quickAdd);
+  if (uri.host == 'search') return const HomeRequestLink(HomeRequest.search);
   if (uri.host != 'item' || uri.pathSegments.length != 1) return null;
   final itemId = uri.pathSegments.single;
   if (!_idPattern.hasMatch(itemId)) return null;
@@ -79,7 +95,10 @@ Future<List<String>> notificationRoutes(
         if (isRepair) '/item/$itemId/service',
         if (isMaintenance) '/item/$itemId/maintenance',
       ];
+    case AddLink():
+      return const ['/', '/item/new'];
     case HomeLink():
+    case HomeRequestLink():
     case null:
       return const ['/'];
   }

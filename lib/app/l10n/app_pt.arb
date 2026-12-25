@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Limpar o condensador",
   "taskTyres": "Verificar os pneus",
   "taskVehicleService": "Revisão periódica do veículo",
-  "taskLaptopVents": "Limpar as saídas de ventilação"
+  "taskLaptopVents": "Limpar as saídas de ventilação",
+  "calendarAdd": "Adicionar ao calendário",
+  "calendarEventTitle": "{item}: fim da garantia",
+  "calendarTaskTitle": "{item}: {task}"
 }

@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Nettoyer le condenseur",
   "taskTyres": "Contrôler les pneus",
   "taskVehicleService": "Entretien périodique du véhicule",
-  "taskLaptopVents": "Nettoyer les grilles d’aération"
+  "taskLaptopVents": "Nettoyer les grilles d’aération",
+  "calendarAdd": "Ajouter au calendrier",
+  "calendarEventTitle": "{item} : fin de la garantie",
+  "calendarTaskTitle": "{item} : {task}"
 }

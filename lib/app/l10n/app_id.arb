@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Bersihkan kondensor",
   "taskTyres": "Periksa ban",
   "taskVehicleService": "Servis rutin kendaraan",
-  "taskLaptopVents": "Bersihkan ventilasi pendingin"
+  "taskLaptopVents": "Bersihkan ventilasi pendingin",
+  "calendarAdd": "Tambahkan ke kalender",
+  "calendarEventTitle": "{item}: garansi berakhir",
+  "calendarTaskTitle": "{item}: {task}"
 }

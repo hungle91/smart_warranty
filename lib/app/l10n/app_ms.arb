@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Bersihkan gegelung kondenser",
   "taskTyres": "Periksa tayar",
   "taskVehicleService": "Servis berkala kenderaan",
-  "taskLaptopVents": "Bersihkan lubang pengudaraan"
+  "taskLaptopVents": "Bersihkan lubang pengudaraan",
+  "calendarAdd": "Tambah ke kalendar",
+  "calendarEventTitle": "{item}: waranti tamat",
+  "calendarTaskTitle": "{item}: {task}"
 }

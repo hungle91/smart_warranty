@@ -3479,4 +3479,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Vệ sinh khe tản nhiệt';
+
+  @override
+  String get calendarAdd => 'Thêm vào lịch';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: hết bảo hành';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

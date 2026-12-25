@@ -3547,4 +3547,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Очистить вентиляционные отверстия';
+
+  @override
+  String get calendarAdd => 'Добавить в календарь';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: гарантия заканчивается';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

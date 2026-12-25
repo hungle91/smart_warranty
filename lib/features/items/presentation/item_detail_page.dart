@@ -21,6 +21,7 @@ import '../../../core/widgets/saved_snack_bar.dart';
 import '../../attachments/application/item_attachment_adder.dart';
 import '../../attachments/domain/attachment.dart';
 import '../../attachments/providers.dart';
+import '../../calendar/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../claim/presentation/claim_text.dart';
 import '../../maintenance/domain/maintenance_task.dart';
@@ -493,6 +494,12 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
                   trailing: const Icon(AppIcons.caretRight),
                   onTap: () => context.push('/item/${item.id}/checkup'),
                 ),
+              if (info.daysLeft case final left? when left >= 0)
+                ListTile(
+                  leading: const Icon(AppIcons.calendarPlus),
+                  title: Text(l.calendarAdd),
+                  onTap: () => _addToCalendar(item),
+                ),
               if (showSupport)
                 ListTile(
                   leading: const Icon(AppIcons.headset),
@@ -576,6 +583,20 @@ class _ItemDetailPageState extends ConsumerState<ItemDetailPage> {
         } else {
           router.go('/');
         }
+    }
+  }
+
+  Future<void> _addToCalendar(Item item) async {
+    final l = AppLocalizations.of(context);
+    try {
+      await ref.read(addToCalendarProvider)(
+        item,
+        title: l.calendarEventTitle(item.name),
+        defaultOffsets: ref.read(reminderSettingsProvider).offsets,
+      );
+    } on Object {
+      if (!mounted) return;
+      showAppSnackBar(ScaffoldMessenger.of(context), l.errGeneric);
     }
   }
 

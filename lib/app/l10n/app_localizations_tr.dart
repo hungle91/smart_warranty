@@ -3518,4 +3518,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Havalandırma deliklerini temizle';
+
+  @override
+  String get calendarAdd => 'Takvime ekle';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: garanti bitiyor';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

@@ -3556,4 +3556,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Wyczyść otwory wentylacyjne';
+
+  @override
+  String get calendarAdd => 'Dodaj do kalendarza';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: koniec gwarancji';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

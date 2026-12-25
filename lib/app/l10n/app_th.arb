@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "ทำความสะอาดคอยล์ร้อน",
   "taskTyres": "ตรวจยางรถ",
   "taskVehicleService": "เช็กระยะรถตามกำหนด",
-  "taskLaptopVents": "ทำความสะอาดช่องระบายความร้อน"
+  "taskLaptopVents": "ทำความสะอาดช่องระบายความร้อน",
+  "calendarAdd": "เพิ่มลงในปฏิทิน",
+  "calendarEventTitle": "{item}: หมดประกัน",
+  "calendarTaskTitle": "{item}: {task}"
 }

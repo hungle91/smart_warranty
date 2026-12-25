@@ -3500,4 +3500,17 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'ทำความสะอาดช่องระบายความร้อน';
+
+  @override
+  String get calendarAdd => 'เพิ่มลงในปฏิทิน';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: หมดประกัน';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

@@ -112,4 +112,23 @@ void main() {
     ]);
     expect(await notificationRoutes(payload, gone, isCovered: exists), ['/']);
   });
+
+  test(
+    'launcher shortcuts open the form, the quick add sheet and search',
+    () async {
+      expect(parseNotificationPayload('sw://add'), isA<AddLink>());
+      expect(await notificationRoutes('sw://add', gone, isCovered: gone), [
+        '/',
+        '/item/new',
+      ]);
+      for (final (payload, request) in [
+        ('sw://scan', HomeRequest.quickAdd),
+        ('sw://search', HomeRequest.search),
+      ]) {
+        final link = parseNotificationPayload(payload);
+        expect((link as HomeRequestLink).request, request);
+        expect(await notificationRoutes(payload, gone, isCovered: gone), ['/']);
+      }
+    },
+  );
 }

@@ -3530,4 +3530,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'تنظيف فتحات التهوية';
+
+  @override
+  String get calendarAdd => 'إضافة إلى التقويم';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: انتهاء الضمان';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

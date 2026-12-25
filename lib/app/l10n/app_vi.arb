@@ -1484,5 +1484,8 @@
   "taskFridgeCoil": "Vệ sinh dàn nóng",
   "taskTyres": "Kiểm tra lốp xe",
   "taskVehicleService": "Bảo dưỡng xe định kỳ",
-  "taskLaptopVents": "Vệ sinh khe tản nhiệt"
+  "taskLaptopVents": "Vệ sinh khe tản nhiệt",
+  "calendarAdd": "Thêm vào lịch",
+  "calendarEventTitle": "{item}: hết bảo hành",
+  "calendarTaskTitle": "{item}: {task}"
 }

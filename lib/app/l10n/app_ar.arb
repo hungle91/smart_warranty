@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "تنظيف المكثف",
   "taskTyres": "فحص الإطارات",
   "taskVehicleService": "الصيانة الدورية للمركبة",
-  "taskLaptopVents": "تنظيف فتحات التهوية"
+  "taskLaptopVents": "تنظيف فتحات التهوية",
+  "calendarAdd": "إضافة إلى التقويم",
+  "calendarEventTitle": "{item}: انتهاء الضمان",
+  "calendarTaskTitle": "{item}: {task}"
 }

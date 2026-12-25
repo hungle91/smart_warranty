@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../reminders/domain/notification_link.dart';
 import '../../taxonomy/domain/classifier_choice.dart';
 import '../../../core/default_currency.dart';
 import '../../../core/providers.dart';
@@ -136,6 +137,26 @@ class HomeFiltersController extends Notifier<HomeFilters> {
 
   void clearFilters() =>
       state = HomeFilters(sort: state.sort, clears: state.clears + 1);
+}
+
+/// What a launcher shortcut wants Home to do. Held until Home takes it, as
+/// Home may not be built yet when the app starts from a shortcut.
+final homeRequestProvider =
+    NotifierProvider<HomeRequestController, HomeRequest?>(
+      HomeRequestController.new,
+    );
+
+class HomeRequestController extends Notifier<HomeRequest?> {
+  @override
+  HomeRequest? build() => null;
+
+  void ask(HomeRequest request) => state = request;
+
+  HomeRequest? take() {
+    final asked = state;
+    state = null;
+    return asked;
+  }
 }
 
 /// Today's date. It moves on at midnight while the app is open and when the

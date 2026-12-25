@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -278,5 +279,33 @@ void main() {
       );
       expect(tester.takeException(), isNull, reason: '$locale');
     }
+  });
+
+  testWidgets('a plan is added to the calendar on its due day', (tester) async {
+    const channel = MethodChannel('com.xocami.smart_warranty/calendar');
+    final calls = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
+      calls.add(call);
+      return true;
+    });
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
+    await pump(tester, plans: [plan('a', due: 10)]);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Actions for Plan a'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add to calendar'));
+    await tester.pumpAndSettle();
+    expect(calls.single.arguments, {
+      'title': 'Bedroom AC: Plan a',
+      'day': DateTime.utc(2027, 1, 3).millisecondsSinceEpoch,
+    });
   });
 }

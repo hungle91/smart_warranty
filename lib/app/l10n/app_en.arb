@@ -2155,5 +2155,25 @@
   "taskFridgeCoil": "Clean the condenser coils",
   "taskTyres": "Check the tyres",
   "taskVehicleService": "Regular vehicle service",
-  "taskLaptopVents": "Clean the cooling vents"
+  "taskLaptopVents": "Clean the cooling vents",
+  "calendarAdd": "Add to calendar",
+  "calendarEventTitle": "{item}: warranty ends",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTaskTitle": "{item}: {task}",
+  "@calendarTaskTitle": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "task": {
+        "type": "String"
+      }
+    }
+  }
 }

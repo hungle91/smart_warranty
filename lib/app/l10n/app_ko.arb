@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "응축기 코일 청소",
   "taskTyres": "타이어 점검",
   "taskVehicleService": "차량 정기 점검",
-  "taskLaptopVents": "통풍구 청소"
+  "taskLaptopVents": "통풍구 청소",
+  "calendarAdd": "캘린더에 추가",
+  "calendarEventTitle": "{item}: 보증 종료",
+  "calendarTaskTitle": "{item}: {task}"
 }

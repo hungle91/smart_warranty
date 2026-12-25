@@ -3424,4 +3424,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get taskLaptopVents => '통풍구 청소';
+
+  @override
+  String get calendarAdd => '캘린더에 추가';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: 보증 종료';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

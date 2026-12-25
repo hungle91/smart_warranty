@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Condensor schoonmaken",
   "taskTyres": "Banden controleren",
   "taskVehicleService": "Periodieke onderhoudsbeurt voertuig",
-  "taskLaptopVents": "Ventilatieopeningen schoonmaken"
+  "taskLaptopVents": "Ventilatieopeningen schoonmaken",
+  "calendarAdd": "Toevoegen aan agenda",
+  "calendarEventTitle": "{item}: garantie eindigt",
+  "calendarTaskTitle": "{item}: {task}"
 }

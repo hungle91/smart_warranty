@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "清潔冷凝器",
   "taskTyres": "檢查輪胎",
   "taskVehicleService": "車輛定期保養",
-  "taskLaptopVents": "清潔散熱孔"
+  "taskLaptopVents": "清潔散熱孔",
+  "calendarAdd": "加入行事曆",
+  "calendarEventTitle": "{item}：保固到期",
+  "calendarTaskTitle": "{item}：{task}"
 }

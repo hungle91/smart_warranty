@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Pulire il condensatore",
   "taskTyres": "Controllare gli pneumatici",
   "taskVehicleService": "Tagliando periodico del veicolo",
-  "taskLaptopVents": "Pulire le prese d’aria"
+  "taskLaptopVents": "Pulire le prese d’aria",
+  "calendarAdd": "Aggiungi al calendario",
+  "calendarEventTitle": "{item}: fine della garanzia",
+  "calendarTaskTitle": "{item}: {task}"
 }

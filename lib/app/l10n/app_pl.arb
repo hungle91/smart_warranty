@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Wyczyść skraplacz",
   "taskTyres": "Sprawdź opony",
   "taskVehicleService": "Okresowy przegląd pojazdu",
-  "taskLaptopVents": "Wyczyść otwory wentylacyjne"
+  "taskLaptopVents": "Wyczyść otwory wentylacyjne",
+  "calendarAdd": "Dodaj do kalendarza",
+  "calendarEventTitle": "{item}: koniec gwarancji",
+  "calendarTaskTitle": "{item}: {task}"
 }

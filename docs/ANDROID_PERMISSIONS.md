@@ -54,3 +54,5 @@ Không có quyền storage, location, `SYSTEM_ALERT_WINDOW` hay `SCHEDULE_EXACT_
 ## Plugin không thêm quyền
 
 `device_info_plus` (đọc model và phiên bản Android cho email phản hồi) không thêm quyền vào manifest merged; `android/permissions.allowlist` giữ nguyên.
+
+`quick_actions` (lối tắt ở icon app, #282) không thêm quyền, activity hay receiver vào manifest merged (kiểm bằng `tool/check_manifest.dart` trên bản `prodRelease`). "Thêm vào lịch" mở app lịch bằng `Intent.ACTION_INSERT`: người dùng tự lưu sự kiện ở đó nên app không xin `READ_CALENDAR` / `WRITE_CALENDAR`, và không cần mục `<queries>` vì app chỉ gọi `startActivity` rồi bắt `ActivityNotFoundException`.

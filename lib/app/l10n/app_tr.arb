@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Kondenseri temizle",
   "taskTyres": "Lastikleri kontrol et",
   "taskVehicleService": "Düzenli araç bakımı",
-  "taskLaptopVents": "Havalandırma deliklerini temizle"
+  "taskLaptopVents": "Havalandırma deliklerini temizle",
+  "calendarAdd": "Takvime ekle",
+  "calendarEventTitle": "{item}: garanti bitiyor",
+  "calendarTaskTitle": "{item}: {task}"
 }

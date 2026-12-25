@@ -3618,4 +3618,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Pulire le prese d’aria';
+
+  @override
+  String get calendarAdd => 'Aggiungi al calendario';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: fine della garanzia';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

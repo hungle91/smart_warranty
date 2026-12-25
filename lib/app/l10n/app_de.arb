@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "Kondensator reinigen",
   "taskTyres": "Reifen prüfen",
   "taskVehicleService": "Regelmäßige Fahrzeugwartung",
-  "taskLaptopVents": "Lüftungsschlitze reinigen"
+  "taskLaptopVents": "Lüftungsschlitze reinigen",
+  "calendarAdd": "Zum Kalender hinzufügen",
+  "calendarEventTitle": "{item}: Garantie endet",
+  "calendarTaskTitle": "{item}: {task}"
 }

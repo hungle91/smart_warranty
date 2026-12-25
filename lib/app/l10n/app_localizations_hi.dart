@@ -3525,4 +3525,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'हवा के छेद साफ़ करें';
+
+  @override
+  String get calendarAdd => 'कैलेंडर में जोड़ें';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: वारंटी समाप्त';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

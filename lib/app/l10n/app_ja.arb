@@ -1006,5 +1006,8 @@
   "taskFridgeCoil": "コンデンサーの掃除",
   "taskTyres": "タイヤの点検",
   "taskVehicleService": "車の定期点検",
-  "taskLaptopVents": "通気口の掃除"
+  "taskLaptopVents": "通気口の掃除",
+  "calendarAdd": "カレンダーに追加",
+  "calendarEventTitle": "{item}：保証終了",
+  "calendarTaskTitle": "{item}：{task}"
 }

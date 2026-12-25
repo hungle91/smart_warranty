@@ -281,6 +281,11 @@ abstract final class AppIcons {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const calendarPlus = IconData(
+    0xe714,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+  );
   static const calendarBlank = IconData(
     0xe10a,
     fontFamily: 'PhosphorRegular',

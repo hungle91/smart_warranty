@@ -3628,4 +3628,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Lüftungsschlitze reinigen';
+
+  @override
+  String get calendarAdd => 'Zum Kalender hinzufügen';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: Garantie endet';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

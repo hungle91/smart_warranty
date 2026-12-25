@@ -3529,4 +3529,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get taskLaptopVents => 'Bersihkan ventilasi pendingin';
+
+  @override
+  String get calendarAdd => 'Tambahkan ke kalender';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item: garansi berakhir';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item: $task';
+  }
 }

@@ -3399,6 +3399,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get taskLaptopVents => '清洁散热口';
+
+  @override
+  String get calendarAdd => '添加到日历';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item：保修到期';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item：$task';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -6808,4 +6821,17 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get taskLaptopVents => '清潔散熱孔';
+
+  @override
+  String get calendarAdd => '加入行事曆';
+
+  @override
+  String calendarEventTitle(String item) {
+    return '$item：保固到期';
+  }
+
+  @override
+  String calendarTaskTitle(String item, String task) {
+    return '$item：$task';
+  }
 }
