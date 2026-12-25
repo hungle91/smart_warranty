@@ -11,6 +11,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/paywall_card.dart';
+import '../../calendar/providers.dart';
 import '../../entitlements/providers.dart';
 import '../../items/application/home_query.dart';
 import '../../items/domain/dates.dart';
@@ -129,6 +130,7 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage>
             onSnooze: () => snoozeReminder(e),
             onEdit: () => editReminder(e),
             onDelete: () => deleteReminder(e),
+            onAddToCalendar: () => _addToCalendar(item, e),
           ),
         if (suggestions.isNotEmpty) ...[
           if (open.isNotEmpty) const SizedBox(height: Space.lg),
@@ -160,6 +162,21 @@ class _MaintenancePageState extends ConsumerState<MaintenancePage>
         ],
       ],
     );
+  }
+
+  Future<void> _addToCalendar(Item item, ReminderEntry plan) async {
+    final l = AppLocalizations.of(context);
+    try {
+      await ref
+          .read(addToCalendarProvider)
+          .event(
+            uid: plan.reminder.id,
+            title: l.calendarTaskTitle(item.name, plan.reminder.title),
+            day: fromEpochDay(plan.reminder.dueDate),
+          );
+    } on Object {
+      if (mounted) tellUser(l.errGeneric);
+    }
   }
 
   /// False when the Free limit applies and the user did not go Premium.

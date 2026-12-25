@@ -9,7 +9,7 @@ import '../../items/domain/item.dart';
 import '../domain/calendar_gateway.dart';
 import '../domain/ics.dart';
 
-/// Puts the last day of an item's cover in the user's calendar: as a new
+/// Puts a day in the user's calendar: as a new
 /// event in their calendar app, or where none takes it as an `.ics` file to
 /// share. Android calendar apps do not open a shared `.ics`, so the file is
 /// only the fallback.
@@ -23,8 +23,9 @@ class AddToCalendar {
   final Directory Function() _exportsDir;
   final Clock _clock;
 
-  /// [title] names the item; [defaultOffsets] are the reminder days of the
-  /// settings, used when the item has none of its own.
+  /// The last day of [item]'s cover. [title] names the item;
+  /// [defaultOffsets] are the reminder days of the settings, used when the
+  /// item has none of its own.
   Future<void> call(
     Item item, {
     required String title,
@@ -32,21 +33,38 @@ class AddToCalendar {
   }) async {
     final day = item.coverageEnd;
     if (day == null) return;
+    await event(
+      uid: item.id,
+      title: title,
+      day: day,
+      alarmDaysBefore: (item.reminderOffsetsOverride ?? defaultOffsets).fold(
+        0,
+        max,
+      ),
+    );
+  }
+
+  /// [uid] is the same each time the same thing is added.
+  Future<void> event({
+    required String uid,
+    required String title,
+    required DateTime day,
+    int alarmDaysBefore = 0,
+  }) async {
     if (await _gateway.insertAllDayEvent(title: title, day: day)) return;
-    final offsets = item.reminderOffsetsOverride ?? defaultOffsets;
     final dir = _exportsDir();
     await dir.create(recursive: true);
-    final file = File(p.join(dir.path, 'warranty-${item.id}.ics'));
+    final file = File(p.join(dir.path, 'calendar-event.ics'));
     await file.writeAsString(
-      warrantyEndIcs(
-        itemId: item.id,
+      allDayEventIcs(
+        uid: uid,
         summary: title,
         day: day,
-        alarmDaysBefore: offsets.fold(0, max),
+        alarmDaysBefore: alarmDaysBefore,
         stamp: _clock(),
       ),
       flush: true,
     );
-    await _share(file, name: 'warranty.ics', mimeType: 'text/calendar');
+    await _share(file, name: 'event.ics', mimeType: 'text/calendar');
   }
 }

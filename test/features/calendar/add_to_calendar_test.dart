@@ -67,7 +67,7 @@ void main() {
       defaultOffsets: const [30, 7, 0],
     );
     final (ics, name, mimeType) = shared.single;
-    expect(name, 'warranty.ics');
+    expect(name, 'event.ics');
     expect(mimeType, 'text/calendar');
     expect(ics, contains('SUMMARY:Fridge: warranty ends'));
     expect(ics, contains('TRIGGER:-P30D'));

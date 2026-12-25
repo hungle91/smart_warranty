@@ -37,6 +37,7 @@ class ReminderCard extends StatefulWidget {
     this.onSnooze,
     this.onEdit,
     this.onDelete,
+    this.onAddToCalendar,
   });
 
   final ReminderEntry entry;
@@ -54,6 +55,7 @@ class ReminderCard extends StatefulWidget {
   /// Only a reminder the user made that is still open can be edited or deleted.
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
+  final VoidCallback? onAddToCalendar;
 
   @override
   State<ReminderCard> createState() => _ReminderCardState();
@@ -148,6 +150,7 @@ class _ReminderCardState extends State<ReminderCard>
       :onSnooze,
       :onEdit,
       :onDelete,
+      :onAddToCalendar,
     ) = widget;
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
@@ -279,13 +282,21 @@ class _ReminderCardState extends State<ReminderCard>
                       ),
                     ),
                     if (onEdit != null && onDelete != null)
-                      AppMenuButton<bool>(
+                      AppMenuButton<VoidCallback>(
                         label: l.menuActionsFor(title),
-                        onSelected: (edit) => edit ? onEdit() : onDelete(),
+                        onSelected: (action) => action(),
                         itemBuilder: (context) => [
-                          PopupMenuItem(value: true, child: Text(l.actionEdit)),
                           PopupMenuItem(
-                            value: false,
+                            value: onEdit,
+                            child: Text(l.actionEdit),
+                          ),
+                          if (onAddToCalendar != null)
+                            PopupMenuItem(
+                              value: onAddToCalendar,
+                              child: Text(l.calendarAdd),
+                            ),
+                          PopupMenuItem(
+                            value: onDelete,
                             child: DestructiveMenuLabel(l.actionDelete),
                           ),
                         ],

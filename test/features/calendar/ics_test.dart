@@ -11,8 +11,8 @@ void main() {
     String summary = 'Fridge warranty ends',
     int alarmDaysBefore = 30,
     DateTime? at,
-  }) => warrantyEndIcs(
-    itemId: id,
+  }) => allDayEventIcs(
+    uid: id,
     summary: summary,
     day: DateTime(2027, 12, 31),
     alarmDaysBefore: alarmDaysBefore,

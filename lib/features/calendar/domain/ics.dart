@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-/// An iCalendar file (RFC 5545) with one all-day event on [day], the last day
-/// of an item's cover. The UID is the same on every export of an item and the
-/// sequence grows with [stamp], so a calendar that follows them replaces the
-/// event it already has.
-String warrantyEndIcs({
-  required String itemId,
+/// An iCalendar file (RFC 5545) with one all-day event on [day]. [uid] names
+/// what the event is about (an item's cover, a maintenance plan): it is the
+/// same on every export and the sequence grows with [stamp], so a calendar
+/// that follows them replaces the event it already has.
+String allDayEventIcs({
+  required String uid,
   required String summary,
   required DateTime day,
   required int alarmDaysBefore,
@@ -18,7 +18,7 @@ String warrantyEndIcs({
     'VERSION:2.0',
     'PRODID:-//Xocami//Smart Warranty//EN',
     'BEGIN:VEVENT',
-    'UID:$itemId@smart-warranty',
+    'UID:$uid@smart-warranty',
     'DTSTAMP:${_date(utc)}T${_two(utc.hour)}${_two(utc.minute)}${_two(utc.second)}Z',
     'SEQUENCE:${utc.millisecondsSinceEpoch ~/ Duration.millisecondsPerMinute}',
     'DTSTART;VALUE=DATE:${_date(day)}',
